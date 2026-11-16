@@ -22,6 +22,9 @@ import {
 import { NoticeBanner, NoticeText } from "@/components/Notice";
 import { ConditionList, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
 import { BaseCard, family } from "@/pages/Bases";
+import { FollowContext } from "@/components/ResultCard";
+import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
+import { Crosshair, X } from "lucide-react";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
@@ -40,6 +43,9 @@ export default function HealthPage() {
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [query, setQuery] = React.useState("");
+  // A gene followed across every database tab.
+  const [followed, setFollowed] = React.useState<string | null>(null);
+  const [topTab, setTopTab] = React.useState("clinvar");
   const [analysedLang, setAnalysedLang] = React.useState(lng);
 
   const build = opened?.summary.build;
@@ -88,7 +94,7 @@ export default function HealthPage() {
     f.genes.some((g) => g.toLowerCase().includes(q)) ||
     f.conditions.some((c) => c.en.toLowerCase().includes(q) || conditionLabel(c, t).text.toLowerCase().includes(q)) ||
     `rs${f.rsid}` === q;
-  const findings = (health?.findings ?? []).filter(match);
+  const findings = (health?.findings ?? []).filter(match).filter((f) => !followed || f.genes.includes(followed));
   const matchPrediction = (p: Prediction) =>
     !q ||
     p.genes.some((g) => g.toLowerCase().includes(q)) ||
@@ -100,9 +106,21 @@ export default function HealthPage() {
   const good = byReliability("good");
   const fair = byReliability("fair");
   const poor = byReliability("poor");
-  const classic = (health?.classic ?? []).filter(
-    (c) => !q || c.gene.toLowerCase().includes(q) || t(`classic.${c.id}.title`).toLowerCase().includes(q),
+  const classic = (health?.classic ?? [])
+    .filter((c) => !q || c.gene.toLowerCase().includes(q) || t(`classic.${c.id}.title`).toLowerCase().includes(q))
+    .filter((c) => !followed || c.gene.split("/").includes(followed));
+  const geneList = (health?.genes ?? []).filter(
+    (g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q)),
   );
+  const predictionsShown = (health?.predictions ?? []).filter((p) => !followed || p.genes.includes(followed));
+  const GENE_TABS: { tab: GeneTab; base: string; label: string }[] = [
+    { tab: "clingen", base: "clingen_validity", label: "ClinGen" },
+    { tab: "orphanet", base: `orphanet_${lng.split("-")[0]}`, label: "Orphanet" },
+    { tab: "thousand_genomes", base: "thousand_genomes", label: "1000 Genomes" },
+    { tab: "gnomad", base: "gnomad_exomes", label: "gnomAD" },
+    { tab: "genes", base: `genes_${build === "GRCh38" ? "grch38" : "grch37"}`, label: "RefSeq" },
+  ];
+  const follow = React.useCallback((g: string) => setFollowed(g), []);
   const orphanetBase = health?.orphanet_available ? bases.find((b) => b.source.id === health.orphanet_available) : undefined;
   const suffix = build === "GRCh38" ? "grch38" : "grch37";
   const optionalIds = ["thousand_genomes", "gnomad_exomes", `alphamissense_${suffix}`, `cadd_${suffix}`, `genes_${suffix}`, "imputation_panel"];
@@ -302,11 +320,40 @@ export default function HealthPage() {
             </div>
           </div>
           {/* One tab per database that produces results; each one has its own sub-tabs. */}
-          <Tabs defaultValue="clinvar">
+          {followed && (
+            <div className="no-print flex flex-wrap items-center gap-2 rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm">
+              <Crosshair className="size-4 text-primary" />
+              <span className="font-medium">{t("follow.following", { gene: followed })}</span>
+              {[
+                ["clinvar", "ClinVar", findings.length + classic.length],
+                ["alphamissense", "AlphaMissense", predictionsShown.filter((p) => p.source === "alpha_missense").length],
+                ["cadd", "CADD", predictionsShown.filter((p) => p.source === "cadd").length],
+                ...GENE_TABS.map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
+              ].map(([tab, label, n]) => (
+                <button
+                  key={tab}
+                  onClick={() => setTopTab(tab as string)}
+                  className={n ? "rounded border bg-card px-2 py-0.5 hover:border-primary" : "rounded border px-2 py-0.5 opacity-50"}
+                >
+                  {label} · {n}
+                </button>
+              ))}
+              <Button variant="ghost" size="sm" onClick={() => setFollowed(null)}>
+                <X /> {t("follow.stop")}
+              </Button>
+            </div>
+          )}
+          <FollowContext.Provider value={follow}>
+          <Tabs value={topTab} onValueChange={setTopTab}>
             <TabsList className="no-print">
               <TabsTrigger value="clinvar">ClinVar</TabsTrigger>
               <TabsTrigger value="alphamissense">AlphaMissense</TabsTrigger>
               <TabsTrigger value="cadd">CADD</TabsTrigger>
+              {GENE_TABS.map((g) => (
+                <TabsTrigger key={g.tab} value={g.tab}>
+                  {g.label}
+                </TabsTrigger>
+              ))}
             </TabsList>
             <TabsContent value="clinvar">
               <p className="mb-3 text-sm text-muted-foreground">{t("base_tab.clinvar")}</p>
@@ -367,7 +414,7 @@ export default function HealthPage() {
                   </TabsContent>
                 );
               }
-              const items = (health.predictions ?? []).filter(
+              const items = predictionsShown.filter(
                 (p) => (src === "cadd" ? p.source === "cadd" : p.source === "alpha_missense") && matchPrediction(p),
               );
               const fairP = items.filter((p) => p.reliability !== "poor");
@@ -410,7 +457,30 @@ export default function HealthPage() {
                 </TabsContent>
               );
             })}
+            {GENE_TABS.map(({ tab, base: baseId }) => {
+              const base = bases.find((b) => b.source.id === baseId);
+              const list = genesFor(tab, geneList);
+              return (
+                <TabsContent key={tab} value={tab} className="space-y-3">
+                  <p className="text-sm text-muted-foreground">{t(`base_tab.${tab}`)}</p>
+                  {base && !base.current ? (
+                    <>
+                      <p className="text-sm">{t("health.tab_needs_base")}</p>
+                      <BaseCard b={base} compact />
+                    </>
+                  ) : (
+                    <>
+                      {list.length === 0 && <Empty />}
+                      {list.map((g) => (
+                        <GeneCard key={g.symbol} g={g} tab={tab} onFollow={follow} />
+                      ))}
+                    </>
+                  )}
+                </TabsContent>
+              );
+            })}
           </Tabs>
+          </FollowContext.Provider>
           <p className="text-xs text-muted-foreground">{t("health.sources_note")}</p>
         </>
       )}
@@ -430,6 +500,7 @@ function FindingCard({ f }: { f: Finding }) {
   return (
     <ResultCard
       title={f.genes.join(", ") || "—"}
+      genes={f.genes}
       mono
       badges={
         <>
@@ -506,6 +577,7 @@ function ClassicCard({ c }: { c: ClassicResult }) {
   return (
     <ResultCard
       title={t(`classic.${c.id}.title`)}
+      genes={c.gene.split("/")}
       badges={
         <>
           <span className="font-mono text-xs text-muted-foreground">{c.gene}</span>
@@ -553,6 +625,7 @@ function PredictionCard({ p }: { p: Prediction }) {
   return (
     <ResultCard
       title={p.genes.join(", ")}
+      genes={p.genes}
       mono
       badges={
         <>

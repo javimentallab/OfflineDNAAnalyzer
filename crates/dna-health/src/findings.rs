@@ -150,6 +150,8 @@ pub struct GeneDisease {
     pub moi: String,
     /// Definitive, Strong, Moderate, Limited, Disputed, Refuted...
     pub classification: String,
+    /// Link to the ClinGen report.
+    pub report: String,
 }
 
 /// One ClinGen gene-disease curation (English label and MONDO id).
@@ -159,6 +161,7 @@ pub struct Curation {
     pub mondo: String,
     pub moi: String,
     pub classification: String,
+    pub report: String,
 }
 
 pub struct ClinVarRow {
@@ -402,6 +405,7 @@ pub fn match_rows(
                     disease: namer.name(&c.disease, &c.mondo),
                     moi: c.moi.clone(),
                     classification: c.classification.clone(),
+                    report: c.report.clone(),
                 })
             })
             .collect();

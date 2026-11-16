@@ -271,6 +271,7 @@ pub fn predictions(
                     disease: namer.name(&c.disease, &c.mondo),
                     moi: c.moi.clone(),
                     classification: c.classification.clone(),
+                    report: c.report.clone(),
                 })
                 .collect();
             let mut conditions: Vec<ConditionName> = Vec::new();

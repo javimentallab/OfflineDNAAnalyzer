@@ -5,6 +5,7 @@
 pub mod classic;
 pub mod extra;
 pub mod findings;
+pub mod genes;
 pub mod names;
 
 use classic::ClassicResult;
@@ -47,6 +48,8 @@ pub struct HealthReport {
     pub cadd: extra::PredictionSummary,
     /// Positions deduced by imputation in the analysed genome (0 = normal analysis).
     pub imputed_positions: u64,
+    /// Every gene in the results, with what each database says about it.
+    pub genes: Vec<genes::GeneInfo>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -69,7 +72,7 @@ fn load_inheritance(store: &Store) -> rusqlite::Result<Inheritance> {
     let mut by_gene: HashMap<String, Vec<String>> = HashMap::new();
     let mut curations: HashMap<String, Vec<Curation>> = HashMap::new();
     if let Some(c) = store.open("clingen_validity")? {
-        let mut st = c.prepare("SELECT gene, disease, mondo, moi, classification FROM gene_validity")?;
+        let mut st = c.prepare("SELECT gene, disease, mondo, moi, classification, report FROM gene_validity")?;
         let rows = st.query_map([], |r| {
             Ok((
                 r.get::<_, String>(0)?,
@@ -77,17 +80,18 @@ fn load_inheritance(store: &Store) -> rusqlite::Result<Inheritance> {
                 r.get::<_, Option<String>>(2)?.unwrap_or_default(),
                 r.get::<_, Option<String>>(3)?.unwrap_or_default(),
                 r.get::<_, Option<String>>(4)?.unwrap_or_default(),
+                r.get::<_, Option<String>>(5)?.unwrap_or_default(),
             ))
         })?;
         for row in rows {
-            let (gene, disease, mondo, moi, classification) = row?;
+            let (gene, disease, mondo, moi, classification, report) = row?;
             if matches!(classification.as_str(), "Definitive" | "Strong" | "Moderate") {
                 let v = by_gene.entry(gene.clone()).or_default();
                 if !v.contains(&moi) {
                     v.push(moi.clone());
                 }
             }
-            curations.entry(gene).or_default().push(Curation { disease, mondo, moi, classification });
+            curations.entry(gene).or_default().push(Curation { disease, mondo, moi, classification, report });
         }
     }
     for v in curations.values_mut() {
@@ -254,6 +258,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HealthReport, He
         }
     }
     let orphanet_available = (orpha_exists && !namer.has_official()).then(|| orpha_id.clone());
+    let gene_list = genes::gene_infos(store, suffix, &findings, &preds.items, &classic, &inh, &namer);
     Ok(HealthReport {
         clinvar_source: id.to_string(),
         clinvar_version: store.installed(id).map(|i| i.version).unwrap_or_default(),
@@ -270,6 +275,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HealthReport, He
         alphamissense: preds.alphamissense,
         cadd: preds.cadd,
         imputed_positions: g.imputed_count() as u64,
+        genes: gene_list,
     })
 }
 

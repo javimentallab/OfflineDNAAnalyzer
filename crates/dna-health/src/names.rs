@@ -21,6 +21,8 @@ pub struct ConditionName {
     pub en: String,
     pub local: Option<String>,
     pub origin: Option<NameOrigin>,
+    /// Orphanet code, when the disease is in Orphanet.
+    pub orpha_code: Option<String>,
 }
 
 /// Orphanet marks some entries with an upper-case note such as `NON RARE IN EUROPE: `.
@@ -75,19 +77,19 @@ impl Namer {
     }
 
     fn lookup(&self, en: &str, ids: &str) -> ConditionName {
-        let plain = ConditionName { en: en.to_string(), local: None, origin: None };
-        if self.lang == "en" {
-            return plain;
-        }
+        let plain = ConditionName { en: en.to_string(), local: None, origin: None, orpha_code: None };
         if let Some(c) = &self.orpha {
             for id in ids.split(',').map(str::trim).filter(|x| !x.is_empty()) {
-                let found: Option<String> = if let Some(code) = id.strip_prefix("Orphanet:") {
-                    c.query_row("SELECT name FROM orpha WHERE code=?1", params![code], |r| r.get(0)).optional().ok().flatten()
+                let found: Option<(String, String)> = if let Some(code) = id.strip_prefix("Orphanet:") {
+                    c.query_row("SELECT code, name FROM orpha WHERE code=?1", params![code], |r| Ok((r.get(0)?, r.get(1)?)))
+                        .optional()
+                        .ok()
+                        .flatten()
                 } else if id.starts_with("OMIM:") || id.starts_with("MONDO:") {
                     c.query_row(
-                        "SELECT o.name FROM xref x JOIN orpha o USING(code) WHERE x.ref=?1 LIMIT 1",
+                        "SELECT o.code, o.name FROM xref x JOIN orpha o USING(code) WHERE x.ref=?1 LIMIT 1",
                         params![id],
-                        |r| r.get(0),
+                        |r| Ok((r.get(0)?, r.get(1)?)),
                     )
                     .optional()
                     .ok()
@@ -95,14 +97,20 @@ impl Namer {
                 } else {
                     None
                 };
-                if let Some(local) = found {
+                if let Some((code, local)) = found {
                     let local = strip_orphanet_prefix(&local).to_string();
-                    return ConditionName { en: en.to_string(), local: Some(local), origin: Some(NameOrigin::Official) };
+                    // In English the ClinVar/ClinGen name stays; the Orphanet code is still useful.
+                    let local = (self.lang != "en").then_some(local);
+                    let origin = local.as_ref().map(|_| NameOrigin::Official);
+                    return ConditionName { en: en.to_string(), local, origin, orpha_code: Some(code) };
                 }
             }
         }
+        if self.lang == "en" {
+            return plain;
+        }
         if let Some(t) = self.auto.get(&en.to_lowercase()) {
-            return ConditionName { en: en.to_string(), local: Some(t.to_string()), origin: Some(NameOrigin::Automatic) };
+            return ConditionName { en: en.to_string(), local: Some(t.to_string()), origin: Some(NameOrigin::Automatic), orpha_code: None };
         }
         plain
     }

@@ -521,7 +521,12 @@
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
     "alphamissense": "Cambios de un aminoácido de tu fichero que AlphaMissense predice como dañinos, solo en genes con una enfermedad probada (ClinGen) y solo si no son comunes. Son predicciones, no clasificaciones clínicas.",
-    "cadd": "Cambios de tu fichero con una puntuación CADD de 30 o más (el 0,1 % más dañino), solo en genes con una enfermedad probada (ClinGen), que no son comunes y que no están ya en ClinVar ni en AlphaMissense."
+    "cadd": "Cambios de tu fichero con una puntuación CADD de 30 o más (el 0,1 % más dañino), solo en genes con una enfermedad probada (ClinGen), que no son comunes y que no están ya en ClinVar ni en AlphaMissense.",
+    "clingen": "Cada gen de tus resultados, con las enfermedades que causa de forma probada, la solidez de las pruebas y cómo se hereda.",
+    "orphanet": "Enfermedades raras ligadas a los genes de tus resultados, con su nombre y código oficiales de Orphanet.",
+    "thousand_genomes": "Tus variantes de cada gen y lo comunes que son en cada continente (1000 Genomes).",
+    "gnomad": "Tus variantes de cada gen y lo comunes que son en cada población (gnomAD exomas).",
+    "genes": "Dónde está en el genoma cada gen de tus resultados (NCBI RefSeq)."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -684,5 +689,36 @@
     "archaic": "Usará gnomAD y las posiciones de los genes y añadirá los genomas neandertal y denisovano.",
     "haplogroups": "Añadirá PhyloTree (mitocondrial) e ISOGG/YFull (cromosoma Y).",
     "extras": "Usará las bases de los demás apartados."
+  },
+  "follow": {
+    "this_gene": "Seguir {{gene}} en todas las bases",
+    "following": "Siguiendo {{gene}}:",
+    "stop": "Dejar de seguir"
+  },
+  "gene": {
+    "variants_one": "{{count}} variante tuya",
+    "variants_other": "{{count}} variantes tuyas",
+    "clingen_report": "Informe de ClinGen",
+    "orphanet_page": "Ficha de Orphanet",
+    "location": "Cromosoma {{chrom}}, de {{start}} a {{end}} (unas {{size}} kb).",
+    "ncbi": "Gen en el NCBI",
+    "freq_note": "Frecuencia del alelo alternativo que aparece en cada fila."
+  },
+  "gene_from": {
+    "clinvar": "ClinVar",
+    "alphamissense": "AlphaMissense",
+    "cadd": "CADD",
+    "classic": "marcador clásico"
+  },
+  "pop": {
+    "all": "Total",
+    "eas": "Asia oriental",
+    "amr": "América",
+    "afr": "África",
+    "eur": "Europa",
+    "sas": "Asia meridional",
+    "asj": "Asquenazí",
+    "fin": "Finlandia",
+    "nfe": "Europa (sin Finlandia)"
   }
 }

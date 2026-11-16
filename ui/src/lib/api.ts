@@ -110,6 +110,7 @@ export interface ConditionName {
   en: string;
   local: string | null;
   origin: "official" | "automatic" | null;
+  orpha_code: string | null;
 }
 
 export interface GeneDisease {
@@ -117,6 +118,7 @@ export interface GeneDisease {
   disease: ConditionName;
   moi: string;
   classification: string;
+  report: string;
 }
 
 export interface ClinVarRef {
@@ -197,6 +199,27 @@ export interface HealthReport {
   alphamissense: PredictionSummary;
   cadd: PredictionSummary;
   imputed_positions: number;
+  genes: GeneInfo[];
+}
+
+export interface GeneVariant {
+  chrom: string;
+  pos: number;
+  rsid: number | null;
+  reference: string;
+  alternate: string;
+  genotype: string;
+  from: "clinvar" | "alphamissense" | "cadd" | "classic";
+  kg: number[] | null;
+  gnomad: number[] | null;
+}
+
+export interface GeneInfo {
+  symbol: string;
+  location: [string, number, number] | null;
+  clingen: GeneDisease[];
+  orphanet: { code: string; name: string }[];
+  variants: GeneVariant[];
 }
 
 export interface PredictionSummary {

@@ -62,10 +62,18 @@ for (const lang of langs) {
   for (let i = 0; i < (await topTabs.count()); i++) {
     await topTabs.nth(i).click();
     const subTabs = page.locator('[role="tabpanel"][data-state="active"] [role="tablist"]').first().locator('[role="tab"]');
+    if ((await subTabs.count()) === 0) await shot(`2-health-${i}`);
     for (let j = 0; j < (await subTabs.count()); j++) {
       await subTabs.nth(j).click();
       await shot(`2-health-${i}-${j}`);
     }
+  }
+  // Follow the first gene across every database.
+  await page.locator('[role="tablist"]').first().locator('[role="tab"]').first().click();
+  const geneButton = page.locator("main button:has(svg.lucide-crosshair)").first();
+  if (await geneButton.count()) {
+    await geneButton.click();
+    await shot("2-health-follow");
   }
   await page.locator("aside nav button").nth(2).click();
   await shot("3-bases");

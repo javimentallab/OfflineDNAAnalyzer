@@ -7,6 +7,7 @@ import { ExternalLink, Star } from "lucide-react";
 import type { ConditionName, Reliability } from "@/lib/api";
 import { formatPercent } from "@/lib/utils";
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
+import { GeneTitle } from "@/components/GeneTabs";
 
 export interface VariantRow {
   genotype: string;
@@ -74,8 +75,12 @@ function Stars({ n }: { n: number }) {
   );
 }
 
+/// Following a gene across every tab: cards call this when a gene name is pressed.
+export const FollowContext = React.createContext<((gene: string) => void) | null>(null);
+
 export function ResultCard({
   title,
+  genes,
   mono = false,
   badges,
   subtitle,
@@ -85,6 +90,8 @@ export function ResultCard({
   clinvarIds = [],
 }: {
   title: string;
+  /** Gene symbols in the title, each one can be followed across the databases. */
+  genes?: string[];
   mono?: boolean;
   badges?: React.ReactNode;
   subtitle?: React.ReactNode;
@@ -95,11 +102,23 @@ export function ResultCard({
 }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
+  const follow = React.useContext(FollowContext);
   return (
     <Card className="print-break">
       <CardHeader className="pb-2">
         <div className="flex flex-wrap items-center gap-2">
-          <CardTitle className={mono ? "font-mono" : undefined}>{title}</CardTitle>
+          <CardTitle className={mono ? "font-mono" : undefined}>
+            {genes && genes.length > 0 && follow ? (
+              <span className="inline-flex flex-wrap gap-x-2">
+                {genes.map((g) => (
+                  <GeneTitle key={g} symbol={g} onFollow={follow} />
+                ))}
+                {!mono && <span>{title}</span>}
+              </span>
+            ) : (
+              title
+            )}
+          </CardTitle>
           {badges}
         </div>
         {subtitle && <div className="text-sm">{subtitle}</div>}

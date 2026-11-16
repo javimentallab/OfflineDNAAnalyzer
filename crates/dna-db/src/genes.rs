@@ -9,6 +9,8 @@ pub struct GeneIndex {
     by_chrom: HashMap<u8, Vec<(u32, u32, String)>>,
     /// Longest gene per chromosome, to bound the search.
     longest: HashMap<u8, u32>,
+    /// symbol -> chromosome, start, end.
+    by_symbol: HashMap<String, (u8, u32, u32)>,
 }
 
 impl GeneIndex {
@@ -21,7 +23,18 @@ impl GeneIndex {
             by_chrom.entry(c).or_default().push((s, e, g));
         }
         let longest = by_chrom.iter().map(|(c, v)| (*c, v.iter().map(|(s, e, _)| e - s).max().unwrap_or(0))).collect();
-        Ok(GeneIndex { by_chrom, longest })
+        let mut by_symbol = HashMap::new();
+        for (c, v) in &by_chrom {
+            for (s, e, g) in v {
+                by_symbol.entry(g.clone()).or_insert((*c, *s, *e));
+            }
+        }
+        Ok(GeneIndex { by_chrom, longest, by_symbol })
+    }
+
+    /// Where a gene is (the first span found for that symbol).
+    pub fn locate(&self, symbol: &str) -> Option<(u8, u32, u32)> {
+        self.by_symbol.get(symbol).copied()
     }
 
     /// Genes whose span contains the position (1-based).
