@@ -499,6 +499,75 @@ fn cancel_imputation(st: State<AppState>) {
     st.impute_cancel.store(true, Ordering::Relaxed);
 }
 
+/// Save the page as printed (the full report) to a PDF file, without the print preview.
+#[tauri::command]
+async fn save_pdf(window: tauri::WebviewWindow, path: String) -> R<()> {
+    #[cfg(windows)]
+    {
+        let (tx, rx) = std::sync::mpsc::channel::<Result<bool, String>>();
+        let fail = tx.clone();
+        window
+            .with_webview(move |wv| {
+                use webview2_com::Microsoft::Web::WebView2::Win32::{ICoreWebView2Environment6, ICoreWebView2_7};
+                use windows::core::{Interface, HSTRING};
+                let run = || -> windows::core::Result<()> {
+                    let core = unsafe { wv.controller().CoreWebView2()? };
+                    let w7: ICoreWebView2_7 = core.cast()?;
+                    let env6: ICoreWebView2Environment6 = wv.environment().cast()?;
+                    let settings = unsafe { env6.CreatePrintSettings()? };
+                    unsafe { settings.SetShouldPrintBackgrounds(true)? };
+                    let done = webview2_com::PrintToPdfCompletedHandler::create(Box::new(move |hr, ok| {
+                        let _ = tx.send(hr.map(|_| ok).map_err(|e| e.to_string()));
+                        Ok(())
+                    }));
+                    unsafe { w7.PrintToPdf(&HSTRING::from(path.as_str()), &settings, &done) }
+                };
+                if let Err(e) = run() {
+                    let _ = fail.send(Err(e.to_string()));
+                }
+            })
+            .map_err(|e| UiError::new("pdf", e))?;
+        let result = tauri::async_runtime::spawn_blocking(move || rx.recv_timeout(std::time::Duration::from_secs(180)))
+            .await
+            .map_err(|e| UiError::new("pdf", e))?
+            .map_err(|e| UiError::new("pdf", e))?;
+        match result {
+            Ok(true) => Ok(()),
+            Ok(false) => Err(UiError::new("pdf", "not written")),
+            Err(e) => Err(UiError::new("pdf", e)),
+        }
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = (window, path);
+        Err(UiError::new("unsupported", ""))
+    }
+}
+
+/// The system print dialog, instead of the browser's print preview.
+#[tauri::command]
+fn print_page(window: tauri::WebviewWindow) -> R<()> {
+    #[cfg(windows)]
+    {
+        window
+            .with_webview(|wv| {
+                use webview2_com::Microsoft::Web::WebView2::Win32::{ICoreWebView2_16, COREWEBVIEW2_PRINT_DIALOG_KIND_SYSTEM};
+                use windows::core::Interface;
+                let _ = (|| -> windows::core::Result<()> {
+                    let core = unsafe { wv.controller().CoreWebView2()? };
+                    let w16: ICoreWebView2_16 = core.cast()?;
+                    unsafe { w16.ShowPrintUI(COREWEBVIEW2_PRINT_DIALOG_KIND_SYSTEM) }
+                })();
+            })
+            .map_err(|e| UiError::new("pdf", e))
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = window;
+        Err(UiError::new("unsupported", ""))
+    }
+}
+
 #[tauri::command]
 async fn analyse_drugs(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_health::drugs::DrugsReport> {
     let g = if imputed {
@@ -582,6 +651,8 @@ pub fn run() {
             connect_base,
             analyse_health,
             analyse_drugs,
+            save_pdf,
+            print_page,
             cancel_imputation,
         ])
         .run(tauri::generate_context!())

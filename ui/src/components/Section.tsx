@@ -3,8 +3,9 @@
 // tab counts and the closed sections at the bottom. Texts live under `analysis.*`.
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { Crosshair, FileUp, Loader2, Printer, RefreshCw, Search, Sparkles, X } from "lucide-react";
-import { api, type BaseView } from "@/lib/api";
+import { Crosshair, FileDown, FileUp, Loader2, Printer, RefreshCw, Search, Sparkles, X } from "lucide-react";
+import { save } from "@tauri-apps/plugin-dialog";
+import { api, isUiError, type BaseView } from "@/lib/api";
 import { useApp } from "@/state";
 import { Button, Card, CardContent, Input, Progress } from "@/components/ui";
 import { NoticeBanner, NoticeText } from "@/components/Notice";
@@ -64,11 +65,7 @@ export function SectionHeader({
             >
               <Sparkles /> {t("analysis.analyse_imputed")}
             </Button>
-            {hasResults && (
-              <Button variant="outline" onClick={() => window.print()}>
-                <Printer /> {t("analysis.print")}
-              </Button>
-            )}
+            {hasResults && <ReportButtons title={title} />}
           </div>
         )}
       </div>
@@ -78,6 +75,64 @@ export function SectionHeader({
         </p>
         <NoticeText />
       </div>
+    </>
+  );
+}
+
+/// Prepare the page for printing (open the closed sections), run the job, restore.
+async function asPrinted(job: () => Promise<void>) {
+  window.dispatchEvent(new Event("beforeprint"));
+  await new Promise((r) => window.setTimeout(r, 150));
+  try {
+    await job();
+  } finally {
+    window.dispatchEvent(new Event("afterprint"));
+  }
+}
+
+/// "Save as PDF" and "Print", done by the program: the browser's print preview is a
+/// separate window and closing it could close the whole program.
+function ReportButtons({ title }: { title: string }) {
+  const { t } = useTranslation();
+  const { opened } = useApp();
+  const [busy, setBusy] = React.useState(false);
+  const [note, setNote] = React.useState<string | null>(null);
+  const pdf = async () => {
+    const day = new Date().toISOString().slice(0, 10);
+    const base = (opened?.file_name ?? "").replace(/\.[^.]*$/, "");
+    const path = await save({
+      defaultPath: `${title} - ${base} - ${day}.pdf`.replace(/[<>:"/|?*]/g, "_"),
+      filters: [{ name: "PDF", extensions: ["pdf"] }],
+    });
+    if (!path) return;
+    setBusy(true);
+    setNote(null);
+    try {
+      await asPrinted(() => api.savePdf(path));
+      setNote(t("analysis.pdf_saved", { path }));
+    } catch (e) {
+      if (isUiError(e) && e.code === "unsupported") window.print();
+      else setNote(t("analysis.pdf_failed"));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const print = async () => {
+    try {
+      await asPrinted(() => api.printPage());
+    } catch (e) {
+      if (isUiError(e) && e.code === "unsupported") window.print();
+    }
+  };
+  return (
+    <>
+      <Button variant="outline" disabled={busy} onClick={() => void pdf()}>
+        {busy ? <Loader2 className="animate-spin" /> : <FileDown />} {t("analysis.save_pdf")}
+      </Button>
+      <Button variant="outline" onClick={() => void print()}>
+        <Printer /> {t("analysis.print_only")}
+      </Button>
+      {note && <p className="w-full text-right text-xs text-muted-foreground">{note}</p>}
     </>
   );
 }

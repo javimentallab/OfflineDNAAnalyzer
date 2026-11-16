@@ -255,7 +255,8 @@
     "download_failed": "La descarga ha fallado. Vuelve a intentarlo más tarde.",
     "base_not_in_folder": "Esa carpeta no contiene esta base procesada por OfflineDNAAnalyzer.",
     "no_panel": "Descarga primero el panel de imputación.",
-    "no_liftover": "Tu fichero está en otro genoma de referencia: descarga primero sus equivalencias."
+    "no_liftover": "Tu fichero está en otro genoma de referencia: descarga primero sus equivalencias.",
+    "pdf": "No se ha podido guardar el PDF."
   },
   "classic_generic": {
     "not_tested": "Tu fichero no incluye este marcador.",
@@ -764,9 +765,12 @@
     "need_file": "Abre primero tu fichero de ADN.",
     "need_bases": "Este análisis necesita estas bases de datos. Se descargan una vez; después todo funciona sin conexión.",
     "analysing": "Analizando…",
-    "print": "Imprimir o guardar en PDF",
     "report_for": "Informe de {{file}}",
-    "empty": "Nada por aquí."
+    "empty": "Nada por aquí.",
+    "save_pdf": "Guardar en PDF",
+    "print_only": "Imprimir",
+    "pdf_saved": "PDF guardado en {{path}}",
+    "pdf_failed": "No se ha podido guardar el PDF."
   },
   "drugs": {
     "subtitle": "Cómo pueden cambiar tus variantes la respuesta a los medicamentos: eficacia, dosis y efectos adversos.",

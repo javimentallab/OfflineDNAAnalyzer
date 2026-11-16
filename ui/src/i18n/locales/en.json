@@ -255,7 +255,8 @@
     "download_failed": "The download failed. Try again later.",
     "base_not_in_folder": "That folder does not contain this database processed by OfflineDNAAnalyzer.",
     "no_panel": "Download the imputation panel first.",
-    "no_liftover": "Your file is on another reference build: download its build equivalences first."
+    "no_liftover": "Your file is on another reference build: download its build equivalences first.",
+    "pdf": "The PDF could not be saved."
   },
   "classic_generic": {
     "not_tested": "Your file does not include this marker.",
@@ -764,9 +765,12 @@
     "need_file": "Open your DNA file first.",
     "need_bases": "This analysis needs these databases. Download them once; afterwards everything works offline.",
     "analysing": "Analysing…",
-    "print": "Print or save as PDF",
     "report_for": "Report for {{file}}",
-    "empty": "Nothing here."
+    "empty": "Nothing here.",
+    "save_pdf": "Save as PDF",
+    "print_only": "Print",
+    "pdf_saved": "PDF saved to {{path}}",
+    "pdf_failed": "The PDF could not be saved."
   },
   "drugs": {
     "subtitle": "How your variants may change the response to medicines: efficacy, dose and side effects.",

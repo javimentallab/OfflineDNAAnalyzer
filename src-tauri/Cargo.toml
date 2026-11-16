@@ -25,3 +25,9 @@ dna-impute.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tokio.workspace = true
+
+# Saving the report as PDF and printing straight from WebView2 (the same versions Tauri uses):
+# the browser's print preview is a separate window and closing it could close the program.
+[target.'cfg(windows)'.dependencies]
+webview2-com = "=0.39.1"
+windows = "=0.62.2"

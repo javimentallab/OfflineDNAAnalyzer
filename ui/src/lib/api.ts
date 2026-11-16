@@ -341,6 +341,8 @@ export const api = {
   connectBase: (id: string, path: string) => invoke<void>("connect_base", { id, path }),
   analyseHealth: (lang: string, imputed: boolean) => invoke<HealthReport>("analyse_health", { lang, imputed }),
   analyseDrugs: (lang: string, imputed: boolean) => invoke<DrugsReport>("analyse_drugs", { lang, imputed }),
+  savePdf: (path: string) => invoke<void>("save_pdf", { path }),
+  printPage: () => invoke<void>("print_page"),
   cancelImputation: () => invoke<void>("cancel_imputation"),
   onImputeProgress: (cb: (p: { done: number; total: number }) => void): Promise<UnlistenFn> =>
     listen<{ done: number; total: number }>("impute-progress", (e) => cb(e.payload)),
