@@ -7,3 +7,4 @@
 *.local.*
 .env
 /tools/dev/
+*.tsbuildinfo
