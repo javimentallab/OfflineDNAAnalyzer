@@ -1,0 +1,23 @@
+[package]
+name = "dna-db"
+description = "Public database catalogue, downloader and importers for OfflineDNAAnalyzer"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+dna-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+flate2.workspace = true
+rusqlite.workspace = true
+reqwest.workspace = true
+tokio.workspace = true
+futures-util.workspace = true
+md-5.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

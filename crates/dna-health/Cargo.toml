@@ -1,0 +1,19 @@
+[package]
+name = "dna-health"
+description = "Health section of OfflineDNAAnalyzer: ClinVar, ClinGen, ACMG SF and classic markers"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+dna-core.workspace = true
+dna-db.workspace = true
+serde.workspace = true
+rusqlite.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+flate2.workspace = true

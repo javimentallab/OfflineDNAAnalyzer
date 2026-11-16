@@ -1,0 +1,13 @@
+//! Reading raw DNA files (23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, LivingDNA,
+//! VCF, plain or inside `.gz` / `.zip`) into one genotype model.
+
+pub mod genome;
+pub mod model;
+pub mod reader;
+
+pub use genome::{Genome, Summary};
+pub use model::*;
+pub use reader::ReadError;
+
+#[cfg(test)]
+mod tests;

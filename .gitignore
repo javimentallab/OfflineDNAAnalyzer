@@ -1,0 +1,8 @@
+/target/
+/ui/node_modules/
+/ui/dist/
+/src-tauri/gen/
+/testdata/private/
+/testdata/public/
+*.local.*
+.env

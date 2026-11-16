@@ -1,0 +1,332 @@
+//! Importers: turn the original files into small indexed SQLite databases.
+
+use crate::catalog::{Importer, Source};
+use crate::store::{Installed, Store};
+use dna_core::Chrom;
+use flate2::read::MultiGzDecoder;
+use rusqlite::{params, Connection};
+use std::fs::File;
+use std::io::{BufRead, BufReader};
+use std::path::Path;
+
+#[derive(Debug, thiserror::Error)]
+pub enum ImportError {
+    #[error("disk error: {0}")]
+    Io(#[from] std::io::Error),
+    #[error("database error: {0}")]
+    Sql(#[from] rusqlite::Error),
+    #[error("the file does not look like {0}")]
+    Format(&'static str),
+    #[error("cancelled")]
+    Cancelled,
+}
+
+/// Import the downloaded file of `s` into its database and record it as installed.
+pub fn import(
+    store: &Store,
+    s: &Source,
+    downloaded: &Path,
+    version: &str,
+    on_progress: &mut dyn FnMut(u64),
+    cancelled: &dyn Fn() -> bool,
+) -> Result<Installed, ImportError> {
+    let final_path = store.db_path(s.id);
+    let tmp = final_path.with_extension("sqlite.tmp");
+    if tmp.exists() {
+        std::fs::remove_file(&tmp)?;
+    }
+    let mut conn = Connection::open(&tmp)?;
+    conn.execute_batch("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA page_size=8192;")?;
+    conn.execute_batch("CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);")?;
+    let rows = match s.importer {
+        Importer::ClinVar => clinvar(&mut conn, downloaded, on_progress, cancelled)?,
+        Importer::ClinGenValidity => clingen_validity(&mut conn, downloaded)?,
+    };
+    conn.execute("INSERT INTO meta VALUES('source', ?1), ('version', ?2)", params![s.id, version])?;
+    conn.execute_batch("ANALYZE; VACUUM;")?;
+    drop(conn);
+    if final_path.exists() {
+        std::fs::remove_file(&final_path)?;
+    }
+    std::fs::rename(&tmp, &final_path)?;
+    let info = Installed {
+        version: version.to_string(),
+        installed_at: today(),
+        disk_bytes: std::fs::metadata(&final_path)?.len(),
+        rows,
+    };
+    store.mark_installed(s.id, info.clone())?;
+    let _ = std::fs::remove_file(downloaded);
+    Ok(info)
+}
+
+fn today() -> String {
+    // Days since 1970 to a civil date (UTC), without pulling a date crate.
+    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+    let z = (secs / 86_400) as i64 + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let y = yoe + era * 400 + i64::from(m <= 2);
+    format!("{y:04}-{m:02}-{d:02}")
+}
+
+/// Classifications kept for the health section. Benign, likely benign and uncertain
+/// entries are left out: they would only make the database ten times bigger.
+pub fn clinvar_keep(sig: &str, sigconf: &str) -> bool {
+    let s = sig.to_ascii_lowercase();
+    if s.starts_with("conflicting") {
+        return sigconf.to_ascii_lowercase().contains("pathogenic");
+    }
+    ["pathogenic", "risk", "drug_response", "protective", "affects", "association", "sensitivity"]
+        .iter()
+        .any(|k| s.contains(k))
+}
+
+pub fn review_stars(revstat: &str) -> i64 {
+    match revstat {
+        "practice_guideline" => 4,
+        "reviewed_by_expert_panel" => 3,
+        "criteria_provided,_multiple_submitters,_no_conflicts" => 2,
+        "criteria_provided,_single_submitter" | "criteria_provided,_conflicting_classifications" => 1,
+        _ => 0,
+    }
+}
+
+fn clean(s: &str) -> String {
+    s.replace('_', " ")
+}
+
+fn clinvar(
+    conn: &mut Connection,
+    path: &Path,
+    on_progress: &mut dyn FnMut(u64),
+    cancelled: &dyn Fn() -> bool,
+) -> Result<u64, ImportError> {
+    conn.execute_batch(
+        "CREATE TABLE variant(
+            chrom INTEGER NOT NULL, pos INTEGER NOT NULL, ref TEXT NOT NULL, alt TEXT NOT NULL,
+            rsid INTEGER, vid INTEGER, sig TEXT NOT NULL, sigconf TEXT, stars INTEGER NOT NULL,
+            revstat TEXT, conditions TEXT, genes TEXT, consequence TEXT, af REAL, vtype TEXT, hgvs TEXT);",
+    )?;
+    let mut r = BufReader::with_capacity(1 << 20, MultiGzDecoder::new(File::open(path)?));
+    let mut line = String::new();
+    let mut seen_header = false;
+    let mut n = 0u64;
+    let mut lines = 0u64;
+    let tx = conn.transaction()?;
+    {
+        let mut ins = tx.prepare(
+            "INSERT INTO variant VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16)",
+        )?;
+        loop {
+            line.clear();
+            if r.read_line(&mut line)? == 0 {
+                break;
+            }
+            let t = line.trim_end();
+            if t.starts_with("##source=ClinVar") {
+                seen_header = true;
+            }
+            if t.starts_with('#') || t.is_empty() {
+                continue;
+            }
+            if !seen_header {
+                return Err(ImportError::Format("ClinVar"));
+            }
+            lines += 1;
+            if lines % 200_000 == 0 {
+                on_progress(lines);
+                if cancelled() {
+                    return Err(ImportError::Cancelled);
+                }
+            }
+            let c: Vec<&str> = t.splitn(8, '\t').collect();
+            if c.len() < 8 || c[4] == "." {
+                continue;
+            }
+            let Some(chrom) = Chrom::parse(c[0]) else { continue };
+            let Ok(pos) = c[1].parse::<u32>() else { continue };
+            let mut sig = "";
+            let mut sigconf = "";
+            let mut revstat = "";
+            let mut dn = "";
+            let mut gene = "";
+            let mut mc = "";
+            let mut rs = None;
+            let mut af: Option<f64> = None;
+            let mut vtype = "";
+            let mut hgvs = "";
+            for f in c[7].split(';') {
+                let Some((k, v)) = f.split_once('=') else { continue };
+                match k {
+                    "CLNSIG" => sig = v,
+                    "CLNSIGCONF" => sigconf = v,
+                    "CLNREVSTAT" => revstat = v,
+                    "CLNDN" => dn = v,
+                    "GENEINFO" => gene = v,
+                    "MC" => mc = v,
+                    "RS" => rs = v.split('|').next().and_then(|x| x.parse::<i64>().ok()),
+                    "AF_EXAC" | "AF_TGP" | "AF_ESP" => {
+                        if let Ok(x) = v.parse::<f64>() {
+                            af = Some(af.map_or(x, |a: f64| a.max(x)));
+                        }
+                    }
+                    "CLNVC" => vtype = v,
+                    "CLNHGVS" => hgvs = v,
+                    _ => {}
+                }
+            }
+            if !clinvar_keep(sig, sigconf) {
+                continue;
+            }
+            let conditions: Vec<String> = dn
+                .split('|')
+                .map(clean)
+                .filter(|d| !d.is_empty() && d != "not provided" && d != "not specified")
+                .collect();
+            let genes: Vec<&str> = gene.split('|').filter_map(|g| g.split(':').next()).filter(|g| !g.is_empty()).collect();
+            let cons: Vec<&str> = mc.split(',').filter_map(|m| m.split('|').nth(1)).collect();
+            ins.execute(params![
+                chrom.index(),
+                pos,
+                c[3],
+                c[4],
+                rs,
+                c[2].parse::<i64>().ok(),
+                clean(sig),
+                (!sigconf.is_empty()).then(|| clean(sigconf)),
+                review_stars(revstat),
+                clean(revstat),
+                conditions.join("|"),
+                genes.join("|"),
+                cons.join("|"),
+                af,
+                clean(vtype),
+                hgvs,
+            ])?;
+            n += 1;
+        }
+    }
+    tx.commit()?;
+    if !seen_header {
+        return Err(ImportError::Format("ClinVar"));
+    }
+    conn.execute_batch("CREATE INDEX variant_pos ON variant(chrom, pos); CREATE INDEX variant_rs ON variant(rsid);")?;
+    Ok(n)
+}
+
+/// Split one CSV line with double-quoted fields.
+pub fn csv_fields(line: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut cur = String::new();
+    let mut quoted = false;
+    let mut chars = line.chars().peekable();
+    while let Some(ch) = chars.next() {
+        match ch {
+            '"' if quoted && chars.peek() == Some(&'"') => {
+                cur.push('"');
+                chars.next();
+            }
+            '"' => quoted = !quoted,
+            ',' if !quoted => out.push(std::mem::take(&mut cur)),
+            c => cur.push(c),
+        }
+    }
+    out.push(cur);
+    out
+}
+
+fn clingen_validity(conn: &mut Connection, path: &Path) -> Result<u64, ImportError> {
+    conn.execute_batch(
+        "CREATE TABLE gene_validity(gene TEXT NOT NULL, disease TEXT, mondo TEXT, moi TEXT,
+            classification TEXT, report TEXT);",
+    )?;
+    let r = BufReader::new(File::open(path)?);
+    let tx = conn.transaction()?;
+    let mut n = 0u64;
+    let mut header_seen = false;
+    {
+        let mut ins = tx.prepare("INSERT INTO gene_validity VALUES(?1,?2,?3,?4,?5,?6)")?;
+        for line in r.lines() {
+            let line = line?;
+            let f = csv_fields(&line);
+            if f.first().map(|x| x.as_str()) == Some("GENE SYMBOL") {
+                header_seen = true;
+                continue;
+            }
+            if !header_seen || f.len() < 8 || f[0].starts_with('+') {
+                continue;
+            }
+            ins.execute(params![f[0], f[2], f[3], f[4], f[6], f[7]])?;
+            n += 1;
+        }
+    }
+    tx.commit()?;
+    if !header_seen {
+        return Err(ImportError::Format("ClinGen gene-disease validity"));
+    }
+    conn.execute_batch("CREATE INDEX gv_gene ON gene_validity(gene);")?;
+    Ok(n)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn keeps_only_useful_classifications() {
+        assert!(clinvar_keep("Pathogenic", ""));
+        assert!(clinvar_keep("Likely_pathogenic,_low_penetrance", ""));
+        assert!(clinvar_keep("drug_response", ""));
+        assert!(clinvar_keep("Benign|risk_factor", ""));
+        assert!(!clinvar_keep("Uncertain_significance", ""));
+        assert!(!clinvar_keep("Likely_benign", ""));
+        assert!(clinvar_keep("Conflicting_classifications_of_pathogenicity", "Pathogenic(1)|Uncertain_significance(2)"));
+        assert!(!clinvar_keep("Conflicting_classifications_of_pathogenicity", "Benign(1)|Uncertain_significance(2)"));
+    }
+
+    #[test]
+    fn csv_with_quotes() {
+        assert_eq!(csv_fields("\"a\",\"b, c\",\"d\"\"e\""), vec!["a", "b, c", "d\"e"]);
+    }
+
+    #[test]
+    fn imports_small_clinvar_and_clingen() {
+        use flate2::{write::GzEncoder, Compression};
+        use std::io::Write;
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path()).unwrap();
+        let vcf = "##fileformat=VCFv4.1\n##source=ClinVar\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\n\
+1\t100\t11\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=reviewed_by_expert_panel;CLNDN=Some_disease|not_provided;GENEINFO=BRCA1:672;MC=SO:0001587|nonsense;RS=80357906;AF_EXAC=0.00001\n\
+1\t200\t12\tC\tT\t.\t.\tCLNSIG=Benign;CLNREVSTAT=criteria_provided,_single_submitter\n";
+        let gz = dir.path().join("cv.gz");
+        let mut e = GzEncoder::new(File::create(&gz).unwrap(), Compression::fast());
+        e.write_all(vcf.as_bytes()).unwrap();
+        e.finish().unwrap();
+        let src = crate::catalog::source("clinvar_grch37").unwrap();
+        let info = import(&store, src, &gz, "2026-11-08", &mut |_| {}, &|| false).unwrap();
+        assert_eq!(info.rows, 1);
+        let c = store.open("clinvar_grch37").unwrap().unwrap();
+        let (genes, stars, cond): (String, i64, String) = c
+            .query_row("SELECT genes, stars, conditions FROM variant WHERE rsid=80357906", [], |r| {
+                Ok((r.get(0)?, r.get(1)?, r.get(2)?))
+            })
+            .unwrap();
+        assert_eq!((genes.as_str(), stars, cond.as_str()), ("BRCA1", 3, "Some disease"));
+
+        let csv = "\"CLINGEN GENE DISEASE VALIDITY CURATIONS\",\"\"\n\"+++\",\"+++\"\n\
+\"GENE SYMBOL\",\"GENE ID (HGNC)\",\"DISEASE LABEL\",\"DISEASE ID (MONDO)\",\"MOI\",\"SOP\",\"CLASSIFICATION\",\"ONLINE REPORT\",\"CLASSIFICATION DATE\",\"GCEP\"\n\
+\"+++\",\"+++\",\"+++\",\"+++\",\"+++\",\"+++\",\"+++\",\"+++\",\"+++\",\"+++\"\n\
+\"CFTR\",\"HGNC:1884\",\"cystic fibrosis\",\"MONDO:0009061\",\"AR\",\"SOP8\",\"Definitive\",\"https://x\",\"2024\",\"P\"\n";
+        let p = dir.path().join("cg.csv");
+        std::fs::write(&p, csv).unwrap();
+        let src = crate::catalog::source("clingen_validity").unwrap();
+        assert_eq!(import(&store, src, &p, "2026-11-16", &mut |_| {}, &|| false).unwrap().rows, 1);
+        assert!(store.installed("clingen_validity").is_some());
+    }
+}

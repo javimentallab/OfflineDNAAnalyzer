@@ -1,0 +1,424 @@
+//! Matching the file against ClinVar and grading how far each finding can be trusted.
+
+use crate::classic::Reliability;
+use dna_core::{Allele, Build, Chrom, Format, Genome, Genotype, Variant};
+use serde::Serialize;
+use std::collections::{HashMap, HashSet};
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, PartialOrd, Ord)]
+#[serde(rename_all = "snake_case")]
+pub enum Category {
+    Pathogenic,
+    LikelyPathogenic,
+    Conflicting,
+    RiskFactor,
+    DrugResponse,
+    Protective,
+    Other,
+}
+
+impl Category {
+    pub fn from_clinvar(sig: &str) -> Category {
+        let s = sig.to_ascii_lowercase();
+        if s.starts_with("conflicting") {
+            Category::Conflicting
+        } else if s.starts_with("pathogenic") {
+            Category::Pathogenic
+        } else if s.starts_with("likely pathogenic") {
+            Category::LikelyPathogenic
+        } else if s.contains("risk") {
+            Category::RiskFactor
+        } else if s.contains("drug response") {
+            Category::DrugResponse
+        } else if s.contains("protective") {
+            Category::Protective
+        } else {
+            Category::Other
+        }
+    }
+
+    pub fn is_disease(self) -> bool {
+        matches!(self, Category::Pathogenic | Category::LikelyPathogenic | Category::Conflicting)
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Zygosity {
+    Heterozygous,
+    Homozygous,
+    Hemizygous,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Interpretation {
+    /// One copy in a gene where disease needs two: usually no symptoms.
+    Carrier,
+    /// Two copies in a recessive gene.
+    BothCopies,
+    /// Two different variants in the same recessive gene; whether they sit on the same
+    /// copy cannot be known from this file.
+    PossibleCompoundHeterozygous,
+    /// One copy is enough to raise the risk (dominant, or X-linked in males).
+    AtRisk,
+    /// No curated inheritance for this gene.
+    UnknownInheritance,
+    /// Risk factors, drug response, protective: information, not a disease variant.
+    Informational,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Hash)]
+#[serde(rename_all = "snake_case")]
+pub enum Reason {
+    /// Very rare variant read by a chip: most such "pathogenic" calls are false
+    /// (Weedon et al., BMJ 2021).
+    ChipRare,
+    /// Chip insertion/deletion call without the sequence.
+    ChipIndel,
+    NoReviewCriteria,
+    SingleSubmitter,
+    ConflictingClassifications,
+    /// The file reports the other strand.
+    StrandFlipped,
+    /// Frequent in the population: unlikely to cause serious disease on its own.
+    CommonAllele,
+    LowPenetrance,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct Finding {
+    pub variation_id: Option<i64>,
+    pub rsid: Option<i64>,
+    pub chrom: String,
+    pub pos: u32,
+    pub reference: String,
+    pub alternate: String,
+    pub genes: Vec<String>,
+    pub conditions: Vec<String>,
+    pub significance: String,
+    pub category: Category,
+    pub stars: u8,
+    pub review: String,
+    pub consequence: Vec<String>,
+    pub allele_frequency: Option<f64>,
+    pub genotype: String,
+    pub copies: u8,
+    pub zygosity: Zygosity,
+    pub acmg: bool,
+    pub inheritance: Vec<String>,
+    pub interpretation: Interpretation,
+    pub reliability: Reliability,
+    pub reasons: Vec<Reason>,
+}
+
+#[derive(Clone, Debug, Default, Serialize)]
+pub struct Coverage {
+    /// Pathogenic / likely pathogenic positions in ClinVar.
+    pub pathogenic_total: u64,
+    /// Of those, how many the file has a call for.
+    pub pathogenic_tested: u64,
+    pub acmg_total: u64,
+    pub acmg_tested: u64,
+    /// Positions where the file has a call whose alleles do not fit ClinVar.
+    pub allele_mismatches: u64,
+    /// Skipped because the "variant" is the common allele (the reference carries the rare one).
+    pub reference_is_minor: u64,
+    /// Disease positions the chip reports only as insertion/deletion (`I`/`D`). Each
+    /// vendor uses those letters its own way, so they are never interpreted.
+    pub chip_indel_sites: u64,
+    /// Genes with such positions, to say where the file says nothing.
+    pub chip_indel_genes: Vec<String>,
+}
+
+pub struct ClinVarRow {
+    pub chrom: u8,
+    pub pos: u32,
+    pub reference: String,
+    pub alternate: String,
+    pub rsid: Option<i64>,
+    pub vid: Option<i64>,
+    pub sig: String,
+    pub stars: u8,
+    pub review: String,
+    pub conditions: String,
+    pub genes: String,
+    pub consequence: String,
+    pub af: Option<f64>,
+}
+
+pub struct Inheritance {
+    /// gene -> modes of inheritance (AD, AR, XL, ...) with at least moderate evidence.
+    pub by_gene: HashMap<String, Vec<String>>,
+}
+
+pub struct MatchOptions<'a> {
+    /// Build of the ClinVar file being used.
+    pub db_build: Build,
+    pub acmg: &'a HashSet<&'static str>,
+    pub skip_rsids: &'a HashSet<u32>,
+}
+
+/// How many copies of `alt` the genotype carries, or `None` if the alleles do not fit.
+/// Returns also whether the file was on the other strand.
+pub fn dosage(v: &Variant, reference: &str, alt: &str) -> Option<(u8, bool, bool)> {
+    let gt = &v.genotype;
+    let alleles = gt.alleles();
+    if alleles.is_empty() {
+        return None;
+    }
+    let snv = reference.len() == 1 && alt.len() == 1;
+    if snv {
+        if !alleles.iter().all(|a| a.is_single_base()) {
+            return None;
+        }
+        let r = Allele::from_seq(reference);
+        let a = Allele::from_seq(alt);
+        if alleles.iter().all(|x| **x == r || **x == a) {
+            return Some((alleles.iter().filter(|x| ***x == a).count() as u8, false, false));
+        }
+        let palindromic = r.complement().as_ref() == Some(&a);
+        if !palindromic {
+            let comp: Vec<Allele> = alleles.iter().filter_map(|x| x.complement()).collect();
+            if comp.len() == alleles.len() && comp.iter().all(|x| *x == r || *x == a) {
+                return Some((comp.iter().filter(|x| **x == a).count() as u8, true, false));
+            }
+        }
+        return None;
+    }
+    // Insertions, deletions and longer changes.
+    if alleles.iter().all(|a| a.is_chip_indel()) {
+        let deletion = reference.len() > alt.len();
+        let insertion = alt.len() > reference.len();
+        if !deletion && !insertion {
+            return None;
+        }
+        let alt_call = if deletion { Allele::Del } else { Allele::Ins };
+        return Some((alleles.iter().filter(|x| ***x == alt_call).count() as u8, false, true));
+    }
+    // VCF: exact sequences, same left-aligned reference.
+    let vref = v.reference.as_deref()?;
+    if !vref.eq_ignore_ascii_case(reference) {
+        return None;
+    }
+    Some((alleles.iter().filter(|x| x.matches_seq(alt)).count() as u8, false, false))
+}
+
+fn split(s: &str) -> Vec<String> {
+    s.split('|').filter(|x| !x.is_empty()).map(str::to_string).collect()
+}
+
+/// Match every ClinVar row against the file.
+pub fn match_rows(
+    g: &Genome,
+    rows: impl Iterator<Item = ClinVarRow>,
+    inh: &Inheritance,
+    opt: &MatchOptions,
+) -> (Vec<Finding>, Coverage) {
+    let same_build = g.build == opt.db_build;
+    let chip = g.format != Format::Vcf;
+    let mut cov = Coverage::default();
+    let mut out = Vec::new();
+    let mut indel_genes: HashSet<String> = HashSet::new();
+    for row in rows {
+        let disease = Category::from_clinvar(&row.sig).is_disease()
+            && !row.sig.to_ascii_lowercase().starts_with("conflicting");
+        let genes = split(&row.genes);
+        let acmg = genes.iter().any(|x| opt.acmg.contains(x.as_str()));
+        if disease {
+            cov.pathogenic_total += 1;
+            if acmg {
+                cov.acmg_total += 1;
+            }
+        }
+        if row.rsid.is_some_and(|r| u32::try_from(r).is_ok_and(|r| opt.skip_rsids.contains(&r))) {
+            continue;
+        }
+        let Some(chrom) = (match row.chrom {
+            1..=22 => Chrom::autosome(row.chrom),
+            23 => Some(Chrom::X),
+            24 => Some(Chrom::Y),
+            25 => Some(Chrom::MT),
+            _ => None,
+        }) else {
+            continue;
+        };
+        let by_rs = || row.rsid.and_then(|r| u32::try_from(r).ok()).and_then(|r| g.by_rsid(r));
+        let candidates: Vec<&Variant> = if same_build {
+            let at = g.at(chrom, row.pos);
+            if at.is_empty() { by_rs().into_iter().collect() } else { at.iter().collect() }
+        } else {
+            by_rs().into_iter().collect()
+        };
+        let called: Vec<&Variant> = candidates.into_iter().filter(|v| v.genotype.is_called()).collect();
+        if called.is_empty() {
+            continue;
+        }
+        let mut result = None;
+        for v in &called {
+            if let Some(d) = dosage(v, &row.reference, &row.alternate) {
+                result = Some((*v, d));
+                if d.0 > 0 {
+                    break;
+                }
+            }
+        }
+        let Some((v, (copies, flipped, chip_indel))) = result else {
+            cov.allele_mismatches += 1;
+            continue;
+        };
+        if chip_indel {
+            if disease {
+                cov.chip_indel_sites += 1;
+                indel_genes.extend(genes.iter().cloned());
+            }
+            continue;
+        }
+        // A rare variant that only fits on the other strand is far more likely a
+        // probe problem than a real finding.
+        if flipped && row.af.is_none_or(|f| f < 0.01) {
+            cov.allele_mismatches += 1;
+            continue;
+        }
+        if disease && !chip_indel {
+            cov.pathogenic_tested += 1;
+            if acmg {
+                cov.acmg_tested += 1;
+            }
+        }
+        if copies == 0 {
+            continue;
+        }
+        if row.af.is_some_and(|f| f >= 0.5) {
+            cov.reference_is_minor += 1;
+            continue;
+        }
+        let category = Category::from_clinvar(&row.sig);
+        let zygosity = match (&v.genotype, copies) {
+            (Genotype::Haploid(_), _) => Zygosity::Hemizygous,
+            (_, 1) => Zygosity::Heterozygous,
+            _ => Zygosity::Homozygous,
+        };
+        let mut reasons = Vec::new();
+        let rare = row.af.is_none_or(|f| f < 0.0001);
+        if chip && category.is_disease() && rare {
+            reasons.push(Reason::ChipRare);
+        }
+        if chip_indel {
+            reasons.push(Reason::ChipIndel);
+        }
+        match row.stars {
+            0 => reasons.push(Reason::NoReviewCriteria),
+            1 if category != Category::Conflicting => reasons.push(Reason::SingleSubmitter),
+            _ => {}
+        }
+        if category == Category::Conflicting {
+            reasons.push(Reason::ConflictingClassifications);
+        }
+        if flipped {
+            reasons.push(Reason::StrandFlipped);
+        }
+        if category.is_disease() && row.af.is_some_and(|f| f >= 0.05) {
+            reasons.push(Reason::CommonAllele);
+        }
+        if row.sig.to_ascii_lowercase().contains("low penetrance") {
+            reasons.push(Reason::LowPenetrance);
+        }
+        let reliability = if reasons
+            .iter()
+            .any(|r| matches!(r, Reason::ChipRare | Reason::ChipIndel | Reason::NoReviewCriteria))
+        {
+            Reliability::Poor
+        } else if reasons.iter().any(|r| {
+            matches!(r, Reason::SingleSubmitter | Reason::ConflictingClassifications | Reason::StrandFlipped)
+        }) || (chip && category.is_disease() && row.af.is_none_or(|f| f < 0.001))
+        {
+            Reliability::Fair
+        } else {
+            Reliability::Good
+        };
+        let inheritance: Vec<String> = {
+            let mut m: Vec<String> = genes.iter().flat_map(|x| inh.by_gene.get(x).cloned().unwrap_or_default()).collect();
+            m.sort();
+            m.dedup();
+            m
+        };
+        let interpretation = interpret(category, &inheritance, zygosity);
+        out.push(Finding {
+            variation_id: row.vid,
+            rsid: row.rsid,
+            chrom: chrom.to_string(),
+            pos: row.pos,
+            reference: row.reference,
+            alternate: row.alternate,
+            genes,
+            conditions: split(&row.conditions),
+            significance: row.sig,
+            category,
+            stars: row.stars,
+            review: row.review,
+            consequence: split(&row.consequence),
+            allele_frequency: row.af,
+            genotype: v.genotype.display(),
+            copies,
+            zygosity,
+            acmg,
+            inheritance,
+            interpretation,
+            reliability,
+            reasons,
+        });
+    }
+    cov.chip_indel_genes = indel_genes.into_iter().collect();
+    cov.chip_indel_genes.sort();
+    mark_compound_heterozygotes(&mut out);
+    out.sort_by(|a, b| {
+        (a.category, rank(a.reliability), !a.acmg, &a.genes).cmp(&(b.category, rank(b.reliability), !b.acmg, &b.genes))
+    });
+    (out, cov)
+}
+
+fn rank(r: Reliability) -> u8 {
+    match r {
+        Reliability::Good => 0,
+        Reliability::Fair => 1,
+        Reliability::Poor => 2,
+    }
+}
+
+fn interpret(category: Category, moi: &[String], z: Zygosity) -> Interpretation {
+    if !category.is_disease() {
+        return Interpretation::Informational;
+    }
+    let has = |m: &str| moi.iter().any(|x| x == m);
+    let dominant = has("AD") || has("SD");
+    let recessive = has("AR");
+    let x_linked = moi.iter().any(|x| x.starts_with("XL") || x == "XLR" || x == "XLD");
+    match z {
+        Zygosity::Hemizygous if x_linked || has("MT") => Interpretation::AtRisk,
+        _ if dominant => Interpretation::AtRisk,
+        Zygosity::Homozygous if recessive || x_linked => Interpretation::BothCopies,
+        Zygosity::Heterozygous if recessive || x_linked => Interpretation::Carrier,
+        _ => Interpretation::UnknownInheritance,
+    }
+}
+
+/// Two or more different disease variants, one copy each, in the same recessive gene.
+fn mark_compound_heterozygotes(f: &mut [Finding]) {
+    let mut per_gene: HashMap<String, Vec<usize>> = HashMap::new();
+    for (i, x) in f.iter().enumerate() {
+        if x.interpretation == Interpretation::Carrier && x.reliability != Reliability::Poor {
+            for gname in &x.genes {
+                per_gene.entry(gname.clone()).or_default().push(i);
+            }
+        }
+    }
+    for idx in per_gene.values().filter(|v| v.len() >= 2) {
+        let distinct: HashSet<u32> = idx.iter().map(|&i| f[i].pos).collect();
+        if distinct.len() >= 2 {
+            for &i in idx {
+                f[i].interpretation = Interpretation::PossibleCompoundHeterozygous;
+            }
+        }
+    }
+}
