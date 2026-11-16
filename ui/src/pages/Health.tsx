@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { FileUp, Loader2, Printer, Search } from "lucide-react";
+import { FileUp, Loader2, Printer, RefreshCw, Search } from "lucide-react";
 import { api, isUiError, type ClassicResult, type Finding, type GeneDisease, type Prediction } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
@@ -89,6 +89,8 @@ export default function HealthPage() {
   if (build === "GRCh36") optionalIds.push("liftover_grch36");
   if (build === "GRCh38") optionalIds.push("liftover_grch38");
   const optionalMissing = bases.filter((b) => optionalIds.includes(b.source.id) && !b.current);
+  // Databases installed after the last analysis that it would use.
+  const newBases = health ? bases.filter((b) => b.current && optionalIds.includes(b.source.id) && !health.bases_used.some((u) => u.id === b.source.id)) : [];
   const unusedInstalled = bases.filter(
     (b) => b.installed && b.source.section === "health" && !health?.bases_used.some((u) => u.id === b.source.id) && !b.source.language,
   );
@@ -101,9 +103,14 @@ export default function HealthPage() {
           <p className="max-w-3xl text-muted-foreground">{t("health.subtitle")}</p>
         </div>
         {health && (
-          <Button variant="outline" className="no-print" onClick={() => window.print()}>
-            <Printer /> {t("health.print")}
-          </Button>
+          <div className="no-print flex flex-wrap gap-2">
+            <Button variant={newBases.length > 0 ? "default" : "outline"} disabled={busy} onClick={() => setHealth(null)}>
+              <RefreshCw /> {t("health.reanalyse")}
+            </Button>
+            <Button variant="outline" onClick={() => window.print()}>
+              <Printer /> {t("health.print")}
+            </Button>
+          </div>
         )}
       </div>
 
@@ -115,6 +122,11 @@ export default function HealthPage() {
       </div>
 
       <NoticeBanner className="no-print" />
+      {health && newBases.length > 0 && (
+        <p className="no-print rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm">
+          {t("health.new_bases", { list: newBases.map((b) => t(`base_name.${b.source.id}`)).join(", ") })}
+        </p>
+      )}
 
       {!opened && (
         <Card>
@@ -223,8 +235,8 @@ export default function HealthPage() {
           <Tabs defaultValue="clinvar">
             <TabsList className="no-print">
               <TabsTrigger value="clinvar">ClinVar</TabsTrigger>
-              {health.alphamissense.installed && <TabsTrigger value="alphamissense">AlphaMissense</TabsTrigger>}
-              {health.cadd.installed && <TabsTrigger value="cadd">CADD</TabsTrigger>}
+              <TabsTrigger value="alphamissense">AlphaMissense</TabsTrigger>
+              <TabsTrigger value="cadd">CADD</TabsTrigger>
             </TabsList>
             <TabsContent value="clinvar">
               <p className="mb-3 text-sm text-muted-foreground">{t("base_tab.clinvar")}</p>
@@ -274,7 +286,17 @@ export default function HealthPage() {
             </TabsContent>
             {(["alphamissense", "cadd"] as const).map((src) => {
               const summary = health[src];
-              if (!summary.installed) return null;
+              if (!summary.installed) {
+                // Not downloaded yet: say what it adds and offer it here, with its progress.
+                const base = bases.find((b) => b.source.id === `${src}_${suffix}`);
+                return (
+                  <TabsContent key={src} value={src} className="space-y-3">
+                    <p className="text-sm text-muted-foreground">{t(`base_tab.${src}`)}</p>
+                    <p className="text-sm">{t("health.tab_needs_base")}</p>
+                    {base && <BaseCard b={base} compact />}
+                  </TabsContent>
+                );
+              }
               const items = (health.predictions ?? []).filter(
                 (p) => (src === "cadd" ? p.source === "cadd" : p.source === "alpha_missense") && matchPrediction(p),
               );

@@ -174,7 +174,10 @@
     "allele": "alelo {{allele}}",
     "good_intro": "Resultados leídos con una fiabilidad razonable: una clasificación bien revisada y una variante que el fichero lee bien. Aun así, confirma lo relevante con una prueba clínica.",
     "fair_intro": "Resultados con dudas: solo los ha clasificado un laboratorio, los laboratorios no se ponen de acuerdo o la variante es poco común para un chip.",
-    "optional_missing": "Puedes añadir más bases al análisis: {{list}}."
+    "optional_missing": "Puedes añadir más bases al análisis: {{list}}.",
+    "tab_needs_base": "Esta pestaña se rellena cuando la base esté descargada y procesada, al pulsar «Volver a analizar».",
+    "reanalyse": "Volver a analizar",
+    "new_bases": "Instaladas desde el último análisis: {{list}}. Pulsa «Volver a analizar» para incluirlas."
   },
   "reliability": {
     "good": "Fiable",

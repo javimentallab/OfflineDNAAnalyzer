@@ -70,8 +70,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const un = api.onBaseProgress((p) => {
       setProgress((old) => ({ ...old, [p.id]: p }));
       if (p.phase === "done" || p.phase === "error" || p.phase === "cancelled") {
+        // The Health page offers "Analyse again"; it does not change under the reader's eyes.
         void reloadBases();
-        if (p.phase === "done") setHealth(null);
       }
     });
     return () => {

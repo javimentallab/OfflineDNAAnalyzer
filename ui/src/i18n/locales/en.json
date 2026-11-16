@@ -174,7 +174,10 @@
     "allele": "allele {{allele}}",
     "good_intro": "Results read with reasonable reliability: a well-reviewed classification and a variant that the file reads well. Even so, confirm anything relevant with a clinical test.",
     "fair_intro": "Results with some doubt: only one laboratory has classified them, laboratories disagree, or the variant is uncommon for a chip.",
-    "optional_missing": "You can add more databases to the analysis: {{list}}."
+    "optional_missing": "You can add more databases to the analysis: {{list}}.",
+    "tab_needs_base": "This tab fills in when this database is downloaded and processed, after pressing “Analyse again”.",
+    "reanalyse": "Analyse again",
+    "new_bases": "Installed since the last analysis: {{list}}. Press “Analyse again” to include them."
   },
   "reliability": {
     "good": "Reliable",
