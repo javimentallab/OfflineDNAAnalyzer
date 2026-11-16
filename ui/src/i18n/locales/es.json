@@ -187,7 +187,7 @@
     "new_bases": "Instaladas desde el último análisis: {{list}}. Pulsa «Analizar» para incluirlas.",
     "analyse": "Analizar",
     "analyse_imputed": "Analizar con imputación",
-    "analyse_imputed_help": "Deduce además las posiciones que tu fichero no leyó (más lento). Los resultados deducidos van marcados y siempre son poco fiables.",
+    "analyse_imputed_help": "Deduce además las posiciones que tu fichero no leyó. Tarda más y lo deducido va marcado y siempre como poco fiable.",
     "need_panel": "Para analizar con imputación, descarga el panel de imputación en Bases de datos.",
     "imputing": "Deduciendo posiciones: cromosoma {{done}} de {{total}}…",
     "mode_normal": "Análisis normal: solo lo que lee tu fichero.",
@@ -195,7 +195,8 @@
     "mode_imputed_other": "Análisis con imputación: {{n}} posiciones deducidas, marcadas «deducido» y siempre poco fiables.",
     "deduced": "Deducido",
     "choose_title": "Elige cómo analizar tu fichero.",
-    "choose_normal": "solo lo que lee tu fichero; unos segundos."
+    "choose_normal": "solo lo que lee tu fichero; unos segundos.",
+    "choose_imputed_why": "Por qué usarlo: tu chip lee menos de un millón de posiciones de las más de diez millones que varían entre personas. Las variantes cercanas se heredan en bloques, y en la población esos bloques forman unas pocas combinaciones muy repetidas. La imputación compara tus lecturas con las combinaciones más comunes de miles de genomas de referencia (1000 Genomes) y, donde encaja una, predice qué tienes en las posiciones que el chip no leyó. Así salen resultados que el análisis normal no puede ver. Acierta mucho con las variantes comunes y poco con las raras: por eso todo lo deducido va marcado «Deducido» y en «Poco fiable»."
   },
   "reliability": {
     "good": "Fiable",
@@ -638,7 +639,7 @@
     },
     "imputation": {
       "title": "Imputación",
-      "body": "Un chip lee menos de un millón de posiciones. La imputación deduce muchas más: compara tu fichero, tramo a tramo, con miles de genomas de referencia (1000 Genomes) y, donde coincides con una combinación conocida de variantes, deduce las posiciones que el chip no leyó.\n\nFunciona porque las variantes cercanas suelen heredarse juntas. Va bien con las variantes comunes y mal con las raras, así que nunca sustituye a una lectura real: los resultados deducidos van marcados y, en Salud, salen siempre como poco fiables. Tarda más que el análisis normal y necesita el panel de imputación.",
+      "body": "Un chip lee menos de un millón de posiciones de las más de diez millones que varían entre personas. La imputación predice muchas más.\n\nFunciona porque las variantes cercanas se heredan juntas, en bloques, y en la población esos bloques forman unas pocas combinaciones muy repetidas (haplotipos). El programa compara tus lecturas, tramo a tramo, con las combinaciones más comunes de miles de genomas de referencia (1000 Genomes) y, donde encaja una, predice qué tienes en las posiciones que tu chip no leyó, con una probabilidad. Solo se queda con lo que predice con al menos un 90 % de seguridad.\n\nVa bien con las variantes comunes (en nuestras pruebas acertó el 98 %) y mal con las raras, que casi nunca forman parte de esas combinaciones. Por eso nunca sustituye a una lectura real: los resultados deducidos van marcados y, en Salud, salen siempre como poco fiables. Tarda más que el análisis normal y necesita el panel de imputación.",
       "example": "El botón «Analizar con imputación», al lado de «Analizar», y la etiqueta «deducido»."
     }
   },

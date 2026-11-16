@@ -190,6 +190,7 @@ export default function HealthPage() {
               <span className="font-medium">{t("health.analyse_imputed")}:</span> {t("health.analyse_imputed_help")}{" "}
               {!panelReady && <span className="text-muted-foreground">{t("health.need_panel")}</span>}
             </p>
+            <p className="text-muted-foreground">{t("health.choose_imputed_why")}</p>
           </CardContent>
         </Card>
       )}
