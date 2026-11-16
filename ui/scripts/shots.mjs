@@ -20,10 +20,11 @@ const problems = [];
 for (const lang of langs) {
   const healthFile = fs.existsSync(path.join(dataDir, `health-${lang}.json`)) ? `health-${lang}.json` : "health-en.json";
   const answers = {
-    get_settings: { language: lang, data_dir: "C:\\data", default_data_dir: "C:\\data", notice_accepted: true, check_updates_on_start: false, version: "0.1.0" },
+    get_settings: { language: lang, data_dir: "C:\\data", default_data_dir: "C:\\data", notice_accepted: true, check_updates_on_start: false, keep_analysis: false, version: "0.1.0" },
     list_bases: bases,
     open_dna: { file_name: "sample-23andMe.txt", summary },
     analyse_health: read(healthFile),
+    analyse_drugs: read(fs.existsSync(path.join(dataDir, `drugs-${lang}.json`)) ? `drugs-${lang}.json` : "drugs-en.json"),
     "plugin:dialog|open": "C:\\sample-23andMe.txt",
   };
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, locale: lang, colorScheme: process.env.DARK ? "dark" : "light" });
@@ -75,11 +76,31 @@ for (const lang of langs) {
     await geneButton.click();
     await shot("2-health-follow");
   }
-  await page.locator("aside nav button").nth(2).click();
+  // Medicines: the same skeleton.
+  const nav = (name) => page.locator("aside nav button", { hasText: name }).first().click();
+  await nav(loc.section.drugs);
+  await page.getByRole("button", { name: loc.analysis.analyse, exact: true }).click();
+  await page.waitForSelector('[role="tablist"]');
+  const drugTabs = page.locator('[role="tablist"]').first().locator('[role="tab"]');
+  for (let i = 0; i < (await drugTabs.count()); i++) {
+    await drugTabs.nth(i).click();
+    const subTabs = page.locator('[role="tabpanel"][data-state="active"] [role="tablist"]').first().locator('[role="tab"]');
+    if ((await subTabs.count()) === 0) await shot(`6-drugs-${i}`);
+    for (let j = 0; j < (await subTabs.count()); j++) {
+      await subTabs.nth(j).click();
+      const inner = page.locator('[role="tabpanel"][data-state="active"] [role="tabpanel"][data-state="active"] [role="tablist"]').first().locator('[role="tab"]');
+      if ((await inner.count()) === 0) await shot(`6-drugs-${i}-${j}`);
+      for (let k = 0; k < (await inner.count()); k++) {
+        await inner.nth(k).click();
+        await shot(`6-drugs-${i}-${j}-${k}`);
+      }
+    }
+  }
+  await nav(loc.nav.bases);
   await shot("3-bases");
-  await page.locator("aside nav button").nth(3).click();
+  await nav(loc.nav.settings);
   await shot("4-settings");
-  await page.locator("aside nav button").nth(4).click();
+  await nav(loc.nav.guide);
   await shot("5-guide");
   // Text that overflows its box.
   const over = await page.evaluate(() =>

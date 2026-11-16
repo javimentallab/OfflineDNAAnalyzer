@@ -1,7 +1,8 @@
 import * as React from "react";
-import { api, type BaseProgress, type BaseView, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
+import i18n from "i18next";
+import { api, type BaseProgress, type BaseView, type DrugsReport, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
 
-export type Page = "home" | "health" | "bases" | "settings" | "guide";
+export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide";
 
 interface AppState {
   settings: Settings | null;
@@ -18,9 +19,13 @@ interface AppState {
   setPage: (p: Page) => void;
   health: HealthReport | null;
   setHealth: (h: HealthReport | null) => void;
+  drugs: DrugsReport | null;
+  setDrugs: (d: DrugsReport | null) => void;
   /// Kind of analysis wanted on the Health page.
   healthMode: "normal" | "imputed";
   setHealthMode: (m: "normal" | "imputed") => void;
+  /// Delete the kept analysis and the results on screen; the file stays open.
+  forgetAnalysis: () => Promise<void>;
 }
 
 // Kept on window so a hot reload of this file during development reuses the same context
@@ -49,6 +54,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [checkingUpdates, setChecking] = React.useState(false);
   const [page, setPage] = React.useState<Page>("home");
   const [health, setHealth] = React.useState<HealthReport | null>(null);
+  const [drugs, setDrugs] = React.useState<DrugsReport | null>(null);
   const [healthMode, setHealthMode] = React.useState<"normal" | "imputed">("normal");
 
   const reloadSettings = React.useCallback(async () => setSettings(await api.getSettings()), []);
@@ -65,13 +71,34 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const setOpened = React.useCallback((o: Opened | null) => {
     setOpenedRaw(o);
     setHealth(null);
+    setDrugs(null);
     setHealthMode("normal");
   }, []);
 
+  // The kept analysis is restored once, before anything is saved again.
+  const restored = React.useRef(false);
   React.useEffect(() => {
     void (async () => {
       const s = await api.getSettings();
       setSettings(s);
+      try {
+        const saved = s.keep_analysis ? await api.loadAnalysis() : null;
+        if (saved?.opened && saved.version === 1) {
+          let o: Opened;
+          try {
+            o = await api.openDna(saved.opened.path);
+          } catch {
+            o = { ...saved.opened, missing: true };
+          }
+          setOpenedRaw(o);
+          const sameLang = saved.lang === i18n.language;
+          setHealth(sameLang ? saved.health : null);
+          setDrugs(sameLang ? saved.drugs : null);
+          setHealthMode(saved.healthMode ?? "normal");
+        }
+      } finally {
+        restored.current = true;
+      }
       await reloadBases();
       if (s.check_updates_on_start && s.notice_accepted) void checkUpdates().catch(() => {});
     })();
@@ -90,6 +117,22 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     };
   }, [reloadBases, checkUpdates]);
 
+  // Keep the analysis on disk while the person wants it, a moment after each change.
+  React.useEffect(() => {
+    if (!restored.current || !settings?.keep_analysis || !opened) return;
+    const id = window.setTimeout(() => {
+      void api.saveAnalysis({ version: 1, lang: i18n.language, opened, health, healthMode, drugs }).catch(() => {});
+    }, 800);
+    return () => window.clearTimeout(id);
+  }, [settings?.keep_analysis, opened, health, healthMode, drugs]);
+
+  const forgetAnalysis = React.useCallback(async () => {
+    await api.clearAnalysis();
+    setHealth(null);
+    setDrugs(null);
+    setHealthMode("normal");
+  }, []);
+
   const value: AppState = {
     settings,
     reloadSettings,
@@ -105,8 +148,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setPage,
     health,
     setHealth,
+    drugs,
+    setDrugs,
     healthMode,
     setHealthMode,
+    forgetAnalysis,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

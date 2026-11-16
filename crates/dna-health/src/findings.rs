@@ -190,6 +190,8 @@ pub struct Inheritance {
 }
 
 pub struct MatchOptions<'a> {
+    /// Medicines section: keep only drug responses; Health: everything else.
+    pub drugs: bool,
     /// Build of the ClinVar file being used.
     pub db_build: Build,
     pub acmg: &'a HashSet<&'static str>,
@@ -332,8 +334,8 @@ pub fn match_rows(
             continue;
         }
         let category = Category::from_clinvar(&row.sig);
-        // Medicines have their own section.
-        if category == Category::DrugResponse {
+        // Drug responses belong to the Medicines section, the rest to Health.
+        if (category == Category::DrugResponse) != opt.drugs {
             continue;
         }
         let zygosity = match (&v.genotype, copies) {

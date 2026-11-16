@@ -19,7 +19,7 @@ export function visibleBases(bases: BaseView[], lang: string): BaseView[] {
   return bases.filter((b) => !b.source.language || b.source.language === lang.split("-")[0] || b.installed);
 }
 
-const KINDS = ["clinical", "genes_diseases", "frequencies", "predictions", "genome_reference", "imputation"];
+const KINDS = ["clinical", "genes_diseases", "pharmacogenomics", "frequencies", "predictions", "genome_reference", "imputation"];
 /// Every analysis of the program, in menu order.
 export const SECTIONS = ["health", "drugs", "polygenic", "traits", "ancestry", "ancient", "history", "archaic", "haplogroups", "extras"];
 /// Analyses already available.

@@ -2,16 +2,18 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { open } from "@tauri-apps/plugin-dialog";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
-import { FileUp, Loader2, X } from "lucide-react";
+import { FileUp, Loader2, Trash2, X } from "lucide-react";
 import { api, isUiError } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Switch } from "@/components/ui";
 import { OfflineNote } from "@/components/Notice";
 
 export default function HomePage() {
   const { t, i18n } = useTranslation();
-  const { opened, setOpened } = useApp();
+  const { opened, setOpened, settings, reloadSettings, health, drugs, forgetAnalysis } = useApp();
+  const keep = !!settings?.keep_analysis;
+  const [forgotten, setForgotten] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [dragging, setDragging] = React.useState(false);
@@ -21,7 +23,11 @@ export default function HomePage() {
       setBusy(true);
       setError(null);
       try {
-        setOpened(await api.openDna(path));
+        const o = await api.openDna(path);
+        // A new file replaces whatever was kept of the previous one.
+        await api.clearAnalysis();
+        setOpened(o);
+        setForgotten(false);
       } catch (e) {
         setError(isUiError(e) ? t(`error.${e.code}`, { defaultValue: e.detail }) : String(e));
       } finally {
@@ -87,7 +93,7 @@ export default function HomePage() {
           <CardHeader className="flex-row items-start justify-between gap-4">
             <div className="min-w-0 space-y-1">
               <CardTitle className="truncate">{opened.file_name}</CardTitle>
-              <CardDescription>{t("home.in_memory")}</CardDescription>
+              <CardDescription>{keep ? t("home.kept") : t("home.in_memory")}</CardDescription>
             </div>
             <Button
               variant="ghost"
@@ -101,6 +107,35 @@ export default function HomePage() {
             </Button>
           </CardHeader>
           <CardContent className="space-y-5">
+            {opened.missing && <p className="rounded-md border border-dashed p-3 text-sm">{t("home.missing")}</p>}
+            <div className="space-y-2 rounded-md border p-3">
+              <label className="flex items-center gap-3 text-sm font-medium">
+                <Switch
+                  checked={keep}
+                  onCheckedChange={async (v) => {
+                    await api.setKeepAnalysis(v);
+                    await reloadSettings();
+                    setForgotten(false);
+                  }}
+                />
+                {t("home.keep")}
+              </label>
+              <p className="text-xs text-muted-foreground">{t("home.keep_help")}</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={!health && !drugs && !keep}
+                  onClick={async () => {
+                    await forgetAnalysis();
+                    setForgotten(true);
+                  }}
+                >
+                  <Trash2 /> {t("home.forget")}
+                </Button>
+                {forgotten && <span className="text-xs text-muted-foreground">{t("home.forgotten")}</span>}
+              </div>
+            </div>
             <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               <Stat label={t("summary.format")} value={t(`format.${s.format}`)} />
               <Stat label={t("summary.build")} value={s.build === "Unknown" ? t("summary.unknown") : s.build} />

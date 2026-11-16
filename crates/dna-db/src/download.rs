@@ -41,11 +41,12 @@ pub async fn latest_version(c: &reqwest::Client, s: &Source) -> Result<String, D
             if !r.status().is_success() {
                 return Err(DownloadError::Status(r.status().as_u16()));
             }
+            // Without a date header (APIs), the version is the day of the download.
             Ok(r.headers()
                 .get(reqwest::header::LAST_MODIFIED)
                 .and_then(|v| v.to_str().ok())
                 .map(http_date_to_iso)
-                .unwrap_or_default())
+                .unwrap_or_else(crate::import::today))
         }
     }
 }

@@ -14,6 +14,8 @@ fn main() {
         g
     };
     let r = dna_health::analyse(&g, &store, &a[3]).unwrap();
+    let drugs = dna_health::drugs::analyse_drugs(&g, &store, &a[3]).unwrap();
+    std::fs::write(std::path::Path::new(&a[4]).join(format!("drugs-{}.json", a[3])), serde_json::to_vec(&drugs).unwrap()).unwrap();
     let out = std::path::Path::new(&a[4]);
     std::fs::write(out.join(format!("health-{}.json", a[3])), serde_json::to_vec(&r).unwrap()).unwrap();
     std::fs::write(out.join("summary.json"), serde_json::to_vec(&g.summary()).unwrap()).unwrap();

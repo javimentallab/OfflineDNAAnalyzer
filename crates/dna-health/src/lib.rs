@@ -3,6 +3,8 @@
 //! trusted and the interface asks to confirm anything relevant with a clinical test.
 
 pub mod classic;
+pub mod cpic;
+pub mod drugs;
 pub mod extra;
 pub mod findings;
 pub mod genes;
@@ -59,7 +61,7 @@ pub struct BaseUse {
 }
 
 /// The ClinVar database that fits the file's build, or the other one (by rsid).
-fn pick_clinvar(store: &Store, build: Build) -> Option<(&'static str, Build)> {
+pub(crate) fn pick_clinvar(store: &Store, build: Build) -> Option<(&'static str, Build)> {
     let order: [(&str, Build); 2] = if build == Build::GRCh38 {
         [("clinvar_grch38", Build::GRCh38), ("clinvar_grch37", Build::GRCh37)]
     } else {
@@ -68,7 +70,7 @@ fn pick_clinvar(store: &Store, build: Build) -> Option<(&'static str, Build)> {
     order.into_iter().find(|(id, _)| store.is_current(id))
 }
 
-fn load_inheritance(store: &Store) -> rusqlite::Result<Inheritance> {
+pub(crate) fn load_inheritance(store: &Store) -> rusqlite::Result<Inheritance> {
     let mut by_gene: HashMap<String, Vec<String>> = HashMap::new();
     let mut curations: HashMap<String, Vec<Curation>> = HashMap::new();
     if let Some(c) = store.open("clingen_validity")? {
@@ -122,8 +124,19 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HealthReport, He
     let namer = Namer::new(lang, if orpha_exists { store.open(&orpha_id)? } else { None });
     let acmg: HashSet<&'static str> = ACMG_SF_V3_3.iter().copied().collect();
     let skip: HashSet<u32> = classic::classic_rsids().into_iter().collect();
-    let opt = MatchOptions { db_build, acmg: &acmg, skip_rsids: &skip };
+    let opt = MatchOptions { drugs: false, db_build, acmg: &acmg, skip_rsids: &skip };
+    let rows = load_clinvar_rows(&conn, store, db_build)?;
+    let (mut findings, coverage) = findings::match_rows(g, rows.into_iter(), &inh, &namer, &opt);
+    health_rest(g, store, lang, id, db_build, &conn, inh, namer, findings_take(&mut findings), coverage, orpha_id, orpha_exists)
+}
 
+fn findings_take(f: &mut Vec<Finding>) -> Vec<Finding> {
+    std::mem::take(f)
+}
+
+/// Every ClinVar row of the database, with frequencies from gnomAD or 1000 Genomes when
+/// they are installed (GRCh37).
+pub(crate) fn load_clinvar_rows(conn: &rusqlite::Connection, store: &Store, db_build: Build) -> rusqlite::Result<Vec<ClinVarRow>> {
     let mut st = conn.prepare(
         "SELECT chrom, pos, ref, alt, rsid, vid, sig, stars, revstat, conditions, condition_ids, genes, consequence, af FROM variant",
     )?;
@@ -149,7 +162,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HealthReport, He
         })?
         .collect::<Result<_, _>>()?;
     // Better frequencies from gnomAD or 1000 Genomes (both on GRCh37).
-    let mut rows = rows;
+    let mut rows: Vec<ClinVarRow> = rows;
     if db_build == Build::GRCh37 {
         let mut wanted: Vec<(u8, u32)> = rows.iter().map(|r| (r.chrom, r.pos)).collect();
         wanted.sort();
@@ -164,7 +177,25 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HealthReport, He
             }
         }
     }
-    let (mut findings, coverage) = findings::match_rows(g, rows.into_iter(), &inh, &namer, &opt);
+    Ok(rows)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn health_rest(
+    g: &Genome,
+    store: &Store,
+    lang: &str,
+    id: &'static str,
+    db_build: Build,
+    conn: &rusqlite::Connection,
+    inh: Inheritance,
+    namer: Namer,
+    mut findings: Vec<Finding>,
+    coverage: Coverage,
+    orpha_id: String,
+    orpha_exists: bool,
+) -> Result<HealthReport, HealthError> {
+    let _ = lang;
     // AlphaMissense and CADD scores for the ClinVar findings.
     let mut wanted: Vec<(u8, u32)> = findings
         .iter()

@@ -1,0 +1,463 @@
+//! CPIC: star alleles and phenotype of each pharmacogene from the file, and the CPIC
+//! recommendations for the medicines that depend on them.
+//!
+//! Each allele is defined by the variants it carries (GRCh38 positions with rsids). With
+//! unphased chip genotypes, alleles are assigned greedily (the ones explaining more
+//! variants first, at most two copies); the rest is the reference allele. The phenotype
+//! comes from the function or activity of the two alleles, through CPIC's own lookup.
+
+use crate::classic::Reliability;
+use dna_core::{Allele, Build, Chrom, Genome, Genotype};
+use dna_db::Store;
+use serde::Serialize;
+use serde_json::Value;
+use std::collections::{BTreeMap, HashMap, HashSet};
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CallNote {
+    /// Needs copy number or structural changes (CYP2D6), HLA typing or the X chromosome.
+    NotReadableFromChip,
+    /// None of the positions that define its alleles is in the file.
+    NoPositionsRead,
+    /// More than two alleles fit the readings: the combination cannot be resolved.
+    Ambiguous,
+    /// Some positions that define alleles with a changed function are not in the file.
+    MissingPositions,
+    /// Some alleles are insertions, deletions or structural changes a chip cannot see.
+    UnseenAlleleTypes,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct CalledAllele {
+    pub name: String,
+    pub function: String,
+    pub activity: Option<String>,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct GeneCall {
+    pub gene: String,
+    pub diplotype: Option<String>,
+    pub alleles: Vec<CalledAllele>,
+    pub phenotype: Option<String>,
+    pub activity_score: Option<String>,
+    pub consultation: Option<String>,
+    pub reliability: Reliability,
+    pub notes: Vec<CallNote>,
+    pub positions_read: u32,
+    pub positions_total: u32,
+    /// rsids that define alleles with a changed function and are not in the file.
+    pub missing: Vec<String>,
+    /// What recommendations use for this gene: phenotype or activity score.
+    #[serde(skip)]
+    pub lookup_value: Option<String>,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct DrugRecommendation {
+    pub drug: String,
+    pub genes: Vec<String>,
+    /// Gene -> phenotype or activity score the recommendation applies to.
+    pub applies_to: BTreeMap<String, String>,
+    pub implications: BTreeMap<String, String>,
+    pub recommendation: String,
+    /// Strong, Moderate, Optional, No Recommendation.
+    pub classification: String,
+    pub population: String,
+    pub comments: Option<String>,
+    pub guideline: Option<String>,
+    pub guideline_url: Option<String>,
+    /// The least reliable of the gene readings it rests on.
+    pub reliability: Reliability,
+}
+
+#[derive(Clone, Debug, Default, Serialize)]
+pub struct CpicResult {
+    pub calls: Vec<GeneCall>,
+    pub recommendations: Vec<DrugRecommendation>,
+}
+
+/// Translations of CPIC texts and medicine names shipped with the program:
+/// `english<TAB>translation` lines.
+fn translations(lang: &str) -> HashMap<String, &'static str> {
+    let t = match lang {
+        "es" => include_str!("../data/cpic/es.tsv"),
+        _ => "",
+    };
+    t.lines().filter_map(|l| l.split_once('\t')).map(|(en, tr)| (en.to_string(), tr)).collect()
+}
+
+/// The text in the chosen language, or the original when there is no translation.
+fn tr(map: &HashMap<String, &'static str>, text: &str) -> String {
+    let key: String = text.replace(['\t', '\r', '\n'], " ").trim().to_string();
+    map.get(&key).map(|x| x.to_string()).unwrap_or_else(|| text.to_string())
+}
+
+fn table(c: &rusqlite::Connection, name: &str) -> Vec<Value> {
+    c.query_row("SELECT json FROM tbl WHERE name=?1", [name], |r| r.get::<_, String>(0))
+        .ok()
+        .and_then(|t| serde_json::from_str::<Value>(&t).ok())
+        .and_then(|v| v.as_array().cloned())
+        .unwrap_or_default()
+}
+
+fn s(v: &Value, k: &str) -> Option<String> {
+    match v.get(k)? {
+        Value::String(x) => Some(x.clone()),
+        Value::Number(n) => Some(n.to_string()),
+        Value::Bool(b) => Some(b.to_string()),
+        _ => None,
+    }
+}
+
+fn i(v: &Value, k: &str) -> Option<i64> {
+    v.get(k)?.as_i64()
+}
+
+fn base(a: &Allele) -> Option<u8> {
+    match a {
+        Allele::A => Some(b'A'),
+        Allele::C => Some(b'C'),
+        Allele::G => Some(b'G'),
+        Allele::T => Some(b'T'),
+        _ => None,
+    }
+}
+
+fn comp(b: u8) -> u8 {
+    match b {
+        b'A' => b'T',
+        b'T' => b'A',
+        b'C' => b'G',
+        b'G' => b'C',
+        x => x,
+    }
+}
+
+struct Location {
+    rsid: Option<String>,
+    chrom: Option<Chrom>,
+    pos: u32,
+    reference: Option<u8>,
+}
+
+/// Bases read at a location (two for autosomes), on the plus strand, or None.
+fn read_location(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Liftover>, alts: &HashSet<u8>) -> Option<Vec<u8>> {
+    let v = loc
+        .rsid
+        .as_deref()
+        .and_then(dna_core::parse_rsid)
+        .and_then(|rs| g.by_rsid(rs))
+        .or_else(|| {
+            let chrom = loc.chrom?;
+            let pos = match g.build {
+                Build::GRCh38 => Some((chrom, loc.pos)),
+                Build::GRCh37 => lift.and_then(|l| l.map(chrom.index(), loc.pos)).and_then(|(c, p)| (c == chrom.index()).then_some((chrom, p))),
+                _ => None,
+            }?;
+            g.at(pos.0, pos.1).first()
+        })?;
+    let bases: Vec<u8> = match &v.genotype {
+        Genotype::Diploid(a, b) => vec![base(a)?, base(b)?],
+        _ => return None,
+    };
+    let reference = loc.reference?;
+    let fits = |x: &u8| *x == reference || alts.contains(x);
+    if bases.iter().all(fits) {
+        return Some(bases);
+    }
+    // Other strand, unless the pair is ambiguous (A/T, C/G).
+    let flipped: Vec<u8> = bases.iter().map(|b| comp(*b)).collect();
+    let palindromic = alts.iter().any(|a| comp(*a) == reference);
+    if !palindromic && flipped.iter().all(fits) {
+        return Some(flipped);
+    }
+    None
+}
+
+pub fn analyse(g: &Genome, store: &Store, lang: &str) -> CpicResult {
+    let trs = translations(lang);
+    let Some(c) = store.open("cpic").ok().flatten() else { return CpicResult::default() };
+    let defs = table(&c, "allele_definition");
+    let alv = table(&c, "allele_location_value");
+    let locs = table(&c, "sequence_location");
+    let alleles = table(&c, "allele");
+    let genes_t = table(&c, "gene");
+    let results = table(&c, "gene_result");
+    let lookups = table(&c, "gene_result_lookup");
+    let drugs = table(&c, "drug");
+    let guidelines = table(&c, "guideline");
+    let recs = table(&c, "recommendation");
+    let lift = store.open("liftover_grch38").ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok());
+
+    let gene_info: HashMap<String, &Value> = genes_t.iter().filter_map(|x| Some((s(x, "symbol")?, x))).collect();
+    // Genes the recommendations depend on.
+    let mut wanted: Vec<String> = recs
+        .iter()
+        .filter_map(|r| r.get("lookupkey")?.as_object().map(|o| o.keys().cloned().collect::<Vec<_>>()))
+        .flatten()
+        .collect::<HashSet<_>>()
+        .into_iter()
+        .collect();
+    wanted.sort();
+
+    let loc_by_id: HashMap<i64, &Value> = locs.iter().filter_map(|l| Some((i(l, "id")?, l))).collect();
+    let mut variants_of: HashMap<i64, Vec<(i64, String)>> = HashMap::new();
+    for v in &alv {
+        if let (Some(d), Some(l), Some(va)) = (i(v, "alleledefinitionid"), i(v, "locationid"), s(v, "variantallele")) {
+            variants_of.entry(d).or_default().push((l, va));
+        }
+    }
+    let func_of: HashMap<i64, (String, Option<String>)> = alleles
+        .iter()
+        .filter_map(|a| Some((i(a, "definitionid")?, (s(a, "clinicalfunctionalstatus").unwrap_or_default(), s(a, "activityvalue")))))
+        .collect();
+
+    let mut calls = Vec::new();
+    for gene in &wanted {
+        let info = gene_info.get(gene);
+        let method = info.and_then(|x| s(x, "lookupmethod")).unwrap_or_default();
+        let chr = info.and_then(|x| s(x, "chr")).unwrap_or_default();
+        let empty = |notes: Vec<CallNote>| GeneCall {
+            gene: gene.clone(),
+            diplotype: None,
+            alleles: vec![],
+            phenotype: None,
+            activity_score: None,
+            consultation: None,
+            reliability: Reliability::Poor,
+            notes,
+            positions_read: 0,
+            positions_total: 0,
+            missing: vec![],
+            lookup_value: None,
+        };
+        if gene == "CYP2D6" || gene.starts_with("HLA-") || method == "ALLELE_STATUS" || chr == "chrX" {
+            calls.push(empty(vec![CallNote::NotReadableFromChip]));
+            continue;
+        }
+        let chrom = Chrom::parse(&chr);
+        let gene_defs: Vec<&Value> = defs.iter().filter(|d| s(d, "genesymbol").as_deref() == Some(gene.as_str())).collect();
+        let Some(reference_def) = gene_defs.iter().find(|d| d.get("matchesreferencesequence").and_then(|x| x.as_bool()) == Some(true)) else {
+            calls.push(empty(vec![CallNote::NoPositionsRead]));
+            continue;
+        };
+        // Every location used by the gene's alleles, read once.
+        let mut loc_ids: Vec<i64> = gene_defs.iter().filter_map(|d| i(d, "id")).flat_map(|d| variants_of.get(&d).into_iter().flatten().map(|(l, _)| *l)).collect();
+        loc_ids.sort();
+        loc_ids.dedup();
+        let mut reads: HashMap<i64, Vec<u8>> = HashMap::new();
+        for lid in &loc_ids {
+            let Some(l) = loc_by_id.get(lid) else { continue };
+            let cl = s(l, "chromosomelocation").unwrap_or_default();
+            // g.94781859G>A: single-base changes only.
+            let reference = cl.split('>').next().and_then(|x| x.chars().last()).filter(|c| "ACGT".contains(*c)).map(|c| c as u8);
+            let alts: HashSet<u8> = gene_defs
+                .iter()
+                .filter_map(|d| i(d, "id"))
+                .flat_map(|d| variants_of.get(&d).into_iter().flatten())
+                .filter(|(x, _)| x == lid)
+                .filter_map(|(_, va)| (va.len() == 1).then(|| va.as_bytes()[0]))
+                .collect();
+            let loc = Location { rsid: s(l, "dbsnpid"), chrom, pos: i(l, "position").unwrap_or(0) as u32, reference };
+            if let Some(b) = read_location(g, &loc, lift.as_ref(), &alts) {
+                reads.insert(*lid, b);
+            }
+        }
+        let positions_total = loc_ids.len() as u32;
+        let positions_read = reads.len() as u32;
+        if positions_read == 0 {
+            calls.push(GeneCall { positions_total, ..empty(vec![CallNote::NoPositionsRead]) });
+            continue;
+        }
+        // Candidate alleles and how many copies the readings allow.
+        let mut notes: Vec<CallNote> = vec![];
+        let mut missing: HashSet<String> = HashSet::new();
+        let mut candidates: Vec<(i64, String, Vec<(i64, u8)>)> = vec![];
+        for d in &gene_defs {
+            let Some(id) = i(d, "id") else { continue };
+            if id == i(reference_def, "id").unwrap_or(-1) {
+                continue;
+            }
+            let name = s(d, "name").unwrap_or_default();
+            let function = func_of.get(&id).map(|f| f.0.clone()).unwrap_or_default();
+            let changed = !function.eq_ignore_ascii_case("normal function") && !function.is_empty();
+            let structural = d.get("structuralvariation").and_then(|x| x.as_bool()) == Some(true);
+            let vars = variants_of.get(&id).cloned().unwrap_or_default();
+            let snv = !structural && !vars.is_empty() && vars.iter().all(|(_, va)| va.len() == 1 && "ACGT".contains(va.as_str()));
+            if !snv {
+                if changed && !notes.contains(&CallNote::UnseenAlleleTypes) {
+                    notes.push(CallNote::UnseenAlleleTypes);
+                }
+                continue;
+            }
+            let unread: Vec<i64> = vars.iter().filter(|(l, _)| !reads.contains_key(l)).map(|(l, _)| *l).collect();
+            if !unread.is_empty() {
+                if changed {
+                    for l in unread {
+                        if let Some(rs) = loc_by_id.get(&l).and_then(|x| s(x, "dbsnpid")) {
+                            missing.insert(rs);
+                        }
+                    }
+                }
+                continue;
+            }
+            candidates.push((id, name, vars.iter().map(|(l, va)| (*l, va.as_bytes()[0])).collect()));
+        }
+        // Greedy: alleles defined by more variants first.
+        candidates.sort_by(|a, b| b.2.len().cmp(&a.2.len()).then(a.1.cmp(&b.1)));
+        let mut left: HashMap<(i64, u8), u32> = HashMap::new();
+        for (l, bases) in &reads {
+            for b in bases {
+                *left.entry((*l, *b)).or_default() += 1;
+            }
+        }
+        let mut assigned: Vec<i64> = vec![];
+        for (id, _, vars) in &candidates {
+            loop {
+                let ok = vars.iter().all(|k| left.get(k).copied().unwrap_or(0) > 0);
+                if !ok {
+                    break;
+                }
+                for k in vars {
+                    *left.get_mut(k).unwrap() -= 1;
+                }
+                assigned.push(*id);
+            }
+        }
+        let mut reliability = if missing.is_empty() && notes.is_empty() { Reliability::Good } else { Reliability::Fair };
+        if !missing.is_empty() {
+            notes.push(CallNote::MissingPositions);
+        }
+        if assigned.len() > 2 {
+            notes.push(CallNote::Ambiguous);
+            calls.push(GeneCall { positions_read, positions_total, missing: sorted(missing), ..empty(notes) });
+            continue;
+        }
+        while assigned.len() < 2 {
+            assigned.push(i(reference_def, "id").unwrap_or(-1));
+        }
+        let name_of = |id: i64| gene_defs.iter().find(|d| i(d, "id") == Some(id)).and_then(|d| s(d, "name")).unwrap_or_default();
+        let called: Vec<CalledAllele> = assigned
+            .iter()
+            .map(|id| {
+                let (function, activity) = func_of.get(id).cloned().unwrap_or_default();
+                CalledAllele { name: name_of(*id), function, activity }
+            })
+            .collect();
+        let mut names: Vec<String> = called.iter().map(|a| a.name.clone()).collect();
+        names.sort_by_key(|n| natural(n));
+        let diplotype = Some(names.join("/"));
+        // Phenotype through CPIC's lookup: activity values or functions, as a multiset.
+        let activity = method == "ACTIVITY_SCORE";
+        let mut key: BTreeMap<String, u32> = BTreeMap::new();
+        for a in &called {
+            let k = if activity { a.activity.clone().unwrap_or_else(|| "n/a".into()) } else { a.function.clone() };
+            *key.entry(k).or_default() += 1;
+        }
+        let gene_results: Vec<&Value> = results.iter().filter(|r| s(r, "genesymbol").as_deref() == Some(gene.as_str())).collect();
+        let result_ids: HashSet<i64> = gene_results.iter().filter_map(|r| i(r, "id")).collect();
+        let found = lookups.iter().find(|lk| {
+            i(lk, "phenotypeid").is_some_and(|p| result_ids.contains(&p))
+                && lk.get("lookupkey").and_then(|o| o.as_object()).is_some_and(|o| {
+                    o.len() == key.len() && o.iter().all(|(k, v)| key.get(k).copied() == v.as_u64().map(|x| x as u32))
+                })
+        });
+        let result = found.and_then(|lk| i(lk, "phenotypeid")).and_then(|p| gene_results.iter().find(|r| i(r, "id") == Some(p)).copied());
+        let phenotype = result.and_then(|r| s(r, "result"));
+        let activity_score = result.and_then(|r| s(r, "activityscore")).filter(|x| x != "n/a");
+        let lookup_value = if activity { activity_score.clone() } else { phenotype.clone() };
+        if phenotype.is_none() || phenotype.as_deref() == Some("Indeterminate") {
+            reliability = Reliability::Poor;
+        }
+        calls.push(GeneCall {
+            gene: gene.clone(),
+            diplotype,
+            alleles: called,
+            phenotype,
+            activity_score,
+            consultation: result.and_then(|r| s(r, "consultationtext")).map(|x| tr(&trs, &x)),
+            reliability,
+            notes,
+            positions_read,
+            positions_total,
+            missing: sorted(missing),
+            lookup_value,
+        });
+    }
+
+    // Recommendations whose genes were all read.
+    let by_gene: HashMap<&str, &GeneCall> = calls.iter().map(|c| (c.gene.as_str(), c)).collect();
+    let drug_name: HashMap<String, String> = drugs.iter().filter_map(|d| Some((s(d, "drugid")?, s(d, "name")?))).collect();
+    let guideline: HashMap<i64, (String, String)> =
+        guidelines.iter().filter_map(|x| Some((i(x, "id")?, (s(x, "name").unwrap_or_default(), s(x, "url").unwrap_or_default())))).collect();
+    let mut out = Vec::new();
+    for r in &recs {
+        let Some(key) = r.get("lookupkey").and_then(|o| o.as_object()) else { continue };
+        if key.is_empty() {
+            continue;
+        }
+        let mut ok = true;
+        let mut worst = Reliability::Good;
+        let mut applies_to = BTreeMap::new();
+        for (gene, want) in key {
+            let Some(call) = by_gene.get(gene.as_str()) else {
+                ok = false;
+                break;
+            };
+            let want = want.as_str().map(str::to_string).unwrap_or_else(|| want.to_string());
+            if call.lookup_value.as_deref() != Some(want.as_str()) {
+                ok = false;
+                break;
+            }
+            applies_to.insert(gene.clone(), call.phenotype.clone().unwrap_or(want));
+            worst = worse(worst, call.reliability);
+        }
+        if !ok {
+            continue;
+        }
+        let implications: BTreeMap<String, String> = r
+            .get("implications")
+            .and_then(|o| o.as_object())
+            .map(|o| o.iter().filter(|(_, v)| v.as_str().is_some_and(|x| !x.is_empty() && x != "n/a")).map(|(k, v)| (k.clone(), tr(&trs, v.as_str().unwrap_or_default()))).collect())
+            .unwrap_or_default();
+        let gid = i(r, "guidelineid");
+        out.push(DrugRecommendation {
+            drug: s(r, "drugid").and_then(|d| drug_name.get(&d).cloned()).map(|d| tr(&trs, &d)).unwrap_or_default(),
+            genes: key.keys().cloned().collect(),
+            applies_to,
+            implications,
+            recommendation: tr(&trs, &s(r, "drugrecommendation").unwrap_or_default()),
+            classification: s(r, "classification").unwrap_or_default(),
+            population: s(r, "population").unwrap_or_default(),
+            comments: s(r, "comments").filter(|c| c != "n/a").map(|c| tr(&trs, &c)),
+            guideline: gid.and_then(|g| guideline.get(&g).map(|x| x.0.clone())),
+            guideline_url: gid.and_then(|g| guideline.get(&g).map(|x| x.1.clone())).filter(|u| !u.is_empty()),
+            reliability: worst,
+        });
+    }
+    out.sort_by(|a, b| (&a.drug, &a.population).cmp(&(&b.drug, &b.population)));
+    CpicResult { calls, recommendations: out }
+}
+
+fn sorted(set: HashSet<String>) -> Vec<String> {
+    let mut v: Vec<String> = set.into_iter().collect();
+    v.sort();
+    v
+}
+
+fn worse(a: Reliability, b: Reliability) -> Reliability {
+    let rank = |r: Reliability| match r {
+        Reliability::Good => 0,
+        Reliability::Fair => 1,
+        Reliability::Poor => 2,
+    };
+    if rank(b) > rank(a) { b } else { a }
+}
+
+/// "*2" before "*10": compare the number after the star when there is one.
+fn natural(n: &str) -> (u32, String) {
+    let num: String = n.trim_start_matches('*').chars().take_while(|c| c.is_ascii_digit()).collect();
+    (num.parse().unwrap_or(u32::MAX), n.to_string())
+}

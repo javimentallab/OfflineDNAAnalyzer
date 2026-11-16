@@ -34,6 +34,8 @@ pub enum Kind {
     GenomeReference,
     /// Reference haplotypes to deduce the positions a chip does not read.
     Imputation,
+    /// How genes change the response to medicines (pharmacogenomics).
+    Pharmacogenomics,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
@@ -49,6 +51,8 @@ pub enum Importer {
     AlphaMissense,
     Cadd,
     ImputationPanel,
+    /// CPIC: several JSON tables of its public API.
+    Cpic,
 }
 
 impl Importer {
@@ -62,6 +66,7 @@ impl Importer {
             Importer::Liftover => 1,
             Importer::ThousandGenomes | Importer::GnomadExomes | Importer::AlphaMissense | Importer::Cadd => 1,
             Importer::ImputationPanel => 1,
+            Importer::Cpic => 1,
         }
     }
 
@@ -116,8 +121,8 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "clinvar_grch37",
         kind: Kind::Clinical,
-        used_in: &[Section::Health],
-        later_in: &[Section::Drugs],
+        used_in: &[Section::Health, Section::Drugs],
+        later_in: &[],
         name: "ClinVar (GRCh37)",
         publisher: "NCBI, U.S. National Library of Medicine",
         url: "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh37/clinvar.vcf.gz",
@@ -137,8 +142,8 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "clinvar_grch38",
         kind: Kind::Clinical,
-        used_in: &[Section::Health],
-        later_in: &[Section::Drugs],
+        used_in: &[Section::Health, Section::Drugs],
+        later_in: &[],
         name: "ClinVar (GRCh38)",
         publisher: "NCBI, U.S. National Library of Medicine",
         url: "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz",
@@ -183,7 +188,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "thousand_genomes",
         kind: Kind::Frequencies,
-        used_in: &[Section::Health],
+        used_in: &[Section::Health, Section::Drugs],
         later_in: &[Section::Ancestry, Section::Polygenic],
         name: "1000 Genomes",
         publisher: "International Genome Sample Resource",
@@ -204,8 +209,8 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "gnomad_exomes",
         kind: Kind::Frequencies,
-        used_in: &[Section::Health],
-        later_in: &[Section::Drugs, Section::Archaic],
+        used_in: &[Section::Health, Section::Drugs],
+        later_in: &[Section::Archaic],
         name: "gnomAD exomes v2.1.1",
         publisher: "Broad Institute",
         url: "https://storage.googleapis.com/gcp-public-data--gnomad/release/2.1.1/vcf/exomes/gnomad.exomes.r2.1.1.sites.vcf.bgz",
@@ -241,8 +246,8 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "imputation_panel",
         kind: Kind::Imputation,
-        used_in: &[Section::Health],
-        later_in: &[Section::Drugs, Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs],
+        later_in: &[Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
         name: "1000 Genomes phased haplotypes",
         publisher: "International Genome Sample Resource",
         url: PANEL_PARTS[0],
@@ -259,6 +264,27 @@ pub const SOURCES: &[Source] = &[
         language: None,
         parts: PANEL_PARTS,
     },
+    Source {
+        id: "cpic",
+        kind: Kind::Pharmacogenomics,
+        used_in: &[Section::Drugs],
+        later_in: &[],
+        name: "CPIC",
+        publisher: "Clinical Pharmacogenetics Implementation Consortium",
+        url: CPIC_PARTS[0],
+        md5_url: None,
+        homepage: "https://cpicpgx.org/",
+        licence: "CC0 1.0",
+        licence_note: None,
+        approx_download_mb: 5,
+        approx_disk_mb: 6,
+        importer: Importer::Cpic,
+        probe: VersionProbe::LastModified,
+        required: true,
+        build: None,
+        language: None,
+        parts: CPIC_PARTS,
+    },
     orphanet("orphanet_es", "es", "https://www.orphadata.com/data/xml/es_product1.xml"),
     orphanet("orphanet_fr", "fr", "https://www.orphadata.com/data/xml/fr_product1.xml"),
     orphanet("orphanet_de", "de", "https://www.orphadata.com/data/xml/de_product1.xml"),
@@ -272,7 +298,7 @@ const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Sour
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health],
+        used_in: &[Section::Health, Section::Drugs],
         later_in: &[Section::Traits, Section::History, Section::Archaic],
         name: "NCBI RefSeq genes",
         publisher: "NCBI RefSeq, via UCSC Genome Browser",
@@ -297,8 +323,8 @@ const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: 
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health],
-        later_in: &[Section::Drugs, Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs],
+        later_in: &[Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
         name: "UCSC liftOver chains",
         publisher: "UCSC Genome Browser",
         url,
@@ -415,6 +441,22 @@ const PANEL_PARTS: &[&str] = &[
         "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr20.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
         "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr21.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
         "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+];
+
+/// CPIC tables, downloaded whole from its public API, in this order.
+pub const CPIC_TABLES: &[&str] = &["allele_definition", "allele_location_value", "sequence_location", "allele", "gene", "gene_result", "gene_result_lookup", "drug", "guideline", "recommendation", "pair_view"];
+const CPIC_PARTS: &[&str] = &[
+    "https://api.cpicpgx.org/v1/allele_definition",
+    "https://api.cpicpgx.org/v1/allele_location_value",
+    "https://api.cpicpgx.org/v1/sequence_location",
+    "https://api.cpicpgx.org/v1/allele",
+    "https://api.cpicpgx.org/v1/gene",
+    "https://api.cpicpgx.org/v1/gene_result",
+    "https://api.cpicpgx.org/v1/gene_result_lookup",
+    "https://api.cpicpgx.org/v1/drug",
+    "https://api.cpicpgx.org/v1/guideline",
+    "https://api.cpicpgx.org/v1/recommendation",
+    "https://api.cpicpgx.org/v1/pair_view",
 ];
 
 pub fn source(id: &str) -> Option<&'static Source> {

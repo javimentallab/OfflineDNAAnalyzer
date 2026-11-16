@@ -23,7 +23,20 @@ export interface Summary {
 
 export interface Opened {
   file_name: string;
+  path: string;
   summary: Summary;
+  /// Restored from a saved analysis but the file is no longer where it was.
+  missing?: boolean;
+}
+
+/// What is kept on disk when the person chooses to keep the analysis.
+export interface SavedAnalysis {
+  version: 1;
+  lang: string;
+  opened: Opened;
+  health: HealthReport | null;
+  healthMode: "normal" | "imputed";
+  drugs: DrugsReport | null;
 }
 
 export interface Settings {
@@ -32,6 +45,7 @@ export interface Settings {
   default_data_dir: string;
   notice_accepted: boolean;
   check_updates_on_start: boolean;
+  keep_analysis: boolean;
   version: string;
 }
 
@@ -202,6 +216,47 @@ export interface HealthReport {
   genes: GeneInfo[];
 }
 
+export interface GeneCall {
+  gene: string;
+  diplotype: string | null;
+  alleles: { name: string; function: string; activity: string | null }[];
+  phenotype: string | null;
+  activity_score: string | null;
+  consultation: string | null;
+  reliability: Reliability;
+  notes: ("not_readable_from_chip" | "no_positions_read" | "ambiguous" | "missing_positions" | "unseen_allele_types")[];
+  positions_read: number;
+  positions_total: number;
+  missing: string[];
+}
+
+export interface DrugRecommendation {
+  drug: string;
+  genes: string[];
+  applies_to: Record<string, string>;
+  implications: Record<string, string>;
+  recommendation: string;
+  classification: string;
+  population: string;
+  comments: string | null;
+  guideline: string | null;
+  guideline_url: string | null;
+  reliability: Reliability;
+}
+
+export interface DrugsReport {
+  clinvar_version: string;
+  matched_by_rsid: boolean;
+  chip: boolean;
+  findings: Finding[];
+  drug_total: number;
+  genes: GeneInfo[];
+  bases_used: { id: string; version: string }[];
+  imputed_positions: number;
+  cpic: { calls: GeneCall[]; recommendations: DrugRecommendation[] };
+  cpic_installed: boolean;
+}
+
 export interface GeneVariant {
   chrom: string;
   pos: number;
@@ -270,6 +325,10 @@ export const api = {
   setLanguage: (language: string) => invoke<void>("set_language", { language }),
   acceptNotice: () => invoke<void>("accept_notice"),
   setCheckUpdates: (enabled: boolean) => invoke<void>("set_check_updates", { enabled }),
+  setKeepAnalysis: (enabled: boolean) => invoke<void>("set_keep_analysis", { enabled }),
+  saveAnalysis: (data: SavedAnalysis) => invoke<void>("save_analysis", { data }),
+  loadAnalysis: () => invoke<SavedAnalysis | null>("load_analysis"),
+  clearAnalysis: () => invoke<void>("clear_analysis"),
   setDataDir: (path: string) => invoke<string>("set_data_dir", { path }),
   openDna: (path: string) => invoke<Opened>("open_dna", { path }),
   closeDna: () => invoke<void>("close_dna"),
@@ -281,6 +340,7 @@ export const api = {
   setBaseFolder: (id: string, path: string) => invoke<void>("set_base_folder", { id, path }),
   connectBase: (id: string, path: string) => invoke<void>("connect_base", { id, path }),
   analyseHealth: (lang: string, imputed: boolean) => invoke<HealthReport>("analyse_health", { lang, imputed }),
+  analyseDrugs: (lang: string, imputed: boolean) => invoke<DrugsReport>("analyse_drugs", { lang, imputed }),
   cancelImputation: () => invoke<void>("cancel_imputation"),
   onImputeProgress: (cb: (p: { done: number; total: number }) => void): Promise<UnlistenFn> =>
     listen<{ done: number; total: number }>("impute-progress", (e) => cb(e.payload)),

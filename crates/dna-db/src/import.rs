@@ -50,6 +50,41 @@ pub fn import(
         }
         return Ok(info);
     }
+    if s.importer == Importer::Cpic {
+        // One table per downloaded part, kept as JSON: a few megabytes.
+        let mut conn = Connection::open(store.db_path(s.id).with_extension("sqlite.tmp"))?;
+        conn.execute_batch("CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT); DROP TABLE IF EXISTS tbl; CREATE TABLE tbl(name TEXT PRIMARY KEY, json TEXT NOT NULL);")?;
+        let tx = conn.transaction()?;
+        let mut rows = 0u64;
+        for (i, f) in downloaded.iter().enumerate() {
+            let text = std::fs::read_to_string(f)?;
+            let v: serde_json::Value = serde_json::from_str(&text).map_err(|_| ImportError::Format("CPIC"))?;
+            rows += v.as_array().map(|a| a.len() as u64).unwrap_or(0);
+            let name = crate::catalog::CPIC_TABLES.get(i).copied().unwrap_or("unknown");
+            tx.execute("INSERT INTO tbl VALUES(?1, ?2)", params![name, text])?;
+            on_progress(i as u64 + 1);
+        }
+        tx.execute("INSERT OR REPLACE INTO meta VALUES('version', ?1)", params![version])?;
+        tx.commit()?;
+        drop(conn);
+        let final_path = store.db_path(s.id);
+        if final_path.exists() {
+            std::fs::remove_file(&final_path)?;
+        }
+        std::fs::rename(final_path.with_extension("sqlite.tmp"), &final_path)?;
+        let info = Installed {
+            version: version.to_string(),
+            installed_at: today(),
+            disk_bytes: std::fs::metadata(&final_path)?.len(),
+            rows,
+            schema: s.importer.schema(),
+        };
+        store.mark_installed(s.id, info.clone())?;
+        for f in downloaded {
+            let _ = std::fs::remove_file(f);
+        }
+        return Ok(info);
+    }
     let downloaded: &Path = &downloaded[0];
     if s.importer.is_table() {
         let dest = store.table_path(s.id);
@@ -85,6 +120,7 @@ pub fn import(
         Importer::Orphanet => orphanet(&mut conn, downloaded, cancelled)?,
         Importer::Genes => crate::genes::import_refgene(&mut conn, downloaded)?,
         Importer::Liftover => crate::liftover::import_chain(&mut conn, downloaded)?,
+        Importer::Cpic => unreachable!("handled with its parts"),
         _ => unreachable!("tables are handled above"),
     };
     conn.execute("INSERT INTO meta VALUES('source', ?1), ('version', ?2)", params![s.id, version])?;
@@ -106,7 +142,7 @@ pub fn import(
     Ok(info)
 }
 
-fn today() -> String {
+pub fn today() -> String {
     // Days since 1970 to a civil date (UTC), without pulling a date crate.
     let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     let z = (secs / 86_400) as i64 + 719_468;

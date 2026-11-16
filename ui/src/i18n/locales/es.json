@@ -44,7 +44,13 @@
     "reading": "Leyendo…",
     "in_memory": "Se guarda solo en memoria mientras el programa está abierto.",
     "close": "Cerrar fichero",
-    "dna_files": "Ficheros de ADN"
+    "dna_files": "Ficheros de ADN",
+    "kept": "El análisis queda guardado en este ordenador hasta que abras otro fichero, lo cierres o lo borres.",
+    "keep": "Guardar el análisis en este ordenador",
+    "keep_help": "Al cerrar el programa se conservan el fichero abierto y los resultados, y al volver a abrirlo siguen ahí. Se guardan sin cifrar en la carpeta de ajustes del programa. Abrir otro fichero o cerrar este borra lo guardado; apagar esta opción, también.",
+    "forget": "Borrar el análisis guardado",
+    "forgotten": "Borrado. El fichero sigue abierto: puedes analizarlo de nuevo.",
+    "missing": "El fichero ya no está donde estaba. Puedes ver los resultados guardados; para analizar de nuevo, vuelve a abrirlo."
   },
   "summary": {
     "format": "Formato",
@@ -124,7 +130,8 @@
     "alphamissense": "Una predicción, hecha con inteligencia artificial, de si cada cambio posible de un aminoácido en una proteína es dañino. Solo se guardan los cambios que predice como dañinos.",
     "cadd": "Una puntuación de lo dañino que puede ser cada cambio posible de una letra del ADN. Descarga muy grande (85 GB) que tarda horas en procesarse; solo se guarda el 1 % más dañino (PHRED 20 o más).",
     "liftover": "Dónde cae en GRCh37 cada posición de un genoma de referencia más antiguo o más nuevo. Es pequeña; solo hace falta si tu fichero no está en GRCh37.",
-    "imputation_panel": "Los genomas fasados de 2504 personas (5008 haplotipos) de 1000 Genomes, un fichero por cromosoma (unos 15 GB de descarga). Solo se guardan las variantes con una frecuencia de al menos el 0,5 % (unos 3 GB): las más raras no se pueden deducir bien."
+    "imputation_panel": "Los genomas fasados de 2504 personas (5008 haplotipos) de 1000 Genomes, un fichero por cromosoma (unos 15 GB de descarga). Solo se guardan las variantes con una frecuencia de al menos el 0,5 % (unos 3 GB): las más raras no se pueden deducir bien.",
+    "cpic": "Los alelos de cada gen que interviene en los medicamentos, qué función tienen, qué fenotipo da cada combinación y la recomendación de dosis o de alternativa para cada fármaco."
   },
   "settings": {
     "title": "Ajustes",
@@ -431,7 +438,8 @@
     "cadd_grch38": "CADD (GRCh38)",
     "liftover_grch36": "Equivalencias de genoma GRCh36 → GRCh37",
     "liftover_grch38": "Equivalencias de genoma GRCh38 → GRCh37",
-    "imputation_panel": "Panel de imputación (1000 Genomes)"
+    "imputation_panel": "Panel de imputación (1000 Genomes)",
+    "cpic": "CPIC: guías de farmacogenética"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -443,7 +451,8 @@
     "alphamissense": "Google DeepMind",
     "cadd": "Universidad de Washington, Instituto HudsonAlpha e Instituto de Salud de Berlín",
     "liftover": "UCSC Genome Browser",
-    "imputation_panel": "International Genome Sample Resource (1000 Genomes Project)"
+    "imputation_panel": "International Genome Sample Resource (1000 Genomes Project)",
+    "cpic": "Clinical Pharmacogenetics Implementation Consortium"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -455,7 +464,8 @@
     "alphamissense": "CC BY-NC-SA 4.0 (no comercial)",
     "cadd": "libre para uso no comercial",
     "liftover": "uso libre",
-    "imputation_panel": "uso libre, sin restricciones"
+    "imputation_panel": "uso libre, sin restricciones",
+    "cpic": "CC0 (dominio público)"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -468,7 +478,8 @@
     "alphamissense": "predicciones de cambios de proteína dañinos (pestaña propia).",
     "cadd": "puntuaciones de daño (pestaña propia y en cada resultado).",
     "liftover": "sitúa tu fichero en GRCh37, el genoma de referencia de las bases de frecuencias y predicciones.",
-    "imputation_panel": "deduce las posiciones que tu fichero no lee (análisis con imputación)."
+    "imputation_panel": "deduce las posiciones que tu fichero no lee (análisis con imputación).",
+    "cpic": "los alelos de cada gen, tu fenotipo y las recomendaciones para cada fármaco."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -480,16 +491,17 @@
     "No Known Disease Relationship": "sin relación conocida con enfermedad"
   },
   "base_used_in": {
-    "clinvar": "Salud (las variantes y su clasificación); más adelante, también Fármacos.",
+    "clinvar": "Salud (las variantes y su clasificación) y Fármacos (las variantes de respuesta a fármacos).",
     "clingen_validity": "Salud (herencia y solidez de la relación gen-enfermedad en cada resultado).",
     "orphanet": "Salud (nombres oficiales de las enfermedades en tu idioma).",
-    "genes": "Salud (en qué gen cae cada predicción de AlphaMissense o CADD).",
-    "thousand_genomes": "Salud (frecuencias para el semáforo de fiabilidad y situar ficheros de otro genoma de referencia); más adelante, Ascendencia y Riesgo poligénico.",
-    "gnomad_exomes": "Salud (frecuencias para el semáforo de fiabilidad).",
+    "genes": "Salud y Fármacos (en qué gen cae cada variante).",
+    "thousand_genomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad y situar ficheros de otro genoma de referencia); más adelante, Ascendencia y Riesgo poligénico.",
+    "gnomad_exomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad).",
     "alphamissense": "Salud (pestaña AlphaMissense y su puntuación en cada resultado).",
     "cadd": "Salud (pestaña CADD y su puntuación en cada resultado).",
-    "liftover": "Salud (situar tu fichero en GRCh37 para usar 1000 Genomes, gnomAD, AlphaMissense y CADD).",
-    "imputation_panel": "Salud («Analizar con imputación»); más adelante, todos los demás apartados."
+    "liftover": "Salud y Fármacos (situar tu fichero en GRCh37 para usar 1000 Genomes, gnomAD, AlphaMissense y CADD).",
+    "imputation_panel": "Salud y Fármacos («Analizar con imputación»); más adelante, el resto de apartados.",
+    "cpic": "Fármacos (tus genes, tu fenotipo y las recomendaciones para cada fármaco)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -501,7 +513,8 @@
     "alphamissense": "AlphaMissense es un modelo de inteligencia artificial que clasifica como probablemente patógenas o probablemente benignas las variantes que cambian un aminoácido de una proteína; publica predicciones para los 71 millones de cambios posibles de este tipo.",
     "cadd": "CADD es una herramienta que puntúa lo dañinos que pueden ser los cambios de una letra, las inserciones y las deleciones del genoma humano.",
     "liftover": "Los ficheros de cadenas liftOver de UCSC describen cómo se alinean dos ensamblajes del mismo genoma, para poder convertir coordenadas de uno a otro.",
-    "imputation_panel": "El proyecto 1000 Genomes creó un catálogo de la variación genética humana; sus genotipos fasados son el panel de referencia habitual para la imputación."
+    "imputation_panel": "El proyecto 1000 Genomes creó un catálogo de la variación genética humana; sus genotipos fasados son el panel de referencia habitual para la imputación.",
+    "cpic": "CPIC es un consorcio internacional que facilita el uso de las pruebas farmacogenéticas en la atención al paciente: publica guías revisadas por pares, basadas en la evidencia y libremente disponibles."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -664,6 +677,10 @@
     "imputation": {
       "title": "Imputación",
       "desc": "Haplotipos de referencia para deducir las posiciones que tu fichero no lee."
+    },
+    "pharmacogenomics": {
+      "title": "Genes y medicamentos",
+      "desc": "Cómo cambian los genes la respuesta a los medicamentos, y qué recomiendan las guías clínicas."
     }
   },
   "section_plan": {
@@ -750,5 +767,103 @@
     "print": "Imprimir o guardar en PDF",
     "report_for": "Informe de {{file}}",
     "empty": "Nada por aquí."
+  },
+  "drugs": {
+    "subtitle": "Cómo pueden cambiar tus variantes la respuesta a los medicamentos: eficacia, dosis y efectos adversos.",
+    "search": "Buscar fármaco o gen",
+    "cpic_intro": "Las guías de CPIC deducen de tu fichero los alelos de cada gen que interviene en los medicamentos (tu diplotipo), y de ahí tu fenotipo (por ejemplo, metabolizador lento). Para cada fármaco que depende de esos genes dan una recomendación de dosis o de alternativa, pensada para el médico que prescribe.",
+    "your_genes": "Tus genes",
+    "genes_intro": "Lo que se puede leer de cada gen en tu fichero. Un chip no lee todas las posiciones que definen los alelos: si falta alguna con efecto, el resultado va con dudas.",
+    "clinvar_intro": "Variantes que ClinVar clasifica como de respuesta a fármacos y que tu fichero lleva.",
+    "dpwg_intro": "Las guías del grupo neerlandés de farmacogenética (DPWG), que publica la asociación de farmacéuticos de los Países Bajos.",
+    "clinpgx_intro": "Las anotaciones clínicas de ClinPGx (antes PharmGKB): asociaciones entre una variante y un fármaco, con su nivel de evidencia.",
+    "coming": "Esta base se incorpora en el siguiente paso.",
+    "coverage_title": "Cobertura",
+    "coverage": "ClinVar tiene {{total}} entradas de respuesta a fármacos; tu fichero lleva {{found}}.",
+    "chip_limits": "Con un chip no se puede saber: CYP2D6 (depende de cuántas copias del gen tienes), los tipos de HLA y los genes del cromosoma X como G6PD. Para ellos hace falta una prueba específica.",
+    "diplotype": "Diplotipo {{diplotype}}",
+    "activity": "puntuación de actividad {{score}}",
+    "positions": "Posiciones leídas: {{read}} de {{total}}.",
+    "missing_one": "Falta en tu fichero {{count}} posición que define un alelo con efecto:",
+    "missing_other": "Faltan en tu fichero {{count}} posiciones que definen alelos con efecto:",
+    "guideline_link": "Guía de CPIC completa (en inglés)"
+  },
+  "strength": {
+    "Strong": "Fuerte",
+    "Moderate": "Moderada",
+    "Optional": "Opcional",
+    "No Recommendation": "Sin recomendación"
+  },
+  "strength_intro": {
+    "Strong": "Recomendaciones fuertes: las pruebas son sólidas y el beneficio de seguirlas claramente supera los riesgos.",
+    "Moderate": "Recomendaciones moderadas: el beneficio probablemente supera los riesgos, aunque las pruebas son menos sólidas.",
+    "Optional": "Recomendaciones opcionales: las pruebas son débiles o hay dudas razonables; queda a criterio del médico.",
+    "No Recommendation": "Sin recomendación: no hay pruebas suficientes para recomendar un cambio en un sentido u otro."
+  },
+  "call_note": {
+    "not_readable_from_chip": "No se puede determinar con un chip: necesita contar copias del gen, tipar el HLA o leer el cromosoma X.",
+    "no_positions_read": "Tu fichero no lee ninguna de las posiciones que definen sus alelos.",
+    "ambiguous": "Más de dos alelos encajan con tus lecturas: no se puede resolver la combinación.",
+    "missing_positions": "Tu fichero no lee todas las posiciones que definen alelos con efecto: podrías llevar alguno sin saberlo.",
+    "unseen_allele_types": "Algunos alelos son inserciones, deleciones o cambios estructurales que un chip no ve."
+  },
+  "cpic_pheno": {
+    "Normal Metabolizer": "Metabolizador normal",
+    "Intermediate Metabolizer": "Metabolizador intermedio",
+    "Poor Metabolizer": "Metabolizador lento",
+    "Rapid Metabolizer": "Metabolizador rápido",
+    "Ultrarapid Metabolizer": "Metabolizador ultrarrápido",
+    "Likely Intermediate Metabolizer": "Metabolizador probablemente intermedio",
+    "Likely Poor Metabolizer": "Metabolizador probablemente lento",
+    "Possible Intermediate Metabolizer": "Metabolizador posiblemente intermedio",
+    "Normal Function": "Función normal",
+    "Decreased Function": "Función disminuida",
+    "Possible Decreased Function": "Función posiblemente disminuida",
+    "Poor Function": "Función escasa",
+    "Increased Function": "Función aumentada",
+    "Indeterminate": "Indeterminado",
+    "Normal": "Normal",
+    "Deficient": "Deficiente",
+    "Deficient with CNSHA": "Deficiente con anemia hemolítica crónica",
+    "Variable": "Variable",
+    "Uncertain Susceptibility": "Susceptibilidad incierta",
+    "Malignant Hyperthermia Susceptibility": "Susceptible a hipertermia maligna",
+    "ivacaftor responsive in CF patients": "Responde a ivacaftor (en fibrosis quística)",
+    "ivacaftor non-responsive in CF patients": "No responde a ivacaftor (en fibrosis quística)",
+    "normal risk of aminoglycoside-induced hearing loss": "Riesgo normal de sordera por aminoglucósidos",
+    "increased risk of aminoglycoside-induced hearing loss": "Riesgo aumentado de sordera por aminoglucósidos",
+    "uncertain risk of aminoglycoside-induced hearing loss": "Riesgo incierto de sordera por aminoglucósidos"
+  },
+  "allele_function": {
+    "Normal function": "Función normal",
+    "Decreased function": "Función disminuida",
+    "No function": "Sin función",
+    "Increased function": "Función aumentada",
+    "Uncertain function": "Función incierta",
+    "Unknown function": "Función desconocida",
+    "ivacaftor responsive": "Responde a ivacaftor",
+    "ivacaftor non-responsive": "No responde a ivacaftor",
+    "Malignant Hyperthermia associated": "Asociado a hipertermia maligna"
+  },
+  "base_role_drugs": {
+    "clinvar": "las variantes de respuesta a fármacos y su clasificación.",
+    "cpic": "los alelos de cada gen, tu fenotipo y las recomendaciones para cada fármaco.",
+    "genes": "dónde está cada gen."
+  },
+  "population": {
+    "adults": "Adultos",
+    "pediatrics": "Niños",
+    "child40_adult": "Niños de más de 40 kg y adultos",
+    "upto1g": "Hasta 1 g al día",
+    "cbz_naive": "Sin tratamiento previo con carbamazepina",
+    "cbz_3m": "Con carbamazepina desde hace más de 3 meses",
+    "cbz_no_alt": "Carbamazepina sin alternativas",
+    "cvi_acs_pci": "Cardiovascular: síndrome coronario agudo o intervención coronaria percutánea",
+    "cvi_other": "Cardiovascular, sin síndrome coronario agudo ni intervención coronaria",
+    "nvi": "Neurovascular",
+    "oxc_naive": "Sin tratamiento previo con oxcarbazepina",
+    "oxc_3m": "Con oxcarbazepina desde hace más de 3 meses",
+    "pht_naive": "Sin tratamiento previo con fenitoína",
+    "pht_3m": "Con fenitoína desde hace más de 3 meses"
   }
 }

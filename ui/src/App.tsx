@@ -26,6 +26,7 @@ import { Badge, Button, Dialog } from "@/components/ui";
 import { NoticeText } from "@/components/Notice";
 import HomePage from "@/pages/Home";
 import HealthPage from "@/pages/Health";
+import DrugsPage from "@/pages/Drugs";
 import BasesPage from "@/pages/Bases";
 import SettingsPage from "@/pages/Settings";
 import GuidePage from "@/pages/Guide";
@@ -33,7 +34,7 @@ import GuidePage from "@/pages/Guide";
 /// The ten sections; only the ones with `page` are available yet.
 const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
   { key: "health", icon: Activity, page: "health" },
-  { key: "drugs", icon: Pill },
+  { key: "drugs", icon: Pill, page: "drugs" },
   { key: "polygenic", icon: LineChart },
   { key: "traits", icon: Sparkles },
   { key: "ancestry", icon: Globe2 },
@@ -118,6 +119,7 @@ export default function App() {
       <main className="min-w-0 flex-1 overflow-y-auto">
         {page === "home" && <HomePage />}
         {page === "health" && <HealthPage />}
+        {page === "drugs" && <DrugsPage />}
         {page === "bases" && <BasesPage />}
         {page === "settings" && <SettingsPage />}
         {page === "guide" && <GuidePage />}

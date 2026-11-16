@@ -22,11 +22,13 @@ struct Settings {
     notice_accepted: bool,
     /// Look for newer database versions when the program opens.
     check_updates_on_start: bool,
+    /// Keep the open file and its analysis on disk until another file is opened.
+    keep_analysis: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { language: String::new(), data_dir: String::new(), notice_accepted: false, check_updates_on_start: true }
+        Settings { language: String::new(), data_dir: String::new(), notice_accepted: false, check_updates_on_start: true, keep_analysis: false }
     }
 }
 
@@ -63,6 +65,15 @@ impl AppState {
         self.store.lock().unwrap().clone()
     }
 
+    /// The saved analysis, next to the settings.
+    fn saved_path(&self) -> PathBuf {
+        self.settings_path.with_file_name("saved-analysis.json")
+    }
+
+    fn forget_saved(&self) {
+        let _ = std::fs::remove_file(self.saved_path());
+    }
+
     fn save_settings(&self) -> R<()> {
         let s = self.settings.lock().unwrap().clone();
         if let Some(parent) = self.settings_path.parent() {
@@ -80,6 +91,7 @@ struct SettingsView {
     default_data_dir: String,
     notice_accepted: bool,
     check_updates_on_start: bool,
+    keep_analysis: bool,
     version: &'static str,
 }
 
@@ -92,6 +104,7 @@ fn get_settings(st: State<AppState>) -> SettingsView {
         default_data_dir: st.default_data_dir.display().to_string(),
         notice_accepted: s.notice_accepted,
         check_updates_on_start: s.check_updates_on_start,
+        keep_analysis: s.keep_analysis,
         version: env!("CARGO_PKG_VERSION"),
     }
 }
@@ -106,6 +119,42 @@ fn set_language(st: State<AppState>, language: String) -> R<()> {
 fn accept_notice(st: State<AppState>) -> R<()> {
     st.settings.lock().unwrap().notice_accepted = true;
     st.save_settings()
+}
+
+/// Keep the analysis on disk; turning it off deletes what was saved.
+#[tauri::command]
+fn set_keep_analysis(st: State<AppState>, enabled: bool) -> R<()> {
+    st.settings.lock().unwrap().keep_analysis = enabled;
+    if !enabled {
+        st.forget_saved();
+    }
+    st.save_settings()
+}
+
+/// Save the open file and its results, only when the person chose to keep them.
+#[tauri::command]
+fn save_analysis(st: State<AppState>, data: serde_json::Value) -> R<()> {
+    if !st.settings.lock().unwrap().keep_analysis {
+        return Ok(());
+    }
+    let json = serde_json::to_vec(&data).map_err(|e| UiError::new("disk", e))?;
+    let tmp = st.saved_path().with_extension("json.tmp");
+    std::fs::write(&tmp, json).map_err(|e| UiError::new("disk", e))?;
+    std::fs::rename(&tmp, st.saved_path()).map_err(|e| UiError::new("disk", e))
+}
+
+#[tauri::command]
+fn load_analysis(st: State<AppState>) -> Option<serde_json::Value> {
+    if !st.settings.lock().unwrap().keep_analysis {
+        return None;
+    }
+    let bytes = std::fs::read(st.saved_path()).ok()?;
+    serde_json::from_slice(&bytes).ok()
+}
+
+#[tauri::command]
+fn clear_analysis(st: State<AppState>) {
+    st.forget_saved();
 }
 
 #[tauri::command]
@@ -165,6 +214,8 @@ fn move_tree(from: &Path, to: &Path) -> std::io::Result<()> {
 #[derive(Serialize)]
 struct Opened {
     file_name: String,
+    /// Where it is, to open it again when the analysis is kept.
+    path: String,
     summary: Summary,
 }
 
@@ -184,12 +235,13 @@ async fn open_dna(st: State<'_, AppState>, path: String) -> R<Opened> {
     *st.genome.lock().unwrap() = Some(Arc::new(g));
     *st.imputed.lock().unwrap() = None;
     *st.file_name.lock().unwrap() = Some(file_name.clone());
-    Ok(Opened { file_name, summary })
+    Ok(Opened { file_name, path, summary })
 }
 
 /// Forget the file: nothing about it stays in memory.
 #[tauri::command]
 fn close_dna(st: State<AppState>) {
+    st.forget_saved();
     *st.genome.lock().unwrap() = None;
     *st.imputed.lock().unwrap() = None;
     *st.file_name.lock().unwrap() = None;
@@ -448,6 +500,23 @@ fn cancel_imputation(st: State<AppState>) {
 }
 
 #[tauri::command]
+async fn analyse_drugs(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_health::drugs::DrugsReport> {
+    let g = if imputed {
+        imputed_genome(&app, &st).await?
+    } else {
+        st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?
+    };
+    let store = st.store();
+    tauri::async_runtime::spawn_blocking(move || dna_health::drugs::analyse_drugs(&g, &store, &lang))
+        .await
+        .map_err(|e| UiError::new("analysis", e))?
+        .map_err(|e| match e {
+            dna_health::HealthError::MissingClinVar => UiError::new("missing_clinvar", e),
+            _ => UiError::new("analysis", e),
+        })
+}
+
+#[tauri::command]
 async fn analyse_health(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<HealthReport> {
     let g = if imputed {
         imputed_genome(&app, &st).await?
@@ -497,6 +566,10 @@ pub fn run() {
             set_language,
             accept_notice,
             set_check_updates,
+            set_keep_analysis,
+            save_analysis,
+            load_analysis,
+            clear_analysis,
             set_data_dir,
             open_dna,
             close_dna,
@@ -508,6 +581,7 @@ pub fn run() {
             set_base_folder,
             connect_base,
             analyse_health,
+            analyse_drugs,
             cancel_imputation,
         ])
         .run(tauri::generate_context!())

@@ -8,6 +8,7 @@ authors.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+serde_json.workspace = true
 dna-core.workspace = true
 dna-db.workspace = true
 serde.workspace = true

@@ -44,7 +44,13 @@
     "reading": "Reading…",
     "in_memory": "Kept in memory only while the program is open.",
     "close": "Close file",
-    "dna_files": "DNA files"
+    "dna_files": "DNA files",
+    "kept": "The analysis stays saved on this computer until you open another file, close this one or delete it.",
+    "keep": "Keep the analysis on this computer",
+    "keep_help": "When you close the program, the open file and its results are kept and are still there when you open it again. They are saved unencrypted in the program's settings folder. Opening another file or closing this one deletes what was kept; so does turning this option off.",
+    "forget": "Delete the kept analysis",
+    "forgotten": "Deleted. The file is still open: you can analyse it again.",
+    "missing": "The file is no longer where it was. You can see the kept results; to analyse again, open it again."
   },
   "summary": {
     "format": "Format",
@@ -124,7 +130,8 @@
     "alphamissense": "A prediction, by artificial intelligence, of whether each possible change of one amino acid in a protein is harmful. Only the changes it predicts as harmful are kept.",
     "cadd": "A score of how harmful each possible change of one DNA letter is likely to be. A very large download (85 GB) that takes hours to process; only the top 1 % (PHRED 20 or more) is kept.",
     "liftover": "Where each position of an older or newer reference build falls on GRCh37. Small; only needed if your file is not on GRCh37.",
-    "imputation_panel": "The phased genomes of 2,504 people (5,008 haplotypes) from 1000 Genomes, one file per chromosome (about 15 GB to download). Only the variants with a frequency of at least 0.5 % are kept (about 3 GB): rarer ones cannot be deduced reliably."
+    "imputation_panel": "The phased genomes of 2,504 people (5,008 haplotypes) from 1000 Genomes, one file per chromosome (about 15 GB to download). Only the variants with a frequency of at least 0.5 % are kept (about 3 GB): rarer ones cannot be deduced reliably.",
+    "cpic": "The alleles of each gene involved in medicines, their function, the phenotype of each combination and the dose or alternative recommendation for each medicine."
   },
   "settings": {
     "title": "Settings",
@@ -431,7 +438,8 @@
     "cadd_grch38": "CADD (GRCh38)",
     "liftover_grch36": "Build equivalences GRCh36 → GRCh37",
     "liftover_grch38": "Build equivalences GRCh38 → GRCh37",
-    "imputation_panel": "Imputation panel (1000 Genomes)"
+    "imputation_panel": "Imputation panel (1000 Genomes)",
+    "cpic": "CPIC: pharmacogenetics guidelines"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -443,7 +451,8 @@
     "alphamissense": "Google DeepMind",
     "cadd": "University of Washington, HudsonAlpha Institute and Berlin Institute of Health",
     "liftover": "UCSC Genome Browser",
-    "imputation_panel": "International Genome Sample Resource (1000 Genomes Project)"
+    "imputation_panel": "International Genome Sample Resource (1000 Genomes Project)",
+    "cpic": "Clinical Pharmacogenetics Implementation Consortium"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -455,7 +464,8 @@
     "alphamissense": "CC BY-NC-SA 4.0 (non-commercial)",
     "cadd": "free for non-commercial use",
     "liftover": "free use",
-    "imputation_panel": "free use, no restrictions"
+    "imputation_panel": "free use, no restrictions",
+    "cpic": "CC0 (public domain)"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -468,7 +478,8 @@
     "alphamissense": "predictions of harmful protein changes (own tab).",
     "cadd": "harm scores (own tab, and in every result).",
     "liftover": "places your file on GRCh37, the build of the frequency and prediction databases.",
-    "imputation_panel": "deduces the positions your file does not read (analysis with imputation)."
+    "imputation_panel": "deduces the positions your file does not read (analysis with imputation).",
+    "cpic": "the alleles of each gene, your phenotype and the recommendations for each medicine."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -480,16 +491,17 @@
     "No Known Disease Relationship": "no known disease relationship"
   },
   "base_used_in": {
-    "clinvar": "Health (the variants and their classification); later also Medicines.",
+    "clinvar": "Health (variants and their classification) and Medicines (drug-response variants).",
     "clingen_validity": "Health (inheritance and gene-disease evidence in every result).",
     "orphanet": "Health (official disease names in your language).",
-    "genes": "Health (which gene each AlphaMissense or CADD prediction falls in).",
-    "thousand_genomes": "Health (frequencies for the reliability traffic light, and placing files on other reference builds); later Ancestry and Polygenic risk.",
-    "gnomad_exomes": "Health (frequencies for the reliability traffic light).",
+    "genes": "Health and Medicines (which gene each variant falls in).",
+    "thousand_genomes": "Health and Medicines (frequencies for the reliability traffic light and placing files from another reference genome); later, Ancestry and Polygenic risk.",
+    "gnomad_exomes": "Health and Medicines (frequencies for the reliability traffic light).",
     "alphamissense": "Health (AlphaMissense tab, and its score in every result).",
     "cadd": "Health (CADD tab, and its score in every result).",
-    "liftover": "Health (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense and CADD).",
-    "imputation_panel": "Health (“Analyse with imputation”); later, every other analysis."
+    "liftover": "Health and Medicines (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense and CADD).",
+    "imputation_panel": "Health and Medicines (“Analyse with imputation”); later, the other sections.",
+    "cpic": "Medicines (your genes, your phenotype and the recommendations for each medicine)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -501,7 +513,8 @@
     "alphamissense": "AlphaMissense is an artificial intelligence model that classifies the variants that change one amino acid of a protein as likely pathogenic or likely benign; it publishes predictions for all 71 million possible changes of this kind.",
     "cadd": "CADD is a tool that scores how harmful single-letter changes, insertions and deletions in the human genome are likely to be.",
     "liftover": "The UCSC liftOver chain files describe how two assemblies of the same genome line up, so that coordinates can be converted between them.",
-    "imputation_panel": "The 1000 Genomes Project built a catalogue of human genetic variation; its phased genotypes are the usual reference panel for imputation."
+    "imputation_panel": "The 1000 Genomes Project built a catalogue of human genetic variation; its phased genotypes are the usual reference panel for imputation.",
+    "cpic": "CPIC is an international consortium that facilitates the use of pharmacogenetic tests for patient care: it publishes peer-reviewed, evidence-based, freely available guidelines."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -664,6 +677,10 @@
     "imputation": {
       "title": "Imputation",
       "desc": "Reference haplotypes to deduce the positions your file does not read."
+    },
+    "pharmacogenomics": {
+      "title": "Genes and medicines",
+      "desc": "How genes change the response to medicines, and what clinical guidelines recommend."
     }
   },
   "section_plan": {
@@ -750,5 +767,103 @@
     "print": "Print or save as PDF",
     "report_for": "Report for {{file}}",
     "empty": "Nothing here."
+  },
+  "drugs": {
+    "subtitle": "How your variants may change the response to medicines: efficacy, dose and side effects.",
+    "search": "Search medicine or gene",
+    "cpic_intro": "CPIC guidelines work out from your file the alleles of each gene involved in medicines (your diplotype), and from that your phenotype (for example, poor metabolizer). For each medicine that depends on those genes they give a dose or alternative recommendation, meant for the prescribing doctor.",
+    "your_genes": "Your genes",
+    "genes_intro": "What can be read of each gene in your file. A chip does not read every position that defines the alleles: if one with an effect is missing, the result is doubtful.",
+    "clinvar_intro": "Variants ClinVar classifies as drug response that your file carries.",
+    "dpwg_intro": "The guidelines of the Dutch Pharmacogenetics Working Group (DPWG), published by the Royal Dutch Pharmacists Association.",
+    "clinpgx_intro": "ClinPGx (formerly PharmGKB) clinical annotations: associations between a variant and a medicine, with their level of evidence.",
+    "coming": "This database is added in the next step.",
+    "coverage_title": "Coverage",
+    "coverage": "ClinVar has {{total}} drug-response entries; your file carries {{found}}.",
+    "chip_limits": "A chip cannot tell: CYP2D6 (it depends on how many copies of the gene you have), HLA types and X-chromosome genes such as G6PD. These need a dedicated test.",
+    "diplotype": "Diplotype {{diplotype}}",
+    "activity": "activity score {{score}}",
+    "positions": "Positions read: {{read}} of {{total}}.",
+    "missing_one": "Your file lacks {{count}} position that defines an allele with an effect:",
+    "missing_other": "Your file lacks {{count}} positions that define alleles with an effect:",
+    "guideline_link": "Full CPIC guideline"
+  },
+  "strength": {
+    "Strong": "Strong",
+    "Moderate": "Moderate",
+    "Optional": "Optional",
+    "No Recommendation": "No recommendation"
+  },
+  "strength_intro": {
+    "Strong": "Strong recommendations: the evidence is solid and the benefit of following them clearly outweighs the risks.",
+    "Moderate": "Moderate recommendations: the benefit probably outweighs the risks, though the evidence is less solid.",
+    "Optional": "Optional recommendations: the evidence is weak or there is reasonable doubt; it is up to the doctor.",
+    "No Recommendation": "No recommendation: there is not enough evidence to recommend a change either way."
+  },
+  "call_note": {
+    "not_readable_from_chip": "Cannot be determined with a chip: it needs counting gene copies, HLA typing or reading the X chromosome.",
+    "no_positions_read": "Your file reads none of the positions that define its alleles.",
+    "ambiguous": "More than two alleles fit your readings: the combination cannot be resolved.",
+    "missing_positions": "Your file does not read every position that defines alleles with an effect: you could carry one without knowing.",
+    "unseen_allele_types": "Some alleles are insertions, deletions or structural changes a chip cannot see."
+  },
+  "cpic_pheno": {
+    "Normal Metabolizer": "Normal metabolizer",
+    "Intermediate Metabolizer": "Intermediate metabolizer",
+    "Poor Metabolizer": "Poor metabolizer",
+    "Rapid Metabolizer": "Rapid metabolizer",
+    "Ultrarapid Metabolizer": "Ultrarapid metabolizer",
+    "Likely Intermediate Metabolizer": "Likely intermediate metabolizer",
+    "Likely Poor Metabolizer": "Likely poor metabolizer",
+    "Possible Intermediate Metabolizer": "Possible intermediate metabolizer",
+    "Normal Function": "Normal function",
+    "Decreased Function": "Decreased function",
+    "Possible Decreased Function": "Possible decreased function",
+    "Poor Function": "Poor function",
+    "Increased Function": "Increased function",
+    "Indeterminate": "Indeterminate",
+    "Normal": "Normal",
+    "Deficient": "Deficient",
+    "Deficient with CNSHA": "Deficient with chronic haemolytic anaemia",
+    "Variable": "Variable",
+    "Uncertain Susceptibility": "Uncertain susceptibility",
+    "Malignant Hyperthermia Susceptibility": "Malignant hyperthermia susceptibility",
+    "ivacaftor responsive in CF patients": "Responds to ivacaftor (in cystic fibrosis)",
+    "ivacaftor non-responsive in CF patients": "Does not respond to ivacaftor (in cystic fibrosis)",
+    "normal risk of aminoglycoside-induced hearing loss": "Normal risk of aminoglycoside-induced hearing loss",
+    "increased risk of aminoglycoside-induced hearing loss": "Increased risk of aminoglycoside-induced hearing loss",
+    "uncertain risk of aminoglycoside-induced hearing loss": "Uncertain risk of aminoglycoside-induced hearing loss"
+  },
+  "allele_function": {
+    "Normal function": "Normal function",
+    "Decreased function": "Decreased function",
+    "No function": "No function",
+    "Increased function": "Increased function",
+    "Uncertain function": "Uncertain function",
+    "Unknown function": "Unknown function",
+    "ivacaftor responsive": "Responds to ivacaftor",
+    "ivacaftor non-responsive": "Does not respond to ivacaftor",
+    "Malignant Hyperthermia associated": "Associated with malignant hyperthermia"
+  },
+  "base_role_drugs": {
+    "clinvar": "the drug-response variants and their classification.",
+    "cpic": "the alleles of each gene, your phenotype and the recommendations for each medicine.",
+    "genes": "where each gene is."
+  },
+  "population": {
+    "adults": "Adults",
+    "pediatrics": "Children",
+    "child40_adult": "Children over 40 kg and adults",
+    "upto1g": "Up to 1 g a day",
+    "cbz_naive": "Not treated with carbamazepine before",
+    "cbz_3m": "On carbamazepine for more than 3 months",
+    "cbz_no_alt": "Carbamazepine with no alternatives",
+    "cvi_acs_pci": "Cardiovascular: acute coronary syndrome or percutaneous coronary intervention",
+    "cvi_other": "Cardiovascular, without acute coronary syndrome or coronary intervention",
+    "nvi": "Neurovascular",
+    "oxc_naive": "Not treated with oxcarbazepine before",
+    "oxc_3m": "On oxcarbazepine for more than 3 months",
+    "pht_naive": "Not treated with phenytoin before",
+    "pht_3m": "On phenytoin for more than 3 months"
   }
 }

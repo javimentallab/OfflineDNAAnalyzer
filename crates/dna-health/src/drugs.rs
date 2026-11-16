@@ -1,0 +1,62 @@
+//! Medicines section: how your variants change the response to medicines. For now the
+//! drug-response entries of ClinVar; CPIC and DPWG come next.
+
+use crate::findings::{self, Category, Finding, MatchOptions};
+use crate::genes::{gene_infos, GeneInfo};
+use crate::names::Namer;
+use crate::{load_clinvar_rows, load_inheritance, pick_clinvar, BaseUse, HealthError};
+use dna_core::{Build, Format, Genome};
+use dna_db::Store;
+use serde::Serialize;
+use std::collections::HashSet;
+
+#[derive(Clone, Debug, Serialize)]
+pub struct DrugsReport {
+    pub clinvar_version: String,
+    pub matched_by_rsid: bool,
+    pub chip: bool,
+    /// ClinVar entries classified as drug response that your file carries.
+    pub findings: Vec<Finding>,
+    /// Drug-response positions in ClinVar, and how many your file reads.
+    pub drug_total: u64,
+    pub genes: Vec<GeneInfo>,
+    pub bases_used: Vec<BaseUse>,
+    pub imputed_positions: u64,
+    /// CPIC: your pharmacogenes and the recommendations for the medicines that depend on them.
+    pub cpic: crate::cpic::CpicResult,
+    pub cpic_installed: bool,
+}
+
+pub fn analyse_drugs(g: &Genome, store: &Store, lang: &str) -> Result<DrugsReport, HealthError> {
+    let (id, db_build) = pick_clinvar(store, g.build).ok_or(HealthError::MissingClinVar)?;
+    let conn = store.open(id)?.ok_or(HealthError::MissingClinVar)?;
+    let inh = load_inheritance(store)?;
+    let orpha_id = format!("orphanet_{lang}");
+    let namer = Namer::new(lang, if dna_db::catalog::source(&orpha_id).is_some() { store.open(&orpha_id)? } else { None });
+    let acmg = HashSet::new();
+    let skip = HashSet::new();
+    let opt = MatchOptions { drugs: true, db_build, acmg: &acmg, skip_rsids: &skip };
+    let rows = load_clinvar_rows(&conn, store, db_build)?;
+    let drug_total = rows.iter().filter(|r| Category::from_clinvar(&r.sig) == Category::DrugResponse).count() as u64;
+    let (findings, _) = findings::match_rows(g, rows.into_iter(), &inh, &namer, &opt);
+    let suffix = if db_build == Build::GRCh38 { "grch38" } else { "grch37" };
+    let genes = gene_infos(store, suffix, &findings, &[], &[], &inh, &namer);
+    let mut bases_used = vec![BaseUse { id: id.to_string(), version: store.installed(id).map(|i| i.version).unwrap_or_default() }];
+    for extra in ["cpic".to_string(), "thousand_genomes".to_string(), "gnomad_exomes".to_string(), format!("genes_{suffix}"), "imputation_panel".to_string()] {
+        if store.is_current(&extra) && (extra != "imputation_panel" || g.imputed_count() > 0) {
+            bases_used.push(BaseUse { id: extra.clone(), version: store.installed(&extra).map(|i| i.version).unwrap_or_default() });
+        }
+    }
+    Ok(DrugsReport {
+        clinvar_version: store.installed(id).map(|i| i.version).unwrap_or_default(),
+        matched_by_rsid: g.build != db_build,
+        chip: g.format != Format::Vcf,
+        findings,
+        drug_total,
+        genes,
+        bases_used,
+        imputed_positions: g.imputed_count() as u64,
+        cpic: crate::cpic::analyse(g, store, lang),
+        cpic_installed: store.is_current("cpic"),
+    })
+}

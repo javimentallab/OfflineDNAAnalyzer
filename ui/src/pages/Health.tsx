@@ -428,7 +428,7 @@ export default function HealthPage() {
 }
 
 
-function FindingCard({ f }: { f: Finding }) {
+export function FindingCard({ f }: { f: Finding }) {
   const { t } = useTranslation();
   // Only what ClinVar says; ClinGen, frequencies and predictions are in their own tabs.
   return (
