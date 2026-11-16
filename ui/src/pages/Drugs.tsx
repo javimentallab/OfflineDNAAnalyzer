@@ -2,13 +2,13 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
-import { api, isUiError, type ClinPgxFinding, type DpwgFinding, type DrugRecommendation, type DrugsReport, type GeneCall } from "@/lib/api";
+import { type ClinPgxFinding, type DpwgFinding, type DrugRecommendation, type DrugsReport, type GeneCall } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, useImputeProgress } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
 import { FindingCard } from "@/pages/Health";
 
@@ -60,14 +60,14 @@ function phenotypeLabel(p: string | null, t: (k: string, o?: Record<string, unkn
 export default function DrugsPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const { opened, setPage, bases, drugs, setDrugs } = useApp();
-  const [imputing, setImputing] = useImputeProgress();
-  const [busy, setBusy] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
+  const { opened, setPage, bases, drugs, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
+  const busy = !!running.drugs;
+  const imputing = running.drugs === "imputed" ? imputingAll : null;
+  const err = analysisErrors.drugs;
+  const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   const [query, setQuery] = React.useState("");
   const [followed, setFollowed] = React.useState<string | null>(null);
   const [topTab, setTopTab] = React.useState("cpic");
-  const [analysedLang, setAnalysedLang] = React.useState(lng);
 
   const build = opened?.summary.build;
   const suffix = build === "GRCh38" ? "grch38" : "grch37";
@@ -76,31 +76,9 @@ export default function DrugsPage() {
   const ready = needed.every((b) => b.current || (b.source.id.startsWith("clinvar") && bases.some((x) => x.source.id.startsWith("clinvar") && x.current)));
   const panelReady = !!bases.find((b) => b.source.id === "imputation_panel")?.current;
 
-  React.useEffect(() => {
-    if (drugs && analysedLang !== lng) setDrugs(null);
-  }, [lng, analysedLang, drugs, setDrugs]);
-
   const analyse = (mode: "normal" | "imputed") => {
     if (!opened || !ready || busy) return;
-    setDrugs(null);
-    setBusy(true);
-    setError(null);
-    const imputed = mode === "imputed";
-    if (imputed) setImputing({ done: 0, total: 22 });
-    const lang = lng;
-    api
-      .analyseDrugs(lang, imputed)
-      .then((d) => {
-        setAnalysedLang(lang);
-        setDrugs(d);
-      })
-      .catch((e) => {
-        if (!(isUiError(e) && e.code === "cancelled")) setError(isUiError(e) ? t(`error.${e.code}`) : String(e));
-      })
-      .finally(() => {
-        setBusy(false);
-        setImputing(null);
-      });
+    run("drugs", mode);
   };
 
   const q = query.trim().toLowerCase();

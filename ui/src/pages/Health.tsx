@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { api, isUiError, type ClassicResult, type Finding, type HealthReport, type Prediction } from "@/lib/api";
+import { type ClassicResult, type Finding, type HealthReport, type Prediction } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import {
@@ -18,23 +18,23 @@ import { ConditionList, ReliabilityBadge, ResultCard, conditionLabel } from "@/c
 import { BaseCard, family } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_LEVELS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, useImputeProgress } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro } from "@/components/Section";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
 
 export default function HealthPage() {
   const { t, i18n } = useTranslation();
-  const { opened, setPage, bases, health, setHealth, setHealthMode } = useApp();
-  const [imputing, setImputing] = useImputeProgress();
+  const { opened, setPage, bases, health, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
   const lng = i18n.language;
-  const [busy, setBusy] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
+  const busy = !!running.health;
+  const imputing = running.health === "imputed" ? imputingAll : null;
+  const err = analysisErrors.health;
+  const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   const [query, setQuery] = React.useState("");
   // A gene followed across every database tab.
   const [followed, setFollowed] = React.useState<string | null>(null);
   const [topTab, setTopTab] = React.useState("clinvar");
-  const [analysedLang, setAnalysedLang] = React.useState(lng);
 
   const build = opened?.summary.build;
   const clinvarId = build === "GRCh38" ? "clinvar_grch38" : "clinvar_grch37";
@@ -43,36 +43,12 @@ export default function HealthPage() {
   const needed = bases.filter((b) => b.source.id === clinvarId || b.source.id === "clingen_validity" || b.source.id === orphanetId);
   const ready = bases.some((b) => b.source.id.startsWith("clinvar") && b.current) && needed.every((b) => b.current || b.source.id.startsWith("clinvar"));
 
-  React.useEffect(() => {
-    // Disease names depend on the language: the old results go away until the user analyses again.
-    if (health && analysedLang !== lng) setHealth(null);
-  }, [lng, analysedLang, health, setHealth]);
-
   const panel = bases.find((b) => b.source.id === "imputation_panel");
   const panelReady = !!panel?.current;
   // Nothing runs until the user chooses how to analyse.
   const analyse = (mode: "normal" | "imputed") => {
     if (!opened || !ready || busy) return;
-    setHealthMode(mode);
-    setHealth(null);
-    setBusy(true);
-    setError(null);
-    const lang = lng;
-    const imputed = mode === "imputed";
-    if (imputed) setImputing({ done: 0, total: 22 });
-    api
-      .analyseHealth(lang, imputed)
-      .then((h) => {
-        setAnalysedLang(lang);
-        setHealth(h);
-      })
-      .catch((e) => {
-        if (!(isUiError(e) && e.code === "cancelled")) setError(isUiError(e) ? t(`error.${e.code}`) : String(e));
-      })
-      .finally(() => {
-        setBusy(false);
-        setImputing(null);
-      });
+    run("health", mode);
   };
 
   const q = query.trim().toLowerCase();

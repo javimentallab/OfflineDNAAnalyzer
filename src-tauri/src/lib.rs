@@ -41,6 +41,8 @@ struct AppState {
     /// The open file with the deduced positions added, once imputed.
     imputed: Mutex<Option<Arc<Genome>>>,
     impute_cancel: Arc<AtomicBool>,
+    /// Held while imputing, so analyses started together share one imputation.
+    impute_lock: tokio::sync::Mutex<()>,
     file_name: Mutex<Option<String>>,
     jobs: Mutex<HashMap<String, Arc<AtomicBool>>>,
 }
@@ -465,6 +467,11 @@ async fn imputed_genome(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Geno
     if let Some(g) = st.imputed.lock().unwrap().clone() {
         return Ok(g);
     }
+    let _one_at_a_time = st.impute_lock.lock().await;
+    // Another analysis may have imputed it while this one waited.
+    if let Some(g) = st.imputed.lock().unwrap().clone() {
+        return Ok(g);
+    }
     let g = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
     let store = st.store();
     let cancel = st.impute_cancel.clone();
@@ -625,6 +632,7 @@ pub fn run() {
                 genome: Mutex::new(None),
                 imputed: Mutex::new(None),
                 impute_cancel: Arc::new(AtomicBool::new(false)),
+                impute_lock: tokio::sync::Mutex::new(()),
                 file_name: Mutex::new(None),
                 jobs: Mutex::new(HashMap::new()),
             });

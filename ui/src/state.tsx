@@ -1,8 +1,15 @@
 import * as React from "react";
 import i18n from "i18next";
-import { api, REPORT_VERSION, type BaseProgress, type BaseView, type DrugsReport, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
+import { api, isUiError, REPORT_VERSION, type BaseProgress, type BaseView, type DrugsReport, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
 
 export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide";
+export type Section = "health" | "drugs";
+export type Mode = "normal" | "imputed";
+/// An analysis that failed: error code and technical detail.
+export interface AnalysisError {
+  code: string;
+  detail: string;
+}
 
 interface AppState {
   settings: Settings | null;
@@ -26,6 +33,13 @@ interface AppState {
   setHealthMode: (m: "normal" | "imputed") => void;
   /// Delete the kept analysis and the results on screen; the file stays open.
   forgetAnalysis: () => Promise<void>;
+  /// Analyses run here, not in the pages: several at once, and they go on while the
+  /// person looks at another page.
+  analyse: (section: Section, mode: Mode) => void;
+  running: Partial<Record<Section, Mode>>;
+  analysisErrors: Partial<Record<Section, AnalysisError>>;
+  /// Chromosomes deduced so far, while an imputation runs.
+  imputing: { done: number; total: number } | null;
 }
 
 // Kept on window so a hot reload of this file during development reuses the same context
@@ -56,6 +70,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [health, setHealth] = React.useState<HealthReport | null>(null);
   const [drugs, setDrugs] = React.useState<DrugsReport | null>(null);
   const [healthMode, setHealthMode] = React.useState<"normal" | "imputed">("normal");
+  const [running, setRunning] = React.useState<Partial<Record<Section, Mode>>>({});
+  const [analysisErrors, setAnalysisErrors] = React.useState<Partial<Record<Section, AnalysisError>>>({});
+  const [imputing, setImputing] = React.useState<{ done: number; total: number } | null>(null);
+  // Language each result was made in: names and texts depend on it.
+  const resultLang = React.useRef<Partial<Record<Section, string>>>({});
 
   const reloadSettings = React.useCallback(async () => setSettings(await api.getSettings()), []);
   const reloadBases = React.useCallback(async () => setBases(await api.listBases()), []);
@@ -73,6 +92,62 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setHealth(null);
     setDrugs(null);
     setHealthMode("normal");
+    setAnalysisErrors({});
+  }, []);
+
+  const analyse = React.useCallback((section: Section, mode: Mode) => {
+    const imputed = mode === "imputed";
+    const lang = i18n.language;
+    setRunning((r) => {
+      if (r[section]) return r;
+      setAnalysisErrors((e) => ({ ...e, [section]: undefined }));
+      if (section === "health") {
+        setHealthMode(mode);
+        setHealth(null);
+      } else {
+        setDrugs(null);
+      }
+      if (imputed) setImputing((p) => p ?? { done: 0, total: 22 });
+      const job = section === "health" ? api.analyseHealth(lang, imputed) : api.analyseDrugs(lang, imputed);
+      void job
+        .then((res) => {
+          resultLang.current[section] = lang;
+          if (section === "health") setHealth(res as HealthReport);
+          else setDrugs(res as DrugsReport);
+        })
+        .catch((e) => {
+          if (isUiError(e) && e.code === "cancelled") return;
+          setAnalysisErrors((x) => ({ ...x, [section]: isUiError(e) ? { code: e.code, detail: e.detail } : { code: "analysis", detail: String(e) } }));
+        })
+        .finally(() => {
+          setRunning((cur) => {
+            const next = { ...cur };
+            delete next[section];
+            if (!Object.values(next).includes("imputed")) setImputing(null);
+            return next;
+          });
+        });
+      return { ...r, [section]: mode };
+    });
+  }, []);
+
+  // Progress of the imputation, shared by every analysis that waits for it.
+  React.useEffect(() => {
+    const un = api.onImputeProgress((p) => setImputing(p));
+    return () => {
+      void un.then((f) => f());
+    };
+  }, []);
+
+  // Names and texts depend on the language: results in another one go away until the
+  // person analyses again.
+  React.useEffect(() => {
+    const on = (l: string) => {
+      if (resultLang.current.health && resultLang.current.health !== l) setHealth(null);
+      if (resultLang.current.drugs && resultLang.current.drugs !== l) setDrugs(null);
+    };
+    i18n.on("languageChanged", on);
+    return () => i18n.off("languageChanged", on);
   }, []);
 
   // The kept analysis is restored once, before anything is saved again.
@@ -96,6 +171,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           const usable = saved.lang === i18n.language && saved.reports === REPORT_VERSION;
           setHealth(usable ? saved.health : null);
           setDrugs(usable ? saved.drugs : null);
+          if (usable) resultLang.current = { health: saved.lang, drugs: saved.lang };
           setHealthMode(saved.healthMode ?? "normal");
         }
       } finally {
@@ -155,6 +231,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     healthMode,
     setHealthMode,
     forgetAnalysis,
+    analyse,
+    running,
+    analysisErrors,
+    imputing,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
