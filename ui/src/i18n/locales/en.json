@@ -115,7 +115,8 @@
     "thousand_genomes": "How often each variant appears in 2,504 people from 26 populations on five continents. Only variants seen at least a few times are kept.",
     "gnomad_exomes": "How often each variant appears in the protein-coding part of the genome of 125,748 people. A very large download (63 GB) that takes hours to process; only the frequencies are kept (about 600 MB).",
     "alphamissense": "A prediction, by artificial intelligence, of whether each possible change of one amino acid in a protein is harmful. Only the changes it predicts as harmful are kept.",
-    "cadd": "A score of how harmful each possible change of one DNA letter is likely to be. A very large download (85 GB) that takes hours to process; only the top 1 % (PHRED 20 or more) is kept."
+    "cadd": "A score of how harmful each possible change of one DNA letter is likely to be. A very large download (85 GB) that takes hours to process; only the top 1 % (PHRED 20 or more) is kept.",
+    "liftover": "Where each position of an older or newer reference build falls on GRCh37. Small; only needed if your file is not on GRCh37."
   },
   "settings": {
     "title": "Settings",
@@ -417,7 +418,9 @@
     "alphamissense_grch37": "AlphaMissense (GRCh37)",
     "alphamissense_grch38": "AlphaMissense (GRCh38)",
     "cadd_grch37": "CADD (GRCh37)",
-    "cadd_grch38": "CADD (GRCh38)"
+    "cadd_grch38": "CADD (GRCh38)",
+    "liftover_grch36": "Build equivalences GRCh36 → GRCh37",
+    "liftover_grch38": "Build equivalences GRCh38 → GRCh37"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -427,7 +430,8 @@
     "thousand_genomes": "International Genome Sample Resource (1000 Genomes Project)",
     "gnomad_exomes": "Broad Institute",
     "alphamissense": "Google DeepMind",
-    "cadd": "University of Washington, HudsonAlpha Institute and Berlin Institute of Health"
+    "cadd": "University of Washington, HudsonAlpha Institute and Berlin Institute of Health",
+    "liftover": "UCSC Genome Browser"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -437,7 +441,8 @@
     "thousand_genomes": "free use, no restrictions",
     "gnomad_exomes": "CC0 1.0",
     "alphamissense": "CC BY-NC-SA 4.0 (non-commercial)",
-    "cadd": "free for non-commercial use"
+    "cadd": "free for non-commercial use",
+    "liftover": "free use"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -448,7 +453,8 @@
     "thousand_genomes": "how often each variant appears in the population; it also places files on other reference builds.",
     "gnomad_exomes": "how often each variant appears in the population (preferred over 1000 Genomes).",
     "alphamissense": "predictions of harmful protein changes (own tab).",
-    "cadd": "harm scores (own tab, and in every result)."
+    "cadd": "harm scores (own tab, and in every result).",
+    "liftover": "places your file on GRCh37, the build of the frequency and prediction databases."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -467,7 +473,8 @@
     "thousand_genomes": "Health (frequencies for the reliability traffic light, and placing files on other reference builds); later Ancestry and Polygenic risk.",
     "gnomad_exomes": "Health (frequencies for the reliability traffic light).",
     "alphamissense": "Health (AlphaMissense tab, and its score in every result).",
-    "cadd": "Health (CADD tab, and its score in every result)."
+    "cadd": "Health (CADD tab, and its score in every result).",
+    "liftover": "Health (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense and CADD)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -477,7 +484,8 @@
     "thousand_genomes": "The 1000 Genomes Project built a catalogue of common human genetic variation from people who agreed to share their data openly.",
     "gnomad_exomes": "gnomAD is a resource built by an international coalition of researchers that brings together and harmonises exome and genome sequencing data from many large projects, and shares summary data with the scientific community.",
     "alphamissense": "AlphaMissense is an artificial intelligence model that classifies the variants that change one amino acid of a protein as likely pathogenic or likely benign; it publishes predictions for all 71 million possible changes of this kind.",
-    "cadd": "CADD is a tool that scores how harmful single-letter changes, insertions and deletions in the human genome are likely to be."
+    "cadd": "CADD is a tool that scores how harmful single-letter changes, insertions and deletions in the human genome are likely to be.",
+    "liftover": "The UCSC liftOver chain files describe how two assemblies of the same genome line up, so that coordinates can be converted between them."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -485,7 +493,7 @@
     "cadd": "Changes in your file with a CADD score of 30 or more (the 0.1 % most harmful), only in genes with a proven disease (ClinGen), not common, and not already in ClinVar or AlphaMissense."
   },
   "prediction": {
-    "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{shown}} shown (disease genes, not common).",
+    "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
     "fair_intro": "Predictions on variants that are not rare, or read from sequencing. A prediction is never as reliable as a clinical classification.",
     "am_score": "AlphaMissense: {{score}} of 1",
     "cadd_score": "CADD: {{score}} PHRED",

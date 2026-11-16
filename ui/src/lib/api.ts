@@ -195,6 +195,7 @@ export interface HealthReport {
 export interface PredictionSummary {
   sites: number;
   flagged: number;
+  discarded: number;
   installed: boolean;
   build: string | null;
 }

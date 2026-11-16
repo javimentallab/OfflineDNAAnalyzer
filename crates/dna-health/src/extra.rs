@@ -47,7 +47,7 @@ pub fn frequencies(store: &Store, wanted: &[(u8, u32)]) -> Frequencies {
 }
 
 /// Where each called single-base variant of the file sits on `build`: directly when the
-/// file is on that build, or through its rsid and 1000 Genomes for GRCh37.
+/// file is on that build, or moved to GRCh37 with the UCSC chain of the file's build.
 pub fn sites_on(g: &Genome, store: &Store, build: Build) -> Vec<(u8, u32, usize)> {
     let called = |i: usize| {
         let v = &g.variants[i];
@@ -61,16 +61,18 @@ pub fn sites_on(g: &Genome, store: &Store, build: Build) -> Vec<(u8, u32, usize)
             }
         }
     } else if build == Build::GRCh37 {
-        let Ok(Some(mut r)) = store.table("thousand_genomes") else { return out };
-        let by_rsid: HashMap<u32, usize> =
-            g.variants.iter().enumerate().filter(|(i, v)| v.rsid.is_some() && called(*i)).map(|(i, v)| (v.rsid.unwrap(), i)).collect();
-        let mut seen = HashSet::new();
-        while let Ok(Some((c, p, _, _))) = r.next_key() {
-            if let Some(rs) = r.text_number() {
-                if let Some(&i) = by_rsid.get(&rs) {
-                    if g.variants[i].chrom.index() == c && seen.insert(i) {
-                        out.push((c, p, i));
-                    }
+        let chain = match g.build {
+            Build::GRCh36 => "liftover_grch36",
+            Build::GRCh38 => "liftover_grch38",
+            _ => return out,
+        };
+        let Some(lift) = store.open(chain).ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok()) else {
+            return out;
+        };
+        for (i, v) in g.variants.iter().enumerate() {
+            if called(i) {
+                if let Some((c, p)) = lift.map(v.chrom.index(), v.pos) {
+                    out.push((c, p, i));
                 }
             }
         }
@@ -120,6 +122,9 @@ pub struct PredictionSummary {
     pub sites: u64,
     /// Of those, how many the predictor flags (before keeping only disease genes).
     pub flagged: u64,
+    /// Chip readings dropped as unreadable: strand-ambiguous pairs (A/T, C/G) and two
+    /// copies of a rare variant, which on a chip is almost always a reading error.
+    pub discarded: u64,
     pub installed: bool,
     pub build: Option<String>,
 }
@@ -231,6 +236,15 @@ pub fn predictions(
             }
             let freq = freqs.map.get(&(r.chrom, r.pos, r.alt)).copied();
             if freq.is_some_and(|(f, _)| f >= 0.01) {
+                return;
+            }
+            let palindromic = matches!((reference, alternate), ("A", "T") | ("T", "A") | ("C", "G") | ("G", "C"));
+            let rare_or_unknown = freq.is_none_or(|(f, _)| f < 0.0001);
+            if chip && (palindromic || (n == 2 && rare_or_unknown)) {
+                match source {
+                    Predictor::AlphaMissense => out.alphamissense.discarded += 1,
+                    Predictor::Cadd => out.cadd.discarded += 1,
+                }
                 return;
             }
             let zygosity = match (&v.genotype, n) {

@@ -25,6 +25,7 @@ pub enum Importer {
     ClinGenValidity,
     Orphanet,
     Genes,
+    Liftover,
     ThousandGenomes,
     GnomadExomes,
     AlphaMissense,
@@ -39,6 +40,7 @@ impl Importer {
             Importer::ClinGenValidity => 1,
             Importer::Orphanet => 1,
             Importer::Genes => 1,
+            Importer::Liftover => 1,
             Importer::ThousandGenomes | Importer::GnomadExomes | Importer::AlphaMissense | Importer::Cadd => 1,
         }
     }
@@ -140,6 +142,8 @@ pub const SOURCES: &[Source] = &[
     },
     genes("genes_grch37", "GRCh37", "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refGene.txt.gz"),
     genes("genes_grch38", "GRCh38", "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.txt.gz"),
+    liftover("liftover_grch36", "GRCh36", "https://hgdownload.soe.ucsc.edu/goldenPath/hg18/liftOver/hg18ToHg19.over.chain.gz", 1),
+    liftover("liftover_grch38", "GRCh38", "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/hg38ToHg19.over.chain.gz", 2),
     Source {
         id: "thousand_genomes",
         section: Section::Health,
@@ -151,7 +155,7 @@ pub const SOURCES: &[Source] = &[
         licence: "Free use, no restrictions",
         licence_note: None,
         approx_download_mb: 1460,
-        approx_disk_mb: 600,
+        approx_disk_mb: 1510,
         importer: Importer::ThousandGenomes,
         probe: VersionProbe::LastModified,
         required: false,
@@ -215,6 +219,28 @@ const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Sour
         approx_download_mb: 9,
         approx_disk_mb: 2,
         importer: Importer::Genes,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: Some(build),
+        language: None,
+    }
+}
+
+/// Position equivalences from `build` to GRCh37, for files on another build.
+const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: u32) -> Source {
+    Source {
+        id,
+        section: Section::Health,
+        name: "UCSC liftOver chains",
+        publisher: "UCSC Genome Browser",
+        url,
+        md5_url: None,
+        homepage: "https://genome.ucsc.edu/",
+        licence: "Free use",
+        licence_note: None,
+        approx_download_mb: mb,
+        approx_disk_mb: 2,
+        importer: Importer::Liftover,
         probe: VersionProbe::LastModified,
         required: false,
         build: Some(build),

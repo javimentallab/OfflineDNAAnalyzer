@@ -11,7 +11,7 @@ fn main() {
     let bases: Vec<serde_json::Value> = store
         .list()
         .into_iter()
-        .map(|(s, i)| serde_json::json!({"source": s, "installed": i, "busy": false, "current": store.is_current(s.id)}))
+        .map(|(s, i)| serde_json::json!({"source": s, "installed": i, "busy": false, "current": store.is_current(s.id), "folder": store.base_dir(s.id).display().to_string(), "own_folder": store.has_own_folder(s.id)}))
         .collect();
     std::fs::write(out.join("bases.json"), serde_json::to_vec(&bases).unwrap()).unwrap();
 }

@@ -53,9 +53,15 @@ for (const lang of langs) {
   await shot("1-file");
   await page.locator("aside nav button").nth(1).click();
   await page.waitForSelector('[role="tablist"]');
-  for (const [i, name] of ["good", "fair", "poor", "classic"].entries()) {
-    await page.locator('[role="tab"]').nth(i).click();
-    await shot(`2-health-${name}`);
+  // One tab per database, then its own sub-tabs.
+  const topTabs = page.locator('[role="tablist"]').first().locator('[role="tab"]');
+  for (let i = 0; i < (await topTabs.count()); i++) {
+    await topTabs.nth(i).click();
+    const subTabs = page.locator('[role="tabpanel"][data-state="active"] [role="tablist"]').first().locator('[role="tab"]');
+    for (let j = 0; j < (await subTabs.count()); j++) {
+      await subTabs.nth(j).click();
+      await shot(`2-health-${i}-${j}`);
+    }
   }
   await page.locator("aside nav button").nth(2).click();
   await shot("3-bases");

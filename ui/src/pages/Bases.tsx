@@ -10,7 +10,7 @@ import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitl
 
 /// Translation keys shared by the sources of the same family (clinvar_grch37 -> clinvar).
 export function family(id: string): string {
-  for (const f of ["clinvar", "orphanet", "alphamissense", "cadd", "genes"]) if (id.startsWith(f)) return f;
+  for (const f of ["clinvar", "orphanet", "alphamissense", "cadd", "genes", "liftover"]) if (id.startsWith(f)) return f;
   return id;
 }
 

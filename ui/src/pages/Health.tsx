@@ -85,6 +85,9 @@ export default function HealthPage() {
   const orphanetBase = health?.orphanet_available ? bases.find((b) => b.source.id === health.orphanet_available) : undefined;
   const suffix = build === "GRCh38" ? "grch38" : "grch37";
   const optionalIds = ["thousand_genomes", "gnomad_exomes", `alphamissense_${suffix}`, `cadd_${suffix}`, `genes_${suffix}`];
+  // Files on another build need the position equivalences to use the GRCh37 databases.
+  if (build === "GRCh36") optionalIds.push("liftover_grch36");
+  if (build === "GRCh38") optionalIds.push("liftover_grch38");
   const optionalMissing = bases.filter((b) => optionalIds.includes(b.source.id) && !b.current);
   const unusedInstalled = bases.filter(
     (b) => b.installed && b.source.section === "health" && !health?.bases_used.some((u) => u.id === b.source.id) && !b.source.language,
@@ -284,6 +287,7 @@ export default function HealthPage() {
                     {t("prediction.summary", {
                       sites: formatNumber(summary.sites, lng),
                       flagged: formatNumber(summary.flagged, lng),
+                      discarded: formatNumber(summary.discarded, lng),
                       shown: formatNumber(items.length, lng),
                     })}
                   </p>

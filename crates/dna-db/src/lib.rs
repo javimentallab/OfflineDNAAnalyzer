@@ -7,6 +7,7 @@ pub mod genes;
 pub mod postable;
 pub mod download;
 pub mod import;
+pub mod liftover;
 pub mod store;
 
 pub use catalog::{Section, Source, SOURCES};

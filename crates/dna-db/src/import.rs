@@ -63,6 +63,7 @@ pub fn import(
         Importer::ClinGenValidity => clingen_validity(&mut conn, downloaded)?,
         Importer::Orphanet => orphanet(&mut conn, downloaded, cancelled)?,
         Importer::Genes => crate::genes::import_refgene(&mut conn, downloaded)?,
+        Importer::Liftover => crate::liftover::import_chain(&mut conn, downloaded)?,
         _ => unreachable!("tables are handled above"),
     };
     conn.execute("INSERT INTO meta VALUES('source', ?1), ('version', ?2)", params![s.id, version])?;

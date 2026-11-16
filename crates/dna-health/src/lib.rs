@@ -234,6 +234,12 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HealthReport, He
         format!("cadd_{suffix}"),
         format!("genes_{suffix}"),
     ];
+    let mut extras = extras.to_vec();
+    match g.build {
+        Build::GRCh36 => extras.push("liftover_grch36".into()),
+        Build::GRCh38 if db_build == Build::GRCh37 => extras.push("liftover_grch38".into()),
+        _ => {}
+    }
     for extra in extras.iter().map(String::as_str) {
         if store.is_current(extra) {
             bases_used.push(BaseUse {

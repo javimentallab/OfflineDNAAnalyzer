@@ -115,7 +115,8 @@
     "thousand_genomes": "Con qué frecuencia aparece cada variante en 2504 personas de 26 poblaciones de los cinco continentes. Solo se guardan las variantes vistas al menos unas pocas veces.",
     "gnomad_exomes": "Con qué frecuencia aparece cada variante en la parte del genoma que codifica proteínas de 125 748 personas. Descarga muy grande (63 GB) que tarda horas en procesarse; solo se guardan las frecuencias (unos 600 MB).",
     "alphamissense": "Una predicción, hecha con inteligencia artificial, de si cada cambio posible de un aminoácido en una proteína es dañino. Solo se guardan los cambios que predice como dañinos.",
-    "cadd": "Una puntuación de lo dañino que puede ser cada cambio posible de una letra del ADN. Descarga muy grande (85 GB) que tarda horas en procesarse; solo se guarda el 1 % más dañino (PHRED 20 o más)."
+    "cadd": "Una puntuación de lo dañino que puede ser cada cambio posible de una letra del ADN. Descarga muy grande (85 GB) que tarda horas en procesarse; solo se guarda el 1 % más dañino (PHRED 20 o más).",
+    "liftover": "Dónde cae en GRCh37 cada posición de un genoma de referencia más antiguo o más nuevo. Es pequeña; solo hace falta si tu fichero no está en GRCh37."
   },
   "settings": {
     "title": "Ajustes",
@@ -417,7 +418,9 @@
     "alphamissense_grch37": "AlphaMissense (GRCh37)",
     "alphamissense_grch38": "AlphaMissense (GRCh38)",
     "cadd_grch37": "CADD (GRCh37)",
-    "cadd_grch38": "CADD (GRCh38)"
+    "cadd_grch38": "CADD (GRCh38)",
+    "liftover_grch36": "Equivalencias de genoma GRCh36 → GRCh37",
+    "liftover_grch38": "Equivalencias de genoma GRCh38 → GRCh37"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -427,7 +430,8 @@
     "thousand_genomes": "International Genome Sample Resource (1000 Genomes Project)",
     "gnomad_exomes": "Broad Institute",
     "alphamissense": "Google DeepMind",
-    "cadd": "Universidad de Washington, Instituto HudsonAlpha e Instituto de Salud de Berlín"
+    "cadd": "Universidad de Washington, Instituto HudsonAlpha e Instituto de Salud de Berlín",
+    "liftover": "UCSC Genome Browser"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -437,7 +441,8 @@
     "thousand_genomes": "uso libre, sin restricciones",
     "gnomad_exomes": "CC0 1.0",
     "alphamissense": "CC BY-NC-SA 4.0 (no comercial)",
-    "cadd": "libre para uso no comercial"
+    "cadd": "libre para uso no comercial",
+    "liftover": "uso libre"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -448,7 +453,8 @@
     "thousand_genomes": "con qué frecuencia aparece cada variante en la población; además sitúa ficheros de otro genoma de referencia.",
     "gnomad_exomes": "con qué frecuencia aparece cada variante en la población (se prefiere a 1000 Genomes).",
     "alphamissense": "predicciones de cambios de proteína dañinos (pestaña propia).",
-    "cadd": "puntuaciones de daño (pestaña propia y en cada resultado)."
+    "cadd": "puntuaciones de daño (pestaña propia y en cada resultado).",
+    "liftover": "sitúa tu fichero en GRCh37, el genoma de referencia de las bases de frecuencias y predicciones."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -467,7 +473,8 @@
     "thousand_genomes": "Salud (frecuencias para el semáforo de fiabilidad y situar ficheros de otro genoma de referencia); más adelante, Ascendencia y Riesgo poligénico.",
     "gnomad_exomes": "Salud (frecuencias para el semáforo de fiabilidad).",
     "alphamissense": "Salud (pestaña AlphaMissense y su puntuación en cada resultado).",
-    "cadd": "Salud (pestaña CADD y su puntuación en cada resultado)."
+    "cadd": "Salud (pestaña CADD y su puntuación en cada resultado).",
+    "liftover": "Salud (situar tu fichero en GRCh37 para usar 1000 Genomes, gnomAD, AlphaMissense y CADD)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -477,7 +484,8 @@
     "thousand_genomes": "El proyecto 1000 Genomes creó un catálogo de la variación genética humana común a partir de personas que aceptaron compartir sus datos abiertamente.",
     "gnomad_exomes": "gnomAD es un recurso creado por una coalición internacional de investigadores que reúne y armoniza datos de secuenciación de exomas y genomas de muchos proyectos grandes, y comparte datos resumidos con la comunidad científica.",
     "alphamissense": "AlphaMissense es un modelo de inteligencia artificial que clasifica como probablemente patógenas o probablemente benignas las variantes que cambian un aminoácido de una proteína; publica predicciones para los 71 millones de cambios posibles de este tipo.",
-    "cadd": "CADD es una herramienta que puntúa lo dañinos que pueden ser los cambios de una letra, las inserciones y las deleciones del genoma humano."
+    "cadd": "CADD es una herramienta que puntúa lo dañinos que pueden ser los cambios de una letra, las inserciones y las deleciones del genoma humano.",
+    "liftover": "Los ficheros de cadenas liftOver de UCSC describen cómo se alinean dos ensamblajes del mismo genoma, para poder convertir coordenadas de uno a otro."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -485,7 +493,7 @@
     "cadd": "Cambios de tu fichero con una puntuación CADD de 30 o más (el 0,1 % más dañino), solo en genes con una enfermedad probada (ClinGen), que no son comunes y que no están ya en ClinVar ni en AlphaMissense."
   },
   "prediction": {
-    "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; se muestran {{shown}} (genes de enfermedad, no comunes).",
+    "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
     "fair_intro": "Predicciones sobre variantes que no son raras o que vienen de secuenciación. Una predicción nunca es tan fiable como una clasificación clínica.",
     "am_score": "AlphaMissense: {{score}} de 1",
     "cadd_score": "CADD: {{score}} PHRED",
