@@ -117,3 +117,42 @@ rs8176719\t9\t136132909\tDI\nrs8176746\t9\t136131322\tGT\nrs1050828\tX\t15376421
     assert_eq!(get("hfe_c282y").result, "not_tested");
     assert_eq!(get("hfe_c282y").missing, vec![1800562]);
 }
+
+#[test]
+fn alphamissense_predictions_in_disease_genes() {
+    let (_d, store) = store_with(CV, CG);
+    // Gene spans: CFTR covers 7:1-100000, NOTDISEASE covers 9:1-100000.
+    let mut c = rusqlite::Connection::open(store.db_path("genes_grch37")).unwrap();
+    c.execute_batch(
+        "CREATE TABLE meta(key TEXT, value TEXT); CREATE TABLE gene(chrom INTEGER, start INTEGER, end INTEGER, symbol TEXT);
+         INSERT INTO gene VALUES (7, 1, 100000, 'CFTR'), (9, 1, 100000, 'NOTDISEASE');",
+    )
+    .unwrap();
+    let _ = &mut c;
+    drop(c);
+    let mark = |id: &str| {
+        let s = dna_db::catalog::source(id).unwrap();
+        store
+            .mark_installed(id, dna_db::Installed { version: "t".into(), installed_at: "t".into(), disk_bytes: 1, rows: 1, schema: s.importer.schema() })
+            .unwrap();
+    };
+    mark("genes_grch37");
+    let mut w = dna_db::postable::Writer::new(&store.table_path("alphamissense_grch37"), 1, 24).unwrap();
+    // A = 0, C = 1, G = 2, T = 3.
+    w.push(7, 3000, 1, 3, &[0.97], "P13569:R117C").unwrap(); // carried, disease gene
+    w.push(7, 4000, 2, 0, &[0.9], "P13569:G200E").unwrap(); // not carried
+    w.push(9, 5000, 0, 2, &[0.99], "Q00000:K1E").unwrap(); // carried, gene without disease
+    w.finish().unwrap();
+    mark("alphamissense_grch37");
+    let g = genome(&format!("{HEAD}rs1\t7\t3000\tCT\nrs2\t7\t4000\tGG\nrs3\t9\t5000\tAG\n"));
+    let r = crate::analyse(&g, &store, "en").unwrap();
+    assert!(r.alphamissense.installed);
+    assert_eq!(r.alphamissense.sites, 3);
+    assert_eq!(r.alphamissense.flagged, 2);
+    assert_eq!(r.predictions.len(), 1);
+    let p = &r.predictions[0];
+    assert_eq!(p.genes, vec!["CFTR".to_string()]);
+    assert_eq!(p.protein_change.as_deref(), Some("P13569:R117C"));
+    assert_eq!(p.interpretation, Interpretation::Carrier);
+    assert_eq!(p.reliability, Reliability::Poor, "rare on a chip, frequency unknown");
+}

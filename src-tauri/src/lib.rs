@@ -197,6 +197,9 @@ struct BaseView {
     busy: bool,
     /// Built with the current importer; otherwise it must be processed again.
     current: bool,
+    /// Folder that holds it, and whether it is its own (not the default one).
+    folder: String,
+    own_folder: bool,
 }
 
 #[tauri::command]
@@ -206,8 +209,11 @@ fn list_bases(st: State<AppState>) -> Vec<BaseView> {
         .list()
         .into_iter()
         .map(|(source, installed)| {
-            let current = st.store().is_current(source.id);
-            BaseView { source, installed, busy: jobs.contains_key(source.id), current }
+            let store = st.store();
+            let current = store.is_current(source.id);
+            let folder = store.base_dir(source.id).display().to_string();
+            let own_folder = store.has_own_folder(source.id);
+            BaseView { source, installed, busy: jobs.contains_key(source.id), current, folder, own_folder }
         })
         .collect()
 }
@@ -329,6 +335,35 @@ fn cancel_base(st: State<AppState>, id: String) {
     }
 }
 
+/// Keep a database in a folder of its own (empty path = the default folder). What is
+/// already there moves with it.
+#[tauri::command]
+async fn set_base_folder(st: State<'_, AppState>, id: String, path: String) -> R<()> {
+    if st.jobs.lock().unwrap().contains_key(&id) {
+        return Err(UiError::new("busy", &id));
+    }
+    let store = st.store();
+    tauri::async_runtime::spawn_blocking(move || {
+        let folder = (!path.is_empty()).then(|| PathBuf::from(path));
+        store.set_folder(&id, folder.as_deref())
+    })
+    .await
+    .map_err(|e| UiError::new("disk", e))?
+    .map_err(|e| UiError::new("disk", e))
+}
+
+/// Use a folder that already holds this database, without downloading it again.
+#[tauri::command]
+fn connect_base(st: State<AppState>, id: String, path: String) -> R<()> {
+    if st.jobs.lock().unwrap().contains_key(&id) {
+        return Err(UiError::new("busy", &id));
+    }
+    st.store().connect(&id, Path::new(&path)).map(|_| ()).map_err(|e| match e {
+        dna_db::store::ConnectError::NotFound => UiError::new("base_not_in_folder", e),
+        _ => UiError::new("disk", e),
+    })
+}
+
 #[tauri::command]
 fn remove_base(st: State<AppState>, id: String) -> R<()> {
     if st.jobs.lock().unwrap().contains_key(&id) {
@@ -389,6 +424,8 @@ pub fn run() {
             install_base,
             cancel_base,
             remove_base,
+            set_base_folder,
+            connect_base,
             analyse_health,
         ])
         .run(tauri::generate_context!())

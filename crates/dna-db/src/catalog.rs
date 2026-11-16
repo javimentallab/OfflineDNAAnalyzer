@@ -178,8 +178,20 @@ pub const SOURCES: &[Source] = &[
     },
     alphamissense("alphamissense_grch37", "GRCh37", "https://storage.googleapis.com/dm_alphamissense/AlphaMissense_hg19.tsv.gz", 622),
     alphamissense("alphamissense_grch38", "GRCh38", "https://storage.googleapis.com/dm_alphamissense/AlphaMissense_hg38.tsv.gz", 643),
-    cadd("cadd_grch37", "GRCh37", "https://kircherlab.bihealth.org/download/CADD/v1.7/GRCh37/whole_genome_SNVs.tsv.gz", 85229),
-    cadd("cadd_grch38", "GRCh38", "https://kircherlab.bihealth.org/download/CADD/v1.7/GRCh38/whole_genome_SNVs.tsv.gz", 87473),
+    cadd(
+        "cadd_grch37",
+        "GRCh37",
+        "https://kircherlab.bihealth.org/download/CADD/v1.7/GRCh37/whole_genome_SNVs.tsv.gz",
+        "https://kircherlab.bihealth.org/download/CADD/v1.7/GRCh37/whole_genome_SNVs.tsv.gz.md5",
+        85229,
+    ),
+    cadd(
+        "cadd_grch38",
+        "GRCh38",
+        "https://kircherlab.bihealth.org/download/CADD/v1.7/GRCh38/whole_genome_SNVs.tsv.gz",
+        "https://kircherlab.bihealth.org/download/CADD/v1.7/GRCh38/whole_genome_SNVs.tsv.gz.md5",
+        87473,
+    ),
     orphanet("orphanet_es", "es", "https://www.orphadata.com/data/xml/es_product1.xml"),
     orphanet("orphanet_fr", "fr", "https://www.orphadata.com/data/xml/fr_product1.xml"),
     orphanet("orphanet_de", "de", "https://www.orphadata.com/data/xml/de_product1.xml"),
@@ -231,15 +243,15 @@ const fn alphamissense(id: &'static str, build: &'static str, url: &'static str,
     }
 }
 
-const fn cadd(id: &'static str, build: &'static str, url: &'static str, mb: u32) -> Source {
+const fn cadd(id: &'static str, build: &'static str, url: &'static str, md5: &'static str, mb: u32) -> Source {
     Source {
         id,
         section: Section::Health,
         name: "CADD v1.7",
         publisher: "University of Washington, HudsonAlpha and Berlin Institute of Health",
         url,
-        // The .md5 file names only the file, without a date: it is used to check the download.
-        md5_url: None,
+        // The .md5 file names only the file, without a date: it checks the download.
+        md5_url: Some(md5),
         homepage: "https://cadd.bihealth.org/",
         licence: "Free for non-commercial use",
         licence_note: Some("noncommercial"),

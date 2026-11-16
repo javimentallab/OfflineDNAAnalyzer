@@ -66,7 +66,7 @@ pub fn sites_on(g: &Genome, store: &Store, build: Build) -> Vec<(u8, u32, usize)
             g.variants.iter().enumerate().filter(|(i, v)| v.rsid.is_some() && called(*i)).map(|(i, v)| (v.rsid.unwrap(), i)).collect();
         let mut seen = HashSet::new();
         while let Ok(Some((c, p, _, _))) = r.next_key() {
-            if let Ok(rs) = r.text().parse::<u32>() {
+            if let Some(rs) = r.text_number() {
                 if let Some(&i) = by_rsid.get(&rs) {
                     if g.variants[i].chrom.index() == c && seen.insert(i) {
                         out.push((c, p, i));

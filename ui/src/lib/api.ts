@@ -64,6 +64,8 @@ export interface BaseView {
   busy: boolean;
   /** Built with the current version of the program; otherwise process it again. */
   current: boolean;
+  folder: string;
+  own_folder: boolean;
 }
 
 export interface Latest {
@@ -243,6 +245,8 @@ export const api = {
   installBase: (id: string) => invoke<void>("install_base", { id }),
   cancelBase: (id: string) => invoke<void>("cancel_base", { id }),
   removeBase: (id: string) => invoke<void>("remove_base", { id }),
+  setBaseFolder: (id: string, path: string) => invoke<void>("set_base_folder", { id, path }),
+  connectBase: (id: string, path: string) => invoke<void>("connect_base", { id, path }),
   analyseHealth: (lang: string) => invoke<HealthReport>("analyse_health", { lang }),
   onBaseProgress: (cb: (p: BaseProgress) => void): Promise<UnlistenFn> =>
     listen<BaseProgress>("base-progress", (e) => cb(e.payload)),

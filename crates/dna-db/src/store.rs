@@ -1,4 +1,10 @@
 //! Where the imported databases live and what is installed.
+//!
+//! By default every database goes to `<data>/bases`. Any database can have its own
+//! folder instead, on any disk: the download and the processing happen there too, so a
+//! huge source never passes through the default disk. Next to each database a small
+//! `<id>.json` records its version, so a folder that already holds it (another computer,
+//! a reinstall) can be connected without downloading it again.
 
 use crate::catalog::{self, Source};
 use serde::{Deserialize, Serialize};
@@ -20,9 +26,20 @@ pub struct Installed {
 struct Manifest {
     #[serde(default)]
     bases: BTreeMap<String, Installed>,
+    /// Databases kept outside the default folder.
+    #[serde(default)]
+    folders: BTreeMap<String, String>,
 }
 
-/// The data folder: `<data>/bases/<id>.sqlite` plus `manifest.json`.
+#[derive(Debug, thiserror::Error)]
+pub enum ConnectError {
+    #[error("disk error: {0}")]
+    Io(#[from] std::io::Error),
+    #[error("that folder does not contain this database")]
+    NotFound,
+}
+
+/// The data folder: `<data>/bases/<id>.sqlite` (or `.pt`) plus `manifest.json`.
 #[derive(Clone)]
 pub struct Store {
     root: PathBuf,
@@ -40,21 +57,42 @@ impl Store {
         &self.root
     }
 
+    /// Folder that holds this database.
+    pub fn base_dir(&self, id: &str) -> PathBuf {
+        match self.manifest().folders.get(id) {
+            Some(f) => PathBuf::from(f),
+            None => self.root.join("bases"),
+        }
+    }
+
+    /// True when the database has a folder of its own.
+    pub fn has_own_folder(&self, id: &str) -> bool {
+        self.manifest().folders.contains_key(id)
+    }
+
     pub fn db_path(&self, id: &str) -> PathBuf {
-        self.root.join("bases").join(format!("{id}.sqlite"))
+        self.base_dir(id).join(format!("{id}.sqlite"))
     }
 
     /// Positional table of the big sources (`.pt`).
     pub fn table_path(&self, id: &str) -> PathBuf {
-        self.root.join("bases").join(format!("{id}.pt"))
+        self.base_dir(id).join(format!("{id}.pt"))
+    }
+
+    fn sidecar_path(&self, id: &str) -> PathBuf {
+        self.base_dir(id).join(format!("{id}.json"))
+    }
+
+    fn file_name(id: &str) -> String {
+        match catalog::source(id) {
+            Some(s) if s.importer.is_table() => format!("{id}.pt"),
+            _ => format!("{id}.sqlite"),
+        }
     }
 
     /// The file that holds the imported data, whichever kind it is.
     pub fn data_path(&self, id: &str) -> PathBuf {
-        match catalog::source(id) {
-            Some(s) if s.importer.is_table() => self.table_path(id),
-            _ => self.db_path(id),
-        }
+        self.base_dir(id).join(Self::file_name(id))
     }
 
     /// Open the positional table of an installed big source.
@@ -65,8 +103,13 @@ impl Store {
         crate::postable::Reader::open(&self.table_path(id)).map(Some)
     }
 
+    /// Where the download is written: in the database's own folder when it has one.
     pub fn download_path(&self, id: &str) -> PathBuf {
-        self.root.join("downloads").join(format!("{id}.download"))
+        if self.has_own_folder(id) {
+            self.base_dir(id).join(format!("{id}.download"))
+        } else {
+            self.root.join("downloads").join(format!("{id}.download"))
+        }
     }
 
     fn manifest_path(&self) -> PathBuf {
@@ -93,6 +136,7 @@ impl Store {
     }
 
     pub fn mark_installed(&self, id: &str, info: Installed) -> std::io::Result<()> {
+        let _ = std::fs::write(self.sidecar_path(id), serde_json::to_vec_pretty(&info)?);
         let mut m = self.manifest();
         m.bases.insert(id.to_string(), info);
         self.save(&m)
@@ -102,12 +146,61 @@ impl Store {
         let mut m = self.manifest();
         m.bases.remove(id);
         self.save(&m)?;
-        for p in [self.db_path(id), self.table_path(id), self.download_path(id)] {
+        for p in [self.db_path(id), self.table_path(id), self.sidecar_path(id), self.download_path(id), self.download_path(id).with_extension("part")] {
             if p.exists() {
                 std::fs::remove_file(p)?;
             }
         }
         Ok(())
+    }
+
+    /// Give a database its own folder (`None` = back to the default one). What is
+    /// already installed, and an unfinished download, move with it.
+    pub fn set_folder(&self, id: &str, folder: Option<&Path>) -> std::io::Result<()> {
+        let old_dir = self.base_dir(id);
+        let old_dl = self.download_path(id).with_extension("part");
+        let new_dir = folder.map(Path::to_path_buf).unwrap_or_else(|| self.root.join("bases"));
+        std::fs::create_dir_all(&new_dir)?;
+        if old_dir != new_dir {
+            for name in [Self::file_name(id), format!("{id}.json")] {
+                let a = old_dir.join(&name);
+                if a.exists() {
+                    move_file(&a, &new_dir.join(&name))?;
+                }
+            }
+        }
+        let mut m = self.manifest();
+        match folder {
+            Some(f) => m.folders.insert(id.to_string(), f.display().to_string()),
+            None => m.folders.remove(id),
+        };
+        self.save(&m)?;
+        let new_dl = self.download_path(id).with_extension("part");
+        if old_dl.exists() && old_dl != new_dl {
+            move_file(&old_dl, &new_dl)?;
+        }
+        // Databases installed before the version file existed get one now.
+        if let Some(info) = self.installed(id) {
+            if !self.sidecar_path(id).exists() {
+                std::fs::write(self.sidecar_path(id), serde_json::to_vec_pretty(&info)?)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// Use a folder that already holds this database (processed by this program).
+    pub fn connect(&self, id: &str, folder: &Path) -> Result<Installed, ConnectError> {
+        let data = folder.join(Self::file_name(id));
+        let side = folder.join(format!("{id}.json"));
+        if !data.exists() || !side.exists() {
+            return Err(ConnectError::NotFound);
+        }
+        let info: Installed = serde_json::from_slice(&std::fs::read(side)?).map_err(|_| ConnectError::NotFound)?;
+        let mut m = self.manifest();
+        m.folders.insert(id.to_string(), folder.display().to_string());
+        m.bases.insert(id.to_string(), info.clone());
+        self.save(&m)?;
+        Ok(info)
     }
 
     /// Installed and built with the current importer.
@@ -130,5 +223,45 @@ impl Store {
     /// Catalogue entries with their installed state.
     pub fn list(&self) -> Vec<(&'static Source, Option<Installed>)> {
         catalog::SOURCES.iter().map(|s| (s, self.installed(s.id))).collect()
+    }
+}
+
+/// Rename, or copy and delete when the folders are on different disks.
+fn move_file(from: &Path, to: &Path) -> std::io::Result<()> {
+    if std::fs::rename(from, to).is_ok() {
+        return Ok(());
+    }
+    std::fs::copy(from, to)?;
+    std::fs::remove_file(from)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn own_folder_move_and_connect() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path().join("data")).unwrap();
+        let id = "clingen_validity";
+        std::fs::write(store.data_path(id), b"x").unwrap();
+        let info = Installed { version: "v1".into(), installed_at: "d".into(), disk_bytes: 1, rows: 1, schema: 1 };
+        store.mark_installed(id, info).unwrap();
+        // Move to its own folder.
+        let other = dir.path().join("other disk");
+        store.set_folder(id, Some(&other)).unwrap();
+        assert!(other.join("clingen_validity.sqlite").exists());
+        assert!(other.join("clingen_validity.json").exists());
+        assert!(store.installed(id).is_some());
+        assert!(store.download_path(id).starts_with(&other));
+        // A fresh program connects that folder.
+        let store2 = Store::new(dir.path().join("data2")).unwrap();
+        assert!(store2.installed(id).is_none());
+        assert_eq!(store2.connect(id, &other).unwrap().version, "v1");
+        assert!(store2.is_current(id));
+        assert!(matches!(store2.connect("clinvar_grch37", &other), Err(ConnectError::NotFound)));
+        // Back to the default folder.
+        store.set_folder(id, None).unwrap();
+        assert!(store.data_path(id).exists());
     }
 }

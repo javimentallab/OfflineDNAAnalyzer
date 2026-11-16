@@ -98,7 +98,14 @@
     "used_in": "Interviene en",
     "creators_say": "Cómo la describen sus creadores",
     "noncommercial": "Su licencia solo permite el uso no comercial: la descargas tú para ti, el programa no la distribuye.",
-    "huge": "Descarga muy grande ({{size}}). Asegúrate de tener espacio y tiempo."
+    "huge": "Descarga muy grande ({{size}}). Asegúrate de tener espacio y tiempo.",
+    "folder": "Carpeta",
+    "default_folder": "predeterminada",
+    "change_folder": "Cambiar carpeta",
+    "change_folder_help": "Guarda esta base en otra carpeta o disco. La descarga y el procesado también se hacen allí; lo que ya esté instalado se mueve con ella.",
+    "choose_folder": "Carpeta para esta base de datos",
+    "connect": "Conectar una carpeta que ya la tiene",
+    "connect_help": "Usa una carpeta en la que este programa ya procesó esta base (otro ordenador, una reinstalación), sin volver a descargarla."
   },
   "base_desc": {
     "clingen_validity": "Qué genes causan de verdad qué enfermedades, con qué solidez de pruebas y cómo se heredan (dominante, recesiva, ligada al X).",
@@ -115,7 +122,7 @@
     "language": "Idioma",
     "system_language": "El del sistema",
     "data_dir": "Carpeta de las bases de datos",
-    "data_dir_desc": "Dónde se guardan las bases descargadas. Si la cambias, se mueve lo que ya haya.",
+    "data_dir_desc": "Dónde se guardan las bases descargadas, salvo las que tengan carpeta propia (página Bases de datos). Si la cambias, se mueve lo que ya haya.",
     "change": "Cambiar",
     "reset_dir": "Volver a la carpeta predeterminada",
     "show_folder": "Abrir carpeta",
@@ -229,7 +236,8 @@
     "no_file": "Abre primero tu fichero de ADN.",
     "unknown_base": "Base de datos desconocida.",
     "cancelled": "Cancelado.",
-    "download_failed": "La descarga ha fallado. Vuelve a intentarlo más tarde."
+    "download_failed": "La descarga ha fallado. Vuelve a intentarlo más tarde.",
+    "base_not_in_folder": "Esa carpeta no contiene esta base procesada por OfflineDNAAnalyzer."
   },
   "classic_generic": {
     "not_tested": "Tu fichero no incluye este marcador.",

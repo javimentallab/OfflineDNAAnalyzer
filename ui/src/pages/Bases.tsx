@@ -1,7 +1,8 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { openUrl } from "@tauri-apps/plugin-opener";
-import { Download, ExternalLink, Loader2, RefreshCw, Trash2, X } from "lucide-react";
+import { open as openDialog } from "@tauri-apps/plugin-dialog";
+import { openUrl, revealItemInDir } from "@tauri-apps/plugin-opener";
+import { Download, ExternalLink, FolderInput, FolderOpen, Link2, Loader2, RefreshCw, Trash2, X } from "lucide-react";
 import { api, isUiError, type BaseView } from "@/lib/api";
 import { formatBytes, formatNumber } from "@/lib/utils";
 import { hasUpdate, useApp } from "@/state";
@@ -62,6 +63,36 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
   const fam = family(b.source.id);
   const fileBuild = opened?.summary.build;
   const notForFile = !!(b.source.build && fileBuild && (b.source.build === "GRCh38") !== (fileBuild === "GRCh38"));
+
+  const [moving, setMoving] = React.useState(false);
+  const pickFolder = async () => {
+    const p = await openDialog({ directory: true, multiple: false, title: t("bases.choose_folder") });
+    return typeof p === "string" ? p : null;
+  };
+  const changeFolder = async (path: string) => {
+    setError(null);
+    setMoving(true);
+    try {
+      await api.setBaseFolder(b.source.id, path);
+    } catch (e) {
+      setError(isUiError(e) ? t(`error.${e.code}`) : String(e));
+    } finally {
+      setMoving(false);
+      await reloadBases();
+    }
+  };
+  const connect = async () => {
+    const p = await pickFolder();
+    if (!p) return;
+    setError(null);
+    try {
+      await api.connectBase(b.source.id, p);
+    } catch (e) {
+      setError(isUiError(e) ? t(`error.${e.code}`) : String(e));
+    } finally {
+      await reloadBases();
+    }
+  };
 
   const install = async () => {
     setError(null);
@@ -171,6 +202,42 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
               rows: formatNumber(b.installed.rows, lng),
             })}
           </p>
+        )}
+        {!compact && (
+          <div className="flex flex-wrap items-center gap-2 rounded-md bg-muted/60 px-3 py-2 text-xs">
+            <span className="text-muted-foreground">{t("bases.folder")}:</span>
+            <code className="min-w-0 break-all">{b.folder}</code>
+            {!b.own_folder && <span className="text-muted-foreground">({t("bases.default_folder")})</span>}
+            <span className="flex flex-wrap gap-1">
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={running || moving}
+                title={t("bases.change_folder_help")}
+                onClick={async () => {
+                  const p = await pickFolder();
+                  if (p) await changeFolder(p);
+                }}
+              >
+                {moving ? <Loader2 className="animate-spin" /> : <FolderInput />} {t("bases.change_folder")}
+              </Button>
+              {b.own_folder && (
+                <Button variant="ghost" size="sm" disabled={running || moving} onClick={() => void changeFolder("")}>
+                  {t("settings.reset_dir")}
+                </Button>
+              )}
+              {!b.installed && (
+                <Button variant="ghost" size="sm" disabled={running || moving} title={t("bases.connect_help")} onClick={connect}>
+                  <Link2 /> {t("bases.connect")}
+                </Button>
+              )}
+              {b.installed && (
+                <Button variant="ghost" size="sm" onClick={() => void revealItemInDir(b.folder)}>
+                  <FolderOpen /> {t("settings.show_folder")}
+                </Button>
+              )}
+            </span>
+          </div>
         )}
         {status}
         {p?.phase === "error" && <p className="text-destructive">{t("error.download_failed")}</p>}

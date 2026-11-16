@@ -98,7 +98,14 @@
     "used_in": "Used in",
     "creators_say": "How its creators describe it",
     "noncommercial": "Its licence allows only non-commercial use: you download it for yourself, the program does not distribute it.",
-    "huge": "Very large download ({{size}}). Make sure you have the space and time."
+    "huge": "Very large download ({{size}}). Make sure you have the space and time.",
+    "folder": "Folder",
+    "default_folder": "default",
+    "change_folder": "Change folder",
+    "change_folder_help": "Keep this database in another folder or disk. The download and the processing also happen there; what is already installed moves with it.",
+    "choose_folder": "Folder for this database",
+    "connect": "Connect a folder that has it",
+    "connect_help": "Use a folder where this program already processed this database (another computer, a reinstall), without downloading it again."
   },
   "base_desc": {
     "clingen_validity": "Which genes are proven to cause which diseases, how strong the evidence is and how they are inherited (dominant, recessive, X-linked).",
@@ -115,7 +122,7 @@
     "language": "Language",
     "system_language": "Same as the system",
     "data_dir": "Databases folder",
-    "data_dir_desc": "Where the downloaded databases are kept. If you change it, what is already there is moved.",
+    "data_dir_desc": "Where the downloaded databases are kept unless a database has its own folder (Databases page). If you change it, what is already there is moved.",
     "change": "Change",
     "reset_dir": "Back to the default folder",
     "show_folder": "Show folder",
@@ -229,7 +236,8 @@
     "no_file": "Open your DNA file first.",
     "unknown_base": "Unknown database.",
     "cancelled": "Cancelled.",
-    "download_failed": "The download failed. Try again later."
+    "download_failed": "The download failed. Try again later.",
+    "base_not_in_folder": "That folder does not contain this database processed by OfflineDNAAnalyzer."
   },
   "classic_generic": {
     "not_tested": "Your file does not include this marker.",

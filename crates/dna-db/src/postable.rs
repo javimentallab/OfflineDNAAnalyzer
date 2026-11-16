@@ -174,6 +174,24 @@ impl Reader {
         String::from_utf8_lossy(&t[..end]).into_owned()
     }
 
+    /// The text field read as a decimal number (rsids), without allocating.
+    pub fn text_number(&self) -> Option<u32> {
+        let t = &self.buf[7 + 4 * self.values..];
+        let mut n: u32 = 0;
+        let mut any = false;
+        for &b in t {
+            if b == 0 {
+                break;
+            }
+            if !b.is_ascii_digit() {
+                return None;
+            }
+            n = n.checked_mul(10)?.checked_add((b - b'0') as u32)?;
+            any = true;
+        }
+        any.then_some(n)
+    }
+
     /// Every record at the given positions, which must be sorted by (chrom, pos).
     /// One sequential pass over the file.
     pub fn lookup(mut self, wanted: &[(u8, u32)]) -> std::io::Result<Vec<Record>> {
