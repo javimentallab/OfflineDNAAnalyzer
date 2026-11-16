@@ -610,5 +610,10 @@
       "body": "Nada de este programa es un diagnóstico. Si algo te preocupa, no cambies tratamientos ni hábitos por ello: lleva el informe a un médico o a un asesor genético, que puede pedir una prueba clínica para confirmarlo.\n\nY recuerda: casi todo el mundo lleva alguna variante de enfermedad sin ninguna consecuencia.",
       "example": "«Imprimir o guardar en PDF» prepara el informe para llevarlo a la consulta."
     }
+  },
+  "crash": {
+    "title": "Algo ha fallado",
+    "body": "No se ha podido dibujar la ventana. Tu fichero y las bases de datos están a salvo; recargar la ventana suele arreglarlo.",
+    "reload": "Recargar la ventana"
   }
 }

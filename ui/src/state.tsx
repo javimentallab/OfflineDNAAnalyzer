@@ -20,7 +20,10 @@ interface AppState {
   setHealth: (h: HealthReport | null) => void;
 }
 
-const Ctx = React.createContext<AppState | null>(null);
+// Kept on window so a hot reload of this file during development reuses the same context
+// instead of leaving the components with a provider they cannot see.
+const holder = window as unknown as { __odnaCtx?: React.Context<AppState | null> };
+const Ctx = (holder.__odnaCtx ??= React.createContext<AppState | null>(null));
 
 export function useApp(): AppState {
   const v = React.useContext(Ctx);

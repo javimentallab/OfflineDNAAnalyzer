@@ -610,5 +610,10 @@
       "body": "Nothing in this program is a diagnosis. If something worries you, do not change treatments or habits because of it: take the report to a doctor or a genetic counsellor, who can order a clinical test to confirm it.\n\nAnd remember: most people carry some disease variant without any consequence.",
       "example": "\"Print or save as PDF\" makes the report to take to the consultation."
     }
+  },
+  "crash": {
+    "title": "Something went wrong",
+    "body": "The window could not be drawn. Your file and the databases are safe; reloading the window usually fixes it.",
+    "reload": "Reload the window"
   }
 }
