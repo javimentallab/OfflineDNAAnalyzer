@@ -208,7 +208,8 @@ export default function HealthPage() {
         <NoticeText />
       </div>
 
-      <NoticeBanner className="no-print" />
+      {/* Once analysed, the results take the space; the full notice stays in the printed report. */}
+      {!health && <NoticeBanner className="no-print" />}
       {health && newBases.length > 0 && (
         <p className="no-print rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm">
           {t("health.new_bases", { list: newBases.map((b) => t(`base_name.${b.source.id}`)).join(", ") })}
@@ -271,14 +272,7 @@ export default function HealthPage() {
           <Loader2 className="size-4 animate-spin" /> {t("health.analysing")}
         </div>
       )}
-      {health && (
-        <p className="rounded-lg border p-3 text-sm">
-          {health.imputed_positions > 0
-            ? t("health.mode_imputed", { count: health.imputed_positions, n: formatNumber(health.imputed_positions, lng) })
-            : t("health.mode_normal")}
-          {health.imputed_positions === 0 && !panelReady && <span className="text-muted-foreground"> {t("health.need_panel")}</span>}
-        </p>
-      )}
+
       {error && <p className="text-destructive">{error}</p>}
 
       {health && (
