@@ -19,11 +19,14 @@ export function visibleBases(bases: BaseView[], lang: string): BaseView[] {
   return bases.filter((b) => !b.source.language || b.source.language === lang.split("-")[0] || b.installed);
 }
 
+const KINDS = ["clinical", "genes_diseases", "frequencies", "predictions", "genome_reference"];
+
 export default function BasesPage() {
   const { t, i18n } = useTranslation();
   const { bases, checkUpdates, checkingUpdates, latest } = useApp();
-  const shown = visibleBases(bases, i18n.language);
-  const sections = [...new Set(shown.map((b) => b.source.section))];
+  const [filter, setFilter] = React.useState<string>("all");
+  const shown = visibleBases(bases, i18n.language).filter((b) => filter === "all" || b.source.used_in.includes(filter));
+  const sections = [...new Set(bases.flatMap((b) => b.source.used_in))];
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -36,11 +39,22 @@ export default function BasesPage() {
         </Button>
       </div>
       {Object.keys(latest).length > 0 && !checkingUpdates && <p className="text-sm text-muted-foreground">{t("bases.checked")}</p>}
-      {sections.map((sec) => (
-        <section key={sec} className="space-y-3">
-          <h2 className="text-lg font-semibold">{t(`section.${sec}`)}</h2>
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <span className="text-muted-foreground">{t("bases.show")}:</span>
+        {["all", ...sections].map((s) => (
+          <Button key={s} size="sm" variant={filter === s ? "default" : "outline"} onClick={() => setFilter(s)}>
+            {s === "all" ? t("bases.all") : t(`section.${s}`)}
+          </Button>
+        ))}
+      </div>
+      {KINDS.filter((k) => shown.some((b) => b.source.kind === k)).map((k) => (
+        <section key={k} className="space-y-3">
+          <div>
+            <h2 className="text-lg font-semibold">{t(`base_kind.${k}.title`)}</h2>
+            <p className="text-sm text-muted-foreground">{t(`base_kind.${k}.desc`)}</p>
+          </div>
           {shown
-            .filter((b) => b.source.section === sec)
+            .filter((b) => b.source.kind === k)
             .map((b) => (
               <BaseCard key={b.source.id} b={b} />
             ))}
@@ -137,6 +151,12 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
             {outdated && <Badge variant="fair">{t("bases.outdated")}</Badge>}
             {update && <Badge variant="fair">{t("bases.update", { version: latestVersion })}</Badge>}
             {b.source.build && <Badge variant="secondary">{t("bases.for_build", { build: b.source.build })}</Badge>}
+            {!compact &&
+              b.source.used_in.map((s) => (
+                <Badge key={s} variant="outline">
+                  {t(`section.${s}`)}
+                </Badge>
+              ))}
           </CardTitle>
           {!compact && (
             <CardDescription>

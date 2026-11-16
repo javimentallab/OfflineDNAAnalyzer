@@ -106,7 +106,9 @@
     "change_folder_help": "Guarda esta base en otra carpeta o disco. La descarga y el procesado también se hacen allí; lo que ya esté instalado se mueve con ella.",
     "choose_folder": "Carpeta para esta base de datos",
     "connect": "Conectar una carpeta que ya la tiene",
-    "connect_help": "Usa una carpeta en la que este programa ya procesó esta base (otro ordenador, una reinstalación), sin volver a descargarla."
+    "connect_help": "Usa una carpeta en la que este programa ya procesó esta base (otro ordenador, una reinstalación), sin volver a descargarla.",
+    "show": "Mostrar",
+    "all": "Todas"
   },
   "base_desc": {
     "clingen_validity": "Qué genes causan de verdad qué enfermedades, con qué solidez de pruebas y cómo se heredan (dominante, recesiva, ligada al X).",
@@ -615,5 +617,27 @@
     "title": "Algo ha fallado",
     "body": "No se ha podido dibujar la ventana. Tu fichero y las bases de datos están a salvo; recargar la ventana suele arreglarlo.",
     "reload": "Recargar la ventana"
+  },
+  "base_kind": {
+    "clinical": {
+      "title": "Variantes clínicas",
+      "desc": "Variantes que han clasificado laboratorios y comités de expertos."
+    },
+    "genes_diseases": {
+      "title": "Genes y enfermedades",
+      "desc": "Qué genes causan qué enfermedades, cómo se heredan y los nombres de las enfermedades."
+    },
+    "frequencies": {
+      "title": "Frecuencias en la población",
+      "desc": "Lo común que es cada variante en grandes grupos de personas."
+    },
+    "predictions": {
+      "title": "Predicciones de daño",
+      "desc": "Modelos informáticos que predicen si un cambio puede ser dañino."
+    },
+    "genome_reference": {
+      "title": "Referencia del genoma",
+      "desc": "Dónde está cada gen y cómo se corresponden las posiciones entre genomas de referencia."
+    }
   }
 }

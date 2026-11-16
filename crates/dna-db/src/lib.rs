@@ -10,5 +10,5 @@ pub mod import;
 pub mod liftover;
 pub mod store;
 
-pub use catalog::{Section, Source, SOURCES};
+pub use catalog::{Kind, Section, Source, SOURCES};
 pub use store::{Installed, Store};

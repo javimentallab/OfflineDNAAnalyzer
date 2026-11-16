@@ -37,7 +37,8 @@ export interface Settings {
 
 export interface Source {
   id: string;
-  section: string;
+  kind: string;
+  used_in: string[];
   name: string;
   publisher: string;
   url: string;

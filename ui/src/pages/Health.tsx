@@ -92,7 +92,7 @@ export default function HealthPage() {
   // Databases installed after the last analysis that it would use.
   const newBases = health ? bases.filter((b) => b.current && optionalIds.includes(b.source.id) && !health.bases_used.some((u) => u.id === b.source.id)) : [];
   const unusedInstalled = bases.filter(
-    (b) => b.installed && b.source.section === "health" && !health?.bases_used.some((u) => u.id === b.source.id) && !b.source.language,
+    (b) => b.installed && b.source.used_in.includes("health") && !health?.bases_used.some((u) => u.id === b.source.id) && !b.source.language,
   );
 
   return (

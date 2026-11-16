@@ -18,6 +18,22 @@ pub enum Section {
     Extras,
 }
 
+/// Kind of data, independent of the analyses that use it.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Kind {
+    /// Variants with a clinical classification.
+    Clinical,
+    /// Genes, diseases and their names.
+    GenesDiseases,
+    /// How common each variant is in the population.
+    Frequencies,
+    /// Computer predictions of harm.
+    Predictions,
+    /// Gene positions and equivalences between reference builds.
+    GenomeReference,
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Importer {
@@ -64,7 +80,10 @@ pub enum VersionProbe {
 #[derive(Clone, Debug, Serialize)]
 pub struct Source {
     pub id: &'static str,
-    pub section: Section,
+    /// What kind of data it is, to group the databases page.
+    pub kind: Kind,
+    /// The analyses that use it today.
+    pub used_in: &'static [Section],
     pub name: &'static str,
     pub publisher: &'static str,
     pub url: &'static str,
@@ -88,7 +107,8 @@ pub struct Source {
 pub const SOURCES: &[Source] = &[
     Source {
         id: "clinvar_grch37",
-        section: Section::Health,
+        kind: Kind::Clinical,
+        used_in: &[Section::Health],
         name: "ClinVar (GRCh37)",
         publisher: "NCBI, U.S. National Library of Medicine",
         url: "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh37/clinvar.vcf.gz",
@@ -106,7 +126,8 @@ pub const SOURCES: &[Source] = &[
     },
     Source {
         id: "clinvar_grch38",
-        section: Section::Health,
+        kind: Kind::Clinical,
+        used_in: &[Section::Health],
         name: "ClinVar (GRCh38)",
         publisher: "NCBI, U.S. National Library of Medicine",
         url: "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz",
@@ -124,7 +145,8 @@ pub const SOURCES: &[Source] = &[
     },
     Source {
         id: "clingen_validity",
-        section: Section::Health,
+        kind: Kind::GenesDiseases,
+        used_in: &[Section::Health],
         name: "ClinGen Gene-Disease Validity",
         publisher: "Clinical Genome Resource (ClinGen)",
         url: "https://search.clinicalgenome.org/kb/gene-validity/download",
@@ -146,7 +168,8 @@ pub const SOURCES: &[Source] = &[
     liftover("liftover_grch38", "GRCh38", "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/hg38ToHg19.over.chain.gz", 2),
     Source {
         id: "thousand_genomes",
-        section: Section::Health,
+        kind: Kind::Frequencies,
+        used_in: &[Section::Health],
         name: "1000 Genomes",
         publisher: "International Genome Sample Resource",
         url: "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.wgs.phase3_shapeit2_mvncall_integrated_v5c.20130502.sites.vcf.gz",
@@ -164,7 +187,8 @@ pub const SOURCES: &[Source] = &[
     },
     Source {
         id: "gnomad_exomes",
-        section: Section::Health,
+        kind: Kind::Frequencies,
+        used_in: &[Section::Health],
         name: "gnomAD exomes v2.1.1",
         publisher: "Broad Institute",
         url: "https://storage.googleapis.com/gcp-public-data--gnomad/release/2.1.1/vcf/exomes/gnomad.exomes.r2.1.1.sites.vcf.bgz",
@@ -208,7 +232,8 @@ pub const SOURCES: &[Source] = &[
 const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Source {
     Source {
         id,
-        section: Section::Health,
+        kind: Kind::GenomeReference,
+        used_in: &[Section::Health],
         name: "NCBI RefSeq genes",
         publisher: "NCBI RefSeq, via UCSC Genome Browser",
         url,
@@ -230,7 +255,8 @@ const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Sour
 const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: u32) -> Source {
     Source {
         id,
-        section: Section::Health,
+        kind: Kind::GenomeReference,
+        used_in: &[Section::Health],
         name: "UCSC liftOver chains",
         publisher: "UCSC Genome Browser",
         url,
@@ -251,7 +277,8 @@ const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: 
 const fn alphamissense(id: &'static str, build: &'static str, url: &'static str, mb: u32) -> Source {
     Source {
         id,
-        section: Section::Health,
+        kind: Kind::Predictions,
+        used_in: &[Section::Health],
         name: "AlphaMissense",
         publisher: "Google DeepMind",
         url,
@@ -272,7 +299,8 @@ const fn alphamissense(id: &'static str, build: &'static str, url: &'static str,
 const fn cadd(id: &'static str, build: &'static str, url: &'static str, md5: &'static str, mb: u32) -> Source {
     Source {
         id,
-        section: Section::Health,
+        kind: Kind::Predictions,
+        used_in: &[Section::Health],
         name: "CADD v1.7",
         publisher: "University of Washington, HudsonAlpha and Berlin Institute of Health",
         url,
@@ -295,7 +323,8 @@ const fn cadd(id: &'static str, build: &'static str, url: &'static str, md5: &'s
 const fn orphanet(id: &'static str, lang: &'static str, url: &'static str) -> Source {
     Source {
         id,
-        section: Section::Health,
+        kind: Kind::GenesDiseases,
+        used_in: &[Section::Health],
         name: "Orphanet",
         publisher: "Orphanet (INSERM)",
         url,

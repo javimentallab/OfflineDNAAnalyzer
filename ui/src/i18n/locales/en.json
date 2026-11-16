@@ -106,7 +106,9 @@
     "change_folder_help": "Keep this database in another folder or disk. The download and the processing also happen there; what is already installed moves with it.",
     "choose_folder": "Folder for this database",
     "connect": "Connect a folder that has it",
-    "connect_help": "Use a folder where this program already processed this database (another computer, a reinstall), without downloading it again."
+    "connect_help": "Use a folder where this program already processed this database (another computer, a reinstall), without downloading it again.",
+    "show": "Show",
+    "all": "All"
   },
   "base_desc": {
     "clingen_validity": "Which genes are proven to cause which diseases, how strong the evidence is and how they are inherited (dominant, recessive, X-linked).",
@@ -615,5 +617,27 @@
     "title": "Something went wrong",
     "body": "The window could not be drawn. Your file and the databases are safe; reloading the window usually fixes it.",
     "reload": "Reload the window"
+  },
+  "base_kind": {
+    "clinical": {
+      "title": "Clinical variants",
+      "desc": "Variants that laboratories and expert panels have classified."
+    },
+    "genes_diseases": {
+      "title": "Genes and diseases",
+      "desc": "Which genes cause which diseases, how they are inherited, and the names of the diseases."
+    },
+    "frequencies": {
+      "title": "Population frequencies",
+      "desc": "How common each variant is in large groups of people."
+    },
+    "predictions": {
+      "title": "Harm predictions",
+      "desc": "Computer models that predict whether a change is likely to be harmful."
+    },
+    "genome_reference": {
+      "title": "Genome reference",
+      "desc": "Where each gene is, and how positions match between reference builds."
+    }
   }
 }
