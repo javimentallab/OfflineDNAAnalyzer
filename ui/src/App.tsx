@@ -2,6 +2,7 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import {
   Activity,
+  BookOpen,
   Database,
   Dna,
   FlaskConical,
@@ -27,6 +28,7 @@ import HomePage from "@/pages/Home";
 import HealthPage from "@/pages/Health";
 import BasesPage from "@/pages/Bases";
 import SettingsPage from "@/pages/Settings";
+import GuidePage from "@/pages/Guide";
 
 /// The ten sections; only the ones with `page` are available yet.
 const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
@@ -107,6 +109,7 @@ export default function App() {
             updates > 0 ? <Badge className="bg-amber-400 text-black">{updates}</Badge> : undefined,
           )}
           {nav("settings", t("nav.settings"), SettingsIcon)}
+          {nav("guide", t("nav.guide"), BookOpen)}
         </nav>
         <div className="truncate px-4 py-3 text-xs opacity-70" title={opened?.file_name}>
           {opened ? opened.file_name : t("nav.no_file")}
@@ -117,6 +120,7 @@ export default function App() {
         {page === "health" && <HealthPage />}
         {page === "bases" && <BasesPage />}
         {page === "settings" && <SettingsPage />}
+        {page === "guide" && <GuidePage />}
       </main>
       <Dialog
         open={!settings.notice_accepted}

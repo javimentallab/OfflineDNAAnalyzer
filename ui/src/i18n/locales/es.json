@@ -9,7 +9,8 @@
     "program": "Programa",
     "bases": "Bases de datos",
     "settings": "Ajustes",
-    "no_file": "Ningún fichero abierto"
+    "no_file": "Ningún fichero abierto",
+    "guide": "Nociones básicas"
   },
   "section": {
     "health": "Salud",
@@ -504,5 +505,110 @@
     "cadd_headline": "CADD puntúa este cambio como muy probablemente dañino ({{score}} PHRED).",
     "protein": "Cambio de proteína",
     "not_clinical": "Es una predicción hecha por ordenador, no una clasificación clínica."
+  },
+  "guide": {
+    "page_title": "Nociones básicas",
+    "page_intro": "Qué significan las palabras de los resultados, en lenguaje sencillo, con un ejemplo de dónde verás cada una.",
+    "example": "En el programa",
+    "dna": {
+      "title": "ADN",
+      "body": "El ADN es la molécula que lleva las instrucciones para construir y hacer funcionar el cuerpo. Es una cadena larguísima de cuatro «letras», llamadas bases: A, C, G y T.\n\nCasi todas las células tienen una copia completa, de unos 3000 millones de letras. Las personas nos diferenciamos en una parte muy pequeña de ellas, y esas diferencias son las que mira este programa.",
+      "example": "Un genotipo como AG se escribe con estas letras."
+    },
+    "chromosome": {
+      "title": "Cromosoma",
+      "body": "El ADN no es un solo hilo: está repartido en 23 pares de cromosomas. De cada par, uno viene de la madre y otro del padre.\n\nLos pares 1 a 22 son iguales en todo el mundo. El par 23 decide el sexo cromosómico: XX o XY. Además hay un ADN pequeño fuera de los cromosomas, en las mitocondrias (MT), que solo se hereda de la madre.",
+      "example": "«Sexo cromosómico: XY» en la página del fichero, y posiciones como 19:45411941 (cromosoma 19)."
+    },
+    "gene": {
+      "title": "Gen",
+      "body": "Un gen es un trozo de ADN con las instrucciones para una proteína o una función. Las personas tenemos unos 20 000 genes. Se nombran con códigos cortos en mayúsculas, como BRCA1 o CFTR.\n\nLa mayoría de las variantes caen fuera de los genes y no hacen nada apreciable. Las que importan para la salud suelen cambiar un gen.",
+      "example": "El título de cada tarjeta de resultados (MUTYH, HFE, BEST1…)."
+    },
+    "reference": {
+      "title": "Genoma de referencia (GRCh37, GRCh38)",
+      "body": "Para decir dónde está algo en el ADN se usa un genoma de referencia: una secuencia acordada con las posiciones numeradas. Se actualiza de vez en cuando, y los números cambian de una versión a otra: GRCh36 (antigua), GRCh37 (la que usan casi todas las empresas de tests de ADN) y GRCh38 (la más reciente).\n\nLa referencia no es un genoma «sano»: en algunas posiciones lleva una letra poco común. El programa lo tiene en cuenta.",
+      "example": "«Genoma de referencia» en la página del fichero, y las bases «para ficheros GRCh37»."
+    },
+    "variant": {
+      "title": "Variante",
+      "body": "Una variante es un lugar en el que el ADN de una persona difiere de la referencia. La mayoría son inofensivas y muy comunes; unas pocas pueden causar o favorecer una enfermedad.\n\nLa clase más frecuente cambia una sola letra (un SNP o SNV). Otras añaden o quitan letras (inserciones y deleciones, «indels»).",
+      "example": "«Variante: rs36053993 · 1:45797228 C>T»: en el cromosoma 1, en esa posición, la referencia tiene C y la variante tiene T."
+    },
+    "rsid": {
+      "title": "rsID",
+      "body": "Un rsID es el número de identidad de una variante en dbSNP, el catálogo público de variantes. Empieza por «rs» y permite a cualquiera buscarla.\n\nEl mismo rsID conserva su número aunque cambie el genoma de referencia; por eso el programa puede usarlo con ficheros antiguos.",
+      "example": "rs429358, una de las dos variantes que definen el tipo de APOE."
+    },
+    "allele": {
+      "title": "Alelo",
+      "body": "Un alelo es cada una de las versiones posibles en una posición. Si en una posición unas personas tienen C y otras T, C y T son los dos alelos.\n\nCuando el programa habla del «alelo de interés» se refiere a la versión de la que trata el resultado (la de riesgo, o la que cambia algo).",
+      "example": "«rs6025 · alelo T» en el factor V Leiden: T es el alelo que hace que la sangre coagule con más facilidad."
+    },
+    "genotype": {
+      "title": "Genotipo",
+      "body": "Tu genotipo en una posición es el par de alelos que tienes: uno de cada progenitor. Se escribe con dos letras, por ejemplo AG.\n\nEn los cromosomas X e Y de los hombres, y en las mitocondrias, solo hay una copia, así que se escribe con una letra. «--» significa que el test no pudo leer esa posición.",
+      "example": "«Tu genotipo: CT · una copia»."
+    },
+    "copies": {
+      "title": "Copias: heterocigoto, homocigoto, hemicigoto",
+      "body": "Como los cromosomas van por pares, puedes llevar una variante en una copia o en las dos.\n\nUna copia (heterocigoto): uno de tus progenitores te la pasó y el otro no. Dos copias (homocigoto): te la pasaron los dos. Copia única (hemicigoto): de ese ADN solo hay una copia, como en el X de los hombres; entonces esa única copia decide.",
+      "example": "«CT · una copia», «AA · dos copias», «T · copia única (X, Y o mitocondria)»."
+    },
+    "inheritance": {
+      "title": "Herencia: dominante, recesiva, ligada al X",
+      "body": "Dominante: basta una copia de la variante para aumentar el riesgo.\n\nRecesiva: la enfermedad necesita las dos copias del gen afectadas; con una sola sueles ser portador sano.\n\nLigada al X: el gen está en el cromosoma X. Los hombres, con un solo X, pueden verse afectados con una copia; las mujeres suelen necesitar las dos.",
+      "example": "«Herencia (ClinGen): autosómica recesiva» en cada resultado."
+    },
+    "carrier": {
+      "title": "Portador y heterocigoto compuesto",
+      "body": "Un portador tiene una copia de una variante recesiva y normalmente ningún síntoma, pero puede pasarla a sus hijos. Si los dos progenitores son portadores del mismo gen, cada hijo tiene una probabilidad entre cuatro de recibir las dos copias.\n\nUn heterocigoto compuesto tiene dos variantes distintas en el mismo gen. Si están en copias distintas, es como tener las dos copias afectadas. Un chip de ADN no puede saber si están en la misma copia o no.",
+      "example": "«Una copia, en un gen en el que la enfermedad suele necesitar dos: probablemente eres portador»."
+    },
+    "penetrance": {
+      "title": "Penetrancia y riesgo",
+      "body": "Tener una variante no significa tener la enfermedad. La penetrancia es la proporción de personas con la variante que la desarrollan: puede ser alta o muy baja.\n\nUn factor de riesgo aumenta la probabilidad poco o mucho, pero muchas personas que lo tienen nunca enferman, y muchas que no lo tienen sí.",
+      "example": "«Penetrancia baja: muchas personas que la tienen nunca desarrollan la enfermedad»."
+    },
+    "classification": {
+      "title": "Clasificación clínica (ClinVar)",
+      "body": "Los laboratorios clasifican cada variante en cinco niveles: patógena, probablemente patógena, de significado incierto, probablemente benigna y benigna. ClinVar reúne esas clasificaciones.\n\n«En disputa» significa que los laboratorios no se ponen de acuerdo. «Factor de riesgo», «protectora» o «asociación» son variantes que cambian una probabilidad, no que causen una enfermedad por sí solas. El programa deja fuera las benignas y las inciertas.",
+      "example": "Las etiquetas «Patógena», «En disputa», «Factor de riesgo» de las tarjetas."
+    },
+    "stars": {
+      "title": "Estrellas de ClinVar",
+      "body": "Las estrellas dicen lo revisada que está una clasificación: ninguna, sin criterios; una, un solo laboratorio; dos, varios laboratorios de acuerdo; tres, un comité de expertos; cuatro, una guía de práctica clínica.\n\nMás estrellas, más confianza en la clasificación (no en la lectura de tu fichero, que es otra cosa).",
+      "example": "La columna «ClinVar» con una a cuatro estrellas."
+    },
+    "frequency": {
+      "title": "Frecuencia en la población",
+      "body": "Lo común que es un alelo: la proporción de copias que lo llevan en grandes grupos de personas (gnomAD, 1000 Genomes). Un 1 % es una copia de cada cien.\n\nUna variante muy común rara vez causa una enfermedad rara grave. Una muy rara leída por un chip de consumo es a menudo un error de lectura.",
+      "example": "«Frecuencia en la población (1000 Genomes): 0,24 %»."
+    },
+    "prediction": {
+      "title": "Predicciones (AlphaMissense, CADD)",
+      "body": "Algunas bases no clasifican variantes con pruebas clínicas, sino que predicen con modelos informáticos si un cambio puede ser dañino. AlphaMissense da una puntuación de 0 a 1 para los cambios de un aminoácido; CADD da una puntuación PHRED en la que 20 es el 1 % más dañino y 30 el 0,1 %.\n\nUna predicción es una pista, nunca un diagnóstico: muchas variantes que se predicen dañinas son inofensivas.",
+      "example": "«AlphaMissense: 0,896 de 1» o «CADD: 25 PHRED»."
+    },
+    "reliability": {
+      "title": "Fiable, con dudas, poco fiable",
+      "body": "Cada resultado dice hasta qué punto puedes fiarte de él, combinando lo revisado que está, lo común que es la variante y lo bien que la lee el fichero.\n\nFiable: bien revisado y bien leído. Con dudas: un solo laboratorio, desacuerdo o una variante poco común. Poco fiable: probablemente una falsa alarma o imposible de leer con seguridad; se muestra para no ocultar nada.",
+      "example": "Las etiquetas verde, ámbar y roja, y las pestañas con esos nombres."
+    },
+    "chip_limits": {
+      "title": "Lo que un chip de ADN no ve",
+      "body": "Los tests de consumo leen entre 600 000 y un millón de posiciones de 3000 millones, elegidas porque son comunes. La mayoría de las variantes de enfermedad no están entre ellas.\n\nAdemás, los chips se equivocan con las variantes muy raras, dan las inserciones y deleciones solo como I o D y a veces leen la otra hebra del ADN. Por eso no encontrar nada no significa no tener nada.",
+      "example": "«Tu fichero tiene lectura en 3563 de las 367 560 posiciones… (0,97 %)»."
+    },
+    "acmg": {
+      "title": "Genes ACMG",
+      "body": "El Colegio Americano de Genética Médica mantiene una lista de 84 genes en los que merece la pena actuar ante una variante de enfermedad confirmada, porque hay prevención o tratamiento: algunos cánceres hereditarios, enfermedades del corazón y unas pocas metabólicas.",
+      "example": "La etiqueta «ACMG SF» en una tarjeta."
+    },
+    "not_diagnosis": {
+      "title": "Qué hacer con un resultado",
+      "body": "Nada de este programa es un diagnóstico. Si algo te preocupa, no cambies tratamientos ni hábitos por ello: lleva el informe a un médico o a un asesor genético, que puede pedir una prueba clínica para confirmarlo.\n\nY recuerda: casi todo el mundo lleva alguna variante de enfermedad sin ninguna consecuencia.",
+      "example": "«Imprimir o guardar en PDF» prepara el informe para llevarlo a la consulta."
+    }
   }
 }

@@ -1,0 +1,81 @@
+import * as React from "react";
+import { useTranslation } from "react-i18next";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
+import { cn } from "@/lib/utils";
+
+/// Basic notions to read the results. Texts live in the translations (`guide.*`), one
+/// paragraph per line break pair.
+export const TOPICS = [
+  "dna",
+  "chromosome",
+  "gene",
+  "reference",
+  "variant",
+  "rsid",
+  "allele",
+  "genotype",
+  "copies",
+  "inheritance",
+  "carrier",
+  "penetrance",
+  "classification",
+  "stars",
+  "frequency",
+  "prediction",
+  "reliability",
+  "chip_limits",
+  "acmg",
+  "not_diagnosis",
+] as const;
+
+export default function GuidePage() {
+  const { t } = useTranslation();
+  const [active, setActive] = React.useState<string>(TOPICS[0]);
+  const refs = React.useRef<Record<string, HTMLDivElement | null>>({});
+  return (
+    <div className="mx-auto flex max-w-5xl gap-8 p-8">
+      <nav className="no-print sticky top-8 hidden h-fit w-56 shrink-0 flex-col gap-0.5 lg:flex">
+        {TOPICS.map((k) => (
+          <button
+            key={k}
+            onClick={() => {
+              setActive(k);
+              refs.current[k]?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            className={cn(
+              "rounded-md px-3 py-1.5 text-left text-sm transition-colors hover:bg-accent",
+              active === k && "bg-accent font-medium",
+            )}
+          >
+            {t(`guide.${k}.title`)}
+          </button>
+        ))}
+      </nav>
+      <div className="min-w-0 flex-1 space-y-4">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-semibold">{t("guide.page_title")}</h1>
+          <p className="text-muted-foreground">{t("guide.page_intro")}</p>
+        </div>
+        {TOPICS.map((k) => (
+          <div key={k} ref={(el) => void (refs.current[k] = el)} className="scroll-mt-6">
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle>{t(`guide.${k}.title`)}</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 text-sm leading-relaxed">
+                {t(`guide.${k}.body`)
+                  .split("\n\n")
+                  .map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                <p className="rounded-md bg-muted/60 px-3 py-2 text-xs">
+                  <span className="font-medium">{t("guide.example")}:</span> {t(`guide.${k}.example`)}
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

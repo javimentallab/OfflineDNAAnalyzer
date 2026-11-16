@@ -9,7 +9,8 @@
     "program": "Program",
     "bases": "Databases",
     "settings": "Settings",
-    "no_file": "No file open"
+    "no_file": "No file open",
+    "guide": "Basic notions"
   },
   "section": {
     "health": "Health",
@@ -504,5 +505,110 @@
     "cadd_headline": "CADD scores this change as very likely harmful ({{score}} PHRED).",
     "protein": "Protein change",
     "not_clinical": "This is a computer prediction, not a clinical classification."
+  },
+  "guide": {
+    "page_title": "Basic notions",
+    "page_intro": "What the words in the results mean, in plain language, with an example of where you will see each one.",
+    "example": "In the program",
+    "dna": {
+      "title": "DNA",
+      "body": "DNA is the molecule that carries the instructions to build and run the body. It is a long chain of four 'letters', called bases: A, C, G and T.\n\nAlmost every cell has a full copy, about 3,000 million letters. People differ in a very small part of them, and those differences are what this program looks at.",
+      "example": "A genotype such as AG is written with these letters."
+    },
+    "chromosome": {
+      "title": "Chromosome",
+      "body": "DNA is not one single thread: it is split into 23 pairs of chromosomes. Of each pair, one comes from the mother and one from the father.\n\nPairs 1 to 22 are the same in everyone. The 23rd pair decides chromosomal sex: XX or XY. There is also a small DNA outside the chromosomes, in the mitochondria (MT), inherited only from the mother.",
+      "example": "\"Chromosomal sex: XY\" on the file page, and positions such as 19:45411941 (chromosome 19)."
+    },
+    "gene": {
+      "title": "Gene",
+      "body": "A gene is a piece of DNA with the instructions for one protein or function. Humans have about 20,000 genes. Genes are named with short codes in capitals, such as BRCA1 or CFTR.\n\nMost variants fall outside genes and do nothing noticeable. The ones that matter for health usually change a gene.",
+      "example": "The title of each result card (MUTYH, HFE, BEST1…)."
+    },
+    "reference": {
+      "title": "Reference genome (GRCh37, GRCh38)",
+      "body": "To say where something is in the DNA, scientists use a reference genome: an agreed sequence with numbered positions. It is updated from time to time, and the numbers change between versions: GRCh36 (old), GRCh37 (used by most DNA test companies) and GRCh38 (the newest).\n\nThe reference is not a 'healthy' genome: at some positions it carries an uncommon letter. The program takes that into account.",
+      "example": "\"Reference build\" on the file page, and the databases \"for GRCh37 files\"."
+    },
+    "variant": {
+      "title": "Variant",
+      "body": "A variant is a place where a person's DNA differs from the reference. Most are harmless and very common; a few can cause or favour a disease.\n\nThe most frequent kind changes one letter (a SNP or SNV). Others insert or delete letters (insertions and deletions, 'indels').",
+      "example": "\"Variant: rs36053993 · 1:45797228 C>T\": on chromosome 1, at that position, the reference has C and the variant has T."
+    },
+    "rsid": {
+      "title": "rsID",
+      "body": "An rsID is the identity number of a variant in dbSNP, the public catalogue of variants. It starts with 'rs' and lets anyone look the variant up.\n\nThe same rsID keeps its number when the reference genome changes, which is why the program can use it with older files.",
+      "example": "rs429358, one of the two variants that define the APOE type."
+    },
+    "allele": {
+      "title": "Allele",
+      "body": "An allele is each of the possible versions at one position. If at a position some people have C and others T, C and T are the two alleles.\n\nWhen the program speaks of 'the allele of interest' it means the version that the result is about (the risk one, or the one that changes something).",
+      "example": "\"rs6025 · allele T\" in Factor V Leiden: T is the allele that makes the blood clot more easily."
+    },
+    "genotype": {
+      "title": "Genotype",
+      "body": "Your genotype at a position is the pair of alleles you have: one from each parent. It is written with two letters, for example AG.\n\nOn the X and Y chromosomes of men, and in the mitochondria, there is only one copy, so it is written with one letter. \"--\" means the test could not read that position.",
+      "example": "\"Your genotype: CT · one copy\"."
+    },
+    "copies": {
+      "title": "Copies: heterozygous, homozygous, hemizygous",
+      "body": "Because chromosomes come in pairs, you can carry a variant in one copy or in both.\n\nOne copy (heterozygous): one parent passed it on, the other did not. Two copies (homozygous): both did. Single copy (hemizygous): there is only one copy of that DNA, as in the X of men; then that one copy decides.",
+      "example": "\"CT · one copy\", \"AA · two copies\", \"T · single copy (X, Y or mitochondria)\"."
+    },
+    "inheritance": {
+      "title": "Inheritance: dominant, recessive, X-linked",
+      "body": "Dominant: one copy of the variant is enough to raise the risk.\n\nRecessive: the disease needs both copies of the gene affected; with one copy you are usually a healthy carrier.\n\nX-linked: the gene is on the X chromosome. Men, with a single X, can be affected with one copy; women usually need both.",
+      "example": "\"Inheritance (ClinGen): autosomal recessive\" in each result."
+    },
+    "carrier": {
+      "title": "Carrier and compound heterozygote",
+      "body": "A carrier has one copy of a recessive variant and usually no symptoms, but can pass it to their children. If both parents are carriers of the same gene, each child has a one in four chance of getting both copies.\n\nA compound heterozygote has two different variants in the same gene. If they are on different copies, it is like having both copies affected. A DNA chip cannot tell whether they are on the same copy or not.",
+      "example": "\"One copy, in a gene where the disease usually needs two: you are probably a carrier\"."
+    },
+    "penetrance": {
+      "title": "Penetrance and risk",
+      "body": "Having a variant does not mean having the disease. Penetrance is the share of people with the variant who develop it: it can be high or very low.\n\nA risk factor raises the probability a little or a lot, but many people with it never get sick, and many without it do.",
+      "example": "\"Low penetrance: many people with it never develop the condition\"."
+    },
+    "classification": {
+      "title": "Clinical classification (ClinVar)",
+      "body": "Laboratories classify each variant in five levels: pathogenic, likely pathogenic, uncertain significance, likely benign and benign. ClinVar collects those classifications.\n\n'Disputed' means laboratories disagree. 'Risk factor', 'protective' or 'association' are variants that change a probability, not variants that cause a disease by themselves. The program leaves out the benign and uncertain ones.",
+      "example": "The tags \"Pathogenic\", \"Disputed\", \"Risk factor\" on the cards."
+    },
+    "stars": {
+      "title": "ClinVar stars",
+      "body": "The stars say how well reviewed a classification is: none, without criteria; one, a single laboratory; two, several laboratories that agree; three, an expert panel; four, a practice guideline.\n\nMore stars, more trust in the classification (not in your reading of it, which is a different matter).",
+      "example": "The \"ClinVar\" column with one to four stars."
+    },
+    "frequency": {
+      "title": "Population frequency",
+      "body": "How common an allele is: the share of copies that carry it in large groups of people (gnomAD, 1000 Genomes). 1 % means one copy in a hundred.\n\nA very common variant rarely causes a serious rare disease. A very rare one read by a consumer chip is often a reading error.",
+      "example": "\"Population frequency (1000 Genomes): 0.24 %\"."
+    },
+    "prediction": {
+      "title": "Predictions (AlphaMissense, CADD)",
+      "body": "Some databases do not classify variants with clinical evidence but predict, with computer models, whether a change is likely to be harmful. AlphaMissense gives a score from 0 to 1 for changes of one amino acid; CADD gives a PHRED score where 20 is the 1 % most harmful and 30 the 0.1 %.\n\nA prediction is a clue, never a diagnosis: many variants predicted as harmful are harmless.",
+      "example": "\"AlphaMissense: 0.896 of 1\" or \"CADD: 25 PHRED\"."
+    },
+    "reliability": {
+      "title": "Reliable, some doubt, unreliable",
+      "body": "Each result says how far it can be trusted, combining how well reviewed it is, how common the variant is, and how well the file reads it.\n\nReliable: well reviewed and read well. Some doubt: one laboratory only, disagreement, or an uncommon variant. Unreliable: probably a false alarm or impossible to read with confidence; shown so nothing is hidden.",
+      "example": "The green, amber and red tags, and the tabs with those names."
+    },
+    "chip_limits": {
+      "title": "What a DNA chip cannot see",
+      "body": "Consumer tests read between 600,000 and a million positions out of 3,000 million, chosen because they are common. Most disease variants are not among them.\n\nChips also make mistakes with very rare variants, report insertions and deletions only as I or D, and sometimes read the other strand of the DNA. That is why finding nothing does not mean having nothing.",
+      "example": "\"Your file has a reading for 3,563 of the 367,560 positions… (0.97 %)\"."
+    },
+    "acmg": {
+      "title": "ACMG genes",
+      "body": "The American College of Medical Genetics keeps a list of 84 genes where a confirmed disease variant is worth acting on, because there is prevention or treatment: some hereditary cancers, heart conditions and a few metabolic diseases.",
+      "example": "The \"ACMG SF\" tag on a card."
+    },
+    "not_diagnosis": {
+      "title": "What to do with a result",
+      "body": "Nothing in this program is a diagnosis. If something worries you, do not change treatments or habits because of it: take the report to a doctor or a genetic counsellor, who can order a clinical test to confirm it.\n\nAnd remember: most people carry some disease variant without any consequence.",
+      "example": "\"Print or save as PDF\" makes the report to take to the consultation."
+    }
   }
 }

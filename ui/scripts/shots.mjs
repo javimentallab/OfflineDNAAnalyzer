@@ -40,7 +40,7 @@ for (const lang of langs) {
     };
     window.__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener: () => {} };
   }, answers);
-  await page.goto("http://127.0.0.1:1420/");
+  await page.goto(`http://127.0.0.1:${process.env.PORT ?? 1420}/`);
   const shot = async (name) => {
     await page.waitForTimeout(250);
     await page.screenshot({ path: path.join(outDir, `${lang}-${name}.png`), fullPage: true });
@@ -67,6 +67,8 @@ for (const lang of langs) {
   await shot("3-bases");
   await page.locator("aside nav button").nth(3).click();
   await shot("4-settings");
+  await page.locator("aside nav button").nth(4).click();
+  await shot("5-guide");
   // Text that overflows its box.
   const over = await page.evaluate(() =>
     [...document.querySelectorAll("button, h1, h2, h3, span, dd, dt, p")]

@@ -1,7 +1,7 @@
 import * as React from "react";
 import { api, type BaseProgress, type BaseView, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
 
-export type Page = "home" | "health" | "bases" | "settings";
+export type Page = "home" | "health" | "bases" | "settings" | "guide";
 
 interface AppState {
   settings: Settings | null;
