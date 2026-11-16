@@ -1,6 +1,7 @@
 //! Matching the file against ClinVar and grading how far each finding can be trusted.
 
 use crate::classic::Reliability;
+use crate::names::{ConditionName, Namer};
 use dna_core::{Allele, Build, Chrom, Format, Genome, Genotype, Variant};
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
@@ -95,7 +96,9 @@ pub struct Finding {
     pub reference: String,
     pub alternate: String,
     pub genes: Vec<String>,
-    pub conditions: Vec<String>,
+    pub conditions: Vec<ConditionName>,
+    /// What ClinGen says about these genes: which diseases, how strong the evidence is.
+    pub gene_validity: Vec<GeneDisease>,
     pub significance: String,
     pub category: Category,
     pub stars: u8,
@@ -131,6 +134,24 @@ pub struct Coverage {
     pub chip_indel_genes: Vec<String>,
 }
 
+#[derive(Clone, Debug, Serialize)]
+pub struct GeneDisease {
+    pub gene: String,
+    pub disease: ConditionName,
+    pub moi: String,
+    /// Definitive, Strong, Moderate, Limited, Disputed, Refuted...
+    pub classification: String,
+}
+
+/// One ClinGen gene-disease curation (English label and MONDO id).
+#[derive(Clone)]
+pub struct Curation {
+    pub disease: String,
+    pub mondo: String,
+    pub moi: String,
+    pub classification: String,
+}
+
 pub struct ClinVarRow {
     pub chrom: u8,
     pub pos: u32,
@@ -142,6 +163,7 @@ pub struct ClinVarRow {
     pub stars: u8,
     pub review: String,
     pub conditions: String,
+    pub condition_ids: String,
     pub genes: String,
     pub consequence: String,
     pub af: Option<f64>,
@@ -150,6 +172,8 @@ pub struct ClinVarRow {
 pub struct Inheritance {
     /// gene -> modes of inheritance (AD, AR, XL, ...) with at least moderate evidence.
     pub by_gene: HashMap<String, Vec<String>>,
+    /// gene -> every ClinGen curation.
+    pub curations: HashMap<String, Vec<Curation>>,
 }
 
 pub struct MatchOptions<'a> {
@@ -213,6 +237,7 @@ pub fn match_rows(
     g: &Genome,
     rows: impl Iterator<Item = ClinVarRow>,
     inh: &Inheritance,
+    namer: &Namer,
     opt: &MatchOptions,
 ) -> (Vec<Finding>, Coverage) {
     let same_build = g.build == opt.db_build;
@@ -294,6 +319,10 @@ pub fn match_rows(
             continue;
         }
         let category = Category::from_clinvar(&row.sig);
+        // Medicines have their own section.
+        if category == Category::DrugResponse {
+            continue;
+        }
         let zygosity = match (&v.genotype, copies) {
             (Genotype::Haploid(_), _) => Zygosity::Hemizygous,
             (_, 1) => Zygosity::Heterozygous,
@@ -344,6 +373,25 @@ pub fn match_rows(
             m
         };
         let interpretation = interpret(category, &inheritance, zygosity);
+        let ids: Vec<&str> = row.condition_ids.split('|').collect();
+        let conditions: Vec<ConditionName> = row
+            .conditions
+            .split('|')
+            .enumerate()
+            .filter(|(_, c)| !c.is_empty())
+            .map(|(i, c)| namer.name(c, ids.get(i).copied().unwrap_or("")))
+            .collect();
+        let gene_validity: Vec<GeneDisease> = genes
+            .iter()
+            .flat_map(|gname| {
+                inh.curations.get(gname).into_iter().flatten().map(move |c| GeneDisease {
+                    gene: gname.clone(),
+                    disease: namer.name(&c.disease, &c.mondo),
+                    moi: c.moi.clone(),
+                    classification: c.classification.clone(),
+                })
+            })
+            .collect();
         out.push(Finding {
             variation_id: row.vid,
             rsid: row.rsid,
@@ -352,7 +400,8 @@ pub fn match_rows(
             reference: row.reference,
             alternate: row.alternate,
             genes,
-            conditions: split(&row.conditions),
+            conditions,
+            gene_validity,
             significance: row.sig,
             category,
             stars: row.stars,

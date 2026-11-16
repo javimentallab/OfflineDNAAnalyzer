@@ -41,6 +41,7 @@ pub fn import(
     let rows = match s.importer {
         Importer::ClinVar => clinvar(&mut conn, downloaded, on_progress, cancelled)?,
         Importer::ClinGenValidity => clingen_validity(&mut conn, downloaded)?,
+        Importer::Orphanet => orphanet(&mut conn, downloaded, cancelled)?,
     };
     conn.execute("INSERT INTO meta VALUES('source', ?1), ('version', ?2)", params![s.id, version])?;
     conn.execute_batch("ANALYZE; VACUUM;")?;
@@ -54,6 +55,7 @@ pub fn import(
         installed_at: today(),
         disk_bytes: std::fs::metadata(&final_path)?.len(),
         rows,
+        schema: s.importer.schema(),
     };
     store.mark_installed(s.id, info.clone())?;
     let _ = std::fs::remove_file(downloaded);
@@ -111,7 +113,8 @@ fn clinvar(
         "CREATE TABLE variant(
             chrom INTEGER NOT NULL, pos INTEGER NOT NULL, ref TEXT NOT NULL, alt TEXT NOT NULL,
             rsid INTEGER, vid INTEGER, sig TEXT NOT NULL, sigconf TEXT, stars INTEGER NOT NULL,
-            revstat TEXT, conditions TEXT, genes TEXT, consequence TEXT, af REAL, vtype TEXT, hgvs TEXT);",
+            revstat TEXT, conditions TEXT, condition_ids TEXT, genes TEXT, consequence TEXT, af REAL,
+            vtype TEXT, hgvs TEXT);",
     )?;
     let mut r = BufReader::with_capacity(1 << 20, MultiGzDecoder::new(File::open(path)?));
     let mut line = String::new();
@@ -121,7 +124,7 @@ fn clinvar(
     let tx = conn.transaction()?;
     {
         let mut ins = tx.prepare(
-            "INSERT INTO variant VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16)",
+            "INSERT INTO variant VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17)",
         )?;
         loop {
             line.clear();
@@ -155,6 +158,7 @@ fn clinvar(
             let mut sigconf = "";
             let mut revstat = "";
             let mut dn = "";
+            let mut disdb = "";
             let mut gene = "";
             let mut mc = "";
             let mut rs = None;
@@ -168,6 +172,7 @@ fn clinvar(
                     "CLNSIGCONF" => sigconf = v,
                     "CLNREVSTAT" => revstat = v,
                     "CLNDN" => dn = v,
+                    "CLNDISDB" => disdb = v,
                     "GENEINFO" => gene = v,
                     "MC" => mc = v,
                     "RS" => rs = v.split('|').next().and_then(|x| x.parse::<i64>().ok()),
@@ -184,11 +189,17 @@ fn clinvar(
             if !clinvar_keep(sig, sigconf) {
                 continue;
             }
-            let conditions: Vec<String> = dn
-                .split('|')
-                .map(clean)
-                .filter(|d| !d.is_empty() && d != "not provided" && d != "not specified")
-                .collect();
+            // Names and their identifiers (Orphanet, OMIM, MONDO...) go in the same order.
+            let ids: Vec<&str> = disdb.split('|').collect();
+            let mut conditions: Vec<String> = Vec::new();
+            let mut condition_ids: Vec<String> = Vec::new();
+            for (i, d) in dn.split('|').map(clean).enumerate() {
+                if d.is_empty() || d == "not provided" || d == "not specified" {
+                    continue;
+                }
+                conditions.push(d);
+                condition_ids.push(ids.get(i).map(|x| x.replace("MONDO:MONDO:", "MONDO:")).unwrap_or_default());
+            }
             let genes: Vec<&str> = gene.split('|').filter_map(|g| g.split(':').next()).filter(|g| !g.is_empty()).collect();
             let cons: Vec<&str> = mc.split(',').filter_map(|m| m.split('|').nth(1)).collect();
             ins.execute(params![
@@ -203,6 +214,7 @@ fn clinvar(
                 review_stars(revstat),
                 clean(revstat),
                 conditions.join("|"),
+                condition_ids.join("|"),
                 genes.join("|"),
                 cons.join("|"),
                 af,
@@ -217,6 +229,106 @@ fn clinvar(
         return Err(ImportError::Format("ClinVar"));
     }
     conn.execute_batch("CREATE INDEX variant_pos ON variant(chrom, pos); CREATE INDEX variant_rs ON variant(rsid);")?;
+    Ok(n)
+}
+
+/// Orphanet nomenclature: official disease names in one language, and their links to
+/// OMIM and MONDO so ClinVar and ClinGen names can be matched.
+fn orphanet(conn: &mut Connection, path: &Path, cancelled: &dyn Fn() -> bool) -> Result<u64, ImportError> {
+    use quick_xml::events::Event;
+    conn.execute_batch(
+        "CREATE TABLE orpha(code TEXT PRIMARY KEY, name TEXT NOT NULL);
+         CREATE TABLE xref(ref TEXT NOT NULL, code TEXT NOT NULL);",
+    )?;
+    let mut rd = quick_xml::Reader::from_reader(BufReader::with_capacity(1 << 20, File::open(path)?));
+    rd.config_mut().trim_text(true);
+    let tx = conn.transaction()?;
+    let mut n = 0u64;
+    let mut seen_root = false;
+    {
+        let mut ins_o = tx.prepare("INSERT OR IGNORE INTO orpha VALUES(?1, ?2)")?;
+        let mut ins_x = tx.prepare("INSERT INTO xref VALUES(?1, ?2)")?;
+        let mut buf = Vec::new();
+        let mut path: Vec<String> = Vec::new();
+        let (mut code, mut name, mut src, mut reference) = (String::new(), String::new(), String::new(), String::new());
+        let mut refs: Vec<String> = Vec::new();
+        let mut text = String::new();
+        loop {
+            match rd.read_event_into(&mut buf) {
+                Err(_) => return Err(ImportError::Format("Orphanet")),
+                Ok(Event::Eof) => break,
+                Ok(Event::Start(e)) => {
+                    let qname = e.name();
+                    let tag: &str = qname.as_ref();
+                    if tag == "JDBOR" {
+                        seen_root = true;
+                    }
+                    if tag == "Disorder" {
+                        code.clear();
+                        name.clear();
+                        refs.clear();
+                    }
+                    path.push(tag.to_string());
+                    text.clear();
+                }
+                Ok(Event::Text(t)) => text.push_str(&t.into_inner()),
+                Ok(Event::GeneralRef(r)) => {
+                    if let Ok(Some(c)) = r.resolve_char_ref() {
+                        text.push(c);
+                    } else {
+                        let name: &str = r.as_ref();
+                        text.push_str(match name {
+                            "amp" => "&",
+                            "lt" => "<",
+                            "gt" => ">",
+                            "quot" => "\"",
+                            "apos" => "'",
+                            _ => "",
+                        });
+                    }
+                }
+                Ok(Event::End(_)) => {
+                    let tag = path.pop().unwrap_or_default();
+                    let parent = path.last().map(String::as_str);
+                    match (tag.as_str(), parent) {
+                        ("OrphaCode", Some("Disorder")) => code = text.trim().to_string(),
+                        ("Name", Some("Disorder")) => name = text.trim().to_string(),
+                        ("Source", Some("ExternalReference")) => src = text.trim().to_string(),
+                        ("Reference", Some("ExternalReference")) => reference = text.trim().to_string(),
+                        ("ExternalReference", _) => {
+                            match src.as_str() {
+                                "OMIM" => refs.push(format!("OMIM:{reference}")),
+                                "MONDO" if reference.starts_with("MONDO:") => refs.push(reference.clone()),
+                                "MONDO" => refs.push(format!("MONDO:{reference}")),
+                                _ => {}
+                            }
+                            src.clear();
+                            reference.clear();
+                        }
+                        ("Disorder", _) if !code.is_empty() && !name.is_empty() => {
+                            ins_o.execute(params![code, name])?;
+                            for r in &refs {
+                                ins_x.execute(params![r, code])?;
+                            }
+                            n += 1;
+                            if n % 1000 == 0 && cancelled() {
+                                return Err(ImportError::Cancelled);
+                            }
+                        }
+                        _ => {}
+                    }
+                    text.clear();
+                }
+                _ => {}
+            }
+            buf.clear();
+        }
+    }
+    tx.commit()?;
+    if !seen_root {
+        return Err(ImportError::Format("Orphanet"));
+    }
+    conn.execute_batch("CREATE INDEX xref_ref ON xref(ref);")?;
     Ok(n)
 }
 

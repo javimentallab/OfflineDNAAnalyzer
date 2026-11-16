@@ -1,5 +1,7 @@
 {
-  "app": { "offline": "Works offline" },
+  "app": {
+    "offline": "Works offline"
+  },
   "nav": {
     "home": "Your file",
     "sections": "Analyses",
@@ -67,7 +69,11 @@
     "Vcf": "VCF",
     "Generic": "Generic table"
   },
-  "sex": { "Female": "XX", "Male": "XY", "Unknown": "Unknown" },
+  "sex": {
+    "Female": "XX",
+    "Male": "XY",
+    "Unknown": "Unknown"
+  },
   "bases": {
     "title": "Databases",
     "subtitle": "Each analysis uses public databases. They are downloaded from their original sources only when you want them, and processed on this computer.",
@@ -85,12 +91,15 @@
     "website": "Website",
     "installed_detail": "Installed on {{date}} · {{size}} on disk · {{rows}} entries",
     "downloading": "Downloading {{done}} of {{total}}",
-    "importing": "Processing… {{lines}} lines"
+    "importing": "Processing… {{lines}} lines",
+    "outdated": "Needs processing again",
+    "outdated_desc": "This version of the program stores this database differently. Update it to use it.",
+    "not_for_file": "Not used with your file ({{build}})."
   },
   "base_desc": {
-    "clinvar_grch37": "Variants and their clinical classification, from laboratories and expert panels. Used for files on the GRCh37 build (almost every DNA test company). Only the clinically relevant entries are kept.",
-    "clinvar_grch38": "The same ClinVar, for files on the GRCh38 build (usually genome sequencing).",
-    "clingen_validity": "Which genes are proven to cause which diseases, and how they are inherited (dominant, recessive, X-linked)."
+    "clingen_validity": "Which genes are proven to cause which diseases, how strong the evidence is and how they are inherited (dominant, recessive, X-linked).",
+    "clinvar": "Variants and their clinical classification, by laboratories and expert panels. Only the clinically relevant entries are kept. There is one copy for each reference build: you only need the one that matches your file.",
+    "orphanet": "Official names of rare diseases in your language. Without it, disease names use the program's own translation."
   },
   "settings": {
     "title": "Settings",
@@ -129,7 +138,6 @@
     "disease_intro": "Variants that ClinVar classifies as pathogenic, likely pathogenic or disputed, read with reasonable reliability.",
     "other_intro": "Risk factors, response to medicines and protective variants.",
     "poor_intro": "Results that are probably false alarms or cannot be read with confidence. They are shown so nothing is hidden; do not rely on them without a clinical test.",
-    "sources": "Sources: ClinVar {{clinvar}} · ClinGen {{clingen}} · ACMG SF v3.3 (Lee et al., Genet Med 2025).",
     "empty": "Nothing here.",
     "stars_one": "ClinVar review status: {{count}} star of 4",
     "stars_other": "ClinVar review status: {{count}} stars of 4",
@@ -144,9 +152,20 @@
     "unknown_freq": "Unknown (very rare)",
     "inheritance": "Inheritance (ClinGen)",
     "open_clinvar": "Open in ClinVar",
-    "missing_markers": "Not in your file: {{list}}"
+    "missing_markers": "Not in your file: {{list}}",
+    "bases_title": "What each database adds",
+    "base_unused": "{{name}}: downloaded, but not used with your file ({{build}}). You can delete it.",
+    "orphanet_offer": "Download Orphanet to see the official names of rare diseases in your language.",
+    "classic_intro": "Well-known markers, read directly from your genotype.",
+    "sources_note": "Sources: ClinVar (NCBI), ClinGen, ACMG SF v3.3 (Lee et al., Genet Med 2025) and Orphanet (CC BY 4.0).",
+    "clingen": "What ClinGen says about the gene",
+    "allele": "allele {{allele}}"
   },
-  "reliability": { "good": "Reliable", "fair": "Some doubt", "poor": "Unreliable" },
+  "reliability": {
+    "good": "Reliable",
+    "fair": "Some doubt",
+    "poor": "Unreliable"
+  },
   "category": {
     "pathogenic": "Pathogenic",
     "likely_pathogenic": "Likely pathogenic",
@@ -154,7 +173,8 @@
     "risk_factor": "Risk factor",
     "drug_response": "Medicine response",
     "protective": "Protective",
-    "other": "Association"
+    "other": "Association",
+    "classic": "Classic marker"
   },
   "interpretation": {
     "carrier": "One copy, in a gene where the disease usually needs two: you are probably a carrier, usually without symptoms. It matters for family planning.",
@@ -164,7 +184,11 @@
     "unknown_inheritance": "ClinGen has no reviewed inheritance pattern for this gene.",
     "informational": "Information, not a disease variant."
   },
-  "zygosity": { "heterozygous": "one copy", "homozygous": "two copies", "hemizygous": "single copy (X, Y or mitochondria)" },
+  "zygosity": {
+    "heterozygous": "one copy",
+    "homozygous": "two copies",
+    "hemizygous": "single copy (X, Y or mitochondria)"
+  },
   "moi": {
     "AD": "autosomal dominant",
     "AR": "autosomal recessive",
@@ -196,7 +220,8 @@
     "missing_clinvar": "Download ClinVar first.",
     "no_file": "Open your DNA file first.",
     "unknown_base": "Unknown database.",
-    "cancelled": "Cancelled."
+    "cancelled": "Cancelled.",
+    "download_failed": "The download failed. Try again later."
   },
   "classic_generic": {
     "not_tested": "Your file does not include this marker.",
@@ -204,7 +229,8 @@
     "heterozygous": "One copy.",
     "homozygous": "Two copies.",
     "hemizygous": "Present on your single X chromosome.",
-    "unreadable": "The markers do not fit any known combination."
+    "unreadable": "The markers do not fit any known combination.",
+    "partial": "Your file has only some of the markers needed, so it cannot be read."
   },
   "classic": {
     "apoe": {
@@ -350,5 +376,49 @@
         "not_o": "Not group O (A, B or AB; the B marker is missing)."
       }
     }
+  },
+  "condition": {
+    "related_disorder": "{{gene}}-related disorder",
+    "see_cases": "See the individual cases",
+    "automatic": "automatic translation",
+    "english": "no translation available"
+  },
+  "base_name": {
+    "clinvar_grch37": "ClinVar (GRCh37)",
+    "clinvar_grch38": "ClinVar (GRCh38)",
+    "clingen_validity": "ClinGen: gene-disease validity",
+    "orphanet_es": "Orphanet (Spanish names)",
+    "orphanet_fr": "Orphanet (French names)",
+    "orphanet_de": "Orphanet (German names)",
+    "orphanet_it": "Orphanet (Italian names)",
+    "orphanet_nl": "Orphanet (Dutch names)",
+    "orphanet_pt": "Orphanet (Portuguese names)",
+    "orphanet_pl": "Orphanet (Polish names)"
+  },
+  "base_publisher": {
+    "clinvar": "NCBI, U.S. National Library of Medicine",
+    "clingen_validity": "Clinical Genome Resource (ClinGen)",
+    "orphanet": "Orphanet (INSERM, France)"
+  },
+  "base_licence": {
+    "clinvar": "public domain",
+    "clingen_validity": "CC0 1.0",
+    "orphanet": "CC BY 4.0"
+  },
+  "base_role": {
+    "clinvar_grch37": "the variants and their classification.",
+    "clinvar_grch38": "the variants and their classification.",
+    "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
+    "orphanet": "official disease names in your language.",
+    "acmg": "the 84 genes where a confirmed finding is worth acting on (included in the program)."
+  },
+  "clingen": {
+    "Definitive": "definitive evidence",
+    "Strong": "strong evidence",
+    "Moderate": "moderate evidence",
+    "Limited": "limited evidence",
+    "Disputed": "disputed",
+    "Refuted": "refuted",
+    "No Known Disease Relationship": "no known disease relationship"
   }
 }

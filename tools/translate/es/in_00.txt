@@ -1,0 +1,700 @@
+17,20-lyase deficiency, isolated
+17-alpha-hydroxylase/17,20-lyase deficiency, combined complete
+17-alpha-hydroxylase/17,20-lyase deficiency, combined partial
+2-3 finger cutaneous syndactyly
+2-3 toe syndactyly
+3-4 toe syndactyly
+3-Methylglutaric aciduria
+4-5 finger cutaneous syndactyly
+46,XY TRUE HERMAPHRODITISM
+5-fluorouracil response
+6q24 transient neonatal diabetes, subtype ZFP57
+AARS1-related DEE
+ABCA1-related dyslipidemia
+ABCA4-related retinopathy
+ABCB4-Related Intrahepatic Cholestasis
+ABCC8-related channelopathies
+ABHD14A-ACY1 & ACY1-related disorders
+ABO blood group system
+ACAN-related short stature spectrum
+ACTA1 gene related myopathy
+ACTA1-related myopathies
+ACTB Haploinsufficiency syndrome
+ACTB-related BAFopathy
+ACTH-independent adrenal Cushing syndrome, somatic
+ACTH-independent macronodular adrenal hyperplasia 3
+ACTL6A-related BAFopathy
+ACTL6A-related intellectual disability, autosomal dominant
+ACTL6B-related BAFopathy
+ACTL6B-related dominant intellectual disability
+ACTL6B-related neurodevelopmental disorder
+ACTL6B-related recessive epilepsy
+ACTN2-related cardiac and skeletal myopathy
+ADA2 & CECR1-related disorders
+ADAR-related type 1 interferonopathy
+ADCK3 & COQ8A-related disorders
+ADCK4 & COQ8B-related disorders
+ADCK4-related disorders
+ADENOMATOUS POLYPOSIS COLI WITH CONGENITAL CHOLESTEATOMA
+ADGRL1-related condition
+ADGRL1-related disorders
+ADGRV1 & GPR98-related disorders
+ADGRV1-related myoclonic epilepsy
+ADPRHL2 & ADPRS-related disorders
+ADRENAL INSUFFICIENCY, NR5A1-RELATED
+ADRENOCORTICAL CARCINOMA, PEDIATRIC
+ADSSL1-related disorders
+ADULT i BLOOD GROUP PHENOTYPE
+AFF3-associated disorder
+AFF3-related neurodevelopmental disorders
+AFG3L2-associated disorder
+AGMO-related Neurodevelopmental disorder
+AGO1-associated disorder
+AGO1-related Intellectual disability
+AGO1-related neurodevelopmental disorder
+AIFM1-related hypomyelination with spondylometaphyseal dysplasia
+AIPL1-related retinopathy
+AKT3 related microcephaly
+ALBINISM, OCULOCUTANEOUS, TYPE II, MODIFIER OF
+ALBUMIN B
+ALDH18A1 deficiency
+ALDH9A1*2 POLYMORPHISM
+ALG9-associated autosomal dominant polycystic kidney disease
+ALPL-related autosomal dominant hypophosphatasia
+ALPL-related autosomal recessive hypophosphatasia
+ALS2-related motor neuron disease
+AMOTL1-associated disorder
+AMYLOIDOSIS, HEREDITARY SYSTEMIC 1, MODIFIER OF
+AMYOTROPHIC LATERAL SCLEROSIS 26 WITH FRONTOTEMPORAL DEMENTIA
+ANEMIA, PERINATAL HEMOLYTIC, FATAL OR NEAR-FATAL
+ANK-related Autism spectrum disorder and epilepsy
+ANK2-associated Neurodevelopmental Disorder
+ANK2-associated disorder
+ANK2-associated seizure disorder
+ANKRD1-related dilated cardiomyopathy
+ANO1-related fatal neonatal disease due to impaired chloride currents
+ANO5 Muscle Disease
+ANO5-Related Muscle Diseases
+ANO5-related muscular dystrophy
+ANTERIOR SEGMENT DYSGENESIS 1, MULTIPLE SUBTYPES
+ANTERIOR SEGMENT DYSGENESIS 4, PETERS ANOMALY SUBTYPE
+ANTERIOR SEGMENT DYSGENESIS 5, MULTIPLE SUBTYPES
+ANTERIOR SEGMENT DYSGENESIS 5, PETERS ANOMALY SUBTYPE
+ANTICHYMOTRYPSIN BOCHUM 1
+AP2S1-associated neurodevelopmental disease
+AP5B1-associated macular dystrophy
+APC associated polyposis
+APC-Associated Polyposis Disorders
+APC-mutation negative familial colorectal cancer
+APC-related attenuated familial adenomatous polyposis
+APC-related polyposis
+APOA1BP & NAXE-related disorders
+APOCRINE GLAND SECRETION, VARIATION IN
+APOE2-DUNEDIN
+APOE4 VARIANT
+APOE4(+)
+APOL1-associated kidney disease
+APOLIPOPROTEIN A-I (MARBURG)
+APOLIPOPROTEIN A-I (MILANO)
+APOLIPOPROTEIN A-I (MUNSTER3C)
+APOLIPOPROTEIN A-II DEFICIENCY
+APOLIPOPROTEIN C-II (AUCKLAND)
+APOLIPOPROTEIN C-II (BARI)
+APOLIPOPROTEIN C-II (HAMBURG)
+APOLIPOPROTEIN C-II (PADOVA)
+APOLIPOPROTEIN C-II (PARIS)
+APOLIPOPROTEIN C-II (ST. MICHAEL)
+APOLIPOPROTEIN C-II (TORONTO)
+APOLIPOPROTEIN C-II (WAKAYAMA)
+APRT deficiency, Japanese type
+AQP1-related pulmonary hypertension
+AQP2-related nephrogenic diabetes insipidus
+AR-related disorders
+ARHGEF9-related neurodevelopmental disorder
+ARID1A-related BAFopathy
+ARID1B-Related Disorder
+ARID1B-related BAFopathy
+ARID2-Coffin-Siris like disorder
+ARID2-related BAFopathy
+ARMC4-related disorders
+ARMC9-related Joubert syndrome
+ARRHYTHMOGENIC RIGHT VENTRICULAR DYSPLASIA, FAMILIAL, 11, WITH OR WITHOUT MILD PALMOPLANTAR KERATODERMA
+ARSE-related disorders
+ARTHROGRYPOSIS MULTIPLEX CONGENITA 8, NEUROGENIC TYPE
+ARTHROGRYPOSIS MULTIPLEX CONGENITA 9, WITH IMMUNODEFICIENCY
+ARX-associated condition
+ARYLSULFATASE A PSEUDODEFICIENCY
+ARYLSULFATASE A PSEUDODEFICIENCY, INTERMEDIATE
+ARYLSULFATASE A PSEUDODEFICIENCY, SEVERE
+ASAH1-related disorders
+ASAH1-related sphingolipidosis
+ASCC3-associated disorder
+ASCC3-related condition
+ASHER
+ASPARTATE AMINOTRANSFERASE, SERUM LEVEL OF, QUANTITATIVE TRAIT LOCUS 1
+ASPARTYLGLUCOSAMINURIA, FINNISH TYPE
+ASTROCYTOMA, LOW-GRADE, SOMATIC
+ATAD3A deficiency
+ATAD3A-related condition
+ATAD3A-related disorders
+ATAD3A-related mitochondrial disorders
+ATAXIA WITH ISOLATED VITAMIN E DEFICIENCY AND RETINITIS PIGMENTOSA
+ATAXIA, FRIEDREICH-LIKE, WITH ISOLATED VITAMIN E DEFICIENCY
+ATG4D-related neurodevelopmental condition
+ATL1-related spastic paraplegia, recessive
+ATM-related cancer predisposition
+ATM-related cancer predisposition syndrome
+ATP1A3-associated neurological disorder
+ATP2B2-related Progressive hearing impairment
+ATP5G3-associated disorder
+ATP5MK-related condition
+ATP6V0A1-related condition
+ATP6V0A1-related disorders
+ATP6V0C-related disorders
+ATP6V1B2 related neurodevelopmental disorders
+ATR-X-related syndrome
+ATRIAL STANDSTILL 1, DIGENIC
+AUTOINFLAMMATORY SYNDROME, FAMILIAL, WITHOUT IMMUNODEFICIENCY
+AUTS2-related neurodevelopmental disorder
+AV nodal tachycardia
+Abdominal colic
+Abdominal obesity-metabolic syndrome 3
+Abdominal obesity-metabolic syndrome 4
+Abdominal pain
+Abdominal situs inversus
+Abnormal activity of mitochondrial respiratory chain
+Abnormal anterior chamber morphology
+Abnormal anterior eye segment morphology
+Abnormal aortic morphology
+Abnormal aortic valve morphology
+Abnormal aortic valve physiology
+Abnormal atrioventricular conduction
+Abnormal axial skeleton morphology
+Abnormal basal ganglia MRI signal intensity
+Abnormal basal ganglia morphology
+Abnormal biliary tract morphology
+Abnormal bleeding
+Abnormal blistering of the skin
+Abnormal brain lactate level by MRS
+Abnormal brain morphology
+Abnormal brainstem MRI signal intensity
+Abnormal brainstem morphology
+Abnormal cardiac test
+Abnormal cardiovascular system morphology
+Abnormal caudate nucleus morphology
+Abnormal central motor function
+Abnormal cerebellum morphology
+Abnormal cerebral cortex morphology
+Abnormal cerebral morphology
+Abnormal cerebral vascular morphology
+Abnormal cerebral white matter morphology
+Abnormal choroid morphology
+Abnormal ciliary motility
+Abnormal circulating calcium concentration
+Abnormal circulating carbohydrate concentration
+Abnormal circulating enzyme concentration
+Abnormal circulating lactate dehydrogenase concentration
+Abnormal circulating lipid concentration
+Abnormal circulating ornithine concentration
+Abnormal circulating porphyrin concentration
+Abnormal corpus callosum morphology
+Abnormal cortical gyration
+Abnormal cranial suture/fontanelle morphology
+Abnormal dense granule content
+Abnormal dense granules
+Abnormal dental enamel morphology
+Abnormal dental morphology
+Abnormal digit morphology
+Abnormal earlobe morphology
+Abnormal electroretinogram
+Abnormal facial shape
+Abnormal finger morphology
+Abnormal foot morphology
+Abnormal glycosylation
+Abnormal heart morphology
+Abnormal heart valve morphology
+Abnormal hemoglobin
+Abnormal intrahepatic bile duct morphology
+Abnormal left ventricle morphology
+Abnormal liver function tests during pregnancy
+Abnormal lung growth, pulmonary hypertension, microcephaly, and spasticity
+Abnormal lymph node morphology
+Abnormal macular morphology
+Abnormal mandible morphology
+Abnormal meiosis
+Abnormal mitochondria in muscle tissue
+Abnormal mitral valve physiology
+Abnormal morphology of left ventricular trabeculae
+Abnormal muscle fiber dystrophin expression
+Abnormal muscle fiber morphology
+Abnormal muscle tone
+Abnormal myelination
+Abnormal nail morphology
+Abnormal nasal dorsum morphology
+Abnormal optic nerve morphology
+Abnormal palate morphology
+Abnormal pattern of respiration
+Abnormal peripheral nervous system morphology
+Abnormal pinna morphology
+Abnormal platelet aggregation
+Abnormal platelet function
+Abnormal platelet morphology
+Abnormal platelet shape
+Abnormal posterior cranial fossa morphology
+Abnormal protein O-linked glycosylation
+Abnormal pyramidal sign
+Abnormal retinal morphology
+Abnormal retinal pigmentation
+Abnormal rib morphology
+Abnormal skeletal morphology
+Abnormal skin pigmentation
+Abnormal skull morphology
+Abnormal speech pattern
+Abnormal sperm morphology
+Abnormal sperm tail morphology
+Abnormal sternum morphology
+Abnormal synaptic transmission
+Abnormal thorax morphology
+Abnormal thrombosis
+Abnormal upper motor neuron morphology
+Abnormal urinary color
+Abnormal ventricular septum morphology
+Abnormal vertebral body morphology
+Abnormal vertebral morphology
+Abnormal zygomatic bone morphology
+Abnormality of blood and blood-forming tissues
+Abnormality of body height
+Abnormality of coagulation
+Abnormality of connective tissue
+Abnormality of corpus callosum
+Abnormality of eye movement
+Abnormality of iron homeostasis
+Abnormality of metabolism/homeostasis
+Abnormality of mitochondrial metabolism
+Abnormality of neuronal migration
+Abnormality of pain sensation
+Abnormality of prenatal development or birth
+Abnormality of salivation
+Abnormality of temperature regulation
+Abnormality of the anus
+Abnormality of the cardiovascular system
+Abnormality of the dentition
+Abnormality of the digestive system
+Abnormality of the eye
+Abnormality of the face
+Abnormality of the hairline
+Abnormality of the immune system
+Abnormality of the inner ear
+Abnormality of the kidney
+Abnormality of the liver
+Abnormality of the lower limb
+Abnormality of the lung
+Abnormality of the male genitalia
+Abnormality of the mitochondrion
+Abnormality of the musculature
+Abnormality of the neck
+Abnormality of the nervous system
+Abnormality of the outer ear
+Abnormality of the ovary
+Abnormality of the respiratory system
+Abnormality of the skeletal system
+Abnormality of the skin
+Abnormality of the vertebral column
+Abnormality of vision
+Abnormality of visual evoked potentials
+Abnormally high-pitched voice
+Abnormally lax or hyperextensible skin
+Absence of pubertal development
+Absence of the sacrum
+Absent Achilles reflex
+Absent axillary hair
+Absent epiphyses
+Absent inner and outer dynein arms
+Absent muscle fiber calpain-3
+Absent muscle fiber dysferlin
+Absent or delayed speech development
+Absent pubic hair
+Absent speech
+Absent vertebral body mineralization
+Acampomelic Campomelic Dysplasia
+Acanthosis nigricans
+Acatalasemia, japanese type
+Accelerated skeletal maturation
+Accelerated tumor formation, susceptibility to
+Accessory ectopic thyroid tissue
+Acetabular dysplasia
+Acetyl-CoA: carboxylase deficiency
+Achalasia-alacrima syndrome
+Achalasia-progeroid syndrome
+Achilles tendon contracture
+Achromatopsia 5
+Acne inversa, familial, 1
+Acne inversa, familial, 2
+Acne inversa, familial, 3
+Acquired immunodeficiency syndrome, delayed progression to
+Acquired immunodeficiency syndrome, rapid progression to
+Acquired long QT syndrome
+Acquired susceptibility to long QT syndrome 1
+Acromesomelic dysplasia 3
+Acromesomelic dysplasia 4
+Acroosteolysis of distal phalanges (feet)
+Aculeiform cataract
+Acute aortic dissection
+Acute encephalopathy
+Acute episodes of neuropathic symptoms
+Acute myocardial infarction
+Acute otitis media
+Acute rhabdomyolysis
+Acyl-CoA dehydrogenase deficiency, glutaric acidemia type II
+Adenocarcinoma
+Adenoma sebaceum
+Adenoma, cortisol-producing
+Adenomatous colonic polyposis
+Adenylate kinase deficiency
+Adiponectin deficiency
+Adolescent alopeciam dentogingival abnormalitites and intellectual disability
+Adrenal cortex neoplasm
+Adrenocortical adenoma
+Adrenocortical tumor, somatic
+Adult Fanconi syndrome
+Adult onset dystonia, chorea or related movement disorder
+Adult onset hereditary spastic paraplegia
+Adult onset neurodegenerative disorder
+Adult polyglucosan body neuropathy
+Adult-onset night blindness
+Aerodigestive tract cancer, squamous cell, alcohol-related, protection against
+Agammaglobulinaemia with absent BTK expression
+Aganglionosis, total intestinal
+Age related macular degeneration 1
+Age related macular degeneration 13
+Age related macular degeneration 14
+Age related macular degeneration 15
+Age related macular degeneration 2
+Age related macular degeneration 4
+Age related macular degeneration 5
+Age related macular degeneration 6
+Age related macular degeneration 7
+Age related macular degeneration 8
+Age related macular degeneration 9
+Age-related macular degeneration
+Agenesis of cerebral white matter
+Agenesis of corpus callosum, cardiac, ocular, and genital syndrome
+Aggressive behavior
+Agitation
+Aicardi-Goutieres syndrome 1, autosomal dominant
+Akinesia
+Al-Raqad syndrome
+Alanine glyoxylate aminotransferase deficiency
+Albinism
+Albinism or congenital nystagmus
+Albright hereditary osteodystrophy, pseudohypoparathyroidism, pseudopseudohypoparathyroidism, acrodysostosis and osteoma cutis
+Alcohol dependence
+Alcoholism, susceptibility to
+Aldosterone Synthase Deficiency
+Aldosterone to renin ratio, increased
+Aldosterone-producing adrenal adenoma, somatic
+Alfadhel syndrome
+Allergic conjunctivitis
+Allergic rhinitis
+Allergic rhinitis, susceptibility to
+Alloalbuminemia
+Almond-shaped palpebral fissure
+Alopecia areata
+Alopecia of scalp
+Alopecia, androgenetic, 1
+Alpers-like hepatocerebral syndrome
+Alpha trait thalassemia
+Alpha-actinopathy
+Alpha-thalassemia, Dutch type
+Alpha-thalassemia, Hmong type
+Alpha-thalassemia-2, nondeletional
+Alpha-thalassemia/intellectual disability syndrome
+Alport syndrome 1
+Alsahan-Harris syndrome
+Alström Syndrom
+Alzheimer disease 18
+Alzheimer disease 9
+Alzheimer disease familial 3, with spastic paraparesis
+Alzheimer disease, familial, 3, with spastic paraparesis and apraxia
+Alzheimer disease, familial, 3, with spastic paraparesis and unusual plaques
+Alzheimer disease, familial, 3, with unusual plaques
+Alzheimer disease, familial, with spastic paraparesis and unusual plaques
+Alzheimer disease, protection against
+Ambiguous genitalia
+Amblyopia
+Amenorrhea
+Aminoglycoside Ototoxicity
+Aminoglycoside induced ototoxicity
+Amyloidosis, hereditary systemic 5
+Amyloidosis, hereditary systemic 6
+Amyotrophic Lateral Sclerosis with Sensory Neuropathy
+Amyotrophic lateral sclerosis 1, autosomal recessive
+Amyotrophic lateral sclerosis 6, autosomal recessive
+Amyotrophic lateral sclerosis, susceptibility to
+Anadysplasia-like, spontaneously remitting spondylometaphyseal dysplasia
+Analbuminemia Baghdad
+Anaphylotoxin inactivator deficiency
+Androgen insensitivity, partial, with breast cancer
+Anemia
+Anemia, congenital dyserythropoietic, type IIIb
+Anencephaly
+Angelman syndrome-like
+Angioedema
+Angiofibroma, somatic
+Anhaptoglobinemia
+Anhidrotic ectodermal dysplasia
+Anhydramnios
+Animal dander allergy
+Aniridia, atypical
+Anisometropia
+Ankle flexion contracture
+Anophthalmia
+Anosmia
+Anterior creases of earlobe
+Anterior segment anomalies and cataract
+Anteriorly placed anus
+Anteverted nares
+Anti-D isoimmunization affecting pregnancy
+Antidepressant drug treatment, accelerated response to
+Antigen in Scianna blood group system
+Anxiety
+Aortic aneurysm
+Aortic aneurysm, familial thoracic 11, susceptibility to
+Aortic aneurysm, familial thoracic, SMAD3 related
+Aortic aneurysm, familial thoracic, TGFB2 related
+Aortic dissection
+Aortic root aneurysm
+Aplasia of the ovary
+Aplasia of the uterus
+Aplasia/Hypoplasia of the cerebellum
+Aplasia/Hypoplasia of the corpus callosum
+Aplasia/Hypoplasia of the nails
+Aplasia/hypoplasia involving bones of the lower limbs
+Aplasia/hypoplasia of the femur
+Aplastic anemia, susceptibility to
+Apnea
+Apolipoprotein C-III, nonglycosylated
+Apolipoprotein c-ii variant
+Apparent mineralocorticoid excess, mild
+Appendicitis
+Arachnodactyly
+Areflexia
+Areflexia of lower limbs
+Arrhythmogenic cardiomyopathy with variable ectodermal abnormalities
+Arrhythmogenic right ventricular dysplasia 2
+Arrhythmogenic right ventricular dysplasia, familial, 11, with mild palmoplantar keratoderma and woolly hair
+Arrhythmogenic right ventricular dysplasia, familial, 15
+Arrhythmogenic ventricular cardiomyopathy
+Arterial thrombosis
+Arterial tortuosity
+Arterial tortuosity-bone fragility syndrome
+Arteriosclerosis disorder
+Arteriovenous malformation
+Arthralgia
+Arthritis
+Arthrogryposis
+Arthrogryposis Multiplex Congenita and Immunodeficiency
+Arthrogryposis multiplex congenita 5
+Arthrogryposis, Perthes disease, and upward gaze palsy
+Arthrogryposis, distal, type 12
+Arthrogryposis, distal, type 2B4
+Arthrogryposis-like hand anomaly
+Ascending aortic dissection
+Ascending tubular aorta aneurysm
+Aspiration pneumonia
+Asplenia
+Associated with severe COVID-19 disease
+Asthma
+Asthma, aspirin-induced, susceptibility to
+Asthma, diminished response to antileukotriene treatment in
+Asthma-related traits, susceptibility to, 5
+Asthma-related traits, susceptibility to, 7
+Astigmatism
+Astroblastoma, MN1-altered
+Astrocytoma
+Asymmetric septal hypertrophy
+Asymmetry of the ears
+Asymmetry of the thorax
+Ataxia
+Ataxia   Neurologic (child onset)
+Ataxia telangiectasi
+Ataxia with Dysarthria
+Ataxia, spastic, childhood-onset, autosomal recessive, with optic atrophy and intellectual disability
+Ataxia-telangiectasia without immunodeficiency
+Ataxia-telangiectasia-like disorder
+Atelis syndrome 1
+Atelis syndrome 2
+Athabaskan severe combined immunodeficiency
+Atherosclerosis, susceptibility to
+Atopic eczema
+Atrial fibrillation
+Atrial fibrillation, familial, 16
+Atrial fibrillation, familial, 17
+Atrial fibrillation, somatic
+Atrioventricular block
+Atrioventricular canal defect
+Atrioventricular septal defect and common atrioventricular junction
+Atrioventricular septal defect, somatic
+Atrophic scars
+Atrophy/Degeneration affecting the brainstem
+Atrophy/Degeneration affecting the central nervous system
+Attention deficit hyperactivity disorder
+Attention deficit-hyperactivity disorder 8
+Attention deficit-hyperactivity disorder, susceptibility to, 7
+Attenuated frontometaphyseal dysplasia
+Atypical behavior
+Atypical endometrial hyperplasia
+Atypical retinitis pigmentosa
+Atypical severe combined immunodeficiency due to complete RAG1/2 deficiency
+Auditory hallucination
+Auditory neuropathy
+Auditory neuropathy spectrum disorder
+Auditory neuropathy, autosomal dominant 2
+Auditory neuropathy, autosomal dominant 3
+Auditory neuropathy, autosomal recessive, 1
+Auriculocondylar syndrome 2B
+Auroneurodental syndrome
+Autism
+Autism Spectrum Disorder with Intellectual Disability
+Autism spectrum disorder
+Autism, severe
+Autism, susceptibility to, 15
+Autism, susceptibility to, 16
+Autism, susceptibility to, 17
+Autism, susceptibility to, 19
+Autism, susceptibility to, 20
+Autism, susceptibility to, X-linked 1
+Autism, susceptibility to, X-linked 2
+Autism, susceptibility to, X-linked 3
+Autism, susceptibility to, X-linked 4
+Autism, susceptibility to, X-linked 5
+Autism, susceptiblity to
+Autistic behavior
+Autistic spectrum disorder with isolated skills
+Autoimmune disease
+Autoimmune disease, multisystem, infantile-onset, 2
+Autoimmune disease, multisystem, infantile-onset, 3
+Autoimmune lymphoproliferative syndrome with defective apoptosis
+Autoimmune polyglandular syndrome type 1, with reversible metaphyseal dysplasia
+Autoimmune thyroid disease, susceptibility to, 3
+Autoinflammation and autoimmunity with immune dysregulation 2
+Autoinflammation with arthritis and dyskeratosis
+Autoinflammation with arthritis and vasculitis
+Autoinflammation with episodic fever and immune dysregulation
+Autoinflammation with episodic fever and lymphadenopathy
+Autoinflammation with pulmonary and cutaneous vasculitis
+Autoinflammation, immune dysregulation, and eosinophilia
+Autoinflammation, panniculitis, and dermatosis syndrome, autosomal dominant
+Autoinflammatory disease, systemic, with vasculitis
+Autoinflammatory encephalopathy due to PTPN1 haploinsufficiency
+Autoinflammatory syndrome, familial, Behcet-like
+Autoinflammatory-pancytopenia syndrome due to DNASE2 deficiency
+Autosomal Dominant TRPV4-Related Disorders
+Autosomal Recessive Hypotrichosis with Woolly Hair
+Autosomal Recessive Nonsyndromic Hearing Loss and Deafness
+Autosomal dominant ABCC8-related disorders
+Autosomal dominant ACAN-related disorders
+Autosomal dominant ACTC1-related disorders
+Autosomal dominant ALPL-related disorders
+Autosomal dominant APOA5-related disorders
+Autosomal dominant ARID1B-related disorders
+Autosomal dominant ATP1A3-related disorders
+Autosomal dominant BARD1-related cancer types
+Autosomal dominant BARD1-related disorders
+Autosomal dominant BEST1-related disorders
+Autosomal dominant BMP4-related disorders
+Autosomal dominant BRCA2-related cancer types
+Autosomal dominant C19orf12-related disorders
+Autosomal dominant CACNA1A-related disorders
+Autosomal dominant CACNA1G-related disorders
+Autosomal dominant COL11A1-related disorders
+Autosomal dominant COL1A1-related disorders
+Autosomal dominant COL1A2-related disorders
+Autosomal dominant COL2A1-related disorders
+Autosomal dominant COL4A1-related disorders
+Autosomal dominant COL4A4-related disorders
+Autosomal dominant COL6A2-related disorders
+Autosomal dominant CREBBP-related disorders
+Autosomal dominant CTCF-related disorders
+Autosomal dominant DES-related disorders
+Autosomal dominant DICER1-related disorders
+Autosomal dominant DNMT3A-related disorders
+Autosomal dominant DSPP-related disorders
+Autosomal dominant ERF-related disorders
+Autosomal dominant FBN1-related disorders
+Autosomal dominant FGFR2-related disorders
+Autosomal dominant FGG-related disorders
+Autosomal dominant FLG-related disorders
+Autosomal dominant FZD5-related disorders
+Autosomal dominant GABBR2-related disorders
+Autosomal dominant GATA6-related disorders
+Autosomal dominant GJB2-related disorders
+Autosomal dominant GLI2-related disorders
+Autosomal dominant GNAS-related disorders
+Autosomal dominant GRIN2B-related disorders
+Autosomal dominant HNF1A-related disorders
+Autosomal dominant HNF1B-related disorders
+Autosomal dominant HOXD13-related disorders
+Autosomal dominant IFIH1-related disorders
+Autosomal dominant INF2-related disorders
+Autosomal dominant KAT6B-related disorders
+Autosomal dominant KCNMA1-related disorders
+Autosomal dominant KCNQ2-related disorders
+Autosomal dominant KIT-related disorders
+Autosomal dominant KRAS-related disorders
+Autosomal dominant LDLR-related disorders
+Autosomal dominant LEMD3-related disorders
+Autosomal dominant LRP5-related disorders
+Autosomal dominant MPZ-related disorders
+Autosomal dominant MYBPC3-related disorders
+Autosomal dominant MYH3-related disorders
+Autosomal dominant MYH6-related disorders
+Autosomal dominant NF1-related disorders
+Autosomal dominant NKX2-1-related disorders
+Autosomal dominant NOTCH1-related disorders
+Autosomal dominant NR5A1-related disorders
+Autosomal dominant PAFAH1B1-related disorders
+Autosomal dominant PAX2-related disorders
+Autosomal dominant PAX3-related disorders
+Autosomal dominant PAX6-related disorders
+Autosomal dominant PRRT2-related disorders
+Autosomal dominant PSEN1-related disorders
+Autosomal dominant PTEN-related disorders
+Autosomal dominant PTPN11-related disorders
+Autosomal dominant RTEL1-related disorders
+Autosomal dominant SCN1A-related disorders
+Autosomal dominant SCN2A-related disorders
+Autosomal dominant SCN3A-related disorders
+Autosomal dominant SCN4A-related disorders
+Autosomal dominant SCN5A-related disorders
+Autosomal dominant SCN8A-related disorders
+Autosomal dominant SIX1-related disorders
+Autosomal dominant SLC4A1-related disorders
+Autosomal dominant SMAD6-related disorders
+Autosomal dominant SOX10-related disorders
+Autosomal dominant SPTAN1-related disorders
+Autosomal dominant TCF7L2-related disorders
+Autosomal dominant TPM1-related disorders
+Autosomal dominant TRAF3-related disorders
+Autosomal dominant TRIO-related disorders
+Autosomal dominant TSHR-related disorders
+Autosomal dominant WDFY3-related disorders
+Autosomal dominant ZFHX3-related disorders
+Autosomal dominant ZFHX4-related disorders
+Autosomal dominant and autosomal recessive ABCA1-related disorders
+Autosomal dominant and autosomal recessive ALPL-related disorders
+Autosomal dominant and autosomal recessive CD46-related disorders
+Autosomal dominant and autosomal recessive DEPDC5-related disorders
+Autosomal dominant and autosomal recessive FLG-related disorders
+Autosomal dominant and autosomal recessive MFN2-related disorders
+Autosomal dominant and autosomal recessive NAGLU-related disorders
+Autosomal dominant and autosomal recessive PIEZO2-related disorders
+Autosomal dominant and autosomal recessive RYR1-related disorders
+Autosomal dominant and autosomal recessive SCN4A-related disorders
+Autosomal dominant and autosomal recessive STUB1-related disorders
+Autosomal dominant and autosomal recessive TTN-related disorders
+Autosomal dominant and autosomal recessive WFS1-related disorders
+Autosomal dominant cancer predisposition
+Autosomal dominant epilepsy
+Autosomal dominant ichthyosis vulgaris
+Autosomal dominant inheritance

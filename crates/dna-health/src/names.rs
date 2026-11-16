@@ -1,0 +1,109 @@
+//! Disease names in the interface language. ClinVar and ClinGen publish them only in
+//! English: the official Orphanet name is used when there is one, then the program's
+//! own table of automatic translations, and otherwise the English name.
+
+use rusqlite::{params, Connection, OptionalExtension};
+use serde::Serialize;
+use std::cell::RefCell;
+use std::collections::HashMap;
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum NameOrigin {
+    /// Orphanet nomenclature.
+    Official,
+    /// Translated once for the program; may contain mistakes.
+    Automatic,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct ConditionName {
+    pub en: String,
+    pub local: Option<String>,
+    pub origin: Option<NameOrigin>,
+}
+
+/// Orphanet marks some entries with an upper-case note such as `NON RARE IN EUROPE: `.
+pub fn strip_orphanet_prefix(name: &str) -> &str {
+    if let Some((head, rest)) = name.split_once(": ") {
+        let letters: Vec<char> = head.chars().filter(|c| c.is_alphabetic()).collect();
+        if letters.len() > 3 && letters.iter().all(|c| c.is_uppercase()) {
+            return rest;
+        }
+    }
+    name
+}
+
+/// Automatic translations shipped with the program: `english<TAB>translation` lines.
+fn table(lang: &str) -> &'static str {
+    match lang {
+        "es" => include_str!("../data/conditions/es.tsv"),
+        _ => "",
+    }
+}
+
+pub struct Namer {
+    lang: String,
+    orpha: Option<Connection>,
+    auto: HashMap<String, &'static str>,
+    cache: RefCell<HashMap<(String, String), ConditionName>>,
+}
+
+impl Namer {
+    pub fn new(lang: &str, orpha: Option<Connection>) -> Namer {
+        let auto = table(lang)
+            .lines()
+            .filter_map(|l| l.split_once('\t'))
+            .map(|(en, tr)| (en.to_lowercase(), tr))
+            .collect();
+        Namer { lang: lang.to_string(), orpha, auto, cache: RefCell::new(HashMap::new()) }
+    }
+
+    pub fn has_official(&self) -> bool {
+        self.orpha.is_some()
+    }
+
+    /// `ids` is the ClinVar list (`Orphanet:791,OMIM:268000,MONDO:0019200`) or a MONDO id.
+    pub fn name(&self, en: &str, ids: &str) -> ConditionName {
+        let key = (en.to_string(), ids.to_string());
+        if let Some(n) = self.cache.borrow().get(&key) {
+            return n.clone();
+        }
+        let n = self.lookup(en, ids);
+        self.cache.borrow_mut().insert(key, n.clone());
+        n
+    }
+
+    fn lookup(&self, en: &str, ids: &str) -> ConditionName {
+        let plain = ConditionName { en: en.to_string(), local: None, origin: None };
+        if self.lang == "en" {
+            return plain;
+        }
+        if let Some(c) = &self.orpha {
+            for id in ids.split(',').map(str::trim).filter(|x| !x.is_empty()) {
+                let found: Option<String> = if let Some(code) = id.strip_prefix("Orphanet:") {
+                    c.query_row("SELECT name FROM orpha WHERE code=?1", params![code], |r| r.get(0)).optional().ok().flatten()
+                } else if id.starts_with("OMIM:") || id.starts_with("MONDO:") {
+                    c.query_row(
+                        "SELECT o.name FROM xref x JOIN orpha o USING(code) WHERE x.ref=?1 LIMIT 1",
+                        params![id],
+                        |r| r.get(0),
+                    )
+                    .optional()
+                    .ok()
+                    .flatten()
+                } else {
+                    None
+                };
+                if let Some(local) = found {
+                    let local = strip_orphanet_prefix(&local).to_string();
+                    return ConditionName { en: en.to_string(), local: Some(local), origin: Some(NameOrigin::Official) };
+                }
+            }
+        }
+        if let Some(t) = self.auto.get(&en.to_lowercase()) {
+            return ConditionName { en: en.to_string(), local: Some(t.to_string()), origin: Some(NameOrigin::Automatic) };
+        }
+        plain
+    }
+}

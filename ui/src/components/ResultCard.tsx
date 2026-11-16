@@ -1,0 +1,154 @@
+// One card layout for every result (classic markers, disease variants, associations).
+import * as React from "react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
+import { openUrl } from "@tauri-apps/plugin-opener";
+import { ExternalLink, Star } from "lucide-react";
+import type { ConditionName, Reliability } from "@/lib/api";
+import { formatPercent } from "@/lib/utils";
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
+
+export interface VariantRow {
+  genotype: string;
+  zygosity?: string;
+  variant: string;
+  stars?: number | null;
+  frequency?: number | null;
+}
+
+/// Disease name in the interface language; `kind` says where it came from.
+export function conditionLabel(c: ConditionName, t: TFunction): { text: string; kind: "official" | "automatic" | "rule" | "english" } {
+  if (c.local) {
+    const same = c.local.toLowerCase() === c.en.toLowerCase();
+    return { text: c.local, kind: c.origin === "official" || same ? "official" : "automatic" };
+  }
+  const m = /^([A-Za-z0-9-]+)-related disorders?$/i.exec(c.en);
+  if (m) return { text: t("condition.related_disorder", { gene: m[1] }), kind: "rule" };
+  if (/^see cases$/i.test(c.en.replace(/"/g, ""))) return { text: t("condition.see_cases"), kind: "rule" };
+  return { text: c.en, kind: "english" };
+}
+
+export function ConditionList({ conditions }: { conditions: ConditionName[] }) {
+  const { t } = useTranslation();
+  const [all, setAll] = React.useState(false);
+  if (conditions.length === 0) return <span>{t("health.no_condition")}</span>;
+  const labels = conditions.map((c) => conditionLabel(c, t));
+  const unique = labels.filter((l, i) => labels.findIndex((x) => x.text === l.text) === i);
+  const shown = all ? unique : unique.slice(0, 3);
+  const auto = shown.some((l) => l.kind === "automatic");
+  const english = shown.some((l) => l.kind === "english");
+  return (
+    <span>
+      {shown.map((l) => l.text).join(" · ")}
+      {unique.length > 3 && (
+        <button className="no-print ml-1 text-primary hover:underline" onClick={() => setAll(!all)}>
+          {all ? t("health.less") : t("health.more", { count: unique.length - 3 })}
+        </button>
+      )}
+      {(auto || english) && (
+        <span className="ml-1 text-xs text-muted-foreground">
+          ({[auto && t("condition.automatic"), english && t("condition.english")].filter(Boolean).join(", ")})
+        </span>
+      )}
+    </span>
+  );
+}
+
+export function ReliabilityBadge({ r }: { r: Reliability }) {
+  const { t } = useTranslation();
+  return <Badge variant={r}>{t(`reliability.${r}`)}</Badge>;
+}
+
+function Stars({ n }: { n: number }) {
+  const { t } = useTranslation();
+  return (
+    <span className="inline-flex items-center gap-0.5" title={t("health.stars", { count: n })}>
+      {[0, 1, 2, 3].map((i) => (
+        <Star key={i} className={i < n ? "size-3.5 fill-amber-400 text-amber-400" : "size-3.5 text-muted-foreground/40"} />
+      ))}
+    </span>
+  );
+}
+
+export function ResultCard({
+  title,
+  mono = false,
+  badges,
+  subtitle,
+  headline,
+  rows,
+  details,
+  clinvarIds = [],
+}: {
+  title: string;
+  mono?: boolean;
+  badges?: React.ReactNode;
+  subtitle?: React.ReactNode;
+  headline: string;
+  rows: VariantRow[];
+  details?: React.ReactNode;
+  clinvarIds?: number[];
+}) {
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
+  return (
+    <Card className="print-break">
+      <CardHeader className="pb-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <CardTitle className={mono ? "font-mono" : undefined}>{title}</CardTitle>
+          {badges}
+        </div>
+        {subtitle && <div className="text-sm">{subtitle}</div>}
+      </CardHeader>
+      <CardContent className="space-y-2 text-sm">
+        <p className="font-medium">{headline}</p>
+        {rows.map((r, i) => (
+          <dl key={i} className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs sm:grid-cols-4">
+            <div>
+              <dt className="text-muted-foreground">{t("health.your_genotype")}</dt>
+              <dd className="font-mono">
+                {r.genotype}
+                {r.zygosity ? ` · ${r.zygosity}` : ""}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">{t("health.variant")}</dt>
+              <dd className="break-all font-mono">{r.variant}</dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">ClinVar</dt>
+              <dd>{r.stars === undefined || r.stars === null ? "—" : <Stars n={r.stars} />}</dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">{t("health.frequency")}</dt>
+              <dd>
+                {r.frequency === undefined
+                  ? "—"
+                  : r.frequency === null
+                    ? t("health.unknown_freq")
+                    : formatPercent(r.frequency, lng, 3)}
+              </dd>
+            </div>
+          </dl>
+        ))}
+        {details}
+        {clinvarIds.length > 0 && (
+          <div className="no-print flex flex-wrap gap-3">
+            {clinvarIds.map((id) => (
+              <Button
+                key={id}
+                variant="link"
+                size="sm"
+                className="h-auto"
+                onClick={() => void openUrl(`https://www.ncbi.nlm.nih.gov/clinvar/variation/${id}/`)}
+              >
+                <ExternalLink /> {t("health.open_clinvar")}
+                {clinvarIds.length > 1 ? ` (${id})` : ""}
+              </Button>
+            ))}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

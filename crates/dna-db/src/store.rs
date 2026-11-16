@@ -11,6 +11,9 @@ pub struct Installed {
     pub installed_at: String,
     pub disk_bytes: u64,
     pub rows: u64,
+    /// Importer schema the database was built with (see `Importer::schema`).
+    #[serde(default)]
+    pub schema: u32,
 }
 
 #[derive(Default, Serialize, Deserialize)]
@@ -86,8 +89,17 @@ impl Store {
         Ok(())
     }
 
+    /// Installed and built with the current importer.
+    pub fn is_current(&self, id: &str) -> bool {
+        match (self.installed(id), catalog::source(id)) {
+            (Some(i), Some(s)) => i.schema >= s.importer.schema(),
+            _ => false,
+        }
+    }
+
+    /// Open an installed database built with the current importer.
     pub fn open(&self, id: &str) -> rusqlite::Result<Option<rusqlite::Connection>> {
-        if self.installed(id).is_none() {
+        if !self.is_current(id) {
             return Ok(None);
         }
         let c = rusqlite::Connection::open_with_flags(self.db_path(id), rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)?;

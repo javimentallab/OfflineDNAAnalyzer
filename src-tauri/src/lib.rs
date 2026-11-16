@@ -195,6 +195,8 @@ struct BaseView {
     source: &'static dna_db::Source,
     installed: Option<dna_db::Installed>,
     busy: bool,
+    /// Built with the current importer; otherwise it must be processed again.
+    current: bool,
 }
 
 #[tauri::command]
@@ -203,7 +205,10 @@ fn list_bases(st: State<AppState>) -> Vec<BaseView> {
     st.store()
         .list()
         .into_iter()
-        .map(|(source, installed)| BaseView { source, installed, busy: jobs.contains_key(source.id) })
+        .map(|(source, installed)| {
+            let current = st.store().is_current(source.id);
+            BaseView { source, installed, busy: jobs.contains_key(source.id), current }
+        })
         .collect()
 }
 
@@ -333,10 +338,10 @@ fn remove_base(st: State<AppState>, id: String) -> R<()> {
 }
 
 #[tauri::command]
-async fn analyse_health(st: State<'_, AppState>) -> R<HealthReport> {
+async fn analyse_health(st: State<'_, AppState>, lang: String) -> R<HealthReport> {
     let g = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
     let store = st.store();
-    tauri::async_runtime::spawn_blocking(move || dna_health::analyse(&g, &store))
+    tauri::async_runtime::spawn_blocking(move || dna_health::analyse(&g, &store, &lang))
         .await
         .map_err(|e| UiError::new("analysis", e))?
         .map_err(|e| match e {

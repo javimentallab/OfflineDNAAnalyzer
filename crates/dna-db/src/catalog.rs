@@ -23,6 +23,18 @@ pub enum Section {
 pub enum Importer {
     ClinVar,
     ClinGenValidity,
+    Orphanet,
+}
+
+impl Importer {
+    /// Bumped whenever the imported tables change, so older copies are processed again.
+    pub fn schema(self) -> u32 {
+        match self {
+            Importer::ClinVar => 2,
+            Importer::ClinGenValidity => 1,
+            Importer::Orphanet => 1,
+        }
+    }
 }
 
 /// How to learn whether the source has a newer release.
@@ -55,6 +67,8 @@ pub struct Source {
     pub required: bool,
     /// Only needed for files on this reference build.
     pub build: Option<&'static str>,
+    /// Only useful for this interface language.
+    pub language: Option<&'static str>,
 }
 
 pub const SOURCES: &[Source] = &[
@@ -74,6 +88,7 @@ pub const SOURCES: &[Source] = &[
         probe: VersionProbe::Md5FileDate,
         required: true,
         build: Some("GRCh37"),
+        language: None,
     },
     Source {
         id: "clinvar_grch38",
@@ -91,6 +106,7 @@ pub const SOURCES: &[Source] = &[
         probe: VersionProbe::Md5FileDate,
         required: true,
         build: Some("GRCh38"),
+        language: None,
     },
     Source {
         id: "clingen_validity",
@@ -108,8 +124,38 @@ pub const SOURCES: &[Source] = &[
         probe: VersionProbe::LastModified,
         required: true,
         build: None,
+        language: None,
     },
+    orphanet("orphanet_es", "es", "https://www.orphadata.com/data/xml/es_product1.xml"),
+    orphanet("orphanet_fr", "fr", "https://www.orphadata.com/data/xml/fr_product1.xml"),
+    orphanet("orphanet_de", "de", "https://www.orphadata.com/data/xml/de_product1.xml"),
+    orphanet("orphanet_it", "it", "https://www.orphadata.com/data/xml/it_product1.xml"),
+    orphanet("orphanet_nl", "nl", "https://www.orphadata.com/data/xml/nl_product1.xml"),
+    orphanet("orphanet_pt", "pt", "https://www.orphadata.com/data/xml/pt_product1.xml"),
+    orphanet("orphanet_pl", "pl", "https://www.orphadata.com/data/xml/pl_product1.xml"),
 ];
+
+/// Official disease names in one language (Orphanet nomenclature).
+const fn orphanet(id: &'static str, lang: &'static str, url: &'static str) -> Source {
+    Source {
+        id,
+        section: Section::Health,
+        name: "Orphanet",
+        publisher: "Orphanet (INSERM)",
+        url,
+        md5_url: None,
+        homepage: "https://www.orphadata.com/",
+        licence: "CC BY 4.0",
+        licence_note: None,
+        approx_download_mb: 56,
+        approx_disk_mb: 4,
+        importer: Importer::Orphanet,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: None,
+        language: Some(lang),
+    }
+}
 
 pub fn source(id: &str) -> Option<&'static Source> {
     SOURCES.iter().find(|s| s.id == id)

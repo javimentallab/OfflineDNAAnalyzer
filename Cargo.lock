@@ -904,6 +904,7 @@ dependencies = [
  "flate2",
  "futures-util",
  "md-5",
+ "quick-xml",
  "reqwest",
  "rusqlite",
  "serde",
@@ -922,6 +923,7 @@ dependencies = [
  "flate2",
  "rusqlite",
  "serde",
+ "serde_json",
  "tempfile",
  "thiserror 2.0.21",
 ]

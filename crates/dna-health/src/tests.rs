@@ -49,7 +49,7 @@ fn end_to_end_findings() {
     let g = genome(&format!(
         "{HEAD}rs111\t7\t1000\tAG\nrs222\t7\t2000\tCT\nrs333\t17\t3000\tGT\nrs444\t1\t4000\tCC\nrs555\t7\t5000\tDI\nrs666\t2\t6000\tGG\n"
     ));
-    let r = crate::analyse(&g, &store).unwrap();
+    let r = crate::analyse(&g, &store, "en").unwrap();
     assert!(r.chip && !r.matched_by_rsid);
     // The common allele at 4000 is not reported as a finding.
     assert_eq!(r.coverage.reference_is_minor, 1);
@@ -69,8 +69,9 @@ fn end_to_end_findings() {
     assert!(r.findings.iter().all(|f| f.pos != 5000));
     assert_eq!(r.coverage.chip_indel_sites, 1);
     assert_eq!(r.coverage.chip_indel_genes, vec!["CFTR".to_string()]);
-    assert_eq!(at(6000).interpretation, Interpretation::Informational);
-    assert_eq!(at(6000).zygosity, Zygosity::Homozygous);
+    // Medicines go to their own section.
+    assert!(r.findings.iter().all(|f| f.pos != 6000));
+    assert!(!at(1000).gene_validity.is_empty());
     assert_eq!(r.coverage.pathogenic_total, 4);
     assert_eq!(r.coverage.pathogenic_tested, 3);
 }
@@ -81,7 +82,7 @@ fn other_build_matches_by_rsid() {
     // Build 36 file: different positions, same rsids.
     let g = genome("# 23andMe\n# We are using reference human assembly build 36.\nrs111\t7\t999\tGG\nrs333\t17\t2999\tGT\n");
     assert_eq!(g.build, dna_core::Build::GRCh36);
-    let r = crate::analyse(&g, &store).unwrap();
+    let r = crate::analyse(&g, &store, "en").unwrap();
     assert!(r.matched_by_rsid);
     assert_eq!(r.findings.len(), 1);
     assert_eq!(r.findings[0].pos, 3000);

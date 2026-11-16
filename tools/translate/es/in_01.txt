@@ -1,0 +1,700 @@
+Autosomal dominant nonsyndromic hearing impairment
+Autosomal dominant retinitis pigmentosa
+Autosomal dominant sensory ataxia 1
+Autosomal dominant spastic paraplegia type 9
+Autosomal dominant syndrome including deafness
+Autosomal recessive ABCA4-related disorders
+Autosomal recessive ABCB4-related disorders
+Autosomal recessive ABCC6-related disorders
+Autosomal recessive ADA2-related disorders
+Autosomal recessive AGK-related phenotype
+Autosomal recessive AGL-related disorders
+Autosomal recessive AIPL1-related disorders
+Autosomal recessive ALPL-related disorders
+Autosomal recessive AMACR-related disorders
+Autosomal recessive ANO5-related disorders
+Autosomal recessive BBS1-related disorders
+Autosomal recessive BBS2-related disorders
+Autosomal recessive BCHE-related disorders
+Autosomal recessive BCS1L-related disorders
+Autosomal recessive CBS-related disorders
+Autosomal recessive CC2D2A-related disorders
+Autosomal recessive CEP104-related disorders
+Autosomal recessive CEP290-related disorders
+Autosomal recessive CFAP410-related disorders
+Autosomal recessive CHRNB1-related disorders
+Autosomal recessive CHRNE-related disorders
+Autosomal recessive CLCNKB-related disorders
+Autosomal recessive CLPB-related disorders
+Autosomal recessive COASY-related disorders
+Autosomal recessive COL4A3-related disorders
+Autosomal recessive COL4A4-related disorders
+Autosomal recessive COL6A2-related disorders
+Autosomal recessive COQ2-related disorders
+Autosomal recessive CPT2-related disorders
+Autosomal recessive CR2-related disorders
+Autosomal recessive CRB1-related disorders
+Autosomal recessive CRB2-related disorders
+Autosomal recessive CRBN-related disorders
+Autosomal recessive CUBN-related disorders
+Autosomal recessive Combined oxidative phosphorylation deficiency 11
+Autosomal recessive DGUOK-related disorders
+Autosomal recessive DNA2-related disorders
+Autosomal recessive DOK7-related disorders
+Autosomal recessive DOPA responsive dystonia
+Autosomal recessive DYSF-related disorders
+Autosomal recessive Dejerine-Sottas syndrome
+Autosomal recessive EFEMP2-related disorders
+Autosomal recessive ENPP1-related disorders
+Autosomal recessive EPG5-related disorders
+Autosomal recessive ERCC2-related disorders
+Autosomal recessive ERCC3-related disorders
+Autosomal recessive ERCC4-related disorders
+Autosomal recessive ERCC6-related disorders
+Autosomal recessive FAT4-related disorders
+Autosomal recessive FGFR1-related disorders
+Autosomal recessive FKRP-related disorders
+Autosomal recessive FLG-related disorders
+Autosomal recessive GBA-related disorders
+Autosomal recessive GBA1-related disorders
+Autosomal recessive GBE1-related disorders
+Autosomal recessive GLB1-related disorders
+Autosomal recessive GLI1-related disorders
+Autosomal recessive GLS-related disorders
+Autosomal recessive GMPPB-related disorders
+Autosomal recessive GOSR2-related disorders
+Autosomal recessive GSS-related disorders
+Autosomal recessive GUCY2D-related disorders
+Autosomal recessive HEXA-related disorders
+Autosomal recessive HSPG2-related disorders
+Autosomal recessive IDUA-related disorders
+Autosomal recessive IFT140-related disorders
+Autosomal recessive IGHMBP2-related disorders
+Autosomal recessive KIAA0586-related disorders
+Autosomal recessive KIAA0753-related disorders
+Autosomal recessive LRP4-related disorders
+Autosomal recessive LRP5-related disorders
+Autosomal recessive MADD-related disorders
+Autosomal recessive MKKS-related disorders
+Autosomal recessive MKS1-related disorders
+Autosomal recessive MPV17-related disorders
+Autosomal recessive MTFMT-related disorders
+Autosomal recessive MUSK-related disorders
+Autosomal recessive MUTYH-related disorders
+Autosomal recessive MYH2-related disorders
+Autosomal recessive MYO7A-related disorders
+Autosomal recessive NBAS-related disorders
+Autosomal recessive NEB-related disorders
+Autosomal recessive NEU1-related disorders
+Autosomal recessive NMNAT1-related disorders
+Autosomal recessive NPC1-related disorders
+Autosomal recessive NPHP4-related disorders
+Autosomal recessive NUP133-related disorders
+Autosomal recessive OCA2-related disorders
+Autosomal recessive OTOF-related disorders
+Autosomal recessive PAH-related disorders
+Autosomal recessive PDZD7-related disorders
+Autosomal recessive PEX1-related disorders
+Autosomal recessive PEX12-related disorders
+Autosomal recessive PEX6-related disorders
+Autosomal recessive PHGDH-related disorders
+Autosomal recessive PLA2G6-related disorders
+Autosomal recessive PLEKHG5-related disorders
+Autosomal recessive PNKP-related disorders
+Autosomal recessive PNPLA6-related disorders
+Autosomal recessive PNPT1-related disorders
+Autosomal recessive POLG-related disorders
+Autosomal recessive POLR3A-related disorders
+Autosomal recessive POMGNT1-related disorders
+Autosomal recessive RAB3GAP1-related disorders
+Autosomal recessive RAG1-related disorders
+Autosomal recessive RAPSN-related disorders
+Autosomal recessive RDH5-related disorders
+Autosomal recessive RNU4-2-related neurodevelopmental disorder
+Autosomal recessive RNU4ATAC-related disorders
+Autosomal recessive RPE65-related disorders
+Autosomal recessive RPGRIP1-related disorders
+Autosomal recessive RPGRIP1L-related disorders
+Autosomal recessive RTEL1-related disorders
+Autosomal recessive SERPINA1-related disorders
+Autosomal recessive SLC26A4-related disorders
+Autosomal recessive SPATA7-related disorders
+Autosomal recessive SPG11-related disorders
+Autosomal recessive SPTA1-related disorders
+Autosomal recessive SRD5A3-related disorders
+Autosomal recessive SYNJ1-related disorders
+Autosomal recessive TBC1D24-related disorders
+Autosomal recessive TCTN3-related disorders
+Autosomal recessive TK2-related disorders
+Autosomal recessive TOR1AIP1-related disorders
+Autosomal recessive TPP1-related disorders
+Autosomal recessive TRIM32-related disorders
+Autosomal recessive TSPEAR-related disorders
+Autosomal recessive TTN-related disorders
+Autosomal recessive TYR-related disorders
+Autosomal recessive UGT1A1-related disorders
+Autosomal recessive USH2A-related disorders
+Autosomal recessive VPS33B-related disorders
+Autosomal recessive WDR35-related disorders
+Autosomal recessive WWOX-related disorders
+Autosomal recessive XYLT1-related disorders
+Autosomal recessive ZMPSTE24-related disorders
+Autosomal recessive ZNF423-related disorders
+Autosomal recessive disease
+Autosomal recessive dyskeratosis congenita 4
+Autosomal recessive hearing impairment with normal menstrual cycles
+Autosomal recessive inheritance
+Autosomal recessive limb-girdle muscular dystrophy type 2W
+Autosomal recessive nonsyndromic hearing loss 124
+Autosomal recessive nonsyndromic postaxial polydactyly
+Autosomal recessive ocular albinism
+Autosomal recessive primary hypertrophic osteoarthropathy
+Autosomal recessive retinitis pigmentosa
+Autosomal recessive sensorineural hearing loss
+Autosomal recessive syndrome of syndactyly, undescended testes and central nervous system defects
+Autosomal recessive syndromic neurodevelopmental disorder
+Autosomal recessive titinopathy
+Autosomal recessive von Willebrand disease.
+Autosomal semidominant ABCC8-related disorders
+Autosomal semidominant APOB-related disorders
+Autosomal semidominant CFAP43-related disorders
+Autosomal semidominant COL4A3-related disorders
+Autosomal semidominant RYR1-related disorders
+Autosomal-Recessive Hereditary Hearing Impairment
+Autosomal. recessive NPHP4-related disorders
+Axial hypotonia
+Axillary freckling
+Axon pathfinding, cardiac, ocular and genital defects
+Azoospermia
+Azoospermia, obstructive, with nephrolithiasis
+B Lymphoblastic Leukemia/Lymphoma with t(v%3B11q23.3)%3B KMT2A Rearranged
+B lymphoblastic leukemia lymphoma with t(12%3B21)(p13%3Bq22)%3B TEL-AML1 (ETV6-RUNX1)
+B lymphoblastic leukemia lymphoma, no ICD-O subtype
+B3GALNT2-related disorders
+B3GALT6-related congenital disorder of glycosylation
+B3GALT6-related disorders
+B3GAT3-related disorders
+B3GLCT-related disorders
+B4GALNT1-related disorders
+B4GALT7-related disorders
+B9D2-related disorders
+BAFopathy
+BAP1 Cancer Syndrome
+BARD1-related cancer predisposition
+BARDET-BIEDL SYNDROME 2/6, DIGENIC
+BARRETT ESOPHAGUS/ESOPHAGEAL ADENOCARCINOMA
+BARTTER SYNDROME, TYPE 4B, WITH SENSORINEURAL DEAFNESS
+BAZ2B-associated neurodevelopmental disorder
+BAZ2B-related Neurodevelopmental disorder
+BBS10-related ciliopathy
+BBS2-related ciliopathy
+BCHE, H variant
+BCHE, flouride 1
+BCHE, fluoride 2
+BCL11A-Related Intellectual Disability
+BCL11A-related BAFopathy
+BECKER NEVUS SYNDROME, SOMATIC, MOSAIC
+BECKER NEVUS, ISOLATED, SOMATIC, MOSAIC
+BECKER NEVUS, SOMATIC, MOSAIC
+BEST1-related dominant retinopathy
+BETA-PLUS-THALASSEMIA
+BETA-PLUS-THALASSEMIA, DOMINANT
+BETA-THALASSEMIA, LERMONTOV TYPE
+BETHLEM MYOPATHY 1B, AUTOSOMAL RECESSIVE
+BICD2-related Autosomal recessive Cohen Like syndrome
+BICRA-related Coffin-Siris syndrome
+BILIRUBIN, SERUM LEVEL OF, QUANTITATIVE TRAIT LOCUS 1
+BJORNSTAD SYNDROME WITH MILD MITOCHONDRIAL COMPLEX III DEFICIENCY
+BLEPHAROPHIMOSIS, PTOSIS, AND EPICANTHUS INVERSUS, TYPE I
+BLEPHAROPHIMOSIS, PTOSIS, AND EPICANTHUS INVERSUS, TYPE II
+BLOOD GROUP ERIK
+BLOOD GROUP, EMM SYSTEM
+BLOOD GROUP, JUNIOR SYSTEM
+BLOOD GROUP, SID SYSTEM
+BLOOD GROUP, Ss
+BLOOD GROUP, WALDNER
+BLOOD GROUP--DIEGO SYSTEM
+BLOOD GROUP--FROESE
+BLOOD GROUP--LUTHERAN INHIBITOR
+BLOOD GROUP--LUTHERAN NULL
+BLOOD GROUP--LUTHERAN SYSTEM
+BLOOD GROUP--OK
+BLOOD GROUP--SWANN SYSTEM
+BLOOD GROUP--WRIGHT ANTIGEN
+BMPR1A-Related Polyposis Syndrome
+BODY MASS INDEX QUANTITATIVE TRAIT LOCUS 18
+BODY MASS INDEX QUANTITATIVE TRAIT LOCUS 19
+BODY MASS INDEX QUANTITATIVE TRAIT LOCUS 4
+BOMBAY PHENOTYPE, DIGENIC
+BRAF-related glioma susceptibility
+BRAIN TUMOR-POLYPOSIS SYNDROME 2
+BRAT1-associated neurodegenerative disorder
+BRAT1-related neurodevelopmental disorder
+BRAT1-related neurodevelopmental disorders
+BRCA1-related cancer predisposition
+BRCA2-related cancer predisposition
+BRIP1-associated familial cancer predisposition
+BRITISH HPFH
+BRONCHIECTASIS WITH OR WITHOUT ELEVATED SWEAT CHLORIDE 1, MODIFIER OF
+BRPF1-related neurodevelopmental disorder
+BRSK1-associated neurodevelopmental disorder
+BRSK2-associated neurodevelopmental disorder
+BRSK2-related neurodevelopmental disorder
+BRWD3- related syndromic intellectual disability
+BSCL2-Related Motor Neuron Disorders / Seipinopathy
+BSN-associated epilepsy
+BSN-associated neurodevelopmental disorder
+BSN-associated seizure disorder
+Babinski sign
+Bacteremia, susceptibility to, 2
+Bardet-Biedl syndrome 1, modifier of
+Bardet-Biedl syndrome 1/7, digenic
+Bardet-Biedl syndrome 12, modifier of
+Bardet-biedl syndrome 1/10, digenic
+Bardet-biedl syndrome 1/2, digenic
+Bardet-biedl syndrome 2/4, digenic
+Bardet-biedl syndrome 6/10, digenic
+Barrel-shaped chest
+Bartter syndrome with hypocalcemia
+Bartter syndrome, type 3, with hypocalciuria
+Basal cell carcinoma
+Basal cell carcinoma, somatic
+Basal cell carcinoma, susceptibility to, 1
+Basal cell carcinoma, susceptibility to, 7
+Basal ganglia calcification
+Basal ganglia calcification, idiopathic, 10, autosomal recessive
+Basilar invagination
+Becker muscular dystrophy, Cardiomyopathy, Duchenne muscular dystrophy, Dystrophin deficiency
+Becker muscular dystrophy, atypical
+Bell-shaped thorax
+Benign Neonatal Epilepsy
+Benign familial hematuria
+Bernard-Soulier syndrome type C
+Bernard-Soulier syndrome, type A1
+Bernard-Soulier syndrome, type B
+Beryllium disease, chronic, susceptibility to
+Bestrophinopathies
+Beta zero thalassemia
+Beta-Knossos-thalassemia
+Beta-Malay-thalassemia
+Beta-Showa-Yakushiji thalassemia
+Beta-aminoisobutyric acid, urinary excretion of
+Bicuspid aortic valve
+Bifid ribs
+Bilateral cleft lip and palate
+Bilateral conductive hearing impairment
+Bilateral congenital mydriasis
+Bilateral congenital or childhood onset cataracts
+Bilateral cryptorchidism
+Bilateral hearing loss, bilateral enlarged vestibular aqueduct (EVA)
+Bilateral microphthalmos
+Bilateral multifocal epileptiform discharges
+Bilateral ptosis
+Bilateral sensorineural hearing impairment
+Bilateral squint
+Bilateral talipes equinovarus
+Bilateral tonic-clonic seizure
+Bile acid malabsorption, primary, 1
+Bile acid malabsorption, primary, 2
+Biliary tract abnormality
+Biliary, renal, neurologic, and skeletal syndrome
+Biventricular noncompaction cardiomyopathy
+Bladder cancer, transitional cell, somatic
+Blakemore-Durmaz-Vasileiou (BDV) syndrome
+Bleeding and platelet disorders
+Bleeding disorder platelet type macrothrombocytopenia
+Bleeding disorder, platelet-type, 22
+Blepharophimosis
+Blepharophimosis, ptosis, and epicanthus inversus, type II with Duane retraction syndrome
+Blindness
+Blistering, acantholytic, of oral and laryngeal mucosa
+Blood group antigen abnormality
+Blood group, Dombrock system
+Blood group, ER
+Blood group, Gerbich system
+Blood group, P1PK system
+Blue nevus
+Blue sclerae
+Blurred vision
+Body mass index quantitative trait locus 12
+Body mass index quantitative trait locus 14
+Bohring-Opitz-like syndrome
+Bombay phenotype
+Bone Paget disease
+Bone marrow failure syndrome
+Bone marrow failure syndrome 3
+Bone marrow hypocellularity
+Bone mineral density quantitative trait locus 1
+Bone mineral density quantitative trait locus 17
+Bone mineral density variation quantitative trait locus
+Bowed humerus
+Bowing of limbs due to multiple fractures
+Bowing of the legs
+Bowing of the long bones
+Brachycephaly, trichomegaly, and developmental delay
+Brachydactyly
+Brachydactyly syndrome type E
+Brachydactyly type A1A
+Brachydactyly type D
+Brachydactyly, type B1Robinow syndrome, autosomal recessive
+Brachydactyly-syndactyly-oligodactyly syndrome
+Brachyphalangy, polydactyly, and tibial aplasia/hypoplasia
+Brachyturricephaly
+Bradycardia
+Bradykinesia
+Brain atrophy
+Brain disorder
+Brain imaging abnormality
+Brain malformation renal syndrome
+Brain small vessel disease 2B, autosomal recessive
+Brainstem dysplasia
+Branchiootorenal Spectrum Disorder
+Breast adenocarcinoma
+Breast and colorectal cancer
+Breast and colorectal cancer, susceptibility to
+Breast and/or ovarian cancer
+Breast cancer, early-onset
+Breast cancer, familial male
+Breast cancer, susceptibility to
+Breast carcinoma
+Breast ductal adenocarcinoma
+Breast lobular carcinoma
+Breast neoplasm
+Breast-ovarian cancer, familial, susceptibility to, 5
+Breathing dysregulation
+Breech presentation
+Broad forehead
+Broad nasal tip
+Broad thumb
+Broad-based gait
+Bronchiectasis
+Bronchiectasis and nasal polyposis
+Brown oculocutaneous albinism
+Brugada syndrome (shorter-than-normal QT interval)
+Bruising susceptibility
+Brunet-Wagner neurodevelopmental syndrome
+Bruxism
+Bryant-Li-Bhoj neurodevelopmental syndrome 1
+Bryant-Li-Bhoj neurodevelopmental syndrome 2
+Budd-Chiari syndrome, susceptibility to, somatic
+Bulbar palsy
+Bulbous nose
+Bulbous tips of toes
+Bullous lung disease
+Butyrylcholinesterase activity
+Butyrylcholinesterase deficiency, fluoride-resistant, Japanese type
+C1 inhibitor deficiency
+C10ORF11 & LRMDA-related disorders
+C10ORF2 & TWNK-related disorders
+C10ORF2-related disorders
+C11ORF70 & CFAP300-related disorders
+C12ORF65 & MTRFR-related disorders
+C12ORF65-related disorders
+C19ORF12-related disorders
+C1Q deficiency
+C1QA-related disorders
+C1QB-related disorders
+C1QBP-related disorders
+C1QC-related disorders
+C1QTNF5 & MFRP-related disorders
+C1QTNF5-related disorders
+C1R-related disorders
+C1orf69/IBA57-related disorder
+C2 deficiency, type I
+C2 deficiency, type II
+C21ORF2 & CFAP410 & CFAP410-related disorders
+C21ORF2 & CFAP410-related disorders
+C21ORF2-related disorders
+C21ORF59 & CFAP298-related disorders
+C2CD3-related disorders
+C2ORF71 & PCARE-related disorders
+C2ORF71-related disorders
+C3 DEFICIENCY
+C3-related disorders
+C3HEX, ability to smell
+C5-related disorders
+C5ORF42 & CPLANE1-related disorders
+C5ORF42-related disorders
+C6 deficiency, subtotal
+C6-related disorders
+C6ORF25 & MPIG6B-related disorders
+C7 and C6 deficiency, combined subtotal
+C7-related disorders
+C7ORF10 & SUGCT-related disorders
+C8B-related disorders
+C8ORF37 & CFAP418-related disorders
+C9-related disorders
+CA8-related condition
+CACNA1A-associated disorder
+CACNA1A-associated disorders
+CACNA1A-related complex neurodevelopmental disorder
+CACNA1F-related retinopathy
+CAMK2D-related condition
+CAMK2D-related neurodevelopmental disorder and dilated cardiomyopathy
+CAMPOMELIC DYSPLASIA WITH AUTOSOMAL SEX REVERSAL
+CAMPTODACTYLY, IMPAIRED INTELLECTUAL DEVELOPMENT, AND FACIAL DYSMORPHISM SYNDROME
+CAMSAP1-related disorders
+CAMSAP1-related neuronal migration disorder
+CAP-congenital myopathy with arthrogryposis multiplex congenita without heart involvement
+CAPRIN1-related neurodevelopmental disorders
+CARBONIC ANHYDRASE II VARIANT
+CARDIAC CONDUCTION DEFECT, NONPROGRESSIVE
+CAROTID INTIMAL MEDIAL THICKNESS 1
+CASC5 & KNL1-related disorders
+CASK-related intellectual disability and microcephaly with pontine and cerebellar hypoplasia
+CASK-related syndromic intellectual disability
+CASR-related calcium metabolism disorders
+CASZ1-associated cardiomyopathy
+CASZ1-related dilated cardiomyopathy
+CATARACTS, SPASTIC PARAPLEGIA, AND SPEECH DELAY
+CBLIF & GIF-related disorders
+CCDC107 & RMRP-related disorders
+CCDC114 & ODAD1-related disorders
+CCDC114-related disorders
+CCDC151-related disorders
+CCDC170-related condition
+CCDC82-Related Disorders
+CCR5 PROMOTER POLYMORPHISM
+CD46-related atypical hemolytic uremic syndrome
+CD46-related disorders
+CDC42-associated inflammatory disease
+CDC42BPB-related neurodevelopmental syndrome
+CDH1-related diffuse gastric and lobular breast cancer syndrome
+CDHR1-related disorders
+CDK8-kinase module-associated disorder
+CDK8-related disorders
+CDKL2-related condition
+CDKL5 disorder
+CEBPA-related disorders
+CECR1-related disorders
+CECR2-related neurodevelopmental disorder
+CEP104-related disorders
+CEP290-related ciliopathy
+CEREBRAL AMYLOID ANGIOPATHY, APP-RELATED, PIEDMONT VARIANT
+CEREBRAL AMYLOID ANGIOPATHY, PRNP-RELATED
+CEREBRAL CAVERNOUS MALFORMATIONS 4, SOMATIC
+CEREBRAL CAVERNOUS MALFORMATIONS 5, SOMATIC
+CERKL-related disorders
+CERKL-related retinopathy
+CEROID LIPOFUSCINOSIS, NEURONAL, 3, PROTRACTED
+CERS1 & GDF1-related disorders
+CFAP418-related disorders
+CFAP44 & WDR52-related disorders
+CFH-Related Dense Deposit Disease / Membranoproliferative Glomerulonephritis Type II
+CFHR5 deficiency
+CHAMP1-related syndrome
+CHARCOT-MARIE-TOOTH DISEASE, TYPE 1B, WITH FOCALLY FOLDED MYELIN SHEATHS
+CHD2-related epilepsy/NDD
+CHD2-related neurodevelopmental disorder
+CHD3-related disorders
+CHD4-related disorders
+CHD7 Disorder
+CHD8-associated Neurodevelopmental syndrome
+CHEDIAK-HIGASHI SYNDROME, ADULT TYPE
+CHEDIAK-HIGASHI SYNDROME, CHILDHOOD TYPE
+CHEK2-related cancer risk
+CHM-related disorders
+CHONDROCALCINOSIS 2, SPORADIC
+CHONDRODYSPLASIA PUNCTATA 2, X-LINKED DOMINANT, ATYPICAL
+CHRNA1-related disorders
+CHRNG-associated disorder
+CIAO1-related condition
+CIB2-related disorders
+CIC-related neurodevelopmental disorders
+CILIARY DYSKINESIA, PRIMARY, 7, WITH SITUS INVERSUS
+CITRIN DEFICIENCY, NEONATAL ONSET
+CLCN1-related myotonia congenita
+CLCNKB-related condition
+CLCNKB-related disorders
+CLDN14-related disorders
+CLDN5 deficiency
+CLDN5-related neurodevelopmental disorder
+CLN3-related disorders
+CNGA1-related retinopathy
+CNGA3-related disorders
+CNGA3-related retinopathy
+CNGB1-related retinopathy
+CNGB3-related retinopathy
+CNNM2-Related Disorders
+CNOT1-Related Vissers-Bodmer Syndrome
+CNOT3-associated disorder
+CNOT3-related disorders
+CNOT9-associated neurodevelopmental disorder
+CNS demyelination
+CNS hypomyelination
+CNTNAP2-related disorders
+COASY-Related Disorders
+COG4-Related Disorders
+COG5-related disorders
+COGNITIVE IMPAIRMENT WITHOUT CEREBELLAR ATAXIA
+COL10A1-related disorders
+COL12A1-related disorders
+COL13A1-related disorders
+COL17A1-related disorders
+COL1A1- and COL1A2-Related Osteogenesis Imperfecta
+COL1A1-related Ehlers-Danlos syndrome
+COL1A2-related osteogenesis imperfecta
+COL27A1-related disorders
+COL2A1-related phenotype
+COL2A1-related skeletal disorder
+COL2A1-related skeletal dysplasia
+COL4A2-related cerebral small vessel disease
+COL4A5-related disorders
+COL5A1-related disorders
+COL5A2-related disorders
+COL6A2-related core myopathy
+COL9A3-related disorders
+COLCHICINE RESISTANCE
+COMP-related skeletal dysplasia
+CONE-ROD DYSTROPHY, AIPL1-RELATED
+CONGENITAL FIBROSIS OF EXTRAOCULAR MUSCLES 3A, SYNDROMIC 1, WITH ANOSMIA AND DEVELOPMENTAL DELAY
+CONGENITAL SHORT BOWEL SYNDROME, X-LINKED
+CONGENITAL SMOOTH MUSCLE HAMARTOMA WITH HEMIHYPERTROPHY, SOMATIC, MOSAIC
+CONGENITAL SMOOTH MUSCLE HAMARTOMA, SOMATIC, MOSAIC
+COPD, severe early onset
+COPROPORPHYRIA, DIGENIC
+COQ8A-related disorders
+COQ9-related disorders
+CORTICAL DYSPLASIA, COMPLEX, WITH OTHER BRAIN MALFORMATIONS 17
+COSTELLO SYNDROME, SEVERE
+COX20-related disorders
+CP-related disorders
+CPAMD8-related disorders
+CPAP-related condition
+CPLANE1-related disorders
+CPOX-related hereditary coproporphyria
+CPT1A ARCTIC VARIANT
+CPT1A POLYMORPHISM
+CPT1A-related disorders
+CRANIOFACIAL-SKELETAL-DERMATOLOGIC DYSPLASIA
+CRANIOSYNOSTOSIS 7, SUSCEPTIBILITY TO
+CRANIOSYNOSTOSIS, NONCLASSIFIABLE AUTOSOMAL DOMINANT
+CRANIOSYNOSTOSIS, NONSYNDROMIC UNICORONAL
+CRB1-related maculopathy
+CRB1-related retinopathies
+CREB3L1-related disorders
+CROMER BLOOD GROUP SYSTEM, Dr(a-) PHENOTYPE
+CRX-related disorders
+CRYBA4-related disorders
+CRYGC-related disorders
+CRYGD-related disorders
+CSDE1-associated disorder
+CSDE1-related neurodevelopmental disorder
+CSF1R-Related Adult-Onset Leukoencephalopathy
+CSF1R-related leukoencephalopathy
+CSF2RA-related disorders
+CSF3R-Related Disorders
+CSMD1-associated neurodevelopmental disorder
+CSNK1G1-related developmental disorder with autism spectrum disorder
+CSNK2A1-related neurodevelopmental syndrome
+CSNK2B-Related Neurodevelopmental Disorder
+CSNK2B-related intellectual disability with or without epilepsy
+CSS12 + schizoaffective disorder, bipolar type/adult-onset psychiatric condition
+CST3-related Leukodystrophy
+CTC1-related dyskeratosis congenita
+CTCF-related syndromic intellectual disability
+CTLA4 Haploinsufficiency
+CTNNA1-associated FEVR
+CTNNA1-related diffuse gastric and lobular breast cancer syndrome
+CTNNA1-related disorders
+CTNNB1-related neurodevelopmental disorder and/or vitreoretinopathy
+CTNNB1-related syndromic intellectual disability
+CTR9-related neurodevelopmental disorder
+CUBN-related disorders
+CUL4B-related X-linked intellectual disability
+CUL4B-related disorders
+CUX1-related disorders
+CYB5R3-related disorders
+CYBB-related disorders
+CYBC1-related disorders
+CYFIP2-related disorders
+CYFIP2-related neurodevelopmental disorders
+CYP11B2-related condition
+CYP11B2-related disorders
+CYP1B1-related glaucoma with or without anterior segment dysgenesis
+CYP24A1-related disorders
+CYP2E1*6 ALLELE
+CYP2R1-related disorders
+CYP2U1-related disorders
+Cachexia
+Cafe-au-lait spot
+Calcaneovalgus deformity
+Calcium nephrolithiasis
+Calf muscle hypertrophy
+Calvarial doughnut lesions with bone fragility and spondylometaphyseal dysplasia
+Calvarial doughnut lesions with bone fragility with or without spondylometaphyseal dysplasia
+Camptodactyly
+Camptodactyly of finger
+Camptosynpolydactyly, complex
+Canavan Disease, Familial Form
+Cancer or benign tumor
+Capillary Telangiectasia, Brain
+Capillary hemangioma
+Capillary infantile hemangioma
+Carbamazepine hypersensitivity
+Carbonic anhydrase I deficiency
+Carbonic anhydrase I, Guam
+Carcinoma of colon
+Carcinoma, adrenocortical, androgen-secreting
+Cardiac anomalies-short stature-joint hypermobility-facial dysmorphism syndrome due to TAB2 mutation
+Cardiac arrest
+Cardiac arrhythmia
+Cardiac rhabdomyoma
+Cardiac shunt
+Cardiac valvular defect, developmental
+Cardiac valvular dysplasia 2
+Cardio-cutaneous syndrome
+Cardiofaciocutaneous spectrum disorder
+Cardiofacioneurodevelopmental syndrome
+Cardiogenetic disease
+Cardiomyopathy and Deafness
+Cardiomyopathy, dilated, 100
+Cardiomyopathy, dilated, 1LL
+Cardiomyopathy, dilated, 1MM
+Cardiomyopathy, dilated, 1QQ
+Cardiomyopathy, dilated, 2K
+Cardiomyopathy, dilated, 2M
+Cardiomyopathy, dilated, 2j
+Cardiomyopathy, dilated, 2l
+Cardiomyopathy, dilated, 3C
+Cardiomyopathy, familial hypertrophic 27
+Cardiomyopathy, familial hypertrophic, 23, with or without ventricular noncompaction
+Cardiomyopathy, familial hypertrophic, 28
+Cardiomyopathy, familial hypertrophic, 29, with polyglucosan bodies
+Cardiomyopathy, familial hypertrophic, 30, atrial
+Cardiomyopathy, familial hypertrophic, 31
+Cardiomyopathy, familial hypertrophic, 4, susceptibility to
+Cardiomyopathy, familial restrictive, 4
+Cardiomyopathy, familial restrictive, 5
+Cardiomyopathy, infantile hypertrophic
+Cardiomyopathy, mitochondrial
+Cardiovascular phenotype
+Carious teeth
+Carnitine deficiency
+Carpal osteolysis
+Carpal tunnel syndrome
+Carpal tunnel syndrome 2
+Cartilage-hair hypoplasia-anauxetic dysplasia spectrum disorders
+Cataplexy
+Cataract
+Cataract 11, posterior polar
+Cataract 11, posterior polar, with microphthalmia and neurodevelopmental abnormalities
+Cataract 17
+Cataract 2, Coppock-like
+Cataract 36
+Cataract 9, autosomal recessive
+Cataract 9, multiple types, with microcornea
+Cataracts, congenital, with late-onset corneal dystrophy
+Cataracts, hearing impairment, nephrotic syndrome, and enterocolitis 1
+Cataracts, hearing impairment, nephrotic syndrome, and enterocolitis 2
+Cathepsin a-related arteriopathy-strokes-leukoencephalopathy
+Caused by mutation in the TBC1 domain family, member 24
+Cavernous hemangioma
+Celiac disease, susceptibility to, 3
+Central apnea
+Central centrifugal cicatricial alopecia
+Central core disease, autosomal recessive
+Central hypotonia
+Central hypoventilation
+Central scotoma
+Central sleep apnea

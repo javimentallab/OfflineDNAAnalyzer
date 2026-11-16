@@ -23,6 +23,32 @@ pub struct Observed {
     pub genotype: String,
 }
 
+/// The ClinVar entry of a marker, to show it like any other finding.
+#[derive(Clone, Debug, Serialize)]
+pub struct ClinVarRef {
+    pub rsid: u32,
+    pub variation_id: Option<i64>,
+    pub stars: u8,
+    /// Frequency of the allele of interest (not of ClinVar's alternate allele).
+    pub allele_frequency: Option<f64>,
+    pub chrom: String,
+    pub pos: u32,
+    /// The allele the marker looks for (`T` for factor V Leiden, `D` for the O deletion).
+    pub allele: String,
+}
+
+/// Allele of interest of each marker rsid, plus strand.
+pub fn interest_allele(rsid: u32) -> Option<&'static str> {
+    match rsid {
+        429358 => Some("C"),
+        7412 => Some("T"),
+        8176719 => Some("D"),
+        505922 => Some("T"),
+        8176746 => Some("T"),
+        _ => SIMPLE.iter().find(|s| s.rsid == rsid).map(|s| s.allele.as_str()),
+    }
+}
+
 #[derive(Clone, Debug, Serialize)]
 pub struct ClassicResult {
     /// `apoe`, `f5_leiden`, ...
@@ -37,6 +63,8 @@ pub struct ClassicResult {
     pub observed: Vec<Observed>,
     /// rsids of the markers that were not in the file.
     pub missing: Vec<u32>,
+    /// Filled in by `analyse` when ClinVar has the marker.
+    pub clinvar: Vec<ClinVarRef>,
 }
 
 /// Simple one-SNP markers: id, gene, rsid, allele of interest, result for 0/1/2 copies.
@@ -93,6 +121,7 @@ pub fn analyse(g: &Genome) -> Vec<ClassicResult> {
             reliability: Reliability::Good,
             observed: vec![],
             missing: vec![],
+            clinvar: vec![],
         };
         match observed(g, s.rsid) {
             None => r.missing.push(s.rsid),
@@ -127,6 +156,7 @@ fn apoe(g: &Genome) -> ClassicResult {
         reliability: Reliability::Good,
         observed: vec![],
         missing: vec![],
+        clinvar: vec![],
     };
     let a = observed(g, 429358);
     let b = observed(g, 7412);
@@ -170,6 +200,7 @@ fn abo(g: &Genome) -> ClassicResult {
         reliability: Reliability::Fair,
         observed: vec![],
         missing: vec![],
+        clinvar: vec![],
     };
     let del = observed(g, 8176719);
     let tag = observed(g, 505922);

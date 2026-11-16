@@ -1,0 +1,905 @@
+3MC syndrome 1
+A4GALT-related congenital disorder of glycosylation
+AARS1-related leukoencephalopathy
+ACCES syndrome
+ACD-related short telomere syndrome
+ACTB-associated syndromic thrombocytopenia
+ADAM9-related retinopathy
+AFG3L2-related optic atrophy and/or spastic ataxia spectrum
+AP-4 deficiency syndrome
+ARHGAP29-related non-syndromic orofacial cleft
+ATF6-related retinopathy
+ATP6AP2-related disorder
+Aarskog-Scott syndrome, X-linked
+Adams-Oliver syndrome 4
+Alzahrani-Kuwahara syndrome
+B-cell immunodeficiency, distal limb anomalies, and urogenital malformations
+B3GALT6-congenital disorder of glycosylation
+BBS1-related ciliopathy
+BBS12-related ciliopathy
+BBS4-related ciliopathy
+BBS5-related ciliopathy
+BBS7-related ciliopathy
+BBS9-related ciliopathy
+BMP4-related ocular growth disorder
+Baraitser-winter syndrome 2
+Bardet-Biedl syndrome 11
+Bardet-Biedl syndrome 16
+Bartsocas-Papas syndrome 2
+Bartter disease type 4A
+Basilicata-Akhtar syndrome
+Beck-Fahrner syndrome
+Brugada syndrome 1
+CACNA2D4-related retinopathy
+CEBALID syndrome
+CEP164-related ciliopathy
+CHEK2-related cancer predisposition
+CHRNG-associated hypo-akinesia disorder of prenatal onset
+COL1A2-related Ehlers-Danlos syndrome
+COL2A1-related spondyloepiphyseal dysplasia
+COL4A1-related disorder
+CYP7B1-related disorder of oxysterol accumulation
+Carney complex, type 1
+Charcot-Marie-Tooth disease
+Charcot-Marie-Tooth disease axonal type 2P
+Charcot-Marie-Tooth disease, demyelinating, type 1J
+Cowden syndrome 6
+DHDDS-CDG
+DKC1-related disorder
+Desbuquois dysplasia 1
+Diamond-Blackfan anemia 16
+Diamond-Blackfan anemia 6
+Dias-Logan syndrome
+Dowling-Degos disease 2
+Dravet syndrome
+Duane retraction syndrome 2
+EGLN1-related erythrocytosis and pheochromocytoma/paraganglioma predisposition
+ELOVL4-related maculopathy
+Ehlers-Danlos syndrome, musculocontractural type 1
+Ehlers-Danlos syndrome, musculocontractural type 2
+Ehlers-Danlos syndrome, spondylodysplastic type, 1
+FAM111A-related skeletal dysplasia
+FAS-related autoimmune lymphoproliferative immune disorder
+FAT4-related neurodevelopmental disorder
+FLNB-associated autosomal dominant filamin related bone disorder
+FLVCR1-related retinopathy with or without ataxia
+FNIP1-associated syndrome
+FOXG1 disorder
+FZD4-related exudative vitreoretinopathy
+Fanconi anemia complementation group A
+Fanconi anemia complementation group B
+Fanconi anemia complementation group C
+Fanconi anemia complementation group D2
+Fanconi anemia complementation group E
+Fanconi anemia complementation group F
+Fanconi anemia complementation group G
+Fanconi anemia complementation group I
+Fanconi anemia complementation group J
+Fanconi anemia complementation group L
+Fanconi anemia complementation group N
+Fanconi anemia complementation group O
+Fanconi anemia complementation group P
+Fanconi anemia complementation group U
+Fanconi anemia, complementation group S
+Fanconi renotubular syndrome 1
+Fanconi renotubular syndrome 2
+Fanconi renotubular syndrome 3
+Fraser syndrome 3
+GATA1-related cytopenia
+GATA4-related congenital heart disease with or without pancreatic hypoplasia or diabetes
+GATA6-related congenital heart disease with or without pancreatic agenesis or neonatal diabetes
+GNAT2-related retinopathy
+GPR161-related medulloblastoma predisposition
+GPR179-related retinopathy
+GRHL3-related orofacial clefting
+GRM6-related retinopathy
+GUCY2D-related dominant retinopathy
+HAND2 related congenital heart defect
+HAVCR2-related cancer predisposition
+HBA1-related alpha thalassemia spectrum
+HMGB1-related brachyphalangy, polydactyly and tibial aplasia syndrome
+Hermansky-Pudlak syndrome 1
+Hermansky-Pudlak syndrome 11
+Hermansky-Pudlak syndrome 3
+Hermansky-Pudlak syndrome 4
+Hermansky-Pudlak syndrome 5
+Hermansky-Pudlak syndrome 6
+Hermansky-Pudlak syndrome 7
+Hermansky-Pudlak syndrome 8
+Hermansky-Pudlak syndrome 9
+IDH3B-related retinopathy
+IFT140-related recessive ciliopathy
+IKBKG-related immunodeficiency with or without ectodermal dysplasia
+IMPDH1-related retinopathy
+IMPG1-related dominant retinopathy
+IMPG1-related recessive retinopathy
+INTU-related skeletal ciliopathy
+ITPKB deficiency
+Joubert syndrome 1
+Joubert syndrome 14
+Joubert syndrome 17
+Joubert syndrome 21
+Joubert syndrome 24
+Joubert syndrome 3
+Joubert syndrome 30
+Joubert syndrome 36
+KAT6B-related multiple congenital anomalies syndrome
+Kabuki syndrome 1
+Kabuki syndrome 2
+Kaya-Barakat-Masson syndrome
+Knobloch syndrome 1
+Krabbe disease due to saposin A deficiency
+LCA5-related retinopathy
+LRP5-related exudative vitreoretinopathy
+LZTFL1-related ciliopathy
+LZTR1-related schwannomatosis
+Leber congenital amaurosis 15
+Leber-like hereditary optic neuropathy, autosomal recessive 1
+Lessel-Kreienkamp syndrome
+Loeys-Dietz syndrome 2
+Loeys-Dietz syndrome 6
+MAN2B2 deficiency
+MCM9-related gametogenic failure
+MEGF8-related Carpenter syndrome
+MERTK-related retinopathy
+MYH-6 related congenital heart defects
+MYPN-related myopathy
+Meester-Loeys syndrome
+Meier-Gorlin syndrome 2
+Meier-Gorlin syndrome 3
+Meier-Gorlin syndrome 4
+Meier-Gorlin syndrome 5
+Meier-Gorlin syndrome 6
+Meier-Gorlin syndrome 7
+N-acetylaspartate deficiency
+NACC1-related neurodevelopmental disorder with epilepsy, cataracts and episodic irritability
+NF2-related schwannomatosis
+NKX2-1 related choreoathetosis and congenital hypothyroidism with or without pulmonary dysfunction
+NOG-related symphalangism spectrum disorder
+NOTCH1-related AOS spectrum disorder
+NR2F2 related multiple congenital anomalies/dysmorphic syndrome
+NR5A1-related sex development disorder
+NYX-related retinopathy
+Niemann-Pick disease, type C1
+Niemann-Pick disease, type C2
+Nizon-Isidor syndrome
+P2RY12-related platelet disorder, autosomal dominant
+PAX5-related B lymphopenia and autism spectrum disorder
+PDE6A-related retinopathy
+PDE6C-related retinopathy
+PDE6G-related retinopathy
+PLD1-related congenital heart disease
+PLEC-related muscular dystrophy-epidermolysis bullosa simplex spectrum disorder
+PNPLA6-related spastic paraplegia with or without ataxia
+POLR1C-related disorder
+POLR3A-related disorder
+POLR3B-related disorder
+PRKAG2-related cardiomyopathy
+PROM1-related dominant retinopathy
+PRPF31-related retinopathy
+PRPF8-related retinopathy
+PRPH2-related retinopathy
+Perrault syndrome 3
+Perrault syndrome 5
+Phelan-McDermid syndrome
+Poirier-Bienvenu neurodevelopmental syndrome
+RAB23-related Carpenter syndrome
+RAB28-related retinopathy
+RCBTB1-related retinopathy
+RD3-related retinopathy
+RDH12-related dominant retinopathy
+RDH12-related recessive retinopathy
+RDH5-related retinopathy
+RHO-related retinopathy
+RLBP1-related retinopathy
+RNASEH2B-related type 1 interferonopathy
+RNASEH2C-related type 1 interferonopathy
+RNU12-related minor spliceopathy disorder
+RNU7-1-related type 1 interferonopathy
+RP1-related dominant retinopathy
+RP2-related retinopathy
+RPE65-related dominant retinopathy
+RYR1-related myopathy
+Ritscher-Schinzel syndrome 1
+Ritscher-Schinzel syndrome 2
+SAMD9-related spectrum and myeloid neoplasm risk
+SAMD9L-related spectrum and myeloid neoplasm risk
+SCN5A-related cardiac rhythm disorder
+SEC61A1 deficiency
+SEC61B-related polycystic liver disease
+SELENON-related myopathy
+SETD2-related neurodevelopmental disorder without or with macrocephaly/overgrowth
+SF3B4-related acrofacial dysostosis
+SH2B3-related immune system disorder
+SLC6A3-related dopamine transporter deficiency syndrome
+SMARCAL1-related tumor predisposition
+SNRNP200-related dominant retinopathy
+SNUPN-related muscular dystrophy with or without multi-system involvement
+SOX11-related complex neurodevelopmental disorder with or without congenital anomalies
+SOX3-related X-linked pituitary hormone deficiency with or without intellectual developmental disorder
+SYCE1-related gametogenic failure
+Schwartz-Jampel syndrome type 1
+Seckel syndrome 10
+Shukla-Vernon syndrome
+Shwachman-Diamond syndrome 2
+Silver-Russell syndrome 3
+Silver-Russell syndrome 5
+Stankiewicz-Isidor syndrome
+Stickler syndrome, type 4
+T-cell immunodeficiency
+TEK-related primary glaucoma
+TOR1AIP1-related multisystem disorder
+TOR1AIP1-related myopathy
+TPM4-related platelet disorder
+TRPM1-related retinopathy
+TSPAN12-related exudative vitreoretinopathy
+TTC8-related ciliopathy
+TTLL5-related retinopathy
+TTN-related myopathy, dominant-negative TTNsv
+TUBB4B-related ciliopathy
+TWIST1-related craniosynostosis
+Tessadori-Van Haaften neurodevelopmental syndrome 3
+Townes-Brocks syndrome 1
+Treacher Collins syndrome 2
+Treacher Collins syndrome 3
+Treacher Collins syndrome 4
+Usher syndrome type 2D
+VPS11-related neurological disorder
+WHIM syndrome
+Waardenburg syndrome type 4A
+Waardenburg syndrome type 4B
+Waardenburg syndrome type 4C
+Weiss-Kruszka syndrome
+Wilms tumor 1
+Wiskott-Aldrich syndrome 2
+X-linked Opitz G/BBB syndrome
+X-linked distal spinal muscular atrophy type 3
+X-linked syndromic complex neurodevelopmental disorder
+acetyl-CoA acetyltransferase-2 deficiency
+acid sphingomyelinase deficiency
+acyl-CoA binding domain containing protein 5 deficiency
+adenosine kinase deficiency
+adrenoleukodystrophy
+adult neuronal ceroid lipofuscinosis
+agammaglobulinemia 10, autosomal dominant
+agammaglobulinemia 2, autosomal recessive
+agammaglobulinemia 3, autosomal recessive
+agammaglobulinemia 4, autosomal recessive
+agammaglobulinemia 6, autosomal recessive
+agammaglobulinemia 7, autosomal recessive
+alacrima, achalasia, and impaired intellectual development syndrome
+alkylglycerone-phosphate synthase deficiency
+alpha-methylacyl-CoA racemase deficiency
+amegakaryocytic thrombocytopenia, congenital, 2
+amyotrophic lateral sclerosis 26 with or without frontotemporal dementia
+amyotrophic lateral sclerosis type 1
+amyotrophic lateral sclerosis type 10
+amyotrophic lateral sclerosis type 11
+amyotrophic lateral sclerosis type 12
+amyotrophic lateral sclerosis type 15
+amyotrophic lateral sclerosis type 18
+amyotrophic lateral sclerosis type 19
+amyotrophic lateral sclerosis type 22
+amyotrophic lateral sclerosis type 23
+amyotrophic lateral sclerosis type 6
+amyotrophic lateral sclerosis type 8
+amyotrophic lateral sclerosis type 9
+amyotrophic lateral sclerosis, susceptibility to, 24
+amyotrophic lateral sclerosis, susceptibility to, 25
+anemia, congenital dyserythropoietic, type 1a
+aniridia
+aniridia 3
+anterior segment dysgenesis 4
+aortic valve disease 3
+arhinia, choanal atresia, and microphthalmia
+arrhythmogenic right ventricular dysplasia 5
+arterial calcification, generalized, of infancy, 1
+arthrogryposis multiplex congenita 3, myogenic type
+arthrogryposis, renal dysfunction, and cholestasis 1
+arthrogryposis, renal dysfunction, and cholestasis 2
+asphyxiating thoracic dystrophy 2
+asphyxiating thoracic dystrophy 3
+ataxia with oculomotor apraxia type 3
+atypical hemolytic-uremic syndrome with B factor anomaly
+atypical hemolytic-uremic syndrome with C3 anomaly
+aural atresia, congenital
+auriculocondylar syndrome 2
+autoimmune lymphoproliferative syndrome type 1
+autoimmune lymphoproliferative syndrome type 2A
+autoinflammatory disease, multisystem, with immune dysregulation, X-linked
+autoinflammatory syndrome with immunodeficiency
+autosomal dominant hypocalcemia 1
+autosomal dominant nebulin-related myopathy
+autosomal recessive agammaglobulinemia 1
+autosomal recessive cutis laxa type 2C
+autosomal recessive cutis laxa type 2D
+autosomal recessive nonsyndromic hearing loss 102
+autosomal recessive nonsyndromic hearing loss 63
+autosomal recessive osteopetrosis 1
+autosomal recessive osteopetrosis 2
+autosomal recessive osteopetrosis 4
+autosomal recessive osteopetrosis 5
+autosomal recessive osteopetrosis 8
+band heterotopia of brain
+beta-thalassemia HBB/LCRB
+bile acid CoA:amino acid N-acyltransferase deficiency
+bleeding disorder, platelet-type, 21
+bleeding disorder, platelet-type, 24
+blepharocheilodontic syndrome 2
+bone marrow failure syndrome 4
+bone marrow failure syndrome 6
+brain abnormalities, neurodegeneration, and dysosteosclerosis
+brain malformations with or without urinary tract defects
+brain small vessel disease 3
+cardioacrofacial dysplasia
+cardiomyopathy, dilated, 2D
+cardiomyopathy, dilated, 2E
+cardiomyopathy, dilated, 2F
+cardiomyopathy, dilated, 2G
+cardiomyopathy, dilated, 2H
+cataract 50 with or without glaucoma
+caveolinopathy
+central hypoventilation syndrome, congenital, 1, with or without Hirschsprung disease
+cerebellar ataxia
+cerebellar ataxia, impaired intellectual development, and dysequilibrium syndrome 1
+cerebellar, ocular, craniofacial, and genital syndrome
+cerebral amyloid angiopathy, APP-related
+cerebral cavernous malformation 2
+cerebroretinal microangiopathy with calcifications and cysts 1
+cerebroretinal microangiopathy with calcifications and cysts 2
+ciliary dyskinesia, primary, 36, X-linked
+ciliary dyskinesia, primary, 38
+ciliary dyskinesia, primary, 39
+ciliary dyskinesia, primary, 40
+ciliary dyskinesia, primary, 41
+ciliary dyskinesia, primary, 42
+ciliary dyskinesia, primary, 43
+ciliary dyskinesia, primary, 44
+ciliary dyskinesia, primary, 45
+ciliary dyskinesia, primary, 46
+ciliary dyskinesia, primary, 48, without situs inversus
+ciliary dyskinesia, primary, 49, without situs inversus
+ciliary dyskinesia, primary, 53
+ciliopathy-IFT74
+cleft palate with or without ankyloglossia, X-linked
+cleidocranial dysplasia 2
+colorectal cancer, hereditary nonpolyposis, type 7
+combined immunodeficiency
+combined immunodeficiency due to POLE2 deficiency
+common variable immunodeficiency
+complex cortical dysplasia with other brain malformations
+complex movement disorder with or without neurodevelopmental features
+complex neurodevelopmental disorder
+cone dystrophy 3
+cone-rod dystrophy 2
+cone-rod dystrophy 20
+cone-rod synaptic disorder, congenital nonprogressive
+congenital amegakaryocytic thrombocytopenia 1
+congenital disorder of deglycosylation 2
+congenital disorder of glycosylation type II
+congenital disorder of glycosylation, type 2v
+congenital disorder of glycosylation, type IIz
+congenital generalized lipodystrophy type 3
+congenital heart defects, multiple types, 2
+congenital heart defects, multiple types, 7
+congenital heart disease with heterotaxy syndrome
+congenital myasthenic syndrome 10
+congenital myasthenic syndrome 12
+congenital myasthenic syndrome 17
+congenital myasthenic syndrome 2A
+congenital myasthenic syndrome 2C
+congenital myasthenic syndrome 6
+congenital myasthenic syndrome 7
+congenital myasthenic syndrome 8
+congenital myasthenic syndrome 9
+cranioectodermal dysplasia 1
+cranioectodermal dysplasia 2
+craniosynostosis 4
+creatine transporter deficiency
+cutaneous porphyria
+cutis laxa, autosomal dominant 1
+cutis laxa, autosomal recessive, type 1B
+cystic kidney disease
+dehydrated hereditary stomatocytosis with or without pseudohyperkalemia and/or perinatal edema
+developmental and epileptic encephalopathy, 29
+developmental and epileptic encephalopathy, 41
+developmental and epileptic encephalopathy, 55
+developmental and epileptic encephalopathy, 77
+developmental delay with short stature, dysmorphic facial features, and sparse hair
+developmental delay with variable intellectual disability and dysmorphic facies
+developmental delay with variable intellectual impairment and behavioral abnormalities
+developmental delay, impaired speech, and behavioral abnormalities
+diabetes insipidus, nephrogenic, X-linked
+diaphragmatic hernia 3
+diencephalic-mesencephalic junction dysplasia syndrome 2
+dilated cardiomyopathy 1BB
+dilated cardiomyopathy 1C
+dilated cardiomyopathy 1CC
+dilated cardiomyopathy 1D
+dilated cardiomyopathy 1E
+dilated cardiomyopathy 1EE
+dilated cardiomyopathy 1FF
+dilated cardiomyopathy 1G
+dilated cardiomyopathy 1HH
+dilated cardiomyopathy 1I
+dilated cardiomyopathy 1JJ
+dilated cardiomyopathy 1KK
+dilated cardiomyopathy 1L
+dilated cardiomyopathy 1M
+dilated cardiomyopathy 1O
+dilated cardiomyopathy 1R
+dilated cardiomyopathy 1S
+dilated cardiomyopathy 1U
+dilated cardiomyopathy 1V
+dilated cardiomyopathy 1W
+dilated cardiomyopathy 1Y
+dilated cardiomyopathy 1Z
+dilated cardiomyopathy 2A
+dilated cardiomyopathy 2B
+dyschromatosis universalis hereditaria 3
+dyskeratosis congenita and related telomere biology disorder
+dyskeratosis congenita, X-linked
+dyskeratosis congenita, autosomal dominant 1
+dyskeratosis congenita, autosomal dominant 2
+dyskeratosis congenita, autosomal dominant 3
+dyskeratosis congenita, autosomal recessive 2
+dyskeratosis congenita, autosomal recessive 3
+dysplasia of the proximal femoral epiphyses
+ectodermal dysplasia 10B, hypohidrotic/hair/tooth type, autosomal recessive
+ectodermal dysplasia 12, hypohidrotic/hair/tooth/nail type
+ectodermal dysplasia and immunodeficiency 2
+ectrodactyly, ectodermal dysplasia, and cleft lip-palate syndrome 3
+encephalopathy, progressive, with amyotrophy and optic atrophy
+enhanced S-cone syndrome
+enlarged vestibular aqueduct syndrome
+epidermodysplasia verruciformis, susceptibility to, 4
+erythrocytosis, familial, 6
+erythrocytosis, familial, 7
+erythrokeratodermia variabilis et progressiva 4
+exostoses, multiple, type 1
+exostoses, multiple, type 2
+extraoral halitosis due to methanethiol oxidase deficiency
+factor 5 and Factor VIII, combined deficiency of, 2
+factor V and factor VIII, combined deficiency of, type 1
+factor XIII, A subunit, deficiency of
+factor XIII, b subunit, deficiency of
+familial adenomatous polyposis 4
+familial hemophagocytic lymphohistiocytosis 2
+familial hemophagocytic lymphohistiocytosis 3
+familial hemophagocytic lymphohistiocytosis 4
+familial hemophagocytic lymphohistiocytosis 5
+familial hyperreninemic hypoaldosteronism type 2
+familial hypobetalipoproteinemia 1
+familial hypobetalipoproteinemia 2
+familial juvenile hyperuricemic nephropathy
+familial meningioma
+familial sleep-related hypermotor epilepsy
+fatty acyl-CoA reductase 1 upregulation
+focal segmental glomerulosclerosis 3, susceptibility to
+focal segmental glomerulosclerosis 4, susceptibility to
+focal segmental glomerulosclerosis 7
+focal segmental glomerulosclerosis 9
+focal segmental glomerulosclerosis and neurodevelopmental syndrome
+frontotemporal dementia and/or amyotrophic lateral sclerosis
+frontotemporal dementia and/or amyotrophic lateral sclerosis 1
+frontotemporal dementia and/or amyotrophic lateral sclerosis 2
+frontotemporal dementia and/or amyotrophic lateral sclerosis 3
+frontotemporal dementia and/or amyotrophic lateral sclerosis 4
+frontotemporal dementia and/or amyotrophic lateral sclerosis 5
+frontotemporal dementia and/or amyotrophic lateral sclerosis 7
+frontotemporal dementia and/or amyotrophic lateral sclerosis 8
+galactosemia 4
+gaze palsy, familial horizontal, with progressive scoliosis 1
+glaucoma 1, open angle, O
+glaucoma 3, primary congenital, D
+glomerulopathy with fibronectin deposits 2
+glutaminase deficiency
+glycogen storage disease IXc
+growth hormone insensitivity syndrome with immune dysregulation 2, autosomal dominant
+growth hormone insensitivity with immune dysregulation 1, autosomal recessive
+hearing impairment and infertile male syndrome
+hearing loss disorder
+hearing loss, X-linked 6
+hearing loss, autosomal recessive 116
+hearing loss, autosomal recessive 119
+hearing loss, autosomal recessive 120
+hemochromatosis type 1
+hemochromatosis type 2A
+hemochromatosis type 2B
+hemophagocytic lymphohistiocytosis due to RhoG deficiency
+heparin cofactor 2 deficiency
+hereditary peripheral neuropathy
+hereditary spastic paraplegia 33
+holoprosencephaly 12 with or without pancreatic agenesis
+holoprosencephaly 3
+hydroxyprolinemia
+hyper-IgE recurrent infection syndrome 3, autosomal recessive
+hyper-IgE recurrent infection syndrome 5, autosomal recessive
+hypercalcemia, infantile, 1
+hypercalcemia, infantile, 2
+hypercholesterolemia, autosomal dominant, 3
+hypercholesterolemia, autosomal dominant, type B
+hypercholesterolemia, familial, 1
+hypercholesterolemia, familial, 4
+hyperekplexia 3
+hyperinsulinemic hypoglycemia with polycystic kidney disease
+hyperinsulinemic hypoglycemia, familial, 1
+hyperinsulinemic hypoglycemia, familial, 2
+hyperinsulinism
+hyperphosphatasia with impaired intellectual development syndrome 1
+hyperphosphatasia with impaired intellectual development syndrome 4
+hyperphosphatasia with impaired intellectual development syndrome 6
+hypertrophic cardiomyopathy
+hypogonadotropic hypogonadism 1 with or without anosmia
+hypogonadotropic hypogonadism 3 with or without anosmia
+hypogonadotropic hypogonadism 4 with or without anosmia
+hypokalemic alkalosis, familial, with specific renal tubulopathy
+hypomagnesemia, seizures, and impaired intellectual development 1
+hypomyelinating leukodystrophy 13
+hypoproteinemia, hypercatabolic
+hypotonia, ataxia, and delayed development syndrome
+hypotonia, infantile, with psychomotor retardation and characteristic facies 2
+ichthyosiform erythroderma, corneal involvement, and hearing loss
+idiopathic pulmonary fibrosis
+immunodeficiency 104
+immunodeficiency 109 with lymphoproliferation
+immunodeficiency 114, folate-responsive
+immunodeficiency 115 with autoinflammation
+immunodeficiency 11b with atopic dermatitis
+immunodeficiency 121 with autoinflammation
+immunodeficiency 14
+immunodeficiency 14b, autosomal recessive
+immunodeficiency 15a
+immunodeficiency 18
+immunodeficiency 19
+immunodeficiency 25
+immunodeficiency 45
+immunodeficiency 53
+immunodeficiency 57
+immunodeficiency 60
+immunodeficiency 61
+immunodeficiency 62
+immunodeficiency 64
+immunodeficiency 72 with autoinflammation
+immunodeficiency 73b with defective neutrophil chemotaxis and lymphopenia
+immunodeficiency 73c with defective neutrophil chemotaxis and hypogammaglobulinemia
+immunodeficiency 78 with autoimmunity and developmental delay
+immunodeficiency 81
+immunodeficiency 84
+immunodeficiency 92
+immunodeficiency disease
+immunodeficiency, common variable, 1
+immunodeficiency, common variable, 10
+immunodeficiency, common variable, 12
+immunodeficiency, common variable, 14
+immunodeficiency, common variable, 2
+immunodeficiency, common variable, 3
+immunodeficiency, common variable, 4
+immunodeficiency, common variable, 5
+immunodeficiency, common variable, 6
+immunodeficiency, common variable, 7
+immunodeficiency, developmental delay, and hypohomocysteinemia
+immunodeficiency-centromeric instability-facial anomalies syndrome 1
+immunodeficiency-centromeric instability-facial anomalies syndrome 2
+immunodeficiency-centromeric instability-facial anomalies syndrome 3
+immunodeficiency-centromeric instability-facial anomalies syndrome 4
+immunodysregulation with variable immunodeficiency and autoimmunity
+immunoskeletal dysplasia with neurodevelopmental abnormalities
+inborn glycerol kinase deficiency
+inclusion body myopathy with early-onset Paget disease with or without frontotemporal dementia 2
+inflammatory bowel disease
+inflammatory bowel disease 25
+inflammatory bowel disease 28
+inflammatory skin and bowel disease, neonatal, 1
+inherited bleeding disorder, platelet-type
+inherited blood coagulation disorder
+inherited fatty acid metabolism disorder
+inherited interstitial lung disease
+inherited neurodegenerative disorder
+inherited retinal dystrophy
+inherited thrombocytopenia
+intellectual developmental disorder and retinitis pigmentosa; IDDRP
+intellectual developmental disorder with autistic features and language delay, with or without seizures
+intellectual developmental disorder with speech delay and axonal peripheral neuropathy
+intellectual developmental disorder, X-linked 107
+intellectual developmental disorder, autosomal dominant 42
+intellectual developmental disorder, autosomal dominant 65
+intellectual developmental disorder, autosomal recessive 61
+interstitial lung disease 1
+interstitial lung disease 2
+isolated microphthalmia 6
+juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome
+lethal congenital contracture syndrome 11
+leukemia, acute lymphoblastic, susceptibility to, 3
+leukodystrophy, hypomyelinating, 10
+leukodystrophy, hypomyelinating, 14
+leukoencephalopathy with vanishing white matter 1
+leukoencephalopathy with vanishing white matter 2
+leukoencephalopathy with vanishing white matter 3
+leukoencephalopathy with vanishing white matter 4
+leukoencephalopathy with vanishing white matter 5
+lissencephaly 10
+lissencephaly spectrum disorder with complex brainstem malformation
+long QT syndrome 5
+long chain acyl-CoA dehydrogenase deficiency
+lung disease, immunodeficiency, and chromosome breakage syndrome;
+lymphatic malformation 1
+lymphoproliferative syndrome
+lymphoproliferative syndrome 2
+lysosomal acid lipase deficiency
+lysosomal storage disease
+macrothrombocytopenia, isolated
+macrothrombocytopenia, isolated, 1, autosomal dominant
+malignant hyperthermia, susceptibility to, 1
+malignant hyperthermia, susceptibility to, 5
+maple syrup urine disease type 1A
+maple syrup urine disease type 1B
+maple syrup urine disease, mild variant
+maturity-onset diabetes of the young type 8
+megalencephalic leukoencephalopathy with subcortical cysts 1
+megalencephalic leukoencephalopathy with subcortical cysts 2A
+megalencephalic leukoencephalopathy with subcortical cysts 2B, remitting, with or without impaired intellectual development
+megalencephaly-polydactyly syndrome
+megalencephaly-polymicrogyria-polydactyly-hydrocephalus syndrome 3
+melanoma, cutaneous malignant, susceptibility to, 3
+melanoma-pancreatic cancer syndrome
+membranoproliferative glomerulonephritis
+metachromatic leukodystrophy due to saposin B deficiency
+methemoglobinemia due to deficiency of methemoglobin reductase
+methemoglobinemia type 4
+methemoglobinemia, alpha type
+microcephaly 2, primary, autosomal recessive, with or without cortical malformations
+microcephaly 26, primary, autosomal dominant
+microcephaly and chorioretinopathy 1
+microcephaly with intellectual disability
+microcephaly with lissencephaly and/or hydranencephaly
+microcephaly with or without short stature
+microcephaly, seizures, and developmental delay
+microphthalmia, isolated, with coloboma 7
+microphthalmia, syndromic 12
+microphthalmia, syndromic 2
+mismatch repair cancer syndrome 1
+mitochondrial DNA depletion syndrome 12B (cardiomyopathic type), autosomal recessive
+mitochondrial disease
+monogenic diabetes
+mosaic SMO syndrome
+mosaic variegated aneuploidy syndrome 1
+mosaic variegated aneuploidy syndrome 2
+multiple mitochondrial dysfunctions syndrome 7
+multiple symmetric lipomatosis with partial lipodystrophy
+muscular dystrophy-dystroglycanopathy
+muscular dystrophy-dystroglycanopathy (congenital with brain and eye anomalies), type A13
+muscular dystrophy-dystroglycanopathy (congenital with brain and eye anomalies), type a, 11
+myasthenic syndrome, congenital, 1B, fast-channel
+myoglobinuria, acute recurrent, autosomal recessive
+myopathy caused by variation in CRPPA
+myopathy caused by variation in POMGNT2
+myopathy caused by variation in POMT2
+myopathy with abnormal lipid metabolism
+myopathy, centronuclear, 5
+myopathy, centronuclear, 6, with fiber-type disproportion
+myopathy, proximal, and ophthalmoplegia
+nanophthalmos 4
+nemaline myopathy 10
+nemaline myopathy 2
+nemaline myopathy 6
+nemaline myopathy 7
+nemaline myopathy 8
+nemaline myopathy 9
+neonatal encephalopathy with non-epileptic myoclonus
+neonatal-onset developmental and epileptic encephalopathy
+neonatal/infantile epilepsy syndrome
+nephronophthisis 12
+nephronophthisis 16
+nephronophthisis 20
+nephronophthisis 4
+nephronophthisis 7
+nephronophthisis-like nephropathy 1
+nephrotic syndrome 14
+nephrotic syndrome, type 12
+nephrotic syndrome, type 13
+nephrotic syndrome, type 18
+nephrotic syndrome, type 19
+nephrotic syndrome, type 20
+nephrotic syndrome, type 21
+nephrotic syndrome, type 3
+nephrotic syndrome, type 8
+neuroblastoma, susceptibility to, 3
+neurodegeneration with brain iron accumulation 9
+neurodegenerative disease
+neurodevelopmental disorder with cerebellar atrophy and motor dysfunction
+neurodevelopmental disorder with cerebellar atrophy and with or without seizures
+neurodevelopmental disorder with epilepsy, spasticity, and brain atrophy
+neurodevelopmental disorder with hypotonia and variable intellectual and behavioral abnormalities
+neurodevelopmental disorder with hypotonia, brain anomalies, distinctive facies, and absent language
+neurodevelopmental disorder with hypotonia, epilepsy, and absent speech
+neurodevelopmental disorder with language impairment, autism, and attention deficit-hyperactivity disorder
+neurodevelopmental disorder with microcephaly, ataxia, and seizures
+neurodevelopmental disorder with microcephaly, impaired language, and gait abnormalities
+neurodevelopmental disorder with microcephaly, impaired language, epilepsy, and gait abnormalities
+neurodevelopmental disorder with nonspecific brain abnormalities and with or without seizures
+neurodevelopmental disorder with or without seizures and gait abnormalities
+neurodevelopmental disorder with or without variable brain abnormalities; NEDBA
+neurodevelopmental disorder with seizures and brain atrophy
+neurodevelopmental disorder with spasticity, cataracts, and cerebellar hypoplasia
+neurodevelopmental disorder-craniofacial dysmorphism-cardiac defect-hip dysplasia syndrome
+neuronopathy, distal hereditary motor, autosomal recessive 5
+neuronopathy, distal hereditary motor, type 7A
+neurooculocardiogenitourinary syndrome
+neuropathy, hereditary motor and sensory, type 6B
+neuropathy, hereditary sensory and autonomic, type 1A
+neuropathy, hereditary sensory and autonomic, type 1C
+neuropathy, hereditary sensory and autonomic, type 2A
+neuropathy, hereditary sensory, type 1D
+neuropathy, hereditary sensory, type 1F
+neutropenia
+non-severe combined immunodeficiency due to COPG1 deficiency
+non-severe combined immunodeficiency due to polymerase delta deficiency
+obsolete Birt-Hogg-Dube syndrome
+obsolete Carey-Fineman-Ziter syndrome
+obsolete POLD1-related polyposis and colorectal cancer syndrome
+obsolete Stüve-Wiedemann syndrome
+obsolete antenatal Bartter syndrome
+obsolete deficiency of adenosine deaminase 2
+obsolete early infantile epileptic encephalopathy
+obsolete glaucoma 1, open angle, F
+obsolete glaucoma 1, open angle, G
+obsolete hereditary ATTR amyloidosis
+obsolete hyperinsulinism due to short chain 3-hydroxylacyl-CoA dehydrogenase deficiency
+obsolete lethal restrictive dermopathy
+obsolete sickle cell disease and related diseases
+ocular dysgenesis caused by defects in PAX6 regulation
+oculocerebrorenal syndrome
+oculopharyngodistal myopathy 1
+optic atrophy 10 with or without ataxia, impaired intellectual development, and seizures
+optic atrophy 11
+optic atrophy 15
+optic atrophy 9
+otofaciocervical syndrome 2
+pancreatic agenesis 1
+periventricular heterotopia with microcephaly, autosomal recessive
+periventricular nodular heterotopia 7
+phosphoenolpyruvate carboxykinase deficiency, cytosolic
+phosphoenolpyruvate carboxykinase deficiency, mitochondrial
+phosphohydroxylysinuria
+platelet abnormalities with eosinophilia and immune-mediated inflammatory disease
+platelet-type bleeding disorder 12
+platelet-type bleeding disorder 15
+platelet-type bleeding disorder 16
+platelet-type bleeding disorder 17
+platelet-type bleeding disorder 20
+polycystic kidney disease 3 with or without polycystic liver disease
+polycystic liver disease 1
+polycystic liver disease 2
+polycystic liver disease 4 with or without kidney cysts
+primary angle-closure glaucoma
+primary ciliary dyskinesia 1
+primary ciliary dyskinesia 10
+primary ciliary dyskinesia 11
+primary ciliary dyskinesia 12
+primary ciliary dyskinesia 13
+primary ciliary dyskinesia 14
+primary ciliary dyskinesia 15
+primary ciliary dyskinesia 16
+primary ciliary dyskinesia 17
+primary ciliary dyskinesia 18
+primary ciliary dyskinesia 19
+primary ciliary dyskinesia 2
+primary ciliary dyskinesia 20
+primary ciliary dyskinesia 21
+primary ciliary dyskinesia 22
+primary ciliary dyskinesia 23
+primary ciliary dyskinesia 24
+primary ciliary dyskinesia 25
+primary ciliary dyskinesia 26
+primary ciliary dyskinesia 27
+primary ciliary dyskinesia 28
+primary ciliary dyskinesia 29
+primary ciliary dyskinesia 3
+primary ciliary dyskinesia 30
+primary ciliary dyskinesia 32
+primary ciliary dyskinesia 33
+primary ciliary dyskinesia 34
+primary ciliary dyskinesia 35
+primary ciliary dyskinesia 5
+primary ciliary dyskinesia 7
+primary ciliary dyskinesia 9
+primary coenzyme Q10 deficiency 8
+primordial dwarfism-immunodeficiency-lipodystrophy syndrome
+proliferative vasculopathy and hydranencephaly-hydrocephaly syndrome
+protein S deficiency
+protoporphyria, erythropoietic, 1
+psychomotor regression-oculomotor apraxia-movement disorder-nephropathy syndrome
+pulmonary fibrosis and/or bone marrow failure, Telomere-related, 3
+pulmonary fibrosis and/or bone marrow failure, Telomere-related, 4
+qualitative platelet defect
+radioulnar synostosis with amegakaryocytic thrombocytopenia 1
+red color blindness
+red-green color blindness
+renal hypomagnesemia 4
+renal tubular acidosis, distal, 2, with progressive sensorineural hearing loss
+renal tubular dysgenesis - ACE
+renal-hepatic-pancreatic dysplasia 2
+retinitis pigmentosa 18
+retinitis pigmentosa 27
+retinitis pigmentosa 47
+retinitis pigmentosa 68
+retinitis pigmentosa 86
+retinitis pigmentosa 9
+rhabdoid tumor predisposition syndrome 1
+rhabdoid tumor predisposition syndrome 2
+rhizomelic chondrodysplasia punctata, type 2
+sandestig-stefanova syndrome
+self-limited familial neonatal epilepsy
+sessile serrated polyposis cancer syndrome
+short QT syndrome
+short-rib thoracic dysplasia 11 with or without polydactyly
+short-rib thoracic dysplasia 16 with or without polydactyly
+short-rib thoracic dysplasia 17 with or without polydactyly
+short-rib thoracic dysplasia 8 with or without polydactyly
+sick sinus syndrome 2, autosomal dominant
+skeletal dysplasia, mild, with joint laxity and advanced bone age
+spermatogenic failure 18
+spermatogenic failure 19
+spermatogenic failure 38
+spermatogenic failure 39
+spermatogenic failure 46
+spermatogenic failure 56
+spermatogenic failure, X-linked, 3
+spinocerebellar ataxia, autosomal recessive 25
+spondyloepiphyseal dysplasia, nishimura type
+spondyloperipheral dysplasia
+sulfite oxidase deficiency due to molybdenum cofactor deficiency type B2
+surfactant metabolism dysfunction, pulmonary, 4
+surfactant metabolism dysfunction, pulmonary, 5
+syndromic X-linked intellectual disability Raymond type
+syndromic congenital heart disease
+syndromic intellectual disability
+systemic lupus erythematosus 17
+systemic lupus erythematosus 18
+systemic lupus erythematosus related to C1QA
+systemic lupus erythematosus related to C1QB
+systemic lupus erythematosus related to C1QC
+systemic lupus erythematosus related to C4A
+telangiectasia, hereditary hemorrhagic, type 1
+telangiectasia, hereditary hemorrhagic, type 2
+telangiectasia, hereditary hemorrhagic, type 5
+tetraamelia syndrome 1
+thrombocythemia 1
+thrombocythemia 2
+thrombocytopenia 10
+thrombocytopenia 12 with or without myopathy
+thrombocytopenia 2
+thrombocytopenia 3
+thrombocytopenia 4
+thrombocytopenia 5
+thrombocytopenia 7
+thrombocytopenia, anemia, and myelofibrosis
+thrombophilia, X-linked, due to factor 9 defect
+thrombophilia, familial, due to decreased release of tissue plasminogen activator
+thrombotic disease
+tooth agenesis, selective, 1
+tooth agenesis, selective, 3
+tooth agenesis, selective, 9
+trichohepatoenteric syndrome 1
+trichohepatoenteric syndrome 2
+trimethylaminuria
+tumor predisposition syndrome 3
+tumoral calcinosis, hyperphosphatemic, familial, 1
+turnpenny-fry syndrome
+tyrosine hydroxylase deficiency
+unstable hemoglobin disease
+uveal melanoma
+vertebral, cardiac, renal, and limb defects syndrome 1
+vertebral, cardiac, renal, and limb defects syndrome 2
+vertebral, cardiac, renal, and limb defects syndrome 3
+vitamin D-dependent rickets, type 1A
+vitamin K-dependent clotting factors, combined deficiency of, type 1
+vitamin K-dependent clotting factors, combined deficiency of, type 2
+xeroderma pigmentosum group A
+xeroderma pigmentosum group B
+xeroderma pigmentosum group C
+xeroderma pigmentosum group D
+xeroderma pigmentosum group E
+xeroderma pigmentosum group F
+xeroderma pigmentosum group G

@@ -7,10 +7,21 @@ import { formatBytes, formatNumber } from "@/lib/utils";
 import { hasUpdate, useApp } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Progress } from "@/components/ui";
 
+/// Translation keys shared by the sources of the same family (clinvar_grch37 -> clinvar).
+export function family(id: string): string {
+  return id.startsWith("clinvar") ? "clinvar" : id.startsWith("orphanet") ? "orphanet" : id;
+}
+
+/// Sources worth showing: Orphanet only in the interface language.
+export function visibleBases(bases: BaseView[], lang: string): BaseView[] {
+  return bases.filter((b) => !b.source.language || b.source.language === lang.split("-")[0] || b.installed);
+}
+
 export default function BasesPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { bases, checkUpdates, checkingUpdates, latest } = useApp();
-  const sections = [...new Set(bases.map((b) => b.source.section))];
+  const shown = visibleBases(bases, i18n.language);
+  const sections = [...new Set(shown.map((b) => b.source.section))];
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -22,13 +33,11 @@ export default function BasesPage() {
           {checkingUpdates ? <Loader2 className="animate-spin" /> : <RefreshCw />} {t("bases.check")}
         </Button>
       </div>
-      {Object.keys(latest).length > 0 && !checkingUpdates && (
-        <p className="text-sm text-muted-foreground">{t("bases.checked")}</p>
-      )}
+      {Object.keys(latest).length > 0 && !checkingUpdates && <p className="text-sm text-muted-foreground">{t("bases.checked")}</p>}
       {sections.map((sec) => (
         <section key={sec} className="space-y-3">
           <h2 className="text-lg font-semibold">{t(`section.${sec}`)}</h2>
-          {bases
+          {shown
             .filter((b) => b.source.section === sec)
             .map((b) => (
               <BaseCard key={b.source.id} b={b} />
@@ -41,13 +50,17 @@ export default function BasesPage() {
 
 export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolean }) {
   const { t, i18n } = useTranslation();
-  const { progress, latest, reloadBases } = useApp();
+  const { progress, latest, reloadBases, opened } = useApp();
   const [error, setError] = React.useState<string | null>(null);
   const p = progress[b.source.id];
   const running = b.busy || (p && (p.phase === "download" || p.phase === "import"));
   const lng = i18n.language;
   const update = hasUpdate(b, latest);
+  const outdated = !!b.installed && !b.current;
   const latestVersion = latest[b.source.id]?.latest;
+  const fam = family(b.source.id);
+  const fileBuild = opened?.summary.build;
+  const notForFile = !!(b.source.build && fileBuild && (b.source.build === "GRCh38") !== (fileBuild === "GRCh38"));
 
   const install = async () => {
     setError(null);
@@ -55,7 +68,7 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
       await api.installBase(b.source.id);
     } catch (e) {
       if (isUiError(e) && e.code === "cancelled") return;
-      setError(isUiError(e) ? `${t(`error.${e.code}`, { defaultValue: e.code })} ${e.detail}` : String(e));
+      setError(isUiError(e) ? t(`error.${e.code}`) : String(e));
     } finally {
       await reloadBases();
     }
@@ -83,18 +96,19 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
       <CardHeader className="flex-row flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <CardTitle className="flex flex-wrap items-center gap-2">
-            {b.source.name}
+            {t(`base_name.${b.source.id}`)}
             {b.installed ? (
               <Badge variant="good">{t("bases.installed", { version: b.installed.version })}</Badge>
             ) : (
               <Badge variant="outline">{t("bases.not_installed")}</Badge>
             )}
+            {outdated && <Badge variant="fair">{t("bases.outdated")}</Badge>}
             {update && <Badge variant="fair">{t("bases.update", { version: latestVersion })}</Badge>}
             {b.source.build && <Badge variant="secondary">{t("bases.for_build", { build: b.source.build })}</Badge>}
           </CardTitle>
           {!compact && (
             <CardDescription>
-              {b.source.publisher} · {t("bases.licence")}: {b.source.licence}
+              {t(`base_publisher.${fam}`)} · {t("bases.licence")}: {t(`base_licence.${fam}`)}
             </CardDescription>
           )}
         </div>
@@ -105,7 +119,7 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
             </Button>
           ) : (
             <>
-              {(!b.installed || update) && (
+              {(!b.installed || update || outdated) && (
                 <Button size="sm" onClick={install}>
                   {b.installed ? <RefreshCw /> : <Download />}
                   {b.installed ? t("bases.do_update") : t("bases.download", { size: formatBytes(b.source.approx_download_mb * 1e6, lng) })}
@@ -133,7 +147,9 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
         </div>
       </CardHeader>
       <CardContent className="space-y-2 text-sm">
-        {!compact && <p className="text-muted-foreground">{t(`base_desc.${b.source.id}`)}</p>}
+        {!compact && <p className="text-muted-foreground">{t(`base_desc.${fam}`)}</p>}
+        {!compact && notForFile && <p className="text-fair">{t("bases.not_for_file", { build: fileBuild })}</p>}
+        {outdated && <p className="text-muted-foreground">{t("bases.outdated_desc")}</p>}
         {b.installed && !compact && (
           <p className="text-xs text-muted-foreground">
             {t("bases.installed_detail", {
@@ -144,7 +160,7 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
           </p>
         )}
         {status}
-        {p?.phase === "error" && <p className="text-destructive">{p.error}</p>}
+        {p?.phase === "error" && <p className="text-destructive">{t("error.download_failed")}</p>}
         {error && <p className="text-destructive">{error}</p>}
       </CardContent>
     </Card>

@@ -6,3 +6,4 @@
 /testdata/public/
 *.local.*
 .env
+/tools/dev/

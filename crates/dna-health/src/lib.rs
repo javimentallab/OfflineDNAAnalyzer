@@ -4,11 +4,13 @@
 
 pub mod classic;
 pub mod findings;
+pub mod names;
 
 use classic::ClassicResult;
 use dna_core::{Build, Format, Genome};
 use dna_db::{catalog::ACMG_SF_V3_3, Store};
-use findings::{ClinVarRow, Coverage, Finding, Inheritance, MatchOptions};
+use findings::{ClinVarRow, Coverage, Curation, Finding, Inheritance, MatchOptions};
+use names::Namer;
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
 
@@ -34,6 +36,16 @@ pub struct HealthReport {
     pub findings: Vec<Finding>,
     pub classic: Vec<ClassicResult>,
     pub coverage: Coverage,
+    /// Which databases took part, so the interface can say what each one adds.
+    pub bases_used: Vec<BaseUse>,
+    /// Orphanet exists for the interface language but is not installed.
+    pub orphanet_available: Option<String>,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct BaseUse {
+    pub id: String,
+    pub version: String,
 }
 
 /// The ClinVar database that fits the file's build, or the other one (by rsid).
@@ -43,37 +55,66 @@ fn pick_clinvar(store: &Store, build: Build) -> Option<(&'static str, Build)> {
     } else {
         [("clinvar_grch37", Build::GRCh37), ("clinvar_grch38", Build::GRCh38)]
     };
-    order.into_iter().find(|(id, _)| store.installed(id).is_some())
+    order.into_iter().find(|(id, _)| store.is_current(id))
 }
 
 fn load_inheritance(store: &Store) -> rusqlite::Result<Inheritance> {
     let mut by_gene: HashMap<String, Vec<String>> = HashMap::new();
+    let mut curations: HashMap<String, Vec<Curation>> = HashMap::new();
     if let Some(c) = store.open("clingen_validity")? {
-        let mut st = c.prepare(
-            "SELECT gene, moi FROM gene_validity WHERE classification IN ('Definitive','Strong','Moderate')",
-        )?;
-        let rows = st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?;
+        let mut st = c.prepare("SELECT gene, disease, mondo, moi, classification FROM gene_validity")?;
+        let rows = st.query_map([], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, Option<String>>(1)?.unwrap_or_default(),
+                r.get::<_, Option<String>>(2)?.unwrap_or_default(),
+                r.get::<_, Option<String>>(3)?.unwrap_or_default(),
+                r.get::<_, Option<String>>(4)?.unwrap_or_default(),
+            ))
+        })?;
         for row in rows {
-            let (gene, moi) = row?;
-            let v = by_gene.entry(gene).or_default();
-            if !v.contains(&moi) {
-                v.push(moi);
+            let (gene, disease, mondo, moi, classification) = row?;
+            if matches!(classification.as_str(), "Definitive" | "Strong" | "Moderate") {
+                let v = by_gene.entry(gene.clone()).or_default();
+                if !v.contains(&moi) {
+                    v.push(moi.clone());
+                }
             }
+            curations.entry(gene).or_default().push(Curation { disease, mondo, moi, classification });
         }
     }
-    Ok(Inheritance { by_gene })
+    for v in curations.values_mut() {
+        v.sort_by_key(|c| classification_rank(&c.classification));
+    }
+    Ok(Inheritance { by_gene, curations })
 }
 
-pub fn analyse(g: &Genome, store: &Store) -> Result<HealthReport, HealthError> {
+fn classification_rank(c: &str) -> u8 {
+    match c {
+        "Definitive" => 0,
+        "Strong" => 1,
+        "Moderate" => 2,
+        "Limited" => 3,
+        "Disputed" => 4,
+        "Refuted" => 5,
+        _ => 6,
+    }
+}
+
+/// `lang` is the interface language, for disease names.
+pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HealthReport, HealthError> {
     let (id, db_build) = pick_clinvar(store, g.build).ok_or(HealthError::MissingClinVar)?;
     let conn = store.open(id)?.ok_or(HealthError::MissingClinVar)?;
     let inh = load_inheritance(store)?;
+    let orpha_id = format!("orphanet_{lang}");
+    let orpha_exists = dna_db::catalog::source(&orpha_id).is_some();
+    let namer = Namer::new(lang, if orpha_exists { store.open(&orpha_id)? } else { None });
     let acmg: HashSet<&'static str> = ACMG_SF_V3_3.iter().copied().collect();
     let skip: HashSet<u32> = classic::classic_rsids().into_iter().collect();
     let opt = MatchOptions { db_build, acmg: &acmg, skip_rsids: &skip };
 
     let mut st = conn.prepare(
-        "SELECT chrom, pos, ref, alt, rsid, vid, sig, stars, revstat, conditions, genes, consequence, af FROM variant",
+        "SELECT chrom, pos, ref, alt, rsid, vid, sig, stars, revstat, conditions, condition_ids, genes, consequence, af FROM variant",
     )?;
     let rows: Vec<ClinVarRow> = st
         .query_map([], |r| {
@@ -88,13 +129,62 @@ pub fn analyse(g: &Genome, store: &Store) -> Result<HealthReport, HealthError> {
                 stars: r.get::<_, i64>(7)? as u8,
                 review: r.get::<_, Option<String>>(8)?.unwrap_or_default(),
                 conditions: r.get::<_, Option<String>>(9)?.unwrap_or_default(),
-                genes: r.get::<_, Option<String>>(10)?.unwrap_or_default(),
-                consequence: r.get::<_, Option<String>>(11)?.unwrap_or_default(),
-                af: r.get(12)?,
+                condition_ids: r.get::<_, Option<String>>(10)?.unwrap_or_default(),
+                genes: r.get::<_, Option<String>>(11)?.unwrap_or_default(),
+                consequence: r.get::<_, Option<String>>(12)?.unwrap_or_default(),
+                af: r.get(13)?,
             })
         })?
         .collect::<Result<_, _>>()?;
-    let (findings, coverage) = findings::match_rows(g, rows.into_iter(), &inh, &opt);
+    let (findings, coverage) = findings::match_rows(g, rows.into_iter(), &inh, &namer, &opt);
+    let mut classic = classic::analyse(g);
+    for c in &mut classic {
+        for o in &c.observed {
+            let Some(allele) = classic::interest_allele(o.rsid) else { continue };
+            // Prefer the entry whose alternate allele is the one of interest, then the best reviewed.
+            let row = conn
+                .query_row(
+                    "SELECT vid, stars, af, chrom, pos, ref, alt FROM variant WHERE rsid=?1
+                     ORDER BY (alt = ?2) DESC, stars DESC LIMIT 1",
+                    rusqlite::params![o.rsid, allele],
+                    |r| {
+                        let af: Option<f64> = r.get(2)?;
+                        let reference: String = r.get(5)?;
+                        let alternate: String = r.get(6)?;
+                        let allele_frequency = if alternate == allele {
+                            af
+                        } else if reference == allele {
+                            af.map(|f| 1.0 - f)
+                        } else {
+                            None
+                        };
+                        Ok(classic::ClinVarRef {
+                            rsid: o.rsid,
+                            variation_id: r.get(0)?,
+                            stars: r.get::<_, i64>(1)? as u8,
+                            allele_frequency,
+                            chrom: chrom_name(r.get(3)?),
+                            pos: r.get(4)?,
+                            allele: allele.to_string(),
+                        })
+                    },
+                )
+                .ok();
+            if let Some(r) = row {
+                c.clinvar.push(r);
+            }
+        }
+    }
+    let mut bases_used = vec![BaseUse { id: id.to_string(), version: store.installed(id).map(|i| i.version).unwrap_or_default() }];
+    for extra in ["clingen_validity", orpha_id.as_str()] {
+        if store.is_current(extra) {
+            bases_used.push(BaseUse {
+                id: extra.to_string(),
+                version: store.installed(extra).map(|i| i.version).unwrap_or_default(),
+            });
+        }
+    }
+    let orphanet_available = (orpha_exists && !namer.has_official()).then(|| orpha_id.clone());
     Ok(HealthReport {
         clinvar_source: id.to_string(),
         clinvar_version: store.installed(id).map(|i| i.version).unwrap_or_default(),
@@ -103,9 +193,20 @@ pub fn analyse(g: &Genome, store: &Store) -> Result<HealthReport, HealthError> {
         chip: g.format != Format::Vcf,
         sparse: g.format == Format::Vcf,
         findings,
-        classic: classic::analyse(g),
+        classic,
         coverage,
+        bases_used,
+        orphanet_available,
     })
+}
+
+fn chrom_name(n: u8) -> String {
+    match n {
+        23 => "X".into(),
+        24 => "Y".into(),
+        25 => "MT".into(),
+        n => n.to_string(),
+    }
 }
 
 #[cfg(test)]

@@ -48,6 +48,7 @@ export interface Source {
   approx_disk_mb: number;
   required: boolean;
   build: string | null;
+  language: string | null;
 }
 
 export interface Installed {
@@ -61,6 +62,8 @@ export interface BaseView {
   source: Source;
   installed: Installed | null;
   busy: boolean;
+  /** Built with the current version of the program; otherwise process it again. */
+  current: boolean;
 }
 
 export interface Latest {
@@ -96,6 +99,29 @@ export type Reason =
   | "common_allele"
   | "low_penetrance";
 
+export interface ConditionName {
+  en: string;
+  local: string | null;
+  origin: "official" | "automatic" | null;
+}
+
+export interface GeneDisease {
+  gene: string;
+  disease: ConditionName;
+  moi: string;
+  classification: string;
+}
+
+export interface ClinVarRef {
+  rsid: number;
+  variation_id: number | null;
+  stars: number;
+  allele_frequency: number | null;
+  chrom: string;
+  pos: number;
+  allele: string;
+}
+
 export interface Finding {
   variation_id: number | null;
   rsid: number | null;
@@ -104,7 +130,8 @@ export interface Finding {
   reference: string;
   alternate: string;
   genes: string[];
-  conditions: string[];
+  conditions: ConditionName[];
+  gene_validity: GeneDisease[];
   significance: string;
   category: Category;
   stars: number;
@@ -129,6 +156,7 @@ export interface ClassicResult {
   reliability: Reliability;
   observed: { rsid: number; genotype: string }[];
   missing: number[];
+  clinvar: ClinVarRef[];
 }
 
 export interface Coverage {
@@ -152,6 +180,8 @@ export interface HealthReport {
   findings: Finding[];
   classic: ClassicResult[];
   coverage: Coverage;
+  bases_used: { id: string; version: string }[];
+  orphanet_available: string | null;
 }
 
 export interface UiError {
@@ -176,7 +206,7 @@ export const api = {
   installBase: (id: string) => invoke<void>("install_base", { id }),
   cancelBase: (id: string) => invoke<void>("cancel_base", { id }),
   removeBase: (id: string) => invoke<void>("remove_base", { id }),
-  analyseHealth: () => invoke<HealthReport>("analyse_health"),
+  analyseHealth: (lang: string) => invoke<HealthReport>("analyse_health", { lang }),
   onBaseProgress: (cb: (p: BaseProgress) => void): Promise<UnlistenFn> =>
     listen<BaseProgress>("base-progress", (e) => cb(e.payload)),
 };
