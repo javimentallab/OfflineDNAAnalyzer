@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { FileUp, Loader2, Printer, RefreshCw, Search, Sparkles } from "lucide-react";
-import { api, isUiError, type ClassicResult, type Finding, type Prediction } from "@/lib/api";
+import { api, isUiError, type ClassicResult, type Finding, type HealthReport, type Prediction } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import {
@@ -295,7 +295,7 @@ export default function HealthPage() {
             </div>
           )}
           <FollowContext.Provider value={followApi}>
-          <Tabs value={topTab} onValueChange={setTopTab}>
+          <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
             <TabsList className="no-print">
               {/* While a gene is followed, each database tab shows how much it says about it. */}
               {[
@@ -306,7 +306,7 @@ export default function HealthPage() {
               ].map(([tab, label, n]) => (
                 <TabsTrigger key={tab} value={tab as string} className={followed && !n ? "opacity-50" : undefined}>
                   {label}
-                  {followed && <Badge variant="secondary">{n}</Badge>}
+                  {followed && <Badge variant="count">{n}</Badge>}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -315,16 +315,16 @@ export default function HealthPage() {
               <Tabs defaultValue="good">
                 <TabsList className="no-print">
                   <TabsTrigger value="good">
-                    {t("reliability.good")} <Badge variant="secondary">{good.length}</Badge>
+                    {t("reliability.good")} <Badge variant="count">{good.length}</Badge>
                   </TabsTrigger>
                   <TabsTrigger value="fair">
-                    {t("reliability.fair")} <Badge variant="secondary">{fair.length}</Badge>
+                    {t("reliability.fair")} <Badge variant="count">{fair.length}</Badge>
                   </TabsTrigger>
                   <TabsTrigger value="poor">
-                    {t("reliability.poor")} <Badge variant="secondary">{poor.length}</Badge>
+                    {t("reliability.poor")} <Badge variant="count">{poor.length}</Badge>
                   </TabsTrigger>
                   <TabsTrigger value="classic">
-                    {t("health.tab_classic")} <Badge variant="secondary">{classic.length}</Badge>
+                    {t("health.tab_classic")} <Badge variant="count">{classic.length}</Badge>
                   </TabsTrigger>
                 </TabsList>
                 <TabsContent value="classic" className="space-y-3">
@@ -388,10 +388,10 @@ export default function HealthPage() {
                   <Tabs defaultValue="fair">
                     <TabsList className="no-print">
                       <TabsTrigger value="fair">
-                        {t("reliability.fair")} <Badge variant="secondary">{fairP.length}</Badge>
+                        {t("reliability.fair")} <Badge variant="count">{fairP.length}</Badge>
                       </TabsTrigger>
                       <TabsTrigger value="poor">
-                        {t("reliability.poor")} <Badge variant="secondary">{poorP.length}</Badge>
+                        {t("reliability.poor")} <Badge variant="count">{poorP.length}</Badge>
                       </TabsTrigger>
                     </TabsList>
                     <TabsContent value="fair" className="space-y-3">
@@ -431,7 +431,7 @@ export default function HealthPage() {
                           {CLINGEN_LEVELS.map((lv) => (
                             <TabsTrigger key={lv} value={lv}>
                               {t(`clingen_tab.${lv}`)}{" "}
-                              <Badge variant="secondary">{list.filter((g) => g.clingen.some((c) => c.classification === lv)).length}</Badge>
+                              <Badge variant="count">{list.filter((g) => g.clingen.some((c) => c.classification === lv)).length}</Badge>
                             </TabsTrigger>
                           ))}
                         </TabsList>
@@ -461,6 +461,8 @@ export default function HealthPage() {
               );
             })}
           </Tabs>
+          {/* The printed report: the whole analysis, database by database, whatever tab is open. */}
+          <PrintReport health={health} interpretations={interpretations} geneTabs={GENE_TABS} />
           </FollowContext.Provider>
           <Fold title={t("health.coverage_title")}>
             <CardHeader>
@@ -691,5 +693,115 @@ function Fold({ title, children }: { title: string; children: React.ReactNode })
       </summary>
       <div className="-mt-3">{children}</div>
     </details>
+  );
+}
+
+/// Everything the Health analysis found, database by database, for printing or saving
+/// as PDF. 🛑 Add every new database of the Health section here too.
+function PrintReport({
+  health,
+  interpretations,
+  geneTabs,
+}: {
+  health: HealthReport;
+  interpretations: Map<string, { interpretation: string; zygosity: string; label: string }>;
+  geneTabs: { tab: GeneTab; base: string; label: string }[];
+}) {
+  const { t } = useTranslation();
+  const order = (f: Finding) => (DISEASE.includes(f.category) ? 0 : 10) + INTERPRETATION_ORDER.indexOf(f.interpretation);
+  const level = (r: string) => health.findings.filter((f) => f.reliability === r).sort((a, b) => order(a) - order(b));
+  const section = (title: string, intro: string | null, children: React.ReactNode) => (
+    <section className="space-y-3 pt-4">
+      <h2 className="border-b pb-1 text-xl font-semibold">{title}</h2>
+      {intro && <p className="text-sm">{intro}</p>}
+      {children}
+    </section>
+  );
+  const sub = (title: string, count: number, children: React.ReactNode) => (
+    <div className="space-y-2">
+      <h3 className="text-base font-semibold">
+        {title} ({count})
+      </h3>
+      {count === 0 ? <p className="text-sm text-muted-foreground">{t("health.empty")}</p> : children}
+    </div>
+  );
+  const preds = (src: "alpha_missense" | "cadd") => health.predictions.filter((p) => p.source === src);
+  return (
+    <div className="print-only space-y-4">
+      {section(
+        "ClinVar",
+        t("base_tab.clinvar"),
+        <>
+          {(["good", "fair", "poor"] as const).map((r) =>
+            sub(
+              t(`reliability.${r}`),
+              level(r).length,
+              level(r).map((f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />),
+            ),
+          )}
+          {sub(
+            t("health.tab_classic"),
+            health.classic.length,
+            health.classic.map((c) => <ClassicCard key={c.id} c={c} />),
+          )}
+        </>,
+      )}
+      {(["alpha_missense", "cadd"] as const).map((src) => {
+        const key = src === "cadd" ? "cadd" : "alphamissense";
+        const summary = health[key];
+        const items = preds(src);
+        return (
+          <React.Fragment key={src}>
+            {section(
+              src === "cadd" ? "CADD" : "AlphaMissense",
+              t(`base_tab.${key}`),
+              !summary.installed ? (
+                <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+              ) : (
+                <>
+                  {(["fair", "poor"] as const).map((r) =>
+                    sub(
+                      t(`reliability.${r}`),
+                      items.filter((p) => p.reliability === r).length,
+                      items.filter((p) => p.reliability === r).map((p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />),
+                    ),
+                  )}
+                </>
+              ),
+            )}
+          </React.Fragment>
+        );
+      })}
+      {geneTabs.map(({ tab, label }) => {
+        const list = genesFor(tab, health.genes);
+        const used = health.bases_used.some((b) => family(b.id) === family(geneTabs.find((g) => g.tab === tab)!.base));
+        return (
+          <React.Fragment key={tab}>
+            {section(
+              label,
+              t(`base_tab.${tab}`),
+              !used ? (
+                <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+              ) : tab === "clingen" ? (
+                <>
+                  {CLINGEN_LEVELS.map((lv) => {
+                    const genes = list.filter((g) => g.clingen.some((c) => c.classification === lv));
+                    return sub(
+                      t(`clingen_tab.${lv}`),
+                      genes.length,
+                      genes.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} level={lv} onFollow={() => {}} interpretations={interpretations} />),
+                    );
+                  })}
+                </>
+              ) : list.length === 0 ? (
+                <p className="text-sm text-muted-foreground">{t("health.empty")}</p>
+              ) : (
+                list.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} onFollow={() => {}} interpretations={interpretations} />)
+              ),
+            )}
+          </React.Fragment>
+        );
+      })}
+    </div>
   );
 }

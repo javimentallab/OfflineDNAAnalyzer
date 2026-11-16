@@ -745,5 +745,8 @@
     "Disputed": "Los expertos no se ponen de acuerdo: las pruebas en contra pesan.",
     "Refuted": "Se ha demostrado que la relación no se sostiene.",
     "No Known Disease Relationship": "No se ha encontrado relación del gen con ninguna enfermedad."
+  },
+  "print": {
+    "not_installed": "Esta base no está instalada, así que no forma parte de este análisis."
   }
 }

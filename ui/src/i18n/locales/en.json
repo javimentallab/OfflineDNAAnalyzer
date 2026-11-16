@@ -745,5 +745,8 @@
     "Disputed": "Experts disagree: the evidence against is significant.",
     "Refuted": "The relationship has been shown not to hold.",
     "No Known Disease Relationship": "No disease relationship has been found for the gene."
+  },
+  "print": {
+    "not_installed": "This database is not installed, so it is not part of this analysis."
   }
 }
