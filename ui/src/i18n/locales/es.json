@@ -139,7 +139,7 @@
     "licence": "Licencia PolyForm Noncommercial 1.0.0"
   },
   "health": {
-    "subtitle": "Variantes conocidas de enfermedad (ClinVar), cómo se heredan (ClinGen), los genes ACMG y los marcadores clásicos.",
+    "subtitle": "Variantes de tu fichero relacionadas con enfermedades, según las bases de datos que tengas descargadas. Cada base que interviene tiene su propia pestaña.",
     "print": "Imprimir o guardar en PDF",
     "report_for": "Informe de {{file}}",
     "need_file": "Abre primero tu fichero de ADN.",

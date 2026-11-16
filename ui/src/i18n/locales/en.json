@@ -139,7 +139,7 @@
     "licence": "PolyForm Noncommercial 1.0.0 licence"
   },
   "health": {
-    "subtitle": "Known disease variants (ClinVar), how they are inherited (ClinGen), the ACMG genes and classic markers.",
+    "subtitle": "Variants in your file related to disease, according to the databases you have downloaded. Each database that takes part has its own tab.",
     "print": "Print or save as PDF",
     "report_for": "Report for {{file}}",
     "need_file": "Open your DNA file first.",
