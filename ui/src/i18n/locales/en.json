@@ -108,6 +108,8 @@
     "connect": "Connect a folder that has it",
     "connect_help": "Use a folder where this program already processed this database (another computer, a reinstall), without downloading it again.",
     "all": "All",
+    "imputation_folder": "Imputation",
+    "later_tag": "{{section}} · later",
     "section_not_ready": "{{section}} is not available yet.",
     "importing_parts": "Processing… chromosome {{done}} of {{total}}"
   },

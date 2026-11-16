@@ -108,6 +108,8 @@
     "connect": "Conectar una carpeta que ya la tiene",
     "connect_help": "Usa una carpeta en la que este programa ya procesó esta base (otro ordenador, una reinstalación), sin volver a descargarla.",
     "all": "Todas",
+    "imputation_folder": "Imputación",
+    "later_tag": "{{section}} · más adelante",
     "section_not_ready": "{{section}} todavía no está disponible.",
     "importing_parts": "Procesando… cromosoma {{done}} de {{total}}"
   },

@@ -24,13 +24,23 @@ const KINDS = ["clinical", "genes_diseases", "frequencies", "predictions", "geno
 export const SECTIONS = ["health", "drugs", "polygenic", "traits", "ancestry", "ancient", "history", "archaic", "haplogroups", "extras"];
 /// Analyses already available.
 const READY = ["health"];
+/// Folders of the filter: every analysis plus the imputation panel.
+const FOLDERS = [...SECTIONS, "imputation"];
+
+/// Whether a database belongs in a folder: used by that analysis today or later, or the imputation panel.
+function inFolder(b: BaseView, folder: string): boolean {
+  if (folder === "imputation") return b.source.kind === "imputation";
+  return b.source.used_in.includes(folder) || b.source.later_in.includes(folder);
+}
 
 export default function BasesPage() {
   const { t, i18n } = useTranslation();
   const { bases, checkUpdates, checkingUpdates, latest } = useApp();
-  const [filter, setFilter] = React.useState<string>("all");
-  // Each folder shows only the databases that take part in that analysis.
-  const shown = visibleBases(bases, i18n.language).filter((b) => filter === "all" || b.source.used_in.includes(filter));
+  // Folders selected; none means "All".
+  const [selected, setSelected] = React.useState<string[]>([]);
+  const toggle = (f: string) => setSelected((s) => (s.includes(f) ? s.filter((x) => x !== f) : FOLDERS.filter((x) => x === f || s.includes(x))));
+  const shown = visibleBases(bases, i18n.language).filter((b) => selected.length === 0 || selected.some((f) => inFolder(b, f)));
+  const notReady = selected.filter((f) => SECTIONS.includes(f) && !READY.includes(f));
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -44,23 +54,31 @@ export default function BasesPage() {
       </div>
       {Object.keys(latest).length > 0 && !checkingUpdates && <p className="text-sm text-muted-foreground">{t("bases.checked")}</p>}
       <div className="flex flex-wrap gap-1 border-b">
-        {["all", ...SECTIONS].map((s) => (
-          <button
-            key={s}
-            onClick={() => setFilter(s)}
-            className={cn(
-              "-mb-px rounded-t-md border border-transparent px-3 py-1.5 text-sm transition-colors",
-              filter === s ? "border-border border-b-background bg-background font-medium" : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {s === "all" ? t("bases.all") : t(`section.${s}`)}
-          </button>
-        ))}
+        {["all", ...FOLDERS].map((s) => {
+          const on = s === "all" ? selected.length === 0 : selected.includes(s);
+          return (
+            <button
+              key={s}
+              aria-pressed={on}
+              onClick={() => (s === "all" ? setSelected([]) : toggle(s))}
+              className={cn(
+                "-mb-px rounded-t-md border border-transparent px-3 py-1.5 text-sm transition-colors",
+                on ? "border-border border-b-background bg-background font-medium" : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {s === "all" ? t("bases.all") : s === "imputation" ? t("bases.imputation_folder") : t(`section.${s}`)}
+            </button>
+          );
+        })}
       </div>
-      {filter !== "all" && !READY.includes(filter) && (
-        <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
-          {t("bases.section_not_ready", { section: t(`section.${filter}`) })} {t(`section_plan.${filter}`)}
-        </p>
+      {notReady.length > 0 && (
+        <div className="space-y-1 rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+          {notReady.map((f) => (
+            <p key={f}>
+              {t("bases.section_not_ready", { section: t(`section.${f}`) })} {t(`section_plan.${f}`)}
+            </p>
+          ))}
+        </div>
       )}
       {KINDS.filter((k) => shown.some((b) => b.source.kind === k)).map((k) => (
         <section key={k} className="space-y-3">
@@ -168,12 +186,21 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
             {outdated && <Badge variant="fair">{t("bases.outdated")}</Badge>}
             {update && <Badge variant="fair">{t("bases.update", { version: latestVersion })}</Badge>}
             {b.source.build && <Badge variant="secondary">{t("bases.for_build", { build: b.source.build })}</Badge>}
-            {!compact &&
-              b.source.used_in.map((s) => (
-                <Badge key={s} variant="outline">
-                  {t(`section.${s}`)}
-                </Badge>
-              ))}
+            {!compact && (
+              <>
+                {b.source.kind === "imputation" && <Badge variant="outline">{t("bases.imputation_folder")}</Badge>}
+                {b.source.used_in.map((s) => (
+                  <Badge key={s} variant="outline">
+                    {t(`section.${s}`)}
+                  </Badge>
+                ))}
+                {b.source.later_in.map((s) => (
+                  <Badge key={`later-${s}`} variant="outline" className="border-dashed border-muted-foreground/50 font-normal text-muted-foreground">
+                    {t("bases.later_tag", { section: t(`section.${s}`) })}
+                  </Badge>
+                ))}
+              </>
+            )}
           </CardTitle>
           {!compact && (
             <CardDescription>
