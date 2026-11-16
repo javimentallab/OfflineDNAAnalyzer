@@ -11,7 +11,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
   Input,
   Progress,
   Tabs,
@@ -284,73 +283,6 @@ export default function HealthPage() {
 
       {health && (
         <>
-          <Card className="print-break">
-            <CardHeader>
-              <CardTitle>{t("health.coverage_title")}</CardTitle>
-              <CardDescription>
-                {t("health.coverage", {
-                  tested: formatNumber(health.coverage.pathogenic_tested, lng),
-                  total: formatNumber(health.coverage.pathogenic_total, lng),
-                  pct: formatPercent(health.coverage.pathogenic_tested / Math.max(1, health.coverage.pathogenic_total), lng, 2),
-                })}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-2 text-sm">
-              {health.sparse ? <p>{t("health.sparse")}</p> : <p className="font-medium">{t("health.no_findings_warning")}</p>}
-              <p>
-                {t("health.acmg_coverage", {
-                  tested: formatNumber(health.coverage.acmg_tested, lng),
-                  total: formatNumber(health.coverage.acmg_total, lng),
-                })}
-              </p>
-              {health.matched_by_rsid && <p className="text-muted-foreground">{t("health.by_rsid")}</p>}
-              {health.coverage.chip_indel_sites > 0 && (
-                <p className="text-muted-foreground">
-                  {t("health.chip_indels", { count: health.coverage.chip_indel_sites })}{" "}
-                  <span className="break-words font-mono text-xs">{health.coverage.chip_indel_genes.join(", ")}</span>
-                </p>
-              )}
-            </CardContent>
-          </Card>
-
-          <Card className="print-break">
-            <CardHeader>
-              <CardTitle>{t("health.bases_title")}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2 text-sm">
-              {health.bases_used.map((u) => (
-                <p key={u.id}>
-                  <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
-                  {": "}
-                  {t(`base_role.${family(u.id)}`)}
-                </p>
-              ))}
-              <p>
-                <span className="font-medium">ACMG SF v3.3</span>
-                {": "}
-                {t("base_role.acmg")}
-              </p>
-              {optionalMissing.length > 0 && (
-                <p className="no-print text-muted-foreground">
-                  {t("health.optional_missing", { list: optionalMissing.map((b) => t(`base_name.${b.source.id}`)).join(", ") })}{" "}
-                  <Button variant="link" size="sm" className="h-auto" onClick={() => setPage("bases")}>
-                    {t("nav.bases")}
-                  </Button>
-                </p>
-              )}
-              {unusedInstalled.map((b) => (
-                <p key={b.source.id} className="text-muted-foreground">
-                  {t("health.base_unused", { name: t(`base_name.${b.source.id}`), build: build ?? "" })}
-                </p>
-              ))}
-              {orphanetBase && (
-                <div className="no-print space-y-2 pt-2">
-                  <p>{t("health.orphanet_offer")}</p>
-                  <BaseCard b={orphanetBase} compact />
-                </div>
-              )}
-            </CardContent>
-          </Card>
 
           <div className="no-print flex justify-end">
             <div className="relative w-64">
@@ -546,6 +478,69 @@ export default function HealthPage() {
             })}
           </Tabs>
           </FollowContext.Provider>
+          <Fold title={t("health.coverage_title")}>
+            <CardHeader>
+              <CardDescription>
+                {t("health.coverage", {
+                  tested: formatNumber(health.coverage.pathogenic_tested, lng),
+                  total: formatNumber(health.coverage.pathogenic_total, lng),
+                  pct: formatPercent(health.coverage.pathogenic_tested / Math.max(1, health.coverage.pathogenic_total), lng, 2),
+                })}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm">
+              {health.sparse ? <p>{t("health.sparse")}</p> : <p className="font-medium">{t("health.no_findings_warning")}</p>}
+              <p>
+                {t("health.acmg_coverage", {
+                  tested: formatNumber(health.coverage.acmg_tested, lng),
+                  total: formatNumber(health.coverage.acmg_total, lng),
+                })}
+              </p>
+              {health.matched_by_rsid && <p className="text-muted-foreground">{t("health.by_rsid")}</p>}
+              {health.coverage.chip_indel_sites > 0 && (
+                <p className="text-muted-foreground">
+                  {t("health.chip_indels", { count: health.coverage.chip_indel_sites })}{" "}
+                  <span className="break-words font-mono text-xs">{health.coverage.chip_indel_genes.join(", ")}</span>
+                </p>
+              )}
+            </CardContent>
+          </Fold>
+
+          <Fold title={t("health.bases_title")}>
+            <CardContent className="space-y-2 text-sm">
+              {health.bases_used.map((u) => (
+                <p key={u.id}>
+                  <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
+                  {": "}
+                  {t(`base_role.${family(u.id)}`)}
+                </p>
+              ))}
+              <p>
+                <span className="font-medium">ACMG SF v3.3</span>
+                {": "}
+                {t("base_role.acmg")}
+              </p>
+              {optionalMissing.length > 0 && (
+                <p className="no-print text-muted-foreground">
+                  {t("health.optional_missing", { list: optionalMissing.map((b) => t(`base_name.${b.source.id}`)).join(", ") })}{" "}
+                  <Button variant="link" size="sm" className="h-auto" onClick={() => setPage("bases")}>
+                    {t("nav.bases")}
+                  </Button>
+                </p>
+              )}
+              {unusedInstalled.map((b) => (
+                <p key={b.source.id} className="text-muted-foreground">
+                  {t("health.base_unused", { name: t(`base_name.${b.source.id}`), build: build ?? "" })}
+                </p>
+              ))}
+              {orphanetBase && (
+                <div className="no-print space-y-2 pt-2">
+                  <p>{t("health.orphanet_offer")}</p>
+                  <BaseCard b={orphanetBase} compact />
+                </div>
+              )}
+            </CardContent>
+          </Fold>
           <p className="text-xs text-muted-foreground">{t("health.sources_note")}</p>
         </>
       )}
@@ -693,5 +688,24 @@ function PredictionCard({ p }: { p: Prediction }) {
         </>
       }
     />
+  );
+}
+
+/// A section closed by default, at the bottom of the page; open when printing.
+function Fold({ title, children }: { title: string; children: React.ReactNode }) {
+  const ref = React.useRef<HTMLDetailsElement>(null);
+  React.useEffect(() => {
+    const open = () => ref.current?.setAttribute("open", "");
+    window.addEventListener("beforeprint", open);
+    return () => window.removeEventListener("beforeprint", open);
+  }, []);
+  return (
+    <details ref={ref} className="print-break group rounded-xl border bg-card text-card-foreground shadow-sm">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 font-semibold">
+        {title}
+        <span className="no-print text-muted-foreground transition-transform group-open:rotate-180">▾</span>
+      </summary>
+      <div className="-mt-3">{children}</div>
+    </details>
   );
 }
