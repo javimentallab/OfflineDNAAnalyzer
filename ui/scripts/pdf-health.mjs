@@ -32,7 +32,7 @@ await page.waitForSelector("main");
 await page.locator("main button").first().click();
 await page.waitForTimeout(400);
 await page.locator("aside nav button").nth(1).click();
-await page.getByRole("button", { name: loc.health.analyse, exact: true }).click();
+await page.getByRole("button", { name: loc.analysis.analyse, exact: true }).click();
 await page.waitForSelector('[role="tablist"]');
 await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
 await page.emulateMedia({ media: "print" });

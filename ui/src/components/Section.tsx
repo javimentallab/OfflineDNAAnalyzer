@@ -1,0 +1,234 @@
+// The skeleton every analysis page shares (Health, Medicines…): header with "Analyse" and
+// "Analyse with imputation", the block shown before analysing, search, following a gene,
+// tab counts and the closed sections at the bottom. Texts live under `analysis.*`.
+import * as React from "react";
+import { useTranslation } from "react-i18next";
+import { Crosshair, FileUp, Loader2, Printer, RefreshCw, Search, Sparkles, X } from "lucide-react";
+import { api, type BaseView } from "@/lib/api";
+import { useApp } from "@/state";
+import { Button, Card, CardContent, Input, Progress } from "@/components/ui";
+import { NoticeBanner, NoticeText } from "@/components/Notice";
+import { BaseCard } from "@/pages/Bases";
+
+/// Progress of the imputation (chromosomes done), while it runs.
+export function useImputeProgress() {
+  const [imputing, setImputing] = React.useState<{ done: number; total: number } | null>(null);
+  React.useEffect(() => {
+    const un = api.onImputeProgress((p) => setImputing(p));
+    return () => {
+      void un.then((f) => f());
+    };
+  }, []);
+  return [imputing, setImputing] as const;
+}
+
+export function SectionHeader({
+  title,
+  subtitle,
+  canAnalyse,
+  busy,
+  hasResults,
+  highlight,
+  panelReady,
+  onAnalyse,
+}: {
+  title: string;
+  subtitle: string;
+  canAnalyse: boolean;
+  busy: boolean;
+  hasResults: boolean;
+  /** Databases installed since the last analysis: "Analyse" stands out. */
+  highlight: boolean;
+  panelReady: boolean;
+  onAnalyse: (mode: "normal" | "imputed") => void;
+}) {
+  const { t, i18n } = useTranslation();
+  const { opened } = useApp();
+  return (
+    <>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-semibold">{title}</h1>
+          <p className="max-w-3xl text-muted-foreground">{subtitle}</p>
+        </div>
+        {canAnalyse && (
+          <div className="no-print flex flex-wrap gap-2">
+            <Button variant={!hasResults || highlight ? "default" : "outline"} disabled={busy} onClick={() => onAnalyse("normal")}>
+              <RefreshCw /> {t("analysis.analyse")}
+            </Button>
+            <Button
+              variant="outline"
+              disabled={busy || !panelReady}
+              title={panelReady ? t("analysis.analyse_imputed_help") : t("analysis.need_panel")}
+              onClick={() => onAnalyse("imputed")}
+            >
+              <Sparkles /> {t("analysis.analyse_imputed")}
+            </Button>
+            {hasResults && (
+              <Button variant="outline" onClick={() => window.print()}>
+                <Printer /> {t("analysis.print")}
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+      <div className="print-only space-y-2 text-sm">
+        <p>
+          {t("analysis.report_for", { file: opened?.file_name ?? "" })} · {new Date().toLocaleDateString(i18n.language)}
+        </p>
+        <NoticeText />
+      </div>
+    </>
+  );
+}
+
+/// Everything shown before the results: notice, missing file or databases, the choice
+/// between the two analyses, progress and errors.
+export function SectionIntro({
+  hasResults,
+  newBases,
+  ready,
+  needed,
+  busy,
+  imputing,
+  panelReady,
+  error,
+}: {
+  hasResults: boolean;
+  newBases: BaseView[];
+  ready: boolean;
+  needed: BaseView[];
+  busy: boolean;
+  imputing: { done: number; total: number } | null;
+  panelReady: boolean;
+  error: string | null;
+}) {
+  const { t } = useTranslation();
+  const { opened, setPage } = useApp();
+  return (
+    <>
+      {/* Once analysed, the results take the space; the full notice stays in the printed report. */}
+      {!hasResults && <NoticeBanner className="no-print" />}
+      {hasResults && newBases.length > 0 && (
+        <p className="no-print rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm">
+          {t("analysis.new_bases", { list: newBases.map((b) => t(`base_name.${b.source.id}`)).join(", ") })}
+        </p>
+      )}
+      {!opened && (
+        <Card>
+          <CardContent className="flex flex-col items-start gap-3 p-6">
+            <p>{t("analysis.need_file")}</p>
+            <Button onClick={() => setPage("home")}>
+              <FileUp /> {t("home.choose")}
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+      {opened && !ready && (
+        <div className="space-y-3">
+          <p className="text-sm">{t("analysis.need_bases")}</p>
+          {needed.map((b) => (
+            <BaseCard key={b.source.id} b={b} compact />
+          ))}
+        </div>
+      )}
+      {opened && ready && !hasResults && !busy && (
+        <Card className="no-print">
+          <CardContent className="space-y-2 p-6 text-sm">
+            <p className="font-medium">{t("analysis.choose_title")}</p>
+            <p>
+              <span className="font-medium">{t("analysis.analyse")}:</span> {t("analysis.choose_normal")}
+            </p>
+            <p>
+              <span className="font-medium">{t("analysis.analyse_imputed")}:</span> {t("analysis.analyse_imputed_help")}{" "}
+              {!panelReady && <span className="text-muted-foreground">{t("analysis.need_panel")}</span>}
+            </p>
+            <p className="text-muted-foreground">{t("analysis.choose_imputed_why")}</p>
+          </CardContent>
+        </Card>
+      )}
+      {busy && imputing && (
+        <Card className="no-print">
+          <CardContent className="space-y-2 p-4 text-sm">
+            <div className="flex items-center justify-between gap-3">
+              <span className="flex items-center gap-2">
+                <Loader2 className="size-4 animate-spin" />
+                {t("analysis.imputing", { done: imputing.done, total: imputing.total })}
+              </span>
+              <Button variant="outline" size="sm" onClick={() => void api.cancelImputation()}>
+                {t("bases.cancel")}
+              </Button>
+            </div>
+            <Progress value={(imputing.done / Math.max(1, imputing.total)) * 100} />
+          </CardContent>
+        </Card>
+      )}
+      {busy && !imputing && (
+        <div className="flex items-center gap-2 text-muted-foreground">
+          <Loader2 className="size-4 animate-spin" /> {t("analysis.analysing")}
+        </div>
+      )}
+      {error && <p className="text-destructive">{error}</p>}
+    </>
+  );
+}
+
+export function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
+  return (
+    <div className="no-print flex justify-end">
+      <div className="relative w-64">
+        <Search className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
+        <Input className="pl-8" placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
+      </div>
+    </div>
+  );
+}
+
+/// "Following the gene X in every database" and the way to stop.
+export function FollowBanner({ gene, onStop }: { gene: string | null; onStop: () => void }) {
+  const { t } = useTranslation();
+  if (!gene) return null;
+  return (
+    <div className="no-print flex flex-wrap items-center gap-2 rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm">
+      <Crosshair className="size-4 text-primary" />
+      <span className="font-medium">{t("follow.following", { gene })}</span>
+      <Button variant="ghost" size="sm" onClick={onStop}>
+        <X /> {t("follow.stop")}
+      </Button>
+    </div>
+  );
+}
+
+/// Tab name in yellow when the followed gene has results there.
+export function Hl({ on, children }: { on: boolean; children: React.ReactNode }) {
+  return <span className={on ? "font-semibold text-yellow-600 dark:text-yellow-300" : undefined}>{children}</span>;
+}
+
+/// Result count on a tab: yellow digits, zero without colour.
+export function Count({ n }: { n: number }) {
+  return <span className={n > 0 ? "px-1 font-bold text-yellow-600 dark:text-yellow-300" : "px-1 text-muted-foreground"}>{n}</span>;
+}
+
+/// A section closed by default, at the bottom of the page; open when printing.
+export function Fold({ title, children }: { title: string; children: React.ReactNode }) {
+  const ref = React.useRef<HTMLDetailsElement>(null);
+  React.useEffect(() => {
+    const open = () => ref.current?.setAttribute("open", "");
+    window.addEventListener("beforeprint", open);
+    return () => window.removeEventListener("beforeprint", open);
+  }, []);
+  return (
+    <details ref={ref} className="print-break group rounded-xl border bg-card text-card-foreground shadow-sm">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 font-semibold">
+        {title}
+        <span className="no-print text-muted-foreground transition-transform group-open:rotate-180">▾</span>
+      </summary>
+      <div className="-mt-3">{children}</div>
+    </details>
+  );
+}
+
+export function Empty() {
+  const { t } = useTranslation();
+  return <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">{t("analysis.empty")}</p>;
+}

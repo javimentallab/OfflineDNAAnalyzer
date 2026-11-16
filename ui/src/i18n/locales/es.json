@@ -142,11 +142,6 @@
   },
   "health": {
     "subtitle": "Variantes de tu fichero relacionadas con enfermedades, según las bases de datos que tengas descargadas. Cada base que interviene tiene su propia pestaña.",
-    "print": "Imprimir o guardar en PDF",
-    "report_for": "Informe de {{file}}",
-    "need_file": "Abre primero tu fichero de ADN.",
-    "need_bases": "Este análisis necesita estas bases de datos. Se descargan una vez; después todo funciona sin conexión.",
-    "analysing": "Analizando…",
     "coverage_title": "Lo que tu fichero puede decir",
     "coverage": "Tu fichero tiene lectura en {{tested}} de las {{total}} posiciones que ClinVar clasifica como patógenas o probablemente patógenas ({{pct}}).",
     "no_findings_warning": "Así que no encontrar nada no significa que no tengas ninguna variante de enfermedad: la mayoría ni siquiera están en el fichero.",
@@ -158,7 +153,6 @@
     "tab_classic": "Marcadores clásicos",
     "search": "Buscar gen o enfermedad",
     "poor_intro": "Resultados que probablemente son falsas alarmas o que no se pueden leer con seguridad. Se enseñan para no ocultar nada; no te fíes de ellos sin una prueba clínica.",
-    "empty": "Nada por aquí.",
     "stars_one": "Revisión en ClinVar: {{count}} estrella de 4",
     "stars_other": "Revisión en ClinVar: {{count}} estrellas de 4",
     "acmg_help": "Uno de los 84 genes en los que la ACMG recomienda informar de un hallazgo confirmado porque se puede hacer algo al respecto.",
@@ -184,19 +178,10 @@
     "fair_intro": "Resultados con dudas: solo los ha clasificado un laboratorio, los laboratorios no se ponen de acuerdo o la variante es poco común para un chip.",
     "optional_missing": "Puedes añadir más bases al análisis: {{list}}.",
     "tab_needs_base": "Esta pestaña se rellena cuando la base esté descargada y procesada, al pulsar «Analizar».",
-    "new_bases": "Instaladas desde el último análisis: {{list}}. Pulsa «Analizar» para incluirlas.",
-    "analyse": "Analizar",
-    "analyse_imputed": "Analizar con imputación",
-    "analyse_imputed_help": "Deduce además las posiciones que tu fichero no leyó. Tarda más y lo deducido va marcado y siempre como poco fiable.",
-    "need_panel": "Para analizar con imputación, descarga el panel de imputación en Bases de datos.",
-    "imputing": "Deduciendo posiciones: cromosoma {{done}} de {{total}}…",
     "mode_normal": "Análisis normal: solo lo que lee tu fichero.",
     "mode_imputed_one": "Análisis con imputación: {{n}} posición deducida, marcada «deducido» y siempre poco fiable.",
     "mode_imputed_other": "Análisis con imputación: {{n}} posiciones deducidas, marcadas «deducido» y siempre poco fiables.",
-    "deduced": "Deducido",
-    "choose_title": "Elige cómo analizar tu fichero.",
-    "choose_normal": "solo lo que lee tu fichero; unos segundos.",
-    "choose_imputed_why": "Por qué usarlo: tu chip lee menos de un millón de posiciones de las más de diez millones que varían entre personas. Las variantes cercanas se heredan en bloques, y en la población esos bloques forman unas pocas combinaciones muy repetidas. La imputación compara tus lecturas con las combinaciones más comunes de miles de genomas de referencia (1000 Genomes) y, donde encaja una, predice qué tienes en las posiciones que el chip no leyó. Así salen resultados que el análisis normal no puede ver. Acierta mucho con las variantes comunes y poco con las raras: por eso todo lo deducido va marcado «Deducido» y en «Poco fiable»."
+    "deduced": "Deducido"
   },
   "reliability": {
     "good": "Fiable",
@@ -748,5 +733,22 @@
   },
   "print": {
     "not_installed": "Esta base no está instalada, así que no forma parte de este análisis."
+  },
+  "analysis": {
+    "analyse": "Analizar",
+    "analyse_imputed": "Analizar con imputación",
+    "analyse_imputed_help": "Deduce además las posiciones que tu fichero no leyó. Tarda más y lo deducido va marcado y siempre como poco fiable.",
+    "need_panel": "Para analizar con imputación, descarga el panel de imputación en Bases de datos.",
+    "imputing": "Deduciendo posiciones: cromosoma {{done}} de {{total}}…",
+    "choose_title": "Elige cómo analizar tu fichero.",
+    "choose_normal": "solo lo que lee tu fichero; unos segundos.",
+    "choose_imputed_why": "Por qué usarlo: tu chip lee menos de un millón de posiciones de las más de diez millones que varían entre personas. Las variantes cercanas se heredan en bloques, y en la población esos bloques forman unas pocas combinaciones muy repetidas. La imputación compara tus lecturas con las combinaciones más comunes de miles de genomas de referencia (1000 Genomes) y, donde encaja una, predice qué tienes en las posiciones que el chip no leyó. Así salen resultados que el análisis normal no puede ver. Acierta mucho con las variantes comunes y poco con las raras: por eso todo lo deducido va marcado «Deducido» y en «Poco fiable».",
+    "new_bases": "Instaladas desde el último análisis: {{list}}. Pulsa «Analizar» para incluirlas.",
+    "need_file": "Abre primero tu fichero de ADN.",
+    "need_bases": "Este análisis necesita estas bases de datos. Se descargan una vez; después todo funciona sin conexión.",
+    "analysing": "Analizando…",
+    "print": "Imprimir o guardar en PDF",
+    "report_for": "Informe de {{file}}",
+    "empty": "Nada por aquí."
   }
 }

@@ -142,11 +142,6 @@
   },
   "health": {
     "subtitle": "Variants in your file related to disease, according to the databases you have downloaded. Each database that takes part has its own tab.",
-    "print": "Print or save as PDF",
-    "report_for": "Report for {{file}}",
-    "need_file": "Open your DNA file first.",
-    "need_bases": "This analysis needs these databases. Download them once; afterwards everything works offline.",
-    "analysing": "Analysing…",
     "coverage_title": "What your file can tell",
     "coverage": "Your file has a reading for {{tested}} of the {{total}} positions that ClinVar classifies as pathogenic or likely pathogenic ({{pct}}).",
     "no_findings_warning": "So finding nothing does not mean you have no disease variant: most of them are simply not in the file.",
@@ -158,7 +153,6 @@
     "tab_classic": "Classic markers",
     "search": "Search gene or condition",
     "poor_intro": "Results that are probably false alarms or cannot be read with confidence. They are shown so nothing is hidden; do not rely on them without a clinical test.",
-    "empty": "Nothing here.",
     "stars_one": "ClinVar review status: {{count}} star of 4",
     "stars_other": "ClinVar review status: {{count}} stars of 4",
     "acmg_help": "One of the 84 genes where the ACMG recommends reporting a confirmed finding because something can be done about it.",
@@ -184,19 +178,10 @@
     "fair_intro": "Results with some doubt: only one laboratory has classified them, laboratories disagree, or the variant is uncommon for a chip.",
     "optional_missing": "You can add more databases to the analysis: {{list}}.",
     "tab_needs_base": "This tab fills in when this database is downloaded and processed, after pressing “Analyse”.",
-    "new_bases": "Installed since the last analysis: {{list}}. Press “Analyse” to include them.",
-    "analyse": "Analyse",
-    "analyse_imputed": "Analyse with imputation",
-    "analyse_imputed_help": "Also deduces the positions your file did not read. It takes longer, and everything deduced is marked and always unreliable.",
-    "need_panel": "To analyse with imputation, download the imputation panel in Databases.",
-    "imputing": "Deducing positions: chromosome {{done}} of {{total}}…",
     "mode_normal": "Normal analysis: only what your file reads.",
     "mode_imputed_one": "Analysis with imputation: {{n}} position deduced, marked “deduced” and always unreliable.",
     "mode_imputed_other": "Analysis with imputation: {{n}} positions deduced, marked “deduced” and always unreliable.",
-    "deduced": "Deduced",
-    "choose_title": "Choose how to analyse your file.",
-    "choose_normal": "only what your file reads; a few seconds.",
-    "choose_imputed_why": "Why use it: your chip reads under a million of the more than ten million positions that vary between people. Nearby variants are inherited in blocks, and in the population those blocks form a few combinations that repeat again and again. Imputation compares your readings with the most common combinations in thousands of reference genomes (1000 Genomes) and, where one fits, predicts what you have at the positions the chip did not read. That brings results the normal analysis cannot see. It is very accurate for common variants and poor for rare ones, so everything deduced is tagged “Deduced” and goes to “Unreliable”."
+    "deduced": "Deduced"
   },
   "reliability": {
     "good": "Reliable",
@@ -748,5 +733,22 @@
   },
   "print": {
     "not_installed": "This database is not installed, so it is not part of this analysis."
+  },
+  "analysis": {
+    "analyse": "Analyse",
+    "analyse_imputed": "Analyse with imputation",
+    "analyse_imputed_help": "Also deduces the positions your file did not read. It takes longer, and everything deduced is marked and always unreliable.",
+    "need_panel": "To analyse with imputation, download the imputation panel in Databases.",
+    "imputing": "Deducing positions: chromosome {{done}} of {{total}}…",
+    "choose_title": "Choose how to analyse your file.",
+    "choose_normal": "only what your file reads; a few seconds.",
+    "choose_imputed_why": "Why use it: your chip reads under a million of the more than ten million positions that vary between people. Nearby variants are inherited in blocks, and in the population those blocks form a few combinations that repeat again and again. Imputation compares your readings with the most common combinations in thousands of reference genomes (1000 Genomes) and, where one fits, predicts what you have at the positions the chip did not read. That brings results the normal analysis cannot see. It is very accurate for common variants and poor for rare ones, so everything deduced is tagged “Deduced” and goes to “Unreliable”.",
+    "new_bases": "Installed since the last analysis: {{list}}. Press “Analyse” to include them.",
+    "need_file": "Open your DNA file first.",
+    "need_bases": "This analysis needs these databases. Download them once; afterwards everything works offline.",
+    "analysing": "Analysing…",
+    "print": "Print or save as PDF",
+    "report_for": "Report for {{file}}",
+    "empty": "Nothing here."
   }
 }

@@ -1,43 +1,32 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { FileUp, Loader2, Printer, RefreshCw, Search, Sparkles } from "lucide-react";
 import { api, isUiError, type ClassicResult, type Finding, type HealthReport, type Prediction } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import {
   Badge,
   Button,
-  Card,
   CardContent,
   CardDescription,
   CardHeader,
-  Input,
-  Progress,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from "@/components/ui";
-import { NoticeBanner, NoticeText } from "@/components/Notice";
 import { ConditionList, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
 import { BaseCard, family } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_LEVELS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Crosshair, X } from "lucide-react";
+import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, useImputeProgress } from "@/components/Section";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
 
 export default function HealthPage() {
   const { t, i18n } = useTranslation();
-  const { opened, setPage, bases, health, setHealth, healthMode, setHealthMode } = useApp();
-  const [imputing, setImputing] = React.useState<{ done: number; total: number } | null>(null);
-  React.useEffect(() => {
-    const un = api.onImputeProgress((p) => setImputing(p));
-    return () => {
-      void un.then((f) => f());
-    };
-  }, []);
+  const { opened, setPage, bases, health, setHealth, setHealthMode } = useApp();
+  const [imputing, setImputing] = useImputeProgress();
   const lng = i18n.language;
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -85,7 +74,6 @@ export default function HealthPage() {
         setImputing(null);
       });
   };
-  void healthMode;
 
   const q = query.trim().toLowerCase();
   const match = (f: Finding) =>
@@ -174,126 +162,31 @@ export default function HealthPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-8">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold">{t("section.health")}</h1>
-          <p className="max-w-3xl text-muted-foreground">{t("health.subtitle")}</p>
-        </div>
-        {opened && ready && (
-          <div className="no-print flex flex-wrap gap-2">
-            <Button variant={!health || newBases.length > 0 ? "default" : "outline"} disabled={busy} onClick={() => analyse("normal")}>
-              <RefreshCw /> {t("health.analyse")}
-            </Button>
-            <Button
-              variant="outline"
-              disabled={busy || !panelReady}
-              title={panelReady ? t("health.analyse_imputed_help") : t("health.need_panel")}
-              onClick={() => analyse("imputed")}
-            >
-              <Sparkles /> {t("health.analyse_imputed")}
-            </Button>
-            {health && (
-              <Button variant="outline" onClick={() => window.print()}>
-                <Printer /> {t("health.print")}
-              </Button>
-            )}
-          </div>
-        )}
-      </div>
-
-      <div className="print-only space-y-2 text-sm">
-        <p>
-          {t("health.report_for", { file: opened?.file_name ?? "" })} · {new Date().toLocaleDateString(lng)}
-        </p>
-        <NoticeText />
-      </div>
-
-      {/* Once analysed, the results take the space; the full notice stays in the printed report. */}
-      {!health && <NoticeBanner className="no-print" />}
-      {health && newBases.length > 0 && (
-        <p className="no-print rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm">
-          {t("health.new_bases", { list: newBases.map((b) => t(`base_name.${b.source.id}`)).join(", ") })}
-        </p>
-      )}
-
-      {!opened && (
-        <Card>
-          <CardContent className="flex flex-col items-start gap-3 p-6">
-            <p>{t("health.need_file")}</p>
-            <Button onClick={() => setPage("home")}>
-              <FileUp /> {t("home.choose")}
-            </Button>
-          </CardContent>
-        </Card>
-      )}
-
-      {opened && !ready && (
-        <div className="space-y-3">
-          <p className="text-sm">{t("health.need_bases")}</p>
-          {needed.map((b) => (
-            <BaseCard key={b.source.id} b={b} compact />
-          ))}
-        </div>
-      )}
-
-      {opened && ready && !health && !busy && (
-        <Card className="no-print">
-          <CardContent className="space-y-2 p-6 text-sm">
-            <p className="font-medium">{t("health.choose_title")}</p>
-            <p>
-              <span className="font-medium">{t("health.analyse")}:</span> {t("health.choose_normal")}
-            </p>
-            <p>
-              <span className="font-medium">{t("health.analyse_imputed")}:</span> {t("health.analyse_imputed_help")}{" "}
-              {!panelReady && <span className="text-muted-foreground">{t("health.need_panel")}</span>}
-            </p>
-            <p className="text-muted-foreground">{t("health.choose_imputed_why")}</p>
-          </CardContent>
-        </Card>
-      )}
-      {busy && imputing && (
-        <Card className="no-print">
-          <CardContent className="space-y-2 p-4 text-sm">
-            <div className="flex items-center justify-between gap-3">
-              <span className="flex items-center gap-2">
-                <Loader2 className="size-4 animate-spin" />
-                {t("health.imputing", { done: imputing.done, total: imputing.total })}
-              </span>
-              <Button variant="outline" size="sm" onClick={() => void api.cancelImputation()}>
-                {t("bases.cancel")}
-              </Button>
-            </div>
-            <Progress value={(imputing.done / Math.max(1, imputing.total)) * 100} />
-          </CardContent>
-        </Card>
-      )}
-      {busy && !imputing && (
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" /> {t("health.analysing")}
-        </div>
-      )}
-
-      {error && <p className="text-destructive">{error}</p>}
+      <SectionHeader
+        title={t("section.health")}
+        subtitle={t("health.subtitle")}
+        canAnalyse={!!opened && ready}
+        busy={busy}
+        hasResults={!!health}
+        highlight={newBases.length > 0}
+        panelReady={panelReady}
+        onAnalyse={analyse}
+      />
+      <SectionIntro
+        hasResults={!!health}
+        newBases={newBases}
+        ready={ready}
+        needed={needed}
+        busy={busy}
+        imputing={imputing}
+        panelReady={panelReady}
+        error={error}
+      />
 
       {health && (
         <>
-
-          <div className="no-print flex justify-end">
-            <div className="relative w-64">
-              <Search className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
-              <Input className="pl-8" placeholder={t("health.search")} value={query} onChange={(e) => setQuery(e.target.value)} />
-            </div>
-          </div>
-          {/* One tab per database that produces results; each one has its own sub-tabs. */}
-          {followed && (
-            <div className="no-print flex flex-wrap items-center gap-2 rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm">
-              <Crosshair className="size-4 text-primary" />
-              <span className="font-medium">{t("follow.following", { gene: followed })}</span>
-              <Button variant="ghost" size="sm" onClick={() => setFollowed(null)}>
-                <X /> {t("follow.stop")}
-              </Button>
-            </div>
-          )}
+          <SearchBox value={query} onChange={setQuery} placeholder={t("health.search")} />
+          <FollowBanner gene={followed} onStop={() => setFollowed(null)} />
           <FollowContext.Provider value={followApi}>
           <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
             <TabsList className="no-print">
@@ -534,10 +427,6 @@ export default function HealthPage() {
   );
 }
 
-function Empty() {
-  const { t } = useTranslation();
-  return <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">{t("health.empty")}</p>;
-}
 
 function FindingCard({ f }: { f: Finding }) {
   const { t } = useTranslation();
@@ -677,24 +566,6 @@ function PredictionCard({ p }: { p: Prediction }) {
   );
 }
 
-/// A section closed by default, at the bottom of the page; open when printing.
-function Fold({ title, children }: { title: string; children: React.ReactNode }) {
-  const ref = React.useRef<HTMLDetailsElement>(null);
-  React.useEffect(() => {
-    const open = () => ref.current?.setAttribute("open", "");
-    window.addEventListener("beforeprint", open);
-    return () => window.removeEventListener("beforeprint", open);
-  }, []);
-  return (
-    <details ref={ref} className="print-break group rounded-xl border bg-card text-card-foreground shadow-sm">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 font-semibold">
-        {title}
-        <span className="no-print text-muted-foreground transition-transform group-open:rotate-180">▾</span>
-      </summary>
-      <div className="-mt-3">{children}</div>
-    </details>
-  );
-}
 
 /// Everything the Health analysis found, database by database, for printing or saving
 /// as PDF. 🛑 Add every new database of the Health section here too.
@@ -722,7 +593,7 @@ function PrintReport({
       <h3 className="text-base font-semibold">
         {title} ({count})
       </h3>
-      {count === 0 ? <p className="text-sm text-muted-foreground">{t("health.empty")}</p> : children}
+      {count === 0 ? <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p> : children}
     </div>
   );
   const preds = (src: "alpha_missense" | "cadd") => health.predictions.filter((p) => p.source === src);
@@ -794,7 +665,7 @@ function PrintReport({
                   })}
                 </>
               ) : list.length === 0 ? (
-                <p className="text-sm text-muted-foreground">{t("health.empty")}</p>
+                <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p>
               ) : (
                 list.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} onFollow={() => {}} interpretations={interpretations} />)
               ),
@@ -806,12 +677,4 @@ function PrintReport({
   );
 }
 
-/// Tab name in yellow when the followed gene has results there.
-function Hl({ on, children }: { on: boolean; children: React.ReactNode }) {
-  return <span className={on ? "font-semibold text-yellow-600 dark:text-yellow-300" : undefined}>{children}</span>;
-}
 
-/// Result count on a tab: yellow digits, zero without colour.
-function Count({ n }: { n: number }) {
-  return <span className={n > 0 ? "px-1 font-bold text-yellow-600 dark:text-yellow-300" : "px-1 text-muted-foreground"}>{n}</span>;
-}
