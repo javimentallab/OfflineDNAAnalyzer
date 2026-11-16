@@ -1,0 +1,316 @@
+//! The big sources: population frequencies (gnomAD, 1000 Genomes) and predictions of
+//! damage (AlphaMissense, CADD) for the variants in the file.
+
+use crate::classic::Reliability;
+use crate::findings::{Curation, GeneDisease, Inheritance, Interpretation, Reason, Zygosity};
+use crate::names::{ConditionName, Namer};
+use dna_core::{Allele, Build, Chrom, Format, Genome, Genotype};
+use dna_db::postable::{code_base, Record};
+use dna_db::Store;
+use serde::Serialize;
+use std::collections::{HashMap, HashSet};
+
+/// Frequency of each (chrom, pos, alt) found, from the best source available.
+#[derive(Default)]
+pub struct Frequencies {
+    pub map: HashMap<(u8, u32, u8), (f32, &'static str)>,
+}
+
+impl Frequencies {
+    pub fn get(&self, chrom: u8, pos: u32, alt: &str) -> Option<(f32, &'static str)> {
+        let a = dna_db::postable::base_code(alt)?;
+        self.map.get(&(chrom, pos, a)).copied()
+    }
+}
+
+fn lookup(store: &Store, id: &str, wanted: &[(u8, u32)]) -> Vec<Record> {
+    match store.table(id) {
+        Ok(Some(r)) => r.lookup(wanted).unwrap_or_default(),
+        _ => vec![],
+    }
+}
+
+/// Frequencies at the given GRCh37 positions (sorted, unique): gnomAD first, then 1000 Genomes.
+pub fn frequencies(store: &Store, wanted: &[(u8, u32)]) -> Frequencies {
+    let mut f = Frequencies::default();
+    for r in lookup(store, "thousand_genomes", wanted) {
+        if r.values[0].is_finite() {
+            f.map.insert((r.chrom, r.pos, r.alt), (r.values[0], "1000 Genomes"));
+        }
+    }
+    for r in lookup(store, "gnomad_exomes", wanted) {
+        if r.values[0].is_finite() {
+            f.map.insert((r.chrom, r.pos, r.alt), (r.values[0], "gnomAD"));
+        }
+    }
+    f
+}
+
+/// Where each called single-base variant of the file sits on `build`: directly when the
+/// file is on that build, or through its rsid and 1000 Genomes for GRCh37.
+pub fn sites_on(g: &Genome, store: &Store, build: Build) -> Vec<(u8, u32, usize)> {
+    let called = |i: usize| {
+        let v = &g.variants[i];
+        v.genotype.is_called() && v.genotype.alleles().iter().all(|a| a.is_single_base())
+    };
+    let mut out: Vec<(u8, u32, usize)> = Vec::new();
+    if g.build == build {
+        for (i, v) in g.variants.iter().enumerate() {
+            if called(i) {
+                out.push((v.chrom.index(), v.pos, i));
+            }
+        }
+    } else if build == Build::GRCh37 {
+        let Ok(Some(mut r)) = store.table("thousand_genomes") else { return out };
+        let by_rsid: HashMap<u32, usize> =
+            g.variants.iter().enumerate().filter(|(i, v)| v.rsid.is_some() && called(*i)).map(|(i, v)| (v.rsid.unwrap(), i)).collect();
+        let mut seen = HashSet::new();
+        while let Ok(Some((c, p, _, _))) = r.next_key() {
+            if let Ok(rs) = r.text().parse::<u32>() {
+                if let Some(&i) = by_rsid.get(&rs) {
+                    if g.variants[i].chrom.index() == c && seen.insert(i) {
+                        out.push((c, p, i));
+                    }
+                }
+            }
+        }
+    }
+    out.sort();
+    out
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Predictor {
+    AlphaMissense,
+    Cadd,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct Prediction {
+    pub source: Predictor,
+    pub rsid: Option<u32>,
+    pub chrom: String,
+    pub pos: u32,
+    pub reference: String,
+    pub alternate: String,
+    pub genes: Vec<String>,
+    pub conditions: Vec<ConditionName>,
+    pub gene_validity: Vec<GeneDisease>,
+    pub genotype: String,
+    pub copies: u8,
+    pub zygosity: Zygosity,
+    pub inheritance: Vec<String>,
+    pub interpretation: Interpretation,
+    pub reliability: Reliability,
+    pub reasons: Vec<Reason>,
+    pub allele_frequency: Option<f32>,
+    pub frequency_source: Option<String>,
+    /// AlphaMissense pathogenicity (0-1), when known.
+    pub alphamissense: Option<f32>,
+    /// UniProt id and protein change, from AlphaMissense.
+    pub protein_change: Option<String>,
+    /// CADD PHRED, when 20 or more.
+    pub cadd: Option<f32>,
+}
+
+#[derive(Clone, Debug, Default, Serialize)]
+pub struct PredictionSummary {
+    /// Single-base variants of the file placed on the predictor's build.
+    pub sites: u64,
+    /// Of those, how many the predictor flags (before keeping only disease genes).
+    pub flagged: u64,
+    pub installed: bool,
+    pub build: Option<String>,
+}
+
+/// Copies of `alt` when the genotype fits ref/alt; None otherwise.
+fn copies(gt: &Genotype, reference: &str, alt: &str) -> Option<u8> {
+    let al = gt.alleles();
+    let (r, a) = (Allele::from_seq(reference), Allele::from_seq(alt));
+    if !al.iter().all(|x| **x == r || **x == a) {
+        return None;
+    }
+    Some(al.iter().filter(|x| ***x == a).count() as u8)
+}
+
+/// Genes with a disease relationship of at least moderate evidence in ClinGen.
+fn disease_genes(inh: &Inheritance) -> HashSet<&str> {
+    inh.curations
+        .iter()
+        .filter(|(_, v)| v.iter().any(|c| matches!(c.classification.as_str(), "Definitive" | "Strong" | "Moderate")))
+        .map(|(g, _)| g.as_str())
+        .collect()
+}
+
+pub struct Predictions {
+    pub items: Vec<Prediction>,
+    pub alphamissense: PredictionSummary,
+    pub cadd: PredictionSummary,
+}
+
+/// AlphaMissense and CADD findings, only in disease genes and only for variants that are
+/// not common (a common variant does not cause a rare disease on its own).
+#[allow(clippy::too_many_arguments)]
+pub fn predictions(
+    g: &Genome,
+    store: &Store,
+    inh: &Inheritance,
+    namer: &Namer,
+    clinvar_seen: &HashSet<(String, u32, String)>,
+    interpret: &dyn Fn(bool, &[String], Zygosity) -> Interpretation,
+) -> Predictions {
+    let chip = g.format != Format::Vcf;
+    let dgenes = disease_genes(inh);
+    let mut out = Predictions { items: vec![], alphamissense: Default::default(), cadd: Default::default() };
+    let pick = |base: &str| -> Option<(String, Build)> {
+        let (b37, b38) = (format!("{base}_grch37"), format!("{base}_grch38"));
+        if g.build == Build::GRCh38 && store.is_current(&b38) {
+            Some((b38, Build::GRCh38))
+        } else if store.is_current(&b37) {
+            Some((b37, Build::GRCh37))
+        } else {
+            None
+        }
+    };
+    let am = pick("alphamissense");
+    let cadd = pick("cadd");
+    let builds: HashSet<Build> = am.iter().chain(cadd.iter()).map(|(_, b)| *b).collect();
+    for build in builds {
+        let sites = sites_on(g, store, build);
+        let wanted: Vec<(u8, u32)> = {
+            let mut w: Vec<(u8, u32)> = sites.iter().map(|(c, p, _)| (*c, *p)).collect();
+            w.dedup();
+            w
+        };
+        let at: HashMap<(u8, u32), usize> = sites.iter().map(|(c, p, i)| ((*c, *p), *i)).collect();
+        let genes_id = if build == Build::GRCh38 { "genes_grch38" } else { "genes_grch37" };
+        let genes = store.open(genes_id).ok().flatten().and_then(|c| dna_db::genes::GeneIndex::load(&c).ok());
+        let freqs = if build == Build::GRCh37 { frequencies(store, &wanted) } else { Frequencies::default() };
+        let am_recs: Vec<Record> = am.as_ref().filter(|(_, b)| *b == build).map(|(id, _)| lookup(store, id, &wanted)).unwrap_or_default();
+        let cadd_recs: Vec<Record> = cadd.as_ref().filter(|(_, b)| *b == build).map(|(id, _)| lookup(store, id, &wanted)).unwrap_or_default();
+        if let Some((_, b)) = &am {
+            if *b == build {
+                out.alphamissense = PredictionSummary { sites: wanted.len() as u64, installed: true, build: Some(format!("{b:?}")), ..Default::default() };
+            }
+        }
+        if let Some((_, b)) = &cadd {
+            if *b == build {
+                out.cadd = PredictionSummary { sites: wanted.len() as u64, installed: true, build: Some(format!("{b:?}")), ..Default::default() };
+            }
+        }
+        let cadd_at: HashMap<(u8, u32, u8), f32> = cadd_recs.iter().map(|r| ((r.chrom, r.pos, r.alt), r.values[0])).collect();
+        let am_at: HashMap<(u8, u32, u8), (f32, String)> =
+            am_recs.iter().map(|r| ((r.chrom, r.pos, r.alt), (r.values[0], r.text.clone()))).collect();
+        let mut done: HashSet<(u8, u32, u8)> = HashSet::new();
+        let mut emit = |source: Predictor, r: &Record, out: &mut Predictions| {
+            let Some(&i) = at.get(&(r.chrom, r.pos)) else { return };
+            let v = &g.variants[i];
+            let (reference, alternate) = (code_base(r.reference), code_base(r.alt));
+            let Some(n) = copies(&v.genotype, reference, alternate) else { return };
+            if n == 0 {
+                return;
+            }
+            match source {
+                Predictor::AlphaMissense => out.alphamissense.flagged += 1,
+                Predictor::Cadd => out.cadd.flagged += 1,
+            }
+            if !done.insert((r.chrom, r.pos, r.alt)) {
+                return;
+            }
+            let chrom_name = chrom_label(r.chrom);
+            if clinvar_seen.contains(&(chrom_name.clone(), r.pos, alternate.to_string())) {
+                return;
+            }
+            let gene_list: Vec<String> = genes
+                .as_ref()
+                .map(|gi| gi.at(r.chrom, r.pos).into_iter().filter(|x| dgenes.contains(x)).map(str::to_string).collect())
+                .unwrap_or_default();
+            if gene_list.is_empty() {
+                return;
+            }
+            let freq = freqs.map.get(&(r.chrom, r.pos, r.alt)).copied();
+            if freq.is_some_and(|(f, _)| f >= 0.01) {
+                return;
+            }
+            let zygosity = match (&v.genotype, n) {
+                (Genotype::Haploid(_), _) => Zygosity::Hemizygous,
+                (_, 1) => Zygosity::Heterozygous,
+                _ => Zygosity::Homozygous,
+            };
+            let mut reasons = vec![];
+            let rare = freq.is_none_or(|(f, _)| f < 0.0001);
+            if chip && rare {
+                reasons.push(Reason::ChipRare);
+            }
+            let reliability = if chip && rare { Reliability::Poor } else { Reliability::Fair };
+            let curations: Vec<(&String, &Curation)> =
+                gene_list.iter().flat_map(|gn| inh.curations.get(gn).into_iter().flatten().map(move |c| (gn, c))).collect();
+            let gene_validity: Vec<GeneDisease> = curations
+                .iter()
+                .map(|(gn, c)| GeneDisease {
+                    gene: (*gn).clone(),
+                    disease: namer.name(&c.disease, &c.mondo),
+                    moi: c.moi.clone(),
+                    classification: c.classification.clone(),
+                })
+                .collect();
+            let mut conditions: Vec<ConditionName> = Vec::new();
+            for gd in &gene_validity {
+                if matches!(gd.classification.as_str(), "Definitive" | "Strong" | "Moderate") && !conditions.iter().any(|c| c.en == gd.disease.en) {
+                    conditions.push(gd.disease.clone());
+                }
+            }
+            let mut inheritance: Vec<String> = gene_list.iter().flat_map(|x| inh.by_gene.get(x).cloned().unwrap_or_default()).collect();
+            inheritance.sort();
+            inheritance.dedup();
+            let interpretation = interpret(true, &inheritance, zygosity);
+            let am_hit = am_at.get(&(r.chrom, r.pos, r.alt));
+            out.items.push(Prediction {
+                source,
+                rsid: v.rsid,
+                chrom: chrom_name,
+                pos: r.pos,
+                reference: reference.to_string(),
+                alternate: alternate.to_string(),
+                genes: gene_list,
+                conditions,
+                gene_validity,
+                genotype: v.genotype.display(),
+                copies: n,
+                zygosity,
+                inheritance,
+                interpretation,
+                reliability,
+                reasons,
+                allele_frequency: freq.map(|f| f.0),
+                frequency_source: freq.map(|f| f.1.to_string()),
+                alphamissense: am_hit.map(|x| x.0),
+                protein_change: am_hit.map(|x| x.1.clone()),
+                cadd: cadd_at.get(&(r.chrom, r.pos, r.alt)).copied(),
+            });
+        };
+        for r in &am_recs {
+            emit(Predictor::AlphaMissense, r, &mut out);
+        }
+        // CADD alone only for the clearest cases (PHRED 30: the top 0.1 %).
+        for r in cadd_recs.iter().filter(|r| r.values[0] >= 30.0) {
+            emit(Predictor::Cadd, r, &mut out);
+        }
+    }
+    out.items.sort_by(|a, b| {
+        let ra = matches!(a.reliability, Reliability::Poor);
+        let rb = matches!(b.reliability, Reliability::Poor);
+        (ra, &a.genes, a.pos).cmp(&(rb, &b.genes, b.pos))
+    });
+    out
+}
+
+pub fn chrom_label(n: u8) -> String {
+    match n {
+        23 => "X".into(),
+        24 => "Y".into(),
+        25 => "MT".into(),
+        n => Chrom::autosome(n).map(|c| c.to_string()).unwrap_or_default(),
+    }
+}

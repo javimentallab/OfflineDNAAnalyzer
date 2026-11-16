@@ -24,6 +24,11 @@ pub enum Importer {
     ClinVar,
     ClinGenValidity,
     Orphanet,
+    Genes,
+    ThousandGenomes,
+    GnomadExomes,
+    AlphaMissense,
+    Cadd,
 }
 
 impl Importer {
@@ -33,7 +38,14 @@ impl Importer {
             Importer::ClinVar => 2,
             Importer::ClinGenValidity => 1,
             Importer::Orphanet => 1,
+            Importer::Genes => 1,
+            Importer::ThousandGenomes | Importer::GnomadExomes | Importer::AlphaMissense | Importer::Cadd => 1,
         }
+    }
+
+    /// Stored as a compact positional table (`.pt`) instead of SQLite.
+    pub fn is_table(self) -> bool {
+        matches!(self, Importer::ThousandGenomes | Importer::GnomadExomes | Importer::AlphaMissense | Importer::Cadd)
     }
 }
 
@@ -126,6 +138,48 @@ pub const SOURCES: &[Source] = &[
         build: None,
         language: None,
     },
+    genes("genes_grch37", "GRCh37", "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refGene.txt.gz"),
+    genes("genes_grch38", "GRCh38", "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.txt.gz"),
+    Source {
+        id: "thousand_genomes",
+        section: Section::Health,
+        name: "1000 Genomes",
+        publisher: "International Genome Sample Resource",
+        url: "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.wgs.phase3_shapeit2_mvncall_integrated_v5c.20130502.sites.vcf.gz",
+        md5_url: None,
+        homepage: "https://www.internationalgenome.org/",
+        licence: "Free use, no restrictions",
+        licence_note: None,
+        approx_download_mb: 1460,
+        approx_disk_mb: 600,
+        importer: Importer::ThousandGenomes,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: Some("GRCh37"),
+        language: None,
+    },
+    Source {
+        id: "gnomad_exomes",
+        section: Section::Health,
+        name: "gnomAD exomes v2.1.1",
+        publisher: "Broad Institute",
+        url: "https://storage.googleapis.com/gcp-public-data--gnomad/release/2.1.1/vcf/exomes/gnomad.exomes.r2.1.1.sites.vcf.bgz",
+        md5_url: None,
+        homepage: "https://gnomad.broadinstitute.org/",
+        licence: "CC0 1.0",
+        licence_note: None,
+        approx_download_mb: 63145,
+        approx_disk_mb: 600,
+        importer: Importer::GnomadExomes,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: Some("GRCh37"),
+        language: None,
+    },
+    alphamissense("alphamissense_grch37", "GRCh37", "https://storage.googleapis.com/dm_alphamissense/AlphaMissense_hg19.tsv.gz", 622),
+    alphamissense("alphamissense_grch38", "GRCh38", "https://storage.googleapis.com/dm_alphamissense/AlphaMissense_hg38.tsv.gz", 643),
+    cadd("cadd_grch37", "GRCh37", "https://kircherlab.bihealth.org/download/CADD/v1.7/GRCh37/whole_genome_SNVs.tsv.gz", 85229),
+    cadd("cadd_grch38", "GRCh38", "https://kircherlab.bihealth.org/download/CADD/v1.7/GRCh38/whole_genome_SNVs.tsv.gz", 87473),
     orphanet("orphanet_es", "es", "https://www.orphadata.com/data/xml/es_product1.xml"),
     orphanet("orphanet_fr", "fr", "https://www.orphadata.com/data/xml/fr_product1.xml"),
     orphanet("orphanet_de", "de", "https://www.orphadata.com/data/xml/de_product1.xml"),
@@ -134,6 +188,70 @@ pub const SOURCES: &[Source] = &[
     orphanet("orphanet_pt", "pt", "https://www.orphadata.com/data/xml/pt_product1.xml"),
     orphanet("orphanet_pl", "pl", "https://www.orphadata.com/data/xml/pl_product1.xml"),
 ];
+
+const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Source {
+    Source {
+        id,
+        section: Section::Health,
+        name: "NCBI RefSeq genes",
+        publisher: "NCBI RefSeq, via UCSC Genome Browser",
+        url,
+        md5_url: None,
+        homepage: "https://genome.ucsc.edu/",
+        licence: "Free use",
+        licence_note: None,
+        approx_download_mb: 9,
+        approx_disk_mb: 2,
+        importer: Importer::Genes,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: Some(build),
+        language: None,
+    }
+}
+
+const fn alphamissense(id: &'static str, build: &'static str, url: &'static str, mb: u32) -> Source {
+    Source {
+        id,
+        section: Section::Health,
+        name: "AlphaMissense",
+        publisher: "Google DeepMind",
+        url,
+        md5_url: None,
+        homepage: "https://alphamissense.hegelab.org/",
+        licence: "CC BY-NC-SA 4.0",
+        licence_note: Some("noncommercial"),
+        approx_download_mb: mb,
+        approx_disk_mb: 700,
+        importer: Importer::AlphaMissense,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: Some(build),
+        language: None,
+    }
+}
+
+const fn cadd(id: &'static str, build: &'static str, url: &'static str, mb: u32) -> Source {
+    Source {
+        id,
+        section: Section::Health,
+        name: "CADD v1.7",
+        publisher: "University of Washington, HudsonAlpha and Berlin Institute of Health",
+        url,
+        // The .md5 file names only the file, without a date: it is used to check the download.
+        md5_url: None,
+        homepage: "https://cadd.bihealth.org/",
+        licence: "Free for non-commercial use",
+        licence_note: Some("noncommercial"),
+        approx_download_mb: mb,
+        approx_disk_mb: 950,
+        importer: Importer::Cadd,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: Some(build),
+        language: None,
+    }
+}
 
 /// Official disease names in one language (Orphanet nomenclature).
 const fn orphanet(id: &'static str, lang: &'static str, url: &'static str) -> Source {

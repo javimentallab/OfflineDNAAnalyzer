@@ -30,6 +30,26 @@ pub fn import(
     on_progress: &mut dyn FnMut(u64),
     cancelled: &dyn Fn() -> bool,
 ) -> Result<Installed, ImportError> {
+    if s.importer.is_table() {
+        let dest = store.table_path(s.id);
+        let mut prog = |n: u64| on_progress(n);
+        let rows = match s.importer {
+            Importer::ThousandGenomes => crate::big::thousand_genomes(downloaded, &dest, &mut prog, cancelled)?,
+            Importer::GnomadExomes => crate::big::gnomad_exomes(downloaded, &dest, &mut prog, cancelled)?,
+            Importer::AlphaMissense => crate::big::alphamissense(downloaded, &dest, &mut prog, cancelled)?,
+            _ => crate::big::cadd(downloaded, &dest, &mut prog, cancelled)?,
+        };
+        let info = Installed {
+            version: version.to_string(),
+            installed_at: today(),
+            disk_bytes: std::fs::metadata(&dest)?.len(),
+            rows,
+            schema: s.importer.schema(),
+        };
+        store.mark_installed(s.id, info.clone())?;
+        let _ = std::fs::remove_file(downloaded);
+        return Ok(info);
+    }
     let final_path = store.db_path(s.id);
     let tmp = final_path.with_extension("sqlite.tmp");
     if tmp.exists() {
@@ -42,6 +62,8 @@ pub fn import(
         Importer::ClinVar => clinvar(&mut conn, downloaded, on_progress, cancelled)?,
         Importer::ClinGenValidity => clingen_validity(&mut conn, downloaded)?,
         Importer::Orphanet => orphanet(&mut conn, downloaded, cancelled)?,
+        Importer::Genes => crate::genes::import_refgene(&mut conn, downloaded)?,
+        _ => unreachable!("tables are handled above"),
     };
     conn.execute("INSERT INTO meta VALUES('source', ?1), ('version', ?2)", params![s.id, version])?;
     conn.execute_batch("ANALYZE; VACUUM;")?;

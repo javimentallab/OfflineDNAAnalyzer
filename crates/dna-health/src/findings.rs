@@ -105,6 +105,11 @@ pub struct Finding {
     pub review: String,
     pub consequence: Vec<String>,
     pub allele_frequency: Option<f64>,
+    /// Where the frequency comes from: gnomAD, 1000 Genomes or ClinVar.
+    pub frequency_source: Option<String>,
+    /// AlphaMissense pathogenicity (0-1) and CADD PHRED, when those databases have it.
+    pub alphamissense: Option<f32>,
+    pub cadd: Option<f32>,
     pub genotype: String,
     pub copies: u8,
     pub zygosity: Zygosity,
@@ -167,6 +172,7 @@ pub struct ClinVarRow {
     pub genes: String,
     pub consequence: String,
     pub af: Option<f64>,
+    pub af_source: Option<&'static str>,
 }
 
 pub struct Inheritance {
@@ -408,6 +414,9 @@ pub fn match_rows(
             review: row.review,
             consequence: split(&row.consequence),
             allele_frequency: row.af,
+            frequency_source: row.af.map(|_| row.af_source.unwrap_or("ClinVar").to_string()),
+            alphamissense: None,
+            cadd: None,
             genotype: v.genotype.display(),
             copies,
             zygosity,
@@ -435,7 +444,7 @@ fn rank(r: Reliability) -> u8 {
     }
 }
 
-fn interpret(category: Category, moi: &[String], z: Zygosity) -> Interpretation {
+pub fn interpret(category: Category, moi: &[String], z: Zygosity) -> Interpretation {
     if !category.is_disease() {
         return Interpretation::Informational;
     }

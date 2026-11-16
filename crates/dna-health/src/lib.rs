@@ -3,6 +3,7 @@
 //! trusted and the interface asks to confirm anything relevant with a clinical test.
 
 pub mod classic;
+pub mod extra;
 pub mod findings;
 pub mod names;
 
@@ -40,6 +41,10 @@ pub struct HealthReport {
     pub bases_used: Vec<BaseUse>,
     /// Orphanet exists for the interface language but is not installed.
     pub orphanet_available: Option<String>,
+    /// AlphaMissense and CADD findings outside ClinVar.
+    pub predictions: Vec<extra::Prediction>,
+    pub alphamissense: extra::PredictionSummary,
+    pub cadd: extra::PredictionSummary,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -133,10 +138,54 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HealthReport, He
                 genes: r.get::<_, Option<String>>(11)?.unwrap_or_default(),
                 consequence: r.get::<_, Option<String>>(12)?.unwrap_or_default(),
                 af: r.get(13)?,
+                af_source: None,
             })
         })?
         .collect::<Result<_, _>>()?;
-    let (findings, coverage) = findings::match_rows(g, rows.into_iter(), &inh, &namer, &opt);
+    // Better frequencies from gnomAD or 1000 Genomes (both on GRCh37).
+    let mut rows = rows;
+    if db_build == Build::GRCh37 {
+        let mut wanted: Vec<(u8, u32)> = rows.iter().map(|r| (r.chrom, r.pos)).collect();
+        wanted.sort();
+        wanted.dedup();
+        let freqs = extra::frequencies(store, &wanted);
+        if !freqs.map.is_empty() {
+            for r in &mut rows {
+                if let Some((f, src)) = freqs.get(r.chrom, r.pos, &r.alternate) {
+                    r.af = Some(f as f64);
+                    r.af_source = Some(src);
+                }
+            }
+        }
+    }
+    let (mut findings, coverage) = findings::match_rows(g, rows.into_iter(), &inh, &namer, &opt);
+    // AlphaMissense and CADD scores for the ClinVar findings.
+    let mut wanted: Vec<(u8, u32)> = findings
+        .iter()
+        .filter_map(|f| dna_core::Chrom::parse(&f.chrom).map(|c| (c.index(), f.pos)))
+        .collect();
+    wanted.sort();
+    wanted.dedup();
+    let suffix = if db_build == Build::GRCh38 { "grch38" } else { "grch37" };
+    let score = |id: String| -> HashMap<(u8, u32, u8), f32> {
+        match store.table(&id) {
+            Ok(Some(t)) => t.lookup(&wanted).unwrap_or_default().into_iter().map(|r| ((r.chrom, r.pos, r.alt), r.values[0])).collect(),
+            _ => HashMap::new(),
+        }
+    };
+    let am = score(format!("alphamissense_{suffix}"));
+    let cadd = score(format!("cadd_{suffix}"));
+    for f in &mut findings {
+        if let (Some(c), Some(a)) = (dna_core::Chrom::parse(&f.chrom), dna_db::postable::base_code(&f.alternate)) {
+            f.alphamissense = am.get(&(c.index(), f.pos, a)).copied();
+            f.cadd = cadd.get(&(c.index(), f.pos, a)).copied();
+        }
+    }
+    let clinvar_seen: std::collections::HashSet<(String, u32, String)> =
+        findings.iter().map(|f| (f.chrom.clone(), f.pos, f.alternate.clone())).collect();
+    let preds = extra::predictions(g, store, &inh, &namer, &clinvar_seen, &|_, moi, z| {
+        findings::interpret(findings::Category::Pathogenic, moi, z)
+    });
     let mut classic = classic::analyse(g);
     for c in &mut classic {
         for o in &c.observed {
@@ -176,7 +225,16 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HealthReport, He
         }
     }
     let mut bases_used = vec![BaseUse { id: id.to_string(), version: store.installed(id).map(|i| i.version).unwrap_or_default() }];
-    for extra in ["clingen_validity", orpha_id.as_str()] {
+    let extras = [
+        "clingen_validity".to_string(),
+        orpha_id.clone(),
+        "thousand_genomes".to_string(),
+        "gnomad_exomes".to_string(),
+        format!("alphamissense_{suffix}"),
+        format!("cadd_{suffix}"),
+        format!("genes_{suffix}"),
+    ];
+    for extra in extras.iter().map(String::as_str) {
         if store.is_current(extra) {
             bases_used.push(BaseUse {
                 id: extra.to_string(),
@@ -197,6 +255,9 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HealthReport, He
         coverage,
         bases_used,
         orphanet_available,
+        predictions: preds.items,
+        alphamissense: preds.alphamissense,
+        cadd: preds.cadd,
     })
 }
 

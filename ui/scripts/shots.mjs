@@ -53,7 +53,7 @@ for (const lang of langs) {
   await shot("1-file");
   await page.locator("aside nav button").nth(1).click();
   await page.waitForSelector('[role="tablist"]');
-  for (const [i, name] of ["classic", "disease", "other", "poor"].entries()) {
+  for (const [i, name] of ["good", "fair", "poor", "classic"].entries()) {
     await page.locator('[role="tab"]').nth(i).click();
     await shot(`2-health-${name}`);
   }

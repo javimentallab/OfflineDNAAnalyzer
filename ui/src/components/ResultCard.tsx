@@ -14,6 +14,10 @@ export interface VariantRow {
   variant: string;
   stars?: number | null;
   frequency?: number | null;
+  frequencySource?: string | null;
+  /** Replaces the ClinVar stars column (for predictions). */
+  scoreLabel?: string;
+  score?: string;
 }
 
 /// Disease name in the interface language; `kind` says where it came from.
@@ -116,11 +120,14 @@ export function ResultCard({
               <dd className="break-all font-mono">{r.variant}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">ClinVar</dt>
-              <dd>{r.stars === undefined || r.stars === null ? "—" : <Stars n={r.stars} />}</dd>
+              <dt className="text-muted-foreground">{r.scoreLabel ?? "ClinVar"}</dt>
+              <dd>{r.scoreLabel ? r.score : r.stars === undefined || r.stars === null ? "—" : <Stars n={r.stars} />}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">{t("health.frequency")}</dt>
+              <dt className="text-muted-foreground">
+                {t("health.frequency")}
+                {r.frequencySource ? ` (${r.frequencySource})` : ""}
+              </dt>
               <dd>
                 {r.frequency === undefined
                   ? "—"

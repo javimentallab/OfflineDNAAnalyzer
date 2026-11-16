@@ -44,6 +44,27 @@ impl Store {
         self.root.join("bases").join(format!("{id}.sqlite"))
     }
 
+    /// Positional table of the big sources (`.pt`).
+    pub fn table_path(&self, id: &str) -> PathBuf {
+        self.root.join("bases").join(format!("{id}.pt"))
+    }
+
+    /// The file that holds the imported data, whichever kind it is.
+    pub fn data_path(&self, id: &str) -> PathBuf {
+        match catalog::source(id) {
+            Some(s) if s.importer.is_table() => self.table_path(id),
+            _ => self.db_path(id),
+        }
+    }
+
+    /// Open the positional table of an installed big source.
+    pub fn table(&self, id: &str) -> std::io::Result<Option<crate::postable::Reader>> {
+        if !self.is_current(id) {
+            return Ok(None);
+        }
+        crate::postable::Reader::open(&self.table_path(id)).map(Some)
+    }
+
     pub fn download_path(&self, id: &str) -> PathBuf {
         self.root.join("downloads").join(format!("{id}.download"))
     }
@@ -68,7 +89,7 @@ impl Store {
     pub fn installed(&self, id: &str) -> Option<Installed> {
         let m = self.manifest();
         let i = m.bases.get(id)?.clone();
-        self.db_path(id).exists().then_some(i)
+        self.data_path(id).exists().then_some(i)
     }
 
     pub fn mark_installed(&self, id: &str, info: Installed) -> std::io::Result<()> {
@@ -81,7 +102,7 @@ impl Store {
         let mut m = self.manifest();
         m.bases.remove(id);
         self.save(&m)?;
-        for p in [self.db_path(id), self.download_path(id)] {
+        for p in [self.db_path(id), self.table_path(id), self.download_path(id)] {
             if p.exists() {
                 std::fs::remove_file(p)?;
             }

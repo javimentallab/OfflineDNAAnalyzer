@@ -138,6 +138,9 @@ export interface Finding {
   review: string;
   consequence: string[];
   allele_frequency: number | null;
+  frequency_source: string | null;
+  alphamissense: number | null;
+  cadd: number | null;
   genotype: string;
   copies: number;
   zygosity: "heterozygous" | "homozygous" | "hemizygous";
@@ -182,6 +185,40 @@ export interface HealthReport {
   coverage: Coverage;
   bases_used: { id: string; version: string }[];
   orphanet_available: string | null;
+  predictions: Prediction[];
+  alphamissense: PredictionSummary;
+  cadd: PredictionSummary;
+}
+
+export interface PredictionSummary {
+  sites: number;
+  flagged: number;
+  installed: boolean;
+  build: string | null;
+}
+
+export interface Prediction {
+  source: "alpha_missense" | "cadd";
+  rsid: number | null;
+  chrom: string;
+  pos: number;
+  reference: string;
+  alternate: string;
+  genes: string[];
+  conditions: ConditionName[];
+  gene_validity: GeneDisease[];
+  genotype: string;
+  copies: number;
+  zygosity: "heterozygous" | "homozygous" | "hemizygous";
+  inheritance: string[];
+  interpretation: Interpretation;
+  reliability: Reliability;
+  reasons: Reason[];
+  allele_frequency: number | null;
+  frequency_source: string | null;
+  alphamissense: number | null;
+  protein_change: string | null;
+  cadd: number | null;
 }
 
 export interface UiError {

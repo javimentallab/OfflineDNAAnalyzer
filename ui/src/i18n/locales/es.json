@@ -94,12 +94,21 @@
     "importing": "Procesando… {{lines}} líneas",
     "outdated": "Hay que volver a procesarla",
     "outdated_desc": "Esta versión del programa guarda esta base de otra manera. Actualízala para usarla.",
-    "not_for_file": "No se usa con tu fichero ({{build}})."
+    "not_for_file": "No se usa con tu fichero ({{build}}).",
+    "used_in": "Interviene en",
+    "creators_say": "Cómo la describen sus creadores",
+    "noncommercial": "Su licencia solo permite el uso no comercial: la descargas tú para ti, el programa no la distribuye.",
+    "huge": "Descarga muy grande ({{size}}). Asegúrate de tener espacio y tiempo."
   },
   "base_desc": {
     "clingen_validity": "Qué genes causan de verdad qué enfermedades, con qué solidez de pruebas y cómo se heredan (dominante, recesiva, ligada al X).",
     "clinvar": "Variantes y su clasificación clínica, hecha por laboratorios y comités de expertos. Solo se guardan las entradas con interés clínico. Hay una copia para cada genoma de referencia: solo necesitas la que corresponde a tu fichero.",
-    "orphanet": "Nombres oficiales de las enfermedades raras en tu idioma. Sin ella, los nombres usan la traducción propia del programa."
+    "orphanet": "Nombres oficiales de las enfermedades raras en tu idioma. Sin ella, los nombres usan la traducción propia del programa.",
+    "genes": "Dónde está cada gen en el genoma. Es pequeña; hace falta para saber en qué gen cae una predicción.",
+    "thousand_genomes": "Con qué frecuencia aparece cada variante en 2504 personas de 26 poblaciones de los cinco continentes. Solo se guardan las variantes vistas al menos unas pocas veces.",
+    "gnomad_exomes": "Con qué frecuencia aparece cada variante en la parte del genoma que codifica proteínas de 125 748 personas. Descarga muy grande (63 GB) que tarda horas en procesarse; solo se guardan las frecuencias (unos 600 MB).",
+    "alphamissense": "Una predicción, hecha con inteligencia artificial, de si cada cambio posible de un aminoácido en una proteína es dañino. Solo se guardan los cambios que predice como dañinos.",
+    "cadd": "Una puntuación de lo dañino que puede ser cada cambio posible de una letra del ADN. Descarga muy grande (85 GB) que tarda horas en procesarse; solo se guarda el 1 % más dañino (PHRED 20 o más)."
   },
   "settings": {
     "title": "Ajustes",
@@ -131,12 +140,7 @@
     "chip_indels_one": "El chip da {{count}} posición de enfermedad solo como inserción o deleción (I/D). Cada empresa usa esas letras a su manera, así que no se interpreta. Genes:",
     "chip_indels_other": "El chip da {{count}} posiciones de enfermedad solo como inserción o deleción (I/D). Cada empresa usa esas letras a su manera, así que no se interpretan. Genes:",
     "tab_classic": "Marcadores clásicos",
-    "tab_disease": "Variantes de enfermedad",
-    "tab_other": "Otras asociaciones",
-    "tab_poor": "Poco fiables",
     "search": "Buscar gen o enfermedad",
-    "disease_intro": "Variantes que ClinVar clasifica como patógenas, probablemente patógenas o en disputa, leídas con una fiabilidad razonable.",
-    "other_intro": "Factores de riesgo, respuesta a fármacos y variantes protectoras.",
     "poor_intro": "Resultados que probablemente son falsas alarmas o que no se pueden leer con seguridad. Se enseñan para no ocultar nada; no te fíes de ellos sin una prueba clínica.",
     "empty": "Nada por aquí.",
     "stars_one": "Revisión en ClinVar: {{count}} estrella de 4",
@@ -159,7 +163,10 @@
     "classic_intro": "Marcadores muy conocidos, leídos directamente de tu genotipo.",
     "sources_note": "Fuentes: ClinVar (NCBI), ClinGen, ACMG SF v3.3 (Lee et al., Genet Med 2025) y Orphanet (CC BY 4.0).",
     "clingen": "Lo que dice ClinGen del gen",
-    "allele": "alelo {{allele}}"
+    "allele": "alelo {{allele}}",
+    "good_intro": "Resultados leídos con una fiabilidad razonable: una clasificación bien revisada y una variante que el fichero lee bien. Aun así, confirma lo relevante con una prueba clínica.",
+    "fair_intro": "Resultados con dudas: solo los ha clasificado un laboratorio, los laboratorios no se ponen de acuerdo o la variante es poco común para un chip.",
+    "optional_missing": "Puedes añadir más bases al análisis: {{list}}."
   },
   "reliability": {
     "good": "Fiable",
@@ -174,7 +181,8 @@
     "drug_response": "Respuesta a fármacos",
     "protective": "Protectora",
     "other": "Asociación",
-    "classic": "Marcador clásico"
+    "classic": "Marcador clásico",
+    "prediction": "Predicción"
   },
   "interpretation": {
     "carrier": "Una copia, en un gen en el que la enfermedad suele necesitar dos: probablemente eres portador, normalmente sin síntomas. Importa si piensas tener hijos.",
@@ -393,24 +401,46 @@
     "orphanet_it": "Orphanet (nombres en italiano)",
     "orphanet_nl": "Orphanet (nombres en neerlandés)",
     "orphanet_pt": "Orphanet (nombres en portugués)",
-    "orphanet_pl": "Orphanet (nombres en polaco)"
+    "orphanet_pl": "Orphanet (nombres en polaco)",
+    "genes_grch37": "Genes (NCBI RefSeq, GRCh37)",
+    "genes_grch38": "Genes (NCBI RefSeq, GRCh38)",
+    "thousand_genomes": "1000 Genomes",
+    "gnomad_exomes": "gnomAD exomas",
+    "alphamissense_grch37": "AlphaMissense (GRCh37)",
+    "alphamissense_grch38": "AlphaMissense (GRCh38)",
+    "cadd_grch37": "CADD (GRCh37)",
+    "cadd_grch38": "CADD (GRCh38)"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
     "clingen_validity": "Clinical Genome Resource (ClinGen)",
-    "orphanet": "Orphanet (INSERM, Francia)"
+    "orphanet": "Orphanet (INSERM, Francia)",
+    "genes": "NCBI RefSeq, publicado por el UCSC Genome Browser",
+    "thousand_genomes": "International Genome Sample Resource (1000 Genomes Project)",
+    "gnomad_exomes": "Broad Institute",
+    "alphamissense": "Google DeepMind",
+    "cadd": "Universidad de Washington, Instituto HudsonAlpha e Instituto de Salud de Berlín"
   },
   "base_licence": {
     "clinvar": "dominio público",
     "clingen_validity": "CC0 1.0",
-    "orphanet": "CC BY 4.0"
+    "orphanet": "CC BY 4.0",
+    "genes": "uso libre",
+    "thousand_genomes": "uso libre, sin restricciones",
+    "gnomad_exomes": "CC0 1.0",
+    "alphamissense": "CC BY-NC-SA 4.0 (no comercial)",
+    "cadd": "libre para uso no comercial"
   },
   "base_role": {
-    "clinvar_grch37": "las variantes y su clasificación.",
-    "clinvar_grch38": "las variantes y su clasificación.",
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
     "orphanet": "los nombres oficiales de las enfermedades en tu idioma.",
-    "acmg": "los 84 genes en los que merece la pena actuar ante un hallazgo confirmado (incluida en el programa)."
+    "acmg": "los 84 genes en los que merece la pena actuar ante un hallazgo confirmado (incluida en el programa).",
+    "clinvar": "las variantes y su clasificación.",
+    "genes": "en qué gen cae cada predicción.",
+    "thousand_genomes": "con qué frecuencia aparece cada variante en la población; además sitúa ficheros de otro genoma de referencia.",
+    "gnomad_exomes": "con qué frecuencia aparece cada variante en la población (se prefiere a 1000 Genomes).",
+    "alphamissense": "predicciones de cambios de proteína dañinos (pestaña propia).",
+    "cadd": "puntuaciones de daño (pestaña propia y en cada resultado)."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -420,5 +450,40 @@
     "Disputed": "en disputa",
     "Refuted": "refutada",
     "No Known Disease Relationship": "sin relación conocida con enfermedad"
+  },
+  "base_used_in": {
+    "clinvar": "Salud (las variantes y su clasificación); más adelante, también Fármacos.",
+    "clingen_validity": "Salud (herencia y solidez de la relación gen-enfermedad en cada resultado).",
+    "orphanet": "Salud (nombres oficiales de las enfermedades en tu idioma).",
+    "genes": "Salud (en qué gen cae cada predicción de AlphaMissense o CADD).",
+    "thousand_genomes": "Salud (frecuencias para el semáforo de fiabilidad y situar ficheros de otro genoma de referencia); más adelante, Ascendencia y Riesgo poligénico.",
+    "gnomad_exomes": "Salud (frecuencias para el semáforo de fiabilidad).",
+    "alphamissense": "Salud (pestaña AlphaMissense y su puntuación en cada resultado).",
+    "cadd": "Salud (pestaña CADD y su puntuación en cada resultado)."
+  },
+  "base_about": {
+    "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
+    "clingen_validity": "ClinGen es un recurso financiado por los Institutos Nacionales de Salud de EE. UU. que define la relevancia clínica de genes y variantes, para la medicina de precisión y la investigación.",
+    "orphanet": "Orphanet reúne y mejora el conocimiento sobre las enfermedades raras, para mejorar el diagnóstico, la atención y el tratamiento de quienes las tienen.",
+    "genes": "La colección de secuencias de referencia del NCBI es un conjunto completo, sin duplicados y bien anotado de secuencias de referencia: ADN genómico, transcritos y proteínas.",
+    "thousand_genomes": "El proyecto 1000 Genomes creó un catálogo de la variación genética humana común a partir de personas que aceptaron compartir sus datos abiertamente.",
+    "gnomad_exomes": "gnomAD es un recurso creado por una coalición internacional de investigadores que reúne y armoniza datos de secuenciación de exomas y genomas de muchos proyectos grandes, y comparte datos resumidos con la comunidad científica.",
+    "alphamissense": "AlphaMissense es un modelo de inteligencia artificial que clasifica como probablemente patógenas o probablemente benignas las variantes que cambian un aminoácido de una proteína; publica predicciones para los 71 millones de cambios posibles de este tipo.",
+    "cadd": "CADD es una herramienta que puntúa lo dañinos que pueden ser los cambios de una letra, las inserciones y las deleciones del genoma humano."
+  },
+  "base_tab": {
+    "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
+    "alphamissense": "Cambios de un aminoácido de tu fichero que AlphaMissense predice como dañinos, solo en genes con una enfermedad probada (ClinGen) y solo si no son comunes. Son predicciones, no clasificaciones clínicas.",
+    "cadd": "Cambios de tu fichero con una puntuación CADD de 30 o más (el 0,1 % más dañino), solo en genes con una enfermedad probada (ClinGen), que no son comunes y que no están ya en ClinVar ni en AlphaMissense."
+  },
+  "prediction": {
+    "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; se muestran {{shown}} (genes de enfermedad, no comunes).",
+    "fair_intro": "Predicciones sobre variantes que no son raras o que vienen de secuenciación. Una predicción nunca es tan fiable como una clasificación clínica.",
+    "am_score": "AlphaMissense: {{score}} de 1",
+    "cadd_score": "CADD: {{score}} PHRED",
+    "am_headline": "AlphaMissense predice que este cambio de proteína es dañino ({{score}} de 1).",
+    "cadd_headline": "CADD puntúa este cambio como muy probablemente dañino ({{score}} PHRED).",
+    "protein": "Cambio de proteína",
+    "not_clinical": "Es una predicción hecha por ordenador, no una clasificación clínica."
   }
 }

@@ -9,7 +9,8 @@ import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitl
 
 /// Translation keys shared by the sources of the same family (clinvar_grch37 -> clinvar).
 export function family(id: string): string {
-  return id.startsWith("clinvar") ? "clinvar" : id.startsWith("orphanet") ? "orphanet" : id;
+  for (const f of ["clinvar", "orphanet", "alphamissense", "cadd", "genes"]) if (id.startsWith(f)) return f;
+  return id;
 }
 
 /// Sources worth showing: Orphanet only in the interface language.
@@ -147,7 +148,19 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
         </div>
       </CardHeader>
       <CardContent className="space-y-2 text-sm">
-        {!compact && <p className="text-muted-foreground">{t(`base_desc.${fam}`)}</p>}
+        {!compact && (
+          <div className="space-y-1.5">
+            <p className="text-muted-foreground">{t(`base_desc.${fam}`)}</p>
+            <p>
+              <span className="font-medium">{t("bases.used_in")}:</span> {t(`base_used_in.${fam}`)}
+            </p>
+            <p>
+              <span className="font-medium">{t("bases.creators_say")}:</span> <span className="italic">{t(`base_about.${fam}`)}</span>
+            </p>
+            {b.source.licence_note === "noncommercial" && <p className="text-xs text-muted-foreground">{t("bases.noncommercial")}</p>}
+            {b.source.approx_download_mb > 10000 && <p className="text-xs text-fair">{t("bases.huge", { size: formatBytes(b.source.approx_download_mb * 1e6, lng) })}</p>}
+          </div>
+        )}
         {!compact && notForFile && <p className="text-fair">{t("bases.not_for_file", { build: fileBuild })}</p>}
         {outdated && <p className="text-muted-foreground">{t("bases.outdated_desc")}</p>}
         {b.installed && !compact && (

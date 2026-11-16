@@ -94,12 +94,21 @@
     "importing": "Processing… {{lines}} lines",
     "outdated": "Needs processing again",
     "outdated_desc": "This version of the program stores this database differently. Update it to use it.",
-    "not_for_file": "Not used with your file ({{build}})."
+    "not_for_file": "Not used with your file ({{build}}).",
+    "used_in": "Used in",
+    "creators_say": "How its creators describe it",
+    "noncommercial": "Its licence allows only non-commercial use: you download it for yourself, the program does not distribute it.",
+    "huge": "Very large download ({{size}}). Make sure you have the space and time."
   },
   "base_desc": {
     "clingen_validity": "Which genes are proven to cause which diseases, how strong the evidence is and how they are inherited (dominant, recessive, X-linked).",
     "clinvar": "Variants and their clinical classification, by laboratories and expert panels. Only the clinically relevant entries are kept. There is one copy for each reference build: you only need the one that matches your file.",
-    "orphanet": "Official names of rare diseases in your language. Without it, disease names use the program's own translation."
+    "orphanet": "Official names of rare diseases in your language. Without it, disease names use the program's own translation.",
+    "genes": "Where each gene is on the genome. Small; needed to know which gene a prediction falls in.",
+    "thousand_genomes": "How often each variant appears in 2,504 people from 26 populations on five continents. Only variants seen at least a few times are kept.",
+    "gnomad_exomes": "How often each variant appears in the protein-coding part of the genome of 125,748 people. A very large download (63 GB) that takes hours to process; only the frequencies are kept (about 600 MB).",
+    "alphamissense": "A prediction, by artificial intelligence, of whether each possible change of one amino acid in a protein is harmful. Only the changes it predicts as harmful are kept.",
+    "cadd": "A score of how harmful each possible change of one DNA letter is likely to be. A very large download (85 GB) that takes hours to process; only the top 1 % (PHRED 20 or more) is kept."
   },
   "settings": {
     "title": "Settings",
@@ -131,12 +140,7 @@
     "chip_indels_one": "{{count}} disease position is reported by the chip only as an insertion or deletion (I/D). Each company uses those letters its own way, so it is not interpreted. Genes:",
     "chip_indels_other": "{{count}} disease positions are reported by the chip only as insertions or deletions (I/D). Each company uses those letters its own way, so they are not interpreted. Genes:",
     "tab_classic": "Classic markers",
-    "tab_disease": "Disease variants",
-    "tab_other": "Other associations",
-    "tab_poor": "Unreliable",
     "search": "Search gene or condition",
-    "disease_intro": "Variants that ClinVar classifies as pathogenic, likely pathogenic or disputed, read with reasonable reliability.",
-    "other_intro": "Risk factors, response to medicines and protective variants.",
     "poor_intro": "Results that are probably false alarms or cannot be read with confidence. They are shown so nothing is hidden; do not rely on them without a clinical test.",
     "empty": "Nothing here.",
     "stars_one": "ClinVar review status: {{count}} star of 4",
@@ -159,7 +163,10 @@
     "classic_intro": "Well-known markers, read directly from your genotype.",
     "sources_note": "Sources: ClinVar (NCBI), ClinGen, ACMG SF v3.3 (Lee et al., Genet Med 2025) and Orphanet (CC BY 4.0).",
     "clingen": "What ClinGen says about the gene",
-    "allele": "allele {{allele}}"
+    "allele": "allele {{allele}}",
+    "good_intro": "Results read with reasonable reliability: a well-reviewed classification and a variant that the file reads well. Even so, confirm anything relevant with a clinical test.",
+    "fair_intro": "Results with some doubt: only one laboratory has classified them, laboratories disagree, or the variant is uncommon for a chip.",
+    "optional_missing": "You can add more databases to the analysis: {{list}}."
   },
   "reliability": {
     "good": "Reliable",
@@ -174,7 +181,8 @@
     "drug_response": "Medicine response",
     "protective": "Protective",
     "other": "Association",
-    "classic": "Classic marker"
+    "classic": "Classic marker",
+    "prediction": "Prediction"
   },
   "interpretation": {
     "carrier": "One copy, in a gene where the disease usually needs two: you are probably a carrier, usually without symptoms. It matters for family planning.",
@@ -393,24 +401,46 @@
     "orphanet_it": "Orphanet (Italian names)",
     "orphanet_nl": "Orphanet (Dutch names)",
     "orphanet_pt": "Orphanet (Portuguese names)",
-    "orphanet_pl": "Orphanet (Polish names)"
+    "orphanet_pl": "Orphanet (Polish names)",
+    "genes_grch37": "Genes (NCBI RefSeq, GRCh37)",
+    "genes_grch38": "Genes (NCBI RefSeq, GRCh38)",
+    "thousand_genomes": "1000 Genomes",
+    "gnomad_exomes": "gnomAD exomes",
+    "alphamissense_grch37": "AlphaMissense (GRCh37)",
+    "alphamissense_grch38": "AlphaMissense (GRCh38)",
+    "cadd_grch37": "CADD (GRCh37)",
+    "cadd_grch38": "CADD (GRCh38)"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
     "clingen_validity": "Clinical Genome Resource (ClinGen)",
-    "orphanet": "Orphanet (INSERM, France)"
+    "orphanet": "Orphanet (INSERM, France)",
+    "genes": "NCBI RefSeq, published by the UCSC Genome Browser",
+    "thousand_genomes": "International Genome Sample Resource (1000 Genomes Project)",
+    "gnomad_exomes": "Broad Institute",
+    "alphamissense": "Google DeepMind",
+    "cadd": "University of Washington, HudsonAlpha Institute and Berlin Institute of Health"
   },
   "base_licence": {
     "clinvar": "public domain",
     "clingen_validity": "CC0 1.0",
-    "orphanet": "CC BY 4.0"
+    "orphanet": "CC BY 4.0",
+    "genes": "free use",
+    "thousand_genomes": "free use, no restrictions",
+    "gnomad_exomes": "CC0 1.0",
+    "alphamissense": "CC BY-NC-SA 4.0 (non-commercial)",
+    "cadd": "free for non-commercial use"
   },
   "base_role": {
-    "clinvar_grch37": "the variants and their classification.",
-    "clinvar_grch38": "the variants and their classification.",
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
     "orphanet": "official disease names in your language.",
-    "acmg": "the 84 genes where a confirmed finding is worth acting on (included in the program)."
+    "acmg": "the 84 genes where a confirmed finding is worth acting on (included in the program).",
+    "clinvar": "the variants and their classification.",
+    "genes": "which gene each prediction falls in.",
+    "thousand_genomes": "how often each variant appears in the population; it also places files on other reference builds.",
+    "gnomad_exomes": "how often each variant appears in the population (preferred over 1000 Genomes).",
+    "alphamissense": "predictions of harmful protein changes (own tab).",
+    "cadd": "harm scores (own tab, and in every result)."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -420,5 +450,40 @@
     "Disputed": "disputed",
     "Refuted": "refuted",
     "No Known Disease Relationship": "no known disease relationship"
+  },
+  "base_used_in": {
+    "clinvar": "Health (the variants and their classification); later also Medicines.",
+    "clingen_validity": "Health (inheritance and gene-disease evidence in every result).",
+    "orphanet": "Health (official disease names in your language).",
+    "genes": "Health (which gene each AlphaMissense or CADD prediction falls in).",
+    "thousand_genomes": "Health (frequencies for the reliability traffic light, and placing files on other reference builds); later Ancestry and Polygenic risk.",
+    "gnomad_exomes": "Health (frequencies for the reliability traffic light).",
+    "alphamissense": "Health (AlphaMissense tab, and its score in every result).",
+    "cadd": "Health (CADD tab, and its score in every result)."
+  },
+  "base_about": {
+    "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
+    "clingen_validity": "ClinGen is a resource funded by the U.S. National Institutes of Health that defines how clinically relevant genes and variants are, for precision medicine and research.",
+    "orphanet": "Orphanet gathers and improves knowledge about rare diseases, to improve the diagnosis, care and treatment of the people who have them.",
+    "genes": "The NCBI Reference Sequence collection is a complete, non-redundant and well-annotated set of reference sequences: genomic DNA, transcripts and proteins.",
+    "thousand_genomes": "The 1000 Genomes Project built a catalogue of common human genetic variation from people who agreed to share their data openly.",
+    "gnomad_exomes": "gnomAD is a resource built by an international coalition of researchers that brings together and harmonises exome and genome sequencing data from many large projects, and shares summary data with the scientific community.",
+    "alphamissense": "AlphaMissense is an artificial intelligence model that classifies the variants that change one amino acid of a protein as likely pathogenic or likely benign; it publishes predictions for all 71 million possible changes of this kind.",
+    "cadd": "CADD is a tool that scores how harmful single-letter changes, insertions and deletions in the human genome are likely to be."
+  },
+  "base_tab": {
+    "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
+    "alphamissense": "Changes of one amino acid in your file that AlphaMissense predicts as harmful, only in genes with a proven disease (ClinGen) and only if they are not common. They are predictions, not clinical classifications.",
+    "cadd": "Changes in your file with a CADD score of 30 or more (the 0.1 % most harmful), only in genes with a proven disease (ClinGen), not common, and not already in ClinVar or AlphaMissense."
+  },
+  "prediction": {
+    "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{shown}} shown (disease genes, not common).",
+    "fair_intro": "Predictions on variants that are not rare, or read from sequencing. A prediction is never as reliable as a clinical classification.",
+    "am_score": "AlphaMissense: {{score}} of 1",
+    "cadd_score": "CADD: {{score}} PHRED",
+    "am_headline": "AlphaMissense predicts this protein change is harmful ({{score}} of 1).",
+    "cadd_headline": "CADD scores this change as very likely harmful ({{score}} PHRED).",
+    "protein": "Protein change",
+    "not_clinical": "This is a computer prediction, not a clinical classification."
   }
 }

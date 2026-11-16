@@ -205,7 +205,7 @@ pub fn parse_rsid(s: &str) -> Option<u32> {
     digits.parse().ok()
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Serialize, Deserialize)]
 pub enum Build {
     GRCh36,
     GRCh37,

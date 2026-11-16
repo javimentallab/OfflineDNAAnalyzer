@@ -1,6 +1,10 @@
 //! Public databases: catalogue, download from the original sources, import and storage.
 
+pub mod big;
+pub mod bgzf;
 pub mod catalog;
+pub mod genes;
+pub mod postable;
 pub mod download;
 pub mod import;
 pub mod store;

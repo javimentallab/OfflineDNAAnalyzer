@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { FileUp, Loader2, Printer, Search } from "lucide-react";
-import { api, isUiError, type ClassicResult, type Finding } from "@/lib/api";
+import { api, isUiError, type ClassicResult, type Finding, type GeneDisease, type Prediction } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import {
@@ -20,7 +20,7 @@ import {
 } from "@/components/ui";
 import { NoticeBanner, NoticeText } from "@/components/Notice";
 import { ConditionList, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
-import { BaseCard } from "@/pages/Bases";
+import { BaseCard, family } from "@/pages/Bases";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
@@ -68,15 +68,24 @@ export default function HealthPage() {
     f.conditions.some((c) => c.en.toLowerCase().includes(q) || conditionLabel(c, t).text.toLowerCase().includes(q)) ||
     `rs${f.rsid}` === q;
   const findings = (health?.findings ?? []).filter(match);
-  const disease = findings
-    .filter((f) => f.reliability !== "poor" && DISEASE.includes(f.category))
-    .sort((a, b) => INTERPRETATION_ORDER.indexOf(a.interpretation) - INTERPRETATION_ORDER.indexOf(b.interpretation));
-  const other = findings.filter((f) => f.reliability !== "poor" && !DISEASE.includes(f.category));
-  const poor = findings.filter((f) => f.reliability === "poor");
+  const matchPrediction = (p: Prediction) =>
+    !q ||
+    p.genes.some((g) => g.toLowerCase().includes(q)) ||
+    p.conditions.some((c) => c.en.toLowerCase().includes(q) || conditionLabel(c, t).text.toLowerCase().includes(q)) ||
+    `rs${p.rsid}` === q;
+  // One tab per reliability level; what kind of result it is goes in a tag on the card.
+  const order = (f: Finding) => (DISEASE.includes(f.category) ? 0 : 10) + INTERPRETATION_ORDER.indexOf(f.interpretation);
+  const byReliability = (r: string) => findings.filter((f) => f.reliability === r).sort((a, b) => order(a) - order(b));
+  const good = byReliability("good");
+  const fair = byReliability("fair");
+  const poor = byReliability("poor");
   const classic = (health?.classic ?? []).filter(
     (c) => !q || c.gene.toLowerCase().includes(q) || t(`classic.${c.id}.title`).toLowerCase().includes(q),
   );
   const orphanetBase = health?.orphanet_available ? bases.find((b) => b.source.id === health.orphanet_available) : undefined;
+  const suffix = build === "GRCh38" ? "grch38" : "grch37";
+  const optionalIds = ["thousand_genomes", "gnomad_exomes", `alphamissense_${suffix}`, `cadd_${suffix}`, `genes_${suffix}`];
+  const optionalMissing = bases.filter((b) => optionalIds.includes(b.source.id) && !b.current);
   const unusedInstalled = bases.filter(
     (b) => b.installed && b.source.section === "health" && !health?.bases_used.some((u) => u.id === b.source.id) && !b.source.language,
   );
@@ -171,7 +180,7 @@ export default function HealthPage() {
                 <p key={u.id}>
                   <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
                   {": "}
-                  {t(`base_role.${u.id.startsWith("orphanet") ? "orphanet" : u.id}`)}
+                  {t(`base_role.${family(u.id)}`)}
                 </p>
               ))}
               <p>
@@ -179,6 +188,14 @@ export default function HealthPage() {
                 {": "}
                 {t("base_role.acmg")}
               </p>
+              {optionalMissing.length > 0 && (
+                <p className="no-print text-muted-foreground">
+                  {t("health.optional_missing", { list: optionalMissing.map((b) => t(`base_name.${b.source.id}`)).join(", ") })}{" "}
+                  <Button variant="link" size="sm" className="h-auto" onClick={() => setPage("bases")}>
+                    {t("nav.bases")}
+                  </Button>
+                </p>
+              )}
               {unusedInstalled.map((b) => (
                 <p key={b.source.id} className="text-muted-foreground">
                   {t("health.base_unused", { name: t(`base_name.${b.source.id}`), build: build ?? "" })}
@@ -193,54 +210,110 @@ export default function HealthPage() {
             </CardContent>
           </Card>
 
-          <Tabs defaultValue="classic">
-            <div className="no-print flex flex-wrap items-center justify-between gap-3">
-              <TabsList>
-                <TabsTrigger value="classic">
-                  {t("health.tab_classic")} <Badge variant="secondary">{classic.length}</Badge>
-                </TabsTrigger>
-                <TabsTrigger value="disease">
-                  {t("health.tab_disease")} <Badge variant="secondary">{disease.length}</Badge>
-                </TabsTrigger>
-                <TabsTrigger value="other">
-                  {t("health.tab_other")} <Badge variant="secondary">{other.length}</Badge>
-                </TabsTrigger>
-                <TabsTrigger value="poor">
-                  {t("health.tab_poor")} <Badge variant="secondary">{poor.length}</Badge>
-                </TabsTrigger>
-              </TabsList>
-              <div className="relative w-64">
-                <Search className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
-                <Input className="pl-8" placeholder={t("health.search")} value={query} onChange={(e) => setQuery(e.target.value)} />
-              </div>
+          <div className="no-print flex justify-end">
+            <div className="relative w-64">
+              <Search className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
+              <Input className="pl-8" placeholder={t("health.search")} value={query} onChange={(e) => setQuery(e.target.value)} />
             </div>
-            <TabsContent value="classic" className="space-y-3">
-              <p className="text-sm text-muted-foreground">{t("health.classic_intro")}</p>
-              {classic.map((c) => (
-                <ClassicCard key={c.id} c={c} />
-              ))}
+          </div>
+          {/* One tab per database that produces results; each one has its own sub-tabs. */}
+          <Tabs defaultValue="clinvar">
+            <TabsList className="no-print">
+              <TabsTrigger value="clinvar">ClinVar</TabsTrigger>
+              {health.alphamissense.installed && <TabsTrigger value="alphamissense">AlphaMissense</TabsTrigger>}
+              {health.cadd.installed && <TabsTrigger value="cadd">CADD</TabsTrigger>}
+            </TabsList>
+            <TabsContent value="clinvar">
+              <p className="mb-3 text-sm text-muted-foreground">{t("base_tab.clinvar")}</p>
+              <Tabs defaultValue="good">
+                <TabsList className="no-print">
+                  <TabsTrigger value="good">
+                    {t("reliability.good")} <Badge variant="secondary">{good.length}</Badge>
+                  </TabsTrigger>
+                  <TabsTrigger value="fair">
+                    {t("reliability.fair")} <Badge variant="secondary">{fair.length}</Badge>
+                  </TabsTrigger>
+                  <TabsTrigger value="poor">
+                    {t("reliability.poor")} <Badge variant="secondary">{poor.length}</Badge>
+                  </TabsTrigger>
+                  <TabsTrigger value="classic">
+                    {t("health.tab_classic")} <Badge variant="secondary">{classic.length}</Badge>
+                  </TabsTrigger>
+                </TabsList>
+                <TabsContent value="classic" className="space-y-3">
+                  <p className="text-sm text-muted-foreground">{t("health.classic_intro")}</p>
+                  {classic.map((c) => (
+                    <ClassicCard key={c.id} c={c} />
+                  ))}
+                </TabsContent>
+                <TabsContent value="good" className="space-y-3">
+                  <p className="text-sm text-muted-foreground">{t("health.good_intro")}</p>
+                  {good.length === 0 && <Empty />}
+                  {good.map((f) => (
+                    <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />
+                  ))}
+                </TabsContent>
+                <TabsContent value="fair" className="space-y-3">
+                  <p className="text-sm text-muted-foreground">{t("health.fair_intro")}</p>
+                  {fair.length === 0 && <Empty />}
+                  {fair.map((f) => (
+                    <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />
+                  ))}
+                </TabsContent>
+                <TabsContent value="poor" className="space-y-3">
+                  <p className="text-sm text-muted-foreground">{t("health.poor_intro")}</p>
+                  {poor.length === 0 && <Empty />}
+                  {poor.map((f) => (
+                    <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />
+                  ))}
+                </TabsContent>
+              </Tabs>
             </TabsContent>
-            <TabsContent value="disease" className="space-y-3">
-              <p className="text-sm text-muted-foreground">{t("health.disease_intro")}</p>
-              {disease.length === 0 && <Empty />}
-              {disease.map((f) => (
-                <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />
-              ))}
-            </TabsContent>
-            <TabsContent value="other" className="space-y-3">
-              <p className="text-sm text-muted-foreground">{t("health.other_intro")}</p>
-              {other.length === 0 && <Empty />}
-              {other.map((f) => (
-                <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />
-              ))}
-            </TabsContent>
-            <TabsContent value="poor" className="space-y-3">
-              <p className="text-sm text-muted-foreground">{t("health.poor_intro")}</p>
-              {poor.length === 0 && <Empty />}
-              {poor.map((f) => (
-                <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />
-              ))}
-            </TabsContent>
+            {(["alphamissense", "cadd"] as const).map((src) => {
+              const summary = health[src];
+              if (!summary.installed) return null;
+              const items = (health.predictions ?? []).filter(
+                (p) => (src === "cadd" ? p.source === "cadd" : p.source === "alpha_missense") && matchPrediction(p),
+              );
+              const fairP = items.filter((p) => p.reliability !== "poor");
+              const poorP = items.filter((p) => p.reliability === "poor");
+              return (
+                <TabsContent key={src} value={src} className="space-y-3">
+                  <p className="text-sm text-muted-foreground">{t(`base_tab.${src}`)}</p>
+                  <p className="text-sm">
+                    {t("prediction.summary", {
+                      sites: formatNumber(summary.sites, lng),
+                      flagged: formatNumber(summary.flagged, lng),
+                      shown: formatNumber(items.length, lng),
+                    })}
+                  </p>
+                  <Tabs defaultValue="fair">
+                    <TabsList className="no-print">
+                      <TabsTrigger value="fair">
+                        {t("reliability.fair")} <Badge variant="secondary">{fairP.length}</Badge>
+                      </TabsTrigger>
+                      <TabsTrigger value="poor">
+                        {t("reliability.poor")} <Badge variant="secondary">{poorP.length}</Badge>
+                      </TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="fair" className="space-y-3">
+                      <p className="text-sm text-muted-foreground">{t("prediction.fair_intro")}</p>
+                      {fairP.length === 0 && <Empty />}
+                      {fairP.map((p) => (
+                        <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />
+                      ))}
+                    </TabsContent>
+                    <TabsContent value="poor" className="space-y-3">
+                      <p className="text-sm text-muted-foreground">{t("health.poor_intro")}</p>
+                      {poorP.length === 0 && <Empty />}
+                      {poorP.map((p) => (
+                        <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />
+                      ))}
+                    </TabsContent>
+                  </Tabs>
+                </TabsContent>
+              );
+            })}
           </Tabs>
           <p className="text-xs text-muted-foreground">{t("health.sources_note")}</p>
         </>
@@ -255,7 +328,8 @@ function Empty() {
 }
 
 function FindingCard({ f }: { f: Finding }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
   const clingen = f.gene_validity.filter((g) => !["Refuted", "No Known Disease Relationship"].includes(g.classification)).slice(0, 4);
   return (
     <ResultCard
@@ -281,29 +355,27 @@ function FindingCard({ f }: { f: Finding }) {
           variant: `${f.rsid ? `rs${f.rsid} · ` : ""}${f.chrom}:${f.pos} ${f.reference}>${f.alternate}`,
           stars: f.stars,
           frequency: f.allele_frequency,
+          frequencySource: f.frequency_source,
         },
       ]}
       details={
         <>
+          {(f.alphamissense !== null || f.cadd !== null) && (
+            <p className="text-xs text-muted-foreground">
+              {[
+                f.alphamissense !== null && t("prediction.am_score", { score: formatNumber(f.alphamissense, lng) }),
+                f.cadd !== null && t("prediction.cadd_score", { score: formatNumber(f.cadd, lng) }),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          )}
           {f.inheritance.length > 0 && (
             <p className="text-xs text-muted-foreground">
               {t("health.inheritance")}: {f.inheritance.map((m) => t(`moi.${m}`, { defaultValue: m })).join(", ")}
             </p>
           )}
-          {clingen.length > 0 && (
-            <div className="text-xs text-muted-foreground">
-              <span>{t("health.clingen")}:</span>
-              <ul className="list-disc pl-5">
-                {clingen.map((g, i) => (
-                  <li key={i}>
-                    {conditionLabel(g.disease, t).text} — {t(`clingen.${g.classification}`, { defaultValue: g.classification })}
-                    {g.moi ? `, ${t(`moi.${g.moi}`, { defaultValue: g.moi })}` : ""}
-                    {f.genes.length > 1 ? ` (${g.gene})` : ""}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <ClinGenList items={clingen} several={f.genes.length > 1} />
           {f.reasons.length > 0 && (
             <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
               {f.reasons.map((r) => (
@@ -353,6 +425,81 @@ function ClassicCard({ c }: { c: ClassicResult }) {
         ) : undefined
       }
       clinvarIds={c.clinvar.map((x) => x.variation_id).filter((x): x is number => x !== null)}
+    />
+  );
+}
+
+function ClinGenList({ items, several }: { items: GeneDisease[]; several: boolean }) {
+  const { t } = useTranslation();
+  if (items.length === 0) return null;
+  return (
+    <div className="text-xs text-muted-foreground">
+      <span>{t("health.clingen")}:</span>
+      <ul className="list-disc pl-5">
+        {items.map((g, i) => (
+          <li key={i}>
+            {conditionLabel(g.disease, t).text} — {t(`clingen.${g.classification}`, { defaultValue: g.classification })}
+            {g.moi ? `, ${t(`moi.${g.moi}`, { defaultValue: g.moi })}` : ""}
+            {several ? ` (${g.gene})` : ""}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function PredictionCard({ p }: { p: Prediction }) {
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
+  const clingen = p.gene_validity.filter((g) => !["Refuted", "No Known Disease Relationship"].includes(g.classification)).slice(0, 4);
+  const am = p.source === "alpha_missense";
+  return (
+    <ResultCard
+      title={p.genes.join(", ")}
+      mono
+      badges={
+        <>
+          <ReliabilityBadge r={p.reliability} />
+          <Badge variant="secondary">{t("category.prediction")}</Badge>
+        </>
+      }
+      subtitle={<ConditionList conditions={p.conditions} />}
+      headline={`${
+        am
+          ? t("prediction.am_headline", { score: formatNumber(p.alphamissense ?? 0, lng) })
+          : t("prediction.cadd_headline", { score: formatNumber(p.cadd ?? 0, lng) })
+      } ${t(`interpretation.${p.interpretation}`)}`}
+      rows={[
+        {
+          genotype: p.genotype,
+          zygosity: t(`zygosity.${p.zygosity}`),
+          variant: `${p.rsid ? `rs${p.rsid} · ` : ""}${p.chrom}:${p.pos} ${p.reference}>${p.alternate}`,
+          scoreLabel: am ? t("prediction.protein") : "CADD PHRED",
+          score: am ? (p.protein_change ?? "—").replace(":", " · ") : formatNumber(p.cadd ?? 0, lng),
+          frequency: p.allele_frequency,
+          frequencySource: p.frequency_source,
+        },
+      ]}
+      details={
+        <>
+          {am && p.cadd !== null && <p className="text-xs text-muted-foreground">{t("prediction.cadd_score", { score: formatNumber(p.cadd, lng) })}</p>}
+          {!am && p.alphamissense !== null && (
+            <p className="text-xs text-muted-foreground">{t("prediction.am_score", { score: formatNumber(p.alphamissense, lng) })}</p>
+          )}
+          {p.inheritance.length > 0 && (
+            <p className="text-xs text-muted-foreground">
+              {t("health.inheritance")}: {p.inheritance.map((m) => t(`moi.${m}`, { defaultValue: m })).join(", ")}
+            </p>
+          )}
+          <ClinGenList items={clingen} several={p.genes.length > 1} />
+          <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+            <li>{t("prediction.not_clinical")}</li>
+            {p.reasons.map((r) => (
+              <li key={r}>{t(`reason.${r}`)}</li>
+            ))}
+          </ul>
+        </>
+      }
     />
   );
 }
