@@ -201,12 +201,12 @@ export function FollowBanner({ gene, onStop }: { gene: string | null; onStop: ()
 
 /// Tab name in yellow when the followed gene has results there.
 export function Hl({ on, children }: { on: boolean; children: React.ReactNode }) {
-  return <span className={on ? "font-semibold text-yellow-600 dark:text-yellow-300" : undefined}>{children}</span>;
+  return <span className={on ? "text-yellow-600 dark:text-yellow-300" : undefined}>{children}</span>;
 }
 
 /// Result count on a tab: yellow digits, zero without colour.
 export function Count({ n }: { n: number }) {
-  return <span className={n > 0 ? "px-1 font-bold text-yellow-600 dark:text-yellow-300" : "px-1 text-muted-foreground"}>{n}</span>;
+  return <span className={n > 0 ? "ml-1 text-yellow-600 dark:text-yellow-300" : "ml-1 text-muted-foreground"}>{n}</span>;
 }
 
 /// A section closed by default, at the bottom of the page; open when printing.

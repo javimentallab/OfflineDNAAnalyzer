@@ -2,7 +2,7 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
-import { api, isUiError, type DrugRecommendation, type GeneCall } from "@/lib/api";
+import { api, isUiError, type DrugRecommendation, type DrugsReport, type GeneCall } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
@@ -34,6 +34,11 @@ const STRENGTHS = ["Strong", "Moderate", "Optional", "No Recommendation"];
 const RELIABILITY = ["good", "fair", "poor"] as const;
 
 /// CPIC phenotype names, translated when known.
+/// Allele names, with "Reference" (no change from the reference sequence) translated.
+function alleleLabel(n: string | null, t: (k: string) => string): string {
+  return (n ?? "").replace(/Reference/g, t("drugs.reference_allele"));
+}
+
 function phenotypeLabel(p: string | null, t: (k: string, o?: Record<string, unknown>) => string): string {
   if (!p) return "—";
   return t(`cpic_pheno.${p}`, { defaultValue: p });
@@ -89,7 +94,6 @@ export default function DrugsPage() {
   const hasGene = (genes: string[]) => !followed || genes.includes(followed);
   const findings = (drugs?.findings ?? []).filter((f) => hasGene(f.genes) && (!q || f.genes.some((g) => g.toLowerCase().includes(q)) || f.conditions.some((c) => c.en.toLowerCase().includes(q))));
   const recs = (drugs?.cpic.recommendations ?? []).filter((r) => hasGene(r.genes) && (!q || r.drug.toLowerCase().includes(q) || r.genes.some((g) => g.toLowerCase().includes(q))));
-  const calls = (drugs?.cpic.calls ?? []).filter((c) => hasGene([c.gene]) && (!q || c.gene.toLowerCase().includes(q)));
   const geneList = (drugs?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q)));
   const GENE_TABS: { tab: GeneTab; base: string; label: string }[] = [
     { tab: "thousand_genomes", base: "thousand_genomes", label: "1000 Genomes" },
@@ -104,7 +108,7 @@ export default function DrugsPage() {
     const has = (g: string, tab: string): boolean => {
       if (!drugs) return false;
       if (tab === "clinvar") return drugs.findings.some((f) => f.genes.includes(g));
-      if (tab === "cpic") return drugs.cpic.calls.some((c) => c.gene === g) || drugs.cpic.recommendations.some((r) => r.genes.includes(g));
+      if (tab === "cpic") return drugs.cpic.recommendations.some((r) => r.genes.includes(g));
       return genesFor(tab as GeneTab, drugs.genes).some((x) => x.symbol === g);
     };
     const tabs = [{ tab: "cpic", label: "CPIC" }, { tab: "clinvar", label: "ClinVar" }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
@@ -115,10 +119,10 @@ export default function DrugsPage() {
   const newBases = drugs ? bases.filter((b) => b.current && optionalIds.includes(b.source.id) && !drugs.bases_used.some((u) => u.id === b.source.id)) : [];
 
   const tabsTop: [string, string, number][] = [
-    ["cpic", "CPIC", recs.length + calls.length],
-    ["clinvar", "ClinVar", findings.length],
+    ["cpic", "CPIC", recs.length],
     ["dpwg", "DPWG", 0],
     ["clinpgx", "ClinPGx", 0],
+    ["clinvar", "ClinVar", findings.length],
     ...GENE_TABS.map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as [string, string, number]),
   ];
 
@@ -156,11 +160,8 @@ export default function DrugsPage() {
                 {!drugs.cpic_installed ? (
                   <NeedBase id="cpic" />
                 ) : (
-                  <Tabs defaultValue="genes">
+                  <Tabs defaultValue="Strong">
                     <TabsList className="no-print">
-                      <TabsTrigger value="genes">
-                        <Hl on={!!followed && calls.length > 0}>{t("drugs.your_genes")}</Hl> <Count n={calls.length} />
-                      </TabsTrigger>
                       {STRENGTHS.map((s) => {
                         const n = recs.filter((r) => r.classification === s).length;
                         return (
@@ -170,40 +171,9 @@ export default function DrugsPage() {
                         );
                       })}
                     </TabsList>
-                    <TabsContent value="genes" className="space-y-3">
-                      <p className="text-sm text-muted-foreground">{t("drugs.genes_intro")}</p>
-                      <Tabs defaultValue="good">
-                        <TabsList className="no-print">
-                          {RELIABILITY.map((r) => {
-                            const n = calls.filter((c) => c.reliability === r).length;
-                            return (
-                              <TabsTrigger key={r} value={r}>
-                                <Hl on={!!followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
-                              </TabsTrigger>
-                            );
-                          })}
-                        </TabsList>
-                        {RELIABILITY.map((r) => (
-                          <TabsContent key={r} value={r} className="space-y-3">
-                            {calls.filter((c) => c.reliability === r).length === 0 && <Empty />}
-                            {calls
-                              .filter((c) => c.reliability === r)
-                              .map((c) => (
-                                <GeneCallCard key={c.gene} c={c} />
-                              ))}
-                          </TabsContent>
-                        ))}
-                      </Tabs>
-                    </TabsContent>
                     {STRENGTHS.map((s) => (
                       <TabsContent key={s} value={s} className="space-y-3">
-                        <p className="text-sm text-muted-foreground">{t(`strength_intro.${s}`)}</p>
-                        {recs.filter((r) => r.classification === s).length === 0 && <Empty />}
-                        {recs
-                          .filter((r) => r.classification === s)
-                          .map((r, i) => (
-                            <RecommendationCard key={`${r.drug}-${r.population}-${i}`} r={r} />
-                          ))}
+                        <CpicList recs={recs} strength={s} calls={drugs.cpic.calls} />
                       </TabsContent>
                     ))}
                   </Tabs>
@@ -264,12 +234,14 @@ export default function DrugsPage() {
               })}
             </Tabs>
           </FollowContext.Provider>
+          <DrugsPrint drugs={drugs} geneTabs={GENE_TABS} />
 
           <Fold title={t("drugs.coverage_title")}>
             <CardHeader>
               <CardDescription>{t("drugs.coverage", { total: formatNumber(drugs.drug_total, lng), found: formatNumber(drugs.findings.length, lng) })}</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-2 text-sm">
+            <CardContent className="space-y-3 text-sm">
+              {drugs.cpic_installed && <CpicCoverage calls={drugs.cpic.calls} recs={drugs.cpic.recommendations} />}
               <p>{t("drugs.chip_limits")}</p>
               {drugs.matched_by_rsid && <p className="text-muted-foreground">{t("health.by_rsid")}</p>}
             </CardContent>
@@ -306,56 +278,180 @@ function NeedBase({ id }: { id: string }) {
   );
 }
 
-function GeneCallCard({ c }: { c: GeneCall }) {
+/// Recommendations of one CPIC strength, most reliable readings first.
+function CpicList({ recs, strength, calls }: { recs: DrugRecommendation[]; strength: string; calls: GeneCall[] }) {
   const { t } = useTranslation();
-  const readable = c.diplotype !== null;
+  const rank = { good: 0, fair: 1, poor: 2 } as const;
+  const list = recs.filter((r) => r.classification === strength).sort((a, b) => rank[a.reliability] - rank[b.reliability]);
   return (
-    <ResultCard
-      title={c.gene}
-      genes={[c.gene]}
-      mono
-      badges={<ReliabilityBadge r={c.reliability} />}
-      subtitle={readable ? t("drugs.diplotype", { diplotype: c.diplotype }) : undefined}
-      headline={readable ? phenotypeLabel(c.phenotype, t) + (c.activity_score ? ` · ${t("drugs.activity", { score: c.activity_score })}` : "") : t(`call_note.${c.notes[0] ?? "no_positions_read"}`)}
-      rows={[]}
-      details={
-        <>
-          {c.alleles.length > 0 && (
-            <ul className="list-disc pl-5 text-xs">
-              {c.alleles.map((a, i) => (
-                <li key={i}>
-                  <span className="font-mono">{a.name}</span>: {t(`allele_function.${a.function}`, { defaultValue: a.function })}
-                  {a.activity && a.activity !== "n/a" ? ` (${t("drugs.activity", { score: a.activity })})` : ""}
-                </li>
-              ))}
-            </ul>
-          )}
-          {c.positions_total > 0 && <p className="text-xs text-muted-foreground">{t("drugs.positions", { read: c.positions_read, total: c.positions_total })}</p>}
-          {c.notes.length > 0 && readable && (
-            <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
-              {c.notes.map((n) => (
-                <li key={n}>{t(`call_note.${n}`)}</li>
-              ))}
-            </ul>
-          )}
-          {c.missing.length > 0 && (
-            <p className="text-xs text-muted-foreground">
-              {t("drugs.missing", { count: c.missing.length })} <span className="font-mono">{c.missing.slice(0, 12).join(", ")}{c.missing.length > 12 ? "…" : ""}</span>
-            </p>
-          )}
-          {c.consultation && <p className="text-xs">{c.consultation}</p>}
-          <AlsoIn genes={[c.gene]} current="cpic" />
-        </>
-      }
-    />
+    <>
+      <p className="text-sm text-muted-foreground">{t(`strength_intro.${strength}`)}</p>
+      {list.length === 0 && <Empty />}
+      {list.map((r, i) => (
+        <RecommendationCard key={`${r.drug}-${r.population}-${i}`} r={r} calls={calls} />
+      ))}
+    </>
   );
 }
 
-function RecommendationCard({ r }: { r: DrugRecommendation }) {
+/// What your file says of each CPIC gene, including the ones a chip cannot read.
+function CpicCoverage({ calls, recs }: { calls: GeneCall[]; recs: DrugRecommendation[] }) {
   const { t } = useTranslation();
+  return (
+    <div className="space-y-1">
+      <p className="font-medium">{t("drugs.cpic_genes")}</p>
+      <ul className="space-y-1">
+        {calls.map((c) => {
+          const used = recs.some((r) => r.genes.includes(c.gene));
+          return (
+            <li key={c.gene} className="text-xs">
+              <span className="font-mono font-medium">{c.gene}</span>
+              {": "}
+              {c.diplotype ? (
+                <>
+                  {phenotypeLabel(c.phenotype, t)} ({alleleLabel(c.diplotype, t)}) · {t("drugs.positions", { read: c.positions_read, total: c.positions_total })}
+                  {!used && <span className="text-muted-foreground"> · {t("drugs.no_recommendation_for_result")}</span>}
+                </>
+              ) : (
+                <span className="text-muted-foreground">{t(`call_note.${c.notes[0] ?? "no_positions_read"}`)}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/// How a gene was read: its alleles, the positions read and why it may be doubtful.
+function GeneReading({ c }: { c: GeneCall }) {
+  const { t } = useTranslation();
+  // Open when printing, so the report has everything.
+  const ref = React.useRef<HTMLDetailsElement>(null);
+  React.useEffect(() => {
+    const open = () => ref.current?.setAttribute("open", "");
+    window.addEventListener("beforeprint", open);
+    return () => window.removeEventListener("beforeprint", open);
+  }, []);
+  return (
+    <details ref={ref} className="rounded-md border p-2 text-xs">
+      <summary className="cursor-pointer">
+        <span className="font-mono font-medium">{c.gene}</span> · {t("drugs.diplotype", { diplotype: alleleLabel(c.diplotype, t) })} · {phenotypeLabel(c.phenotype, t)}
+        {c.activity_score ? ` · ${t("drugs.activity", { score: c.activity_score })}` : ""} · {t("drugs.positions", { read: c.positions_read, total: c.positions_total })}{" "}
+        <span className="text-muted-foreground">({t("drugs.how_read")})</span>
+      </summary>
+      <div className="mt-1 space-y-1">
+      <ul className="list-disc pl-5">
+      {c.alleles.map((a, i) => (
+          <li key={i}>
+            <span className="font-mono">{alleleLabel(a.name, t)}</span>: {t(`allele_function.${a.function}`, { defaultValue: a.function })}
+          </li>
+        ))}
+      </ul>
+      {c.notes.map((n) => (
+        <p key={n} className="text-muted-foreground">
+          {t(`call_note.${n}`)}
+        </p>
+      ))}
+      {c.missing.length > 0 && (
+        <p className="text-muted-foreground">
+          {t("drugs.missing", { count: c.missing.length })}{" "}
+          <span className="font-mono">
+            {c.missing.slice(0, 12).join(", ")}
+            {c.missing.length > 12 ? "…" : ""}
+          </span>
+        </p>
+      )}
+      {c.consultation && <p>{c.consultation}</p>}
+      </div>
+    </details>
+  );
+}
+
+/// The whole analysis, base by base, for printing or saving as PDF.
+function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: GeneTab; base: string; label: string }[] }) {
+  const { t } = useTranslation();
+  const section = (title: string, intro: string, children: React.ReactNode) => (
+    <section className="space-y-3 pt-4">
+      <h2 className="border-b pb-1 text-xl font-semibold">{title}</h2>
+      <p className="text-sm">{intro}</p>
+      {children}
+    </section>
+  );
+  const sub = (title: string, count: number, children: React.ReactNode) => (
+    <div className="space-y-2">
+      <h3 className="text-base font-semibold">
+        {title} ({count})
+      </h3>
+      {count === 0 ? <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p> : children}
+    </div>
+  );
+  const recs = drugs.cpic.recommendations;
+  return (
+    <div className="print-only space-y-4">
+      {section(
+        "CPIC",
+        t("drugs.cpic_intro"),
+        !drugs.cpic_installed ? (
+          <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+        ) : (
+          STRENGTHS.map((s) => (
+            <React.Fragment key={s}>
+              {sub(
+                t(`strength.${s}`),
+                recs.filter((r) => r.classification === s).length,
+                <CpicList recs={recs} strength={s} calls={drugs.cpic.calls} />,
+              )}
+            </React.Fragment>
+          ))
+        ),
+      )}
+      {(["dpwg", "clinpgx"] as const).map((tab) => (
+        <React.Fragment key={tab}>{section(tab === "dpwg" ? "DPWG" : "ClinPGx", t(`drugs.${tab}_intro`), <p className="text-sm text-muted-foreground">{t("drugs.coming")}</p>)}</React.Fragment>
+      ))}
+      {section(
+        "ClinVar",
+        t("drugs.clinvar_intro"),
+        RELIABILITY.map((r) => {
+          const list = drugs.findings.filter((f) => f.reliability === r);
+          return (
+            <React.Fragment key={r}>
+              {sub(
+                t(`reliability.${r}`),
+                list.length,
+                list.map((f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />),
+              )}
+            </React.Fragment>
+          );
+        }),
+      )}
+      {geneTabs.map(({ tab, label }) => {
+        const list = genesFor(tab, drugs.genes);
+        return (
+          <React.Fragment key={tab}>
+            {section(
+              label,
+              t(`base_tab.${tab}`),
+              list.length === 0 ? (
+                <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p>
+              ) : (
+                list.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} onFollow={() => {}} interpretations={new Map()} />)
+              ),
+            )}
+          </React.Fragment>
+        );
+      })}
+    </div>
+  );
+}
+
+function RecommendationCard({ r, calls }: { r: DrugRecommendation; calls: GeneCall[] }) {
+  const { t } = useTranslation();
+  const readings = r.genes.map((g) => calls.find((c) => c.gene === g)).filter((c): c is GeneCall => !!c && !!c.diplotype);
   return (
     <ResultCard
       title={r.drug.charAt(0).toUpperCase() + r.drug.slice(1)}
+      genes={r.genes}
       badges={
         <>
           <ReliabilityBadge r={r.reliability} />
@@ -377,6 +473,9 @@ function RecommendationCard({ r }: { r: DrugRecommendation }) {
             </p>
           ))}
           {r.comments && <p className="text-xs text-muted-foreground">{r.comments}</p>}
+          {readings.map((c) => (
+            <GeneReading key={c.gene} c={c} />
+          ))}
           {r.guideline_url && (
             <Button variant="link" size="sm" className="no-print h-auto" title={r.guideline ?? undefined} onClick={() => void openUrl(r.guideline_url!)}>
               <ExternalLink /> {t("drugs.guideline_link")}

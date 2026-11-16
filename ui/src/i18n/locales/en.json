@@ -772,8 +772,6 @@
     "subtitle": "How your variants may change the response to medicines: efficacy, dose and side effects.",
     "search": "Search medicine or gene",
     "cpic_intro": "CPIC guidelines work out from your file the alleles of each gene involved in medicines (your diplotype), and from that your phenotype (for example, poor metabolizer). For each medicine that depends on those genes they give a dose or alternative recommendation, meant for the prescribing doctor.",
-    "your_genes": "Your genes",
-    "genes_intro": "What can be read of each gene in your file. A chip does not read every position that defines the alleles: if one with an effect is missing, the result is doubtful.",
     "clinvar_intro": "Variants ClinVar classifies as drug response that your file carries.",
     "dpwg_intro": "The guidelines of the Dutch Pharmacogenetics Working Group (DPWG), published by the Royal Dutch Pharmacists Association.",
     "clinpgx_intro": "ClinPGx (formerly PharmGKB) clinical annotations: associations between a variant and a medicine, with their level of evidence.",
@@ -786,7 +784,11 @@
     "positions": "Positions read: {{read}} of {{total}}.",
     "missing_one": "Your file lacks {{count}} position that defines an allele with an effect:",
     "missing_other": "Your file lacks {{count}} positions that define alleles with an effect:",
-    "guideline_link": "Full CPIC guideline"
+    "guideline_link": "Full CPIC guideline",
+    "cpic_genes": "CPIC genes in your file",
+    "no_recommendation_for_result": "no CPIC recommendation for this result",
+    "how_read": "how it was read",
+    "reference_allele": "Reference"
   },
   "strength": {
     "Strong": "Strong",

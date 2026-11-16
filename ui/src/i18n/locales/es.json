@@ -772,8 +772,6 @@
     "subtitle": "Cómo pueden cambiar tus variantes la respuesta a los medicamentos: eficacia, dosis y efectos adversos.",
     "search": "Buscar fármaco o gen",
     "cpic_intro": "Las guías de CPIC deducen de tu fichero los alelos de cada gen que interviene en los medicamentos (tu diplotipo), y de ahí tu fenotipo (por ejemplo, metabolizador lento). Para cada fármaco que depende de esos genes dan una recomendación de dosis o de alternativa, pensada para el médico que prescribe.",
-    "your_genes": "Tus genes",
-    "genes_intro": "Lo que se puede leer de cada gen en tu fichero. Un chip no lee todas las posiciones que definen los alelos: si falta alguna con efecto, el resultado va con dudas.",
     "clinvar_intro": "Variantes que ClinVar clasifica como de respuesta a fármacos y que tu fichero lleva.",
     "dpwg_intro": "Las guías del grupo neerlandés de farmacogenética (DPWG), que publica la asociación de farmacéuticos de los Países Bajos.",
     "clinpgx_intro": "Las anotaciones clínicas de ClinPGx (antes PharmGKB): asociaciones entre una variante y un fármaco, con su nivel de evidencia.",
@@ -786,7 +784,11 @@
     "positions": "Posiciones leídas: {{read}} de {{total}}.",
     "missing_one": "Falta en tu fichero {{count}} posición que define un alelo con efecto:",
     "missing_other": "Faltan en tu fichero {{count}} posiciones que definen alelos con efecto:",
-    "guideline_link": "Guía de CPIC completa (en inglés)"
+    "guideline_link": "Guía de CPIC completa (en inglés)",
+    "cpic_genes": "Genes de CPIC en tu fichero",
+    "no_recommendation_for_result": "sin recomendación de CPIC para este resultado",
+    "how_read": "cómo se ha leído",
+    "reference_allele": "Referencia"
   },
   "strength": {
     "Strong": "Fuerte",
