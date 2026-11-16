@@ -36,7 +36,7 @@ const RELIABILITY = ["good", "fair", "poor"] as const;
 /// CPIC phenotype names, translated when known.
 /// Allele names, with "Reference" (no change from the reference sequence) translated.
 function alleleLabel(n: string | null, t: (k: string) => string): string {
-  return (n ?? "").replace(/Reference/g, t("drugs.reference_allele"));
+  return (n ?? "").split("Reference").join(t("drugs.reference_allele"));
 }
 
 function phenotypeLabel(p: string | null, t: (k: string, o?: Record<string, unknown>) => string): string {
@@ -160,20 +160,20 @@ export default function DrugsPage() {
                 {!drugs.cpic_installed ? (
                   <NeedBase id="cpic" />
                 ) : (
-                  <Tabs defaultValue="Strong">
+                  <Tabs defaultValue="good">
                     <TabsList className="no-print">
-                      {STRENGTHS.map((s) => {
-                        const n = recs.filter((r) => r.classification === s).length;
+                      {RELIABILITY.map((rel) => {
+                        const n = recs.filter((r) => r.reliability === rel).length;
                         return (
-                          <TabsTrigger key={s} value={s}>
-                            <Hl on={!!followed && n > 0}>{t(`strength.${s}`)}</Hl> <Count n={n} />
+                          <TabsTrigger key={rel} value={rel}>
+                            <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                           </TabsTrigger>
                         );
                       })}
                     </TabsList>
-                    {STRENGTHS.map((s) => (
-                      <TabsContent key={s} value={s} className="space-y-3">
-                        <CpicList recs={recs} strength={s} calls={drugs.cpic.calls} />
+                    {RELIABILITY.map((rel) => (
+                      <TabsContent key={rel} value={rel} className="space-y-3">
+                        <CpicList recs={recs} reliability={rel} calls={drugs.cpic.calls} />
                       </TabsContent>
                     ))}
                   </Tabs>
@@ -278,14 +278,12 @@ function NeedBase({ id }: { id: string }) {
   );
 }
 
-/// Recommendations of one CPIC strength, most reliable readings first.
-function CpicList({ recs, strength, calls }: { recs: DrugRecommendation[]; strength: string; calls: GeneCall[] }) {
-  const { t } = useTranslation();
-  const rank = { good: 0, fair: 1, poor: 2 } as const;
-  const list = recs.filter((r) => r.classification === strength).sort((a, b) => rank[a.reliability] - rank[b.reliability]);
+/// Recommendations at one reliability level, strongest first.
+function CpicList({ recs, reliability, calls }: { recs: DrugRecommendation[]; reliability: string; calls: GeneCall[] }) {
+  const rank = (c: string) => (STRENGTHS.indexOf(c) < 0 ? 99 : STRENGTHS.indexOf(c));
+  const list = recs.filter((r) => r.reliability === reliability).sort((a, b) => rank(a.classification) - rank(b.classification) || a.drug.localeCompare(b.drug));
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t(`strength_intro.${strength}`)}</p>
       {list.length === 0 && <Empty />}
       {list.map((r, i) => (
         <RecommendationCard key={`${r.drug}-${r.population}-${i}`} r={r} calls={calls} />
@@ -395,12 +393,12 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
         !drugs.cpic_installed ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
         ) : (
-          STRENGTHS.map((s) => (
-            <React.Fragment key={s}>
+          RELIABILITY.map((rel) => (
+            <React.Fragment key={rel}>
               {sub(
-                t(`strength.${s}`),
-                recs.filter((r) => r.classification === s).length,
-                <CpicList recs={recs} strength={s} calls={drugs.cpic.calls} />,
+                t(`reliability.${rel}`),
+                recs.filter((r) => r.reliability === rel).length,
+                <CpicList recs={recs} reliability={rel} calls={drugs.cpic.calls} />,
               )}
             </React.Fragment>
           ))
@@ -455,6 +453,13 @@ function RecommendationCard({ r, calls }: { r: DrugRecommendation; calls: GeneCa
       badges={
         <>
           <ReliabilityBadge r={r.reliability} />
+          {r.classification && r.classification !== "n/a" && (
+            <Badge variant="outline" title={t(`strength_intro.${r.classification}`, { defaultValue: "" })}>
+              {r.classification === "No Recommendation"
+                ? t("drugs.no_rec_tag")
+                : t("drugs.strength_tag", { strength: t(`strength.${r.classification}`, { defaultValue: r.classification }) })}
+            </Badge>
+          )}
           {r.population && r.population !== "general" && (
             <Badge variant="outline">{POPULATION[r.population.trim()] ? t(`population.${POPULATION[r.population.trim()]}`) : r.population}</Badge>
           )}

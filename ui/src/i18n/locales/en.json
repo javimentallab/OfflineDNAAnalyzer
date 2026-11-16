@@ -788,13 +788,15 @@
     "cpic_genes": "CPIC genes in your file",
     "no_recommendation_for_result": "no CPIC recommendation for this result",
     "how_read": "how it was read",
-    "reference_allele": "Reference"
+    "reference_allele": "Reference",
+    "strength_tag": "{{strength}} recommendation",
+    "no_rec_tag": "No recommendation"
   },
   "strength": {
     "Strong": "Strong",
     "Moderate": "Moderate",
     "Optional": "Optional",
-    "No Recommendation": "No recommendation"
+    "No Recommendation": "No"
   },
   "strength_intro": {
     "Strong": "Strong recommendations: the evidence is solid and the benefit of following them clearly outweighs the risks.",
