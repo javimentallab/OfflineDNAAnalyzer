@@ -727,5 +727,23 @@
   },
   "clinvar_card": {
     "headline": "ClinVar la clasifica como «{{category}}». La llevas en {{zygosity}}."
+  },
+  "clingen_tab": {
+    "Definitive": "Definitivas",
+    "Strong": "Sólidas",
+    "Moderate": "Moderadas",
+    "Limited": "Limitadas",
+    "Disputed": "En disputa",
+    "Refuted": "Refutadas",
+    "No Known Disease Relationship": "Sin relación"
+  },
+  "clingen_level": {
+    "Definitive": "El papel del gen en estas enfermedades se ha demostrado repetidas veces y se mantiene con el tiempo.",
+    "Strong": "Pruebas sólidas de que el gen causa estas enfermedades, sin llegar a definitivas.",
+    "Moderate": "Pruebas moderadas: probable, pero todavía no bien establecido.",
+    "Limited": "Pruebas limitadas: hay indicios, no suficientes para fiarse.",
+    "Disputed": "Los expertos no se ponen de acuerdo: las pruebas en contra pesan.",
+    "Refuted": "Se ha demostrado que la relación no se sostiene.",
+    "No Known Disease Relationship": "No se ha encontrado relación del gen con ninguna enfermedad."
   }
 }

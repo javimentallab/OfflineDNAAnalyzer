@@ -10,6 +10,9 @@ import { AlsoIn, conditionLabel } from "@/components/ResultCard";
 
 export type GeneTab = "clingen" | "orphanet" | "thousand_genomes" | "gnomad" | "genes";
 
+/// ClinGen evidence levels, each one a sub-tab.
+export const CLINGEN_LEVELS = ["Definitive", "Strong", "Moderate", "Limited", "Disputed", "Refuted", "No Known Disease Relationship"];
+
 /// Genes that this database has something to say about.
 export function genesFor(tab: GeneTab, genes: GeneInfo[]): GeneInfo[] {
   switch (tab) {
@@ -93,11 +96,14 @@ export function GeneCard({
   tab,
   onFollow,
   interpretations,
+  level,
 }: {
   g: GeneInfo;
   tab: GeneTab;
   onFollow: (g: string) => void;
   interpretations: Map<string, { interpretation: string; zygosity: string; label: string }>;
+  /// ClinGen: only the diseases with this evidence level.
+  level?: string;
 }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
@@ -164,12 +170,11 @@ export function GeneCard({
         })()}
         {tab === "clingen" && (
           <ul className="space-y-1.5">
-            {g.clingen.map((c, i) => (
+            {g.clingen
+              .filter((c) => !level || c.classification === level)
+              .map((c, i) => (
               <li key={i} className="flex flex-wrap items-center gap-2">
                 <span>{conditionLabel(c.disease, t).text}</span>
-                <Badge variant={["Definitive", "Strong"].includes(c.classification) ? "good" : ["Moderate", "Limited"].includes(c.classification) ? "fair" : "poor"}>
-                  {t(`clingen.${c.classification}`, { defaultValue: c.classification })}
-                </Badge>
                 {c.moi && <span className="text-xs text-muted-foreground">{t(`moi.${c.moi}`, { defaultValue: c.moi })}</span>}
                 {c.report && (
                   <Button variant="link" size="sm" className="no-print h-auto" onClick={() => void openUrl(c.report)}>

@@ -727,5 +727,23 @@
   },
   "clinvar_card": {
     "headline": "ClinVar classifies it as “{{category}}”. You carry {{zygosity}}."
+  },
+  "clingen_tab": {
+    "Definitive": "Definitive",
+    "Strong": "Strong",
+    "Moderate": "Moderate",
+    "Limited": "Limited",
+    "Disputed": "Disputed",
+    "Refuted": "Refuted",
+    "No Known Disease Relationship": "No relationship"
+  },
+  "clingen_level": {
+    "Definitive": "The gene's role in these diseases has been shown repeatedly and holds up over time.",
+    "Strong": "Strong evidence that the gene causes these diseases, short of definitive.",
+    "Moderate": "Moderate evidence: likely, but not yet firmly established.",
+    "Limited": "Limited evidence: there are hints, not enough to rely on.",
+    "Disputed": "Experts disagree: the evidence against is significant.",
+    "Refuted": "The relationship has been shown not to hold.",
+    "No Known Disease Relationship": "No disease relationship has been found for the gene."
   }
 }

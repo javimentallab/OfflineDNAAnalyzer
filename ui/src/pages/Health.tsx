@@ -23,7 +23,7 @@ import { NoticeBanner, NoticeText } from "@/components/Notice";
 import { ConditionList, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
 import { BaseCard, family } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
-import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
+import { CLINGEN_LEVELS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Crosshair, X } from "lucide-react";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
@@ -146,12 +146,17 @@ export default function HealthPage() {
   const interpretations = React.useMemo(() => {
     const m = new Map<string, { interpretation: string; zygosity: string; label: string }>();
     for (const f of health?.findings ?? [])
-      m.set(`${f.pos}-${f.alternate}-clinvar`, { interpretation: f.interpretation, zygosity: f.zygosity, label: t(`category.${f.category}`) });
+      m.set(`${f.pos}-${f.alternate}-clinvar`, {
+        interpretation: f.interpretation,
+        zygosity: f.zygosity,
+        // The reliability travels with the reading, so it is not taken for more than it is.
+        label: `${t(`category.${f.category}`)}, ${t(`reliability.${f.reliability}`).toLowerCase()}`,
+      });
     for (const p of health?.predictions ?? [])
       m.set(`${p.pos}-${p.alternate}-${p.source === "cadd" ? "cadd" : "alphamissense"}`, {
         interpretation: p.interpretation,
         zygosity: p.zygosity,
-        label: t("category.prediction"),
+        label: `${t("category.prediction")}, ${t(`reliability.${p.reliability}`).toLowerCase()}`,
       });
     return m;
   }, [health, t]);
@@ -503,12 +508,38 @@ export default function HealthPage() {
                       <BaseCard b={base} compact />
                     </>
                   ) : (
-                    <>
-                      {list.length === 0 && <Empty />}
-                      {list.map((g) => (
-                        <GeneCard key={g.symbol} g={g} tab={tab} onFollow={(x) => follow(x)} interpretations={interpretations} />
-                      ))}
-                    </>
+                    tab === "clingen" ? (
+                      // One sub-tab per evidence level.
+                      <Tabs defaultValue={CLINGEN_LEVELS.find((lv) => list.some((g) => g.clingen.some((c) => c.classification === lv))) ?? "Definitive"}>
+                        <TabsList className="no-print">
+                          {CLINGEN_LEVELS.map((lv) => (
+                            <TabsTrigger key={lv} value={lv}>
+                              {t(`clingen_tab.${lv}`)}{" "}
+                              <Badge variant="secondary">{list.filter((g) => g.clingen.some((c) => c.classification === lv)).length}</Badge>
+                            </TabsTrigger>
+                          ))}
+                        </TabsList>
+                        {CLINGEN_LEVELS.map((lv) => {
+                          const genes = list.filter((g) => g.clingen.some((c) => c.classification === lv));
+                          return (
+                            <TabsContent key={lv} value={lv} className="space-y-3">
+                              <p className="text-sm text-muted-foreground">{t(`clingen_level.${lv}`)}</p>
+                              {genes.length === 0 && <Empty />}
+                              {genes.map((g) => (
+                                <GeneCard key={g.symbol} g={g} tab={tab} level={lv} onFollow={(x) => follow(x)} interpretations={interpretations} />
+                              ))}
+                            </TabsContent>
+                          );
+                        })}
+                      </Tabs>
+                    ) : (
+                      <>
+                        {list.length === 0 && <Empty />}
+                        {list.map((g) => (
+                          <GeneCard key={g.symbol} g={g} tab={tab} onFollow={(x) => follow(x)} interpretations={interpretations} />
+                        ))}
+                      </>
+                    )
                   )}
                 </TabsContent>
               );
