@@ -295,20 +295,6 @@ export default function HealthPage() {
             <div className="no-print flex flex-wrap items-center gap-2 rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm">
               <Crosshair className="size-4 text-primary" />
               <span className="font-medium">{t("follow.following", { gene: followed })}</span>
-              {[
-                ["clinvar", "ClinVar", findings.length + classic.length],
-                ["alphamissense", "AlphaMissense", predictionsShown.filter((p) => p.source === "alpha_missense").length],
-                ["cadd", "CADD", predictionsShown.filter((p) => p.source === "cadd").length],
-                ...GENE_TABS.map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
-              ].map(([tab, label, n]) => (
-                <button
-                  key={tab}
-                  onClick={() => setTopTab(tab as string)}
-                  className={n ? "rounded border bg-card px-2 py-0.5 hover:border-primary" : "rounded border px-2 py-0.5 opacity-50"}
-                >
-                  {label} · {n}
-                </button>
-              ))}
               <Button variant="ghost" size="sm" onClick={() => setFollowed(null)}>
                 <X /> {t("follow.stop")}
               </Button>
@@ -317,12 +303,16 @@ export default function HealthPage() {
           <FollowContext.Provider value={followApi}>
           <Tabs value={topTab} onValueChange={setTopTab}>
             <TabsList className="no-print">
-              <TabsTrigger value="clinvar">ClinVar</TabsTrigger>
-              <TabsTrigger value="alphamissense">AlphaMissense</TabsTrigger>
-              <TabsTrigger value="cadd">CADD</TabsTrigger>
-              {GENE_TABS.map((g) => (
-                <TabsTrigger key={g.tab} value={g.tab}>
-                  {g.label}
+              {/* While a gene is followed, each database tab shows how much it says about it. */}
+              {[
+                ["clinvar", "ClinVar", findings.length + classic.length],
+                ["alphamissense", "AlphaMissense", predictionsShown.filter((p) => p.source === "alpha_missense").length],
+                ["cadd", "CADD", predictionsShown.filter((p) => p.source === "cadd").length],
+                ...GENE_TABS.map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
+              ].map(([tab, label, n]) => (
+                <TabsTrigger key={tab} value={tab as string} className={followed && !n ? "opacity-50" : undefined}>
+                  {label}
+                  {followed && <Badge variant="secondary">{n}</Badge>}
                 </TabsTrigger>
               ))}
             </TabsList>

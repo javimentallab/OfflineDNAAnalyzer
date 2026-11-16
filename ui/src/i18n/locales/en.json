@@ -694,7 +694,7 @@
   },
   "follow": {
     "this_gene": "Follow {{gene}} in every database",
-    "following": "Following {{gene}}:",
+    "following": "Following the gene {{gene}} in every database",
     "stop": "Stop following",
     "also_in": "Also in"
   },
