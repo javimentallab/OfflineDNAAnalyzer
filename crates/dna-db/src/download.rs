@@ -89,12 +89,24 @@ pub async fn fetch(
     c: &reqwest::Client,
     s: &Source,
     dest: &Path,
+    on_progress: impl FnMut(Progress),
+    cancelled: impl Fn() -> bool,
+) -> Result<(), DownloadError> {
+    fetch_url(c, s.url, s.md5_url, dest, on_progress, cancelled).await
+}
+
+/// Download one URL into `dest`, resuming a previous partial file.
+pub async fn fetch_url(
+    c: &reqwest::Client,
+    url: &str,
+    md5_url: Option<&str>,
+    dest: &Path,
     mut on_progress: impl FnMut(Progress),
     cancelled: impl Fn() -> bool,
 ) -> Result<(), DownloadError> {
     let part = dest.with_extension("part");
     let mut have = tokio::fs::metadata(&part).await.map(|m| m.len()).unwrap_or(0);
-    let mut req = c.get(s.url);
+    let mut req = c.get(url);
     if have > 0 {
         req = req.header(reqwest::header::RANGE, format!("bytes={have}-"));
     }
@@ -132,7 +144,7 @@ pub async fn fetch(
     file.flush().await?;
     drop(file);
 
-    if let Some(md5_url) = s.md5_url {
+    if let Some(md5_url) = md5_url {
         let expected = c.get(md5_url).send().await?.error_for_status()?.text().await?;
         let expected = expected.split_whitespace().next().unwrap_or("").to_ascii_lowercase();
         let part2 = part.clone();

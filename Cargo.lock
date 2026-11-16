@@ -920,11 +920,22 @@ version = "0.1.0"
 dependencies = [
  "dna-core",
  "dna-db",
+ "dna-impute",
  "flate2",
  "rusqlite",
  "serde",
  "serde_json",
  "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "dna-impute"
+version = "0.1.0"
+dependencies = [
+ "dna-core",
+ "dna-db",
+ "serde",
  "thiserror 2.0.21",
 ]
 
@@ -2671,6 +2682,7 @@ dependencies = [
  "dna-core",
  "dna-db",
  "dna-health",
+ "dna-impute",
  "serde",
  "serde_json",
  "tauri",

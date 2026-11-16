@@ -107,8 +107,9 @@
     "choose_folder": "Folder for this database",
     "connect": "Connect a folder that has it",
     "connect_help": "Use a folder where this program already processed this database (another computer, a reinstall), without downloading it again.",
-    "show": "Show",
-    "all": "All"
+    "all": "All",
+    "section_not_ready": "{{section}} is not available yet.",
+    "importing_parts": "Processing… chromosome {{done}} of {{total}}"
   },
   "base_desc": {
     "clingen_validity": "Which genes are proven to cause which diseases, how strong the evidence is and how they are inherited (dominant, recessive, X-linked).",
@@ -119,7 +120,8 @@
     "gnomad_exomes": "How often each variant appears in the protein-coding part of the genome of 125,748 people. A very large download (63 GB) that takes hours to process; only the frequencies are kept (about 600 MB).",
     "alphamissense": "A prediction, by artificial intelligence, of whether each possible change of one amino acid in a protein is harmful. Only the changes it predicts as harmful are kept.",
     "cadd": "A score of how harmful each possible change of one DNA letter is likely to be. A very large download (85 GB) that takes hours to process; only the top 1 % (PHRED 20 or more) is kept.",
-    "liftover": "Where each position of an older or newer reference build falls on GRCh37. Small; only needed if your file is not on GRCh37."
+    "liftover": "Where each position of an older or newer reference build falls on GRCh37. Small; only needed if your file is not on GRCh37.",
+    "imputation_panel": "The phased genomes of 2,504 people (5,008 haplotypes) from 1000 Genomes, one file per chromosome (about 15 GB to download). Only the variants with a frequency of at least 0.5 % are kept (about 3 GB): rarer ones cannot be deduced reliably."
   },
   "settings": {
     "title": "Settings",
@@ -178,9 +180,17 @@
     "good_intro": "Results read with reasonable reliability: a well-reviewed classification and a variant that the file reads well. Even so, confirm anything relevant with a clinical test.",
     "fair_intro": "Results with some doubt: only one laboratory has classified them, laboratories disagree, or the variant is uncommon for a chip.",
     "optional_missing": "You can add more databases to the analysis: {{list}}.",
-    "tab_needs_base": "This tab fills in when this database is downloaded and processed, after pressing “Analyse again”.",
-    "reanalyse": "Analyse again",
-    "new_bases": "Installed since the last analysis: {{list}}. Press “Analyse again” to include them."
+    "tab_needs_base": "This tab fills in when this database is downloaded and processed, after pressing “Analyse”.",
+    "new_bases": "Installed since the last analysis: {{list}}. Press “Analyse” to include them.",
+    "analyse": "Analyse",
+    "analyse_imputed": "Analyse with imputation",
+    "analyse_imputed_help": "Also deduce the positions your file did not read (slower). Deduced results are marked and always unreliable.",
+    "need_panel": "To analyse with imputation, download the imputation panel in Databases.",
+    "imputing": "Deducing positions: chromosome {{done}} of {{total}}…",
+    "mode_normal": "Normal analysis: only what your file reads.",
+    "mode_imputed_one": "Analysis with imputation: {{n}} position deduced, marked “deduced” and always unreliable.",
+    "mode_imputed_other": "Analysis with imputation: {{n}} positions deduced, marked “deduced” and always unreliable.",
+    "deduced": "Deduced"
   },
   "reliability": {
     "good": "Reliable",
@@ -227,7 +237,8 @@
     "conflicting_classifications": "Laboratories disagree on its classification.",
     "strand_flipped": "The file reports the other DNA strand; the reading was adjusted.",
     "common_allele": "Common in the population: unlikely to cause a serious disease on its own.",
-    "low_penetrance": "Low penetrance: many people with it never develop the condition."
+    "low_penetrance": "Low penetrance: many people with it never develop the condition.",
+    "imputed": "Deduced by imputation, not read by the test: confirm it before giving it any weight."
   },
   "error": {
     "read": "The file could not be read.",
@@ -244,7 +255,9 @@
     "unknown_base": "Unknown database.",
     "cancelled": "Cancelled.",
     "download_failed": "The download failed. Try again later.",
-    "base_not_in_folder": "That folder does not contain this database processed by OfflineDNAAnalyzer."
+    "base_not_in_folder": "That folder does not contain this database processed by OfflineDNAAnalyzer.",
+    "no_panel": "Download the imputation panel first.",
+    "no_liftover": "Your file is on another reference build: download its build equivalences first."
   },
   "classic_generic": {
     "not_tested": "Your file does not include this marker.",
@@ -426,7 +439,8 @@
     "cadd_grch37": "CADD (GRCh37)",
     "cadd_grch38": "CADD (GRCh38)",
     "liftover_grch36": "Build equivalences GRCh36 → GRCh37",
-    "liftover_grch38": "Build equivalences GRCh38 → GRCh37"
+    "liftover_grch38": "Build equivalences GRCh38 → GRCh37",
+    "imputation_panel": "Imputation panel (1000 Genomes)"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -437,7 +451,8 @@
     "gnomad_exomes": "Broad Institute",
     "alphamissense": "Google DeepMind",
     "cadd": "University of Washington, HudsonAlpha Institute and Berlin Institute of Health",
-    "liftover": "UCSC Genome Browser"
+    "liftover": "UCSC Genome Browser",
+    "imputation_panel": "International Genome Sample Resource (1000 Genomes Project)"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -448,7 +463,8 @@
     "gnomad_exomes": "CC0 1.0",
     "alphamissense": "CC BY-NC-SA 4.0 (non-commercial)",
     "cadd": "free for non-commercial use",
-    "liftover": "free use"
+    "liftover": "free use",
+    "imputation_panel": "free use, no restrictions"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -460,7 +476,8 @@
     "gnomad_exomes": "how often each variant appears in the population (preferred over 1000 Genomes).",
     "alphamissense": "predictions of harmful protein changes (own tab).",
     "cadd": "harm scores (own tab, and in every result).",
-    "liftover": "places your file on GRCh37, the build of the frequency and prediction databases."
+    "liftover": "places your file on GRCh37, the build of the frequency and prediction databases.",
+    "imputation_panel": "deduces the positions your file does not read (analysis with imputation)."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -480,7 +497,8 @@
     "gnomad_exomes": "Health (frequencies for the reliability traffic light).",
     "alphamissense": "Health (AlphaMissense tab, and its score in every result).",
     "cadd": "Health (CADD tab, and its score in every result).",
-    "liftover": "Health (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense and CADD)."
+    "liftover": "Health (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense and CADD).",
+    "imputation_panel": "Health (“Analyse with imputation”); later, every other analysis."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -491,7 +509,8 @@
     "gnomad_exomes": "gnomAD is a resource built by an international coalition of researchers that brings together and harmonises exome and genome sequencing data from many large projects, and shares summary data with the scientific community.",
     "alphamissense": "AlphaMissense is an artificial intelligence model that classifies the variants that change one amino acid of a protein as likely pathogenic or likely benign; it publishes predictions for all 71 million possible changes of this kind.",
     "cadd": "CADD is a tool that scores how harmful single-letter changes, insertions and deletions in the human genome are likely to be.",
-    "liftover": "The UCSC liftOver chain files describe how two assemblies of the same genome line up, so that coordinates can be converted between them."
+    "liftover": "The UCSC liftOver chain files describe how two assemblies of the same genome line up, so that coordinates can be converted between them.",
+    "imputation_panel": "The 1000 Genomes Project built a catalogue of human genetic variation; its phased genotypes are the usual reference panel for imputation."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -611,6 +630,11 @@
       "title": "What to do with a result",
       "body": "Nothing in this program is a diagnosis. If something worries you, do not change treatments or habits because of it: take the report to a doctor or a genetic counsellor, who can order a clinical test to confirm it.\n\nAnd remember: most people carry some disease variant without any consequence.",
       "example": "\"Print or save as PDF\" makes the report to take to the consultation."
+    },
+    "imputation": {
+      "title": "Imputation",
+      "body": "A chip reads well under a million positions. Imputation deduces many more: it compares your file, stretch by stretch, with thousands of reference genomes (1000 Genomes) and, where you match a known combination of variants, infers the positions the chip did not read.\n\nIt works because nearby variants are usually inherited together. It is good for common variants and poor for rare ones, so it never replaces a real reading: deduced results are marked as such and, in Health, always appear as unreliable. It takes longer than the normal analysis and needs the imputation panel.",
+      "example": "The \"Analyse with imputation\" button next to \"Analyse\", and the \"deduced\" tag."
     }
   },
   "crash": {
@@ -638,6 +662,21 @@
     "genome_reference": {
       "title": "Genome reference",
       "desc": "Where each gene is, and how positions match between reference builds."
+    },
+    "imputation": {
+      "title": "Imputation",
+      "desc": "Reference haplotypes to deduce the positions your file does not read."
     }
+  },
+  "section_plan": {
+    "drugs": "It will use ClinVar and gnomAD and will add CPIC and DPWG (medicine guidelines).",
+    "polygenic": "It will use 1000 Genomes and will add the PGS Catalog (risk scores).",
+    "traits": "It will use the gene positions and will add HIrisPlex-S and published trait variants.",
+    "ancestry": "It will use 1000 Genomes and will add HGDP and SGDP (reference populations).",
+    "ancient": "It will add the Allen Ancient DNA Resource (AADR), with thousands of ancient genomes.",
+    "history": "It will use the gene positions and the ancient genomes of AADR.",
+    "archaic": "It will use gnomAD and the gene positions and will add the Neanderthal and Denisovan genomes.",
+    "haplogroups": "It will add PhyloTree (mitochondrial) and ISOGG/YFull (Y chromosome).",
+    "extras": "It will use the databases of the other analyses."
   }
 }

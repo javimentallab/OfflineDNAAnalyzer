@@ -1,0 +1,14 @@
+[package]
+name = "dna-impute"
+description = "Genotype imputation for OfflineDNAAnalyzer (diploid Li-Stephens model on 1000 Genomes haplotypes)"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+dna-core.workspace = true
+dna-db.workspace = true
+serde.workspace = true
+thiserror.workspace = true

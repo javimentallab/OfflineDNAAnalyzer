@@ -100,6 +100,7 @@ pub struct Prediction {
     pub conditions: Vec<ConditionName>,
     pub gene_validity: Vec<GeneDisease>,
     pub genotype: String,
+    pub imputed: Option<f32>,
     pub copies: u8,
     pub zygosity: Zygosity,
     pub inheritance: Vec<String>,
@@ -240,7 +241,7 @@ pub fn predictions(
             }
             let palindromic = matches!((reference, alternate), ("A", "T") | ("T", "A") | ("C", "G") | ("G", "C"));
             let rare_or_unknown = freq.is_none_or(|(f, _)| f < 0.0001);
-            if chip && (palindromic || (n == 2 && rare_or_unknown)) {
+            if chip && v.imputed.is_none() && (palindromic || (n == 2 && rare_or_unknown)) {
                 match source {
                     Predictor::AlphaMissense => out.alphamissense.discarded += 1,
                     Predictor::Cadd => out.cadd.discarded += 1,
@@ -257,7 +258,10 @@ pub fn predictions(
             if chip && rare {
                 reasons.push(Reason::ChipRare);
             }
-            let reliability = if chip && rare { Reliability::Poor } else { Reliability::Fair };
+            if v.imputed.is_some() {
+                reasons.push(Reason::Imputed);
+            }
+            let reliability = if (chip && rare) || v.imputed.is_some() { Reliability::Poor } else { Reliability::Fair };
             let curations: Vec<(&String, &Curation)> =
                 gene_list.iter().flat_map(|gn| inh.curations.get(gn).into_iter().flatten().map(move |c| (gn, c))).collect();
             let gene_validity: Vec<GeneDisease> = curations
@@ -291,6 +295,7 @@ pub fn predictions(
                 conditions,
                 gene_validity,
                 genotype: v.genotype.display(),
+                imputed: v.imputed,
                 copies: n,
                 zygosity,
                 inheritance,

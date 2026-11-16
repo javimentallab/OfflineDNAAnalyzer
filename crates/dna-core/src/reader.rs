@@ -255,7 +255,7 @@ fn handle_chip_line(format: Format, line: &str, out: &mut Vec<Variant>, rep: &mu
         } else {
             parse_chip_genotype(cols.get(3)?)?
         };
-        Some(Variant { chrom, pos, rsid, reference: None, genotype: gt })
+        Some(Variant { chrom, pos, rsid, reference: None, genotype: gt, imputed: None })
     })();
     match parsed {
         Some(v) => out.push(v),
@@ -332,6 +332,7 @@ fn handle_vcf_line(line: &str, out: &mut Vec<Variant>, rep: &mut ReadReport) {
             rsid,
             reference: Some(reference.to_ascii_uppercase().into_boxed_str()),
             genotype,
+            imputed: None,
         }))
     })();
     match parsed {

@@ -18,6 +18,9 @@ interface AppState {
   setPage: (p: Page) => void;
   health: HealthReport | null;
   setHealth: (h: HealthReport | null) => void;
+  /// Kind of analysis wanted on the Health page.
+  healthMode: "normal" | "imputed";
+  setHealthMode: (m: "normal" | "imputed") => void;
 }
 
 // Kept on window so a hot reload of this file during development reuses the same context
@@ -46,6 +49,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [checkingUpdates, setChecking] = React.useState(false);
   const [page, setPage] = React.useState<Page>("home");
   const [health, setHealth] = React.useState<HealthReport | null>(null);
+  const [healthMode, setHealthMode] = React.useState<"normal" | "imputed">("normal");
 
   const reloadSettings = React.useCallback(async () => setSettings(await api.getSettings()), []);
   const reloadBases = React.useCallback(async () => setBases(await api.listBases()), []);
@@ -61,6 +65,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const setOpened = React.useCallback((o: Opened | null) => {
     setOpenedRaw(o);
     setHealth(null);
+    setHealthMode("normal");
   }, []);
 
   React.useEffect(() => {
@@ -97,6 +102,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setPage,
     health,
     setHealth,
+    healthMode,
+    setHealthMode,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -50,6 +50,24 @@ impl Genome {
         Ok(Genome::from_parsed(reader::read_path(path)?))
     }
 
+    /// A genome built from variants already placed (imputation output), keeping the
+    /// format and chromosomal sex of the original file.
+    pub fn from_variants(format: Format, build: Build, sex: Sex, mut variants: Vec<Variant>) -> Genome {
+        variants.sort_by_key(|v| (v.chrom, v.pos));
+        let mut by_rsid = HashMap::with_capacity(variants.len());
+        for (i, v) in variants.iter().enumerate() {
+            if let Some(rs) = v.rsid {
+                by_rsid.entry(rs).or_insert(i);
+            }
+        }
+        Genome { format, build, sex, variants, by_rsid, report: ReadReport::default() }
+    }
+
+    /// Variants deduced by imputation.
+    pub fn imputed_count(&self) -> usize {
+        self.variants.iter().filter(|v| v.imputed.is_some()).count()
+    }
+
     pub fn from_parsed(p: Parsed) -> Genome {
         let Parsed { format, variants, report, header: _ } = p;
         let mut by_rsid = HashMap::with_capacity(variants.len());

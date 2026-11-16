@@ -85,6 +85,8 @@ pub enum Reason {
     /// Frequent in the population: unlikely to cause serious disease on its own.
     CommonAllele,
     LowPenetrance,
+    /// Deduced by imputation, not read.
+    Imputed,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -111,6 +113,8 @@ pub struct Finding {
     pub alphamissense: Option<f32>,
     pub cadd: Option<f32>,
     pub genotype: String,
+    /// Deduced by imputation (with the probability of the genotype), not read.
+    pub imputed: Option<f32>,
     pub copies: u8,
     pub zygosity: Zygosity,
     pub acmg: bool,
@@ -359,9 +363,12 @@ pub fn match_rows(
         if row.sig.to_ascii_lowercase().contains("low penetrance") {
             reasons.push(Reason::LowPenetrance);
         }
+        if v.imputed.is_some() {
+            reasons.push(Reason::Imputed);
+        }
         let reliability = if reasons
             .iter()
-            .any(|r| matches!(r, Reason::ChipRare | Reason::ChipIndel | Reason::NoReviewCriteria))
+            .any(|r| matches!(r, Reason::ChipRare | Reason::ChipIndel | Reason::NoReviewCriteria | Reason::Imputed))
         {
             Reliability::Poor
         } else if reasons.iter().any(|r| {
@@ -418,6 +425,7 @@ pub fn match_rows(
             alphamissense: None,
             cadd: None,
             genotype: v.genotype.display(),
+            imputed: v.imputed,
             copies,
             zygosity,
             acmg,

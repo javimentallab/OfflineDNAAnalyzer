@@ -86,8 +86,20 @@ impl Store {
     fn file_name(id: &str) -> String {
         match catalog::source(id) {
             Some(s) if s.importer.is_table() => format!("{id}.pt"),
+            Some(s) if s.importer == catalog::Importer::ImputationPanel => format!("{id}.panel"),
             _ => format!("{id}.sqlite"),
         }
+    }
+
+    /// Folder of a database stored as several files (the imputation panel).
+    pub fn panel_dir(&self, id: &str) -> PathBuf {
+        self.base_dir(id).join(format!("{id}.panel"))
+    }
+
+    /// Where part `n` of a multi-file download is written.
+    pub fn download_part_path(&self, id: &str, n: usize) -> PathBuf {
+        let p = self.download_path(id);
+        p.with_extension(format!("{n}.download"))
     }
 
     /// The file that holds the imported data, whichever kind it is.
@@ -150,6 +162,19 @@ impl Store {
             if p.exists() {
                 std::fs::remove_file(p)?;
             }
+        }
+        if let Some(s) = catalog::source(id) {
+            for n in 0..s.parts.len() {
+                for p in [self.download_part_path(id, n), self.download_part_path(id, n).with_extension("part")] {
+                    if p.exists() {
+                        std::fs::remove_file(p)?;
+                    }
+                }
+            }
+        }
+        let dir = self.panel_dir(id);
+        if dir.is_dir() {
+            std::fs::remove_dir_all(dir)?;
         }
         Ok(())
     }
@@ -226,10 +251,19 @@ impl Store {
     }
 }
 
-/// Rename, or copy and delete when the folders are on different disks.
+/// Rename, or copy and delete when the folders are on different disks. Works for
+/// folders too (the imputation panel).
 fn move_file(from: &Path, to: &Path) -> std::io::Result<()> {
     if std::fs::rename(from, to).is_ok() {
         return Ok(());
+    }
+    if from.is_dir() {
+        std::fs::create_dir_all(to)?;
+        for e in std::fs::read_dir(from)? {
+            let e = e?;
+            move_file(&e.path(), &to.join(e.file_name()))?;
+        }
+        return std::fs::remove_dir(from);
     }
     std::fs::copy(from, to)?;
     std::fs::remove_file(from)

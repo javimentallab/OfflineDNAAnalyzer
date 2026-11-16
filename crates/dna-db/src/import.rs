@@ -25,11 +25,32 @@ pub enum ImportError {
 pub fn import(
     store: &Store,
     s: &Source,
-    downloaded: &Path,
+    downloaded: &[std::path::PathBuf],
     version: &str,
     on_progress: &mut dyn FnMut(u64),
     cancelled: &dyn Fn() -> bool,
 ) -> Result<Installed, ImportError> {
+    if s.importer == Importer::ImputationPanel {
+        let dir = store.panel_dir(s.id);
+        std::fs::create_dir_all(&dir)?;
+        let mut rows = 0u64;
+        let total = downloaded.len() as u64;
+        for (i, f) in downloaded.iter().enumerate() {
+            // Progress here counts finished chromosomes.
+            let (_, n) = crate::panel::import_chromosome(f, &dir, &mut |_| {}, cancelled)?;
+            rows += n;
+            on_progress(i as u64 + 1);
+            let _ = total;
+        }
+        let disk: u64 = std::fs::read_dir(&dir)?.filter_map(|e| e.ok()?.metadata().ok()).map(|m| m.len()).sum();
+        let info = Installed { version: version.to_string(), installed_at: today(), disk_bytes: disk, rows, schema: s.importer.schema() };
+        store.mark_installed(s.id, info.clone())?;
+        for f in downloaded {
+            let _ = std::fs::remove_file(f);
+        }
+        return Ok(info);
+    }
+    let downloaded: &Path = &downloaded[0];
     if s.importer.is_table() {
         let dest = store.table_path(s.id);
         let mut prog = |n: u64| on_progress(n);
@@ -444,7 +465,7 @@ mod tests {
         e.write_all(vcf.as_bytes()).unwrap();
         e.finish().unwrap();
         let src = crate::catalog::source("clinvar_grch37").unwrap();
-        let info = import(&store, src, &gz, "2026-11-08", &mut |_| {}, &|| false).unwrap();
+        let info = import(&store, src, &[gz.clone()], "2026-11-08", &mut |_| {}, &|| false).unwrap();
         assert_eq!(info.rows, 1);
         let c = store.open("clinvar_grch37").unwrap().unwrap();
         let (genes, stars, cond): (String, i64, String) = c
@@ -461,7 +482,7 @@ mod tests {
         let p = dir.path().join("cg.csv");
         std::fs::write(&p, csv).unwrap();
         let src = crate::catalog::source("clingen_validity").unwrap();
-        assert_eq!(import(&store, src, &p, "2026-11-16", &mut |_| {}, &|| false).unwrap().rows, 1);
+        assert_eq!(import(&store, src, &[p.clone()], "2026-11-16", &mut |_| {}, &|| false).unwrap().rows, 1);
         assert!(store.installed("clingen_validity").is_some());
     }
 }

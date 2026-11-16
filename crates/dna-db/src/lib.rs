@@ -8,6 +8,7 @@ pub mod postable;
 pub mod download;
 pub mod import;
 pub mod liftover;
+pub mod panel;
 pub mod store;
 
 pub use catalog::{Kind, Section, Source, SOURCES};

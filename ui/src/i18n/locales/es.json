@@ -107,8 +107,9 @@
     "choose_folder": "Carpeta para esta base de datos",
     "connect": "Conectar una carpeta que ya la tiene",
     "connect_help": "Usa una carpeta en la que este programa ya procesó esta base (otro ordenador, una reinstalación), sin volver a descargarla.",
-    "show": "Mostrar",
-    "all": "Todas"
+    "all": "Todas",
+    "section_not_ready": "{{section}} todavía no está disponible.",
+    "importing_parts": "Procesando… cromosoma {{done}} de {{total}}"
   },
   "base_desc": {
     "clingen_validity": "Qué genes causan de verdad qué enfermedades, con qué solidez de pruebas y cómo se heredan (dominante, recesiva, ligada al X).",
@@ -119,7 +120,8 @@
     "gnomad_exomes": "Con qué frecuencia aparece cada variante en la parte del genoma que codifica proteínas de 125 748 personas. Descarga muy grande (63 GB) que tarda horas en procesarse; solo se guardan las frecuencias (unos 600 MB).",
     "alphamissense": "Una predicción, hecha con inteligencia artificial, de si cada cambio posible de un aminoácido en una proteína es dañino. Solo se guardan los cambios que predice como dañinos.",
     "cadd": "Una puntuación de lo dañino que puede ser cada cambio posible de una letra del ADN. Descarga muy grande (85 GB) que tarda horas en procesarse; solo se guarda el 1 % más dañino (PHRED 20 o más).",
-    "liftover": "Dónde cae en GRCh37 cada posición de un genoma de referencia más antiguo o más nuevo. Es pequeña; solo hace falta si tu fichero no está en GRCh37."
+    "liftover": "Dónde cae en GRCh37 cada posición de un genoma de referencia más antiguo o más nuevo. Es pequeña; solo hace falta si tu fichero no está en GRCh37.",
+    "imputation_panel": "Los genomas fasados de 2504 personas (5008 haplotipos) de 1000 Genomes, un fichero por cromosoma (unos 15 GB de descarga). Solo se guardan las variantes con una frecuencia de al menos el 0,5 % (unos 3 GB): las más raras no se pueden deducir bien."
   },
   "settings": {
     "title": "Ajustes",
@@ -178,9 +180,17 @@
     "good_intro": "Resultados leídos con una fiabilidad razonable: una clasificación bien revisada y una variante que el fichero lee bien. Aun así, confirma lo relevante con una prueba clínica.",
     "fair_intro": "Resultados con dudas: solo los ha clasificado un laboratorio, los laboratorios no se ponen de acuerdo o la variante es poco común para un chip.",
     "optional_missing": "Puedes añadir más bases al análisis: {{list}}.",
-    "tab_needs_base": "Esta pestaña se rellena cuando la base esté descargada y procesada, al pulsar «Volver a analizar».",
-    "reanalyse": "Volver a analizar",
-    "new_bases": "Instaladas desde el último análisis: {{list}}. Pulsa «Volver a analizar» para incluirlas."
+    "tab_needs_base": "Esta pestaña se rellena cuando la base esté descargada y procesada, al pulsar «Analizar».",
+    "new_bases": "Instaladas desde el último análisis: {{list}}. Pulsa «Analizar» para incluirlas.",
+    "analyse": "Analizar",
+    "analyse_imputed": "Analizar con imputación",
+    "analyse_imputed_help": "Deduce además las posiciones que tu fichero no leyó (más lento). Los resultados deducidos van marcados y siempre son poco fiables.",
+    "need_panel": "Para analizar con imputación, descarga el panel de imputación en Bases de datos.",
+    "imputing": "Deduciendo posiciones: cromosoma {{done}} de {{total}}…",
+    "mode_normal": "Análisis normal: solo lo que lee tu fichero.",
+    "mode_imputed_one": "Análisis con imputación: {{n}} posición deducida, marcada «deducido» y siempre poco fiable.",
+    "mode_imputed_other": "Análisis con imputación: {{n}} posiciones deducidas, marcadas «deducido» y siempre poco fiables.",
+    "deduced": "Deducido"
   },
   "reliability": {
     "good": "Fiable",
@@ -227,7 +237,8 @@
     "conflicting_classifications": "Los laboratorios no se ponen de acuerdo en su clasificación.",
     "strand_flipped": "El fichero da la otra hebra del ADN; la lectura se ha corregido.",
     "common_allele": "Frecuente en la población: es poco probable que cause por sí sola una enfermedad grave.",
-    "low_penetrance": "Penetrancia baja: muchas personas que la tienen nunca desarrollan la enfermedad."
+    "low_penetrance": "Penetrancia baja: muchas personas que la tienen nunca desarrollan la enfermedad.",
+    "imputed": "Deducido por imputación, no leído por el test: confírmalo antes de darle ningún peso."
   },
   "error": {
     "read": "No se ha podido leer el fichero.",
@@ -244,7 +255,9 @@
     "unknown_base": "Base de datos desconocida.",
     "cancelled": "Cancelado.",
     "download_failed": "La descarga ha fallado. Vuelve a intentarlo más tarde.",
-    "base_not_in_folder": "Esa carpeta no contiene esta base procesada por OfflineDNAAnalyzer."
+    "base_not_in_folder": "Esa carpeta no contiene esta base procesada por OfflineDNAAnalyzer.",
+    "no_panel": "Descarga primero el panel de imputación.",
+    "no_liftover": "Tu fichero está en otro genoma de referencia: descarga primero sus equivalencias."
   },
   "classic_generic": {
     "not_tested": "Tu fichero no incluye este marcador.",
@@ -426,7 +439,8 @@
     "cadd_grch37": "CADD (GRCh37)",
     "cadd_grch38": "CADD (GRCh38)",
     "liftover_grch36": "Equivalencias de genoma GRCh36 → GRCh37",
-    "liftover_grch38": "Equivalencias de genoma GRCh38 → GRCh37"
+    "liftover_grch38": "Equivalencias de genoma GRCh38 → GRCh37",
+    "imputation_panel": "Panel de imputación (1000 Genomes)"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -437,7 +451,8 @@
     "gnomad_exomes": "Broad Institute",
     "alphamissense": "Google DeepMind",
     "cadd": "Universidad de Washington, Instituto HudsonAlpha e Instituto de Salud de Berlín",
-    "liftover": "UCSC Genome Browser"
+    "liftover": "UCSC Genome Browser",
+    "imputation_panel": "International Genome Sample Resource (1000 Genomes Project)"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -448,7 +463,8 @@
     "gnomad_exomes": "CC0 1.0",
     "alphamissense": "CC BY-NC-SA 4.0 (no comercial)",
     "cadd": "libre para uso no comercial",
-    "liftover": "uso libre"
+    "liftover": "uso libre",
+    "imputation_panel": "uso libre, sin restricciones"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -460,7 +476,8 @@
     "gnomad_exomes": "con qué frecuencia aparece cada variante en la población (se prefiere a 1000 Genomes).",
     "alphamissense": "predicciones de cambios de proteína dañinos (pestaña propia).",
     "cadd": "puntuaciones de daño (pestaña propia y en cada resultado).",
-    "liftover": "sitúa tu fichero en GRCh37, el genoma de referencia de las bases de frecuencias y predicciones."
+    "liftover": "sitúa tu fichero en GRCh37, el genoma de referencia de las bases de frecuencias y predicciones.",
+    "imputation_panel": "deduce las posiciones que tu fichero no lee (análisis con imputación)."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -480,7 +497,8 @@
     "gnomad_exomes": "Salud (frecuencias para el semáforo de fiabilidad).",
     "alphamissense": "Salud (pestaña AlphaMissense y su puntuación en cada resultado).",
     "cadd": "Salud (pestaña CADD y su puntuación en cada resultado).",
-    "liftover": "Salud (situar tu fichero en GRCh37 para usar 1000 Genomes, gnomAD, AlphaMissense y CADD)."
+    "liftover": "Salud (situar tu fichero en GRCh37 para usar 1000 Genomes, gnomAD, AlphaMissense y CADD).",
+    "imputation_panel": "Salud («Analizar con imputación»); más adelante, todos los demás apartados."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -491,7 +509,8 @@
     "gnomad_exomes": "gnomAD es un recurso creado por una coalición internacional de investigadores que reúne y armoniza datos de secuenciación de exomas y genomas de muchos proyectos grandes, y comparte datos resumidos con la comunidad científica.",
     "alphamissense": "AlphaMissense es un modelo de inteligencia artificial que clasifica como probablemente patógenas o probablemente benignas las variantes que cambian un aminoácido de una proteína; publica predicciones para los 71 millones de cambios posibles de este tipo.",
     "cadd": "CADD es una herramienta que puntúa lo dañinos que pueden ser los cambios de una letra, las inserciones y las deleciones del genoma humano.",
-    "liftover": "Los ficheros de cadenas liftOver de UCSC describen cómo se alinean dos ensamblajes del mismo genoma, para poder convertir coordenadas de uno a otro."
+    "liftover": "Los ficheros de cadenas liftOver de UCSC describen cómo se alinean dos ensamblajes del mismo genoma, para poder convertir coordenadas de uno a otro.",
+    "imputation_panel": "El proyecto 1000 Genomes creó un catálogo de la variación genética humana; sus genotipos fasados son el panel de referencia habitual para la imputación."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -611,6 +630,11 @@
       "title": "Qué hacer con un resultado",
       "body": "Nada de este programa es un diagnóstico. Si algo te preocupa, no cambies tratamientos ni hábitos por ello: lleva el informe a un médico o a un asesor genético, que puede pedir una prueba clínica para confirmarlo.\n\nY recuerda: casi todo el mundo lleva alguna variante de enfermedad sin ninguna consecuencia.",
       "example": "«Imprimir o guardar en PDF» prepara el informe para llevarlo a la consulta."
+    },
+    "imputation": {
+      "title": "Imputación",
+      "body": "Un chip lee menos de un millón de posiciones. La imputación deduce muchas más: compara tu fichero, tramo a tramo, con miles de genomas de referencia (1000 Genomes) y, donde coincides con una combinación conocida de variantes, deduce las posiciones que el chip no leyó.\n\nFunciona porque las variantes cercanas suelen heredarse juntas. Va bien con las variantes comunes y mal con las raras, así que nunca sustituye a una lectura real: los resultados deducidos van marcados y, en Salud, salen siempre como poco fiables. Tarda más que el análisis normal y necesita el panel de imputación.",
+      "example": "El botón «Analizar con imputación», al lado de «Analizar», y la etiqueta «deducido»."
     }
   },
   "crash": {
@@ -638,6 +662,21 @@
     "genome_reference": {
       "title": "Referencia del genoma",
       "desc": "Dónde está cada gen y cómo se corresponden las posiciones entre genomas de referencia."
+    },
+    "imputation": {
+      "title": "Imputación",
+      "desc": "Haplotipos de referencia para deducir las posiciones que tu fichero no lee."
     }
+  },
+  "section_plan": {
+    "drugs": "Usará ClinVar y gnomAD y añadirá CPIC y DPWG (guías de fármacos).",
+    "polygenic": "Usará 1000 Genomes y añadirá el PGS Catalog (puntuaciones de riesgo).",
+    "traits": "Usará las posiciones de los genes y añadirá HIrisPlex-S y variantes de rasgos publicadas.",
+    "ancestry": "Usará 1000 Genomes y añadirá HGDP y SGDP (poblaciones de referencia).",
+    "ancient": "Añadirá el Allen Ancient DNA Resource (AADR), con miles de genomas antiguos.",
+    "history": "Usará las posiciones de los genes y los genomas antiguos de AADR.",
+    "archaic": "Usará gnomAD y las posiciones de los genes y añadirá los genomas neandertal y denisovano.",
+    "haplogroups": "Añadirá PhyloTree (mitocondrial) e ISOGG/YFull (cromosoma Y).",
+    "extras": "Usará las bases de los demás apartados."
   }
 }

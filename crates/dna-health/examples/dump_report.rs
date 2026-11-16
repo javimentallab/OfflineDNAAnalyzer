@@ -4,6 +4,15 @@ fn main() {
     let a: Vec<String> = std::env::args().collect();
     let store = dna_db::Store::new(&a[1]).unwrap();
     let g = dna_core::Genome::open(std::path::Path::new(&a[2])).unwrap();
+    // Optional fifth argument "imputed": analyse with imputation.
+    let g = if a.get(5).map(String::as_str) == Some("imputed") {
+        let t = std::time::Instant::now();
+        let (gi, st) = dna_impute::impute(&g, &store, &dna_impute::Options::default(), &|_, _| {}, &|| false).unwrap();
+        eprintln!("imputation {:?} in {:.1}s", st, t.elapsed().as_secs_f64());
+        gi
+    } else {
+        g
+    };
     let r = dna_health::analyse(&g, &store, &a[3]).unwrap();
     let out = std::path::Path::new(&a[4]);
     std::fs::write(out.join(format!("health-{}.json", a[3])), serde_json::to_vec(&r).unwrap()).unwrap();

@@ -24,6 +24,7 @@ export const TOPICS = [
   "prediction",
   "reliability",
   "chip_limits",
+  "imputation",
   "acmg",
   "not_diagnosis",
 ] as const;

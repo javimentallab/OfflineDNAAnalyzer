@@ -4,7 +4,7 @@ import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { openUrl, revealItemInDir } from "@tauri-apps/plugin-opener";
 import { Download, ExternalLink, FolderInput, FolderOpen, Link2, Loader2, RefreshCw, Trash2, X } from "lucide-react";
 import { api, isUiError, type BaseView } from "@/lib/api";
-import { formatBytes, formatNumber } from "@/lib/utils";
+import { cn, formatBytes, formatNumber } from "@/lib/utils";
 import { hasUpdate, useApp } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Progress } from "@/components/ui";
 
@@ -19,14 +19,18 @@ export function visibleBases(bases: BaseView[], lang: string): BaseView[] {
   return bases.filter((b) => !b.source.language || b.source.language === lang.split("-")[0] || b.installed);
 }
 
-const KINDS = ["clinical", "genes_diseases", "frequencies", "predictions", "genome_reference"];
+const KINDS = ["clinical", "genes_diseases", "frequencies", "predictions", "genome_reference", "imputation"];
+/// Every analysis of the program, in menu order.
+export const SECTIONS = ["health", "drugs", "polygenic", "traits", "ancestry", "ancient", "history", "archaic", "haplogroups", "extras"];
+/// Analyses already available.
+const READY = ["health"];
 
 export default function BasesPage() {
   const { t, i18n } = useTranslation();
   const { bases, checkUpdates, checkingUpdates, latest } = useApp();
   const [filter, setFilter] = React.useState<string>("all");
+  // Each folder shows only the databases that take part in that analysis.
   const shown = visibleBases(bases, i18n.language).filter((b) => filter === "all" || b.source.used_in.includes(filter));
-  const sections = [...new Set(bases.flatMap((b) => b.source.used_in))];
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -39,14 +43,25 @@ export default function BasesPage() {
         </Button>
       </div>
       {Object.keys(latest).length > 0 && !checkingUpdates && <p className="text-sm text-muted-foreground">{t("bases.checked")}</p>}
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-muted-foreground">{t("bases.show")}:</span>
-        {["all", ...sections].map((s) => (
-          <Button key={s} size="sm" variant={filter === s ? "default" : "outline"} onClick={() => setFilter(s)}>
+      <div className="flex flex-wrap gap-1 border-b">
+        {["all", ...SECTIONS].map((s) => (
+          <button
+            key={s}
+            onClick={() => setFilter(s)}
+            className={cn(
+              "-mb-px rounded-t-md border border-transparent px-3 py-1.5 text-sm transition-colors",
+              filter === s ? "border-border border-b-background bg-background font-medium" : "text-muted-foreground hover:text-foreground",
+            )}
+          >
             {s === "all" ? t("bases.all") : t(`section.${s}`)}
-          </Button>
+          </button>
         ))}
       </div>
+      {filter !== "all" && !READY.includes(filter) && (
+        <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+          {t("bases.section_not_ready", { section: t(`section.${filter}`) })} {t(`section_plan.${filter}`)}
+        </p>
+      )}
       {KINDS.filter((k) => shown.some((b) => b.source.kind === k)).map((k) => (
         <section key={k} className="space-y-3">
           <div>
@@ -129,7 +144,9 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
         <div className="text-xs text-muted-foreground">
           {p.phase === "download"
             ? t("bases.downloading", { done: formatBytes(p.done, lng), total: p.total ? formatBytes(p.total, lng) : "?" })
-            : t("bases.importing", { lines: formatNumber(p.done, lng) })}
+            : b.source.parts.length > 0
+              ? t("bases.importing_parts", { done: p.done, total: b.source.parts.length })
+              : t("bases.importing", { lines: formatNumber(p.done, lng) })}
         </div>
       </div>
     );

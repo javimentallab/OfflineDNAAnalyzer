@@ -197,6 +197,9 @@ pub struct Variant {
     /// Reference allele, only known for VCF.
     pub reference: Option<Box<str>>,
     pub genotype: Genotype,
+    /// Deduced by imputation, with the probability of this genotype; `None` = read.
+    #[serde(default)]
+    pub imputed: Option<f32>,
 }
 
 pub fn parse_rsid(s: &str) -> Option<u32> {

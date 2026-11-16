@@ -32,6 +32,8 @@ pub enum Kind {
     Predictions,
     /// Gene positions and equivalences between reference builds.
     GenomeReference,
+    /// Reference haplotypes to deduce the positions a chip does not read.
+    Imputation,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
@@ -46,6 +48,7 @@ pub enum Importer {
     GnomadExomes,
     AlphaMissense,
     Cadd,
+    ImputationPanel,
 }
 
 impl Importer {
@@ -58,6 +61,7 @@ impl Importer {
             Importer::Genes => 1,
             Importer::Liftover => 1,
             Importer::ThousandGenomes | Importer::GnomadExomes | Importer::AlphaMissense | Importer::Cadd => 1,
+            Importer::ImputationPanel => 1,
         }
     }
 
@@ -84,6 +88,8 @@ pub struct Source {
     pub kind: Kind,
     /// The analyses that use it today.
     pub used_in: &'static [Section],
+    /// Analyses not made yet that will use it.
+    pub later_in: &'static [Section],
     pub name: &'static str,
     pub publisher: &'static str,
     pub url: &'static str,
@@ -102,6 +108,8 @@ pub struct Source {
     pub build: Option<&'static str>,
     /// Only useful for this interface language.
     pub language: Option<&'static str>,
+    /// Several files (one per chromosome); empty = just `url`.
+    pub parts: &'static [&'static str],
 }
 
 pub const SOURCES: &[Source] = &[
@@ -109,6 +117,7 @@ pub const SOURCES: &[Source] = &[
         id: "clinvar_grch37",
         kind: Kind::Clinical,
         used_in: &[Section::Health],
+        later_in: &[Section::Drugs],
         name: "ClinVar (GRCh37)",
         publisher: "NCBI, U.S. National Library of Medicine",
         url: "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh37/clinvar.vcf.gz",
@@ -123,11 +132,13 @@ pub const SOURCES: &[Source] = &[
         required: true,
         build: Some("GRCh37"),
         language: None,
+        parts: &[],
     },
     Source {
         id: "clinvar_grch38",
         kind: Kind::Clinical,
         used_in: &[Section::Health],
+        later_in: &[Section::Drugs],
         name: "ClinVar (GRCh38)",
         publisher: "NCBI, U.S. National Library of Medicine",
         url: "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz",
@@ -142,11 +153,13 @@ pub const SOURCES: &[Source] = &[
         required: true,
         build: Some("GRCh38"),
         language: None,
+        parts: &[],
     },
     Source {
         id: "clingen_validity",
         kind: Kind::GenesDiseases,
         used_in: &[Section::Health],
+        later_in: &[],
         name: "ClinGen Gene-Disease Validity",
         publisher: "Clinical Genome Resource (ClinGen)",
         url: "https://search.clinicalgenome.org/kb/gene-validity/download",
@@ -161,6 +174,7 @@ pub const SOURCES: &[Source] = &[
         required: true,
         build: None,
         language: None,
+        parts: &[],
     },
     genes("genes_grch37", "GRCh37", "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refGene.txt.gz"),
     genes("genes_grch38", "GRCh38", "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.txt.gz"),
@@ -170,6 +184,7 @@ pub const SOURCES: &[Source] = &[
         id: "thousand_genomes",
         kind: Kind::Frequencies,
         used_in: &[Section::Health],
+        later_in: &[Section::Ancestry, Section::Polygenic],
         name: "1000 Genomes",
         publisher: "International Genome Sample Resource",
         url: "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.wgs.phase3_shapeit2_mvncall_integrated_v5c.20130502.sites.vcf.gz",
@@ -184,11 +199,13 @@ pub const SOURCES: &[Source] = &[
         required: false,
         build: Some("GRCh37"),
         language: None,
+        parts: &[],
     },
     Source {
         id: "gnomad_exomes",
         kind: Kind::Frequencies,
         used_in: &[Section::Health],
+        later_in: &[Section::Drugs, Section::Archaic],
         name: "gnomAD exomes v2.1.1",
         publisher: "Broad Institute",
         url: "https://storage.googleapis.com/gcp-public-data--gnomad/release/2.1.1/vcf/exomes/gnomad.exomes.r2.1.1.sites.vcf.bgz",
@@ -203,6 +220,7 @@ pub const SOURCES: &[Source] = &[
         required: false,
         build: Some("GRCh37"),
         language: None,
+        parts: &[],
     },
     alphamissense("alphamissense_grch37", "GRCh37", "https://storage.googleapis.com/dm_alphamissense/AlphaMissense_hg19.tsv.gz", 622),
     alphamissense("alphamissense_grch38", "GRCh38", "https://storage.googleapis.com/dm_alphamissense/AlphaMissense_hg38.tsv.gz", 643),
@@ -220,6 +238,27 @@ pub const SOURCES: &[Source] = &[
         "https://kircherlab.bihealth.org/download/CADD/v1.7/GRCh38/whole_genome_SNVs.tsv.gz.md5",
         87473,
     ),
+    Source {
+        id: "imputation_panel",
+        kind: Kind::Imputation,
+        used_in: &[Section::Health],
+        later_in: &[Section::Drugs, Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
+        name: "1000 Genomes phased haplotypes",
+        publisher: "International Genome Sample Resource",
+        url: PANEL_PARTS[0],
+        md5_url: None,
+        homepage: "https://www.internationalgenome.org/",
+        licence: "Free use, no restrictions",
+        licence_note: None,
+        approx_download_mb: 15500,
+        approx_disk_mb: 3000,
+        importer: Importer::ImputationPanel,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: Some("GRCh37"),
+        language: None,
+        parts: PANEL_PARTS,
+    },
     orphanet("orphanet_es", "es", "https://www.orphadata.com/data/xml/es_product1.xml"),
     orphanet("orphanet_fr", "fr", "https://www.orphadata.com/data/xml/fr_product1.xml"),
     orphanet("orphanet_de", "de", "https://www.orphadata.com/data/xml/de_product1.xml"),
@@ -234,6 +273,7 @@ const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Sour
         id,
         kind: Kind::GenomeReference,
         used_in: &[Section::Health],
+        later_in: &[Section::Traits, Section::History, Section::Archaic],
         name: "NCBI RefSeq genes",
         publisher: "NCBI RefSeq, via UCSC Genome Browser",
         url,
@@ -248,6 +288,7 @@ const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Sour
         required: false,
         build: Some(build),
         language: None,
+        parts: &[],
     }
 }
 
@@ -257,6 +298,7 @@ const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: 
         id,
         kind: Kind::GenomeReference,
         used_in: &[Section::Health],
+        later_in: &[Section::Drugs, Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
         name: "UCSC liftOver chains",
         publisher: "UCSC Genome Browser",
         url,
@@ -271,6 +313,7 @@ const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: 
         required: false,
         build: Some(build),
         language: None,
+        parts: &[],
     }
 }
 
@@ -279,6 +322,7 @@ const fn alphamissense(id: &'static str, build: &'static str, url: &'static str,
         id,
         kind: Kind::Predictions,
         used_in: &[Section::Health],
+        later_in: &[],
         name: "AlphaMissense",
         publisher: "Google DeepMind",
         url,
@@ -293,6 +337,7 @@ const fn alphamissense(id: &'static str, build: &'static str, url: &'static str,
         required: false,
         build: Some(build),
         language: None,
+        parts: &[],
     }
 }
 
@@ -301,6 +346,7 @@ const fn cadd(id: &'static str, build: &'static str, url: &'static str, md5: &'s
         id,
         kind: Kind::Predictions,
         used_in: &[Section::Health],
+        later_in: &[],
         name: "CADD v1.7",
         publisher: "University of Washington, HudsonAlpha and Berlin Institute of Health",
         url,
@@ -316,6 +362,7 @@ const fn cadd(id: &'static str, build: &'static str, url: &'static str, md5: &'s
         required: false,
         build: Some(build),
         language: None,
+        parts: &[],
     }
 }
 
@@ -325,6 +372,7 @@ const fn orphanet(id: &'static str, lang: &'static str, url: &'static str) -> So
         id,
         kind: Kind::GenesDiseases,
         used_in: &[Section::Health],
+        later_in: &[],
         name: "Orphanet",
         publisher: "Orphanet (INSERM)",
         url,
@@ -339,8 +387,35 @@ const fn orphanet(id: &'static str, lang: &'static str, url: &'static str) -> So
         required: false,
         build: None,
         language: Some(lang),
+        parts: &[],
     }
 }
+
+/// The 22 autosomes of 1000 Genomes phase 3, phased (the X chromosome comes later).
+const PANEL_PARTS: &[&str] = &[
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr1.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr2.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr3.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr4.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr5.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr6.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr7.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr8.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr9.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr10.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr11.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr12.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr13.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr14.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr15.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr16.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr17.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr18.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr19.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr20.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr21.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+];
 
 pub fn source(id: &str) -> Option<&'static Source> {
     SOURCES.iter().find(|s| s.id == id)

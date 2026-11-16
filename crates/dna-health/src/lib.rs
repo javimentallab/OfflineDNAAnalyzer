@@ -45,6 +45,8 @@ pub struct HealthReport {
     pub predictions: Vec<extra::Prediction>,
     pub alphamissense: extra::PredictionSummary,
     pub cadd: extra::PredictionSummary,
+    /// Positions deduced by imputation in the analysed genome (0 = normal analysis).
+    pub imputed_positions: u64,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -235,6 +237,9 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HealthReport, He
         format!("genes_{suffix}"),
     ];
     let mut extras = extras.to_vec();
+    if g.imputed_count() > 0 {
+        extras.push("imputation_panel".into());
+    }
     match g.build {
         Build::GRCh36 => extras.push("liftover_grch36".into()),
         Build::GRCh38 if db_build == Build::GRCh37 => extras.push("liftover_grch38".into()),
@@ -264,6 +269,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HealthReport, He
         predictions: preds.items,
         alphamissense: preds.alphamissense,
         cadd: preds.cadd,
+        imputed_positions: g.imputed_count() as u64,
     })
 }
 

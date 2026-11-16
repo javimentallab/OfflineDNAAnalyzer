@@ -21,14 +21,14 @@ fn store_with(clinvar_lines: &str, clingen_rows: &str) -> (tempfile::TempDir, dn
     e.write_all(vcf.as_bytes()).unwrap();
     e.finish().unwrap();
     let src = dna_db::catalog::source("clinvar_grch37").unwrap();
-    dna_db::import::import(&store, src, &gz, "test", &mut |_| {}, &|| false).unwrap();
+    dna_db::import::import(&store, src, &[gz], "test", &mut |_| {}, &|| false).unwrap();
     let csv = format!(
         "\"GENE SYMBOL\",\"GENE ID (HGNC)\",\"DISEASE LABEL\",\"DISEASE ID (MONDO)\",\"MOI\",\"SOP\",\"CLASSIFICATION\",\"ONLINE REPORT\",\"CLASSIFICATION DATE\",\"GCEP\"\n{clingen_rows}"
     );
     let p = dir.path().join("cg.csv");
     std::fs::write(&p, csv).unwrap();
     let src = dna_db::catalog::source("clingen_validity").unwrap();
-    dna_db::import::import(&store, src, &p, "test", &mut |_| {}, &|| false).unwrap();
+    dna_db::import::import(&store, src, &[p], "test", &mut |_| {}, &|| false).unwrap();
     (dir, store)
 }
 

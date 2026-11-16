@@ -39,6 +39,8 @@ export interface Source {
   id: string;
   kind: string;
   used_in: string[];
+  later_in: string[];
+  parts: string[];
   name: string;
   publisher: string;
   url: string;
@@ -100,7 +102,8 @@ export type Reason =
   | "conflicting_classifications"
   | "strand_flipped"
   | "common_allele"
-  | "low_penetrance";
+  | "low_penetrance"
+  | "imputed";
 
 export interface ConditionName {
   en: string;
@@ -145,6 +148,7 @@ export interface Finding {
   alphamissense: number | null;
   cadd: number | null;
   genotype: string;
+  imputed: number | null;
   copies: number;
   zygosity: "heterozygous" | "homozygous" | "hemizygous";
   acmg: boolean;
@@ -191,6 +195,7 @@ export interface HealthReport {
   predictions: Prediction[];
   alphamissense: PredictionSummary;
   cadd: PredictionSummary;
+  imputed_positions: number;
 }
 
 export interface PredictionSummary {
@@ -212,6 +217,7 @@ export interface Prediction {
   conditions: ConditionName[];
   gene_validity: GeneDisease[];
   genotype: string;
+  imputed: number | null;
   copies: number;
   zygosity: "heterozygous" | "homozygous" | "hemizygous";
   inheritance: string[];
@@ -249,7 +255,10 @@ export const api = {
   removeBase: (id: string) => invoke<void>("remove_base", { id }),
   setBaseFolder: (id: string, path: string) => invoke<void>("set_base_folder", { id, path }),
   connectBase: (id: string, path: string) => invoke<void>("connect_base", { id, path }),
-  analyseHealth: (lang: string) => invoke<HealthReport>("analyse_health", { lang }),
+  analyseHealth: (lang: string, imputed: boolean) => invoke<HealthReport>("analyse_health", { lang, imputed }),
+  cancelImputation: () => invoke<void>("cancel_imputation"),
+  onImputeProgress: (cb: (p: { done: number; total: number }) => void): Promise<UnlistenFn> =>
+    listen<{ done: number; total: number }>("impute-progress", (e) => cb(e.payload)),
   onBaseProgress: (cb: (p: BaseProgress) => void): Promise<UnlistenFn> =>
     listen<BaseProgress>("base-progress", (e) => cb(e.payload)),
 };

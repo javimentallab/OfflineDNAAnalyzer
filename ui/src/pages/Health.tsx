@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { FileUp, Loader2, Printer, RefreshCw, Search } from "lucide-react";
+import { FileUp, Loader2, Printer, RefreshCw, Search, Sparkles } from "lucide-react";
 import { api, isUiError, type ClassicResult, type Finding, type GeneDisease, type Prediction } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
@@ -13,6 +13,7 @@ import {
   CardHeader,
   CardTitle,
   Input,
+  Progress,
   Tabs,
   TabsContent,
   TabsList,
@@ -27,7 +28,14 @@ const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
 
 export default function HealthPage() {
   const { t, i18n } = useTranslation();
-  const { opened, setPage, bases, health, setHealth } = useApp();
+  const { opened, setPage, bases, health, setHealth, healthMode, setHealthMode } = useApp();
+  const [imputing, setImputing] = React.useState<{ done: number; total: number } | null>(null);
+  React.useEffect(() => {
+    const un = api.onImputeProgress((p) => setImputing(p));
+    return () => {
+      void un.then((f) => f());
+    };
+  }, []);
   const lng = i18n.language;
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -51,15 +59,29 @@ export default function HealthPage() {
     setBusy(true);
     setError(null);
     const lang = lng;
+    const imputed = healthMode === "imputed";
+    if (imputed) setImputing({ done: 0, total: 22 });
     api
-      .analyseHealth(lang)
+      .analyseHealth(lang, imputed)
       .then((h) => {
         setAnalysedLang(lang);
         setHealth(h);
       })
-      .catch((e) => setError(isUiError(e) ? t(`error.${e.code}`) : String(e)))
-      .finally(() => setBusy(false));
-  }, [opened, ready, health, busy, setHealth, t, lng]);
+      .catch((e) => {
+        if (imputed) setHealthMode("normal");
+        if (!(isUiError(e) && e.code === "cancelled")) setError(isUiError(e) ? t(`error.${e.code}`) : String(e));
+      })
+      .finally(() => {
+        setBusy(false);
+        setImputing(null);
+      });
+  }, [opened, ready, health, busy, setHealth, t, lng, healthMode, setHealthMode]);
+  const panel = bases.find((b) => b.source.id === "imputation_panel");
+  const panelReady = !!panel?.current;
+  const analyse = (mode: "normal" | "imputed") => {
+    setHealthMode(mode);
+    setHealth(null);
+  };
 
   const q = query.trim().toLowerCase();
   const match = (f: Finding) =>
@@ -84,7 +106,7 @@ export default function HealthPage() {
   );
   const orphanetBase = health?.orphanet_available ? bases.find((b) => b.source.id === health.orphanet_available) : undefined;
   const suffix = build === "GRCh38" ? "grch38" : "grch37";
-  const optionalIds = ["thousand_genomes", "gnomad_exomes", `alphamissense_${suffix}`, `cadd_${suffix}`, `genes_${suffix}`];
+  const optionalIds = ["thousand_genomes", "gnomad_exomes", `alphamissense_${suffix}`, `cadd_${suffix}`, `genes_${suffix}`, "imputation_panel"];
   // Files on another build need the position equivalences to use the GRCh37 databases.
   if (build === "GRCh36") optionalIds.push("liftover_grch36");
   if (build === "GRCh38") optionalIds.push("liftover_grch38");
@@ -104,8 +126,16 @@ export default function HealthPage() {
         </div>
         {health && (
           <div className="no-print flex flex-wrap gap-2">
-            <Button variant={newBases.length > 0 ? "default" : "outline"} disabled={busy} onClick={() => setHealth(null)}>
-              <RefreshCw /> {t("health.reanalyse")}
+            <Button variant={newBases.length > 0 ? "default" : "outline"} disabled={busy} onClick={() => analyse("normal")}>
+              <RefreshCw /> {t("health.analyse")}
+            </Button>
+            <Button
+              variant="outline"
+              disabled={busy || !panelReady}
+              title={panelReady ? t("health.analyse_imputed_help") : t("health.need_panel")}
+              onClick={() => analyse("imputed")}
+            >
+              <Sparkles /> {t("health.analyse_imputed")}
             </Button>
             <Button variant="outline" onClick={() => window.print()}>
               <Printer /> {t("health.print")}
@@ -148,10 +178,34 @@ export default function HealthPage() {
         </div>
       )}
 
-      {busy && (
+      {busy && imputing && (
+        <Card className="no-print">
+          <CardContent className="space-y-2 p-4 text-sm">
+            <div className="flex items-center justify-between gap-3">
+              <span className="flex items-center gap-2">
+                <Loader2 className="size-4 animate-spin" />
+                {t("health.imputing", { done: imputing.done, total: imputing.total })}
+              </span>
+              <Button variant="outline" size="sm" onClick={() => void api.cancelImputation()}>
+                {t("bases.cancel")}
+              </Button>
+            </div>
+            <Progress value={(imputing.done / Math.max(1, imputing.total)) * 100} />
+          </CardContent>
+        </Card>
+      )}
+      {busy && !imputing && (
         <div className="flex items-center gap-2 text-muted-foreground">
           <Loader2 className="size-4 animate-spin" /> {t("health.analysing")}
         </div>
+      )}
+      {health && (
+        <p className="rounded-lg border p-3 text-sm">
+          {health.imputed_positions > 0
+            ? t("health.mode_imputed", { count: health.imputed_positions, n: formatNumber(health.imputed_positions, lng) })
+            : t("health.mode_normal")}
+          {health.imputed_positions === 0 && !panelReady && <span className="text-muted-foreground"> {t("health.need_panel")}</span>}
+        </p>
       )}
       {error && <p className="text-destructive">{error}</p>}
 
@@ -370,6 +424,7 @@ function FindingCard({ f }: { f: Finding }) {
           )}
           <ReliabilityBadge r={f.reliability} />
           <Badge variant="secondary">{t(`category.${f.category}`)}</Badge>
+          {f.imputed !== null && <Badge variant="poor">{t("health.deduced")}</Badge>}
         </>
       }
       subtitle={<ConditionList conditions={f.conditions} />}
@@ -487,6 +542,7 @@ function PredictionCard({ p }: { p: Prediction }) {
         <>
           <ReliabilityBadge r={p.reliability} />
           <Badge variant="secondary">{t("category.prediction")}</Badge>
+          {p.imputed !== null && <Badge variant="poor">{t("health.deduced")}</Badge>}
         </>
       }
       subtitle={<ConditionList conditions={p.conditions} />}
