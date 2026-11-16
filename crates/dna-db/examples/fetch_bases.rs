@@ -6,9 +6,9 @@
 //!
 //! fetch_bases <data dir> <id> [id...]
 
+use dna_db::store::Background;
 use dna_db::{catalog, download, import, Store};
 use std::io::Write;
-use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 
@@ -20,12 +20,11 @@ fn log(store: &Store, msg: &str) {
     }
 }
 
-fn progress_path(store: &Store, id: &str) -> PathBuf {
-    store.root().join("downloads").join(format!("{id}.progress"))
-}
-
-fn set_progress(store: &Store, id: &str, text: &str) {
-    let _ = std::fs::write(progress_path(store, id), text);
+fn phase(store: &Store, id: &str, phase: &str, error: Option<String>) {
+    let mut b = store.background(id).unwrap_or_default();
+    b.phase = phase.into();
+    b.error = error;
+    store.set_background(id, &b);
 }
 
 async fn run(store: Store, id: String) {
@@ -35,9 +34,10 @@ async fn run(store: Store, id: String) {
     };
     if store.is_current(&id) {
         log(&store, &format!("{id}: already installed"));
-        set_progress(&store, &id, "installed");
+        phase(&store, &id, "installed", None);
         return;
     }
+    let _ = std::fs::remove_file(store.root().join("downloads").join(format!("{id}.stop")));
     let stop_file = store.root().join("downloads").join(format!("{id}.stop"));
     let stop = Arc::new(AtomicBool::new(false));
     let c = download::client();
@@ -73,11 +73,17 @@ async fn run(store: Store, id: String) {
                 |p| {
                     if last.elapsed().as_secs() >= 2 {
                         last = std::time::Instant::now();
-                        let done = finished + p.done;
-                        set_progress(
-                            &store,
+                        let total = if urls.len() == 1 { p.total.unwrap_or(total) } else { total };
+                        store.set_background(
                             &id,
-                            &format!("download {:.2} GB of ~{:.1} GB (part {} of {})", done as f64 / 1e9, total as f64 / 1e9, n + 1, urls.len()),
+                            &Background {
+                                phase: "download".into(),
+                                done: finished + p.done,
+                                total,
+                                part: n as u32 + 1,
+                                parts: urls.len() as u32,
+                                ..Default::default()
+                            },
                         );
                     }
                 },
@@ -93,14 +99,14 @@ async fn run(store: Store, id: String) {
                 Ok(()) => break,
                 Err(download::DownloadError::Cancelled) => {
                     log(&store, &format!("{id}: stopped"));
-                    set_progress(&store, &id, "stopped");
+                    phase(&store, &id, "stopped", None);
                     return;
                 }
                 Err(e) => {
                     attempts += 1;
                     log(&store, &format!("{id}: part {n} failed ({e}), attempt {attempts}"));
                     if attempts >= 20 {
-                        set_progress(&store, &id, &format!("error: {e}"));
+                        phase(&store, &id, "error", Some(e.to_string()));
                         return;
                     }
                     // Network hiccup: wait and resume from where it was.
@@ -111,7 +117,7 @@ async fn run(store: Store, id: String) {
         finished += std::fs::metadata(&dest).map(|m| m.len()).unwrap_or(0);
         log(&store, &format!("{id}: part {} of {} downloaded", n + 1, urls.len()));
     }
-    set_progress(&store, &id, "processing");
+    phase(&store, &id, "processing", None);
     log(&store, &format!("{id}: processing"));
     let store2 = store.clone();
     let id2 = id.clone();
@@ -122,7 +128,13 @@ async fn run(store: Store, id: String) {
             src,
             &dests,
             &version,
-            &mut |n| set_progress(&store2, &id2, &format!("processing ({n})")),
+            &mut |n| {
+                let mut b = store2.background(&id2).unwrap_or_default();
+                b.phase = "processing".into();
+                b.done = n;
+                b.total = 0;
+                store2.set_background(&id2, &b);
+            },
             &|| stop3.load(Ordering::Relaxed) || stop_file.exists(),
         )
     })
@@ -130,11 +142,11 @@ async fn run(store: Store, id: String) {
     match r {
         Ok(Ok(info)) => {
             log(&store, &format!("{id}: installed, {} rows, {} MB", info.rows, info.disk_bytes / 1_000_000));
-            set_progress(&store, &id, "installed");
+            phase(&store, &id, "installed", None);
         }
         Ok(Err(e)) => {
             log(&store, &format!("{id}: processing failed: {e}"));
-            set_progress(&store, &id, &format!("error: {e}"));
+            phase(&store, &id, "error", Some(e.to_string()));
         }
         Err(e) => log(&store, &format!("{id}: task failed: {e}")),
     }

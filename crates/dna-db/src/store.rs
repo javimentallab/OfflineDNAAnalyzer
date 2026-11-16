@@ -22,6 +22,28 @@ pub struct Installed {
     pub schema: u32,
 }
 
+/// Progress of a database being fetched by the background downloader (development tool).
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct Background {
+    /// `download`, `processing`, `installed`, `stopped` or `error`.
+    pub phase: String,
+    pub done: u64,
+    pub total: u64,
+    pub part: u32,
+    pub parts: u32,
+    pub error: Option<String>,
+    /// Seconds since 1970 of the last update.
+    pub updated: u64,
+}
+
+impl Background {
+    /// Still working: downloading or processing, and updated recently.
+    pub fn active(&self) -> bool {
+        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+        matches!(self.phase.as_str(), "download" | "processing") && now.saturating_sub(self.updated) < 180
+    }
+}
+
 #[derive(Default, Serialize, Deserialize)]
 struct Manifest {
     #[serde(default)]
@@ -226,6 +248,31 @@ impl Store {
         m.bases.insert(id.to_string(), info.clone());
         self.save(&m)?;
         Ok(info)
+    }
+
+    fn background_path(&self, id: &str) -> PathBuf {
+        self.root.join("downloads").join(format!("{id}.progress"))
+    }
+
+    /// What the background downloader says about this database, if anything.
+    pub fn background(&self, id: &str) -> Option<Background> {
+        std::fs::read(self.background_path(id)).ok().and_then(|b| serde_json::from_slice(&b).ok())
+    }
+
+    pub fn set_background(&self, id: &str, b: &Background) {
+        let mut b = b.clone();
+        b.updated = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+        if let Ok(json) = serde_json::to_vec(&b) {
+            let tmp = self.background_path(id).with_extension("progress.tmp");
+            if std::fs::write(&tmp, json).is_ok() {
+                let _ = std::fs::rename(tmp, self.background_path(id));
+            }
+        }
+    }
+
+    /// Ask the background downloader to stop this database.
+    pub fn stop_background(&self, id: &str) -> std::io::Result<()> {
+        std::fs::write(self.root.join("downloads").join(format!("{id}.stop")), b"")
     }
 
     /// Installed and built with the current importer.

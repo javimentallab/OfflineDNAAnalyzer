@@ -69,6 +69,7 @@ export interface BaseView {
   current: boolean;
   folder: string;
   own_folder: boolean;
+  background: { phase: string; done: number; total: number; part: number; parts: number } | null;
 }
 
 export interface Latest {

@@ -205,6 +205,8 @@ struct BaseView {
     /// Folder that holds it, and whether it is its own (not the default one).
     folder: String,
     own_folder: bool,
+    /// Being fetched by the background downloader (development tool).
+    background: Option<dna_db::store::Background>,
 }
 
 #[tauri::command]
@@ -218,7 +220,8 @@ fn list_bases(st: State<AppState>) -> Vec<BaseView> {
             let current = store.is_current(source.id);
             let folder = store.base_dir(source.id).display().to_string();
             let own_folder = store.has_own_folder(source.id);
-            BaseView { source, installed, busy: jobs.contains_key(source.id), current, folder, own_folder }
+            let background = store.background(source.id).filter(|b| b.active());
+            BaseView { source, installed, busy: jobs.contains_key(source.id), current, folder, own_folder, background }
         })
         .collect()
 }
@@ -258,6 +261,9 @@ struct BaseProgress {
 #[tauri::command]
 async fn install_base(app: AppHandle, st: State<'_, AppState>, id: String) -> R<()> {
     let src = dna_db::catalog::source(&id).ok_or_else(|| UiError::new("unknown_base", &id))?;
+    if st.store().background(&id).is_some_and(|b| b.active()) {
+        return Err(UiError::new("busy", &id));
+    }
     let cancel = Arc::new(AtomicBool::new(false));
     {
         let mut jobs = st.jobs.lock().unwrap();
@@ -354,6 +360,9 @@ fn cancel_base(st: State<AppState>, id: String) {
     if let Some(flag) = st.jobs.lock().unwrap().get(&id) {
         flag.store(true, Ordering::Relaxed);
     }
+    if st.store().background(&id).is_some_and(|b| b.active()) {
+        let _ = st.store().stop_background(&id);
+    }
 }
 
 /// Keep a database in a folder of its own (empty path = the default folder). What is
@@ -387,7 +396,7 @@ fn connect_base(st: State<AppState>, id: String, path: String) -> R<()> {
 
 #[tauri::command]
 fn remove_base(st: State<AppState>, id: String) -> R<()> {
-    if st.jobs.lock().unwrap().contains_key(&id) {
+    if st.jobs.lock().unwrap().contains_key(&id) || st.store().background(&id).is_some_and(|b| b.active()) {
         return Err(UiError::new("busy", &id));
     }
     st.store().remove(&id).map_err(|e| UiError::new("disk", e))

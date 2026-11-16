@@ -82,7 +82,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         void reloadBases();
       }
     });
+    // Databases can also be installed by the background downloader: look again regularly.
+    const timer = window.setInterval(() => void reloadBases().catch(() => {}), 5000);
     return () => {
+      window.clearInterval(timer);
       void un.then((f) => f());
     };
   }, [reloadBases, checkUpdates]);

@@ -110,7 +110,9 @@
     "imputation_folder": "Imputación",
     "later_tag": "{{section}} · más adelante",
     "section_not_ready": "{{section}} todavía no está disponible.",
-    "importing_parts": "Procesando… cromosoma {{done}} de {{total}}"
+    "importing_parts": "Procesando… cromosoma {{done}} de {{total}}",
+    "bg_downloading": "Descargando en segundo plano: {{done}} de {{total}} (fichero {{part}} de {{parts}})",
+    "bg_processing": "Procesando en segundo plano…"
   },
   "base_desc": {
     "clingen_validity": "Qué genes causan de verdad qué enfermedades, con qué solidez de pruebas y cómo se heredan (dominante, recesiva, ligada al X).",

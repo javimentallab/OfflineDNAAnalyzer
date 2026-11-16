@@ -110,7 +110,9 @@
     "imputation_folder": "Imputation",
     "later_tag": "{{section}} · later",
     "section_not_ready": "{{section}} is not available yet.",
-    "importing_parts": "Processing… chromosome {{done}} of {{total}}"
+    "importing_parts": "Processing… chromosome {{done}} of {{total}}",
+    "bg_downloading": "Downloading in the background: {{done}} of {{total}} (file {{part}} of {{parts}})",
+    "bg_processing": "Processing in the background…"
   },
   "base_desc": {
     "clingen_validity": "Which genes are proven to cause which diseases, how strong the evidence is and how they are inherited (dominant, recessive, X-linked).",

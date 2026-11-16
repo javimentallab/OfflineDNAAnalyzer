@@ -154,7 +154,25 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
   };
 
   let status: React.ReactNode = null;
-  if (running && p) {
+  const bg = b.background;
+  if (bg && !running) {
+    const pct = bg.phase === "download" && bg.total ? (bg.done / bg.total) * 100 : null;
+    status = (
+      <div className="space-y-1.5">
+        <Progress value={pct} />
+        <div className="text-xs text-muted-foreground">
+          {bg.phase === "download"
+            ? t("bases.bg_downloading", {
+                done: formatBytes(bg.done, lng),
+                total: formatBytes(bg.total, lng),
+                part: bg.part,
+                parts: bg.parts,
+              })
+            : t("bases.bg_processing")}
+        </div>
+      </div>
+    );
+  } else if (running && p) {
     const pct = p.phase === "download" && p.total ? (p.done / p.total) * 100 : null;
     status = (
       <div className="space-y-1.5">
@@ -209,7 +227,7 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
           )}
         </div>
         <div className="flex flex-wrap gap-2">
-          {running ? (
+          {running || bg ? (
             <Button variant="outline" size="sm" onClick={() => void api.cancelBase(b.source.id)}>
               <X /> {t("bases.cancel")}
             </Button>
