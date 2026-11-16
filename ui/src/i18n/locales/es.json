@@ -44,7 +44,6 @@
     "reading": "Leyendo…",
     "in_memory": "Se guarda solo en memoria mientras el programa está abierto.",
     "close": "Cerrar fichero",
-    "go_health": "Ir a Salud",
     "dna_files": "Ficheros de ADN"
   },
   "summary": {
@@ -192,7 +191,9 @@
     "mode_normal": "Análisis normal: solo lo que lee tu fichero.",
     "mode_imputed_one": "Análisis con imputación: {{n}} posición deducida, marcada «deducido» y siempre poco fiable.",
     "mode_imputed_other": "Análisis con imputación: {{n}} posiciones deducidas, marcadas «deducido» y siempre poco fiables.",
-    "deduced": "Deducido"
+    "deduced": "Deducido",
+    "choose_title": "Elige cómo analizar tu fichero.",
+    "choose_normal": "solo lo que lee tu fichero; unos segundos."
   },
   "reliability": {
     "good": "Fiable",

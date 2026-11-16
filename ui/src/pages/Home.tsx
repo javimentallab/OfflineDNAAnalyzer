@@ -2,7 +2,7 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { open } from "@tauri-apps/plugin-dialog";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
-import { Activity, FileUp, Loader2, X } from "lucide-react";
+import { FileUp, Loader2, X } from "lucide-react";
 import { api, isUiError } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
@@ -11,7 +11,7 @@ import { OfflineNote } from "@/components/Notice";
 
 export default function HomePage() {
   const { t, i18n } = useTranslation();
-  const { opened, setOpened, setPage } = useApp();
+  const { opened, setOpened } = useApp();
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [dragging, setDragging] = React.useState(false);
@@ -123,9 +123,6 @@ export default function HomePage() {
                 </span>
               ))}
             </div>
-            <Button onClick={() => setPage("health")}>
-              <Activity /> {t("home.go_health")}
-            </Button>
           </CardContent>
         </Card>
       )}

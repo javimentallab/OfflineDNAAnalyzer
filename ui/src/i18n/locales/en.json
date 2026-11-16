@@ -44,7 +44,6 @@
     "reading": "Reading…",
     "in_memory": "Kept in memory only while the program is open.",
     "close": "Close file",
-    "go_health": "Go to Health",
     "dna_files": "DNA files"
   },
   "summary": {
@@ -192,7 +191,9 @@
     "mode_normal": "Normal analysis: only what your file reads.",
     "mode_imputed_one": "Analysis with imputation: {{n}} position deduced, marked “deduced” and always unreliable.",
     "mode_imputed_other": "Analysis with imputation: {{n}} positions deduced, marked “deduced” and always unreliable.",
-    "deduced": "Deduced"
+    "deduced": "Deduced",
+    "choose_title": "Choose how to analyse your file.",
+    "choose_normal": "only what your file reads; a few seconds."
   },
   "reliability": {
     "good": "Reliable",

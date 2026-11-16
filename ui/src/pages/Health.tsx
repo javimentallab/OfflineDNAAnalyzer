@@ -50,16 +50,21 @@ export default function HealthPage() {
   const ready = bases.some((b) => b.source.id.startsWith("clinvar") && b.current) && needed.every((b) => b.current || b.source.id.startsWith("clinvar"));
 
   React.useEffect(() => {
-    // Names depend on the language: analyse again when it changes.
+    // Disease names depend on the language: the old results go away until the user analyses again.
     if (health && analysedLang !== lng) setHealth(null);
   }, [lng, analysedLang, health, setHealth]);
 
-  React.useEffect(() => {
-    if (!opened || !ready || health || busy) return;
+  const panel = bases.find((b) => b.source.id === "imputation_panel");
+  const panelReady = !!panel?.current;
+  // Nothing runs until the user chooses how to analyse.
+  const analyse = (mode: "normal" | "imputed") => {
+    if (!opened || !ready || busy) return;
+    setHealthMode(mode);
+    setHealth(null);
     setBusy(true);
     setError(null);
     const lang = lng;
-    const imputed = healthMode === "imputed";
+    const imputed = mode === "imputed";
     if (imputed) setImputing({ done: 0, total: 22 });
     api
       .analyseHealth(lang, imputed)
@@ -68,20 +73,14 @@ export default function HealthPage() {
         setHealth(h);
       })
       .catch((e) => {
-        if (imputed) setHealthMode("normal");
         if (!(isUiError(e) && e.code === "cancelled")) setError(isUiError(e) ? t(`error.${e.code}`) : String(e));
       })
       .finally(() => {
         setBusy(false);
         setImputing(null);
       });
-  }, [opened, ready, health, busy, setHealth, t, lng, healthMode, setHealthMode]);
-  const panel = bases.find((b) => b.source.id === "imputation_panel");
-  const panelReady = !!panel?.current;
-  const analyse = (mode: "normal" | "imputed") => {
-    setHealthMode(mode);
-    setHealth(null);
   };
+  void healthMode;
 
   const q = query.trim().toLowerCase();
   const match = (f: Finding) =>
@@ -124,9 +123,9 @@ export default function HealthPage() {
           <h1 className="text-2xl font-semibold">{t("section.health")}</h1>
           <p className="max-w-3xl text-muted-foreground">{t("health.subtitle")}</p>
         </div>
-        {health && (
+        {opened && ready && (
           <div className="no-print flex flex-wrap gap-2">
-            <Button variant={newBases.length > 0 ? "default" : "outline"} disabled={busy} onClick={() => analyse("normal")}>
+            <Button variant={!health || newBases.length > 0 ? "default" : "outline"} disabled={busy} onClick={() => analyse("normal")}>
               <RefreshCw /> {t("health.analyse")}
             </Button>
             <Button
@@ -137,9 +136,11 @@ export default function HealthPage() {
             >
               <Sparkles /> {t("health.analyse_imputed")}
             </Button>
-            <Button variant="outline" onClick={() => window.print()}>
-              <Printer /> {t("health.print")}
-            </Button>
+            {health && (
+              <Button variant="outline" onClick={() => window.print()}>
+                <Printer /> {t("health.print")}
+              </Button>
+            )}
           </div>
         )}
       </div>
@@ -178,6 +179,20 @@ export default function HealthPage() {
         </div>
       )}
 
+      {opened && ready && !health && !busy && (
+        <Card className="no-print">
+          <CardContent className="space-y-2 p-6 text-sm">
+            <p className="font-medium">{t("health.choose_title")}</p>
+            <p>
+              <span className="font-medium">{t("health.analyse")}:</span> {t("health.choose_normal")}
+            </p>
+            <p>
+              <span className="font-medium">{t("health.analyse_imputed")}:</span> {t("health.analyse_imputed_help")}{" "}
+              {!panelReady && <span className="text-muted-foreground">{t("health.need_panel")}</span>}
+            </p>
+          </CardContent>
+        </Card>
+      )}
       {busy && imputing && (
         <Card className="no-print">
           <CardContent className="space-y-2 p-4 text-sm">

@@ -52,6 +52,10 @@ for (const lang of langs) {
   await page.waitForTimeout(400);
   await shot("1-file");
   await page.locator("aside nav button").nth(1).click();
+  await shot("2-health-waiting");
+  // Health waits for the user: press "Analyse".
+  const loc = JSON.parse(fs.readFileSync(path.join(localesDir, `${lang}.json`), "utf8"));
+  await page.getByRole("button", { name: loc.health.analyse, exact: true }).click();
   await page.waitForSelector('[role="tablist"]');
   // One tab per database, then its own sub-tabs.
   const topTabs = page.locator('[role="tablist"]').first().locator('[role="tab"]');
