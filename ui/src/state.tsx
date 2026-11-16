@@ -1,6 +1,6 @@
 import * as React from "react";
 import i18n from "i18next";
-import { api, type BaseProgress, type BaseView, type DrugsReport, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
+import { api, REPORT_VERSION, type BaseProgress, type BaseView, type DrugsReport, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
 
 export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide";
 
@@ -91,9 +91,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             o = { ...saved.opened, missing: true };
           }
           setOpenedRaw(o);
-          const sameLang = saved.lang === i18n.language;
-          setHealth(sameLang ? saved.health : null);
-          setDrugs(sameLang ? saved.drugs : null);
+          // Results from another language or an older version of the program are not shown:
+          // the file stays open and "Analyse" makes them again.
+          const usable = saved.lang === i18n.language && saved.reports === REPORT_VERSION;
+          setHealth(usable ? saved.health : null);
+          setDrugs(usable ? saved.drugs : null);
           setHealthMode(saved.healthMode ?? "normal");
         }
       } finally {
@@ -121,7 +123,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     if (!restored.current || !settings?.keep_analysis || !opened) return;
     const id = window.setTimeout(() => {
-      void api.saveAnalysis({ version: 1, lang: i18n.language, opened, health, healthMode, drugs }).catch(() => {});
+      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs }).catch(() => {});
     }, 800);
     return () => window.clearTimeout(id);
   }, [settings?.keep_analysis, opened, health, healthMode, drugs]);

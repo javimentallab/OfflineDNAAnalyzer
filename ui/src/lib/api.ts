@@ -29,9 +29,15 @@ export interface Opened {
   missing?: boolean;
 }
 
+/// Shape of the analysis results. Raise it whenever a report gains or changes fields:
+/// results kept on disk with another number are dropped instead of breaking the pages.
+export const REPORT_VERSION = 2;
+
 /// What is kept on disk when the person chooses to keep the analysis.
 export interface SavedAnalysis {
   version: 1;
+  /// REPORT_VERSION when it was saved; missing in the first saves.
+  reports?: number;
   lang: string;
   opened: Opened;
   health: HealthReport | null;
