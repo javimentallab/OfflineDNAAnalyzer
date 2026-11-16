@@ -536,7 +536,9 @@
     "am_headline": "AlphaMissense predice que este cambio de proteína es dañino ({{score}} de 1).",
     "cadd_headline": "CADD puntúa este cambio como muy probablemente dañino ({{score}} PHRED).",
     "protein": "Cambio de proteína",
-    "not_clinical": "Es una predicción hecha por ordenador, no una clasificación clínica."
+    "not_clinical": "Es una predicción hecha por ordenador, no una clasificación clínica.",
+    "in_clinvar": "También en ClinVar",
+    "protein_change": "Cambio de proteína: {{change}}"
   },
   "guide": {
     "page_title": "Nociones básicas",
@@ -693,7 +695,8 @@
   "follow": {
     "this_gene": "Seguir {{gene}} en todas las bases",
     "following": "Siguiendo {{gene}}:",
-    "stop": "Dejar de seguir"
+    "stop": "Dejar de seguir",
+    "also_in": "También en"
   },
   "gene": {
     "variants_one": "{{count}} variante tuya",
@@ -702,7 +705,8 @@
     "orphanet_page": "Ficha de Orphanet",
     "location": "Cromosoma {{chrom}}, de {{start}} a {{end}} (unas {{size}} kb).",
     "ncbi": "Gen en el NCBI",
-    "freq_note": "Frecuencia del alelo alternativo que aparece en cada fila."
+    "freq_note": "Frecuencia del alelo alternativo que aparece en cada fila.",
+    "your_variants": "Tus variantes en este gen, leídas con esta herencia:"
   },
   "gene_from": {
     "clinvar": "ClinVar",
@@ -720,5 +724,8 @@
     "asj": "Asquenazí",
     "fin": "Finlandia",
     "nfe": "Europa (sin Finlandia)"
+  },
+  "clinvar_card": {
+    "headline": "ClinVar la clasifica como «{{category}}». La llevas en {{zygosity}}."
   }
 }

@@ -6,7 +6,7 @@ import { Crosshair, ExternalLink } from "lucide-react";
 import type { GeneInfo, GeneVariant } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
-import { conditionLabel } from "@/components/ResultCard";
+import { AlsoIn, conditionLabel } from "@/components/ResultCard";
 
 export type GeneTab = "clingen" | "orphanet" | "thousand_genomes" | "gnomad" | "genes";
 
@@ -88,7 +88,17 @@ function FreqTable({ g, kind }: { g: GeneInfo; kind: "kg" | "gnomad" }) {
   );
 }
 
-export function GeneCard({ g, tab, onFollow }: { g: GeneInfo; tab: GeneTab; onFollow: (g: string) => void }) {
+export function GeneCard({
+  g,
+  tab,
+  onFollow,
+  interpretations,
+}: {
+  g: GeneInfo;
+  tab: GeneTab;
+  onFollow: (g: string) => void;
+  interpretations: Map<string, { interpretation: string; zygosity: string; label: string }>;
+}) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const orphaLang = ORPHA_LANGS.includes(lng.split("-")[0]) ? lng.split("-")[0] : "en";
@@ -108,6 +118,50 @@ export function GeneCard({ g, tab, onFollow }: { g: GeneInfo; tab: GeneTab; onFo
         </div>
       </CardHeader>
       <CardContent className="space-y-2 text-sm">
+        {tab === "clingen" && (() => {
+          const moi = [...new Set(g.clingen.filter((c) => ["Definitive", "Strong", "Moderate"].includes(c.classification)).map((c) => c.moi))].filter(Boolean);
+          // One line per variant, naming every database that reports it.
+          const grouped = new Map<string, { v: (typeof g.variants)[number]; i: { interpretation: string; label: string }; sources: string[] }>();
+          for (const v of g.variants) {
+            const i = interpretations.get(`${v.pos}-${v.alternate}-${v.from}`);
+            if (!i) continue;
+            const key = `${v.pos}-${v.alternate}`;
+            const src = `${t(`gene_from.${v.from}`)}, ${i.label}`;
+            const cur = grouped.get(key);
+            if (cur) {
+              cur.sources.push(src);
+              // ClinVar's reading goes first when both have one.
+              if (v.from === "clinvar") cur.i = i;
+            } else grouped.set(key, { v, i, sources: [src] });
+          }
+          const yours = [...grouped.values()];
+          return (
+            <div className="space-y-1">
+              {moi.length > 0 && (
+                <p>
+                  <span className="font-medium">{t("health.inheritance")}:</span> {moi.map((m) => t(`moi.${m}`, { defaultValue: m })).join(", ")}
+                </p>
+              )}
+              {yours.length > 0 && (
+                <div>
+                  <p className="font-medium">{t("gene.your_variants")}</p>
+                  <ul className="list-disc space-y-1 pl-5">
+                    {yours.map(({ v, i, sources }) => (
+                      <li key={`${v.pos}-${v.alternate}`}>
+                        <span className="font-mono text-xs">
+                          {variantLabel(v)} · {v.genotype}
+                        </span>{" "}
+                        <span className="text-xs text-muted-foreground">({sources.join("; ")})</span>
+                        <br />
+                        {t(`interpretation.${i.interpretation}`)}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          );
+        })()}
         {tab === "clingen" && (
           <ul className="space-y-1.5">
             {g.clingen.map((c, i) => (
@@ -146,6 +200,7 @@ export function GeneCard({ g, tab, onFollow }: { g: GeneInfo; tab: GeneTab; onFo
         )}
         {tab === "thousand_genomes" && <FreqTable g={g} kind="kg" />}
         {tab === "gnomad" && <FreqTable g={g} kind="gnomad" />}
+        <AlsoIn genes={[g.symbol]} current={tab} />
         {tab === "genes" && g.location && (
           <div className="space-y-1">
             <p>

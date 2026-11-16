@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { FileUp, Loader2, Printer, RefreshCw, Search, Sparkles } from "lucide-react";
-import { api, isUiError, type ClassicResult, type Finding, type GeneDisease, type Prediction } from "@/lib/api";
+import { api, isUiError, type ClassicResult, type Finding, type Prediction } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import {
@@ -22,7 +22,7 @@ import {
 import { NoticeBanner, NoticeText } from "@/components/Notice";
 import { ConditionList, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
 import { BaseCard, family } from "@/pages/Bases";
-import { FollowContext } from "@/components/ResultCard";
+import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Crosshair, X } from "lucide-react";
 
@@ -120,7 +120,41 @@ export default function HealthPage() {
     { tab: "gnomad", base: "gnomad_exomes", label: "gnomAD" },
     { tab: "genes", base: `genes_${build === "GRCh38" ? "grch38" : "grch37"}`, label: "RefSeq" },
   ];
-  const follow = React.useCallback((g: string) => setFollowed(g), []);
+  const follow = React.useCallback((g: string, tab?: string) => {
+    setFollowed(g);
+    if (tab) setTopTab(tab);
+  }, []);
+  const followApi = React.useMemo(() => {
+    const all = health;
+    const has = (g: string, tab: string): boolean => {
+      if (!all) return false;
+      if (tab === "clinvar") return all.findings.some((f) => f.genes.includes(g)) || all.classic.some((c) => c.gene.split("/").includes(g));
+      if (tab === "alphamissense") return all.predictions.some((p) => p.source === "alpha_missense" && p.genes.includes(g));
+      if (tab === "cadd") return all.predictions.some((p) => p.source === "cadd" && p.genes.includes(g));
+      return genesFor(tab as GeneTab, all.genes).some((x) => x.symbol === g);
+    };
+    const tabs = [
+      { tab: "clinvar", label: "ClinVar" },
+      { tab: "alphamissense", label: "AlphaMissense" },
+      { tab: "cadd", label: "CADD" },
+      ...GENE_TABS.map((g) => ({ tab: g.tab as string, label: g.label })),
+    ];
+    return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [health, follow, lng, build]);
+  // Interpretation of each of your variants (it comes from ClinGen's inheritance).
+  const interpretations = React.useMemo(() => {
+    const m = new Map<string, { interpretation: string; zygosity: string; label: string }>();
+    for (const f of health?.findings ?? [])
+      m.set(`${f.pos}-${f.alternate}-clinvar`, { interpretation: f.interpretation, zygosity: f.zygosity, label: t(`category.${f.category}`) });
+    for (const p of health?.predictions ?? [])
+      m.set(`${p.pos}-${p.alternate}-${p.source === "cadd" ? "cadd" : "alphamissense"}`, {
+        interpretation: p.interpretation,
+        zygosity: p.zygosity,
+        label: t("category.prediction"),
+      });
+    return m;
+  }, [health, t]);
   const orphanetBase = health?.orphanet_available ? bases.find((b) => b.source.id === health.orphanet_available) : undefined;
   const suffix = build === "GRCh38" ? "grch38" : "grch37";
   const optionalIds = ["thousand_genomes", "gnomad_exomes", `alphamissense_${suffix}`, `cadd_${suffix}`, `genes_${suffix}`, "imputation_panel"];
@@ -343,7 +377,7 @@ export default function HealthPage() {
               </Button>
             </div>
           )}
-          <FollowContext.Provider value={follow}>
+          <FollowContext.Provider value={followApi}>
           <Tabs value={topTab} onValueChange={setTopTab}>
             <TabsList className="no-print">
               <TabsTrigger value="clinvar">ClinVar</TabsTrigger>
@@ -472,7 +506,7 @@ export default function HealthPage() {
                     <>
                       {list.length === 0 && <Empty />}
                       {list.map((g) => (
-                        <GeneCard key={g.symbol} g={g} tab={tab} onFollow={follow} />
+                        <GeneCard key={g.symbol} g={g} tab={tab} onFollow={(x) => follow(x)} interpretations={interpretations} />
                       ))}
                     </>
                   )}
@@ -494,9 +528,8 @@ function Empty() {
 }
 
 function FindingCard({ f }: { f: Finding }) {
-  const { t, i18n } = useTranslation();
-  const lng = i18n.language;
-  const clingen = f.gene_validity.filter((g) => !["Refuted", "No Known Disease Relationship"].includes(g.classification)).slice(0, 4);
+  const { t } = useTranslation();
+  // Only what ClinVar says; ClinGen, frequencies and predictions are in their own tabs.
   return (
     <ResultCard
       title={f.genes.join(", ") || "—"}
@@ -515,35 +548,17 @@ function FindingCard({ f }: { f: Finding }) {
         </>
       }
       subtitle={<ConditionList conditions={f.conditions} />}
-      headline={t(`interpretation.${f.interpretation}`)}
+      headline={t("clinvar_card.headline", { category: t(`category.${f.category}`), zygosity: t(`zygosity.${f.zygosity}`) })}
       rows={[
         {
           genotype: f.genotype,
           zygosity: t(`zygosity.${f.zygosity}`),
           variant: `${f.rsid ? `rs${f.rsid} · ` : ""}${f.chrom}:${f.pos} ${f.reference}>${f.alternate}`,
           stars: f.stars,
-          frequency: f.allele_frequency,
-          frequencySource: f.frequency_source,
         },
       ]}
       details={
         <>
-          {(f.alphamissense !== null || f.cadd !== null) && (
-            <p className="text-xs text-muted-foreground">
-              {[
-                f.alphamissense !== null && t("prediction.am_score", { score: formatNumber(f.alphamissense, lng) }),
-                f.cadd !== null && t("prediction.cadd_score", { score: formatNumber(f.cadd, lng) }),
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
-          )}
-          {f.inheritance.length > 0 && (
-            <p className="text-xs text-muted-foreground">
-              {t("health.inheritance")}: {f.inheritance.map((m) => t(`moi.${m}`, { defaultValue: m })).join(", ")}
-            </p>
-          )}
-          <ClinGenList items={clingen} several={f.genes.length > 1} />
           {f.reasons.length > 0 && (
             <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
               {f.reasons.map((r) => (
@@ -551,6 +566,7 @@ function FindingCard({ f }: { f: Finding }) {
               ))}
             </ul>
           )}
+          <AlsoIn genes={f.genes} current="clinvar" />
         </>
       }
       clinvarIds={f.variation_id ? [f.variation_id] : []}
@@ -589,39 +605,23 @@ function ClassicCard({ c }: { c: ClassicResult }) {
       headline={result}
       rows={rows}
       details={
-        c.missing.length > 0 ? (
-          <p className="text-xs text-muted-foreground">{t("health.missing_markers", { list: c.missing.map((m) => `rs${m}`).join(", ") })}</p>
-        ) : undefined
+        <>
+          {c.missing.length > 0 && (
+            <p className="text-xs text-muted-foreground">{t("health.missing_markers", { list: c.missing.map((m) => `rs${m}`).join(", ") })}</p>
+          )}
+          <AlsoIn genes={c.gene.split("/")} current="clinvar" />
+        </>
       }
       clinvarIds={c.clinvar.map((x) => x.variation_id).filter((x): x is number => x !== null)}
     />
   );
 }
 
-function ClinGenList({ items, several }: { items: GeneDisease[]; several: boolean }) {
-  const { t } = useTranslation();
-  if (items.length === 0) return null;
-  return (
-    <div className="text-xs text-muted-foreground">
-      <span>{t("health.clingen")}:</span>
-      <ul className="list-disc pl-5">
-        {items.map((g, i) => (
-          <li key={i}>
-            {conditionLabel(g.disease, t).text} — {t(`clingen.${g.classification}`, { defaultValue: g.classification })}
-            {g.moi ? `, ${t(`moi.${g.moi}`, { defaultValue: g.moi })}` : ""}
-            {several ? ` (${g.gene})` : ""}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 function PredictionCard({ p }: { p: Prediction }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const clingen = p.gene_validity.filter((g) => !["Refuted", "No Known Disease Relationship"].includes(g.classification)).slice(0, 4);
   const am = p.source === "alpha_missense";
+  // Only what this predictor says.
   return (
     <ResultCard
       title={p.genes.join(", ")}
@@ -631,44 +631,34 @@ function PredictionCard({ p }: { p: Prediction }) {
         <>
           <ReliabilityBadge r={p.reliability} />
           <Badge variant="secondary">{t("category.prediction")}</Badge>
+          {p.in_clinvar && <Badge variant="outline">{t("prediction.in_clinvar")}</Badge>}
           {p.imputed !== null && <Badge variant="poor">{t("health.deduced")}</Badge>}
         </>
       }
-      subtitle={<ConditionList conditions={p.conditions} />}
-      headline={`${
+      subtitle={am && p.protein_change ? t("prediction.protein_change", { change: p.protein_change.replace(":", " · ") }) : undefined}
+      headline={
         am
           ? t("prediction.am_headline", { score: formatNumber(p.alphamissense ?? 0, lng) })
           : t("prediction.cadd_headline", { score: formatNumber(p.cadd ?? 0, lng) })
-      } ${t(`interpretation.${p.interpretation}`)}`}
+      }
       rows={[
         {
           genotype: p.genotype,
           zygosity: t(`zygosity.${p.zygosity}`),
           variant: `${p.rsid ? `rs${p.rsid} · ` : ""}${p.chrom}:${p.pos} ${p.reference}>${p.alternate}`,
-          scoreLabel: am ? t("prediction.protein") : "CADD PHRED",
-          score: am ? (p.protein_change ?? "—").replace(":", " · ") : formatNumber(p.cadd ?? 0, lng),
-          frequency: p.allele_frequency,
-          frequencySource: p.frequency_source,
+          scoreLabel: am ? "AlphaMissense" : "CADD PHRED",
+          score: am ? `${formatNumber(p.alphamissense ?? 0, lng)} / 1` : formatNumber(p.cadd ?? 0, lng),
         },
       ]}
       details={
         <>
-          {am && p.cadd !== null && <p className="text-xs text-muted-foreground">{t("prediction.cadd_score", { score: formatNumber(p.cadd, lng) })}</p>}
-          {!am && p.alphamissense !== null && (
-            <p className="text-xs text-muted-foreground">{t("prediction.am_score", { score: formatNumber(p.alphamissense, lng) })}</p>
-          )}
-          {p.inheritance.length > 0 && (
-            <p className="text-xs text-muted-foreground">
-              {t("health.inheritance")}: {p.inheritance.map((m) => t(`moi.${m}`, { defaultValue: m })).join(", ")}
-            </p>
-          )}
-          <ClinGenList items={clingen} several={p.genes.length > 1} />
           <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
             <li>{t("prediction.not_clinical")}</li>
             {p.reasons.map((r) => (
               <li key={r}>{t(`reason.${r}`)}</li>
             ))}
           </ul>
+          <AlsoIn genes={p.genes} current={am ? "alphamissense" : "cadd"} />
         </>
       }
     />

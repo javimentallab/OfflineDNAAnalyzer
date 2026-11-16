@@ -253,6 +253,7 @@ export interface Prediction {
   alphamissense: number | null;
   protein_change: string | null;
   cadd: number | null;
+  in_clinvar: boolean;
 }
 
 export interface UiError {

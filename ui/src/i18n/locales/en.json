@@ -536,7 +536,9 @@
     "am_headline": "AlphaMissense predicts this protein change is harmful ({{score}} of 1).",
     "cadd_headline": "CADD scores this change as very likely harmful ({{score}} PHRED).",
     "protein": "Protein change",
-    "not_clinical": "This is a computer prediction, not a clinical classification."
+    "not_clinical": "This is a computer prediction, not a clinical classification.",
+    "in_clinvar": "Also in ClinVar",
+    "protein_change": "Protein change: {{change}}"
   },
   "guide": {
     "page_title": "Basic notions",
@@ -693,7 +695,8 @@
   "follow": {
     "this_gene": "Follow {{gene}} in every database",
     "following": "Following {{gene}}:",
-    "stop": "Stop following"
+    "stop": "Stop following",
+    "also_in": "Also in"
   },
   "gene": {
     "variants_one": "{{count}} variant of yours",
@@ -702,7 +705,8 @@
     "orphanet_page": "Orphanet page",
     "location": "Chromosome {{chrom}}, from {{start}} to {{end}} (about {{size}} kb).",
     "ncbi": "Gene in NCBI",
-    "freq_note": "Frequency of the alternative allele shown in each row."
+    "freq_note": "Frequency of the alternative allele shown in each row.",
+    "your_variants": "Your variants in this gene, read with this inheritance:"
   },
   "gene_from": {
     "clinvar": "ClinVar",
@@ -720,5 +724,8 @@
     "asj": "Ashkenazi",
     "fin": "Finland",
     "nfe": "Europe (non-Finnish)"
+  },
+  "clinvar_card": {
+    "headline": "ClinVar classifies it as “{{category}}”. You carry {{zygosity}}."
   }
 }

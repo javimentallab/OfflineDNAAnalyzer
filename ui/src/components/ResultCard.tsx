@@ -75,8 +75,37 @@ function Stars({ n }: { n: number }) {
   );
 }
 
-/// Following a gene across every tab: cards call this when a gene name is pressed.
-export const FollowContext = React.createContext<((gene: string) => void) | null>(null);
+/// Following a gene across every tab, and which tabs have something about a gene.
+export interface FollowApi {
+  follow: (gene: string, tab?: string) => void;
+  tabsFor: (gene: string) => { tab: string; label: string }[];
+}
+export const FollowContext = React.createContext<FollowApi | null>(null);
+
+/// "Also in": the other databases with something about these genes; pressing one follows
+/// the gene and opens that tab.
+export function AlsoIn({ genes, current }: { genes: string[]; current: string }) {
+  const { t } = useTranslation();
+  const api = React.useContext(FollowContext);
+  if (!api) return null;
+  const items = genes.flatMap((g) => api.tabsFor(g).filter((x) => x.tab !== current).map((x) => ({ ...x, gene: g })));
+  if (items.length === 0) return null;
+  return (
+    <div className="no-print flex flex-wrap items-center gap-1.5 text-xs">
+      <span className="text-muted-foreground">{t("follow.also_in")}:</span>
+      {items.map((x) => (
+        <button
+          key={`${x.gene}-${x.tab}`}
+          className="rounded border px-1.5 py-0.5 hover:border-primary hover:text-primary"
+          onClick={() => api.follow(x.gene, x.tab)}
+        >
+          {x.label}
+          {genes.length > 1 ? ` (${x.gene})` : ""}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export function ResultCard({
   title,
@@ -102,7 +131,8 @@ export function ResultCard({
 }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const follow = React.useContext(FollowContext);
+  const followApi = React.useContext(FollowContext);
+  const follow = followApi ? (g: string) => followApi.follow(g) : null;
   return (
     <Card className="print-break">
       <CardHeader className="pb-2">
@@ -142,19 +172,15 @@ export function ResultCard({
               <dt className="text-muted-foreground">{r.scoreLabel ?? "ClinVar"}</dt>
               <dd>{r.scoreLabel ? r.score : r.stars === undefined || r.stars === null ? "—" : <Stars n={r.stars} />}</dd>
             </div>
-            <div>
-              <dt className="text-muted-foreground">
-                {t("health.frequency")}
-                {r.frequencySource ? ` (${r.frequencySource})` : ""}
-              </dt>
-              <dd>
-                {r.frequency === undefined
-                  ? "—"
-                  : r.frequency === null
-                    ? t("health.unknown_freq")
-                    : formatPercent(r.frequency, lng, 3)}
-              </dd>
-            </div>
+            {r.frequency !== undefined && (
+              <div>
+                <dt className="text-muted-foreground">
+                  {t("health.frequency")}
+                  {r.frequencySource ? ` (${r.frequencySource})` : ""}
+                </dt>
+                <dd>{r.frequency === null ? t("health.unknown_freq") : formatPercent(r.frequency, lng, 3)}</dd>
+              </div>
+            )}
           </dl>
         ))}
         {details}

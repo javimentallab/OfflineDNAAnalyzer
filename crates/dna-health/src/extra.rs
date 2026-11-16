@@ -115,6 +115,8 @@ pub struct Prediction {
     pub protein_change: Option<String>,
     /// CADD PHRED, when 20 or more.
     pub cadd: Option<f32>,
+    /// ClinVar also has this variant (it is in the ClinVar tab too).
+    pub in_clinvar: bool,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -208,7 +210,7 @@ pub fn predictions(
         let cadd_at: HashMap<(u8, u32, u8), f32> = cadd_recs.iter().map(|r| ((r.chrom, r.pos, r.alt), r.values[0])).collect();
         let am_at: HashMap<(u8, u32, u8), (f32, String)> =
             am_recs.iter().map(|r| ((r.chrom, r.pos, r.alt), (r.values[0], r.text.clone()))).collect();
-        let mut done: HashSet<(u8, u32, u8)> = HashSet::new();
+        let mut done: HashSet<(u8, u8, u32, u8)> = HashSet::new();
         let mut emit = |source: Predictor, r: &Record, out: &mut Predictions| {
             let Some(&i) = at.get(&(r.chrom, r.pos)) else { return };
             let v = &g.variants[i];
@@ -221,13 +223,13 @@ pub fn predictions(
                 Predictor::AlphaMissense => out.alphamissense.flagged += 1,
                 Predictor::Cadd => out.cadd.flagged += 1,
             }
-            if !done.insert((r.chrom, r.pos, r.alt)) {
+            // Each database lists its own findings, also those ClinVar already has.
+            let src_key = matches!(source, Predictor::Cadd) as u8;
+            if !done.insert((src_key, r.chrom, r.pos, r.alt)) {
                 return;
             }
             let chrom_name = chrom_label(r.chrom);
-            if clinvar_seen.contains(&(chrom_name.clone(), r.pos, alternate.to_string())) {
-                return;
-            }
+            let in_clinvar = clinvar_seen.contains(&(chrom_name.clone(), r.pos, alternate.to_string()));
             let gene_list: Vec<String> = genes
                 .as_ref()
                 .map(|gi| gi.at(r.chrom, r.pos).into_iter().filter(|x| dgenes.contains(x)).map(str::to_string).collect())
@@ -308,6 +310,7 @@ pub fn predictions(
                 alphamissense: am_hit.map(|x| x.0),
                 protein_change: am_hit.map(|x| x.1.clone()),
                 cadd: cadd_at.get(&(r.chrom, r.pos, r.alt)).copied(),
+                in_clinvar,
             });
         };
         for r in &am_recs {
