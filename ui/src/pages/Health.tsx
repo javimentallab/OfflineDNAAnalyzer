@@ -305,8 +305,8 @@ export default function HealthPage() {
                 ...GENE_TABS.map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
               ].map(([tab, label, n]) => (
                 <TabsTrigger key={tab} value={tab as string} className={followed && !n ? "opacity-50" : undefined}>
-                  {label}
-                  {followed && <Badge variant="count">{n}</Badge>}
+                  <Hl on={!!followed && Number(n) > 0}>{label}</Hl>
+                  {followed && <Count n={Number(n)} />}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -315,16 +315,16 @@ export default function HealthPage() {
               <Tabs defaultValue="good">
                 <TabsList className="no-print">
                   <TabsTrigger value="good">
-                    {t("reliability.good")} <Badge variant="count">{good.length}</Badge>
+                    <Hl on={!!followed && good.length > 0}>{t("reliability.good")}</Hl> <Count n={Number(good.length)} />
                   </TabsTrigger>
                   <TabsTrigger value="fair">
-                    {t("reliability.fair")} <Badge variant="count">{fair.length}</Badge>
+                    <Hl on={!!followed && fair.length > 0}>{t("reliability.fair")}</Hl> <Count n={Number(fair.length)} />
                   </TabsTrigger>
                   <TabsTrigger value="poor">
-                    {t("reliability.poor")} <Badge variant="count">{poor.length}</Badge>
+                    <Hl on={!!followed && poor.length > 0}>{t("reliability.poor")}</Hl> <Count n={Number(poor.length)} />
                   </TabsTrigger>
                   <TabsTrigger value="classic">
-                    {t("health.tab_classic")} <Badge variant="count">{classic.length}</Badge>
+                    <Hl on={!!followed && classic.length > 0}>{t("health.tab_classic")}</Hl> <Count n={Number(classic.length)} />
                   </TabsTrigger>
                 </TabsList>
                 <TabsContent value="classic" className="space-y-3">
@@ -388,10 +388,10 @@ export default function HealthPage() {
                   <Tabs defaultValue="fair">
                     <TabsList className="no-print">
                       <TabsTrigger value="fair">
-                        {t("reliability.fair")} <Badge variant="count">{fairP.length}</Badge>
+                        <Hl on={!!followed && fairP.length > 0}>{t("reliability.fair")}</Hl> <Count n={Number(fairP.length)} />
                       </TabsTrigger>
                       <TabsTrigger value="poor">
-                        {t("reliability.poor")} <Badge variant="count">{poorP.length}</Badge>
+                        <Hl on={!!followed && poorP.length > 0}>{t("reliability.poor")}</Hl> <Count n={Number(poorP.length)} />
                       </TabsTrigger>
                     </TabsList>
                     <TabsContent value="fair" className="space-y-3">
@@ -430,8 +430,8 @@ export default function HealthPage() {
                         <TabsList className="no-print">
                           {CLINGEN_LEVELS.map((lv) => (
                             <TabsTrigger key={lv} value={lv}>
-                              {t(`clingen_tab.${lv}`)}{" "}
-                              <Badge variant="count">{list.filter((g) => g.clingen.some((c) => c.classification === lv)).length}</Badge>
+                              <Hl on={!!followed && list.some((g) => g.clingen.some((c) => c.classification === lv))}>{t(`clingen_tab.${lv}`)}</Hl>{" "}
+                              <Count n={Number(list.filter((g) => g.clingen.some((c) => c.classification === lv)).length)} />
                             </TabsTrigger>
                           ))}
                         </TabsList>
@@ -804,4 +804,14 @@ function PrintReport({
       })}
     </div>
   );
+}
+
+/// Tab name in yellow when the followed gene has results there.
+function Hl({ on, children }: { on: boolean; children: React.ReactNode }) {
+  return <span className={on ? "font-semibold text-yellow-600 dark:text-yellow-300" : undefined}>{children}</span>;
+}
+
+/// Result count on a tab: yellow digits, zero without colour.
+function Count({ n }: { n: number }) {
+  return <span className={n > 0 ? "px-1 font-bold text-yellow-600 dark:text-yellow-300" : "px-1 text-muted-foreground"}>{n}</span>;
 }

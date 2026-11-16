@@ -62,7 +62,7 @@ const badgeVariants = cva("inline-flex items-center gap-1 rounded-md border px-2
       fair: "border-transparent bg-fair/20 text-[color-mix(in_oklch,var(--fair),black_35%)] dark:text-fair",
       poor: "border-transparent bg-poor/15 text-poor",
       // Result counts on tabs: they must stand out.
-      count: "border-transparent bg-amber-400 font-semibold text-black",
+      count: "border-transparent bg-transparent px-1 font-bold text-yellow-600 dark:text-yellow-300",
     },
   },
   defaultVariants: { variant: "default" },

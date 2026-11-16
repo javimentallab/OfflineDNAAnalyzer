@@ -26,7 +26,7 @@ for (const lang of langs) {
     analyse_health: read(healthFile),
     "plugin:dialog|open": "C:\\sample-23andMe.txt",
   };
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, locale: lang });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, locale: lang, colorScheme: process.env.DARK ? "dark" : "light" });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => problems.push(`${lang}: ${e.message}`));
   await page.addInitScript((answers) => {
