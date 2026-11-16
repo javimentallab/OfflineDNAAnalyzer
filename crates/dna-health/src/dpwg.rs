@@ -1,0 +1,303 @@
+//! DPWG (Dutch Pharmacogenetics Working Group) guidelines: each table row names a
+//! phenotype, diplotype, activity score or genotype and gives a recommendation for one
+//! medicine. Phenotypes, diplotypes and scores come from the CPIC reading of the gene;
+//! the few genotype rows (SLCO1B1 521, VKORC1 -1639, ABCG2 Q141K) are read by rsid.
+
+use crate::classic::Reliability;
+use crate::cpic::GeneCall;
+use dna_core::{Allele, Genome, Genotype};
+use dna_db::Store;
+use serde::Serialize;
+use std::collections::{BTreeSet, HashMap};
+
+#[derive(Clone, Debug, Serialize)]
+pub struct DpwgFinding {
+    pub guideline: String,
+    pub gene: String,
+    pub drug: String,
+    /// The row of the table that applies to you, as DPWG writes it.
+    pub label: String,
+    /// What your file says: phenotype, diplotype or genotype.
+    pub yours: String,
+    /// Your phenotype as CPIC names it, when the row is about the gene reading.
+    pub phenotype: Option<String>,
+    pub description: String,
+    pub recommendation: String,
+    /// A second recommendation for a particular case (column header, text).
+    pub alt: Option<(String, String)>,
+    /// Older tables: level of evidence and clinical relevance, as DPWG wrote them.
+    pub evidence: Option<String>,
+    pub relevance: Option<String>,
+    /// False when DPWG says no action is needed.
+    pub action: bool,
+    pub url: String,
+    pub reliability: Reliability,
+}
+
+#[derive(Clone, Debug, Default, Serialize)]
+pub struct DpwgResult {
+    pub installed: bool,
+    pub findings: Vec<DpwgFinding>,
+    /// Medicines whose genes were read and for which DPWG gives no row for your result
+    /// (no change needed).
+    pub no_change: Vec<String>,
+    /// Genes in DPWG guidelines that a chip cannot read (CYP2D6, HLA…).
+    pub unreadable: Vec<String>,
+}
+
+#[derive(Clone, Debug, Default)]
+struct Row {
+    label: String,
+    drug: String,
+    description: String,
+    recommendation: String,
+    alt_header: String,
+    alt_recommendation: String,
+    evidence: String,
+    relevance: String,
+}
+
+#[derive(Debug, PartialEq)]
+enum Cond {
+    /// PM, IM, UM, NM; `other` = for the genotypes the table does not list one by one.
+    Pheno(&'static str, bool),
+    Diplo(Vec<(String, String)>),
+    Activity(f64),
+    /// rsid and the genotype on the plus strand.
+    Geno(u32, String),
+    Skip,
+}
+
+fn class_of(phenotype: &str) -> Option<&'static str> {
+    let p = phenotype.to_lowercase();
+    if p.contains("ultrarapid") {
+        Some("UM")
+    } else if p.contains("poor metabolizer") {
+        Some("PM")
+    } else if p.contains("intermediate metabolizer") {
+        Some("IM")
+    } else if p.contains("normal metabolizer") {
+        Some("NM")
+    } else {
+        None
+    }
+}
+
+fn pairs(s: &str) -> Vec<(String, String)> {
+    s.split(" or ")
+        .filter_map(|x| {
+            let x = x.trim().trim_end_matches(|c: char| c.is_ascii_lowercase() || c == ',');
+            let (a, b) = x.split_once('/')?;
+            let (a, b) = (a.trim(), b.trim());
+            (a.starts_with('*') && b.starts_with('*')).then(|| (a.to_string(), b.to_string()))
+        })
+        .collect()
+}
+
+fn parse(label: &str, gene: &str) -> Cond {
+    let l = label.trim();
+    let low = l.to_lowercase();
+    if low.contains("feno") || gene.starts_with("HLA") || low.contains("hla-") || gene == "CYP2D6" {
+        return Cond::Skip;
+    }
+    // The gene name may lead the label.
+    let rest = l.strip_prefix(gene).unwrap_or(l).trim();
+    let rest = if gene == "DPYD" { rest.strip_prefix("DPD").unwrap_or(rest).trim() } else { rest };
+    let rl = rest.to_lowercase();
+    if let Some(x) = rl.strip_prefix("activity score").or_else(|| rl.strip_prefix("as")) {
+        if let Ok(v) = x.trim().parse::<f64>() {
+            return Cond::Activity(v);
+        }
+    }
+    for class in ["PM", "IM", "UM", "NM"] {
+        if rest.starts_with(class) {
+            // "PM (*2/*2, *2/*3)" lists the genotypes, but the class is what counts.
+            return Cond::Pheno(class, rl.contains("other"));
+        }
+    }
+    if rl.contains("heterozygote expressor") {
+        return Cond::Pheno("IM", false);
+    }
+    if rl.contains("homozygous expressor") {
+        return Cond::Pheno("NM", false);
+    }
+    if rest.starts_with('*') {
+        let p = pairs(rest);
+        return if p.is_empty() { Cond::Skip } else { Cond::Diplo(p) };
+    }
+    let last = rest.split_whitespace().last().unwrap_or("");
+    match gene {
+        "SLCO1B1" if rest.starts_with("521") => Cond::Geno(4149056, last.to_string()),
+        "VKORC1" if rest.starts_with("-1639") || rest.starts_with("rs9923231") => {
+            // Written on the gene's strand (G>A); the file uses the plus strand (C>T).
+            let plus: String = last.chars().map(|c| match c {
+                'A' => 'T',
+                'G' => 'C',
+                x => x,
+            }).collect();
+            Cond::Geno(9923231, plus)
+        }
+        "VKORC1" if rest.starts_with("rs9934438") => Cond::Geno(9934438, last.to_string()),
+        "ABCG2" if rest.contains("genotype") => {
+            let g = rest.split('(').nth(1).and_then(|x| x.split_whitespace().next()).unwrap_or("");
+            Cond::Geno(2231142, g.to_string())
+        }
+        _ => Cond::Skip,
+    }
+}
+
+/// Rows about a genotype read by rsid, not about the gene reading.
+fn specific_geno(label: &str, gene: &str) -> bool {
+    matches!(parse(label, gene), Cond::Geno(..))
+}
+
+fn base(a: &Allele) -> Option<char> {
+    match a {
+        Allele::A => Some('A'),
+        Allele::C => Some('C'),
+        Allele::G => Some('G'),
+        Allele::T => Some('T'),
+        _ => None,
+    }
+}
+
+fn sorted(s: &str) -> String {
+    let mut v: Vec<char> = s.chars().collect();
+    v.sort();
+    v.into_iter().collect()
+}
+
+fn translations(lang: &str) -> HashMap<String, &'static str> {
+    let mut map = crate::clinpgx::translations(lang);
+    let t = match lang {
+        "es" => include_str!("../data/dpwg/es.tsv"),
+        _ => "",
+    };
+    map.extend(t.lines().filter_map(|l| l.split_once('\t')).map(|(en, tr)| (en.to_string(), tr)));
+    map
+}
+
+fn tr(map: &HashMap<String, &'static str>, s: &str) -> String {
+    let s: String = s.split_whitespace().collect::<Vec<_>>().join(" ");
+    map.get(&s).map(|x| x.to_string()).unwrap_or(s)
+}
+
+pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> DpwgResult {
+    let Some(c) = store.open("dpwg").ok().flatten() else { return DpwgResult::default() };
+    let trs = translations(lang);
+    let by_gene: HashMap<&str, &GeneCall> = calls.iter().map(|c| (c.gene.as_str(), c)).collect();
+    let guidelines: Vec<(String, String, String, String)> = c
+        .prepare("SELECT id, url, genes, drugs FROM guideline")
+        .and_then(|mut st| {
+            st.query_map([], |r| Ok((r.get(0)?, r.get::<_, Option<String>>(1)?.unwrap_or_default(), r.get::<_, Option<String>>(2)?.unwrap_or_default(), r.get::<_, Option<String>>(3)?.unwrap_or_default())))
+                .map(|it| it.flatten().collect())
+        })
+        .unwrap_or_default();
+    let mut rows: HashMap<String, Vec<Row>> = HashMap::new();
+    if let Ok(mut st) = c.prepare("SELECT guideline, label, drug, description, recommendation, alt_header, alt_recommendation, evidence, relevance FROM row") {
+        if let Ok(it) = st.query_map([], |r| {
+            let s = |i: usize| r.get::<_, Option<String>>(i).map(|x| x.unwrap_or_default());
+            Ok((
+                r.get::<_, String>(0)?,
+                Row { label: s(1)?, drug: s(2)?, description: s(3)?, recommendation: s(4)?, alt_header: s(5)?, alt_recommendation: s(6)?, evidence: s(7)?, relevance: s(8)? },
+            ))
+        }) {
+            for (id, row) in it.flatten() {
+                rows.entry(id).or_default().push(row);
+            }
+        }
+    }
+    let mut findings = Vec::new();
+    let mut no_change = BTreeSet::new();
+    let mut unreadable = BTreeSet::new();
+    for (id, url, genes, drugs) in guidelines {
+        // DPWG guidelines are about one gene and one medicine.
+        let Some(gene) = genes.split(';').next().map(str::to_string).filter(|x| !x.is_empty()) else { continue };
+        let call = by_gene.get(gene.as_str()).copied().filter(|c| c.diplotype.is_some());
+        let list = rows.get(&id).cloned().unwrap_or_default();
+        let mut matched: Vec<(Row, String, Reliability, bool)> = vec![];
+        let mut readable = false;
+        for row in &list {
+            let cond = parse(&row.label, &gene);
+            let hit: Option<(String, Reliability, bool)> = match &cond {
+                Cond::Skip => None,
+                Cond::Pheno(class, _) => call.and_then(|c| {
+                    readable = true;
+                    let mine = class_of(c.phenotype.as_deref()?)?;
+                    (mine == *class).then(|| (c.diplotype.clone().unwrap_or_default(), c.reliability, false))
+                }),
+                Cond::Diplo(p) => call.and_then(|c| {
+                    readable = true;
+                    let mut mine: Vec<String> = c.alleles.iter().map(|a| a.name.clone()).collect();
+                    mine.sort();
+                    p.iter()
+                        .any(|(a, b)| {
+                            let mut x = vec![a.clone(), b.clone()];
+                            x.sort();
+                            x == mine
+                        })
+                        .then(|| (c.diplotype.clone().unwrap_or_default(), c.reliability, true))
+                }),
+                Cond::Activity(v) => call.and_then(|c| {
+                    readable = true;
+                    let mine: f64 = c.activity_score.as_deref()?.parse().ok()?;
+                    ((mine - v).abs() < 0.01).then(|| (c.diplotype.clone().unwrap_or_default(), c.reliability, false))
+                }),
+                Cond::Geno(rs, want) => g.by_rsid(*rs).and_then(|v| {
+                    readable = true;
+                    let mine: String = match &v.genotype {
+                        Genotype::Diploid(a, b) => [base(a)?, base(b)?].iter().collect(),
+                        _ => return None,
+                    };
+                    let rel = if v.imputed.is_some() { Reliability::Poor } else { Reliability::Good };
+                    (sorted(&mine) == sorted(want)).then(|| (mine, rel, true))
+                }),
+            };
+            if let Some((yours, rel, specific)) = hit {
+                matched.push((row.clone(), yours, rel, specific));
+            }
+        }
+        if !readable {
+            if list.iter().any(|r| parse(&r.label, &gene) == Cond::Skip) && call.is_none() {
+                unreadable.insert(gene.clone());
+            }
+            continue;
+        }
+        // A row for your exact diplotype or genotype wins over the general phenotype rows.
+        if matched.iter().any(|m| m.3) {
+            matched.retain(|m| m.3);
+        } else if matched.iter().any(|m| !m.0.label.to_lowercase().contains("other")) {
+            matched.retain(|m| !m.0.label.to_lowercase().contains("other"));
+        }
+        if matched.is_empty() {
+            for d in drugs.split(';').filter(|d| !d.is_empty()) {
+                no_change.insert(tr(&trs, d));
+            }
+            continue;
+        }
+        for (row, yours, reliability, _) in matched {
+            let rec = row.recommendation.trim_start().to_lowercase();
+            let action = !(rec.starts_with("no action") || rec.starts_with("none") || rec.is_empty());
+            let phenotype = if specific_geno(&row.label, &gene) { None } else { call.and_then(|c| c.phenotype.clone()) };
+            let opt = |s: &str| Some(tr(&trs, s)).filter(|x| !x.is_empty());
+            findings.push(DpwgFinding {
+                guideline: id.clone(),
+                gene: gene.clone(),
+                drug: row.drug.split(';').map(|d| tr(&trs, d)).filter(|d| !d.is_empty()).collect::<Vec<_>>().join(", "),
+                label: row.label.clone(),
+                yours,
+                description: tr(&trs, &row.description),
+                recommendation: tr(&trs, &row.recommendation),
+                alt: (!row.alt_header.is_empty()).then(|| (tr(&trs, &row.alt_header), tr(&trs, &row.alt_recommendation))),
+                evidence: opt(&row.evidence),
+                relevance: opt(&row.relevance),
+                phenotype,
+                action,
+                url: url.clone(),
+                reliability,
+            });
+        }
+    }
+    findings.sort_by(|a, b| b.action.cmp(&a.action).then(a.drug.cmp(&b.drug)));
+    DpwgResult { installed: true, findings, no_change: no_change.into_iter().collect(), unreadable: unreadable.into_iter().collect() }
+}

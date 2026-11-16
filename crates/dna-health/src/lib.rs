@@ -3,7 +3,9 @@
 //! trusted and the interface asks to confirm anything relevant with a clinical test.
 
 pub mod classic;
+pub mod clinpgx;
 pub mod cpic;
+pub mod dpwg;
 pub mod drugs;
 pub mod extra;
 pub mod findings;

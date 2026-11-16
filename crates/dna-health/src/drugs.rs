@@ -25,6 +25,10 @@ pub struct DrugsReport {
     /// CPIC: your pharmacogenes and the recommendations for the medicines that depend on them.
     pub cpic: crate::cpic::CpicResult,
     pub cpic_installed: bool,
+    /// ClinPGx clinical annotations whose genotype your file reads.
+    pub clinpgx: crate::clinpgx::ClinPgxResult,
+    /// DPWG recommendations for your genes.
+    pub dpwg: crate::dpwg::DpwgResult,
 }
 
 pub fn analyse_drugs(g: &Genome, store: &Store, lang: &str) -> Result<DrugsReport, HealthError> {
@@ -42,11 +46,14 @@ pub fn analyse_drugs(g: &Genome, store: &Store, lang: &str) -> Result<DrugsRepor
     let suffix = if db_build == Build::GRCh38 { "grch38" } else { "grch37" };
     let genes = gene_infos(store, suffix, &findings, &[], &[], &inh, &namer);
     let mut bases_used = vec![BaseUse { id: id.to_string(), version: store.installed(id).map(|i| i.version).unwrap_or_default() }];
-    for extra in ["cpic".to_string(), "thousand_genomes".to_string(), "gnomad_exomes".to_string(), format!("genes_{suffix}"), "imputation_panel".to_string()] {
+    for extra in ["cpic".to_string(), "clinpgx_clinical".to_string(), "dpwg".to_string(), "thousand_genomes".to_string(), "gnomad_exomes".to_string(), format!("genes_{suffix}"), "imputation_panel".to_string()] {
         if store.is_current(&extra) && (extra != "imputation_panel" || g.imputed_count() > 0) {
             bases_used.push(BaseUse { id: extra.clone(), version: store.installed(&extra).map(|i| i.version).unwrap_or_default() });
         }
     }
+    let cpic = crate::cpic::analyse(g, store, lang);
+    let clinpgx = crate::clinpgx::analyse(g, store, lang, &cpic.calls);
+    let dpwg = crate::dpwg::analyse(g, store, lang, &cpic.calls);
     Ok(DrugsReport {
         clinvar_version: store.installed(id).map(|i| i.version).unwrap_or_default(),
         matched_by_rsid: g.build != db_build,
@@ -56,7 +63,9 @@ pub fn analyse_drugs(g: &Genome, store: &Store, lang: &str) -> Result<DrugsRepor
         genes,
         bases_used,
         imputed_positions: g.imputed_count() as u64,
-        cpic: crate::cpic::analyse(g, store, lang),
+        cpic,
+        clinpgx,
+        dpwg,
         cpic_installed: store.is_current("cpic"),
     })
 }

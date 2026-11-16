@@ -26,6 +26,11 @@ export const TOPICS = [
   "chip_limits",
   "imputation",
   "acmg",
+  "pharmacogenomics",
+  "star_alleles",
+  "metabolizer",
+  "recommendation_strength",
+  "evidence_levels",
   "not_diagnosis",
 ] as const;
 

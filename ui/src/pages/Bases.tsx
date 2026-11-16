@@ -271,6 +271,7 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
               <span className="font-medium">{t("bases.creators_say")}:</span> <span className="italic">{t(`base_about.${fam}`)}</span>
             </p>
             {b.source.licence_note === "noncommercial" && <p className="text-xs text-muted-foreground">{t("bases.noncommercial")}</p>}
+            {b.source.licence_note === "nosale" && <p className="text-xs text-muted-foreground">{t("bases.nosale")}</p>}
             {b.source.approx_download_mb > 10000 && <p className="text-xs text-fair">{t("bases.huge", { size: formatBytes(b.source.approx_download_mb * 1e6, lng) })}</p>}
           </div>
         )}

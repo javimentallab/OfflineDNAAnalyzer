@@ -118,7 +118,8 @@
     "section_not_ready": "{{section}} todavía no está disponible.",
     "importing_parts": "Procesando… cromosoma {{done}} de {{total}}",
     "bg_downloading": "Descargando en segundo plano: {{done}} de {{total}} (fichero {{part}} de {{parts}})",
-    "bg_processing": "Procesando en segundo plano…"
+    "bg_processing": "Procesando en segundo plano…",
+    "nosale": "Su licencia prohíbe vender sus datos o productos hechos con ellos."
   },
   "base_desc": {
     "clingen_validity": "Qué genes causan de verdad qué enfermedades, con qué solidez de pruebas y cómo se heredan (dominante, recesiva, ligada al X).",
@@ -131,7 +132,9 @@
     "cadd": "Una puntuación de lo dañino que puede ser cada cambio posible de una letra del ADN. Descarga muy grande (85 GB) que tarda horas en procesarse; solo se guarda el 1 % más dañino (PHRED 20 o más).",
     "liftover": "Dónde cae en GRCh37 cada posición de un genoma de referencia más antiguo o más nuevo. Es pequeña; solo hace falta si tu fichero no está en GRCh37.",
     "imputation_panel": "Los genomas fasados de 2504 personas (5008 haplotipos) de 1000 Genomes, un fichero por cromosoma (unos 15 GB de descarga). Solo se guardan las variantes con una frecuencia de al menos el 0,5 % (unos 3 GB): las más raras no se pueden deducir bien.",
-    "cpic": "Los alelos de cada gen que interviene en los medicamentos, qué función tienen, qué fenotipo da cada combinación y la recomendación de dosis o de alternativa para cada fármaco."
+    "cpic": "Los alelos de cada gen que interviene en los medicamentos, qué función tienen, qué fenotipo da cada combinación y la recomendación de dosis o de alternativa para cada fármaco.",
+    "clinpgx_clinical": "Asociaciones entre variantes y fármacos sacadas de la literatura científica, con un nivel de evidencia de 1A (en una guía clínica) a 4 (un caso aislado) y un texto para cada genotipo.",
+    "dpwg": "Las recomendaciones del grupo neerlandés de farmacogenética: para cada gen y fármaco, qué hacer según el fenotipo o el genotipo. Se descargan de ClinPGx, que las recoge y anota."
   },
   "settings": {
     "title": "Ajustes",
@@ -440,7 +443,9 @@
     "liftover_grch36": "Equivalencias de genoma GRCh36 → GRCh37",
     "liftover_grch38": "Equivalencias de genoma GRCh38 → GRCh37",
     "imputation_panel": "Panel de imputación (1000 Genomes)",
-    "cpic": "CPIC: guías de farmacogenética"
+    "cpic": "CPIC: guías de farmacogenética",
+    "clinpgx_clinical": "ClinPGx: anotaciones clínicas",
+    "dpwg": "DPWG: guías neerlandesas de farmacogenética"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -453,7 +458,9 @@
     "cadd": "Universidad de Washington, Instituto HudsonAlpha e Instituto de Salud de Berlín",
     "liftover": "UCSC Genome Browser",
     "imputation_panel": "International Genome Sample Resource (1000 Genomes Project)",
-    "cpic": "Clinical Pharmacogenetics Implementation Consortium"
+    "cpic": "Clinical Pharmacogenetics Implementation Consortium",
+    "clinpgx_clinical": "ClinPGx (antes PharmGKB), Universidad de Stanford",
+    "dpwg": "Asociación de Farmacéuticos de los Países Bajos (KNMP), vía ClinPGx"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -466,7 +473,9 @@
     "cadd": "libre para uso no comercial",
     "liftover": "uso libre",
     "imputation_panel": "uso libre, sin restricciones",
-    "cpic": "CC0 (dominio público)"
+    "cpic": "CC0 (dominio público)",
+    "clinpgx_clinical": "CC BY-SA 4.0 (prohíbe venderla)",
+    "dpwg": "CC BY-SA 4.0 (prohíbe venderla)"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -480,7 +489,9 @@
     "cadd": "puntuaciones de daño (pestaña propia y en cada resultado).",
     "liftover": "sitúa tu fichero en GRCh37, el genoma de referencia de las bases de frecuencias y predicciones.",
     "imputation_panel": "deduce las posiciones que tu fichero no lee (análisis con imputación).",
-    "cpic": "los alelos de cada gen, tu fenotipo y las recomendaciones para cada fármaco."
+    "cpic": "los alelos de cada gen, tu fenotipo y las recomendaciones para cada fármaco.",
+    "clinpgx_clinical": "lo que se sabe de cada variante y fármaco, con su nivel de evidencia.",
+    "dpwg": "la recomendación de las guías neerlandesas para cada fármaco según tu resultado."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -502,7 +513,9 @@
     "cadd": "Salud (pestaña CADD y su puntuación en cada resultado).",
     "liftover": "Salud y Fármacos (situar tu fichero en GRCh37 para usar 1000 Genomes, gnomAD, AlphaMissense y CADD).",
     "imputation_panel": "Salud y Fármacos («Analizar con imputación»); más adelante, el resto de apartados.",
-    "cpic": "Fármacos (tus genes, tu fenotipo y las recomendaciones para cada fármaco)."
+    "cpic": "Fármacos (tus genes, tu fenotipo y las recomendaciones para cada fármaco).",
+    "clinpgx_clinical": "Fármacos (pestaña ClinPGx).",
+    "dpwg": "Fármacos (pestaña DPWG)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -515,7 +528,9 @@
     "cadd": "CADD es una herramienta que puntúa lo dañinos que pueden ser los cambios de una letra, las inserciones y las deleciones del genoma humano.",
     "liftover": "Los ficheros de cadenas liftOver de UCSC describen cómo se alinean dos ensamblajes del mismo genoma, para poder convertir coordenadas de uno a otro.",
     "imputation_panel": "El proyecto 1000 Genomes creó un catálogo de la variación genética humana; sus genotipos fasados son el panel de referencia habitual para la imputación.",
-    "cpic": "CPIC es un consorcio internacional que facilita el uso de las pruebas farmacogenéticas en la atención al paciente: publica guías revisadas por pares, basadas en la evidencia y libremente disponibles."
+    "cpic": "CPIC es un consorcio internacional que facilita el uso de las pruebas farmacogenéticas en la atención al paciente: publica guías revisadas por pares, basadas en la evidencia y libremente disponibles.",
+    "clinpgx_clinical": "ClinPGx reúne el conocimiento sobre cómo la variación genética influye en la respuesta a los fármacos: anotaciones clínicas, guías y fichas técnicas.",
+    "dpwg": "El Grupo de Trabajo de Farmacogenética de la KNMP evalúa las interacciones entre genes y fármacos y publica recomendaciones de dosis que los farmacéuticos y médicos de los Países Bajos usan en la práctica."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -647,6 +662,31 @@
       "title": "Imputación",
       "body": "Un chip lee menos de un millón de posiciones de las más de diez millones que varían entre personas. La imputación predice muchas más.\n\nFunciona porque las variantes cercanas se heredan juntas, en bloques, y en la población esos bloques forman unas pocas combinaciones muy repetidas (haplotipos). El programa compara tus lecturas, tramo a tramo, con las combinaciones más comunes de miles de genomas de referencia (1000 Genomes) y, donde encaja una, predice qué tienes en las posiciones que tu chip no leyó, con una probabilidad. Solo se queda con lo que predice con al menos un 90 % de seguridad.\n\nVa bien con las variantes comunes (en nuestras pruebas acertó el 98 %) y mal con las raras, que casi nunca forman parte de esas combinaciones. Por eso nunca sustituye a una lectura real: los resultados deducidos van marcados y, en Salud, salen siempre como poco fiables. Tarda más que el análisis normal y necesita el panel de imputación.",
       "example": "El botón «Analizar con imputación», al lado de «Analizar», y la etiqueta «deducido»."
+    },
+    "pharmacogenomics": {
+      "title": "Farmacogenética",
+      "body": "La farmacogenética estudia cómo tus genes cambian la respuesta a los medicamentos: si te hacen efecto, qué dosis necesitas y qué riesgo tienes de efectos adversos.\n\nMuchos fármacos los transforman en el hígado unas enzimas, como las de la familia CYP. Si tus genes hacen una enzima que trabaja más despacio o más deprisa de lo normal, el fármaco se acumula o se elimina antes, y la dosis habitual puede no servirte.",
+      "example": "La pestaña CPIC de Fármacos da, para cada medicamento, la recomendación de dosis según tus genes."
+    },
+    "star_alleles": {
+      "title": "Alelos estrella y diplotipo",
+      "body": "En los genes de los fármacos, cada versión conocida del gen tiene un nombre con un asterisco: *1, *2, *17… La *1 suele ser la normal. Cada versión se define por una o varias variantes concretas.\n\nComo tienes dos copias de cada gen, tienes dos versiones: esa pareja es tu diplotipo. Un chip lee solo algunas de las posiciones que definen las versiones; si falta alguna, el diplotipo puede no ser exacto.",
+      "example": "«Diplotipo *1/*2» en una tarjeta de CYP2C9: una copia normal y otra de función disminuida."
+    },
+    "metabolizer": {
+      "title": "Metabolizador lento, intermedio, normal, rápido",
+      "body": "Con las dos versiones de un gen se deduce tu fenotipo: cuánto trabaja la enzima. Un metabolizador lento apenas la tiene activa; uno intermedio, a medias; uno normal, como la mayoría; uno rápido o ultrarrápido, más de lo habitual.\n\nEn algunos genes, como DPYD, en vez de un nombre se usa una puntuación de actividad: 2 es lo normal y cuanto más baja, menos actividad.",
+      "example": "«Metabolizador intermedio · puntuación de actividad 1.5» en la línea de cada gen."
+    },
+    "recommendation_strength": {
+      "title": "Fuerza de una recomendación",
+      "body": "Las guías clínicas, como las de CPIC, dicen con qué fuerza recomiendan cada cosa. Fuerte: las pruebas son sólidas y seguirla compensa claramente. Moderada: probablemente compensa. Opcional: las pruebas son débiles y queda a criterio del médico.\n\nNo es lo mismo que la fiabilidad de la lectura de tu fichero: una recomendación fuerte puede apoyarse en un gen que tu chip lee con dudas.",
+      "example": "La etiqueta «Recomendación fuerte» en las tarjetas de CPIC."
+    },
+    "evidence_levels": {
+      "title": "Niveles de evidencia de ClinPGx",
+      "body": "ClinPGx gradúa cada asociación entre una variante y un fármaco del 1A al 4. 1A: aparece en una guía clínica o en la ficha técnica. 1B: muchas pruebas sin guía todavía. 2A y 2B: pruebas moderadas. 3: un solo estudio o resultados contradictorios. 4: casos aislados.\n\nEn el programa, 1A y 1B van a «Fiable», 2A y 2B a «Con dudas», y 3 y 4 a «Poco fiable».",
+      "example": "La etiqueta «Evidencia 1A» en las tarjetas de ClinPGx."
     }
   },
   "crash": {
@@ -777,9 +817,8 @@
     "search": "Buscar fármaco o gen",
     "cpic_intro": "Las guías de CPIC deducen de tu fichero los alelos de cada gen que interviene en los medicamentos (tu diplotipo), y de ahí tu fenotipo (por ejemplo, metabolizador lento). Para cada fármaco que depende de esos genes dan una recomendación de dosis o de alternativa, pensada para el médico que prescribe.",
     "clinvar_intro": "Variantes que ClinVar clasifica como de respuesta a fármacos y que tu fichero lleva.",
-    "dpwg_intro": "Las guías del grupo neerlandés de farmacogenética (DPWG), que publica la asociación de farmacéuticos de los Países Bajos.",
-    "clinpgx_intro": "Las anotaciones clínicas de ClinPGx (antes PharmGKB): asociaciones entre una variante y un fármaco, con su nivel de evidencia.",
-    "coming": "Esta base se incorpora en el siguiente paso.",
+    "dpwg_intro": "Las guías del grupo neerlandés de farmacogenética (DPWG), de la asociación de farmacéuticos de los Países Bajos (KNMP): para cada fármaco y resultado del gen, si hay que cambiar la dosis o el fármaco. Se comparan con lo que tu fichero dice de cada gen.",
+    "clinpgx_intro": "Las anotaciones clínicas de ClinPGx (antes PharmGKB): asociaciones entre una variante y un fármaco, comparadas con tu fichero. Para cada una, lo que ClinPGx dice de tu genotipo y su nivel de evidencia.",
     "coverage_title": "Cobertura",
     "coverage": "ClinVar tiene {{total}} entradas de respuesta a fármacos; tu fichero lleva {{found}}.",
     "chip_limits": "Con un chip no se puede saber: CYP2D6 (depende de cuántas copias del gen tienes), los tipos de HLA y los genes del cromosoma X como G6PD. Para ellos hace falta una prueba específica.",
@@ -794,7 +833,22 @@
     "how_read": "cómo se ha leído",
     "reference_allele": "Referencia",
     "strength_tag": "Recomendación {{strength}}",
-    "no_rec_tag": "Sin recomendación"
+    "no_rec_tag": "Sin recomendación",
+    "level_tag": "Evidencia {{level}}",
+    "your_genotype": "Tu genotipo",
+    "variant": "Variante",
+    "clinpgx_link": "Ver en ClinPGx (en inglés)",
+    "show_more": "Mostrar 50 más ({{shown}} de {{total}})",
+    "dpwg_action": "Cambiar dosis o fármaco",
+    "dpwg_no_action": "Sin cambios",
+    "dpwg_yours": "Tu resultado: {{yours}}",
+    "dpwg_evidence": "Nivel de evidencia",
+    "dpwg_relevance": "Relevancia clínica",
+    "dpwg_link": "Ver la guía en ClinPGx (en inglés)",
+    "dpwg_no_change": "DPWG no indica ningún cambio para tus genes en:",
+    "dpwg_unreadable": "Genes de las guías DPWG que no se pueden leer con un chip: {{genes}}.",
+    "clinpgx_coverage": "ClinPGx tiene {{total}} anotaciones clínicas; tu fichero permite leer {{found}}.",
+    "evidence_col": "Evidencia"
   },
   "strength": {
     "Strong": "fuerte",
@@ -856,7 +910,9 @@
   "base_role_drugs": {
     "clinvar": "las variantes de respuesta a fármacos y su clasificación.",
     "cpic": "los alelos de cada gen, tu fenotipo y las recomendaciones para cada fármaco.",
-    "genes": "dónde está cada gen."
+    "genes": "dónde está cada gen.",
+    "clinpgx_clinical": "lo que se sabe de cada variante y fármaco, con su nivel de evidencia.",
+    "dpwg": "la recomendación de las guías neerlandesas para cada fármaco según tu resultado."
   },
   "population": {
     "adults": "Adultos",
@@ -873,5 +929,29 @@
     "oxc_3m": "Con oxcarbazepina desde hace más de 3 meses",
     "pht_naive": "Sin tratamiento previo con fenitoína",
     "pht_3m": "Con fenitoína desde hace más de 3 meses"
+  },
+  "clinpgx_level": {
+    "1A": "Nivel 1A: la variante y el fármaco aparecen juntos en una guía clínica (CPIC, DPWG u otra) o en una ficha técnica.",
+    "1B": "Nivel 1B: muchas pruebas, de varios estudios, sin guía clínica todavía.",
+    "2A": "Nivel 2A: pruebas moderadas, en un gen conocido por su papel con los fármacos.",
+    "2B": "Nivel 2B: pruebas moderadas, repetidas, pero con algún estudio en contra.",
+    "3": "Nivel 3: un solo estudio, o estudios que se contradicen.",
+    "4": "Nivel 4: solo un caso clínico o estudios no concluyentes."
+  },
+  "pgx_category": {
+    "Efficacy": "Eficacia",
+    "Toxicity": "Toxicidad",
+    "Dosage": "Dosis",
+    "Metabolism/PK": "Metabolismo",
+    "PD": "Farmacodinámica",
+    "Other": "Otros"
+  },
+  "clinpgx_rel": {
+    "good": "Niveles de evidencia 1A y 1B: lo que recogen las guías clínicas o está muy estudiado.",
+    "fair": "Niveles de evidencia 2A y 2B: pruebas moderadas.",
+    "poor": "Niveles de evidencia 3 y 4 (un solo estudio, resultados contradictorios o casos aislados), y lo deducido por imputación."
+  },
+  "pgx_population": {
+    "Pediatric": "Niños"
   }
 }

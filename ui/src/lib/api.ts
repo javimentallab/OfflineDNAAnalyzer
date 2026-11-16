@@ -244,6 +244,40 @@ export interface DrugRecommendation {
   reliability: Reliability;
 }
 
+export interface ClinPgxFinding {
+  id: string;
+  gene: string;
+  variant: string;
+  genotype: string;
+  level: string;
+  score: number | null;
+  categories: string[];
+  drugs: string[];
+  phenotypes: string[];
+  texts: { allele: string; text: string; function: string | null }[];
+  url: string;
+  population: string | null;
+  reliability: Reliability;
+  imputed: boolean;
+}
+
+export interface DpwgFinding {
+  guideline: string;
+  gene: string;
+  drug: string;
+  label: string;
+  yours: string;
+  phenotype: string | null;
+  description: string;
+  recommendation: string;
+  alt: [string, string] | null;
+  evidence: string | null;
+  relevance: string | null;
+  action: boolean;
+  url: string;
+  reliability: Reliability;
+}
+
 export interface DrugsReport {
   clinvar_version: string;
   matched_by_rsid: boolean;
@@ -255,6 +289,8 @@ export interface DrugsReport {
   imputed_positions: number;
   cpic: { calls: GeneCall[]; recommendations: DrugRecommendation[] };
   cpic_installed: boolean;
+  clinpgx: { installed: boolean; findings: ClinPgxFinding[]; total: number };
+  dpwg: { installed: boolean; findings: DpwgFinding[]; no_change: string[]; unreadable: string[] };
 }
 
 export interface GeneVariant {

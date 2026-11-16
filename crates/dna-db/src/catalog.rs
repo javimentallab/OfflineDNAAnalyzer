@@ -53,6 +53,10 @@ pub enum Importer {
     ImputationPanel,
     /// CPIC: several JSON tables of its public API.
     Cpic,
+    /// ClinPGx clinical annotations (zip with tab-separated files).
+    ClinPgxClinical,
+    /// DPWG guidelines, from the ClinPGx guideline annotations (zip with JSON files).
+    Dpwg,
 }
 
 impl Importer {
@@ -67,6 +71,8 @@ impl Importer {
             Importer::ThousandGenomes | Importer::GnomadExomes | Importer::AlphaMissense | Importer::Cadd => 1,
             Importer::ImputationPanel => 1,
             Importer::Cpic => 1,
+            Importer::ClinPgxClinical => 1,
+            Importer::Dpwg => 1,
         }
     }
 
@@ -284,6 +290,48 @@ pub const SOURCES: &[Source] = &[
         build: None,
         language: None,
         parts: CPIC_PARTS,
+    },
+    Source {
+        id: "dpwg",
+        kind: Kind::Pharmacogenomics,
+        used_in: &[Section::Drugs],
+        later_in: &[],
+        name: "DPWG guidelines",
+        publisher: "Royal Dutch Pharmacists Association (KNMP), via ClinPGx",
+        url: "https://api.clinpgx.org/v1/download/file/data/guidelineAnnotations.json.zip",
+        md5_url: None,
+        homepage: "https://www.knmp.nl/",
+        licence: "CC BY-SA 4.0",
+        licence_note: Some("nosale"),
+        approx_download_mb: 1,
+        approx_disk_mb: 1,
+        importer: Importer::Dpwg,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: None,
+        language: None,
+        parts: &[],
+    },
+    Source {
+        id: "clinpgx_clinical",
+        kind: Kind::Pharmacogenomics,
+        used_in: &[Section::Drugs],
+        later_in: &[],
+        name: "ClinPGx clinical annotations",
+        publisher: "ClinPGx (formerly PharmGKB), Stanford University",
+        url: "https://api.clinpgx.org/v1/download/file/data/clinicalAnnotations.zip",
+        md5_url: None,
+        homepage: "https://www.clinpgx.org/",
+        licence: "CC BY-SA 4.0",
+        licence_note: Some("nosale"),
+        approx_download_mb: 2,
+        approx_disk_mb: 15,
+        importer: Importer::ClinPgxClinical,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: None,
+        language: None,
+        parts: &[],
     },
     orphanet("orphanet_es", "es", "https://www.orphadata.com/data/xml/es_product1.xml"),
     orphanet("orphanet_fr", "fr", "https://www.orphadata.com/data/xml/fr_product1.xml"),

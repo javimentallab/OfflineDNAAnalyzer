@@ -2,7 +2,7 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
-import { api, isUiError, type DrugRecommendation, type DrugsReport, type GeneCall } from "@/lib/api";
+import { api, isUiError, type ClinPgxFinding, type DpwgFinding, type DrugRecommendation, type DrugsReport, type GeneCall } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
@@ -33,7 +33,20 @@ const POPULATION: Record<string, string> = {
 const STRENGTHS = ["Strong", "Moderate", "Optional", "No Recommendation"];
 const RELIABILITY = ["good", "fair", "poor"] as const;
 
-/// CPIC phenotype names, translated when known.
+/// Some annotations name two genes: "IFNL3;IFNL4".
+function genesOf(g: string): string[] {
+  return g.split(";").map((x) => x.trim()).filter(Boolean);
+}
+
+/// Guideline texts come from HTML lists and paragraphs: no leading dashes, and a space
+/// after each full stop.
+function tidy(s: string): string {
+  return s
+    .replace(/(^|[.:])\s*-\s+/g, "$1 ")
+    .replace(/\.(?=[A-ZÁÉÍÓÚÑ¿¡])/g, ". ")
+    .trim();
+}
+
 /// Allele names, with "Reference" (no change from the reference sequence) translated.
 function alleleLabel(n: string | null, t: (k: string) => string): string {
   return (n ?? "").split("Reference").join(t("drugs.reference_allele"));
@@ -94,6 +107,10 @@ export default function DrugsPage() {
   const hasGene = (genes: string[]) => !followed || genes.includes(followed);
   const findings = (drugs?.findings ?? []).filter((f) => hasGene(f.genes) && (!q || f.genes.some((g) => g.toLowerCase().includes(q)) || f.conditions.some((c) => c.en.toLowerCase().includes(q))));
   const recs = (drugs?.cpic.recommendations ?? []).filter((r) => hasGene(r.genes) && (!q || r.drug.toLowerCase().includes(q) || r.genes.some((g) => g.toLowerCase().includes(q))));
+  const dpwg = (drugs?.dpwg.findings ?? []).filter((f) => hasGene([f.gene]) && (!q || f.gene.toLowerCase().includes(q) || f.drug.toLowerCase().includes(q)));
+  const pgx = (drugs?.clinpgx.findings ?? []).filter(
+    (f) => hasGene(genesOf(f.gene)) && (!q || f.gene.toLowerCase().includes(q) || f.drugs.some((d) => d.toLowerCase().includes(q)) || f.phenotypes.some((p) => p.toLowerCase().includes(q))),
+  );
   const geneList = (drugs?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q)));
   const GENE_TABS: { tab: GeneTab; base: string; label: string }[] = [
     { tab: "thousand_genomes", base: "thousand_genomes", label: "1000 Genomes" },
@@ -109,9 +126,11 @@ export default function DrugsPage() {
       if (!drugs) return false;
       if (tab === "clinvar") return drugs.findings.some((f) => f.genes.includes(g));
       if (tab === "cpic") return drugs.cpic.recommendations.some((r) => r.genes.includes(g));
+      if (tab === "clinpgx") return drugs.clinpgx.findings.some((f) => genesOf(f.gene).includes(g));
+      if (tab === "dpwg") return drugs.dpwg.findings.some((f) => f.gene === g);
       return genesFor(tab as GeneTab, drugs.genes).some((x) => x.symbol === g);
     };
-    const tabs = [{ tab: "cpic", label: "CPIC" }, { tab: "clinvar", label: "ClinVar" }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
+    const tabs = [{ tab: "cpic", label: "CPIC" }, { tab: "dpwg", label: "DPWG" }, { tab: "clinpgx", label: "ClinPGx" }, { tab: "clinvar", label: "ClinVar" }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
     return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [drugs, follow, suffix]);
@@ -120,8 +139,8 @@ export default function DrugsPage() {
 
   const tabsTop: [string, string, number][] = [
     ["cpic", "CPIC", recs.length],
-    ["dpwg", "DPWG", 0],
-    ["clinpgx", "ClinPGx", 0],
+    ["dpwg", "DPWG", dpwg.length],
+    ["clinpgx", "ClinPGx", pgx.length],
     ["clinvar", "ClinVar", findings.length],
     ...GENE_TABS.map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as [string, string, number]),
   ];
@@ -206,12 +225,56 @@ export default function DrugsPage() {
                 </Tabs>
               </TabsContent>
 
-              {(["dpwg", "clinpgx"] as const).map((tab) => (
-                <TabsContent key={tab} value={tab} className="space-y-3">
-                  <p className="text-sm text-muted-foreground">{t(`drugs.${tab}_intro`)}</p>
-                  <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">{t("drugs.coming")}</p>
-                </TabsContent>
-              ))}
+              <TabsContent value="dpwg" className="space-y-3">
+                <p className="text-sm text-muted-foreground">{t("drugs.dpwg_intro")}</p>
+                {!drugs.dpwg.installed ? (
+                  <NeedBase id="dpwg" />
+                ) : (
+                  <Tabs defaultValue="good">
+                    <TabsList className="no-print">
+                      {RELIABILITY.map((rel) => {
+                        const n = dpwg.filter((f) => f.reliability === rel).length;
+                        return (
+                          <TabsTrigger key={rel} value={rel}>
+                            <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
+                          </TabsTrigger>
+                        );
+                      })}
+                    </TabsList>
+                    {RELIABILITY.map((rel) => (
+                      <TabsContent key={rel} value={rel} className="space-y-3">
+                        <PagedList items={dpwg.filter((f) => f.reliability === rel)} render={(f) => <DpwgCard key={`${f.guideline}-${f.label}-${f.recommendation.slice(0, 20)}`} f={f} />} />
+                      </TabsContent>
+                    ))}
+                  </Tabs>
+                )}
+              </TabsContent>
+
+              <TabsContent value="clinpgx" className="space-y-3">
+                <p className="text-sm text-muted-foreground">{t("drugs.clinpgx_intro")}</p>
+                {!drugs.clinpgx.installed ? (
+                  <NeedBase id="clinpgx_clinical" />
+                ) : (
+                  <Tabs defaultValue="good">
+                    <TabsList className="no-print">
+                      {RELIABILITY.map((rel) => {
+                        const n = pgx.filter((f) => f.reliability === rel).length;
+                        return (
+                          <TabsTrigger key={rel} value={rel}>
+                            <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
+                          </TabsTrigger>
+                        );
+                      })}
+                    </TabsList>
+                    {RELIABILITY.map((rel) => (
+                      <TabsContent key={rel} value={rel} className="space-y-3">
+                        <p className="text-sm text-muted-foreground">{t(`clinpgx_rel.${rel}`)}</p>
+                        <PagedList items={pgx.filter((f) => f.reliability === rel)} render={(f) => <ClinPgxCard key={f.id} f={f} />} />
+                      </TabsContent>
+                    ))}
+                  </Tabs>
+                )}
+              </TabsContent>
 
               {GENE_TABS.map(({ tab, base: baseId }) => {
                 const base = bases.find((b) => b.source.id === baseId);
@@ -242,6 +305,15 @@ export default function DrugsPage() {
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               {drugs.cpic_installed && <CpicCoverage calls={drugs.cpic.calls} recs={drugs.cpic.recommendations} />}
+              {drugs.dpwg.installed && drugs.dpwg.no_change.length > 0 && (
+                <p>
+                  <span className="font-medium">{t("drugs.dpwg_no_change")}</span> {drugs.dpwg.no_change.join(", ")}.
+                </p>
+              )}
+              {drugs.dpwg.installed && drugs.dpwg.unreadable.length > 0 && <p>{t("drugs.dpwg_unreadable", { genes: drugs.dpwg.unreadable.join(", ") })}</p>}
+              {drugs.clinpgx.installed && (
+                <p>{t("drugs.clinpgx_coverage", { total: formatNumber(drugs.clinpgx.total, lng), found: formatNumber(drugs.clinpgx.findings.length, lng) })}</p>
+              )}
               <p>{t("drugs.chip_limits")}</p>
               {drugs.matched_by_rsid && <p className="text-muted-foreground">{t("health.by_rsid")}</p>}
             </CardContent>
@@ -404,9 +476,46 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
           ))
         ),
       )}
-      {(["dpwg", "clinpgx"] as const).map((tab) => (
-        <React.Fragment key={tab}>{section(tab === "dpwg" ? "DPWG" : "ClinPGx", t(`drugs.${tab}_intro`), <p className="text-sm text-muted-foreground">{t("drugs.coming")}</p>)}</React.Fragment>
-      ))}
+      {section(
+        "DPWG",
+        t("drugs.dpwg_intro"),
+        !drugs.dpwg.installed ? (
+          <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+        ) : (
+          RELIABILITY.map((rel) => {
+            const list = drugs.dpwg.findings.filter((f) => f.reliability === rel);
+            return (
+              <React.Fragment key={rel}>
+                {sub(
+                  t(`reliability.${rel}`),
+                  list.length,
+                  list.map((f, i) => <DpwgCard key={`${f.guideline}-${i}`} f={f} />),
+                )}
+              </React.Fragment>
+            );
+          })
+        ),
+      )}
+      {section(
+        "ClinPGx",
+        t("drugs.clinpgx_intro"),
+        !drugs.clinpgx.installed ? (
+          <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+        ) : (
+          RELIABILITY.map((rel) => {
+            const list = drugs.clinpgx.findings.filter((f) => f.reliability === rel);
+            return (
+              <React.Fragment key={rel}>
+                {sub(
+                  t(`reliability.${rel}`),
+                  list.length,
+                  list.map((f) => <ClinPgxCard key={f.id} f={f} />),
+                )}
+              </React.Fragment>
+            );
+          })
+        ),
+      )}
       {section(
         "ClinVar",
         t("drugs.clinvar_intro"),
@@ -440,6 +549,123 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
         );
       })}
     </div>
+  );
+}
+
+/// Long lists, 50 at a time.
+function PagedList<T>({ items, render }: { items: T[]; render: (x: T) => React.ReactNode }) {
+  const { t } = useTranslation();
+  const [shown, setShown] = React.useState(50);
+  const [printing, setPrinting] = React.useState(false);
+  React.useEffect(() => {
+    const on = () => setPrinting(true);
+    const off = () => setPrinting(false);
+    window.addEventListener("beforeprint", on);
+    window.addEventListener("afterprint", off);
+    return () => {
+      window.removeEventListener("beforeprint", on);
+      window.removeEventListener("afterprint", off);
+    };
+  }, []);
+  if (items.length === 0) return <Empty />;
+  const list = printing ? items : items.slice(0, shown);
+  return (
+    <>
+      {list.map(render)}
+      {!printing && items.length > shown && (
+        <Button variant="outline" className="no-print w-full" onClick={() => setShown((n) => n + 50)}>
+          {t("drugs.show_more", { shown, total: items.length })}
+        </Button>
+      )}
+    </>
+  );
+}
+
+function DpwgCard({ f }: { f: DpwgFinding }) {
+  const { t } = useTranslation();
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  return (
+    <ResultCard
+      title={cap(f.drug)}
+      genes={[f.gene]}
+      badges={
+        <>
+          <ReliabilityBadge r={f.reliability} />
+          <Badge variant="outline">{f.action ? t("drugs.dpwg_action") : t("drugs.dpwg_no_action")}</Badge>
+        </>
+      }
+      subtitle={t("drugs.dpwg_yours", { yours: f.phenotype ? `${phenotypeLabel(f.phenotype, t)} (${alleleLabel(f.yours, t)})` : f.yours })}
+      headline={tidy(f.recommendation)}
+      rows={[]}
+      details={
+        <>
+          {f.description && <p className="text-xs">{tidy(f.description)}</p>}
+          {f.alt && (
+            <p className="text-xs">
+              <span className="font-medium">{cap(f.alt[0])}:</span> {tidy(f.alt[1])}
+            </p>
+          )}
+          {f.evidence && (
+            <p className="text-xs text-muted-foreground">
+              <span className="font-medium">{t("drugs.dpwg_evidence")}:</span> {f.evidence}
+            </p>
+          )}
+          {f.relevance && (
+            <p className="text-xs text-muted-foreground">
+              <span className="font-medium">{t("drugs.dpwg_relevance")}:</span> {f.relevance}
+            </p>
+          )}
+          <Button variant="link" size="sm" className="no-print h-auto" onClick={() => void openUrl(f.url)}>
+            <ExternalLink /> {t("drugs.dpwg_link")}
+          </Button>
+          <AlsoIn genes={[f.gene]} current="dpwg" />
+        </>
+      }
+    />
+  );
+}
+
+function ClinPgxCard({ f }: { f: ClinPgxFinding }) {
+  const { t } = useTranslation();
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  const star = f.variant.includes("*");
+  return (
+    <ResultCard
+      title={f.drugs.map(cap).join(", ")}
+      genes={genesOf(f.gene)}
+      badges={
+        <>
+          <ReliabilityBadge r={f.reliability} />
+          <Badge variant="outline" title={t(`clinpgx_level.${f.level}`, { defaultValue: "" })}>
+            {t("drugs.level_tag", { level: f.level })}
+          </Badge>
+          {f.categories.map((c) => (
+            <Badge key={c} variant="outline">
+              {t(`pgx_category.${c}`, { defaultValue: c })}
+            </Badge>
+          ))}
+          {f.imputed && <Badge variant="outline">{t("health.deduced")}</Badge>}
+          {f.population && <Badge variant="outline">{t(`pgx_population.${f.population}`, { defaultValue: f.population })}</Badge>}
+        </>
+      }
+      subtitle={f.phenotypes.length > 0 ? f.phenotypes.join(" · ") : undefined}
+      headline={f.texts[0]?.text ?? ""}
+      rows={[{ genotype: f.genotype, variant: star ? f.gene : f.variant, scoreLabel: t("drugs.evidence_col"), score: f.level }]}
+      details={
+        <>
+          {f.texts.slice(1).map((x) => (
+            <p key={x.allele} className="text-xs">
+              <span className="font-mono">{x.allele}</span>: {x.text}
+            </p>
+          ))}
+          <p className="text-xs text-muted-foreground">{t(`clinpgx_level.${f.level}`, { defaultValue: "" })}</p>
+          <Button variant="link" size="sm" className="no-print h-auto" onClick={() => void openUrl(f.url)}>
+            <ExternalLink /> {t("drugs.clinpgx_link")}
+          </Button>
+          <AlsoIn genes={genesOf(f.gene)} current="clinpgx" />
+        </>
+      }
+    />
   );
 }
 

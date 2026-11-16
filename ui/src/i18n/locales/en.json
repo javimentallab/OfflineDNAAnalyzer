@@ -118,7 +118,8 @@
     "section_not_ready": "{{section}} is not available yet.",
     "importing_parts": "Processing… chromosome {{done}} of {{total}}",
     "bg_downloading": "Downloading in the background: {{done}} of {{total}} (file {{part}} of {{parts}})",
-    "bg_processing": "Processing in the background…"
+    "bg_processing": "Processing in the background…",
+    "nosale": "Its licence forbids selling its data or products made with it."
   },
   "base_desc": {
     "clingen_validity": "Which genes are proven to cause which diseases, how strong the evidence is and how they are inherited (dominant, recessive, X-linked).",
@@ -131,7 +132,9 @@
     "cadd": "A score of how harmful each possible change of one DNA letter is likely to be. A very large download (85 GB) that takes hours to process; only the top 1 % (PHRED 20 or more) is kept.",
     "liftover": "Where each position of an older or newer reference build falls on GRCh37. Small; only needed if your file is not on GRCh37.",
     "imputation_panel": "The phased genomes of 2,504 people (5,008 haplotypes) from 1000 Genomes, one file per chromosome (about 15 GB to download). Only the variants with a frequency of at least 0.5 % are kept (about 3 GB): rarer ones cannot be deduced reliably.",
-    "cpic": "The alleles of each gene involved in medicines, their function, the phenotype of each combination and the dose or alternative recommendation for each medicine."
+    "cpic": "The alleles of each gene involved in medicines, their function, the phenotype of each combination and the dose or alternative recommendation for each medicine.",
+    "clinpgx_clinical": "Variant-medicine associations drawn from the scientific literature, with a level of evidence from 1A (in a clinical guideline) to 4 (a single case) and a text for each genotype.",
+    "dpwg": "The recommendations of the Dutch Pharmacogenetics Working Group: for each gene and medicine, what to do according to the phenotype or genotype. Downloaded from ClinPGx, which collects and annotates them."
   },
   "settings": {
     "title": "Settings",
@@ -440,7 +443,9 @@
     "liftover_grch36": "Build equivalences GRCh36 → GRCh37",
     "liftover_grch38": "Build equivalences GRCh38 → GRCh37",
     "imputation_panel": "Imputation panel (1000 Genomes)",
-    "cpic": "CPIC: pharmacogenetics guidelines"
+    "cpic": "CPIC: pharmacogenetics guidelines",
+    "clinpgx_clinical": "ClinPGx: clinical annotations",
+    "dpwg": "DPWG: Dutch pharmacogenetics guidelines"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -453,7 +458,9 @@
     "cadd": "University of Washington, HudsonAlpha Institute and Berlin Institute of Health",
     "liftover": "UCSC Genome Browser",
     "imputation_panel": "International Genome Sample Resource (1000 Genomes Project)",
-    "cpic": "Clinical Pharmacogenetics Implementation Consortium"
+    "cpic": "Clinical Pharmacogenetics Implementation Consortium",
+    "clinpgx_clinical": "ClinPGx (formerly PharmGKB), Stanford University",
+    "dpwg": "Royal Dutch Pharmacists Association (KNMP), via ClinPGx"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -466,7 +473,9 @@
     "cadd": "free for non-commercial use",
     "liftover": "free use",
     "imputation_panel": "free use, no restrictions",
-    "cpic": "CC0 (public domain)"
+    "cpic": "CC0 (public domain)",
+    "clinpgx_clinical": "CC BY-SA 4.0 (no selling)",
+    "dpwg": "CC BY-SA 4.0 (no selling)"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -480,7 +489,9 @@
     "cadd": "harm scores (own tab, and in every result).",
     "liftover": "places your file on GRCh37, the build of the frequency and prediction databases.",
     "imputation_panel": "deduces the positions your file does not read (analysis with imputation).",
-    "cpic": "the alleles of each gene, your phenotype and the recommendations for each medicine."
+    "cpic": "the alleles of each gene, your phenotype and the recommendations for each medicine.",
+    "clinpgx_clinical": "what is known of each variant and medicine, with its level of evidence.",
+    "dpwg": "the Dutch guidelines' recommendation for each medicine according to your result."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -502,7 +513,9 @@
     "cadd": "Health (CADD tab, and its score in every result).",
     "liftover": "Health and Medicines (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense and CADD).",
     "imputation_panel": "Health and Medicines (“Analyse with imputation”); later, the other sections.",
-    "cpic": "Medicines (your genes, your phenotype and the recommendations for each medicine)."
+    "cpic": "Medicines (your genes, your phenotype and the recommendations for each medicine).",
+    "clinpgx_clinical": "Medicines (ClinPGx tab).",
+    "dpwg": "Medicines (DPWG tab)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -515,7 +528,9 @@
     "cadd": "CADD is a tool that scores how harmful single-letter changes, insertions and deletions in the human genome are likely to be.",
     "liftover": "The UCSC liftOver chain files describe how two assemblies of the same genome line up, so that coordinates can be converted between them.",
     "imputation_panel": "The 1000 Genomes Project built a catalogue of human genetic variation; its phased genotypes are the usual reference panel for imputation.",
-    "cpic": "CPIC is an international consortium that facilitates the use of pharmacogenetic tests for patient care: it publishes peer-reviewed, evidence-based, freely available guidelines."
+    "cpic": "CPIC is an international consortium that facilitates the use of pharmacogenetic tests for patient care: it publishes peer-reviewed, evidence-based, freely available guidelines.",
+    "clinpgx_clinical": "ClinPGx gathers knowledge about how genetic variation affects drug response: clinical annotations, guidelines and drug labels.",
+    "dpwg": "The KNMP Pharmacogenetics Working Group evaluates gene-drug interactions and publishes dose recommendations that pharmacists and doctors in the Netherlands use in practice."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -647,6 +662,31 @@
       "title": "Imputation",
       "body": "A chip reads under a million of the more than ten million positions that vary between people. Imputation predicts many more.\n\nIt works because nearby variants are inherited together, in blocks, and in the population those blocks form a few combinations that repeat again and again (haplotypes). The program compares your readings, stretch by stretch, with the most common combinations in thousands of reference genomes (1000 Genomes) and, where one fits, predicts what you have at the positions your chip did not read, with a probability. It only keeps what it predicts with at least 90 % confidence.\n\nIt works well for common variants (98 % right in our tests) and badly for rare ones, which are almost never part of those combinations. So it never replaces a real reading: deduced results are marked and, in Health, always appear as unreliable. It takes longer than the normal analysis and needs the imputation panel.",
       "example": "The \"Analyse with imputation\" button next to \"Analyse\", and the \"deduced\" tag."
+    },
+    "pharmacogenomics": {
+      "title": "Pharmacogenetics",
+      "body": "Pharmacogenetics studies how your genes change the response to medicines: whether they work, what dose you need and how likely side effects are.\n\nMany medicines are transformed in the liver by enzymes, such as those of the CYP family. If your genes make an enzyme that works slower or faster than usual, the medicine builds up or is cleared sooner, and the usual dose may not suit you.",
+      "example": "The CPIC tab in Medicines gives, for each medicine, the dose recommendation according to your genes."
+    },
+    "star_alleles": {
+      "title": "Star alleles and diplotype",
+      "body": "In the genes involved in medicines, each known version of the gene has a name with an asterisk: *1, *2, *17… *1 is usually the normal one. Each version is defined by one or more specific variants.\n\nAs you have two copies of each gene, you have two versions: that pair is your diplotype. A chip reads only some of the positions that define the versions; if one is missing, the diplotype may not be exact.",
+      "example": "“Diplotype *1/*2” on a CYP2C9 card: one normal copy and one with decreased function."
+    },
+    "metabolizer": {
+      "title": "Poor, intermediate, normal, rapid metabolizer",
+      "body": "From the two versions of a gene comes your phenotype: how much the enzyme works. A poor metabolizer has hardly any active; an intermediate one, about half; a normal one, like most people; a rapid or ultrarapid one, more than usual.\n\nSome genes, such as DPYD, use an activity score instead of a name: 2 is normal and the lower it is, the less activity.",
+      "example": "“Intermediate metabolizer · activity score 1.5” on each gene line."
+    },
+    "recommendation_strength": {
+      "title": "Strength of a recommendation",
+      "body": "Clinical guidelines such as CPIC's say how strongly they recommend each thing. Strong: the evidence is solid and following it clearly pays off. Moderate: it probably pays off. Optional: the evidence is weak and it is up to the doctor.\n\nIt is not the same as the reliability of reading your file: a strong recommendation can rest on a gene your chip reads with doubts.",
+      "example": "The “Strong recommendation” tag on CPIC cards."
+    },
+    "evidence_levels": {
+      "title": "ClinPGx levels of evidence",
+      "body": "ClinPGx grades each variant-medicine association from 1A to 4. 1A: it appears in a clinical guideline or the drug label. 1B: strong evidence without a guideline yet. 2A and 2B: moderate evidence. 3: a single study or conflicting results. 4: isolated cases.\n\nIn the program, 1A and 1B go to “Reliable”, 2A and 2B to “Some doubt”, and 3 and 4 to “Unreliable”.",
+      "example": "The “Evidence 1A” tag on ClinPGx cards."
     }
   },
   "crash": {
@@ -777,9 +817,8 @@
     "search": "Search medicine or gene",
     "cpic_intro": "CPIC guidelines work out from your file the alleles of each gene involved in medicines (your diplotype), and from that your phenotype (for example, poor metabolizer). For each medicine that depends on those genes they give a dose or alternative recommendation, meant for the prescribing doctor.",
     "clinvar_intro": "Variants ClinVar classifies as drug response that your file carries.",
-    "dpwg_intro": "The guidelines of the Dutch Pharmacogenetics Working Group (DPWG), published by the Royal Dutch Pharmacists Association.",
-    "clinpgx_intro": "ClinPGx (formerly PharmGKB) clinical annotations: associations between a variant and a medicine, with their level of evidence.",
-    "coming": "This database is added in the next step.",
+    "dpwg_intro": "The guidelines of the Dutch Pharmacogenetics Working Group (DPWG), of the Royal Dutch Pharmacists Association (KNMP): for each medicine and gene result, whether the dose or the medicine should change. They are compared with what your file says of each gene.",
+    "clinpgx_intro": "ClinPGx (formerly PharmGKB) clinical annotations: associations between a variant and a medicine, compared with your file. For each, what ClinPGx says of your genotype and its level of evidence.",
     "coverage_title": "Coverage",
     "coverage": "ClinVar has {{total}} drug-response entries; your file carries {{found}}.",
     "chip_limits": "A chip cannot tell: CYP2D6 (it depends on how many copies of the gene you have), HLA types and X-chromosome genes such as G6PD. These need a dedicated test.",
@@ -794,7 +833,22 @@
     "how_read": "how it was read",
     "reference_allele": "Reference",
     "strength_tag": "{{strength}} recommendation",
-    "no_rec_tag": "No recommendation"
+    "no_rec_tag": "No recommendation",
+    "level_tag": "Evidence {{level}}",
+    "your_genotype": "Your genotype",
+    "variant": "Variant",
+    "clinpgx_link": "See on ClinPGx",
+    "show_more": "Show 50 more ({{shown}} of {{total}})",
+    "dpwg_action": "Change dose or medicine",
+    "dpwg_no_action": "No change",
+    "dpwg_yours": "Your result: {{yours}}",
+    "dpwg_evidence": "Level of evidence",
+    "dpwg_relevance": "Clinical relevance",
+    "dpwg_link": "See the guideline on ClinPGx",
+    "dpwg_no_change": "DPWG indicates no change for your genes in:",
+    "dpwg_unreadable": "Genes in DPWG guidelines a chip cannot read: {{genes}}.",
+    "clinpgx_coverage": "ClinPGx has {{total}} clinical annotations; your file can read {{found}}.",
+    "evidence_col": "Evidence"
   },
   "strength": {
     "Strong": "Strong",
@@ -856,7 +910,9 @@
   "base_role_drugs": {
     "clinvar": "the drug-response variants and their classification.",
     "cpic": "the alleles of each gene, your phenotype and the recommendations for each medicine.",
-    "genes": "where each gene is."
+    "genes": "where each gene is.",
+    "clinpgx_clinical": "what is known of each variant and medicine, with its level of evidence.",
+    "dpwg": "the Dutch guidelines' recommendation for each medicine according to your result."
   },
   "population": {
     "adults": "Adults",
@@ -873,5 +929,29 @@
     "oxc_3m": "On oxcarbazepine for more than 3 months",
     "pht_naive": "Not treated with phenytoin before",
     "pht_3m": "On phenytoin for more than 3 months"
+  },
+  "clinpgx_level": {
+    "1A": "Level 1A: the variant and the medicine appear together in a clinical guideline (CPIC, DPWG or another) or a drug label.",
+    "1B": "Level 1B: strong evidence from several studies, without a clinical guideline yet.",
+    "2A": "Level 2A: moderate evidence, in a gene known for its role with medicines.",
+    "2B": "Level 2B: moderate evidence, replicated, but with some studies against.",
+    "3": "Level 3: a single study, or studies that contradict each other.",
+    "4": "Level 4: only a case report or inconclusive studies."
+  },
+  "pgx_category": {
+    "Efficacy": "Efficacy",
+    "Toxicity": "Toxicity",
+    "Dosage": "Dosage",
+    "Metabolism/PK": "Metabolism",
+    "PD": "Pharmacodynamics",
+    "Other": "Other"
+  },
+  "clinpgx_rel": {
+    "good": "Evidence levels 1A and 1B: what clinical guidelines include or is well studied.",
+    "fair": "Evidence levels 2A and 2B: moderate evidence.",
+    "poor": "Evidence levels 3 and 4 (a single study, conflicting results or isolated cases), and what imputation deduced."
+  },
+  "pgx_population": {
+    "Pediatric": "Children"
   }
 }
