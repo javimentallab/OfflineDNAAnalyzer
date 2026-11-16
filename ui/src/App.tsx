@@ -1,0 +1,140 @@
+import * as React from "react";
+import { useTranslation } from "react-i18next";
+import {
+  Activity,
+  Database,
+  Dna,
+  FlaskConical,
+  Footprints,
+  Globe2,
+  History,
+  Home,
+  Landmark,
+  LineChart,
+  Pill,
+  Settings as SettingsIcon,
+  Sparkles,
+  Users,
+  WifiOff,
+} from "lucide-react";
+import i18n, { systemLanguage } from "@/i18n";
+import { api } from "@/lib/api";
+import { cn } from "@/lib/utils";
+import { hasUpdate, useApp, type Page } from "@/state";
+import { Badge, Button, Dialog } from "@/components/ui";
+import { NoticeText } from "@/components/Notice";
+import HomePage from "@/pages/Home";
+import HealthPage from "@/pages/Health";
+import BasesPage from "@/pages/Bases";
+import SettingsPage from "@/pages/Settings";
+
+/// The ten sections; only the ones with `page` are available yet.
+const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
+  { key: "health", icon: Activity, page: "health" },
+  { key: "drugs", icon: Pill },
+  { key: "polygenic", icon: LineChart },
+  { key: "traits", icon: Sparkles },
+  { key: "ancestry", icon: Globe2 },
+  { key: "ancient", icon: Landmark },
+  { key: "history", icon: History },
+  { key: "archaic", icon: Footprints },
+  { key: "haplogroups", icon: Users },
+  { key: "extras", icon: FlaskConical },
+];
+
+export default function App() {
+  const { t } = useTranslation();
+  const { settings, reloadSettings, page, setPage, bases, latest, opened } = useApp();
+
+  React.useEffect(() => {
+    if (!settings) return;
+    const lng = settings.language || systemLanguage();
+    if (i18n.language !== lng) void i18n.changeLanguage(lng);
+  }, [settings]);
+
+  React.useEffect(() => {
+    document.documentElement.lang = i18n.language;
+  });
+
+  if (!settings) return null;
+  const updates = bases.filter((b) => hasUpdate(b, latest)).length;
+
+  const nav = (p: Page, label: string, Icon: React.ElementType, extra?: React.ReactNode) => (
+    <button
+      key={p}
+      onClick={() => setPage(p)}
+      className={cn(
+        "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors",
+        page === p ? "bg-sidebar-accent font-medium" : "hover:bg-sidebar-accent/60",
+      )}
+    >
+      <Icon className="size-4 shrink-0" />
+      <span className="min-w-0 flex-1 truncate">{label}</span>
+      {extra}
+    </button>
+  );
+
+  return (
+    <div className="flex h-full">
+      <aside className="no-print flex w-60 shrink-0 flex-col bg-sidebar text-sidebar-foreground">
+        <div className="flex items-center gap-2 px-4 py-4">
+          <Dna className="size-6 text-teal-300" />
+          <div className="min-w-0">
+            <div className="truncate text-sm font-semibold">OfflineDNAAnalyzer</div>
+            <div className="flex items-center gap-1 text-[11px] opacity-70">
+              <WifiOff className="size-3" /> {t("app.offline")}
+            </div>
+          </div>
+        </div>
+        <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-2">
+          {nav("home", t("nav.home"), Home)}
+          <div className="mt-3 mb-1 px-3 text-[11px] font-semibold uppercase tracking-wide opacity-60">{t("nav.sections")}</div>
+          {SECTIONS.map((s) =>
+            s.page ? (
+              nav(s.page, t(`section.${s.key}`), s.icon)
+            ) : (
+              <div key={s.key} className="flex items-center gap-3 px-3 py-2 text-sm opacity-45" title={t("nav.soon")}>
+                <s.icon className="size-4 shrink-0" />
+                <span className="min-w-0 flex-1 truncate">{t(`section.${s.key}`)}</span>
+              </div>
+            ),
+          )}
+          <div className="mt-3 mb-1 px-3 text-[11px] font-semibold uppercase tracking-wide opacity-60">{t("nav.program")}</div>
+          {nav(
+            "bases",
+            t("nav.bases"),
+            Database,
+            updates > 0 ? <Badge className="bg-amber-400 text-black">{updates}</Badge> : undefined,
+          )}
+          {nav("settings", t("nav.settings"), SettingsIcon)}
+        </nav>
+        <div className="truncate px-4 py-3 text-xs opacity-70" title={opened?.file_name}>
+          {opened ? opened.file_name : t("nav.no_file")}
+        </div>
+      </aside>
+      <main className="min-w-0 flex-1 overflow-y-auto">
+        {page === "home" && <HomePage />}
+        {page === "health" && <HealthPage />}
+        {page === "bases" && <BasesPage />}
+        {page === "settings" && <SettingsPage />}
+      </main>
+      <Dialog
+        open={!settings.notice_accepted}
+        dismissable={false}
+        title={t("notice.title")}
+        footer={
+          <Button
+            onClick={async () => {
+              await api.acceptNotice();
+              await reloadSettings();
+            }}
+          >
+            {t("notice.accept")}
+          </Button>
+        }
+      >
+        <NoticeText />
+      </Dialog>
+    </div>
+  );
+}

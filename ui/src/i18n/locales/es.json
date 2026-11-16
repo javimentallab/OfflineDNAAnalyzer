@@ -1,0 +1,354 @@
+{
+  "app": { "offline": "Funciona sin conexión" },
+  "nav": {
+    "home": "Tu fichero",
+    "sections": "Análisis",
+    "soon": "Próximamente",
+    "program": "Programa",
+    "bases": "Bases de datos",
+    "settings": "Ajustes",
+    "no_file": "Ningún fichero abierto"
+  },
+  "section": {
+    "health": "Salud",
+    "drugs": "Fármacos",
+    "polygenic": "Riesgo poligénico",
+    "traits": "Rasgos",
+    "ancestry": "Ascendencia",
+    "ancient": "Poblaciones antiguas",
+    "history": "Tus rasgos en la historia",
+    "archaic": "Neandertal y denisovano",
+    "haplogroups": "Haplogrupos",
+    "extras": "Extras"
+  },
+  "notice": {
+    "title": "Antes de empezar",
+    "not_diagnosis": "OfflineDNAAnalyzer no es un producto sanitario y sus resultados no son un diagnóstico.",
+    "confirm": "Los chips de ADN de consumo se equivocan, sobre todo con las variantes raras. Todo lo que pueda importar para tu salud hay que confirmarlo con una prueba clínica y hablarlo con un médico o un asesor genético antes de hacer nada.",
+    "liability": "El programa se ofrece tal cual, sin ninguna garantía. Sus autores no responden de las decisiones que se tomen a partir de sus resultados.",
+    "offline": "Tu fichero de ADN nunca sale de este ordenador. La única conexión a internet es para descargar las bases de datos públicas que elijas y comprobar si hay versiones nuevas.",
+    "emotional": "Algunos resultados pueden afectarte. Tómate tu tiempo y mira solo lo que quieras saber.",
+    "accept": "Entendido",
+    "banner": "No es un diagnóstico. Confirma lo relevante con una prueba clínica y un profesional antes de hacer nada.",
+    "offline_short": "Tu fichero se lee en este ordenador y nunca se sube a ningún sitio."
+  },
+  "home": {
+    "title": "Abre tu fichero de ADN en bruto",
+    "subtitle": "El fichero que descargaste de la empresa de tu test de ADN, tal cual: no hace falta descomprimirlo.",
+    "drop": "Suelta el fichero aquí",
+    "formats": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, LivingDNA o VCF; normal, .gz o .zip",
+    "choose": "Elegir fichero",
+    "reading": "Leyendo…",
+    "in_memory": "Se guarda solo en memoria mientras el programa está abierto.",
+    "close": "Cerrar fichero",
+    "go_health": "Ir a Salud",
+    "dna_files": "Ficheros de ADN"
+  },
+  "summary": {
+    "format": "Formato",
+    "build": "Genoma de referencia",
+    "sex": "Sexo cromosómico",
+    "markers": "Marcadores",
+    "call_rate": "Leídos bien",
+    "heterozygosity": "Heterocigosidad",
+    "indels": "Inserciones y deleciones",
+    "skipped": "Líneas no entendidas",
+    "unknown": "Desconocido",
+    "old_build": "Genoma de referencia antiguo (GRCh36): las variantes se buscan por su rsID.",
+    "multi_sample": "El VCF tiene varias muestras: solo se usa la primera.",
+    "sparse": "Fichero de secuenciación: solo lista lo que difiere de la referencia."
+  },
+  "format": {
+    "TwentyThreeAndMe": "23andMe",
+    "AncestryDna": "AncestryDNA",
+    "MyHeritage": "MyHeritage",
+    "FamilyTreeDna": "FamilyTreeDNA",
+    "LivingDna": "LivingDNA",
+    "Vcf": "VCF",
+    "Generic": "Tabla genérica"
+  },
+  "sex": { "Female": "XX", "Male": "XY", "Unknown": "Desconocido" },
+  "bases": {
+    "title": "Bases de datos",
+    "subtitle": "Cada análisis usa bases de datos públicas. Se descargan de sus fuentes originales solo cuando las quieres y se procesan en este ordenador.",
+    "check": "Buscar versiones nuevas",
+    "checked": "Comprobado ahora mismo.",
+    "installed": "Instalada · {{version}}",
+    "not_installed": "Sin descargar",
+    "update": "Versión nueva {{version}}",
+    "for_build": "Para ficheros {{build}}",
+    "licence": "Licencia",
+    "cancel": "Cancelar",
+    "do_update": "Actualizar",
+    "download": "Descargar ({{size}})",
+    "remove": "Borrar",
+    "website": "Web",
+    "installed_detail": "Instalada el {{date}} · {{size}} en disco · {{rows}} entradas",
+    "downloading": "Descargando {{done}} de {{total}}",
+    "importing": "Procesando… {{lines}} líneas"
+  },
+  "base_desc": {
+    "clinvar_grch37": "Variantes y su clasificación clínica, hecha por laboratorios y comités de expertos. Para ficheros en GRCh37 (casi todas las empresas de tests de ADN). Solo se guardan las entradas con interés clínico.",
+    "clinvar_grch38": "El mismo ClinVar, para ficheros en GRCh38 (normalmente, secuenciación del genoma).",
+    "clingen_validity": "Qué genes causan de verdad qué enfermedades y cómo se heredan (dominante, recesiva, ligada al X)."
+  },
+  "settings": {
+    "title": "Ajustes",
+    "language": "Idioma",
+    "system_language": "El del sistema",
+    "data_dir": "Carpeta de las bases de datos",
+    "data_dir_desc": "Dónde se guardan las bases descargadas. Si la cambias, se mueve lo que ya haya.",
+    "change": "Cambiar",
+    "reset_dir": "Volver a la carpeta predeterminada",
+    "show_folder": "Abrir carpeta",
+    "network": "Conexión a internet",
+    "network_desc": "El programa solo se conecta para descargar las bases que elijas y buscar versiones nuevas de ellas.",
+    "check_on_start": "Buscar versiones nuevas de las bases al abrir el programa",
+    "licence": "Licencia PolyForm Noncommercial 1.0.0"
+  },
+  "health": {
+    "subtitle": "Variantes conocidas de enfermedad (ClinVar), cómo se heredan (ClinGen), los genes ACMG y los marcadores clásicos.",
+    "print": "Imprimir o guardar en PDF",
+    "report_for": "Informe de {{file}}",
+    "need_file": "Abre primero tu fichero de ADN.",
+    "need_bases": "Este análisis necesita estas bases de datos. Se descargan una vez; después todo funciona sin conexión.",
+    "analysing": "Analizando…",
+    "coverage_title": "Lo que tu fichero puede decir",
+    "coverage": "Tu fichero tiene lectura en {{tested}} de las {{total}} posiciones que ClinVar clasifica como patógenas o probablemente patógenas ({{pct}}).",
+    "no_findings_warning": "Así que no encontrar nada no significa que no tengas ninguna variante de enfermedad: la mayoría ni siquiera están en el fichero.",
+    "sparse": "Fichero de secuenciación: las posiciones que no aparecen suelen ser iguales a la referencia, pero el programa no puede asegurarlo.",
+    "acmg_coverage": "En los 84 genes ACMG SF, en los que merece la pena actuar ante un hallazgo confirmado: {{tested}} de {{total}} variantes conocidas leídas.",
+    "by_rsid": "Tu fichero usa otro genoma de referencia, así que las variantes se han buscado por su rsID.",
+    "chip_indels_one": "El chip da {{count}} posición de enfermedad solo como inserción o deleción (I/D). Cada empresa usa esas letras a su manera, así que no se interpreta. Genes:",
+    "chip_indels_other": "El chip da {{count}} posiciones de enfermedad solo como inserción o deleción (I/D). Cada empresa usa esas letras a su manera, así que no se interpretan. Genes:",
+    "tab_classic": "Marcadores clásicos",
+    "tab_disease": "Variantes de enfermedad",
+    "tab_other": "Otras asociaciones",
+    "tab_poor": "Poco fiables",
+    "search": "Buscar gen o enfermedad",
+    "disease_intro": "Variantes que ClinVar clasifica como patógenas, probablemente patógenas o en disputa, leídas con una fiabilidad razonable.",
+    "other_intro": "Factores de riesgo, respuesta a fármacos y variantes protectoras.",
+    "poor_intro": "Resultados que probablemente son falsas alarmas o que no se pueden leer con seguridad. Se enseñan para no ocultar nada; no te fíes de ellos sin una prueba clínica.",
+    "sources": "Fuentes: ClinVar {{clinvar}} · ClinGen {{clingen}} · ACMG SF v3.3 (Lee et al., Genet Med 2025).",
+    "empty": "Nada por aquí.",
+    "stars_one": "Revisión en ClinVar: {{count}} estrella de 4",
+    "stars_other": "Revisión en ClinVar: {{count}} estrellas de 4",
+    "acmg_help": "Uno de los 84 genes en los que la ACMG recomienda informar de un hallazgo confirmado porque se puede hacer algo al respecto.",
+    "less": "ver menos",
+    "more_one": "y {{count}} más",
+    "more_other": "y {{count}} más",
+    "no_condition": "Enfermedad sin indicar",
+    "your_genotype": "Tu genotipo",
+    "variant": "Variante",
+    "frequency": "Frecuencia en la población",
+    "unknown_freq": "Desconocida (muy rara)",
+    "inheritance": "Herencia (ClinGen)",
+    "open_clinvar": "Abrir en ClinVar",
+    "missing_markers": "No están en tu fichero: {{list}}"
+  },
+  "reliability": { "good": "Fiable", "fair": "Con dudas", "poor": "Poco fiable" },
+  "category": {
+    "pathogenic": "Patógena",
+    "likely_pathogenic": "Probablemente patógena",
+    "conflicting": "En disputa",
+    "risk_factor": "Factor de riesgo",
+    "drug_response": "Respuesta a fármacos",
+    "protective": "Protectora",
+    "other": "Asociación"
+  },
+  "interpretation": {
+    "carrier": "Una copia, en un gen en el que la enfermedad suele necesitar dos: probablemente eres portador, normalmente sin síntomas. Importa si piensas tener hijos.",
+    "both_copies": "Dos copias, en un gen en el que la enfermedad necesita dos. Habla con un médico o un asesor genético y confírmalo con una prueba clínica.",
+    "possible_compound_heterozygous": "Dos variantes distintas en el mismo gen. Si están en copias distintas, sería como tener las dos copias afectadas; con este fichero no se puede saber. Confírmalo con una prueba clínica.",
+    "at_risk": "Una copia puede bastar para aumentar el riesgo de esta enfermedad. Confírmalo con una prueba clínica antes de sacar ninguna conclusión.",
+    "unknown_inheritance": "ClinGen no tiene un patrón de herencia revisado para este gen.",
+    "informational": "Información, no una variante de enfermedad."
+  },
+  "zygosity": { "heterozygous": "una copia", "homozygous": "dos copias", "hemizygous": "copia única (X, Y o mitocondria)" },
+  "moi": {
+    "AD": "autosómica dominante",
+    "AR": "autosómica recesiva",
+    "XL": "ligada al X",
+    "SD": "semidominante",
+    "MT": "mitocondrial",
+    "UD": "sin determinar"
+  },
+  "reason": {
+    "chip_rare": "Variante muy rara leída por un chip: la mayoría de estos resultados son falsas alarmas (Weedon et al., BMJ 2021).",
+    "chip_indel": "Inserción o deleción que el chip da sin su secuencia.",
+    "no_review_criteria": "ClinVar no tiene criterios de revisión para esta clasificación.",
+    "single_submitter": "Solo la ha clasificado un laboratorio.",
+    "conflicting_classifications": "Los laboratorios no se ponen de acuerdo en su clasificación.",
+    "strand_flipped": "El fichero da la otra hebra del ADN; la lectura se ha corregido.",
+    "common_allele": "Frecuente en la población: es poco probable que cause por sí sola una enfermedad grave.",
+    "low_penetrance": "Penetrancia baja: muchas personas que la tienen nunca desarrollan la enfermedad."
+  },
+  "error": {
+    "read": "No se ha podido leer el fichero.",
+    "unknown_format": "No parece un fichero de ADN en bruto.",
+    "no_genotypes": "El fichero no tiene genotipos.",
+    "disk": "Error de disco.",
+    "busy": "Espera a que termine la descarga en curso.",
+    "network": "No se ha podido conectar con la fuente.",
+    "checksum": "La descarga ha llegado dañada. Vuelve a intentarlo.",
+    "import": "No se ha podido procesar la base de datos.",
+    "analysis": "El análisis ha fallado.",
+    "missing_clinvar": "Descarga primero ClinVar.",
+    "no_file": "Abre primero tu fichero de ADN.",
+    "unknown_base": "Base de datos desconocida.",
+    "cancelled": "Cancelado."
+  },
+  "classic_generic": {
+    "not_tested": "Tu fichero no incluye este marcador.",
+    "none": "No se encuentra.",
+    "heterozygous": "Una copia.",
+    "homozygous": "Dos copias.",
+    "hemizygous": "Presente en tu único cromosoma X.",
+    "unreadable": "Los marcadores no encajan con ninguna combinación conocida."
+  },
+  "classic": {
+    "apoe": {
+      "title": "APOE",
+      "about": "APOE transporta el colesterol e influye en el riesgo de alzhéimer de inicio tardío. ε3 es la forma más común.",
+      "r": {
+        "e3_e3": "ε3/ε3: la combinación más común; riesgo medio.",
+        "e2_e3": "ε2/ε3: riesgo medio de alzhéimer algo más bajo.",
+        "e2_e2": "ε2/ε2: riesgo de alzhéimer más bajo; en una minoría de personas causa un trastorno de los lípidos (hiperlipoproteinemia de tipo III).",
+        "e3_e4": "ε3/ε4: una copia de ε4, que aumenta el riesgo medio de alzhéimer de inicio tardío (de 2 a 3 veces, aproximadamente). Muchas personas con ella nunca desarrollan la enfermedad.",
+        "e4_e4": "ε4/ε4: dos copias de ε4; riesgo medio de alzhéimer de inicio tardío claramente mayor. No es un diagnóstico: habla con un asesor genético antes de hacer nada.",
+        "e2_e4": "ε2/ε4 o, muy rara vez, ε1/ε3: un chip no puede distinguirlas. El riesgo es cercano a la media.",
+        "unreadable": "Los dos marcadores no encajan con ninguna combinación conocida."
+      }
+    },
+    "f5_leiden": {
+      "title": "Factor V Leiden",
+      "about": "Hace que la sangre coagule con más facilidad. Es la causa hereditaria más frecuente de trombosis venosa en personas de ascendencia europea.",
+      "r": {
+        "none": "No se encuentra.",
+        "heterozygous": "Una copia: el riesgo de trombosis venosa es varias veces el medio. Dilo antes de tomar anticonceptivos con estrógenos, en el embarazo, antes de una operación o de una inmovilización larga.",
+        "homozygous": "Dos copias: riesgo de trombosis venosa mucho mayor. Habla con un médico."
+      }
+    },
+    "f2_g20210a": {
+      "title": "Protrombina G20210A",
+      "about": "Aumenta la cantidad de protrombina y el riesgo de coágulos venosos.",
+      "r": {
+        "none": "No se encuentra.",
+        "heterozygous": "Una copia: el riesgo de trombosis venosa es de dos a tres veces el medio, aproximadamente.",
+        "homozygous": "Dos copias: riesgo claramente mayor. Habla con un médico."
+      }
+    },
+    "hfe_c282y": {
+      "title": "Hemocromatosis (HFE C282Y)",
+      "about": "La causa principal de la hemocromatosis hereditaria, un exceso de hierro en el cuerpo.",
+      "r": {
+        "none": "No se encuentra.",
+        "heterozygous": "Una copia: portador. Por sí sola rara vez causa exceso de hierro.",
+        "homozygous": "Dos copias: riesgo genético de hemocromatosis, aunque solo algunas personas acumulan hierro. Un análisis de sangre (ferritina y saturación de transferrina) lo comprueba."
+      }
+    },
+    "hfe_h63d": {
+      "title": "HFE H63D",
+      "about": "Una variante leve de HFE; importa sobre todo junto con C282Y.",
+      "r": {
+        "none": "No se encuentra.",
+        "heterozygous": "Una copia: muy común y normalmente inofensiva. Si además tienes una copia de C282Y, hay un riesgo pequeño de exceso leve de hierro.",
+        "homozygous": "Dos copias: normalmente sin exceso de hierro, o solo leve."
+      }
+    },
+    "serpina1_z": {
+      "title": "Alfa-1 antitripsina, alelo Z",
+      "about": "El alelo Z reduce la proteína que protege los pulmones y puede dañar el hígado.",
+      "r": {
+        "none": "No se encuentra.",
+        "heterozygous": "Una copia (MZ): portador, con niveles algo más bajos. Evitar el humo del tabaco te importa más que a los demás.",
+        "homozygous": "Dos copias (ZZ): déficit de alfa-1 antitripsina, con riesgo de enfisema y de enfermedad del hígado. Habla con un médico; un análisis de sangre lo confirma."
+      }
+    },
+    "serpina1_s": {
+      "title": "Alfa-1 antitripsina, alelo S",
+      "about": "El alelo S baja un poco la alfa-1 antitripsina.",
+      "r": {
+        "none": "No se encuentra.",
+        "heterozygous": "Una copia (MS): normalmente sin efecto. Junto con una Z (SZ), los niveles pueden ser bajos.",
+        "homozygous": "Dos copias (SS): niveles algo bajos, normalmente sin enfermedad."
+      }
+    },
+    "g6pd_a_minus": {
+      "title": "Déficit de G6PD (variante A−)",
+      "about": "Con déficit de G6PD, algunos fármacos, las habas y las infecciones pueden romper los glóbulos rojos. Este marcador es el cambio principal de la variante A−, frecuente en personas de ascendencia africana.",
+      "r": {
+        "none": "No se encuentra.",
+        "heterozygous": "Una copia: portadora; algunas mujeres tienen un déficit parcial.",
+        "homozygous": "Dos copias: déficit probable. Dilo antes de tomar fármacos como primaquina, rasburicasa o dapsona.",
+        "hemizygous": "En tu único cromosoma X: déficit probable. Dilo antes de tomar fármacos como primaquina, rasburicasa o dapsona."
+      }
+    },
+    "g6pd_mediterranean": {
+      "title": "Déficit de G6PD (variante mediterránea)",
+      "about": "La forma más común en el sur de Europa y Oriente Próximo; causa reacciones graves a las habas (favismo) y a algunos fármacos.",
+      "r": {
+        "none": "No se encuentra.",
+        "heterozygous": "Una copia: portadora; algunas mujeres tienen un déficit parcial.",
+        "homozygous": "Dos copias: déficit probable. Evita las habas y dilo antes de tomar fármacos.",
+        "hemizygous": "En tu único cromosoma X: déficit probable. Evita las habas y dilo antes de tomar fármacos."
+      }
+    },
+    "bche_atypical": {
+      "title": "Anestesia: butirilcolinesterasa atípica",
+      "about": "La butirilcolinesterasa elimina dos relajantes musculares que se usan en la anestesia, el suxametonio y el mivacurio. La variante atípica la hace más lenta.",
+      "r": {
+        "none": "No se encuentra.",
+        "heterozygous": "Una copia: normalmente un efecto pequeño.",
+        "homozygous": "Dos copias: es probable una parálisis prolongada tras el suxametonio o el mivacurio. Díselo al anestesista."
+      }
+    },
+    "bche_k": {
+      "title": "Anestesia: butirilcolinesterasa, variante K",
+      "about": "Baja un poco la actividad de la butirilcolinesterasa.",
+      "r": {
+        "none": "No se encuentra.",
+        "heterozygous": "Una copia: efecto pequeño; importa más junto con la variante atípica.",
+        "homozygous": "Dos copias: actividad algo menor. Dilo antes de una anestesia general."
+      }
+    },
+    "lactase": {
+      "title": "Lactosa",
+      "about": "Este marcador (−13910 C/T) es la razón principal de que muchos adultos de ascendencia europea sigan digiriendo la lactosa. Otras poblaciones tienen otras variantes que el chip puede no leer.",
+      "r": {
+        "none": "Ninguna copia de la variante europea: la capacidad de digerir la lactosa probablemente se pierde en la edad adulta, aunque los síntomas varían mucho.",
+        "heterozygous": "Una copia: probablemente sigues digiriendo la lactosa.",
+        "homozygous": "Dos copias: probablemente sigues digiriendo la lactosa."
+      }
+    },
+    "hla_dq2_5": {
+      "title": "Celiaquía: HLA-DQ2.5",
+      "about": "La celiaquía casi siempre necesita HLA-DQ2 o DQ8. Este marcador señala HLA-DQ2.5 y funciona mejor en personas de ascendencia europea.",
+      "r": {
+        "none": "No se encuentra. Si tampoco aparece DQ8, la celiaquía es muy improbable, aunque este marcador puede no ver formas de DQ2 menos comunes.",
+        "heterozygous": "Una copia: tienes DQ2.5, como uno de cada cuatro europeos aproximadamente. La mayoría nunca desarrolla celiaquía; solo significa que es posible.",
+        "homozygous": "Dos copias: predisposición genética mayor. Aun así, la mayoría de las personas que la tienen nunca desarrollan celiaquía."
+      }
+    },
+    "hla_dq8": {
+      "title": "Celiaquía: HLA-DQ8",
+      "about": "Este marcador señala HLA-DQ8, el otro tipo de riesgo para la celiaquía.",
+      "r": {
+        "none": "No se encuentra.",
+        "heterozygous": "Una copia: tienes DQ8. La celiaquía es posible, pero poco frecuente.",
+        "homozygous": "Dos copias: tienes DQ8 en las dos copias. La celiaquía es posible, pero poco frecuente."
+      }
+    },
+    "abo": {
+      "title": "Grupo sanguíneo ABO",
+      "about": "Una estimación a partir de tres marcadores. Un chip no puede leer el factor Rh. No lo uses nunca para una transfusión.",
+      "r": {
+        "o": "Probablemente grupo O.",
+        "a": "Probablemente grupo A.",
+        "b": "Probablemente grupo B.",
+        "ab": "Probablemente grupo AB.",
+        "not_o": "No es grupo O (A, B o AB; falta el marcador del B)."
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+import * as React from "react";
+import { api, type BaseProgress, type BaseView, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
+
+export type Page = "home" | "health" | "bases" | "settings";
+
+interface AppState {
+  settings: Settings | null;
+  reloadSettings: () => Promise<void>;
+  opened: Opened | null;
+  setOpened: (o: Opened | null) => void;
+  bases: BaseView[];
+  reloadBases: () => Promise<void>;
+  progress: Record<string, BaseProgress>;
+  latest: Record<string, Latest>;
+  checkingUpdates: boolean;
+  checkUpdates: () => Promise<void>;
+  page: Page;
+  setPage: (p: Page) => void;
+  health: HealthReport | null;
+  setHealth: (h: HealthReport | null) => void;
+}
+
+const Ctx = React.createContext<AppState | null>(null);
+
+export function useApp(): AppState {
+  const v = React.useContext(Ctx);
+  if (!v) throw new Error("no app state");
+  return v;
+}
+
+/// True when the source has a newer release than the one installed.
+export function hasUpdate(b: BaseView, latest: Record<string, Latest>): boolean {
+  const l = latest[b.source.id]?.latest;
+  return !!(b.installed && l && l !== b.installed.version);
+}
+
+export function AppProvider({ children }: { children: React.ReactNode }) {
+  const [settings, setSettings] = React.useState<Settings | null>(null);
+  const [opened, setOpenedRaw] = React.useState<Opened | null>(null);
+  const [bases, setBases] = React.useState<BaseView[]>([]);
+  const [progress, setProgress] = React.useState<Record<string, BaseProgress>>({});
+  const [latest, setLatest] = React.useState<Record<string, Latest>>({});
+  const [checkingUpdates, setChecking] = React.useState(false);
+  const [page, setPage] = React.useState<Page>("home");
+  const [health, setHealth] = React.useState<HealthReport | null>(null);
+
+  const reloadSettings = React.useCallback(async () => setSettings(await api.getSettings()), []);
+  const reloadBases = React.useCallback(async () => setBases(await api.listBases()), []);
+  const checkUpdates = React.useCallback(async () => {
+    setChecking(true);
+    try {
+      const r = await api.checkUpdates();
+      setLatest(Object.fromEntries(r.map((x) => [x.id, x])));
+    } finally {
+      setChecking(false);
+    }
+  }, []);
+  const setOpened = React.useCallback((o: Opened | null) => {
+    setOpenedRaw(o);
+    setHealth(null);
+  }, []);
+
+  React.useEffect(() => {
+    void (async () => {
+      const s = await api.getSettings();
+      setSettings(s);
+      await reloadBases();
+      if (s.check_updates_on_start && s.notice_accepted) void checkUpdates().catch(() => {});
+    })();
+    const un = api.onBaseProgress((p) => {
+      setProgress((old) => ({ ...old, [p.id]: p }));
+      if (p.phase === "done" || p.phase === "error" || p.phase === "cancelled") {
+        void reloadBases();
+        if (p.phase === "done") setHealth(null);
+      }
+    });
+    return () => {
+      void un.then((f) => f());
+    };
+  }, [reloadBases, checkUpdates]);
+
+  const value: AppState = {
+    settings,
+    reloadSettings,
+    opened,
+    setOpened,
+    bases,
+    reloadBases,
+    progress,
+    latest,
+    checkingUpdates,
+    checkUpdates,
+    page,
+    setPage,
+    health,
+    setHealth,
+  };
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}

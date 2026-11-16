@@ -1,0 +1,354 @@
+{
+  "app": { "offline": "Works offline" },
+  "nav": {
+    "home": "Your file",
+    "sections": "Analyses",
+    "soon": "Coming soon",
+    "program": "Program",
+    "bases": "Databases",
+    "settings": "Settings",
+    "no_file": "No file open"
+  },
+  "section": {
+    "health": "Health",
+    "drugs": "Medicines",
+    "polygenic": "Polygenic risk",
+    "traits": "Traits",
+    "ancestry": "Ancestry",
+    "ancient": "Ancient populations",
+    "history": "Your traits in history",
+    "archaic": "Neanderthal and Denisovan",
+    "haplogroups": "Haplogroups",
+    "extras": "Extras"
+  },
+  "notice": {
+    "title": "Before you start",
+    "not_diagnosis": "OfflineDNAAnalyzer is not a medical device and its results are not a diagnosis.",
+    "confirm": "Consumer DNA chips make mistakes, above all with rare variants. Anything that could matter for your health must be confirmed with a clinical test and discussed with a doctor or genetic counsellor before you act on it.",
+    "liability": "The program is provided as it is, without any warranty. Its authors accept no liability for decisions taken on the basis of its results.",
+    "offline": "Your DNA file never leaves this computer. The only connection to the internet is to download the public databases you choose and to check whether there are newer versions.",
+    "emotional": "Some results can be upsetting. Take your time, and look only at what you want to know.",
+    "accept": "I understand",
+    "banner": "Not a diagnosis. Confirm anything relevant with a clinical test and a professional before acting on it.",
+    "offline_short": "Your file is read on this computer and never uploaded."
+  },
+  "home": {
+    "title": "Open your raw DNA file",
+    "subtitle": "The file you downloaded from your DNA test company, as it is: no need to unzip it.",
+    "drop": "Drop the file here",
+    "formats": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, LivingDNA or VCF; plain, .gz or .zip",
+    "choose": "Choose file",
+    "reading": "Reading…",
+    "in_memory": "Kept in memory only while the program is open.",
+    "close": "Close file",
+    "go_health": "Go to Health",
+    "dna_files": "DNA files"
+  },
+  "summary": {
+    "format": "Format",
+    "build": "Reference build",
+    "sex": "Chromosomal sex",
+    "markers": "Markers",
+    "call_rate": "Read successfully",
+    "heterozygosity": "Heterozygosity",
+    "indels": "Insertion/deletion calls",
+    "skipped": "Lines not understood",
+    "unknown": "Unknown",
+    "old_build": "Old reference build (GRCh36): variants are matched by their rsID.",
+    "multi_sample": "The VCF has several samples: only the first one is used.",
+    "sparse": "Sequencing file: it lists only the differences from the reference."
+  },
+  "format": {
+    "TwentyThreeAndMe": "23andMe",
+    "AncestryDna": "AncestryDNA",
+    "MyHeritage": "MyHeritage",
+    "FamilyTreeDna": "FamilyTreeDNA",
+    "LivingDna": "LivingDNA",
+    "Vcf": "VCF",
+    "Generic": "Generic table"
+  },
+  "sex": { "Female": "XX", "Male": "XY", "Unknown": "Unknown" },
+  "bases": {
+    "title": "Databases",
+    "subtitle": "Each analysis uses public databases. They are downloaded from their original sources only when you want them, and processed on this computer.",
+    "check": "Check for new versions",
+    "checked": "Checked just now.",
+    "installed": "Installed · {{version}}",
+    "not_installed": "Not downloaded",
+    "update": "New version {{version}}",
+    "for_build": "For {{build}} files",
+    "licence": "Licence",
+    "cancel": "Cancel",
+    "do_update": "Update",
+    "download": "Download ({{size}})",
+    "remove": "Delete",
+    "website": "Website",
+    "installed_detail": "Installed on {{date}} · {{size}} on disk · {{rows}} entries",
+    "downloading": "Downloading {{done}} of {{total}}",
+    "importing": "Processing… {{lines}} lines"
+  },
+  "base_desc": {
+    "clinvar_grch37": "Variants and their clinical classification, from laboratories and expert panels. Used for files on the GRCh37 build (almost every DNA test company). Only the clinically relevant entries are kept.",
+    "clinvar_grch38": "The same ClinVar, for files on the GRCh38 build (usually genome sequencing).",
+    "clingen_validity": "Which genes are proven to cause which diseases, and how they are inherited (dominant, recessive, X-linked)."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "system_language": "Same as the system",
+    "data_dir": "Databases folder",
+    "data_dir_desc": "Where the downloaded databases are kept. If you change it, what is already there is moved.",
+    "change": "Change",
+    "reset_dir": "Back to the default folder",
+    "show_folder": "Show folder",
+    "network": "Internet connection",
+    "network_desc": "The program only connects to download the databases you choose and to look for new versions of them.",
+    "check_on_start": "Look for new database versions when the program opens",
+    "licence": "PolyForm Noncommercial 1.0.0 licence"
+  },
+  "health": {
+    "subtitle": "Known disease variants (ClinVar), how they are inherited (ClinGen), the ACMG genes and classic markers.",
+    "print": "Print or save as PDF",
+    "report_for": "Report for {{file}}",
+    "need_file": "Open your DNA file first.",
+    "need_bases": "This analysis needs these databases. Download them once; afterwards everything works offline.",
+    "analysing": "Analysing…",
+    "coverage_title": "What your file can tell",
+    "coverage": "Your file has a reading for {{tested}} of the {{total}} positions that ClinVar classifies as pathogenic or likely pathogenic ({{pct}}).",
+    "no_findings_warning": "So finding nothing does not mean you have no disease variant: most of them are simply not in the file.",
+    "sparse": "Sequencing file: positions that are not listed are usually the same as the reference, but the program cannot be sure.",
+    "acmg_coverage": "In the 84 ACMG SF genes, where a confirmed finding is worth acting on: {{tested}} of {{total}} known variants read.",
+    "by_rsid": "Your file uses another reference build, so the variants were matched by their rsID.",
+    "chip_indels_one": "{{count}} disease position is reported by the chip only as an insertion or deletion (I/D). Each company uses those letters its own way, so it is not interpreted. Genes:",
+    "chip_indels_other": "{{count}} disease positions are reported by the chip only as insertions or deletions (I/D). Each company uses those letters its own way, so they are not interpreted. Genes:",
+    "tab_classic": "Classic markers",
+    "tab_disease": "Disease variants",
+    "tab_other": "Other associations",
+    "tab_poor": "Unreliable",
+    "search": "Search gene or condition",
+    "disease_intro": "Variants that ClinVar classifies as pathogenic, likely pathogenic or disputed, read with reasonable reliability.",
+    "other_intro": "Risk factors, response to medicines and protective variants.",
+    "poor_intro": "Results that are probably false alarms or cannot be read with confidence. They are shown so nothing is hidden; do not rely on them without a clinical test.",
+    "sources": "Sources: ClinVar {{clinvar}} · ClinGen {{clingen}} · ACMG SF v3.3 (Lee et al., Genet Med 2025).",
+    "empty": "Nothing here.",
+    "stars_one": "ClinVar review status: {{count}} star of 4",
+    "stars_other": "ClinVar review status: {{count}} stars of 4",
+    "acmg_help": "One of the 84 genes where the ACMG recommends reporting a confirmed finding because something can be done about it.",
+    "less": "show less",
+    "more_one": "and {{count}} more",
+    "more_other": "and {{count}} more",
+    "no_condition": "Condition not stated",
+    "your_genotype": "Your genotype",
+    "variant": "Variant",
+    "frequency": "Population frequency",
+    "unknown_freq": "Unknown (very rare)",
+    "inheritance": "Inheritance (ClinGen)",
+    "open_clinvar": "Open in ClinVar",
+    "missing_markers": "Not in your file: {{list}}"
+  },
+  "reliability": { "good": "Reliable", "fair": "Some doubt", "poor": "Unreliable" },
+  "category": {
+    "pathogenic": "Pathogenic",
+    "likely_pathogenic": "Likely pathogenic",
+    "conflicting": "Disputed",
+    "risk_factor": "Risk factor",
+    "drug_response": "Medicine response",
+    "protective": "Protective",
+    "other": "Association"
+  },
+  "interpretation": {
+    "carrier": "One copy, in a gene where the disease usually needs two: you are probably a carrier, usually without symptoms. It matters for family planning.",
+    "both_copies": "Two copies, in a gene where the disease needs two. Talk to a doctor or genetic counsellor and confirm it with a clinical test.",
+    "possible_compound_heterozygous": "Two different variants in the same gene. If they sit on different copies it would be like having both copies affected; this file cannot tell. Confirm it with a clinical test.",
+    "at_risk": "One copy can be enough to raise the risk of this condition. Confirm it with a clinical test before drawing any conclusion.",
+    "unknown_inheritance": "ClinGen has no reviewed inheritance pattern for this gene.",
+    "informational": "Information, not a disease variant."
+  },
+  "zygosity": { "heterozygous": "one copy", "homozygous": "two copies", "hemizygous": "single copy (X, Y or mitochondria)" },
+  "moi": {
+    "AD": "autosomal dominant",
+    "AR": "autosomal recessive",
+    "XL": "X-linked",
+    "SD": "semidominant",
+    "MT": "mitochondrial",
+    "UD": "undetermined"
+  },
+  "reason": {
+    "chip_rare": "Very rare variant read by a chip: most such results are false alarms (Weedon et al., BMJ 2021).",
+    "chip_indel": "Insertion or deletion reported by the chip without its sequence.",
+    "no_review_criteria": "ClinVar has no review criteria for this classification.",
+    "single_submitter": "Only one laboratory has classified it.",
+    "conflicting_classifications": "Laboratories disagree on its classification.",
+    "strand_flipped": "The file reports the other DNA strand; the reading was adjusted.",
+    "common_allele": "Common in the population: unlikely to cause a serious disease on its own.",
+    "low_penetrance": "Low penetrance: many people with it never develop the condition."
+  },
+  "error": {
+    "read": "The file could not be read.",
+    "unknown_format": "This does not look like a raw DNA file.",
+    "no_genotypes": "The file has no genotypes.",
+    "disk": "Disk error.",
+    "busy": "Wait until the current download finishes.",
+    "network": "Could not connect to the source.",
+    "checksum": "The download arrived damaged. Try again.",
+    "import": "The database could not be processed.",
+    "analysis": "The analysis failed.",
+    "missing_clinvar": "Download ClinVar first.",
+    "no_file": "Open your DNA file first.",
+    "unknown_base": "Unknown database.",
+    "cancelled": "Cancelled."
+  },
+  "classic_generic": {
+    "not_tested": "Your file does not include this marker.",
+    "none": "Not found.",
+    "heterozygous": "One copy.",
+    "homozygous": "Two copies.",
+    "hemizygous": "Present on your single X chromosome.",
+    "unreadable": "The markers do not fit any known combination."
+  },
+  "classic": {
+    "apoe": {
+      "title": "APOE",
+      "about": "APOE carries cholesterol and influences the risk of late-onset Alzheimer's disease. ε3 is the most common form.",
+      "r": {
+        "e3_e3": "ε3/ε3: the most common combination; average risk.",
+        "e2_e3": "ε2/ε3: somewhat lower average risk of Alzheimer's disease.",
+        "e2_e2": "ε2/ε2: lower risk of Alzheimer's disease; in a minority of people it leads to a lipid disorder (type III hyperlipoproteinaemia).",
+        "e3_e4": "ε3/ε4: one copy of ε4, which raises the average risk of late-onset Alzheimer's disease (about 2 to 3 times). Many people with it never develop the disease.",
+        "e4_e4": "ε4/ε4: two copies of ε4; clearly higher average risk of late-onset Alzheimer's disease. It is not a diagnosis: talk to a genetic counsellor before acting on it.",
+        "e2_e4": "ε2/ε4, or very rarely ε1/ε3: a chip cannot tell them apart. The risk is close to average.",
+        "unreadable": "The two markers do not fit any known combination."
+      }
+    },
+    "f5_leiden": {
+      "title": "Factor V Leiden",
+      "about": "Makes the blood clot more easily. The most common inherited cause of venous thrombosis in people of European ancestry.",
+      "r": {
+        "none": "Not found.",
+        "heterozygous": "One copy: the risk of venous thrombosis is several times the average. Mention it before taking oestrogen contraceptives, in pregnancy, before surgery or long immobility.",
+        "homozygous": "Two copies: much higher risk of venous thrombosis. Talk to a doctor."
+      }
+    },
+    "f2_g20210a": {
+      "title": "Prothrombin G20210A",
+      "about": "Raises the amount of prothrombin and the risk of venous clots.",
+      "r": {
+        "none": "Not found.",
+        "heterozygous": "One copy: the risk of venous thrombosis is about two to three times the average.",
+        "homozygous": "Two copies: clearly higher risk. Talk to a doctor."
+      }
+    },
+    "hfe_c282y": {
+      "title": "Haemochromatosis (HFE C282Y)",
+      "about": "The main cause of hereditary haemochromatosis, an excess of iron in the body.",
+      "r": {
+        "none": "Not found.",
+        "heterozygous": "One copy: carrier. On its own it rarely causes iron overload.",
+        "homozygous": "Two copies: genetic risk of haemochromatosis, although only some people develop iron overload. A blood test (ferritin and transferrin saturation) checks it."
+      }
+    },
+    "hfe_h63d": {
+      "title": "HFE H63D",
+      "about": "A mild HFE variant; it matters mainly together with C282Y.",
+      "r": {
+        "none": "Not found.",
+        "heterozygous": "One copy: very common and usually harmless. With one copy of C282Y as well, there is a small risk of mild iron overload.",
+        "homozygous": "Two copies: usually no iron overload, or only mild."
+      }
+    },
+    "serpina1_z": {
+      "title": "Alpha-1 antitrypsin, Z allele",
+      "about": "The Z allele lowers the protein that protects the lungs, and can damage the liver.",
+      "r": {
+        "none": "Not found.",
+        "heterozygous": "One copy (MZ): carrier, with somewhat lower levels. Avoiding tobacco smoke matters more than for others.",
+        "homozygous": "Two copies (ZZ): alpha-1 antitrypsin deficiency, with a risk of emphysema and liver disease. Talk to a doctor; a blood test confirms it."
+      }
+    },
+    "serpina1_s": {
+      "title": "Alpha-1 antitrypsin, S allele",
+      "about": "The S allele lowers alpha-1 antitrypsin a little.",
+      "r": {
+        "none": "Not found.",
+        "heterozygous": "One copy (MS): usually no effect. Together with one Z (SZ), levels can be low.",
+        "homozygous": "Two copies (SS): mildly low levels, usually without disease."
+      }
+    },
+    "g6pd_a_minus": {
+      "title": "G6PD deficiency (A− variant)",
+      "about": "With G6PD deficiency, some medicines, broad beans and infections can break red blood cells. This marker is the main change of the A− variant, common in people of African ancestry.",
+      "r": {
+        "none": "Not found.",
+        "heterozygous": "One copy: carrier; some women have a partial deficiency.",
+        "homozygous": "Two copies: deficiency is likely. Mention it before taking medicines such as primaquine, rasburicase or dapsone.",
+        "hemizygous": "On your only X chromosome: deficiency is likely. Mention it before taking medicines such as primaquine, rasburicase or dapsone."
+      }
+    },
+    "g6pd_mediterranean": {
+      "title": "G6PD deficiency (Mediterranean variant)",
+      "about": "The most common form in southern Europe and the Middle East; it causes severe reactions to broad beans (favism) and to some medicines.",
+      "r": {
+        "none": "Not found.",
+        "heterozygous": "One copy: carrier; some women have a partial deficiency.",
+        "homozygous": "Two copies: deficiency is likely. Avoid broad beans and mention it before taking medicines.",
+        "hemizygous": "On your only X chromosome: deficiency is likely. Avoid broad beans and mention it before taking medicines."
+      }
+    },
+    "bche_atypical": {
+      "title": "Anaesthesia: atypical butyrylcholinesterase",
+      "about": "Butyrylcholinesterase breaks down two muscle relaxants used in anaesthesia, suxamethonium and mivacurium. The atypical variant slows that down.",
+      "r": {
+        "none": "Not found.",
+        "heterozygous": "One copy: usually a small effect.",
+        "homozygous": "Two copies: prolonged paralysis after suxamethonium or mivacurium is likely. Tell the anaesthetist."
+      }
+    },
+    "bche_k": {
+      "title": "Anaesthesia: butyrylcholinesterase K variant",
+      "about": "Lowers butyrylcholinesterase activity a little.",
+      "r": {
+        "none": "Not found.",
+        "heterozygous": "One copy: small effect; it matters more together with the atypical variant.",
+        "homozygous": "Two copies: somewhat lower activity. Mention it before a general anaesthetic."
+      }
+    },
+    "lactase": {
+      "title": "Lactose",
+      "about": "This marker (−13910 C/T) is the main reason why many adults of European ancestry keep digesting lactose. Other populations have other variants that the chip may not read.",
+      "r": {
+        "none": "No copy of the European variant: the ability to digest lactose probably fades in adulthood, although symptoms vary a lot.",
+        "heterozygous": "One copy: you probably keep digesting lactose.",
+        "homozygous": "Two copies: you probably keep digesting lactose."
+      }
+    },
+    "hla_dq2_5": {
+      "title": "Coeliac disease: HLA-DQ2.5",
+      "about": "Coeliac disease almost always needs HLA-DQ2 or DQ8. This marker points to HLA-DQ2.5 and works best in people of European ancestry.",
+      "r": {
+        "none": "Not found. If DQ8 is not found either, coeliac disease is very unlikely, although this marker can miss rarer DQ2 forms.",
+        "heterozygous": "One copy: you carry DQ2.5, like about one in four Europeans. Most never develop coeliac disease; it only means it is possible.",
+        "homozygous": "Two copies: a higher genetic predisposition. Even so, most people with it never develop coeliac disease."
+      }
+    },
+    "hla_dq8": {
+      "title": "Coeliac disease: HLA-DQ8",
+      "about": "This marker points to HLA-DQ8, the other risk type for coeliac disease.",
+      "r": {
+        "none": "Not found.",
+        "heterozygous": "One copy: you carry DQ8. Coeliac disease is possible but uncommon.",
+        "homozygous": "Two copies: you carry DQ8 on both copies. Coeliac disease is possible but uncommon."
+      }
+    },
+    "abo": {
+      "title": "ABO blood group",
+      "about": "An estimate from three markers. A chip cannot read the Rh factor. Never use it for a transfusion.",
+      "r": {
+        "o": "Probably group O.",
+        "a": "Probably group A.",
+        "b": "Probably group B.",
+        "ab": "Probably group AB.",
+        "not_o": "Not group O (A, B or AB; the B marker is missing)."
+      }
+    }
+  }
+}

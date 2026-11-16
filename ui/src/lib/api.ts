@@ -1,0 +1,182 @@
+// Calls into the Rust side. The window itself never touches the network.
+import { invoke } from "@tauri-apps/api/core";
+import { listen, type UnlistenFn } from "@tauri-apps/api/event";
+
+export type Build = "GRCh36" | "GRCh37" | "GRCh38" | "Unknown";
+export type Sex = "Female" | "Male" | "Unknown";
+export type Format = "TwentyThreeAndMe" | "AncestryDna" | "MyHeritage" | "FamilyTreeDna" | "LivingDna" | "Vcf" | "Generic";
+
+export interface Summary {
+  format: Format;
+  build: Build;
+  sex: Sex;
+  total: number;
+  called: number;
+  call_rate: number;
+  chip_indels: number;
+  autosomal_heterozygosity: number;
+  per_chromosome: [string, number][];
+  skipped_lines: number;
+  multi_sample_vcf: boolean;
+  sparse: boolean;
+}
+
+export interface Opened {
+  file_name: string;
+  summary: Summary;
+}
+
+export interface Settings {
+  language: string;
+  data_dir: string;
+  default_data_dir: string;
+  notice_accepted: boolean;
+  check_updates_on_start: boolean;
+  version: string;
+}
+
+export interface Source {
+  id: string;
+  section: string;
+  name: string;
+  publisher: string;
+  url: string;
+  homepage: string;
+  licence: string;
+  licence_note: string | null;
+  approx_download_mb: number;
+  approx_disk_mb: number;
+  required: boolean;
+  build: string | null;
+}
+
+export interface Installed {
+  version: string;
+  installed_at: string;
+  disk_bytes: number;
+  rows: number;
+}
+
+export interface BaseView {
+  source: Source;
+  installed: Installed | null;
+  busy: boolean;
+}
+
+export interface Latest {
+  id: string;
+  latest: string | null;
+  error: string | null;
+}
+
+export interface BaseProgress {
+  id: string;
+  phase: "download" | "import" | "done" | "error" | "cancelled";
+  done: number;
+  total: number | null;
+  error: string | null;
+}
+
+export type Reliability = "good" | "fair" | "poor";
+export type Category = "pathogenic" | "likely_pathogenic" | "conflicting" | "risk_factor" | "drug_response" | "protective" | "other";
+export type Interpretation =
+  | "carrier"
+  | "both_copies"
+  | "possible_compound_heterozygous"
+  | "at_risk"
+  | "unknown_inheritance"
+  | "informational";
+export type Reason =
+  | "chip_rare"
+  | "chip_indel"
+  | "no_review_criteria"
+  | "single_submitter"
+  | "conflicting_classifications"
+  | "strand_flipped"
+  | "common_allele"
+  | "low_penetrance";
+
+export interface Finding {
+  variation_id: number | null;
+  rsid: number | null;
+  chrom: string;
+  pos: number;
+  reference: string;
+  alternate: string;
+  genes: string[];
+  conditions: string[];
+  significance: string;
+  category: Category;
+  stars: number;
+  review: string;
+  consequence: string[];
+  allele_frequency: number | null;
+  genotype: string;
+  copies: number;
+  zygosity: "heterozygous" | "homozygous" | "hemizygous";
+  acmg: boolean;
+  inheritance: string[];
+  interpretation: Interpretation;
+  reliability: Reliability;
+  reasons: Reason[];
+}
+
+export interface ClassicResult {
+  id: string;
+  gene: string;
+  result: string;
+  copies: number | null;
+  reliability: Reliability;
+  observed: { rsid: number; genotype: string }[];
+  missing: number[];
+}
+
+export interface Coverage {
+  pathogenic_total: number;
+  pathogenic_tested: number;
+  acmg_total: number;
+  acmg_tested: number;
+  allele_mismatches: number;
+  reference_is_minor: number;
+  chip_indel_sites: number;
+  chip_indel_genes: string[];
+}
+
+export interface HealthReport {
+  clinvar_source: string;
+  clinvar_version: string;
+  clingen_version: string | null;
+  matched_by_rsid: boolean;
+  chip: boolean;
+  sparse: boolean;
+  findings: Finding[];
+  classic: ClassicResult[];
+  coverage: Coverage;
+}
+
+export interface UiError {
+  code: string;
+  detail: string;
+}
+
+export function isUiError(e: unknown): e is UiError {
+  return typeof e === "object" && e !== null && "code" in e;
+}
+
+export const api = {
+  getSettings: () => invoke<Settings>("get_settings"),
+  setLanguage: (language: string) => invoke<void>("set_language", { language }),
+  acceptNotice: () => invoke<void>("accept_notice"),
+  setCheckUpdates: (enabled: boolean) => invoke<void>("set_check_updates", { enabled }),
+  setDataDir: (path: string) => invoke<string>("set_data_dir", { path }),
+  openDna: (path: string) => invoke<Opened>("open_dna", { path }),
+  closeDna: () => invoke<void>("close_dna"),
+  listBases: () => invoke<BaseView[]>("list_bases"),
+  checkUpdates: () => invoke<Latest[]>("check_updates"),
+  installBase: (id: string) => invoke<void>("install_base", { id }),
+  cancelBase: (id: string) => invoke<void>("cancel_base", { id }),
+  removeBase: (id: string) => invoke<void>("remove_base", { id }),
+  analyseHealth: () => invoke<HealthReport>("analyse_health"),
+  onBaseProgress: (cb: (p: BaseProgress) => void): Promise<UnlistenFn> =>
+    listen<BaseProgress>("base-progress", (e) => cb(e.payload)),
+};

@@ -1,0 +1,391 @@
+//! Desktop application. The window has no network access; this Rust side downloads the
+//! public databases (and checks for newer versions) and does everything else offline.
+
+use dna_core::{Genome, Summary};
+use dna_db::{download, import, Store};
+use dna_health::HealthReport;
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
+use tauri::{AppHandle, Emitter, Manager, State};
+
+#[derive(Clone, Serialize, Deserialize)]
+#[serde(default)]
+struct Settings {
+    /// Interface language; empty = follow the system.
+    language: String,
+    /// Where the databases are stored; empty = default folder.
+    data_dir: String,
+    /// The user accepted the notice (not a diagnosis, limited liability).
+    notice_accepted: bool,
+    /// Look for newer database versions when the program opens.
+    check_updates_on_start: bool,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Settings { language: String::new(), data_dir: String::new(), notice_accepted: false, check_updates_on_start: true }
+    }
+}
+
+struct AppState {
+    settings_path: PathBuf,
+    default_data_dir: PathBuf,
+    settings: Mutex<Settings>,
+    store: Mutex<Store>,
+    genome: Mutex<Option<Arc<Genome>>>,
+    file_name: Mutex<Option<String>>,
+    jobs: Mutex<HashMap<String, Arc<AtomicBool>>>,
+}
+
+/// Errors reach the interface as a code it can translate, plus the technical detail.
+#[derive(Debug, Serialize)]
+struct UiError {
+    code: &'static str,
+    detail: String,
+}
+
+impl UiError {
+    fn new(code: &'static str, detail: impl ToString) -> UiError {
+        UiError { code, detail: detail.to_string() }
+    }
+}
+
+type R<T> = Result<T, UiError>;
+
+impl AppState {
+    fn store(&self) -> Store {
+        self.store.lock().unwrap().clone()
+    }
+
+    fn save_settings(&self) -> R<()> {
+        let s = self.settings.lock().unwrap().clone();
+        if let Some(parent) = self.settings_path.parent() {
+            std::fs::create_dir_all(parent).map_err(|e| UiError::new("disk", e))?;
+        }
+        let json = serde_json::to_vec_pretty(&s).map_err(|e| UiError::new("disk", e))?;
+        std::fs::write(&self.settings_path, json).map_err(|e| UiError::new("disk", e))
+    }
+}
+
+#[derive(Serialize)]
+struct SettingsView {
+    language: String,
+    data_dir: String,
+    default_data_dir: String,
+    notice_accepted: bool,
+    check_updates_on_start: bool,
+    version: &'static str,
+}
+
+#[tauri::command]
+fn get_settings(st: State<AppState>) -> SettingsView {
+    let s = st.settings.lock().unwrap().clone();
+    SettingsView {
+        language: s.language,
+        data_dir: st.store().root().display().to_string(),
+        default_data_dir: st.default_data_dir.display().to_string(),
+        notice_accepted: s.notice_accepted,
+        check_updates_on_start: s.check_updates_on_start,
+        version: env!("CARGO_PKG_VERSION"),
+    }
+}
+
+#[tauri::command]
+fn set_language(st: State<AppState>, language: String) -> R<()> {
+    st.settings.lock().unwrap().language = language;
+    st.save_settings()
+}
+
+#[tauri::command]
+fn accept_notice(st: State<AppState>) -> R<()> {
+    st.settings.lock().unwrap().notice_accepted = true;
+    st.save_settings()
+}
+
+#[tauri::command]
+fn set_check_updates(st: State<AppState>, enabled: bool) -> R<()> {
+    st.settings.lock().unwrap().check_updates_on_start = enabled;
+    st.save_settings()
+}
+
+/// Change the databases folder, moving what is already there.
+#[tauri::command]
+async fn set_data_dir(st: State<'_, AppState>, path: String) -> R<String> {
+    if !st.jobs.lock().unwrap().is_empty() {
+        return Err(UiError::new("busy", ""));
+    }
+    let new_root = if path.is_empty() { st.default_data_dir.clone() } else { PathBuf::from(&path) };
+    let old = st.store();
+    if old.root() == new_root {
+        return Ok(new_root.display().to_string());
+    }
+    let old_root = old.root().to_path_buf();
+    let target = new_root.clone();
+    tauri::async_runtime::spawn_blocking(move || move_tree(&old_root, &target))
+        .await
+        .map_err(|e| UiError::new("disk", e))?
+        .map_err(|e| UiError::new("disk", e))?;
+    let store = Store::new(&new_root).map_err(|e| UiError::new("disk", e))?;
+    *st.store.lock().unwrap() = store;
+    st.settings.lock().unwrap().data_dir = if path.is_empty() { String::new() } else { path };
+    st.save_settings()?;
+    Ok(new_root.display().to_string())
+}
+
+fn move_tree(from: &Path, to: &Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(to)?;
+    for sub in ["bases", "downloads"] {
+        let (a, b) = (from.join(sub), to.join(sub));
+        std::fs::create_dir_all(&b)?;
+        if a.exists() {
+            for e in std::fs::read_dir(&a)? {
+                let e = e?;
+                let dest = b.join(e.file_name());
+                if std::fs::rename(e.path(), &dest).is_err() {
+                    std::fs::copy(e.path(), &dest)?;
+                    std::fs::remove_file(e.path())?;
+                }
+            }
+        }
+    }
+    let m = from.join("manifest.json");
+    if m.exists() {
+        std::fs::copy(&m, to.join("manifest.json"))?;
+        std::fs::remove_file(m)?;
+    }
+    Ok(())
+}
+
+#[derive(Serialize)]
+struct Opened {
+    file_name: String,
+    summary: Summary,
+}
+
+#[tauri::command]
+async fn open_dna(st: State<'_, AppState>, path: String) -> R<Opened> {
+    let p = PathBuf::from(&path);
+    let g = tauri::async_runtime::spawn_blocking(move || Genome::open(&p))
+        .await
+        .map_err(|e| UiError::new("read", e))?
+        .map_err(|e| match e {
+            dna_core::ReadError::UnknownFormat => UiError::new("unknown_format", e),
+            dna_core::ReadError::NoGenotypes => UiError::new("no_genotypes", e),
+            _ => UiError::new("read", e),
+        })?;
+    let summary = g.summary();
+    let file_name = Path::new(&path).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    *st.genome.lock().unwrap() = Some(Arc::new(g));
+    *st.file_name.lock().unwrap() = Some(file_name.clone());
+    Ok(Opened { file_name, summary })
+}
+
+/// Forget the file: nothing about it stays in memory.
+#[tauri::command]
+fn close_dna(st: State<AppState>) {
+    *st.genome.lock().unwrap() = None;
+    *st.file_name.lock().unwrap() = None;
+}
+
+#[derive(Serialize)]
+struct BaseView {
+    source: &'static dna_db::Source,
+    installed: Option<dna_db::Installed>,
+    busy: bool,
+}
+
+#[tauri::command]
+fn list_bases(st: State<AppState>) -> Vec<BaseView> {
+    let jobs = st.jobs.lock().unwrap();
+    st.store()
+        .list()
+        .into_iter()
+        .map(|(source, installed)| BaseView { source, installed, busy: jobs.contains_key(source.id) })
+        .collect()
+}
+
+#[derive(Serialize)]
+struct Latest {
+    id: &'static str,
+    latest: Option<String>,
+    error: Option<String>,
+}
+
+/// Ask each source for its latest version (network).
+#[tauri::command]
+async fn check_updates() -> Vec<Latest> {
+    let c = download::client();
+    let mut out = Vec::new();
+    for s in dna_db::SOURCES {
+        match download::latest_version(&c, s).await {
+            Ok(v) => out.push(Latest { id: s.id, latest: Some(v), error: None }),
+            Err(e) => out.push(Latest { id: s.id, latest: None, error: Some(e.to_string()) }),
+        }
+    }
+    out
+}
+
+#[derive(Clone, Serialize)]
+struct BaseProgress {
+    id: String,
+    /// `download`, `import`, `done`, `error`, `cancelled`.
+    phase: &'static str,
+    done: u64,
+    total: Option<u64>,
+    error: Option<String>,
+}
+
+/// Download a database from its original source and import it.
+#[tauri::command]
+async fn install_base(app: AppHandle, st: State<'_, AppState>, id: String) -> R<()> {
+    let src = dna_db::catalog::source(&id).ok_or_else(|| UiError::new("unknown_base", &id))?;
+    let cancel = Arc::new(AtomicBool::new(false));
+    {
+        let mut jobs = st.jobs.lock().unwrap();
+        if jobs.contains_key(&id) {
+            return Err(UiError::new("busy", &id));
+        }
+        jobs.insert(id.clone(), cancel.clone());
+    }
+    let store = st.store();
+    let result = run_install(&app, &store, src, cancel.clone()).await;
+    st.jobs.lock().unwrap().remove(&id);
+    let (phase, error) = match &result {
+        Ok(()) => ("done", None),
+        Err(e) if e.code == "cancelled" => ("cancelled", None),
+        Err(e) => ("error", Some(e.detail.clone())),
+    };
+    let _ = app.emit("base-progress", BaseProgress { id, phase, done: 0, total: None, error });
+    result
+}
+
+async fn run_install(app: &AppHandle, store: &Store, src: &'static dna_db::Source, cancel: Arc<AtomicBool>) -> R<()> {
+    let c = download::client();
+    let version = download::latest_version(&c, src).await.map_err(|e| UiError::new("network", e))?;
+    let dest = store.download_path(src.id);
+    let id = src.id.to_string();
+    let mut last = std::time::Instant::now();
+    let cancel_dl = cancel.clone();
+    download::fetch(
+        &c,
+        src,
+        &dest,
+        |p| {
+            if last.elapsed().as_millis() > 200 {
+                last = std::time::Instant::now();
+                let _ = app.emit(
+                    "base-progress",
+                    BaseProgress { id: id.clone(), phase: "download", done: p.done, total: p.total, error: None },
+                );
+            }
+        },
+        move || cancel_dl.load(Ordering::Relaxed),
+    )
+    .await
+    .map_err(|e| match e {
+        download::DownloadError::Cancelled => UiError::new("cancelled", ""),
+        download::DownloadError::Checksum => UiError::new("checksum", e),
+        _ => UiError::new("network", e),
+    })?;
+    let _ = app.emit("base-progress", BaseProgress { id: id.clone(), phase: "import", done: 0, total: None, error: None });
+    let app2 = app.clone();
+    let store2 = store.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        import::import(
+            &store2,
+            src,
+            &dest,
+            &version,
+            &mut |n| {
+                let _ = app2.emit(
+                    "base-progress",
+                    BaseProgress { id: id.clone(), phase: "import", done: n, total: None, error: None },
+                );
+            },
+            &|| cancel.load(Ordering::Relaxed),
+        )
+    })
+    .await
+    .map_err(|e| UiError::new("import", e))?
+    .map_err(|e| match e {
+        import::ImportError::Cancelled => UiError::new("cancelled", ""),
+        _ => UiError::new("import", e),
+    })?;
+    Ok(())
+}
+
+#[tauri::command]
+fn cancel_base(st: State<AppState>, id: String) {
+    if let Some(flag) = st.jobs.lock().unwrap().get(&id) {
+        flag.store(true, Ordering::Relaxed);
+    }
+}
+
+#[tauri::command]
+fn remove_base(st: State<AppState>, id: String) -> R<()> {
+    if st.jobs.lock().unwrap().contains_key(&id) {
+        return Err(UiError::new("busy", &id));
+    }
+    st.store().remove(&id).map_err(|e| UiError::new("disk", e))
+}
+
+#[tauri::command]
+async fn analyse_health(st: State<'_, AppState>) -> R<HealthReport> {
+    let g = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
+    let store = st.store();
+    tauri::async_runtime::spawn_blocking(move || dna_health::analyse(&g, &store))
+        .await
+        .map_err(|e| UiError::new("analysis", e))?
+        .map_err(|e| match e {
+            dna_health::HealthError::MissingClinVar => UiError::new("missing_clinvar", e),
+            _ => UiError::new("analysis", e),
+        })
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_opener::init())
+        .setup(|app| {
+            let config = app.path().app_config_dir()?;
+            let default_data_dir = app.path().app_local_data_dir()?.join("data");
+            let settings_path = config.join("settings.json");
+            let settings: Settings = std::fs::read(&settings_path)
+                .ok()
+                .and_then(|b| serde_json::from_slice(&b).ok())
+                .unwrap_or_default();
+            let root = if settings.data_dir.is_empty() { default_data_dir.clone() } else { PathBuf::from(&settings.data_dir) };
+            let store = Store::new(&root)?;
+            app.manage(AppState {
+                settings_path,
+                default_data_dir,
+                settings: Mutex::new(settings),
+                store: Mutex::new(store),
+                genome: Mutex::new(None),
+                file_name: Mutex::new(None),
+                jobs: Mutex::new(HashMap::new()),
+            });
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![
+            get_settings,
+            set_language,
+            accept_notice,
+            set_check_updates,
+            set_data_dir,
+            open_dna,
+            close_dna,
+            list_bases,
+            check_updates,
+            install_base,
+            cancel_base,
+            remove_base,
+            analyse_health,
+        ])
+        .run(tauri::generate_context!())
+        .expect("error while running OfflineDNAAnalyzer");
+}

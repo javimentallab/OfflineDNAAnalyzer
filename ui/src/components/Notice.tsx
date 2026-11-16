@@ -1,0 +1,38 @@
+import { useTranslation } from "react-i18next";
+import { AlertTriangle, ShieldCheck } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+/// The notice shown at first launch, in Settings and on every report.
+export function NoticeText() {
+  const { t } = useTranslation();
+  return (
+    <div className="space-y-3">
+      <p className="font-medium">{t("notice.not_diagnosis")}</p>
+      <p>{t("notice.confirm")}</p>
+      <p>{t("notice.liability")}</p>
+      <p>{t("notice.offline")}</p>
+      <p>{t("notice.emotional")}</p>
+    </div>
+  );
+}
+
+/// A short banner for the top of result pages.
+export function NoticeBanner({ className }: { className?: string }) {
+  const { t } = useTranslation();
+  return (
+    <div className={cn("flex items-start gap-3 rounded-lg border border-fair/50 bg-fair/10 p-3 text-sm", className)}>
+      <AlertTriangle className="mt-0.5 size-4 shrink-0 text-fair" />
+      <p>{t("notice.banner")}</p>
+    </div>
+  );
+}
+
+export function OfflineNote() {
+  const { t } = useTranslation();
+  return (
+    <div className="flex items-start gap-2 text-xs text-muted-foreground">
+      <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />
+      <span>{t("notice.offline_short")}</span>
+    </div>
+  );
+}
