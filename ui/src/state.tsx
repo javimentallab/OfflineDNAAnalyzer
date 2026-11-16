@@ -77,7 +77,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const resultLang = React.useRef<Partial<Record<Section, string>>>({});
 
   const reloadSettings = React.useCallback(async () => setSettings(await api.getSettings()), []);
-  const reloadBases = React.useCallback(async () => setBases(await api.listBases()), []);
+  const basesJson = React.useRef("");
+  const reloadBases = React.useCallback(async () => {
+    const b = await api.listBases();
+    const json = JSON.stringify(b);
+    if (json === basesJson.current) return;
+    basesJson.current = json;
+    setBases(b);
+  }, []);
   const checkUpdates = React.useCallback(async () => {
     setChecking(true);
     try {

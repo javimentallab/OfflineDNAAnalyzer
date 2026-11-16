@@ -18,7 +18,7 @@ import { ConditionList, ReliabilityBadge, ResultCard, conditionLabel } from "@/c
 import { BaseCard, family } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_LEVELS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro } from "@/components/Section";
+import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting } from "@/components/Section";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
@@ -28,6 +28,7 @@ export default function HealthPage() {
   const { opened, setPage, bases, health, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
   const lng = i18n.language;
   const busy = !!running.health;
+  const printing = usePrinting();
   const imputing = running.health === "imputed" ? imputingAll : null;
   const err = analysisErrors.health;
   const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
@@ -204,24 +205,15 @@ export default function HealthPage() {
                 </TabsContent>
                 <TabsContent value="good" className="space-y-3">
                   <p className="text-sm text-muted-foreground">{t("health.good_intro")}</p>
-                  {good.length === 0 && <Empty />}
-                  {good.map((f) => (
-                    <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />
-                  ))}
+                  <PagedList items={good} render={(f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />} />
                 </TabsContent>
                 <TabsContent value="fair" className="space-y-3">
                   <p className="text-sm text-muted-foreground">{t("health.fair_intro")}</p>
-                  {fair.length === 0 && <Empty />}
-                  {fair.map((f) => (
-                    <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />
-                  ))}
+                  <PagedList items={fair} render={(f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />} />
                 </TabsContent>
                 <TabsContent value="poor" className="space-y-3">
                   <p className="text-sm text-muted-foreground">{t("health.poor_intro")}</p>
-                  {poor.length === 0 && <Empty />}
-                  {poor.map((f) => (
-                    <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />
-                  ))}
+                  <PagedList items={poor} render={(f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />} />
                 </TabsContent>
               </Tabs>
             </TabsContent>
@@ -265,17 +257,11 @@ export default function HealthPage() {
                     </TabsList>
                     <TabsContent value="fair" className="space-y-3">
                       <p className="text-sm text-muted-foreground">{t("prediction.fair_intro")}</p>
-                      {fairP.length === 0 && <Empty />}
-                      {fairP.map((p) => (
-                        <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />
-                      ))}
+                      <PagedList items={fairP} render={(p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />} />
                     </TabsContent>
                     <TabsContent value="poor" className="space-y-3">
                       <p className="text-sm text-muted-foreground">{t("health.poor_intro")}</p>
-                      {poorP.length === 0 && <Empty />}
-                      {poorP.map((p) => (
-                        <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />
-                      ))}
+                      <PagedList items={poorP} render={(p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />} />
                     </TabsContent>
                   </Tabs>
                 </TabsContent>
@@ -309,20 +295,14 @@ export default function HealthPage() {
                           return (
                             <TabsContent key={lv} value={lv} className="space-y-3">
                               <p className="text-sm text-muted-foreground">{t(`clingen_level.${lv}`)}</p>
-                              {genes.length === 0 && <Empty />}
-                              {genes.map((g) => (
-                                <GeneCard key={g.symbol} g={g} tab={tab} level={lv} onFollow={(x) => follow(x)} interpretations={interpretations} />
-                              ))}
+                              <PagedList items={genes} render={(g) => <GeneCard key={g.symbol} g={g} tab={tab} level={lv} onFollow={(x) => follow(x)} interpretations={interpretations} />} />
                             </TabsContent>
                           );
                         })}
                       </Tabs>
                     ) : (
                       <>
-                        {list.length === 0 && <Empty />}
-                        {list.map((g) => (
-                          <GeneCard key={g.symbol} g={g} tab={tab} onFollow={(x) => follow(x)} interpretations={interpretations} />
-                        ))}
+                        <PagedList items={list} render={(g) => <GeneCard key={g.symbol} g={g} tab={tab} onFollow={(x) => follow(x)} interpretations={interpretations} />} />
                       </>
                     )
                   )}
@@ -331,7 +311,7 @@ export default function HealthPage() {
             })}
           </Tabs>
           {/* The printed report: the whole analysis, database by database, whatever tab is open. */}
-          <PrintReport health={health} interpretations={interpretations} geneTabs={GENE_TABS} />
+          {printing && <PrintReport health={health} interpretations={interpretations} geneTabs={GENE_TABS} />}
           </FollowContext.Provider>
           <Fold title={t("health.coverage_title")}>
             <CardHeader>

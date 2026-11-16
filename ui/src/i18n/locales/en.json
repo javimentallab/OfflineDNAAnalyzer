@@ -810,7 +810,8 @@
     "save_pdf": "Save as PDF",
     "print_only": "Print",
     "pdf_saved": "PDF saved to {{path}}",
-    "pdf_failed": "The PDF could not be saved."
+    "pdf_failed": "The PDF could not be saved.",
+    "show_more": "Show 50 more ({{shown}} of {{total}})"
   },
   "drugs": {
     "subtitle": "How your variants may change the response to medicines: efficacy, dose and side effects.",
@@ -838,7 +839,6 @@
     "your_genotype": "Your genotype",
     "variant": "Variant",
     "clinpgx_link": "See on ClinPGx",
-    "show_more": "Show 50 more ({{shown}} of {{total}})",
     "dpwg_action": "Change dose or medicine",
     "dpwg_no_action": "No change",
     "dpwg_yours": "Your result: {{yours}}",

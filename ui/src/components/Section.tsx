@@ -79,10 +79,48 @@ export function SectionHeader({
   );
 }
 
-/// Prepare the page for printing (open the closed sections), run the job, restore.
+/// True while printing or saving as PDF. The full reports are drawn only then: with
+/// thousands of results they would make every page slow if they were always there, hidden.
+export function usePrinting(): boolean {
+  const [printing, setPrinting] = React.useState(false);
+  React.useEffect(() => {
+    const on = () => setPrinting(true);
+    const off = () => setPrinting(false);
+    window.addEventListener("beforeprint", on);
+    window.addEventListener("afterprint", off);
+    return () => {
+      window.removeEventListener("beforeprint", on);
+      window.removeEventListener("afterprint", off);
+    };
+  }, []);
+  return printing;
+}
+
+/// Long lists, 50 at a time (all of them when printing).
+export function PagedList<T>({ items, render }: { items: T[]; render: (x: T) => React.ReactNode }) {
+  const { t } = useTranslation();
+  const [shown, setShown] = React.useState(50);
+  const printing = usePrinting();
+  if (items.length === 0) return <Empty />;
+  const list = printing ? items : items.slice(0, shown);
+  return (
+    <>
+      {list.map(render)}
+      {!printing && items.length > shown && (
+        <Button variant="outline" className="no-print w-full" onClick={() => setShown((n) => n + 50)}>
+          {t("analysis.show_more", { shown, total: items.length })}
+        </Button>
+      )}
+    </>
+  );
+}
+
+/// Prepare the page for printing (draw the report, open the closed sections), run the
+/// job, restore.
 async function asPrinted(job: () => Promise<void>) {
   window.dispatchEvent(new Event("beforeprint"));
-  await new Promise((r) => window.setTimeout(r, 150));
+  // Let the report be drawn before the page is printed.
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => window.setTimeout(r, 400))));
   try {
     await job();
   } finally {

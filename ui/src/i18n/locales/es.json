@@ -810,7 +810,8 @@
     "save_pdf": "Guardar en PDF",
     "print_only": "Imprimir",
     "pdf_saved": "PDF guardado en {{path}}",
-    "pdf_failed": "No se ha podido guardar el PDF."
+    "pdf_failed": "No se ha podido guardar el PDF.",
+    "show_more": "Mostrar 50 más ({{shown}} de {{total}})"
   },
   "drugs": {
     "subtitle": "Cómo pueden cambiar tus variantes la respuesta a los medicamentos: eficacia, dosis y efectos adversos.",
@@ -838,7 +839,6 @@
     "your_genotype": "Tu genotipo",
     "variant": "Variante",
     "clinpgx_link": "Ver en ClinPGx (en inglés)",
-    "show_more": "Mostrar 50 más ({{shown}} de {{total}})",
     "dpwg_action": "Cambiar dosis o fármaco",
     "dpwg_no_action": "Sin cambios",
     "dpwg_yours": "Tu resultado: {{yours}}",

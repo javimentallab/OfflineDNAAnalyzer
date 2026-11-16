@@ -8,7 +8,7 @@ import { useApp } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
 import { FindingCard } from "@/pages/Health";
 
@@ -62,6 +62,7 @@ export default function DrugsPage() {
   const lng = i18n.language;
   const { opened, setPage, bases, drugs, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
   const busy = !!running.drugs;
+  const printing = usePrinting();
   const imputing = running.drugs === "imputed" ? imputingAll : null;
   const err = analysisErrors.drugs;
   const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
@@ -263,19 +264,14 @@ export default function DrugsPage() {
                     {base && !base.current ? (
                       <NeedBase id={baseId} />
                     ) : (
-                      <>
-                        {list.length === 0 && <Empty />}
-                        {list.map((g) => (
-                          <GeneCard key={g.symbol} g={g} tab={tab} onFollow={(x) => follow(x)} interpretations={new Map()} />
-                        ))}
-                      </>
+                      <PagedList items={list} render={(g) => <GeneCard key={g.symbol} g={g} tab={tab} onFollow={(x) => follow(x)} interpretations={new Map()} />} />
                     )}
                   </TabsContent>
                 );
               })}
             </Tabs>
           </FollowContext.Provider>
-          <DrugsPrint drugs={drugs} geneTabs={GENE_TABS} />
+          {printing && <DrugsPrint drugs={drugs} geneTabs={GENE_TABS} />}
 
           <Fold title={t("drugs.coverage_title")}>
             <CardHeader>
@@ -527,35 +523,6 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
         );
       })}
     </div>
-  );
-}
-
-/// Long lists, 50 at a time.
-function PagedList<T>({ items, render }: { items: T[]; render: (x: T) => React.ReactNode }) {
-  const { t } = useTranslation();
-  const [shown, setShown] = React.useState(50);
-  const [printing, setPrinting] = React.useState(false);
-  React.useEffect(() => {
-    const on = () => setPrinting(true);
-    const off = () => setPrinting(false);
-    window.addEventListener("beforeprint", on);
-    window.addEventListener("afterprint", off);
-    return () => {
-      window.removeEventListener("beforeprint", on);
-      window.removeEventListener("afterprint", off);
-    };
-  }, []);
-  if (items.length === 0) return <Empty />;
-  const list = printing ? items : items.slice(0, shown);
-  return (
-    <>
-      {list.map(render)}
-      {!printing && items.length > shown && (
-        <Button variant="outline" className="no-print w-full" onClick={() => setShown((n) => n + 50)}>
-          {t("drugs.show_more", { shown, total: items.length })}
-        </Button>
-      )}
-    </>
   );
 }
 
