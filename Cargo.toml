@@ -31,3 +31,10 @@ tempfile = "=3.27.0"
 lto = true
 codegen-units = 1
 strip = true
+
+# The desktop app is also run in development mode with huge files: keep it fast.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

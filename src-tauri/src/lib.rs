@@ -280,27 +280,31 @@ async fn run_install(app: &AppHandle, store: &Store, src: &'static dna_db::Sourc
     let id = src.id.to_string();
     let mut last = std::time::Instant::now();
     let cancel_dl = cancel.clone();
-    download::fetch(
-        &c,
-        src,
-        &dest,
-        |p| {
-            if last.elapsed().as_millis() > 200 {
-                last = std::time::Instant::now();
-                let _ = app.emit(
-                    "base-progress",
-                    BaseProgress { id: id.clone(), phase: "download", done: p.done, total: p.total, error: None },
-                );
-            }
-        },
-        move || cancel_dl.load(Ordering::Relaxed),
-    )
-    .await
-    .map_err(|e| match e {
-        download::DownloadError::Cancelled => UiError::new("cancelled", ""),
-        download::DownloadError::Checksum => UiError::new("checksum", e),
-        _ => UiError::new("network", e),
-    })?;
+    // A finished download (renamed only after it completed and passed its checks) is not
+    // fetched again: only the processing is repeated.
+    if !dest.exists() {
+        download::fetch(
+            &c,
+            src,
+            &dest,
+            |p| {
+                if last.elapsed().as_millis() > 200 {
+                    last = std::time::Instant::now();
+                    let _ = app.emit(
+                        "base-progress",
+                        BaseProgress { id: id.clone(), phase: "download", done: p.done, total: p.total, error: None },
+                    );
+                }
+            },
+            move || cancel_dl.load(Ordering::Relaxed),
+        )
+        .await
+        .map_err(|e| match e {
+            download::DownloadError::Cancelled => UiError::new("cancelled", ""),
+            download::DownloadError::Checksum => UiError::new("checksum", e),
+            _ => UiError::new("network", e),
+        })?;
+    }
     let _ = app.emit("base-progress", BaseProgress { id: id.clone(), phase: "import", done: 0, total: None, error: None });
     let app2 = app.clone();
     let store2 = store.clone();
