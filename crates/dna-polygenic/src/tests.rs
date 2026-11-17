@@ -10,18 +10,30 @@ fn gz(path: &Path, text: &str) {
     e.finish().unwrap();
 }
 
+const ANCESTRY_SITES: [u32; 4] = [100_000, 200_000, 300_000, 400_000];
+
+/// Your copies at the ancestry sites: none, like the Europeans of the panel.
+fn european(mut v: Vec<(u32, Allele, Allele, Option<f32>)>) -> Vec<(u32, Allele, Allele, Option<f32>)> {
+    v.extend(ANCESTRY_SITES.iter().map(|&p| (p, Allele::C, Allele::C, None)));
+    v
+}
+
 /// A store with a 4-person panel (chromosome 1) and one score, PGS000004.
 fn store(dir: &Path) -> Store {
     let store = Store::new(dir.join("data")).unwrap();
-    // Panel: people P1-P4 (EUR, EUR, AFR, AFR). Sites 100 A>G, 200 C>T, 300 A>T.
+    // Panel: people P1-P4 (EUR, EUR, AFR, AFR). Sites 100 A>G, 200 C>T, 300 A>T, and four
+    // far apart (C>T, only in the Africans) for the ancestry proportions.
     let vcf = dir.join("chr1.vcf.gz");
-    gz(
-        &vcf,
+    let mut text = String::from(
         "##fileformat=VCFv4.1\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tP1\tP2\tP3\tP4\n\
 1\t100\t.\tA\tG\t100\tPASS\tAF=0.5\tGT\t0|0\t0|1\t1|1\t1|1\n\
 1\t200\t.\tC\tT\t100\tPASS\tAF=0.25\tGT\t0|0\t0|0\t0|1\t1|0\n\
 1\t300\t.\tA\tT\t100\tPASS\tAF=0.5\tGT\t1|1\t0|1\t0|0\t0|1\n",
     );
+    for pos in ANCESTRY_SITES {
+        text.push_str(&format!("1\t{pos}\t.\tC\tT\t100\tPASS\tAF=0.5\tGT\t0|0\t0|0\t1|1\t1|1\n"));
+    }
+    gz(&vcf, &text);
     let src = dna_db::catalog::source("imputation_panel").unwrap();
     dna_db::import::import(&store, src, &[vcf], "test", &mut |_| {}, &|| false).unwrap();
 
@@ -80,7 +92,7 @@ fn score_against_the_reference_people() {
     let dir = tempfile::tempdir().unwrap();
     let store = store(dir.path());
     // You: 100 AG (one G), 200 read on the other strand as GG = CC (two effect alleles C).
-    let g = genome(Sex::Female, &[(100, Allele::A, Allele::G, None), (200, Allele::G, Allele::G, None)]);
+    let g = genome(Sex::Female, &european(vec![(100, Allele::A, Allele::G, None), (200, Allele::G, Allele::G, None)]));
     let r = analyse(&g, &store, "es").unwrap();
     assert_eq!(r.scores.len(), 1);
     let s = &r.scores[0];
@@ -104,9 +116,32 @@ fn score_against_the_reference_people() {
     // population the agreement is always perfect.)
     assert_eq!(s.reliability, Reliability::Fair);
     assert_eq!(s.reasons.iter().map(|x| x.code).collect::<Vec<_>>(), vec!["panel_partial"]);
-    // Population closest to AG / GG(=CC): EUR.
+    // Ancestry: position 100 and the four far apart ones (200 and 300 are too close to 100);
+    // no African allele at those four: European, not mixed, and the percentile is Europe's.
+    assert_eq!(r.ancestry.sites, 5);
     assert_eq!(r.closest, "EUR");
-    assert_eq!(r.ancestry_sites, 2);
+    assert!(!r.ancestry.mixed);
+    assert!(r.ancestry.components[0].share > 0.95, "{:?}", r.ancestry.components);
+    assert_eq!(r.ancestry.components.iter().find(|c| c.code == "AMR").unwrap().share, 0.0, "no Latin Americans in this panel");
+    assert!((s.percentile - eur.percentile).abs() < 2.0, "{} vs {}", s.percentile, eur.percentile);
+    assert!(s.dev_share > 95.0 && s.unrepresented < 0.05);
+}
+
+#[test]
+fn a_mixed_file() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = store(dir.path());
+    // One copy of the African allele at every far apart site: half and half.
+    let mut v = vec![(100, Allele::A, Allele::G, None), (200, Allele::G, Allele::G, None)];
+    v.extend(ANCESTRY_SITES.iter().map(|&p| (p, Allele::C, Allele::T, None)));
+    let r = analyse(&genome(Sex::Female, &v), &store, "es").unwrap();
+    assert!(r.ancestry.mixed, "{:?}", r.ancestry.components);
+    let share = |c: &str| r.ancestry.components.iter().find(|x| x.code == c).unwrap().share;
+    assert!((share("EUR") - 0.5).abs() < 0.15 && (share("AFR") - 0.5).abs() < 0.15, "{:?}", r.ancestry.components);
+    // A score developed only in Europeans: about half of you is not represented.
+    let s = &r.scores[0];
+    assert!(s.reasons.iter().any(|x| x.code == "ancestry_partial"), "{:?}", s.reasons);
+    assert!((s.unrepresented - share("AFR")).abs() < 1e-9);
 }
 
 #[test]
@@ -116,7 +151,7 @@ fn deduced_positions_and_sex() {
     // All three panel positions, one deduced; a man for a breast cancer score.
     let g = genome(
         Sex::Male,
-        &[(100, Allele::G, Allele::G, None), (200, Allele::C, Allele::T, None), (300, Allele::A, Allele::A, Some(0.95))],
+        &european(vec![(100, Allele::G, Allele::G, None), (200, Allele::C, Allele::T, None), (300, Allele::A, Allele::A, Some(0.95))]),
     );
     let r = analyse(&g, &store, "en").unwrap();
     let s = &r.scores[0];
@@ -133,6 +168,117 @@ fn positions_for_the_imputation() {
     let store = store(dir.path());
     let p = score_positions(&store).unwrap();
     assert_eq!(p.on(1), &[100, 200, 300, 400]);
+}
+
+/// Deterministic pseudo-random numbers in [0, 1) (xorshift).
+struct Rng(u64);
+impl Rng {
+    fn next(&mut self) -> f64 {
+        self.0 ^= self.0 << 13;
+        self.0 ^= self.0 >> 7;
+        self.0 ^= self.0 << 17;
+        (self.0 >> 11) as f64 / (1u64 << 53) as f64
+    }
+    /// Copies of the alternative allele, each from a component drawn with `q`.
+    fn genotype(&mut self, f: &[f64; admix::K], q: &[f64; admix::K]) -> u8 {
+        (0..2)
+            .map(|_| {
+                let mut u = self.next();
+                let k = (0..admix::K).find(|&k| {
+                    u -= q[k];
+                    u < 0.0
+                });
+                (self.next() < f[k.unwrap_or(admix::K - 1)]) as u8
+            })
+            .sum()
+    }
+}
+
+/// Five components with frequencies drawn at random; `n` sites on 22 chromosomes.
+fn simulated(rng: &mut Rng, n: usize) -> (Vec<[f64; admix::K]>, Vec<u8>) {
+    let f: Vec<[f64; admix::K]> = (0..n).map(|_| std::array::from_fn(|_| 0.05 + 0.9 * rng.next())).collect();
+    let chrom = (0..n).map(|j| (1 + j * 22 / n) as u8).collect();
+    (f, chrom)
+}
+
+#[test]
+fn admixture_recovers_known_proportions() {
+    let mut rng = Rng(42);
+    let (f, chrom) = simulated(&mut rng, 6000);
+    let sites = admix::Sites { chrom, ..Default::default() };
+    let blocks = sites.blocks();
+    assert_eq!(blocks.len(), 22);
+    let present = [true; admix::K];
+    for q in [[0.46, 0.0, 0.0, 0.0, 0.54], [0.2, 0.8, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0, 0.0]] {
+        let g: Vec<u8> = f.iter().map(|fj| rng.genotype(fj, &q)).collect();
+        let e = admix::estimate(&f, &present, &g, &blocks, 4);
+        for k in 0..admix::K {
+            assert!((e.q[k] - q[k]).abs() < 0.03, "{q:?} -> {:?}", e.q);
+            // The interval covers the truth, and is not absurdly wide.
+            assert!(e.se[k] < 0.03, "{:?}", e.se);
+        }
+        assert!((e.q.iter().sum::<f64>() - 1.0).abs() < 1e-9);
+    }
+    // A component without reference people stays at 0.
+    let g: Vec<u8> = f.iter().map(|fj| rng.genotype(fj, &[0.5, 0.5, 0.0, 0.0, 0.0])).collect();
+    let q = admix::proportions(&f, &[true, true, false, true, true], &g, &blocks);
+    assert_eq!(q[admix::AMR], 0.0);
+}
+
+#[test]
+fn native_american_component_from_mixed_people() {
+    // Hidden fifth component; 120 "Latin Americans" mixing it with the first two.
+    let mut rng = Rng(7);
+    let (truth, chrom) = simulated(&mut rng, 3000);
+    let people: Vec<[f64; admix::K]> = (0..120)
+        .map(|_| {
+            let nat = 0.1 + 0.85 * rng.next();
+            let eur = (1.0 - nat) * (0.6 + 0.4 * rng.next());
+            [eur, 1.0 - nat - eur, nat, 0.0, 0.0]
+        })
+        .collect();
+    // Reference counts of 200 unmixed people per fixed group, drawn from the truth.
+    let sizes = [200, 200, 120, 200, 200];
+    let mut alt = Vec::new();
+    let mut amr = Vec::new();
+    for fj in &truth {
+        let mut a = [0u32; admix::K];
+        for k in [admix::EUR, admix::AFR, admix::EAS, admix::SAS] {
+            let mut one = [0.0; admix::K];
+            one[k] = 1.0;
+            a[k] = (0..sizes[k]).map(|_| rng.genotype(fj, &one) as u32).sum();
+        }
+        for q in &people {
+            let x = rng.genotype(fj, q);
+            a[admix::AMR] += x as u32;
+            amr.push(x);
+        }
+        alt.push(a);
+    }
+    let sites = admix::Sites { chrom, you: vec![0; truth.len()], alt, amr };
+    let r = admix::reference(&sites, &sizes, people.len(), 4);
+    let err: f64 = r.amr_q.iter().zip(&people).map(|(a, b)| (a[admix::AMR] - b[admix::AMR]).abs()).sum::<f64>() / people.len() as f64;
+    assert!(err < 0.05, "mean error of the Native American share {err}");
+    let ferr: f64 = r.f.iter().zip(&truth).map(|(a, b)| (a[admix::AMR] - b[admix::AMR]).abs()).sum::<f64>() / truth.len() as f64;
+    assert!(ferr < 0.08, "mean error of its frequencies {ferr}");
+}
+
+#[test]
+fn blended_reference() {
+    // Two populations of 400 with scores ~N(0, 1) and ~N(2, 1); no Latin Americans.
+    let mut rng = Rng(3);
+    let normal = |rng: &mut Rng| (-2.0 * rng.next().max(1e-12).ln()).sqrt() * (2.0 * std::f64::consts::PI * rng.next()).cos();
+    let has: Vec<f64> = (0..800).map(|i| normal(&mut rng) + if i < 400 { 0.0 } else { 2.0 }).collect();
+    let members: Vec<Vec<usize>> = vec![(0..400).collect(), vec![], vec![], vec![], (400..800).collect()];
+    let one = blend(&[1.0, 0.0, 0.0, 0.0, 0.0], &members, &[], &has, &has, 0.0);
+    let alone = pop_score("EUR", &members[0], &has, &has, 0.0);
+    assert!((one.percentile - alone.percentile).abs() < 1e-9 && (one.z - alone.z).abs() < 1e-9, "100 % = that population");
+    // Half and half: a score at the midpoint is near the middle of the blend.
+    let half = blend(&[0.5, 0.0, 0.0, 0.0, 0.5], &members, &[], &has, &has, 1.0);
+    assert!((half.percentile - 50.0).abs() < 6.0, "{}", half.percentile);
+    assert!(half.z.abs() < 0.15, "{}", half.z);
+    assert!((half.agreement - 1.0).abs() < 1e-9);
+    assert_eq!(half.density.len(), 81);
 }
 
 #[test]

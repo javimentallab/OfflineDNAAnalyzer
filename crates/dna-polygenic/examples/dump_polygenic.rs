@@ -29,8 +29,9 @@ fn main() {
     let t = std::time::Instant::now();
     let r = dna_polygenic::analyse(&g, &store, &a[3]).unwrap();
     eprintln!("analysis in {:.1}s; closest {} ({} sites)", t.elapsed().as_secs_f64(), r.closest, r.ancestry_sites);
-    for p in &r.populations {
-        eprintln!("  {} loglik {:.0}", p.code, p.log_likelihood);
+    eprintln!("  mixed {} ({} positions, {} chromosomes)", r.ancestry.mixed, r.ancestry.sites, r.ancestry.chromosomes);
+    for p in &r.ancestry.components {
+        eprintln!("  {} {:5.1} % ± {:.1} ({:.1}-{:.1})", p.code, 100.0 * p.share, 100.0 * p.se, 100.0 * p.low, 100.0 * p.high);
     }
     for s in &r.scores {
         eprintln!(

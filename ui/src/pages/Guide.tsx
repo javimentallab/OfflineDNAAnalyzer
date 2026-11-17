@@ -34,6 +34,7 @@ export const TOPICS = [
   "polygenic_score",
   "percentile",
   "reference_population",
+  "admixed_ancestry",
   "score_agreement",
   "not_diagnosis",
   "roh",

@@ -753,8 +753,13 @@
     },
     "reference_population": {
       "title": "Población de comparación",
-      "body": "Las frecuencias de las variantes cambian entre poblaciones, así que una misma puntuación tiene medias distintas en Europa, África o Asia. Por eso se te compara con la población de 1000 Genomes más parecida a tu fichero (Europa, África, América, Asia oriental o Asia meridional).\n\nAdemás, la mayoría de las puntuaciones se desarrollaron con personas de ascendencia europea y predicen peor en otras poblaciones. Cuando tu población apenas estuvo entre las personas con que se desarrolló una puntuación, sale como «Con dudas» o «Poco fiable».",
-      "example": "La tarjeta «Población de comparación» de la pestaña 1000 Genomes."
+      "body": "Las frecuencias de las variantes cambian entre poblaciones, así que una misma puntuación tiene medias distintas en Europa, África o Asia. Por eso tu percentil se calcula frente a las personas de 1000 Genomes con tu ascendencia: si te pareces a las europeas, frente a ellas; si eres una mezcla, frente a una referencia combinada en tus proporciones (ver «Ascendencia mezclada»).\n\nAdemás, la mayoría de las puntuaciones se desarrollaron con personas de ascendencia europea y predicen peor en otras poblaciones. Cuanto mayor es la parte de tu ascendencia que apenas estaba entre las personas con que se desarrolló una puntuación, menos fiable es: desde el 20 % sale «Con dudas» y, desde el 80 %, «Poco fiable» si tampoco se evaluó en esas poblaciones.",
+      "example": "La tarjeta «Tu ascendencia según 1000 Genomes» de la pestaña 1000 Genomes."
+    },
+    "admixed_ancestry": {
+      "title": "Ascendencia mezclada",
+      "body": "Muchas personas descienden de más de una gran población: una persona afroamericana es, de media, unas cuatro quintas partes africana y una quinta parte europea; una mexicana, mezcla de ascendencia nativa americana y europea. Su genoma es un mosaico de trozos de cada una.\n\nEl programa estima qué parte de tu genoma se parece a cada una de las cinco grandes poblaciones de 1000 Genomes (Europa, África, América, Asia oriental y Asia meridional). Compara decenas de miles de posiciones de tu fichero, separadas para no contar dos veces las que se heredan juntas, con las frecuencias de cada población y busca la mezcla que mejor las explica. El intervalo dice cuánta seguridad hay.\n\nSi ninguna población llega al 90 %, el resultado lleva la etiqueta «Mezcla». Entonces una puntuación poligénica se compara con una referencia combinada en tus proporciones: mitad europea y mitad de Asia meridional, frente a la media de las dos. Asignarte a una sola población movería tu percentil, y juzgar una puntuación desarrollada en europeos como si no tuvieras nada europeo la infravaloraría.",
+      "example": "La gráfica de ascendencia de la pestaña 1000 Genomes de Riesgo poligénico, con la etiqueta «Mezcla»."
     },
     "score_agreement": {
       "title": "Concordancia con la puntuación completa",
@@ -1118,12 +1123,12 @@
     "follow_this": "Seguir {{name}} en todas las bases",
     "tab": {
       "pgs": "Cada puntuación poligénica del PGS Catalog aplicada a tu fichero: cómo se hizo, cómo se evaluó y dónde quedas.",
-      "kg": "Las mismas puntuaciones calculadas para las 2504 personas de 1000 Genomes: tu lugar en cada una de sus cinco poblaciones."
+      "kg": "Las mismas puntuaciones calculadas para las 2504 personas de 1000 Genomes: tus proporciones de ascendencia, tu lugar frente a una referencia con esas proporciones y en cada una de las cinco poblaciones."
     },
     "rel_intro": {
-      "good": "Tu fichero lee bien la puntuación (lo que lee concuerda al menos 0,9 con la puntuación completa), está en el panel de referencia y se desarrolló con personas de tu población.",
-      "fair": "Algo la limita: tu fichero lee solo una parte, una parte no se puede comparar o se desarrolló sobre todo con personas de otra población (aunque se evaluó en la tuya).",
-      "poor": "Tómala solo como curiosidad: tu fichero lee demasiado poco, no se desarrolló ni se evaluó en tu población o no se aplica a tu sexo."
+      "good": "Tu fichero lee bien la puntuación (lo que lee concuerda al menos 0,9 con la puntuación completa), está en el panel de referencia y se desarrolló con personas de tu ascendencia.",
+      "fair": "Algo la limita: tu fichero lee solo una parte, una parte no se puede comparar o buena parte de tu ascendencia apenas estaba entre las personas con que se desarrolló.",
+      "poor": "Tómala solo como curiosidad: tu fichero lee demasiado poco, casi toda tu ascendencia faltaba entre las personas con que se desarrolló y no se ha evaluado en ella, o no se aplica a tu sexo."
     },
     "headline": "Percentil {{pct}}: de cada 100 personas de {{pop}} en 1000 Genomes, {{pct}} tienen una puntuación más baja que la tuya.",
     "band": {
@@ -1220,15 +1225,16 @@
       "agreement_low": "Lo que lee tu fichero concuerda {{r}} con la puntuación completa (menos de 0,9).",
       "panel_low": "Solo el {{pct}} de sus variantes están en el panel de referencia (menos del 50 %); el resto no se puede comparar.",
       "panel_partial": "El {{pct}} de sus variantes están en el panel de referencia (menos del 80 %).",
-      "ancestry_dev": "Tu población era el {{pct}} de las personas con que se desarrolló; eso sí, se ha evaluado en ella.",
-      "ancestry_none": "Se desarrolló casi sin personas de tu población ({{pct}}) y no se ha evaluado en ella.",
+      "ancestry_dev": "El {{pct}} de tu ascendencia es de poblaciones que apenas estaban entre las personas con que se desarrolló; eso sí, se ha evaluado en ellas.",
+      "ancestry_none": "El {{pct}} de tu ascendencia es de poblaciones que apenas estaban entre las personas con que se desarrolló, y no se ha evaluado en ellas.",
       "no_evaluation": "Sin evaluación publicada.",
-      "sex_mismatch": "Esta puntuación es para el otro sexo: no se aplica a tu fichero."
+      "sex_mismatch": "Esta puntuación es para el otro sexo: no se aplica a tu fichero.",
+      "ancestry_partial": "El {{pct}} de tu ascendencia es de poblaciones que fueron menos del 10 % de las personas con que se desarrolló: en esa parte predice peor."
     },
     "licence_custom": "Sus autores le pusieron una licencia propia: consúltala en el PGS Catalog antes de darle otro uso.",
     "open_pgs": "Abrir en el PGS Catalog",
     "open_paper": "Abrir el artículo",
-    "kg_headline": "En {{pop}}, la población de 1000 Genomes más parecida a tu fichero, estás en el percentil {{pct}}.",
+    "kg_headline": "Frente a una referencia con tu ascendencia ({{ref}}) estás en el percentil {{pct}}. Debajo, tu lugar en cada población por separado.",
     "kg_note": "Calculado en este equipo con los genomas fasados de 1000 Genomes: en ellos están {{panel}} de las {{total}} variantes de la puntuación.",
     "col": {
       "population": "Población",
@@ -1237,26 +1243,48 @@
       "variants": "Variantes",
       "in_panel": "En el panel",
       "read": "Leídas",
-      "deduced": "Deducidas"
+      "deduced": "Deducidas",
+      "share": "Tu parte"
     },
-    "closest_short": "la más parecida",
-    "closest_title": "Población de comparación: {{pop}}",
-    "closest_desc": "Es la población de 1000 Genomes cuyas frecuencias encajan mejor con tus genotipos, comparando {{n}} posiciones que lee tu fichero. Todos los percentiles y todos los niveles de fiabilidad la usan.",
-    "closest_none": "Tu fichero no tiene posiciones con que comparar: se usa Europa, la población en la que se desarrollaron la mayoría de las puntuaciones.",
-    "closest_order": "De más a menos parecida",
-    "not_ancestry": "Esto solo elige con quién compararte; no es un análisis de ascendencia.",
+    "not_ancestry": "Es una estimación a escala de continentes, solo para elegir con quién compararte; no distingue regiones ni países.",
     "coverage_title": "Lo que tu fichero puede decir",
     "coverage_intro": "Cuánto de cada puntuación lee tu fichero. Un percentil en la zona media no quiere decir que estés libre de riesgo: la mayor parte del riesgo de estas enfermedades no es genético, y las puntuaciones recogen solo una parte del genético.",
-    "calibration_note": "La mayoría de las puntuaciones se desarrollaron con personas de ascendencia europea; en otras poblaciones predicen peor, y por eso importa la población de comparación.",
+    "calibration_note": "La mayoría de las puntuaciones se desarrollaron con personas de ascendencia europea; en otras poblaciones predicen peor. Por eso cada percentil usa una referencia con tus proporciones de ascendencia y la parte de ti que faltaba entre las personas con que se desarrolló una puntuación baja su fiabilidad.",
     "imputation_hint": "«Analizar con imputación» deduce muchas de las variantes que tu chip no lee y suele subir la concordancia con las puntuaciones completas.",
     "imputed_note_one": "Este análisis incluye {{n}} posición deducida (contada como «deducido» en cada tarjeta).",
     "imputed_note_other": "Este análisis incluye {{n}} posiciones deducidas (contadas como «deducido» en cada tarjeta).",
     "not_destiny": "Una puntuación poligénica es una tendencia, no un diagnóstico: el estilo de vida, el entorno y los antecedentes familiares pesan tanto o más.",
-    "sources_note": "Fuentes: PGS Catalog (puntuaciones, metadatos y rendimiento publicado) y 1000 Genomes (genomas fasados y poblaciones). Cada puntuación debe citarse como indica su artículo."
+    "sources_note": "Fuentes: PGS Catalog (puntuaciones, metadatos y rendimiento publicado) y 1000 Genomes (genomas fasados y poblaciones). Cada puntuación debe citarse como indica su artículo.",
+    "headline_mix": "Percentil {{pct}}: de cada 100 personas de 1000 Genomes con tu mezcla de ascendencias ({{ref}}), {{pct}} tendrían una puntuación más baja que la tuya.",
+    "chart_axis_mix": "Desviaciones estándar respecto a la media esperada para tu ascendencia",
+    "dev_match": "Parte de esas personas que coincide con tu ascendencia",
+    "curve_of": "Curva que se ve",
+    "your_mix": "Tu mezcla",
+    "kg_pops_note": "África: sin las personas afroamericanas (ASW) ni afrocaribeñas (ACB), que son mezcla. América: las personas latinoamericanas de 1000 Genomes, que a su vez son mezcla de ascendencia nativa americana, europea y africana.",
+    "ancestry_title": "Tu ascendencia según 1000 Genomes",
+    "mixed_tag": "Mezcla",
+    "mostly_tag": "Sobre todo {{pop}}",
+    "ancestry_desc": "Proporciones de las cinco grandes poblaciones de 1000 Genomes que mejor explican tus genotipos, calculadas con {{n}} posiciones de tu fichero separadas al menos {{kb}} kb (para no contar dos veces las vecinas, que se heredan juntas).",
+    "ancestry_interval": "Las barras finas son el intervalo del 95 %: el cálculo se repite {{chromosomes}} veces, quitando cada vez un cromosoma, y lo que se mueve da la incertidumbre.",
+    "ancestry_mixed": "Ninguna llega al {{threshold}}: tu fichero es una mezcla. Cada percentil se calcula contra una referencia combinada en tus mismas proporciones, no contra una sola población.",
+    "ancestry_single": "Con {{pop}} al {{pct}}, la referencia combinada en tus proporciones es casi la de {{pop}}.",
+    "ancestry_none": "Tu fichero no tiene posiciones con que comparar: se usa Europa, la población en la que se desarrollaron la mayoría de las puntuaciones.",
+    "ancestry_notes": "«América» es la ascendencia nativa americana: 1000 Genomes no tiene nativos americanos sin mezcla, así que sus frecuencias se deducen de sus 347 personas latinoamericanas, que son mezcla de ascendencia nativa americana, europea y africana. «África» son las cinco poblaciones muestreadas en África; las afroamericanas (ASW) y afrocaribeñas (ACB), que son mezcla, no se usan como referencia.",
+    "chart_share": "Proporción",
+    "chart_interval": "Intervalo del 95 %",
+    "chart_people": "Personas de referencia",
+    "chart_label": "Proporciones de ascendencia",
+    "component": {
+      "eur": "Europa",
+      "afr": "África",
+      "amr": "América (nativa)",
+      "eas": "Asia oriental",
+      "sas": "Asia meridional"
+    }
   },
   "base_role_polygenic": {
     "pgs_catalog": "las puntuaciones, cómo se hicieron y su rendimiento publicado.",
-    "imputation_panel": "los genomas de las 2504 personas de referencia: sus puntuaciones, tu percentil y la concordancia de cada puntuación (y, con imputación, las posiciones deducidas).",
+    "imputation_panel": "los genomas de las 2504 personas de referencia: tus proporciones de ascendencia, sus puntuaciones, tu percentil y la concordancia de cada puntuación (y, con imputación, las posiciones deducidas).",
     "liftover": "sitúa tu fichero en GRCh37, el genoma de referencia de las puntuaciones y del panel."
   },
   "extras": {

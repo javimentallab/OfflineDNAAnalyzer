@@ -34,7 +34,7 @@ export interface Opened {
 
 /// Shape of the analysis results. Raise it whenever a report gains or changes fields:
 /// results kept on disk with another number are dropped instead of breaking the pages.
-export const REPORT_VERSION = 5;
+export const REPORT_VERSION = 6;
 
 /// What is kept on disk when the person chooses to keep the analysis.
 export interface SavedAnalysis {
@@ -400,6 +400,26 @@ export interface PgsPopScore {
   density: number[];
 }
 
+/// Share of one ancestry component (0-1) with its standard error and 95 % interval.
+export interface PgsComponent {
+  code: string;
+  samples: number;
+  share: number;
+  se: number;
+  low: number;
+  high: number;
+}
+
+export interface PgsAncestry {
+  estimated: boolean;
+  components: PgsComponent[];
+  mixed: boolean;
+  threshold: number;
+  sites: number;
+  spacing: number;
+  chromosomes: number;
+}
+
 export interface PgsScore {
   id: string;
   name: string;
@@ -423,9 +443,15 @@ export interface PgsScore {
   dev_ancestry: PgsShare[];
   eval_ancestry: PgsShare[];
   evaluations: PgsEvaluation[];
+  /// Against the reference blended with your ancestry proportions.
   z: number;
   percentile: number;
   agreement: number;
+  density: number[];
+  /// % of the development cohort matching your ancestry, and the part of you (0-1) in
+  /// groups under 10 % of it.
+  dev_share: number;
+  unrepresented: number;
   by_population: PgsPopScore[];
   reliability: Reliability;
   reasons: { code: string; value: number | null }[];
@@ -439,9 +465,10 @@ export interface PolygenicReport {
   build: Build;
   sex: Sex;
   chip: boolean;
+  /// Largest ancestry component.
   closest: string;
   ancestry_sites: number;
-  populations: { code: string; samples: number; log_likelihood: number }[];
+  ancestry: PgsAncestry;
   scores: PgsScore[];
 }
 

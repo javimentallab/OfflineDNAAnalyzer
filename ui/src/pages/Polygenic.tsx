@@ -13,6 +13,7 @@ import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitl
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { PercentileChart } from "@/components/PercentileChart";
+import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { family } from "@/pages/Bases";
 import { BaseCard } from "@/pages/Bases";
 
@@ -45,10 +46,29 @@ function band(p: number): "low" | "mid" | "high" {
   return p < 20 ? "low" : p > 80 ? "high" : "mid";
 }
 
-/// Evaluations to show first: in your population, then the largest.
-function bestEvaluations(s: PgsScore, closest: string): PgsEvaluation[] {
-  const mine = closest.toLowerCase();
-  return [...s.evaluations].sort((a, b) => Number(b.ancestry === mine) - Number(a.ancestry === mine) || (b.individuals ?? 0) - (a.individuals ?? 0));
+/// Your share of an ancestry (lower-case code of the PGS Catalog), 0-1.
+function shareOf(r: PolygenicReport, code: string): number {
+  return r.ancestry.components.find((c) => c.code.toLowerCase() === code)?.share ?? 0;
+}
+
+/// Evaluations to show first: in the ancestries you have most of, then the largest.
+function bestEvaluations(s: PgsScore, r: PolygenicReport): PgsEvaluation[] {
+  return [...s.evaluations].sort((a, b) => shareOf(r, b.ancestry) - shareOf(r, a.ancestry) || (b.individuals ?? 0) - (a.individuals ?? 0));
+}
+
+/// A single population when one component is (almost) everything, else null.
+function singlePop(r: PolygenicReport): string | null {
+  const top = [...r.ancestry.components].sort((a, b) => b.share - a.share)[0];
+  return top && top.share >= 0.995 ? top.code : null;
+}
+
+/// The blended reference in words: "South Asia 53 % · Europe 47 %" (components of 5 % or more).
+function refText(r: PolygenicReport, t: TFunction, lng: string): string {
+  return [...r.ancestry.components]
+    .filter((c) => c.share >= 0.05)
+    .sort((a, b) => b.share - a.share)
+    .map((c) => `${t(`polygenic.component.${c.code.toLowerCase()}`)} ${formatPercent(c.share, lng, 0)}`)
+    .join(" · ");
 }
 
 export default function PolygenicPage() {
@@ -153,7 +173,7 @@ export default function PolygenicPage() {
                       </>
                     ) : (
                       <>
-                        {tab === "kg" && <ClosestCard r={polygenic} />}
+                        {tab === "kg" && <AncestryCard r={polygenic} />}
                         {/* Opens on the first level with results. */}
                         <Tabs defaultValue={RELIABILITY.find((rel) => scores.some((s) => s.reliability === rel)) ?? "good"}>
                           <TabsList className="no-print">
@@ -266,7 +286,8 @@ function Reasons({ s }: { s: PgsScore }) {
         <li key={x.code}>
           {t(`polygenic.reason.${x.code}`, {
             r: x.value === null ? "" : dec(x.value, lng),
-            pct: x.value === null ? "" : formatPercent(x.code.startsWith("panel") ? x.value : x.value / 100, lng, 0),
+            // Shares 0-1 (panel coverage, part of your ancestry).
+            pct: x.value === null ? "" : formatPercent(x.value, lng, 0),
           })}
         </li>
       ))}
@@ -284,10 +305,11 @@ function Shares({ list }: { list: { code: string; pct: number }[] }) {
 function ScoreCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; onFollow: (id: string) => void }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const pop = t(`pop.${r.closest.toLowerCase()}`);
-  const mine = s.by_population.find((p) => p.code === r.closest);
-  const evals = bestEvaluations(s, r.closest);
+  const single = singlePop(r);
+  const pop = single ? t(`pop.${single.toLowerCase()}`) : "";
+  const evals = bestEvaluations(s, r);
   const used = s.read + s.deduced;
+  const headline = single ? t("polygenic.headline", { pct: pct(s.percentile, lng), pop }) : t("polygenic.headline_mix", { pct: pct(s.percentile, lng), ref: refText(r, t, lng) });
   return (
     <ResultCard
       title={
@@ -302,11 +324,16 @@ function ScoreCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; onFoll
           {s.id} · {s.citation.replace(/\. doi:.*$/, "")}
         </span>
       }
-      headline={`${t("polygenic.headline", { pct: pct(s.percentile, lng), pop })} ${t(`polygenic.band${s.measure ? "_measure" : ""}.${band(s.percentile)}`)}`}
+      headline={`${headline} ${t(`polygenic.band${s.measure ? "_measure" : ""}.${band(s.percentile)}`)}`}
       rows={[]}
       details={
         <>
-          {mine && <PercentileChart density={mine.density} z={s.z} label={t("polygenic.chart_you", { pct: pct(s.percentile, lng) })} axisLabel={t("polygenic.chart_axis", { pop })} />}
+          <PercentileChart
+            density={s.density}
+            z={s.z}
+            label={t("polygenic.chart_you", { pct: pct(s.percentile, lng) })}
+            axisLabel={single ? t("polygenic.chart_axis", { pop }) : t("polygenic.chart_axis_mix")}
+          />
           <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-4">
             <div>
               <dt className="text-muted-foreground">{t("polygenic.percentile")}</dt>
@@ -335,6 +362,10 @@ function ScoreCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; onFoll
               <dd>
                 <Shares list={s.dev_ancestry.length ? s.dev_ancestry : s.gwas_ancestry} />
               </dd>
+            </div>
+            <div className="col-span-2">
+              <dt className="text-muted-foreground">{t("polygenic.dev_match")}</dt>
+              <dd>{formatPercent(s.dev_share / 100, lng, 0)}</dd>
             </div>
           </dl>
           {evals.length > 0 ? (
@@ -375,10 +406,15 @@ function ScoreCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; onFoll
   );
 }
 
-/// What 1000 Genomes says of the score: your place in each of its populations.
+/// What 1000 Genomes says of the score: your place against your blend and in each population.
 function PopulationCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; onFollow: (id: string) => void }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
+  const printing = usePrinting();
+  // The curve shown: your blend, or one population on its own.
+  const [curve, setCurve] = React.useState<string>("mix");
+  const shown = curve === "mix" ? null : s.by_population.find((p) => p.code === curve);
+  const top = [...r.ancestry.components].sort((a, b) => b.share - a.share)[0]?.code;
   return (
     <ResultCard
       title={
@@ -391,15 +427,36 @@ function PopulationCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; o
       subtitle={
         <span className="text-muted-foreground">{s.id}</span>
       }
-      headline={t("polygenic.kg_headline", { pop: t(`pop.${r.closest.toLowerCase()}`), pct: pct(s.percentile, lng) })}
+      headline={t("polygenic.kg_headline", { ref: refText(r, t, lng), pct: pct(s.percentile, lng) })}
       rows={[]}
       details={
         <>
+          {!printing && (
+            <div className="no-print flex flex-wrap items-center gap-1 text-xs">
+              <span className="mr-1 text-muted-foreground">{t("polygenic.curve_of")}:</span>
+              {["mix", ...s.by_population.filter((p) => p.density.length).map((p) => p.code)].map((c) => (
+                <Button key={c} size="sm" variant={curve === c ? "secondary" : "ghost"} className="h-6 px-2 text-xs" onClick={() => setCurve(c)}>
+                  {c === "mix" ? t("polygenic.your_mix") : t(`pop.${c.toLowerCase()}`)}
+                </Button>
+              ))}
+            </div>
+          )}
+          {shown ? (
+            <PercentileChart
+              density={shown.density}
+              z={shown.z}
+              label={t("polygenic.chart_you", { pct: pct(shown.percentile, lng) })}
+              axisLabel={t("polygenic.chart_axis", { pop: t(`pop.${shown.code.toLowerCase()}`) })}
+            />
+          ) : (
+            <PercentileChart density={s.density} z={s.z} label={t("polygenic.chart_you", { pct: pct(s.percentile, lng) })} axisLabel={t("polygenic.chart_axis_mix")} />
+          )}
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
                 <tr className="text-left text-muted-foreground">
                   <th className="py-1 pr-3 font-normal">{t("polygenic.col.population")}</th>
+                  <th className="py-1 pr-3 font-normal">{t("polygenic.col.share")}</th>
                   <th className="py-1 pr-3 font-normal">{t("polygenic.col.people")}</th>
                   <th className="py-1 pr-3 font-normal">{t("polygenic.percentile")}</th>
                   <th className="py-1 pr-3 font-normal">{t("polygenic.z")}</th>
@@ -407,12 +464,18 @@ function PopulationCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; o
                 </tr>
               </thead>
               <tbody>
+                <tr className="border-t font-medium">
+                  <td className="py-1 pr-3">{t("polygenic.your_mix")}</td>
+                  <td className="py-1 pr-3">{formatPercent(1, lng, 0)}</td>
+                  <td className="py-1 pr-3">—</td>
+                  <td className="py-1 pr-3">{s.density.length ? pct(s.percentile, lng) : "—"}</td>
+                  <td className="py-1 pr-3">{s.density.length ? (s.z > 0 ? "+" : "") + dec(s.z, lng) : "—"}</td>
+                  <td className="py-1 pr-3">{s.density.length ? dec(s.agreement, lng) : "—"}</td>
+                </tr>
                 {s.by_population.map((p) => (
-                  <tr key={p.code} className={p.code === r.closest ? "border-t font-medium" : "border-t"}>
-                    <td className="py-1 pr-3">
-                      {t(`pop.${p.code.toLowerCase()}`)}
-                      {p.code === r.closest ? ` (${t("polygenic.closest_short")})` : ""}
-                    </td>
+                  <tr key={p.code} className={p.code === top ? "border-t font-medium" : "border-t"}>
+                    <td className="py-1 pr-3">{t(`pop.${p.code.toLowerCase()}`)}</td>
+                    <td className="py-1 pr-3">{formatPercent(shareOf(r, p.code.toLowerCase()), lng, 0)}</td>
                     <td className="py-1 pr-3">{formatNumber(p.samples, lng)}</td>
                     <td className="py-1 pr-3">{p.density.length ? pct(p.percentile, lng) : "—"}</td>
                     <td className="py-1 pr-3">{p.density.length ? (p.z > 0 ? "+" : "") + dec(p.z, lng) : "—"}</td>
@@ -422,6 +485,7 @@ function PopulationCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; o
               </tbody>
             </table>
           </div>
+          <p className="text-xs text-muted-foreground">{t("polygenic.kg_pops_note")}</p>
           <p className="text-xs text-muted-foreground">{t("polygenic.kg_note", { panel: formatNumber(s.in_panel, lng), total: formatNumber(s.variants, lng) })}</p>
           <AlsoIn genes={[s.id]} current="kg" />
         </>
@@ -430,21 +494,118 @@ function PopulationCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; o
   );
 }
 
-/// The population of 1000 Genomes closest to the file: the one every percentile uses.
-function ClosestCard({ r }: { r: PolygenicReport }) {
+/// Your ancestry proportions: the blend every percentile and reliability level use.
+function AncestryCard({ r }: { r: PolygenicReport }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const others = [...r.populations].sort((a, b) => b.log_likelihood - a.log_likelihood);
+  const a = r.ancestry;
+  const top = [...a.components].sort((x, y) => y.share - x.share)[0];
+  const name = (code: string) => t(`polygenic.component.${code.toLowerCase()}`);
+  const share = (x: number) => formatPercent(x, lng, x > 0 && x < 0.1 ? 1 : 0);
+  const build = React.useCallback(
+    (c: ChartTheme) => {
+      const comps = a.components;
+      type Api = { value: (i: number) => number; coord: (v: number[]) => number[]; size: (v: number[]) => number[] };
+      return {
+        grid: { left: 150, right: 120, top: 8, bottom: 24 },
+        tooltip: c.print ? undefined : { trigger: "item", confine: true, ...c.tooltip },
+        xAxis: {
+          type: "value",
+          min: 0,
+          max: 1,
+          interval: 0.25,
+          axisLabel: { color: c.muted, fontSize: 10, formatter: (v: number) => formatPercent(v, lng, 0) },
+          axisLine: { show: false },
+          axisTick: { show: false },
+          splitLine: { lineStyle: { color: c.axis } },
+        },
+        yAxis: [
+          {
+            type: "category",
+            inverse: true,
+            data: comps.map((x) => name(x.code)),
+            axisLabel: { color: c.text, fontSize: 11 },
+            axisLine: { show: false },
+            axisTick: { show: false },
+          },
+          {
+            // On the right, the share and its interval, clear of the bars.
+            type: "category",
+            inverse: true,
+            position: "right",
+            // "47 %  (43–51 %)": the lower end without its own % sign.
+            data: comps.map((x) => (x.high > 0 ? `${share(x.share)}  (${share(x.low).replace(/\s*%$/, "")}–${share(x.high)})` : share(x.share))),
+            axisLabel: { color: c.muted, fontSize: 10 },
+            axisLine: { show: false },
+            axisTick: { show: false },
+          },
+        ],
+        series: [
+          {
+            type: "bar",
+            barWidth: 14,
+            data: comps.map((x) => ({ value: x.share, itemStyle: { color: x.code === top?.code ? c.primary : alpha(c.primary, 0.55) } })),
+            tooltip: {
+              formatter: (x: { dataIndex: number }) => {
+                const p = comps[x.dataIndex];
+                return tooltipHtml(name(p.code), [
+                  [t("polygenic.chart_share"), formatPercent(p.share, lng, 1)],
+                  [t("polygenic.chart_interval"), `${formatPercent(p.low, lng, 1)} – ${formatPercent(p.high, lng, 1)}`],
+                  [t("polygenic.chart_people"), formatNumber(p.samples, lng)],
+                ]);
+              },
+            },
+          },
+          {
+            // 95 % interval: a thin line with end ticks.
+            type: "custom",
+            silent: true,
+            data: comps.map((x, i) => [i, x.low, x.high]),
+            renderItem: (_: unknown, api: Api) => {
+              const y = api.value(0);
+              const p0 = api.coord([api.value(1), y]);
+              const p1 = api.coord([api.value(2), y]);
+              const h = 5;
+              const style = { stroke: c.text, lineWidth: 1.2 };
+              return {
+                type: "group",
+                children: [
+                  { type: "line", shape: { x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1] }, style },
+                  { type: "line", shape: { x1: p0[0], y1: p0[1] - h, x2: p0[0], y2: p0[1] + h }, style },
+                  { type: "line", shape: { x1: p1[0], y1: p1[1] - h, x2: p1[0], y2: p1[1] + h }, style },
+                ],
+              };
+            },
+          },
+        ],
+      };
+    },
+    [a, top, lng, t],
+  );
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle>{t("polygenic.closest_title", { pop: t(`pop.${r.closest.toLowerCase()}`) })}</CardTitle>
+        <CardTitle className="flex flex-wrap items-center gap-2">
+          {t("polygenic.ancestry_title")}
+          {a.estimated && top && <Badge variant={a.mixed ? "default" : "secondary"}>{a.mixed ? t("polygenic.mixed_tag") : t("polygenic.mostly_tag", { pop: name(top.code) })}</Badge>}
+        </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-1 text-sm">
-        <p>{r.ancestry_sites > 0 ? t("polygenic.closest_desc", { n: formatNumber(r.ancestry_sites, lng) }) : t("polygenic.closest_none")}</p>
-        <p className="text-xs text-muted-foreground">
-          {t("polygenic.closest_order")}: {others.map((p) => t(`pop.${p.code.toLowerCase()}`)).join(" > ")}
-        </p>
+      <CardContent className="space-y-2 text-sm">
+        {a.estimated ? (
+          <>
+            <p>{t("polygenic.ancestry_desc", { n: formatNumber(a.sites, lng), kb: formatNumber(a.spacing / 1000, lng) })}</p>
+            <EChart build={build} height={a.components.length * 28 + 32} label={t("polygenic.chart_label")} className="max-w-2xl" />
+            <p className="text-xs text-muted-foreground">{t("polygenic.ancestry_interval", { chromosomes: a.chromosomes })}</p>
+            <p>
+              {a.mixed
+                ? t("polygenic.ancestry_mixed", { threshold: formatPercent(a.threshold, lng, 0) })
+                : t("polygenic.ancestry_single", { pop: name(top.code), pct: formatPercent(top.share, lng, 0) })}
+            </p>
+          </>
+        ) : (
+          <p>{t("polygenic.ancestry_none")}</p>
+        )}
+        <p className="text-xs text-muted-foreground">{t("polygenic.ancestry_notes")}</p>
         <p className="text-xs text-muted-foreground">{t("polygenic.not_ancestry")}</p>
       </CardContent>
     </Card>
@@ -496,7 +657,7 @@ function PolygenicPrint({ r }: { r: PolygenicReport }) {
         <section key={tab} className="space-y-3 pt-4">
           <h2 className="border-b pb-1 text-xl font-semibold">{tab === "pgs" ? "PGS Catalog" : "1000 Genomes"}</h2>
           <p className="text-sm">{t(`polygenic.tab.${tab}`)}</p>
-          {tab === "kg" && <ClosestCard r={r} />}
+          {tab === "kg" && <AncestryCard r={r} />}
           {RELIABILITY.map((rel) => {
             const list = r.scores.filter((s) => s.reliability === rel);
             return (

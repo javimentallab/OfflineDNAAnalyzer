@@ -10,19 +10,28 @@
 //! the chip misses part of the score. How much is lost is measured too: in the reference
 //! people, the correlation between that partial score and the complete one.
 //!
+//! People are often a mixture of the five continental groups of 1000 Genomes, so the file
+//! is not assigned to one of them: its ancestry proportions are estimated (`admix`) and each
+//! score is placed against a reference blended with those proportions (`blend`). With one
+//! component at 100 %, that is the old comparison against that population.
+//!
 //! Reliability of each score (worst of these):
-//! - Agreement between the partial and the complete score (in the population closest to
-//!   the file): r >= 0.9 reliable; 0.75-0.9 doubtful; below 0.75 unreliable.
+//! - Agreement between the partial and the complete score (in each population, weighted by
+//!   your proportions): r >= 0.9 reliable; 0.75-0.9 doubtful; below 0.75 unreliable.
 //! - Variants of the score present in the reference panel: below 80 % doubtful, below
 //!   50 % unreliable (the rest, mostly insertions, deletions and very rare variants, cannot
 //!   be compared).
-//! - Ancestry: the closest population makes up less than 10 % of the people the score was
-//!   developed with (GWAS and training) -> doubtful if the score was at least evaluated in
-//!   that population, unreliable if not.
+//! - Ancestry: the part of you in groups that made up less than 10 % of the people the score
+//!   was developed with (GWAS and training). From 20 % -> doubtful; from 80 % -> doubtful if
+//!   the score was at least evaluated in those groups, unreliable if not. Accuracy falls
+//!   with the share of the genome from ancestries absent from training, roughly in
+//!   proportion to it (Bitarello & Mathieson, G3 2020; Ding et al., Nature 2023), so a person
+//!   half European is not treated like one with no European ancestry.
 //! - No published evaluation in the PGS Catalog -> doubtful.
 //! - A score for one sex (breast, prostate cancer) and a file of the other sex -> unreliable.
 //! - Nothing of the score read -> unreliable.
 
+pub mod admix;
 pub mod traits;
 
 use dna_core::{Allele, Build, Chrom, Genome, Genotype, Sex};
@@ -145,21 +154,48 @@ pub struct ScoreResult {
     pub dev_ancestry: Vec<Share>,
     pub eval_ancestry: Vec<Share>,
     pub evaluations: Vec<Evaluation>,
-    /// Against the population closest to the file.
+    /// Against a reference blended with your ancestry proportions (see `blend`).
     pub z: f64,
     pub percentile: f64,
+    /// Agreement in each population, weighted by your proportions.
     pub agreement: f64,
+    /// Distribution of the blended reference (density at z = -4, -3.9 … 4).
+    pub density: Vec<f32>,
+    /// Share of the people the score was developed with that matches your ancestry
+    /// (sum over components of your proportion times that group's share), in %.
+    pub dev_share: f64,
+    /// Part of your ancestry (0-1) in groups that were less than 10 % of those people.
+    pub unrepresented: f64,
     pub by_population: Vec<PopScore>,
     pub reliability: Reliability,
     pub reasons: Vec<Reason>,
 }
 
+/// Your share of one ancestry component.
 #[derive(Clone, Debug, Serialize)]
-pub struct Population {
+pub struct Component {
     pub code: &'static str,
+    /// Reference people behind it (for America, the Latin Americans it is deduced from).
     pub samples: u32,
-    /// Log-likelihood of your genotypes with this population's frequencies, minus the best one.
-    pub log_likelihood: f64,
+    /// 0-1, with its standard error and a 95 % interval (± 1.96 standard errors, within 0-1).
+    pub share: f64,
+    pub se: f64,
+    pub low: f64,
+    pub high: f64,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct Ancestry {
+    /// False when the file had no usable position: Europe is then taken as the reference.
+    pub estimated: bool,
+    pub components: Vec<Component>,
+    /// No component reaches `threshold`.
+    pub mixed: bool,
+    pub threshold: f64,
+    /// Positions used and their minimum spacing in bases.
+    pub sites: u64,
+    pub spacing: u32,
+    pub chromosomes: u32,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -171,10 +207,10 @@ pub struct PolygenicReport {
     pub build: Build,
     pub sex: Sex,
     pub chip: bool,
-    /// Population of 1000 Genomes closest to the file, and how it was decided.
+    /// Largest ancestry component.
     pub closest: &'static str,
     pub ancestry_sites: u64,
-    pub populations: Vec<Population>,
+    pub ancestry: Ancestry,
     pub scores: Vec<ScoreResult>,
 }
 
@@ -199,8 +235,8 @@ struct Partial {
     in_panel: Vec<u64>,
     read: Vec<u64>,
     deduced: Vec<u64>,
-    loglik: [f64; 5],
-    sites: u64,
+    /// Positions for the ancestry proportions.
+    anc: admix::Sites,
 }
 
 fn allele_code(a: &Allele) -> Option<u8> {
@@ -347,7 +383,7 @@ pub fn score_positions(store: &Store) -> Result<dna_impute::Sites, PolygenicErro
 }
 
 /// Your genotypes on GRCh37, per chromosome, sorted: position, alleles, deduced.
-fn user_sites(g: &Genome, store: &Store) -> Result<HashMap<u8, Vec<(u32, u8, u8, bool)>>, PolygenicError> {
+pub fn user_sites(g: &Genome, store: &Store) -> Result<HashMap<u8, Vec<(u32, u8, u8, bool)>>, PolygenicError> {
     let lift = match g.build {
         Build::GRCh37 => None,
         Build::GRCh36 | Build::GRCh38 => {
@@ -451,11 +487,10 @@ fn chromosome(
     chrom: u8,
     ids: &[String],
     user: &[(u32, u8, u8, bool)],
-    pop_of: &[u8],
-    pop_sizes: &[u32; 5],
+    group_of: &[Option<usize>],
 ) -> Result<Partial, PolygenicError> {
     let n_scores = ids.len();
-    let n_people = pop_of.len();
+    let n_people = group_of.len();
     let mut p = Partial {
         has: vec![vec![0.0; n_people]; n_scores],
         miss: vec![vec![0.0; n_people]; n_scores],
@@ -464,8 +499,7 @@ fn chromosome(
         in_panel: vec![0; n_scores],
         read: vec![0; n_scores],
         deduced: vec![0; n_scores],
-        loglik: [0.0; 5],
-        sites: 0,
+        anc: admix::Sites::default(),
     };
     let c = store.open("pgs_catalog")?.ok_or(PolygenicError::MissingScores)?;
     let mut entries: Vec<Entry> = Vec::new();
@@ -483,7 +517,7 @@ fn chromosome(
             }
         }
     }
-    if entries.is_empty() || !Panel::path(panel_dir, chrom).exists() {
+    if !Panel::path(panel_dir, chrom).exists() {
         return Ok(p);
     }
     entries.sort_unstable_by_key(|e| e.pos);
@@ -491,6 +525,10 @@ fn chromosome(
     if panel.n_haps != 2 * n_people {
         return Err(PolygenicError::NoPanel);
     }
+    // The ancestry positions are read in the same pass, in panel order, so each block of
+    // the panel is unpacked once.
+    let anc_sel = ancestry_selection(&panel, user);
+    let mut next_anc = 0usize;
     let mut d = vec![0f64; n_people];
     let mut i = 0usize;
     while i < entries.len() {
@@ -500,6 +538,7 @@ fn chromosome(
             j += 1;
         }
         let first = panel.sites.partition_point(|s| s.pos < pos);
+        collect_ancestry(&mut panel, &anc_sel, &mut next_anc, first, group_of, &mut p.anc)?;
         let mut k = first;
         while k < panel.sites.len() && panel.sites[k].pos == pos {
             let site = panel.sites[k];
@@ -514,28 +553,6 @@ fn chromosome(
                     .binary_search_by_key(&pos, |u| u.0)
                     .ok()
                     .and_then(|u| dosage(user[u].1, user[u].2, site.reference, site.alt).map(|g| (g, user[u].3)));
-                if let Some((g, deduced)) = you {
-                    if !deduced {
-                        // Which population your genotype fits best (read positions only).
-                        let mut alt = [0f64; 5];
-                        for (h, x) in d.iter().enumerate() {
-                            alt[pop_of[h] as usize] += x;
-                        }
-                        for (q, a) in alt.iter().enumerate() {
-                            // Frequency with half a copy added on each side, and 1 % of
-                            // genotypes taken as reading errors, so a single odd reading
-                            // cannot weigh more than the rest.
-                            let f = (a + 0.5) / (2.0 * pop_sizes[q] as f64 + 1.0);
-                            let hwe = match g {
-                                0 => (1.0 - f) * (1.0 - f),
-                                1 => 2.0 * f * (1.0 - f),
-                                _ => f * f,
-                            };
-                            p.loglik[q] += (0.99 * hwe + 0.01 / 3.0).ln();
-                        }
-                        p.sites += 1;
-                    }
-                }
                 for (e, o) in matched {
                     let s = entries[e].score as usize;
                     let coef = o * entries[e].w as f64;
@@ -561,7 +578,60 @@ fn chromosome(
         }
         i = j;
     }
+    collect_ancestry(&mut panel, &anc_sel, &mut next_anc, usize::MAX, group_of, &mut p.anc)?;
     Ok(p)
+}
+
+/// Panel sites used for the ancestry proportions on this chromosome, with your copies of
+/// the alternative allele: read (not deduced) positions with a single panel site, not A/T or
+/// C/G, a common allele, at least `admix::SPACING` bases apart.
+pub fn ancestry_selection(panel: &Panel, user: &[(u32, u8, u8, bool)]) -> Vec<(usize, u8)> {
+    let sites = &panel.sites;
+    let mut out = Vec::new();
+    let mut last: Option<u32> = None;
+    for &(pos, a, b, deduced) in user {
+        if deduced || last.is_some_and(|l| pos < l + admix::SPACING) {
+            continue;
+        }
+        let k = sites.partition_point(|s| s.pos < pos);
+        if k >= sites.len() || sites[k].pos != pos || sites.get(k + 1).is_some_and(|s| s.pos == pos) {
+            continue;
+        }
+        let s = sites[k];
+        if complement(s.reference) == s.alt || !(admix::MIN_MAF..=1.0 - admix::MIN_MAF).contains(&s.af) {
+            continue;
+        }
+        if let Some(g) = dosage(a, b, s.reference, s.alt) {
+            out.push((k, g));
+            last = Some(pos);
+        }
+    }
+    out
+}
+
+/// Read the ancestry sites before panel site `upto`: reference copies per group and the
+/// Latin American people one by one.
+fn collect_ancestry(panel: &mut Panel, sel: &[(usize, u8)], next: &mut usize, upto: usize, group_of: &[Option<usize>], out: &mut admix::Sites) -> std::io::Result<()> {
+    while let Some(&(k, g)) = sel.get(*next) {
+        if k >= upto {
+            break;
+        }
+        *next += 1;
+        let bits = panel.site_bits(k)?;
+        let mut alt = [0u32; admix::K];
+        for (h, grp) in group_of.iter().enumerate() {
+            let Some(c) = grp else { continue };
+            let x = bit(bits, 2 * h) as u8 + bit(bits, 2 * h + 1) as u8;
+            alt[*c] += x as u32;
+            if *c == admix::AMR {
+                out.amr.push(x);
+            }
+        }
+        out.chrom.push(panel.chrom);
+        out.you.push(g);
+        out.alt.push(alt);
+    }
+    Ok(())
 }
 
 fn mean_sd(v: &[f64]) -> (f64, f64) {
@@ -615,6 +685,98 @@ fn pop_score(code: &'static str, members: &[usize], has: &[f64], full: &[f64], u
     }
 }
 
+/// Where your score falls against a reference blended with your ancestry proportions `q`.
+struct Blend {
+    z: f64,
+    percentile: f64,
+    agreement: f64,
+    density: Vec<f32>,
+}
+
+/// The expected score of a person is taken as the sum, over components, of their proportion
+/// times the component's mean, and its variance as the same sum of the components' variances.
+/// The mean is linear in the proportions for the same reason it is linear in the principal
+/// components in Khera et al. (Circulation 2019): each copy of an allele comes from one
+/// ancestry or another. For Europe, Africa and both Asias the mean and variance are those of
+/// their reference people (so with one component at 100 % the result is the old one, against
+/// that population). The Native American component has no unmixed people behind it: its
+/// mean and variance are fitted on the Latin American people with their own proportions
+/// (least squares of their scores, and of their squared deviations, on those proportions).
+///
+/// Percentile: the share of reference people, each standardised with their own expected
+/// mean and spread, below your standardised score, weighted by your proportions.
+fn blend(q: &[f64; admix::K], members: &[Vec<usize>], amr_q: &[[f64; admix::K]], has: &[f64], full: &[f64], user: f64) -> Blend {
+    use admix::{AMR, K};
+    let mut mean = [0.0; K];
+    let mut var = [0.0; K];
+    for k in (0..K).filter(|&k| k != AMR) {
+        let part: Vec<f64> = members[k].iter().map(|&i| has[i]).collect();
+        let (m, sd) = mean_sd(&part);
+        mean[k] = m;
+        var[k] = sd * sd;
+    }
+    // The Native American component, from the Latin Americans.
+    let amr_scores: Vec<f64> = members[AMR].iter().map(|&i| has[i]).collect();
+    let rest = |qi: &[f64; K], v: &[f64; K]| -> f64 { (0..K).filter(|&k| k != AMR).map(|k| qi[k] * v[k]).sum() };
+    let w2: f64 = amr_q.iter().map(|qi| qi[AMR] * qi[AMR]).sum();
+    if w2 > 1e-9 && amr_q.len() == amr_scores.len() {
+        mean[AMR] = amr_q.iter().zip(&amr_scores).map(|(qi, s)| qi[AMR] * (s - rest(qi, &mean))).sum::<f64>() / w2;
+        let fitted = amr_q.iter().zip(&amr_scores).map(|(qi, s)| {
+            let e = s - rest(qi, &mean) - qi[AMR] * mean[AMR];
+            qi[AMR] * (e * e - rest(qi, &var))
+        });
+        // Never below a quarter of the others' average spread (a handful of odd people
+        // could make it absurdly small).
+        let present: Vec<f64> = (0..K).filter(|&k| k != AMR && !members[k].is_empty()).map(|k| var[k]).collect();
+        let floor = 0.25 * present.iter().sum::<f64>() / present.len().max(1) as f64;
+        var[AMR] = (fitted.sum::<f64>() / w2).max(floor);
+    }
+    // Each reference person standardised with their own expected mean and spread.
+    let standardised: Vec<Vec<f64>> = (0..K)
+        .map(|k| {
+            if k == AMR {
+                amr_q
+                    .iter()
+                    .zip(&amr_scores)
+                    .filter_map(|(qi, s)| {
+                        let m: f64 = (0..K).map(|c| qi[c] * mean[c]).sum();
+                        let v: f64 = (0..K).map(|c| qi[c] * var[c]).sum();
+                        (v > 0.0).then(|| (s - m) / v.sqrt())
+                    })
+                    .collect()
+            } else if var[k] > 0.0 {
+                members[k].iter().map(|&i| (has[i] - mean[k]) / var[k].sqrt()).collect()
+            } else {
+                vec![]
+            }
+        })
+        .collect();
+    let weight: f64 = (0..K).filter(|&k| !standardised[k].is_empty()).map(|k| q[k]).sum();
+    let m: f64 = (0..K).map(|k| q[k] * mean[k]).sum();
+    let v: f64 = (0..K).map(|k| q[k] * var[k]).sum();
+    if weight <= 0.0 || v <= 0.0 {
+        return Blend { z: 0.0, percentile: 50.0, agreement: 0.0, density: vec![] };
+    }
+    let z = (user - m) / v.sqrt();
+    let mut percentile = 0.0;
+    let mut dens = vec![0f32; 81];
+    let mut agreement = 0.0;
+    for k in (0..K).filter(|&k| !standardised[k].is_empty() && q[k] > 0.0) {
+        let s = &standardised[k];
+        let below = s.iter().filter(|&&x| x < z - 1e-12).count() as f64;
+        let equal = s.iter().filter(|&&x| (x - z).abs() <= 1e-12).count() as f64;
+        let w = q[k] / weight;
+        percentile += w * 100.0 * (below + 0.5 * equal) / s.len() as f64;
+        for (d, x) in dens.iter_mut().zip(density(s)) {
+            *d += (w as f32) * x;
+        }
+        let part: Vec<f64> = members[k].iter().map(|&i| has[i]).collect();
+        let whole: Vec<f64> = members[k].iter().map(|&i| full[i]).collect();
+        agreement += w * correlation(&part, &whole);
+    }
+    Blend { z, percentile, agreement, density: dens }
+}
+
 /// Analyse `g` (already imputed, if that was asked for) with every score.
 pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport, PolygenicError> {
     let c = store.open("pgs_catalog")?.ok_or(PolygenicError::MissingScores)?;
@@ -624,19 +786,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
     let panel_dir = store.panel_dir("imputation_panel");
     let metas = load_meta(&c)?;
     let ids: Vec<String> = metas.iter().map(|m| m.id.clone()).collect();
-    // Population of every reference person, in the panel's order.
-    let mut pop_of: Vec<u8> = Vec::new();
-    {
-        let mut st = c.prepare("SELECT super_pop FROM sample ORDER BY idx")?;
-        for p in st.query_map([], |r| r.get::<_, String>(0))? {
-            let p = p?;
-            pop_of.push(POPS.iter().position(|x| *x == p).unwrap_or(0) as u8);
-        }
-    }
-    let mut pop_sizes = [0u32; 5];
-    for &p in &pop_of {
-        pop_sizes[p as usize] += 1;
-    }
+    let group_of = reference_groups(&c)?;
     let user = user_sites(g, store)?;
     let empty = Vec::new();
     // Chromosomes on every core, biggest first.
@@ -651,7 +801,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
                     loop {
                         let i = next.fetch_add(1, Ordering::SeqCst);
                         let Some(&chrom) = order.get(i) else { break };
-                        mine.push(chromosome(store, &panel_dir, chrom, &ids, user.get(&chrom).unwrap_or(&empty), &pop_of, &pop_sizes));
+                        mine.push(chromosome(store, &panel_dir, chrom, &ids, user.get(&chrom).unwrap_or(&empty), &group_of));
                     }
                     mine
                 })
@@ -659,16 +809,16 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
             .collect();
         handles.into_iter().flat_map(|h| h.join().expect("polygenic thread")).collect()
     });
-    let n_people = pop_of.len();
+    let n_people = group_of.len();
     let n = ids.len();
     let mut has = vec![vec![0f64; n_people]; n];
     let mut full = vec![vec![0f64; n_people]; n];
     let mut you = vec![0f64; n];
     let (mut usable, mut in_panel, mut read, mut deduced) = (vec![0u64; n], vec![0u64; n], vec![0u64; n], vec![0u64; n]);
-    let mut loglik = [0f64; 5];
-    let mut sites = 0u64;
+    let mut anc_parts: Vec<admix::Sites> = Vec::new();
     for r in results {
-        let p = r?;
+        let mut p = r?;
+        anc_parts.push(std::mem::take(&mut p.anc));
         for s in 0..n {
             for i in 0..n_people {
                 has[s][i] += p.has[s][i];
@@ -680,20 +830,16 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
             read[s] += p.read[s];
             deduced[s] += p.deduced[s];
         }
-        for q in 0..5 {
-            loglik[q] += p.loglik[q];
-        }
-        sites += p.sites;
     }
-    let best = (0..5).max_by(|&a, &b| loglik[a].total_cmp(&loglik[b])).unwrap_or(0);
-    // Without read positions there is nothing to compare: Europeans, as most scores.
-    let closest = if sites == 0 { 0 } else { best };
-    let members: Vec<Vec<usize>> = (0..5).map(|q| (0..n_people).filter(|&i| pop_of[i] as usize == q).collect()).collect();
+    let members: Vec<Vec<usize>> = (0..admix::K).map(|k| (0..n_people).filter(|&i| group_of[i] == Some(k)).collect()).collect();
+    let anc = ancestry(anc_parts, &members, threads);
+    let q = anc.q;
+    let closest = (0..admix::K).max_by(|&a, &b| q[a].total_cmp(&q[b])).unwrap_or(0);
     let mut scores = Vec::new();
     for (s, m) in metas.iter().enumerate() {
         let t = traits::by_pgs(&m.id).expect("known score");
-        let by_population: Vec<PopScore> = (0..5).map(|q| pop_score(POPS[q], &members[q], &has[s], &full[s], you[s])).collect();
-        let mine = by_population[closest].clone();
+        let by_population: Vec<PopScore> = (0..admix::K).map(|k| pop_score(POPS[k], &members[k], &has[s], &full[s], you[s])).collect();
+        let mine = blend(&q, &members, &anc.amr_q, &has[s], &full[s], you[s]);
         let gwas = parse_shares(&m.gwas);
         let dev = parse_shares(&m.dev);
         let eval = parse_shares(&m.eval);
@@ -718,18 +864,27 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
         } else if panel_share < 0.8 {
             cap(Reliability::Fair, Reason { code: "panel_partial", value: Some(panel_share) }, &mut reasons);
         }
-        // Share of your population among the people the score was developed with.
-        let code = POPS[closest].to_ascii_lowercase();
-        let share = |v: &[Share]| -> f64 {
+        // Each of your components against the people the score was developed with: the part
+        // of you in groups that were under 10 % of them is not represented.
+        let share = |v: &[Share], code: &str| -> f64 {
             v.iter().filter(|x| x.code == code || (code == "eur" && x.code == "mae")).map(|x| x.pct).sum::<f64>().min(100.0)
         };
-        let dev_share = share(&gwas).max(share(&dev));
-        if dev_share < 10.0 {
-            if share(&eval) > 0.0 || evaluations.iter().any(|e| e.ancestry == code) {
-                cap(Reliability::Fair, Reason { code: "ancestry_dev", value: Some(dev_share) }, &mut reasons);
+        let codes: Vec<String> = POPS.iter().map(|p| p.to_ascii_lowercase()).collect();
+        let dev_k: Vec<f64> = codes.iter().map(|c| share(&gwas, c).max(share(&dev, c))).collect();
+        let dev_share: f64 = (0..admix::K).map(|k| q[k] * dev_k[k]).sum();
+        let unrepresented: f64 = (0..admix::K).filter(|&k| dev_k[k] < DEV_MIN).map(|k| q[k]).sum();
+        if unrepresented >= UNREPRESENTED_MOST {
+            // Evaluated in every group that makes up a real part of you and was missing.
+            let evaluated = (0..admix::K)
+                .filter(|&k| dev_k[k] < DEV_MIN && q[k] >= 0.1)
+                .all(|k| share(&eval, &codes[k]) > 0.0 || evaluations.iter().any(|e| e.ancestry == codes[k]));
+            if evaluated {
+                cap(Reliability::Fair, Reason { code: "ancestry_dev", value: Some(unrepresented) }, &mut reasons);
             } else {
-                cap(Reliability::Poor, Reason { code: "ancestry_none", value: Some(dev_share) }, &mut reasons);
+                cap(Reliability::Poor, Reason { code: "ancestry_none", value: Some(unrepresented) }, &mut reasons);
             }
+        } else if unrepresented >= UNREPRESENTED_PART {
+            cap(Reliability::Fair, Reason { code: "ancestry_partial", value: Some(unrepresented) }, &mut reasons);
         }
         if evaluations.is_empty() {
             cap(Reliability::Fair, Reason { code: "no_evaluation", value: None }, &mut reasons);
@@ -768,13 +923,14 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
             z: mine.z,
             percentile: mine.percentile,
             agreement: mine.agreement,
+            density: mine.density,
+            dev_share,
+            unrepresented,
             by_population,
             reliability: level,
             reasons,
         });
     }
-    let top = loglik[best];
-    let populations = (0..5).map(|q| Population { code: POPS[q], samples: pop_sizes[q], log_likelihood: loglik[q] - top }).collect();
     let version = |id: &str| store.installed(id).map(|i| i.version).unwrap_or_default();
     let mut bases_used = vec![BaseUse { id: "pgs_catalog".into(), version: version("pgs_catalog") }, BaseUse { id: "imputation_panel".into(), version: version("imputation_panel") }];
     if let Some(id) = match g.build {
@@ -793,10 +949,71 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
         sex: g.sex,
         chip: g.format != dna_core::Format::Vcf,
         closest: POPS[closest],
-        ancestry_sites: sites,
-        populations,
+        ancestry_sites: anc.report.sites,
+        ancestry: anc.report,
         scores,
     })
+}
+
+/// A development cohort with less than this % of a group does not represent it.
+const DEV_MIN: f64 = 10.0;
+/// Part of your ancestry not represented from which the score is "doubtful"…
+const UNREPRESENTED_PART: f64 = 0.2;
+/// …and from which it counts as developed in another population.
+const UNREPRESENTED_MOST: f64 = 0.8;
+
+/// Reference group of every 1000 Genomes person, in the panel's order.
+pub fn reference_groups(c: &Connection) -> Result<Vec<Option<usize>>, PolygenicError> {
+    let mut st = c.prepare("SELECT pop, super_pop FROM sample ORDER BY idx")?;
+    let rows = st.query_map([], |r| Ok(admix::group(&r.get::<_, String>(0)?, &r.get::<_, String>(1)?)))?;
+    Ok(rows.collect::<Result<_, _>>()?)
+}
+
+struct AncestryResult {
+    q: [f64; admix::K],
+    amr_q: Vec<[f64; admix::K]>,
+    report: Ancestry,
+}
+
+/// Your ancestry proportions from the positions gathered on every chromosome.
+fn ancestry(mut parts: Vec<admix::Sites>, members: &[Vec<usize>], threads: usize) -> AncestryResult {
+    parts.retain(|p| !p.is_empty());
+    parts.sort_by_key(|p| p.chrom[0]);
+    let mut sites = admix::Sites::default();
+    for p in parts {
+        sites.append(p);
+    }
+    let sizes: [u32; admix::K] = std::array::from_fn(|k| members[k].len() as u32);
+    let blocks = sites.blocks();
+    let reference = admix::reference(&sites, &sizes, members[admix::AMR].len(), threads);
+    let present: [bool; admix::K] = std::array::from_fn(|k| sizes[k] > 0);
+    let estimated = !sites.is_empty();
+    let (q, se) = if estimated {
+        let e = admix::estimate(&reference.f, &present, &sites.you, &blocks, threads);
+        (e.q, e.se)
+    } else {
+        // Nothing to compare: Europeans, as most scores.
+        let mut q = [0.0; admix::K];
+        q[admix::EUR] = 1.0;
+        (q, [0.0; admix::K])
+    };
+    let components = (0..admix::K)
+        .map(|k| Component { code: POPS[k], samples: sizes[k], share: q[k], se: se[k], low: (q[k] - 1.96 * se[k]).max(0.0), high: (q[k] + 1.96 * se[k]).min(1.0) })
+        .collect();
+    let mixed = estimated && q.iter().all(|&x| x < admix::MIXED_BELOW);
+    AncestryResult {
+        q,
+        amr_q: reference.amr_q,
+        report: Ancestry {
+            estimated,
+            components,
+            mixed,
+            threshold: admix::MIXED_BELOW,
+            sites: sites.len() as u64,
+            spacing: admix::SPACING,
+            chromosomes: blocks.len() as u32,
+        },
+    }
 }
 
 #[cfg(test)]

@@ -753,8 +753,13 @@
     },
     "reference_population": {
       "title": "Population compared",
-      "body": "Variant frequencies change between populations, so the same score has different averages in Europe, Africa or Asia. That is why you are compared with the population of 1000 Genomes closest to your file (Europe, Africa, America, East Asia or South Asia).\n\nBesides, most scores were developed with people of European ancestry and predict less well in other populations. When your population was barely among the people a score was developed with, it comes out as “Doubtful” or “Unreliable”.",
-      "example": "The “Population compared” card in the 1000 Genomes tab."
+      "body": "Variant frequencies change between populations, so the same score has different averages in Europe, Africa or Asia. That is why your percentile is worked out against the people of 1000 Genomes with your ancestry: if you resemble Europeans, against Europeans; if you are a mixture, against a reference combined in your proportions (see “Mixed ancestry”).\n\nBesides, most scores were developed with people of European ancestry and predict less well in other populations. The bigger the part of your ancestry that was barely among the people a score was developed with, the lower its reliability: from 20 % it comes out as “Doubtful” and, from 80 %, as “Unreliable” if it was not evaluated in those populations either.",
+      "example": "The “Your ancestry according to 1000 Genomes” card in the 1000 Genomes tab."
+    },
+    "admixed_ancestry": {
+      "title": "Mixed ancestry",
+      "body": "Many people descend from more than one large population: an African American is, on average, about four fifths African and one fifth European; a Mexican, a mixture of Native American and European ancestry. Their genome is a mosaic of pieces from each one.\n\nThe program estimates what share of your genome resembles each of the five large populations of 1000 Genomes (Europe, Africa, America, East Asia and South Asia). It compares tens of thousands of positions of your file, spread out so as not to count twice those inherited together, with the frequencies of each population, and finds the mixture that explains them best. The interval says how sure it is.\n\nIf no population reaches 90 %, the result is labelled “Mixed”. A polygenic score is then compared with a reference combined in your proportions: half European and half South Asian, against the average of both. Assigning you to a single population would move your percentile, and judging a score developed in Europeans as if you had nothing European would undervalue it.",
+      "example": "The ancestry chart in the 1000 Genomes tab of Polygenic risk, with the “Mixed” label."
     },
     "score_agreement": {
       "title": "Agreement with the complete score",
@@ -1118,12 +1123,12 @@
     "follow_this": "Follow {{name}} in every database",
     "tab": {
       "pgs": "Each polygenic score of the PGS Catalog applied to your file: how it was made, how it was evaluated and where you fall.",
-      "kg": "The same scores computed for the 2504 people of 1000 Genomes: your place in each of its five populations."
+      "kg": "The same scores computed for the 2504 people of 1000 Genomes: your ancestry proportions, your place against a reference with those proportions and in each of the five populations."
     },
     "rel_intro": {
-      "good": "Your file reads the score well (what it reads agrees at least 0.9 with the complete score), it is in the reference panel and it was developed with people of your population.",
-      "fair": "Something limits it: your file reads only part of it, part of it cannot be compared, or it was developed mostly with people of another population (although it was evaluated in yours).",
-      "poor": "Take it only as a curiosity: your file reads too little of it, it was neither developed nor evaluated in your population, or it does not apply to your sex."
+      "good": "Your file reads the score well (what it reads agrees at least 0.9 with the complete score), it is in the reference panel and it was developed with people of your ancestry.",
+      "fair": "Something limits it: your file reads only part of it, part of it cannot be compared, or a good part of your ancestry was barely among the people it was developed with.",
+      "poor": "Take it only as a curiosity: your file reads too little of it, almost all of your ancestry was missing from the people it was developed with and it was not evaluated in it, or it does not apply to your sex."
     },
     "headline": "Percentile {{pct}}: of every 100 people of {{pop}} in 1000 Genomes, {{pct}} have a lower score than yours.",
     "band": {
@@ -1220,15 +1225,16 @@
       "agreement_low": "What your file reads agrees {{r}} with the complete score (below 0.9).",
       "panel_low": "Only {{pct}} of its variants are in the reference panel (below 50 %); the rest cannot be compared.",
       "panel_partial": "{{pct}} of its variants are in the reference panel (below 80 %).",
-      "ancestry_dev": "Your population was {{pct}} of the people it was developed with; it has been evaluated in it, though.",
-      "ancestry_none": "It was developed almost without people of your population ({{pct}}) and has not been evaluated in it.",
+      "ancestry_dev": "{{pct}} of your ancestry is from populations that were barely among the people it was developed with; it has been evaluated in them, though.",
+      "ancestry_none": "{{pct}} of your ancestry is from populations that were barely among the people it was developed with, and it has not been evaluated in them.",
       "no_evaluation": "No published evaluation.",
-      "sex_mismatch": "This score is for the other sex: it does not apply to your file."
+      "sex_mismatch": "This score is for the other sex: it does not apply to your file.",
+      "ancestry_partial": "{{pct}} of your ancestry is from populations that were less than 10 % of the people it was developed with: for that part it predicts less well."
     },
     "licence_custom": "Its authors set their own licence: read it in the PGS Catalog before giving it any other use.",
     "open_pgs": "Open in the PGS Catalog",
     "open_paper": "Open the article",
-    "kg_headline": "In {{pop}}, the population of 1000 Genomes closest to your file, you are at percentile {{pct}}.",
+    "kg_headline": "Against a reference with your ancestry ({{ref}}) you are at percentile {{pct}}. Below, your place in each population on its own.",
     "kg_note": "Computed on this computer with the phased genomes of 1000 Genomes: {{panel}} of the {{total}} variants of the score are in them.",
     "col": {
       "population": "Population",
@@ -1237,26 +1243,48 @@
       "variants": "Variants",
       "in_panel": "In the panel",
       "read": "Read",
-      "deduced": "Deduced"
+      "deduced": "Deduced",
+      "share": "Your share"
     },
-    "closest_short": "the closest",
-    "closest_title": "Population compared: {{pop}}",
-    "closest_desc": "It is the population of 1000 Genomes whose frequencies fit your genotypes best, comparing {{n}} positions your file reads. Every percentile and every reliability level use it.",
-    "closest_none": "Your file has no positions to compare: Europe is used, the population most scores were developed in.",
-    "closest_order": "From closest to farthest",
-    "not_ancestry": "This only chooses whom to compare you with; it is not an ancestry analysis.",
+    "not_ancestry": "It is an estimate at the scale of continents, only to choose whom to compare you with; it does not tell regions or countries apart.",
     "coverage_title": "What your file can say",
     "coverage_intro": "How much of each score your file reads. A percentile in the middle does not mean you are free of risk: most of the risk of these diseases is not genetic, and the scores capture only part of the genetic one.",
-    "calibration_note": "Most scores were developed with people of European ancestry; in other populations they predict less well, which is why the population compared matters.",
+    "calibration_note": "Most scores were developed with people of European ancestry; in other populations they predict less well. That is why each percentile uses a reference with your ancestry proportions and why the part of you missing from the people a score was developed with lowers its reliability.",
     "imputation_hint": "“Analyse with imputation” deduces many of the variants your chip does not read and usually raises the agreement with the complete scores.",
     "imputed_note_one": "This analysis includes {{n}} deduced position (counted as “deduced” on each card).",
     "imputed_note_other": "This analysis includes {{n}} deduced positions (counted as “deduced” on each card).",
     "not_destiny": "A polygenic score is a tendency, not a diagnosis: lifestyle, environment and family history weigh as much or more.",
-    "sources_note": "Sources: PGS Catalog (scores, metadata and published performance) and 1000 Genomes (phased genomes and populations). Each score should be cited as its article says."
+    "sources_note": "Sources: PGS Catalog (scores, metadata and published performance) and 1000 Genomes (phased genomes and populations). Each score should be cited as its article says.",
+    "headline_mix": "Percentile {{pct}}: of every 100 people of 1000 Genomes with your mix of ancestries ({{ref}}), {{pct}} would have a lower score than yours.",
+    "chart_axis_mix": "Standard deviations from the mean expected for your ancestry",
+    "dev_match": "Part of those people matching your ancestry",
+    "curve_of": "Curve shown",
+    "your_mix": "Your mix",
+    "kg_pops_note": "Africa: without the African Americans (ASW) and Afro-Caribbeans (ACB), who are mixed. Americas: the Latin American people of 1000 Genomes, themselves a mixture of Native American, European and African ancestry.",
+    "ancestry_title": "Your ancestry according to 1000 Genomes",
+    "mixed_tag": "Mixed",
+    "mostly_tag": "Mostly {{pop}}",
+    "ancestry_desc": "Proportions of the five large populations of 1000 Genomes that best explain your genotypes, worked out with {{n}} positions of your file at least {{kb}} kb apart (so that neighbours inherited together are not counted twice).",
+    "ancestry_interval": "The thin bars are the 95 % interval: the calculation is repeated {{chromosomes}} times, each time without one chromosome, and how much it moves gives the uncertainty.",
+    "ancestry_mixed": "None reaches {{threshold}}: your file is a mixture. Every percentile is worked out against a reference combined in your same proportions, not against a single population.",
+    "ancestry_single": "With {{pop}} at {{pct}}, the reference combined in your proportions is almost that of {{pop}}.",
+    "ancestry_none": "Your file has no positions to compare: Europe is used, the population most scores were developed in.",
+    "ancestry_notes": "“America” is Native American ancestry: 1000 Genomes has no unmixed Native Americans, so its frequencies are deduced from its 347 Latin American people, who are a mixture of Native American, European and African ancestry. “Africa” is the five populations sampled in Africa; the African Americans (ASW) and Afro-Caribbeans (ACB), who are mixed, are not used as a reference.",
+    "chart_share": "Share",
+    "chart_interval": "95 % interval",
+    "chart_people": "Reference people",
+    "chart_label": "Ancestry proportions",
+    "component": {
+      "eur": "Europe",
+      "afr": "Africa",
+      "amr": "America (Native American)",
+      "eas": "East Asia",
+      "sas": "South Asia"
+    }
   },
   "base_role_polygenic": {
     "pgs_catalog": "the scores, how they were made and their published performance.",
-    "imputation_panel": "the genomes of the 2504 reference people: their scores, your percentile and the agreement of each score (and, with imputation, the deduced positions).",
+    "imputation_panel": "the genomes of the 2504 reference people: your ancestry proportions, their scores, your percentile and the agreement of each score (and, with imputation, the deduced positions).",
     "liftover": "places your file on GRCh37, the build of the scores and of the panel."
   },
   "extras": {
