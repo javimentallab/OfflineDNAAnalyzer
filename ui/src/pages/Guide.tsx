@@ -49,6 +49,7 @@ export const TOPICS = [
   "trait_models",
   "gwas",
   "effect_size",
+  "ancient_dna",
 ] as const;
 
 export default function GuidePage() {

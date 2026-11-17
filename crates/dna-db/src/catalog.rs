@@ -42,6 +42,8 @@ pub enum Kind {
     Archaic,
     /// Published associations between variants and traits (genome-wide studies).
     Associations,
+    /// Genomes of people who lived in the past (ancient DNA), with their date and place.
+    AncientGenomes,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
@@ -73,6 +75,9 @@ pub enum Importer {
     ArchaicGenome,
     /// NHGRI-EBI GWAS Catalog associations (zip with one tab-separated file).
     GwasCatalog,
+    /// PROVISIONAL: Allen Ancient DNA Resource, 1240K (annotation, individuals, SNPs and
+    /// transposed packed genotypes). The "Ancient populations" branch owns the real one.
+    Aadr,
 }
 
 impl Importer {
@@ -94,6 +99,7 @@ impl Importer {
             Importer::Sprime => 1,
             Importer::ArchaicGenome => 1,
             Importer::GwasCatalog => 1,
+            Importer::Aadr => 1,
         }
     }
 
@@ -215,7 +221,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "thousand_genomes",
         kind: Kind::Frequencies,
-        used_in: &[Section::Health, Section::Drugs, Section::Traits, Section::Archaic, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Traits, Section::History, Section::Archaic, Section::Extras],
         later_in: &[Section::Ancestry],
         name: "1000 Genomes",
         publisher: "International Genome Sample Resource",
@@ -273,8 +279,8 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "imputation_panel",
         kind: Kind::Imputation,
-        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Archaic, Section::Extras],
-        later_in: &[Section::Ancestry, Section::Ancient, Section::History, Section::Haplogroups],
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::History, Section::Archaic, Section::Extras],
+        later_in: &[Section::Ancestry, Section::Ancient, Section::Haplogroups],
         name: "1000 Genomes phased haplotypes",
         publisher: "International Genome Sample Resource",
         url: PANEL_PARTS[0],
@@ -447,6 +453,29 @@ pub const SOURCES: &[Source] = &[
         language: None,
         parts: &[],
     },
+    // PROVISIONAL entry of the "Your traits in history" branch: the "Ancient populations"
+    // branch owns `aadr` (catalogue entry and importer); keep theirs when joining.
+    Source {
+        id: "aadr",
+        kind: Kind::AncientGenomes,
+        used_in: &[Section::History],
+        later_in: &[Section::Ancient],
+        name: "Allen Ancient DNA Resource (AADR) 1240K",
+        publisher: "Reich Lab, Harvard Medical School, via Harvard Dataverse",
+        url: AADR_PARTS[0],
+        md5_url: None,
+        homepage: "https://reich.hms.harvard.edu/allen-ancient-dna-resource-aadr-downloadable-genotypes-present-day-and-ancient-dna-data",
+        licence: "CC0 1.0",
+        licence_note: None,
+        approx_download_mb: 7210,
+        approx_disk_mb: 7300,
+        importer: Importer::Aadr,
+        probe: VersionProbe::LastModified,
+        required: true,
+        build: None,
+        language: None,
+        parts: AADR_PARTS,
+    },
     archaic_genome("archaic_vindija", "Vindija 33.19 Neanderthal genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", VINDIJA_PARTS, 50505),
     archaic_genome("archaic_denisova", "Denisova 3 genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", DENISOVA_PARTS, 48494),
 ];
@@ -506,8 +535,8 @@ const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Sour
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health, Section::Drugs, Section::Traits, Section::Archaic],
-        later_in: &[Section::History],
+        used_in: &[Section::Health, Section::Drugs, Section::Traits, Section::History, Section::Archaic],
+        later_in: &[],
         name: "NCBI RefSeq genes",
         publisher: "NCBI RefSeq, via UCSC Genome Browser",
         url,
@@ -716,6 +745,15 @@ const PGS_PARTS: &[&str] = &[
     "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002095/ScoringFiles/Harmonized/PGS002095_hmPOS_GRCh37.txt.gz",
     "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002072/ScoringFiles/Harmonized/PGS002072_hmPOS_GRCh37.txt.gz",
     "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000803/ScoringFiles/Harmonized/PGS000803_hmPOS_GRCh37.txt.gz",
+];
+
+/// PROVISIONAL: AADR v66.p1, 1240K (Harvard Dataverse doi:10.7910/DVN/FFIDCW): annotation,
+/// individuals, SNPs and genotypes, in this order.
+const AADR_PARTS: &[&str] = &[
+    "https://dataverse.harvard.edu/api/access/datafile/13994515",
+    "https://dataverse.harvard.edu/api/access/datafile/13994513",
+    "https://dataverse.harvard.edu/api/access/datafile/13994514",
+    "https://dataverse.harvard.edu/api/access/datafile/13994829",
 ];
 
 /// VINDIJA_PARTS: chromosomes 1-22 (mapping quality 25, unique mappability).

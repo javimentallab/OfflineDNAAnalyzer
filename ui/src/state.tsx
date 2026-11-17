@@ -3,9 +3,9 @@ import i18n from "i18next";
 import { api, isUiError, REPORT_VERSION, type BaseProgress, type BaseView, type DrugsReport, type ExtrasReport, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
 import type { PolygenicReport } from "@/lib/api";
 
-export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "polygenic" | "extras" | "archaic" | "traits";
-export type Section = "health" | "drugs" | "polygenic" | "extras" | "archaic" | "traits";
-import type { ArchaicReport, TraitsReport } from "@/lib/api";
+export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "polygenic" | "extras" | "archaic" | "traits" | "history";
+export type Section = "health" | "drugs" | "polygenic" | "extras" | "archaic" | "traits" | "history";
+import type { ArchaicReport, HistoryReport, TraitsReport } from "@/lib/api";
 
 export type Mode = "normal" | "imputed";
 /// An analysis that failed: error code and technical detail.
@@ -36,6 +36,8 @@ interface AppState {
   setArchaic: (d: ArchaicReport | null) => void;
   traits: TraitsReport | null;
   setTraits: (d: TraitsReport | null) => void;
+  history: HistoryReport | null;
+  setHistory: (d: HistoryReport | null) => void;
   /// Kind of analysis wanted on the Health page.
   healthMode: "normal" | "imputed";
   setHealthMode: (m: "normal" | "imputed") => void;
@@ -86,6 +88,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [polygenic, setPolygenic] = React.useState<PolygenicReport | null>(null);
   const [archaic, setArchaic] = React.useState<ArchaicReport | null>(null);
   const [traits, setTraits] = React.useState<TraitsReport | null>(null);
+  const [history, setHistory] = React.useState<HistoryReport | null>(null);
   const [healthMode, setHealthMode] = React.useState<"normal" | "imputed">("normal");
   const [running, setRunning] = React.useState<Partial<Record<Section, Mode>>>({});
   const [analysisErrors, setAnalysisErrors] = React.useState<Partial<Record<Section, AnalysisError>>>({});
@@ -121,6 +124,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setPolygenic(null);
     setArchaic(null);
     setTraits(null);
+    setHistory(null);
     setHealthMode("normal");
     setAnalysisErrors({});
     setExtras(null);
@@ -146,6 +150,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setArchaic(null);
       } else if (section === "traits") {
         setTraits(null);
+      } else if (section === "history") {
+        setHistory(null);
       } else {
         setDrugs(null);
       }
@@ -157,6 +163,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         extras: () => api.analyseExtras(lang, imputed),
         archaic: () => api.analyseArchaic(lang, imputed),
         traits: () => api.analyseTraits(lang, imputed),
+        history: () => api.analyseHistory(lang, imputed),
       };
       const job = run[section]();
       void job
@@ -167,6 +174,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           else if (section === "extras") setExtras(res as ExtrasReport);
           else if (section === "archaic") setArchaic(res as ArchaicReport);
           else if (section === "traits") setTraits(res as TraitsReport);
+          else if (section === "history") setHistory(res as HistoryReport);
           else setDrugs(res as DrugsReport);
         })
         .catch((e) => {
@@ -217,7 +225,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           setPolygenic(saved.polygenic ?? null);
           setArchaic(saved.archaic ?? null);
           setTraits(saved.traits ?? null);
-          resultLang.current = { health: saved.lang, drugs: saved.lang, polygenic: saved.lang, extras: saved.lang, archaic: saved.lang, traits: saved.lang };
+          setHistory(saved.history ?? null);
+          resultLang.current = { health: saved.lang, drugs: saved.lang, polygenic: saved.lang, extras: saved.lang, archaic: saved.lang, traits: saved.lang, history: saved.lang };
           setHealthMode(saved.healthMode ?? "normal");
           setExtras(saved.extras ?? null);
           setExtrasMode(saved.extrasMode ?? "normal");
@@ -247,10 +256,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     if (!restored.current || !settings?.keep_analysis || !opened) return;
     const id = window.setTimeout(() => {
-      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits }).catch(() => {});
+      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, history }).catch(() => {});
     }, 800);
     return () => window.clearTimeout(id);
-  }, [settings?.keep_analysis, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits]);
+  }, [settings?.keep_analysis, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, history]);
 
   const forgetAnalysis = React.useCallback(async () => {
     await api.clearAnalysis();
@@ -259,6 +268,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setPolygenic(null);
     setArchaic(null);
     setTraits(null);
+    setHistory(null);
     setHealthMode("normal");
     setExtras(null);
   }, []);
@@ -285,6 +295,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setArchaic,
     traits,
     setTraits,
+    history,
+    setHistory,
     healthMode,
     setHealthMode,
     forgetAnalysis,

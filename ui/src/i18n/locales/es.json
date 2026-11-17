@@ -140,7 +140,8 @@
     "sprime": "Tramos de ADN de origen arcaico encontrados en personas actuales de 19 poblaciones no africanas de 1000 Genomes y en papúes, con cada alelo arcaico y si lo llevan los genomas neandertal y denisovano de Altái. Unas 860.000 posiciones.",
     "archaic_vindija": "El genoma de una mujer neandertal de la cueva de Vindija (Croacia), de unos 50.000 años, leído 30 veces. Pertenece al grupo neandertal más cercano al que se mezcló con los humanos modernos. 50 GB de descarga; el programa guarda solo las posiciones en las que difiere de la referencia y los tramos que se pueden leer (unos 200 MB).",
     "archaic_denisova": "El genoma de la niña denisovana de la cueva de Denísova (Siberia), sacado de un hueso de un dedo y leído 30 veces. 48 GB de descarga; el programa guarda solo las posiciones en las que difiere de la referencia y los tramos que se pueden leer (unos 200 MB).",
-    "gwas_catalog": "Las asociaciones publicadas en estudios de genoma completo (GWAS) entre una variante y un rasgo o una enfermedad: el alelo asociado, el p-valor, el tamaño del efecto y el estudio. El programa usa solo rasgos que no son enfermedades: aspecto, sentidos, sueño, café, alcohol…"
+    "gwas_catalog": "Las asociaciones publicadas en estudios de genoma completo (GWAS) entre una variante y un rasgo o una enfermedad: el alelo asociado, el p-valor, el tamaño del efecto y el estudio. El programa usa solo rasgos que no son enfermedades: aspecto, sentidos, sueño, café, alcohol…",
+    "aadr": "Genotipos de más de 23.000 personas antiguas y actuales en 1,2 millones de posiciones (conjunto 1240K), con la fecha, el lugar, el grupo arqueológico y la calidad de cada muestra. Unos 7 GB."
   },
   "settings": {
     "title": "Ajustes",
@@ -268,7 +269,8 @@
     "pdf": "No se ha podido guardar el PDF.",
     "missing_scores": "Descarga primero el PGS Catalog.",
     "no_overlap": "Los dos ficheros tienen muy pocas posiciones en común para compararlos.",
-    "missing_sprime": "Sprime no está instalada: descárgala en Bases de datos."
+    "missing_sprime": "Sprime no está instalada: descárgala en Bases de datos.",
+    "missing_aadr": "Falta la base de genomas antiguos (AADR). Descárgala en Bases de datos."
   },
   "classic_generic": {
     "not_tested": "Tu fichero no incluye este marcador.",
@@ -460,7 +462,9 @@
     "sprime": "Sprime (segmentos arcaicos)",
     "archaic_vindija": "Genoma neandertal Vindija 33.19",
     "archaic_denisova": "Genoma Denisova 3",
-    "gwas_catalog": "GWAS Catalog"
+    "gwas_catalog": "GWAS Catalog",
+    "aadr": "Allen Ancient DNA Resource (AADR)",
+    "history_table": "variantes con historia"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -481,7 +485,8 @@
     "sprime": "Browning, Browning, Zhou, Tucci y Akey (Universidad de Washington), Mendeley Data",
     "archaic_vindija": "Instituto Max Planck de Antropología Evolutiva (Leipzig)",
     "archaic_denisova": "Instituto Max Planck de Antropología Evolutiva (Leipzig)",
-    "gwas_catalog": "EMBL-EBI y el Instituto Nacional de Investigación del Genoma Humano de EE. UU. (NHGRI)"
+    "gwas_catalog": "EMBL-EBI y el Instituto Nacional de Investigación del Genoma Humano de EE. UU. (NHGRI)",
+    "aadr": "Laboratorio Reich, Facultad de Medicina de Harvard (Harvard Dataverse)"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -502,7 +507,8 @@
     "sprime": "CC BY 4.0",
     "archaic_vindija": "Uso libre (principios de Fort Lauderdale)",
     "archaic_denisova": "Uso libre (principios de Fort Lauderdale)",
-    "gwas_catalog": "Condiciones de uso de los servicios de EMBL-EBI"
+    "gwas_catalog": "Condiciones de uso de los servicios de EMBL-EBI",
+    "aadr": "CC0 1.0"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -524,7 +530,8 @@
     "sprime": "dónde tiene tu ADN tramos arcaicos y cuánto procede de neandertales y denisovanos.",
     "archaic_vindija": "si un genoma neandertal lleva tus alelos arcaicos.",
     "archaic_denisova": "si un genoma denisovano lleva tus alelos arcaicos.",
-    "gwas_catalog": "otros rasgos ligados a tus variantes en estudios publicados (pestaña propia)."
+    "gwas_catalog": "otros rasgos ligados a tus variantes en estudios publicados (pestaña propia).",
+    "aadr": "la frecuencia de cada alelo en los genomas antiguos, por época y región."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -539,13 +546,13 @@
     "clinvar": "Salud (las variantes y su clasificación), Fármacos (las variantes de respuesta a fármacos) y Extras (qué ha cambiado para ti con cada actualización).",
     "clingen_validity": "Salud (herencia y solidez de la relación gen-enfermedad en cada resultado).",
     "orphanet": "Salud (nombres oficiales de las enfermedades en tu idioma).",
-    "genes": "Salud, Fármacos y Rasgos (en qué gen cae cada variante) y Neandertal y denisovano (genes de tus tramos arcaicos).",
-    "thousand_genomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad y situar ficheros de otro genoma de referencia), Rasgos (frecuencias de tus variantes en cada población), Neandertal y denisovano (frecuencia de los alelos arcaicos y corrección del porcentaje) y Extras (frecuencias para puntuar los tramos de homocigosis y los segmentos compartidos con un familiar); más adelante, Ascendencia.",
+    "genes": "Salud, Fármacos y Rasgos (en qué gen cae cada variante), Neandertal y denisovano (genes de tus tramos arcaicos) y Tus rasgos en la historia (dónde está cada gen).",
+    "thousand_genomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad y situar ficheros de otro genoma de referencia), Rasgos (frecuencias de tus variantes en cada población), Tus rasgos en la historia (frecuencia actual de cada alelo), Neandertal y denisovano (frecuencia de los alelos arcaicos y corrección del porcentaje) y Extras (frecuencias para puntuar los tramos de homocigosis y los segmentos compartidos con un familiar); más adelante, Ascendencia.",
     "gnomad_exomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad).",
     "alphamissense": "Salud (pestaña AlphaMissense y su puntuación en cada resultado).",
     "cadd": "Salud (pestaña CADD y su puntuación en cada resultado).",
     "liftover": "Salud, Fármacos, Riesgo poligénico, Rasgos, Neandertal y denisovano, y Extras (situar tu fichero en GRCh37, el genoma de referencia de 1000 Genomes, gnomAD, AlphaMissense, CADD, las puntuaciones poligénicas, el GWAS Catalog, las bases arcaicas y el mapa genético).",
-    "imputation_panel": "Salud, Fármacos, Rasgos y Extras («Analizar con imputación»), Riesgo poligénico (las personas de referencia de cada puntuación y la imputación) y Neandertal y denisovano (comparación con las personas de 1000 Genomes en tus posiciones); más adelante, el resto de apartados.",
+    "imputation_panel": "Salud, Fármacos, Rasgos y Extras («Analizar con imputación»), Riesgo poligénico (las personas de referencia de cada puntuación y la imputación), Tus rasgos en la historia (frecuencia actual en España y deducción de posiciones) y Neandertal y denisovano (comparación con las personas de 1000 Genomes en tus posiciones); más adelante, el resto de apartados.",
     "cpic": "Fármacos (tus genes, tu fenotipo y las recomendaciones para cada fármaco).",
     "clinpgx_clinical": "Fármacos (pestaña ClinPGx).",
     "dpwg": "Fármacos (pestaña DPWG).",
@@ -554,7 +561,8 @@
     "sprime": "Neandertal y denisovano (porcentaje y regiones arcaicas).",
     "archaic_vindija": "Neandertal y denisovano (si tus alelos arcaicos son neandertales).",
     "archaic_denisova": "Neandertal y denisovano (si tus alelos arcaicos son denisovanos).",
-    "gwas_catalog": "Rasgos (pestaña «GWAS Catalog»: otros rasgos ligados a tus variantes)."
+    "gwas_catalog": "Rasgos (pestaña «GWAS Catalog»: otros rasgos ligados a tus variantes).",
+    "aadr": "Tus rasgos en la historia (frecuencia de cada alelo por época y región); más adelante, Poblaciones antiguas."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -575,7 +583,8 @@
     "sprime": "«Resultados de Sprime para las poblaciones no africanas de 1000 Genomes y los papúes del SGDP»: lo que produce Sprime, un método que encuentra segmentos arcaicos introgresados sin necesitar el genoma arcaico (Browning et al. 2018, Cell 173:53).",
     "archaic_vindija": "«Un genoma neandertal de alta cobertura de la cueva de Vindija, en Croacia» (Prüfer et al. 2017, Science 358:655). Todos los datos son de libre acceso.",
     "archaic_denisova": "«Secuencia genómica de alta cobertura de un individuo denisovano arcaico» (Meyer et al. 2012, Science 338:222), procesada de nuevo junto con el genoma de Vindija.",
-    "gwas_catalog": "Una colección revisada a mano de todos los estudios de asociación de genoma completo publicados que analizan al menos 100 000 SNP, con todas las asociaciones entre un SNP y un rasgo con un p-valor menor que 1,0 × 10⁻⁵."
+    "gwas_catalog": "Una colección revisada a mano de todos los estudios de asociación de genoma completo publicados que analizan al menos 100 000 SNP, con todas las asociaciones entre un SNP y un rasgo con un p-valor menor que 1,0 × 10⁻⁵.",
+    "aadr": "«Un compendio depurado de genomas humanos antiguos»: el Allen Ancient DNA Resource reúne los datos publicados de ADN antiguo en un formato común, con la fecha, el lugar y la calidad de cada individuo (Mallick et al. 2024, Scientific Data 11:182)."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -593,7 +602,11 @@
     "archaic_vindija": "Qué lleva el genoma neandertal Vindija 33.19 en tus alelos arcaicos y en las variantes estudiadas.",
     "archaic_denisova": "Qué lleva el genoma Denisova 3 en tus alelos arcaicos y en las variantes estudiadas.",
     "archaic_thousand_genomes": "Frecuencia en cada continente de los alelos arcaicos de las variantes estudiadas y de tus regiones arcaicas (1000 Genomes).",
-    "archaic_genes": "Los genes que hay en tus tramos arcaicos y en las variantes estudiadas (NCBI RefSeq)."
+    "archaic_genes": "Los genes que hay en tus tramos arcaicos y en las variantes estudiadas (NCBI RefSeq).",
+    "aadr_history": "Lo comunes que eran tus alelos en los genomas antiguos de la AADR, época a época, en la península y en las regiones de alrededor.",
+    "history_studies": "Cuándo y con qué pueblo llegó cada alelo a la península según los artículos de ADN antiguo: tabla hecha para el programa, con sus referencias.",
+    "history_thousand_genomes": "Lo comunes que son hoy esos alelos en cada continente y en las poblaciones europeas de 1000 Genomes (IBS = España).",
+    "history_genes": "Dónde está en el genoma cada gen de tus resultados (NCBI RefSeq)."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -825,6 +838,11 @@
       "title": "Tamaño del efecto: OR y beta",
       "body": "El OR (razón de odds) compara a quien lleva el alelo con quien no: un OR de 1,3 quiere decir que las probabilidades a favor del rasgo son un 30 % mayores por cada copia; un OR de 1 es no tener efecto.\n\nLa beta (β) se usa con medidas continuas, como las horas de sueño o las tazas de café: es cuánto cambia la medida, en las unidades del estudio, por cada copia del alelo. Su signo dice si sube o baja.\n\nUn efecto pequeño puede ser muy seguro (medido en millones de personas) y aun así decir poco de una persona concreta.",
       "example": "«OR 1,35» o «β +0,05» en los estudios de cada tarjeta."
+    },
+    "ancient_dna": {
+      "title": "ADN antiguo y frecuencias por épocas",
+      "body": "De huesos y dientes de hace siglos o milenios se puede leer ADN. La AADR (Allen Ancient DNA Resource, Universidad de Harvard) reúne miles de esos genomas con su fecha y su lugar. Contando cuántas personas de cada época llevaban un alelo se ve cuándo llegó a un sitio y cómo se hizo más o menos común.\n\nEl ADN antiguo está muy dañado: de casi todas las personas se lee una sola copia de cada posición, elegida al azar. Por eso cada persona cuenta una vez, con 0, ½ o 1 del alelo, y con pocas personas por época la curva sube y baja mucho; el intervalo de la gráfica dice cuánto. Un solo genoma con el alelo puede ser un error de lectura.\n\nEn la península llegaron, a grandes rasgos, tres pueblos: los cazadores-recolectores (desde el Paleolítico), los primeros agricultores venidos de Anatolia por el Mediterráneo (hacia 5500 a. C.) y los pueblos con ascendencia de la estepa póntica (desde hacia 2500 a. C.); después hubo aportes del Mediterráneo oriental y del norte de África (Olalde et al. 2019). Casi todos los españoles actuales descienden de los tres: llevar un alelo no dice de qué pueblo vienes.",
+      "example": "La pestaña AADR de Tus rasgos en la historia: la gráfica de la lactasa sube del 0 % en el Neolítico a más del 30 % en época visigoda."
     }
   },
   "crash": {
@@ -872,6 +890,10 @@
     "associations": {
       "title": "Asociaciones con rasgos",
       "desc": "Variantes ligadas a rasgos en estudios publicados de genoma completo."
+    },
+    "ancient_genomes": {
+      "title": "Genomas antiguos",
+      "desc": "ADN de personas que vivieron hace siglos o milenios, con su fecha y su lugar."
     }
   },
   "section_plan": {
@@ -2031,6 +2053,145 @@
         "c2": "Dos copias de T: más riesgo de calvicie de patrón masculino.",
         "about": "Una región del cromosoma 20, cerca de PAX1 y FOXA2, es la que más pesa en la calvicie masculina después del receptor de andrógenos del cromosoma X. Se ha repetido en varios estudios grandes, pero la calvicie depende de cientos de variantes: una sola no la predice."
       }
+    }
+  },
+  "history": {
+    "subtitle": "Variantes muy estudiadas con un efecto visible (ojos, piel, pelo, leche, dieta, defensas): qué llevas, cuándo y con qué pueblo llegó cada alelo a la península según los artículos, y lo común que era en cada época en los genomas antiguos.",
+    "search": "Buscar rasgo, gen o rsID",
+    "tab_studies": "Artículos",
+    "adds": "Esta base añade {{what}}",
+    "aadr_good": "La curva de la península se apoya en 100 personas o más con datos y en 4 épocas o más con al menos 5 personas, y tu genotipo se ha leído en el fichero.",
+    "aadr_fair": "La curva de la península se apoya en 30 personas o más, o tu genotipo se ha deducido por imputación.",
+    "aadr_poor": "Pocas personas de la península con datos en esta posición: la curva puede cambiar mucho con nuevos genomas.",
+    "studies_good": "Varios estudios de ADN antiguo coinciden en cuándo y con qué pueblo llegó el alelo.",
+    "studies_fair": "Lo dice un estudio o los artículos solo lo dicen en parte, o tu genotipo se ha deducido por imputación.",
+    "studies_poor": "Ningún artículo fecha su llegada: solo hay su frecuencia en la AADR.",
+    "copies_two": "Llevas dos copias del alelo {{allele}}.",
+    "copies_one": "Llevas una copia del alelo {{allele}}.",
+    "copies_none": "No llevas el alelo {{allele}}.",
+    "zyg_two": "dos copias",
+    "zyg_one": "una copia",
+    "zyg_none": "ninguna copia",
+    "allele_of": "Alelo {{allele}} de rs{{rsid}}",
+    "allele_short": "alelo {{allele}}",
+    "aadr_headline": "{{copies}} En la península pasó del {{from}} ({{from_epoch}}) al {{to}} ({{to_epoch}}).",
+    "col_first": "Primer genoma de la península con el alelo",
+    "no_carrier": "ninguno",
+    "common_from": "En la península supera el 10 % desde: {{epoch}}.",
+    "first_line": "El genoma más antiguo de la península con el alelo es {{id}} ({{group}}, hacia {{year}}). Uno solo puede ser un error de lectura del ADN antiguo: fíjate también en cuándo pasa del 10 %.",
+    "first_any_line": "El más antiguo en todas las regiones: {{id}} ({{group}}, {{region}}, hacia {{year}}).",
+    "people_line": "Personas con datos en esta posición: {{iberia}} en la península y {{total}} en todas las regiones.",
+    "see_globe": "Ver en el globo",
+    "chart_freq": "Frecuencia",
+    "chart_interval": "Intervalo del 95 %",
+    "chart_title": "Frecuencia del alelo {{allele}} por épocas",
+    "chart_legend": "Una línea por región; la de la península, más gruesa. Solo épocas con 3 personas o más. Pasa el ratón por un punto para ver cuántas personas hay y el intervalo del 95 %. La línea discontinua es la frecuencia actual (1000 Genomes).",
+    "today_ibs": "Hoy en España (1000 Genomes)",
+    "today_eur": "Hoy en Europa (1000 Genomes)",
+    "today_ibs_short": "hoy, España: {{pct}}",
+    "today_eur_short": "hoy, Europa: {{pct}}",
+    "no_iberia": "Ningún genoma antiguo de la península tiene datos en esta posición.",
+    "table_title": "La península época a época",
+    "col_epoch": "Época",
+    "col_freq": "Frecuencia",
+    "col_arrival": "Llegó con",
+    "around": "hacia {{y}}",
+    "arrival_unknown": "sin fecha publicada",
+    "col_allele": "Alelo",
+    "today_headline_ibs": "Hoy el alelo {{allele}} es el {{pct}} de los alelos de los españoles de 1000 Genomes.",
+    "today_headline_eur": "Hoy el alelo {{allele}} es el {{pct}} de los alelos de los europeos de 1000 Genomes.",
+    "today_pops": "Poblaciones europeas: {{list}}.",
+    "today_pop_item": "{{pop}} {{pct}} ({{n}} personas)",
+    "kg_pop": {
+      "IBS": "España (IBS)",
+      "TSI": "Toscana (TSI)",
+      "CEU": "Utah, ascendencia del norte y oeste de Europa (CEU)",
+      "GBR": "Gran Bretaña (GBR)",
+      "FIN": "Finlandia (FIN)"
+    },
+    "gene_variant": "{{title}} (rs{{rsid}})",
+    "globe_point": "{{pct}} con el alelo · {{n}} personas · {{region}}",
+    "globe_arc": "{{people}}, hacia {{year}}",
+    "globe_intro": "Elige una variante y una época: cada círculo es un lugar con genomas antiguos de la AADR, de color según lo común que era el alelo y de tamaño según las personas. Las flechas son la llegada a la península del pueblo que lo trajo, según los artículos. Pulsa un círculo para ver los grupos.",
+    "globe_variant": "Variante del globo",
+    "globe_epoch": "Época del globo",
+    "globe_scale": "Frecuencia del alelo:",
+    "globe_summary": "{{epoch}} ({{range}}): en la península, el alelo {{allele}} era el {{pct}} de los alelos de {{n}} personas con datos.",
+    "globe_no_iberia": "{{epoch}}: no hay genomas de la península con datos en esta posición.",
+    "coverage_title": "Lo que tu fichero puede decir",
+    "coverage": "Tu fichero lee {{read}} de las {{total}} variantes de este apartado.",
+    "coverage_unread": "No se pueden leer en tu fichero: {{list}}.",
+    "coverage_aadr": "Genomas antiguos de la AADR que superan su control de calidad: {{n}}; solo cuentan los de las regiones del mapa y anteriores a 1950.",
+    "coverage_not_ancestry": "Llevar un alelo no dice de qué pueblo desciendes: casi todos los europeos actuales descienden de cazadores-recolectores, agricultores de Anatolia y pueblos de la estepa. Para eso está el apartado Poblaciones antiguas.",
+    "coverage_sampling": "Las frecuencias antiguas describen a las personas que se han secuenciado, no a toda la población de su época; los yacimientos y las épocas con pocos genomas pesan mucho.",
+    "coverage_chip": "Con un chip se leen solo las posiciones que el fabricante eligió; casi todas las de este apartado están en los chips más comunes.",
+    "coverage_imputed": "Análisis con imputación: los genotipos deducidos van marcados «Deducido» y bajan un nivel de fiabilidad.",
+    "year_bc": "{{y}} a. C.",
+    "year_ad": "{{y}} d. C.",
+    "before": "antes de {{y}}",
+    "after": "desde {{y}}",
+    "epoch": {
+      "hunter_gatherers": "Cazadores-recolectores",
+      "neolithic": "Neolítico",
+      "chalcolithic": "Calcolítico",
+      "bronze": "Edad del Bronce",
+      "iron": "Edad del Hierro",
+      "roman": "Época romana",
+      "late_antiquity": "Antigüedad tardía (visigodos)",
+      "medieval": "Edad Media",
+      "modern": "Edad Moderna"
+    },
+    "epoch_short": {
+      "hunter_gatherers": "Cazadores",
+      "neolithic": "Neolítico",
+      "chalcolithic": "Calcolítico",
+      "bronze": "Bronce",
+      "iron": "Hierro",
+      "roman": "Romana",
+      "late_antiquity": "Visigoda",
+      "medieval": "Medieval",
+      "modern": "Moderna"
+    },
+    "region": {
+      "iberia": "Península ibérica",
+      "north_africa": "Norte de África y Canarias",
+      "west_europe": "Europa central y occidental",
+      "north_europe": "Norte de Europa",
+      "italy_balkans": "Italia y los Balcanes",
+      "steppe": "Estepa y Europa del Este",
+      "near_east": "Anatolia y Oriente Próximo"
+    },
+    "people": {
+      "hunter_gatherers": "cazadores-recolectores",
+      "farmers": "agricultores de Anatolia",
+      "steppe": "pueblos de la estepa"
+    },
+    "category": {
+      "eyes": "Ojos",
+      "skin": "Piel",
+      "hair": "Pelo",
+      "diet": "Alimentación",
+      "immunity": "Defensas"
+    },
+    "reason": {
+      "not_in_aadr": "La AADR no tiene esta posición.",
+      "iberia_large": "{{n}} personas de la península con datos, en {{epochs}} épocas con 5 o más.",
+      "iberia_medium": "{{n}} personas de la península con datos.",
+      "iberia_small": "Solo {{n}} personas de la península con datos.",
+      "imputed": "Tu genotipo se ha deducido por imputación: baja un nivel.",
+      "evidence_good": "Varios estudios de ADN antiguo coinciden.",
+      "evidence_fair": "Un estudio, o los artículos solo lo dicen en parte.",
+      "evidence_poor": "Ningún artículo fecha su llegada."
+    },
+    "base": {
+      "history_table": "Variantes con historia (tabla incluida en el programa)"
+    },
+    "role": {
+      "history_table": "qué variantes se miran, qué hace cada alelo y cuándo y con qué pueblo llegó según los artículos (pestaña Artículos).",
+      "aadr": "la frecuencia de cada alelo por época y región en los genomas antiguos (pestaña AADR y globo).",
+      "thousand_genomes": "lo comunes que son hoy esos alelos en cada continente (pestaña propia).",
+      "genes": "dónde está cada gen (pestaña propia).",
+      "imputation_panel": "la frecuencia actual en España y otras poblaciones europeas, y la deducción de posiciones en el análisis con imputación."
     }
   }
 }

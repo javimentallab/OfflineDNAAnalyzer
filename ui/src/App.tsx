@@ -34,6 +34,7 @@ import GuidePage from "@/pages/Guide";
 import PolygenicPage from "@/pages/Polygenic";
 import ExtrasPage from "@/pages/Extras";
 import TraitsPage from "@/pages/Traits";
+import HistoryPage from "@/pages/History";
 
 /// The ten sections; only the ones with `page` are available yet.
 const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
@@ -43,7 +44,7 @@ const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
   { key: "traits", icon: Sparkles, page: "traits" },
   { key: "ancestry", icon: Globe2 },
   { key: "ancient", icon: Landmark },
-  { key: "history", icon: History },
+  { key: "history", icon: History, page: "history" },
   { key: "archaic", icon: Footprints, page: "archaic" },
   { key: "haplogroups", icon: Users },
   { key: "extras", icon: FlaskConical, page: "extras" },
@@ -131,6 +132,7 @@ export default function App() {
         {page === "extras" && <ExtrasPage />}
         {page === "archaic" && <ArchaicPage />}
         {page === "traits" && <TraitsPage />}
+        {page === "history" && <HistoryPage />}
       </main>
       <Dialog
         open={!settings.notice_accepted}

@@ -17,6 +17,8 @@ pub mod store;
 pub mod clinvar_history;
 pub mod genetic_map;
 pub mod archaic;
+/// PROVISIONAL: the "Ancient populations" branch owns the AADR importer.
+pub mod aadr;
 pub mod gwas;
 #[cfg(test)]
 mod testserver;

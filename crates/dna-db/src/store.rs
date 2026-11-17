@@ -196,6 +196,11 @@ impl Store {
                 }
             }
         }
+        // PROVISIONAL (AADR of the history branch): the genotypes stay next to the database.
+        let geno = crate::aadr::geno_path(&self.db_path(id));
+        if id == "aadr" && geno.exists() {
+            std::fs::remove_file(geno)?;
+        }
         let dir = self.panel_dir(id);
         if dir.is_dir() {
             std::fs::remove_dir_all(dir)?;
@@ -211,7 +216,8 @@ impl Store {
         let new_dir = folder.map(Path::to_path_buf).unwrap_or_else(|| self.root.join("bases"));
         std::fs::create_dir_all(&new_dir)?;
         if old_dir != new_dir {
-            for name in [Self::file_name(id), format!("{id}.json"), format!("{id}.previous.sqlite")] {
+            // `aadr.geno`: PROVISIONAL, the genotypes of the AADR of the history branch.
+            for name in [Self::file_name(id), format!("{id}.json"), format!("{id}.previous.sqlite"), format!("{id}.geno")] {
                 let a = old_dir.join(&name);
                 if a.exists() {
                     move_file(&a, &new_dir.join(&name))?;

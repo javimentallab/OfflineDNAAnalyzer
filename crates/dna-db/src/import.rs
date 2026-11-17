@@ -130,6 +130,8 @@ pub fn import(
         Importer::PgsCatalog => crate::pgs::import(&mut conn, all_parts, on_progress, cancelled)?,
         Importer::GeneticMap => crate::genetic_map::import(&mut conn, downloaded)?,
         Importer::GwasCatalog => crate::gwas::import(&mut conn, downloaded, on_progress, cancelled)?,
+        // PROVISIONAL: replaced by the importer of the "Ancient populations" branch.
+        Importer::Aadr => crate::aadr::import(&mut conn, all_parts, &final_path, on_progress, cancelled)?,
         _ => unreachable!("tables are handled above"),
     };
     conn.execute("INSERT INTO meta VALUES('source', ?1), ('version', ?2)", params![s.id, version])?;
