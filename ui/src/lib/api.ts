@@ -43,6 +43,8 @@ export interface SavedAnalysis {
   health: HealthReport | null;
   healthMode: "normal" | "imputed";
   drugs: DrugsReport | null;
+  /// Missing in the analyses saved before the Neanderthal and Denisovan section.
+  archaic?: ArchaicReport | null;
 }
 
 export interface Settings {
@@ -390,4 +392,191 @@ export const api = {
     listen<{ done: number; total: number }>("impute-progress", (e) => cb(e.payload)),
   onBaseProgress: (cb: (p: BaseProgress) => void): Promise<UnlistenFn> =>
     listen<BaseProgress>("base-progress", (e) => cb(e.payload)),
+  analyseArchaic: (lang: string, imputed: boolean) => invoke<ArchaicReport>("analyse_archaic", { lang, imputed }),
 };
+
+// Neanderthal and Denisovan section.
+export type ArchaicClass = "neanderthal" | "denisovan" | "unattributed";
+
+export interface ArchaicEstimate {
+  class: ArchaicClass;
+  percent: number;
+  se: number;
+  sites_read: number;
+  sites_imputed: number;
+  sites_total: number;
+  archaic_copies: number;
+  covered_percent: number;
+  reliability: Reliability;
+  reasons: string[];
+  panel_sites_only: boolean;
+  raw_percent: number;
+  correction: number;
+  corrected_with: "panel" | "thousand_genomes" | "none";
+}
+
+export interface ArchaicDist {
+  p10: number;
+  p25: number;
+  p50: number;
+  p75: number;
+  p90: number;
+  mean: number;
+}
+
+export interface ArchaicPopDist {
+  pop: string;
+  superpop: string;
+  n: number;
+  neanderthal: ArchaicDist;
+  denisovan: ArchaicDist;
+}
+
+export interface ArchaicReference {
+  source: "panel" | "builtin";
+  sites: [number, number];
+  pops: ArchaicPopDist[];
+  percentile_neanderthal: number | null;
+}
+
+export interface ArchaicSiteCall {
+  rsid: number | null;
+  pos: number;
+  archaic_allele: string;
+  genotype: string;
+  copies: number;
+  imputed: boolean;
+  altai_neanderthal: "match" | "mismatch" | "notcomp";
+  altai_denisovan: "match" | "mismatch" | "notcomp";
+}
+
+export interface ArchaicRegion {
+  id: string;
+  class: ArchaicClass;
+  chrom: number;
+  start: number;
+  end: number;
+  your_start: number;
+  your_end: number;
+  genes: string[];
+  populations: string[];
+  max_score: number;
+  sites_total: number;
+  sites_read: number;
+  sites_archaic: number;
+  sites_imputed: number;
+  copies: number;
+  neanderthal_match: number | null;
+  denisovan_match: number | null;
+  reliability: Reliability;
+  reasons: string[];
+  imputed: boolean;
+  sites: ArchaicSiteCall[];
+}
+
+export interface ArchaicSnpCall {
+  rsid: string;
+  chrom: number;
+  pos: number;
+  reference: string;
+  alt: string;
+  archaic_allele: string;
+  genotype: string | null;
+  copies: number | null;
+  imputed: boolean;
+}
+
+export interface ArchaicEffect {
+  id: string;
+  genes: string[];
+  archaic: "neanderthal" | "denisovan";
+  categories: string[];
+  evidence: Reliability;
+  reliability: Reliability;
+  reasons: string[];
+  title: string;
+  effect: string;
+  detail: string;
+  note: string;
+  untranslated: boolean;
+  snps: ArchaicSnpCall[];
+  copies: number | null;
+  imputed: boolean;
+  references: { label: string; url: string }[];
+}
+
+export interface ArchaicGenomeRegion {
+  region: string;
+  genes: string[];
+  compared: number;
+  matched: number;
+  no_data: number;
+  reliability: Reliability;
+  reasons: string[];
+  imputed: boolean;
+}
+
+export interface ArchaicGenomeEffect {
+  effect: string;
+  genes: string[];
+  title: string;
+  snps: { rsid: string; archaic_allele: string; genotype: string | null; carries: boolean | null }[];
+  reliability: Reliability;
+}
+
+export interface ArchaicGenomeResult {
+  installed: boolean;
+  chromosomes: number[];
+  regions: ArchaicGenomeRegion[];
+  effects: ArchaicGenomeEffect[];
+  compared: number;
+  matched: number;
+}
+
+export interface ArchaicFrequency {
+  kind: "effect" | "region";
+  id: string;
+  genes: string[];
+  title: string;
+  class: ArchaicClass | null;
+  alleles: { rsid: string | null; chrom: number; pos: number; archaic_allele: string; frequencies: [string, number][] }[];
+}
+
+export interface ArchaicGene {
+  symbol: string;
+  chrom: number;
+  start: number;
+  end: number;
+  regions: [string, ArchaicClass, number][];
+  effects: [string, string][];
+}
+
+export interface ArchaicReport {
+  sprime_version: string;
+  chip: boolean;
+  lifted: boolean;
+  imputed_positions: number;
+  estimates: ArchaicEstimate[];
+  reference: ArchaicReference | null;
+  regions: ArchaicRegion[];
+  effects: ArchaicEffect[];
+  vindija: ArchaicGenomeResult;
+  denisova: ArchaicGenomeResult;
+  frequencies: ArchaicFrequency[];
+  thousand_genomes_installed: boolean;
+  genes: ArchaicGene[];
+  genes_installed: boolean;
+  coverage: {
+    sprime_sites: number;
+    sites_read: number;
+    sites_imputed: number;
+    regions_total: [number, number, number];
+    regions_read: [number, number, number];
+    regions_carried: [number, number, number];
+    effects_read: number;
+    effects_total: number;
+    effects_unread: string[];
+    placed: number;
+  };
+  bases_used: { id: string; version: string }[];
+}

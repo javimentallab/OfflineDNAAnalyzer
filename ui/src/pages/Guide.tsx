@@ -32,6 +32,9 @@ export const TOPICS = [
   "recommendation_strength",
   "evidence_levels",
   "not_diagnosis",
+  "archaic_ancestry",
+  "introgression",
+  "archaic_genomes",
 ] as const;
 
 export default function GuidePage() {

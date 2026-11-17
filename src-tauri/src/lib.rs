@@ -609,6 +609,24 @@ async fn analyse_health(app: AppHandle, st: State<'_, AppState>, lang: String, i
         })
 }
 
+#[tauri::command]
+async fn analyse_archaic(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_archaic::ArchaicReport> {
+    let g = if imputed {
+        imputed_genome(&app, &st).await?
+    } else {
+        st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?
+    };
+    let store = st.store();
+    tauri::async_runtime::spawn_blocking(move || dna_archaic::analyse(&g, &store, &lang))
+        .await
+        .map_err(|e| UiError::new("analysis", e))?
+        .map_err(|e| match e {
+            dna_archaic::ArchaicError::MissingSprime => UiError::new("missing_sprime", e),
+            dna_archaic::ArchaicError::NoLiftover => UiError::new("no_liftover", e),
+            _ => UiError::new("analysis", e),
+        })
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -662,6 +680,7 @@ pub fn run() {
             save_pdf,
             print_page,
             cancel_imputation,
+            analyse_archaic,
         ])
         .run(tauri::generate_context!())
         .expect("error while running OfflineDNAAnalyzer");

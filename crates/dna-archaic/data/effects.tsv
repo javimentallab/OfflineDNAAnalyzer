@@ -1,0 +1,16 @@
+# Archaic variants with a studied effect, curated by hand for OfflineDNAAnalyzer.
+# Positions are GRCh37 (checked against dbSNP and the 1000 Genomes phase 3 sites); the
+# archaic allele was checked against the Sprime results (archaic allele and its match to the
+# Altai Neanderthal genome) and against 1000 Genomes (rare in Africa, common elsewhere).
+# Texts are in effects/<language>.tsv, one table per interface language.
+# Columns: id, genes (;), archaic (neanderthal|denisovan), categories (;), evidence
+# (good|fair|poor: replicated in independent studies | one study or partial | suggestive),
+# snps (rsid:chrom:pos:ref:alt:archaic allele, separated by ;, the best tag first),
+# references (label|doi, separated by ;).
+covid_chr3	LZTFL1;SLC6A20;CCR9;FYCO1;CXCR6	neanderthal	infection;immune	good	rs35044562:3:45909024:A:G:G;rs10490770:3:45864732:T:C:C;rs73064425:3:45901089:C:T:T	Zeberg & Pääbo 2020, Nature|10.1038/s41586-020-2818-3;Ellinghaus et al. 2020, NEJM|10.1056/NEJMoa2020283;COVID-19 Host Genetics Initiative 2021, Nature|10.1038/s41586-021-03767-x
+oas1	OAS1;OAS2;OAS3	neanderthal	infection;immune	good	rs1131476:12:113357209:G:A:G;rs10774671:12:113357193:G:A:G	Zeberg & Pääbo 2021, PNAS|10.1073/pnas.2026309118;Zhou et al. 2021, Nature Medicine|10.1038/s41591-021-01281-1;Wickenhagen et al. 2021, Science|10.1126/science.abj3624
+slc16a11	SLC16A11	neanderthal	metabolism	good	rs75493593:17:6945087:G:T:T;rs117767867:17:6946330:C:T:T	SIGMA Type 2 Diabetes Consortium 2014, Nature|10.1038/nature12828;Rusu et al. 2017, Cell|10.1016/j.cell.2017.06.011
+scn9a	SCN9A	neanderthal	pain	good	rs4369876:2:167129256:C:A:A;rs3750904:2:167055393:T:C:C;rs12478318:2:167133540:T:G:G	Zeberg et al. 2020, Current Biology|10.1016/j.cub.2020.06.045;Faux et al. 2023, Communications Biology|10.1038/s42003-023-05286-z
+pgr	PGR	neanderthal	reproduction	fair	rs1042838:11:100933412:C:A:A	Zeberg, Kelso & Pääbo 2020, Molecular Biology and Evolution|10.1093/molbev/msaa119
+tlr	TLR10;TLR1;TLR6	neanderthal	immune;allergy	fair	rs4129009:4:38774889:T:C:C	Dannemann, Andrés & Kelso 2016, American Journal of Human Genetics|10.1016/j.ajhg.2015.11.015;Deschamps et al. 2016, American Journal of Human Genetics|10.1016/j.ajhg.2015.11.014
+bnc2	BNC2	neanderthal	skin	fair	rs10962596:9:16792200:C:G:G;rs944207:9:16758710:G:A:A	Sankararaman et al. 2014, Nature|10.1038/nature12961;Vernot & Akey 2014, Science|10.1126/science.1245938;Dannemann & Kelso 2017, American Journal of Human Genetics|10.1016/j.ajhg.2017.09.010

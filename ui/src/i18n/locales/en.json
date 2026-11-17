@@ -134,7 +134,10 @@
     "imputation_panel": "The phased genomes of 2,504 people (5,008 haplotypes) from 1000 Genomes, one file per chromosome (about 15 GB to download). Only the variants with a frequency of at least 0.5 % are kept (about 3 GB): rarer ones cannot be deduced reliably.",
     "cpic": "The alleles of each gene involved in medicines, their function, the phenotype of each combination and the dose or alternative recommendation for each medicine.",
     "clinpgx_clinical": "Variant-medicine associations drawn from the scientific literature, with a level of evidence from 1A (in a clinical guideline) to 4 (a single case) and a text for each genotype.",
-    "dpwg": "The recommendations of the Dutch Pharmacogenetics Working Group: for each gene and medicine, what to do according to the phenotype or genotype. Downloaded from ClinPGx, which collects and annotates them."
+    "dpwg": "The recommendations of the Dutch Pharmacogenetics Working Group: for each gene and medicine, what to do according to the phenotype or genotype. Downloaded from ClinPGx, which collects and annotates them.",
+    "sprime": "Stretches of DNA of archaic origin found in present-day people of 19 non-African populations of 1000 Genomes and in Papuans, with every archaic allele and whether the Altai Neanderthal and Denisovan genomes carry it. About 860,000 positions.",
+    "archaic_vindija": "The genome of a Neanderthal woman from Vindija cave (Croatia), about 50,000 years old, read 30 times over. She belongs to the Neanderthal group closest to the one that mixed with modern humans. 50 GB to download; the program keeps only the positions where she differs from the reference and the stretches that can be read (about 200 MB).",
+    "archaic_denisova": "The genome of the Denisovan girl from Denisova cave (Siberia), from a finger bone, read 30 times over. 48 GB to download; the program keeps only the positions where she differs from the reference and the stretches that can be read (about 200 MB)."
   },
   "settings": {
     "title": "Settings",
@@ -259,7 +262,8 @@
     "base_not_in_folder": "That folder does not contain this database processed by OfflineDNAAnalyzer.",
     "no_panel": "Download the imputation panel first.",
     "no_liftover": "Your file is on another reference build: download its build equivalences first.",
-    "pdf": "The PDF could not be saved."
+    "pdf": "The PDF could not be saved.",
+    "missing_sprime": "Sprime is not installed: download it in Databases."
   },
   "classic_generic": {
     "not_tested": "Your file does not include this marker.",
@@ -445,7 +449,10 @@
     "imputation_panel": "Imputation panel (1000 Genomes)",
     "cpic": "CPIC: pharmacogenetics guidelines",
     "clinpgx_clinical": "ClinPGx: clinical annotations",
-    "dpwg": "DPWG: Dutch pharmacogenetics guidelines"
+    "dpwg": "DPWG: Dutch pharmacogenetics guidelines",
+    "sprime": "Sprime (archaic segments)",
+    "archaic_vindija": "Vindija 33.19 Neanderthal genome",
+    "archaic_denisova": "Denisova 3 genome"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -460,7 +467,10 @@
     "imputation_panel": "International Genome Sample Resource (1000 Genomes Project)",
     "cpic": "Clinical Pharmacogenetics Implementation Consortium",
     "clinpgx_clinical": "ClinPGx (formerly PharmGKB), Stanford University",
-    "dpwg": "Royal Dutch Pharmacists Association (KNMP), via ClinPGx"
+    "dpwg": "Royal Dutch Pharmacists Association (KNMP), via ClinPGx",
+    "sprime": "Browning, Browning, Zhou, Tucci & Akey (University of Washington), Mendeley Data",
+    "archaic_vindija": "Max Planck Institute for Evolutionary Anthropology (Leipzig)",
+    "archaic_denisova": "Max Planck Institute for Evolutionary Anthropology (Leipzig)"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -475,7 +485,10 @@
     "imputation_panel": "free use, no restrictions",
     "cpic": "CC0 (public domain)",
     "clinpgx_clinical": "CC BY-SA 4.0 (no selling)",
-    "dpwg": "CC BY-SA 4.0 (no selling)"
+    "dpwg": "CC BY-SA 4.0 (no selling)",
+    "sprime": "CC BY 4.0",
+    "archaic_vindija": "Free use (Fort Lauderdale principles)",
+    "archaic_denisova": "Free use (Fort Lauderdale principles)"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -491,7 +504,10 @@
     "imputation_panel": "deduces the positions your file does not read (analysis with imputation).",
     "cpic": "the alleles of each gene, your phenotype and the recommendations for each medicine.",
     "clinpgx_clinical": "what is known of each variant and medicine, with its level of evidence.",
-    "dpwg": "the Dutch guidelines' recommendation for each medicine according to your result."
+    "dpwg": "the Dutch guidelines' recommendation for each medicine according to your result.",
+    "sprime": "where your DNA has archaic stretches and how much of it comes from Neanderthals and Denisovans.",
+    "archaic_vindija": "whether a Neanderthal genome carries your archaic alleles.",
+    "archaic_denisova": "whether a Denisovan genome carries your archaic alleles."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -506,16 +522,19 @@
     "clinvar": "Health (variants and their classification) and Medicines (drug-response variants).",
     "clingen_validity": "Health (inheritance and gene-disease evidence in every result).",
     "orphanet": "Health (official disease names in your language).",
-    "genes": "Health and Medicines (which gene each variant falls in).",
-    "thousand_genomes": "Health and Medicines (frequencies for the reliability traffic light and placing files from another reference genome); later, Ancestry and Polygenic risk.",
+    "genes": "Health and Medicines (which gene each variant falls in). Also Neanderthal and Denisovan (genes inside your archaic stretches).",
+    "thousand_genomes": "Health and Medicines (frequencies for the reliability traffic light and placing files from another reference genome); later, Ancestry and Polygenic risk. Also Neanderthal and Denisovan (frequency of the archaic alleles and correction of the percentage).",
     "gnomad_exomes": "Health and Medicines (frequencies for the reliability traffic light).",
     "alphamissense": "Health (AlphaMissense tab, and its score in every result).",
     "cadd": "Health (CADD tab, and its score in every result).",
-    "liftover": "Health and Medicines (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense and CADD).",
-    "imputation_panel": "Health and Medicines (“Analyse with imputation”); later, the other sections.",
+    "liftover": "Health and Medicines (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense and CADD). Also Neanderthal and Denisovan (every archaic database is on GRCh37).",
+    "imputation_panel": "Health and Medicines (“Analyse with imputation”); later, the other sections. Also Neanderthal and Denisovan (comparison with the 1000 Genomes people at your positions).",
     "cpic": "Medicines (your genes, your phenotype and the recommendations for each medicine).",
     "clinpgx_clinical": "Medicines (ClinPGx tab).",
-    "dpwg": "Medicines (DPWG tab)."
+    "dpwg": "Medicines (DPWG tab).",
+    "sprime": "Neanderthal and Denisovan (percentage and archaic regions).",
+    "archaic_vindija": "Neanderthal and Denisovan (whether your archaic alleles are Neanderthal).",
+    "archaic_denisova": "Neanderthal and Denisovan (whether your archaic alleles are Denisovan)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -530,7 +549,10 @@
     "imputation_panel": "The 1000 Genomes Project built a catalogue of human genetic variation; its phased genotypes are the usual reference panel for imputation.",
     "cpic": "CPIC is an international consortium that facilitates the use of pharmacogenetic tests for patient care: it publishes peer-reviewed, evidence-based, freely available guidelines.",
     "clinpgx_clinical": "ClinPGx gathers knowledge about how genetic variation affects drug response: clinical annotations, guidelines and drug labels.",
-    "dpwg": "The KNMP Pharmacogenetics Working Group evaluates gene-drug interactions and publishes dose recommendations that pharmacists and doctors in the Netherlands use in practice."
+    "dpwg": "The KNMP Pharmacogenetics Working Group evaluates gene-drug interactions and publishes dose recommendations that pharmacists and doctors in the Netherlands use in practice.",
+    "sprime": "“Sprime results for 1000 Genomes non-African populations and SGDP Papuans”: output of Sprime, a method that finds introgressed archaic segments without needing the archaic genome (Browning et al. 2018, Cell 173:53).",
+    "archaic_vindija": "“A high-coverage Neandertal genome from Vindija Cave in Croatia” (Prüfer et al. 2017, Science 358:655). All data is made freely available.",
+    "archaic_denisova": "“A high-coverage genome sequence from an archaic Denisovan individual” (Meyer et al. 2012, Science 338:222), reprocessed with the Vindija genome."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -540,7 +562,13 @@
     "orphanet": "Rare diseases linked to the genes in your results, with their official Orphanet name and code.",
     "thousand_genomes": "Your variants in each gene and how common they are on each continent (1000 Genomes).",
     "gnomad": "Your variants in each gene and how common they are in each population (gnomAD exomes).",
-    "genes": "Where each gene of your results is on the genome (NCBI RefSeq)."
+    "genes": "Where each gene of your results is on the genome (NCBI RefSeq).",
+    "sprime": "Archaic stretches found by Sprime that you carry, and your approximate percentage of Neanderthal and Denisovan ancestry.",
+    "archaic_studies": "Archaic variants whose effect has been studied (COVID-19, diabetes, pain, skin…), with what your file reads. Table made for the program from the cited articles.",
+    "archaic_vindija": "What the Vindija 33.19 Neanderthal genome carries at your archaic alleles and at the studied variants.",
+    "archaic_denisova": "What the Denisova 3 genome carries at your archaic alleles and at the studied variants.",
+    "archaic_thousand_genomes": "How common the archaic alleles of the studied variants and of your archaic regions are on each continent (1000 Genomes).",
+    "archaic_genes": "The genes inside your archaic stretches and the studied variants (NCBI RefSeq)."
   },
   "prediction": {
     "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
@@ -687,6 +715,21 @@
       "title": "ClinPGx levels of evidence",
       "body": "ClinPGx grades each variant-medicine association from 1A to 4. 1A: it appears in a clinical guideline or the drug label. 1B: strong evidence without a guideline yet. 2A and 2B: moderate evidence. 3: a single study or conflicting results. 4: isolated cases.\n\nIn the program, 1A and 1B go to “Reliable”, 2A and 2B to “Some doubt”, and 3 and 4 to “Unreliable”.",
       "example": "The “Evidence 1A” tag on ClinPGx cards."
+    },
+    "archaic_ancestry": {
+      "title": "Neanderthal and Denisovan ancestry",
+      "body": "Between about 60,000 and 45,000 years ago, the modern humans who left Africa met Neanderthals, and later in Asia Denisovans, and had children with them. That is why everyone outside Africa has roughly 1-3 % of Neanderthal DNA, East Asians a little more than Europeans, and Papuans and some peoples of Asia also some Denisovan DNA. Africans have very little, which came back later through migrations.\n\nThe percentage the program gives is an approximation. It looks at the positions where Sprime found archaic alleles, counts how many of those alleles you carry, multiplies by the share of the genome covered by the archaic regions and corrects for the positions your file happens to read (a chip reads mostly common variants). The same is done with the 1000 Genomes people, so what matters most is the comparison: where you fall among the populations. Two people with 1.8 % and 2.1 % are not really different.\n\nYour particular archaic stretches are a lottery: each of us carries different pieces, and together present-day people still keep about 40 % of the Neanderthal genome.",
+      "example": "The Neanderthal card in the Sprime tab: «Neanderthal: 1.9 %», with the chart of the 1000 Genomes populations."
+    },
+    "introgression": {
+      "title": "Archaic stretches (introgression)",
+      "body": "When two groups mix, the children inherit long stretches of DNA from each one, and in every generation those stretches are cut into shorter pieces. An archaic stretch, or introgressed segment, is a piece of DNA that came from Neanderthals or Denisovans and is still in present-day people.\n\nSprime finds them by looking, in non-African populations, for groups of alleles that travel together, are absent in Africa and differ much more than usual from the rest of the human genome. Then it checks which archaic genome they match: if most of their alleles are in the Neanderthal genome, the stretch is Neanderthal; if they are in the Denisovan genome, Denisovan.\n\nWith a chip only a few positions of each stretch are read: when you carry the archaic allele at most of them, you probably carry that stretch, in one copy or in two (one from each parent).",
+      "example": "A region card in the Sprime tab, with its «Neanderthal» and «One copy» tags and the list of positions read."
+    },
+    "archaic_genomes": {
+      "title": "Archaic genomes",
+      "body": "From a few bones of Neanderthals and Denisovans, the Max Planck Institute in Leipzig has read their whole genome many times over. The Vindija 33.19 Neanderthal (Croatia, about 50,000 years old) belongs to the group closest to the one that mixed with our ancestors; the Denisova 3 girl (Siberia) is almost all we know of the Denisovans: a finger bone and a few teeth.\n\nComparing your archaic alleles with these genomes confirms where a stretch comes from. A stretch that matches neither well can come from another archaic group that has not been sequenced.\n\nNot every archaic version is harmful or useful: most have no visible effect. Some studied ones change the risk of severe COVID-19, of type 2 diabetes, pain sensitivity or skin colour, and they are in the «Studied variants» tab with their references.",
+      "example": "The Vindija 33.19 tab: «Vindija 33.19 carries 5 of your 5 archaic alleles in this region»."
     }
   },
   "crash": {
@@ -722,6 +765,10 @@
     "pharmacogenomics": {
       "title": "Genes and medicines",
       "desc": "How genes change the response to medicines, and what clinical guidelines recommend."
+    },
+    "archaic": {
+      "title": "Archaic ancestry",
+      "desc": "Archaic stretches in present-day people and the genomes of Neanderthals and Denisovans."
     }
   },
   "section_plan": {
@@ -953,5 +1000,181 @@
   },
   "pgx_population": {
     "Pediatric": "Children"
+  },
+  "archaic": {
+    "subtitle": "Roughly how much of your DNA comes from Neanderthals and Denisovans, the archaic stretches you carry and studied archaic variants with their effect.",
+    "search": "Search a gene, rsID or effect",
+    "tab_studies": "Studied variants",
+    "sprime_good": "Results with many positions read that agree with each other.",
+    "sprime_fair": "Results with few positions read, or that agree only in part.",
+    "sprime_poor": "One position, inconsistent readings or deduced: take them as a hint, not as a result.",
+    "studies_good": "Effects replicated in independent studies, read in your file.",
+    "studies_fair": "Effects from one study or only partly established, or read in a way that lowers confidence.",
+    "studies_poor": "Suggestive effects, or deduced positions with an effect that is not firm.",
+    "genome_good": "Positions this genome calls with quality, and regions where it shares most of your archaic alleles.",
+    "genome_fair": "Regions with few archaic alleles to compare, or where only half match.",
+    "genome_poor": "Regions with one archaic allele to compare or few matches.",
+    "genome_partial": "Only these chromosomes of this genome are installed: {{list}}.",
+    "genome_summary": "{{name}} carries {{matched}} of the {{compared}} archaic alleles of yours it can call ({{pct}}).",
+    "genome_region_headline": "{{name}} carries {{matched}} of your {{compared}} archaic alleles in this region.",
+    "genome_no_data": "{{count}} of your archaic alleles fall where {{name}} cannot be read.",
+    "genome_effect_has": "{{name}} carries the archaic version.",
+    "genome_effect_not": "{{name}} does not carry the archaic version here.",
+    "genome_col": "In {{name}}",
+    "carries_yes": "carries it",
+    "carries_no": "does not carry it",
+    "adds": "What it adds: {{what}}",
+    "approximate": "Approximate",
+    "estimate_title": {
+      "neanderthal": "Neanderthal: {{pct}}",
+      "denisovan": "Denisovan: {{pct}}"
+    },
+    "estimate_headline": {
+      "neanderthal": "About {{pct}} of your genome would come from Neanderthals. Everyone outside Africa has roughly 1-3 %.",
+      "denisovan": "About {{pct}} of your genome would come from Denisovans. Outside Oceania and parts of Asia it is usually below 0.5 %."
+    },
+    "estimate_sub": "± {{se}} · {{sites}} of {{total}} Sprime positions read",
+    "estimate_method": "How: you carry {{copies}} archaic alleles at {{sites}} positions; Sprime's regions cover {{covered}} of the genome; raw value {{raw}}.",
+    "corrected": {
+      "panel": "Corrected ×{{k}} for the positions your file reads, with the 1000 Genomes people measured at the same positions.",
+      "thousand_genomes": "Corrected ×{{k}} for the positions your file reads, with the 1000 Genomes frequencies.",
+      "none": "Not corrected for the positions your file reads (install 1000 Genomes or the imputation panel): it may be too high."
+    },
+    "percentile": "Higher than {{pct}} of the non-African 1000 Genomes people measured at your positions.",
+    "chart_panel": "You against the 1000 Genomes populations, measured at the same {{sites}} positions",
+    "chart_builtin": "1000 Genomes populations over {{sites}} positions (table shipped with the program; install the imputation panel to compare at your positions)",
+    "chart_label": "Your value against each population",
+    "chart_legend": "Line: 10 % to 90 % of the people; box: the middle half; tick: the median. Yellow: you.",
+    "chart_you": "You: {{pct}}",
+    "class": {
+      "neanderthal": "Neanderthal",
+      "denisovan": "Denisovan",
+      "unattributed": "Archaic, unattributed"
+    },
+    "class_of": {
+      "neanderthal": "Neanderthal",
+      "denisovan": "Denisovan",
+      "unattributed": "archaic"
+    },
+    "class_m": {
+      "neanderthal": "Neanderthal",
+      "denisovan": "Denisovan",
+      "unattributed": "archaic"
+    },
+    "copies_one": "One copy",
+    "copies_two": "Two copies",
+    "copies_none": "No copies",
+    "region_where": "Your stretch: {{span}} · Sprime region: {{region}}",
+    "region_headline": "You carry the archaic allele at {{archaic}} of the {{read}} positions read in this {{cls}} region.",
+    "archaic_allele": "archaic allele {{allele}}",
+    "sprime_score": "Sprime score",
+    "more_genes": "More genes in your stretch: {{list}}",
+    "found_in": "Found by Sprime in: {{list}}.",
+    "altai_match": "Of the region's {{sites}} archaic alleles, the Altai Neanderthal genome carries {{n}} and the Altai Denisovan {{d}} (of those it can call).",
+    "sites_title_one": "{{count}} position read in this region",
+    "sites_title_other": "{{count}} positions read in this region",
+    "col_archaic": "Archaic allele",
+    "col_altai_n": "Altai Neanderthal",
+    "col_altai_d": "Altai Denisovan",
+    "match": {
+      "match": "carries it",
+      "mismatch": "does not",
+      "notcomp": "no data"
+    },
+    "effect_none": "You do not carry the archaic version.",
+    "effect_one": "You carry one copy of the archaic version.",
+    "effect_two": "You carry two copies of the archaic version.",
+    "genes_nearby": "Genes of the region: {{list}}",
+    "category": {
+      "infection": "Infection",
+      "immune": "Immune system",
+      "metabolism": "Metabolism",
+      "pain": "Pain",
+      "reproduction": "Reproduction",
+      "allergy": "Allergy",
+      "skin": "Skin"
+    },
+    "reason": {
+      "many_sites": "Many positions read.",
+      "some_sites": "Few positions read.",
+      "few_sites": "Very few positions read.",
+      "small_error": "Small statistical error.",
+      "medium_error": "Moderate statistical error.",
+      "large_error": "Large statistical error compared with the value.",
+      "mostly_imputed": "Most positions were deduced by imputation (and imputation keeps only the deduced positions where you carry the alternative allele).",
+      "uncorrected": "Not corrected for the positions your file reads.",
+      "consistent": "The archaic allele appears at almost every position read.",
+      "partly_consistent": "The archaic allele appears at most positions read, not all.",
+      "inconsistent": "The archaic allele appears only at some positions read.",
+      "attributed": "Sprime's region matches clearly the Neanderthal or the Denisovan genome.",
+      "unattributed": "Archaic, but neither Altai genome fits clearly.",
+      "one_site": "Only one position read.",
+      "many_compared": "Many archaic alleles compared with this genome.",
+      "few_compared": "Few archaic alleles compared with this genome.",
+      "most_match": "The genome carries almost all of them.",
+      "half_match": "The genome carries about half of them.",
+      "few_match": "The genome carries few of them.",
+      "imputed": "Read from deduced positions.",
+      "evidence_good": "Effect replicated in independent studies.",
+      "evidence_fair": "Effect shown in one study, or archaic origin less clear.",
+      "evidence_poor": "Suggestive effect.",
+      "snps_disagree": "The positions of this variant disagree in your file.",
+      "imputed_excluded": "Only positions read count: imputation keeps just the deduced positions where you carry the alternative allele, which would inflate the percentage."
+    },
+    "gene_region": "You carry a {{cls}} stretch here ({{copies}}): {{span}}.",
+    "gene_effect": "Studied variant: {{title}}.",
+    "freq_effect": "How common the archaic allele is on each continent.",
+    "freq_region": "How common the archaic allele of this region is on each continent.",
+    "coverage_title": "What your file can say",
+    "coverage": "Your file reads {{read}} of Sprime's {{total}} archaic positions ({{pct}}).",
+    "coverage_regions": "{{cls}}: {{total}} regions in Sprime, {{read}} with positions in your file, {{carried}} carried.",
+    "coverage_absence": "Not finding an archaic region does not mean you lack it: your file reads only a small part of the positions.",
+    "coverage_unread": "Studied variants your file does not read: {{list}}.",
+    "coverage_unreadable": "Some known archaic variants cannot be read with a chip: the Denisovan EPAS1 haplotype of Tibetans (too rare in 1000 Genomes for Sprime to tag it) and the archaic HLA immune genes (Abi-Rached et al. 2011), whose alleles need special typing.",
+    "coverage_chip": "Chips read mostly common variants: the percentage is corrected for that, and archaic stretches with only rare alleles go unseen.",
+    "coverage_lifted": "Your file is on another version of the reference genome: its positions were moved to GRCh37 ({{placed}} placed).",
+    "coverage_imputed": "{{count}} archaic positions come from imputation (deduced).",
+    "pop": {
+      "CEU": "Utah (N & W European)",
+      "GBR": "British",
+      "FIN": "Finnish",
+      "IBS": "Iberian (Spain)",
+      "TSI": "Tuscan (Italy)",
+      "CHB": "Han Chinese (Beijing)",
+      "CHS": "Southern Han Chinese",
+      "CDX": "Dai Chinese",
+      "JPT": "Japanese (Tokyo)",
+      "KHV": "Kinh (Vietnam)",
+      "BEB": "Bengali (Bangladesh)",
+      "GIH": "Gujarati (Houston)",
+      "ITU": "Telugu (UK)",
+      "PJL": "Punjabi (Pakistan)",
+      "STU": "Sri Lankan Tamil (UK)",
+      "MXL": "Mexican (Los Angeles)",
+      "PUR": "Puerto Rican",
+      "CLM": "Colombian (Medellín)",
+      "PEL": "Peruvian (Lima)",
+      "YRI": "Yoruba (Nigeria)",
+      "LWK": "Luhya (Kenya)",
+      "GWD": "Gambian",
+      "MSL": "Mende (Sierra Leone)",
+      "ESN": "Esan (Nigeria)",
+      "ACB": "African Caribbean (Barbados)",
+      "ASW": "African American (SW USA)",
+      "Papuans": "Papuan (SGDP)"
+    },
+    "sprime_score_line": "Highest Sprime score of the region: {{score}} (Sprime keeps only segments above 150,000).",
+    "region_imputed_one": "Imputation also deduced {{count}} more position here; it does not count in the reliability.",
+    "region_imputed_other": "Imputation also deduced {{count}} more positions here; they do not count in the reliability."
+  },
+  "base_role_archaic": {
+    "sprime": "the archaic regions, the archaic alleles you carry and the approximate percentage.",
+    "archaic_vindija": "it checks your archaic alleles against a Neanderthal genome close to the one that mixed with our ancestors.",
+    "archaic_denisova": "it checks your archaic alleles against the Denisovan genome.",
+    "thousand_genomes": "how common each archaic allele is on each continent, and the correction of the percentage for the positions your file reads.",
+    "genes": "the genes inside your archaic stretches.",
+    "imputation_panel": "the 1000 Genomes people measured at your positions to compare you, and the deduction of positions in the analysis with imputation.",
+    "liftover": "moves your file to GRCh37, the build of every archaic database.",
+    "studies": "archaic variants with a studied effect, chosen for the program from the scientific articles, each with its references."
   }
 }

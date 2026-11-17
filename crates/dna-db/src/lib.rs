@@ -11,6 +11,7 @@ pub mod import;
 pub mod liftover;
 pub mod panel;
 pub mod store;
+pub mod archaic;
 
 pub use catalog::{Kind, Section, Source, SOURCES};
 pub use store::{Installed, Store};
