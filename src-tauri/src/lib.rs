@@ -48,6 +48,9 @@ struct AppState {
     impute_lock: tokio::sync::Mutex<()>,
     file_name: Mutex<Option<String>>,
     jobs: Mutex<HashMap<String, Arc<AtomicBool>>>,
+    /// A relative's file opened for the kinship comparison (Extras), and its name. Only in
+    /// memory, never saved.
+    relative: Mutex<Option<(Arc<Genome>, String)>>,
 }
 
 /// Errors reach the interface as a code it can translate, plus the technical detail.
@@ -252,6 +255,7 @@ fn close_dna(st: State<AppState>) {
     *st.imputed.lock().unwrap() = None;
     *st.imputed_prs.lock().unwrap() = None;
     *st.file_name.lock().unwrap() = None;
+    *st.relative.lock().unwrap() = None;
 }
 
 #[derive(Serialize)]
@@ -676,6 +680,73 @@ async fn analyse_polygenic(app: AppHandle, st: State<'_, AppState>, lang: String
         })
 }
 
+fn extras_error(e: dna_extras::ExtrasError) -> UiError {
+    match e {
+        dna_extras::ExtrasError::Kinship(dna_extras::kinship::KinshipError::NoLiftover) => UiError::new("no_liftover", e),
+        dna_extras::ExtrasError::Kinship(dna_extras::kinship::KinshipError::NoOverlap) => UiError::new("no_overlap", e),
+        _ => UiError::new("analysis", e),
+    }
+}
+
+/// Extras: consanguinity, sex chromosomes, imputation, ClinVar changes and, when a
+/// relative's file is open, the kinship comparison.
+#[tauri::command]
+async fn analyse_extras(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_extras::ExtrasReport> {
+    let read = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
+    let imp = if imputed { Some(imputed_genome(&app, &st).await?) } else { None };
+    let relative = st.relative.lock().unwrap().clone();
+    let store = st.store();
+    tauri::async_runtime::spawn_blocking(move || {
+        let mut r = dna_extras::analyse(&read, imp.as_deref(), &store, &lang)?;
+        if let Some((other, _)) = relative {
+            r.kinship = dna_extras::compare(&read, &other, &store).ok();
+        }
+        Ok::<_, dna_extras::ExtrasError>(r)
+    })
+    .await
+    .map_err(|e| UiError::new("analysis", e))?
+    .map_err(extras_error)
+}
+
+#[derive(Serialize)]
+struct RelativeOpened {
+    file_name: String,
+    summary: Summary,
+    kinship: dna_extras::kinship::KinshipReport,
+}
+
+/// Open a relative's file and compare it with the open one. It stays in memory only.
+#[tauri::command]
+async fn open_relative(st: State<'_, AppState>, path: String) -> R<RelativeOpened> {
+    let you = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
+    let p = PathBuf::from(&path);
+    let other = tauri::async_runtime::spawn_blocking(move || Genome::open(&p))
+        .await
+        .map_err(|e| UiError::new("read", e))?
+        .map_err(|e| match e {
+            dna_core::ReadError::UnknownFormat => UiError::new("unknown_format", e),
+            dna_core::ReadError::NoGenotypes => UiError::new("no_genotypes", e),
+            _ => UiError::new("read", e),
+        })?;
+    let other = Arc::new(other);
+    let store = st.store();
+    let o2 = other.clone();
+    let kinship = tauri::async_runtime::spawn_blocking(move || dna_extras::compare(&you, &o2, &store))
+        .await
+        .map_err(|e| UiError::new("analysis", e))?
+        .map_err(extras_error)?;
+    let file_name = Path::new(&path).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    let summary = other.summary();
+    *st.relative.lock().unwrap() = Some((other, file_name.clone()));
+    Ok(RelativeOpened { file_name, summary, kinship })
+}
+
+/// Forget the relative's file.
+#[tauri::command]
+fn close_relative(st: State<AppState>) {
+    *st.relative.lock().unwrap() = None;
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -703,6 +774,7 @@ pub fn run() {
                 impute_lock: tokio::sync::Mutex::new(()),
                 file_name: Mutex::new(None),
                 jobs: Mutex::new(HashMap::new()),
+                relative: Mutex::new(None),
             });
             Ok(())
         })
@@ -731,6 +803,9 @@ pub fn run() {
             print_page,
             cancel_imputation,
             analyse_polygenic,
+            analyse_extras,
+            open_relative,
+            close_relative,
         ])
         .run(tauri::generate_context!())
         .expect("error while running OfflineDNAAnalyzer");

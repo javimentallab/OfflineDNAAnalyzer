@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/dna-core", "crates/dna-db", "crates/dna-health", "crates/dna-impute", "src-tauri", "crates/dna-polygenic"]
+members = ["crates/dna-core", "crates/dna-db", "crates/dna-health", "crates/dna-impute", "src-tauri", "crates/dna-polygenic", "crates/dna-extras"]
 
 [workspace.package]
 version = "0.1.0"
@@ -15,6 +15,7 @@ dna-db = { path = "crates/dna-db" }
 dna-health = { path = "crates/dna-health" }
 dna-impute = { path = "crates/dna-impute" }
 dna-polygenic = { path = "crates/dna-polygenic" }
+dna-extras = { path = "crates/dna-extras" }
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = "=1.0.154"
 thiserror = "=2.0.21"

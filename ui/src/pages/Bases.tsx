@@ -23,7 +23,7 @@ const KINDS = ["clinical", "genes_diseases", "pharmacogenomics", "frequencies", 
 /// Every analysis of the program, in menu order.
 export const SECTIONS = ["health", "drugs", "polygenic", "traits", "ancestry", "ancient", "history", "archaic", "haplogroups", "extras"];
 /// Analyses already available.
-const READY = ["health", "polygenic"];
+const READY = ["health", "polygenic", "extras"];
 /// Folders of the filter: every analysis plus the imputation panel.
 const FOLDERS = [...SECTIONS, "imputation"];
 

@@ -61,6 +61,8 @@ pub enum Importer {
     Dpwg,
     /// PGS Catalog scores, their metadata and the 1000 Genomes sample list.
     PgsCatalog,
+    /// HapMap II genetic map (centimorgans per position), `.tar.gz` of text files.
+    GeneticMap,
 }
 
 impl Importer {
@@ -78,6 +80,7 @@ impl Importer {
             Importer::ClinPgxClinical => 1,
             Importer::Dpwg => 1,
             Importer::PgsCatalog => 1,
+            Importer::GeneticMap => 1,
         }
     }
 
@@ -132,7 +135,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "clinvar_grch37",
         kind: Kind::Clinical,
-        used_in: &[Section::Health, Section::Drugs],
+        used_in: &[Section::Health, Section::Drugs, Section::Extras],
         later_in: &[],
         name: "ClinVar (GRCh37)",
         publisher: "NCBI, U.S. National Library of Medicine",
@@ -153,7 +156,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "clinvar_grch38",
         kind: Kind::Clinical,
-        used_in: &[Section::Health, Section::Drugs],
+        used_in: &[Section::Health, Section::Drugs, Section::Extras],
         later_in: &[],
         name: "ClinVar (GRCh38)",
         publisher: "NCBI, U.S. National Library of Medicine",
@@ -199,7 +202,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "thousand_genomes",
         kind: Kind::Frequencies,
-        used_in: &[Section::Health, Section::Drugs],
+        used_in: &[Section::Health, Section::Drugs, Section::Extras],
         later_in: &[Section::Ancestry],
         name: "1000 Genomes",
         publisher: "International Genome Sample Resource",
@@ -257,8 +260,8 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "imputation_panel",
         kind: Kind::Imputation,
-        used_in: &[Section::Health, Section::Drugs, Section::Polygenic],
-        later_in: &[Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Extras],
+        later_in: &[Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups],
         name: "1000 Genomes phased haplotypes",
         publisher: "International Genome Sample Resource",
         url: PANEL_PARTS[0],
@@ -367,6 +370,28 @@ pub const SOURCES: &[Source] = &[
         language: None,
         parts: PGS_PARTS,
     },
+    Source {
+        id: "genetic_map",
+        kind: Kind::GenomeReference,
+        used_in: &[Section::Extras],
+        later_in: &[],
+        name: "HapMap II genetic map (GRCh37)",
+        publisher: "International HapMap Project, via NCBI",
+        url: "https://ftp.ncbi.nlm.nih.gov/hapmap/recombination/2011-01_phaseII_B37/genetic_map_HapMapII_GRCh37.tar.gz",
+        md5_url: None,
+        homepage: "https://ftp.ncbi.nlm.nih.gov/hapmap/recombination/2011-01_phaseII_B37/",
+        licence: "Public domain (HapMap data release)",
+        licence_note: None,
+        approx_download_mb: 38,
+        approx_disk_mb: 12,
+        importer: Importer::GeneticMap,
+        probe: VersionProbe::LastModified,
+        required: false,
+        // On GRCh37, but files on other builds are moved there first: it serves them all.
+        build: None,
+        language: None,
+        parts: &[],
+    },
 ];
 
 const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Source {
@@ -398,8 +423,8 @@ const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: 
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health, Section::Drugs, Section::Polygenic],
-        later_in: &[Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Extras],
+        later_in: &[Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups],
         name: "UCSC liftOver chains",
         publisher: "UCSC Genome Browser",
         url,

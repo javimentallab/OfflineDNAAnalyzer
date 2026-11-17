@@ -180,7 +180,7 @@ impl Store {
         let mut m = self.manifest();
         m.bases.remove(id);
         self.save(&m)?;
-        for p in [self.db_path(id), self.table_path(id), self.sidecar_path(id), self.download_path(id), self.download_path(id).with_extension("part")] {
+        for p in [self.db_path(id), self.table_path(id), self.sidecar_path(id), self.download_path(id), self.download_path(id).with_extension("part"), crate::clinvar_history::previous_path(self, id)] {
             if p.exists() {
                 std::fs::remove_file(p)?;
             }
@@ -209,7 +209,7 @@ impl Store {
         let new_dir = folder.map(Path::to_path_buf).unwrap_or_else(|| self.root.join("bases"));
         std::fs::create_dir_all(&new_dir)?;
         if old_dir != new_dir {
-            for name in [Self::file_name(id), format!("{id}.json")] {
+            for name in [Self::file_name(id), format!("{id}.json"), format!("{id}.previous.sqlite")] {
                 let a = old_dir.join(&name);
                 if a.exists() {
                     move_file(&a, &new_dir.join(&name))?;

@@ -125,11 +125,18 @@ pub fn import(
         Importer::ClinPgxClinical => crate::clinpgx::import_clinical(&mut conn, downloaded)?,
         Importer::Dpwg => crate::clinpgx::import_dpwg(&mut conn, downloaded)?,
         Importer::PgsCatalog => crate::pgs::import(&mut conn, all_parts, on_progress, cancelled)?,
+        Importer::GeneticMap => crate::genetic_map::import(&mut conn, downloaded)?,
         _ => unreachable!("tables are handled above"),
     };
     conn.execute("INSERT INTO meta VALUES('source', ?1), ('version', ?2)", params![s.id, version])?;
     conn.execute_batch("ANALYZE; VACUUM;")?;
     drop(conn);
+    // A new ClinVar version: keep what the old one said, to show what changed (Extras).
+    if s.importer == Importer::ClinVar && final_path.exists() {
+        if let Some(old) = store.installed(s.id).filter(|o| o.version != version) {
+            let _ = crate::clinvar_history::snapshot(&final_path, &old.version, &tmp, version, downloaded, &crate::clinvar_history::previous_path(store, s.id));
+        }
+    }
     if final_path.exists() {
         std::fs::remove_file(&final_path)?;
     }

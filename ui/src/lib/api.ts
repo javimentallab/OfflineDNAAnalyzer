@@ -45,6 +45,8 @@ export interface SavedAnalysis {
   drugs: DrugsReport | null;
   /** Missing in analyses saved before the polygenic section existed. */
   polygenic?: PolygenicReport | null;
+  extras?: ExtrasReport | null;
+  extrasMode?: "normal" | "imputed";
 }
 
 export interface Settings {
@@ -471,8 +473,166 @@ export const api = {
   savePdf: (path: string) => invoke<void>("save_pdf", { path }),
   printPage: () => invoke<void>("print_page"),
   cancelImputation: () => invoke<void>("cancel_imputation"),
+  analyseExtras: (lang: string, imputed: boolean) => invoke<ExtrasReport>("analyse_extras", { lang, imputed }),
+  openRelative: (path: string) => invoke<RelativeOpened>("open_relative", { path }),
+  closeRelative: () => invoke<void>("close_relative"),
   onImputeProgress: (cb: (p: { done: number; total: number }) => void): Promise<UnlistenFn> =>
     listen<{ done: number; total: number }>("impute-progress", (e) => cb(e.payload)),
   onBaseProgress: (cb: (p: BaseProgress) => void): Promise<UnlistenFn> =>
     listen<BaseProgress>("base-progress", (e) => cb(e.payload)),
 };
+
+// Extras: consanguinity, sex chromosomes, kinship, imputation, ClinVar changes.
+export interface RohTract {
+  chrom: string;
+  chrom_index: number;
+  start: number;
+  end: number;
+  length_mb: number;
+  length_cm: number;
+  markers: number;
+  hets: number;
+  density: number;
+  lod: number | null;
+  reliability: Reliability;
+  reasons: string[];
+}
+
+export interface RohReport {
+  tracts: RohTract[];
+  markers: number;
+  total_mb: number;
+  total_cm: number;
+  froh: number;
+  f_long: number;
+  longest_cm: number;
+  estimate: "none" | "distant" | "first_cousins_once_removed" | "first_cousins" | "second_degree" | "first_degree";
+  estimate_reliability: Reliability;
+  lod_available: boolean;
+  map_real: boolean;
+}
+
+export interface SexFinding {
+  kind: string;
+  reliability: Reliability;
+}
+
+export interface SexReport {
+  x_called: number;
+  x_het: number;
+  x_het_rate: number;
+  x_haploid: number;
+  y_total: number;
+  y_called: number;
+  y_rate: number;
+  autosomal_het_rate: number;
+  findings: SexFinding[];
+}
+
+export interface IbdSegment {
+  chrom: string;
+  chrom_index: number;
+  start: number;
+  end: number;
+  length_cm: number;
+  length_mb: number;
+  markers: number;
+  informative: number | null;
+  kind: "half" | "full";
+  reliability: Reliability;
+  reasons: string[];
+}
+
+export interface KinshipReport {
+  markers: number;
+  discordant: number;
+  kinship: number;
+  ibs0: number;
+  segments: IbdSegment[];
+  total_cm: number;
+  count: number;
+  longest_cm: number;
+  full_cm: number;
+  relationship: string;
+  alternatives: string[];
+  reliability: Reliability;
+  reasons: string[];
+  map_real: boolean;
+  frequencies: boolean;
+  on_grch37: boolean;
+}
+
+export interface ImputationChrom {
+  chrom: string;
+  chrom_index: number;
+  read: number;
+  good: number;
+  fair: number;
+  poor: number;
+}
+
+export interface ImputationReport {
+  done: boolean;
+  read: number;
+  deduced: number;
+  good: number;
+  fair: number;
+  poor: number;
+  chroms: ImputationChrom[];
+}
+
+export interface ClinvarClass {
+  category: Category;
+  stars: number;
+}
+
+export interface ClinvarChange {
+  variation_id: number | null;
+  rsid: number | null;
+  chrom: string;
+  pos: number;
+  reference: string;
+  alternate: string;
+  genes: string[];
+  conditions: ConditionName[];
+  genotype: string;
+  zygosity: "heterozygous" | "homozygous" | "hemizygous";
+  imputed: number | null;
+  kind: "more_serious" | "less_serious" | "reclassified" | "review" | "new" | "left";
+  before: ClinvarClass | null;
+  after: ClinvarClass | null;
+  outside: "benign" | "likely_benign" | "benign_likely_benign" | "uncertain" | "other" | "withdrawn" | null;
+  outside_stars: number | null;
+  reliability: Reliability;
+  reasons: Reason[];
+}
+
+export interface ClinvarChanges {
+  available: boolean;
+  source: string;
+  previous_version: string;
+  current_version: string;
+  before_count: number;
+  after_count: number;
+  changes: ClinvarChange[];
+}
+
+export interface ExtrasReport {
+  build: Build;
+  chip: boolean;
+  on_grch37: boolean;
+  map_real: boolean;
+  roh: RohReport;
+  sex: SexReport;
+  imputation: ImputationReport;
+  clinvar: ClinvarChanges;
+  kinship: KinshipReport | null;
+  bases_used: { id: string; version: string }[];
+  imputed_positions: number;
+}
+
+export interface RelativeOpened {
+  file_name: string;
+  summary: Summary;
+  kinship: KinshipReport;
+}
