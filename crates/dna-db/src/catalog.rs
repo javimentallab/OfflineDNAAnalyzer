@@ -42,6 +42,8 @@ pub enum Kind {
     Archaic,
     /// Published associations between variants and traits (genome-wide studies).
     Associations,
+    /// Genomes of ancient people, with their date and place.
+    AncientGenomes,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
@@ -73,6 +75,8 @@ pub enum Importer {
     ArchaicGenome,
     /// NHGRI-EBI GWAS Catalog associations (zip with one tab-separated file).
     GwasCatalog,
+    /// Allen Ancient DNA Resource: annotations, people, positions and genotypes (see `aadr`).
+    Aadr,
 }
 
 impl Importer {
@@ -94,6 +98,7 @@ impl Importer {
             Importer::Sprime => 1,
             Importer::ArchaicGenome => 1,
             Importer::GwasCatalog => 1,
+            Importer::Aadr => 1,
         }
     }
 
@@ -111,6 +116,9 @@ pub enum VersionProbe {
     Md5FileDate,
     /// The HTTP `Last-Modified` header.
     LastModified,
+    /// The latest release of a Harvard Dataverse dataset (see `DATAVERSE`): its files are
+    /// looked up there, so an update downloads the new ones.
+    Dataverse,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -273,8 +281,8 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "imputation_panel",
         kind: Kind::Imputation,
-        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Archaic, Section::Extras],
-        later_in: &[Section::Ancestry, Section::Ancient, Section::History, Section::Haplogroups],
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Archaic, Section::Extras, Section::Ancient],
+        later_in: &[Section::Ancestry, Section::History, Section::Haplogroups],
         name: "1000 Genomes phased haplotypes",
         publisher: "International Genome Sample Resource",
         url: PANEL_PARTS[0],
@@ -447,6 +455,27 @@ pub const SOURCES: &[Source] = &[
         language: None,
         parts: &[],
     },
+    Source {
+        id: "aadr",
+        kind: Kind::AncientGenomes,
+        used_in: &[Section::Ancient],
+        later_in: &[Section::History],
+        name: "Allen Ancient DNA Resource (AADR), 1240K",
+        publisher: "Swapan Mallick and David Reich (Harvard Medical School), via Harvard Dataverse",
+        url: AADR_PARTS[0],
+        md5_url: None,
+        homepage: "https://doi.org/10.7910/DVN/FFIDCW",
+        licence: "CC0 1.0 (cite the AADR and the original papers)",
+        licence_note: None,
+        approx_download_mb: 7210,
+        approx_disk_mb: 7140,
+        importer: Importer::Aadr,
+        probe: VersionProbe::Dataverse,
+        required: true,
+        build: None,
+        language: None,
+        parts: AADR_PARTS,
+    },
     archaic_genome("archaic_vindija", "Vindija 33.19 Neanderthal genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", VINDIJA_PARTS, 50505),
     archaic_genome("archaic_denisova", "Denisova 3 genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", DENISOVA_PARTS, 48494),
 ];
@@ -476,6 +505,29 @@ const fn archaic_genome(id: &'static str, name: &'static str, homepage: &'static
         parts,
     }
 }
+
+/// Datasets on Harvard Dataverse: source id, dataset DOI and, for each part (same order as
+/// `parts`), the end of its file name (after the release prefix such as `v66.p1_`) and the
+/// MD5 of the pinned release, used when Dataverse cannot be asked for the latest one.
+pub const DATAVERSE: &[(&str, &str, &[(&str, &str)])] = &[(
+    "aadr",
+    "doi:10.7910/DVN/FFIDCW",
+    &[
+        ("_1240K.aadr.PUB.anno", "a2db1ac16f0f3558ed66fb251e1d5c7d"),
+        ("_1240K.aadr.patch.PUB.ind", "19a434ac954bcd10dbb8dba1d1188a09"),
+        ("_1240K.aadr.patch.PUB.snp", "50f66178fc81b8aa087cc4b135317e59"),
+        ("_1240K.aadr.patch.PUB.geno", "5ea1d2675a271c81e55b8f8b08b3ff3b"),
+    ],
+)];
+
+/// AADR v66.p1 (Dataverse version 14.0, 8 June 2026), 1240K set: annotations, people,
+/// positions, genotypes (order used by the importer, see `aadr`).
+const AADR_PARTS: &[&str] = &[
+    "https://dataverse.harvard.edu/api/access/datafile/13994515",
+    "https://dataverse.harvard.edu/api/access/datafile/13994513",
+    "https://dataverse.harvard.edu/api/access/datafile/13994514",
+    "https://dataverse.harvard.edu/api/access/datafile/13994829",
+];
 
 /// Sprime results, one archive per population, in the order of `archaic::SPRIME_POPS`.
 const SPRIME_PARTS: &[&str] = &[
@@ -531,8 +583,8 @@ const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: 
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Archaic, Section::Extras],
-        later_in: &[Section::Ancestry, Section::Ancient, Section::History, Section::Haplogroups],
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Archaic, Section::Extras, Section::Ancient],
+        later_in: &[Section::Ancestry, Section::History, Section::Haplogroups],
         name: "UCSC liftOver chains",
         publisher: "UCSC Genome Browser",
         url,

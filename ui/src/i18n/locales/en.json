@@ -140,7 +140,8 @@
     "sprime": "Stretches of DNA of archaic origin found in present-day people of 19 non-African populations of 1000 Genomes and in Papuans, with every archaic allele and whether the Altai Neanderthal and Denisovan genomes carry it. About 860,000 positions.",
     "archaic_vindija": "The genome of a Neanderthal woman from Vindija cave (Croatia), about 50,000 years old, read 30 times over. She belongs to the Neanderthal group closest to the one that mixed with modern humans. 50 GB to download; the program keeps only the positions where she differs from the reference and the stretches that can be read (about 200 MB).",
     "archaic_denisova": "The genome of the Denisovan girl from Denisova cave (Siberia), from a finger bone, read 30 times over. 48 GB to download; the program keeps only the positions where she differs from the reference and the stretches that can be read (about 200 MB).",
-    "gwas_catalog": "Published associations from genome-wide studies (GWAS) between a variant and a trait or disease: the associated allele, p-value, effect size and study. The program uses only traits that are not diseases: appearance, senses, sleep, coffee, alcohol…"
+    "gwas_catalog": "Published associations from genome-wide studies (GWAS) between a variant and a trait or disease: the associated allele, p-value, effect size and study. The program uses only traits that are not diseases: appearance, senses, sleep, coffee, alcohol…",
+    "aadr": "Thousands of ancient and present-day genomes, with the date, place and group of each person, read at the same 1.23 million positions (the “1240K” set). Compiled and kept up to date by David Reich's laboratory, which processes the data of every paper again in the same way. About 7 GB to download; the program keeps the annotations, the positions and the genotype file as they are, and computes once the principal components to compare genomes (about 7.2 GB in all; the processing takes a few minutes)."
   },
   "settings": {
     "title": "Settings",
@@ -268,7 +269,8 @@
     "pdf": "The PDF could not be saved.",
     "missing_scores": "Download the PGS Catalog first.",
     "no_overlap": "The two files have too few positions in common to be compared.",
-    "missing_sprime": "Sprime is not installed: download it in Databases."
+    "missing_sprime": "Sprime is not installed: download it in Databases.",
+    "missing_aadr": "The AADR is not installed: download it in Databases."
   },
   "classic_generic": {
     "not_tested": "Your file does not include this marker.",
@@ -460,7 +462,8 @@
     "sprime": "Sprime (archaic segments)",
     "archaic_vindija": "Vindija 33.19 Neanderthal genome",
     "archaic_denisova": "Denisova 3 genome",
-    "gwas_catalog": "GWAS Catalog"
+    "gwas_catalog": "GWAS Catalog",
+    "aadr": "Allen Ancient DNA Resource (AADR)"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -481,7 +484,8 @@
     "sprime": "Browning, Browning, Zhou, Tucci & Akey (University of Washington), Mendeley Data",
     "archaic_vindija": "Max Planck Institute for Evolutionary Anthropology (Leipzig)",
     "archaic_denisova": "Max Planck Institute for Evolutionary Anthropology (Leipzig)",
-    "gwas_catalog": "EMBL-EBI and the U.S. National Human Genome Research Institute (NHGRI)"
+    "gwas_catalog": "EMBL-EBI and the U.S. National Human Genome Research Institute (NHGRI)",
+    "aadr": "Swapan Mallick and David Reich (Harvard Medical School), Harvard Dataverse"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -502,7 +506,8 @@
     "sprime": "CC BY 4.0",
     "archaic_vindija": "Free use (Fort Lauderdale principles)",
     "archaic_denisova": "Free use (Fort Lauderdale principles)",
-    "gwas_catalog": "EMBL-EBI Terms of Use"
+    "gwas_catalog": "EMBL-EBI Terms of Use",
+    "aadr": "CC0 1.0 (citing the AADR and the original papers is requested)"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -524,7 +529,8 @@
     "sprime": "where your DNA has archaic stretches and how much of it comes from Neanderthals and Denisovans.",
     "archaic_vindija": "whether a Neanderthal genome carries your archaic alleles.",
     "archaic_denisova": "whether a Denisovan genome carries your archaic alleles.",
-    "gwas_catalog": "other traits linked to your variants in published studies (own tab)."
+    "gwas_catalog": "other traits linked to your variants in published studies (own tab).",
+    "aadr": "the ancient people, with their date and place, your DNA is compared with."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -544,8 +550,8 @@
     "gnomad_exomes": "Health and Medicines (frequencies for the reliability traffic light).",
     "alphamissense": "Health (AlphaMissense tab, and its score in every result).",
     "cadd": "Health (CADD tab, and its score in every result).",
-    "liftover": "Health, Medicines, Polygenic risk, Traits, Neanderthal and Denisovan, and Extras (placing your file on GRCh37, the build of 1000 Genomes, gnomAD, AlphaMissense, CADD, the polygenic scores, the GWAS Catalog, the archaic databases and the genetic map).",
-    "imputation_panel": "Health, Medicines, Traits and Extras (“Analyse with imputation”), Polygenic risk (the reference people of every score, and the imputation) and Neanderthal and Denisovan (comparison with the 1000 Genomes people at your positions); later, the other sections.",
+    "liftover": "Health, Medicines, Polygenic risk, Traits, Ancient populations, Neanderthal and Denisovan, and Extras (placing your file on GRCh37, the build of 1000 Genomes, gnomAD, AlphaMissense, CADD, the polygenic scores, the GWAS Catalog, the AADR, the archaic databases and the genetic map).",
+    "imputation_panel": "Health, Medicines, Traits, Ancient populations and Extras (“Analyse with imputation”), Polygenic risk (the reference people of every score, and the imputation) and Neanderthal and Denisovan (comparison with the 1000 Genomes people at your positions); later, the other sections.",
     "cpic": "Medicines (your genes, your phenotype and the recommendations for each medicine).",
     "clinpgx_clinical": "Medicines (ClinPGx tab).",
     "dpwg": "Medicines (DPWG tab).",
@@ -554,7 +560,8 @@
     "sprime": "Neanderthal and Denisovan (percentage and archaic regions).",
     "archaic_vindija": "Neanderthal and Denisovan (whether your archaic alleles are Neanderthal).",
     "archaic_denisova": "Neanderthal and Denisovan (whether your archaic alleles are Denisovan).",
-    "gwas_catalog": "Traits (“GWAS Catalog” tab: other traits linked to your variants)."
+    "gwas_catalog": "Traits (“GWAS Catalog” tab: other traits linked to your variants).",
+    "aadr": "Ancient populations (three-component model and the ancient people most like you). Later, Your traits in history (how common each allele was by period and region)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -575,7 +582,8 @@
     "sprime": "“Sprime results for 1000 Genomes non-African populations and SGDP Papuans”: output of Sprime, a method that finds introgressed archaic segments without needing the archaic genome (Browning et al. 2018, Cell 173:53).",
     "archaic_vindija": "“A high-coverage Neandertal genome from Vindija Cave in Croatia” (Prüfer et al. 2017, Science 358:655). All data is made freely available.",
     "archaic_denisova": "“A high-coverage genome sequence from an archaic Denisovan individual” (Meyer et al. 2012, Science 338:222), reprocessed with the Vindija genome.",
-    "gwas_catalog": "A manually curated collection of all published genome-wide association studies assaying at least 100,000 SNPs, and all SNP-trait associations with p-values < 1.0 × 10⁻⁵."
+    "gwas_catalog": "A manually curated collection of all published genome-wide association studies assaying at least 100,000 SNPs, and all SNP-trait associations with p-values < 1.0 × 10⁻⁵.",
+    "aadr": "“The Allen Ancient DNA Resource (AADR) seeks to provide a publicly available, uniformly curated dataset that is maximally useful for scientists carrying out analyses of population history and natural selection. The dataset consists of thousands of ancient and present-day individuals genotyped at up to an expanded set of 2 million positions in the genome” (Mallick et al. 2024, Scientific Data 11:182; release v66.p1 on Harvard Dataverse)."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -593,7 +601,8 @@
     "archaic_vindija": "What the Vindija 33.19 Neanderthal genome carries at your archaic alleles and at the studied variants.",
     "archaic_denisova": "What the Denisova 3 genome carries at your archaic alleles and at the studied variants.",
     "archaic_thousand_genomes": "How common the archaic alleles of the studied variants and of your archaic regions are on each continent (1000 Genomes).",
-    "archaic_genes": "The genes inside your archaic stretches and the studied variants (NCBI RefSeq)."
+    "archaic_genes": "The genes inside your archaic stretches and the studied variants (NCBI RefSeq).",
+    "aadr": "How alike your DNA is to thousands of ancient people of the AADR: the three-component model of European prehistory and the ancient groups and people most like you, with their period and place."
   },
   "prediction": {
     "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
@@ -825,6 +834,21 @@
       "title": "Effect size: OR and beta",
       "body": "The OR (odds ratio) compares people who carry the allele with those who do not: an OR of 1.3 means the odds of the trait are 30% higher for each copy; an OR of 1 means no effect.\n\nThe beta (β) is used with continuous measures such as hours of sleep or cups of coffee: how much the measure changes, in the study's units, for each copy of the allele. Its sign says whether it goes up or down.\n\nA small effect can be very certain (measured in millions of people) and still say little about one person.",
       "example": "“OR 1.35” or “β +0.05” in the studies of each card."
+    },
+    "ancient_dna": {
+      "title": "Ancient DNA",
+      "body": "DNA taken from the bones and teeth of people who lived hundreds or thousands of years ago. It arrives broken into short pieces and chemically damaged, so for many people only part of the positions can be read and, at each one, a single copy chosen at random (“pseudo-haploid”). The AADR gathers thousands of these genomes, published in hundreds of papers, all processed in the same way and with the date (radiocarbon or archaeological context) and the place of each person.\n\nThat is why every comparison says how many positions it used, and those with very few positions or with quality warnings go under “Unreliable”.",
+      "example": "In Ancient populations, every person card: “Positions compared” and “Quality (AADR)”."
+    },
+    "ancient_affinity": {
+      "title": "Genetic distance to an ancient person",
+      "body": "To compare your DNA with thousands of ancient genomes, the program uses a map of human genetic variation: the principal components of the present-day people of the AADR (Patterson et al. 2006). Each component is a direction in which populations differ (Africa against the rest, East Asia against Europe, north against south of Europe…). You and every ancient person are placed on that map with the positions each of you has, and the program measures the distance between you: the lower, the more alike.\n\nIt is a relative comparison: it ranks the ancient people from most to least like you; it is not a percentage of kinship. And resembling is not descending: sharing ancestors with someone from 3,000 years ago does not make them your ancestor.",
+      "example": "“Genetic distance: 6.5” and the rank in the list."
+    },
+    "three_components": {
+      "title": "Three-component model",
+      "body": "Present-day Europeans descend mostly from three ancient populations: the hunter-gatherers who lived in Europe after the last Ice Age, the farmers who came from Anatolia about 8,500 years ago and the steppe herders who spread about 5,000 years ago (Haak et al. 2015). The program works out which mixture of the three explains your DNA best.\n\nIt is a simplification: it leaves out other contributions (for example the North African or Near Eastern ones of later periods in southern Europe) and it makes little sense for people without European ancestry. The margin of error (“±”) comes from repeating the calculation leaving out one piece of the genome at a time.",
+      "example": "The card “Hunter-gatherers, farmers and steppe herders” in Ancient populations."
     }
   },
   "crash": {
@@ -872,6 +896,10 @@
     "associations": {
       "title": "Trait associations",
       "desc": "Variants linked to traits in published genome-wide studies."
+    },
+    "ancient_genomes": {
+      "title": "Ancient genomes",
+      "desc": "People who lived hundreds or thousands of years ago, with their date and place."
     }
   },
   "section_plan": {
@@ -2032,5 +2060,164 @@
         "about": "A region of chromosome 20, near PAX1 and FOXA2, weighs most in male baldness after the androgen receptor on the X chromosome. It was repeated in several large studies, but baldness depends on hundreds of variants: one alone does not predict it."
       }
     }
+  },
+  "base_role_ancient": {
+    "aadr": "the three-component model and the comparison with every ancient person.",
+    "imputation_panel": "deduces the positions your file does not read (analysis with imputation), to compare you on more positions.",
+    "liftover": "moves your file to GRCh37, the build of the AADR."
+  },
+  "ancient": {
+    "subtitle": "How much your DNA resembles that of the hunter-gatherers, the first farmers and the steppe herders who peopled Europe, and which ancient people of the AADR (Bronze Age Iberians, Romans, Visigoths, people of al-Andalus…) are most like you, with their period and their place on the globe.",
+    "slow": "The analysis reads the genotypes of every person in the AADR (about 7 GB): it may take a few minutes.",
+    "not_descent": "Resembling is not descending. An ancient person who resembles you shares ancestors with you; that does not make them your ancestor: almost nobody from thousands of years ago has known descendants, and the person who resembles you may be a distant relative of your real ancestors. Besides, the AADR only holds the people who have been studied, not everyone who lived.",
+    "period_filter": "Period",
+    "all_periods": "All periods",
+    "search": "Search place, country, period or culture",
+    "following": "Following the group {{group}}",
+    "level_good": "Ancient genomes read on many positions, of good quality, and your file read on enough positions.",
+    "level_fair": "Ancient genomes read on fewer positions, with a provisional or questionable quality according to the AADR, or your file read on few positions.",
+    "level_poor": "Very few positions in common or serious quality warnings: take them as a hint, not as a result.",
+    "groups_title": "Ancient groups most like you",
+    "people_title": "Ancient people most like you",
+    "globe_arcs": "The arrows go from the place of each component of the model to the ancient group most like you.",
+    "globe_help": "Click a point to see who it is; drag to turn the globe. The bigger points are the most alike.",
+    "rank_short": "rank {{rank}}",
+    "timeline_title": "How alike they are to you, by the time they lived",
+    "date": "Date",
+    "rank": "Rank",
+    "share": "Share",
+    "components_title": "Hunter-gatherers, farmers and steppe herders",
+    "approximate": "Approximate",
+    "components_sub": "Three-component model of European prehistory · {{snps}} positions",
+    "components_headline": "Your DNA is explained as {{whg}} western hunter-gatherers, {{anatolia}} Anatolian farmers and {{steppe}} steppe herders.",
+    "component": {
+      "whg": "Western hunter-gatherers",
+      "anatolia_n": "Anatolian farmers",
+      "steppe": "Steppe herders"
+    },
+    "component_desc": {
+      "whg": "the people of Europe from the end of the last Ice Age (about 14,000 years ago) until farming arrived.",
+      "anatolia_n": "the first farmers, who came from Anatolia from about 8,500 years ago and brought farming and herding.",
+      "steppe": "herders of the Pontic-Caspian steppe (Yamnaya culture), whose ancestry spread across Europe from about 5,000 years ago and reached the Iberian Peninsula about 4,500 years ago."
+    },
+    "component_people_one": "(source: {{count}} person of {{groups}})",
+    "component_people_other": "(source: {{count}} people of {{groups}})",
+    "components_method": "Method: “supervised” mixture by maximum likelihood with the frequencies of the three source groups fixed (as ADMIXTURE does), and standard error by block jackknife ({{blocks}} blocks). Model of Haak et al. 2015 (Nature 522:207) and Lazaridis et al. 2014 (Nature 513:409); source groups as in Mathieson et al. 2015 (Nature 528:499).",
+    "components_limits": "It is a simplified model: it only considers these three sources. Whatever your DNA has from others (North African, Near Eastern or from outside Europe) is shared out among them, and for people from outside Europe the result means little.",
+    "reason": {
+      "many_snps": "Many positions read: its place among the components is precise.",
+      "some_snps": "A moderate number of positions read.",
+      "few_snps": "Few positions read: its place among the components, and so its distance, is not precise.",
+      "quality_pass": "The AADR accepts the quality of this genome.",
+      "quality_questionable": "The AADR marks the quality of this genome as provisional or questionable (possible contamination or little data).",
+      "quality_critical": "The AADR has serious quality warnings for this genome.",
+      "outlier": "The AADR marks it as an outlier in its group (it does not resemble the others).",
+      "several_people": "Several people in the group.",
+      "one_person": "Only one person in the group.",
+      "precise": "Precise shares (error of less than 3 points).",
+      "imprecise": "Imprecise shares.",
+      "mostly_imputed": "More than half of the positions were deduced by imputation.",
+      "three_way_simplification": "Simplified model with only three sources.",
+      "you_some_snps": "Your file is placed on a moderate number of positions.",
+      "you_few_snps": "Your file is placed on few positions: every distance is imprecise."
+    },
+    "outlier": "Outlier",
+    "group_headline_one": "Rank {{rank}} of {{total}} ancient groups by how alike they are to you ({{count}} person).",
+    "group_headline_other": "Rank {{rank}} of {{total}} ancient groups by how alike they are to you ({{count}} people).",
+    "people": "People",
+    "snps": "Positions read in their genome",
+    "aadr_label": "Group in the AADR",
+    "follow_group": "Follow this group",
+    "person_headline": "Rank {{rank}} of {{total}} ancient people by how alike they are to you.",
+    "quality": "Quality (AADR)",
+    "sex": "Sex",
+    "sex_m": "Male",
+    "sex_f": "Female",
+    "y": "Y haplogroup",
+    "mt": "Mitochondrial haplogroup",
+    "sample": "Sample",
+    "published": "Published in: {{pub}}",
+    "show_on_globe": "Show on the globe",
+    "open_paper": "Open the paper",
+    "coverage_title": "What your file can tell",
+    "coverage": "Your file reads {{used}} of the {{total}} positions of the AADR on the non-sex chromosomes ({{pct}}).",
+    "coverage_compared": "You are placed among the principal components with {{n}} of them.",
+    "coverage_people": "Your DNA was compared with {{people}} ancient people of {{groups}} groups.",
+    "coverage_too_few": "{{n}} ancient people have too few positions read and are not shown.",
+    "coverage_present": "The {{n}} present-day people of the AADR are not compared here (they define the principal components).",
+    "coverage_ambiguous": "{{n}} A/T or C/G positions are left out because the strand your file reads them on cannot be told.",
+    "coverage_mismatched": "{{n}} positions of your file do not match the AADR alleles and are left out.",
+    "coverage_absence": "A population missing from the most alike does not mean you have no ancestry from it.",
+    "coverage_sampling": "The result depends on who has been studied: some regions and periods have many ancient genomes (Europe, the Iberian Peninsula) and others almost none.",
+    "coverage_chip": "A chip reads mostly common variants; even so it shares hundreds of thousands of positions with the AADR, enough to place you among the components.",
+    "coverage_lifted": "Your file was on another build of the genome and was moved to GRCh37 ({{placed}} positions placed).",
+    "coverage_imputed": "{{n}} of the positions used were deduced by imputation.",
+    "bce": "{{year}} BC",
+    "ce": "AD {{year}}",
+    "period": {
+      "upper_paleolithic": "Upper Palaeolithic",
+      "mesolithic": "Mesolithic",
+      "neolithic": "Neolithic",
+      "chalcolithic": "Chalcolithic",
+      "bronze_age": "Bronze Age",
+      "iron_age": "Iron Age",
+      "roman": "Roman period",
+      "late_antiquity": "Late Antiquity",
+      "medieval": "Middle Ages",
+      "modern": "Modern period"
+    },
+    "culture": {
+      "argar": "El Argar culture",
+      "bell_beaker": "Bell Beaker",
+      "corded_ware": "Corded Ware",
+      "yamnaya": "Yamnaya",
+      "celtiberian": "Celtiberians",
+      "iberian": "Iberians",
+      "punic": "Punic",
+      "phoenician": "Phoenicians",
+      "roman": "Romans",
+      "visigothic": "Visigoths",
+      "islamic": "Islamic period",
+      "andalusi": "Al-Andalus",
+      "nasrid": "Nasrids",
+      "christian": "Christians",
+      "jewish": "Jews",
+      "greek": "Greeks",
+      "etruscan": "Etruscans",
+      "lombard": "Lombards",
+      "viking": "Vikings",
+      "anglo_saxon": "Anglo-Saxons",
+      "avar": "Avars",
+      "hun": "Huns",
+      "scythian": "Scythians",
+      "sarmatian": "Sarmatians",
+      "hallstatt": "Hallstatt",
+      "la_tene": "La Tène",
+      "lbk": "Linear Pottery (LBK)",
+      "cardial": "Cardial Ware",
+      "magdalenian": "Magdalenian",
+      "gravettian": "Gravettian",
+      "aurignacian": "Aurignacian",
+      "epigravettian": "Epigravettian",
+      "azilian": "Azilian",
+      "natufian": "Natufian",
+      "minoan": "Minoans",
+      "mycenaean": "Mycenaeans",
+      "unetice": "Únětice",
+      "sintashta": "Sintashta",
+      "andronovo": "Andronovo",
+      "funnel_beaker": "Funnel Beaker (TRB)",
+      "globular_amphora": "Globular Amphora",
+      "tartessian": "Tartessians",
+      "talayotic": "Talayotic",
+      "nuragic": "Nuragic",
+      "byzantine": "Byzantines",
+      "xiongnu": "Xiongnu",
+      "swifterbant": "Swifterbant",
+      "iberomaurusian": "Iberomaurusian"
+    },
+    "distance": "Genetic distance",
+    "distance_axis": "Genetic distance (lower = more alike)",
+    "method": "How the likeness is measured: the program places you and every ancient person in the same map of genetic variation (the 20 main principal components of the present-day people of the AADR, computed when the database is processed) and measures the distance between you. The lower the distance, the more alike. Each person is placed with the positions read in their genome, so those with few positions are placed less precisely."
   }
 }

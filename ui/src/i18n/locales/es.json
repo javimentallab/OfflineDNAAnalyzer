@@ -140,7 +140,8 @@
     "sprime": "Tramos de ADN de origen arcaico encontrados en personas actuales de 19 poblaciones no africanas de 1000 Genomes y en papúes, con cada alelo arcaico y si lo llevan los genomas neandertal y denisovano de Altái. Unas 860.000 posiciones.",
     "archaic_vindija": "El genoma de una mujer neandertal de la cueva de Vindija (Croacia), de unos 50.000 años, leído 30 veces. Pertenece al grupo neandertal más cercano al que se mezcló con los humanos modernos. 50 GB de descarga; el programa guarda solo las posiciones en las que difiere de la referencia y los tramos que se pueden leer (unos 200 MB).",
     "archaic_denisova": "El genoma de la niña denisovana de la cueva de Denísova (Siberia), sacado de un hueso de un dedo y leído 30 veces. 48 GB de descarga; el programa guarda solo las posiciones en las que difiere de la referencia y los tramos que se pueden leer (unos 200 MB).",
-    "gwas_catalog": "Las asociaciones publicadas en estudios de genoma completo (GWAS) entre una variante y un rasgo o una enfermedad: el alelo asociado, el p-valor, el tamaño del efecto y el estudio. El programa usa solo rasgos que no son enfermedades: aspecto, sentidos, sueño, café, alcohol…"
+    "gwas_catalog": "Las asociaciones publicadas en estudios de genoma completo (GWAS) entre una variante y un rasgo o una enfermedad: el alelo asociado, el p-valor, el tamaño del efecto y el estudio. El programa usa solo rasgos que no son enfermedades: aspecto, sentidos, sueño, café, alcohol…",
+    "aadr": "Miles de genomas antiguos y actuales, con la fecha, el lugar y el grupo de cada persona, leídos en las mismas 1,23 millones de posiciones (el conjunto «1240K»). La reúne y mantiene al día el laboratorio de David Reich, que vuelve a procesar de la misma manera los datos de cada artículo. Unos 7 GB de descarga; el programa guarda las anotaciones, las posiciones y el fichero de genotipos tal cual, y calcula una vez los componentes principales para comparar genomas (en total, unos 7,2 GB; el procesado tarda unos minutos)."
   },
   "settings": {
     "title": "Ajustes",
@@ -268,7 +269,8 @@
     "pdf": "No se ha podido guardar el PDF.",
     "missing_scores": "Descarga primero el PGS Catalog.",
     "no_overlap": "Los dos ficheros tienen muy pocas posiciones en común para compararlos.",
-    "missing_sprime": "Sprime no está instalada: descárgala en Bases de datos."
+    "missing_sprime": "Sprime no está instalada: descárgala en Bases de datos.",
+    "missing_aadr": "La AADR no está instalada: descárgala en Bases de datos."
   },
   "classic_generic": {
     "not_tested": "Tu fichero no incluye este marcador.",
@@ -460,7 +462,8 @@
     "sprime": "Sprime (segmentos arcaicos)",
     "archaic_vindija": "Genoma neandertal Vindija 33.19",
     "archaic_denisova": "Genoma Denisova 3",
-    "gwas_catalog": "GWAS Catalog"
+    "gwas_catalog": "GWAS Catalog",
+    "aadr": "Allen Ancient DNA Resource (AADR)"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -481,7 +484,8 @@
     "sprime": "Browning, Browning, Zhou, Tucci y Akey (Universidad de Washington), Mendeley Data",
     "archaic_vindija": "Instituto Max Planck de Antropología Evolutiva (Leipzig)",
     "archaic_denisova": "Instituto Max Planck de Antropología Evolutiva (Leipzig)",
-    "gwas_catalog": "EMBL-EBI y el Instituto Nacional de Investigación del Genoma Humano de EE. UU. (NHGRI)"
+    "gwas_catalog": "EMBL-EBI y el Instituto Nacional de Investigación del Genoma Humano de EE. UU. (NHGRI)",
+    "aadr": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -502,7 +506,8 @@
     "sprime": "CC BY 4.0",
     "archaic_vindija": "Uso libre (principios de Fort Lauderdale)",
     "archaic_denisova": "Uso libre (principios de Fort Lauderdale)",
-    "gwas_catalog": "Condiciones de uso de los servicios de EMBL-EBI"
+    "gwas_catalog": "Condiciones de uso de los servicios de EMBL-EBI",
+    "aadr": "CC0 1.0 (se pide citar la AADR y los artículos originales)"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -524,7 +529,8 @@
     "sprime": "dónde tiene tu ADN tramos arcaicos y cuánto procede de neandertales y denisovanos.",
     "archaic_vindija": "si un genoma neandertal lleva tus alelos arcaicos.",
     "archaic_denisova": "si un genoma denisovano lleva tus alelos arcaicos.",
-    "gwas_catalog": "otros rasgos ligados a tus variantes en estudios publicados (pestaña propia)."
+    "gwas_catalog": "otros rasgos ligados a tus variantes en estudios publicados (pestaña propia).",
+    "aadr": "las personas antiguas, con su fecha y su lugar, con las que se compara tu ADN."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -544,8 +550,8 @@
     "gnomad_exomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad).",
     "alphamissense": "Salud (pestaña AlphaMissense y su puntuación en cada resultado).",
     "cadd": "Salud (pestaña CADD y su puntuación en cada resultado).",
-    "liftover": "Salud, Fármacos, Riesgo poligénico, Rasgos, Neandertal y denisovano, y Extras (situar tu fichero en GRCh37, el genoma de referencia de 1000 Genomes, gnomAD, AlphaMissense, CADD, las puntuaciones poligénicas, el GWAS Catalog, las bases arcaicas y el mapa genético).",
-    "imputation_panel": "Salud, Fármacos, Rasgos y Extras («Analizar con imputación»), Riesgo poligénico (las personas de referencia de cada puntuación y la imputación) y Neandertal y denisovano (comparación con las personas de 1000 Genomes en tus posiciones); más adelante, el resto de apartados.",
+    "liftover": "Salud, Fármacos, Riesgo poligénico, Rasgos, Poblaciones antiguas, Neandertal y denisovano, y Extras (situar tu fichero en GRCh37, el genoma de referencia de 1000 Genomes, gnomAD, AlphaMissense, CADD, las puntuaciones poligénicas, el GWAS Catalog, la AADR, las bases arcaicas y el mapa genético).",
+    "imputation_panel": "Salud, Fármacos, Rasgos, Poblaciones antiguas y Extras («Analizar con imputación»), Riesgo poligénico (las personas de referencia de cada puntuación y la imputación) y Neandertal y denisovano (comparación con las personas de 1000 Genomes en tus posiciones); más adelante, el resto de apartados.",
     "cpic": "Fármacos (tus genes, tu fenotipo y las recomendaciones para cada fármaco).",
     "clinpgx_clinical": "Fármacos (pestaña ClinPGx).",
     "dpwg": "Fármacos (pestaña DPWG).",
@@ -554,7 +560,8 @@
     "sprime": "Neandertal y denisovano (porcentaje y regiones arcaicas).",
     "archaic_vindija": "Neandertal y denisovano (si tus alelos arcaicos son neandertales).",
     "archaic_denisova": "Neandertal y denisovano (si tus alelos arcaicos son denisovanos).",
-    "gwas_catalog": "Rasgos (pestaña «GWAS Catalog»: otros rasgos ligados a tus variantes)."
+    "gwas_catalog": "Rasgos (pestaña «GWAS Catalog»: otros rasgos ligados a tus variantes).",
+    "aadr": "Poblaciones antiguas (modelo de tres componentes y personas antiguas más parecidas a ti). Más adelante, Tus rasgos en la historia (frecuencia de cada alelo por épocas y regiones)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -575,7 +582,8 @@
     "sprime": "«Resultados de Sprime para las poblaciones no africanas de 1000 Genomes y los papúes del SGDP»: lo que produce Sprime, un método que encuentra segmentos arcaicos introgresados sin necesitar el genoma arcaico (Browning et al. 2018, Cell 173:53).",
     "archaic_vindija": "«Un genoma neandertal de alta cobertura de la cueva de Vindija, en Croacia» (Prüfer et al. 2017, Science 358:655). Todos los datos son de libre acceso.",
     "archaic_denisova": "«Secuencia genómica de alta cobertura de un individuo denisovano arcaico» (Meyer et al. 2012, Science 338:222), procesada de nuevo junto con el genoma de Vindija.",
-    "gwas_catalog": "Una colección revisada a mano de todos los estudios de asociación de genoma completo publicados que analizan al menos 100 000 SNP, con todas las asociaciones entre un SNP y un rasgo con un p-valor menor que 1,0 × 10⁻⁵."
+    "gwas_catalog": "Una colección revisada a mano de todos los estudios de asociación de genoma completo publicados que analizan al menos 100 000 SNP, con todas las asociaciones entre un SNP y un rasgo con un p-valor menor que 1,0 × 10⁻⁵.",
+    "aadr": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural. Reúne miles de individuos antiguos y actuales genotipados en hasta 2 millones de posiciones del genoma» (Mallick et al. 2024, Scientific Data 11:182; versión v66.p1 en Harvard Dataverse)."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -593,7 +601,8 @@
     "archaic_vindija": "Qué lleva el genoma neandertal Vindija 33.19 en tus alelos arcaicos y en las variantes estudiadas.",
     "archaic_denisova": "Qué lleva el genoma Denisova 3 en tus alelos arcaicos y en las variantes estudiadas.",
     "archaic_thousand_genomes": "Frecuencia en cada continente de los alelos arcaicos de las variantes estudiadas y de tus regiones arcaicas (1000 Genomes).",
-    "archaic_genes": "Los genes que hay en tus tramos arcaicos y en las variantes estudiadas (NCBI RefSeq)."
+    "archaic_genes": "Los genes que hay en tus tramos arcaicos y en las variantes estudiadas (NCBI RefSeq).",
+    "aadr": "Cuánto se parece tu ADN al de miles de personas antiguas de la AADR: el modelo de tres componentes de la prehistoria europea y los grupos y las personas antiguas más parecidos a ti, con su época y su lugar."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -825,6 +834,21 @@
       "title": "Tamaño del efecto: OR y beta",
       "body": "El OR (razón de odds) compara a quien lleva el alelo con quien no: un OR de 1,3 quiere decir que las probabilidades a favor del rasgo son un 30 % mayores por cada copia; un OR de 1 es no tener efecto.\n\nLa beta (β) se usa con medidas continuas, como las horas de sueño o las tazas de café: es cuánto cambia la medida, en las unidades del estudio, por cada copia del alelo. Su signo dice si sube o baja.\n\nUn efecto pequeño puede ser muy seguro (medido en millones de personas) y aun así decir poco de una persona concreta.",
       "example": "«OR 1,35» o «β +0,05» en los estudios de cada tarjeta."
+    },
+    "ancient_dna": {
+      "title": "ADN antiguo",
+      "body": "Es el ADN sacado de huesos y dientes de personas que vivieron hace cientos o miles de años. Llega roto en trozos cortos y con daños químicos, así que de muchas personas solo se puede leer una parte de las posiciones y, en cada una, una sola copia elegida al azar («pseudohaploide»). La AADR reúne miles de estos genomas, publicados en cientos de artículos, procesados todos de la misma manera y con la fecha (por radiocarbono o por el contexto arqueológico) y el lugar de cada persona.\n\nPor eso cada comparación dice con cuántas posiciones se ha hecho, y las de muy pocas posiciones o con avisos de calidad van en «Poco fiable».",
+      "example": "En Poblaciones antiguas, cada tarjeta de persona: «Posiciones comparadas» y «Calidad (AADR)»."
+    },
+    "ancient_affinity": {
+      "title": "Distancia genética con una persona antigua",
+      "body": "Para comparar tu ADN con miles de genomas antiguos, el programa usa un mapa de la variación genética humana: los componentes principales de las personas actuales de la AADR (Patterson et al. 2006). Cada componente es una dirección en la que se diferencian las poblaciones (África frente al resto, Asia oriental frente a Europa, el norte frente al sur de Europa…). Tú y cada persona antigua os situáis en ese mapa con las posiciones que tiene cada uno, y el programa mide la distancia entre vosotros: cuanto menor, más parecidos.\n\nEs una comparación relativa: sirve para ordenar a las personas antiguas de más a menos parecidas a ti, no para dar un porcentaje de parentesco. Y parecerse no es descender: compartir antepasados con alguien de hace 3.000 años no lo convierte en tu antepasado.",
+      "example": "«Distancia genética: 6,5» y el puesto en la lista."
+    },
+    "three_components": {
+      "title": "Modelo de tres componentes",
+      "body": "Los europeos actuales descienden, sobre todo, de tres poblaciones antiguas: los cazadores-recolectores que vivían en Europa después de la última glaciación, los agricultores que llegaron desde Anatolia hace unos 8.500 años y los pastores de la estepa que se extendieron hace unos 5.000 (Haak et al. 2015). El programa calcula qué mezcla de las tres explica mejor tu ADN.\n\nEs una simplificación: no recoge otras aportaciones (por ejemplo, la norteafricana o la de Oriente Próximo de épocas posteriores en el sur de Europa) y tiene poco sentido para personas sin ascendencia europea. El margen de error («±») sale de repetir el cálculo quitando cada vez un trozo del genoma.",
+      "example": "La tarjeta «Cazadores-recolectores, agricultores y pastores de la estepa» en Poblaciones antiguas."
     }
   },
   "crash": {
@@ -872,6 +896,10 @@
     "associations": {
       "title": "Asociaciones con rasgos",
       "desc": "Variantes ligadas a rasgos en estudios publicados de genoma completo."
+    },
+    "ancient_genomes": {
+      "title": "Genomas antiguos",
+      "desc": "Personas que vivieron hace cientos o miles de años, con su fecha y su lugar."
     }
   },
   "section_plan": {
@@ -2032,5 +2060,164 @@
         "about": "Una región del cromosoma 20, cerca de PAX1 y FOXA2, es la que más pesa en la calvicie masculina después del receptor de andrógenos del cromosoma X. Se ha repetido en varios estudios grandes, pero la calvicie depende de cientos de variantes: una sola no la predice."
       }
     }
+  },
+  "base_role_ancient": {
+    "aadr": "el modelo de tres componentes y la comparación con cada persona antigua.",
+    "imputation_panel": "deduce las posiciones que tu fichero no lee (análisis con imputación), para compararte en más posiciones.",
+    "liftover": "traslada tu fichero a GRCh37, la versión de la AADR."
+  },
+  "ancient": {
+    "subtitle": "Cuánto se parece tu ADN al de los cazadores-recolectores, los primeros agricultores y los pastores de la estepa que poblaron Europa, y qué personas antiguas de la AADR (íberos de la Edad del Bronce, romanos, visigodos, andalusíes…) se parecen más a ti, con su época y su lugar en el globo.",
+    "slow": "El análisis lee los genotipos de todas las personas de la AADR (unos 7 GB): puede tardar unos minutos.",
+    "not_descent": "Parecerse no es descender. Que una persona antigua se parezca a ti quiere decir que compartís antepasados, no que sea tu antepasada: casi nadie de hace miles de años tiene descendientes conocidos, y quien se te parece puede ser un pariente lejano de tus verdaderos antepasados. Además, la AADR solo tiene a las personas que se han estudiado, no a todas las que vivieron.",
+    "period_filter": "Época",
+    "all_periods": "Todas las épocas",
+    "search": "Buscar lugar, país, época o cultura",
+    "following": "Siguiendo el grupo {{group}}",
+    "level_good": "Genomas antiguos leídos en muchas posiciones y de buena calidad, y tu fichero leído en suficientes posiciones.",
+    "level_fair": "Genomas antiguos leídos en menos posiciones, con una calidad provisional o dudosa según la AADR, o tu fichero leído en pocas posiciones.",
+    "level_poor": "Muy pocas posiciones en común o avisos graves de calidad: tómalas como una pista, no como un resultado.",
+    "groups_title": "Grupos antiguos más parecidos a ti",
+    "people_title": "Personas antiguas más parecidas a ti",
+    "globe_arcs": "Las flechas van desde el lugar de cada componente del modelo hasta el grupo antiguo más parecido a ti.",
+    "globe_help": "Pulsa un punto para ver quién es; arrastra para girar el globo. Los puntos más grandes son los más parecidos.",
+    "rank_short": "puesto {{rank}}",
+    "timeline_title": "Cuánto se parecen a ti según la época en que vivieron",
+    "date": "Fecha",
+    "rank": "Puesto",
+    "share": "Proporción",
+    "components_title": "Cazadores-recolectores, agricultores y pastores de la estepa",
+    "approximate": "Aproximado",
+    "components_sub": "Modelo de tres componentes de la prehistoria europea · {{snps}} posiciones",
+    "components_headline": "Tu ADN se explica como un {{whg}} de cazadores-recolectores occidentales, un {{anatolia}} de agricultores de Anatolia y un {{steppe}} de pastores de la estepa.",
+    "component": {
+      "whg": "Cazadores-recolectores occidentales",
+      "anatolia_n": "Agricultores de Anatolia",
+      "steppe": "Pastores de la estepa"
+    },
+    "component_desc": {
+      "whg": "los habitantes de Europa desde el final de la última glaciación (hace unos 14.000 años) hasta la llegada de la agricultura.",
+      "anatolia_n": "los primeros agricultores, llegados desde Anatolia a partir de hace unos 8.500 años, que trajeron la agricultura y la ganadería.",
+      "steppe": "pastores de la estepa póntico-caspia (cultura Yamnaya), cuya ascendencia se extendió por Europa desde hace unos 5.000 años y llegó a la península ibérica hace unos 4.500."
+    },
+    "component_people_one": "(fuente: {{count}} persona de {{groups}})",
+    "component_people_other": "(fuente: {{count}} personas de {{groups}})",
+    "components_method": "Cálculo: mezcla «supervisada» por máxima verosimilitud con las frecuencias de los tres grupos de origen fijas (como hace ADMIXTURE), y error típico por el método jackknife de bloques ({{blocks}} bloques). Modelo de Haak et al. 2015 (Nature 522:207) y Lazaridis et al. 2014 (Nature 513:409); grupos de origen como en Mathieson et al. 2015 (Nature 528:499).",
+    "components_limits": "Es un modelo simplificado: solo tiene en cuenta estas tres fuentes. Lo que tu ADN tenga de otras (norteafricana, de Oriente Próximo o de fuera de Europa) se reparte entre ellas, y para personas de fuera de Europa el resultado tiene poco sentido.",
+    "reason": {
+      "many_snps": "Muchas posiciones leídas: su lugar entre los componentes es preciso.",
+      "some_snps": "Un número moderado de posiciones leídas.",
+      "few_snps": "Pocas posiciones leídas: su lugar entre los componentes, y por tanto su distancia, es poco preciso.",
+      "quality_pass": "La AADR da por buena la calidad de este genoma.",
+      "quality_questionable": "La AADR marca la calidad de este genoma como provisional o dudosa (posible contaminación o pocos datos).",
+      "quality_critical": "La AADR tiene avisos graves de calidad sobre este genoma.",
+      "outlier": "La AADR lo marca como atípico dentro de su grupo (no se parece a los demás).",
+      "several_people": "Varias personas en el grupo.",
+      "one_person": "Una sola persona en el grupo.",
+      "precise": "Proporciones precisas (error de menos de 3 puntos).",
+      "imprecise": "Proporciones poco precisas.",
+      "mostly_imputed": "Más de la mitad de las posiciones se han deducido por imputación.",
+      "three_way_simplification": "Modelo simplificado, con solo tres fuentes.",
+      "you_some_snps": "Tu fichero se sitúa con un número moderado de posiciones.",
+      "you_few_snps": "Tu fichero se sitúa con pocas posiciones: todas las distancias son poco precisas."
+    },
+    "outlier": "Atípico",
+    "group_headline_one": "Puesto {{rank}} de {{total}} grupos antiguos por su parecido contigo ({{count}} persona).",
+    "group_headline_other": "Puesto {{rank}} de {{total}} grupos antiguos por su parecido contigo ({{count}} personas).",
+    "people": "Personas",
+    "snps": "Posiciones leídas en su genoma",
+    "aadr_label": "Grupo en la AADR",
+    "follow_group": "Seguir este grupo",
+    "person_headline": "Puesto {{rank}} de {{total}} personas antiguas por su parecido contigo.",
+    "quality": "Calidad (AADR)",
+    "sex": "Sexo",
+    "sex_m": "Hombre",
+    "sex_f": "Mujer",
+    "y": "Haplogrupo del cromosoma Y",
+    "mt": "Haplogrupo mitocondrial",
+    "sample": "Muestra",
+    "published": "Publicado en: {{pub}}",
+    "show_on_globe": "Ver en el globo",
+    "open_paper": "Abrir el artículo",
+    "coverage_title": "Lo que tu fichero puede decir",
+    "coverage": "Tu fichero lee {{used}} de las {{total}} posiciones de la AADR en los cromosomas no sexuales ({{pct}}).",
+    "coverage_compared": "Se te sitúa entre los componentes principales con {{n}} de ellas.",
+    "coverage_people": "Se ha comparado tu ADN con {{people}} personas antiguas de {{groups}} grupos.",
+    "coverage_too_few": "{{n}} personas antiguas tienen demasiado pocas posiciones leídas y no se muestran.",
+    "coverage_present": "Las {{n}} personas actuales de la AADR no se comparan aquí (con ellas se calculan los componentes principales).",
+    "coverage_ambiguous": "{{n}} posiciones A/T o C/G se dejan fuera porque no se puede saber en qué hebra las lee tu fichero.",
+    "coverage_mismatched": "{{n}} posiciones de tu fichero no coinciden con los alelos de la AADR y se dejan fuera.",
+    "coverage_absence": "Que una población no aparezca entre las más parecidas no quiere decir que no tengas ascendencia de ella.",
+    "coverage_sampling": "El resultado depende de a quién se ha estudiado: hay regiones y épocas con muchos genomas antiguos (Europa, la península ibérica) y otras casi sin ninguno.",
+    "coverage_chip": "Un chip lee sobre todo variantes comunes; aun así comparte cientos de miles de posiciones con la AADR, suficientes para situarte entre los componentes.",
+    "coverage_lifted": "Tu fichero estaba en otra versión del genoma y se ha trasladado a GRCh37 ({{placed}} posiciones situadas).",
+    "coverage_imputed": "{{n}} de las posiciones usadas se han deducido por imputación.",
+    "bce": "{{year}} a. C.",
+    "ce": "{{year}} d. C.",
+    "period": {
+      "upper_paleolithic": "Paleolítico superior",
+      "mesolithic": "Mesolítico",
+      "neolithic": "Neolítico",
+      "chalcolithic": "Calcolítico",
+      "bronze_age": "Edad del Bronce",
+      "iron_age": "Edad del Hierro",
+      "roman": "Época romana",
+      "late_antiquity": "Antigüedad tardía",
+      "medieval": "Edad Media",
+      "modern": "Edad Moderna"
+    },
+    "culture": {
+      "argar": "Cultura de El Argar",
+      "bell_beaker": "Campaniforme",
+      "corded_ware": "Cerámica cordada",
+      "yamnaya": "Yamnaya",
+      "celtiberian": "Celtíberos",
+      "iberian": "Íberos",
+      "punic": "Púnicos",
+      "phoenician": "Fenicios",
+      "roman": "Romanos",
+      "visigothic": "Visigodos",
+      "islamic": "Época islámica",
+      "andalusi": "Andalusíes",
+      "nasrid": "Nazaríes",
+      "christian": "Cristianos",
+      "jewish": "Judíos",
+      "greek": "Griegos",
+      "etruscan": "Etruscos",
+      "lombard": "Longobardos",
+      "viking": "Vikingos",
+      "anglo_saxon": "Anglosajones",
+      "avar": "Ávaros",
+      "hun": "Hunos",
+      "scythian": "Escitas",
+      "sarmatian": "Sármatas",
+      "hallstatt": "Hallstatt",
+      "la_tene": "La Tène",
+      "lbk": "Cerámica de bandas (LBK)",
+      "cardial": "Cerámica cardial",
+      "magdalenian": "Magdaleniense",
+      "gravettian": "Gravetiense",
+      "aurignacian": "Auriñaciense",
+      "epigravettian": "Epigravetiense",
+      "azilian": "Aziliense",
+      "natufian": "Natufiense",
+      "minoan": "Minoicos",
+      "mycenaean": "Micénicos",
+      "unetice": "Únětice",
+      "sintashta": "Sintashta",
+      "andronovo": "Andrónovo",
+      "funnel_beaker": "Vasos de embudo (TRB)",
+      "globular_amphora": "Ánforas globulares",
+      "tartessian": "Tartesios",
+      "talayotic": "Talayóticos",
+      "nuragic": "Nurágicos",
+      "byzantine": "Bizantinos",
+      "xiongnu": "Xiongnu",
+      "swifterbant": "Swifterbant",
+      "iberomaurusian": "Iberomauritano"
+    },
+    "distance": "Distancia genética",
+    "distance_axis": "Distancia genética (menor = más parecido)",
+    "method": "Cómo se mide el parecido: el programa os sitúa a ti y a cada persona antigua en el mismo mapa de la variación genética (los 20 componentes principales de las personas actuales de la AADR, calculados al procesar la base) y mide la distancia entre vosotros. Cuanto menor es la distancia, más parecidos. Cada persona se sitúa con las posiciones leídas en su genoma, así que las que tienen pocas quedan situadas con menos precisión."
   }
 }

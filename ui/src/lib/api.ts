@@ -53,6 +53,8 @@ export interface SavedAnalysis {
   /// Missing in the analyses saved before the Neanderthal and Denisovan section.
   archaic?: ArchaicReport | null;
   traits?: TraitsReport | null;
+  /// Missing in the analyses saved before the Ancient populations section.
+  ancient?: AncientReport | null;
 }
 
 export interface Settings {
@@ -515,7 +517,115 @@ export const api = {
     listen<BaseProgress>("base-progress", (e) => cb(e.payload)),
   analyseArchaic: (lang: string, imputed: boolean) => invoke<ArchaicReport>("analyse_archaic", { lang, imputed }),
   analyseTraits: (lang: string, imputed: boolean) => invoke<TraitsReport>("analyse_traits", { lang, imputed }),
+  analyseAncient: (imputed: boolean) => invoke<AncientReport>("analyse_ancient", { imputed }),
 };
+
+// Ancient populations (AADR). Fields added later must stay optional: saved reports are
+// never thrown away.
+export interface AncientComponent {
+  key: "whg" | "anatolia_n" | "steppe";
+  share: number;
+  se: number | null;
+}
+
+export interface AncientSourceGroup {
+  key: string;
+  groups: string[];
+  people: number;
+  lat: number;
+  lon: number;
+  date_bp: number;
+}
+
+export interface AncientComponents {
+  parts: AncientComponent[];
+  snps: number;
+  snps_imputed: number;
+  blocks: number;
+  sources: AncientSourceGroup[];
+  reliability: Reliability;
+  reasons: string[];
+}
+
+export interface AncientGroup {
+  group_id: string;
+  period: string;
+  cultures: string[];
+  country: string;
+  country_code: string | null;
+  locality: string;
+  lat: number | null;
+  lon: number | null;
+  date_bp: number;
+  date_from: number;
+  date_to: number;
+  people: number;
+  snps: number;
+  /** Genetic distance to you (principal components): the lower, the more alike. */
+  distance: number;
+  pc: [number, number];
+  rank: number;
+  outlier: boolean;
+  reliability: Reliability;
+  reasons: string[];
+}
+
+export interface AncientPerson {
+  genetic_id: string;
+  individual_id: string;
+  group_id: string;
+  period: string;
+  cultures: string[];
+  country: string;
+  country_code: string | null;
+  locality: string;
+  lat: number | null;
+  lon: number | null;
+  date_bp: number;
+  date_sd: number | null;
+  date_text: string;
+  sex: string;
+  data_type: string;
+  snps: number;
+  distance: number;
+  pc: [number, number];
+  rank: number;
+  assessment: string;
+  publication: string;
+  doi: string;
+  y_haplogroup: string;
+  mt_haplogroup: string;
+  outlier: boolean;
+  reliability: Reliability;
+  reasons: string[];
+}
+
+export interface AncientCoverage {
+  aadr_snps: number;
+  snps_used: number;
+  snps_imputed: number;
+  snps_compared: number;
+  ambiguous: number;
+  mismatched: number;
+  placed: number;
+  people: number;
+  groups: number;
+  people_too_few: number;
+  present_day_skipped: number;
+}
+
+export interface AncientReport {
+  aadr_version: string;
+  chip: boolean;
+  lifted: boolean;
+  imputed_positions: number;
+  components: AncientComponents | null;
+  you_pc: [number, number];
+  groups: AncientGroup[];
+  individuals: AncientPerson[];
+  coverage: AncientCoverage;
+  bases_used: { id: string; version: string }[];
+}
 
 // Extras: consanguinity, sex chromosomes, kinship, imputation, ClinVar changes.
 export interface RohTract {

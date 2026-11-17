@@ -109,6 +109,8 @@ impl Store {
         match catalog::source(id) {
             Some(s) if s.importer.is_table() => format!("{id}.pt"),
             Some(s) if s.importer == catalog::Importer::ImputationPanel => format!("{id}.panel"),
+            // A folder of several files (see `aadr`).
+            Some(s) if s.importer == catalog::Importer::Aadr => format!("{id}.dataset"),
             _ => format!("{id}.sqlite"),
         }
     }
@@ -199,6 +201,10 @@ impl Store {
         let dir = self.panel_dir(id);
         if dir.is_dir() {
             std::fs::remove_dir_all(dir)?;
+        }
+        let data = self.data_path(id);
+        if data.is_dir() {
+            std::fs::remove_dir_all(data)?;
         }
         Ok(())
     }

@@ -87,7 +87,41 @@ pub async fn latest_version(c: &reqwest::Client, s: &Source) -> Result<String, D
                 .map(http_date_to_iso)
                 .unwrap_or_else(crate::import::today))
         }
+        VersionProbe::Dataverse => Ok(dataverse_release(c, s).await?.0),
     }
+}
+
+/// Harvard Dataverse API: the files of the latest published version of a dataset.
+const DATAVERSE_API: &str = "https://dataverse.harvard.edu/api";
+
+/// The latest release of a Dataverse source: its name (the prefix of its file names, such
+/// as `v66.p1`) and, for each part, its download address and MD5.
+pub async fn dataverse_release(c: &reqwest::Client, s: &Source) -> Result<(String, Vec<(String, String)>), DownloadError> {
+    let bad = |why: &str| DownloadError::Corrupt(format!("Dataverse: {why}"));
+    let (_, doi, wanted) = crate::catalog::DATAVERSE.iter().find(|(id, _, _)| *id == s.id).ok_or_else(|| bad("unknown dataset"))?;
+    let url = format!("{DATAVERSE_API}/datasets/:persistentId/?persistentId={doi}");
+    let r = c.get(url).send().await?;
+    if !r.status().is_success() {
+        return Err(DownloadError::Status(r.status().as_u16()));
+    }
+    let v: serde_json::Value = serde_json::from_str(&r.text().await?).map_err(|_| bad("not JSON"))?;
+    let files = v["data"]["latestVersion"]["files"].as_array().ok_or_else(|| bad("no file list"))?;
+    parse_dataverse(files, wanted).ok_or_else(|| bad("the expected files are not in the latest version"))
+}
+
+/// Find each wanted file (by the end of its name) in a Dataverse file list.
+fn parse_dataverse(files: &[serde_json::Value], wanted: &[(&str, &str)]) -> Option<(String, Vec<(String, String)>)> {
+    let mut label = String::new();
+    let mut out = Vec::new();
+    for (suffix, _) in wanted {
+        let f = files.iter().find(|f| f["dataFile"]["filename"].as_str().is_some_and(|n| n.ends_with(suffix)))?;
+        let name = f["dataFile"]["filename"].as_str()?;
+        let id = f["dataFile"]["id"].as_u64()?;
+        let md5 = f["dataFile"]["md5"].as_str().or_else(|| f["dataFile"]["checksum"]["value"].as_str()).unwrap_or("");
+        label = name[..name.len() - suffix.len()].to_string();
+        out.push((format!("{DATAVERSE_API}/access/datafile/{id}"), md5.to_ascii_lowercase()));
+    }
+    Some((label, out))
 }
 
 /// `abc...  /path/clinvar_20261108.vcf.gz` -> `2026-11-08`.
@@ -133,11 +167,22 @@ pub enum Md5 {
 /// The files of a source, with how each is checked. For the files of the 1000 Genomes FTP
 /// the MD5 comes from its index; if the index does not answer, the second value says why
 /// and those files are checked by decompressing them only.
-pub async fn files(c: &reqwest::Client, s: &'static Source) -> (Vec<(&'static str, Md5)>, Option<String>) {
+pub async fn files(c: &reqwest::Client, s: &'static Source) -> (Vec<(String, Md5)>, Option<String>) {
     if s.parts.is_empty()
         && let Some(m) = s.md5_url
     {
-        return (vec![(s.url, Md5::Url(m))], None);
+        return (vec![(s.url.to_string(), Md5::Url(m))], None);
+    }
+    if s.probe == VersionProbe::Dataverse {
+        // The files of the latest release; if Dataverse does not answer, the pinned ones.
+        return match dataverse_release(c, s).await {
+            Ok((_, list)) => (list.into_iter().map(|(u, m)| (u, if m.is_empty() { Md5::None } else { Md5::Known(m) })).collect(), None),
+            Err(e) => {
+                let pinned = crate::catalog::DATAVERSE.iter().find(|(id, _, _)| *id == s.id).map(|(_, _, w)| *w).unwrap_or(&[]);
+                let list = s.parts.iter().enumerate().map(|(i, u)| (u.to_string(), pinned.get(i).map(|(_, m)| Md5::Known(m.to_string())).unwrap_or(Md5::None))).collect();
+                (list, Some(format!("Dataverse: {e}")))
+            }
+        };
     }
     let urls: Vec<&'static str> = if s.parts.is_empty() { vec![s.url] } else { s.parts.to_vec() };
     let (known, why) = match crate::kgtree::lookup(c, &urls).await {
@@ -147,7 +192,7 @@ pub async fn files(c: &reqwest::Client, s: &'static Source) -> (Vec<(&'static st
         }
         Err(e) => (Default::default(), Some(format!("1000 Genomes index: {e}"))),
     };
-    let out = urls.into_iter().map(|u| (u, known.get(u).map(|e| Md5::Known(e.md5.clone())).unwrap_or(Md5::None))).collect();
+    let out = urls.into_iter().map(|u| (u.to_string(), known.get(u).map(|e| Md5::Known(e.md5.clone())).unwrap_or(Md5::None))).collect();
     (out, why)
 }
 
@@ -610,6 +655,20 @@ mod tests {
         assert!(std::fs::metadata(&p).is_ok());
         drop(first);
         assert!(open_for_writing(&p, false).await.is_ok());
+    }
+
+    #[test]
+    fn dataverse_file_list() {
+        let v: serde_json::Value = serde_json::from_str(
+            r#"[{"dataFile":{"id":11,"filename":"v66.p1_1240K.aadr.PUB.anno","md5":"AA"}},
+                {"dataFile":{"id":12,"filename":"v66.p1_HO.aadr.PUB.anno","md5":"bb"}},
+                {"dataFile":{"id":13,"filename":"v66.p1_1240K.aadr.patch.PUB.geno","md5":"cc"}}]"#,
+        )
+        .unwrap();
+        let (label, files) = parse_dataverse(v.as_array().unwrap(), &[("_1240K.aadr.PUB.anno", ""), ("_1240K.aadr.patch.PUB.geno", "")]).unwrap();
+        assert_eq!(label, "v66.p1");
+        assert_eq!(files, vec![(format!("{DATAVERSE_API}/access/datafile/11"), "aa".to_string()), (format!("{DATAVERSE_API}/access/datafile/13"), "cc".to_string())]);
+        assert!(parse_dataverse(v.as_array().unwrap(), &[("_1240K.aadr.patch.PUB.ind", "")]).is_none());
     }
 
     #[test]

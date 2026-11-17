@@ -58,7 +58,7 @@ async fn run(store: Store, id: String) {
     }
     let with_md5 = urls.iter().filter(|(_, m)| matches!(m, download::Md5::Known(_))).count();
     if with_md5 > 0 {
-        log(&store, &format!("{id}: MD5 of {with_md5} of {} files from the 1000 Genomes index", urls.len()));
+        log(&store, &format!("{id}: MD5 of {with_md5} of {} files known (1000 Genomes index or Dataverse)", urls.len()));
     }
     let total = src.approx_download_mb as u64 * 1_000_000;
     let dests: Vec<_> = (0..urls.len())
@@ -66,7 +66,7 @@ async fn run(store: Store, id: String) {
         .collect();
     // Parts finished in an earlier run: a damaged one is downloaded again.
     phase(&store, &id, "download", None);
-    let earlier: Vec<_> = dests.iter().zip(&urls).map(|(d, (u, m))| (d.clone(), *u, m.clone())).collect();
+    let earlier: Vec<_> = dests.iter().zip(&urls).map(|(d, (u, m))| (d.clone(), u.as_str(), m.clone())).collect();
     for (n, why) in download::damaged(&earlier).await {
         log(&store, &format!("{id}: part {} of {} was damaged ({why}), downloading it again", n + 1, urls.len()));
         let _ = std::fs::remove_file(&dests[n]);
