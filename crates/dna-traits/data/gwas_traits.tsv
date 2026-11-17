@@ -36,10 +36,10 @@ EFO_0021177	caffeine_level	food	Caffeine in blood
 EFO_0010091	tea	food	Tea consumption
 OBA_1000840	alcohol	food	Alcohol consumption
 EFO_0004329	alcohol	food	Alcohol consumption
-EFO_0010092	bitter_drinks	food	Bitter drinks
-EFO_0010089	bitter_drinks	food	Bitter drinks
-EFO_0010093	bitter_drinks	food	Bitter drinks
-EFO_0010090	sweet_drinks	food	Sweet drinks
+EFO_0010092	bitter_drinks	food	Bitter drink consumption (coffee, tea, beer…)
+EFO_0010089	bitter_drinks	food	Bitter drink consumption (coffee, tea, beer…)
+EFO_0010093	bitter_drinks	food	Bitter drink consumption (coffee, tea, beer…)
+EFO_0010090	sweet_drinks	food	Sweet drink consumption (juices, soft drinks…)
 HP_0031284	flushing	food	Facial flushing
 EFO_0010156	sweet_liking	senses	Liking for sweet food
 GO_0050913	bitter_taste	senses	Bitter taste perception

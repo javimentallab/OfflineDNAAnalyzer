@@ -28,8 +28,8 @@ coffee	Consumo de café
 caffeine_level	Cafeína en sangre
 tea	Consumo de té
 alcohol	Consumo de alcohol
-bitter_drinks	Bebidas amargas
-sweet_drinks	Bebidas dulces
+bitter_drinks	Consumo de bebidas amargas (café, té, cerveza…)
+sweet_drinks	Consumo de bebidas dulces (zumos, refrescos…)
 flushing	Enrojecimiento de la cara
 sweet_liking	Gusto por lo dulce
 bitter_taste	Percepción del sabor amargo
