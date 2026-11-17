@@ -27,6 +27,7 @@ dna-extras.workspace = true
 dna-archaic.workspace = true
 dna-traits.workspace = true
 dna-haplo.workspace = true
+dna-ancient.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tokio.workspace = true

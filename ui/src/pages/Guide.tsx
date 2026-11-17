@@ -51,6 +51,9 @@ export const TOPICS = [
   "effect_size",
   "haplogroup",
   "haplogroup_markers",
+  "ancient_dna",
+  "ancient_affinity",
+  "three_components",
 ] as const;
 
 export default function GuidePage() {

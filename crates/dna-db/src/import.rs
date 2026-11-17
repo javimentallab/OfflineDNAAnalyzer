@@ -85,6 +85,9 @@ pub fn import(
         }
         return Ok(info);
     }
+    if s.importer == Importer::Aadr {
+        return crate::aadr::import(store, s, downloaded, version, on_progress, cancelled);
+    }
     let all_parts = downloaded;
     if matches!(s.importer, Importer::Sprime | Importer::ArchaicGenome) {
         return import_parts_sqlite(store, s, downloaded, version, on_progress, cancelled);

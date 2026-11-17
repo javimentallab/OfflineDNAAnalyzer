@@ -363,7 +363,7 @@ async fn run_install(app: &AppHandle, store: &Store, src: &'static dna_db::Sourc
     // fetched again, only the processing is repeated. One left by an earlier run is checked
     // again first, and downloaded again if it is damaged.
     let _ = app.emit("base-progress", BaseProgress { id: id.clone(), phase: "download", done: 0, total: None, error: None });
-    let earlier: Vec<_> = dests.iter().zip(&urls).map(|(d, (u, m))| (d.clone(), *u, m.clone())).collect();
+    let earlier: Vec<_> = dests.iter().zip(&urls).map(|(d, (u, m))| (d.clone(), u.as_str(), m.clone())).collect();
     for (n, _why) in download::damaged(&earlier).await {
         let _ = std::fs::remove_file(&dests[n]);
     }
@@ -501,7 +501,7 @@ struct ImputeProgress {
 /// Databases that decide which deduced "same as the reference" genotypes the imputation
 /// keeps, with their versions: installing or updating one of them imputes again.
 fn imputation_key(store: &Store) -> String {
-    ["imputation_panel", "pgs_catalog", "gwas_catalog", "liftover_grch38"]
+    ["imputation_panel", "pgs_catalog", "gwas_catalog", "liftover_grch38", dna_ancient::AADR]
         .iter()
         .map(|id| format!("{id}={}", store.installed(id).filter(|_| store.is_current(id)).map(|i| i.version).unwrap_or_default()))
         .collect::<Vec<_>>()
@@ -510,12 +510,14 @@ fn imputation_key(store: &Store) -> String {
 
 /// Positions where the imputation keeps the deduced genotype even without the alternative
 /// allele, for every section that needs to tell "deduced as no copy" from "not deduced":
-/// the polygenic scores and the traits (HIrisPlex-S, single-gene traits, GWAS Catalog).
+/// the polygenic scores, the traits (HIrisPlex-S, single-gene traits, GWAS Catalog) and the
+/// ancient populations (the AADR positions: the comparisons need both alleles).
 fn imputation_sites(store: &Store) -> dna_impute::Sites {
     let mut keep = dna_traits::imputation_sites(store);
     if let Ok(scores) = dna_polygenic::score_positions(store) {
         keep.extend(scores.iter());
     }
+    keep.extend(dna_ancient::imputation_sites(store));
     keep
 }
 
@@ -811,6 +813,26 @@ fn close_relative(st: State<AppState>) {
     *st.relative.lock().unwrap() = None;
 }
 
+/// Ancient populations: the three-component model and the ancient people most like you
+/// (AADR). Reads the whole genotype file of the AADR (several GB).
+#[tauri::command]
+async fn analyse_ancient(app: AppHandle, st: State<'_, AppState>, imputed: bool) -> R<dna_ancient::AncientReport> {
+    let g = if imputed {
+        imputed_genome(&app, &st).await?
+    } else {
+        st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?
+    };
+    let store = st.store();
+    tauri::async_runtime::spawn_blocking(move || dna_ancient::analyse(&g, &store, &|| false))
+        .await
+        .map_err(|e| UiError::new("analysis", e))?
+        .map_err(|e| match e {
+            dna_ancient::AncientError::MissingAadr => UiError::new("missing_aadr", e),
+            dna_ancient::AncientError::NoLiftover => UiError::new("no_liftover", e),
+            _ => UiError::new("analysis", e),
+        })
+}
+
 #[tauri::command]
 async fn analyse_traits(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_traits::TraitsReport> {
     let g = if imputed {
@@ -887,6 +909,7 @@ pub fn run() {
             analyse_archaic,
             analyse_haplogroups,
             analyse_traits,
+            analyse_ancient,
         ])
         .run(tauri::generate_context!())
         .expect("error while running OfflineDNAAnalyzer");
