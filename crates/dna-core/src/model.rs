@@ -202,6 +202,20 @@ pub struct Variant {
     pub imputed: Option<f32>,
 }
 
+impl Variant {
+    /// Deduced by imputation as two copies of the reference allele (no alternative allele).
+    pub fn is_deduced_reference(&self) -> bool {
+        if self.imputed.is_none() {
+            return false;
+        }
+        let Some(r) = self.reference.as_deref() else { return false };
+        match &self.genotype {
+            Genotype::Diploid(a, b) => a == b && a.matches_seq(r),
+            _ => false,
+        }
+    }
+}
+
 pub fn parse_rsid(s: &str) -> Option<u32> {
     let s = s.trim();
     let digits = s.strip_prefix("rs").or_else(|| s.strip_prefix("RS"))?;

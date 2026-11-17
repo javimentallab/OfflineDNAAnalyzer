@@ -16,7 +16,7 @@ use dna_db::Store;
 use dna_health::genes::{GeneInfo, GeneVariant};
 use dna_health::BaseUse;
 use serde::Serialize;
-use std::collections::{BTreeMap, HashSet};
+use std::collections::BTreeMap;
 
 /// Date of the embedded tables (models, single-gene traits, chosen GWAS traits).
 pub const TABLES_VERSION: &str = "2026-11-17";
@@ -62,11 +62,13 @@ fn chrom_name(n: u8) -> String {
 
 /// GRCh37 positions the imputation should keep even when it deduces the reference
 /// genotype: without them a missing SNP would be ambiguous (not deduced, or reference).
-pub fn imputation_sites(store: &Store) -> HashSet<(u8, u32)> {
-    let mut s: HashSet<(u8, u32)> = hirisplex::SITES.iter().map(|x| (x.chrom, x.pos37)).collect();
-    s.extend(table::TRAITS.iter().map(|t| (t.snp.chrom, t.snp.pos37)));
-    s.extend(gwas::sites37(store));
-    s
+pub fn imputation_sites(store: &Store) -> dna_impute::Sites {
+    hirisplex::SITES
+        .iter()
+        .map(|x| (x.chrom, x.pos37))
+        .chain(table::TRAITS.iter().map(|t| (t.snp.chrom, t.snp.pos37)))
+        .chain(gwas::sites37(store))
+        .collect()
 }
 
 pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, TraitsError> {

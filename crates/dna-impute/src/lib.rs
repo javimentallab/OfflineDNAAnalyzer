@@ -15,6 +15,7 @@ use dna_db::postable::code_base;
 use dna_db::Store;
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
+use std::sync::Arc;
 use std::sync::atomic::{AtomicU32, Ordering};
 
 #[derive(Debug, thiserror::Error)]
@@ -46,18 +47,62 @@ pub struct Options {
     pub chromosomes: Option<Vec<u8>>,
     /// Typed sites to hide from the model (validation).
     pub mask: HashSet<(u8, u32)>,
-    /// Also keep deduced genotypes without the alternative allele at these GRCh37
-    /// positions (chromosome -> sorted positions). Polygenic scores need to know that a
-    /// position was deduced as "no copy", not only where a copy was deduced.
-    pub keep_reference_at: Option<std::sync::Arc<HashMap<u8, Vec<u32>>>>,
-    /// GRCh37 sites whose deduced genotype is kept even without the alternative allele, so
-    /// an analysis can tell "deduced as reference" from "not deduced" (traits section).
-    pub keep_at: HashSet<(u8, u32)>,
+    /// GRCh37 positions where a deduced genotype is kept even without the alternative
+    /// allele, so an analysis can tell "deduced as no copy" from "not deduced" (polygenic
+    /// scores, traits). Elsewhere only the deduced genotypes with the alternative allele are
+    /// kept: millions of "same as the reference" would only take memory.
+    pub keep_reference_at: Arc<Sites>,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { k: 48, window: 1200, flank: 150, min_prob: 0.9, keep_reference: false, chromosomes: None, mask: HashSet::new(), keep_reference_at: None, keep_at: HashSet::new() }
+        Options { k: 48, window: 1200, flank: 150, min_prob: 0.9, keep_reference: false, chromosomes: None, mask: HashSet::new(), keep_reference_at: Arc::default() }
+    }
+}
+
+/// GRCh37 positions, per chromosome and sorted.
+#[derive(Clone, Debug, Default)]
+pub struct Sites(HashMap<u8, Vec<u32>>);
+
+impl Sites {
+    pub fn on(&self, chrom: u8) -> &[u32] {
+        self.0.get(&chrom).map(Vec::as_slice).unwrap_or(&[])
+    }
+
+    pub fn contains(&self, chrom: u8, pos: u32) -> bool {
+        self.on(chrom).binary_search(&pos).is_ok()
+    }
+
+    pub fn len(&self) -> usize {
+        self.0.values().map(Vec::len).sum()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = (u8, u32)> + '_ {
+        self.0.iter().flat_map(|(&c, v)| v.iter().map(move |&p| (c, p)))
+    }
+}
+
+impl Extend<(u8, u32)> for Sites {
+    fn extend<I: IntoIterator<Item = (u8, u32)>>(&mut self, iter: I) {
+        for (c, p) in iter {
+            self.0.entry(c).or_default().push(p);
+        }
+        for v in self.0.values_mut() {
+            v.sort_unstable();
+            v.dedup();
+        }
+    }
+}
+
+impl FromIterator<(u8, u32)> for Sites {
+    fn from_iter<I: IntoIterator<Item = (u8, u32)>>(iter: I) -> Sites {
+        let mut s = Sites::default();
+        s.extend(iter);
+        s
     }
 }
 
@@ -238,7 +283,7 @@ fn impute_chromosome(
         tbits.push(w);
     }
     let typed_set: HashSet<usize> = typed.iter().map(|t| t.0).collect();
-    let keep_here: &[u32] = opt.keep_reference_at.as_ref().and_then(|m| m.get(&chrom)).map(Vec::as_slice).unwrap_or(&[]);
+    let keep_here = opt.keep_reference_at.on(chrom);
     let chrom_v = Chrom::autosome(chrom).expect("autosome");
     let mut out: Vec<Variant> = Vec::new();
     let n = typed.len();
@@ -300,9 +345,11 @@ fn impute_chromosome(
                     p[g] += w;
                 }
                 let (g, &best) = p.iter().enumerate().max_by(|a, b| a.1.total_cmp(b.1)).unwrap();
+                // The weights add up to 1 only up to rounding (1.0000001 happens).
+                let best = best.clamp(0.0, 1.0);
                 if best >= opt.min_prob {
                     st.imputed += 1;
-                    if g > 0 || opt.keep_reference || keep_here.binary_search(&pos).is_ok() || opt.keep_at.contains(&(chrom, pos)) {
+                    if g > 0 || opt.keep_reference || keep_here.binary_search(&pos).is_ok() {
                         if g > 0 {
                             st.imputed_carrying += 1;
                         }
@@ -431,6 +478,16 @@ fn forward_backward(hm: &[Vec<u8>], win: &[(usize, u8)], positions: &[u32], k: u
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sites_sorted_and_merged() {
+        let mut s: Sites = [(1, 300), (1, 100), (2, 5), (1, 300)].into_iter().collect();
+        assert_eq!(s.on(1), &[100, 300]);
+        s.extend([(1, 200), (3, 7)]);
+        assert_eq!(s.on(1), &[100, 200, 300]);
+        assert!(s.contains(3, 7) && !s.contains(3, 8) && s.on(9).is_empty());
+        assert_eq!(s.len(), 5);
+    }
 
     #[test]
     fn dosage_and_strand() {

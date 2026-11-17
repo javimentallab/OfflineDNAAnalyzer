@@ -291,6 +291,8 @@ pub fn parse_shares(s: &str) -> Vec<Share> {
             None => out.push(Share { code, pct }),
         }
     }
+    // Shares published rounded can add up past 100 once merged.
+    out.iter_mut().for_each(|x| x.pct = x.pct.clamp(0.0, 100.0));
     out.sort_by(|a, b| b.pct.total_cmp(&a.pct));
     out
 }
@@ -331,21 +333,17 @@ fn other_metrics(s: &str) -> Vec<Metric> {
 }
 
 /// Positions of every score (GRCh37), for the imputation to keep the deduced "no copy".
-pub fn score_positions(store: &Store) -> Result<HashMap<u8, Vec<u32>>, PolygenicError> {
+pub fn score_positions(store: &Store) -> Result<dna_impute::Sites, PolygenicError> {
     let c = store.open("pgs_catalog")?.ok_or(PolygenicError::MissingScores)?;
-    let mut out: HashMap<u8, Vec<u32>> = HashMap::new();
+    let mut out: Vec<(u8, u32)> = Vec::new();
     let mut st = c.prepare("SELECT chrom, data FROM weights")?;
     let mut rows = st.query([])?;
     while let Some(r) = rows.next()? {
         let chrom: u8 = r.get(0)?;
         let blob: Vec<u8> = r.get(1)?;
-        out.entry(chrom).or_default().extend(unpack(&blob)?.into_iter().filter(|w| w.effect <= 3).map(|w| w.pos));
+        out.extend(unpack(&blob)?.into_iter().filter(|w| w.effect <= 3).map(|w| (chrom, w.pos)));
     }
-    for v in out.values_mut() {
-        v.sort_unstable();
-        v.dedup();
-    }
-    Ok(out)
+    Ok(out.into_iter().collect())
 }
 
 /// Your genotypes on GRCh37, per chromosome, sorted: position, alleles, deduced.
@@ -580,7 +578,8 @@ fn correlation(a: &[f64], b: &[f64]) -> f64 {
         return 0.0;
     }
     let n = (a.len() as f64 - 1.0).max(1.0);
-    a.iter().zip(b).map(|(x, y)| (x - ma) * (y - mb)).sum::<f64>() / n / (sa * sb)
+    // Rounding can take a perfect agreement a hair past 1.
+    (a.iter().zip(b).map(|(x, y)| (x - ma) * (y - mb)).sum::<f64>() / n / (sa * sb)).clamp(-1.0, 1.0)
 }
 
 /// Kernel density of standardised scores at z = -4, -3.9 … 4.
@@ -722,7 +721,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
         // Share of your population among the people the score was developed with.
         let code = POPS[closest].to_ascii_lowercase();
         let share = |v: &[Share]| -> f64 {
-            v.iter().filter(|x| x.code == code || (code == "eur" && x.code == "mae")).map(|x| x.pct).sum()
+            v.iter().filter(|x| x.code == code || (code == "eur" && x.code == "mae")).map(|x| x.pct).sum::<f64>().min(100.0)
         };
         let dev_share = share(&gwas).max(share(&dev));
         if dev_share < 10.0 {

@@ -157,3 +157,26 @@ fn sex_from_x_and_y() {
     assert_eq!(genome(&male).sex, Sex::Male);
     assert_eq!(genome(&female).sex, Sex::Female);
 }
+
+#[test]
+fn summary_counts_only_what_was_read() {
+    let g = genome(T23);
+    let before = g.summary();
+    let chr1 = Chrom::autosome(1).unwrap();
+    let deduced = |pos: u32, a: Allele, b: Allele| Variant { chrom: chr1, pos, rsid: None, reference: Some("A".into()), genotype: Genotype::Diploid(a, b), imputed: Some(0.97) };
+    let mut variants = g.variants.clone();
+    variants.push(deduced(2000, Allele::A, Allele::G));
+    variants.push(deduced(3000, Allele::G, Allele::G));
+    variants.push(deduced(4000, Allele::A, Allele::A));
+    let imp = Genome::from_variants(g.format, g.build, g.sex, variants);
+    let s = imp.summary();
+    assert_eq!((s.total, s.called, s.chip_indels), (before.total, before.called, before.chip_indels));
+    assert_eq!(s.autosomal_heterozygosity, before.autosomal_heterozygosity);
+    assert_eq!(s.per_chromosome, before.per_chromosome);
+    // The one deduced as the reference is not counted: it is kept only where asked for.
+    assert_eq!((before.imputed, s.imputed), (0, 2));
+    assert!(imp.variants.iter().filter(|v| v.is_deduced_reference()).map(|v| v.pos).eq([4000]));
+    let found = imp.without_deduced_reference();
+    assert_eq!(found.variants.len(), imp.variants.len() - 1);
+    assert_eq!(found.imputed_count(), 2);
+}

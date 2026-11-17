@@ -132,7 +132,7 @@ fn positions_for_the_imputation() {
     let dir = tempfile::tempdir().unwrap();
     let store = store(dir.path());
     let p = score_positions(&store).unwrap();
-    assert_eq!(p[&1], vec![100, 200, 300, 400]);
+    assert_eq!(p.on(1), &[100, 200, 300, 400]);
 }
 
 #[test]

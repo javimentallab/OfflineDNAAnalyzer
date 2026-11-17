@@ -33,12 +33,15 @@ pub struct Summary {
     pub format: Format,
     pub build: Build,
     pub sex: Sex,
+    /// Everything below counts only what the file read; deduced positions are in `imputed`.
     pub total: usize,
     pub called: usize,
     pub call_rate: f64,
     pub chip_indels: usize,
     pub autosomal_heterozygosity: f64,
     pub per_chromosome: Vec<(String, usize)>,
+    /// Positions deduced by imputation (see `Genome::imputed_count`), 0 for a file as read.
+    pub imputed: usize,
     pub skipped_lines: u64,
     pub multi_sample_vcf: bool,
     /// True for VCF: sites not listed are unknown, not "normal".
@@ -63,9 +66,21 @@ impl Genome {
         Genome { format, build, sex, variants, by_rsid, report: ReadReport::default() }
     }
 
-    /// Variants deduced by imputation.
+    /// The same genome without the genotypes deduced as the reference. The imputation keeps
+    /// those only at the positions some analyses ask for; the other analyses use this, so
+    /// their results do not depend on which positions were asked for.
+    pub fn without_deduced_reference(&self) -> Genome {
+        let variants = self.variants.iter().filter(|v| !v.is_deduced_reference()).cloned().collect();
+        let mut g = Genome::from_variants(self.format, self.build, self.sex, variants);
+        g.report = self.report.clone();
+        g
+    }
+
+    /// Positions deduced by imputation with the alternative allele. The ones deduced as the
+    /// reference genotype are left out: the imputation keeps those only where some analysis
+    /// asks for them, so counting them would make the number depend on which analyses exist.
     pub fn imputed_count(&self) -> usize {
-        self.variants.iter().filter(|v| v.imputed.is_some()).count()
+        self.variants.iter().filter(|v| v.imputed.is_some() && !v.is_deduced_reference()).count()
     }
 
     pub fn from_parsed(p: Parsed) -> Genome {
@@ -164,12 +179,16 @@ impl Genome {
     }
 
     pub fn summary(&self) -> Summary {
-        let total = self.variants.len();
-        let called = self.variants.iter().filter(|v| v.genotype.is_called()).count();
-        let chip_indels = self.variants.iter().filter(|v| v.genotype.has_chip_indel()).count();
+        // Only what was read: deduced positions would change every figure (the imputation
+        // keeps mostly the positions with the alternative allele, so the heterozygosity
+        // would rise from about 0.3 to 0.5).
+        let read = || self.variants.iter().filter(|v| v.imputed.is_none());
+        let total = read().count();
+        let called = read().filter(|v| v.genotype.is_called()).count();
+        let chip_indels = read().filter(|v| v.genotype.has_chip_indel()).count();
         let (mut auto_called, mut auto_het) = (0usize, 0usize);
         let mut per: Vec<(Chrom, usize)> = Vec::new();
-        for v in &self.variants {
+        for v in read() {
             match per.last_mut() {
                 Some((c, n)) if *c == v.chrom => *n += 1,
                 _ => per.push((v.chrom, 1)),
@@ -191,6 +210,7 @@ impl Genome {
             chip_indels,
             autosomal_heterozygosity: if auto_called > 0 { auto_het as f64 / auto_called as f64 } else { 0.0 },
             per_chromosome: per.into_iter().map(|(c, n)| (c.to_string(), n)).collect(),
+            imputed: self.imputed_count(),
             skipped_lines: self.report.skipped,
             multi_sample_vcf: self.report.multi_sample_vcf,
             sparse: self.format == Format::Vcf,

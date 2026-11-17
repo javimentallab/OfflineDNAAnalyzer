@@ -21,7 +21,7 @@
 //! reproduced, and filling a gap with an average would make up a genotype. The choice here:
 //! * a model is computed only when the file has every one of its common variants, read or
 //!   deduced by imputation (the analysis with imputation fills them, and also keeps the
-//!   positions deduced as "no copy" thanks to `keep_at`); Maróti et al. 2026 showed that the
+//!   positions deduced as "no copy" thanks to `keep_reference_at`); Maróti et al. 2026 showed that the
 //!   models keep their accuracy with imputed genotypes, even from very little DNA;
 //! * the six very rare MC1R variants (allele frequency ≤ 1 % in every 1000 Genomes
 //!   population: N29insA, Y152OCH, R142H, D84E, D294H, I155T) are not on most chips; when

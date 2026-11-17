@@ -38,12 +38,13 @@ struct AppState {
     settings: Mutex<Settings>,
     store: Mutex<Store>,
     genome: Mutex<Option<Arc<Genome>>>,
-    /// The open file with the deduced positions added, once imputed.
-    imputed: Mutex<Option<Arc<Genome>>>,
+    /// The open file with the deduced positions added, once imputed, shared by every
+    /// section; with the versions of the databases that chose the positions it keeps.
+    imputed: Mutex<Option<(String, Arc<Genome>)>>,
+    /// That one without the genotypes deduced as the reference (see `imputed_found`), and
+    /// the imputation it comes from.
+    imputed_found: Mutex<Option<(Arc<Genome>, Arc<Genome>)>>,
     impute_cancel: Arc<AtomicBool>,
-    /// The open file imputed for the polygenic scores: also keeps the positions of the
-    /// scores deduced without the alternative allele.
-    imputed_prs: Mutex<Option<Arc<Genome>>>,
     /// Held while imputing, so analyses started together share one imputation.
     impute_lock: tokio::sync::Mutex<()>,
     file_name: Mutex<Option<String>>,
@@ -242,7 +243,7 @@ async fn open_dna(st: State<'_, AppState>, path: String) -> R<Opened> {
     let file_name = Path::new(&path).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     *st.genome.lock().unwrap() = Some(Arc::new(g));
     *st.imputed.lock().unwrap() = None;
-    *st.imputed_prs.lock().unwrap() = None;
+    *st.imputed_found.lock().unwrap() = None;
     *st.file_name.lock().unwrap() = Some(file_name.clone());
     Ok(Opened { file_name, path, summary })
 }
@@ -253,7 +254,7 @@ fn close_dna(st: State<AppState>) {
     st.forget_saved();
     *st.genome.lock().unwrap() = None;
     *st.imputed.lock().unwrap() = None;
-    *st.imputed_prs.lock().unwrap() = None;
+    *st.imputed_found.lock().unwrap() = None;
     *st.file_name.lock().unwrap() = None;
     *st.relative.lock().unwrap() = None;
 }
@@ -351,9 +352,9 @@ async fn run_install(app: &AppHandle, store: &Store, src: &'static dna_db::Sourc
     let c = download::client();
     let version = download::latest_version(&c, src).await.map_err(|e| UiError::new("network", e))?;
     let id = src.id.to_string();
-    // One file, or several (one per chromosome): progress adds them up.
-    let urls: Vec<(&str, Option<&str>)> =
-        if src.parts.is_empty() { vec![(src.url, src.md5_url)] } else { src.parts.iter().map(|u| (*u, None)).collect() };
+    // One file, or several (one per chromosome): progress adds them up. Each with its MD5
+    // when it is known (published next to it, or in the 1000 Genomes index).
+    let (urls, _no_index) = download::files(&c, src).await;
     let total_estimate = src.approx_download_mb as u64 * 1_000_000;
     let dests: Vec<PathBuf> = (0..urls.len())
         .map(|n| if src.parts.is_empty() { store.download_path(src.id) } else { store.download_part_path(src.id, n) })
@@ -362,7 +363,7 @@ async fn run_install(app: &AppHandle, store: &Store, src: &'static dna_db::Sourc
     // fetched again, only the processing is repeated. One left by an earlier run is checked
     // again first, and downloaded again if it is damaged.
     let _ = app.emit("base-progress", BaseProgress { id: id.clone(), phase: "download", done: 0, total: None, error: None });
-    let earlier: Vec<_> = dests.iter().zip(&urls).map(|(d, (u, m))| (d.clone(), *u, *m)).collect();
+    let earlier: Vec<_> = dests.iter().zip(&urls).map(|(d, (u, m))| (d.clone(), *u, m.clone())).collect();
     for (n, _why) in download::damaged(&earlier).await {
         let _ = std::fs::remove_file(&dests[n]);
     }
@@ -383,7 +384,7 @@ async fn run_install(app: &AppHandle, store: &Store, src: &'static dna_db::Sourc
             let r = download::fetch_url(
                 &c,
                 url,
-                *md5,
+                md5,
                 dest,
                 |p| {
                     if last.elapsed().as_millis() > 200 {
@@ -497,24 +498,48 @@ struct ImputeProgress {
     total: u32,
 }
 
-/// The open file with imputed positions, computed once per file.
+/// Databases that decide which deduced "same as the reference" genotypes the imputation
+/// keeps, with their versions: installing or updating one of them imputes again.
+fn imputation_key(store: &Store) -> String {
+    ["imputation_panel", "pgs_catalog", "gwas_catalog", "liftover_grch38"]
+        .iter()
+        .map(|id| format!("{id}={}", store.installed(id).filter(|_| store.is_current(id)).map(|i| i.version).unwrap_or_default()))
+        .collect::<Vec<_>>()
+        .join(";")
+}
+
+/// Positions where the imputation keeps the deduced genotype even without the alternative
+/// allele, for every section that needs to tell "deduced as no copy" from "not deduced":
+/// the polygenic scores and the traits (HIrisPlex-S, single-gene traits, GWAS Catalog).
+fn imputation_sites(store: &Store) -> dna_impute::Sites {
+    let mut keep = dna_traits::imputation_sites(store);
+    if let Ok(scores) = dna_polygenic::score_positions(store) {
+        keep.extend(scores.iter());
+    }
+    keep
+}
+
+/// The open file with imputed positions, computed once per file and shared by every
+/// section.
 async fn imputed_genome(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Genome>> {
-    if let Some(g) = st.imputed.lock().unwrap().clone() {
+    let key = imputation_key(&st.store());
+    let cached = || st.imputed.lock().unwrap().as_ref().filter(|(k, _)| *k == key).map(|(_, g)| g.clone());
+    if let Some(g) = cached() {
         return Ok(g);
     }
     let _one_at_a_time = st.impute_lock.lock().await;
     // Another analysis may have imputed it while this one waited.
-    if let Some(g) = st.imputed.lock().unwrap().clone() {
+    if let Some(g) = cached() {
         return Ok(g);
     }
     let g = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
+    let source = g.clone();
     let store = st.store();
     let cancel = st.impute_cancel.clone();
     cancel.store(false, Ordering::Relaxed);
     let app2 = app.clone();
     let (imp, _stats) = tauri::async_runtime::spawn_blocking(move || {
-        // Positions some analyses need even when the deduced genotype is the reference one.
-        let opt = dna_impute::Options { keep_at: dna_traits::imputation_sites(&store), ..Default::default() };
+        let opt = dna_impute::Options { keep_reference_at: Arc::new(imputation_sites(&store)), ..Default::default() };
         dna_impute::impute(
             &g,
             &store,
@@ -534,8 +559,29 @@ async fn imputed_genome(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Geno
         _ => UiError::new("analysis", e),
     })?;
     let imp = Arc::new(imp);
-    *st.imputed.lock().unwrap() = Some(imp.clone());
+    // Kept only if the same file is still open.
+    if st.genome.lock().unwrap().as_ref().is_some_and(|open| Arc::ptr_eq(open, &source)) {
+        *st.imputed.lock().unwrap() = Some((key, imp.clone()));
+    }
     Ok(imp)
+}
+
+/// The shared imputation without the genotypes deduced as the reference, for the sections
+/// that do not ask for them (Health, Drugs, Neanderthal, Extras): with them, their counts
+/// would depend on the positions the polygenic scores and the traits ask for.
+async fn imputed_found(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Genome>> {
+    let full = imputed_genome(app, st).await?;
+    if let Some((from, g)) = st.imputed_found.lock().unwrap().as_ref()
+        && Arc::ptr_eq(from, &full)
+    {
+        return Ok(g.clone());
+    }
+    let f2 = full.clone();
+    let found = Arc::new(tauri::async_runtime::spawn_blocking(move || f2.without_deduced_reference()).await.map_err(|e| UiError::new("analysis", e))?);
+    if st.imputed.lock().unwrap().as_ref().is_some_and(|(_, g)| Arc::ptr_eq(g, &full)) {
+        *st.imputed_found.lock().unwrap() = Some((full, found.clone()));
+    }
+    Ok(found)
 }
 
 #[tauri::command]
@@ -615,7 +661,7 @@ fn print_page(window: tauri::WebviewWindow) -> R<()> {
 #[tauri::command]
 async fn analyse_drugs(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_health::drugs::DrugsReport> {
     let g = if imputed {
-        imputed_genome(&app, &st).await?
+        imputed_found(&app, &st).await?
     } else {
         st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?
     };
@@ -632,7 +678,7 @@ async fn analyse_drugs(app: AppHandle, st: State<'_, AppState>, lang: String, im
 #[tauri::command]
 async fn analyse_health(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<HealthReport> {
     let g = if imputed {
-        imputed_genome(&app, &st).await?
+        imputed_found(&app, &st).await?
     } else {
         st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?
     };
@@ -646,53 +692,10 @@ async fn analyse_health(app: AppHandle, st: State<'_, AppState>, lang: String, i
         })
 }
 
-/// The open file imputed for the polygenic scores, computed once per file. It keeps, at the
-/// positions of the scores, the deduced genotypes without the alternative allele too: a
-/// score needs to know "no copy" as much as "one copy".
-async fn imputed_for_scores(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Genome>> {
-    if let Some(g) = st.imputed_prs.lock().unwrap().clone() {
-        return Ok(g);
-    }
-    let _one_at_a_time = st.impute_lock.lock().await;
-    if let Some(g) = st.imputed_prs.lock().unwrap().clone() {
-        return Ok(g);
-    }
-    let g = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
-    let store = st.store();
-    let cancel = st.impute_cancel.clone();
-    cancel.store(false, Ordering::Relaxed);
-    let app2 = app.clone();
-    let imp = tauri::async_runtime::spawn_blocking(move || -> R<Genome> {
-        let keep = dna_polygenic::score_positions(&store).map_err(|e| UiError::new("missing_scores", e))?;
-        let opt = dna_impute::Options { keep_reference_at: Some(Arc::new(keep)), ..Default::default() };
-        dna_impute::impute(
-            &g,
-            &store,
-            &opt,
-            &|done, total| {
-                let _ = app2.emit("impute-progress", ImputeProgress { done, total });
-            },
-            &|| cancel.load(Ordering::Relaxed),
-        )
-        .map(|(g, _)| g)
-        .map_err(|e| match e {
-            dna_impute::ImputeError::NoPanel => UiError::new("no_panel", e),
-            dna_impute::ImputeError::NoLiftover => UiError::new("no_liftover", e),
-            dna_impute::ImputeError::Cancelled => UiError::new("cancelled", e),
-            _ => UiError::new("analysis", e),
-        })
-    })
-    .await
-    .map_err(|e| UiError::new("analysis", e))??;
-    let imp = Arc::new(imp);
-    *st.imputed_prs.lock().unwrap() = Some(imp.clone());
-    Ok(imp)
-}
-
 #[tauri::command]
 async fn analyse_polygenic(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_polygenic::PolygenicReport> {
     let g = if imputed {
-        imputed_for_scores(&app, &st).await?
+        imputed_genome(&app, &st).await?
     } else {
         st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?
     };
@@ -711,7 +714,7 @@ async fn analyse_polygenic(app: AppHandle, st: State<'_, AppState>, lang: String
 #[tauri::command]
 async fn analyse_archaic(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_archaic::ArchaicReport> {
     let g = if imputed {
-        imputed_genome(&app, &st).await?
+        imputed_found(&app, &st).await?
     } else {
         st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?
     };
@@ -739,7 +742,7 @@ fn extras_error(e: dna_extras::ExtrasError) -> UiError {
 #[tauri::command]
 async fn analyse_extras(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_extras::ExtrasReport> {
     let read = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
-    let imp = if imputed { Some(imputed_genome(&app, &st).await?) } else { None };
+    let imp = if imputed { Some(imputed_found(&app, &st).await?) } else { None };
     let relative = st.relative.lock().unwrap().clone();
     let store = st.store();
     tauri::async_runtime::spawn_blocking(move || {
@@ -829,8 +832,8 @@ pub fn run() {
                 store: Mutex::new(store),
                 genome: Mutex::new(None),
                 imputed: Mutex::new(None),
+                imputed_found: Mutex::new(None),
                 impute_cancel: Arc::new(AtomicBool::new(false)),
-                imputed_prs: Mutex::new(None),
                 impute_lock: tokio::sync::Mutex::new(()),
                 file_name: Mutex::new(None),
                 jobs: Mutex::new(HashMap::new()),

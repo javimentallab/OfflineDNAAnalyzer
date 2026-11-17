@@ -8,6 +8,7 @@ authors.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+dna-impute.workspace = true
 dna-core.workspace = true
 dna-db.workspace = true
 dna-health.workspace = true
@@ -16,6 +17,6 @@ rusqlite.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
+dna-polygenic.workspace = true
 serde_json.workspace = true
 tempfile.workspace = true
-dna-impute.workspace = true

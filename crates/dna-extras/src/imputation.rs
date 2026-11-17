@@ -34,7 +34,9 @@ pub struct ImputationReport {
 pub fn summarise(g: &Genome) -> ImputationReport {
     let mut chroms: Vec<ImputationChrom> = Vec::new();
     for v in &g.variants {
-        if !v.chrom.is_autosome() {
+        // The deduced reference genotypes are kept only where some analysis asks for them:
+        // counting them would make these figures depend on that (see `imputed_count`).
+        if !v.chrom.is_autosome() || v.is_deduced_reference() {
             continue;
         }
         let c = v.chrom.index();

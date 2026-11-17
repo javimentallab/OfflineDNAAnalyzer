@@ -156,7 +156,7 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
   let status: React.ReactNode = null;
   const bg = b.background;
   if (bg && !running) {
-    const pct = bg.phase === "download" && bg.total ? (bg.done / bg.total) * 100 : null;
+    const pct = bg.phase === "download" && bg.total ? Math.min(100, (bg.done / bg.total) * 100) : null;
     status = (
       <div className="space-y-1.5">
         <Progress value={pct} />
@@ -173,7 +173,8 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
       </div>
     );
   } else if (running && p) {
-    const pct = p.phase === "download" && p.total ? (p.done / p.total) * 100 : null;
+    // With several parts the total is an estimate: the bar must not go past the end.
+    const pct = p.phase === "download" && p.total ? Math.min(100, (p.done / p.total) * 100) : null;
     status = (
       <div className="space-y-1.5">
         <Progress value={pct} />

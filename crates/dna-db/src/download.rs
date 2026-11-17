@@ -1,7 +1,8 @@
 //! Downloads from the original sources: resumable, and checked before they count as
-//! finished: with MD5 when the source publishes one, otherwise, for compressed files, by
-//! decompressing them whole (see `integrity`). This and the version check are the only
-//! network access.
+//! finished: with MD5 when the source publishes one next to the file; otherwise, for
+//! compressed files, by decompressing them whole (see `integrity`), plus the MD5 that the
+//! 1000 Genomes index lists for the files of its FTP (see `kgtree`). This and the version
+//! check are the only network access.
 //!
 //! Resuming: `<dest>.part` holds what has arrived and `<dest>.partinfo` the ETag or date
 //! of the file it comes from. Every attempt puts what it received on the disk and closes
@@ -12,7 +13,7 @@
 
 use crate::catalog::{Source, VersionProbe};
 use futures_util::StreamExt;
-use md5::{Digest, Md5};
+use md5::{Digest, Md5 as Md5Hasher};
 use reqwest::header;
 use std::path::{Path, PathBuf};
 use tokio::io::{AsyncSeekExt, AsyncWriteExt};
@@ -118,6 +119,38 @@ pub fn http_date_to_iso(h: &str) -> String {
     h.to_string()
 }
 
+/// How a download's MD5 is known.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Md5 {
+    /// Not published: compressed files are checked by decompressing them (CRC).
+    None,
+    /// A `.md5` file next to the data.
+    Url(&'static str),
+    /// Listed in an index (1000 Genomes): checked as well as the CRC.
+    Known(String),
+}
+
+/// The files of a source, with how each is checked. For the files of the 1000 Genomes FTP
+/// the MD5 comes from its index; if the index does not answer, the second value says why
+/// and those files are checked by decompressing them only.
+pub async fn files(c: &reqwest::Client, s: &'static Source) -> (Vec<(&'static str, Md5)>, Option<String>) {
+    if s.parts.is_empty()
+        && let Some(m) = s.md5_url
+    {
+        return (vec![(s.url, Md5::Url(m))], None);
+    }
+    let urls: Vec<&'static str> = if s.parts.is_empty() { vec![s.url] } else { s.parts.to_vec() };
+    let (known, why) = match crate::kgtree::lookup(c, &urls).await {
+        Ok(k) => {
+            let missing = urls.iter().filter(|u| crate::kgtree::tree_path(u).is_some() && !k.contains_key(**u)).count();
+            (k, (missing > 0).then(|| format!("{missing} files are not in the 1000 Genomes index")))
+        }
+        Err(e) => (Default::default(), Some(format!("1000 Genomes index: {e}"))),
+    };
+    let out = urls.into_iter().map(|u| (u, known.get(u).map(|e| Md5::Known(e.md5.clone())).unwrap_or(Md5::None))).collect();
+    (out, why)
+}
+
 pub struct Progress {
     pub done: u64,
     pub total: Option<u64>,
@@ -131,7 +164,8 @@ pub async fn fetch(
     on_progress: impl FnMut(Progress),
     cancelled: impl Fn() -> bool,
 ) -> Result<(), DownloadError> {
-    fetch_url(c, s.url, s.md5_url, dest, on_progress, cancelled).await
+    let md5 = s.md5_url.map(Md5::Url).unwrap_or(Md5::None);
+    fetch_url(c, s.url, &md5, dest, on_progress, cancelled).await
 }
 
 /// Download one URL into `dest`, resuming a previous partial file. `dest` appears only
@@ -139,7 +173,7 @@ pub async fn fetch(
 pub async fn fetch_url(
     c: &reqwest::Client,
     url: &str,
-    md5_url: Option<&str>,
+    md5: &Md5,
     dest: &Path,
     mut on_progress: impl FnMut(Progress),
     cancelled: impl Fn() -> bool,
@@ -148,16 +182,26 @@ pub async fn fetch_url(
     let info = dest.with_extension("partinfo");
     receive(c, url, &part, &info, &mut on_progress, &cancelled).await?;
 
-    if let Some(md5_url) = md5_url {
-        let expected = c.get(md5_url).send().await?.error_for_status()?.text().await?;
-        let expected = expected.split_whitespace().next().unwrap_or("").to_ascii_lowercase();
+    let expected = match md5 {
+        Md5::Url(md5_url) => {
+            let text = c.get(*md5_url).send().await?.error_for_status()?.text().await?;
+            Some(text.split_whitespace().next().unwrap_or("").to_ascii_lowercase())
+        }
+        Md5::Known(m) => Some(m.to_ascii_lowercase()),
+        Md5::None => None,
+    };
+    if let Some(expected) = expected {
         let part2 = part.clone();
         let got = tokio::task::spawn_blocking(move || md5_of(&part2)).await.expect("md5 task")?;
         if got != expected {
             discard(&part, &info).await;
             return Err(DownloadError::Checksum);
         }
-    } else if let Err(why) = check_blocking(part.clone(), url.to_string()).await {
+    }
+    // A published `.md5` is enough; otherwise the file is also decompressed whole.
+    if !matches!(md5, Md5::Url(_))
+        && let Err(why) = check_blocking(part.clone(), url.to_string()).await
+    {
         discard(&part, &info).await;
         return Err(DownloadError::Corrupt(why));
     }
@@ -166,21 +210,30 @@ pub async fn fetch_url(
     Ok(())
 }
 
-/// Check downloads finished in an earlier run before they are used: those without MD5
-/// are decompressed whole (those with MD5 passed it before they got their name). Runs a
-/// few files at once; each BGZF file already uses every core. Returns the index and the
-/// reason of each damaged one; deleting it is up to the caller.
-pub async fn damaged(files: &[(PathBuf, &str, Option<&str>)]) -> Vec<(usize, String)> {
+/// Check downloads finished in an earlier run before they are used: those without a
+/// published `.md5` are decompressed whole, and compared with the MD5 of the index when
+/// it is known (it may not have been when they were downloaded); those with one passed it
+/// before they got their name. Runs a few files at once; each BGZF file already uses every
+/// core. Returns the index and the reason of each damaged one; deleting it is up to the
+/// caller.
+pub async fn damaged(files: &[(PathBuf, &str, Md5)]) -> Vec<(usize, String)> {
     let gate = std::sync::Arc::new(tokio::sync::Semaphore::new(4));
     let mut tasks = Vec::new();
     for (n, (path, url, md5)) in files.iter().enumerate() {
-        if md5.is_some() || !path.exists() {
+        if matches!(md5, Md5::Url(_)) || !path.exists() {
             continue;
         }
         let gate = gate.clone();
-        let (path, url) = (path.clone(), url.to_string());
+        let (path, url, md5) = (path.clone(), url.to_string(), md5.clone());
         let task = tokio::spawn(async move {
             let _permit = gate.acquire_owned().await;
+            if let Md5::Known(expected) = md5 {
+                let p2 = path.clone();
+                let got = tokio::task::spawn_blocking(move || md5_of(&p2)).await.map_err(|e| e.to_string())?.map_err(|e| e.to_string())?;
+                if got != expected.to_ascii_lowercase() {
+                    return Err("MD5 does not match".to_string());
+                }
+            }
             check_blocking(path, url).await
         });
         tasks.push((n, task));
@@ -361,7 +414,7 @@ fn validator(h: &header::HeaderMap) -> Option<String> {
 fn md5_of(p: &Path) -> std::io::Result<String> {
     use std::io::Read;
     let mut f = std::fs::File::open(p)?;
-    let mut h = Md5::new();
+    let mut h = Md5Hasher::new();
     let mut buf = vec![0u8; 1 << 20];
     loop {
         let n = f.read(&mut buf)?;
@@ -400,7 +453,7 @@ mod tests {
         let mut tries = 0;
         loop {
             tries += 1;
-            match fetch_url(&c, url, None, dest, |_| {}, || false).await {
+            match fetch_url(&c, url, &Md5::None, dest, |_| {}, || false).await {
                 Ok(()) => return Ok(tries),
                 Err(e) if e.retryable() && tries < 8 => {}
                 Err(e) => return Err(e),
@@ -471,7 +524,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let dest = dir.path().join("x.download");
         let c = client();
-        assert!(fetch_url(&c, &srv.url, None, &dest, |_| {}, || false).await.is_err());
+        assert!(fetch_url(&c, &srv.url, &Md5::None, &dest, |_| {}, || false).await.is_err());
         assert_eq!(std::fs::read_to_string(dest.with_extension("partinfo")).unwrap(), "\"v1\"");
         // A new version appears before the resume: If-Range makes the server send it whole.
         *srv.data.lock().unwrap() = new.clone();
@@ -489,7 +542,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let dest = dir.path().join("x.download");
         let c = client();
-        let e = fetch_url(&c, &srv.url, None, &dest, |_| {}, || false).await.unwrap_err();
+        let e = fetch_url(&c, &srv.url, &Md5::None, &dest, |_| {}, || false).await.unwrap_err();
         assert!(matches!(e, DownloadError::Corrupt(_)) && e.retryable(), "{e}");
         assert!(!dest.exists() && !dest.with_extension("part").exists());
         // The next attempt starts from zero and gets the good file.
@@ -497,6 +550,26 @@ mod tests {
         get(&srv.url, &dest).await.unwrap();
         assert_eq!(std::fs::read(&dest).unwrap(), good);
         assert_eq!(*srv.asked.lock().unwrap(), vec![None, None]);
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn md5_from_the_index() {
+        let data = gz(&noise(400_000, 8));
+        let dir = tempfile::tempdir().unwrap();
+        let c = client();
+        // The listed MD5 (any case) and a whole file: kept.
+        let srv = serve(data.clone(), vec![]);
+        std::fs::write(dir.path().join("x.bin"), &data).unwrap();
+        let right = md5_of(&dir.path().join("x.bin")).unwrap().to_uppercase();
+        let dest = dir.path().join("a.download");
+        fetch_url(&c, &srv.url, &Md5::Known(right), &dest, |_| {}, || false).await.unwrap();
+        assert_eq!(std::fs::read(&dest).unwrap(), data);
+        // A whole compressed file that is not the one listed: deleted, worth another try.
+        let srv = serve(data.clone(), vec![]);
+        let dest = dir.path().join("b.download");
+        let e = fetch_url(&c, &srv.url, &Md5::Known("0123456789abcdef0123456789abcdef".into()), &dest, |_| {}, || false).await.unwrap_err();
+        assert!(matches!(e, DownloadError::Checksum) && e.retryable());
+        assert!(!dest.exists() && !dest.with_extension("part").exists());
     }
 
     #[tokio::test(flavor = "multi_thread")]
@@ -509,15 +582,21 @@ mod tests {
         std::fs::write(&a, &good).unwrap();
         std::fs::write(&b, &bad).unwrap();
         std::fs::write(&c, &bad).unwrap();
+        let d = dir.path().join("a.4.download");
+        std::fs::write(&d, &good).unwrap();
+        let good_md5 = md5_of(&a).unwrap().to_uppercase();
         let files = vec![
-            (a, "https://x/chr1.vcf.gz", None),
-            (b, "https://x/chr2.vcf.gz", None),
-            // With MD5: checked before it got its name.
-            (c, "https://x/chr3.vcf.gz", Some("https://x/chr3.vcf.gz.md5")),
-            (dir.path().join("missing"), "https://x/chr4.vcf.gz", None),
+            (a.clone(), "https://x/chr1.vcf.gz", Md5::None),
+            (b, "https://x/chr2.vcf.gz", Md5::None),
+            // With a published MD5: checked before it got its name.
+            (c, "https://x/chr3.vcf.gz", Md5::Url("https://x/chr3.vcf.gz.md5")),
+            (dir.path().join("missing"), "https://x/chr4.vcf.gz", Md5::None),
+            // Whole (CRC) but not the file the index lists.
+            (d, "https://x/chr5.vcf.gz", Md5::Known("00000000000000000000000000000000".into())),
+            (a, "https://x/chr1.vcf.gz", Md5::Known(good_md5)),
         ];
         let bad: Vec<usize> = damaged(&files).await.into_iter().map(|(n, _)| n).collect();
-        assert_eq!(bad, vec![1]);
+        assert_eq!(bad, vec![1, 4]);
     }
 
     #[cfg(windows)]

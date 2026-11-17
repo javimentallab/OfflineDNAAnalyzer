@@ -16,6 +16,9 @@ export interface Summary {
   chip_indels: number;
   autosomal_heterozygosity: number;
   per_chromosome: [string, number][];
+  /// Positions deduced by imputation; the other figures count only what the file read.
+  /// Missing in summaries saved before it existed.
+  imputed?: number;
   skipped_lines: number;
   multi_sample_vcf: boolean;
   sparse: boolean;
@@ -31,7 +34,7 @@ export interface Opened {
 
 /// Shape of the analysis results. Raise it whenever a report gains or changes fields:
 /// results kept on disk with another number are dropped instead of breaking the pages.
-export const REPORT_VERSION = 4;
+export const REPORT_VERSION = 5;
 
 /// What is kept on disk when the person chooses to keep the analysis.
 export interface SavedAnalysis {

@@ -8,7 +8,12 @@ fn main() {
     let imputed = a.get(5).map(String::as_str) == Some("imputed");
     let g = if imputed {
         let t = std::time::Instant::now();
-        let opt = dna_impute::Options { keep_at: dna_traits::imputation_sites(&store), ..Default::default() };
+        // The same positions kept as the program's shared imputation (`imputation_sites`).
+        let mut keep = dna_traits::imputation_sites(&store);
+        if let Ok(scores) = dna_polygenic::score_positions(&store) {
+            keep.extend(scores.iter());
+        }
+        let opt = dna_impute::Options { keep_reference_at: std::sync::Arc::new(keep), ..Default::default() };
         let (gi, st) = dna_impute::impute(&g, &store, &opt, &|_, _| {}, &|| false).unwrap();
         eprintln!("imputation {:?} in {:.1}s", st, t.elapsed().as_secs_f64());
         gi

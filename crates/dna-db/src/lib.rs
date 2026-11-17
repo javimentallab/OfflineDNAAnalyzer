@@ -9,6 +9,7 @@ pub mod postable;
 pub mod download;
 pub mod import;
 pub mod integrity;
+pub mod kgtree;
 pub mod liftover;
 pub mod panel;
 pub mod pgs;
