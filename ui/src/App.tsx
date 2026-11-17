@@ -36,6 +36,7 @@ import PolygenicPage from "@/pages/Polygenic";
 import ExtrasPage from "@/pages/Extras";
 import TraitsPage from "@/pages/Traits";
 import AncientPage from "@/pages/Ancient";
+import AncestryPage from "@/pages/Ancestry";
 
 /// The ten sections; only the ones with `page` are available yet.
 const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
@@ -43,7 +44,7 @@ const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
   { key: "drugs", icon: Pill, page: "drugs" },
   { key: "polygenic", icon: LineChart, page: "polygenic" },
   { key: "traits", icon: Sparkles, page: "traits" },
-  { key: "ancestry", icon: Globe2 },
+  { key: "ancestry", icon: Globe2, page: "ancestry" },
   { key: "ancient", icon: Landmark, page: "ancient" },
   { key: "history", icon: History },
   { key: "archaic", icon: Footprints, page: "archaic" },
@@ -135,6 +136,7 @@ export default function App() {
         {page === "traits" && <TraitsPage />}
         {page === "haplogroups" && <HaplogroupsPage />}
         {page === "ancient" && <AncientPage />}
+        {page === "ancestry" && <AncestryPage />}
       </main>
       <Dialog
         open={!settings.notice_accepted}

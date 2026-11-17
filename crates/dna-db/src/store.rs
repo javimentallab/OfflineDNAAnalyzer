@@ -108,9 +108,9 @@ impl Store {
     fn file_name(id: &str) -> String {
         match catalog::source(id) {
             Some(s) if s.importer.is_table() => format!("{id}.pt"),
-            Some(s) if s.importer == catalog::Importer::ImputationPanel => format!("{id}.panel"),
             // A folder of several files (see `aadr`).
             Some(s) if s.importer == catalog::Importer::Aadr => format!("{id}.dataset"),
+            Some(s) if s.importer.is_folder() => format!("{id}.panel"),
             _ => format!("{id}.sqlite"),
         }
     }

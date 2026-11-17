@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>globe test</title>
+  </head>
+  <body style="padding: 16px">
+    <div id="root"></div>
+    <script type="module">
+      import "/src/index.css";
+      import React from "react";
+      import { createRoot } from "react-dom/client";
+      import { Globe } from "/src/components/Globe.tsx";
+      const pts = [
+        { id: "IBS", lat: 40.4, lon: -3.7, label: "Ibéricos en España", detail: "41 %", size: 12, color: "#2563eb" },
+        { id: "TSI", lat: 43.3, lon: 11.3, label: "Toscanos", detail: "22 %", size: 9, color: "#7c3aed" },
+        { id: "CEU", lat: 51, lon: 3, label: "Noroeste de Europa", detail: "18 %", size: 8, color: "#0891b2" },
+        { id: "YRI", lat: 7.4, lon: 3.9, label: "Yoruba", detail: "3 %", size: 5, color: "#16a34a" },
+        { id: "PEL", lat: -12, lon: -77, label: "Peruanos", detail: "8 %", size: 7, color: "#dc2626" },
+        { id: "CHB", lat: 39.9, lon: 116.4, label: "Han de Pekín", detail: "1 %", size: 4, color: "#ea580c" },
+      ];
+      const area = {
+        id: "a1",
+        color: "#22c55e",
+        label: "Estepa",
+        geojson: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[35, 45], [60, 45], [60, 55], [35, 55], [35, 45]]] } },
+      };
+      const arcs = [{ id: "arc1", from: [45, 50], to: [-3.7, 40.4], label: "Estepa → Iberia" }];
+      const sel = new URLSearchParams(location.search).get("sel");
+      function App() {
+        const [s, setS] = React.useState(sel);
+        return React.createElement(Globe, { points: pts, areas: [area], arcs, selectedId: s, onSelect: setS, height: 460, autoRotate: !sel });
+      }
+      createRoot(document.getElementById("root")).render(React.createElement(App));
+    </script>
+  </body>
+</html>

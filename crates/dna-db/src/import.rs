@@ -50,6 +50,36 @@ pub fn import(
         }
         return Ok(info);
     }
+    if matches!(s.importer, Importer::HgdpReference | Importer::SgdpReference) {
+        // Built in a temporary folder and moved in place once complete.
+        let dir = store.panel_dir(s.id);
+        let tmp = dir.with_extension("panel.tmp");
+        if tmp.exists() {
+            std::fs::remove_dir_all(&tmp)?;
+        }
+        let rows = match s.importer {
+            Importer::HgdpReference => crate::ancimport::hgdp(downloaded, &tmp, on_progress, cancelled),
+            _ => crate::ancimport::sgdp(downloaded, &tmp, on_progress, cancelled),
+        };
+        let rows = match rows {
+            Ok(r) => r,
+            Err(e) => {
+                let _ = std::fs::remove_dir_all(&tmp);
+                return Err(e);
+            }
+        };
+        if dir.exists() {
+            std::fs::remove_dir_all(&dir)?;
+        }
+        std::fs::rename(&tmp, &dir)?;
+        let disk: u64 = std::fs::read_dir(&dir)?.filter_map(|e| e.ok()?.metadata().ok()).map(|m| m.len()).sum();
+        let info = Installed { version: version.to_string(), installed_at: today(), disk_bytes: disk, rows, schema: s.importer.schema() };
+        store.mark_installed(s.id, info.clone())?;
+        for f in downloaded {
+            let _ = std::fs::remove_file(f);
+        }
+        return Ok(info);
+    }
     if s.importer == Importer::Cpic {
         // One table per downloaded part, kept as JSON: a few megabytes.
         let mut conn = Connection::open(store.db_path(s.id).with_extension("sqlite.tmp"))?;

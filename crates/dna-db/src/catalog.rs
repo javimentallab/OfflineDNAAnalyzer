@@ -46,6 +46,8 @@ pub enum Kind {
     Haplogroups,
     /// Genomes of ancient people, with their date and place.
     AncientGenomes,
+    /// Genomes of present-day peoples from around the world, to compare a file with them.
+    Populations,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
@@ -85,6 +87,11 @@ pub enum Importer {
     YBrowse,
     /// Allen Ancient DNA Resource: annotations, people, positions and genotypes (see `aadr`).
     Aadr,
+    /// HGDP genomes (Bergström et al. 2020): phased VCF on GRCh38, sample list and the
+    /// GRCh38 -> GRCh37 chain; kept as allele counts per population (`ancref`).
+    HgdpReference,
+    /// SGDP variant set (Reich lab, PLINK) and sample list; allele counts per population.
+    SgdpReference,
 }
 
 impl Importer {
@@ -108,7 +115,13 @@ impl Importer {
             Importer::GwasCatalog => 1,
             Importer::PhyloTree | Importer::YFull | Importer::YBrowse => 1,
             Importer::Aadr => 1,
+            Importer::HgdpReference | Importer::SgdpReference => 1,
         }
+    }
+
+    /// Stored as a folder of files, one per chromosome (`<id>.panel`).
+    pub fn is_folder(self) -> bool {
+        matches!(self, Importer::ImputationPanel | Importer::HgdpReference | Importer::SgdpReference)
     }
 
     /// Stored as a compact positional table (`.pt`) instead of SQLite.
@@ -235,7 +248,7 @@ pub const SOURCES: &[Source] = &[
         id: "thousand_genomes",
         kind: Kind::Frequencies,
         used_in: &[Section::Health, Section::Drugs, Section::Traits, Section::Archaic, Section::Extras],
-        later_in: &[Section::Ancestry],
+        later_in: &[],
         name: "1000 Genomes",
         publisher: "International Genome Sample Resource",
         url: "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.wgs.phase3_shapeit2_mvncall_integrated_v5c.20130502.sites.vcf.gz",
@@ -292,9 +305,9 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "imputation_panel",
         kind: Kind::Imputation,
-        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Archaic, Section::Extras, Section::Ancient],
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::Archaic, Section::Extras],
         // Autosomes only: the haplogroups (mitochondria and Y) never use it.
-        later_in: &[Section::Ancestry, Section::History],
+        later_in: &[Section::History],
         name: "1000 Genomes phased haplotypes",
         publisher: "International Genome Sample Resource",
         url: PANEL_PARTS[0],
@@ -574,8 +587,67 @@ pub const SOURCES: &[Source] = &[
         language: None,
         parts: AADR_PARTS,
     },
+    Source {
+        id: "hgdp",
+        kind: Kind::Populations,
+        used_in: &[Section::Ancestry],
+        later_in: &[],
+        name: "Human Genome Diversity Project (HGDP)",
+        publisher: "Wellcome Sanger Institute (Bergström et al. 2020), from the HGDP-CEPH collection",
+        url: HGDP_PARTS[0],
+        md5_url: None,
+        homepage: "https://www.internationalgenome.org/data-portal/data-collection/hgdp",
+        licence: "Free use, no restrictions (cite Bergström et al. 2020)",
+        licence_note: None,
+        approx_download_mb: 6320,
+        approx_disk_mb: 300,
+        importer: Importer::HgdpReference,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: None,
+        language: None,
+        parts: HGDP_PARTS,
+    },
+    Source {
+        id: "sgdp",
+        kind: Kind::Populations,
+        used_in: &[Section::Ancestry],
+        later_in: &[],
+        name: "Simons Genome Diversity Project (SGDP)",
+        publisher: "Reich laboratory, Harvard Medical School (Mallick et al. 2016)",
+        url: SGDP_PARTS[0],
+        md5_url: None,
+        homepage: "https://reichdata.hms.harvard.edu/pub/datasets/sgdp/",
+        licence: "Public data release (279 fully public genomes; cite Mallick et al. 2016)",
+        licence_note: None,
+        approx_download_mb: 3205,
+        approx_disk_mb: 500,
+        importer: Importer::SgdpReference,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: None,
+        language: None,
+        parts: SGDP_PARTS,
+    },
     archaic_genome("archaic_vindija", "Vindija 33.19 Neanderthal genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", VINDIJA_PARTS, 50505),
     archaic_genome("archaic_denisova", "Denisova 3 genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", DENISOVA_PARTS, 48494),
+];
+
+/// HGDP: the phased genomes (GRCh38), the sample list (population, place) and the UCSC
+/// chain that moves GRCh38 positions to GRCh37. In this order (`ancimport::hgdp`).
+const HGDP_PARTS: &[&str] = &[
+    "https://ngs.sanger.ac.uk/production/hgdp/hgdp_wgs.20190516/statphase/hgdp_wgs.20190516.statphase.autosomes.vcf.gz",
+    "https://ngs.sanger.ac.uk/production/hgdp/hgdp_wgs.20190516/metadata/hgdp_wgs.20190516.metadata.txt",
+    "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/hg38ToHg19.over.chain.gz",
+];
+
+/// SGDP: PLINK genotypes (GRCh37), their variants (zip), their samples and the sample list
+/// with population, place and release category. In this order (`ancimport::sgdp`).
+const SGDP_PARTS: &[&str] = &[
+    "https://sharehost.hms.harvard.edu/genetics/reich_lab/sgdp/variant_set/cteam_extended.v4.maf0.1perc.bed",
+    "https://sharehost.hms.harvard.edu/genetics/reich_lab/sgdp/variant_set/cteam_extended.v4.maf0.1perc.bim.zip",
+    "https://sharehost.hms.harvard.edu/genetics/reich_lab/sgdp/variant_set/cteam_extended.v4.maf0.1perc.fam",
+    "https://sharehost.hms.harvard.edu/genetics/reich_lab/sgdp/SGDP_metadata.279public.21signedLetter.44Fan.samples.txt",
 ];
 
 /// A high-coverage archaic genome (MPI EVA), processed on the computer: only the positions
@@ -681,8 +753,8 @@ const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: 
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Archaic, Section::Extras, Section::Ancient],
-        later_in: &[Section::Ancestry, Section::History, Section::Haplogroups],
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::Archaic, Section::Extras],
+        later_in: &[Section::History, Section::Haplogroups],
         name: "UCSC liftOver chains",
         publisher: "UCSC Genome Browser",
         url,

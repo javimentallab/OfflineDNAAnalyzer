@@ -129,3 +129,67 @@
 .print-only {
   display: none;
 }
+
+/* Cards and buttons on the globe (components/globe/GlobeLive.tsx), in the program's colours. */
+.globe-popup .maplibregl-popup-content {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.25);
+  padding: 8px 12px;
+  font-family: inherit;
+}
+.globe-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.globe-popup.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.globe-popup.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip {
+  border-top-color: var(--popover);
+}
+.globe-popup.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.globe-popup.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.globe-popup.maplibregl-popup-anchor-top-right .maplibregl-popup-tip {
+  border-bottom-color: var(--popover);
+}
+.globe-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--popover);
+}
+.globe-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--popover);
+}
+.globe-popup .maplibregl-popup-close-button {
+  color: var(--muted-foreground);
+  font-size: 16px;
+  padding: 0 6px;
+}
+.globe-card-title {
+  font-weight: 600;
+  font-size: 13px;
+  padding-right: 14px;
+}
+.globe-card-detail {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  white-space: pre-line;
+}
+/* The credits card, in the colours of the theme. MapLibre's own sheet is loaded later and paints
+   the compact card white (`.maplibregl-ctrl-attrib.maplibregl-compact`): these rules must be
+   more specific. */
+.globe .maplibregl-ctrl.maplibregl-ctrl-attrib,
+.globe .maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact {
+  background: color-mix(in oklab, var(--popover) 88%, transparent);
+  color: var(--popover-foreground);
+  font-size: 10px;
+}
+.globe .maplibregl-ctrl.maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+.globe .maplibregl-ctrl.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
+  background-color: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  /* The "i" of the button is drawn in black. */
+  .globe .maplibregl-ctrl.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
+    filter: invert(1);
+  }
+}

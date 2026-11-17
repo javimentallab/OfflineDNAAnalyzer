@@ -57,6 +57,9 @@ export interface SavedAnalysis {
   haplogroups?: HaploReport | null;
   /// Missing in the analyses saved before the Ancient populations section.
   ancient?: AncientReport | null;
+  /// Missing in the analyses saved before the Ancestry section.
+  ancestry?: AncestryReport | null;
+  ancestryMode?: "normal" | "imputed";
 }
 
 export interface Settings {
@@ -522,6 +525,7 @@ export const api = {
   analyseHaplogroups: (lang: string) => invoke<HaploReport>("analyse_haplogroups", { lang }),
   analyseTraits: (lang: string, imputed: boolean) => invoke<TraitsReport>("analyse_traits", { lang, imputed }),
   analyseAncient: (imputed: boolean) => invoke<AncientReport>("analyse_ancient", { imputed }),
+  analyseAncestry: (lang: string, imputed: boolean) => invoke<AncestryReport>("analyse_ancestry", { lang, imputed }),
 };
 
 // Ancient populations (AADR). Fields added later must stay optional: saved reports are
@@ -1195,4 +1199,67 @@ export interface HaploReport {
     imputed_ignored: number;
   };
   bases_used: { id: string; version: string }[];
+}
+
+// Present-day ancestry (crate dna-ancestry). Pages must also read reports saved by older
+// versions: fields added later are optional.
+
+/// Your share of one group of reference populations.
+export interface AncestryComponent {
+  code: string;
+  /// europe, middle_east, africa, south_asia, central_asia, east_asia, siberia, america, oceania.
+  continent: string;
+  pops: string[];
+  samples: number;
+  share: number;
+  se: number;
+  low: number;
+  high: number;
+  /// Deduced from mixed people (1000 Genomes: Native American ancestry).
+  from_mixed: boolean;
+  lat: number | null;
+  lon: number | null;
+  reliability: Reliability;
+  reasons: string[];
+}
+
+/// How much one reference population resembles the file.
+export interface AncestryPopulation {
+  code: string;
+  component: string | null;
+  continent: string;
+  region: string;
+  lat: number | null;
+  lon: number | null;
+  samples: number;
+  /// 1 = the most alike.
+  rank: number;
+  /// Log-likelihood below the most alike, per thousand positions.
+  distance: number;
+  mixed: boolean;
+  reliability: Reliability;
+  reasons: string[];
+}
+
+export interface AncestryReference {
+  /// Database: imputation_panel (1000 Genomes), hgdp, sgdp.
+  id: string;
+  tab: "kg" | "hgdp" | "sgdp";
+  version: string;
+  sites: number;
+  deduced_sites: number;
+  chromosomes: number;
+  spacing: number;
+  people: number;
+  components: AncestryComponent[];
+  populations: AncestryPopulation[];
+}
+
+export interface AncestryReport {
+  bases_used: { id: string; version: string }[];
+  build: Build;
+  sex: Sex;
+  chip: boolean;
+  imputed_positions: number;
+  references: AncestryReference[];
 }
