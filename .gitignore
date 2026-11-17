@@ -8,3 +8,4 @@
 .env
 /tools/dev/
 *.tsbuildinfo
+.claude/
