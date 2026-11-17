@@ -808,8 +808,8 @@
     },
     "trait_models": {
       "title": "Modelos de predicción: probabilidades y AUC",
-      "body": "Para rasgos como el color de ojos, los investigadores ajustan un modelo con miles de personas de las que conocen el ADN y el color. El modelo da, para cada genotipo, una probabilidad de cada color (por ejemplo, 80 % marrón, 15 % intermedio y 5 % azul); el color previsto es el más probable.\n\nLa exactitud se mide con el AUC: 1 es acertar siempre y 0,5 es lo mismo que echarlo a cara o cruz. IrisPlex distingue muy bien los ojos azules y los marrones (AUC de 0,91 a 0,97) y peor los intermedios (0,80).\n\nEn el programa, una predicción es fiable si el color previsto pasa del 70 %, el modelo acierta bien esa categoría (AUC de 0,85 o más) y tu fichero lee todas sus variantes.",
-      "example": "La tarjeta «Color de ojos» de la pestaña IrisPlex, con una barra por color."
+      "body": "Para rasgos como el color de ojos, los investigadores ajustan un modelo con miles de personas de las que conocen el ADN y el color. El modelo da, para cada genotipo, una probabilidad de cada color (por ejemplo, 80 % marrón, 15 % intermedio y 5 % azul); el color previsto es el más probable. En el pelo y la piel, los autores dan además una guía de lectura que mira el tono o la segunda categoría: «castaño o castaño oscuro», «pálida, tirando a más oscura».\n\nLa exactitud se mide con el AUC: 1 es acertar siempre y 0,5 es lo mismo que echarlo a cara o cruz. HIrisPlex-S distingue muy bien los ojos azules y los marrones (0,94 y 0,95), el pelo pelirrojo (0,92) y las pieles oscuras (0,87 y 0,97), y peor los ojos intermedios y las pieles claras (de 0,72 a 0,74).\n\nEn el programa, una predicción es fiable si el color previsto pasa del 70 %, el modelo acierta bien esa categoría (AUC de 0,85 o más) y todas sus variantes se han leído en tu fichero, sin deducir ninguna.",
+      "example": "La tarjeta «Color de ojos» de la pestaña HIrisPlex-S, con una barra por color."
     },
     "gwas": {
       "title": "Estudios de asociación (GWAS) y p-valor",
@@ -901,8 +901,7 @@
     "alphamissense": "AlphaMissense",
     "cadd": "CADD",
     "classic": "marcador clásico",
-    "irisplex": "IrisPlex",
-    "hair_model": "modelo de pelo",
+    "hirisplex_s": "HIrisPlex-S",
     "traits_table": "rasgos de un gen",
     "gwas_catalog": "GWAS Catalog"
   },
@@ -1685,22 +1684,19 @@
     "studies": "variantes arcaicas con un efecto estudiado, elegidas para el programa a partir de los artículos científicos, cada una con sus referencias."
   },
   "traits": {
-    "subtitle": "Rasgos que dependen de pocos genes: el color de ojos y de pelo, el café, el alcohol, el sabor amargo, el cerumen… y otros rasgos de estudios publicados. Cada resultado dice hasta qué punto puedes fiarte de él.",
+    "subtitle": "Rasgos que dependen de pocos genes: el color de ojos, de pelo y de piel, el café, el alcohol, el sabor amargo, el cerumen… y otros rasgos de estudios publicados. Cada resultado dice hasta qué punto puedes fiarte de él.",
     "search": "Buscar rasgo, gen o rsID",
     "tab": {
-      "irisplex": "IrisPlex (ojos)",
-      "hair_model": "Pelo (Branicki 2011)",
+      "hirisplex_s": "HIrisPlex-S (ojos, pelo y piel)",
       "traits_table": "Rasgos de un gen",
       "gwas_catalog": "GWAS Catalog"
     },
     "base": {
-      "irisplex": "IrisPlex, modelo de color de ojos (incluido en el programa)",
-      "hair_model": "Modelo de color de pelo de Branicki y otros, 2011 (incluido en el programa)",
+      "hirisplex_s": "HIrisPlex-S, modelos de color de ojos, pelo y piel del Erasmus MC (incluidos en el programa)",
       "traits_table": "Tabla de rasgos de un gen (incluida en el programa)"
     },
     "role": {
-      "irisplex": "el color de ojos, con la probabilidad de cada color (pestaña propia).",
-      "hair_model": "el color de pelo, con la probabilidad de cada color (pestaña propia).",
+      "hirisplex_s": "el color de ojos, de pelo (con su tono) y de piel, con la probabilidad de cada color (pestaña propia).",
       "traits_table": "rasgos que dependen de una sola variante, con sus artículos (pestaña propia).",
       "gwas_catalog": "otros rasgos de estudios publicados (pestaña propia).",
       "thousand_genomes": "lo comunes que son tus variantes en cada continente (pestaña propia).",
@@ -1709,23 +1705,17 @@
       "imputation_panel": "deduce las posiciones que tu fichero no lee (análisis con imputación)."
     },
     "intro": {
-      "irisplex": "El modelo IrisPlex (Erasmus MC, Róterdam) calcula con 6 variantes la probabilidad de tener los ojos azules, intermedios (verdes, avellana o grises) o marrones. Se hizo con miles de neerlandeses.",
-      "hair_model": "El modelo de Branicki y otros (2011) calcula con 13 predictores de 11 genes la probabilidad de tener el pelo rubio, castaño, pelirrojo o negro. Es el modelo del que salió el de HIrisPlex.",
+      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Róterdam, y Universidad de Indiana) calcula con 41 variantes la probabilidad de cada color de ojos (3), de pelo (4, con su tono claro u oscuro) y de piel (5). Es el sistema que usan los laboratorios forenses. El programa hace las mismas cuentas que su página web, sin enviar tu ADN a ningún sitio.",
       "traits_table": "Rasgos que dependen sobre todo de una variante muy estudiada, con los artículos que lo demuestran.",
       "gwas_catalog": "Otros rasgos (aspecto, sentidos, sueño, café, alcohol…) en los que un estudio publicado encontró una asociación con un alelo que llevas.",
       "thousand_genomes": "Las variantes de tus resultados en cada gen y lo comunes que son en cada continente (1000 Genomes).",
       "genes": "Dónde está en el genoma cada gen de tus resultados (NCBI RefSeq)."
     },
     "rel": {
-      "irisplex": {
-        "good": "El color previsto pasa del 70 %, es una categoría que el modelo acierta bien (AUC de 0,85 o más) y tu fichero lee las 6 variantes.",
-        "fair": "El color previsto está entre el 50 y el 70 %, es una categoría que el modelo acierta peor (los intermedios) o falta o se ha deducido alguna variante.",
-        "poor": "El color previsto no llega al 50 % o faltan demasiadas variantes."
-      },
-      "hair_model": {
-        "good": "El color previsto pasa del 70 %, es una categoría que el modelo acierta bien (solo el pelirrojo, con AUC de 0,90) y tu fichero lee todas las variantes comunes.",
-        "fair": "El color previsto está entre el 50 y el 70 %, es un color que el modelo acierta peor (rubio, castaño o negro, AUC de 0,72 a 0,78) o falta o se ha deducido alguna variante.",
-        "poor": "El color previsto no llega al 50 % o faltan demasiadas variantes."
+      "hirisplex_s": {
+        "good": "El color previsto pasa del 70 %, es una categoría que el modelo distingue bien (AUC de 0,85 o más: ojos azules o marrones, pelo pelirrojo, piel oscura u oscura a negra) y todas las variantes se han leído en tu fichero, sin deducir ninguna.",
+        "fair": "El color previsto está entre el 50 y el 70 %, es una categoría que el modelo distingue peor (ojos intermedios; pelo rubio, castaño o negro; piel muy pálida, pálida o intermedia) o alguna variante se ha deducido por imputación.",
+        "poor": "El color previsto no llega al 50 %, más de un tercio de las variantes se han deducido por imputación o, en el pelo, llevas la variante Y152OCH de MC1R, cuyo coeficiente es provisional."
       },
       "traits_table": {
         "good": "La variante cambia la proteína o su cantidad, y su efecto, grande, se ha repetido en estudios independientes.",
@@ -1748,22 +1738,48 @@
     },
     "eye": {
       "title": "Color de ojos",
-      "headline": {
-        "blue": "Lo más probable, según tu ADN: ojos azules.",
-        "intermediate": "Lo más probable, según tu ADN: ojos intermedios (verdes, avellana o grises).",
-        "brown": "Lo más probable, según tu ADN: ojos marrones."
+      "conclusion": {
+        "blue": "Según tu ADN, lo más probable son unos ojos azules.",
+        "intermediate": "Según tu ADN, lo más probable son unos ojos intermedios (verdes, avellana o grises).",
+        "brown": "Según tu ADN, lo más probable son unos ojos marrones."
       },
-      "model": "Modelo IrisPlex: Liu F. y otros, Curr Biol 2009; Walsh S. y otros, Forensic Sci Int Genet 2011 (PubMed 20457092). Exactitud (AUC) validada en 1173 eslovenos: azul 0,97, intermedio 0,80 y marrón 0,91 (Kastelic V. y otros, Croat Med J 2013)."
+      "guide": "Lectura: el color más probable, como indican los autores.",
+      "model": "Modelo de color de ojos de HIrisPlex-S: 6 variantes, entrenado con 9466 personas, sobre todo europeas (Walsh S. y otros, Forensic Sci Int Genet 2014; Chaitanya L. y otros, Forensic Sci Int Genet 2018). Exactitud (AUC): azules 0,94, intermedios 0,74 y marrones 0,95 (Walsh S. y otros, Forensic Sci Int Genet 2011). En otras poblaciones acierta menos."
     },
     "hair": {
       "title": "Color de pelo",
-      "headline": {
-        "blond": "Lo más probable, según tu ADN: pelo rubio.",
-        "brown": "Lo más probable, según tu ADN: pelo castaño.",
-        "red": "Lo más probable, según tu ADN: pelo pelirrojo.",
-        "black": "Lo más probable, según tu ADN: pelo negro o castaño muy oscuro."
+      "shade_title": "Tono del pelo (otro modelo de HIrisPlex-S, con 20 variantes)",
+      "conclusion": {
+        "blond": "Según tu ADN, lo más probable es un pelo rubio.",
+        "blond_dark_blond": "Según tu ADN, lo más probable es un pelo rubio o rubio oscuro.",
+        "dark_blond_brown": "Según tu ADN, lo más probable es un pelo rubio oscuro o castaño.",
+        "brown": "Según tu ADN, lo más probable es un pelo castaño.",
+        "brown_dark_brown": "Según tu ADN, lo más probable es un pelo castaño o castaño oscuro.",
+        "dark_brown_black": "Según tu ADN, lo más probable es un pelo castaño oscuro o negro.",
+        "black": "Según tu ADN, lo más probable es un pelo negro.",
+        "red": "Según tu ADN, lo más probable es un pelo pelirrojo."
       },
-      "model": "Modelo de Branicki W. y otros, Hum Genet 2011;129:443-454 (PubMed 21197618), de 4 colores. Exactitud (AUC media de 1000 validaciones cruzadas): rubio 0,75, castaño 0,72, pelirrojo 0,90 y negro 0,78. Se hizo con más pelirrojos de lo normal (un 25 %), así que tiende a dar más probabilidad al pelirrojo."
+      "guide": "Lectura según la guía de los autores, que junta el color con su tono claro u oscuro (Walsh S. y otros, Forensic Sci Int Genet 2013 y 2014).",
+      "model": "Modelos de color y de tono del pelo de HIrisPlex-S: 22 y 20 variantes, entrenados con 1878 personas, sobre todo europeas (Walsh S. y otros, Forensic Sci Int Genet 2014; Chaitanya L. y otros, 2018). Exactitud (AUC): rubio 0,80, castaño 0,72, pelirrojo 0,92 y negro 0,83 (Walsh S. y otros, 2014). En otras poblaciones acierta menos."
+    },
+    "skin": {
+      "title": "Color de piel",
+      "conclusion": {
+        "very_pale": "Según tu ADN, lo más probable es una piel muy pálida.",
+        "very_pale_darker": "Según tu ADN, lo más probable es una piel muy pálida, tirando a más oscura.",
+        "pale": "Según tu ADN, lo más probable es una piel pálida.",
+        "pale_lighter": "Según tu ADN, lo más probable es una piel pálida, tirando a más clara.",
+        "pale_darker": "Según tu ADN, lo más probable es una piel pálida, tirando a más oscura.",
+        "intermediate": "Según tu ADN, lo más probable es una piel intermedia.",
+        "intermediate_lighter": "Según tu ADN, lo más probable es una piel intermedia, tirando a más clara.",
+        "intermediate_darker": "Según tu ADN, lo más probable es una piel intermedia, tirando a más oscura.",
+        "dark": "Según tu ADN, lo más probable es una piel oscura.",
+        "dark_lighter": "Según tu ADN, la piel queda entre dos categorías alejadas, una clara y otra oscura: el modelo no se decide.",
+        "dark_black_dark": "Según tu ADN, lo más probable es una piel entre oscura y oscura a negra.",
+        "dark_black": "Según tu ADN, lo más probable es una piel oscura a negra."
+      },
+      "guide": "Lectura según la guía de los autores, que mira también la segunda categoría más probable: si pasa del 15 %, la piel tira hacia ella (Chaitanya L. y otros, 2018, tabla 2).",
+      "model": "Modelo de color de piel de HIrisPlex-S: 36 variantes de 16 genes, entrenado con 1423 personas de 31 poblaciones de todo el mundo (Walsh S. y otros, Hum Genet 2017; Chaitanya L. y otros, 2018). Exactitud (AUC media de 1000 validaciones cruzadas): muy pálida 0,74, pálida 0,72, intermedia 0,73, oscura 0,87 y oscura a negra 0,97 (Walsh S. y otros, 2017). El sol también cambia el color de la piel."
     },
     "cat": {
       "eye": {
@@ -1776,24 +1792,45 @@
         "brown": "Castaño",
         "red": "Pelirrojo",
         "black": "Negro"
+      },
+      "shade": {
+        "light": "Claro",
+        "dark": "Oscuro"
+      },
+      "skin": {
+        "very_pale": "Muy pálida",
+        "pale": "Pálida",
+        "intermediate": "Intermedia",
+        "dark": "Oscura",
+        "dark_black": "Oscura a negra"
       }
     },
-    "european_models": "Los dos modelos se hicieron con europeos: en otras poblaciones aciertan menos.",
+    "hirisplex_source": "Parámetros: los de la página web de HIrisPlex-S (hirisplex.erasmusmc.nl), reconstruidos a partir de sus resultados, publicados por Maróti Z. y otros, Sci Rep 2026 (CC BY 4.0). Con ellos, el programa da lo mismo que la web en 93 genomas de 1000 Genomes. Solo es provisional el coeficiente de Y152OCH (rs201326893) en el color de pelo.",
     "predicted": "Previsto: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
+    "provisional_badge": "Coeficiente provisional",
     "reason": {
+      "very_low_probability": "La probabilidad del color previsto no llega al 50 %: el modelo no se decide entre varias categorías.",
       "low_probability": "La probabilidad del color previsto no llega al 70 %.",
-      "low_auc": "El modelo distingue peor este color (AUC por debajo de 0,85).",
-      "missing": "Tu fichero lee {{read}} de las {{total}} variantes comunes del modelo; en las que faltan se ha usado la media europea.",
-      "rare_missing": "Tu fichero no lee alguna variante rara de MC1R; se ha tomado la forma habitual, que es la que tiene casi todo el mundo.",
-      "deduced": "Alguna variante se ha deducido por imputación.",
-      "assumed_reference": "Alguna variante no está en tu VCF y se ha tomado la del genoma de referencia."
+      "low_auc": "El modelo distingue peor esta categoría (AUC por debajo de 0,85).",
+      "deduced": "Se han deducido por imputación {{deduced}} de las {{total}} variantes.",
+      "many_deduced": "Se han deducido por imputación {{deduced}} de las {{total}} variantes: más de un tercio.",
+      "rare_assumed": "Tu fichero no lee alguna variante muy rara de MC1R (menos del 1 % en todas las poblaciones; los chips no suelen leerlas). Se ha tomado como ausente, que es lo que tiene casi todo el mundo.",
+      "assumed_reference": "Alguna variante no está en tu VCF y se ha tomado la del genoma de referencia.",
+      "provisional": "Llevas la variante Y152OCH (rs201326893) de MC1R, muy rara. Su coeficiente en el color de pelo no se ha podido sacar de la web y es el de la hoja de cálculo publicada en 2014, así que esta predicción puede no coincidir con la de la web."
     },
+    "blocked_one": "{{model}}: no se ha calculado porque falta en tu fichero {{count}} variante del modelo ({{list}}).",
+    "blocked_other": "{{model}}: no se ha calculado porque faltan en tu fichero {{count}} variantes del modelo ({{list}}).",
+    "blocked_hint": "La web de HIrisPlex-S también calcula con huecos, pero no ha publicado cómo; aquí se piden todas las variantes comunes para no inventarse ninguna. Pulsa «Analizar con imputación», que deduce las que faltan a partir de las vecinas.",
+    "blocked_imputed": "Ni con la imputación se han podido deducir con suficiente seguridad.",
     "snps_used": "Variantes del modelo: {{read}} de {{total}} leídas",
     "counted": "Copias del alelo que cuenta",
+    "web_name": "En la web",
+    "insertion": "la inserción de A",
+    "rare_assumed": "sin leer: se toman 0 copias de {{allele}} (variante muy rara)",
+    "strand_note": "Alelos en la hebra + de GRCh37. La web de HIrisPlex-S nombra algunos en la hebra contraria (rs12913832_T es la A de la hebra +).",
     "copies_of_one": "{{count}} copia de {{allele}}",
     "copies_of_other": "{{count}} copias de {{allele}}",
-    "expected": "sin leer: media europea de {{value}} copias de {{allele}}",
     "assumed_reference": "tomado del genoma de referencia",
     "assumed_reference_note": "Tu VCF no trae esta posición; se ha tomado la del genoma de referencia.",
     "sources": "Fuentes",
@@ -1833,12 +1870,12 @@
     "coverage_intro": "Qué variantes de este apartado lee tu fichero. Que no salga algo no quiere decir que no lo tengas: puede que tu chip no lea esa posición.",
     "cov": {
       "pigment_title": "Color de ojos, de pelo y de piel",
-      "eye_done": "Color de ojos: calculado.",
-      "eye_missing": "Color de ojos: no se puede calcular, porque tu fichero no lee rs12913832 (HERC2), la variante clave del modelo.",
-      "hair_done": "Color de pelo: calculado.",
-      "hair_missing": "Color de pelo: no se puede calcular, porque tu fichero no lee rs12913832 (HERC2), la variante clave del modelo.",
-      "skin": "Color de piel: el modelo HIrisPlex-S (Erasmus MC) publica sus 41 variantes, pero no sus parámetros, que solo están en su página web. Como este programa no envía tu ADN a ningún sitio, no lo calcula. En «Rasgos de un gen» y en el GWAS Catalog tienes las variantes de la piel más estudiadas (SLC24A5, SLC45A2…).",
-      "hirisplex": "De las {{total}} variantes de HIrisPlex-S, tu fichero lee {{read}} (la inserción N29insA de MC1R no se puede leer con un chip). Tachadas, las que faltan:",
+      "model_done": "{{model}}: calculado.",
+      "model_blocked_one": "{{model}}: no se puede calcular, falta {{count}} variante del modelo ({{list}}).",
+      "model_blocked_other": "{{model}}: no se puede calcular, faltan {{count}} variantes del modelo ({{list}}).",
+      "hirisplex": "De las {{total}} variantes de HIrisPlex-S, tu fichero lee {{read}}. Tachadas, las que faltan:",
+      "hirisplex_marks": "* deducida por imputación. † muy rara: si falta, se toma como ausente. La inserción N29insA (rs312262906) solo se puede leer en un VCF.",
+      "hirisplex_rule": "Cada modelo se calcula solo si tu fichero tiene todas sus variantes comunes, leídas o deducidas por imputación: la web de HIrisPlex-S admite huecos, pero no ha publicado cómo los calcula, y rellenarlos con una media sería inventarse un genotipo.",
       "table_title": "Rasgos de un gen",
       "table": "Tu fichero lee {{read}} de las {{total}} variantes de la tabla.",
       "table_missing": "Sin leer:",
@@ -1943,7 +1980,7 @@
         "c0": "Sin la variante T: en este gen, nada que empuje hacia las pecas.",
         "c1": "Una copia de T: más tendencia a las pecas y a broncearse poco; también se asocia con el pelo castaño y los ojos claros.",
         "c2": "Dos copias de T: tendencia clara a tener pecas y a quemarse antes que broncearse.",
-        "about": "IRF4 regula a TYR, la enzima que fabrica la melanina. La variante T reduce ese efecto en los melanocitos. Grandes estudios la asocian con las pecas, la sensibilidad al sol y el color del pelo. También forma parte de IrisPlex."
+        "about": "IRF4 regula a TYR, la enzima que fabrica la melanina. La variante T reduce ese efecto en los melanocitos. Grandes estudios la asocian con las pecas, la sensibilidad al sol y el color del pelo. También forma parte de HIrisPlex-S."
       },
       "skin_slc24a5": {
         "name": "Piel clara (SLC24A5)",
@@ -1957,7 +1994,7 @@
         "c0": "Sin la variante G: la forma ancestral, ligada a una pigmentación más oscura.",
         "c1": "Una copia de G: pigmentación algo más clara.",
         "c2": "Dos copias de G: la forma habitual en Europa, ligada a la piel, el pelo y los ojos claros.",
-        "about": "SLC45A2 (MATP) transporta sustancias necesarias para fabricar melanina. La variante G (Phe374) es casi universal en Europa y rara fuera; se asocia con la piel, el pelo y los ojos más claros. También forma parte de IrisPlex."
+        "about": "SLC45A2 (MATP) transporta sustancias necesarias para fabricar melanina. La variante G (Phe374) es casi universal en Europa y rara fuera; se asocia con la piel, el pelo y los ojos más claros. También forma parte de HIrisPlex-S."
       },
       "baldness_20p11": {
         "name": "Calvicie masculina (20p11)",

@@ -15,22 +15,35 @@ import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 
 const RELIABILITY = ["good", "fair", "poor"] as const;
 
-/// Colours of the categories in the probability bars.
+/// Colours of the categories in the probability bars, by model and category.
 const COLOURS: Record<string, string> = {
-  blue: "#3b82f6",
-  intermediate: "#7c9a5b",
-  brown: "#7a4a24",
-  blond: "#e2bf5a",
-  red: "#c2410c",
-  black: "#1f2937",
+  "eye.blue": "#3b82f6",
+  "eye.intermediate": "#7c9a5b",
+  "eye.brown": "#7a4a24",
+  "hair.blond": "#e2bf5a",
+  "hair.brown": "#8a5a2b",
+  "hair.red": "#c2410c",
+  "hair.black": "#1f2937",
+  "shade.light": "#e8c98a",
+  "shade.dark": "#4a3222",
+  "skin.very_pale": "#f6dccb",
+  "skin.pale": "#e8bf9f",
+  "skin.intermediate": "#c58c5f",
+  "skin.dark": "#8d5a36",
+  "skin.dark_black": "#4b2e1d",
 };
 
-/// The databases of this section, in tab order. The first three are tables of the program.
-const MODEL_TABS = ["irisplex", "hair_model", "traits_table", "gwas_catalog"] as const;
+/// The databases of this section, in tab order. The first two are tables of the program.
+const MODEL_TABS = ["hirisplex_s", "traits_table", "gwas_catalog"] as const;
 type ModelTab = (typeof MODEL_TABS)[number];
 
 function genesOfPrediction(p: PigmentPrediction): string[] {
   return [...new Set(p.snps.filter((s) => s.genotype).map((s) => s.gene))];
+}
+
+/// The HIrisPlex-S predictions of a report, in display order.
+function pigmentsOf(r: { eye: PigmentPrediction | null; hair: PigmentPrediction | null; skin: PigmentPrediction | null }): PigmentPrediction[] {
+  return [r.eye, r.hair, r.skin].filter((p): p is PigmentPrediction => !!p);
 }
 
 /// p-values, given as −log10(p), written 3 × 10⁻⁸.
@@ -59,7 +72,7 @@ export default function TraitsPage() {
   const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   const [query, setQuery] = React.useState("");
   const [followed, setFollowed] = React.useState<string | null>(null);
-  const [topTab, setTopTab] = React.useState<string>("irisplex");
+  const [topTab, setTopTab] = React.useState<string>("hirisplex_s");
 
   const build = opened?.summary.build;
   const suffix = build === "GRCh38" ? "grch38" : "grch37";
@@ -72,8 +85,9 @@ export default function TraitsPage() {
   const q = query.trim().toLowerCase();
   const hasGene = (genes: string[]) => !followed || genes.includes(followed);
   const matches = (texts: string[]) => !q || texts.some((x) => x.toLowerCase().includes(q));
-  const eye = traits?.eye && hasGene(genesOfPrediction(traits.eye)) && matches([t("traits.eye.title"), ...genesOfPrediction(traits.eye)]) ? traits.eye : null;
-  const hair = traits?.hair && hasGene(genesOfPrediction(traits.hair)) && matches([t("traits.hair.title"), ...genesOfPrediction(traits.hair)]) ? traits.hair : null;
+  const pigments = (traits ? pigmentsOf(traits) : []).filter(
+    (p) => hasGene(genesOfPrediction(p)) && matches([t(`traits.${p.model}.title`), "HIrisPlex-S", ...genesOfPrediction(p), ...p.snps.map((s) => `rs${s.rsid}`)]),
+  );
   const table = (traits?.traits ?? []).filter((x) => hasGene([x.gene]) && matches([x.gene, `rs${x.rsid}`, t(`traits.trait.${x.id}.name`)]));
   const gwas = (traits?.gwas.findings ?? []).filter((f) => hasGene(f.genes) && matches([f.name, `rs${f.rsid}`, ...f.genes]));
   const geneList = (traits?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && matches([g.symbol]));
@@ -83,8 +97,7 @@ export default function TraitsPage() {
   ];
   const count = (tab: ModelTab, rel?: Reliability): number => {
     const ok = (r: Reliability) => !rel || r === rel;
-    if (tab === "irisplex") return eye && ok(eye.reliability) ? 1 : 0;
-    if (tab === "hair_model") return hair && ok(hair.reliability) ? 1 : 0;
+    if (tab === "hirisplex_s") return pigments.filter((p) => ok(p.reliability)).length;
     if (tab === "traits_table") return table.filter((x) => ok(x.reliability)).length;
     return gwas.filter((f) => ok(f.reliability)).length;
   };
@@ -96,8 +109,7 @@ export default function TraitsPage() {
   const followApi = React.useMemo(() => {
     const has = (g: string, tab: string): boolean => {
       if (!traits) return false;
-      if (tab === "irisplex") return !!traits.eye && genesOfPrediction(traits.eye).includes(g);
-      if (tab === "hair_model") return !!traits.hair && genesOfPrediction(traits.hair).includes(g);
+      if (tab === "hirisplex_s") return pigmentsOf(traits).some((p) => genesOfPrediction(p).includes(g));
       if (tab === "traits_table") return traits.traits.some((x) => x.gene === g);
       if (tab === "gwas_catalog") return traits.gwas.findings.some((f) => f.genes.includes(g));
       return genesFor(tab as GeneTab, traits.genes).some((x) => x.symbol === g);
@@ -147,6 +159,7 @@ export default function TraitsPage() {
               {MODEL_TABS.map((tab) => (
                 <TabsContent key={tab} value={tab} className="space-y-3">
                   <p className="text-sm text-muted-foreground">{t(`traits.intro.${tab}`)}</p>
+                  {tab === "hirisplex_s" && <Blocked traits={traits} />}
                   {tab === "gwas_catalog" && !traits.gwas.installed ? (
                     <NeedBase id="gwas_catalog" />
                   ) : (
@@ -164,7 +177,7 @@ export default function TraitsPage() {
                       {RELIABILITY.map((rel) => (
                         <TabsContent key={rel} value={rel} className="space-y-3">
                           <p className="text-sm text-muted-foreground">{t(`traits.rel.${tab}.${rel}`)}</p>
-                          <TabResults tab={tab} rel={rel} eye={eye} hair={hair} table={table} gwas={gwas} sex={traits.sex} />
+                          <TabResults tab={tab} rel={rel} pigments={pigments} table={table} gwas={gwas} sex={traits.sex} />
                         </TabsContent>
                       ))}
                     </Tabs>
@@ -234,22 +247,22 @@ function NeedBase({ id }: { id: string }) {
 function TabResults({
   tab,
   rel,
-  eye,
-  hair,
+  pigments,
   table,
   gwas,
   sex,
 }: {
   tab: ModelTab;
   rel: Reliability;
-  eye: PigmentPrediction | null;
-  hair: PigmentPrediction | null;
+  pigments: PigmentPrediction[];
   table: TraitResult[];
   gwas: GwasFinding[];
   sex: string;
 }) {
-  if (tab === "irisplex") return eye && eye.reliability === rel ? <PigmentCard p={eye} /> : <Empty />;
-  if (tab === "hair_model") return hair && hair.reliability === rel ? <PigmentCard p={hair} /> : <Empty />;
+  if (tab === "hirisplex_s") {
+    const list = pigments.filter((p) => p.reliability === rel);
+    return list.length === 0 ? <Empty /> : <>{list.map((p) => <PigmentCard key={p.model} p={p} />)}</>;
+  }
   if (tab === "traits_table") {
     const list = table.filter((x) => x.reliability === rel);
     return list.length === 0 ? <Empty /> : <>{list.map((x) => <TraitCard key={x.id} x={x} sex={sex} />)}</>;
@@ -257,23 +270,43 @@ function TabResults({
   return <PagedList items={gwas.filter((f) => f.reliability === rel)} render={(f) => <GwasCard key={`${f.rsid}-${f.group}-${f.allele}`} f={f} />} />;
 }
 
+/// The HIrisPlex-S models that could not be computed, and what is missing.
+function Blocked({ traits }: { traits: TraitsReport }) {
+  const { t } = useTranslation();
+  if (traits.blocked.length === 0) return null;
+  return (
+    <div className="space-y-1 rounded-md border border-dashed p-3 text-sm">
+      {traits.blocked.map((b) => (
+        <p key={b.model}>
+          {t("traits.blocked", {
+            model: t(`traits.${b.model}.title`),
+            count: b.missing.length,
+            list: b.missing.map((rs) => `rs${rs}`).join(", "),
+          })}
+        </p>
+      ))}
+      <p className="text-muted-foreground">{t(traits.imputed_positions > 0 ? "traits.blocked_imputed" : "traits.blocked_hint")}</p>
+    </div>
+  );
+}
+
 /// Probability of each category, as horizontal bars.
-function ProbBars({ p }: { p: PigmentPrediction }) {
+function ProbBars({ model, probabilities, predicted }: { model: string; probabilities: [string, number][]; predicted: string }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const name = React.useCallback((c: string) => t(`traits.cat.${p.model}.${c}`), [t, p.model]);
+  const name = React.useCallback((c: string) => t(`traits.cat.${model}.${c}`), [t, model]);
   const build = React.useCallback(
     (c: ChartTheme) => ({
-      grid: { left: 128, right: 56, top: 2, bottom: 2 },
+      grid: { left: 150, right: 56, top: 2, bottom: 2 },
       tooltip: c.print ? undefined : { trigger: "item", confine: true, ...c.tooltip },
       xAxis: { type: "value", min: 0, max: 1, show: false },
       yAxis: [
         {
           type: "category",
           inverse: true,
-          data: p.probabilities.map(([k]) => k),
+          data: probabilities.map(([k]) => k),
           axisLabel: {
-            formatter: (k: string) => (k === p.predicted ? `{b|${name(k)}}` : name(k)),
+            formatter: (k: string) => (k === predicted ? `{b|${name(k)}}` : name(k)),
             color: c.text,
             fontSize: 12,
             rich: { b: { fontWeight: 600, color: c.text, fontSize: 12 } },
@@ -286,7 +319,7 @@ function ProbBars({ p }: { p: PigmentPrediction }) {
           type: "category",
           inverse: true,
           position: "right",
-          data: p.probabilities.map(([, x]) => formatPercent(x, lng)),
+          data: probabilities.map(([, x]) => formatPercent(x, lng)),
           axisLabel: { color: c.text, fontSize: 12, align: "right", margin: 52 },
           axisLine: { show: false },
           axisTick: { show: false },
@@ -298,29 +331,28 @@ function ProbBars({ p }: { p: PigmentPrediction }) {
           barWidth: 12,
           showBackground: true,
           backgroundStyle: { color: c.track, borderRadius: 4 },
-          itemStyle: { borderRadius: 4 },
-          data: p.probabilities.map(([k, x]) => ({ value: Math.max(0.005, x), itemStyle: { color: COLOURS[k] ?? "#888" } })),
+          itemStyle: { borderRadius: 4, borderColor: c.text, borderWidth: 0.4 },
+          data: probabilities.map(([k, x]) => ({ value: Math.max(0.005, x), itemStyle: { color: COLOURS[`${model}.${k}`] ?? "#888" } })),
           tooltip: {
             formatter: (x: { dataIndex: number }) => {
-              const [k, v] = p.probabilities[x.dataIndex];
+              const [k, v] = probabilities[x.dataIndex];
               return tooltipHtml(name(k), [[t("chart.probability"), formatPercent(v, lng)]]);
             },
           },
         },
       ],
     }),
-    [p, lng, name, t],
+    [model, probabilities, predicted, lng, name, t],
   );
-  const label = p.probabilities.map(([c, x]) => `${name(c)} ${formatPercent(x, lng)}`).join(", ");
-  return <EChart build={build} height={p.probabilities.length * 22 + 4} label={label} />;
+  const label = probabilities.map(([c, x]) => `${name(c)} ${formatPercent(x, lng)}`).join(", ");
+  return <EChart build={build} height={probabilities.length * 22 + 4} label={label} />;
 }
 
 function PigmentCard({ p }: { p: PigmentPrediction }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const tab = p.model === "eye" ? "irisplex" : "hair_model";
   const genes = genesOfPrediction(p);
-  const deduced = p.snps.some((s) => s.imputed);
+  const shadeBest = p.shade ? p.shade.reduce((a, b) => (b[1] > a[1] ? b : a))[0] : "";
   return (
     <ResultCard
       title={t(`traits.${p.model}.title`)}
@@ -329,50 +361,60 @@ function PigmentCard({ p }: { p: PigmentPrediction }) {
           <ReliabilityBadge r={p.reliability} />
           <Badge variant="outline">{t("traits.category.pigmentation")}</Badge>
           <Badge variant="outline">{t("traits.auc_tag", { auc: formatNumber(p.auc, lng) })}</Badge>
-          {deduced && <Badge variant="outline">{t("health.deduced")}</Badge>}
+          {p.deduced > 0 && <Badge variant="outline">{t("health.deduced")}</Badge>}
+          {p.reasons.includes("provisional") && <Badge variant="outline">{t("traits.provisional_badge")}</Badge>}
         </>
       }
       subtitle={t("traits.predicted", { category: t(`traits.cat.${p.model}.${p.predicted}`), pct: formatPercent(p.probability, lng) })}
-      headline={t(`traits.${p.model}.headline.${p.predicted}`)}
+      headline={t(`traits.${p.model}.conclusion.${p.conclusion}`)}
       rows={[]}
       details={
         <>
-          <ProbBars p={p} />
+          <ProbBars model={p.model} probabilities={p.probabilities} predicted={p.predicted} />
+          {p.shade && (
+            <>
+              <p className="text-xs font-medium">{t("traits.hair.shade_title")}</p>
+              <ProbBars model="shade" probabilities={p.shade} predicted={shadeBest} />
+            </>
+          )}
+          <p className="text-xs text-muted-foreground">{t(`traits.${p.model}.guide`)}</p>
           {p.reasons.length > 0 && (
             <ul className="list-disc pl-5 text-xs text-muted-foreground">
               {p.reasons.map((r) => (
-                <li key={r}>{t(`traits.reason.${r}`, { read: p.common_read, total: p.common_total })}</li>
+                <li key={r}>{t(`traits.reason.${r}`, { read: p.read, total: p.total, deduced: p.deduced })}</li>
               ))}
             </ul>
           )}
           <SnpTable p={p} />
           <p className="text-xs text-muted-foreground">{t(`traits.${p.model}.model`)}</p>
-          <p className="text-xs text-muted-foreground">{t("traits.european_models")}</p>
-          <AlsoIn genes={genes} current={tab} />
+          <p className="text-xs text-muted-foreground">{t("traits.hirisplex_source")}</p>
+          <AlsoIn genes={genes} current="hirisplex_s" />
         </>
       }
     />
   );
 }
 
-/// How each SNP of a model was read; open when printing.
+/// How each variant of a model was read; open when printing.
 function SnpTable({ p }: { p: PigmentPrediction }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const ref = React.useRef<HTMLDetailsElement>(null);
   React.useEffect(() => {
     const open = () => ref.current?.setAttribute("open", "");
     window.addEventListener("beforeprint", open);
     return () => window.removeEventListener("beforeprint", open);
   }, []);
+  const allele = (a: string) => (a === "I" ? t("traits.insertion") : a);
   return (
     <details ref={ref} className="rounded-md border p-2 text-xs">
-      <summary className="cursor-pointer">{t("traits.snps_used", { read: p.snps.filter((s) => s.genotype).length, total: p.snps.length })}</summary>
+      <summary className="cursor-pointer">{t("traits.snps_used", { read: p.read, total: p.total })}</summary>
       <table className="mt-1 w-full">
         <thead>
           <tr className="text-left text-muted-foreground">
             <th className="py-1 pr-3 font-normal">{t("health.variant")}</th>
             <th className="py-1 pr-3 font-normal">{t("health.your_genotype")}</th>
             <th className="py-1 pr-3 font-normal">{t("traits.counted")}</th>
+            <th className="py-1 pr-3 font-normal">{t("traits.web_name")}</th>
           </tr>
         </thead>
         <tbody>
@@ -380,7 +422,6 @@ function SnpTable({ p }: { p: PigmentPrediction }) {
             <tr key={s.rsid} className="border-t">
               <td className="py-1 pr-3 font-mono">
                 rs{s.rsid} · {s.gene}
-                {s.group ? ` (MC1R ${s.group})` : ""}
               </td>
               <td className="py-1 pr-3 font-mono">
                 {s.genotype ?? "—"}
@@ -388,14 +429,14 @@ function SnpTable({ p }: { p: PigmentPrediction }) {
                 {s.assumed_reference ? ` · ${t("traits.assumed_reference")}` : ""}
               </td>
               <td className="py-1 pr-3">
-                {s.copies !== null
-                  ? t("traits.copies_of", { count: s.copies, allele: s.counted })
-                  : t("traits.expected", { value: new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 2 }).format(s.expected ?? 0), allele: s.counted })}
+                {s.copies !== null ? t("traits.copies_of", { count: s.copies, allele: allele(s.counted) }) : t("traits.rare_assumed", { allele: allele(s.counted) })}
               </td>
+              <td className="py-1 pr-3 font-mono text-muted-foreground">{s.web}</td>
             </tr>
           ))}
         </tbody>
       </table>
+      <p className="mt-1 text-muted-foreground">{t("traits.strand_note")}</p>
     </details>
   );
 }
@@ -533,17 +574,28 @@ function Coverage({ traits }: { traits: TraitsReport }) {
     <>
       <div className="space-y-1">
         <p className="font-medium">{t("traits.cov.pigment_title")}</p>
-        <p>{t(traits.eye ? "traits.cov.eye_done" : "traits.cov.eye_missing")}</p>
-        <p>{t(traits.hair ? "traits.cov.hair_done" : "traits.cov.hair_missing")}</p>
-        <p>{t("traits.cov.skin")}</p>
-        <p>{t("traits.cov.hirisplex", { read, total: traits.hirisplex.length + 1 })}</p>
+        {(["eye", "hair", "skin"] as const).map((m) => {
+          const b = traits.blocked.find((x) => x.model === m);
+          return (
+            <p key={m}>
+              {b
+                ? t("traits.cov.model_blocked", { model: t(`traits.${m}.title`), count: b.missing.length, list: b.missing.map((rs) => `rs${rs}`).join(", ") })
+                : t("traits.cov.model_done", { model: t(`traits.${m}.title`) })}
+            </p>
+          );
+        })}
+        <p>{t("traits.cov.hirisplex", { read, total: traits.hirisplex.length })}</p>
         <p className="font-mono text-xs leading-relaxed">
           {traits.hirisplex.map((c) => (
             <span key={c.rsid} className={c.genotype ? undefined : "text-muted-foreground line-through"}>
-              rs{c.rsid} ({c.gene}){c.genotype ? ` ${c.genotype}` : ""}{" "}
+              rs{c.rsid} ({c.gene}){c.genotype ? ` ${c.genotype}` : ""}
+              {c.imputed ? "*" : ""}
+              {!c.genotype && c.rare ? "†" : ""}{" "}
             </span>
           ))}
         </p>
+        <p className="text-xs text-muted-foreground">{t("traits.cov.hirisplex_marks")}</p>
+        <p>{t("traits.cov.hirisplex_rule")}</p>
       </div>
       <div className="space-y-1">
         <p className="font-medium">{t("traits.cov.table_title")}</p>
@@ -602,21 +654,22 @@ function TraitsPrint({ traits, geneTabs }: { traits: TraitsReport; geneTabs: { t
             tab === "gwas_catalog" && !traits.gwas.installed ? (
               <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
             ) : (
-              RELIABILITY.map((rel) => {
-                const n =
-                  tab === "irisplex"
-                    ? Number(traits.eye?.reliability === rel)
-                    : tab === "hair_model"
-                      ? Number(traits.hair?.reliability === rel)
+              <>
+                {tab === "hirisplex_s" && <Blocked traits={traits} />}
+                {RELIABILITY.map((rel) => {
+                  const n =
+                    tab === "hirisplex_s"
+                      ? pigmentsOf(traits).filter((p) => p.reliability === rel).length
                       : tab === "traits_table"
                         ? traits.traits.filter((x) => x.reliability === rel).length
                         : traits.gwas.findings.filter((f) => f.reliability === rel).length;
-                return (
-                  <React.Fragment key={rel}>
-                    {sub(t(`reliability.${rel}`), n, <TabResults tab={tab} rel={rel} eye={traits.eye} hair={traits.hair} table={traits.traits} gwas={traits.gwas.findings} sex={traits.sex} />)}
-                  </React.Fragment>
-                );
-              })
+                  return (
+                    <React.Fragment key={rel}>
+                      {sub(t(`reliability.${rel}`), n, <TabResults tab={tab} rel={rel} pigments={pigmentsOf(traits)} table={traits.traits} gwas={traits.gwas.findings} sex={traits.sex} />)}
+                    </React.Fragment>
+                  );
+                })}
+              </>
             ),
           )}
         </React.Fragment>

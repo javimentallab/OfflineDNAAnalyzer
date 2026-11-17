@@ -808,8 +808,8 @@
     },
     "trait_models": {
       "title": "Prediction models: probabilities and AUC",
-      "body": "For traits such as eye colour, researchers fit a model on thousands of people whose DNA and colour they know. For each genotype the model gives a probability for each colour (for example 80% brown, 15% intermediate, 5% blue); the predicted colour is the most likely one.\n\nAccuracy is measured with the AUC: 1 means always right and 0.5 is no better than tossing a coin. IrisPlex tells blue and brown eyes apart very well (AUC 0.91 to 0.97) and intermediate ones less well (0.80).\n\nIn the program a prediction is reliable when the predicted colour is above 70%, the model is good at that category (AUC 0.85 or more) and your file reads all its variants.",
-      "example": "The “Eye colour” card in the IrisPlex tab, with one bar per colour."
+      "body": "For traits such as eye colour, researchers fit a model on thousands of people whose DNA and colour are known. For each genotype the model gives a probability for each colour (for example, 80% brown, 15% intermediate and 5% blue); the predicted colour is the most likely one. For hair and skin, the authors also give a reading guide that looks at the shade or at the second category: “brown or dark brown”, “pale, leaning darker”.\n\nAccuracy is measured with the AUC: 1 is always right and 0.5 is no better than tossing a coin. HIrisPlex-S tells apart blue and brown eyes very well (0.94 and 0.95), red hair (0.92) and dark skins (0.87 and 0.97), and less well intermediate eyes and light skins (0.72 to 0.74).\n\nIn the program, a prediction is reliable when the predicted colour is above 70%, the model is good at that category (AUC of 0.85 or more) and all its variants were read from your file, none deduced.",
+      "example": "The “Eye colour” card in the HIrisPlex-S tab, with one bar per colour."
     },
     "gwas": {
       "title": "Association studies (GWAS) and p-values",
@@ -901,8 +901,7 @@
     "alphamissense": "AlphaMissense",
     "cadd": "CADD",
     "classic": "classic marker",
-    "irisplex": "IrisPlex",
-    "hair_model": "hair model",
+    "hirisplex_s": "HIrisPlex-S",
     "traits_table": "single-gene traits",
     "gwas_catalog": "GWAS Catalog"
   },
@@ -1685,22 +1684,19 @@
     "studies": "archaic variants with a studied effect, chosen for the program from the scientific articles, each with its references."
   },
   "traits": {
-    "subtitle": "Traits that depend on a few genes: eye and hair colour, coffee, alcohol, bitter taste, earwax… and other traits from published studies. Every result says how far it can be trusted.",
+    "subtitle": "Traits that depend on a few genes: eye, hair and skin colour, coffee, alcohol, bitter taste, earwax… and other traits from published studies. Every result says how far it can be trusted.",
     "search": "Search trait, gene or rsID",
     "tab": {
-      "irisplex": "IrisPlex (eyes)",
-      "hair_model": "Hair (Branicki 2011)",
+      "hirisplex_s": "HIrisPlex-S (eyes, hair and skin)",
       "traits_table": "Single-gene traits",
       "gwas_catalog": "GWAS Catalog"
     },
     "base": {
-      "irisplex": "IrisPlex eye colour model (included in the program)",
-      "hair_model": "Hair colour model of Branicki et al., 2011 (included in the program)",
+      "hirisplex_s": "HIrisPlex-S eye, hair and skin colour models of Erasmus MC (included in the program)",
       "traits_table": "Single-gene traits table (included in the program)"
     },
     "role": {
-      "irisplex": "eye colour, with the probability of each colour (own tab).",
-      "hair_model": "hair colour, with the probability of each colour (own tab).",
+      "hirisplex_s": "eye colour, hair colour (with its shade) and skin colour, with the probability of each colour (own tab).",
       "traits_table": "traits that depend on a single variant, with their articles (own tab).",
       "gwas_catalog": "other traits from published studies (own tab).",
       "thousand_genomes": "how common your variants are on each continent (own tab).",
@@ -1709,23 +1705,17 @@
       "imputation_panel": "deduces the positions your file does not read (analysis with imputation)."
     },
     "intro": {
-      "irisplex": "The IrisPlex model (Erasmus MC, Rotterdam) uses 6 variants to give the probability of blue, intermediate (green, hazel or grey) or brown eyes. It was built on thousands of Dutch people.",
-      "hair_model": "The model of Branicki et al. (2011) uses 13 predictors from 11 genes to give the probability of blond, brown, red or black hair. The HIrisPlex model grew out of it.",
+      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, and Indiana University) uses 41 variants to give the probability of each eye colour (3), hair colour (4, with a light or dark shade) and skin colour (5). It is the system forensic laboratories use. The program does the same sums as its website, without sending your DNA anywhere.",
       "traits_table": "Traits that depend mostly on one well-studied variant, with the articles that show it.",
       "gwas_catalog": "Other traits (appearance, senses, sleep, coffee, alcohol…) where a published study found an association with an allele you carry.",
       "thousand_genomes": "The variants of your results in each gene and how common they are on each continent (1000 Genomes).",
       "genes": "Where each gene of your results is in the genome (NCBI RefSeq)."
     },
     "rel": {
-      "irisplex": {
-        "good": "The predicted colour is above 70%, a category the model gets right well (AUC 0.85 or more), and your file reads all 6 variants.",
-        "fair": "The predicted colour is between 50 and 70%, a category the model is less good at (intermediate), or a variant is missing or deduced.",
-        "poor": "The predicted colour is below 50% or too many variants are missing."
-      },
-      "hair_model": {
-        "good": "The predicted colour is above 70%, a category the model gets right well (only red, AUC 0.90), and your file reads all the common variants.",
-        "fair": "The predicted colour is between 50 and 70%, a colour the model is less good at (blond, brown or black, AUC 0.72 to 0.78), or a variant is missing or deduced.",
-        "poor": "The predicted colour is below 50% or too many variants are missing."
+      "hirisplex_s": {
+        "good": "The predicted colour is above 70%, it is a category the model tells apart well (AUC of 0.85 or more: blue or brown eyes, red hair, dark or dark to black skin) and every variant was read from your file, none deduced.",
+        "fair": "The predicted colour is between 50 and 70%, it is a category the model tells apart less well (intermediate eyes; blond, brown or black hair; very pale, pale or intermediate skin) or some variant was deduced by imputation.",
+        "poor": "The predicted colour is below 50%, more than a third of the variants were deduced by imputation or, for the hair, you carry the MC1R variant Y152OCH, whose coefficient is provisional."
       },
       "traits_table": {
         "good": "The variant changes the protein or its amount, and its large effect was repeated in independent studies.",
@@ -1748,22 +1738,48 @@
     },
     "eye": {
       "title": "Eye colour",
-      "headline": {
-        "blue": "Most likely from your DNA: blue eyes.",
-        "intermediate": "Most likely from your DNA: intermediate eyes (green, hazel or grey).",
-        "brown": "Most likely from your DNA: brown eyes."
+      "conclusion": {
+        "blue": "From your DNA, blue eyes are the most likely.",
+        "intermediate": "From your DNA, intermediate eyes (green, hazel or grey) are the most likely.",
+        "brown": "From your DNA, brown eyes are the most likely."
       },
-      "model": "IrisPlex model: Liu F. et al., Curr Biol 2009; Walsh S. et al., Forensic Sci Int Genet 2011 (PubMed 20457092). Accuracy (AUC) validated in 1173 Slovenians: blue 0.97, intermediate 0.80, brown 0.91 (Kastelic V. et al., Croat Med J 2013)."
+      "guide": "Reading: the most likely colour, as the authors advise.",
+      "model": "HIrisPlex-S eye colour model: 6 variants, trained on 9466 people, mostly Europeans (Walsh S. et al., Forensic Sci Int Genet 2014; Chaitanya L. et al., Forensic Sci Int Genet 2018). Accuracy (AUC): blue 0.94, intermediate 0.74, brown 0.95 (Walsh S. et al., Forensic Sci Int Genet 2011). It is less accurate in other populations."
     },
     "hair": {
       "title": "Hair colour",
-      "headline": {
-        "blond": "Most likely from your DNA: blond hair.",
-        "brown": "Most likely from your DNA: brown hair.",
-        "red": "Most likely from your DNA: red hair.",
-        "black": "Most likely from your DNA: black or very dark brown hair."
+      "shade_title": "Hair shade (another HIrisPlex-S model, with 20 variants)",
+      "conclusion": {
+        "blond": "From your DNA, blond hair is the most likely.",
+        "blond_dark_blond": "From your DNA, blond or dark blond hair is the most likely.",
+        "dark_blond_brown": "From your DNA, dark blond or brown hair is the most likely.",
+        "brown": "From your DNA, brown hair is the most likely.",
+        "brown_dark_brown": "From your DNA, brown or dark brown hair is the most likely.",
+        "dark_brown_black": "From your DNA, dark brown or black hair is the most likely.",
+        "black": "From your DNA, black hair is the most likely.",
+        "red": "From your DNA, red hair is the most likely."
       },
-      "model": "Model of Branicki W. et al., Hum Genet 2011;129:443-454 (PubMed 21197618), 4 colours. Accuracy (mean AUC of 1000 cross-validations): blond 0.75, brown 0.72, red 0.90, black 0.78. It was built with more red-haired people than usual (25%), so it tends to give red more probability."
+      "guide": "Reading from the authors' guide, which puts the colour together with its light or dark shade (Walsh S. et al., Forensic Sci Int Genet 2013 and 2014).",
+      "model": "HIrisPlex-S hair colour and hair shade models: 22 and 20 variants, trained on 1878 people, mostly Europeans (Walsh S. et al., Forensic Sci Int Genet 2014; Chaitanya L. et al., 2018). Accuracy (AUC): blond 0.80, brown 0.72, red 0.92, black 0.83 (Walsh S. et al., 2014). It is less accurate in other populations."
+    },
+    "skin": {
+      "title": "Skin colour",
+      "conclusion": {
+        "very_pale": "From your DNA, very pale skin is the most likely.",
+        "very_pale_darker": "From your DNA, very pale skin, leaning darker, is the most likely.",
+        "pale": "From your DNA, pale skin is the most likely.",
+        "pale_lighter": "From your DNA, pale skin, leaning lighter, is the most likely.",
+        "pale_darker": "From your DNA, pale skin, leaning darker, is the most likely.",
+        "intermediate": "From your DNA, intermediate skin is the most likely.",
+        "intermediate_lighter": "From your DNA, intermediate skin, leaning lighter, is the most likely.",
+        "intermediate_darker": "From your DNA, intermediate skin, leaning darker, is the most likely.",
+        "dark": "From your DNA, dark skin is the most likely.",
+        "dark_lighter": "From your DNA, the skin falls between two distant categories, a light one and a dark one: the model cannot decide.",
+        "dark_black_dark": "From your DNA, skin between dark and dark to black is the most likely.",
+        "dark_black": "From your DNA, dark to black skin is the most likely."
+      },
+      "guide": "Reading from the authors' guide, which also looks at the second most likely category: above 15%, the skin leans towards it (Chaitanya L. et al., 2018, table 2).",
+      "model": "HIrisPlex-S skin colour model: 36 variants in 16 genes, trained on 1423 people from 31 populations around the world (Walsh S. et al., Hum Genet 2017; Chaitanya L. et al., 2018). Accuracy (average AUC of 1000 cross-validations): very pale 0.74, pale 0.72, intermediate 0.73, dark 0.87, dark to black 0.97 (Walsh S. et al., 2017). The sun also changes skin colour."
     },
     "cat": {
       "eye": {
@@ -1776,24 +1792,45 @@
         "brown": "Brown",
         "red": "Red",
         "black": "Black"
+      },
+      "shade": {
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "skin": {
+        "very_pale": "Very pale",
+        "pale": "Pale",
+        "intermediate": "Intermediate",
+        "dark": "Dark",
+        "dark_black": "Dark to black"
       }
     },
-    "european_models": "Both models were built with Europeans: they are less accurate in other populations.",
+    "hirisplex_source": "Parameters: those of the HIrisPlex-S website (hirisplex.erasmusmc.nl), reconstructed from its results as published by Maróti Z. et al., Sci Rep 2026 (CC BY 4.0). With them, the program gives the same as the website for 93 genomes of 1000 Genomes. Only the hair colour coefficient of Y152OCH (rs201326893) is provisional.",
     "predicted": "Predicted: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
+    "provisional_badge": "Provisional coefficient",
     "reason": {
+      "very_low_probability": "The probability of the predicted colour is below 50%: the model cannot decide between several categories.",
       "low_probability": "The probability of the predicted colour is below 70%.",
-      "low_auc": "The model is less good at this colour (AUC below 0.85).",
-      "missing": "Your file reads {{read}} of the {{total}} common variants of the model; the European average was used for the missing ones.",
-      "rare_missing": "Your file does not read some rare MC1R variants; the usual form, which nearly everyone has, was assumed.",
-      "deduced": "Some variants were deduced by imputation.",
-      "assumed_reference": "Some variants are not in your VCF and the reference genome was assumed."
+      "low_auc": "The model is less good at this category (AUC below 0.85).",
+      "deduced": "{{deduced}} of the {{total}} variants were deduced by imputation.",
+      "many_deduced": "{{deduced}} of the {{total}} variants were deduced by imputation: more than a third.",
+      "rare_assumed": "Your file does not read some very rare MC1R variant (below 1% in every population; chips seldom read them). It was taken as absent, which is what nearly everyone has.",
+      "assumed_reference": "Some variants are not in your VCF and the reference genome was assumed.",
+      "provisional": "You carry the very rare MC1R variant Y152OCH (rs201326893). Its hair colour coefficient could not be recovered from the website and is the one of the spreadsheet published in 2014, so this prediction may not match the website's."
     },
+    "blocked_one": "{{model}}: not computed, because your file lacks {{count}} variant of the model ({{list}}).",
+    "blocked_other": "{{model}}: not computed, because your file lacks {{count}} variants of the model ({{list}}).",
+    "blocked_hint": "The HIrisPlex-S website also computes with gaps, but it has not published how; here every common variant is required, so none is made up. Press “Analyse with imputation”, which deduces the missing ones from their neighbours.",
+    "blocked_imputed": "Not even the imputation could deduce them with enough confidence.",
     "snps_used": "Variants of the model: {{read}} of {{total}} read",
     "counted": "Copies of the counted allele",
+    "web_name": "On the website",
+    "insertion": "the A insertion",
+    "rare_assumed": "not read: 0 copies of {{allele}} taken (very rare variant)",
+    "strand_note": "Alleles on the plus strand of GRCh37. The HIrisPlex-S website names some on the other strand (rs12913832_T is the A of the plus strand).",
     "copies_of_one": "{{count}} copy of {{allele}}",
     "copies_of_other": "{{count}} copies of {{allele}}",
-    "expected": "not read: European average of {{value}} copies of {{allele}}",
     "assumed_reference": "taken from the reference genome",
     "assumed_reference_note": "Your VCF does not list this position; the reference genome was assumed.",
     "sources": "Sources",
@@ -1833,12 +1870,12 @@
     "coverage_intro": "Which variants of this section your file reads. Something not showing up does not mean you do not have it: your chip may not read that position.",
     "cov": {
       "pigment_title": "Eye, hair and skin colour",
-      "eye_done": "Eye colour: computed.",
-      "eye_missing": "Eye colour: cannot be computed because your file does not read rs12913832 (HERC2), the key variant of the model.",
-      "hair_done": "Hair colour: computed.",
-      "hair_missing": "Hair colour: cannot be computed because your file does not read rs12913832 (HERC2), the key variant of the model.",
-      "skin": "Skin colour: the HIrisPlex-S model (Erasmus MC) publishes its 41 variants but not its parameters, which are only on its website. As this program never sends your DNA anywhere, it does not compute it. “Single-gene traits” and the GWAS Catalog have the best-studied skin variants (SLC24A5, SLC45A2…).",
-      "hirisplex": "Of the {{total}} HIrisPlex-S variants your file reads {{read}} (the MC1R insertion N29insA cannot be read by a chip). Crossed out, the missing ones:",
+      "model_done": "{{model}}: computed.",
+      "model_blocked_one": "{{model}}: cannot be computed, {{count}} variant of the model is missing ({{list}}).",
+      "model_blocked_other": "{{model}}: cannot be computed, {{count}} variants of the model are missing ({{list}}).",
+      "hirisplex": "Of the {{total}} HIrisPlex-S variants your file reads {{read}}. Crossed out, the missing ones:",
+      "hirisplex_marks": "* deduced by imputation. † very rare: when missing, taken as absent. The N29insA insertion (rs312262906) can only be read from a VCF.",
+      "hirisplex_rule": "Each model is computed only when your file has all its common variants, read or deduced by imputation: the HIrisPlex-S website accepts gaps but has not published how it computes them, and filling them with an average would make up a genotype.",
       "table_title": "Single-gene traits",
       "table": "Your file reads {{read}} of the {{total}} variants of the table.",
       "table_missing": "Not read:",
@@ -1943,7 +1980,7 @@
         "c0": "No T variant: nothing in this gene pushes towards freckles.",
         "c1": "One copy of T: more tendency to freckles and to tan poorly; also linked to brown hair and light eyes.",
         "c2": "Two copies of T: a clear tendency to freckles and to burn rather than tan.",
-        "about": "IRF4 regulates TYR, the enzyme that makes melanin. The T variant weakens that effect in melanocytes. Large studies link it to freckles, sun sensitivity and hair colour. It is also part of IrisPlex."
+        "about": "IRF4 regulates TYR, the enzyme that makes melanin. The T variant weakens that effect in melanocytes. Large studies link it to freckles, sun sensitivity and hair colour. It is also part of HIrisPlex-S."
       },
       "skin_slc24a5": {
         "name": "Light skin (SLC24A5)",
@@ -1957,7 +1994,7 @@
         "c0": "No G variant: the ancestral form, linked to darker pigmentation.",
         "c1": "One copy of G: somewhat lighter pigmentation.",
         "c2": "Two copies of G: the usual form in Europe, linked to light skin, hair and eyes.",
-        "about": "SLC45A2 (MATP) carries substances needed to make melanin. The G variant (Phe374) is almost universal in Europe and rare elsewhere; it is linked to lighter skin, hair and eyes. It is also part of IrisPlex."
+        "about": "SLC45A2 (MATP) carries substances needed to make melanin. The G variant (Phe374) is almost universal in Europe and rare elsewhere; it is linked to lighter skin, hair and eyes. It is also part of HIrisPlex-S."
       },
       "baldness_20p11": {
         "name": "Male-pattern baldness (20p11)",

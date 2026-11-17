@@ -31,7 +31,7 @@ export interface Opened {
 
 /// Shape of the analysis results. Raise it whenever a report gains or changes fields:
 /// results kept on disk with another number are dropped instead of breaking the pages.
-export const REPORT_VERSION = 3;
+export const REPORT_VERSION = 4;
 
 /// What is kept on disk when the person chooses to keep the analysis.
 export interface SavedAnalysis {
@@ -832,26 +832,35 @@ export interface ArchaicReport {
 export interface TraitSnpUse {
   rsid: number;
   gene: string;
+  /// The counted allele on the plus strand (`I` = the insertion N29insA).
   counted: string;
+  /// How the HIrisPlex-S web tool names it (`rs12913832_T`).
+  web: string;
   genotype: string | null;
   copies: number | null;
-  expected: number | null;
   imputed: boolean;
   assumed_reference: boolean;
-  group: "R" | "r" | null;
+  /// Very rare variant missing from the file, taken as absent.
+  rare_assumed: boolean;
 }
 
+/// One HIrisPlex-S prediction (eye, hair with its shade, skin).
 export interface PigmentPrediction {
-  model: "eye" | "hair";
+  model: "eye" | "hair" | "skin";
   probabilities: [string, number][];
   predicted: string;
   probability: number;
   auc: number;
+  /// Hair only: light and dark.
+  shade: [string, number][] | null;
+  /// Reading of the prediction guide (`blond_dark_blond`, `pale_darker`…).
+  conclusion: string;
   reliability: Reliability;
   reasons: string[];
   snps: TraitSnpUse[];
-  common_total: number;
-  common_read: number;
+  total: number;
+  read: number;
+  deduced: number;
 }
 
 export interface TraitResult {
@@ -919,7 +928,10 @@ export interface TraitsReport {
   imputed_positions: number;
   eye: PigmentPrediction | null;
   hair: PigmentPrediction | null;
-  hirisplex: { rsid: number; gene: string; used_by: string[]; genotype: string | null; imputed: boolean }[];
+  skin: PigmentPrediction | null;
+  /// HIrisPlex-S models not computed, with the common variants the file lacks.
+  blocked: { model: "eye" | "hair" | "skin"; missing: number[] }[];
+  hirisplex: { rsid: number; gene: string; used_by: string[]; genotype: string | null; imputed: boolean; rare: boolean }[];
   traits: TraitResult[];
   traits_missing: string[];
   gwas: { installed: boolean; findings: GwasFinding[]; associations: number; variants: number; variants_read: number };

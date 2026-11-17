@@ -1,10 +1,10 @@
-//! Traits section: eye and hair colour from published prediction models (IrisPlex and the
-//! hair model of Branicki et al.), single-gene traits from a table made for the program
+//! Traits section: eye, hair and skin colour with HIrisPlex-S (the four models of the
+//! Erasmus MC web tool, computed here), single-gene traits from a table made for the program
 //! (caffeine, alcohol, bitter taste, earwax…) and other traits from the GWAS Catalog.
 //! Every result says how far it can be trusted (good, fair, poor) and why.
 
 pub mod gwas;
-pub mod pigment;
+pub mod hirisplex;
 pub mod snp;
 pub mod table;
 #[cfg(test)]
@@ -28,10 +28,14 @@ pub struct TraitsReport {
     pub sex: Sex,
     /// Positions deduced by imputation in the analysed genome (0 = normal analysis).
     pub imputed_positions: u64,
-    pub eye: Option<pigment::Prediction>,
-    pub hair: Option<pigment::Prediction>,
-    /// The 41 HIrisPlex-S SNPs and what the file has of each.
-    pub hirisplex: Vec<pigment::CoverageSnp>,
+    pub eye: Option<hirisplex::Prediction>,
+    /// Hair colour, with hair shade.
+    pub hair: Option<hirisplex::Prediction>,
+    pub skin: Option<hirisplex::Prediction>,
+    /// HIrisPlex-S models that could not be computed, and why.
+    pub blocked: Vec<hirisplex::Blocked>,
+    /// The 41 HIrisPlex-S variants and what the file has of each.
+    pub hirisplex: Vec<hirisplex::CoverageSnp>,
     pub traits: Vec<table::TraitResult>,
     /// Traits of the table whose variant the file does not have.
     pub traits_missing: Vec<&'static str>,
@@ -59,21 +63,19 @@ fn chrom_name(n: u8) -> String {
 /// GRCh37 positions the imputation should keep even when it deduces the reference
 /// genotype: without them a missing SNP would be ambiguous (not deduced, or reference).
 pub fn imputation_sites(store: &Store) -> HashSet<(u8, u32)> {
-    let mut s: HashSet<(u8, u32)> = pigment::HIRISPLEX_S.iter().map(|x| (x.chrom, x.pos37)).collect();
+    let mut s: HashSet<(u8, u32)> = hirisplex::SITES.iter().map(|x| (x.chrom, x.pos37)).collect();
     s.extend(table::TRAITS.iter().map(|t| (t.snp.chrom, t.snp.pos37)));
     s.extend(gwas::sites37(store));
     s
 }
 
 pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, TraitsError> {
-    let eye = pigment::eye(g);
-    let hair = pigment::hair(g);
-    let hirisplex = pigment::coverage(g);
+    let hirisplex::Pigmentation { eye, hair, skin, blocked, coverage: hirisplex } = hirisplex::analyse(g);
     let (traits, traits_missing) = table::analyse(g);
     let gwas = gwas::analyse(g, store, lang)?;
-    let genes = gene_infos(g, store, &eye, &hair, &traits, &gwas);
+    let genes = gene_infos(g, store, [&eye, &hair, &skin], &traits, &gwas);
     let suffix = if g.build == Build::GRCh38 { "grch38" } else { "grch37" };
-    let mut bases_used: Vec<BaseUse> = ["irisplex", "hair_model", "traits_table"].iter().map(|id| BaseUse { id: id.to_string(), version: TABLES_VERSION.into() }).collect();
+    let mut bases_used: Vec<BaseUse> = ["hirisplex_s", "traits_table"].iter().map(|id| BaseUse { id: id.to_string(), version: TABLES_VERSION.into() }).collect();
     let mut optional = vec!["gwas_catalog".to_string(), "thousand_genomes".to_string(), format!("genes_{suffix}")];
     match g.build {
         Build::GRCh36 => optional.push("liftover_grch36".into()),
@@ -96,6 +98,8 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, Tr
         imputed_positions: g.imputed_count() as u64,
         eye,
         hair,
+        skin,
+        blocked,
         hirisplex,
         traits,
         traits_missing,
@@ -124,8 +128,7 @@ fn variant(chrom: u8, pos37: Option<u32>, rsid: i64, reference: String, alternat
 fn gene_infos(
     g: &Genome,
     store: &Store,
-    eye: &Option<pigment::Prediction>,
-    hair: &Option<pigment::Prediction>,
+    pigmentation: [&Option<hirisplex::Prediction>; 3],
     traits: &[table::TraitResult],
     gw: &gwas::GwasResult,
 ) -> Vec<GeneInfo> {
@@ -137,12 +140,10 @@ fn gene_infos(
             .variants
             .push(v);
     };
-    for (p, from) in [(eye, "irisplex"), (hair, "hair_model")] {
-        for u in p.iter().flat_map(|p| p.snps.iter()) {
-            if let Some(gt) = &u.genotype {
-                let s = pigment::snp(u.rsid);
-                add(u.gene, variant(s.chrom, Some(s.pos37), u.rsid as i64, s.reference.to_string(), s.alt.to_string(), gt.clone(), from));
-            }
+    for u in pigmentation.into_iter().flatten().flat_map(|p| p.snps.iter()) {
+        let s = hirisplex::site(u.rsid);
+        if let (Some(gt), false) = (&u.genotype, s.is_insertion()) {
+            add(u.gene, variant(s.chrom, Some(s.pos37), u.rsid as i64, s.reference.to_string(), s.alt.to_string(), gt.clone(), "hirisplex_s"));
         }
     }
     for t in traits {
