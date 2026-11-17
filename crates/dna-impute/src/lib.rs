@@ -50,11 +50,14 @@ pub struct Options {
     /// positions (chromosome -> sorted positions). Polygenic scores need to know that a
     /// position was deduced as "no copy", not only where a copy was deduced.
     pub keep_reference_at: Option<std::sync::Arc<HashMap<u8, Vec<u32>>>>,
+    /// GRCh37 sites whose deduced genotype is kept even without the alternative allele, so
+    /// an analysis can tell "deduced as reference" from "not deduced" (traits section).
+    pub keep_at: HashSet<(u8, u32)>,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { k: 48, window: 1200, flank: 150, min_prob: 0.9, keep_reference: false, chromosomes: None, mask: HashSet::new(), keep_reference_at: None }
+        Options { k: 48, window: 1200, flank: 150, min_prob: 0.9, keep_reference: false, chromosomes: None, mask: HashSet::new(), keep_reference_at: None, keep_at: HashSet::new() }
     }
 }
 
@@ -299,7 +302,7 @@ fn impute_chromosome(
                 let (g, &best) = p.iter().enumerate().max_by(|a, b| a.1.total_cmp(b.1)).unwrap();
                 if best >= opt.min_prob {
                     st.imputed += 1;
-                    if g > 0 || opt.keep_reference || keep_here.binary_search(&pos).is_ok() {
+                    if g > 0 || opt.keep_reference || keep_here.binary_search(&pos).is_ok() || opt.keep_at.contains(&(chrom, pos)) {
                         if g > 0 {
                             st.imputed_carrying += 1;
                         }

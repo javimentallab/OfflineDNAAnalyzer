@@ -139,7 +139,8 @@
     "genetic_map": "How much recombination there is along each chromosome: turns positions into centimorgans (cM), the unit in which runs of homozygosity and segments shared with a relative are measured. Small (38 MB).",
     "sprime": "Stretches of DNA of archaic origin found in present-day people of 19 non-African populations of 1000 Genomes and in Papuans, with every archaic allele and whether the Altai Neanderthal and Denisovan genomes carry it. About 860,000 positions.",
     "archaic_vindija": "The genome of a Neanderthal woman from Vindija cave (Croatia), about 50,000 years old, read 30 times over. She belongs to the Neanderthal group closest to the one that mixed with modern humans. 50 GB to download; the program keeps only the positions where she differs from the reference and the stretches that can be read (about 200 MB).",
-    "archaic_denisova": "The genome of the Denisovan girl from Denisova cave (Siberia), from a finger bone, read 30 times over. 48 GB to download; the program keeps only the positions where she differs from the reference and the stretches that can be read (about 200 MB)."
+    "archaic_denisova": "The genome of the Denisovan girl from Denisova cave (Siberia), from a finger bone, read 30 times over. 48 GB to download; the program keeps only the positions where she differs from the reference and the stretches that can be read (about 200 MB).",
+    "gwas_catalog": "Published associations from genome-wide studies (GWAS) between a variant and a trait or disease: the associated allele, p-value, effect size and study. The program uses only traits that are not diseases: appearance, senses, sleep, coffee, alcohol…"
   },
   "settings": {
     "title": "Settings",
@@ -458,7 +459,8 @@
     "genetic_map": "Genetic map (HapMap II, GRCh37)",
     "sprime": "Sprime (archaic segments)",
     "archaic_vindija": "Vindija 33.19 Neanderthal genome",
-    "archaic_denisova": "Denisova 3 genome"
+    "archaic_denisova": "Denisova 3 genome",
+    "gwas_catalog": "GWAS Catalog"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -478,7 +480,8 @@
     "genetic_map": "International HapMap Project (map by A. Auton), via NCBI",
     "sprime": "Browning, Browning, Zhou, Tucci & Akey (University of Washington), Mendeley Data",
     "archaic_vindija": "Max Planck Institute for Evolutionary Anthropology (Leipzig)",
-    "archaic_denisova": "Max Planck Institute for Evolutionary Anthropology (Leipzig)"
+    "archaic_denisova": "Max Planck Institute for Evolutionary Anthropology (Leipzig)",
+    "gwas_catalog": "EMBL-EBI and the U.S. National Human Genome Research Institute (NHGRI)"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -498,7 +501,8 @@
     "genetic_map": "public domain (HapMap data)",
     "sprime": "CC BY 4.0",
     "archaic_vindija": "Free use (Fort Lauderdale principles)",
-    "archaic_denisova": "Free use (Fort Lauderdale principles)"
+    "archaic_denisova": "Free use (Fort Lauderdale principles)",
+    "gwas_catalog": "EMBL-EBI Terms of Use"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -519,7 +523,8 @@
     "genetic_map": "the length in centimorgans of each stretch (without it, an even approximation per chromosome).",
     "sprime": "where your DNA has archaic stretches and how much of it comes from Neanderthals and Denisovans.",
     "archaic_vindija": "whether a Neanderthal genome carries your archaic alleles.",
-    "archaic_denisova": "whether a Denisovan genome carries your archaic alleles."
+    "archaic_denisova": "whether a Denisovan genome carries your archaic alleles.",
+    "gwas_catalog": "other traits linked to your variants in published studies (own tab)."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -534,36 +539,22 @@
     "clinvar": "Health (variants and their classification), Medicines (drug-response variants) and Extras (what changed for you with each update).",
     "clingen_validity": "Health (inheritance and gene-disease evidence in every result).",
     "orphanet": "Health (official disease names in your language).",
-    "genes": "Health and Medicines (which gene each variant falls in).",
-    "thousand_genomes": "Health and Medicines (frequencies for the reliability traffic light and placing files from another reference genome) and Extras (frequencies to score runs of homozygosity and segments shared with a relative); later, Ancestry and Polygenic risk.",
+    "genes": "Health, Medicines and Traits (which gene each variant falls in) and Neanderthal and Denisovan (the genes in your archaic stretches).",
+    "thousand_genomes": "Health and Medicines (frequencies for the reliability light and placing files on another reference build), Traits (frequencies of your variants in each population), Neanderthal and Denisovan (frequency of the archaic alleles and correction of the percentage) and Extras (frequencies to score the runs of homozygosity and the segments shared with a relative); later, Ancestry.",
     "gnomad_exomes": "Health and Medicines (frequencies for the reliability traffic light).",
     "alphamissense": "Health (AlphaMissense tab, and its score in every result).",
     "cadd": "Health (CADD tab, and its score in every result).",
-    "liftover": "Health, Medicines and Polygenic risk (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense, CADD and the polygenic scores).",
-    "imputation_panel": "Health and Medicines (“Analyse with imputation”) and Polygenic risk (the reference people of every score, and the imputation); later, the other sections.",
+    "liftover": "Health, Medicines, Polygenic risk, Traits, Neanderthal and Denisovan, and Extras (placing your file on GRCh37, the build of 1000 Genomes, gnomAD, AlphaMissense, CADD, the polygenic scores, the GWAS Catalog, the archaic databases and the genetic map).",
+    "imputation_panel": "Health, Medicines, Traits and Extras (“Analyse with imputation”), Polygenic risk (the reference people of every score, and the imputation) and Neanderthal and Denisovan (comparison with the 1000 Genomes people at your positions); later, the other sections.",
     "cpic": "Medicines (your genes, your phenotype and the recommendations for each medicine).",
     "clinpgx_clinical": "Medicines (ClinPGx tab).",
     "dpwg": "Medicines (DPWG tab).",
     "pgs_catalog": "Polygenic risk (the scores and their PGS Catalog tab).",
-    "liftover": "Health, Medicines and Extras (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense, CADD and the genetic map).",
-    "imputation_panel": "Health, Medicines and Extras («Analyse with imputation»); later, the other sections.",
-    "cpic": "Medicines (your genes, your phenotype and the recommendations for each medicine).",
-    "clinpgx_clinical": "Medicines (ClinPGx tab).",
-    "dpwg": "Medicines (DPWG tab).",
     "genetic_map": "Extras (length in cM of the runs of homozygosity and of the segments shared with a relative).",
-    "genes": "Health and Medicines (which gene each variant falls in). Also Neanderthal and Denisovan (genes inside your archaic stretches).",
-    "thousand_genomes": "Health and Medicines (frequencies for the reliability traffic light and placing files from another reference genome); later, Ancestry and Polygenic risk. Also Neanderthal and Denisovan (frequency of the archaic alleles and correction of the percentage).",
-    "gnomad_exomes": "Health and Medicines (frequencies for the reliability traffic light).",
-    "alphamissense": "Health (AlphaMissense tab, and its score in every result).",
-    "cadd": "Health (CADD tab, and its score in every result).",
-    "liftover": "Health and Medicines (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense and CADD). Also Neanderthal and Denisovan (every archaic database is on GRCh37).",
-    "imputation_panel": "Health and Medicines (“Analyse with imputation”); later, the other sections. Also Neanderthal and Denisovan (comparison with the 1000 Genomes people at your positions).",
-    "cpic": "Medicines (your genes, your phenotype and the recommendations for each medicine).",
-    "clinpgx_clinical": "Medicines (ClinPGx tab).",
-    "dpwg": "Medicines (DPWG tab).",
     "sprime": "Neanderthal and Denisovan (percentage and archaic regions).",
     "archaic_vindija": "Neanderthal and Denisovan (whether your archaic alleles are Neanderthal).",
-    "archaic_denisova": "Neanderthal and Denisovan (whether your archaic alleles are Denisovan)."
+    "archaic_denisova": "Neanderthal and Denisovan (whether your archaic alleles are Denisovan).",
+    "gwas_catalog": "Traits (“GWAS Catalog” tab: other traits linked to your variants)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -583,7 +574,8 @@
     "genetic_map": "This folder contains a build GRCh37 genetic map. The map was generated by lifting the HapMap Phase II genetic map from build 35 to GRCh37. The original map was generated using LDhat as described in the 2007 HapMap paper.",
     "sprime": "“Sprime results for 1000 Genomes non-African populations and SGDP Papuans”: output of Sprime, a method that finds introgressed archaic segments without needing the archaic genome (Browning et al. 2018, Cell 173:53).",
     "archaic_vindija": "“A high-coverage Neandertal genome from Vindija Cave in Croatia” (Prüfer et al. 2017, Science 358:655). All data is made freely available.",
-    "archaic_denisova": "“A high-coverage genome sequence from an archaic Denisovan individual” (Meyer et al. 2012, Science 338:222), reprocessed with the Vindija genome."
+    "archaic_denisova": "“A high-coverage genome sequence from an archaic Denisovan individual” (Meyer et al. 2012, Science 338:222), reprocessed with the Vindija genome.",
+    "gwas_catalog": "A manually curated collection of all published genome-wide association studies assaying at least 100,000 SNPs, and all SNP-trait associations with p-values < 1.0 × 10⁻⁵."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -813,6 +805,21 @@
       "title": "Archaic genomes",
       "body": "From a few bones of Neanderthals and Denisovans, the Max Planck Institute in Leipzig has read their whole genome many times over. The Vindija 33.19 Neanderthal (Croatia, about 50,000 years old) belongs to the group closest to the one that mixed with our ancestors; the Denisova 3 girl (Siberia) is almost all we know of the Denisovans: a finger bone and a few teeth.\n\nComparing your archaic alleles with these genomes confirms where a stretch comes from. A stretch that matches neither well can come from another archaic group that has not been sequenced.\n\nNot every archaic version is harmful or useful: most have no visible effect. Some studied ones change the risk of severe COVID-19, of type 2 diabetes, pain sensitivity or skin colour, and they are in the «Studied variants» tab with their references.",
       "example": "The Vindija 33.19 tab: «Vindija 33.19 carries 5 of your 5 archaic alleles in this region»."
+    },
+    "trait_models": {
+      "title": "Prediction models: probabilities and AUC",
+      "body": "For traits such as eye colour, researchers fit a model on thousands of people whose DNA and colour they know. For each genotype the model gives a probability for each colour (for example 80% brown, 15% intermediate, 5% blue); the predicted colour is the most likely one.\n\nAccuracy is measured with the AUC: 1 means always right and 0.5 is no better than tossing a coin. IrisPlex tells blue and brown eyes apart very well (AUC 0.91 to 0.97) and intermediate ones less well (0.80).\n\nIn the program a prediction is reliable when the predicted colour is above 70%, the model is good at that category (AUC 0.85 or more) and your file reads all its variants.",
+      "example": "The “Eye colour” card in the IrisPlex tab, with one bar per colour."
+    },
+    "gwas": {
+      "title": "Association studies (GWAS) and p-values",
+      "body": "A genome-wide association study (GWAS) compares hundreds of thousands of variants between people with different values of a trait and looks for those that are more common in some than in others.\n\nThe p-value measures how likely such an association would be by pure chance. As millions of variants are tested, p ≤ 5 × 10⁻⁸ is required (“genome-wide significance”). The GWAS Catalog also lists suggestive results, down to 10⁻⁵.\n\nA real association is not necessarily a large one: many change the trait very little. In the program it is reliable when it reaches 5 × 10⁻⁸ in two or more publications, doubtful when it does in one, and unreliable when it is only suggestive.",
+      "example": "The “Best p-value” column of the GWAS Catalog cards."
+    },
+    "effect_size": {
+      "title": "Effect size: OR and beta",
+      "body": "The OR (odds ratio) compares people who carry the allele with those who do not: an OR of 1.3 means the odds of the trait are 30% higher for each copy; an OR of 1 means no effect.\n\nThe beta (β) is used with continuous measures such as hours of sleep or cups of coffee: how much the measure changes, in the study's units, for each copy of the allele. Its sign says whether it goes up or down.\n\nA small effect can be very certain (measured in millions of people) and still say little about one person.",
+      "example": "“OR 1.35” or “β +0.05” in the studies of each card."
     }
   },
   "crash": {
@@ -856,6 +863,10 @@
     "archaic": {
       "title": "Archaic ancestry",
       "desc": "Archaic stretches in present-day people and the genomes of Neanderthals and Denisovans."
+    },
+    "associations": {
+      "title": "Trait associations",
+      "desc": "Variants linked to traits in published genome-wide studies."
     }
   },
   "section_plan": {
@@ -889,7 +900,11 @@
     "clinvar": "ClinVar",
     "alphamissense": "AlphaMissense",
     "cadd": "CADD",
-    "classic": "classic marker"
+    "classic": "classic marker",
+    "irisplex": "IrisPlex",
+    "hair_model": "hair model",
+    "traits_table": "single-gene traits",
+    "gwas_catalog": "GWAS Catalog"
   },
   "pop": {
     "all": "All",
@@ -1659,5 +1674,289 @@
     "imputation_panel": "the 1000 Genomes people measured at your positions to compare you, and the deduction of positions in the analysis with imputation.",
     "liftover": "moves your file to GRCh37, the build of every archaic database.",
     "studies": "archaic variants with a studied effect, chosen for the program from the scientific articles, each with its references."
+  },
+  "traits": {
+    "subtitle": "Traits that depend on a few genes: eye and hair colour, coffee, alcohol, bitter taste, earwax… and other traits from published studies. Every result says how far it can be trusted.",
+    "search": "Search trait, gene or rsID",
+    "tab": {
+      "irisplex": "IrisPlex (eyes)",
+      "hair_model": "Hair (Branicki 2011)",
+      "traits_table": "Single-gene traits",
+      "gwas_catalog": "GWAS Catalog"
+    },
+    "base": {
+      "irisplex": "IrisPlex eye colour model (included in the program)",
+      "hair_model": "Hair colour model of Branicki et al., 2011 (included in the program)",
+      "traits_table": "Single-gene traits table (included in the program)"
+    },
+    "role": {
+      "irisplex": "eye colour, with the probability of each colour (own tab).",
+      "hair_model": "hair colour, with the probability of each colour (own tab).",
+      "traits_table": "traits that depend on a single variant, with their articles (own tab).",
+      "gwas_catalog": "other traits from published studies (own tab).",
+      "thousand_genomes": "how common your variants are on each continent (own tab).",
+      "genes": "where each gene is (own tab).",
+      "liftover": "places your file on GRCh37 and finds the GWAS Catalog variants in it.",
+      "imputation_panel": "deduces the positions your file does not read (analysis with imputation)."
+    },
+    "intro": {
+      "irisplex": "The IrisPlex model (Erasmus MC, Rotterdam) uses 6 variants to give the probability of blue, intermediate (green, hazel or grey) or brown eyes. It was built on thousands of Dutch people.",
+      "hair_model": "The model of Branicki et al. (2011) uses 13 predictors from 11 genes to give the probability of blond, brown, red or black hair. The HIrisPlex model grew out of it.",
+      "traits_table": "Traits that depend mostly on one well-studied variant, with the articles that show it.",
+      "gwas_catalog": "Other traits (appearance, senses, sleep, coffee, alcohol…) where a published study found an association with an allele you carry.",
+      "thousand_genomes": "The variants of your results in each gene and how common they are on each continent (1000 Genomes).",
+      "genes": "Where each gene of your results is in the genome (NCBI RefSeq)."
+    },
+    "rel": {
+      "irisplex": {
+        "good": "The predicted colour is above 70%, a category the model gets right well (AUC 0.85 or more), and your file reads all 6 variants.",
+        "fair": "The predicted colour is between 50 and 70%, a category the model is less good at (intermediate), or a variant is missing or deduced.",
+        "poor": "The predicted colour is below 50% or too many variants are missing."
+      },
+      "hair_model": {
+        "good": "The predicted colour is above 70%, a category the model gets right well (only red, AUC 0.90), and your file reads all the common variants.",
+        "fair": "The predicted colour is between 50 and 70%, a colour the model is less good at (blond, brown or black, AUC 0.72 to 0.78), or a variant is missing or deduced.",
+        "poor": "The predicted colour is below 50% or too many variants are missing."
+      },
+      "traits_table": {
+        "good": "The variant changes the protein or its amount, and its large effect was repeated in independent studies.",
+        "fair": "A repeated association with a small or moderate effect: the trait also depends on other genes and on habits. Also reliable results deduced by imputation.",
+        "poor": "A single study or an effect too small to say anything about one person; also deduced results of the above."
+      },
+      "gwas_catalog": {
+        "good": "Genome-wide significant association (p ≤ 5 × 10⁻⁸) in two or more publications.",
+        "fair": "Genome-wide significant in a single publication, or reliable but deduced by imputation.",
+        "poor": "Only suggestive (p between 5 × 10⁻⁸ and 10⁻⁵), or deduced by imputation."
+      }
+    },
+    "category": {
+      "pigmentation": "Pigmentation",
+      "food": "Food and drink",
+      "senses": "Senses",
+      "body": "Body",
+      "sleep": "Sleep",
+      "hair": "Hair"
+    },
+    "eye": {
+      "title": "Eye colour",
+      "headline": {
+        "blue": "Most likely from your DNA: blue eyes.",
+        "intermediate": "Most likely from your DNA: intermediate eyes (green, hazel or grey).",
+        "brown": "Most likely from your DNA: brown eyes."
+      },
+      "model": "IrisPlex model: Liu F. et al., Curr Biol 2009; Walsh S. et al., Forensic Sci Int Genet 2011 (PubMed 20457092). Accuracy (AUC) validated in 1173 Slovenians: blue 0.97, intermediate 0.80, brown 0.91 (Kastelic V. et al., Croat Med J 2013)."
+    },
+    "hair": {
+      "title": "Hair colour",
+      "headline": {
+        "blond": "Most likely from your DNA: blond hair.",
+        "brown": "Most likely from your DNA: brown hair.",
+        "red": "Most likely from your DNA: red hair.",
+        "black": "Most likely from your DNA: black or very dark brown hair."
+      },
+      "model": "Model of Branicki W. et al., Hum Genet 2011;129:443-454 (PubMed 21197618), 4 colours. Accuracy (mean AUC of 1000 cross-validations): blond 0.75, brown 0.72, red 0.90, black 0.78. It was built with more red-haired people than usual (25%), so it tends to give red more probability."
+    },
+    "cat": {
+      "eye": {
+        "blue": "Blue",
+        "intermediate": "Intermediate",
+        "brown": "Brown"
+      },
+      "hair": {
+        "blond": "Blond",
+        "brown": "Brown",
+        "red": "Red",
+        "black": "Black"
+      }
+    },
+    "european_models": "Both models were built with Europeans: they are less accurate in other populations.",
+    "predicted": "Predicted: {{category}} ({{pct}})",
+    "auc_tag": "AUC {{auc}}",
+    "reason": {
+      "low_probability": "The probability of the predicted colour is below 70%.",
+      "low_auc": "The model is less good at this colour (AUC below 0.85).",
+      "missing": "Your file reads {{read}} of the {{total}} common variants of the model; the European average was used for the missing ones.",
+      "rare_missing": "Your file does not read some rare MC1R variants; the usual form, which nearly everyone has, was assumed.",
+      "deduced": "Some variants were deduced by imputation.",
+      "assumed_reference": "Some variants are not in your VCF and the reference genome was assumed."
+    },
+    "snps_used": "Variants of the model: {{read}} of {{total}} read",
+    "counted": "Copies of the counted allele",
+    "copies_of_one": "{{count}} copy of {{allele}}",
+    "copies_of_other": "{{count}} copies of {{allele}}",
+    "expected": "not read: European average of {{value}} copies of {{allele}}",
+    "assumed_reference": "taken from the reference genome",
+    "assumed_reference_note": "Your VCF does not list this position; the reference genome was assumed.",
+    "sources": "Sources",
+    "effect_col": "Published effect",
+    "size": {
+      "or": "OR {{value}}",
+      "variance": "{{value}}% of the differences",
+      "recessive": "Needs two copies",
+      "dominant": "One copy is enough"
+    },
+    "where": {
+      "eas": "This variant is common mostly in East Asia; in other populations almost nobody carries it.",
+      "eur": "This variant is common mostly in Europe; in other populations the trait may come from other variants this analysis does not look at."
+    },
+    "male_only": "This trait was studied in men; in women the variant says very little.",
+    "level_note": {
+      "good": "Solid evidence: a large effect, repeated in independent studies.",
+      "fair": "A repeated association with a moderate or small effect.",
+      "poor": "A single study or a very small effect."
+    },
+    "gwas": {
+      "headline_one": "You carry {{count}} copy of the {{allele}} allele. Studies linking it to this trait: {{studies}}.",
+      "headline_other": "You carry {{count}} copies of the {{allele}} allele. Studies linking it to this trait: {{studies}}.",
+      "p_col": "Best p-value",
+      "p": "p = {{p}}",
+      "or": "OR {{value}}",
+      "beta": "β {{value}}",
+      "n": "{{n}} people",
+      "raf": "allele in {{pct}} of the study",
+      "direction_note": "An OR above 1 or a positive β means more of what each study measured for each copy; what “more” means depends on its scale (for example lighter or darker hair), so check the article before drawing conclusions.",
+      "link": "See the variant in the GWAS Catalog",
+      "allele_one": "allele {{allele}} (you carry {{count}} copy)",
+      "allele_other": "allele {{allele}} (you carry {{count}} copies)"
+    },
+    "gwas_missing": "The GWAS Catalog is not installed: download it in Databases to see other traits.",
+    "coverage_title": "What your file can tell",
+    "coverage_intro": "Which variants of this section your file reads. Something not showing up does not mean you do not have it: your chip may not read that position.",
+    "cov": {
+      "pigment_title": "Eye, hair and skin colour",
+      "eye_done": "Eye colour: computed.",
+      "eye_missing": "Eye colour: cannot be computed because your file does not read rs12913832 (HERC2), the key variant of the model.",
+      "hair_done": "Hair colour: computed.",
+      "hair_missing": "Hair colour: cannot be computed because your file does not read rs12913832 (HERC2), the key variant of the model.",
+      "skin": "Skin colour: the HIrisPlex-S model (Erasmus MC) publishes its 41 variants but not its parameters, which are only on its website. As this program never sends your DNA anywhere, it does not compute it. “Single-gene traits” and the GWAS Catalog have the best-studied skin variants (SLC24A5, SLC45A2…).",
+      "hirisplex": "Of the {{total}} HIrisPlex-S variants your file reads {{read}} (the MC1R insertion N29insA cannot be read by a chip). Crossed out, the missing ones:",
+      "table_title": "Single-gene traits",
+      "table": "Your file reads {{read}} of the {{total}} variants of the table.",
+      "table_missing": "Not read:",
+      "gwas": "{{assoc}} associations of the chosen traits, in {{variants}} variants; your file reads {{read}}. Only those where you carry the associated allele are shown.",
+      "not_found": "A trait has many causes: these variants change probabilities, they do not decide what you are like. And the models and studies were made mostly with Europeans.",
+      "imputed": "Analysis with imputation: {{n}} positions deduced."
+    },
+    "trait": {
+      "caffeine_cyp1a2": {
+        "name": "Caffeine metabolism (CYP1A2)",
+        "c0": "No A variant: your CYP1A2 is less inducible, so you tend to clear caffeine more slowly, especially if you do not smoke.",
+        "c1": "One copy of A: intermediate activity; you probably clear caffeine more slowly than people with two.",
+        "c2": "Two copies of A: your CYP1A2 is more inducible (by smoking, for example), so you tend to clear caffeine faster.",
+        "about": "CYP1A2 is the liver enzyme that clears almost all caffeine. The A allele of rs762551 makes it more inducible by smoking and some foods. One study linked coffee to more heart attacks only in slow metabolisers, but others have not fully confirmed it."
+      },
+      "coffee_ahr": {
+        "name": "How much coffee you drink (AHR)",
+        "c0": "No C variant: you tend to drink a little less coffee than carriers.",
+        "c1": "One copy of C: on average, a little more coffee.",
+        "c2": "Two copies of C: on average, somewhat more coffee than non-carriers.",
+        "about": "AHR regulates CYP1A2, the enzyme that clears caffeine. People who clear it faster tend to drink more coffee to feel the same effect. The association is very solid in hundreds of thousands of people, but the difference is a fraction of a cup a day."
+      },
+      "coffee_cyp1a1": {
+        "name": "How much coffee you drink (CYP1A1-CYP1A2)",
+        "c0": "No T variant: you tend to drink a little less coffee than carriers.",
+        "c1": "One copy of T: on average, a little more coffee.",
+        "c2": "Two copies of T: on average, somewhat more coffee than non-carriers.",
+        "about": "This variant lies between CYP1A1 and CYP1A2, the genes of the enzymes that clear caffeine, and changes their activity. It was repeated in several very large studies, but the effect is a fraction of a cup a day."
+      },
+      "alcohol_aldh2": {
+        "name": "Alcohol flush (ALDH2)",
+        "c0": "No A variant: your ALDH2 works normally; alcohol should not make you flush for this reason.",
+        "c1": "One copy of A: your ALDH2 works much less. Flushing, a racing heart and feeling unwell when drinking are usual. The acetaldehyde that builds up raises the risk of oesophageal cancer in drinkers.",
+        "c2": "Two copies of A: ALDH2 barely works; alcohol usually makes you feel very bad even in small amounts.",
+        "about": "ALDH2 clears acetaldehyde, the toxic substance alcohol turns into. The A variant (ALDH2*2) inactivates it and one copy is enough. About a third of East Asians carry it and almost nobody in Europe."
+      },
+      "alcohol_adh1b": {
+        "name": "How fast you break down alcohol (ADH1B)",
+        "c0": "No T variant: usual ADH1B activity.",
+        "c1": "One copy of T: you turn alcohol into acetaldehyde much faster; alcohol tends to feel worse and carriers drink less on average.",
+        "c2": "Two copies of T: the same, stronger effect: on average less drinking and lower risk of dependence.",
+        "about": "ADH1B is the first enzyme that breaks down alcohol. The T variant (ADH1B*2, His48) makes it much faster: acetaldehyde builds up and drinking feels worse. It protects against alcohol dependence. It is common in East Asia and rare in Europe."
+      },
+      "bitter_tas2r38": {
+        "name": "Bitter taste (TAS2R38)",
+        "c0": "No G variant: you probably do not taste, or barely taste, the bitterness of phenylthiocarbamide (PTC), and a bit less that of cabbage, broccoli or grapefruit.",
+        "c1": "One copy of G: you usually taste that bitterness.",
+        "c2": "Two copies of G: you usually taste that bitterness strongly; cabbage-family vegetables may taste bitter to you.",
+        "about": "TAS2R38 is a bitter taste receptor. Three variants make two main versions: PAV (taster) and AVI (non-taster). This uses rs713598 (Ala49Pro), the one that weighs most. It explains more than half of the differences between people in tasting PTC."
+      },
+      "cilantro_or6a2": {
+        "name": "Cilantro tastes like soap (OR6A2)",
+        "c0": "No C variant: somewhat less likely that cilantro tastes of soap to you.",
+        "c1": "One copy of C: slightly higher chance that it tastes of soap.",
+        "c2": "Two copies of C: somewhat higher chance that it tastes of soap.",
+        "about": "OR6A2 is a smell receptor that detects the aldehydes of cilantro, which give it its “soapy” smell. A single study found it (23andMe, about 25,000 people) and the effect is small: most carriers notice nothing odd."
+      },
+      "earwax_abcc11": {
+        "name": "Earwax and body odour (ABCC11)",
+        "c0": "No T variant: wet earwax and usual underarm odour.",
+        "c1": "One copy of T: wet earwax and usual odour (two copies are needed to change them).",
+        "c2": "Two copies of T: dry, flaky earwax and much less underarm odour.",
+        "about": "ABCC11 carries substances into the glands of the ear and the armpits. With two copies of T (Gly180Arg) the protein does not work: earwax is dry and armpit bacteria have less to make odour from. It is the norm in East Asia and rare in Europe and Africa."
+      },
+      "muscle_actn3": {
+        "name": "Fast muscle fibres (ACTN3)",
+        "c0": "No T variant: you make alpha-actinin-3, the protein of fast fibres, like most elite sprinters.",
+        "c1": "One copy of T: you make alpha-actinin-3 normally.",
+        "c2": "Two copies of T: you make no alpha-actinin-3. It is not a health problem (one in five people), but it is rarer among elite sprinters and somewhat more common in endurance athletes.",
+        "about": "ACTN3 makes alpha-actinin-3, found in fast muscle fibres. The T variant (R577X) cuts the protein short; with two copies there is none. Studies of elite athletes broadly confirm it, but for an ordinary person the effect is small: training counts far more."
+      },
+      "chronotype_rgs16": {
+        "name": "Morning or evening person (RGS16)",
+        "c0": "No C variant: nothing here pushes you towards mornings.",
+        "c1": "One copy of C: a bit more of a morning person.",
+        "c2": "Two copies of C: more of a morning person.",
+        "about": "RGS16 takes part in the brain's internal clock. The uncommon C variant was linked to describing oneself as a “morning person” in two large studies (23andMe and UK Biobank). Chronotype depends on hundreds of variants and on habits: this one alone says little."
+      },
+      "lactase_lct": {
+        "name": "Digesting milk as an adult (lactase)",
+        "c0": "No A variant: lactase usually drops in adulthood; many people with this genotype digest large amounts of milk poorly.",
+        "c1": "One copy of A: lactase stays active in adulthood; you usually digest milk well.",
+        "c2": "Two copies of A: lactase stays active in adulthood; you usually digest milk well.",
+        "about": "The A variant (−13910 C>T, in the MCM6 gene) keeps the lactase gene (LCT) switched on after childhood, and one copy is enough. It is the main explanation in Europe; in Africa and the Middle East there are other variants this analysis does not look at. Health shows it as a classic marker; here, only as a trait."
+      },
+      "hair_shape_tchh": {
+        "name": "Straight or curly hair (TCHH)",
+        "c0": "No T variant: nothing in this gene pushes towards straight hair.",
+        "c1": "One copy of T: a bit more tendency to straight hair.",
+        "c2": "Two copies of T: more tendency to straight hair.",
+        "about": "Trichohyalin (TCHH) stiffens the hair root. The T variant is the main European contributor to straight hair, especially in the north, but it explains only 6% of the differences: hair shape depends on many genes."
+      },
+      "hair_edar": {
+        "name": "Thick, straight hair (EDAR)",
+        "c0": "No G variant: no EDAR effect on hair thickness.",
+        "c1": "One copy of G: thicker, straighter hair; also linked to shovel-shaped incisors.",
+        "c2": "Two copies of G: clearly thicker, straighter hair, typical of East Asia and Native Americans.",
+        "about": "EDAR controls the development of hair, teeth and sweat glands. The G variant (370A) arose in East Asia about 30,000 years ago and nearly everyone there carries it; it is very rare in Europe and Africa."
+      },
+      "freckles_irf4": {
+        "name": "Freckles and tanning (IRF4)",
+        "c0": "No T variant: nothing in this gene pushes towards freckles.",
+        "c1": "One copy of T: more tendency to freckles and to tan poorly; also linked to brown hair and light eyes.",
+        "c2": "Two copies of T: a clear tendency to freckles and to burn rather than tan.",
+        "about": "IRF4 regulates TYR, the enzyme that makes melanin. The T variant weakens that effect in melanocytes. Large studies link it to freckles, sun sensitivity and hair colour. It is also part of IrisPlex."
+      },
+      "skin_slc24a5": {
+        "name": "Light skin (SLC24A5)",
+        "c0": "No A variant: the ancestral form, usual in Africa, East Asia and the Americas.",
+        "c1": "One copy of A: somewhat lighter skin than with none.",
+        "c2": "Two copies of A: the almost universal form in Europe, the Middle East and South Asia, linked to light skin.",
+        "about": "SLC24A5 takes part in making melanin. The A variant (Thr111) lightens the skin and is one of the main reasons for the colour difference between Europeans and Africans. It spread through Europe with Neolithic farmers."
+      },
+      "skin_slc45a2": {
+        "name": "Light skin, hair and eyes (SLC45A2)",
+        "c0": "No G variant: the ancestral form, linked to darker pigmentation.",
+        "c1": "One copy of G: somewhat lighter pigmentation.",
+        "c2": "Two copies of G: the usual form in Europe, linked to light skin, hair and eyes.",
+        "about": "SLC45A2 (MATP) carries substances needed to make melanin. The G variant (Phe374) is almost universal in Europe and rare elsewhere; it is linked to lighter skin, hair and eyes. It is also part of IrisPlex."
+      },
+      "baldness_20p11": {
+        "name": "Male-pattern baldness (20p11)",
+        "c0": "No T variant: lower risk of baldness from this region.",
+        "c1": "One copy of T: somewhat higher risk of male-pattern baldness.",
+        "c2": "Two copies of T: higher risk of male-pattern baldness.",
+        "about": "A region of chromosome 20, near PAX1 and FOXA2, weighs most in male baldness after the androgen receptor on the X chromosome. It was repeated in several large studies, but baldness depends on hundreds of variants: one alone does not predict it."
+      }
+    }
   }
 }

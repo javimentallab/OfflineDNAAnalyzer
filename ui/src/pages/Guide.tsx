@@ -45,6 +45,9 @@ export const TOPICS = [
   "archaic_ancestry",
   "introgression",
   "archaic_genomes",
+  "trait_models",
+  "gwas",
+  "effect_size",
 ] as const;
 
 export default function GuidePage() {

@@ -49,6 +49,7 @@ export interface SavedAnalysis {
   extrasMode?: "normal" | "imputed";
   /// Missing in the analyses saved before the Neanderthal and Denisovan section.
   archaic?: ArchaicReport | null;
+  traits?: TraitsReport | null;
 }
 
 export interface Settings {
@@ -483,6 +484,7 @@ export const api = {
   onBaseProgress: (cb: (p: BaseProgress) => void): Promise<UnlistenFn> =>
     listen<BaseProgress>("base-progress", (e) => cb(e.payload)),
   analyseArchaic: (lang: string, imputed: boolean) => invoke<ArchaicReport>("analyse_archaic", { lang, imputed }),
+  analyseTraits: (lang: string, imputed: boolean) => invoke<TraitsReport>("analyse_traits", { lang, imputed }),
 };
 
 // Extras: consanguinity, sex chromosomes, kinship, imputation, ClinVar changes.
@@ -823,5 +825,104 @@ export interface ArchaicReport {
     effects_unread: string[];
     placed: number;
   };
+  bases_used: { id: string; version: string }[];
+}
+
+// Traits section (crate dna-traits).
+export interface TraitSnpUse {
+  rsid: number;
+  gene: string;
+  counted: string;
+  genotype: string | null;
+  copies: number | null;
+  expected: number | null;
+  imputed: boolean;
+  assumed_reference: boolean;
+  group: "R" | "r" | null;
+}
+
+export interface PigmentPrediction {
+  model: "eye" | "hair";
+  probabilities: [string, number][];
+  predicted: string;
+  probability: number;
+  auc: number;
+  reliability: Reliability;
+  reasons: string[];
+  snps: TraitSnpUse[];
+  common_total: number;
+  common_read: number;
+}
+
+export interface TraitResult {
+  id: string;
+  category: string;
+  gene: string;
+  rsid: number;
+  chrom: number;
+  pos37: number;
+  reference: string;
+  alt: string;
+  effect: string;
+  genotype: string;
+  copies: number;
+  reliability: Reliability;
+  level: Reliability;
+  imputed: boolean;
+  assumed_reference: boolean;
+  size_kind: string;
+  size: number;
+  where_common: string;
+  male_only: boolean;
+  refs: { pmid: number | null; cite: string }[];
+}
+
+export interface GwasStudy {
+  pubmed: number | null;
+  author: string;
+  year: number | null;
+  accession: string;
+  allele: string | null;
+  copies: number | null;
+  /** p-value as −log10(p). */
+  mlog: number;
+  effect: number | null;
+  beta: boolean;
+  n: number | null;
+  ancestry: string[];
+  raf: number | null;
+}
+
+export interface GwasFinding {
+  rsid: number;
+  group: string;
+  category: string;
+  name: string;
+  name_origin: "automatic" | "official" | "english";
+  allele: string;
+  genotype: string;
+  copies: number;
+  genes: string[];
+  chrom: string;
+  pos38: number | null;
+  best_mlog: number;
+  significant_pubs: number;
+  studies: GwasStudy[];
+  reliability: Reliability;
+  imputed: boolean;
+}
+
+export interface TraitsReport {
+  chip: boolean;
+  build: Build;
+  sex: Sex;
+  imputed_positions: number;
+  eye: PigmentPrediction | null;
+  hair: PigmentPrediction | null;
+  hirisplex: { rsid: number; gene: string; used_by: string[]; genotype: string | null; imputed: boolean }[];
+  traits: TraitResult[];
+  traits_missing: string[];
+  gwas: { installed: boolean; findings: GwasFinding[]; associations: number; variants: number; variants_read: number };
+  genes: GeneInfo[];
   bases_used: { id: string; version: string }[];
 }

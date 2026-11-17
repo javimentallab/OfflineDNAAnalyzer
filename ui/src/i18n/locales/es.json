@@ -139,7 +139,8 @@
     "genetic_map": "Cuánta recombinación hay a lo largo de cada cromosoma: convierte posiciones en centimorgans (cM), la unidad en la que se miden los tramos de homocigosis y los segmentos compartidos con un familiar. Es pequeño (38 MB).",
     "sprime": "Tramos de ADN de origen arcaico encontrados en personas actuales de 19 poblaciones no africanas de 1000 Genomes y en papúes, con cada alelo arcaico y si lo llevan los genomas neandertal y denisovano de Altái. Unas 860.000 posiciones.",
     "archaic_vindija": "El genoma de una mujer neandertal de la cueva de Vindija (Croacia), de unos 50.000 años, leído 30 veces. Pertenece al grupo neandertal más cercano al que se mezcló con los humanos modernos. 50 GB de descarga; el programa guarda solo las posiciones en las que difiere de la referencia y los tramos que se pueden leer (unos 200 MB).",
-    "archaic_denisova": "El genoma de la niña denisovana de la cueva de Denísova (Siberia), sacado de un hueso de un dedo y leído 30 veces. 48 GB de descarga; el programa guarda solo las posiciones en las que difiere de la referencia y los tramos que se pueden leer (unos 200 MB)."
+    "archaic_denisova": "El genoma de la niña denisovana de la cueva de Denísova (Siberia), sacado de un hueso de un dedo y leído 30 veces. 48 GB de descarga; el programa guarda solo las posiciones en las que difiere de la referencia y los tramos que se pueden leer (unos 200 MB).",
+    "gwas_catalog": "Las asociaciones publicadas en estudios de genoma completo (GWAS) entre una variante y un rasgo o una enfermedad: el alelo asociado, el p-valor, el tamaño del efecto y el estudio. El programa usa solo rasgos que no son enfermedades: aspecto, sentidos, sueño, café, alcohol…"
   },
   "settings": {
     "title": "Ajustes",
@@ -458,7 +459,8 @@
     "genetic_map": "Mapa genético (HapMap II, GRCh37)",
     "sprime": "Sprime (segmentos arcaicos)",
     "archaic_vindija": "Genoma neandertal Vindija 33.19",
-    "archaic_denisova": "Genoma Denisova 3"
+    "archaic_denisova": "Genoma Denisova 3",
+    "gwas_catalog": "GWAS Catalog"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -478,7 +480,8 @@
     "genetic_map": "Proyecto Internacional HapMap (mapa de A. Auton), publicado por el NCBI",
     "sprime": "Browning, Browning, Zhou, Tucci y Akey (Universidad de Washington), Mendeley Data",
     "archaic_vindija": "Instituto Max Planck de Antropología Evolutiva (Leipzig)",
-    "archaic_denisova": "Instituto Max Planck de Antropología Evolutiva (Leipzig)"
+    "archaic_denisova": "Instituto Max Planck de Antropología Evolutiva (Leipzig)",
+    "gwas_catalog": "EMBL-EBI y el Instituto Nacional de Investigación del Genoma Humano de EE. UU. (NHGRI)"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -498,7 +501,8 @@
     "genetic_map": "dominio público (datos de HapMap)",
     "sprime": "CC BY 4.0",
     "archaic_vindija": "Uso libre (principios de Fort Lauderdale)",
-    "archaic_denisova": "Uso libre (principios de Fort Lauderdale)"
+    "archaic_denisova": "Uso libre (principios de Fort Lauderdale)",
+    "gwas_catalog": "Condiciones de uso de los servicios de EMBL-EBI"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -519,7 +523,8 @@
     "genetic_map": "la longitud en centimorgans de cada tramo (sin él, una aproximación uniforme por cromosoma).",
     "sprime": "dónde tiene tu ADN tramos arcaicos y cuánto procede de neandertales y denisovanos.",
     "archaic_vindija": "si un genoma neandertal lleva tus alelos arcaicos.",
-    "archaic_denisova": "si un genoma denisovano lleva tus alelos arcaicos."
+    "archaic_denisova": "si un genoma denisovano lleva tus alelos arcaicos.",
+    "gwas_catalog": "otros rasgos ligados a tus variantes en estudios publicados (pestaña propia)."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -534,36 +539,22 @@
     "clinvar": "Salud (las variantes y su clasificación), Fármacos (las variantes de respuesta a fármacos) y Extras (qué ha cambiado para ti con cada actualización).",
     "clingen_validity": "Salud (herencia y solidez de la relación gen-enfermedad en cada resultado).",
     "orphanet": "Salud (nombres oficiales de las enfermedades en tu idioma).",
-    "genes": "Salud y Fármacos (en qué gen cae cada variante).",
-    "thousand_genomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad y situar ficheros de otro genoma de referencia) y Extras (frecuencias para puntuar los tramos de homocigosis y los segmentos compartidos con un familiar); más adelante, Ascendencia y Riesgo poligénico.",
+    "genes": "Salud, Fármacos y Rasgos (en qué gen cae cada variante) y Neandertal y denisovano (genes de tus tramos arcaicos).",
+    "thousand_genomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad y situar ficheros de otro genoma de referencia), Rasgos (frecuencias de tus variantes en cada población), Neandertal y denisovano (frecuencia de los alelos arcaicos y corrección del porcentaje) y Extras (frecuencias para puntuar los tramos de homocigosis y los segmentos compartidos con un familiar); más adelante, Ascendencia.",
     "gnomad_exomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad).",
     "alphamissense": "Salud (pestaña AlphaMissense y su puntuación en cada resultado).",
     "cadd": "Salud (pestaña CADD y su puntuación en cada resultado).",
-    "liftover": "Salud, Fármacos y Riesgo poligénico (situar tu fichero en GRCh37 para usar 1000 Genomes, gnomAD, AlphaMissense, CADD y las puntuaciones poligénicas).",
-    "imputation_panel": "Salud y Fármacos («Analizar con imputación») y Riesgo poligénico (las personas de referencia de cada puntuación y la imputación); más adelante, el resto de apartados.",
+    "liftover": "Salud, Fármacos, Riesgo poligénico, Rasgos, Neandertal y denisovano, y Extras (situar tu fichero en GRCh37, el genoma de referencia de 1000 Genomes, gnomAD, AlphaMissense, CADD, las puntuaciones poligénicas, el GWAS Catalog, las bases arcaicas y el mapa genético).",
+    "imputation_panel": "Salud, Fármacos, Rasgos y Extras («Analizar con imputación»), Riesgo poligénico (las personas de referencia de cada puntuación y la imputación) y Neandertal y denisovano (comparación con las personas de 1000 Genomes en tus posiciones); más adelante, el resto de apartados.",
     "cpic": "Fármacos (tus genes, tu fenotipo y las recomendaciones para cada fármaco).",
     "clinpgx_clinical": "Fármacos (pestaña ClinPGx).",
     "dpwg": "Fármacos (pestaña DPWG).",
     "pgs_catalog": "Riesgo poligénico (las puntuaciones y su pestaña PGS Catalog).",
-    "liftover": "Salud, Fármacos y Extras (situar tu fichero en GRCh37 para usar 1000 Genomes, gnomAD, AlphaMissense, CADD y el mapa genético).",
-    "imputation_panel": "Salud, Fármacos y Extras («Analizar con imputación»); más adelante, el resto de apartados.",
-    "cpic": "Fármacos (tus genes, tu fenotipo y las recomendaciones para cada fármaco).",
-    "clinpgx_clinical": "Fármacos (pestaña ClinPGx).",
-    "dpwg": "Fármacos (pestaña DPWG).",
     "genetic_map": "Extras (longitud en cM de los tramos de homocigosis y de los segmentos compartidos con un familiar).",
-    "genes": "Salud y Fármacos (en qué gen cae cada variante). También Neandertal y denisovano (genes de tus tramos arcaicos).",
-    "thousand_genomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad y situar ficheros de otro genoma de referencia); más adelante, Ascendencia y Riesgo poligénico. También Neandertal y denisovano (frecuencia de los alelos arcaicos y corrección del porcentaje).",
-    "gnomad_exomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad).",
-    "alphamissense": "Salud (pestaña AlphaMissense y su puntuación en cada resultado).",
-    "cadd": "Salud (pestaña CADD y su puntuación en cada resultado).",
-    "liftover": "Salud y Fármacos (situar tu fichero en GRCh37 para usar 1000 Genomes, gnomAD, AlphaMissense y CADD). También Neandertal y denisovano (todas las bases arcaicas están en GRCh37).",
-    "imputation_panel": "Salud y Fármacos («Analizar con imputación»); más adelante, el resto de apartados. También Neandertal y denisovano (comparación con las personas de 1000 Genomes en tus posiciones).",
-    "cpic": "Fármacos (tus genes, tu fenotipo y las recomendaciones para cada fármaco).",
-    "clinpgx_clinical": "Fármacos (pestaña ClinPGx).",
-    "dpwg": "Fármacos (pestaña DPWG).",
     "sprime": "Neandertal y denisovano (porcentaje y regiones arcaicas).",
     "archaic_vindija": "Neandertal y denisovano (si tus alelos arcaicos son neandertales).",
-    "archaic_denisova": "Neandertal y denisovano (si tus alelos arcaicos son denisovanos)."
+    "archaic_denisova": "Neandertal y denisovano (si tus alelos arcaicos son denisovanos).",
+    "gwas_catalog": "Rasgos (pestaña «GWAS Catalog»: otros rasgos ligados a tus variantes)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -583,7 +574,8 @@
     "genetic_map": "Esta carpeta contiene un mapa genético en GRCh37. Se obtuvo trasladando a GRCh37 el mapa genético de la fase II de HapMap (build 35). El mapa original se calculó con LDhat, como se describe en el artículo de HapMap de 2007.",
     "sprime": "«Resultados de Sprime para las poblaciones no africanas de 1000 Genomes y los papúes del SGDP»: lo que produce Sprime, un método que encuentra segmentos arcaicos introgresados sin necesitar el genoma arcaico (Browning et al. 2018, Cell 173:53).",
     "archaic_vindija": "«Un genoma neandertal de alta cobertura de la cueva de Vindija, en Croacia» (Prüfer et al. 2017, Science 358:655). Todos los datos son de libre acceso.",
-    "archaic_denisova": "«Secuencia genómica de alta cobertura de un individuo denisovano arcaico» (Meyer et al. 2012, Science 338:222), procesada de nuevo junto con el genoma de Vindija."
+    "archaic_denisova": "«Secuencia genómica de alta cobertura de un individuo denisovano arcaico» (Meyer et al. 2012, Science 338:222), procesada de nuevo junto con el genoma de Vindija.",
+    "gwas_catalog": "Una colección revisada a mano de todos los estudios de asociación de genoma completo publicados que analizan al menos 100 000 SNP, con todas las asociaciones entre un SNP y un rasgo con un p-valor menor que 1,0 × 10⁻⁵."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -813,6 +805,21 @@
       "title": "Genomas arcaicos",
       "body": "A partir de unos pocos huesos de neandertales y denisovanos, el Instituto Max Planck de Leipzig ha leído su genoma completo muchas veces. La neandertal Vindija 33.19 (Croacia, de unos 50.000 años) pertenece al grupo más cercano al que se mezcló con nuestros antepasados; la niña Denisova 3 (Siberia) es casi todo lo que sabemos de los denisovanos: un hueso de un dedo y unos pocos dientes.\n\nComparar tus alelos arcaicos con estos genomas confirma de dónde viene un tramo. Un tramo que no coincide bien con ninguno puede venir de otro grupo arcaico que no se ha secuenciado.\n\nNo todas las versiones arcaicas son perjudiciales ni útiles: la mayoría no tienen un efecto visible. Algunas estudiadas cambian el riesgo de COVID-19 grave o de diabetes de tipo 2, la sensibilidad al dolor o el color de la piel, y están en la pestaña «Variantes estudiadas» con sus referencias.",
       "example": "La pestaña Vindija 33.19: «Vindija 33.19 lleva 5 de tus 5 alelos arcaicos de esta región»."
+    },
+    "trait_models": {
+      "title": "Modelos de predicción: probabilidades y AUC",
+      "body": "Para rasgos como el color de ojos, los investigadores ajustan un modelo con miles de personas de las que conocen el ADN y el color. El modelo da, para cada genotipo, una probabilidad de cada color (por ejemplo, 80 % marrón, 15 % intermedio y 5 % azul); el color previsto es el más probable.\n\nLa exactitud se mide con el AUC: 1 es acertar siempre y 0,5 es lo mismo que echarlo a cara o cruz. IrisPlex distingue muy bien los ojos azules y los marrones (AUC de 0,91 a 0,97) y peor los intermedios (0,80).\n\nEn el programa, una predicción es fiable si el color previsto pasa del 70 %, el modelo acierta bien esa categoría (AUC de 0,85 o más) y tu fichero lee todas sus variantes.",
+      "example": "La tarjeta «Color de ojos» de la pestaña IrisPlex, con una barra por color."
+    },
+    "gwas": {
+      "title": "Estudios de asociación (GWAS) y p-valor",
+      "body": "Un estudio de asociación del genoma completo (GWAS) compara cientos de miles de variantes entre personas con distinto valor de un rasgo y busca las que aparecen más en unas que en otras.\n\nEl p-valor mide lo probable que sería ver una asociación así por puro azar. Como se prueban millones de variantes, se exige p ≤ 5 × 10⁻⁸ («significación de genoma completo»). El GWAS Catalog recoge también los indicios, hasta 10⁻⁵.\n\nQue una asociación sea real no quiere decir que sea grande: muchas cambian el rasgo muy poco. En el programa, es fiable si llega a 5 × 10⁻⁸ en dos o más publicaciones; con dudas, si lo hace en una, y poco fiable, si solo hay indicios.",
+      "example": "La columna «Mejor p-valor» de las tarjetas del GWAS Catalog."
+    },
+    "effect_size": {
+      "title": "Tamaño del efecto: OR y beta",
+      "body": "El OR (razón de odds) compara a quien lleva el alelo con quien no: un OR de 1,3 quiere decir que las probabilidades a favor del rasgo son un 30 % mayores por cada copia; un OR de 1 es no tener efecto.\n\nLa beta (β) se usa con medidas continuas, como las horas de sueño o las tazas de café: es cuánto cambia la medida, en las unidades del estudio, por cada copia del alelo. Su signo dice si sube o baja.\n\nUn efecto pequeño puede ser muy seguro (medido en millones de personas) y aun así decir poco de una persona concreta.",
+      "example": "«OR 1,35» o «β +0,05» en los estudios de cada tarjeta."
     }
   },
   "crash": {
@@ -856,6 +863,10 @@
     "archaic": {
       "title": "Ascendencia arcaica",
       "desc": "Tramos arcaicos en las personas actuales y genomas de neandertales y denisovanos."
+    },
+    "associations": {
+      "title": "Asociaciones con rasgos",
+      "desc": "Variantes ligadas a rasgos en estudios publicados de genoma completo."
     }
   },
   "section_plan": {
@@ -889,7 +900,11 @@
     "clinvar": "ClinVar",
     "alphamissense": "AlphaMissense",
     "cadd": "CADD",
-    "classic": "marcador clásico"
+    "classic": "marcador clásico",
+    "irisplex": "IrisPlex",
+    "hair_model": "modelo de pelo",
+    "traits_table": "rasgos de un gen",
+    "gwas_catalog": "GWAS Catalog"
   },
   "pop": {
     "all": "Total",
@@ -1659,5 +1674,289 @@
     "imputation_panel": "las personas de 1000 Genomes medidas en tus posiciones para compararte, y la deducción de posiciones en el análisis con imputación.",
     "liftover": "traslada tu fichero a GRCh37, la versión de todas las bases arcaicas.",
     "studies": "variantes arcaicas con un efecto estudiado, elegidas para el programa a partir de los artículos científicos, cada una con sus referencias."
+  },
+  "traits": {
+    "subtitle": "Rasgos que dependen de pocos genes: el color de ojos y de pelo, el café, el alcohol, el sabor amargo, el cerumen… y otros rasgos de estudios publicados. Cada resultado dice hasta qué punto puedes fiarte de él.",
+    "search": "Buscar rasgo, gen o rsID",
+    "tab": {
+      "irisplex": "IrisPlex (ojos)",
+      "hair_model": "Pelo (Branicki 2011)",
+      "traits_table": "Rasgos de un gen",
+      "gwas_catalog": "GWAS Catalog"
+    },
+    "base": {
+      "irisplex": "IrisPlex, modelo de color de ojos (incluido en el programa)",
+      "hair_model": "Modelo de color de pelo de Branicki y otros, 2011 (incluido en el programa)",
+      "traits_table": "Tabla de rasgos de un gen (incluida en el programa)"
+    },
+    "role": {
+      "irisplex": "el color de ojos, con la probabilidad de cada color (pestaña propia).",
+      "hair_model": "el color de pelo, con la probabilidad de cada color (pestaña propia).",
+      "traits_table": "rasgos que dependen de una sola variante, con sus artículos (pestaña propia).",
+      "gwas_catalog": "otros rasgos de estudios publicados (pestaña propia).",
+      "thousand_genomes": "lo comunes que son tus variantes en cada continente (pestaña propia).",
+      "genes": "dónde está cada gen (pestaña propia).",
+      "liftover": "sitúa tu fichero en GRCh37 y encuentra en él las variantes del GWAS Catalog.",
+      "imputation_panel": "deduce las posiciones que tu fichero no lee (análisis con imputación)."
+    },
+    "intro": {
+      "irisplex": "El modelo IrisPlex (Erasmus MC, Róterdam) calcula con 6 variantes la probabilidad de tener los ojos azules, intermedios (verdes, avellana o grises) o marrones. Se hizo con miles de neerlandeses.",
+      "hair_model": "El modelo de Branicki y otros (2011) calcula con 13 predictores de 11 genes la probabilidad de tener el pelo rubio, castaño, pelirrojo o negro. Es el modelo del que salió el de HIrisPlex.",
+      "traits_table": "Rasgos que dependen sobre todo de una variante muy estudiada, con los artículos que lo demuestran.",
+      "gwas_catalog": "Otros rasgos (aspecto, sentidos, sueño, café, alcohol…) en los que un estudio publicado encontró una asociación con un alelo que llevas.",
+      "thousand_genomes": "Las variantes de tus resultados en cada gen y lo comunes que son en cada continente (1000 Genomes).",
+      "genes": "Dónde está en el genoma cada gen de tus resultados (NCBI RefSeq)."
+    },
+    "rel": {
+      "irisplex": {
+        "good": "El color previsto pasa del 70 %, es una categoría que el modelo acierta bien (AUC de 0,85 o más) y tu fichero lee las 6 variantes.",
+        "fair": "El color previsto está entre el 50 y el 70 %, es una categoría que el modelo acierta peor (los intermedios) o falta o se ha deducido alguna variante.",
+        "poor": "El color previsto no llega al 50 % o faltan demasiadas variantes."
+      },
+      "hair_model": {
+        "good": "El color previsto pasa del 70 %, es una categoría que el modelo acierta bien (solo el pelirrojo, con AUC de 0,90) y tu fichero lee todas las variantes comunes.",
+        "fair": "El color previsto está entre el 50 y el 70 %, es un color que el modelo acierta peor (rubio, castaño o negro, AUC de 0,72 a 0,78) o falta o se ha deducido alguna variante.",
+        "poor": "El color previsto no llega al 50 % o faltan demasiadas variantes."
+      },
+      "traits_table": {
+        "good": "La variante cambia la proteína o su cantidad, y su efecto, grande, se ha repetido en estudios independientes.",
+        "fair": "Asociación repetida, pero de efecto pequeño o moderado: el rasgo depende también de otros genes y de los hábitos. También lo fiable que se ha deducido por imputación.",
+        "poor": "Un solo estudio o un efecto demasiado pequeño para decir algo de una persona; también lo deducido de lo anterior."
+      },
+      "gwas_catalog": {
+        "good": "Asociación con significación de genoma completo (p ≤ 5 × 10⁻⁸) en dos o más publicaciones.",
+        "fair": "Significación de genoma completo en una sola publicación, o fiable pero deducido por imputación.",
+        "poor": "Solo indicios (p entre 5 × 10⁻⁸ y 10⁻⁵), o deducido por imputación."
+      }
+    },
+    "category": {
+      "pigmentation": "Pigmentación",
+      "food": "Comida y bebida",
+      "senses": "Sentidos",
+      "body": "Cuerpo",
+      "sleep": "Sueño",
+      "hair": "Pelo"
+    },
+    "eye": {
+      "title": "Color de ojos",
+      "headline": {
+        "blue": "Lo más probable, según tu ADN: ojos azules.",
+        "intermediate": "Lo más probable, según tu ADN: ojos intermedios (verdes, avellana o grises).",
+        "brown": "Lo más probable, según tu ADN: ojos marrones."
+      },
+      "model": "Modelo IrisPlex: Liu F. y otros, Curr Biol 2009; Walsh S. y otros, Forensic Sci Int Genet 2011 (PubMed 20457092). Exactitud (AUC) validada en 1173 eslovenos: azul 0,97, intermedio 0,80 y marrón 0,91 (Kastelic V. y otros, Croat Med J 2013)."
+    },
+    "hair": {
+      "title": "Color de pelo",
+      "headline": {
+        "blond": "Lo más probable, según tu ADN: pelo rubio.",
+        "brown": "Lo más probable, según tu ADN: pelo castaño.",
+        "red": "Lo más probable, según tu ADN: pelo pelirrojo.",
+        "black": "Lo más probable, según tu ADN: pelo negro o castaño muy oscuro."
+      },
+      "model": "Modelo de Branicki W. y otros, Hum Genet 2011;129:443-454 (PubMed 21197618), de 4 colores. Exactitud (AUC media de 1000 validaciones cruzadas): rubio 0,75, castaño 0,72, pelirrojo 0,90 y negro 0,78. Se hizo con más pelirrojos de lo normal (un 25 %), así que tiende a dar más probabilidad al pelirrojo."
+    },
+    "cat": {
+      "eye": {
+        "blue": "Azules",
+        "intermediate": "Intermedios",
+        "brown": "Marrones"
+      },
+      "hair": {
+        "blond": "Rubio",
+        "brown": "Castaño",
+        "red": "Pelirrojo",
+        "black": "Negro"
+      }
+    },
+    "european_models": "Los dos modelos se hicieron con europeos: en otras poblaciones aciertan menos.",
+    "predicted": "Previsto: {{category}} ({{pct}})",
+    "auc_tag": "AUC {{auc}}",
+    "reason": {
+      "low_probability": "La probabilidad del color previsto no llega al 70 %.",
+      "low_auc": "El modelo distingue peor este color (AUC por debajo de 0,85).",
+      "missing": "Tu fichero lee {{read}} de las {{total}} variantes comunes del modelo; en las que faltan se ha usado la media europea.",
+      "rare_missing": "Tu fichero no lee alguna variante rara de MC1R; se ha tomado la forma habitual, que es la que tiene casi todo el mundo.",
+      "deduced": "Alguna variante se ha deducido por imputación.",
+      "assumed_reference": "Alguna variante no está en tu VCF y se ha tomado la del genoma de referencia."
+    },
+    "snps_used": "Variantes del modelo: {{read}} de {{total}} leídas",
+    "counted": "Copias del alelo que cuenta",
+    "copies_of_one": "{{count}} copia de {{allele}}",
+    "copies_of_other": "{{count}} copias de {{allele}}",
+    "expected": "sin leer: media europea de {{value}} copias de {{allele}}",
+    "assumed_reference": "tomado del genoma de referencia",
+    "assumed_reference_note": "Tu VCF no trae esta posición; se ha tomado la del genoma de referencia.",
+    "sources": "Fuentes",
+    "effect_col": "Efecto publicado",
+    "size": {
+      "or": "OR {{value}}",
+      "variance": "{{value}} % de las diferencias",
+      "recessive": "Hacen falta dos copias",
+      "dominant": "Basta una copia"
+    },
+    "where": {
+      "eas": "Esta variante es común sobre todo en Asia oriental; en otras poblaciones casi nadie la lleva.",
+      "eur": "Esta variante es común sobre todo en Europa; en otras poblaciones el rasgo puede deberse a otras variantes que este análisis no mira."
+    },
+    "male_only": "Este rasgo se ha estudiado en hombres; en mujeres, la variante apenas dice nada.",
+    "level_note": {
+      "good": "Pruebas sólidas: efecto grande y repetido en estudios independientes.",
+      "fair": "Asociación repetida, pero de efecto moderado o pequeño.",
+      "poor": "Un solo estudio o un efecto muy pequeño."
+    },
+    "gwas": {
+      "headline_one": "Llevas {{count}} copia del alelo {{allele}}. Estudios que lo asocian a este rasgo: {{studies}}.",
+      "headline_other": "Llevas {{count}} copias del alelo {{allele}}. Estudios que lo asocian a este rasgo: {{studies}}.",
+      "p_col": "Mejor p-valor",
+      "p": "p = {{p}}",
+      "or": "OR {{value}}",
+      "beta": "β {{value}}",
+      "n": "{{n}} personas",
+      "raf": "el alelo está en el {{pct}} del estudio",
+      "direction_note": "Un OR mayor que 1 o una β positiva indican más de lo que midió cada estudio por cada copia; qué es «más» depende de su escala (por ejemplo, un pelo más claro o más oscuro), así que consulta el artículo antes de sacar conclusiones.",
+      "link": "Ver la variante en el GWAS Catalog",
+      "allele_one": "alelo {{allele}} (llevas {{count}} copia)",
+      "allele_other": "alelo {{allele}} (llevas {{count}} copias)"
+    },
+    "gwas_missing": "El GWAS Catalog no está instalado: descárgalo en Bases de datos para ver otros rasgos.",
+    "coverage_title": "Lo que tu fichero puede decir",
+    "coverage_intro": "Qué variantes de este apartado lee tu fichero. Que no salga algo no quiere decir que no lo tengas: puede que tu chip no lea esa posición.",
+    "cov": {
+      "pigment_title": "Color de ojos, de pelo y de piel",
+      "eye_done": "Color de ojos: calculado.",
+      "eye_missing": "Color de ojos: no se puede calcular, porque tu fichero no lee rs12913832 (HERC2), la variante clave del modelo.",
+      "hair_done": "Color de pelo: calculado.",
+      "hair_missing": "Color de pelo: no se puede calcular, porque tu fichero no lee rs12913832 (HERC2), la variante clave del modelo.",
+      "skin": "Color de piel: el modelo HIrisPlex-S (Erasmus MC) publica sus 41 variantes, pero no sus parámetros, que solo están en su página web. Como este programa no envía tu ADN a ningún sitio, no lo calcula. En «Rasgos de un gen» y en el GWAS Catalog tienes las variantes de la piel más estudiadas (SLC24A5, SLC45A2…).",
+      "hirisplex": "De las {{total}} variantes de HIrisPlex-S, tu fichero lee {{read}} (la inserción N29insA de MC1R no se puede leer con un chip). Tachadas, las que faltan:",
+      "table_title": "Rasgos de un gen",
+      "table": "Tu fichero lee {{read}} de las {{total}} variantes de la tabla.",
+      "table_missing": "Sin leer:",
+      "gwas": "{{assoc}} asociaciones de los rasgos elegidos, en {{variants}} variantes; tu fichero lee {{read}}. Solo se muestran aquellas en las que llevas el alelo asociado.",
+      "not_found": "Un rasgo tiene muchas causas: estas variantes cambian probabilidades, no deciden cómo eres. Además, los modelos y los estudios se hicieron sobre todo con europeos.",
+      "imputed": "Análisis con imputación: {{n}} posiciones deducidas."
+    },
+    "trait": {
+      "caffeine_cyp1a2": {
+        "name": "Metabolismo de la cafeína (CYP1A2)",
+        "c0": "Sin la variante A: tu CYP1A2 se activa menos, así que sueles eliminar la cafeína más despacio, sobre todo si no fumas.",
+        "c1": "Una copia de A: actividad intermedia; probablemente eliminas la cafeína más despacio que quien tiene dos.",
+        "c2": "Dos copias de A: tu CYP1A2 se activa más (por ejemplo, con el tabaco), así que sueles eliminar la cafeína más deprisa.",
+        "about": "CYP1A2 es la enzima del hígado que elimina casi toda la cafeína. El alelo A de rs762551 hace que se active más con el tabaco y algunos alimentos. Un estudio relacionó el café con más infartos solo en quienes la eliminan despacio, pero otros no lo han confirmado del todo."
+      },
+      "coffee_ahr": {
+        "name": "Cantidad de café que se toma (AHR)",
+        "c0": "Sin la variante C: tiendes a tomar algo menos de café que quien la lleva.",
+        "c1": "Una copia de C: de media, un poco más de café.",
+        "c2": "Dos copias de C: de media, algo más de café que quien no la lleva.",
+        "about": "AHR regula a CYP1A2, la enzima que elimina la cafeína. Quien la elimina antes tiende a tomar más café para notar el mismo efecto. La asociación es muy sólida en cientos de miles de personas, pero la diferencia es de una fracción de taza al día."
+      },
+      "coffee_cyp1a1": {
+        "name": "Cantidad de café que se toma (CYP1A1-CYP1A2)",
+        "c0": "Sin la variante T: tiendes a tomar algo menos de café que quien la lleva.",
+        "c1": "Una copia de T: de media, un poco más de café.",
+        "c2": "Dos copias de T: de media, algo más de café que quien no la lleva.",
+        "about": "Esta variante está entre CYP1A1 y CYP1A2, los genes de las enzimas que eliminan la cafeína, y cambia su actividad. Se ha repetido en varios estudios muy grandes, pero el efecto es de una fracción de taza al día."
+      },
+      "alcohol_aldh2": {
+        "name": "Enrojecimiento con el alcohol (ALDH2)",
+        "c0": "Sin la variante A: tu ALDH2 funciona con normalidad; el alcohol no debería ponerte rojo por esta causa.",
+        "c1": "Una copia de A: tu ALDH2 funciona mucho menos. Lo normal es ponerse rojo, notar el corazón acelerado y malestar al beber. El acetaldehído acumulado aumenta el riesgo de cáncer de esófago en quien bebe.",
+        "c2": "Dos copias de A: ALDH2 apenas funciona; el alcohol suele sentar muy mal incluso en poca cantidad.",
+        "about": "ALDH2 elimina el acetaldehído, el tóxico en el que se convierte el alcohol. La variante A (ALDH2*2) la inactiva y basta una copia. La lleva cerca de un tercio de las personas de Asia oriental y casi nadie en Europa."
+      },
+      "alcohol_adh1b": {
+        "name": "Rapidez al descomponer el alcohol (ADH1B)",
+        "c0": "Sin la variante T: ADH1B de actividad habitual.",
+        "c1": "Una copia de T: conviertes el alcohol en acetaldehído mucho más deprisa; el alcohol suele sentar peor y quien la lleva bebe menos de media.",
+        "c2": "Dos copias de T: el mismo efecto, mayor: de media, menos consumo de alcohol y menos riesgo de dependencia.",
+        "about": "ADH1B es la primera enzima que descompone el alcohol. La variante T (ADH1B*2, His48) la hace mucho más rápida: se acumula acetaldehído y beber resulta más desagradable. Protege de la dependencia del alcohol. Es frecuente en Asia oriental y rara en Europa."
+      },
+      "bitter_tas2r38": {
+        "name": "Sabor amargo (TAS2R38)",
+        "c0": "Sin la variante G: probablemente no notas, o apenas, el amargor de la feniltiocarbamida (PTC), y algo menos el de las coles, el brócoli o el pomelo.",
+        "c1": "Una copia de G: lo normal es notar ese amargor.",
+        "c2": "Dos copias de G: lo normal es notar mucho ese amargor; las verduras de la familia de la col pueden resultarte amargas.",
+        "about": "TAS2R38 es un receptor del sabor amargo. Tres variantes forman dos versiones principales: PAV (notas el amargor) y AVI (no lo notas). Aquí se usa rs713598 (Ala49Pro), la que más pesa. Explica más de la mitad de las diferencias entre personas ante el amargor de la PTC."
+      },
+      "cilantro_or6a2": {
+        "name": "Cilantro con sabor a jabón (OR6A2)",
+        "c0": "Sin la variante C: algo menos probable que el cilantro te sepa a jabón.",
+        "c1": "Una copia de C: probabilidad un poco mayor de que te sepa a jabón.",
+        "c2": "Dos copias de C: probabilidad algo mayor de que te sepa a jabón.",
+        "about": "OR6A2 es un receptor del olfato que detecta los aldehídos del cilantro, que le dan el olor «a jabón». Lo encontró un único estudio (23andMe, unas 25 000 personas) y el efecto es pequeño: la mayoría de quienes llevan la variante no notan nada raro."
+      },
+      "earwax_abcc11": {
+        "name": "Cerumen y olor corporal (ABCC11)",
+        "c0": "Sin la variante T: cerumen húmedo y olor de axilas habitual.",
+        "c1": "Una copia de T: cerumen húmedo y olor habitual (hacen falta dos copias para cambiarlos).",
+        "c2": "Dos copias de T: cerumen seco y escamoso, y mucho menos olor de axilas.",
+        "about": "ABCC11 lleva sustancias a las glándulas del oído y de las axilas. Con dos copias de T (Gly180Arg) la proteína no funciona: el cerumen es seco y las bacterias de la axila tienen menos con qué producir olor. Es lo normal en Asia oriental y raro en Europa y África."
+      },
+      "muscle_actn3": {
+        "name": "Fibras musculares rápidas (ACTN3)",
+        "c0": "Sin la variante T: produces alfa-actinina-3, la proteína de las fibras rápidas, como la mayoría de los velocistas de élite.",
+        "c1": "Una copia de T: produces alfa-actinina-3 con normalidad.",
+        "c2": "Dos copias de T: no produces alfa-actinina-3. No es un problema de salud (le pasa a una de cada cinco personas), pero es más raro entre los velocistas de élite y algo más frecuente en deportistas de resistencia.",
+        "about": "ACTN3 fabrica la alfa-actinina-3, propia de las fibras musculares rápidas. La variante T (R577X) corta la proteína; con dos copias no hay nada. Los estudios con deportistas de élite lo confirman en general, pero en una persona corriente el efecto es pequeño: el entrenamiento cuenta mucho más."
+      },
+      "chronotype_rgs16": {
+        "name": "Madrugador o trasnochador (RGS16)",
+        "c0": "Sin la variante C: en este punto, nada que empuje a madrugar.",
+        "c1": "Una copia de C: algo más de tendencia a ser de mañanas.",
+        "c2": "Dos copias de C: más tendencia a ser de mañanas.",
+        "about": "RGS16 participa en el reloj interno del cerebro. La variante C, poco común, se asoció con considerarse «de mañanas» en dos grandes estudios (23andMe y UK Biobank). El cronotipo depende de cientos de variantes y de los hábitos: esta sola dice poco."
+      },
+      "lactase_lct": {
+        "name": "Digerir la leche de adulto (lactasa)",
+        "c0": "Sin la variante A: lo normal es que la lactasa baje en la edad adulta; muchas personas con este genotipo digieren mal grandes cantidades de leche.",
+        "c1": "Una copia de A: la lactasa sigue activa de adulto; sueles digerir bien la leche.",
+        "c2": "Dos copias de A: la lactasa sigue activa de adulto; sueles digerir bien la leche.",
+        "about": "La variante A (−13910 C>T, en el gen MCM6) mantiene encendido el gen de la lactasa (LCT) después de la infancia, y basta una copia. Es la explicación principal en Europa; en África y Oriente Próximo hay otras variantes que este análisis no mira. En Salud aparece como marcador clásico; aquí, solo como rasgo."
+      },
+      "hair_shape_tchh": {
+        "name": "Pelo liso o rizado (TCHH)",
+        "c0": "Sin la variante T: en este gen, nada que empuje hacia el pelo liso.",
+        "c1": "Una copia de T: algo más de tendencia al pelo liso.",
+        "c2": "Dos copias de T: más tendencia al pelo liso.",
+        "about": "La tricohialina (TCHH) da rigidez a la raíz del pelo. La variante T es la que más pesa en Europa en el pelo liso, sobre todo en el norte, pero explica solo un 6 % de las diferencias: la forma del pelo depende de muchos genes."
+      },
+      "hair_edar": {
+        "name": "Pelo grueso y liso (EDAR)",
+        "c0": "Sin la variante G: sin el efecto de EDAR en el grosor del pelo.",
+        "c1": "Una copia de G: pelo más grueso y liso; también se asocia con los incisivos en forma de pala.",
+        "c2": "Dos copias de G: pelo claramente más grueso y liso, el típico de Asia oriental y de los pueblos nativos de América.",
+        "about": "EDAR controla el desarrollo del pelo, los dientes y las glándulas del sudor. La variante G (370A) apareció en Asia oriental hace unos 30 000 años y allí casi todo el mundo la lleva; en Europa y en África es muy rara."
+      },
+      "freckles_irf4": {
+        "name": "Pecas y bronceado (IRF4)",
+        "c0": "Sin la variante T: en este gen, nada que empuje hacia las pecas.",
+        "c1": "Una copia de T: más tendencia a las pecas y a broncearse poco; también se asocia con el pelo castaño y los ojos claros.",
+        "c2": "Dos copias de T: tendencia clara a tener pecas y a quemarse antes que broncearse.",
+        "about": "IRF4 regula a TYR, la enzima que fabrica la melanina. La variante T reduce ese efecto en los melanocitos. Grandes estudios la asocian con las pecas, la sensibilidad al sol y el color del pelo. También forma parte de IrisPlex."
+      },
+      "skin_slc24a5": {
+        "name": "Piel clara (SLC24A5)",
+        "c0": "Sin la variante A: la forma ancestral, la habitual en África, Asia oriental y América.",
+        "c1": "Una copia de A: piel algo más clara que sin ninguna.",
+        "c2": "Dos copias de A: la forma casi universal en Europa, Oriente Próximo y el sur de Asia, ligada a la piel clara.",
+        "about": "SLC24A5 interviene en la fabricación de melanina. La variante A (Thr111) aclara la piel y es una de las que más explican la diferencia de color entre europeos y africanos. Se extendió por Europa con los agricultores del Neolítico."
+      },
+      "skin_slc45a2": {
+        "name": "Piel, pelo y ojos claros (SLC45A2)",
+        "c0": "Sin la variante G: la forma ancestral, ligada a una pigmentación más oscura.",
+        "c1": "Una copia de G: pigmentación algo más clara.",
+        "c2": "Dos copias de G: la forma habitual en Europa, ligada a la piel, el pelo y los ojos claros.",
+        "about": "SLC45A2 (MATP) transporta sustancias necesarias para fabricar melanina. La variante G (Phe374) es casi universal en Europa y rara fuera; se asocia con la piel, el pelo y los ojos más claros. También forma parte de IrisPlex."
+      },
+      "baldness_20p11": {
+        "name": "Calvicie masculina (20p11)",
+        "c0": "Sin la variante T: menos riesgo de calvicie por esta región.",
+        "c1": "Una copia de T: algo más de riesgo de calvicie de patrón masculino.",
+        "c2": "Dos copias de T: más riesgo de calvicie de patrón masculino.",
+        "about": "Una región del cromosoma 20, cerca de PAX1 y FOXA2, es la que más pesa en la calvicie masculina después del receptor de andrógenos del cromosoma X. Se ha repetido en varios estudios grandes, pero la calvicie depende de cientos de variantes: una sola no la predice."
+      }
+    }
   }
 }

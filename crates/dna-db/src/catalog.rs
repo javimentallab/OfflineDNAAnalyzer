@@ -40,6 +40,8 @@ pub enum Kind {
     PolygenicScores,
     /// Archaic (Neanderthal and Denisovan) sequence in present-day people and archaic genomes.
     Archaic,
+    /// Published associations between variants and traits (genome-wide studies).
+    Associations,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
@@ -69,6 +71,8 @@ pub enum Importer {
     Sprime,
     /// A high-coverage archaic genome: one VCF per chromosome.
     ArchaicGenome,
+    /// NHGRI-EBI GWAS Catalog associations (zip with one tab-separated file).
+    GwasCatalog,
 }
 
 impl Importer {
@@ -89,6 +93,7 @@ impl Importer {
             Importer::GeneticMap => 1,
             Importer::Sprime => 1,
             Importer::ArchaicGenome => 1,
+            Importer::GwasCatalog => 1,
         }
     }
 
@@ -421,6 +426,27 @@ pub const SOURCES: &[Source] = &[
         language: None,
         parts: &[],
     },
+    Source {
+        id: "gwas_catalog",
+        kind: Kind::Associations,
+        used_in: &[Section::Traits],
+        later_in: &[],
+        name: "NHGRI-EBI GWAS Catalog",
+        publisher: "EMBL-EBI and the U.S. National Human Genome Research Institute",
+        url: "https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/gwas-catalog-associations_ontology-annotated-full.zip",
+        md5_url: None,
+        homepage: "https://www.ebi.ac.uk/gwas/",
+        licence: "EMBL-EBI Terms of Use",
+        licence_note: None,
+        approx_download_mb: 73,
+        approx_disk_mb: 260,
+        importer: Importer::GwasCatalog,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: None,
+        language: None,
+        parts: &[],
+    },
     archaic_genome("archaic_vindija", "Vindija 33.19 Neanderthal genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", VINDIJA_PARTS, 50505),
     archaic_genome("archaic_denisova", "Denisova 3 genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", DENISOVA_PARTS, 48494),
 ];
@@ -480,8 +506,8 @@ const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Sour
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health, Section::Drugs, Section::Archaic],
-        later_in: &[Section::Traits, Section::History],
+        used_in: &[Section::Health, Section::Drugs, Section::Traits, Section::Archaic],
+        later_in: &[Section::History],
         name: "NCBI RefSeq genes",
         publisher: "NCBI RefSeq, via UCSC Genome Browser",
         url,
