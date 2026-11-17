@@ -1,9 +1,10 @@
 import * as React from "react";
 import i18n from "i18next";
 import { api, isUiError, REPORT_VERSION, type BaseProgress, type BaseView, type DrugsReport, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
+import type { PolygenicReport } from "@/lib/api";
 
-export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide";
-export type Section = "health" | "drugs";
+export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "polygenic";
+export type Section = "health" | "drugs" | "polygenic";
 export type Mode = "normal" | "imputed";
 /// An analysis that failed: error code and technical detail.
 export interface AnalysisError {
@@ -28,6 +29,7 @@ interface AppState {
   setHealth: (h: HealthReport | null) => void;
   drugs: DrugsReport | null;
   setDrugs: (d: DrugsReport | null) => void;
+  polygenic: PolygenicReport | null;
   /// Kind of analysis wanted on the Health page.
   healthMode: "normal" | "imputed";
   setHealthMode: (m: "normal" | "imputed") => void;
@@ -69,6 +71,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [page, setPage] = React.useState<Page>("home");
   const [health, setHealth] = React.useState<HealthReport | null>(null);
   const [drugs, setDrugs] = React.useState<DrugsReport | null>(null);
+  const [polygenic, setPolygenic] = React.useState<PolygenicReport | null>(null);
   const [healthMode, setHealthMode] = React.useState<"normal" | "imputed">("normal");
   const [running, setRunning] = React.useState<Partial<Record<Section, Mode>>>({});
   const [analysisErrors, setAnalysisErrors] = React.useState<Partial<Record<Section, AnalysisError>>>({});
@@ -98,6 +101,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setOpenedRaw(o);
     setHealth(null);
     setDrugs(null);
+    setPolygenic(null);
     setHealthMode("normal");
     setAnalysisErrors({});
   }, []);
@@ -111,15 +115,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (section === "health") {
         setHealthMode(mode);
         setHealth(null);
+      } else if (section === "polygenic") {
+        setPolygenic(null);
       } else {
         setDrugs(null);
       }
       if (imputed) setImputing((p) => p ?? { done: 0, total: 22 });
-      const job = section === "health" ? api.analyseHealth(lang, imputed) : api.analyseDrugs(lang, imputed);
+      const job: Promise<unknown> =
+        section === "health" ? api.analyseHealth(lang, imputed) : section === "polygenic" ? api.analysePolygenic(lang, imputed) : api.analyseDrugs(lang, imputed);
       void job
         .then((res) => {
           resultLang.current[section] = lang;
           if (section === "health") setHealth(res as HealthReport);
+          else if (section === "polygenic") setPolygenic(res as PolygenicReport);
           else setDrugs(res as DrugsReport);
         })
         .catch((e) => {
@@ -152,6 +160,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const on = (l: string) => {
       if (resultLang.current.health && resultLang.current.health !== l) setHealth(null);
       if (resultLang.current.drugs && resultLang.current.drugs !== l) setDrugs(null);
+      if (resultLang.current.polygenic && resultLang.current.polygenic !== l) setPolygenic(null);
     };
     i18n.on("languageChanged", on);
     return () => i18n.off("languageChanged", on);
@@ -178,7 +187,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           const usable = saved.lang === i18n.language && saved.reports === REPORT_VERSION;
           setHealth(usable ? saved.health : null);
           setDrugs(usable ? saved.drugs : null);
-          if (usable) resultLang.current = { health: saved.lang, drugs: saved.lang };
+          setPolygenic(usable ? (saved.polygenic ?? null) : null);
+          if (usable) resultLang.current = { health: saved.lang, drugs: saved.lang, polygenic: saved.lang };
           setHealthMode(saved.healthMode ?? "normal");
         }
       } finally {
@@ -206,15 +216,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     if (!restored.current || !settings?.keep_analysis || !opened) return;
     const id = window.setTimeout(() => {
-      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs }).catch(() => {});
+      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs, polygenic }).catch(() => {});
     }, 800);
     return () => window.clearTimeout(id);
-  }, [settings?.keep_analysis, opened, health, healthMode, drugs]);
+  }, [settings?.keep_analysis, opened, health, healthMode, drugs, polygenic]);
 
   const forgetAnalysis = React.useCallback(async () => {
     await api.clearAnalysis();
     setHealth(null);
     setDrugs(null);
+    setPolygenic(null);
     setHealthMode("normal");
   }, []);
 
@@ -235,6 +246,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setHealth,
     drugs,
     setDrugs,
+    polygenic,
     healthMode,
     setHealthMode,
     forgetAnalysis,

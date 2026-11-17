@@ -31,6 +31,10 @@ export const TOPICS = [
   "metabolizer",
   "recommendation_strength",
   "evidence_levels",
+  "polygenic_score",
+  "percentile",
+  "reference_population",
+  "score_agreement",
   "not_diagnosis",
 ] as const;
 

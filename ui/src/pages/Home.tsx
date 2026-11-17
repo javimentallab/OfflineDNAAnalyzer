@@ -11,7 +11,7 @@ import { OfflineNote } from "@/components/Notice";
 
 export default function HomePage() {
   const { t, i18n } = useTranslation();
-  const { opened, setOpened, settings, reloadSettings, health, drugs, forgetAnalysis } = useApp();
+  const { opened, setOpened, settings, reloadSettings, health, drugs, polygenic, forgetAnalysis } = useApp();
   const keep = !!settings?.keep_analysis;
   const [forgotten, setForgotten] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
@@ -125,7 +125,7 @@ export default function HomePage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  disabled={!health && !drugs && !keep}
+                  disabled={!health && !drugs && !polygenic && !keep}
                   onClick={async () => {
                     await forgetAnalysis();
                     setForgotten(true);

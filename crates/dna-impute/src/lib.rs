@@ -46,11 +46,15 @@ pub struct Options {
     pub chromosomes: Option<Vec<u8>>,
     /// Typed sites to hide from the model (validation).
     pub mask: HashSet<(u8, u32)>,
+    /// Also keep deduced genotypes without the alternative allele at these GRCh37
+    /// positions (chromosome -> sorted positions). Polygenic scores need to know that a
+    /// position was deduced as "no copy", not only where a copy was deduced.
+    pub keep_reference_at: Option<std::sync::Arc<HashMap<u8, Vec<u32>>>>,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { k: 48, window: 1200, flank: 150, min_prob: 0.9, keep_reference: false, chromosomes: None, mask: HashSet::new() }
+        Options { k: 48, window: 1200, flank: 150, min_prob: 0.9, keep_reference: false, chromosomes: None, mask: HashSet::new(), keep_reference_at: None }
     }
 }
 
@@ -231,6 +235,7 @@ fn impute_chromosome(
         tbits.push(w);
     }
     let typed_set: HashSet<usize> = typed.iter().map(|t| t.0).collect();
+    let keep_here: &[u32] = opt.keep_reference_at.as_ref().and_then(|m| m.get(&chrom)).map(Vec::as_slice).unwrap_or(&[]);
     let chrom_v = Chrom::autosome(chrom).expect("autosome");
     let mut out: Vec<Variant> = Vec::new();
     let n = typed.len();
@@ -294,7 +299,7 @@ fn impute_chromosome(
                 let (g, &best) = p.iter().enumerate().max_by(|a, b| a.1.total_cmp(b.1)).unwrap();
                 if best >= opt.min_prob {
                     st.imputed += 1;
-                    if g > 0 || opt.keep_reference {
+                    if g > 0 || opt.keep_reference || keep_here.binary_search(&pos).is_ok() {
                         if g > 0 {
                             st.imputed_carrying += 1;
                         }

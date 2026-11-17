@@ -1,0 +1,32 @@
+Coronary artery disease	Enfermedad coronaria	automatic
+Atrial fibrillation	Fibrilación auricular	automatic
+Type 2 diabetes	Diabetes mellitus tipo 2	automatic
+Ischemic stroke	Ictus isquémico	automatic
+Venous thromboembolism	Tromboembolia venosa	automatic
+LDL cholesterol	Colesterol LDL	automatic
+HDL cholesterol	Colesterol HDL	automatic
+Triglycerides	Triglicéridos	automatic
+Systolic blood pressure	Presión arterial sistólica	automatic
+Chronic kidney disease	Enfermedad renal crónica	automatic
+Gout	Gota	automatic
+Body mass index	Índice de masa corporal	automatic
+Height	Estatura	automatic
+Breast cancer	Cáncer de mama	automatic
+Prostate cancer	Cáncer de próstata	automatic
+Colorectal cancer	Cáncer colorrectal	automatic
+Melanoma	Melanoma	automatic
+Asthma	Asma	automatic
+Type 1 diabetes	Diabetes mellitus tipo 1	official	243377
+Coeliac disease	Enfermedad celíaca	official	555
+Rheumatoid arthritis	Artritis reumatoide	official	284130
+Psoriasis	Psoriasis	automatic
+Multiple sclerosis	Esclerosis múltiple	official	802
+Inflammatory bowel disease	Enfermedad inflamatoria intestinal	automatic
+Hypothyroidism	Hipotiroidismo	automatic
+Alzheimer disease	Enfermedad de Alzheimer	official	238616
+Parkinson disease	Enfermedad de Parkinson	automatic
+Glaucoma	Glaucoma	automatic
+Age-related macular degeneration	Degeneración macular asociada a la edad	official	279
+Osteoporosis	Osteoporosis	automatic
+Gallstones	Cálculos biliares (colelitiasis)	automatic
+Systemic lupus erythematosus	Lupus eritematoso sistémico	official	536

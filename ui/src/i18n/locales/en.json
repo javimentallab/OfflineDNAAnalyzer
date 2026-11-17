@@ -134,7 +134,8 @@
     "imputation_panel": "The phased genomes of 2,504 people (5,008 haplotypes) from 1000 Genomes, one file per chromosome (about 15 GB to download). Only the variants with a frequency of at least 0.5 % are kept (about 3 GB): rarer ones cannot be deduced reliably.",
     "cpic": "The alleles of each gene involved in medicines, their function, the phenotype of each combination and the dose or alternative recommendation for each medicine.",
     "clinpgx_clinical": "Variant-medicine associations drawn from the scientific literature, with a level of evidence from 1A (in a clinical guideline) to 4 (a single case) and a text for each genotype.",
-    "dpwg": "The recommendations of the Dutch Pharmacogenetics Working Group: for each gene and medicine, what to do according to the phenotype or genotype. Downloaded from ClinPGx, which collects and annotates them."
+    "dpwg": "The recommendations of the Dutch Pharmacogenetics Working Group: for each gene and medicine, what to do according to the phenotype or genotype. Downloaded from ClinPGx, which collects and annotates them.",
+    "pgs_catalog": "The 32 polygenic scores the program uses (one per disease or trait, harmonised to GRCh37), with their metadata and published performance, plus the list of the 1000 Genomes people and their populations. About 320 MB to download, 120 MB once processed. It needs the imputation panel, which holds the genomes of those people."
   },
   "settings": {
     "title": "Settings",
@@ -259,7 +260,8 @@
     "base_not_in_folder": "That folder does not contain this database processed by OfflineDNAAnalyzer.",
     "no_panel": "Download the imputation panel first.",
     "no_liftover": "Your file is on another reference build: download its build equivalences first.",
-    "pdf": "The PDF could not be saved."
+    "pdf": "The PDF could not be saved.",
+    "missing_scores": "Download the PGS Catalog first."
   },
   "classic_generic": {
     "not_tested": "Your file does not include this marker.",
@@ -445,7 +447,8 @@
     "imputation_panel": "Imputation panel (1000 Genomes)",
     "cpic": "CPIC: pharmacogenetics guidelines",
     "clinpgx_clinical": "ClinPGx: clinical annotations",
-    "dpwg": "DPWG: Dutch pharmacogenetics guidelines"
+    "dpwg": "DPWG: Dutch pharmacogenetics guidelines",
+    "pgs_catalog": "PGS Catalog (polygenic scores)"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -460,7 +463,8 @@
     "imputation_panel": "International Genome Sample Resource (1000 Genomes Project)",
     "cpic": "Clinical Pharmacogenetics Implementation Consortium",
     "clinpgx_clinical": "ClinPGx (formerly PharmGKB), Stanford University",
-    "dpwg": "Royal Dutch Pharmacists Association (KNMP), via ClinPGx"
+    "dpwg": "Royal Dutch Pharmacists Association (KNMP), via ClinPGx",
+    "pgs_catalog": "PGS Catalog (EMBL-EBI and University of Cambridge)"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -475,7 +479,8 @@
     "imputation_panel": "free use, no restrictions",
     "cpic": "CC0 (public domain)",
     "clinpgx_clinical": "CC BY-SA 4.0 (no selling)",
-    "dpwg": "CC BY-SA 4.0 (no selling)"
+    "dpwg": "CC BY-SA 4.0 (no selling)",
+    "pgs_catalog": "EMBL-EBI terms of use; each score keeps the licence its authors set"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -491,7 +496,8 @@
     "imputation_panel": "deduces the positions your file does not read (analysis with imputation).",
     "cpic": "the alleles of each gene, your phenotype and the recommendations for each medicine.",
     "clinpgx_clinical": "what is known of each variant and medicine, with its level of evidence.",
-    "dpwg": "the Dutch guidelines' recommendation for each medicine according to your result."
+    "dpwg": "the Dutch guidelines' recommendation for each medicine according to your result.",
+    "pgs_catalog": "the scores, how they were made and their published performance."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -511,11 +517,12 @@
     "gnomad_exomes": "Health and Medicines (frequencies for the reliability traffic light).",
     "alphamissense": "Health (AlphaMissense tab, and its score in every result).",
     "cadd": "Health (CADD tab, and its score in every result).",
-    "liftover": "Health and Medicines (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense and CADD).",
-    "imputation_panel": "Health and Medicines (“Analyse with imputation”); later, the other sections.",
+    "liftover": "Health, Medicines and Polygenic risk (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense, CADD and the polygenic scores).",
+    "imputation_panel": "Health and Medicines (“Analyse with imputation”) and Polygenic risk (the reference people of every score, and the imputation); later, the other sections.",
     "cpic": "Medicines (your genes, your phenotype and the recommendations for each medicine).",
     "clinpgx_clinical": "Medicines (ClinPGx tab).",
-    "dpwg": "Medicines (DPWG tab)."
+    "dpwg": "Medicines (DPWG tab).",
+    "pgs_catalog": "Polygenic risk (the scores and their PGS Catalog tab)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -530,7 +537,8 @@
     "imputation_panel": "The 1000 Genomes Project built a catalogue of human genetic variation; its phased genotypes are the usual reference panel for imputation.",
     "cpic": "CPIC is an international consortium that facilitates the use of pharmacogenetic tests for patient care: it publishes peer-reviewed, evidence-based, freely available guidelines.",
     "clinpgx_clinical": "ClinPGx gathers knowledge about how genetic variation affects drug response: clinical annotations, guidelines and drug labels.",
-    "dpwg": "The KNMP Pharmacogenetics Working Group evaluates gene-drug interactions and publishes dose recommendations that pharmacists and doctors in the Netherlands use in practice."
+    "dpwg": "The KNMP Pharmacogenetics Working Group evaluates gene-drug interactions and publishes dose recommendations that pharmacists and doctors in the Netherlands use in practice.",
+    "pgs_catalog": "The Polygenic Score (PGS) Catalog is an open database of published polygenic scores. Each PGS in the Catalog is consistently annotated with relevant metadata, including scoring files (variants, effect alleles and weights), annotations of how the PGS was developed and applied, and evaluated PGS performance metrics."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -540,7 +548,8 @@
     "orphanet": "Rare diseases linked to the genes in your results, with their official Orphanet name and code.",
     "thousand_genomes": "Your variants in each gene and how common they are on each continent (1000 Genomes).",
     "gnomad": "Your variants in each gene and how common they are in each population (gnomAD exomes).",
-    "genes": "Where each gene of your results is on the genome (NCBI RefSeq)."
+    "genes": "Where each gene of your results is on the genome (NCBI RefSeq).",
+    "pgs_catalog": "Each polygenic score of the PGS Catalog applied to your file: how it was made, how it was evaluated and where you fall."
   },
   "prediction": {
     "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
@@ -687,6 +696,26 @@
       "title": "ClinPGx levels of evidence",
       "body": "ClinPGx grades each variant-medicine association from 1A to 4. 1A: it appears in a clinical guideline or the drug label. 1B: strong evidence without a guideline yet. 2A and 2B: moderate evidence. 3: a single study or conflicting results. 4: isolated cases.\n\nIn the program, 1A and 1B go to “Reliable”, 2A and 2B to “Some doubt”, and 3 and 4 to “Unreliable”.",
       "example": "The “Evidence 1A” tag on ClinPGx cards."
+    },
+    "polygenic_score": {
+      "title": "Polygenic score",
+      "body": "Many common diseases (type 2 diabetes, heart attack, asthma…) do not depend on one variant but on thousands, each with a tiny effect. A polygenic score adds them up: for every variant, how many copies you have of the allele that raises the risk, times its weight.\n\nThe result is neither an absolute risk nor a diagnosis: it says whether your genetic predisposition is higher or lower than other people's. Genes explain only part of it; lifestyle and environment weigh as much or more.",
+      "example": "The Polygenic risk section: every card is a score of the PGS Catalog."
+    },
+    "percentile": {
+      "title": "Percentile",
+      "body": "A polygenic score means nothing on its own: it has to be compared. The program computes the same score for the 2504 people of 1000 Genomes and places you among them.\n\nThe percentile says how many of every 100 people have a lower score than yours: percentile 90 means you are above 90 of every 100. Standard deviations say the same on another scale: 0 is the mean, +1 is above 84 % of people and +2 above 98 %.",
+      "example": "The curve on each card, with the part of the population below you shaded."
+    },
+    "reference_population": {
+      "title": "Population compared",
+      "body": "Variant frequencies change between populations, so the same score has different averages in Europe, Africa or Asia. That is why you are compared with the population of 1000 Genomes closest to your file (Europe, Africa, America, East Asia or South Asia).\n\nBesides, most scores were developed with people of European ancestry and predict less well in other populations. When your population was barely among the people a score was developed with, it comes out as “Doubtful” or “Unreliable”.",
+      "example": "The “Population compared” card in the 1000 Genomes tab."
+    },
+    "score_agreement": {
+      "title": "Agreement with the complete score",
+      "body": "A chip does not read every variant of a score. So that the comparison is fair, the reference people are counted only the variants your file has.\n\nTo know how much is lost, the program computes in those people the correlation between the score with your variants and the complete one: 1 is identical; below 0.9 the score is “Doubtful” and below 0.75 “Unreliable”. “Analyse with imputation” deduces many of the missing variants and usually raises it.",
+      "example": "“Agreement with the complete score: 0.94” on a card."
     }
   },
   "crash": {
@@ -722,6 +751,10 @@
     "pharmacogenomics": {
       "title": "Genes and medicines",
       "desc": "How genes change the response to medicines, and what clinical guidelines recommend."
+    },
+    "polygenic_scores": {
+      "title": "Polygenic scores",
+      "desc": "Scores that add up many variants into one genetic predisposition."
     }
   },
   "section_plan": {
@@ -953,5 +986,153 @@
   },
   "pgx_population": {
     "Pediatric": "Children"
+  },
+  "polygenic": {
+    "subtitle": "How your variants add up for 32 common diseases and traits, compared with the 2504 people of 1000 Genomes.",
+    "search": "Search disease or trait",
+    "following": "Following “{{name}}” in every database",
+    "follow_this": "Follow {{name}} in every database",
+    "tab": {
+      "pgs": "Each polygenic score of the PGS Catalog applied to your file: how it was made, how it was evaluated and where you fall.",
+      "kg": "The same scores computed for the 2504 people of 1000 Genomes: your place in each of its five populations."
+    },
+    "rel_intro": {
+      "good": "Your file reads the score well (what it reads agrees at least 0.9 with the complete score), it is in the reference panel and it was developed with people of your population.",
+      "fair": "Something limits it: your file reads only part of it, part of it cannot be compared, or it was developed mostly with people of another population (although it was evaluated in yours).",
+      "poor": "Take it only as a curiosity: your file reads too little of it, it was neither developed nor evaluated in your population, or it does not apply to your sex."
+    },
+    "headline": "Percentile {{pct}}: of every 100 people of {{pop}} in 1000 Genomes, {{pct}} have a lower score than yours.",
+    "band": {
+      "low": "Your genetic predisposition is lower than most people's.",
+      "mid": "Your genetic predisposition is in the usual range.",
+      "high": "Your genetic predisposition is higher than most people's; it does not mean you have it or will have it."
+    },
+    "band_measure": {
+      "low": "Your genes point to lower values than most people's.",
+      "mid": "Your genes point to usual values.",
+      "high": "Your genes point to higher values than most people's."
+    },
+    "chart_you": "You: {{pct}}",
+    "chart_axis": "Standard deviations from the mean of {{pop}}",
+    "percentile": "Percentile",
+    "z": "Standard deviations",
+    "variants_used": "Variants used",
+    "used_of": "{{used}} of {{total}} ({{pct}})",
+    "agreement": "Agreement with the complete score",
+    "method_label": "How it was built",
+    "developed_in": "Ancestry of the people it was developed with",
+    "not_reported": "not reported",
+    "performance_one": "Published performance ({{count}} evaluation)",
+    "performance_other": "Published performance ({{count}} evaluations)",
+    "eval_in": "in {{n}} people (ancestry: {{ancestry}})",
+    "eval_anc": "ancestry: {{ancestry}}",
+    "independent": "independent evaluation",
+    "metrics_help": "OR and HR: how much the risk is multiplied (usually per standard deviation of the score). AUC and C-index: how well it tells apart people with and without the disease (0.5 = chance, 1 = perfect). R² and r: how much of the trait it explains.",
+    "no_performance": "The PGS Catalog has no published evaluation of this score.",
+    "metric": {
+      "or": "OR",
+      "hr": "HR",
+      "beta": "Beta",
+      "auc": "AUC",
+      "cindex": "C-index",
+      "r2": "R²",
+      "partial_r": "Partial r",
+      "pseudo_r2": "Pseudo-R²",
+      "correlation": "r"
+    },
+    "ancestry": {
+      "eur": "European",
+      "afr": "African",
+      "amr": "Hispanic or Latin American",
+      "eas": "East Asian",
+      "sas": "South Asian",
+      "gme": "Middle Eastern or North African",
+      "asn": "other Asian",
+      "mae": "several (including European)",
+      "mao": "several (not European)",
+      "nr": "not reported",
+      "oth": "other"
+    },
+    "category": {
+      "cardiovascular": "Heart and blood vessels",
+      "lipids": "Blood lipids",
+      "metabolic": "Metabolism",
+      "body": "Body measurements",
+      "kidney": "Kidney",
+      "cancer": "Cancer",
+      "respiratory": "Breathing",
+      "immune": "Immune system",
+      "digestive": "Digestive system",
+      "endocrine": "Hormones",
+      "neurological": "Nervous system",
+      "eye": "Eyes",
+      "bone": "Bones"
+    },
+    "kind": {
+      "disease": "Disease",
+      "measure": "Measurable value"
+    },
+    "sex": {
+      "female": "For women",
+      "male": "For men"
+    },
+    "deduced_tag": "deduced: {{pct}}",
+    "deduced_help": "Share of the variants used that was deduced by imputation instead of read.",
+    "method": {
+      "ldpred2": "LDpred2: a Bayesian model over about a million common variants that takes into account which ones are inherited together.",
+      "prscs": "PRS-CS: a Bayesian model over about a million common variants that takes into account which ones are inherited together.",
+      "sbayes": "SBayesC: a Bayesian model over about a million common variants that takes into account which ones are inherited together.",
+      "metagrs": "metaGRS: a combination of several scores of related traits.",
+      "sparsnp": "SparSNP: a penalised regression that keeps few variants.",
+      "stepwise": "A one-by-one selection of the variants that add information.",
+      "finemap": "The independent variants with genome-wide significance, located by fine mapping.",
+      "pt": "Pruning and thresholding: the strongest variants, one for each block inherited together.",
+      "gws": "The variants that reached genome-wide significance in large studies.",
+      "other": "Another method (see the PGS Catalog)."
+    },
+    "reason": {
+      "nothing_read": "Your file does not read any variant of this score.",
+      "agreement_very_low": "What your file reads agrees only {{r}} with the complete score (below 0.75).",
+      "agreement_low": "What your file reads agrees {{r}} with the complete score (below 0.9).",
+      "panel_low": "Only {{pct}} of its variants are in the reference panel (below 50 %); the rest cannot be compared.",
+      "panel_partial": "{{pct}} of its variants are in the reference panel (below 80 %).",
+      "ancestry_dev": "Your population was {{pct}} of the people it was developed with; it has been evaluated in it, though.",
+      "ancestry_none": "It was developed almost without people of your population ({{pct}}) and has not been evaluated in it.",
+      "no_evaluation": "No published evaluation.",
+      "sex_mismatch": "This score is for the other sex: it does not apply to your file."
+    },
+    "licence_custom": "Its authors set their own licence: read it in the PGS Catalog before giving it any other use.",
+    "open_pgs": "Open in the PGS Catalog",
+    "open_paper": "Open the article",
+    "kg_headline": "In {{pop}}, the population of 1000 Genomes closest to your file, you are at percentile {{pct}}.",
+    "kg_note": "Computed on this computer with the phased genomes of 1000 Genomes: {{panel}} of the {{total}} variants of the score are in them.",
+    "col": {
+      "population": "Population",
+      "people": "People",
+      "score": "Score",
+      "variants": "Variants",
+      "in_panel": "In the panel",
+      "read": "Read",
+      "deduced": "Deduced"
+    },
+    "closest_short": "the closest",
+    "closest_title": "Population compared: {{pop}}",
+    "closest_desc": "It is the population of 1000 Genomes whose frequencies fit your genotypes best, comparing {{n}} positions your file reads. Every percentile and every reliability level use it.",
+    "closest_none": "Your file has no positions to compare: Europe is used, the population most scores were developed in.",
+    "closest_order": "From closest to farthest",
+    "not_ancestry": "This only chooses whom to compare you with; it is not an ancestry analysis.",
+    "coverage_title": "What your file can say",
+    "coverage_intro": "How much of each score your file reads. A percentile in the middle does not mean you are free of risk: most of the risk of these diseases is not genetic, and the scores capture only part of the genetic one.",
+    "calibration_note": "Most scores were developed with people of European ancestry; in other populations they predict less well, which is why the population compared matters.",
+    "imputation_hint": "“Analyse with imputation” deduces many of the variants your chip does not read and usually raises the agreement with the complete scores.",
+    "imputed_note_one": "This analysis includes {{n}} deduced position (counted as “deduced” on each card).",
+    "imputed_note_other": "This analysis includes {{n}} deduced positions (counted as “deduced” on each card).",
+    "not_destiny": "A polygenic score is a tendency, not a diagnosis: lifestyle, environment and family history weigh as much or more.",
+    "sources_note": "Sources: PGS Catalog (scores, metadata and published performance) and 1000 Genomes (phased genomes and populations). Each score should be cited as its article says."
+  },
+  "base_role_polygenic": {
+    "pgs_catalog": "the scores, how they were made and their published performance.",
+    "imputation_panel": "the genomes of the 2504 reference people: their scores, your percentile and the agreement of each score (and, with imputation, the deduced positions).",
+    "liftover": "places your file on GRCh37, the build of the scores and of the panel."
   }
 }

@@ -118,7 +118,7 @@ export function ResultCard({
   details,
   clinvarIds = [],
 }: {
-  title: string;
+  title: React.ReactNode;
   /** Gene symbols in the title, each one can be followed across the databases. */
   genes?: string[];
   mono?: boolean;

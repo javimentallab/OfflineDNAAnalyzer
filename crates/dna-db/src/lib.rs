@@ -10,6 +10,7 @@ pub mod download;
 pub mod import;
 pub mod liftover;
 pub mod panel;
+pub mod pgs;
 pub mod store;
 
 pub use catalog::{Kind, Section, Source, SOURCES};

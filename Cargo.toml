@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/dna-core", "crates/dna-db", "crates/dna-health", "crates/dna-impute", "src-tauri"]
+members = ["crates/dna-core", "crates/dna-db", "crates/dna-health", "crates/dna-impute", "src-tauri", "crates/dna-polygenic"]
 
 [workspace.package]
 version = "0.1.0"
@@ -14,6 +14,7 @@ dna-core = { path = "crates/dna-core" }
 dna-db = { path = "crates/dna-db" }
 dna-health = { path = "crates/dna-health" }
 dna-impute = { path = "crates/dna-impute" }
+dna-polygenic = { path = "crates/dna-polygenic" }
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = "=1.0.154"
 thiserror = "=2.0.21"
@@ -38,4 +39,8 @@ strip = true
 opt-level = 1
 
 [profile.dev.package."*"]
+opt-level = 3
+
+# Adds up millions of weights for 2504 people: needs the optimiser also in development.
+[profile.dev.package.dna-polygenic]
 opt-level = 3

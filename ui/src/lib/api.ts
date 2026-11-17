@@ -43,6 +43,8 @@ export interface SavedAnalysis {
   health: HealthReport | null;
   healthMode: "normal" | "imputed";
   drugs: DrugsReport | null;
+  /** Missing in analyses saved before the polygenic section existed. */
+  polygenic?: PolygenicReport | null;
 }
 
 export interface Settings {
@@ -353,6 +355,88 @@ export interface Prediction {
   in_clinvar: boolean;
 }
 
+/// Polygenic risk (crate dna-polygenic).
+export interface PgsName {
+  en: string;
+  local: string | null;
+  origin: "official" | "automatic" | null;
+  orpha_code: string | null;
+}
+
+export interface PgsShare {
+  code: string;
+  pct: number;
+}
+
+export interface PgsMetric {
+  kind: "or" | "hr" | "beta" | "auc" | "cindex" | "r2" | "partial_r" | "pseudo_r2" | "correlation";
+  value: number;
+  low: number | null;
+  high: number | null;
+}
+
+export interface PgsEvaluation {
+  ancestry: string;
+  individuals: number | null;
+  cases: number | null;
+  independent: boolean;
+  metrics: PgsMetric[];
+}
+
+export interface PgsPopScore {
+  code: string;
+  samples: number;
+  z: number;
+  percentile: number;
+  agreement: number;
+  density: number[];
+}
+
+export interface PgsScore {
+  id: string;
+  name: string;
+  trait_key: string;
+  trait_name: PgsName;
+  category: string;
+  measure: boolean;
+  sex: "female" | "male" | null;
+  method: string;
+  citation: string;
+  pmid: string;
+  doi: string;
+  licence_default: boolean;
+  licence: string;
+  variants: number;
+  usable: number;
+  in_panel: number;
+  read: number;
+  deduced: number;
+  gwas_ancestry: PgsShare[];
+  dev_ancestry: PgsShare[];
+  eval_ancestry: PgsShare[];
+  evaluations: PgsEvaluation[];
+  z: number;
+  percentile: number;
+  agreement: number;
+  by_population: PgsPopScore[];
+  reliability: Reliability;
+  reasons: { code: string; value: number | null }[];
+}
+
+export interface PolygenicReport {
+  pgs_version: string;
+  panel_version: string;
+  bases_used: { id: string; version: string }[];
+  imputed_positions: number;
+  build: Build;
+  sex: Sex;
+  chip: boolean;
+  closest: string;
+  ancestry_sites: number;
+  populations: { code: string; samples: number; log_likelihood: number }[];
+  scores: PgsScore[];
+}
+
 export interface UiError {
   code: string;
   detail: string;
@@ -383,6 +467,7 @@ export const api = {
   connectBase: (id: string, path: string) => invoke<void>("connect_base", { id, path }),
   analyseHealth: (lang: string, imputed: boolean) => invoke<HealthReport>("analyse_health", { lang, imputed }),
   analyseDrugs: (lang: string, imputed: boolean) => invoke<DrugsReport>("analyse_drugs", { lang, imputed }),
+  analysePolygenic: (lang: string, imputed: boolean) => invoke<PolygenicReport>("analyse_polygenic", { lang, imputed }),
   savePdf: (path: string) => invoke<void>("save_pdf", { path }),
   printPage: () => invoke<void>("print_page"),
   cancelImputation: () => invoke<void>("cancel_imputation"),

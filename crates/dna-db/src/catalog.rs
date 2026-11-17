@@ -36,6 +36,8 @@ pub enum Kind {
     Imputation,
     /// How genes change the response to medicines (pharmacogenomics).
     Pharmacogenomics,
+    /// Polygenic scores: many variants added up into one genetic predisposition.
+    PolygenicScores,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
@@ -57,6 +59,8 @@ pub enum Importer {
     ClinPgxClinical,
     /// DPWG guidelines, from the ClinPGx guideline annotations (zip with JSON files).
     Dpwg,
+    /// PGS Catalog scores, their metadata and the 1000 Genomes sample list.
+    PgsCatalog,
 }
 
 impl Importer {
@@ -73,6 +77,7 @@ impl Importer {
             Importer::Cpic => 1,
             Importer::ClinPgxClinical => 1,
             Importer::Dpwg => 1,
+            Importer::PgsCatalog => 1,
         }
     }
 
@@ -195,7 +200,7 @@ pub const SOURCES: &[Source] = &[
         id: "thousand_genomes",
         kind: Kind::Frequencies,
         used_in: &[Section::Health, Section::Drugs],
-        later_in: &[Section::Ancestry, Section::Polygenic],
+        later_in: &[Section::Ancestry],
         name: "1000 Genomes",
         publisher: "International Genome Sample Resource",
         url: "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.wgs.phase3_shapeit2_mvncall_integrated_v5c.20130502.sites.vcf.gz",
@@ -252,8 +257,8 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "imputation_panel",
         kind: Kind::Imputation,
-        used_in: &[Section::Health, Section::Drugs],
-        later_in: &[Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic],
+        later_in: &[Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
         name: "1000 Genomes phased haplotypes",
         publisher: "International Genome Sample Resource",
         url: PANEL_PARTS[0],
@@ -340,6 +345,28 @@ pub const SOURCES: &[Source] = &[
     orphanet("orphanet_nl", "nl", "https://www.orphadata.com/data/xml/nl_product1.xml"),
     orphanet("orphanet_pt", "pt", "https://www.orphadata.com/data/xml/pt_product1.xml"),
     orphanet("orphanet_pl", "pl", "https://www.orphadata.com/data/xml/pl_product1.xml"),
+    Source {
+        id: "pgs_catalog",
+        kind: Kind::PolygenicScores,
+        used_in: &[Section::Polygenic],
+        later_in: &[],
+        name: "PGS Catalog",
+        publisher: "PGS Catalog (EMBL-EBI and University of Cambridge)",
+        // The score metadata changes with every release: it gives the version.
+        url: PGS_PARTS[0],
+        md5_url: None,
+        homepage: "https://www.pgscatalog.org/",
+        licence: "EMBL-EBI terms of use; each score keeps its authors' licence",
+        licence_note: None,
+        approx_download_mb: 323,
+        approx_disk_mb: 120,
+        importer: Importer::PgsCatalog,
+        probe: VersionProbe::LastModified,
+        required: true,
+        build: None,
+        language: None,
+        parts: PGS_PARTS,
+    },
 ];
 
 const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Source {
@@ -371,8 +398,8 @@ const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: 
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health, Section::Drugs],
-        later_in: &[Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic],
+        later_in: &[Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
         name: "UCSC liftOver chains",
         publisher: "UCSC Genome Browser",
         url,
@@ -507,6 +534,57 @@ const CPIC_PARTS: &[&str] = &[
     "https://api.cpicpgx.org/v1/pair_view",
 ];
 
+/// The polygenic scores the program uses, one per disease or trait, chosen for their
+/// published evaluation (see `dna-polygenic`). Same order as their files in `PGS_PARTS`.
+pub const PGS_SCORES: &[&str] = &[
+    "PGS003725", "PGS005168", "PGS002026", "PGS002724", "PGS000043", "PGS000889", "PGS002172", "PGS002197",
+    "PGS002228", "PGS002237", "PGS002030", "PGS002161", "PGS002802", "PGS000004", "PGS000662", "PGS002265",
+    "PGS000430", "PGS002061", "PGS002025", "PGS000040", "PGS002088", "PGS002083", "PGS002038", "PGS004023",
+    "PGS002024", "PGS002280", "PGS000902", "PGS000137", "PGS002041", "PGS002095", "PGS002072", "PGS000803",
+];
+
+/// PGS Catalog metadata, the 1000 Genomes sample list (the population of each haplotype of
+/// the imputation panel, in the same order) and the scoring files harmonised to GRCh37.
+const PGS_PARTS: &[&str] = &[
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/metadata/pgs_all_metadata_scores.csv",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/metadata/pgs_all_metadata_performance_metrics.csv",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/metadata/pgs_all_metadata_evaluation_sample_sets.csv",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/metadata/pgs_all_metadata_score_development_samples.csv",
+    "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/integrated_call_samples_v3.20130502.ALL.panel",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS003725/ScoringFiles/Harmonized/PGS003725_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS005168/ScoringFiles/Harmonized/PGS005168_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002026/ScoringFiles/Harmonized/PGS002026_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002724/ScoringFiles/Harmonized/PGS002724_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000043/ScoringFiles/Harmonized/PGS000043_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000889/ScoringFiles/Harmonized/PGS000889_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002172/ScoringFiles/Harmonized/PGS002172_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002197/ScoringFiles/Harmonized/PGS002197_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002228/ScoringFiles/Harmonized/PGS002228_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002237/ScoringFiles/Harmonized/PGS002237_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002030/ScoringFiles/Harmonized/PGS002030_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002161/ScoringFiles/Harmonized/PGS002161_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002802/ScoringFiles/Harmonized/PGS002802_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000004/ScoringFiles/Harmonized/PGS000004_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000662/ScoringFiles/Harmonized/PGS000662_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002265/ScoringFiles/Harmonized/PGS002265_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000430/ScoringFiles/Harmonized/PGS000430_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002061/ScoringFiles/Harmonized/PGS002061_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002025/ScoringFiles/Harmonized/PGS002025_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000040/ScoringFiles/Harmonized/PGS000040_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002088/ScoringFiles/Harmonized/PGS002088_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002083/ScoringFiles/Harmonized/PGS002083_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002038/ScoringFiles/Harmonized/PGS002038_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS004023/ScoringFiles/Harmonized/PGS004023_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002024/ScoringFiles/Harmonized/PGS002024_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002280/ScoringFiles/Harmonized/PGS002280_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000902/ScoringFiles/Harmonized/PGS000902_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000137/ScoringFiles/Harmonized/PGS000137_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002041/ScoringFiles/Harmonized/PGS002041_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002095/ScoringFiles/Harmonized/PGS002095_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002072/ScoringFiles/Harmonized/PGS002072_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000803/ScoringFiles/Harmonized/PGS000803_hmPOS_GRCh37.txt.gz",
+];
+
 pub fn source(id: &str) -> Option<&'static Source> {
     SOURCES.iter().find(|s| s.id == id)
 }
@@ -526,6 +604,15 @@ pub const ACMG_SF_V3_3: &[&str] = &[
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn pgs_parts_match_the_scores() {
+        let files: Vec<&str> = super::PGS_PARTS.iter().filter(|u| u.contains("/scores/PGS")).copied().collect();
+        assert_eq!(files.len(), super::PGS_SCORES.len());
+        for (u, id) in files.iter().zip(super::PGS_SCORES) {
+            assert!(u.ends_with(&format!("/{id}_hmPOS_GRCh37.txt.gz")));
+        }
+    }
+
     #[test]
     fn acmg_list_is_complete() {
         assert_eq!(super::ACMG_SF_V3_3.len(), 84);

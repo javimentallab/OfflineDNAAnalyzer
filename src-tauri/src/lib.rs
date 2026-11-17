@@ -41,6 +41,9 @@ struct AppState {
     /// The open file with the deduced positions added, once imputed.
     imputed: Mutex<Option<Arc<Genome>>>,
     impute_cancel: Arc<AtomicBool>,
+    /// The open file imputed for the polygenic scores: also keeps the positions of the
+    /// scores deduced without the alternative allele.
+    imputed_prs: Mutex<Option<Arc<Genome>>>,
     /// Held while imputing, so analyses started together share one imputation.
     impute_lock: tokio::sync::Mutex<()>,
     file_name: Mutex<Option<String>>,
@@ -236,6 +239,7 @@ async fn open_dna(st: State<'_, AppState>, path: String) -> R<Opened> {
     let file_name = Path::new(&path).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     *st.genome.lock().unwrap() = Some(Arc::new(g));
     *st.imputed.lock().unwrap() = None;
+    *st.imputed_prs.lock().unwrap() = None;
     *st.file_name.lock().unwrap() = Some(file_name.clone());
     Ok(Opened { file_name, path, summary })
 }
@@ -246,6 +250,7 @@ fn close_dna(st: State<AppState>) {
     st.forget_saved();
     *st.genome.lock().unwrap() = None;
     *st.imputed.lock().unwrap() = None;
+    *st.imputed_prs.lock().unwrap() = None;
     *st.file_name.lock().unwrap() = None;
 }
 
@@ -609,6 +614,68 @@ async fn analyse_health(app: AppHandle, st: State<'_, AppState>, lang: String, i
         })
 }
 
+/// The open file imputed for the polygenic scores, computed once per file. It keeps, at the
+/// positions of the scores, the deduced genotypes without the alternative allele too: a
+/// score needs to know "no copy" as much as "one copy".
+async fn imputed_for_scores(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Genome>> {
+    if let Some(g) = st.imputed_prs.lock().unwrap().clone() {
+        return Ok(g);
+    }
+    let _one_at_a_time = st.impute_lock.lock().await;
+    if let Some(g) = st.imputed_prs.lock().unwrap().clone() {
+        return Ok(g);
+    }
+    let g = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
+    let store = st.store();
+    let cancel = st.impute_cancel.clone();
+    cancel.store(false, Ordering::Relaxed);
+    let app2 = app.clone();
+    let imp = tauri::async_runtime::spawn_blocking(move || -> R<Genome> {
+        let keep = dna_polygenic::score_positions(&store).map_err(|e| UiError::new("missing_scores", e))?;
+        let opt = dna_impute::Options { keep_reference_at: Some(Arc::new(keep)), ..Default::default() };
+        dna_impute::impute(
+            &g,
+            &store,
+            &opt,
+            &|done, total| {
+                let _ = app2.emit("impute-progress", ImputeProgress { done, total });
+            },
+            &|| cancel.load(Ordering::Relaxed),
+        )
+        .map(|(g, _)| g)
+        .map_err(|e| match e {
+            dna_impute::ImputeError::NoPanel => UiError::new("no_panel", e),
+            dna_impute::ImputeError::NoLiftover => UiError::new("no_liftover", e),
+            dna_impute::ImputeError::Cancelled => UiError::new("cancelled", e),
+            _ => UiError::new("analysis", e),
+        })
+    })
+    .await
+    .map_err(|e| UiError::new("analysis", e))??;
+    let imp = Arc::new(imp);
+    *st.imputed_prs.lock().unwrap() = Some(imp.clone());
+    Ok(imp)
+}
+
+#[tauri::command]
+async fn analyse_polygenic(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_polygenic::PolygenicReport> {
+    let g = if imputed {
+        imputed_for_scores(&app, &st).await?
+    } else {
+        st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?
+    };
+    let store = st.store();
+    tauri::async_runtime::spawn_blocking(move || dna_polygenic::analyse(&g, &store, &lang))
+        .await
+        .map_err(|e| UiError::new("analysis", e))?
+        .map_err(|e| match e {
+            dna_polygenic::PolygenicError::MissingScores => UiError::new("missing_scores", e),
+            dna_polygenic::PolygenicError::NoPanel => UiError::new("no_panel", e),
+            dna_polygenic::PolygenicError::NoLiftover => UiError::new("no_liftover", e),
+            _ => UiError::new("analysis", e),
+        })
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -632,6 +699,7 @@ pub fn run() {
                 genome: Mutex::new(None),
                 imputed: Mutex::new(None),
                 impute_cancel: Arc::new(AtomicBool::new(false)),
+                imputed_prs: Mutex::new(None),
                 impute_lock: tokio::sync::Mutex::new(()),
                 file_name: Mutex::new(None),
                 jobs: Mutex::new(HashMap::new()),
@@ -662,6 +730,7 @@ pub fn run() {
             save_pdf,
             print_page,
             cancel_imputation,
+            analyse_polygenic,
         ])
         .run(tauri::generate_context!())
         .expect("error while running OfflineDNAAnalyzer");

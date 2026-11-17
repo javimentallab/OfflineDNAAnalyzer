@@ -278,13 +278,14 @@ export function SearchBox({ value, onChange, placeholder }: { value: string; onC
 }
 
 /// "Following the gene X in every database" and the way to stop.
-export function FollowBanner({ gene, onStop }: { gene: string | null; onStop: () => void }) {
+export function FollowBanner({ gene, onStop, text }: { gene: string | null; onStop: () => void; text?: string }) {
   const { t } = useTranslation();
   if (!gene) return null;
   return (
     <div className="no-print flex flex-wrap items-center gap-2 rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm">
       <Crosshair className="size-4 text-primary" />
-      <span className="font-medium">{t("follow.following", { gene })}</span>
+      {/* `text` replaces the wording when what is followed is not a gene (a score, a trait…). */}
+      <span className="font-medium">{text ?? t("follow.following", { gene })}</span>
       <Button variant="ghost" size="sm" onClick={onStop}>
         <X /> {t("follow.stop")}
       </Button>

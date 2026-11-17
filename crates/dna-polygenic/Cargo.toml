@@ -1,0 +1,21 @@
+[package]
+name = "dna-polygenic"
+description = "Polygenic risk section of OfflineDNAAnalyzer: PGS Catalog scores and their percentile against 1000 Genomes"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+dna-core.workspace = true
+dna-db.workspace = true
+serde.workspace = true
+rusqlite.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+flate2.workspace = true
+serde_json.workspace = true
+dna-impute.workspace = true

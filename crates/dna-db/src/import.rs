@@ -85,6 +85,7 @@ pub fn import(
         }
         return Ok(info);
     }
+    let all_parts = downloaded;
     let downloaded: &Path = &downloaded[0];
     if s.importer.is_table() {
         let dest = store.table_path(s.id);
@@ -123,6 +124,7 @@ pub fn import(
         Importer::Cpic => unreachable!("handled with its parts"),
         Importer::ClinPgxClinical => crate::clinpgx::import_clinical(&mut conn, downloaded)?,
         Importer::Dpwg => crate::clinpgx::import_dpwg(&mut conn, downloaded)?,
+        Importer::PgsCatalog => crate::pgs::import(&mut conn, all_parts, on_progress, cancelled)?,
         _ => unreachable!("tables are handled above"),
     };
     conn.execute("INSERT INTO meta VALUES('source', ?1), ('version', ?2)", params![s.id, version])?;
@@ -140,7 +142,9 @@ pub fn import(
         schema: s.importer.schema(),
     };
     store.mark_installed(s.id, info.clone())?;
-    let _ = std::fs::remove_file(downloaded);
+    for f in all_parts {
+        let _ = std::fs::remove_file(f);
+    }
     Ok(info)
 }
 

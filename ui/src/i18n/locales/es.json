@@ -134,7 +134,8 @@
     "imputation_panel": "Los genomas fasados de 2504 personas (5008 haplotipos) de 1000 Genomes, un fichero por cromosoma (unos 15 GB de descarga). Solo se guardan las variantes con una frecuencia de al menos el 0,5 % (unos 3 GB): las más raras no se pueden deducir bien.",
     "cpic": "Los alelos de cada gen que interviene en los medicamentos, qué función tienen, qué fenotipo da cada combinación y la recomendación de dosis o de alternativa para cada fármaco.",
     "clinpgx_clinical": "Asociaciones entre variantes y fármacos sacadas de la literatura científica, con un nivel de evidencia de 1A (en una guía clínica) a 4 (un caso aislado) y un texto para cada genotipo.",
-    "dpwg": "Las recomendaciones del grupo neerlandés de farmacogenética: para cada gen y fármaco, qué hacer según el fenotipo o el genotipo. Se descargan de ClinPGx, que las recoge y anota."
+    "dpwg": "Las recomendaciones del grupo neerlandés de farmacogenética: para cada gen y fármaco, qué hacer según el fenotipo o el genotipo. Se descargan de ClinPGx, que las recoge y anota.",
+    "pgs_catalog": "Las 32 puntuaciones poligénicas que usa el programa (una por enfermedad o rasgo, armonizadas a GRCh37), con sus metadatos y su rendimiento publicado, y la lista de las personas de 1000 Genomes con su población. Unos 320 MB de descarga y 120 MB ya procesada. Necesita el panel de imputación, que guarda los genomas de esas personas."
   },
   "settings": {
     "title": "Ajustes",
@@ -259,7 +260,8 @@
     "base_not_in_folder": "Esa carpeta no contiene esta base procesada por OfflineDNAAnalyzer.",
     "no_panel": "Descarga primero el panel de imputación.",
     "no_liftover": "Tu fichero está en otro genoma de referencia: descarga primero sus equivalencias.",
-    "pdf": "No se ha podido guardar el PDF."
+    "pdf": "No se ha podido guardar el PDF.",
+    "missing_scores": "Descarga primero el PGS Catalog."
   },
   "classic_generic": {
     "not_tested": "Tu fichero no incluye este marcador.",
@@ -445,7 +447,8 @@
     "imputation_panel": "Panel de imputación (1000 Genomes)",
     "cpic": "CPIC: guías de farmacogenética",
     "clinpgx_clinical": "ClinPGx: anotaciones clínicas",
-    "dpwg": "DPWG: guías neerlandesas de farmacogenética"
+    "dpwg": "DPWG: guías neerlandesas de farmacogenética",
+    "pgs_catalog": "PGS Catalog (puntuaciones poligénicas)"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -460,7 +463,8 @@
     "imputation_panel": "International Genome Sample Resource (1000 Genomes Project)",
     "cpic": "Clinical Pharmacogenetics Implementation Consortium",
     "clinpgx_clinical": "ClinPGx (antes PharmGKB), Universidad de Stanford",
-    "dpwg": "Asociación de Farmacéuticos de los Países Bajos (KNMP), vía ClinPGx"
+    "dpwg": "Asociación de Farmacéuticos de los Países Bajos (KNMP), vía ClinPGx",
+    "pgs_catalog": "PGS Catalog (EMBL-EBI y Universidad de Cambridge)"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -475,7 +479,8 @@
     "imputation_panel": "uso libre, sin restricciones",
     "cpic": "CC0 (dominio público)",
     "clinpgx_clinical": "CC BY-SA 4.0 (prohíbe venderla)",
-    "dpwg": "CC BY-SA 4.0 (prohíbe venderla)"
+    "dpwg": "CC BY-SA 4.0 (prohíbe venderla)",
+    "pgs_catalog": "condiciones de uso de EMBL-EBI; cada puntuación conserva la licencia de sus autores"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -491,7 +496,8 @@
     "imputation_panel": "deduce las posiciones que tu fichero no lee (análisis con imputación).",
     "cpic": "los alelos de cada gen, tu fenotipo y las recomendaciones para cada fármaco.",
     "clinpgx_clinical": "lo que se sabe de cada variante y fármaco, con su nivel de evidencia.",
-    "dpwg": "la recomendación de las guías neerlandesas para cada fármaco según tu resultado."
+    "dpwg": "la recomendación de las guías neerlandesas para cada fármaco según tu resultado.",
+    "pgs_catalog": "las puntuaciones, cómo se hicieron y su rendimiento publicado."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -511,11 +517,12 @@
     "gnomad_exomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad).",
     "alphamissense": "Salud (pestaña AlphaMissense y su puntuación en cada resultado).",
     "cadd": "Salud (pestaña CADD y su puntuación en cada resultado).",
-    "liftover": "Salud y Fármacos (situar tu fichero en GRCh37 para usar 1000 Genomes, gnomAD, AlphaMissense y CADD).",
-    "imputation_panel": "Salud y Fármacos («Analizar con imputación»); más adelante, el resto de apartados.",
+    "liftover": "Salud, Fármacos y Riesgo poligénico (situar tu fichero en GRCh37 para usar 1000 Genomes, gnomAD, AlphaMissense, CADD y las puntuaciones poligénicas).",
+    "imputation_panel": "Salud y Fármacos («Analizar con imputación») y Riesgo poligénico (las personas de referencia de cada puntuación y la imputación); más adelante, el resto de apartados.",
     "cpic": "Fármacos (tus genes, tu fenotipo y las recomendaciones para cada fármaco).",
     "clinpgx_clinical": "Fármacos (pestaña ClinPGx).",
-    "dpwg": "Fármacos (pestaña DPWG)."
+    "dpwg": "Fármacos (pestaña DPWG).",
+    "pgs_catalog": "Riesgo poligénico (las puntuaciones y su pestaña PGS Catalog)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -530,7 +537,8 @@
     "imputation_panel": "El proyecto 1000 Genomes creó un catálogo de la variación genética humana; sus genotipos fasados son el panel de referencia habitual para la imputación.",
     "cpic": "CPIC es un consorcio internacional que facilita el uso de las pruebas farmacogenéticas en la atención al paciente: publica guías revisadas por pares, basadas en la evidencia y libremente disponibles.",
     "clinpgx_clinical": "ClinPGx reúne el conocimiento sobre cómo la variación genética influye en la respuesta a los fármacos: anotaciones clínicas, guías y fichas técnicas.",
-    "dpwg": "El Grupo de Trabajo de Farmacogenética de la KNMP evalúa las interacciones entre genes y fármacos y publica recomendaciones de dosis que los farmacéuticos y médicos de los Países Bajos usan en la práctica."
+    "dpwg": "El Grupo de Trabajo de Farmacogenética de la KNMP evalúa las interacciones entre genes y fármacos y publica recomendaciones de dosis que los farmacéuticos y médicos de los Países Bajos usan en la práctica.",
+    "pgs_catalog": "El PGS Catalog es una base de datos abierta de puntuaciones poligénicas publicadas. Cada puntuación del catálogo se anota de forma coherente con sus metadatos: los ficheros de puntuación (variantes, alelos de efecto y pesos), cómo se desarrolló y se aplicó, y las métricas de rendimiento con que se evaluó."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -540,7 +548,8 @@
     "orphanet": "Enfermedades raras ligadas a los genes de tus resultados, con su nombre y código oficiales de Orphanet.",
     "thousand_genomes": "Tus variantes de cada gen y lo comunes que son en cada continente (1000 Genomes).",
     "gnomad": "Tus variantes de cada gen y lo comunes que son en cada población (gnomAD exomas).",
-    "genes": "Dónde está en el genoma cada gen de tus resultados (NCBI RefSeq)."
+    "genes": "Dónde está en el genoma cada gen de tus resultados (NCBI RefSeq).",
+    "pgs_catalog": "Cada puntuación poligénica del PGS Catalog aplicada a tu fichero: cómo se hizo, cómo se evaluó y dónde quedas."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -687,6 +696,26 @@
       "title": "Niveles de evidencia de ClinPGx",
       "body": "ClinPGx gradúa cada asociación entre una variante y un fármaco del 1A al 4. 1A: aparece en una guía clínica o en la ficha técnica. 1B: muchas pruebas sin guía todavía. 2A y 2B: pruebas moderadas. 3: un solo estudio o resultados contradictorios. 4: casos aislados.\n\nEn el programa, 1A y 1B van a «Fiable», 2A y 2B a «Con dudas», y 3 y 4 a «Poco fiable».",
       "example": "La etiqueta «Evidencia 1A» en las tarjetas de ClinPGx."
+    },
+    "polygenic_score": {
+      "title": "Puntuación poligénica",
+      "body": "Muchas enfermedades comunes (la diabetes tipo 2, el infarto, el asma…) no dependen de una variante, sino de miles, cada una con un efecto diminuto. Una puntuación poligénica las suma: por cada variante, cuántas copias tienes del alelo que sube el riesgo, multiplicado por su peso.\n\nEl resultado no es un riesgo absoluto ni un diagnóstico: dice si tu predisposición genética es más alta o más baja que la de otras personas. Los genes explican solo una parte; el estilo de vida y el entorno pesan tanto o más.",
+      "example": "El apartado Riesgo poligénico: cada tarjeta es una puntuación del PGS Catalog."
+    },
+    "percentile": {
+      "title": "Percentil",
+      "body": "Una puntuación poligénica sola no significa nada: hay que compararla. El programa calcula la misma puntuación para las 2504 personas de 1000 Genomes y te sitúa entre ellas.\n\nEl percentil dice cuántas de cada 100 personas tienen una puntuación más baja que la tuya: percentil 90 quiere decir que estás por encima de 90 de cada 100. Las desviaciones estándar dicen lo mismo en otra escala: 0 es la media, +1 queda por encima del 84 % de las personas y +2, por encima del 98 %.",
+      "example": "La curva de cada tarjeta, con sombreada la parte de la población que queda por debajo de ti."
+    },
+    "reference_population": {
+      "title": "Población de comparación",
+      "body": "Las frecuencias de las variantes cambian entre poblaciones, así que una misma puntuación tiene medias distintas en Europa, África o Asia. Por eso se te compara con la población de 1000 Genomes más parecida a tu fichero (Europa, África, América, Asia oriental o Asia meridional).\n\nAdemás, la mayoría de las puntuaciones se desarrollaron con personas de ascendencia europea y predicen peor en otras poblaciones. Cuando tu población apenas estuvo entre las personas con que se desarrolló una puntuación, sale como «Con dudas» o «Poco fiable».",
+      "example": "La tarjeta «Población de comparación» de la pestaña 1000 Genomes."
+    },
+    "score_agreement": {
+      "title": "Concordancia con la puntuación completa",
+      "body": "Un chip no lee todas las variantes de una puntuación. Para que la comparación sea justa, a las personas de referencia solo se les cuentan las variantes que tiene tu fichero.\n\nPara saber cuánto se pierde, el programa calcula en esas personas la correlación entre la puntuación con tus variantes y la completa: 1 es idéntica; por debajo de 0,9 la puntuación sale «Con dudas» y por debajo de 0,75, «Poco fiable». «Analizar con imputación» deduce muchas de las variantes que faltan y suele subirla.",
+      "example": "«Concordancia con la puntuación completa: 0,94» en una tarjeta."
     }
   },
   "crash": {
@@ -722,6 +751,10 @@
     "pharmacogenomics": {
       "title": "Genes y medicamentos",
       "desc": "Cómo cambian los genes la respuesta a los medicamentos, y qué recomiendan las guías clínicas."
+    },
+    "polygenic_scores": {
+      "title": "Puntuaciones poligénicas",
+      "desc": "Puntuaciones que suman muchas variantes en una sola predisposición genética."
     }
   },
   "section_plan": {
@@ -953,5 +986,153 @@
   },
   "pgx_population": {
     "Pediatric": "Niños"
+  },
+  "polygenic": {
+    "subtitle": "Cómo suman tus variantes en 32 enfermedades y rasgos comunes, comparadas con las de las 2504 personas de 1000 Genomes.",
+    "search": "Buscar enfermedad o rasgo",
+    "following": "Siguiendo «{{name}}» en todas las bases",
+    "follow_this": "Seguir {{name}} en todas las bases",
+    "tab": {
+      "pgs": "Cada puntuación poligénica del PGS Catalog aplicada a tu fichero: cómo se hizo, cómo se evaluó y dónde quedas.",
+      "kg": "Las mismas puntuaciones calculadas para las 2504 personas de 1000 Genomes: tu lugar en cada una de sus cinco poblaciones."
+    },
+    "rel_intro": {
+      "good": "Tu fichero lee bien la puntuación (lo que lee concuerda al menos 0,9 con la puntuación completa), está en el panel de referencia y se desarrolló con personas de tu población.",
+      "fair": "Algo la limita: tu fichero lee solo una parte, una parte no se puede comparar o se desarrolló sobre todo con personas de otra población (aunque se evaluó en la tuya).",
+      "poor": "Tómala solo como curiosidad: tu fichero lee demasiado poco, no se desarrolló ni se evaluó en tu población o no se aplica a tu sexo."
+    },
+    "headline": "Percentil {{pct}}: de cada 100 personas de {{pop}} en 1000 Genomes, {{pct}} tienen una puntuación más baja que la tuya.",
+    "band": {
+      "low": "Tu predisposición genética es más baja que la de la mayoría.",
+      "mid": "Tu predisposición genética está en la zona habitual.",
+      "high": "Tu predisposición genética es más alta que la de la mayoría; no quiere decir que la tengas ni que la vayas a tener."
+    },
+    "band_measure": {
+      "low": "Tus genes apuntan a valores más bajos que los de la mayoría.",
+      "mid": "Tus genes apuntan a valores habituales.",
+      "high": "Tus genes apuntan a valores más altos que los de la mayoría."
+    },
+    "chart_you": "Tú: {{pct}}",
+    "chart_axis": "Desviaciones estándar respecto a la media de {{pop}}",
+    "percentile": "Percentil",
+    "z": "Desviaciones estándar",
+    "variants_used": "Variantes usadas",
+    "used_of": "{{used}} de {{total}} ({{pct}})",
+    "agreement": "Concordancia con la puntuación completa",
+    "method_label": "Cómo se construyó",
+    "developed_in": "Ascendencia de las personas con que se desarrolló",
+    "not_reported": "no consta",
+    "performance_one": "Rendimiento publicado ({{count}} evaluación)",
+    "performance_other": "Rendimiento publicado ({{count}} evaluaciones)",
+    "eval_in": "en {{n}} personas (ascendencia: {{ancestry}})",
+    "eval_anc": "ascendencia: {{ancestry}}",
+    "independent": "evaluación independiente",
+    "metrics_help": "OR y HR: cuánto se multiplica el riesgo (normalmente por cada desviación estándar de la puntuación). AUC e índice C: lo bien que distingue a las personas con y sin la enfermedad (0,5 = azar; 1 = perfecto). R² y r: cuánto del rasgo explica.",
+    "no_performance": "El PGS Catalog no tiene ninguna evaluación publicada de esta puntuación.",
+    "metric": {
+      "or": "OR",
+      "hr": "HR",
+      "beta": "Beta",
+      "auc": "AUC",
+      "cindex": "Índice C",
+      "r2": "R²",
+      "partial_r": "r parcial",
+      "pseudo_r2": "Pseudo-R²",
+      "correlation": "r"
+    },
+    "ancestry": {
+      "eur": "europea",
+      "afr": "africana",
+      "amr": "hispana o latinoamericana",
+      "eas": "de Asia oriental",
+      "sas": "de Asia meridional",
+      "gme": "de Oriente Próximo o el norte de África",
+      "asn": "otras asiáticas",
+      "mae": "varias (con europea)",
+      "mao": "varias (sin europea)",
+      "nr": "no consta",
+      "oth": "otras"
+    },
+    "category": {
+      "cardiovascular": "Corazón y vasos",
+      "lipids": "Lípidos en sangre",
+      "metabolic": "Metabolismo",
+      "body": "Medidas del cuerpo",
+      "kidney": "Riñón",
+      "cancer": "Cáncer",
+      "respiratory": "Respiración",
+      "immune": "Sistema inmunitario",
+      "digestive": "Aparato digestivo",
+      "endocrine": "Hormonas",
+      "neurological": "Sistema nervioso",
+      "eye": "Ojos",
+      "bone": "Huesos"
+    },
+    "kind": {
+      "disease": "Enfermedad",
+      "measure": "Valor medible"
+    },
+    "sex": {
+      "female": "Para mujeres",
+      "male": "Para hombres"
+    },
+    "deduced_tag": "deducido: {{pct}}",
+    "deduced_help": "Parte de las variantes usadas que se dedujo con la imputación en vez de leerse.",
+    "method": {
+      "ldpred2": "LDpred2: un modelo bayesiano sobre alrededor de un millón de variantes comunes que tiene en cuenta cuáles se heredan juntas.",
+      "prscs": "PRS-CS: un modelo bayesiano sobre alrededor de un millón de variantes comunes que tiene en cuenta cuáles se heredan juntas.",
+      "sbayes": "SBayesC: un modelo bayesiano sobre alrededor de un millón de variantes comunes que tiene en cuenta cuáles se heredan juntas.",
+      "metagrs": "metaGRS: una combinación de varias puntuaciones de rasgos relacionados.",
+      "sparsnp": "SparSNP: una regresión penalizada que se queda con pocas variantes.",
+      "stepwise": "Una selección, una a una, de las variantes que aportan información.",
+      "finemap": "Las variantes independientes con significación genómica, localizadas con mapeo fino.",
+      "pt": "Poda y umbral: las variantes más fuertes, una por cada bloque que se hereda junto.",
+      "gws": "Las variantes que alcanzaron significación genómica en grandes estudios.",
+      "other": "Otro método (consúltalo en el PGS Catalog)."
+    },
+    "reason": {
+      "nothing_read": "Tu fichero no lee ninguna variante de esta puntuación.",
+      "agreement_very_low": "Lo que lee tu fichero concuerda solo {{r}} con la puntuación completa (menos de 0,75).",
+      "agreement_low": "Lo que lee tu fichero concuerda {{r}} con la puntuación completa (menos de 0,9).",
+      "panel_low": "Solo el {{pct}} de sus variantes están en el panel de referencia (menos del 50 %); el resto no se puede comparar.",
+      "panel_partial": "El {{pct}} de sus variantes están en el panel de referencia (menos del 80 %).",
+      "ancestry_dev": "Tu población era el {{pct}} de las personas con que se desarrolló; eso sí, se ha evaluado en ella.",
+      "ancestry_none": "Se desarrolló casi sin personas de tu población ({{pct}}) y no se ha evaluado en ella.",
+      "no_evaluation": "Sin evaluación publicada.",
+      "sex_mismatch": "Esta puntuación es para el otro sexo: no se aplica a tu fichero."
+    },
+    "licence_custom": "Sus autores le pusieron una licencia propia: consúltala en el PGS Catalog antes de darle otro uso.",
+    "open_pgs": "Abrir en el PGS Catalog",
+    "open_paper": "Abrir el artículo",
+    "kg_headline": "En {{pop}}, la población de 1000 Genomes más parecida a tu fichero, estás en el percentil {{pct}}.",
+    "kg_note": "Calculado en este equipo con los genomas fasados de 1000 Genomes: en ellos están {{panel}} de las {{total}} variantes de la puntuación.",
+    "col": {
+      "population": "Población",
+      "people": "Personas",
+      "score": "Puntuación",
+      "variants": "Variantes",
+      "in_panel": "En el panel",
+      "read": "Leídas",
+      "deduced": "Deducidas"
+    },
+    "closest_short": "la más parecida",
+    "closest_title": "Población de comparación: {{pop}}",
+    "closest_desc": "Es la población de 1000 Genomes cuyas frecuencias encajan mejor con tus genotipos, comparando {{n}} posiciones que lee tu fichero. Todos los percentiles y todos los niveles de fiabilidad la usan.",
+    "closest_none": "Tu fichero no tiene posiciones con que comparar: se usa Europa, la población en la que se desarrollaron la mayoría de las puntuaciones.",
+    "closest_order": "De más a menos parecida",
+    "not_ancestry": "Esto solo elige con quién compararte; no es un análisis de ascendencia.",
+    "coverage_title": "Lo que tu fichero puede decir",
+    "coverage_intro": "Cuánto de cada puntuación lee tu fichero. Un percentil en la zona media no quiere decir que estés libre de riesgo: la mayor parte del riesgo de estas enfermedades no es genético, y las puntuaciones recogen solo una parte del genético.",
+    "calibration_note": "La mayoría de las puntuaciones se desarrollaron con personas de ascendencia europea; en otras poblaciones predicen peor, y por eso importa la población de comparación.",
+    "imputation_hint": "«Analizar con imputación» deduce muchas de las variantes que tu chip no lee y suele subir la concordancia con las puntuaciones completas.",
+    "imputed_note_one": "Este análisis incluye {{n}} posición deducida (contada como «deducido» en cada tarjeta).",
+    "imputed_note_other": "Este análisis incluye {{n}} posiciones deducidas (contadas como «deducido» en cada tarjeta).",
+    "not_destiny": "Una puntuación poligénica es una tendencia, no un diagnóstico: el estilo de vida, el entorno y los antecedentes familiares pesan tanto o más.",
+    "sources_note": "Fuentes: PGS Catalog (puntuaciones, metadatos y rendimiento publicado) y 1000 Genomes (genomas fasados y poblaciones). Cada puntuación debe citarse como indica su artículo."
+  },
+  "base_role_polygenic": {
+    "pgs_catalog": "las puntuaciones, cómo se hicieron y su rendimiento publicado.",
+    "imputation_panel": "los genomas de las 2504 personas de referencia: sus puntuaciones, tu percentil y la concordancia de cada puntuación (y, con imputación, las posiciones deducidas).",
+    "liftover": "sitúa tu fichero en GRCh37, el genoma de referencia de las puntuaciones y del panel."
   }
 }
