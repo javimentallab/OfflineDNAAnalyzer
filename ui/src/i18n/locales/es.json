@@ -136,7 +136,10 @@
     "clinpgx_clinical": "Asociaciones entre variantes y fármacos sacadas de la literatura científica, con un nivel de evidencia de 1A (en una guía clínica) a 4 (un caso aislado) y un texto para cada genotipo.",
     "dpwg": "Las recomendaciones del grupo neerlandés de farmacogenética: para cada gen y fármaco, qué hacer según el fenotipo o el genotipo. Se descargan de ClinPGx, que las recoge y anota.",
     "pgs_catalog": "Las 32 puntuaciones poligénicas que usa el programa (una por enfermedad o rasgo, armonizadas a GRCh37), con sus metadatos y su rendimiento publicado, y la lista de las personas de 1000 Genomes con su población. Unos 320 MB de descarga y 120 MB ya procesada. Necesita el panel de imputación, que guarda los genomas de esas personas.",
-    "genetic_map": "Cuánta recombinación hay a lo largo de cada cromosoma: convierte posiciones en centimorgans (cM), la unidad en la que se miden los tramos de homocigosis y los segmentos compartidos con un familiar. Es pequeño (38 MB)."
+    "genetic_map": "Cuánta recombinación hay a lo largo de cada cromosoma: convierte posiciones en centimorgans (cM), la unidad en la que se miden los tramos de homocigosis y los segmentos compartidos con un familiar. Es pequeño (38 MB).",
+    "sprime": "Tramos de ADN de origen arcaico encontrados en personas actuales de 19 poblaciones no africanas de 1000 Genomes y en papúes, con cada alelo arcaico y si lo llevan los genomas neandertal y denisovano de Altái. Unas 860.000 posiciones.",
+    "archaic_vindija": "El genoma de una mujer neandertal de la cueva de Vindija (Croacia), de unos 50.000 años, leído 30 veces. Pertenece al grupo neandertal más cercano al que se mezcló con los humanos modernos. 50 GB de descarga; el programa guarda solo las posiciones en las que difiere de la referencia y los tramos que se pueden leer (unos 200 MB).",
+    "archaic_denisova": "El genoma de la niña denisovana de la cueva de Denísova (Siberia), sacado de un hueso de un dedo y leído 30 veces. 48 GB de descarga; el programa guarda solo las posiciones en las que difiere de la referencia y los tramos que se pueden leer (unos 200 MB)."
   },
   "settings": {
     "title": "Ajustes",
@@ -263,7 +266,8 @@
     "no_liftover": "Tu fichero está en otro genoma de referencia: descarga primero sus equivalencias.",
     "pdf": "No se ha podido guardar el PDF.",
     "missing_scores": "Descarga primero el PGS Catalog.",
-    "no_overlap": "Los dos ficheros tienen muy pocas posiciones en común para compararlos."
+    "no_overlap": "Los dos ficheros tienen muy pocas posiciones en común para compararlos.",
+    "missing_sprime": "Sprime no está instalada: descárgala en Bases de datos."
   },
   "classic_generic": {
     "not_tested": "Tu fichero no incluye este marcador.",
@@ -451,7 +455,10 @@
     "clinpgx_clinical": "ClinPGx: anotaciones clínicas",
     "dpwg": "DPWG: guías neerlandesas de farmacogenética",
     "pgs_catalog": "PGS Catalog (puntuaciones poligénicas)",
-    "genetic_map": "Mapa genético (HapMap II, GRCh37)"
+    "genetic_map": "Mapa genético (HapMap II, GRCh37)",
+    "sprime": "Sprime (segmentos arcaicos)",
+    "archaic_vindija": "Genoma neandertal Vindija 33.19",
+    "archaic_denisova": "Genoma Denisova 3"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -468,7 +475,10 @@
     "clinpgx_clinical": "ClinPGx (antes PharmGKB), Universidad de Stanford",
     "dpwg": "Asociación de Farmacéuticos de los Países Bajos (KNMP), vía ClinPGx",
     "pgs_catalog": "PGS Catalog (EMBL-EBI y Universidad de Cambridge)",
-    "genetic_map": "Proyecto Internacional HapMap (mapa de A. Auton), publicado por el NCBI"
+    "genetic_map": "Proyecto Internacional HapMap (mapa de A. Auton), publicado por el NCBI",
+    "sprime": "Browning, Browning, Zhou, Tucci y Akey (Universidad de Washington), Mendeley Data",
+    "archaic_vindija": "Instituto Max Planck de Antropología Evolutiva (Leipzig)",
+    "archaic_denisova": "Instituto Max Planck de Antropología Evolutiva (Leipzig)"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -485,7 +495,10 @@
     "clinpgx_clinical": "CC BY-SA 4.0 (prohíbe venderla)",
     "dpwg": "CC BY-SA 4.0 (prohíbe venderla)",
     "pgs_catalog": "condiciones de uso de EMBL-EBI; cada puntuación conserva la licencia de sus autores",
-    "genetic_map": "dominio público (datos de HapMap)"
+    "genetic_map": "dominio público (datos de HapMap)",
+    "sprime": "CC BY 4.0",
+    "archaic_vindija": "Uso libre (principios de Fort Lauderdale)",
+    "archaic_denisova": "Uso libre (principios de Fort Lauderdale)"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -503,7 +516,10 @@
     "clinpgx_clinical": "lo que se sabe de cada variante y fármaco, con su nivel de evidencia.",
     "dpwg": "la recomendación de las guías neerlandesas para cada fármaco según tu resultado.",
     "pgs_catalog": "las puntuaciones, cómo se hicieron y su rendimiento publicado.",
-    "genetic_map": "la longitud en centimorgans de cada tramo (sin él, una aproximación uniforme por cromosoma)."
+    "genetic_map": "la longitud en centimorgans de cada tramo (sin él, una aproximación uniforme por cromosoma).",
+    "sprime": "dónde tiene tu ADN tramos arcaicos y cuánto procede de neandertales y denisovanos.",
+    "archaic_vindija": "si un genoma neandertal lleva tus alelos arcaicos.",
+    "archaic_denisova": "si un genoma denisovano lleva tus alelos arcaicos."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -534,7 +550,20 @@
     "cpic": "Fármacos (tus genes, tu fenotipo y las recomendaciones para cada fármaco).",
     "clinpgx_clinical": "Fármacos (pestaña ClinPGx).",
     "dpwg": "Fármacos (pestaña DPWG).",
-    "genetic_map": "Extras (longitud en cM de los tramos de homocigosis y de los segmentos compartidos con un familiar)."
+    "genetic_map": "Extras (longitud en cM de los tramos de homocigosis y de los segmentos compartidos con un familiar).",
+    "genes": "Salud y Fármacos (en qué gen cae cada variante). También Neandertal y denisovano (genes de tus tramos arcaicos).",
+    "thousand_genomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad y situar ficheros de otro genoma de referencia); más adelante, Ascendencia y Riesgo poligénico. También Neandertal y denisovano (frecuencia de los alelos arcaicos y corrección del porcentaje).",
+    "gnomad_exomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad).",
+    "alphamissense": "Salud (pestaña AlphaMissense y su puntuación en cada resultado).",
+    "cadd": "Salud (pestaña CADD y su puntuación en cada resultado).",
+    "liftover": "Salud y Fármacos (situar tu fichero en GRCh37 para usar 1000 Genomes, gnomAD, AlphaMissense y CADD). También Neandertal y denisovano (todas las bases arcaicas están en GRCh37).",
+    "imputation_panel": "Salud y Fármacos («Analizar con imputación»); más adelante, el resto de apartados. También Neandertal y denisovano (comparación con las personas de 1000 Genomes en tus posiciones).",
+    "cpic": "Fármacos (tus genes, tu fenotipo y las recomendaciones para cada fármaco).",
+    "clinpgx_clinical": "Fármacos (pestaña ClinPGx).",
+    "dpwg": "Fármacos (pestaña DPWG).",
+    "sprime": "Neandertal y denisovano (porcentaje y regiones arcaicas).",
+    "archaic_vindija": "Neandertal y denisovano (si tus alelos arcaicos son neandertales).",
+    "archaic_denisova": "Neandertal y denisovano (si tus alelos arcaicos son denisovanos)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -551,7 +580,10 @@
     "clinpgx_clinical": "ClinPGx reúne el conocimiento sobre cómo la variación genética influye en la respuesta a los fármacos: anotaciones clínicas, guías y fichas técnicas.",
     "dpwg": "El Grupo de Trabajo de Farmacogenética de la KNMP evalúa las interacciones entre genes y fármacos y publica recomendaciones de dosis que los farmacéuticos y médicos de los Países Bajos usan en la práctica.",
     "pgs_catalog": "El PGS Catalog es una base de datos abierta de puntuaciones poligénicas publicadas. Cada puntuación del catálogo se anota de forma coherente con sus metadatos: los ficheros de puntuación (variantes, alelos de efecto y pesos), cómo se desarrolló y se aplicó, y las métricas de rendimiento con que se evaluó.",
-    "genetic_map": "Esta carpeta contiene un mapa genético en GRCh37. Se obtuvo trasladando a GRCh37 el mapa genético de la fase II de HapMap (build 35). El mapa original se calculó con LDhat, como se describe en el artículo de HapMap de 2007."
+    "genetic_map": "Esta carpeta contiene un mapa genético en GRCh37. Se obtuvo trasladando a GRCh37 el mapa genético de la fase II de HapMap (build 35). El mapa original se calculó con LDhat, como se describe en el artículo de HapMap de 2007.",
+    "sprime": "«Resultados de Sprime para las poblaciones no africanas de 1000 Genomes y los papúes del SGDP»: lo que produce Sprime, un método que encuentra segmentos arcaicos introgresados sin necesitar el genoma arcaico (Browning et al. 2018, Cell 173:53).",
+    "archaic_vindija": "«Un genoma neandertal de alta cobertura de la cueva de Vindija, en Croacia» (Prüfer et al. 2017, Science 358:655). Todos los datos son de libre acceso.",
+    "archaic_denisova": "«Secuencia genómica de alta cobertura de un individuo denisovano arcaico» (Meyer et al. 2012, Science 338:222), procesada de nuevo junto con el genoma de Vindija."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -563,7 +595,13 @@
     "gnomad": "Tus variantes de cada gen y lo comunes que son en cada población (gnomAD exomas).",
     "genes": "Dónde está en el genoma cada gen de tus resultados (NCBI RefSeq).",
     "pgs_catalog": "Cada puntuación poligénica del PGS Catalog aplicada a tu fichero: cómo se hizo, cómo se evaluó y dónde quedas.",
-    "genetic_map": "Convierte las posiciones de cada tramo en centimorgans."
+    "genetic_map": "Convierte las posiciones de cada tramo en centimorgans.",
+    "sprime": "Tramos arcaicos encontrados por Sprime que llevas, y tu porcentaje aproximado de ascendencia neandertal y denisovana.",
+    "archaic_studies": "Variantes arcaicas cuyo efecto se ha estudiado (COVID-19, diabetes, dolor, piel…), con lo que lee tu fichero. Tabla hecha para el programa a partir de los artículos citados.",
+    "archaic_vindija": "Qué lleva el genoma neandertal Vindija 33.19 en tus alelos arcaicos y en las variantes estudiadas.",
+    "archaic_denisova": "Qué lleva el genoma Denisova 3 en tus alelos arcaicos y en las variantes estudiadas.",
+    "archaic_thousand_genomes": "Frecuencia en cada continente de los alelos arcaicos de las variantes estudiadas y de tus regiones arcaicas (1000 Genomes).",
+    "archaic_genes": "Los genes que hay en tus tramos arcaicos y en las variantes estudiadas (NCBI RefSeq)."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -760,6 +798,21 @@
       "title": "Novedades de ClinVar",
       "body": "ClinVar se actualiza cada mes y las clasificaciones cambian: una variante de significado incierto puede pasar a patógena con nuevos casos, y una patógena puede pasar a benigna si se ve que es común en personas sanas.\n\nCuando actualizas ClinVar, el programa guarda lo mínimo de la versión anterior (posición, clasificación, estrellas, genes y enfermedades) y compara las dos con tu fichero: así ves qué ha cambiado para ti sin repasar todos tus resultados.",
       "example": "Extras, pestaña «Novedades de ClinVar»: «Antes: Probablemente patógena. Ahora: Patógena»."
+    },
+    "archaic_ancestry": {
+      "title": "Ascendencia neandertal y denisovana",
+      "body": "Hace entre unos 60.000 y 45.000 años, los humanos modernos que salieron de África se encontraron con los neandertales, y más tarde en Asia con los denisovanos, y tuvieron hijos con ellos. Por eso todas las personas de fuera de África tienen aproximadamente entre un 1 y un 3 % de ADN neandertal, los asiáticos orientales algo más que los europeos, y los papúes y algunos pueblos de Asia también algo de ADN denisovano. Los africanos tienen muy poco, llegado después con las migraciones.\n\nEl porcentaje que da el programa es una aproximación. Mira las posiciones en las que Sprime encontró alelos arcaicos, cuenta cuántos de esos alelos llevas, multiplica por la parte del genoma que cubren las regiones arcaicas y corrige por las posiciones que tu fichero lee por casualidad (un chip lee sobre todo variantes comunes). Lo mismo se hace con las personas de 1000 Genomes, así que lo que más cuenta es la comparación: dónde quedas entre las poblaciones. Dos personas con un 1,8 % y un 2,1 % no son realmente distintas.\n\nTus tramos arcaicos concretos son una lotería: cada uno lleva trozos distintos, y entre todas las personas actuales se conserva todavía alrededor del 40 % del genoma neandertal.",
+      "example": "La tarjeta del neandertal en la pestaña Sprime: «Neandertal: 1,9 %», con el gráfico de las poblaciones de 1000 Genomes."
+    },
+    "introgression": {
+      "title": "Tramos arcaicos (introgresión)",
+      "body": "Cuando dos grupos se mezclan, los hijos heredan largos tramos de ADN de cada uno, y en cada generación esos tramos se cortan en trozos más pequeños. Un tramo arcaico, o segmento introgresado, es un trozo de ADN que llegó de los neandertales o de los denisovanos y que siguen llevando las personas actuales.\n\nSprime los encuentra buscando, en poblaciones no africanas, grupos de alelos que viajan juntos, que no existen en África y que se diferencian del resto del genoma humano mucho más de lo normal. Después comprueba con qué genoma arcaico coinciden: si la mayoría de sus alelos están en el genoma neandertal, el tramo es neandertal; si están en el denisovano, denisovano.\n\nCon un chip se leen solo unas pocas posiciones de cada tramo: si llevas el alelo arcaico en la mayoría, probablemente llevas ese tramo, en una copia o en dos (una de cada progenitor).",
+      "example": "Una tarjeta de región en la pestaña Sprime, con sus etiquetas «Neandertal» y «Una copia» y la lista de posiciones leídas."
+    },
+    "archaic_genomes": {
+      "title": "Genomas arcaicos",
+      "body": "A partir de unos pocos huesos de neandertales y denisovanos, el Instituto Max Planck de Leipzig ha leído su genoma completo muchas veces. La neandertal Vindija 33.19 (Croacia, de unos 50.000 años) pertenece al grupo más cercano al que se mezcló con nuestros antepasados; la niña Denisova 3 (Siberia) es casi todo lo que sabemos de los denisovanos: un hueso de un dedo y unos pocos dientes.\n\nComparar tus alelos arcaicos con estos genomas confirma de dónde viene un tramo. Un tramo que no coincide bien con ninguno puede venir de otro grupo arcaico que no se ha secuenciado.\n\nNo todas las versiones arcaicas son perjudiciales ni útiles: la mayoría no tienen un efecto visible. Algunas estudiadas cambian el riesgo de COVID-19 grave o de diabetes de tipo 2, la sensibilidad al dolor o el color de la piel, y están en la pestaña «Variantes estudiadas» con sus referencias.",
+      "example": "La pestaña Vindija 33.19: «Vindija 33.19 lleva 5 de tus 5 alelos arcaicos de esta región»."
     }
   },
   "crash": {
@@ -799,6 +852,10 @@
     "polygenic_scores": {
       "title": "Puntuaciones poligénicas",
       "desc": "Puntuaciones que suman muchas variantes en una sola predisposición genética."
+    },
+    "archaic": {
+      "title": "Ascendencia arcaica",
+      "desc": "Tramos arcaicos en las personas actuales y genomas de neandertales y denisovanos."
     }
   },
   "section_plan": {
@@ -1426,5 +1483,181 @@
         "withdrawn": "Retirada de ClinVar"
       }
     }
+  },
+  "archaic": {
+    "subtitle": "Cuánto de tu ADN procede, aproximadamente, de neandertales y denisovanos, los tramos arcaicos que llevas y variantes arcaicas estudiadas con su efecto.",
+    "search": "Buscar un gen, rsID o efecto",
+    "tab_studies": "Variantes estudiadas",
+    "sprime_good": "Resultados con muchas posiciones leídas que coinciden entre sí.",
+    "sprime_fair": "Resultados con pocas posiciones leídas o que coinciden solo en parte.",
+    "sprime_poor": "Una sola posición, lecturas que no coinciden o deducidas: tómalos como una pista, no como un resultado.",
+    "studies_good": "Efectos confirmados en estudios independientes, leídos en tu fichero.",
+    "studies_fair": "Efectos de un solo estudio o establecidos solo en parte, o leídos de una forma que resta confianza.",
+    "studies_poor": "Efectos solo sugeridos, o posiciones deducidas con un efecto poco firme.",
+    "genome_good": "Posiciones que este genoma lee con calidad, y regiones en las que comparte casi todos tus alelos arcaicos.",
+    "genome_fair": "Regiones con pocos alelos arcaicos que comparar, o en las que coincide solo la mitad.",
+    "genome_poor": "Regiones con un solo alelo arcaico que comparar o con pocas coincidencias.",
+    "genome_partial": "De este genoma solo están instalados estos cromosomas: {{list}}.",
+    "genome_summary": "{{name}} lleva {{matched}} de los {{compared}} alelos arcaicos tuyos que puede leer ({{pct}}).",
+    "genome_region_headline": "{{name}} lleva {{matched}} de tus {{compared}} alelos arcaicos de esta región.",
+    "genome_no_data": "{{count}} de tus alelos arcaicos caen donde {{name}} no se puede leer.",
+    "genome_effect_has": "{{name}} lleva la versión arcaica.",
+    "genome_effect_not": "{{name}} no lleva aquí la versión arcaica.",
+    "genome_col": "En {{name}}",
+    "carries_yes": "lo lleva",
+    "carries_no": "no lo lleva",
+    "adds": "Qué aporta: {{what}}",
+    "approximate": "Aproximado",
+    "estimate_title": {
+      "neanderthal": "Neandertal: {{pct}}",
+      "denisovan": "Denisovano: {{pct}}"
+    },
+    "estimate_headline": {
+      "neanderthal": "Alrededor del {{pct}} de tu genoma procedería de los neandertales. Todas las personas de fuera de África tienen aproximadamente entre un 1 y un 3 %.",
+      "denisovan": "Alrededor del {{pct}} de tu genoma procedería de los denisovanos. Fuera de Oceanía y de algunas zonas de Asia suele quedar por debajo del 0,5 %."
+    },
+    "estimate_sub": "± {{se}} · {{sites}} de {{total}} posiciones de Sprime leídas",
+    "estimate_method": "Cómo: llevas {{copies}} alelos arcaicos en {{sites}} posiciones; las regiones de Sprime cubren el {{covered}} del genoma; valor sin corregir {{raw}}.",
+    "corrected": {
+      "panel": "Corregido ×{{k}} por las posiciones que lee tu fichero, con las personas de 1000 Genomes medidas en esas mismas posiciones.",
+      "thousand_genomes": "Corregido ×{{k}} por las posiciones que lee tu fichero, con las frecuencias de 1000 Genomes.",
+      "none": "Sin corregir por las posiciones que lee tu fichero (instala 1000 Genomes o el panel de imputación): puede salir demasiado alto."
+    },
+    "percentile": "Por encima del {{pct}} de las personas no africanas de 1000 Genomes medidas en tus posiciones.",
+    "chart_panel": "Tú frente a las poblaciones de 1000 Genomes, medidas en las mismas {{sites}} posiciones",
+    "chart_builtin": "Poblaciones de 1000 Genomes en {{sites}} posiciones (tabla incluida en el programa; instala el panel de imputación para compararte en tus posiciones)",
+    "chart_label": "Tu valor frente a cada población",
+    "chart_legend": "Línea: del 10 % al 90 % de las personas; caja: la mitad central; marca: la mediana. En amarillo: tú.",
+    "chart_you": "Tú: {{pct}}",
+    "class": {
+      "neanderthal": "Neandertal",
+      "denisovan": "Denisovano",
+      "unattributed": "Arcaico sin atribuir"
+    },
+    "class_of": {
+      "neanderthal": "neandertal",
+      "denisovan": "denisovana",
+      "unattributed": "arcaica"
+    },
+    "class_m": {
+      "neanderthal": "neandertal",
+      "denisovan": "denisovano",
+      "unattributed": "arcaico"
+    },
+    "copies_one": "Una copia",
+    "copies_two": "Dos copias",
+    "copies_none": "Ninguna copia",
+    "region_where": "Tu tramo: {{span}} · Región de Sprime: {{region}}",
+    "region_headline": "Llevas el alelo arcaico en {{archaic}} de las {{read}} posiciones leídas de esta región {{cls}}.",
+    "archaic_allele": "alelo arcaico {{allele}}",
+    "sprime_score": "Puntuación de Sprime",
+    "more_genes": "Más genes en tu tramo: {{list}}",
+    "found_in": "Sprime la encontró en: {{list}}.",
+    "altai_match": "De los {{sites}} alelos arcaicos de la región, el genoma neandertal de Altái lleva el {{n}} y el denisovano de Altái el {{d}} (de los que puede leer).",
+    "sites_title_one": "{{count}} posición leída en esta región",
+    "sites_title_other": "{{count}} posiciones leídas en esta región",
+    "col_archaic": "Alelo arcaico",
+    "col_altai_n": "Neandertal de Altái",
+    "col_altai_d": "Denisovano de Altái",
+    "match": {
+      "match": "lo lleva",
+      "mismatch": "no lo lleva",
+      "notcomp": "sin datos"
+    },
+    "effect_none": "No llevas la versión arcaica.",
+    "effect_one": "Llevas una copia de la versión arcaica.",
+    "effect_two": "Llevas dos copias de la versión arcaica.",
+    "genes_nearby": "Genes de la región: {{list}}",
+    "category": {
+      "infection": "Infección",
+      "immune": "Sistema inmunitario",
+      "metabolism": "Metabolismo",
+      "pain": "Dolor",
+      "reproduction": "Reproducción",
+      "allergy": "Alergia",
+      "skin": "Piel"
+    },
+    "reason": {
+      "many_sites": "Muchas posiciones leídas.",
+      "some_sites": "Pocas posiciones leídas.",
+      "few_sites": "Muy pocas posiciones leídas.",
+      "small_error": "Error estadístico pequeño.",
+      "medium_error": "Error estadístico moderado.",
+      "large_error": "Error estadístico grande en comparación con el valor.",
+      "mostly_imputed": "La mayoría de las posiciones se dedujeron por imputación (y la imputación solo guarda las posiciones deducidas en las que llevas el alelo alternativo).",
+      "uncorrected": "Sin corregir por las posiciones que lee tu fichero.",
+      "consistent": "El alelo arcaico aparece en casi todas las posiciones leídas.",
+      "partly_consistent": "El alelo arcaico aparece en la mayoría de las posiciones leídas, no en todas.",
+      "inconsistent": "El alelo arcaico aparece solo en algunas de las posiciones leídas.",
+      "attributed": "La región de Sprime coincide claramente con el genoma neandertal o con el denisovano.",
+      "unattributed": "Arcaica, pero ninguno de los genomas de Altái encaja con claridad.",
+      "one_site": "Solo se ha leído una posición.",
+      "many_compared": "Muchos alelos arcaicos comparados con este genoma.",
+      "few_compared": "Pocos alelos arcaicos comparados con este genoma.",
+      "most_match": "El genoma los lleva casi todos.",
+      "half_match": "El genoma lleva aproximadamente la mitad.",
+      "few_match": "El genoma lleva pocos.",
+      "imputed": "Leído en posiciones deducidas.",
+      "evidence_good": "Efecto confirmado en estudios independientes.",
+      "evidence_fair": "Efecto demostrado en un solo estudio, u origen arcaico menos claro.",
+      "evidence_poor": "Efecto solo sugerido.",
+      "snps_disagree": "Las posiciones de esta variante no coinciden entre sí en tu fichero.",
+      "imputed_excluded": "Solo cuentan las posiciones leídas: la imputación guarda únicamente las posiciones deducidas en las que llevas el alelo alternativo, y contarlas inflaría el porcentaje."
+    },
+    "gene_region": "Aquí llevas un tramo {{cls}} ({{copies}}): {{span}}.",
+    "gene_effect": "Variante estudiada: {{title}}.",
+    "freq_effect": "Frecuencia del alelo arcaico en cada continente.",
+    "freq_region": "Frecuencia del alelo arcaico de esta región en cada continente.",
+    "coverage_title": "Lo que tu fichero puede decir",
+    "coverage": "Tu fichero lee {{read}} de las {{total}} posiciones arcaicas de Sprime ({{pct}}).",
+    "coverage_regions": "{{cls}}: {{total}} regiones en Sprime, {{read}} con posiciones en tu fichero y {{carried}} que llevas.",
+    "coverage_absence": "No encontrar una región arcaica no quiere decir que no la tengas: tu fichero lee solo una pequeña parte de las posiciones.",
+    "coverage_unread": "Variantes estudiadas que tu fichero no lee: {{list}}.",
+    "coverage_unreadable": "Algunas variantes arcaicas conocidas no se pueden leer con un chip: el haplotipo denisovano de EPAS1 de los tibetanos (demasiado raro en 1000 Genomes para que Sprime lo marque) y los genes inmunitarios HLA de origen arcaico (Abi-Rached et al. 2011), cuyos alelos necesitan un tipado especial.",
+    "coverage_chip": "Los chips leen sobre todo variantes comunes: el porcentaje se corrige por ello, y los tramos arcaicos con solo alelos raros no se ven.",
+    "coverage_lifted": "Tu fichero está en otra versión del genoma de referencia: sus posiciones se han trasladado a GRCh37 ({{placed}} colocadas).",
+    "coverage_imputed": "{{count}} posiciones arcaicas proceden de la imputación (deducidas).",
+    "pop": {
+      "CEU": "Utah (Europa del N y O)",
+      "GBR": "Británicos",
+      "FIN": "Finlandeses",
+      "IBS": "Ibéricos (España)",
+      "TSI": "Toscanos (Italia)",
+      "CHB": "Chinos han (Pekín)",
+      "CHS": "Chinos han del sur",
+      "CDX": "Chinos dai",
+      "JPT": "Japoneses (Tokio)",
+      "KHV": "Kinh (Vietnam)",
+      "BEB": "Bengalíes (Bangladés)",
+      "GIH": "Guyaratíes (Houston)",
+      "ITU": "Telugu (Reino Unido)",
+      "PJL": "Panyabíes (Pakistán)",
+      "STU": "Tamiles de Sri Lanka (R. U.)",
+      "MXL": "Mexicanos (Los Ángeles)",
+      "PUR": "Puertorriqueños",
+      "CLM": "Colombianos (Medellín)",
+      "PEL": "Peruanos (Lima)",
+      "YRI": "Yoruba (Nigeria)",
+      "LWK": "Luhya (Kenia)",
+      "GWD": "Gambianos",
+      "MSL": "Mende (Sierra Leona)",
+      "ESN": "Esan (Nigeria)",
+      "ACB": "Afrocaribeños (Barbados)",
+      "ASW": "Afroamericanos (SO de EE. UU.)",
+      "Papuans": "Papúes (SGDP)"
+    },
+    "sprime_score_line": "Puntuación de Sprime más alta de la región: {{score}} (Sprime solo guarda los segmentos por encima de 150.000).",
+    "region_imputed_one": "La imputación ha deducido además {{count}} posición más aquí; no cuenta para la fiabilidad.",
+    "region_imputed_other": "La imputación ha deducido además {{count}} posiciones más aquí; no cuentan para la fiabilidad."
+  },
+  "base_role_archaic": {
+    "sprime": "las regiones arcaicas, los alelos arcaicos que llevas y el porcentaje aproximado.",
+    "archaic_vindija": "compara tus alelos arcaicos con un genoma neandertal cercano al que se mezcló con nuestros antepasados.",
+    "archaic_denisova": "compara tus alelos arcaicos con el genoma denisovano.",
+    "thousand_genomes": "la frecuencia de cada alelo arcaico en cada continente y la corrección del porcentaje por las posiciones que lee tu fichero.",
+    "genes": "los genes que hay en tus tramos arcaicos.",
+    "imputation_panel": "las personas de 1000 Genomes medidas en tus posiciones para compararte, y la deducción de posiciones en el análisis con imputación.",
+    "liftover": "traslada tu fichero a GRCh37, la versión de todas las bases arcaicas.",
+    "studies": "variantes arcaicas con un efecto estudiado, elegidas para el programa a partir de los artículos científicos, cada una con sus referencias."
   }
 }

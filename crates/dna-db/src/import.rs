@@ -86,6 +86,9 @@ pub fn import(
         return Ok(info);
     }
     let all_parts = downloaded;
+    if matches!(s.importer, Importer::Sprime | Importer::ArchaicGenome) {
+        return import_parts_sqlite(store, s, downloaded, version, on_progress, cancelled);
+    }
     let downloaded: &Path = &downloaded[0];
     if s.importer.is_table() {
         let dest = store.table_path(s.id);
@@ -150,6 +153,48 @@ pub fn import(
     };
     store.mark_installed(s.id, info.clone())?;
     for f in all_parts {
+        let _ = std::fs::remove_file(f);
+    }
+    Ok(info)
+}
+
+/// Sources made of several downloaded files that end in one SQLite database (archaic section).
+fn import_parts_sqlite(
+    store: &Store,
+    s: &Source,
+    downloaded: &[std::path::PathBuf],
+    version: &str,
+    on_progress: &mut dyn FnMut(u64),
+    cancelled: &dyn Fn() -> bool,
+) -> Result<Installed, ImportError> {
+    let final_path = store.db_path(s.id);
+    let tmp = final_path.with_extension("sqlite.tmp");
+    if tmp.exists() {
+        std::fs::remove_file(&tmp)?;
+    }
+    let mut conn = Connection::open(&tmp)?;
+    conn.execute_batch("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA page_size=8192;")?;
+    conn.execute_batch("CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);")?;
+    let rows = match s.importer {
+        Importer::Sprime => crate::archaic::import_sprime(&mut conn, downloaded, on_progress, cancelled)?,
+        _ => crate::archaic::import_archaic_genome(&mut conn, downloaded, on_progress, cancelled)?,
+    };
+    conn.execute("INSERT INTO meta VALUES('source', ?1), ('version', ?2)", params![s.id, version])?;
+    conn.execute_batch("ANALYZE;")?;
+    drop(conn);
+    if final_path.exists() {
+        std::fs::remove_file(&final_path)?;
+    }
+    std::fs::rename(&tmp, &final_path)?;
+    let info = Installed {
+        version: version.to_string(),
+        installed_at: today(),
+        disk_bytes: std::fs::metadata(&final_path)?.len(),
+        rows,
+        schema: s.importer.schema(),
+    };
+    store.mark_installed(s.id, info.clone())?;
+    for f in downloaded {
         let _ = std::fs::remove_file(f);
     }
     Ok(info)

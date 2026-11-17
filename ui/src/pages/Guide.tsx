@@ -42,6 +42,9 @@ export const TOPICS = [
   "ibd",
   "kinship_coefficient",
   "clinvar_updates",
+  "archaic_ancestry",
+  "introgression",
+  "archaic_genomes",
 ] as const;
 
 export default function GuidePage() {

@@ -27,6 +27,7 @@ import { NoticeText } from "@/components/Notice";
 import HomePage from "@/pages/Home";
 import HealthPage from "@/pages/Health";
 import DrugsPage from "@/pages/Drugs";
+import ArchaicPage from "@/pages/Archaic";
 import BasesPage from "@/pages/Bases";
 import SettingsPage from "@/pages/Settings";
 import GuidePage from "@/pages/Guide";
@@ -42,7 +43,7 @@ const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
   { key: "ancestry", icon: Globe2 },
   { key: "ancient", icon: Landmark },
   { key: "history", icon: History },
-  { key: "archaic", icon: Footprints },
+  { key: "archaic", icon: Footprints, page: "archaic" },
   { key: "haplogroups", icon: Users },
   { key: "extras", icon: FlaskConical, page: "extras" },
 ];
@@ -127,6 +128,7 @@ export default function App() {
         {page === "guide" && <GuidePage />}
         {page === "polygenic" && <PolygenicPage />}
         {page === "extras" && <ExtrasPage />}
+        {page === "archaic" && <ArchaicPage />}
       </main>
       <Dialog
         open={!settings.notice_accepted}

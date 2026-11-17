@@ -38,6 +38,8 @@ pub enum Kind {
     Pharmacogenomics,
     /// Polygenic scores: many variants added up into one genetic predisposition.
     PolygenicScores,
+    /// Archaic (Neanderthal and Denisovan) sequence in present-day people and archaic genomes.
+    Archaic,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
@@ -63,6 +65,10 @@ pub enum Importer {
     PgsCatalog,
     /// HapMap II genetic map (centimorgans per position), `.tar.gz` of text files.
     GeneticMap,
+    /// Sprime introgressed segments: one `.tar.gz` per population.
+    Sprime,
+    /// A high-coverage archaic genome: one VCF per chromosome.
+    ArchaicGenome,
 }
 
 impl Importer {
@@ -81,6 +87,8 @@ impl Importer {
             Importer::Dpwg => 1,
             Importer::PgsCatalog => 1,
             Importer::GeneticMap => 1,
+            Importer::Sprime => 1,
+            Importer::ArchaicGenome => 1,
         }
     }
 
@@ -202,7 +210,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "thousand_genomes",
         kind: Kind::Frequencies,
-        used_in: &[Section::Health, Section::Drugs, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Traits, Section::Archaic, Section::Extras],
         later_in: &[Section::Ancestry],
         name: "1000 Genomes",
         publisher: "International Genome Sample Resource",
@@ -260,8 +268,8 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "imputation_panel",
         kind: Kind::Imputation,
-        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Extras],
-        later_in: &[Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups],
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Archaic, Section::Extras],
+        later_in: &[Section::Ancestry, Section::Ancient, Section::History, Section::Haplogroups],
         name: "1000 Genomes phased haplotypes",
         publisher: "International Genome Sample Resource",
         url: PANEL_PARTS[0],
@@ -371,6 +379,27 @@ pub const SOURCES: &[Source] = &[
         parts: PGS_PARTS,
     },
     Source {
+        id: "sprime",
+        kind: Kind::Archaic,
+        used_in: &[Section::Archaic],
+        later_in: &[],
+        name: "Sprime archaic segments",
+        publisher: "Browning, Browning, Zhou, Tucci and Akey (University of Washington), via Mendeley Data",
+        url: SPRIME_PARTS[0],
+        md5_url: None,
+        homepage: "https://data.mendeley.com/datasets/y7hyt83vxr/1",
+        licence: "CC BY 4.0",
+        licence_note: None,
+        approx_download_mb: 48,
+        approx_disk_mb: 60,
+        importer: Importer::Sprime,
+        probe: VersionProbe::LastModified,
+        required: true,
+        build: None,
+        language: None,
+        parts: SPRIME_PARTS,
+    },
+    Source {
         id: "genetic_map",
         kind: Kind::GenomeReference,
         used_in: &[Section::Extras],
@@ -392,14 +421,67 @@ pub const SOURCES: &[Source] = &[
         language: None,
         parts: &[],
     },
+    archaic_genome("archaic_vindija", "Vindija 33.19 Neanderthal genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", VINDIJA_PARTS, 50505),
+    archaic_genome("archaic_denisova", "Denisova 3 genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", DENISOVA_PARTS, 48494),
 ];
+
+/// A high-coverage archaic genome (MPI EVA), processed on the computer: only the positions
+/// where it differs from the reference and the stretches it can call are kept.
+const fn archaic_genome(id: &'static str, name: &'static str, homepage: &'static str, parts: &'static [&'static str], mb: u32) -> Source {
+    Source {
+        id,
+        kind: Kind::Archaic,
+        used_in: &[Section::Archaic],
+        later_in: &[],
+        name,
+        publisher: "Max Planck Institute for Evolutionary Anthropology (Leipzig)",
+        url: parts[0],
+        md5_url: None,
+        homepage,
+        licence: "Free use (Fort Lauderdale principles)",
+        licence_note: None,
+        approx_download_mb: mb,
+        approx_disk_mb: 200,
+        importer: Importer::ArchaicGenome,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: Some("GRCh37"),
+        language: None,
+        parts,
+    }
+}
+
+/// Sprime results, one archive per population, in the order of `archaic::SPRIME_POPS`.
+const SPRIME_PARTS: &[&str] = &[
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/46dcb65f-47dc-4cd4-84e6-f0ffb5a189ef/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/a225099b-8404-498e-a8a8-53dc19cd409f/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/3ec4a2b4-9e65-40f6-89b1-6da39bdf7754/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/d93b3e25-142f-485e-9761-de5c7a43625f/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/67163b17-220c-4e36-8184-2f085f30e73b/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/6625276a-bcc8-4ac3-be58-e7b15c786bae/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/0b77dfa9-dc7b-44b7-b7db-f2dde8a87104/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/f01566ae-0a9b-4847-b312-1af059fae3d1/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/f6c6ce7a-77fa-4c2a-bd82-3d10996932b7/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/964a196f-2472-4a30-a6be-9c31cc120710/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/72c6314c-10ad-4626-8ad5-d4d846aa65bf/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/f129f344-b21c-4e39-bd54-1cf66ca26292/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/117b0f85-6cca-44bd-8bf5-f10a14e8a242/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/55746b93-b90e-48d6-94fc-9cdcd281d287/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/1dff818f-ffbd-446d-8b80-15983ba430e5/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/cc28e670-c93f-44b1-ad46-f149957b67da/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/4b677041-353a-459c-8537-a6a468f7b15e/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/03547a83-a35a-4827-a94d-c106361922c3/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/d92b175b-2ea8-4553-87b1-d52fa7742a72/file_downloaded",
+    "https://data.mendeley.com/public-files/datasets/y7hyt83vxr/files/7af62f7d-b3d8-4ffa-b982-e4680c1370eb/file_downloaded",
+];
+
 
 const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Source {
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health, Section::Drugs],
-        later_in: &[Section::Traits, Section::History, Section::Archaic],
+        used_in: &[Section::Health, Section::Drugs, Section::Archaic],
+        later_in: &[Section::Traits, Section::History],
         name: "NCBI RefSeq genes",
         publisher: "NCBI RefSeq, via UCSC Genome Browser",
         url,
@@ -423,8 +505,8 @@ const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: 
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Extras],
-        later_in: &[Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups],
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Archaic, Section::Extras],
+        later_in: &[Section::Ancestry, Section::Ancient, Section::History, Section::Haplogroups],
         name: "UCSC liftOver chains",
         publisher: "UCSC Genome Browser",
         url,
@@ -608,6 +690,58 @@ const PGS_PARTS: &[&str] = &[
     "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002095/ScoringFiles/Harmonized/PGS002095_hmPOS_GRCh37.txt.gz",
     "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002072/ScoringFiles/Harmonized/PGS002072_hmPOS_GRCh37.txt.gz",
     "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000803/ScoringFiles/Harmonized/PGS000803_hmPOS_GRCh37.txt.gz",
+];
+
+/// VINDIJA_PARTS: chromosomes 1-22 (mapping quality 25, unique mappability).
+const VINDIJA_PARTS: &[&str] = &[
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr1_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr2_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr3_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr4_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr5_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr6_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr7_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr8_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr9_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr10_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr11_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr12_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr13_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr14_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr15_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr16_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr17_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr18_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr19_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr20_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr21_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr22_mq25_mapab100.vcf.gz",
+];
+
+/// DENISOVA_PARTS: chromosomes 1-22 (mapping quality 25, unique mappability).
+const DENISOVA_PARTS: &[&str] = &[
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr1_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr2_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr3_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr4_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr5_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr6_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr7_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr8_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr9_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr10_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr11_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr12_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr13_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr14_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr15_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr16_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr17_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr18_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr19_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr20_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr21_mq25_mapab100.vcf.gz",
+    "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Denisova/chr22_mq25_mapab100.vcf.gz",
 ];
 
 pub fn source(id: &str) -> Option<&'static Source> {

@@ -1,0 +1,21 @@
+[package]
+name = "dna-archaic"
+description = "Neanderthal and Denisovan section of OfflineDNAAnalyzer: Sprime segments, archaic genomes and studied archaic variants"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+dna-core.workspace = true
+dna-db.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+flate2.workspace = true
+dna-impute.workspace = true

@@ -24,6 +24,7 @@ dna-health.workspace = true
 dna-impute.workspace = true
 dna-polygenic.workspace = true
 dna-extras.workspace = true
+dna-archaic.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tokio.workspace = true

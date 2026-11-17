@@ -680,6 +680,24 @@ async fn analyse_polygenic(app: AppHandle, st: State<'_, AppState>, lang: String
         })
 }
 
+#[tauri::command]
+async fn analyse_archaic(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_archaic::ArchaicReport> {
+    let g = if imputed {
+        imputed_genome(&app, &st).await?
+    } else {
+        st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?
+    };
+    let store = st.store();
+    tauri::async_runtime::spawn_blocking(move || dna_archaic::analyse(&g, &store, &lang))
+        .await
+        .map_err(|e| UiError::new("analysis", e))?
+        .map_err(|e| match e {
+            dna_archaic::ArchaicError::MissingSprime => UiError::new("missing_sprime", e),
+            dna_archaic::ArchaicError::NoLiftover => UiError::new("no_liftover", e),
+            _ => UiError::new("analysis", e),
+        })
+}
+
 fn extras_error(e: dna_extras::ExtrasError) -> UiError {
     match e {
         dna_extras::ExtrasError::Kinship(dna_extras::kinship::KinshipError::NoLiftover) => UiError::new("no_liftover", e),
@@ -806,6 +824,7 @@ pub fn run() {
             analyse_extras,
             open_relative,
             close_relative,
+            analyse_archaic,
         ])
         .run(tauri::generate_context!())
         .expect("error while running OfflineDNAAnalyzer");

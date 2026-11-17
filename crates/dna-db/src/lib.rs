@@ -14,6 +14,7 @@ pub mod pgs;
 pub mod store;
 pub mod clinvar_history;
 pub mod genetic_map;
+pub mod archaic;
 
 pub use catalog::{Kind, Section, Source, SOURCES};
 pub use store::{Installed, Store};
