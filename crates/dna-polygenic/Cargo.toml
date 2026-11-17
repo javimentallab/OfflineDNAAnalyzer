@@ -9,6 +9,7 @@ rust-version.workspace = true
 
 [dependencies]
 dna-impute.workspace = true
+dna-ancestry.workspace = true
 dna-core.workspace = true
 dna-db.workspace = true
 serde.workspace = true

@@ -17,6 +17,8 @@ pub mod store;
 pub mod clinvar_history;
 pub mod genetic_map;
 pub mod archaic;
+pub mod ancref;
+pub mod ancimport;
 pub mod gwas;
 #[cfg(test)]
 mod testserver;

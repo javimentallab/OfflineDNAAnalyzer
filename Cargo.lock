@@ -886,6 +886,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "dna-ancestry"
+version = "0.1.0"
+dependencies = [
+ "dna-core",
+ "dna-db",
+ "dna-impute",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "dna-archaic"
 version = "0.1.0"
 dependencies = [
@@ -974,6 +988,7 @@ dependencies = [
 name = "dna-polygenic"
 version = "0.1.0"
 dependencies = [
+ "dna-ancestry",
  "dna-core",
  "dna-db",
  "dna-impute",
@@ -2742,6 +2757,7 @@ dependencies = [
 name = "offline-dna-analyzer"
 version = "0.1.0"
 dependencies = [
+ "dna-ancestry",
  "dna-archaic",
  "dna-core",
  "dna-db",

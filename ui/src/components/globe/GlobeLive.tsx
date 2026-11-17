@@ -105,9 +105,26 @@ function arcsData(p: GlobeProps, fallback: string): GeoJSON.FeatureCollection {
 /// perspective); measured on MapLibre 5.24 at the zooms where the whole globe is in view.
 const PERSPECTIVE = 0.895;
 
-/// Radius of the globe on screen, in pixels, at zoom `z`.
+/// Radius of the globe on screen, in pixels, at zoom `z` (estimate, before the map exists).
 function globeRadius(z: number): number {
   return ((512 * 2 ** z) / (2 * Math.PI)) * PERSPECTIVE;
+}
+
+/// Radius of the globe's outline on screen, measured: the farthest from the middle of the
+/// map that points going east from the centre reach (past the horizon they come back in).
+function limbRadius(map: maplibregl.Map): number {
+  const c = map.getCenter();
+  const p1 = (c.lat * Math.PI) / 180;
+  const mid = map.project(c);
+  let best = 0;
+  for (let deg = 40; deg <= 100; deg += 0.5) {
+    const d = (deg * Math.PI) / 180;
+    const lat = Math.asin(Math.sin(p1) * Math.cos(d));
+    const lon = c.lng + (Math.atan2(Math.sin(d) * Math.cos(p1), Math.cos(d) - Math.sin(p1) * Math.sin(lat)) * 180) / Math.PI;
+    const q = map.project([lon, (lat * 180) / Math.PI]);
+    best = Math.max(best, Math.hypot(q.x - mid.x, q.y - mid.y));
+  }
+  return best;
 }
 
 /// Zoom at which the whole globe fills about 86 % of the box's height.
@@ -152,7 +169,8 @@ export default function GlobeLive(props: GlobeProps) {
   const box = React.useRef<HTMLDivElement>(null);
   const mapRef = React.useRef<Map | null>(null);
   const [ready, setReady] = React.useState(false);
-  const [zoom, setZoom] = React.useState(() => fitZoom(height));
+  // Radius of the globe on screen, for the glow of the atmosphere.
+  const [radius, setRadius] = React.useState(() => globeRadius(fitZoom(height)));
   const dark = useDark();
   const colours = palette(dark);
   const latest = React.useRef(props);
@@ -298,7 +316,10 @@ export default function GlobeLive(props: GlobeProps) {
       setReady(true);
       spin();
     });
-    map.on("zoom", () => setZoom(map.getZoom()));
+    const measure = () => setRadius(limbRadius(map));
+    map.on("zoom", measure);
+    map.on("resize", measure);
+    map.on("load", measure);
     const ro = new ResizeObserver(() => map.resize());
     ro.observe(box.current);
     return () => {
@@ -364,10 +385,10 @@ export default function GlobeLive(props: GlobeProps) {
   }, [ready, center?.[0], center?.[1]]);
 
   // The glow of the atmosphere around the globe (behind the map, which is see-through there).
-  const r = globeRadius(zoom);
+  const r = radius;
   return (
     <div className="globe relative w-full overflow-hidden rounded-lg border" style={{ height, background: colours.bg }} data-globe-ready={ready ? "1" : "0"}>
-      {zoom < 3.2 && (
+      {r < 0.55 * height && (
         <div
           aria-hidden
           className="pointer-events-none absolute rounded-full"

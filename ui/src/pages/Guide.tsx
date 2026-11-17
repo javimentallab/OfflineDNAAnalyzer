@@ -35,6 +35,8 @@ export const TOPICS = [
   "percentile",
   "reference_population",
   "admixed_ancestry",
+  "reference_populations",
+  "closest_population",
   "score_agreement",
   "not_diagnosis",
   "roh",

@@ -1,0 +1,20 @@
+[package]
+name = "dna-ancestry"
+description = "Present-day ancestry section of OfflineDNAAnalyzer: mixture and closest populations against 1000 Genomes, HGDP and SGDP"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+dna-core.workspace = true
+dna-db.workspace = true
+dna-impute.workspace = true
+serde.workspace = true
+rusqlite.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+serde_json.workspace = true
