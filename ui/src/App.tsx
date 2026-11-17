@@ -30,13 +30,14 @@ import DrugsPage from "@/pages/Drugs";
 import BasesPage from "@/pages/Bases";
 import SettingsPage from "@/pages/Settings";
 import GuidePage from "@/pages/Guide";
+import TraitsPage from "@/pages/Traits";
 
 /// The ten sections; only the ones with `page` are available yet.
 const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
   { key: "health", icon: Activity, page: "health" },
   { key: "drugs", icon: Pill, page: "drugs" },
   { key: "polygenic", icon: LineChart },
-  { key: "traits", icon: Sparkles },
+  { key: "traits", icon: Sparkles, page: "traits" },
   { key: "ancestry", icon: Globe2 },
   { key: "ancient", icon: Landmark },
   { key: "history", icon: History },
@@ -123,6 +124,7 @@ export default function App() {
         {page === "bases" && <BasesPage />}
         {page === "settings" && <SettingsPage />}
         {page === "guide" && <GuidePage />}
+        {page === "traits" && <TraitsPage />}
       </main>
       <Dialog
         open={!settings.notice_accepted}

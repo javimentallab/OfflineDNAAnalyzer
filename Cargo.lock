@@ -941,6 +941,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "dna-traits"
+version = "0.1.0"
+dependencies = [
+ "dna-core",
+ "dna-db",
+ "dna-health",
+ "dna-impute",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "dom_query"
 version = "0.28.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2684,6 +2699,7 @@ dependencies = [
  "dna-db",
  "dna-health",
  "dna-impute",
+ "dna-traits",
  "serde",
  "serde_json",
  "tauri",

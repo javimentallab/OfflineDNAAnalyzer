@@ -478,10 +478,12 @@ async fn imputed_genome(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Geno
     cancel.store(false, Ordering::Relaxed);
     let app2 = app.clone();
     let (imp, _stats) = tauri::async_runtime::spawn_blocking(move || {
+        // Positions some analyses need even when the deduced genotype is the reference one.
+        let opt = dna_impute::Options { keep_at: dna_traits::imputation_sites(&store), ..Default::default() };
         dna_impute::impute(
             &g,
             &store,
-            &dna_impute::Options::default(),
+            &opt,
             &|done, total| {
                 let _ = app2.emit("impute-progress", ImputeProgress { done, total });
             },
@@ -609,6 +611,20 @@ async fn analyse_health(app: AppHandle, st: State<'_, AppState>, lang: String, i
         })
 }
 
+#[tauri::command]
+async fn analyse_traits(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_traits::TraitsReport> {
+    let g = if imputed {
+        imputed_genome(&app, &st).await?
+    } else {
+        st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?
+    };
+    let store = st.store();
+    tauri::async_runtime::spawn_blocking(move || dna_traits::analyse(&g, &store, &lang))
+        .await
+        .map_err(|e| UiError::new("analysis", e))?
+        .map_err(|e| UiError::new("analysis", e))
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -662,6 +678,7 @@ pub fn run() {
             save_pdf,
             print_page,
             cancel_imputation,
+            analyse_traits,
         ])
         .run(tauri::generate_context!())
         .expect("error while running OfflineDNAAnalyzer");

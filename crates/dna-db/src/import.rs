@@ -123,6 +123,7 @@ pub fn import(
         Importer::Cpic => unreachable!("handled with its parts"),
         Importer::ClinPgxClinical => crate::clinpgx::import_clinical(&mut conn, downloaded)?,
         Importer::Dpwg => crate::clinpgx::import_dpwg(&mut conn, downloaded)?,
+        Importer::GwasCatalog => crate::gwas::import(&mut conn, downloaded, on_progress, cancelled)?,
         _ => unreachable!("tables are handled above"),
     };
     conn.execute("INSERT INTO meta VALUES('source', ?1), ('version', ?2)", params![s.id, version])?;

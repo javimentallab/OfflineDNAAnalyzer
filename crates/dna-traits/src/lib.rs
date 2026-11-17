@@ -1,0 +1,200 @@
+//! Traits section: eye and hair colour from published prediction models (IrisPlex and the
+//! hair model of Branicki et al.), single-gene traits from a table made for the program
+//! (caffeine, alcohol, bitter taste, earwax…) and other traits from the GWAS Catalog.
+//! Every result says how far it can be trusted (good, fair, poor) and why.
+
+pub mod gwas;
+pub mod pigment;
+pub mod snp;
+pub mod table;
+#[cfg(test)]
+mod tests;
+
+pub use dna_health::classic::Reliability;
+use dna_core::{Build, Format, Genome, Sex};
+use dna_db::Store;
+use dna_health::genes::{GeneInfo, GeneVariant};
+use dna_health::BaseUse;
+use serde::Serialize;
+use std::collections::{BTreeMap, HashSet};
+
+/// Date of the embedded tables (models, single-gene traits, chosen GWAS traits).
+pub const TABLES_VERSION: &str = "2026-11-17";
+
+#[derive(Clone, Debug, Serialize)]
+pub struct TraitsReport {
+    pub chip: bool,
+    pub build: Build,
+    pub sex: Sex,
+    /// Positions deduced by imputation in the analysed genome (0 = normal analysis).
+    pub imputed_positions: u64,
+    pub eye: Option<pigment::Prediction>,
+    pub hair: Option<pigment::Prediction>,
+    /// The 41 HIrisPlex-S SNPs and what the file has of each.
+    pub hirisplex: Vec<pigment::CoverageSnp>,
+    pub traits: Vec<table::TraitResult>,
+    /// Traits of the table whose variant the file does not have.
+    pub traits_missing: Vec<&'static str>,
+    pub gwas: gwas::GwasResult,
+    /// Every gene in the results, with its position and the 1000 Genomes frequencies.
+    pub genes: Vec<GeneInfo>,
+    pub bases_used: Vec<BaseUse>,
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum TraitsError {
+    #[error("database error: {0}")]
+    Sql(#[from] rusqlite::Error),
+}
+
+fn chrom_name(n: u8) -> String {
+    match n {
+        23 => "X".into(),
+        24 => "Y".into(),
+        25 => "MT".into(),
+        n => n.to_string(),
+    }
+}
+
+/// GRCh37 positions the imputation should keep even when it deduces the reference
+/// genotype: without them a missing SNP would be ambiguous (not deduced, or reference).
+pub fn imputation_sites(store: &Store) -> HashSet<(u8, u32)> {
+    let mut s: HashSet<(u8, u32)> = pigment::HIRISPLEX_S.iter().map(|x| (x.chrom, x.pos37)).collect();
+    s.extend(table::TRAITS.iter().map(|t| (t.snp.chrom, t.snp.pos37)));
+    s.extend(gwas::sites37(store));
+    s
+}
+
+pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, TraitsError> {
+    let eye = pigment::eye(g);
+    let hair = pigment::hair(g);
+    let hirisplex = pigment::coverage(g);
+    let (traits, traits_missing) = table::analyse(g);
+    let gwas = gwas::analyse(g, store, lang)?;
+    let genes = gene_infos(g, store, &eye, &hair, &traits, &gwas);
+    let suffix = if g.build == Build::GRCh38 { "grch38" } else { "grch37" };
+    let mut bases_used: Vec<BaseUse> = ["irisplex", "hair_model", "traits_table"].iter().map(|id| BaseUse { id: id.to_string(), version: TABLES_VERSION.into() }).collect();
+    let mut optional = vec!["gwas_catalog".to_string(), "thousand_genomes".to_string(), format!("genes_{suffix}")];
+    match g.build {
+        Build::GRCh36 => optional.push("liftover_grch36".into()),
+        Build::GRCh37 if g.imputed_count() == 0 => optional.push("liftover_grch38".into()),
+        Build::GRCh38 => optional.push("liftover_grch38".into()),
+        _ => {}
+    }
+    if g.imputed_count() > 0 {
+        optional.push("imputation_panel".into());
+    }
+    for id in optional {
+        if store.is_current(&id) {
+            bases_used.push(BaseUse { version: store.installed(&id).map(|i| i.version).unwrap_or_default(), id });
+        }
+    }
+    Ok(TraitsReport {
+        chip: g.format != Format::Vcf,
+        build: g.build,
+        sex: g.sex,
+        imputed_positions: g.imputed_count() as u64,
+        eye,
+        hair,
+        hirisplex,
+        traits,
+        traits_missing,
+        gwas,
+        genes,
+        bases_used,
+    })
+}
+
+fn variant(chrom: u8, pos37: Option<u32>, rsid: i64, reference: String, alternate: String, genotype: String, from: &str) -> GeneVariant {
+    GeneVariant {
+        chrom: chrom_name(chrom),
+        pos: pos37.unwrap_or(0),
+        rsid: Some(rsid),
+        reference,
+        alternate,
+        genotype,
+        from: from.into(),
+        kg: None,
+        gnomad: None,
+    }
+}
+
+/// One card per gene for the 1000 Genomes and RefSeq tabs: the variants of the results
+/// with their frequency in each population, and where the gene is.
+fn gene_infos(
+    g: &Genome,
+    store: &Store,
+    eye: &Option<pigment::Prediction>,
+    hair: &Option<pigment::Prediction>,
+    traits: &[table::TraitResult],
+    gw: &gwas::GwasResult,
+) -> Vec<GeneInfo> {
+    let mut genes: BTreeMap<String, GeneInfo> = BTreeMap::new();
+    let mut add = |gene: &str, v: GeneVariant| {
+        genes
+            .entry(gene.to_string())
+            .or_insert_with(|| GeneInfo { symbol: gene.to_string(), location: None, clingen: vec![], orphanet: vec![], variants: vec![] })
+            .variants
+            .push(v);
+    };
+    for (p, from) in [(eye, "irisplex"), (hair, "hair_model")] {
+        for u in p.iter().flat_map(|p| p.snps.iter()) {
+            if let Some(gt) = &u.genotype {
+                let s = pigment::snp(u.rsid);
+                add(u.gene, variant(s.chrom, Some(s.pos37), u.rsid as i64, s.reference.to_string(), s.alt.to_string(), gt.clone(), from));
+            }
+        }
+    }
+    for t in traits {
+        add(t.gene, variant(t.chrom, Some(t.pos37), t.rsid as i64, t.reference.to_string(), t.alt.to_string(), t.genotype.clone(), "traits_table"));
+    }
+    // Catalogue variants: their GRCh37 position, to look up the frequencies.
+    let lift = store.open("liftover_grch38").ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok());
+    for f in &gw.findings {
+        let Some(c) = dna_core::Chrom::parse(&f.chrom) else { continue };
+        let pos37 = match (g.build, u32::try_from(f.rsid).ok().and_then(|r| g.by_rsid(r))) {
+            (Build::GRCh37, Some(v)) => Some(v.pos),
+            _ => f.pos38.and_then(|p| lift.as_ref()?.map(c.index(), p)).map(|x| x.1),
+        };
+        for gene in &f.genes {
+            add(gene, variant(c.index(), pos37, f.rsid, String::new(), f.allele.clone(), f.genotype.clone(), "gwas_catalog"));
+        }
+    }
+    for gi in genes.values_mut() {
+        gi.variants.sort_by(|a, b| (a.pos, &a.rsid, &a.from).cmp(&(b.pos, &b.rsid, &b.from)));
+        gi.variants.dedup_by(|a, b| a.rsid == b.rsid && a.from == b.from);
+    }
+    // 1000 Genomes: frequencies of the alternative allele of the site that holds the allele.
+    let mut wanted: Vec<(u8, u32)> = genes
+        .values()
+        .flat_map(|g| g.variants.iter())
+        .filter(|v| v.pos > 0)
+        .filter_map(|v| dna_core::Chrom::parse(&v.chrom).map(|c| (c.index(), v.pos)))
+        .collect();
+    wanted.sort();
+    wanted.dedup();
+    if let Ok(Some(t)) = store.table("thousand_genomes") {
+        let recs = t.lookup(&wanted).unwrap_or_default();
+        for gi in genes.values_mut() {
+            for v in &mut gi.variants {
+                let Some(c) = dna_core::Chrom::parse(&v.chrom) else { continue };
+                let code = dna_db::postable::base_code(&v.alternate);
+                let hit = recs.iter().find(|r| r.chrom == c.index() && r.pos == v.pos && (Some(r.alt) == code || (v.reference.is_empty() && Some(r.reference) == code)));
+                if let Some(r) = hit {
+                    v.reference = dna_db::postable::code_base(r.reference).to_string();
+                    v.alternate = dna_db::postable::code_base(r.alt).to_string();
+                    v.kg = Some(r.values.clone());
+                }
+            }
+        }
+    }
+    let suffix = if g.build == Build::GRCh38 { "grch38" } else { "grch37" };
+    if let Some(conn) = store.open(&format!("genes_{suffix}")).ok().flatten() {
+        if let Ok(idx) = dna_db::genes::GeneIndex::load(&conn) {
+            for gi in genes.values_mut() {
+                gi.location = idx.locate(&gi.symbol).map(|(c, s, e)| (chrom_name(c), s, e));
+            }
+        }
+    }
+    genes.into_values().collect()
+}

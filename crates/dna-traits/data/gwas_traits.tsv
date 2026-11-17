@@ -1,0 +1,55 @@
+# Traits of the GWAS Catalog shown in the traits section: ontology term, group, category, English name.
+# A row of the catalogue is used only when every term it maps to is listed here (so "melanoma, hair colour" is left out).
+OBA_0002313	hair_color	pigmentation	Hair colour
+EFO_0003924	hair_color	pigmentation	Hair colour
+OBA_VT0002095	skin_pigmentation	pigmentation	Skin pigmentation
+EFO_0009764	eye_color	pigmentation	Eye colour
+EFO_0003949	eye_color	pigmentation	Eye colour
+EFO_0004279	tanning	pigmentation	Tanning
+MONDO_0005326	sunburn	pigmentation	Sunburn
+MONDO_0005434	sun_sensitivity	pigmentation	Skin sensitivity to the sun
+EFO_0003963	freckles	pigmentation	Freckles
+OBA_2045282	facial_pigmentation	pigmentation	Pigmented spots on the face
+EFO_0004632	nevus_count	pigmentation	Number of moles
+EFO_0007825	balding	hair	Baldness
+OBA_VT0000367	hair_shape	hair	Hair shape (straight or curly)
+EFO_0005038	hair_shape	hair	Hair shape (straight or curly)
+OBA_0003493	hair_shape	hair	Hair shape (straight or curly)
+OBA_2050112	facial_hair	hair	Beard thickness
+EFO_0007667	earlobe	body	Attached earlobe
+HP_0009907	earlobe	body	Attached earlobe
+EFO_0007666	lobe_size	body	Earlobe size
+EFO_0007665	ear_protrusion	body	Protruding ears
+EFO_0007664	ear_shape	body	Ear shape
+OBA_VT0002233	nose_shape	body	Nose shape
+OBA_2050101	chin_shape	body	Chin shape
+OBA_VT0003769	lip_shape	body	Lip shape
+HP_0009762	wrinkles	body	Facial wrinkles
+EFO_0009902	handedness	body	Left- or right-handedness
+EFO_0006941	grip_strength	body	Hand grip strength
+EFO_0007818	endurance	body	Physical endurance
+EFO_0007888	voice_drop	body	Age at voice breaking
+EFO_0006781	coffee	food	Coffee consumption
+EFO_0004330	coffee	food	Coffee consumption
+EFO_0006782	coffee	food	Coffee consumption
+EFO_0021177	caffeine_level	food	Caffeine in blood
+EFO_0010091	tea	food	Tea consumption
+OBA_1000840	alcohol	food	Alcohol consumption
+EFO_0004329	alcohol	food	Alcohol consumption
+EFO_0010092	bitter_drinks	food	Bitter drinks
+EFO_0010089	bitter_drinks	food	Bitter drinks
+EFO_0010093	bitter_drinks	food	Bitter drinks
+EFO_0010090	sweet_drinks	food	Sweet drinks
+HP_0031284	flushing	food	Facial flushing
+EFO_0010156	sweet_liking	senses	Liking for sweet food
+GO_0050913	bitter_taste	senses	Bitter taste perception
+GO_0050916	sweet_taste	senses	Sweet taste perception
+GO_0050909	taste	senses	Taste perception
+GO_0007608	smell	senses	Sense of smell
+EFO_0006928	motion_sickness	senses	Motion sickness
+EFO_0008328	chronotype	sleep	Chronotype (morning or evening person)
+OBA_2040171	sleep_duration	sleep	Sleep duration
+OBA_2040172	sleep_latency	sleep	Time to fall asleep
+EFO_0007875	daytime_sleepiness	sleep	Daytime sleepiness
+EFO_0004807	short_sleep	sleep	Short sleep
+EFO_0008341	snoring	sleep	Snoring

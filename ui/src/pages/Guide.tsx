@@ -32,6 +32,9 @@ export const TOPICS = [
   "recommendation_strength",
   "evidence_levels",
   "not_diagnosis",
+  "trait_models",
+  "gwas",
+  "effect_size",
 ] as const;
 
 export default function GuidePage() {

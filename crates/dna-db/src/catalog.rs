@@ -36,6 +36,8 @@ pub enum Kind {
     Imputation,
     /// How genes change the response to medicines (pharmacogenomics).
     Pharmacogenomics,
+    /// Published associations between variants and traits (genome-wide studies).
+    Associations,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
@@ -57,6 +59,8 @@ pub enum Importer {
     ClinPgxClinical,
     /// DPWG guidelines, from the ClinPGx guideline annotations (zip with JSON files).
     Dpwg,
+    /// NHGRI-EBI GWAS Catalog associations (zip with one tab-separated file).
+    GwasCatalog,
 }
 
 impl Importer {
@@ -73,6 +77,7 @@ impl Importer {
             Importer::Cpic => 1,
             Importer::ClinPgxClinical => 1,
             Importer::Dpwg => 1,
+            Importer::GwasCatalog => 1,
         }
     }
 
@@ -194,7 +199,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "thousand_genomes",
         kind: Kind::Frequencies,
-        used_in: &[Section::Health, Section::Drugs],
+        used_in: &[Section::Health, Section::Drugs, Section::Traits],
         later_in: &[Section::Ancestry, Section::Polygenic],
         name: "1000 Genomes",
         publisher: "International Genome Sample Resource",
@@ -252,8 +257,8 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "imputation_panel",
         kind: Kind::Imputation,
-        used_in: &[Section::Health, Section::Drugs],
-        later_in: &[Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Traits],
+        later_in: &[Section::Polygenic, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
         name: "1000 Genomes phased haplotypes",
         publisher: "International Genome Sample Resource",
         url: PANEL_PARTS[0],
@@ -340,14 +345,35 @@ pub const SOURCES: &[Source] = &[
     orphanet("orphanet_nl", "nl", "https://www.orphadata.com/data/xml/nl_product1.xml"),
     orphanet("orphanet_pt", "pt", "https://www.orphadata.com/data/xml/pt_product1.xml"),
     orphanet("orphanet_pl", "pl", "https://www.orphadata.com/data/xml/pl_product1.xml"),
+    Source {
+        id: "gwas_catalog",
+        kind: Kind::Associations,
+        used_in: &[Section::Traits],
+        later_in: &[],
+        name: "NHGRI-EBI GWAS Catalog",
+        publisher: "EMBL-EBI and the U.S. National Human Genome Research Institute",
+        url: "https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/gwas-catalog-associations_ontology-annotated-full.zip",
+        md5_url: None,
+        homepage: "https://www.ebi.ac.uk/gwas/",
+        licence: "EMBL-EBI Terms of Use",
+        licence_note: None,
+        approx_download_mb: 73,
+        approx_disk_mb: 260,
+        importer: Importer::GwasCatalog,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: None,
+        language: None,
+        parts: &[],
+    },
 ];
 
 const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Source {
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health, Section::Drugs],
-        later_in: &[Section::Traits, Section::History, Section::Archaic],
+        used_in: &[Section::Health, Section::Drugs, Section::Traits],
+        later_in: &[Section::History, Section::Archaic],
         name: "NCBI RefSeq genes",
         publisher: "NCBI RefSeq, via UCSC Genome Browser",
         url,
@@ -371,8 +397,8 @@ const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: 
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health, Section::Drugs],
-        later_in: &[Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Traits],
+        later_in: &[Section::Polygenic, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
         name: "UCSC liftOver chains",
         publisher: "UCSC Genome Browser",
         url,
