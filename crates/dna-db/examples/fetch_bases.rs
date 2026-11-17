@@ -1,8 +1,10 @@
 //! Development tool: download and process databases in the background, independently of
 //! the app, into the same data folder (and each database's own folder). Resumes partial
-//! downloads. Writes one line of progress per database to `<data>/downloads/<id>.progress`
-//! and a log to `<data>/downloads/fetch.log`. To stop one, create `<id>.stop` in the same
-//! folder as its progress file.
+//! downloads, and checks every part before processing (see `download::fetch_url`); parts
+//! finished in an earlier run are checked again at the start. Writes one line of progress
+//! per database to `<data>/downloads/<id>.progress` and a log to
+//! `<data>/downloads/fetch.log`. To stop one, create `<id>.stop` in the same folder as its
+//! progress file.
 //!
 //! fetch_bases <data dir> <id> [id...]
 
@@ -51,11 +53,19 @@ async fn run(store: Store, id: String) {
     let urls: Vec<(&str, Option<&str>)> =
         if src.parts.is_empty() { vec![(src.url, src.md5_url)] } else { src.parts.iter().map(|u| (*u, None)).collect() };
     let total = src.approx_download_mb as u64 * 1_000_000;
-    let mut dests = Vec::new();
+    let dests: Vec<_> = (0..urls.len())
+        .map(|n| if src.parts.is_empty() { store.download_path(&id) } else { store.download_part_path(&id, n) })
+        .collect();
+    // Parts finished in an earlier run: a damaged one is downloaded again.
+    phase(&store, &id, "download", None);
+    let earlier: Vec<_> = dests.iter().zip(&urls).map(|(d, (u, m))| (d.clone(), *u, *m)).collect();
+    for (n, why) in download::damaged(&earlier).await {
+        log(&store, &format!("{id}: part {} of {} was damaged ({why}), downloading it again", n + 1, urls.len()));
+        let _ = std::fs::remove_file(&dests[n]);
+    }
     let mut finished = 0u64;
     for (n, (url, md5)) in urls.iter().enumerate() {
-        let dest = if src.parts.is_empty() { store.download_path(&id) } else { store.download_part_path(&id, n) };
-        dests.push(dest.clone());
+        let dest = dests[n].clone();
         if dest.exists() {
             finished += std::fs::metadata(&dest).map(|m| m.len()).unwrap_or(0);
             continue;
@@ -109,13 +119,16 @@ async fn run(store: Store, id: String) {
                         phase(&store, &id, "error", Some(e.to_string()));
                         return;
                     }
-                    // Network hiccup: wait and resume from where it was.
-                    tokio::time::sleep(std::time::Duration::from_secs(30)).await;
+                    // A damaged file was deleted: again from zero at once. A network
+                    // hiccup: wait and resume from where it was.
+                    if !matches!(e, download::DownloadError::Corrupt(_) | download::DownloadError::Checksum) {
+                        tokio::time::sleep(std::time::Duration::from_secs(30)).await;
+                    }
                 }
             }
         }
         finished += std::fs::metadata(&dest).map(|m| m.len()).unwrap_or(0);
-        log(&store, &format!("{id}: part {} of {} downloaded", n + 1, urls.len()));
+        log(&store, &format!("{id}: part {} of {} downloaded and checked", n + 1, urls.len()));
     }
     phase(&store, &id, "processing", None);
     log(&store, &format!("{id}: processing"));

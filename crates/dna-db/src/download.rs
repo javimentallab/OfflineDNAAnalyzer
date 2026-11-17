@@ -1,15 +1,25 @@
-//! Downloads from the original sources: resumable, checked with MD5 when the source
-//! publishes one. This and the version check are the only network access.
+//! Downloads from the original sources: resumable, and checked before they count as
+//! finished: with MD5 when the source publishes one, otherwise, for compressed files, by
+//! decompressing them whole (see `integrity`). This and the version check are the only
+//! network access.
+//!
+//! Resuming: `<dest>.part` holds what has arrived and `<dest>.partinfo` the ETag or date
+//! of the file it comes from. Every attempt puts what it received on the disk and closes
+//! the file before it ends, so the next one measures the real size. The next one asks
+//! for the rest with `Range` (and `If-Range`, so a file changed on the server starts
+//! again from zero) and keeps the answer only if its `Content-Range` starts exactly where
+//! the `.part` ends; otherwise it starts again from zero.
 
 use crate::catalog::{Source, VersionProbe};
 use futures_util::StreamExt;
 use md5::{Digest, Md5};
-use std::path::Path;
-use tokio::io::AsyncWriteExt;
+use reqwest::header;
+use std::path::{Path, PathBuf};
+use tokio::io::{AsyncSeekExt, AsyncWriteExt};
 
 #[derive(Debug, thiserror::Error)]
 pub enum DownloadError {
-    #[error("network error: {0}")]
+    #[error("network error: {}", with_causes(.0))]
     Net(#[from] reqwest::Error),
     #[error("disk error: {0}")]
     Io(#[from] std::io::Error),
@@ -17,8 +27,36 @@ pub enum DownloadError {
     Status(u16),
     #[error("the downloaded file is damaged (MD5 does not match)")]
     Checksum,
+    #[error("the downloaded file is damaged ({0})")]
+    Corrupt(String),
+    #[error("the server sent {got} bytes of {expected}")]
+    Size { got: u64, expected: u64 },
     #[error("cancelled")]
     Cancelled,
+}
+
+impl DownloadError {
+    /// Worth another attempt: the network, or a damaged file that was deleted.
+    pub fn retryable(&self) -> bool {
+        match self {
+            DownloadError::Net(_) | DownloadError::Checksum | DownloadError::Corrupt(_) | DownloadError::Size { .. } => true,
+            DownloadError::Status(s) => *s >= 500 || *s == 408 || *s == 429,
+            DownloadError::Io(_) | DownloadError::Cancelled => false,
+        }
+    }
+}
+
+/// reqwest says only "error decoding response body" for any failure while the body
+/// arrives; the reason (connection reset, early end...) is in its sources.
+fn with_causes(e: &reqwest::Error) -> String {
+    let mut s = e.to_string();
+    let mut cause = std::error::Error::source(e);
+    while let Some(c) = cause {
+        s.push_str(": ");
+        s.push_str(&c.to_string());
+        cause = c.source();
+    }
+    s
 }
 
 pub fn client() -> reqwest::Client {
@@ -96,7 +134,8 @@ pub async fn fetch(
     fetch_url(c, s.url, s.md5_url, dest, on_progress, cancelled).await
 }
 
-/// Download one URL into `dest`, resuming a previous partial file.
+/// Download one URL into `dest`, resuming a previous partial file. `dest` appears only
+/// when the download is complete and has passed its checks; a damaged one is deleted.
 pub async fn fetch_url(
     c: &reqwest::Client,
     url: &str,
@@ -106,44 +145,8 @@ pub async fn fetch_url(
     cancelled: impl Fn() -> bool,
 ) -> Result<(), DownloadError> {
     let part = dest.with_extension("part");
-    let mut have = tokio::fs::metadata(&part).await.map(|m| m.len()).unwrap_or(0);
-    let mut req = c.get(url);
-    if have > 0 {
-        req = req.header(reqwest::header::RANGE, format!("bytes={have}-"));
-    }
-    let resp = req.send().await?;
-    let status = resp.status();
-    if status.as_u16() == 416 {
-        // Already complete.
-    } else if !status.is_success() {
-        return Err(DownloadError::Status(status.as_u16()));
-    }
-    let resumed = status.as_u16() == 206;
-    if !resumed {
-        have = 0;
-    }
-    let total = resp.content_length().map(|l| l + have);
-    let mut file = if resumed {
-        tokio::fs::OpenOptions::new().append(true).open(&part).await?
-    } else {
-        tokio::fs::File::create(&part).await?
-    };
-    if status.as_u16() != 416 {
-        let mut stream = resp.bytes_stream();
-        let mut done = have;
-        while let Some(chunk) = stream.next().await {
-            if cancelled() {
-                file.flush().await?;
-                return Err(DownloadError::Cancelled);
-            }
-            let chunk = chunk?;
-            file.write_all(&chunk).await?;
-            done += chunk.len() as u64;
-            on_progress(Progress { done, total });
-        }
-    }
-    file.flush().await?;
-    drop(file);
+    let info = dest.with_extension("partinfo");
+    receive(c, url, &part, &info, &mut on_progress, &cancelled).await?;
 
     if let Some(md5_url) = md5_url {
         let expected = c.get(md5_url).send().await?.error_for_status()?.text().await?;
@@ -151,12 +154,208 @@ pub async fn fetch_url(
         let part2 = part.clone();
         let got = tokio::task::spawn_blocking(move || md5_of(&part2)).await.expect("md5 task")?;
         if got != expected {
-            let _ = tokio::fs::remove_file(&part).await;
+            discard(&part, &info).await;
             return Err(DownloadError::Checksum);
         }
+    } else if let Err(why) = check_blocking(part.clone(), url.to_string()).await {
+        discard(&part, &info).await;
+        return Err(DownloadError::Corrupt(why));
     }
     tokio::fs::rename(&part, dest).await?;
+    let _ = tokio::fs::remove_file(&info).await;
     Ok(())
+}
+
+/// Check downloads finished in an earlier run before they are used: those without MD5
+/// are decompressed whole (those with MD5 passed it before they got their name). Runs a
+/// few files at once; each BGZF file already uses every core. Returns the index and the
+/// reason of each damaged one; deleting it is up to the caller.
+pub async fn damaged(files: &[(PathBuf, &str, Option<&str>)]) -> Vec<(usize, String)> {
+    let gate = std::sync::Arc::new(tokio::sync::Semaphore::new(4));
+    let mut tasks = Vec::new();
+    for (n, (path, url, md5)) in files.iter().enumerate() {
+        if md5.is_some() || !path.exists() {
+            continue;
+        }
+        let gate = gate.clone();
+        let (path, url) = (path.clone(), url.to_string());
+        let task = tokio::spawn(async move {
+            let _permit = gate.acquire_owned().await;
+            check_blocking(path, url).await
+        });
+        tasks.push((n, task));
+    }
+    let mut bad = Vec::new();
+    for (n, t) in tasks {
+        match t.await {
+            Ok(Ok(())) => {}
+            Ok(Err(why)) => bad.push((n, why)),
+            Err(e) => bad.push((n, e.to_string())),
+        }
+    }
+    bad
+}
+
+async fn check_blocking(path: PathBuf, url: String) -> Result<(), String> {
+    tokio::task::spawn_blocking(move || crate::integrity::check(&path, &url)).await.unwrap_or_else(|e| Err(e.to_string()))
+}
+
+async fn discard(part: &Path, info: &Path) {
+    let _ = tokio::fs::remove_file(part).await;
+    let _ = tokio::fs::remove_file(info).await;
+}
+
+/// Bring `part` up to the whole file.
+async fn receive(
+    c: &reqwest::Client,
+    url: &str,
+    part: &Path,
+    info: &Path,
+    on_progress: &mut impl FnMut(Progress),
+    cancelled: &impl Fn() -> bool,
+) -> Result<(), DownloadError> {
+    // A second round, from zero, when what is on disk cannot be continued.
+    for _ in 0..2 {
+        let have = tokio::fs::metadata(part).await.map(|m| m.len()).unwrap_or(0);
+        // No compression on the way: the bytes must be those of the file, so that a
+        // range of them continues the `.part`.
+        let mut req = c.get(url).header(header::ACCEPT_ENCODING, "identity");
+        if have > 0 {
+            req = req.header(header::RANGE, format!("bytes={have}-"));
+            if let Ok(v) = tokio::fs::read_to_string(info).await
+                && !v.trim().is_empty()
+            {
+                req = req.header(header::IF_RANGE, v.trim());
+            }
+        }
+        let resp = req.send().await?;
+        let status = resp.status().as_u16();
+        let (start, total) = match status {
+            200 => (0, resp.content_length()),
+            206 => match content_range(resp.headers()) {
+                Some(ContentRange { start, total }) if start == have && have > 0 => (have, total),
+                // Another range than the one asked for: not trusted, start again.
+                _ => {
+                    discard(part, info).await;
+                    continue;
+                }
+            },
+            416 => {
+                // Nothing left to send: finished if the server's size is what is on disk
+                // (the checks follow); otherwise the `.part` is longer than the file.
+                let total = content_range(resp.headers()).and_then(|r| r.total);
+                if have > 0 && total == Some(have) {
+                    return Ok(());
+                }
+                discard(part, info).await;
+                continue;
+            }
+            _ => return Err(DownloadError::Status(status)),
+        };
+        if start == 0 {
+            // Remember which file this is, for `If-Range` when resuming.
+            match validator(resp.headers()) {
+                Some(v) => tokio::fs::write(info, v).await?,
+                None => {
+                    let _ = tokio::fs::remove_file(info).await;
+                }
+            }
+        }
+        return write_body(resp, part, start, total, on_progress, cancelled).await;
+    }
+    Err(DownloadError::Corrupt("the server does not resume this file consistently".into()))
+}
+
+/// Write the body at `start`, and leave it on the disk whatever happens.
+async fn write_body(
+    resp: reqwest::Response,
+    part: &Path,
+    start: u64,
+    total: Option<u64>,
+    on_progress: &mut impl FnMut(Progress),
+    cancelled: &impl Fn() -> bool,
+) -> Result<(), DownloadError> {
+    let mut file = open_for_writing(part, start == 0).await?;
+    if start > 0 {
+        let len = file.metadata().await?.len();
+        if len != start {
+            return Err(DownloadError::Io(std::io::Error::other(format!(
+                "the partial file changed while resuming ({len} bytes instead of {start})"
+            ))));
+        }
+        file.seek(std::io::SeekFrom::Start(start)).await?;
+    }
+    let mut w = tokio::io::BufWriter::with_capacity(1 << 20, file);
+    let mut done = start;
+    let received = async {
+        let mut stream = resp.bytes_stream();
+        while let Some(chunk) = stream.next().await {
+            if cancelled() {
+                return Err(DownloadError::Cancelled);
+            }
+            let chunk = chunk?;
+            w.write_all(&chunk).await?;
+            done += chunk.len() as u64;
+            on_progress(Progress { done, total });
+        }
+        Ok(())
+    }
+    .await;
+    // Also after a cut or a cancel: wait for every write in flight, put it on the disk
+    // and close the file, so that the next attempt measures what is really there.
+    let saved = async {
+        w.flush().await?;
+        let file = w.into_inner();
+        file.sync_all().await
+    }
+    .await;
+    received?;
+    saved?;
+    if let Some(expected) = total
+        && done != expected
+    {
+        if done > expected {
+            let _ = tokio::fs::remove_file(part).await;
+        }
+        return Err(DownloadError::Size { got: done, expected });
+    }
+    Ok(())
+}
+
+async fn open_for_writing(part: &Path, fresh: bool) -> std::io::Result<tokio::fs::File> {
+    let mut o = tokio::fs::OpenOptions::new();
+    o.write(true).create(true).truncate(fresh);
+    // One writer only: a second download of the same file (the app and the background
+    // tool at once) fails here instead of mixing its bytes in. Readers are allowed.
+    #[cfg(windows)]
+    o.share_mode(0x1);
+    o.open(part).await
+}
+
+struct ContentRange {
+    start: u64,
+    total: Option<u64>,
+}
+
+/// `Content-Range: bytes 500-999/1000` or `bytes */1000`.
+fn content_range(h: &header::HeaderMap) -> Option<ContentRange> {
+    let v = h.get(header::CONTENT_RANGE)?.to_str().ok()?.trim();
+    let v = v.strip_prefix("bytes")?.trim_start();
+    let (range, total) = v.split_once('/')?;
+    let total = total.trim().parse().ok();
+    if range.trim() == "*" {
+        return Some(ContentRange { start: u64::MAX, total });
+    }
+    let (a, b) = range.split_once('-')?;
+    let start: u64 = a.trim().parse().ok()?;
+    let end: u64 = b.trim().parse().ok()?;
+    (end >= start).then_some(ContentRange { start, total })
+}
+
+/// A strong ETag, or else the date: what `If-Range` accepts.
+fn validator(h: &header::HeaderMap) -> Option<String> {
+    let get = |k: header::HeaderName| h.get(k).and_then(|v| v.to_str().ok()).map(str::to_string);
+    get(header::ETAG).filter(|e| !e.starts_with("W/")).or_else(|| get(header::LAST_MODIFIED))
 }
 
 fn md5_of(p: &Path) -> std::io::Result<String> {
@@ -184,5 +383,167 @@ mod tests {
             Some("2026-11-08")
         );
         assert_eq!(http_date_to_iso("Mon, 09 Nov 2026 15:02:07 GMT"), "2026-11-09");
+    }
+
+    use crate::testserver::{noise, serve, Act};
+    use std::io::Write;
+
+    fn gz(data: &[u8]) -> Vec<u8> {
+        let mut e = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
+        e.write_all(data).unwrap();
+        e.finish().unwrap()
+    }
+
+    /// Download as the callers do: again while the error is worth another attempt.
+    async fn get(url: &str, dest: &Path) -> Result<usize, DownloadError> {
+        let c = client();
+        let mut tries = 0;
+        loop {
+            tries += 1;
+            match fetch_url(&c, url, None, dest, |_| {}, || false).await {
+                Ok(()) => return Ok(tries),
+                Err(e) if e.retryable() && tries < 8 => {}
+                Err(e) => return Err(e),
+            }
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn resumes_after_cuts() {
+        let data = gz(&noise(3_000_000, 1));
+        for plan in [
+            vec![Act::Cut(1)],
+            vec![Act::Cut(16_384)],
+            vec![Act::Cut(1_300_001), Act::Cut(5), Act::Cut(777_777)],
+            // A server that ignores the range sends the whole file again.
+            vec![Act::Cut(2_000_000), Act::IgnoreRange],
+        ] {
+            let srv = serve(data.clone(), plan.clone());
+            let dir = tempfile::tempdir().unwrap();
+            let dest = dir.path().join("x.download");
+            let tries = get(&srv.url, &dest).await.unwrap();
+            assert_eq!(std::fs::read(&dest).unwrap(), data, "{plan:?}");
+            let cuts = plan.iter().filter(|a| matches!(a, Act::Cut(_))).count();
+            assert_eq!(tries, cuts + 1);
+            assert!(!dest.with_extension("part").exists() && !dest.with_extension("partinfo").exists());
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn another_range_starts_again() {
+        let data = gz(&noise(3_000_000, 2));
+        let srv = serve(data.clone(), vec![Act::Cut(2_000_000), Act::StartEarlier(1000)]);
+        let dir = tempfile::tempdir().unwrap();
+        let dest = dir.path().join("x.download");
+        get(&srv.url, &dest).await.unwrap();
+        assert_eq!(std::fs::read(&dest).unwrap(), data);
+        // Asked from 2 000 000, got another range, asked for everything.
+        assert_eq!(*srv.asked.lock().unwrap(), vec![None, Some(2_000_000), None]);
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn leftover_part_complete_or_too_long() {
+        let data = gz(&noise(500_000, 3));
+        // Complete but not yet renamed: 416, checked, kept, nothing downloaded again.
+        let srv = serve(data.clone(), vec![]);
+        let dir = tempfile::tempdir().unwrap();
+        let dest = dir.path().join("x.download");
+        std::fs::write(dest.with_extension("part"), &data).unwrap();
+        get(&srv.url, &dest).await.unwrap();
+        assert_eq!(std::fs::read(&dest).unwrap(), data);
+        assert_eq!(*srv.asked.lock().unwrap(), vec![Some(data.len() as u64)]);
+        // Longer than the file: thrown away and downloaded from zero.
+        let srv = serve(data.clone(), vec![]);
+        let dest = dir.path().join("y.download");
+        let mut long = data.clone();
+        long.extend_from_slice(&data[..1000]);
+        std::fs::write(dest.with_extension("part"), &long).unwrap();
+        get(&srv.url, &dest).await.unwrap();
+        assert_eq!(std::fs::read(&dest).unwrap(), data);
+        assert_eq!(*srv.asked.lock().unwrap(), vec![Some(long.len() as u64), None]);
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn file_changed_on_the_server() {
+        let old = gz(&noise(2_000_000, 4));
+        let new = gz(&noise(2_000_000, 5));
+        let srv = serve(old, vec![Act::Cut(1_000_000)]);
+        let dir = tempfile::tempdir().unwrap();
+        let dest = dir.path().join("x.download");
+        let c = client();
+        assert!(fetch_url(&c, &srv.url, None, &dest, |_| {}, || false).await.is_err());
+        assert_eq!(std::fs::read_to_string(dest.with_extension("partinfo")).unwrap(), "\"v1\"");
+        // A new version appears before the resume: If-Range makes the server send it whole.
+        *srv.data.lock().unwrap() = new.clone();
+        *srv.etag.lock().unwrap() = "\"v2\"".into();
+        get(&srv.url, &dest).await.unwrap();
+        assert_eq!(std::fs::read(&dest).unwrap(), new);
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn damaged_download_is_deleted_and_fetched_again() {
+        let good = gz(&noise(1_000_000, 6));
+        let mut bad = good.clone();
+        bad[600_000] ^= 0x20;
+        let srv = serve(bad, vec![]);
+        let dir = tempfile::tempdir().unwrap();
+        let dest = dir.path().join("x.download");
+        let c = client();
+        let e = fetch_url(&c, &srv.url, None, &dest, |_| {}, || false).await.unwrap_err();
+        assert!(matches!(e, DownloadError::Corrupt(_)) && e.retryable(), "{e}");
+        assert!(!dest.exists() && !dest.with_extension("part").exists());
+        // The next attempt starts from zero and gets the good file.
+        *srv.data.lock().unwrap() = good.clone();
+        get(&srv.url, &dest).await.unwrap();
+        assert_eq!(std::fs::read(&dest).unwrap(), good);
+        assert_eq!(*srv.asked.lock().unwrap(), vec![None, None]);
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn finished_parts_are_checked() {
+        let dir = tempfile::tempdir().unwrap();
+        let good = gz(&noise(300_000, 7));
+        let mut bad = good.clone();
+        bad[100_000] ^= 1;
+        let (a, b, c) = (dir.path().join("a.0.download"), dir.path().join("a.1.download"), dir.path().join("a.2.download"));
+        std::fs::write(&a, &good).unwrap();
+        std::fs::write(&b, &bad).unwrap();
+        std::fs::write(&c, &bad).unwrap();
+        let files = vec![
+            (a, "https://x/chr1.vcf.gz", None),
+            (b, "https://x/chr2.vcf.gz", None),
+            // With MD5: checked before it got its name.
+            (c, "https://x/chr3.vcf.gz", Some("https://x/chr3.vcf.gz.md5")),
+            (dir.path().join("missing"), "https://x/chr4.vcf.gz", None),
+        ];
+        let bad: Vec<usize> = damaged(&files).await.into_iter().map(|(n, _)| n).collect();
+        assert_eq!(bad, vec![1]);
+    }
+
+    #[cfg(windows)]
+    #[tokio::test(flavor = "multi_thread")]
+    async fn one_writer_at_a_time() {
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join("x.part");
+        let first = open_for_writing(&p, true).await.unwrap();
+        assert!(open_for_writing(&p, false).await.is_err());
+        // Reading (the size, a check) is still possible.
+        assert!(std::fs::metadata(&p).is_ok());
+        drop(first);
+        assert!(open_for_writing(&p, false).await.is_ok());
+    }
+
+    #[test]
+    fn content_ranges() {
+        let mut h = header::HeaderMap::new();
+        h.insert(header::CONTENT_RANGE, "bytes 500000000-946995711/946995712".parse().unwrap());
+        let r = content_range(&h).unwrap();
+        assert_eq!((r.start, r.total), (500_000_000, Some(946_995_712)));
+        h.insert(header::CONTENT_RANGE, "bytes */946995712".parse().unwrap());
+        assert_eq!(content_range(&h).unwrap().total, Some(946_995_712));
+        h.insert(header::CONTENT_RANGE, "bytes 5-9/*".parse().unwrap());
+        assert_eq!(content_range(&h).unwrap().total, None);
+        h.insert(header::CONTENT_RANGE, "bytes 9-5/10".parse().unwrap());
+        assert!(content_range(&h).is_none());
     }
 }

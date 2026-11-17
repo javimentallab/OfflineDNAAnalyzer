@@ -8,6 +8,7 @@ pub mod genes;
 pub mod postable;
 pub mod download;
 pub mod import;
+pub mod integrity;
 pub mod liftover;
 pub mod panel;
 pub mod pgs;
@@ -16,6 +17,8 @@ pub mod clinvar_history;
 pub mod genetic_map;
 pub mod archaic;
 pub mod gwas;
+#[cfg(test)]
+mod testserver;
 
 pub use catalog::{Kind, Section, Source, SOURCES};
 pub use store::{Installed, Store};

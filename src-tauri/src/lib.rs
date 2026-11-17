@@ -355,41 +355,67 @@ async fn run_install(app: &AppHandle, store: &Store, src: &'static dna_db::Sourc
     let urls: Vec<(&str, Option<&str>)> =
         if src.parts.is_empty() { vec![(src.url, src.md5_url)] } else { src.parts.iter().map(|u| (*u, None)).collect() };
     let total_estimate = src.approx_download_mb as u64 * 1_000_000;
-    let mut dests = Vec::new();
+    let dests: Vec<PathBuf> = (0..urls.len())
+        .map(|n| if src.parts.is_empty() { store.download_path(src.id) } else { store.download_part_path(src.id, n) })
+        .collect();
+    // A finished download (renamed only after it completed and passed its checks) is not
+    // fetched again, only the processing is repeated. One left by an earlier run is checked
+    // again first, and downloaded again if it is damaged.
+    let _ = app.emit("base-progress", BaseProgress { id: id.clone(), phase: "download", done: 0, total: None, error: None });
+    let earlier: Vec<_> = dests.iter().zip(&urls).map(|(d, (u, m))| (d.clone(), *u, *m)).collect();
+    for (n, _why) in download::damaged(&earlier).await {
+        let _ = std::fs::remove_file(&dests[n]);
+    }
     let mut finished = 0u64;
+    let several = !src.parts.is_empty();
     for (n, (url, md5)) in urls.iter().enumerate() {
-        let dest = if src.parts.is_empty() { store.download_path(src.id) } else { store.download_part_path(src.id, n) };
-        dests.push(dest.clone());
-        // A finished download (renamed only after it completed and passed its checks) is
-        // not fetched again: only the processing is repeated.
+        let dest = &dests[n];
         if dest.exists() {
-            finished += std::fs::metadata(&dest).map(|m| m.len()).unwrap_or(0);
+            finished += std::fs::metadata(dest).map(|m| m.len()).unwrap_or(0);
             continue;
         }
-        let mut last = std::time::Instant::now();
-        let cancel_dl = cancel.clone();
-        let several = !src.parts.is_empty();
-        download::fetch_url(
-            &c,
-            url,
-            *md5,
-            &dest,
-            |p| {
-                if last.elapsed().as_millis() > 200 {
-                    last = std::time::Instant::now();
-                    let (done, total) = if several { (finished + p.done, Some(total_estimate)) } else { (p.done, p.total) };
-                    let _ = app.emit("base-progress", BaseProgress { id: id.clone(), phase: "download", done, total, error: None });
+        // A network cut resumes where it stopped; a damaged file was deleted and starts
+        // again from zero. Both count as attempts.
+        let mut attempts = 0;
+        loop {
+            let mut last = std::time::Instant::now();
+            let cancel_dl = cancel.clone();
+            let r = download::fetch_url(
+                &c,
+                url,
+                *md5,
+                dest,
+                |p| {
+                    if last.elapsed().as_millis() > 200 {
+                        last = std::time::Instant::now();
+                        let (done, total) = if several { (finished + p.done, Some(total_estimate)) } else { (p.done, p.total) };
+                        let _ = app.emit("base-progress", BaseProgress { id: id.clone(), phase: "download", done, total, error: None });
+                    }
+                },
+                move || cancel_dl.load(Ordering::Relaxed),
+            )
+            .await;
+            match r {
+                Ok(()) => break,
+                Err(e) if e.retryable() && attempts < 5 => {
+                    attempts += 1;
+                    for _ in 0..20 {
+                        if cancel.load(Ordering::Relaxed) {
+                            return Err(UiError::new("cancelled", ""));
+                        }
+                        tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+                    }
                 }
-            },
-            move || cancel_dl.load(Ordering::Relaxed),
-        )
-        .await
-        .map_err(|e| match e {
-            download::DownloadError::Cancelled => UiError::new("cancelled", ""),
-            download::DownloadError::Checksum => UiError::new("checksum", e),
-            _ => UiError::new("network", e),
-        })?;
-        finished += std::fs::metadata(&dest).map(|m| m.len()).unwrap_or(0);
+                Err(e) => {
+                    return Err(match e {
+                        download::DownloadError::Cancelled => UiError::new("cancelled", ""),
+                        download::DownloadError::Checksum | download::DownloadError::Corrupt(_) => UiError::new("checksum", e),
+                        _ => UiError::new("network", e),
+                    })
+                }
+            }
+        }
+        finished += std::fs::metadata(dest).map(|m| m.len()).unwrap_or(0);
     }
     let _ = app.emit("base-progress", BaseProgress { id: id.clone(), phase: "import", done: 0, total: None, error: None });
     let app2 = app.clone();

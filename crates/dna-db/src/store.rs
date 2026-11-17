@@ -180,14 +180,16 @@ impl Store {
         let mut m = self.manifest();
         m.bases.remove(id);
         self.save(&m)?;
-        for p in [self.db_path(id), self.table_path(id), self.sidecar_path(id), self.download_path(id), self.download_path(id).with_extension("part"), crate::clinvar_history::previous_path(self, id)] {
+        let dl = self.download_path(id);
+        for p in [self.db_path(id), self.table_path(id), self.sidecar_path(id), dl.clone(), dl.with_extension("part"), dl.with_extension("partinfo"), crate::clinvar_history::previous_path(self, id)] {
             if p.exists() {
                 std::fs::remove_file(p)?;
             }
         }
         if let Some(s) = catalog::source(id) {
             for n in 0..s.parts.len() {
-                for p in [self.download_part_path(id, n), self.download_part_path(id, n).with_extension("part")] {
+                let dl = self.download_part_path(id, n);
+                for p in [dl.clone(), dl.with_extension("part"), dl.with_extension("partinfo")] {
                     if p.exists() {
                         std::fs::remove_file(p)?;
                     }
@@ -205,7 +207,7 @@ impl Store {
     /// already installed, and an unfinished download, move with it.
     pub fn set_folder(&self, id: &str, folder: Option<&Path>) -> std::io::Result<()> {
         let old_dir = self.base_dir(id);
-        let old_dl = self.download_path(id).with_extension("part");
+        let old_dl = self.download_path(id);
         let new_dir = folder.map(Path::to_path_buf).unwrap_or_else(|| self.root.join("bases"));
         std::fs::create_dir_all(&new_dir)?;
         if old_dir != new_dir {
@@ -222,9 +224,15 @@ impl Store {
             None => m.folders.remove(id),
         };
         self.save(&m)?;
-        let new_dl = self.download_path(id).with_extension("part");
-        if old_dl.exists() && old_dl != new_dl {
-            move_file(&old_dl, &new_dl)?;
+        let new_dl = self.download_path(id);
+        if old_dl != new_dl {
+            // The unfinished download, with the note of which file it comes from.
+            for ext in ["part", "partinfo"] {
+                let (a, b) = (old_dl.with_extension(ext), new_dl.with_extension(ext));
+                if a.exists() {
+                    move_file(&a, &b)?;
+                }
+            }
         }
         // Databases installed before the version file existed get one now.
         if let Some(info) = self.installed(id) {
