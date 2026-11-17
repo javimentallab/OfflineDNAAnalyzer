@@ -87,6 +87,11 @@ pub async fn latest_version(c: &reqwest::Client, s: &Source) -> Result<String, D
                 .map(http_date_to_iso)
                 .unwrap_or_else(crate::import::today))
         }
+        VersionProbe::TextFile(url) => {
+            let text = c.get(url).send().await?.error_for_status()?.text().await?;
+            let v = text.trim();
+            Ok(if v.is_empty() || v.len() > 40 { crate::import::today() } else { v.to_string() })
+        }
     }
 }
 

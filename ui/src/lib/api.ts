@@ -53,6 +53,8 @@ export interface SavedAnalysis {
   /// Missing in the analyses saved before the Neanderthal and Denisovan section.
   archaic?: ArchaicReport | null;
   traits?: TraitsReport | null;
+  /// Missing in the analyses saved before the haplogroups section.
+  haplogroups?: HaploReport | null;
 }
 
 export interface Settings {
@@ -514,6 +516,8 @@ export const api = {
   onBaseProgress: (cb: (p: BaseProgress) => void): Promise<UnlistenFn> =>
     listen<BaseProgress>("base-progress", (e) => cb(e.payload)),
   analyseArchaic: (lang: string, imputed: boolean) => invoke<ArchaicReport>("analyse_archaic", { lang, imputed }),
+  /// Always on the file as read: the imputation only deduces autosomal positions.
+  analyseHaplogroups: (lang: string) => invoke<HaploReport>("analyse_haplogroups", { lang }),
   analyseTraits: (lang: string, imputed: boolean) => invoke<TraitsReport>("analyse_traits", { lang, imputed }),
 };
 
@@ -966,5 +970,119 @@ export interface TraitsReport {
   traits_missing: string[];
   gwas: { installed: boolean; findings: GwasFinding[]; associations: number; variants: number; variants_read: number };
   genes: GeneInfo[];
+  bases_used: { id: string; version: string }[];
+}
+
+// Haplogroups (mitochondria with PhyloTree, Y with YFull YTree and YBrowse). Every field a
+// later version adds must be optional: saved reports are never thrown away.
+export type HaploState = "derived" | "ancestral" | "other" | "unread";
+
+export interface HaploMarker {
+  name: string;
+  synonyms: string[];
+  pos: number;
+  file_pos: number | null;
+  rsid: number | null;
+  ancestral: string;
+  derived: string;
+  yours: string | null;
+  state: HaploState;
+  unstable: boolean;
+  back: number;
+  reverted_later: boolean;
+  recurrent: boolean;
+}
+
+export interface HaploAge {
+  years: number;
+  low: number | null;
+  high: number | null;
+}
+
+export interface HaploOrigin {
+  lat: number;
+  lon: number;
+  place: string;
+  story: string;
+  when: string | null;
+  source: string;
+}
+
+export interface HaploBranch {
+  name: string;
+  depth: number;
+  written: string;
+  markers_total: number;
+  markers_read: number;
+  derived: number;
+  ancestral: number;
+  markers: HaploMarker[];
+  reliability: Reliability;
+  reasons: string[];
+  formed: HaploAge | null;
+  tmrca: HaploAge | null;
+  origin: HaploOrigin | null;
+  children: number;
+}
+
+export interface HaploNext {
+  name: string;
+  markers_total: number;
+  markers_read: number;
+  derived: number;
+  ancestral: number;
+}
+
+export interface HaploTree {
+  /** `ok`, `no_data`, `female`, `missing_bases` or `unknown_build`. */
+  status: string;
+  version: string;
+  haplogroup: string;
+  major: string;
+  reliability: Reliability;
+  reasons: string[];
+  stop: string;
+  path: HaploBranch[];
+  next: HaploNext[];
+  next_total: number;
+  alternatives: { name: string; under: string; behind: number }[];
+  unexplained: HaploMarker[];
+  unexplained_total: number;
+  positions_read: number;
+  positions_total: number;
+  path_for: number;
+  path_against: number;
+  missing: string[];
+}
+
+export interface HaploYMarker {
+  marker: HaploMarker;
+  branch: string;
+  fit: string;
+  reliability: Reliability;
+}
+
+export interface HaploReport {
+  chip: boolean;
+  sex: "Female" | "Male" | "Unknown";
+  build: string;
+  lifted: boolean;
+  mt: HaploTree;
+  y: HaploTree;
+  y_markers: HaploYMarker[];
+  coverage: {
+    mt_calls: number;
+    mt_mixed: number;
+    mt_in_tree: number;
+    mt_turned?: number;
+    mt_yoruba?: boolean;
+    y_calls: number;
+    y_mixed: number;
+    y_placed: number;
+    y_in_ybrowse: number;
+    y_in_yfull: number;
+    y_turned?: number;
+    imputed_ignored: number;
+  };
   bases_used: { id: string; version: string }[];
 }

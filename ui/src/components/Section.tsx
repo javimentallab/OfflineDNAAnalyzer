@@ -32,6 +32,7 @@ export function SectionHeader({
   highlight,
   panelReady,
   onAnalyse,
+  noImputation,
 }: {
   title: string;
   subtitle: string;
@@ -42,6 +43,8 @@ export function SectionHeader({
   highlight: boolean;
   panelReady: boolean;
   onAnalyse: (mode: "normal" | "imputed") => void;
+  /** The section cannot use the imputation (only autosomal): no button for it, this text instead. */
+  noImputation?: string;
 }) {
   const { t, i18n } = useTranslation();
   const { opened } = useApp();
@@ -57,6 +60,7 @@ export function SectionHeader({
             <Button variant={!hasResults || highlight ? "default" : "outline"} disabled={busy} onClick={() => onAnalyse("normal")}>
               <RefreshCw /> {t("analysis.analyse")}
             </Button>
+            {!noImputation && (
             <Button
               variant="outline"
               disabled={busy || !panelReady}
@@ -65,6 +69,7 @@ export function SectionHeader({
             >
               <Sparkles /> {t("analysis.analyse_imputed")}
             </Button>
+            )}
             {hasResults && <ReportButtons title={title} />}
           </div>
         )}
@@ -186,6 +191,7 @@ export function SectionIntro({
   imputing,
   panelReady,
   error,
+  noImputation,
 }: {
   hasResults: boolean;
   newBases: BaseView[];
@@ -195,6 +201,8 @@ export function SectionIntro({
   imputing: { done: number; total: number } | null;
   panelReady: boolean;
   error: string | null;
+  /** The section cannot use the imputation: this text replaces the choice between the two analyses. */
+  noImputation?: string;
 }) {
   const { t } = useTranslation();
   const { opened, setPage } = useApp();
@@ -232,11 +240,17 @@ export function SectionIntro({
             <p>
               <span className="font-medium">{t("analysis.analyse")}:</span> {t("analysis.choose_normal")}
             </p>
-            <p>
-              <span className="font-medium">{t("analysis.analyse_imputed")}:</span> {t("analysis.analyse_imputed_help")}{" "}
-              {!panelReady && <span className="text-muted-foreground">{t("analysis.need_panel")}</span>}
-            </p>
-            <p className="text-muted-foreground">{t("analysis.choose_imputed_why")}</p>
+            {noImputation ? (
+              <p className="text-muted-foreground">{noImputation}</p>
+            ) : (
+              <>
+                <p>
+                  <span className="font-medium">{t("analysis.analyse_imputed")}:</span> {t("analysis.analyse_imputed_help")}{" "}
+                  {!panelReady && <span className="text-muted-foreground">{t("analysis.need_panel")}</span>}
+                </p>
+                <p className="text-muted-foreground">{t("analysis.choose_imputed_why")}</p>
+              </>
+            )}
           </CardContent>
         </Card>
       )}

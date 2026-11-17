@@ -42,6 +42,8 @@ pub enum Kind {
     Archaic,
     /// Published associations between variants and traits (genome-wide studies).
     Associations,
+    /// Trees of the mitochondrial and Y-chromosome lineages and the markers that define them.
+    Haplogroups,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
@@ -73,6 +75,12 @@ pub enum Importer {
     ArchaicGenome,
     /// NHGRI-EBI GWAS Catalog associations (zip with one tab-separated file).
     GwasCatalog,
+    /// PhyloTree mtDNA tree (zip with the Excel page saved as HTML).
+    PhyloTree,
+    /// YFull YTree (one JSON file with the whole tree).
+    YFull,
+    /// YBrowse list of named Y-chromosome SNPs (VCF on GRCh38).
+    YBrowse,
 }
 
 impl Importer {
@@ -94,6 +102,7 @@ impl Importer {
             Importer::Sprime => 1,
             Importer::ArchaicGenome => 1,
             Importer::GwasCatalog => 1,
+            Importer::PhyloTree | Importer::YFull | Importer::YBrowse => 1,
         }
     }
 
@@ -111,6 +120,8 @@ pub enum VersionProbe {
     Md5FileDate,
     /// The HTTP `Last-Modified` header.
     LastModified,
+    /// A small text file next to the data that holds only the version (`14.06.0`).
+    TextFile(&'static str),
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -274,7 +285,8 @@ pub const SOURCES: &[Source] = &[
         id: "imputation_panel",
         kind: Kind::Imputation,
         used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Archaic, Section::Extras],
-        later_in: &[Section::Ancestry, Section::Ancient, Section::History, Section::Haplogroups],
+        // Autosomes only: the haplogroups (mitochondria and Y) never use it.
+        later_in: &[Section::Ancestry, Section::Ancient, Section::History],
         name: "1000 Genomes phased haplotypes",
         publisher: "International Genome Sample Resource",
         url: PANEL_PARTS[0],
@@ -444,6 +456,92 @@ pub const SOURCES: &[Source] = &[
         probe: VersionProbe::LastModified,
         required: false,
         build: None,
+        language: None,
+        parts: &[],
+    },
+    Source {
+        id: "phylotree",
+        kind: Kind::Haplogroups,
+        used_in: &[Section::Haplogroups],
+        later_in: &[],
+        name: "PhyloTree mtDNA tree Build 17",
+        publisher: "Mannis van Oven and Manfred Kayser (PhyloTree.org)",
+        url: "https://www.phylotree.org/builds/mtDNA_tree_Build_17.zip",
+        md5_url: None,
+        homepage: "https://www.phylotree.org/",
+        licence: "No licence published; free access, citation requested (van Oven & Kayser 2009)",
+        licence_note: None,
+        approx_download_mb: 1,
+        approx_disk_mb: 1,
+        importer: Importer::PhyloTree,
+        probe: VersionProbe::LastModified,
+        required: true,
+        // Mitochondrial positions are the same in every build (rCRS numbering).
+        build: None,
+        language: None,
+        parts: &[],
+    },
+    Source {
+        id: "yfull_ytree",
+        kind: Kind::Haplogroups,
+        used_in: &[Section::Haplogroups],
+        later_in: &[],
+        name: "YFull YTree",
+        publisher: "YFull",
+        url: "https://raw.githubusercontent.com/YFullTeam/YTree/master/current_tree.json",
+        md5_url: None,
+        homepage: "https://www.yfull.com/tree/",
+        licence: "CC BY 4.0",
+        licence_note: None,
+        approx_download_mb: 15,
+        approx_disk_mb: 30,
+        importer: Importer::YFull,
+        probe: VersionProbe::TextFile("https://raw.githubusercontent.com/YFullTeam/YTree/master/current_version.txt"),
+        required: false,
+        build: None,
+        language: None,
+        parts: &[],
+    },
+    Source {
+        id: "ybrowse_snps",
+        kind: Kind::Haplogroups,
+        used_in: &[Section::Haplogroups],
+        later_in: &[],
+        name: "YBrowse Y-SNP list (GRCh38)",
+        publisher: "Thomas Krahn, YSEQ (YBrowse)",
+        url: "https://ybrowse.org/gbrowse2/gff/snps_hg38.vcf.gz",
+        md5_url: None,
+        homepage: "https://ybrowse.org/",
+        licence: "CC BY-SA",
+        licence_note: None,
+        approx_download_mb: 39,
+        approx_disk_mb: 150,
+        importer: Importer::YBrowse,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: None,
+        language: None,
+        parts: &[],
+    },
+    Source {
+        id: "chain_grch37_38",
+        kind: Kind::GenomeReference,
+        used_in: &[Section::Haplogroups],
+        later_in: &[],
+        name: "UCSC liftOver chain GRCh37 → GRCh38",
+        publisher: "UCSC Genome Browser",
+        url: "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz",
+        md5_url: None,
+        homepage: "https://genome.ucsc.edu/",
+        licence: "Free use",
+        licence_note: None,
+        approx_download_mb: 1,
+        approx_disk_mb: 2,
+        importer: Importer::Liftover,
+        probe: VersionProbe::LastModified,
+        required: false,
+        // Files on GRCh36 and GRCh37 need it to place their Y chromosome on GRCh38 (YBrowse).
+        build: Some("GRCh37"),
         language: None,
         parts: &[],
     },

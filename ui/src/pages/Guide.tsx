@@ -49,6 +49,8 @@ export const TOPICS = [
   "trait_models",
   "gwas",
   "effect_size",
+  "haplogroup",
+  "haplogroup_markers",
 ] as const;
 
 export default function GuidePage() {

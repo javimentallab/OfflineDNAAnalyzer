@@ -18,6 +18,7 @@ pub mod clinvar_history;
 pub mod genetic_map;
 pub mod archaic;
 pub mod gwas;
+pub mod haplo;
 #[cfg(test)]
 mod testserver;
 
