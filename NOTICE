@@ -83,6 +83,33 @@ crates/dna-health/data/clinpgx/<language>.tsv and dpwg/<language>.tsv
 crates/dna-polygenic/data/traits/<language>.tsv and crates/dna-traits/data/gwas/<language>.tsv
   Names of diseases and traits, with their machine translation.
 
+crates/dna-ancestry/data/1000g_populations.txt
+  The population of each of the 2 504 people of 1000 Genomes phase 3, in the order of the
+  phased genotypes (International Genome Sample Resource). See 1000 Genomes in section 2.
+
+crates/dna-haplo/data/origins_mt.tsv and origins_y.tsv
+  Where and when the main mitochondrial and Y-chromosome branches arose or spread,
+  written for this project. Each row cites the studies it is based on; the ages shown
+  with the Y branches are the estimates of YFull (see section 2).
+
+crates/dna-history/data/variants.tsv, regions.tsv and texts/<language>.tsv
+  Variants with a visible effect whose history has been followed in ancient genomes, the
+  regions used to group the ancient people, and the texts that explain each variant,
+  selected and written for this project. Each variant cites the articles it is based on
+  (DOI in the table).
+
+ui/src/assets/globe/earth.jpg
+  The Earth image of the globe, reduced from NASA Blue Marble Next Generation
+  (topography and bathymetry, July 2004), NASA Earth Observatory, Reto Stöckli.
+  https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/
+  NASA images are not protected by copyright in the United States; NASA asks to be
+  credited. Built by tools/globe/make_assets.py.
+
+ui/src/assets/globe/flat.json and lines.json
+  Coastlines, land and country borders of the globe and of the printed map, reduced from
+  Natural Earth 1:50m and 1:110m vectors (https://www.naturalearthdata.com/). Public
+  domain. Built by tools/globe/make_assets.py.
+
 
 2. Public databases the program downloads
 =========================================
@@ -108,7 +135,7 @@ NCBI RefSeq genes (refGene), via the UCSC Genome Browser
   https://genome.ucsc.edu/
   Free use; NO FORMAL LICENCE identified.
 
-UCSC liftOver chains (hg18 to hg19, hg38 to hg19) - UCSC Genome Browser
+UCSC liftOver chains (hg18 to hg19, hg38 to hg19, hg19 to hg38) - UCSC Genome Browser
   https://genome.ucsc.edu/
   Free use; NO FORMAL LICENCE identified.
 
@@ -168,16 +195,42 @@ Evolutionary Anthropology (Leipzig)
   Released for free use under the Fort Lauderdale principles, which ask to respect the
   publication priority of the producers. NO FORMAL LICENCE.
 
-The four analyses still in development (Ancestry, Ancient populations, Your traits in
-history and Haplogroups) will add their own databases to this list when they are
-included in the program.
+Human Genome Diversity Project (HGDP) genomes - Wellcome Sanger Institute, from the
+HGDP-CEPH collection
+  https://www.internationalgenome.org/data-portal/data-collection/hgdp
+  Free use without restrictions; NO FORMAL LICENCE identified. Bergström A et al.,
+  Science 367:eaay5012 (2020).
+
+Simons Genome Diversity Project (SGDP) - Reich laboratory, Harvard Medical School
+  https://reichdata.hms.harvard.edu/pub/datasets/sgdp/
+  Public data release of the 279 fully public genomes; NO FORMAL LICENCE identified.
+  Mallick S et al., Nature 538:201-206 (2016).
+
+Allen Ancient DNA Resource (AADR), 1240K - Swapan Mallick and David Reich, Harvard
+Medical School, via Harvard Dataverse
+  https://doi.org/10.7910/DVN/FFIDCW
+  CC0 1.0; citing the AADR and the original papers is requested. Mallick S et al.,
+  Scientific Data 11:182 (2024).
+
+PhyloTree mtDNA tree Build 17 - Mannis van Oven and Manfred Kayser
+  https://www.phylotree.org/
+  NO LICENCE published: free access, citation requested (van Oven M and Kayser M,
+  Hum Mutat 30:E386-E394 (2009)).
+
+YFull YTree - YFull
+  https://www.yfull.com/tree/
+  CC BY 4.0.
+
+YBrowse Y-SNP list (GRCh38) - Thomas Krahn, YSEQ
+  https://ybrowse.org/
+  CC BY-SA (version NOT STATED).
 
 
 3. Software
 ===========
 
 The program is written in Rust (Tauri 2) with a web interface (React, Radix UI,
-Tailwind CSS and Apache ECharts). The dependencies below are not included in this
+Tailwind CSS, Apache ECharts and MapLibre GL JS). The dependencies below are not included in this
 repository: Cargo and npm download them when the program is built, and each one keeps
 its own licence. Their versions are fixed in Cargo.lock and ui/package-lock.json, and the
 licence given here is the one each package declares in its registry entry.
@@ -194,6 +247,14 @@ Points worth noting:
 - The MPL-2.0 crates (cssparser, cssparser-macros, dtoa-short, option-ext, selectors)
   are used unmodified, as libraries. Their source code is available at
   https://crates.io/.
+- MapLibre GL JS (maplibre-gl, BSD-3-Clause), which draws the globe, is bundled into
+  the program, worker included. Its licence asks that binary distributions reproduce its
+  copyright notices and licences: Copyright (c) 2023, MapLibre contributors (BSD-3-Clause);
+  it contains code from mapbox-gl-js v1.13 and earlier, Copyright (c) 2020, Mapbox
+  (BSD-3-Clause), from glfx.js, Copyright (C) 2011 by Evan Wallace (MIT), and from
+  d3-color, Copyright 2010-2016 Mike Bostock (BSD-3-Clause). The full texts are in
+  node_modules/maplibre-gl/LICENSE.txt once the interface is built; they must go with
+  the installers when the program is published (NOT DONE YET).
 - The MPL-2.0 npm packages (lightningcss) and the BlueOak-1.0.0 package (graceful-fs)
   are only used to build the program and are not bundled into it.
 
@@ -402,18 +463,18 @@ CDLA-Permissive-2.0 (1):
 MIT OR Unlicense (1):
   jiff-static 0.2.46
 
-JavaScript packages of the program's window, bundled into it when it is built (116,
+JavaScript packages of the program's window, bundled into it when it is built (142,
 from ui/package-lock.json):
 
-MIT (86):
+MIT (95):
   @babel/runtime 7.29.14, @floating-ui/core 1.8.0, @floating-ui/dom 1.8.0, @floating-ui/react-dom
-  2.1.9, @floating-ui/utils 0.2.12, @radix-ui/number 1.1.3, @radix-ui/primitive 1.2.0,
-  @radix-ui/react-accessible-icon 1.2.0, @radix-ui/react-accordion 1.3.1,
-  @radix-ui/react-alert-dialog 1.2.1, @radix-ui/react-arrow 1.1.17, @radix-ui/react-aspect-ratio
-  1.2.0, @radix-ui/react-avatar 1.3.1, @radix-ui/react-checkbox 1.4.1, @radix-ui/react-collapsible
-  1.2.1, @radix-ui/react-collection 1.2.0, @radix-ui/react-compose-refs 1.1.5,
-  @radix-ui/react-context 1.3.0, @radix-ui/react-context-menu 2.4.1, @radix-ui/react-dialog 1.3.1,
-  @radix-ui/react-direction 1.2.0, @radix-ui/react-dismissable-layer 1.2.1,
+  2.1.9, @floating-ui/utils 0.2.12, @mapbox/jsonlint-lines-primitives 2.0.3, @maplibre/vt-pbf 4.3.2,
+  @radix-ui/number 1.1.3, @radix-ui/primitive 1.2.0, @radix-ui/react-accessible-icon 1.2.0,
+  @radix-ui/react-accordion 1.3.1, @radix-ui/react-alert-dialog 1.2.1, @radix-ui/react-arrow 1.1.17,
+  @radix-ui/react-aspect-ratio 1.2.0, @radix-ui/react-avatar 1.3.1, @radix-ui/react-checkbox 1.4.1,
+  @radix-ui/react-collapsible 1.2.1, @radix-ui/react-collection 1.2.0, @radix-ui/react-compose-refs
+  1.1.5, @radix-ui/react-context 1.3.0, @radix-ui/react-context-menu 2.4.1, @radix-ui/react-dialog
+  1.3.1, @radix-ui/react-direction 1.2.0, @radix-ui/react-dismissable-layer 1.2.1,
   @radix-ui/react-dropdown-menu 2.2.1, @radix-ui/react-focus-guards 1.2.0,
   @radix-ui/react-focus-scope 1.3.1, @radix-ui/react-form 0.3.0, @radix-ui/react-hover-card 1.2.1,
   @radix-ui/react-id 1.1.4, @radix-ui/react-label 2.1.17, @radix-ui/react-menu 2.2.1,
@@ -430,12 +491,13 @@ MIT (86):
   @radix-ui/react-use-escape-keydown 1.1.6, @radix-ui/react-use-is-hydrated 0.1.3,
   @radix-ui/react-use-layout-effect 1.1.4, @radix-ui/react-use-previous 1.1.4,
   @radix-ui/react-use-rect 1.1.4, @radix-ui/react-use-size 1.1.5, @radix-ui/react-visually-hidden
-  1.2.13, @radix-ui/rect 1.1.3, @types/react 19.3.0, @types/react-dom 19.3.0, aria-hidden 1.2.6,
-  clsx 2.1.1, csstype 3.2.3, detect-node-es 1.1.0, get-nonce 1.0.1, html-parse-stringify 4.0.1,
-  i18next 26.4.7, radix-ui 1.8.1, react 19.3.1, react-dom 19.3.1, react-i18next 17.0.20,
-  react-remove-scroll 2.7.2, react-remove-scroll-bar 2.3.8, react-style-singleton 2.2.3, scheduler
-  0.28.0, tailwind-merge 3.7.0, use-callback-ref 1.3.3, use-sidecar 1.1.3, use-sync-external-store
-  1.7.0
+  1.2.13, @radix-ui/rect 1.1.3, @types/geojson 7946.0.16, @types/react 19.3.0, @types/react-dom
+  19.3.0, aria-hidden 1.2.6, clsx 2.1.1, csstype 3.2.3, detect-node-es 1.1.0, get-nonce 1.0.1,
+  gl-matrix 3.4.4, html-parse-stringify 4.0.1, i18next 26.4.7, json-stringify-pretty-compact 4.0.0,
+  minimist 1.2.8, murmurhash-js 1.0.0, protocol-buffers-schema 3.6.1, radix-ui 1.8.1, react 19.3.1,
+  react-dom 19.3.1, react-i18next 17.0.20, react-remove-scroll 2.7.2, react-remove-scroll-bar 2.3.8,
+  react-style-singleton 2.2.3, resolve-protobuf-schema 2.1.0, scheduler 0.28.0, tailwind-merge
+  3.7.0, use-callback-ref 1.3.3, use-sidecar 1.1.3, use-sync-external-store 1.7.0
 
 Apache-2.0 (23):
   @typescript/typescript-aix-ppc64 7.0.2, @typescript/typescript-darwin-arm64 7.0.2,
@@ -450,17 +512,25 @@ Apache-2.0 (23):
   @typescript/typescript-win32-arm64 7.0.2, @typescript/typescript-win32-x64 7.0.2,
   class-variance-authority 0.7.1, echarts 6.1.0, typescript 7.0.2
 
+ISC (10):
+  @mapbox/point-geometry 1.1.0, @mapbox/whoots-js 3.1.0, @maplibre/geojson-vt 6.3.0,
+  @maplibre/maplibre-gl-style-spec 24.10.0, earcut 3.2.4, kdbush 4.1.0, lucide-react 1.58.0, potpack
+  2.1.0, quickselect 3.0.0, tinyqueue 3.0.0
+
+BSD-3-Clause (5):
+  @mapbox/vector-tile 2.0.5, maplibre-gl 5.24.0, pbf 4.0.2, pbf 5.1.2, zrender 6.1.0
+
+BSD-2-Clause (3):
+  @mapbox/tiny-sdf 2.3.0, @mapbox/unitbezier 0.0.1, @mapbox/unitbezier 1.0.0
+
 MIT OR Apache-2.0 (3):
   @tauri-apps/api 2.12.4, @tauri-apps/plugin-dialog 2.8.3, @tauri-apps/plugin-opener 2.7.2
 
 0BSD (2):
   tslib 2.3.0, tslib 2.9.1
 
-BSD-3-Clause (1):
-  zrender 6.1.0
-
-ISC (1):
-  lucide-react 1.58.0
+(MIT OR Apache-2.0) (1):
+  @maplibre/mlt 1.3.0
 
 JavaScript packages used only to build and test the program, not bundled (116):
 

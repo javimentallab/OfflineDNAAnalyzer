@@ -1,0 +1,21 @@
+[package]
+name = "dna-history"
+description = "\"Your traits in history\" section of OfflineDNAAnalyzer: the history of your variants in ancient genomes"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+dna-core.workspace = true
+dna-db.workspace = true
+dna-health.workspace = true
+dna-traits.workspace = true
+dna-archaic.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true

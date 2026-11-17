@@ -56,6 +56,7 @@ export const TOPICS = [
   "ancient_dna",
   "ancient_affinity",
   "three_components",
+  "allele_through_time",
 ] as const;
 
 export default function GuidePage() {

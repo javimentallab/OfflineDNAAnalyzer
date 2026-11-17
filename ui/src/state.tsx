@@ -3,9 +3,9 @@ import i18n from "i18next";
 import { api, isUiError, REPORT_VERSION, type BaseProgress, type BaseView, type DrugsReport, type ExtrasReport, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
 import type { PolygenicReport } from "@/lib/api";
 
-export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry";
-export type Section = "health" | "drugs" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry";
-import type { AncestryReport, AncientReport, ArchaicReport, HaploReport, TraitsReport } from "@/lib/api";
+export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history";
+export type Section = "health" | "drugs" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history";
+import type { AncestryReport, AncientReport, ArchaicReport, HaploReport, HistoryReport, TraitsReport } from "@/lib/api";
 
 export type Mode = "normal" | "imputed";
 /// An analysis that failed: error code and technical detail.
@@ -41,6 +41,8 @@ interface AppState {
   ancestry: AncestryReport | null;
   /// Kind of analysis the ancestry results come from.
   ancestryMode: Mode;
+  history: HistoryReport | null;
+  setHistory: (d: HistoryReport | null) => void;
   /// Kind of analysis wanted on the Health page.
   healthMode: "normal" | "imputed";
   setHealthMode: (m: "normal" | "imputed") => void;
@@ -95,6 +97,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [ancient, setAncient] = React.useState<AncientReport | null>(null);
   const [ancestry, setAncestry] = React.useState<AncestryReport | null>(null);
   const [ancestryMode, setAncestryMode] = React.useState<Mode>("normal");
+  const [history, setHistory] = React.useState<HistoryReport | null>(null);
   const [healthMode, setHealthMode] = React.useState<"normal" | "imputed">("normal");
   const [running, setRunning] = React.useState<Partial<Record<Section, Mode>>>({});
   const [analysisErrors, setAnalysisErrors] = React.useState<Partial<Record<Section, AnalysisError>>>({});
@@ -134,6 +137,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setAncient(null);
     setAncestry(null);
     setAncestryMode("normal");
+    setHistory(null);
     setHealthMode("normal");
     setAnalysisErrors({});
     setExtras(null);
@@ -166,6 +170,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       } else if (section === "ancestry") {
         setAncestryMode(mode);
         setAncestry(null);
+      } else if (section === "history") {
+        setHistory(null);
       } else {
         setDrugs(null);
       }
@@ -181,6 +187,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         haplogroups: () => api.analyseHaplogroups(lang),
         ancient: () => api.analyseAncient(imputed),
         ancestry: () => api.analyseAncestry(lang, imputed),
+        history: () => api.analyseHistory(lang, imputed),
       };
       const job = run[section]();
       void job
@@ -194,6 +201,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           else if (section === "haplogroups") setHaplogroups(res as HaploReport);
           else if (section === "ancient") setAncient(res as AncientReport);
           else if (section === "ancestry") setAncestry(res as AncestryReport);
+          else if (section === "history") setHistory(res as HistoryReport);
           else setDrugs(res as DrugsReport);
         })
         .catch((e) => {
@@ -245,10 +253,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           setArchaic(saved.archaic ?? null);
           setTraits(saved.traits ?? null);
           setHaplogroups(saved.haplogroups ?? null);
-          resultLang.current = { health: saved.lang, drugs: saved.lang, polygenic: saved.lang, extras: saved.lang, archaic: saved.lang, traits: saved.lang, haplogroups: saved.lang, ancient: saved.lang, ancestry: saved.lang };
+          resultLang.current = { health: saved.lang, drugs: saved.lang, polygenic: saved.lang, extras: saved.lang, archaic: saved.lang, traits: saved.lang, haplogroups: saved.lang, ancient: saved.lang, ancestry: saved.lang, history: saved.lang };
           setAncient(saved.ancient ?? null);
           setAncestry(saved.ancestry ?? null);
           setAncestryMode(saved.ancestryMode ?? "normal");
+          setHistory(saved.history ?? null);
           setHealthMode(saved.healthMode ?? "normal");
           setExtras(saved.extras ?? null);
           setExtrasMode(saved.extrasMode ?? "normal");
@@ -278,10 +287,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     if (!restored.current || !settings?.keep_analysis || !opened) return;
     const id = window.setTimeout(() => {
-      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode }).catch(() => {});
+      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history }).catch(() => {});
     }, 800);
     return () => window.clearTimeout(id);
-  }, [settings?.keep_analysis, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode]);
+  }, [settings?.keep_analysis, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history]);
 
   const forgetAnalysis = React.useCallback(async () => {
     await api.clearAnalysis();
@@ -294,6 +303,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setAncient(null);
     setAncestry(null);
     setAncestryMode("normal");
+    setHistory(null);
     setHealthMode("normal");
     setExtras(null);
   }, []);
@@ -324,6 +334,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     ancient,
     ancestry,
     ancestryMode,
+    history,
+    setHistory,
     healthMode,
     setHealthMode,
     forgetAnalysis,

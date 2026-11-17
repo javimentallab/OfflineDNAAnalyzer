@@ -1001,6 +1001,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "dna-history"
+version = "0.1.0"
+dependencies = [
+ "dna-archaic",
+ "dna-core",
+ "dna-db",
+ "dna-health",
+ "dna-traits",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "dna-impute"
 version = "0.1.0"
 dependencies = [
@@ -2791,6 +2806,7 @@ dependencies = [
  "dna-extras",
  "dna-haplo",
  "dna-health",
+ "dna-history",
  "dna-impute",
  "dna-polygenic",
  "dna-traits",

@@ -511,9 +511,11 @@ fn imputation_key(store: &Store) -> String {
 /// Positions where the imputation keeps the deduced genotype even without the alternative
 /// allele, for every section that needs to tell "deduced as no copy" from "not deduced":
 /// the polygenic scores, the traits (HIrisPlex-S, single-gene traits, GWAS Catalog) and the
-/// ancient populations (the AADR positions: the comparisons need both alleles).
+/// ancient populations (the AADR positions: the comparisons need both alleles) and the
+/// variants of "Your traits in history".
 fn imputation_sites(store: &Store) -> dna_impute::Sites {
     let mut keep = dna_traits::imputation_sites(store);
+    keep.extend(dna_history::imputation_sites());
     if let Ok(scores) = dna_polygenic::score_positions(store) {
         keep.extend(scores.iter());
     }
@@ -870,6 +872,26 @@ async fn analyse_ancestry(app: AppHandle, st: State<'_, AppState>, lang: String,
     })
 }
 
+/// Your traits in history: the variants of the table and their frequency through time in the
+/// ancient genomes. With imputation it uses the shared one that keeps the deduced reference
+/// genotypes at its positions (like Traits), so "no copy" is told from "not deduced".
+#[tauri::command]
+async fn analyse_history(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_history::HistoryReport> {
+    let g = if imputed {
+        imputed_genome(&app, &st).await?
+    } else {
+        st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?
+    };
+    let store = st.store();
+    tauri::async_runtime::spawn_blocking(move || dna_history::analyse(&g, &store, &lang))
+        .await
+        .map_err(|e| UiError::new("analysis", e))?
+        .map_err(|e| match e {
+            dna_history::HistoryError::MissingAadr => UiError::new("missing_aadr", e),
+            _ => UiError::new("analysis", e),
+        })
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -934,6 +956,7 @@ pub fn run() {
             analyse_traits,
             analyse_ancient,
             analyse_ancestry,
+            analyse_history,
         ])
         .run(tauri::generate_context!())
         .expect("error while running OfflineDNAAnalyzer");

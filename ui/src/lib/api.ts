@@ -60,6 +60,8 @@ export interface SavedAnalysis {
   /// Missing in the analyses saved before the Ancestry section.
   ancestry?: AncestryReport | null;
   ancestryMode?: "normal" | "imputed";
+  /// Missing in the analyses saved before "Your traits in history".
+  history?: HistoryReport | null;
 }
 
 export interface Settings {
@@ -526,6 +528,7 @@ export const api = {
   analyseTraits: (lang: string, imputed: boolean) => invoke<TraitsReport>("analyse_traits", { lang, imputed }),
   analyseAncient: (imputed: boolean) => invoke<AncientReport>("analyse_ancient", { imputed }),
   analyseAncestry: (lang: string, imputed: boolean) => invoke<AncestryReport>("analyse_ancestry", { lang, imputed }),
+  analyseHistory: (lang: string, imputed: boolean) => invoke<HistoryReport>("analyse_history", { lang, imputed }),
 };
 
 // Ancient populations (AADR). Fields added later must stay optional: saved reports are
@@ -1262,4 +1265,94 @@ export interface AncestryReport {
   chip: boolean;
   imputed_positions: number;
   references: AncestryReference[];
+}
+
+// Your traits in history: what you carry of well-studied variants, when and with whom each
+// allele reached the Iberian Peninsula (articles) and its frequency through time (AADR).
+export interface HistoryCell {
+  region: string;
+  epoch: string;
+  n: number;
+  freq: number;
+  low: number;
+  high: number;
+}
+
+export interface HistoryPlace {
+  lat: number;
+  lon: number;
+  region: string;
+  epoch: string;
+  n: number;
+  freq: number;
+  groups: string[];
+}
+
+export interface HistoryCarrier {
+  id: string;
+  group: string;
+  country: string;
+  /// Calendar year, negative = BC.
+  year: number;
+  copies: number;
+}
+
+export interface HistoryAncient {
+  found: boolean;
+  cells: HistoryCell[];
+  places: HistoryPlace[];
+  iberia_n: number;
+  total_n: number;
+  iberia_epochs: number;
+  first_iberia: HistoryCarrier | null;
+  first_any: HistoryCarrier | null;
+  common_from: string | null;
+}
+
+export interface HistoryVariant {
+  id: string;
+  rsid: number;
+  gene: string;
+  chrom: number;
+  pos37: number;
+  reference: string;
+  alt: string;
+  allele: string;
+  category: string;
+  genotype: string;
+  copies: number;
+  imputed: boolean;
+  title: string;
+  trait: string;
+  history: string;
+  note: string;
+  untranslated: boolean;
+  evidence: Reliability;
+  study_reliability: Reliability;
+  study_reasons: string[];
+  peoples: string[];
+  year: number | null;
+  references: { label: string; url: string }[];
+  aadr: HistoryAncient | null;
+  aadr_reliability: Reliability;
+  aadr_reasons: string[];
+  today: { continents: [string, number][] | null; populations: [string, number, number][] | null } | null;
+}
+
+export interface HistoryReport {
+  chip: boolean;
+  build: Build;
+  imputed_positions: number;
+  aadr_samples: number;
+  regions: string[];
+  epochs: { id: string; start: number | null; end: number | null }[];
+  peoples: { id: string; from: [number, number] }[];
+  variants: HistoryVariant[];
+  unread: string[];
+  unread_titles: string[];
+  thousand_genomes_installed: boolean;
+  panel_installed: boolean;
+  genes: { symbol: string; chrom: number; start: number; end: number; variants: string[] }[];
+  genes_installed: boolean;
+  bases_used: { id: string; version: string }[];
 }

@@ -11,7 +11,7 @@ Es un programa de escritorio para Windows, escrito en Rust con [Tauri](https://t
 
 ## Qué analiza
 
-El programa tiene diez apartados. Seis funcionan ya; los otros cuatro están en desarrollo.
+El programa tiene diez apartados.
 
 | Apartado | Estado | Qué muestra | Fuentes principales |
 |---|---|---|---|
@@ -21,12 +21,12 @@ El programa tiene diez apartados. Seis funcionan ya; los otros cuatro están en 
 | Rasgos | Disponible | Color de ojos, pelo y piel con los modelos HIrisPlex-S, y rasgos que dependen de pocos genes (cafeína, alcohol, sabor amargo, cerumen y otros), cada uno con la solidez de sus pruebas. | HIrisPlex-S, GWAS Catalog |
 | Neandertal y denisovano | Disponible | Qué parte aproximada de tu ADN viene de neandertales y denisovanos, los tramos arcaicos que llevas y variantes arcaicas estudiadas con su efecto. | Resultados de Sprime, genomas de Vindija y Denisova |
 | Extras | Disponible | Consanguinidad (tramos de homocigosis), cromosomas sexuales, parentesco con el fichero de un familiar, qué aporta la imputación y qué ha cambiado para ti en una versión nueva de ClinVar. | Las bases de los demás apartados, mapa genético de HapMap |
-| Ascendencia | En desarrollo | Ascendencia actual según poblaciones de referencia. | — |
-| Poblaciones antiguas | En desarrollo | Comparación con genomas antiguos. | — |
-| Tus rasgos en la historia | En desarrollo | Tus variantes de rasgos vistas a través de los genomas antiguos. | — |
-| Haplogrupos | En desarrollo | Linajes materno (mitocondrial) y paterno (cromosoma Y), si el fichero trae esos marcadores. | — |
+| Ascendencia | Disponible | Qué parte de tu genoma se parece a cada grupo de pueblos actuales del mundo y a qué pueblos te pareces más, en un globo. | 1000 Genomes, HGDP, SGDP |
+| Poblaciones antiguas | Disponible | Tu parte de cazadores-recolectores occidentales, agricultores de Anatolia y pastores de la estepa, y los grupos y las personas antiguas que más se parecen a ti, con su época y su lugar en un globo. Parecerse no es descender. | Allen Ancient DNA Resource (AADR) |
+| Tus rasgos en la historia | Disponible | En variantes muy estudiadas con un efecto visible (ojos, piel, lactasa, dieta, defensas), qué llevas, cuándo y con qué pueblo llegó cada alelo a la península según los artículos y lo común que era en cada época en los genomas antiguos. | AADR, 1000 Genomes, artículos publicados |
+| Haplogrupos | Disponible | Linajes materno (mitocondrial) y paterno (cromosoma Y), si el fichero trae esos marcadores, con dónde surgió cada rama principal en un globo. | PhyloTree, YFull YTree, YBrowse |
 
-Cada apartado disponible puede analizarse también **con imputación**, que deduce las posiciones que tu chip no lee a partir de los genomas de referencia de 1000 Genomes. Es opcional y más lenta, y todo lo deducido se marca como tal y cuenta como poco fiable.
+Todos los apartados menos Haplogrupos pueden analizarse también **con imputación**, que deduce las posiciones que tu chip no lee a partir de los genomas de referencia de 1000 Genomes. Es opcional y más lenta, y todo lo deducido se marca como tal y cuenta como poco fiable.
 
 ## Tu fichero
 

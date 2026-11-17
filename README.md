@@ -11,7 +11,7 @@ It is a desktop program for Windows, written in Rust with [Tauri](https://tauri.
 
 ## What it analyses
 
-The program has ten analyses. Six of them work today; the other four are being developed.
+The program has ten analyses.
 
 | Analysis | Status | What it shows | Main sources |
 |---|---|---|---|
@@ -21,12 +21,12 @@ The program has ten analyses. Six of them work today; the other four are being d
 | Traits | Available | Eye, hair and skin colour with the HIrisPlex-S models, and traits that depend on a few genes (caffeine, alcohol, bitter taste, earwax and others), each with the strength of its evidence. | HIrisPlex-S, GWAS Catalog |
 | Neanderthal and Denisovan | Available | Roughly how much of your DNA comes from Neanderthals and Denisovans, the archaic stretches you carry and studied archaic variants with their effect. | Sprime results, Vindija and Denisova genomes |
 | Extras | Available | Consanguinity (runs of homozygosity), sex chromosomes, kinship with a relative's file, what imputation adds, and what changed for you in a new ClinVar release. | The databases of the other analyses, HapMap genetic map |
-| Ancestry | In development | Present-day ancestry by reference populations. | — |
-| Ancient populations | In development | Comparison with ancient genomes. | — |
-| Your traits in history | In development | Your trait variants seen through ancient genomes. | — |
-| Haplogroups | In development | Maternal (mitochondrial) and paternal (Y chromosome) lineages, when the file has those markers. | — |
+| Ancestry | Available | How much of your genome resembles each group of present-day peoples of the world, and the peoples most like you, on a globe. | 1000 Genomes, HGDP, SGDP |
+| Ancient populations | Available | Your shares of western hunter-gatherers, Anatolian farmers and steppe herders, and the ancient groups and people whose DNA is most like yours, with their date and place on a globe. Being alike is not descending from them. | Allen Ancient DNA Resource (AADR) |
+| Your traits in history | Available | For well-studied variants with a visible effect (eyes, skin, lactase, diet, immunity), what you carry, when and with which people each allele reached the Iberian Peninsula according to the articles, and how common it was in each period in ancient genomes. | AADR, 1000 Genomes, published studies |
+| Haplogroups | Available | Maternal (mitochondrial) and paternal (Y chromosome) lineages, when the file has those markers, with where each main branch arose on a globe. | PhyloTree, YFull YTree, YBrowse |
 
-Each available analysis can also run with **imputation**, which deduces the positions your chip does not read from the 1000 Genomes reference genomes. It is optional and slower, and everything deduced is marked as such and counted as unreliable.
+Every analysis except Haplogroups can also run with **imputation**, which deduces the positions your chip does not read from the 1000 Genomes reference genomes. It is optional and slower, and everything deduced is marked as such and counted as unreliable.
 
 ## Your file
 

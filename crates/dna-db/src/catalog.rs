@@ -247,7 +247,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "thousand_genomes",
         kind: Kind::Frequencies,
-        used_in: &[Section::Health, Section::Drugs, Section::Traits, Section::Archaic, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Traits, Section::History, Section::Archaic, Section::Extras],
         later_in: &[],
         name: "1000 Genomes",
         publisher: "International Genome Sample Resource",
@@ -305,9 +305,9 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "imputation_panel",
         kind: Kind::Imputation,
-        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::Archaic, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Extras],
         // Autosomes only: the haplogroups (mitochondria and Y) never use it.
-        later_in: &[Section::History],
+        later_in: &[],
         name: "1000 Genomes phased haplotypes",
         publisher: "International Genome Sample Resource",
         url: PANEL_PARTS[0],
@@ -569,8 +569,8 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "aadr",
         kind: Kind::AncientGenomes,
-        used_in: &[Section::Ancient],
-        later_in: &[Section::History],
+        used_in: &[Section::Ancient, Section::History],
+        later_in: &[],
         name: "Allen Ancient DNA Resource (AADR), 1240K",
         publisher: "Swapan Mallick and David Reich (Harvard Medical School), via Harvard Dataverse",
         url: AADR_PARTS[0],
@@ -728,8 +728,8 @@ const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Sour
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health, Section::Drugs, Section::Traits, Section::Archaic],
-        later_in: &[Section::History],
+        used_in: &[Section::Health, Section::Drugs, Section::Traits, Section::History, Section::Archaic],
+        later_in: &[],
         name: "NCBI RefSeq genes",
         publisher: "NCBI RefSeq, via UCSC Genome Browser",
         url,
@@ -753,8 +753,10 @@ const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: 
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::Archaic, Section::Extras],
-        later_in: &[Section::History, Section::Haplogroups],
+        // Haplogroups: the Y chromosome of GRCh36 files goes GRCh36 -> GRCh37 -> GRCh38.
+        // "Your traits in history" reads each variant on the file's own build.
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::Archaic, Section::Haplogroups, Section::Extras],
+        later_in: &[],
         name: "UCSC liftOver chains",
         publisher: "UCSC Genome Browser",
         url,
