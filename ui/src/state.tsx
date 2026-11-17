@@ -193,21 +193,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Names and texts depend on the language: results in another one go away until the
-  // person analyses again.
-  React.useEffect(() => {
-    const on = (l: string) => {
-      if (resultLang.current.health && resultLang.current.health !== l) setHealth(null);
-      if (resultLang.current.drugs && resultLang.current.drugs !== l) setDrugs(null);
-      if (resultLang.current.polygenic && resultLang.current.polygenic !== l) setPolygenic(null);
-      if (resultLang.current.extras && resultLang.current.extras !== l) setExtras(null);
-      if (resultLang.current.archaic && resultLang.current.archaic !== l) setArchaic(null);
-      if (resultLang.current.traits && resultLang.current.traits !== l) setTraits(null);
-    };
-    i18n.on("languageChanged", on);
-    return () => i18n.off("languageChanged", on);
-  }, []);
-
   // The kept analysis is restored once, before anything is saved again.
   const restored = React.useRef(false);
   React.useEffect(() => {
@@ -224,17 +209,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             o = { ...saved.opened, missing: true };
           }
           setOpenedRaw(o);
-          // Results from another language or an older version of the program are not shown:
-          // the file stays open and "Analyse" makes them again.
-          const usable = saved.lang === i18n.language && saved.reports === REPORT_VERSION;
-          setHealth(usable ? saved.health : null);
-          setDrugs(usable ? saved.drugs : null);
-          setPolygenic(usable ? (saved.polygenic ?? null) : null);
-          setArchaic(usable ? (saved.archaic ?? null) : null);
-          setTraits(usable ? (saved.traits ?? null) : null);
-          if (usable) resultLang.current = { health: saved.lang, drugs: saved.lang, polygenic: saved.lang, extras: saved.lang, archaic: saved.lang, traits: saved.lang };
+          // What was analysed stays analysed, whatever the language or the program version:
+          // it only goes when the person deletes it or opens another file (decided by the
+          // author). Reports must therefore stay readable when they gain fields.
+          setHealth(saved.health);
+          setDrugs(saved.drugs);
+          setPolygenic(saved.polygenic ?? null);
+          setArchaic(saved.archaic ?? null);
+          setTraits(saved.traits ?? null);
+          resultLang.current = { health: saved.lang, drugs: saved.lang, polygenic: saved.lang, extras: saved.lang, archaic: saved.lang, traits: saved.lang };
           setHealthMode(saved.healthMode ?? "normal");
-          setExtras(usable ? (saved.extras ?? null) : null);
+          setExtras(saved.extras ?? null);
           setExtrasMode(saved.extrasMode ?? "normal");
         }
       } finally {
