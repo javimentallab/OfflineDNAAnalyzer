@@ -1,9 +1,9 @@
 import * as React from "react";
 import i18n from "i18next";
-import { api, isUiError, REPORT_VERSION, type BaseProgress, type BaseView, type DrugsReport, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
+import { api, isUiError, REPORT_VERSION, type BaseProgress, type BaseView, type DrugsReport, type ExtrasReport, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
 
-export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide";
-export type Section = "health" | "drugs";
+export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "extras";
+export type Section = "health" | "drugs" | "extras";
 export type Mode = "normal" | "imputed";
 /// An analysis that failed: error code and technical detail.
 export interface AnalysisError {
@@ -40,6 +40,12 @@ interface AppState {
   analysisErrors: Partial<Record<Section, AnalysisError>>;
   /// Chromosomes deduced so far, while an imputation runs.
   imputing: { done: number; total: number } | null;
+  extras: ExtrasReport | null;
+  setExtras: (e: ExtrasReport | null) => void;
+  extrasMode: Mode;
+  /// Name of the relative's file compared in Extras (it stays in memory only).
+  relative: string | null;
+  setRelative: (name: string | null) => void;
 }
 
 // Kept on window so a hot reload of this file during development reuses the same context
@@ -73,6 +79,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [running, setRunning] = React.useState<Partial<Record<Section, Mode>>>({});
   const [analysisErrors, setAnalysisErrors] = React.useState<Partial<Record<Section, AnalysisError>>>({});
   const [imputing, setImputing] = React.useState<{ done: number; total: number } | null>(null);
+  const [extras, setExtras] = React.useState<ExtrasReport | null>(null);
+  const [extrasMode, setExtrasMode] = React.useState<Mode>("normal");
+  const [relative, setRelative] = React.useState<string | null>(null);
   // Language each result was made in: names and texts depend on it.
   const resultLang = React.useRef<Partial<Record<Section, string>>>({});
 
@@ -100,6 +109,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setDrugs(null);
     setHealthMode("normal");
     setAnalysisErrors({});
+    setExtras(null);
+    setExtrasMode("normal");
+    setRelative(null);
   }, []);
 
   const analyse = React.useCallback((section: Section, mode: Mode) => {
@@ -111,15 +123,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (section === "health") {
         setHealthMode(mode);
         setHealth(null);
+      } else if (section === "extras") {
+        setExtrasMode(mode);
+        setExtras(null);
       } else {
         setDrugs(null);
       }
       if (imputed) setImputing((p) => p ?? { done: 0, total: 22 });
-      const job = section === "health" ? api.analyseHealth(lang, imputed) : api.analyseDrugs(lang, imputed);
+      const job = section === "health" ? api.analyseHealth(lang, imputed) : section === "extras" ? api.analyseExtras(lang, imputed) : api.analyseDrugs(lang, imputed);
       void job
         .then((res) => {
           resultLang.current[section] = lang;
           if (section === "health") setHealth(res as HealthReport);
+          else if (section === "extras") setExtras(res as ExtrasReport);
           else setDrugs(res as DrugsReport);
         })
         .catch((e) => {
@@ -152,6 +168,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const on = (l: string) => {
       if (resultLang.current.health && resultLang.current.health !== l) setHealth(null);
       if (resultLang.current.drugs && resultLang.current.drugs !== l) setDrugs(null);
+      if (resultLang.current.extras && resultLang.current.extras !== l) setExtras(null);
     };
     i18n.on("languageChanged", on);
     return () => i18n.off("languageChanged", on);
@@ -178,8 +195,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           const usable = saved.lang === i18n.language && saved.reports === REPORT_VERSION;
           setHealth(usable ? saved.health : null);
           setDrugs(usable ? saved.drugs : null);
-          if (usable) resultLang.current = { health: saved.lang, drugs: saved.lang };
+          if (usable) resultLang.current = { health: saved.lang, drugs: saved.lang, extras: saved.lang };
           setHealthMode(saved.healthMode ?? "normal");
+          setExtras(usable ? (saved.extras ?? null) : null);
+          setExtrasMode(saved.extrasMode ?? "normal");
         }
       } finally {
         restored.current = true;
@@ -206,16 +225,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     if (!restored.current || !settings?.keep_analysis || !opened) return;
     const id = window.setTimeout(() => {
-      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs }).catch(() => {});
+      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs, extras, extrasMode }).catch(() => {});
     }, 800);
     return () => window.clearTimeout(id);
-  }, [settings?.keep_analysis, opened, health, healthMode, drugs]);
+  }, [settings?.keep_analysis, opened, health, healthMode, drugs, extras, extrasMode]);
 
   const forgetAnalysis = React.useCallback(async () => {
     await api.clearAnalysis();
     setHealth(null);
     setDrugs(null);
     setHealthMode("normal");
+    setExtras(null);
   }, []);
 
   const value: AppState = {
@@ -242,6 +262,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     running,
     analysisErrors,
     imputing,
+    extras,
+    setExtras,
+    extrasMode,
+    relative,
+    setRelative,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

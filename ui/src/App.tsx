@@ -30,6 +30,7 @@ import DrugsPage from "@/pages/Drugs";
 import BasesPage from "@/pages/Bases";
 import SettingsPage from "@/pages/Settings";
 import GuidePage from "@/pages/Guide";
+import ExtrasPage from "@/pages/Extras";
 
 /// The ten sections; only the ones with `page` are available yet.
 const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
@@ -42,7 +43,7 @@ const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
   { key: "history", icon: History },
   { key: "archaic", icon: Footprints },
   { key: "haplogroups", icon: Users },
-  { key: "extras", icon: FlaskConical },
+  { key: "extras", icon: FlaskConical, page: "extras" },
 ];
 
 export default function App() {
@@ -123,6 +124,7 @@ export default function App() {
         {page === "bases" && <BasesPage />}
         {page === "settings" && <SettingsPage />}
         {page === "guide" && <GuidePage />}
+        {page === "extras" && <ExtrasPage />}
       </main>
       <Dialog
         open={!settings.notice_accepted}

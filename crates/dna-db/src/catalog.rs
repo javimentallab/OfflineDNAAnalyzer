@@ -57,6 +57,8 @@ pub enum Importer {
     ClinPgxClinical,
     /// DPWG guidelines, from the ClinPGx guideline annotations (zip with JSON files).
     Dpwg,
+    /// HapMap II genetic map (centimorgans per position), `.tar.gz` of text files.
+    GeneticMap,
 }
 
 impl Importer {
@@ -73,6 +75,7 @@ impl Importer {
             Importer::Cpic => 1,
             Importer::ClinPgxClinical => 1,
             Importer::Dpwg => 1,
+            Importer::GeneticMap => 1,
         }
     }
 
@@ -127,7 +130,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "clinvar_grch37",
         kind: Kind::Clinical,
-        used_in: &[Section::Health, Section::Drugs],
+        used_in: &[Section::Health, Section::Drugs, Section::Extras],
         later_in: &[],
         name: "ClinVar (GRCh37)",
         publisher: "NCBI, U.S. National Library of Medicine",
@@ -148,7 +151,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "clinvar_grch38",
         kind: Kind::Clinical,
-        used_in: &[Section::Health, Section::Drugs],
+        used_in: &[Section::Health, Section::Drugs, Section::Extras],
         later_in: &[],
         name: "ClinVar (GRCh38)",
         publisher: "NCBI, U.S. National Library of Medicine",
@@ -194,7 +197,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "thousand_genomes",
         kind: Kind::Frequencies,
-        used_in: &[Section::Health, Section::Drugs],
+        used_in: &[Section::Health, Section::Drugs, Section::Extras],
         later_in: &[Section::Ancestry, Section::Polygenic],
         name: "1000 Genomes",
         publisher: "International Genome Sample Resource",
@@ -252,8 +255,8 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "imputation_panel",
         kind: Kind::Imputation,
-        used_in: &[Section::Health, Section::Drugs],
-        later_in: &[Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Extras],
+        later_in: &[Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups],
         name: "1000 Genomes phased haplotypes",
         publisher: "International Genome Sample Resource",
         url: PANEL_PARTS[0],
@@ -340,6 +343,28 @@ pub const SOURCES: &[Source] = &[
     orphanet("orphanet_nl", "nl", "https://www.orphadata.com/data/xml/nl_product1.xml"),
     orphanet("orphanet_pt", "pt", "https://www.orphadata.com/data/xml/pt_product1.xml"),
     orphanet("orphanet_pl", "pl", "https://www.orphadata.com/data/xml/pl_product1.xml"),
+    Source {
+        id: "genetic_map",
+        kind: Kind::GenomeReference,
+        used_in: &[Section::Extras],
+        later_in: &[],
+        name: "HapMap II genetic map (GRCh37)",
+        publisher: "International HapMap Project, via NCBI",
+        url: "https://ftp.ncbi.nlm.nih.gov/hapmap/recombination/2011-01_phaseII_B37/genetic_map_HapMapII_GRCh37.tar.gz",
+        md5_url: None,
+        homepage: "https://ftp.ncbi.nlm.nih.gov/hapmap/recombination/2011-01_phaseII_B37/",
+        licence: "Public domain (HapMap data release)",
+        licence_note: None,
+        approx_download_mb: 38,
+        approx_disk_mb: 12,
+        importer: Importer::GeneticMap,
+        probe: VersionProbe::LastModified,
+        required: false,
+        // On GRCh37, but files on other builds are moved there first: it serves them all.
+        build: None,
+        language: None,
+        parts: &[],
+    },
 ];
 
 const fn genes(id: &'static str, build: &'static str, url: &'static str) -> Source {
@@ -371,8 +396,8 @@ const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: 
     Source {
         id,
         kind: Kind::GenomeReference,
-        used_in: &[Section::Health, Section::Drugs],
-        later_in: &[Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Extras],
+        later_in: &[Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Haplogroups],
         name: "UCSC liftOver chains",
         publisher: "UCSC Genome Browser",
         url,

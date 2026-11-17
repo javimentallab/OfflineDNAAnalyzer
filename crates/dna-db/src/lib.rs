@@ -11,6 +11,8 @@ pub mod import;
 pub mod liftover;
 pub mod panel;
 pub mod store;
+pub mod clinvar_history;
+pub mod genetic_map;
 
 pub use catalog::{Kind, Section, Source, SOURCES};
 pub use store::{Installed, Store};

@@ -32,6 +32,12 @@ export const TOPICS = [
   "recommendation_strength",
   "evidence_levels",
   "not_diagnosis",
+  "roh",
+  "centimorgan",
+  "sex_chromosomes",
+  "ibd",
+  "kinship_coefficient",
+  "clinvar_updates",
 ] as const;
 
 export default function GuidePage() {

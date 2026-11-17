@@ -134,7 +134,8 @@
     "imputation_panel": "The phased genomes of 2,504 people (5,008 haplotypes) from 1000 Genomes, one file per chromosome (about 15 GB to download). Only the variants with a frequency of at least 0.5 % are kept (about 3 GB): rarer ones cannot be deduced reliably.",
     "cpic": "The alleles of each gene involved in medicines, their function, the phenotype of each combination and the dose or alternative recommendation for each medicine.",
     "clinpgx_clinical": "Variant-medicine associations drawn from the scientific literature, with a level of evidence from 1A (in a clinical guideline) to 4 (a single case) and a text for each genotype.",
-    "dpwg": "The recommendations of the Dutch Pharmacogenetics Working Group: for each gene and medicine, what to do according to the phenotype or genotype. Downloaded from ClinPGx, which collects and annotates them."
+    "dpwg": "The recommendations of the Dutch Pharmacogenetics Working Group: for each gene and medicine, what to do according to the phenotype or genotype. Downloaded from ClinPGx, which collects and annotates them.",
+    "genetic_map": "How much recombination there is along each chromosome: turns positions into centimorgans (cM), the unit in which runs of homozygosity and segments shared with a relative are measured. Small (38 MB)."
   },
   "settings": {
     "title": "Settings",
@@ -259,7 +260,8 @@
     "base_not_in_folder": "That folder does not contain this database processed by OfflineDNAAnalyzer.",
     "no_panel": "Download the imputation panel first.",
     "no_liftover": "Your file is on another reference build: download its build equivalences first.",
-    "pdf": "The PDF could not be saved."
+    "pdf": "The PDF could not be saved.",
+    "no_overlap": "The two files have too few positions in common to be compared."
   },
   "classic_generic": {
     "not_tested": "Your file does not include this marker.",
@@ -445,7 +447,8 @@
     "imputation_panel": "Imputation panel (1000 Genomes)",
     "cpic": "CPIC: pharmacogenetics guidelines",
     "clinpgx_clinical": "ClinPGx: clinical annotations",
-    "dpwg": "DPWG: Dutch pharmacogenetics guidelines"
+    "dpwg": "DPWG: Dutch pharmacogenetics guidelines",
+    "genetic_map": "Genetic map (HapMap II, GRCh37)"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -460,7 +463,8 @@
     "imputation_panel": "International Genome Sample Resource (1000 Genomes Project)",
     "cpic": "Clinical Pharmacogenetics Implementation Consortium",
     "clinpgx_clinical": "ClinPGx (formerly PharmGKB), Stanford University",
-    "dpwg": "Royal Dutch Pharmacists Association (KNMP), via ClinPGx"
+    "dpwg": "Royal Dutch Pharmacists Association (KNMP), via ClinPGx",
+    "genetic_map": "International HapMap Project (map by A. Auton), via NCBI"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -475,7 +479,8 @@
     "imputation_panel": "free use, no restrictions",
     "cpic": "CC0 (public domain)",
     "clinpgx_clinical": "CC BY-SA 4.0 (no selling)",
-    "dpwg": "CC BY-SA 4.0 (no selling)"
+    "dpwg": "CC BY-SA 4.0 (no selling)",
+    "genetic_map": "public domain (HapMap data)"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -491,7 +496,8 @@
     "imputation_panel": "deduces the positions your file does not read (analysis with imputation).",
     "cpic": "the alleles of each gene, your phenotype and the recommendations for each medicine.",
     "clinpgx_clinical": "what is known of each variant and medicine, with its level of evidence.",
-    "dpwg": "the Dutch guidelines' recommendation for each medicine according to your result."
+    "dpwg": "the Dutch guidelines' recommendation for each medicine according to your result.",
+    "genetic_map": "the length in centimorgans of each stretch (without it, an even approximation per chromosome)."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -503,19 +509,20 @@
     "No Known Disease Relationship": "no known disease relationship"
   },
   "base_used_in": {
-    "clinvar": "Health (variants and their classification) and Medicines (drug-response variants).",
+    "clinvar": "Health (variants and their classification), Medicines (drug-response variants) and Extras (what changed for you with each update).",
     "clingen_validity": "Health (inheritance and gene-disease evidence in every result).",
     "orphanet": "Health (official disease names in your language).",
     "genes": "Health and Medicines (which gene each variant falls in).",
-    "thousand_genomes": "Health and Medicines (frequencies for the reliability traffic light and placing files from another reference genome); later, Ancestry and Polygenic risk.",
+    "thousand_genomes": "Health and Medicines (frequencies for the reliability traffic light and placing files from another reference genome) and Extras (frequencies to score runs of homozygosity and segments shared with a relative); later, Ancestry and Polygenic risk.",
     "gnomad_exomes": "Health and Medicines (frequencies for the reliability traffic light).",
     "alphamissense": "Health (AlphaMissense tab, and its score in every result).",
     "cadd": "Health (CADD tab, and its score in every result).",
-    "liftover": "Health and Medicines (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense and CADD).",
-    "imputation_panel": "Health and Medicines (“Analyse with imputation”); later, the other sections.",
+    "liftover": "Health, Medicines and Extras (placing your file on GRCh37 to use 1000 Genomes, gnomAD, AlphaMissense, CADD and the genetic map).",
+    "imputation_panel": "Health, Medicines and Extras («Analyse with imputation»); later, the other sections.",
     "cpic": "Medicines (your genes, your phenotype and the recommendations for each medicine).",
     "clinpgx_clinical": "Medicines (ClinPGx tab).",
-    "dpwg": "Medicines (DPWG tab)."
+    "dpwg": "Medicines (DPWG tab).",
+    "genetic_map": "Extras (length in cM of the runs of homozygosity and of the segments shared with a relative)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -530,7 +537,8 @@
     "imputation_panel": "The 1000 Genomes Project built a catalogue of human genetic variation; its phased genotypes are the usual reference panel for imputation.",
     "cpic": "CPIC is an international consortium that facilitates the use of pharmacogenetic tests for patient care: it publishes peer-reviewed, evidence-based, freely available guidelines.",
     "clinpgx_clinical": "ClinPGx gathers knowledge about how genetic variation affects drug response: clinical annotations, guidelines and drug labels.",
-    "dpwg": "The KNMP Pharmacogenetics Working Group evaluates gene-drug interactions and publishes dose recommendations that pharmacists and doctors in the Netherlands use in practice."
+    "dpwg": "The KNMP Pharmacogenetics Working Group evaluates gene-drug interactions and publishes dose recommendations that pharmacists and doctors in the Netherlands use in practice.",
+    "genetic_map": "This folder contains a build GRCh37 genetic map. The map was generated by lifting the HapMap Phase II genetic map from build 35 to GRCh37. The original map was generated using LDhat as described in the 2007 HapMap paper."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -540,7 +548,8 @@
     "orphanet": "Rare diseases linked to the genes in your results, with their official Orphanet name and code.",
     "thousand_genomes": "Your variants in each gene and how common they are on each continent (1000 Genomes).",
     "gnomad": "Your variants in each gene and how common they are in each population (gnomAD exomes).",
-    "genes": "Where each gene of your results is on the genome (NCBI RefSeq)."
+    "genes": "Where each gene of your results is on the genome (NCBI RefSeq).",
+    "genetic_map": "Turns the positions of each stretch into centimorgans."
   },
   "prediction": {
     "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
@@ -687,6 +696,36 @@
       "title": "ClinPGx levels of evidence",
       "body": "ClinPGx grades each variant-medicine association from 1A to 4. 1A: it appears in a clinical guideline or the drug label. 1B: strong evidence without a guideline yet. 2A and 2B: moderate evidence. 3: a single study or conflicting results. 4: isolated cases.\n\nIn the program, 1A and 1B go to “Reliable”, 2A and 2B to “Some doubt”, and 3 and 4 to “Unreliable”.",
       "example": "The “Evidence 1A” tag on ClinPGx cards."
+    },
+    "roh": {
+      "title": "Runs of homozygosity and consanguinity",
+      "body": "You have two copies of each chromosome, one from your father and one from your mother. If both inherited the same piece from a shared ancestor, your two copies are identical along it: a run of homozygosity (ROH).\n\nEverybody has short runs, because we all descend from very distant common ancestors. Long runs come from recent ancestors: the closer the parents are related, the longer and more numerous. In children of first cousins, on average one sixteenth of the genome is in such runs.\n\nSmall or isolated populations also have many long runs without the parents being close relatives, so the estimate is a possibility, not a certainty.",
+      "example": "Extras, «Consanguinity (ROH)» tab: «Your two copies are the same along 12 cM»."
+    },
+    "centimorgan": {
+      "title": "Centimorgan (cM)",
+      "body": "The unit for the length of a stretch of DNA in inheritance: one centimorgan is the distance over which, on average, there is a 1 % chance that the chromosome breaks and recombines when passed to a child.\n\nIt is not a fixed number of bases: some regions recombine more than others. That is why the program uses a genetic map that says how many centimorgans there are up to each position. All the autosomes together add up to about 3,600 cM.",
+      "example": "«You share 866 cM in 30 segments», or a run of homozygosity of 8 cM."
+    },
+    "sex_chromosomes": {
+      "title": "Sex chromosomes and chromosomal sex",
+      "body": "Women usually have two X chromosomes (XX) and men an X and a Y (XY). With two X, many X positions are heterozygous (two different letters); with one, almost none. And a file with a Y chromosome has a call at most of its positions.\n\nSome people have an extra or a missing sex chromosome, such as XXY (Klinefelter syndrome) or X0 (Turner syndrome). A chip sometimes shows signs of it, but a mixed sample or an incomplete file can cause them too: so it is only a warning of a possibility, confirmed with a karyotype. XXX and XYY cannot be told apart with a chip.",
+      "example": "Extras, «Sex chromosomes» tab: «Chromosomal sex: XY»."
+    },
+    "ibd": {
+      "title": "Shared segments (IBD)",
+      "body": "Two relatives have identical stretches of DNA because they inherited them from the same ancestor: identical-by-descent (IBD) segments. The closer the relationship, the more centimorgans they share and the longer the segments.\n\nIn a «half-identical» segment you share one of the two copies; in an «identical» one, both (typical of siblings). By chance, two people of the same origin share short segments: segments under 7 cM are treated with great caution.",
+      "example": "Extras, «Kinship» tab: «You share one copy along 34 cM»."
+    },
+    "kinship_coefficient": {
+      "title": "Kinship coefficient",
+      "body": "The probability that a letter taken at random at a position in one person is identical by descent to one taken at random at the same position in the other. It is 0.5 for the same person, 0.25 for parent and child and for siblings, 0.125 for grandparent and grandchild or uncle and nephew, and 0.0625 for first cousins.\n\nThe program computes it with the KING method, which works even when the two people have different origins. To tell parent and child from siblings it also looks at opposite homozygotes (AA against GG), which parent and child never have.",
+      "example": "«Kinship coefficient (KING): 0.25» on the estimated relationship card."
+    },
+    "clinvar_updates": {
+      "title": "ClinVar changes",
+      "body": "ClinVar is updated every month and classifications change: an uncertain variant may become pathogenic with new cases, and a pathogenic one may become benign when it turns out to be common in healthy people.\n\nWhen you update ClinVar, the program keeps the minimum of the previous version (position, classification, stars, genes and diseases) and compares both with your file: you see what changed for you without going through all your results.",
+      "example": "Extras, «ClinVar changes» tab: «Before: Likely pathogenic. Now: Pathogenic»."
     }
   },
   "crash": {
@@ -953,5 +992,253 @@
   },
   "pgx_population": {
     "Pediatric": "Children"
+  },
+  "extras": {
+    "subtitle": "Consanguinity, sex chromosomes, kinship with a relative's file, what imputation adds and what changed for you in ClinVar. Everything is computed on your computer.",
+    "search": "Search by chromosome, gene or disease",
+    "ideogram": "Chromosomes with the stretches marked",
+    "chrom": "Chromosome {{chrom}}",
+    "tab": {
+      "roh": "Consanguinity (ROH)",
+      "sex": "Sex chromosomes",
+      "kinship": "Kinship",
+      "imputation": "Imputation",
+      "clinvar": "ClinVar changes"
+    },
+    "intro": {
+      "roh": "Stretches where your two copies of a chromosome are the same because your father and your mother inherited that piece from the same ancestor. Everyone has short ones (from very distant ancestors); many long ones mean your parents are related. Only read positions are used, not deduced ones.",
+      "sex": "Which sex chromosomes your file shows: the X heterozygosity and the Y calls. Warnings of an extra or missing chromosome are only possibilities to confirm with a clinical test (karyotype).",
+      "kinship": "Compares your file with a relative's: the stretches of DNA you both inherited from a shared ancestor (identical-by-descent segments) and the relationship that fits best.",
+      "imputation": "How many positions imputation deduced and how sure it is, per chromosome. Deduced positions are used in the ClinVar changes (marked «deduced»); consanguinity and kinship use only what was read, because deduced genotypes copy the reference haplotypes and would lengthen the stretches.",
+      "clinvar": "Every time you update ClinVar, the program keeps what the previous version said. Here you see your variants whose classification changed, the new ones and the ones no longer considered relevant."
+    },
+    "need_map": "Without the genetic map, lengths in centimorgans are approximate and no stretch is «Reliable». Download it and press «Analyse» again:",
+    "need_kg_roh": "With 1000 Genomes installed, each stretch also gets its LOD score (how much likelier inherited homozygosity is than chance):",
+    "no_bases_used": "None: everything was computed from your file.",
+    "own_methods": "Also, the program's own methods, which need no database: detection of runs of homozygosity (like PLINK), chromosomal sex, KING kinship coefficient and an ERSA-style relationship estimate.",
+    "coverage_title": "What your file can tell",
+    "cov": {
+      "markers": "{{n}} read autosomal positions were used.",
+      "not_grch37": "Your file could not be placed on GRCh37 (its equivalences are missing): positions are on your file's reference genome and centimorgans are approximate.",
+      "approx_map": "Without the genetic map, centimorgans are an even approximation per chromosome.",
+      "no_lod": "Without 1000 Genomes, the runs of homozygosity have no LOD score.",
+      "read_only": "Consanguinity and kinship use only what your file read; positions deduced by imputation do not count.",
+      "sex_limits": "A chip reads genotypes, not copy numbers: XXX and XYY look like XX and XY, and a small mosaic cannot be seen. No warning does not rule anything out.",
+      "kinship_limits": "Kinship compares only the autosomes (not the X, the Y or the mitochondria). Third cousins or more distant relatives often share no measurable segment: finding nothing does not mean you are not related.",
+      "clinvar_limits": "The program's ClinVar database keeps only the clinically relevant classifications: variants that become benign or uncertain appear as «Left», with their new classification when ClinVar gives it.",
+      "not_diagnosis": "None of this is a diagnosis: confirm any important result with a clinical test."
+    },
+    "base_role": {
+      "clinvar": "the current and the previous version, to see what changed in your variants.",
+      "thousand_genomes": "frequencies to score (LOD) the runs of homozygosity and to count the informative markers of each shared segment.",
+      "genetic_map": "the length in centimorgans of each stretch and each segment.",
+      "liftover": "places your file on GRCh37, the build of the genetic map and of 1000 Genomes.",
+      "imputation_panel": "deduces the positions your file does not read (Imputation tab and ClinVar changes).",
+      "gnomad_exomes": "frequencies for the reliability of the ClinVar changes, as in Health.",
+      "orphanet": "official disease names in the ClinVar changes."
+    },
+    "roh": {
+      "summary": "Runs of homozygosity: {{n}}, {{cm}} cM in total; the longest, {{longest}} cM. F_ROH (runs of 1.5 Mb or more): {{froh}}.",
+      "estimate_title": "Relationship between your parents (estimate)",
+      "estimate_tag": "Estimate",
+      "estimate": {
+        "none": "No sign of recent consanguinity: your runs of homozygosity are the short ones everybody has.",
+        "distant": "Some long runs: what is expected in children of second cousins or more distant relatives, or in small or isolated populations.",
+        "first_cousins_once_removed": "What is expected in children of first cousins once removed (possible, not certain).",
+        "first_cousins": "What is expected in children of first cousins (possible, not certain).",
+        "second_degree": "What is expected in children of uncle and niece, half-siblings or double first cousins (possible: confirm it).",
+        "first_degree": "What is expected in children of first-degree relatives (possible: confirm it)."
+      },
+      "estimate_note": "Computed from the share of the genome in runs of 5 cM or more (in children of first cousins, 1/16 on average). Small or endogamous populations have more long runs without the parents being close relatives, and the chance of inheritance makes two siblings differ.",
+      "f_long": "In runs of 5 cM or more",
+      "froh": "F_ROH (runs of 1.5 Mb or more)",
+      "longest": "Longest run",
+      "markers": "Markers",
+      "tag": "Run of homozygosity",
+      "tract_headline": "Your two copies are the same along {{cm}} cM ({{mb}} Mb).",
+      "hets": "Heterozygous inside",
+      "density": "Density",
+      "density_value": "{{n}} per million bases",
+      "lod": "LOD (1000 Genomes)",
+      "intro_good": "Runs of 5 cM or more, with many markers and, if 1000 Genomes is installed, a high LOD score: almost certainly from the same ancestor on both sides, a few generations ago.",
+      "intro_fair": "Runs of 2 to 5 cM, or long ones with few markers: probably real, but common also without close consanguinity.",
+      "intro_poor": "Short runs (under 2 cM) or with few markers: almost everybody has them; they come from very distant ancestors or chance."
+    },
+    "roh_reason": {
+      "short": "Under 2 cM: very common everywhere.",
+      "medium": "Between 2 and 5 cM.",
+      "few_markers": "Fewer than 300 markers.",
+      "sparse": "Fewer than 50 markers per million bases.",
+      "hets": "More than one heterozygous call inside (a reading error, or two runs that touch).",
+      "low_lod": "According to 1000 Genomes, its genotypes are not much likelier under inherited homozygosity than by chance.",
+      "approx_map": "Approximate length in cM (no genetic map)."
+    },
+    "sex": {
+      "confirm_tag": "Possible: confirm it",
+      "x_markers": "X positions read (pseudo-autosomal left out)",
+      "x_het": "Heterozygous on the X",
+      "y_markers": "Y positions with a call",
+      "auto_het": "Autosomal heterozygosity",
+      "male": {
+        "title": "Chromosomal sex: XY",
+        "text": "A single X (only {{xhet}} heterozygous, what reading errors give) and a Y chromosome ({{yrate}} of its positions called)."
+      },
+      "female": {
+        "title": "Chromosomal sex: XX",
+        "text": "Two different X ({{xhet}} heterozygous on the X) and no Y chromosome."
+      },
+      "unclear": {
+        "title": "Chromosomal sex: unclear",
+        "text": "The X figures ({{xhet}} heterozygous) and the Y figures ({{yrate}} called) do not fit XX or XY well."
+      },
+      "x_heterozygosity": {
+        "title": "X chromosome heterozygosity",
+        "text": "{{xhet}} of the {{xcalled}} X positions read (outside the pseudo-autosomal regions) are heterozygous. With one X it is almost 0; with two, much more."
+      },
+      "y_presence": {
+        "title": "Y chromosome presence",
+        "text": "{{ycalled}} of the {{ytotal}} Y positions have a call ({{yrate}}). With a Y, most; without, almost none."
+      },
+      "possible_xxy": {
+        "title": "Possible XXY (Klinefelter syndrome)",
+        "text": "There are two different X and also a Y chromosome. It may be XXY, but also a mixed or contaminated sample. Only a possibility: confirm it with a karyotype."
+      },
+      "possible_x0": {
+        "title": "Possible X0 (Turner syndrome)",
+        "text": "A single X and no Y chromosome. It may be X0 (or a mosaic), but also a file without Y calls or an X with a large stretch without heterozygosity. Only a possibility: confirm it with a karyotype."
+      },
+      "mixed_signals": {
+        "title": "Mixed signals",
+        "text": "The figures fall between the usual patterns: a mosaic, a mixed sample or an unusual chip. Only a possibility: ask about it if it matters to you."
+      },
+      "no_y_data": {
+        "title": "No Y chromosome positions",
+        "text": "Your file has no Y positions: the chromosomal sex comes from the X only."
+      },
+      "few_x_markers": {
+        "title": "Very few X positions",
+        "text": "Your file reads too few X positions ({{xcalled}}) to say anything reliable."
+      }
+    },
+    "kin": {
+      "pick": "Choose your relative's DNA file",
+      "explain": "Open a relative's raw DNA file (from any company: 23andMe, AncestryDNA, MyHeritage, FTDNA, LivingDNA or VCF) and the program will look for the stretches you share and the relationship that fits best.",
+      "private": "Their file does not leave your computer either: it is read here, kept only in memory and forgotten when the program closes or you press «Remove». Open it only with their permission.",
+      "open": "Open a relative's file",
+      "comparing": "Comparing…",
+      "compared_with": "Compared with: {{file}}",
+      "relative": "your relative's file",
+      "other": "Another file",
+      "forget": "Remove",
+      "summary": "You share {{total}} cM in {{n}} segments of 7 cM or more; the longest, {{longest}} cM.",
+      "ideogram_note": "Full bar: half-identical segments (you share one of the two copies). Thin bar inside: identical (you share both copies, typical of siblings).",
+      "intro_good": "Segments of 12 cM or more with many informative markers: almost certainly from a shared ancestor. The relationship estimate is here when it is third degree or closer.",
+      "intro_fair": "Segments of 7 to 12 cM: nearly always real, but sometimes from very distant ancestors. Estimates of second cousins or once removed are here too.",
+      "intro_poor": "Segments of 5 to 7 cM or with few markers: many are coincidences between people of the same origin. Estimates of distant relatives are here too.",
+      "estimate_tag": "Estimate",
+      "total": "Total shared (7 cM or more)",
+      "total_value": "{{cm}} cM in {{n}} segments",
+      "longest": "Longest segment",
+      "full": "Identical (both copies)",
+      "coefficient": "Kinship coefficient (KING)",
+      "ibs0": "Opposite homozygotes",
+      "markers": "Positions compared",
+      "average": "Average for this relationship",
+      "alternatives": "Also fit",
+      "methods": "KING-robust coefficient (Manichaikul et al., 2010) for close relationships; number and length of segments in the style of ERSA (Huff et al., 2011) for distant ones. Averages from the Shared cM Project (Bettinger, 2020).",
+      "kind": {
+        "half": "Half-identical",
+        "full": "Identical (both copies)"
+      },
+      "segment_half": "You share one copy along {{cm}} cM ({{mb}} Mb).",
+      "segment_full": "You share both copies along {{cm}} cM ({{mb}} Mb).",
+      "informative": "Informative markers",
+      "none_printed": "No relative's file was opened."
+    },
+    "rel": {
+      "same_person": "The same person or identical twins",
+      "parent_child": "Parent and child",
+      "full_siblings": "Siblings",
+      "second_degree": "Second-degree relatives",
+      "third_degree": "Third-degree relatives",
+      "meioses5": "First cousins once removed",
+      "meioses6": "Second cousins",
+      "meioses7": "Second cousins once removed",
+      "meioses8": "Third cousins",
+      "meioses9": "Third cousins once removed",
+      "meioses10": "Fourth cousins or more distant",
+      "not_detected": "No detectable relationship"
+    },
+    "rel_text": {
+      "same_person": "The two files are practically the same: the same person or identical twins.",
+      "parent_child": "You share one copy across the whole genome and there are no opposite homozygotes: typical of parent and child.",
+      "full_siblings": "You share about half of your DNA, with stretches where you share both copies: typical of full siblings.",
+      "second_degree": "You share about a quarter of your DNA: grandparent and grandchild, uncle and nephew, half-siblings or double first cousins (a chip cannot tell them apart).",
+      "third_degree": "You share about an eighth of your DNA: first cousins, great-grandparent, great-uncle, half-uncle… (they cannot be told apart).",
+      "meioses5": "About five generations separate you (counting up and down): first cousins once removed or half first cousins.",
+      "meioses6": "About six generations separate you: second cousins or an equivalent relationship.",
+      "meioses7": "About seven generations separate you: second cousins once removed or equivalent.",
+      "meioses8": "About eight generations separate you: third cousins or equivalent.",
+      "meioses9": "About nine generations separate you: third cousins once removed or equivalent.",
+      "meioses10": "Ten generations or more: fourth cousins or more distant.",
+      "not_detected": "You share no more than two unrelated people of the same origin. You may be distant relatives: from third cousins on it is normal to share nothing measurable."
+    },
+    "kin_reason": {
+      "few_shared_markers": "Fewer than 20,000 positions in common (different chips): the estimate is less precise.",
+      "approx_map": "Without the genetic map, centimorgans are approximate.",
+      "overlapping": "Distant relationships overlap a lot: several fit almost as well.",
+      "distant_may_not_show": "Distant relatives often share no measurable segment."
+    },
+    "seg_reason": {
+      "short": "Under 7 cM: often shared by chance between people of the same origin.",
+      "medium": "Between 7 and 12 cM.",
+      "few_markers": "Few informative markers.",
+      "no_frequencies": "Without 1000 Genomes, which markers are informative is unknown.",
+      "approx_map": "Approximate length in cM (no genetic map)."
+    },
+    "imp": {
+      "not_done": "You analysed without imputation. Press «Analyse with imputation» to see how many positions it deduces and how sure it is; it needs the imputation panel.",
+      "summary": "Your file read {{read}} autosomal positions; imputation deduced {{deduced}} more.",
+      "where_used": "Deduced positions are used in the ClinVar changes (always «Unreliable · deduced», as in Health); consanguinity and kinship use only what was read.",
+      "chrom_headline": "{{n}} positions deduced at this level; {{read}} read on the chromosome.",
+      "intro_good": "Positions deduced with at least 99 % probability.",
+      "intro_fair": "Positions deduced with between 95 and 99 % probability.",
+      "intro_poor": "Positions deduced with between 90 and 95 % probability (nothing under 90 % is kept)."
+    },
+    "cv": {
+      "no_previous": "There is no previous ClinVar version to compare with yet (you have the one of {{version}}). Changes will appear the next time you update ClinVar in Databases.",
+      "no_clinvar": "Download ClinVar to see its changes when you update it.",
+      "summary": "ClinVar of {{before}} against that of {{after}}: {{n}} changes in your variants.",
+      "headline": "Before: {{before}}. Now: {{after}}.",
+      "not_listed": "not listed",
+      "stars_col": "ClinVar stars (before → now)",
+      "intro_good": "The new classification is well reviewed and your file reads the position well.",
+      "intro_fair": "Reviewed by a single laboratory, conflicting classifications or a read with some doubt.",
+      "intro_poor": "No review criteria, a very rare variant read by a chip or deduced by imputation: do not rely on it without a clinical test.",
+      "kind": {
+        "more_serious": "More serious",
+        "less_serious": "Less serious",
+        "reclassified": "Reclassified",
+        "review": "Review changed",
+        "new": "New",
+        "left": "Left"
+      },
+      "kind_text": {
+        "more_serious": "ClinVar now classifies it as more serious than in the previous version.",
+        "less_serious": "ClinVar now classifies it as less serious, though still relevant.",
+        "reclassified": "The classification changes, at the same level of seriousness.",
+        "review": "Same classification, but its review (stars) changed.",
+        "new": "Not among the relevant classifications of the previous version: new, or up from benign or uncertain.",
+        "left": "No longer among the relevant classifications: now benign or uncertain, or withdrawn."
+      },
+      "outside": {
+        "benign": "Benign",
+        "likely_benign": "Likely benign",
+        "benign_likely_benign": "Benign or likely benign",
+        "uncertain": "Uncertain significance",
+        "other": "Another classification, not relevant",
+        "withdrawn": "Withdrawn from ClinVar"
+      }
+    }
   }
 }

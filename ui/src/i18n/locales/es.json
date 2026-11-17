@@ -134,7 +134,8 @@
     "imputation_panel": "Los genomas fasados de 2504 personas (5008 haplotipos) de 1000 Genomes, un fichero por cromosoma (unos 15 GB de descarga). Solo se guardan las variantes con una frecuencia de al menos el 0,5 % (unos 3 GB): las más raras no se pueden deducir bien.",
     "cpic": "Los alelos de cada gen que interviene en los medicamentos, qué función tienen, qué fenotipo da cada combinación y la recomendación de dosis o de alternativa para cada fármaco.",
     "clinpgx_clinical": "Asociaciones entre variantes y fármacos sacadas de la literatura científica, con un nivel de evidencia de 1A (en una guía clínica) a 4 (un caso aislado) y un texto para cada genotipo.",
-    "dpwg": "Las recomendaciones del grupo neerlandés de farmacogenética: para cada gen y fármaco, qué hacer según el fenotipo o el genotipo. Se descargan de ClinPGx, que las recoge y anota."
+    "dpwg": "Las recomendaciones del grupo neerlandés de farmacogenética: para cada gen y fármaco, qué hacer según el fenotipo o el genotipo. Se descargan de ClinPGx, que las recoge y anota.",
+    "genetic_map": "Cuánta recombinación hay a lo largo de cada cromosoma: convierte posiciones en centimorgans (cM), la unidad en la que se miden los tramos de homocigosis y los segmentos compartidos con un familiar. Es pequeño (38 MB)."
   },
   "settings": {
     "title": "Ajustes",
@@ -259,7 +260,8 @@
     "base_not_in_folder": "Esa carpeta no contiene esta base procesada por OfflineDNAAnalyzer.",
     "no_panel": "Descarga primero el panel de imputación.",
     "no_liftover": "Tu fichero está en otro genoma de referencia: descarga primero sus equivalencias.",
-    "pdf": "No se ha podido guardar el PDF."
+    "pdf": "No se ha podido guardar el PDF.",
+    "no_overlap": "Los dos ficheros tienen muy pocas posiciones en común para compararlos."
   },
   "classic_generic": {
     "not_tested": "Tu fichero no incluye este marcador.",
@@ -445,7 +447,8 @@
     "imputation_panel": "Panel de imputación (1000 Genomes)",
     "cpic": "CPIC: guías de farmacogenética",
     "clinpgx_clinical": "ClinPGx: anotaciones clínicas",
-    "dpwg": "DPWG: guías neerlandesas de farmacogenética"
+    "dpwg": "DPWG: guías neerlandesas de farmacogenética",
+    "genetic_map": "Mapa genético (HapMap II, GRCh37)"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -460,7 +463,8 @@
     "imputation_panel": "International Genome Sample Resource (1000 Genomes Project)",
     "cpic": "Clinical Pharmacogenetics Implementation Consortium",
     "clinpgx_clinical": "ClinPGx (antes PharmGKB), Universidad de Stanford",
-    "dpwg": "Asociación de Farmacéuticos de los Países Bajos (KNMP), vía ClinPGx"
+    "dpwg": "Asociación de Farmacéuticos de los Países Bajos (KNMP), vía ClinPGx",
+    "genetic_map": "Proyecto Internacional HapMap (mapa de A. Auton), publicado por el NCBI"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -475,7 +479,8 @@
     "imputation_panel": "uso libre, sin restricciones",
     "cpic": "CC0 (dominio público)",
     "clinpgx_clinical": "CC BY-SA 4.0 (prohíbe venderla)",
-    "dpwg": "CC BY-SA 4.0 (prohíbe venderla)"
+    "dpwg": "CC BY-SA 4.0 (prohíbe venderla)",
+    "genetic_map": "dominio público (datos de HapMap)"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -491,7 +496,8 @@
     "imputation_panel": "deduce las posiciones que tu fichero no lee (análisis con imputación).",
     "cpic": "los alelos de cada gen, tu fenotipo y las recomendaciones para cada fármaco.",
     "clinpgx_clinical": "lo que se sabe de cada variante y fármaco, con su nivel de evidencia.",
-    "dpwg": "la recomendación de las guías neerlandesas para cada fármaco según tu resultado."
+    "dpwg": "la recomendación de las guías neerlandesas para cada fármaco según tu resultado.",
+    "genetic_map": "la longitud en centimorgans de cada tramo (sin él, una aproximación uniforme por cromosoma)."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -503,19 +509,20 @@
     "No Known Disease Relationship": "sin relación conocida con enfermedad"
   },
   "base_used_in": {
-    "clinvar": "Salud (las variantes y su clasificación) y Fármacos (las variantes de respuesta a fármacos).",
+    "clinvar": "Salud (las variantes y su clasificación), Fármacos (las variantes de respuesta a fármacos) y Extras (qué ha cambiado para ti con cada actualización).",
     "clingen_validity": "Salud (herencia y solidez de la relación gen-enfermedad en cada resultado).",
     "orphanet": "Salud (nombres oficiales de las enfermedades en tu idioma).",
     "genes": "Salud y Fármacos (en qué gen cae cada variante).",
-    "thousand_genomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad y situar ficheros de otro genoma de referencia); más adelante, Ascendencia y Riesgo poligénico.",
+    "thousand_genomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad y situar ficheros de otro genoma de referencia) y Extras (frecuencias para puntuar los tramos de homocigosis y los segmentos compartidos con un familiar); más adelante, Ascendencia y Riesgo poligénico.",
     "gnomad_exomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad).",
     "alphamissense": "Salud (pestaña AlphaMissense y su puntuación en cada resultado).",
     "cadd": "Salud (pestaña CADD y su puntuación en cada resultado).",
-    "liftover": "Salud y Fármacos (situar tu fichero en GRCh37 para usar 1000 Genomes, gnomAD, AlphaMissense y CADD).",
-    "imputation_panel": "Salud y Fármacos («Analizar con imputación»); más adelante, el resto de apartados.",
+    "liftover": "Salud, Fármacos y Extras (situar tu fichero en GRCh37 para usar 1000 Genomes, gnomAD, AlphaMissense, CADD y el mapa genético).",
+    "imputation_panel": "Salud, Fármacos y Extras («Analizar con imputación»); más adelante, el resto de apartados.",
     "cpic": "Fármacos (tus genes, tu fenotipo y las recomendaciones para cada fármaco).",
     "clinpgx_clinical": "Fármacos (pestaña ClinPGx).",
-    "dpwg": "Fármacos (pestaña DPWG)."
+    "dpwg": "Fármacos (pestaña DPWG).",
+    "genetic_map": "Extras (longitud en cM de los tramos de homocigosis y de los segmentos compartidos con un familiar)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -530,7 +537,8 @@
     "imputation_panel": "El proyecto 1000 Genomes creó un catálogo de la variación genética humana; sus genotipos fasados son el panel de referencia habitual para la imputación.",
     "cpic": "CPIC es un consorcio internacional que facilita el uso de las pruebas farmacogenéticas en la atención al paciente: publica guías revisadas por pares, basadas en la evidencia y libremente disponibles.",
     "clinpgx_clinical": "ClinPGx reúne el conocimiento sobre cómo la variación genética influye en la respuesta a los fármacos: anotaciones clínicas, guías y fichas técnicas.",
-    "dpwg": "El Grupo de Trabajo de Farmacogenética de la KNMP evalúa las interacciones entre genes y fármacos y publica recomendaciones de dosis que los farmacéuticos y médicos de los Países Bajos usan en la práctica."
+    "dpwg": "El Grupo de Trabajo de Farmacogenética de la KNMP evalúa las interacciones entre genes y fármacos y publica recomendaciones de dosis que los farmacéuticos y médicos de los Países Bajos usan en la práctica.",
+    "genetic_map": "Esta carpeta contiene un mapa genético en GRCh37. Se obtuvo trasladando a GRCh37 el mapa genético de la fase II de HapMap (build 35). El mapa original se calculó con LDhat, como se describe en el artículo de HapMap de 2007."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -540,7 +548,8 @@
     "orphanet": "Enfermedades raras ligadas a los genes de tus resultados, con su nombre y código oficiales de Orphanet.",
     "thousand_genomes": "Tus variantes de cada gen y lo comunes que son en cada continente (1000 Genomes).",
     "gnomad": "Tus variantes de cada gen y lo comunes que son en cada población (gnomAD exomas).",
-    "genes": "Dónde está en el genoma cada gen de tus resultados (NCBI RefSeq)."
+    "genes": "Dónde está en el genoma cada gen de tus resultados (NCBI RefSeq).",
+    "genetic_map": "Convierte las posiciones de cada tramo en centimorgans."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -687,6 +696,36 @@
       "title": "Niveles de evidencia de ClinPGx",
       "body": "ClinPGx gradúa cada asociación entre una variante y un fármaco del 1A al 4. 1A: aparece en una guía clínica o en la ficha técnica. 1B: muchas pruebas sin guía todavía. 2A y 2B: pruebas moderadas. 3: un solo estudio o resultados contradictorios. 4: casos aislados.\n\nEn el programa, 1A y 1B van a «Fiable», 2A y 2B a «Con dudas», y 3 y 4 a «Poco fiable».",
       "example": "La etiqueta «Evidencia 1A» en las tarjetas de ClinPGx."
+    },
+    "roh": {
+      "title": "Tramos de homocigosis y consanguinidad",
+      "body": "Tienes dos copias de cada cromosoma, una de tu padre y otra de tu madre. Si los dos heredaron un mismo trozo de un antepasado común, en ese tramo tus dos copias son idénticas: es un tramo de homocigosis (ROH, por sus siglas en inglés).\n\nTodo el mundo tiene tramos cortos, porque todos descendemos de antepasados comunes muy lejanos. Los tramos largos vienen de antepasados recientes: cuanto más cercano es el parentesco entre los padres, más largos y más numerosos. En hijos de primos hermanos, de media, una dieciseisava parte del genoma está en tramos así.\n\nEn poblaciones pequeñas o aisladas también abundan los tramos largos aunque los padres no sean parientes cercanos, así que la estimación es una posibilidad, no una certeza.",
+      "example": "Extras, pestaña «Consanguinidad (ROH)»: «Tus dos copias son iguales a lo largo de 12 cM»."
+    },
+    "centimorgan": {
+      "title": "Centimorgan (cM)",
+      "body": "La unidad con la que se mide la longitud de un tramo de ADN en herencia: un centimorgan es la distancia en la que, de media, hay un 1 % de probabilidad de que el cromosoma se corte y se recombine al pasar a un hijo.\n\nNo equivale exactamente a una cantidad de bases: en unas zonas hay más recombinación que en otras. Por eso el programa usa un mapa genético que dice cuántos centimorgans hay hasta cada posición. Todos los autosomas juntos suman unos 3.600 cM.",
+      "example": "«Compartís 866 cM en 30 segmentos», o un tramo de homocigosis de 8 cM."
+    },
+    "sex_chromosomes": {
+      "title": "Cromosomas sexuales y sexo cromosómico",
+      "body": "Las mujeres suelen tener dos cromosomas X (XX) y los hombres un X y un Y (XY). Con dos X, muchas posiciones del X son heterocigotas (dos letras distintas); con uno solo, casi ninguna. Y un fichero con cromosoma Y tiene lectura en la mayoría de sus posiciones.\n\nAlgunas personas tienen un cromosoma sexual de más o de menos, como XXY (síndrome de Klinefelter) o X0 (síndrome de Turner). Un chip a veces deja ver señales de ello, pero también las pueden causar una muestra mezclada o un fichero incompleto: por eso solo se avisa como posibilidad, que se confirma con un cariotipo. XXX y XYY no se distinguen con un chip.",
+      "example": "Extras, pestaña «Cromosomas sexuales»: «Sexo cromosómico: XY»."
+    },
+    "ibd": {
+      "title": "Segmentos compartidos (IBD)",
+      "body": "Dos parientes tienen tramos de ADN idénticos porque los heredaron de un mismo antepasado: son segmentos idénticos por descendencia (IBD). Cuanto más cercano es el parentesco, más centimorgans comparten y más largos son los segmentos.\n\nEn un segmento «medio idéntico» compartís una de las dos copias; en uno «idéntico», las dos (es propio de los hermanos). Por azar, dos personas del mismo origen comparten segmentos cortos: por eso los de menos de 7 cM se tratan con mucha cautela.",
+      "example": "Extras, pestaña «Parentesco»: «Compartís una copia a lo largo de 34 cM»."
+    },
+    "kinship_coefficient": {
+      "title": "Coeficiente de parentesco",
+      "body": "La probabilidad de que una letra tomada al azar en una posición de una persona sea idéntica por descendencia a la tomada al azar en la misma posición de la otra. Vale 0,5 para la misma persona, 0,25 para padres e hijos y para hermanos, 0,125 para abuelos y nietos o tíos y sobrinos, y 0,0625 para primos hermanos.\n\nEl programa lo calcula con el método KING, que funciona bien aunque las dos personas tengan orígenes distintos. Para separar padres e hijos de hermanos mira además los homocigotos opuestos (AA frente a GG), que entre padre e hijo no existen.",
+      "example": "«Coeficiente de parentesco (KING): 0,25» en la tarjeta del parentesco estimado."
+    },
+    "clinvar_updates": {
+      "title": "Novedades de ClinVar",
+      "body": "ClinVar se actualiza cada mes y las clasificaciones cambian: una variante de significado incierto puede pasar a patógena con nuevos casos, y una patógena puede pasar a benigna si se ve que es común en personas sanas.\n\nCuando actualizas ClinVar, el programa guarda lo mínimo de la versión anterior (posición, clasificación, estrellas, genes y enfermedades) y compara las dos con tu fichero: así ves qué ha cambiado para ti sin repasar todos tus resultados.",
+      "example": "Extras, pestaña «Novedades de ClinVar»: «Antes: Probablemente patógena. Ahora: Patógena»."
     }
   },
   "crash": {
@@ -953,5 +992,253 @@
   },
   "pgx_population": {
     "Pediatric": "Niños"
+  },
+  "extras": {
+    "subtitle": "Consanguinidad, cromosomas sexuales, parentesco con el fichero de un familiar, lo que aporta la imputación y lo que ha cambiado para ti en ClinVar. Todo se calcula en tu equipo.",
+    "search": "Buscar por cromosoma, gen o enfermedad",
+    "ideogram": "Cromosomas con los tramos marcados",
+    "chrom": "Cromosoma {{chrom}}",
+    "tab": {
+      "roh": "Consanguinidad (ROH)",
+      "sex": "Cromosomas sexuales",
+      "kinship": "Parentesco",
+      "imputation": "Imputación",
+      "clinvar": "Novedades de ClinVar"
+    },
+    "intro": {
+      "roh": "Tramos en los que tus dos copias de un cromosoma son iguales porque tu padre y tu madre heredaron ese trozo de un mismo antepasado. Todo el mundo tiene tramos cortos (de antepasados muy lejanos); muchos tramos largos indican que tus padres son parientes. Solo se usan las posiciones leídas, no las deducidas.",
+      "sex": "Qué cromosomas sexuales muestra tu fichero: la heterocigosis del X y las lecturas del Y. Los avisos de un cromosoma de más o de menos son solo posibilidades que hay que confirmar con una prueba clínica (cariotipo).",
+      "kinship": "Compara tu fichero con el de un familiar: los tramos de ADN que los dos heredasteis de un antepasado común (segmentos idénticos por descendencia) y el parentesco que mejor encaja.",
+      "imputation": "Cuántas posiciones dedujo la imputación y con qué seguridad, por cromosoma. Lo deducido se usa en las novedades de ClinVar (marcado «deducido»); la consanguinidad y el parentesco usan solo lo leído, porque lo deducido copia los haplotipos de referencia y alargaría los tramos.",
+      "clinvar": "Cada vez que actualizas ClinVar, el programa guarda lo que decía la versión anterior. Aquí ves tus variantes cuya clasificación ha cambiado, las nuevas y las que han dejado de considerarse relevantes."
+    },
+    "need_map": "Sin el mapa genético, las longitudes en centimorgans son aproximadas y ningún tramo sale como «Fiable». Descárgalo y pulsa «Analizar» de nuevo:",
+    "need_kg_roh": "Con 1000 Genomes instalado, cada tramo lleva además su puntuación LOD (cuánto más probable es que sea homocigosis heredada que azar):",
+    "no_bases_used": "Ninguna: todo se ha calculado a partir de tu fichero.",
+    "own_methods": "Además, métodos propios del programa que no necesitan bases de datos: detección de tramos de homocigosis (como PLINK), sexo cromosómico, coeficiente de parentesco KING y estimación del parentesco al estilo de ERSA.",
+    "coverage_title": "Lo que tu fichero puede decir",
+    "cov": {
+      "markers": "Se han usado {{n}} posiciones leídas de los autosomas.",
+      "not_grch37": "Tu fichero no se ha podido situar en GRCh37 (faltan sus equivalencias): las posiciones están en el genoma de referencia de tu fichero y los centimorgans son aproximados.",
+      "approx_map": "Sin el mapa genético, los centimorgans son una aproximación uniforme por cromosoma.",
+      "no_lod": "Sin 1000 Genomes, los tramos de homocigosis no tienen puntuación LOD.",
+      "read_only": "La consanguinidad y el parentesco usan solo lo que tu fichero leyó; lo deducido por imputación no cuenta.",
+      "sex_limits": "Un chip lee genotipos, no número de copias: XXX y XYY se ven como XX y XY, y un mosaico pequeño no se ve. Que no salga ningún aviso no descarta nada.",
+      "kinship_limits": "El parentesco compara solo los autosomas (ni el X, ni el Y, ni las mitocondrias). Los primos terceros o más lejanos a menudo no comparten ningún segmento medible: no encontrar nada no quiere decir que no seáis parientes.",
+      "clinvar_limits": "La base de ClinVar del programa guarda solo las clasificaciones clínicamente relevantes: las variantes que pasan a benignas o de significado incierto aparecen como «Ha salido», con su nueva clasificación cuando ClinVar la da.",
+      "not_diagnosis": "Nada de esto es un diagnóstico: confirma cualquier resultado importante con una prueba clínica."
+    },
+    "base_role": {
+      "clinvar": "la versión actual y la anterior, para ver qué ha cambiado en tus variantes.",
+      "thousand_genomes": "frecuencias para puntuar (LOD) los tramos de homocigosis y para contar los marcadores informativos de cada segmento compartido.",
+      "genetic_map": "la longitud en centimorgans de cada tramo y de cada segmento.",
+      "liftover": "sitúa tu fichero en GRCh37, el genoma del mapa genético y de 1000 Genomes.",
+      "imputation_panel": "deduce las posiciones que tu fichero no lee (pestaña Imputación y novedades de ClinVar).",
+      "gnomad_exomes": "frecuencias para la fiabilidad de las novedades de ClinVar, igual que en Salud.",
+      "orphanet": "los nombres oficiales de las enfermedades en las novedades de ClinVar."
+    },
+    "roh": {
+      "summary": "Tramos de homocigosis: {{n}}, {{cm}} cM en total; el más largo, {{longest}} cM. F_ROH (tramos de 1,5 Mb o más): {{froh}}.",
+      "estimate_title": "Parentesco entre tus padres (estimación)",
+      "estimate_tag": "Estimación",
+      "estimate": {
+        "none": "Sin señales de consanguinidad reciente: tus tramos de homocigosis son los cortos que tiene todo el mundo.",
+        "distant": "Algunos tramos largos: lo que se espera en hijos de primos segundos o de parientes más lejanos, o en poblaciones pequeñas o aisladas.",
+        "first_cousins_once_removed": "Lo que se espera en hijos de primos hermanos con una generación de diferencia (posible, no seguro).",
+        "first_cousins": "Lo que se espera en hijos de primos hermanos (posible, no seguro).",
+        "second_degree": "Lo que se espera en hijos de tío y sobrina, de medio hermanos o de primos dobles (posible: confírmalo).",
+        "first_degree": "Lo que se espera en hijos de parientes de primer grado (posible: confírmalo)."
+      },
+      "estimate_note": "Se calcula con la parte del genoma que está en tramos de 5 cM o más (en hijos de primos hermanos, de media, 1/16). En poblaciones pequeñas o endogámicas hay más tramos largos sin que los padres sean parientes cercanos, y el azar de la herencia hace que dos hermanos puedan tener cifras distintas.",
+      "f_long": "En tramos de 5 cM o más",
+      "froh": "F_ROH (tramos de 1,5 Mb o más)",
+      "longest": "Tramo más largo",
+      "markers": "Marcadores",
+      "tag": "Tramo de homocigosis",
+      "tract_headline": "Tus dos copias son iguales a lo largo de {{cm}} cM ({{mb}} Mb).",
+      "hets": "Heterocigotos dentro",
+      "density": "Densidad",
+      "density_value": "{{n}} por millón de bases",
+      "lod": "LOD (1000 Genomes)",
+      "intro_good": "Tramos de 5 cM o más, con muchos marcadores y, si está 1000 Genomes, una puntuación LOD alta: casi seguro que vienen del mismo antepasado por los dos lados, hace pocas generaciones.",
+      "intro_fair": "Tramos de 2 a 5 cM, o largos con pocos marcadores: probablemente reales, pero frecuentes también sin consanguinidad cercana.",
+      "intro_poor": "Tramos cortos (menos de 2 cM) o con pocos marcadores: los tiene casi todo el mundo y vienen de antepasados muy lejanos o del azar."
+    },
+    "roh_reason": {
+      "short": "Mide menos de 2 cM: muy común en todo el mundo.",
+      "medium": "Mide entre 2 y 5 cM.",
+      "few_markers": "Tiene menos de 300 marcadores.",
+      "sparse": "Tiene menos de 50 marcadores por millón de bases.",
+      "hets": "Tiene más de un heterocigoto dentro (un error de lectura o dos tramos que se tocan).",
+      "low_lod": "Según 1000 Genomes, sus genotipos no son mucho más probables por homocigosis heredada que por azar.",
+      "approx_map": "Longitud en cM aproximada (sin el mapa genético)."
+    },
+    "sex": {
+      "confirm_tag": "Posible: confírmalo",
+      "x_markers": "Posiciones del X leídas (sin las pseudoautosómicas)",
+      "x_het": "Heterocigotos en el X",
+      "y_markers": "Posiciones del Y con lectura",
+      "auto_het": "Heterocigosis en los autosomas",
+      "male": {
+        "title": "Sexo cromosómico: XY",
+        "text": "Un solo X (solo un {{xhet}} de heterocigotos, lo esperable por errores de lectura) y cromosoma Y ({{yrate}} de sus posiciones con lectura)."
+      },
+      "female": {
+        "title": "Sexo cromosómico: XX",
+        "text": "Dos X distintos ({{xhet}} de heterocigotos en el X) y sin cromosoma Y."
+      },
+      "unclear": {
+        "title": "Sexo cromosómico: no está claro",
+        "text": "Las cifras del X ({{xhet}} de heterocigotos) y del Y ({{yrate}} con lectura) no encajan bien ni con XX ni con XY."
+      },
+      "x_heterozygosity": {
+        "title": "Heterocigosis del cromosoma X",
+        "text": "Un {{xhet}} de las {{xcalled}} posiciones leídas del X (fuera de las regiones pseudoautosómicas) son heterocigotas. Con un solo X sale casi 0; con dos, mucho más."
+      },
+      "y_presence": {
+        "title": "Presencia del cromosoma Y",
+        "text": "{{ycalled}} de las {{ytotal}} posiciones del Y tienen lectura ({{yrate}}). Con Y, la mayoría; sin Y, casi ninguna."
+      },
+      "possible_xxy": {
+        "title": "Posible XXY (síndrome de Klinefelter)",
+        "text": "Hay dos X distintos y también cromosoma Y. Puede ser un XXY, pero también una muestra mezclada o contaminada. Es solo una posibilidad: confírmalo con un cariotipo."
+      },
+      "possible_x0": {
+        "title": "Posible X0 (síndrome de Turner)",
+        "text": "Un solo X y sin cromosoma Y. Puede ser un X0 (o un mosaico), pero también un fichero sin lecturas del Y o un X con una gran zona sin heterocigosis. Es solo una posibilidad: confírmalo con un cariotipo."
+      },
+      "mixed_signals": {
+        "title": "Señales mezcladas",
+        "text": "Las cifras quedan entre los patrones habituales: puede ser un mosaico, una muestra mezclada o un chip poco habitual. Es solo una posibilidad: consúltalo si te importa."
+      },
+      "no_y_data": {
+        "title": "Sin posiciones del cromosoma Y",
+        "text": "Tu fichero no trae posiciones del Y: el sexo cromosómico se deduce solo del X."
+      },
+      "few_x_markers": {
+        "title": "Muy pocas posiciones del X",
+        "text": "Tu fichero lee muy pocas posiciones del X ({{xcalled}}) para decir nada fiable."
+      }
+    },
+    "kin": {
+      "pick": "Elige el fichero de ADN de tu familiar",
+      "explain": "Abre el fichero de ADN en bruto de un familiar (de cualquier empresa: 23andMe, AncestryDNA, MyHeritage, FTDNA, LivingDNA o VCF) y el programa buscará los tramos que compartís y el parentesco que mejor encaja.",
+      "private": "Su fichero tampoco sale de tu equipo: se lee aquí, solo se guarda en memoria y se olvida al cerrar el programa o al pulsar «Quitar». Ábrelo solo con su permiso.",
+      "open": "Abrir el fichero de un familiar",
+      "comparing": "Comparando…",
+      "compared_with": "Comparado con: {{file}}",
+      "relative": "el fichero de tu familiar",
+      "other": "Otro fichero",
+      "forget": "Quitar",
+      "summary": "Compartís {{total}} cM en {{n}} segmentos de 7 cM o más; el más largo, {{longest}} cM.",
+      "ideogram_note": "Barra completa: segmentos medio idénticos (compartís una de las dos copias). Barra fina por dentro: idénticos (compartís las dos copias, propio de hermanos).",
+      "intro_good": "Segmentos de 12 cM o más con muchos marcadores informativos: casi seguro que vienen de un antepasado común. La estimación del parentesco sale aquí si es de tercer grado o más cercano.",
+      "intro_fair": "Segmentos de 7 a 12 cM: casi siempre reales, pero a veces de antepasados muy lejanos. Aquí salen también las estimaciones de primos segundos o con una generación de diferencia.",
+      "intro_poor": "Segmentos de 5 a 7 cM o con pocos marcadores: muchos son coincidencias entre personas del mismo origen. Aquí salen también las estimaciones de parientes lejanos.",
+      "estimate_tag": "Estimación",
+      "total": "Total compartido (7 cM o más)",
+      "total_value": "{{cm}} cM en {{n}} segmentos",
+      "longest": "Segmento más largo",
+      "full": "Idénticos (las dos copias)",
+      "coefficient": "Coeficiente de parentesco (KING)",
+      "ibs0": "Homocigotos opuestos",
+      "markers": "Posiciones comparadas",
+      "average": "Media de esta relación",
+      "alternatives": "También encajan",
+      "methods": "Coeficiente KING-robust (Manichaikul y otros, 2010) para los parentescos cercanos; número y longitud de los segmentos al estilo de ERSA (Huff y otros, 2011) para los lejanos. Medias del Shared cM Project (Bettinger, 2020).",
+      "kind": {
+        "half": "Medio idéntico",
+        "full": "Idéntico (dos copias)"
+      },
+      "segment_half": "Compartís una copia a lo largo de {{cm}} cM ({{mb}} Mb).",
+      "segment_full": "Compartís las dos copias a lo largo de {{cm}} cM ({{mb}} Mb).",
+      "informative": "Marcadores informativos",
+      "none_printed": "No se ha abierto el fichero de ningún familiar."
+    },
+    "rel": {
+      "same_person": "La misma persona o gemelos idénticos",
+      "parent_child": "Padre o madre e hijo o hija",
+      "full_siblings": "Hermanos",
+      "second_degree": "Parientes de segundo grado",
+      "third_degree": "Parientes de tercer grado",
+      "meioses5": "Primos hermanos con una generación de diferencia",
+      "meioses6": "Primos segundos",
+      "meioses7": "Primos segundos con una generación de diferencia",
+      "meioses8": "Primos terceros",
+      "meioses9": "Primos terceros con una generación de diferencia",
+      "meioses10": "Primos cuartos o más lejanos",
+      "not_detected": "Sin parentesco detectable"
+    },
+    "rel_text": {
+      "same_person": "Los dos ficheros son prácticamente iguales: son de la misma persona o de gemelos idénticos.",
+      "parent_child": "Compartís una copia en todo el genoma y no hay homocigotos opuestos: lo propio de padre o madre e hijo.",
+      "full_siblings": "Compartís alrededor de la mitad del ADN, con tramos en los que compartís las dos copias: lo propio de hermanos de padre y madre.",
+      "second_degree": "Compartís alrededor de una cuarta parte del ADN: abuelo y nieto, tío y sobrino, medio hermanos o primos dobles (con un chip no se distinguen).",
+      "third_degree": "Compartís alrededor de una octava parte del ADN: primos hermanos, bisabuelo y bisnieto, tío abuelo, medio tío… (no se distinguen).",
+      "meioses5": "Unas cinco generaciones os separan (contando hacia arriba y hacia abajo): primos hermanos con una generación de diferencia o medio primos hermanos.",
+      "meioses6": "Unas seis generaciones os separan: primos segundos o un parentesco equivalente.",
+      "meioses7": "Unas siete generaciones os separan: primos segundos con una generación de diferencia o equivalente.",
+      "meioses8": "Unas ocho generaciones os separan: primos terceros o equivalente.",
+      "meioses9": "Unas nueve generaciones os separan: primos terceros con una generación de diferencia o equivalente.",
+      "meioses10": "Diez generaciones o más: primos cuartos o más lejanos.",
+      "not_detected": "No compartís más de lo que comparten dos personas sin parentesco del mismo origen. Podéis ser parientes lejanos: a partir de primos terceros es normal no compartir nada medible."
+    },
+    "kin_reason": {
+      "few_shared_markers": "Menos de 20.000 posiciones en común (chips distintos): la estimación es menos precisa.",
+      "approx_map": "Sin el mapa genético, los centimorgans son aproximados.",
+      "overlapping": "Los parentescos lejanos se solapan mucho: varios encajan casi igual de bien.",
+      "distant_may_not_show": "Los parientes lejanos a menudo no comparten ningún segmento medible."
+    },
+    "seg_reason": {
+      "short": "Mide menos de 7 cM: a menudo se comparte por azar entre personas del mismo origen.",
+      "medium": "Mide entre 7 y 12 cM.",
+      "few_markers": "Tiene pocos marcadores informativos.",
+      "no_frequencies": "Sin 1000 Genomes no se sabe qué marcadores son informativos.",
+      "approx_map": "Longitud en cM aproximada (sin el mapa genético)."
+    },
+    "imp": {
+      "not_done": "Has analizado sin imputación. Pulsa «Analizar con imputación» para ver cuántas posiciones deduce y con qué seguridad; necesita el panel de imputación.",
+      "summary": "Tu fichero leyó {{read}} posiciones de los autosomas; la imputación ha deducido {{deduced}} más.",
+      "where_used": "Lo deducido se usa en las novedades de ClinVar (siempre «Poco fiable · deducido», como en Salud); la consanguinidad y el parentesco usan solo lo leído.",
+      "chrom_headline": "{{n}} posiciones deducidas en este nivel; {{read}} leídas en el cromosoma.",
+      "intro_good": "Posiciones deducidas con al menos un 99 % de probabilidad.",
+      "intro_fair": "Posiciones deducidas con entre un 95 y un 99 % de probabilidad.",
+      "intro_poor": "Posiciones deducidas con entre un 90 y un 95 % de probabilidad (por debajo del 90 % no se guarda nada)."
+    },
+    "cv": {
+      "no_previous": "Todavía no hay una versión anterior de ClinVar con la que comparar (tienes la del {{version}}). Las novedades aparecerán la próxima vez que actualices ClinVar en Bases de datos.",
+      "no_clinvar": "Descarga ClinVar para ver sus novedades cuando lo actualices.",
+      "summary": "ClinVar del {{before}} frente al del {{after}}: {{n}} cambios en tus variantes.",
+      "headline": "Antes: {{before}}. Ahora: {{after}}.",
+      "not_listed": "no figuraba",
+      "stars_col": "Estrellas de ClinVar (antes → ahora)",
+      "intro_good": "La clasificación nueva tiene buena revisión y tu fichero lee bien la posición.",
+      "intro_fair": "Revisión de un solo laboratorio, clasificaciones en conflicto o lectura con alguna duda.",
+      "intro_poor": "Sin criterios de revisión, variante muy rara leída por un chip o deducida por imputación: no te fíes sin una prueba clínica.",
+      "kind": {
+        "more_serious": "Más grave",
+        "less_serious": "Menos grave",
+        "reclassified": "Reclasificada",
+        "review": "Cambia la revisión",
+        "new": "Nueva",
+        "left": "Ha salido"
+      },
+      "kind_text": {
+        "more_serious": "ClinVar la clasifica ahora como más grave que en la versión anterior.",
+        "less_serious": "ClinVar la clasifica ahora como menos grave, aunque sigue siendo relevante.",
+        "reclassified": "Cambia la clasificación, con el mismo nivel de gravedad.",
+        "review": "La clasificación es la misma, pero cambia su revisión (las estrellas).",
+        "new": "No figuraba entre las clasificaciones relevantes de la versión anterior: es nueva o ha subido desde benigna o de significado incierto.",
+        "left": "Ya no figura entre las clasificaciones relevantes: ahora es benigna o de significado incierto, o se ha retirado."
+      },
+      "outside": {
+        "benign": "Benigna",
+        "likely_benign": "Probablemente benigna",
+        "benign_likely_benign": "Benigna o probablemente benigna",
+        "uncertain": "De significado incierto",
+        "other": "Otra clasificación no relevante",
+        "withdrawn": "Retirada de ClinVar"
+      }
+    }
   }
 }
