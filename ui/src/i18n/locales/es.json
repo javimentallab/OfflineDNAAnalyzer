@@ -917,6 +917,15 @@
     "fin": "Finlandia",
     "nfe": "Europa (sin Finlandia)"
   },
+  "chart": {
+    "position": "Posición",
+    "people": "Personas",
+    "median": "Mediana",
+    "middle_half": "Mitad central",
+    "p10_p90": "Del 10 % al 90 %",
+    "you": "Tú",
+    "probability": "Probabilidad"
+  },
   "clinvar_card": {
     "headline": "ClinVar la clasifica como «{{category}}». La llevas en {{zygosity}}."
   },

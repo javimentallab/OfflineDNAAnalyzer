@@ -1,7 +1,9 @@
 // Chromosome ideogram: the autosomes as bars to scale (GRCh37) with stretches marked on
-// them, coloured by reliability. Plain SVG: crisp on screen and in the printed report.
+// them, coloured by reliability.
+import * as React from "react";
 import { useTranslation } from "react-i18next";
 import type { Reliability } from "@/lib/api";
+import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 
 /// Length of each chromosome on GRCh37 (1-22, X).
 export const CHROM_LEN_37 = [
@@ -19,54 +21,97 @@ export interface IdeogramMark {
   title: string;
 }
 
-const COLOR: Record<Reliability, string> = { good: "var(--good)", fair: "var(--fair)", poor: "var(--poor)" };
+const LEVELS = ["good", "fair", "poor"] as const;
+
+type Api = { value: (i: number) => number; coord: (v: number[]) => number[]; size: (v: number[]) => number[] };
 
 export function Ideogram({ marks, chromosomes = 22 }: { marks: IdeogramMark[]; chromosomes?: number }) {
-  const { t } = useTranslation();
-  const rowH = 16;
-  const labelW = 28;
-  const width = 1000;
-  const barW = width - labelW - 8;
-  const max = CHROM_LEN_37[0];
-  const rows = Array.from({ length: chromosomes }, (_, i) => i + 1);
-  const height = rows.length * rowH + 30;
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
+  const rows = Array.from({ length: chromosomes }, (_, i) => (i === 22 ? "X" : String(i + 1)));
+  const build = React.useCallback(
+    (c: ChartTheme) => {
+      const mb = new Intl.NumberFormat(lng, { maximumFractionDigits: 2 });
+      const barH = (api: Api) => Math.min(10, api.size([0, 1])[1] * 0.65);
+      const levels = LEVELS.map((r) => ({ r, list: marks.filter((m) => m.reliability === r && m.chrom <= chromosomes) }));
+      return {
+        grid: { left: 28, right: 12, top: 4, bottom: 48 },
+        tooltip: c.print ? undefined : { trigger: "item", confine: true, ...c.tooltip },
+        legend: {
+          bottom: 0,
+          left: 20,
+          itemWidth: 12,
+          itemHeight: 8,
+          selectedMode: false,
+          textStyle: { color: c.text, fontSize: 11 },
+          data: LEVELS.map((r) => t(`reliability.${r}`)),
+        },
+        xAxis: {
+          type: "value",
+          min: 0,
+          max: CHROM_LEN_37[0],
+          interval: 50e6,
+          axisLabel: { color: c.muted, fontSize: 10, showMaxLabel: false, formatter: (v: number) => `${mb.format(v / 1e6)} Mb` },
+          axisLine: { show: false },
+          axisTick: { show: false },
+          splitLine: { show: false },
+        },
+        yAxis: {
+          type: "category",
+          data: rows,
+          inverse: true,
+          axisLabel: { color: c.muted, fontSize: 10 },
+          axisLine: { show: false },
+          axisTick: { show: false },
+        },
+        series: [
+          {
+            type: "custom",
+            silent: true,
+            data: rows.map((_, i) => [CHROM_LEN_37[i], i]),
+            encode: { x: 0, y: 1 },
+            renderItem: (_: unknown, api: Api) => {
+              const y = api.value(1);
+              const a = api.coord([0, y]);
+              const b = api.coord([api.value(0), y]);
+              const h = barH(api);
+              return { type: "rect", shape: { x: a[0], y: a[1] - h / 2, width: b[0] - a[0], height: h, r: h / 2 }, style: { fill: c.track } };
+            },
+          },
+          ...levels.map(({ r, list }) => ({
+            type: "custom",
+            name: t(`reliability.${r}`),
+            itemStyle: { color: c[r] },
+            data: list.map((m) => [m.start, m.end, m.chrom - 1, m.inner ? 1 : 0]),
+            encode: { x: [0, 1], y: 2 },
+            renderItem: (_: unknown, api: Api) => {
+              const y = api.value(2);
+              const a = api.coord([api.value(0), y]);
+              const b = api.coord([api.value(1), y]);
+              const inner = api.value(3) === 1;
+              const h = barH(api) * (inner ? 0.4 : 1);
+              return {
+                type: "rect",
+                shape: { x: a[0], y: a[1] - h / 2, width: Math.max(1.5, b[0] - a[0]), height: h },
+                style: inner ? { fill: c[r], stroke: c.text, lineWidth: 0.6 } : { fill: c[r] },
+              };
+            },
+            tooltip: {
+              formatter: (p: { dataIndex: number }) => {
+                const m = list[p.dataIndex];
+                const where = `${m.chrom === 23 ? "X" : m.chrom}: ${mb.format(m.start / 1e6)}–${mb.format(m.end / 1e6)} Mb`;
+                return m.title ? tooltipHtml(m.title, [[t("chart.position"), where]]) : tooltipHtml(where);
+              },
+            },
+          })),
+        ],
+      };
+    },
+    [marks, chromosomes, lng, t],
+  );
   return (
     <figure className="space-y-2">
-      <svg viewBox={`0 0 ${width} ${height}`} className="w-full" role="img" aria-label={t("extras.ideogram")}>
-        {rows.map((c, i) => {
-          const y = i * rowH + 4;
-          const w = (CHROM_LEN_37[c - 1] / max) * barW;
-          return (
-            <g key={c}>
-              <text x={labelW - 6} y={y + 9} textAnchor="end" fontSize="10" fill="currentColor" opacity={0.7}>
-                {c === 23 ? "X" : c}
-              </text>
-              <rect x={labelW} y={y} width={w} height={10} rx={5} fill="currentColor" opacity={0.12} />
-              {marks
-                .filter((m) => m.chrom === c)
-                .map((m, k) => {
-                  const x = labelW + (m.start / max) * barW;
-                  const mw = Math.max(1.5, ((m.end - m.start) / max) * barW);
-                  return (
-                    <rect key={k} x={x} y={m.inner ? y + 3 : y} width={mw} height={m.inner ? 4 : 10} fill={COLOR[m.reliability]} stroke={m.inner ? "currentColor" : undefined} strokeWidth={m.inner ? 0.6 : 0}>
-                      <title>{m.title}</title>
-                    </rect>
-                  );
-                })}
-            </g>
-          );
-        })}
-        <g transform={`translate(${labelW}, ${rows.length * rowH + 14})`} fontSize="10" fill="currentColor">
-          {(["good", "fair", "poor"] as const).map((r, i) => (
-            <g key={r} transform={`translate(${i * 120}, 0)`}>
-              <rect width={12} height={8} y={-7} fill={COLOR[r]} />
-              <text x={16} y={0}>
-                {t(`reliability.${r}`)}
-              </text>
-            </g>
-          ))}
-        </g>
-      </svg>
+      <EChart build={build} height={rows.length * 16 + 56} label={t("extras.ideogram")} />
     </figure>
   );
 }

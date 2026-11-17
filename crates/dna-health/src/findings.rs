@@ -396,7 +396,8 @@ pub fn match_rows(
             .conditions
             .split('|')
             .enumerate()
-            .filter(|(_, c)| !c.is_empty())
+            // ClinVar writes "." (or "-") where a submission names no condition.
+            .filter(|(_, c)| c.trim().len() > 1)
             .map(|(i, c)| namer.name(c, ids.get(i).copied().unwrap_or("")))
             .collect();
         let gene_validity: Vec<GeneDisease> = genes

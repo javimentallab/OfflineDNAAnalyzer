@@ -26,6 +26,7 @@ import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsCont
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
+import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 type Tab = "sprime" | "studies" | "vindija" | "denisova" | "thousand_genomes" | "genes";
@@ -401,50 +402,82 @@ function PopulationChart({ e, reference }: { e: ArchaicEstimate; reference: Arch
   const lng = i18n.language;
   const key = e.class === "denisovan" ? "denisovan" : "neanderthal";
   const pops = reference.pops;
-  const max = Math.max(e.percent, ...pops.map((p) => p[key].p90)) * 1.1 || 1;
-  const rowH = 16;
-  const left = 150;
-  const width = 640;
-  const plotW = width - left - 16;
-  const x = (v: number) => left + (v / max) * plotW;
-  const top = 8;
-  const height = top + pops.length * rowH + 28;
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * max);
+  const build = React.useCallback(
+    (c: ChartTheme) => {
+      const lo = Math.min(e.percent, ...pops.map((p) => p[key].p10));
+      const hi = Math.max(e.percent, ...pops.map((p) => p[key].p90));
+      const digits = hi - lo < 1 ? 2 : 1;
+      // Dashed lines between continents.
+      const breaks = pops.flatMap((p, i) => (i > 0 && pops[i - 1].superpop !== p.superpop ? [[i]] : []));
+      type Api = { value: (i: number) => number; coord: (v: number[]) => number[]; size: (v: number[]) => number[]; getWidth: () => number };
+      return {
+        grid: { left: 170, right: 16, top: 24, bottom: 28 },
+        tooltip: c.print ? undefined : { trigger: "item", confine: true, ...c.tooltip },
+        xAxis: {
+          type: "value",
+          scale: true,
+          axisLabel: { color: c.muted, fontSize: 10, formatter: (v: number) => pct(v, lng, digits) },
+          axisLine: { show: false },
+          axisTick: { show: false },
+          splitLine: { lineStyle: { color: c.axis } },
+        },
+        yAxis: {
+          type: "category",
+          inverse: true,
+          data: pops.map((p) => t(`archaic.pop.${p.pop}`)),
+          axisLabel: { color: c.text, fontSize: 10, width: 160, overflow: "truncate" },
+          axisLine: { show: false },
+          axisTick: { show: false },
+        },
+        series: [
+          {
+            type: "boxplot",
+            boxWidth: [6, 8],
+            itemStyle: { color: alpha(c.primary, 0.3), borderColor: c.primary, borderWidth: 1 },
+            emphasis: { itemStyle: { color: alpha(c.primary, 0.5), borderColor: c.primary, borderWidth: 1.5 } },
+            data: pops.map((p) => [p[key].p10, p[key].p25, p[key].p50, p[key].p75, p[key].p90]),
+            tooltip: {
+              formatter: (x: { dataIndex: number }) => {
+                const p = pops[x.dataIndex];
+                const d = p[key];
+                return tooltipHtml(`${t(`archaic.pop.${p.pop}`)} · ${t(`pop.${p.superpop.toLowerCase()}`)}`, [
+                  [t("chart.median"), pct(d.p50, lng)],
+                  [t("chart.middle_half"), `${pct(d.p25, lng)} – ${pct(d.p75, lng)}`],
+                  [t("chart.p10_p90"), `${pct(d.p10, lng)} – ${pct(d.p90, lng)}`],
+                  [t("chart.people"), formatNumber(p.n, lng)],
+                  [t("chart.you"), pct(e.percent, lng)],
+                ]);
+              },
+            },
+            markLine: {
+              symbol: "none",
+              silent: true,
+              label: { formatter: t("archaic.chart_you", { pct: pct(e.percent, lng) }), color: c.you, fontSize: 10, fontWeight: 500, position: "start" },
+              lineStyle: { color: c.you, width: 2, type: "solid" },
+              data: [{ xAxis: e.percent }],
+            },
+          },
+          {
+            type: "custom",
+            silent: true,
+            data: breaks,
+            encode: { y: 0 },
+            renderItem: (_: unknown, api: Api) => {
+              const y = api.coord([lo, api.value(0)])[1] - api.size([0, 1])[1] / 2;
+              return { type: "line", shape: { x1: 0, y1: y, x2: api.getWidth(), y2: y }, style: { stroke: c.axis, lineDash: [2, 3], lineWidth: 1 } };
+            },
+          },
+        ],
+      };
+    },
+    [e, pops, key, lng, t],
+  );
   return (
     <figure className="space-y-1">
       <figcaption className="text-xs font-medium">
         {t(reference.source === "panel" ? "archaic.chart_panel" : "archaic.chart_builtin", { sites: formatNumber(reference.sites[key === "neanderthal" ? 0 : 1], lng) })}
       </figcaption>
-      <svg viewBox={`0 0 ${width} ${height}`} className="w-full max-w-3xl" role="img" aria-label={t("archaic.chart_label")}>
-        {ticks.map((v) => (
-          <g key={v}>
-            <line x1={x(v)} x2={x(v)} y1={top} y2={top + pops.length * rowH} className="stroke-border" strokeWidth={1} />
-            <text x={x(v)} y={top + pops.length * rowH + 14} textAnchor="middle" className="fill-muted-foreground text-[10px]">
-              {pct(v, lng, max < 1 ? 2 : 1)}
-            </text>
-          </g>
-        ))}
-        {pops.map((p, i) => {
-          const d = p[key];
-          const y = top + i * rowH + rowH / 2;
-          const newGroup = i > 0 && pops[i - 1].superpop !== p.superpop;
-          return (
-            <g key={p.pop}>
-              {newGroup && <line x1={0} x2={width} y1={y - rowH / 2} y2={y - rowH / 2} className="stroke-border" strokeDasharray="2 3" />}
-              <text x={left - 6} y={y + 3} textAnchor="end" className="fill-foreground text-[10px]">
-                {t(`archaic.pop.${p.pop}`)}
-              </text>
-              <line x1={x(d.p10)} x2={x(d.p90)} y1={y} y2={y} className="stroke-muted-foreground" strokeWidth={1} />
-              <rect x={x(d.p25)} y={y - 4} width={Math.max(1, x(d.p75) - x(d.p25))} height={8} className="fill-primary/30 stroke-primary" strokeWidth={0.8} />
-              <line x1={x(d.p50)} x2={x(d.p50)} y1={y - 5} y2={y + 5} className="stroke-primary" strokeWidth={1.6} />
-            </g>
-          );
-        })}
-        <line x1={x(e.percent)} x2={x(e.percent)} y1={top - 4} y2={top + pops.length * rowH} className="stroke-yellow-500" strokeWidth={2} />
-        <text x={Math.min(x(e.percent) + 4, width - 4)} y={top + pops.length * rowH + 26} textAnchor={x(e.percent) > width - 80 ? "end" : "start"} className="fill-yellow-600 text-[10px] font-medium dark:fill-yellow-300">
-          {t("archaic.chart_you", { pct: pct(e.percent, lng) })}
-        </text>
-      </svg>
+      <EChart build={build} height={pops.length * 16 + 52} label={t("archaic.chart_label")} className="max-w-3xl" />
       <p className="text-xs text-muted-foreground">{t("archaic.chart_legend")}</p>
     </figure>
   );

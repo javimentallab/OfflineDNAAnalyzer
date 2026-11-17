@@ -11,6 +11,7 @@ import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/component
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
+import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 
 const RELIABILITY = ["good", "fair", "poor"] as const;
 
@@ -259,19 +260,59 @@ function TabResults({
 /// Probability of each category, as horizontal bars.
 function ProbBars({ p }: { p: PigmentPrediction }) {
   const { t, i18n } = useTranslation();
-  return (
-    <div className="space-y-1.5" role="img" aria-label={p.probabilities.map(([c, x]) => `${t(`traits.cat.${p.model}.${c}`)} ${formatPercent(x, i18n.language)}`).join(", ")}>
-      {p.probabilities.map(([c, x]) => (
-        <div key={c} className="grid grid-cols-[8rem_1fr_3.5rem] items-center gap-2 text-xs">
-          <span className={c === p.predicted ? "font-medium" : undefined}>{t(`traits.cat.${p.model}.${c}`)}</span>
-          <div className="h-3 overflow-hidden rounded bg-muted">
-            <div className="h-full rounded" style={{ width: `${Math.max(0.5, x * 100)}%`, background: COLOURS[c] ?? "#888", printColorAdjust: "exact" }} />
-          </div>
-          <span className="text-right tabular-nums">{formatPercent(x, i18n.language)}</span>
-        </div>
-      ))}
-    </div>
+  const lng = i18n.language;
+  const name = React.useCallback((c: string) => t(`traits.cat.${p.model}.${c}`), [t, p.model]);
+  const build = React.useCallback(
+    (c: ChartTheme) => ({
+      grid: { left: 128, right: 56, top: 2, bottom: 2 },
+      tooltip: c.print ? undefined : { trigger: "item", confine: true, ...c.tooltip },
+      xAxis: { type: "value", min: 0, max: 1, show: false },
+      yAxis: [
+        {
+          type: "category",
+          inverse: true,
+          data: p.probabilities.map(([k]) => k),
+          axisLabel: {
+            formatter: (k: string) => (k === p.predicted ? `{b|${name(k)}}` : name(k)),
+            color: c.text,
+            fontSize: 12,
+            rich: { b: { fontWeight: 600, color: c.text, fontSize: 12 } },
+          },
+          axisLine: { show: false },
+          axisTick: { show: false },
+        },
+        // The percentages, as a column on the right.
+        {
+          type: "category",
+          inverse: true,
+          position: "right",
+          data: p.probabilities.map(([, x]) => formatPercent(x, lng)),
+          axisLabel: { color: c.text, fontSize: 12, align: "right", margin: 52 },
+          axisLine: { show: false },
+          axisTick: { show: false },
+        },
+      ],
+      series: [
+        {
+          type: "bar",
+          barWidth: 12,
+          showBackground: true,
+          backgroundStyle: { color: c.track, borderRadius: 4 },
+          itemStyle: { borderRadius: 4 },
+          data: p.probabilities.map(([k, x]) => ({ value: Math.max(0.005, x), itemStyle: { color: COLOURS[k] ?? "#888" } })),
+          tooltip: {
+            formatter: (x: { dataIndex: number }) => {
+              const [k, v] = p.probabilities[x.dataIndex];
+              return tooltipHtml(name(k), [[t("chart.probability"), formatPercent(v, lng)]]);
+            },
+          },
+        },
+      ],
+    }),
+    [p, lng, name, t],
   );
+  const label = p.probabilities.map(([c, x]) => `${name(c)} ${formatPercent(x, lng)}`).join(", ");
+  return <EChart build={build} height={p.probabilities.length * 22 + 4} label={label} />;
 }
 
 function PigmentCard({ p }: { p: PigmentPrediction }) {

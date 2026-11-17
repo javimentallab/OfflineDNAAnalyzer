@@ -318,7 +318,7 @@ function NeedBase({ id }: { id: string }) {
   const base = bases.find((b) => b.source.id === id);
   return (
     <>
-      <p className="text-sm">{t("analysis.tab_needs_base")}</p>
+      <p className="text-sm">{t("health.tab_needs_base")}</p>
       {base && <BaseCard b={base} compact />}
     </>
   );

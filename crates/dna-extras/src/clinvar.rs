@@ -285,10 +285,6 @@ pub fn changes(g: &Genome, store: &Store, lang: &str) -> rusqlite::Result<Clinva
             ..base(o, ChangeKind::Left)
         });
     }
-    let extra = crate::names::Extra::new(lang);
-    for c in &mut out.changes {
-        extra.complete(&mut c.conditions);
-    }
     out.changes.sort_by_key(|c| {
         let order = match c.kind {
             ChangeKind::MoreSerious => 0,

@@ -188,6 +188,7 @@ Accelerated tumor formation, susceptibility to	Susceptibilidad a la formación a
 ACCES syndrome	Síndrome ACCES
 Accessory ectopic thyroid tissue	Tejido tiroideo ectópico accesorio
 ACD-related short telomere syndrome	Síndrome de telómeros cortos relacionado con ACD
+acenocoumarol response - Dosage	Respuesta a acenocumarol - dosis
 Acetabular dysplasia	Displasia acetabular
 acetyl-CoA acetyltransferase-2 deficiency	Deficiencia de acetil-CoA acetiltransferasa 2
 Acetyl-CoA: carboxylase deficiency	Déficit de acetil-CoA carboxilasa
@@ -224,6 +225,7 @@ ACTL6B-related recessive epilepsy	Epilepsia recesiva relacionada con ACTL6B
 ACTN2-related cardiac and skeletal myopathy	Miopatía cardíaca y esquelética relacionada con ACTN2
 Aculeiform cataract	Catarata aculeiforme
 Acute aortic dissection	Disección aórtica aguda
+Acute coronary syndrome	Síndrome coronario agudo
 Acute encephalopathy	Encefalopatía aguda
 Acute episodes of neuropathic symptoms	Episodios agudos de síntomas neuropáticos
 Acute myocardial infarction	Infarto agudo de miocardio
@@ -239,6 +241,7 @@ ADCK3 & COQ8A-related disorders	Trastornos relacionados con ADCK3 y COQ8A
 ADCK4 & COQ8B-related disorders	Trastornos relacionados con ADCK4 y COQ8B
 ADCK4-related disorders	Trastornos relacionados con ADCK4
 Adenocarcinoma	Adenocarcinoma
+Adenocarcinoma of lung, response to tyrosine kinase inhibitor in, somatic	Adenocarcinoma de pulmón, respuesta a inhibidores de tirosina cinasa (somática)
 Adenoma sebaceum	Adenoma sebáceo
 Adenoma, cortisol-producing	Adenoma productor de cortisol
 Adenomatous colonic polyposis	Poliposis adenomatosa del colon
@@ -305,6 +308,7 @@ Aicardi-Goutieres syndrome 1, autosomal dominant	Síndrome de Aicardi-Goutières
 AIFM1-related hypomyelination with spondylometaphyseal dysplasia	Hipomielinización con displasia espondilometafisaria relacionada con AIFM1
 AIPL1-related retinopathy	Retinopatía relacionada con AIPL1
 Akinesia	Acinesia
+AKT1 Inhibitor response	Respuesta a inhibidores de AKT1
 AKT3 related microcephaly	Microcefalia relacionada con AKT3
 Al-Raqad syndrome	Síndrome de Al-Raqad
 alacrima, achalasia, and impaired intellectual development syndrome	Síndrome de alagrima, acalasia y deterioro del desarrollo intelectual
@@ -315,6 +319,7 @@ ALBINISM, OCULOCUTANEOUS, TYPE II, MODIFIER OF	Albinismo oculocutáneo de tipo I
 Albright hereditary osteodystrophy, pseudohypoparathyroidism, pseudopseudohypoparathyroidism, acrodysostosis and osteoma cutis	Osteodistrofia hereditaria de Albright, pseudohipoparatiroidismo, pseudopseudohipoparatiroidismo, acrodisostosis y osteoma cutis
 ALBUMIN B	Albúmina B
 Alcohol dependence	Dependencia del alcohol
+Alcohol sensitivity, acute	Sensibilidad aguda al alcohol
 Alcoholism, susceptibility to	Susceptibilidad al alcoholismo
 ALDH18A1 deficiency	Déficit de ALDH18A1
 ALDH9A1*2 POLYMORPHISM	Polimorfismo ALDH9A1*2
@@ -393,6 +398,7 @@ amyotrophic lateral sclerosis, susceptibility to, 25	Susceptibilidad a la escler
 Anadysplasia-like, spontaneously remitting spondylometaphyseal dysplasia	Displasia espondilometafisaria de remisión espontánea similar a la anadisplasia
 Analbuminemia Baghdad	Analbuminemia Bagdad
 Anaphylotoxin inactivator deficiency	Déficit del inactivador de anafilatoxinas
+Androgen deprivation therapy response	Respuesta al tratamiento de privación androgénica
 Androgen insensitivity, partial, with breast cancer	Insensibilidad parcial a los andrógenos con cáncer de mama
 Anemia	Anemia
 anemia, congenital dyserythropoietic, type 1a	Anemia diseritropoyética congénita tipo 1a
@@ -583,6 +589,10 @@ ATL1-related spastic paraplegia, recessive	Paraplejía espástica recesiva relac
 ATM-related cancer predisposition	Predisposición al cáncer relacionada con ATM
 ATM-related cancer predisposition syndrome	Síndrome de predisposición al cáncer relacionado con ATM
 Atopic eczema	Eccema atópico
+Atorvastatin response	Respuesta a atorvastatina
+atorvastatin response - Efficacy	Respuesta a atorvastatina - eficacia
+atorvastatin response - Metabolism/PK	Respuesta a atorvastatina - metabolismo/farmacocinética
+atorvastatin response - Toxicity	Respuesta a atorvastatina - toxicidad
 ATP1A3-associated neurological disorder	Trastorno neurológico asociado a ATP1A3
 ATP2B2-related Progressive hearing impairment	Hipoacusia progresiva relacionada con ATP2B2
 ATP5G3-associated disorder	Trastorno asociado a ATP5G3
@@ -976,6 +986,7 @@ AV nodal tachycardia	Taquicardia del nódulo auriculoventricular
 Axial hypotonia	Hipotonía axial
 Axillary freckling	Pecas axilares
 Axon pathfinding, cardiac, ocular and genital defects	Defectos de guía axonal, cardíacos, oculares y genitales
+azathioprine response - Toxicity	Respuesta a azatioprina - toxicidad
 Azoospermia	Azoospermia
 Azoospermia, obstructive, with nephrolithiasis	Azoospermia obstructiva con nefrolitiasis
 B lymphoblastic leukemia lymphoma with t(12%3B21)(p13%3Bq22)%3B TEL-AML1 (ETV6-RUNX1)	Leucemia/linfoma linfoblástico B con t(12;21)(p13;q22); TEL-AML1 (ETV6-RUNX1)
@@ -1129,6 +1140,7 @@ Blue sclerae	Escleróticas azules
 Blurred vision	Visión borrosa
 BMP4-related ocular growth disorder	Trastorno del crecimiento ocular relacionado con BMP4
 BMPR1A-Related Polyposis Syndrome	Síndrome de poliposis relacionado con BMPR1A
+boceprevir, peginterferon alfa-2a, peginterferon alfa-2b and ribavirin response - Efficacy	Respuesta a boceprevir, peginterferón alfa-2a, peginterferón alfa-2b y ribavirina - eficacia
 Body mass index quantitative trait locus 12	Índice de masa corporal, locus de rasgo cuantitativo 12
 Body mass index quantitative trait locus 14	Índice de masa corporal, locus de rasgo cuantitativo 14
 BODY MASS INDEX QUANTITATIVE TRAIT LOCUS 18	Índice de masa corporal, locus de rasgo cuantitativo 18
@@ -1219,6 +1231,7 @@ BSCL2-Related Motor Neuron Disorders / Seipinopathy	Trastornos de la motoneurona
 BSN-associated epilepsy	Epilepsia asociada a BSN
 BSN-associated neurodevelopmental disorder	Trastorno del neurodesarrollo asociado a BSN
 BSN-associated seizure disorder	Trastorno convulsivo asociado a BSN
+Budd-Chiari syndrome, susceptibility to	Predisposición al síndrome de Budd-Chiari
 Budd-Chiari syndrome, susceptibility to, somatic	Susceptibilidad al síndrome de Budd-Chiari, somático
 Bulbar palsy	Parálisis bulbar
 Bulbous nose	Nariz bulbosa
@@ -1292,11 +1305,14 @@ CAMSAP1-related neuronal migration disorder	Trastorno de la migración neuronal 
 Canavan Disease, Familial Form	Enfermedad de Canavan, forma familiar
 Cancer or benign tumor	Cáncer o tumor benigno
 CAP-congenital myopathy with arthrogryposis multiplex congenita without heart involvement	Miopatía congénita por cap con artrogriposis múltiple congénita sin afectación cardíaca
+capecitabine response - Toxicity	Respuesta a capecitabina - toxicidad
 Capillary hemangioma	Hemangioma capilar
 Capillary infantile hemangioma	Hemangioma capilar infantil
 Capillary Telangiectasia, Brain	Telangiectasia capilar cerebral
 CAPRIN1-related neurodevelopmental disorders	Trastornos del neurodesarrollo relacionados con CAPRIN1
+captopril response - Efficacy	Respuesta a captopril - eficacia
 Carbamazepine hypersensitivity	Hipersensibilidad a la carbamazepina
+carbamazepine response - Dosage	Respuesta a carbamazepina - dosis
 Carbonic anhydrase I deficiency	Déficit de anhidrasa carbónica I
 Carbonic anhydrase I, Guam	Anhidrasa carbónica I, Guam
 CARBONIC ANHYDRASE II VARIANT	Variante de anhidrasa carbónica II
@@ -1597,6 +1613,9 @@ CLN3-related disorders	Trastornos relacionados con CLN3
 Clonal Cytopenia of Undetermined Significance	Citopenia clonal de significado indeterminado
 Clonal hematopoiesis	Hematopoyesis clonal
 Clonus	Clonus
+Clopidogrel response	Respuesta a clopidogrel
+clopidogrel response - Efficacy	Respuesta a clopidogrel - eficacia
+clopidogrel response - Metabolism/PK	Respuesta a clopidogrel - metabolismo/farmacocinética
 Clubbing of fingers	Dedos en palillo de tambor
 CNGA1-related retinopathy	Retinopatía relacionada con CNGA1
 CNGA3-related disorders	Trastornos relacionados con CNGA3
@@ -1887,6 +1906,7 @@ CORTICAL DYSPLASIA, COMPLEX, WITH OTHER BRAIN MALFORMATIONS 17	Displasia cortica
 Cortical dysplasia, complex, with other brain malformations 9	Displasia cortical compleja con otras malformaciones cerebrales 9
 Cortical thickening of humeral diaphysis	Engrosamiento cortical de la diáfisis humeral
 Cortical tubers	Túberes corticales
+Corticosteroids response	Respuesta a corticoides
 Corticosterone methyl oxidase type II deficiency	Deficiencia de corticosterona metiloxidasa tipo II
 COSTELLO SYNDROME, SEVERE	Síndrome de Costello grave
 Cowden syndrome 6	Síndrome de Cowden tipo 6
@@ -1985,6 +2005,11 @@ CYP11B2-related condition	Afección relacionada con CYP11B2
 CYP11B2-related disorders	Trastornos relacionados con CYP11B2
 CYP1B1-related glaucoma with or without anterior segment dysgenesis	Glaucoma con o sin disgenesia del segmento anterior relacionado con CYP1B1
 CYP24A1-related disorders	Trastornos relacionados con CYP24A1
+CYP2C19: decreased function	CYP2C19: función disminuida
+CYP2C19: increased function	CYP2C19: función aumentada
+CYP2C19: no function	CYP2C19: sin función
+CYP2C19: normal function	CYP2C19: función normal
+CYP2C19: uncertain function	CYP2C19: función incierta
 CYP2E1*6 ALLELE	Alelo CYP2E1*6
 CYP2R1-related disorders	Trastornos relacionados con CYP2R1
 CYP2U1-related disorders	Trastornos relacionados con CYP2U1
@@ -2003,6 +2028,7 @@ Cystinosis, atypical nephropathic	Cistinosis nefropática atípica
 Cytochrome C oxidase-negative muscle fibers	Fibras musculares negativas para citocromo C oxidasa
 D-6618	D-6618
 D2HGDH-related disorders	Trastornos relacionados con D2HGDH
+Dabrafenib response	Respuesta a dabrafenib
 DACT1-related neural tube defects	Defectos del tubo neural relacionados con DACT1
 DAMSEH-DANSON NEURODEVELOPMENTAL DISORDER	Trastorno del neurodesarrollo de Damseh-Danson
 Dandy-Walker malformation	Malformación de Dandy-Walker
@@ -2034,6 +2060,7 @@ Deafness, neurosensory autosomal recessive 21	Sordera neurosensorial autosómica
 Deafness, sensorineural, with neurologic features	Sordera neurosensorial con manifestaciones neurológicas
 Death in early adulthood	Muerte en la adultez temprana
 Death in infancy	Muerte en la infancia
+Debrisoquine, poor metabolism of	Metabolismo lento de la debrisoquina
 Decreased activity of mitochondrial ATP synthase complex	Actividad disminuida del complejo ATP sintasa mitocondrial
 Decreased activity of mitochondrial complex I	Actividad disminuida del complejo I mitocondrial
 Decreased activity of the pyruvate dehydrogenase complex	Actividad disminuida del complejo piruvato deshidrogenasa
@@ -2111,6 +2138,7 @@ Descending aortic dissection	Disección aórtica descendente
 desflurane response - Toxicity	Respuesta a desflurano - toxicidad
 Desmoid tumor caused by somatic mutation	Tumor desmoide causado por mutación somática
 Deuteranomaly	Deuteranomalía
+Deutetrabenazine response	Respuesta a deutetrabenazina
 Developmental and epileptic encephalopathy	Encefalopatía epiléptica y del desarrollo
 Developmental and epileptic encephalopathy 105 with hypopituitarism	Encefalopatía epiléptica y del desarrollo 105 con hipopituitarismo
 Developmental and epileptic encephalopathy 113	Encefalopatía epiléptica y del desarrollo 113
@@ -2322,6 +2350,7 @@ DOT1L-related condition	Afección relacionada con DOT1L
 Dowling-Degos disease 2	Enfermedad de Dowling-Degos tipo 2
 Downslanted palpebral fissures	Fisuras palpebrales oblicuas hacia abajo
 Downturned corners of mouth	Comisuras de la boca hacia abajo
+Doxorubicin response	Respuesta a doxorrubicina
 DPAGT1-related disorders	Trastornos relacionados con DPAGT1
 DPM1-related disorders	Trastornos relacionados con DPM1
 DPY19L2-related disorders	Trastornos relacionados con DPY19L2
@@ -2469,6 +2498,9 @@ EEF2-related neurodevelopmental disorder with multiple anomalies	Trastorno del n
 EEG abnormality	Anomalía del EEG
 EEG with generalized epileptiform discharges	EEG con descargas epileptiformes generalizadas
 EEG with spike-wave complexes	EEG con complejos punta-onda
+Efavirenz response	Respuesta a efavirenz
+efavirenz response - Metabolism/PK	Respuesta a efavirenz - metabolismo/farmacocinética
+efavirenz response - Toxicity	Respuesta a efavirenz - toxicidad
 EFEMP1-related connective tissue condition	Afección del tejido conjuntivo relacionada con EFEMP1
 EFEMP1-related disorders	Trastornos relacionados con EFEMP1
 EFEMP2-related disorders	Trastornos relacionados con EFEMP2
@@ -2625,6 +2657,7 @@ ERCC5-related disorders	Trastornos relacionados con ERCC5
 ERCC6L2-related disorders	Trastornos relacionados con ERCC6L2
 ERCC8-related disorders	Trastornos relacionados con ERCC8
 ERI1-associated disorder	Trastorno asociado a ERI1
+erlotinib response - Efficacy	Respuesta a erlotinib - eficacia
 Erythema	Eritema
 Erythrocyte disorder	Trastorno eritrocitario
 Erythrocytosis	Eritrocitosis
@@ -2637,6 +2670,7 @@ erythrokeratodermia variabilis et progressiva 4	Eritroqueratodermia variable y p
 ESCO2-Related Disorders	Trastornos relacionados con ESCO2
 Esophageal and colonic dysmotility	Dismotilidad esofágica y colónica
 Esophageal atresia	Atresia esofágica
+ESOPHAGEAL CANCER, ALCOHOL-RELATED, SUSCEPTIBILITY TO	Predisposición al cáncer de esófago relacionado con el alcohol
 Esophageal carcinoma, somatic	Carcinoma de esófago, somático
 Esophageal squamous cell carcinoma, somatic	Carcinoma epidermoide de esófago, somático
 Esotropia	Esotropía
@@ -2646,7 +2680,9 @@ Essential hypertension	Hipertensión esencial
 Essential hypertension, genetic	Hipertensión esencial genética
 Essential tremor	Temblor esencial
 Estrogen receptor mutant, temperature-sensitive	Receptor de estrógenos mutante sensible a la temperatura
+etanercept response - Efficacy	Respuesta a etanercept - eficacia
 ETFA-related disorders	Trastornos relacionados con ETFA
+ethanol response - Toxicity	Respuesta al etanol - toxicidad
 ETHE1-related disorders	Trastornos relacionados con ETHE1
 ETV6-related disorders	Trastornos relacionados con ETV6
 Evans syndrome, immunodeficiency, and premature immunosenescence associated with tripeptidyl-peptidase II deficiency	Síndrome de Evans, inmunodeficiencia e inmunosenescencia prematura asociados a deficiencia de tripeptidil-peptidasa II
@@ -2685,6 +2721,7 @@ Exudative vitreoretinopathy, digenic	Vitreorretinopatía exudativa digénica
 Exudative vitreoretinopathy, X-linked	Vitreorretinopatía exudativa ligada al cromosoma X
 EYA1-related disorders	Trastornos relacionados con EYA1
 EYS-related retinopathy	Retinopatía relacionada con EYS
+Ezetimibe response	Respuesta a ezetimiba
 EZH1-neurodevelopmental syndrome	Síndrome del neurodesarrollo relacionado con EZH1
 F10-related disorders	Trastornos relacionados con F10
 F11-related disorders	Trastornos relacionados con F11
@@ -2830,6 +2867,7 @@ Feeding difficulties in infancy	Dificultades para la alimentación en la infanci
 Female external genitalia in individual with 46,XY karyotype	Genitales externos femeninos en individuo con cariotipo 46,XY
 Female infertility	Infertilidad femenina
 Femoral bowing	Incurvación femoral
+fentanyl response - Dosage	Respuesta a fentanilo - dosis
 Ferguson-Bonni neurodevelopmental syndrome	Síndrome del neurodesarrollo de Ferguson-Bonni
 FERMT1-related disorders	Trastornos relacionados con FERMT1
 Ferrodoxin Reductase (FDXR) Deficiency	Deficiencia de ferredoxina reductasa (FDXR)
@@ -2895,6 +2933,11 @@ FLNC-associated cardiomyopathy	Miocardiopatía asociada a FLNC
 Floppy infant	Lactante hipotónico
 FLT4-related disorders	Trastornos relacionados con FLT4
 Fluorouracil response	Respuesta a fluorouracilo
+fluorouracil response - Other	Respuesta a fluorouracilo - otros
+fluorouracil response - Toxicity	Respuesta a fluorouracilo - toxicidad
+Flurbiprofen response	Respuesta a flurbiprofeno
+fluvastatin response - Metabolism/PK	Respuesta a fluvastatina - metabolismo/farmacocinética
+fluvastatin response - Toxicity	Respuesta a fluvastatina - toxicidad
 FLVCR1-related disorders	Trastornos relacionados con FLVCR1
 FLVCR1-related retinopathy with or without ataxia	Retinopatía con o sin ataxia relacionada con FLVCR1
 FLVCR2-related disorders	Trastornos relacionados con FLVCR2
@@ -3101,6 +3144,8 @@ GDF1-RELATED DISORDERS	Trastornos relacionados con GDF1
 GDF2-Related Disorders	Trastornos relacionados con GDF2
 GDF2-related vasculopathy	Vasculopatía relacionada con GDF2
 GDI1-related disorders	Trastornos relacionados con GDI1
+gefitinib response - Efficacy	Respuesta a gefitinib - eficacia
+Gemcitabine response	Respuesta a gemcitabina
 GEMIN5-related neurodevelopmental disorder	Trastorno del neurodesarrollo relacionado con GEMIN5
 Generalized arterial tortuosity	Tortuosidad arterial generalizada
 Generalized cerebral atrophy/hypoplasia	Atrofia/hipoplasia cerebral generalizada
@@ -3165,8 +3210,10 @@ Glaucoma, primary open angle, juvenile-onset	Glaucoma primario de ángulo abiert
 GLDC-related disorders	Trastornos relacionados con GLDC
 GLDN-related disorders	Trastornos relacionados con GLDN
 GLI1-related disorders	Trastornos relacionados con GLI1
+Glibenclamide response	Respuesta a glibenclamida
 Glioblastoma multiforme	Glioblastoma multiforme
 Glioblastoma multiforme, somatic	Glioblastoma multiforme somático
+Glipizide response	Respuesta a glipizida
 GLMN-related disorders	Trastornos relacionados con GLMN
 Global brain atrophy	Atrofia cerebral global
 Global developmental delay	Retraso global del desarrollo
@@ -3570,6 +3617,7 @@ Hepatic Ductular Hypoplasia	Hipoplasia ductular hepática
 Hepatic hemangioma	Hemangioma hepático
 Hepatic steatosis	Esteatosis hepática
 Hepatitis B virus, susceptibility to	Susceptibilidad al virus de la hepatitis B
+Hepatitis C virus infection, response to therapy of	Infección por el virus de la hepatitis C, respuesta al tratamiento
 Hepatitis C virus, susceptibility to	Susceptibilidad al virus de la hepatitis C
 Hepatitis, fulminant viral, susceptibility to	Susceptibilidad a la hepatitis viral fulminante
 Hepatobiliary disorder	Trastorno hepatobiliar
@@ -3645,12 +3693,14 @@ HIST1H1E-related disorders	Trastornos relacionados con HIST1H1E
 HIST1H1E-related neurodevelopmental disorder with multiple anomalies	Trastorno del neurodesarrollo con anomalías múltiples relacionado con HIST1H1E
 HIST1H4C-associated disorder	Trastorno asociado a HIST1H4C
 HIST1H4C-related disorders	Trastornos relacionados con HIST1H4C
+Histone Methylation Therapy response	Respuesta al tratamiento con inhibidores de la metilación de histonas
 History of neonatal hypotonia	Antecedente de hipotonía neonatal
 History of neurodevelopmental disorder	Antecedente de trastorno del neurodesarrollo
 HIV-1 VIREMIA, SUSCEPTIBILITY TO	Susceptibilidad a la viremia por VIH-1
 HJV-related disorders	Trastornos relacionados con HJV
 HLCS-related disorders	Trastornos relacionados con HLCS
 HMBS-related disorders	Trastornos relacionados con HMBS
+hmg coa reductase inhibitors response - Toxicity	Respuesta a inhibidores de la HMG-CoA reductasa - toxicidad
 HMGA2-related disorders	Trastornos relacionados con HMGA2
 HMGB1-associated disorder	Trastorno asociado a HMGB1
 HMGB1-related brachyphalangy, polydactyly and tibial aplasia syndrome	Síndrome de braquifalangia, polidactilia y aplasia tibial relacionado con HMGB1
@@ -3677,6 +3727,7 @@ Homocystinuria, pyridoxine-nonresponsive	Homocistinuria no sensible a la piridox
 Homocystinuria, pyridoxine-responsive	Homocistinuria sensible a la piridoxina
 Homocystinuria-megaloblastic anemia cblD type	Homocistinuria con anemia megaloblástica tipo cblD
 Horizontal nystagmus	Nistagmo horizontal
+hormonal contraceptives for systemic use response - Toxicity	Respuesta a anticonceptivos hormonales sistémicos - toxicidad
 Horseshoe kidney	Riñón en herradura
 HOXA13-related disorders	Trastornos relacionados con HOXA13
 HOXB13-Related Cancer Predisposition	Predisposición al cáncer relacionada con HOXB13
@@ -3723,6 +3774,7 @@ HSPB8-related neuromuscular disorder	Trastorno neuromuscular relacionado con HSP
 HSPD1-related disorders	Trastornos relacionados con HSPD1
 HTRA1-related disorders	Trastornos relacionados con HTRA1
 HTRA2-Related Disorders	Trastornos relacionados con HTRA2
+HUMAN IMMUNODEFICIENCY VIRUS DEMENTIA, SUSCEPTIBILITY TO	Predisposición a la demencia por el virus de la inmunodeficiencia humana
 HUMAN IMMUNODEFICIENCY VIRUS TYPE 1, RAPID PROGRESSION TO AIDS	Virus de la inmunodeficiencia humana de tipo 1, progresión rápida a sida
 Humeral cortical thickening	Engrosamiento cortical del húmero
 Humerofemoral hypoplasia with radiotibial ray deficiency	Hipoplasia humerofemoral con deficiencia del radio radiotibial
@@ -3738,6 +3790,7 @@ Hydrocephalus	Hidrocefalia
 Hydrocephalus, congenital communicating, 1	Hidrocefalia comunicante congénita 1
 Hydrocephalus, congenital, 5, susceptibility to	Susceptibilidad a la hidrocefalia congénita 5
 Hydrocephalus, X-linked, with congenital idiopathic intestinal pseudoobstruction	Hidrocefalia ligada al cromosoma X con seudoobstrucción intestinal idiopática congénita
+hydrochlorothiazide response - Efficacy	Respuesta a hidroclorotiazida - eficacia
 Hydronephrosis	Hidronefrosis
 Hydroureter	Hidrouréter
 hydroxyprolinemia	Hidroxiprolinemia
@@ -4220,6 +4273,7 @@ Intellectual disability-hypotonic facies syndrome, X-linked	Síndrome de discapa
 Intention tremor	Temblor intencional
 Interferon gamma receptor deficiency	Deficiencia del receptor del interferón gamma
 interferonopathy	Interferonopatía
+interferons, peginterferon alfa-2a, peginterferon alfa-2b, and ribavirin response - Efficacy	Respuesta a interferones, peginterferón alfa-2a, peginterferón alfa-2b y ribavirina - eficacia
 Interictal EEG abnormality	Anomalía del EEG interictal
 Intermediate form of PEX7 related rhizomelic chondrodysplasia punctata	Forma intermedia de condrodisplasia punctata rizomélica relacionada con PEX7
 Intermediate muscular dystrophy	Distrofia muscular intermedia
@@ -4257,6 +4311,7 @@ IQCN-related condition	Afección relacionada con IQCN
 IRAK4-related disorders	Trastornos relacionados con IRAK4
 IRF6-related condition	Afección relacionada con IRF6
 Irinotecan response	Respuesta al irinotecán
+irinotecan response - Toxicity	Respuesta a irinotecán - toxicidad
 Iris transillumination defect	Defecto de transiluminación del iris
 Iron accumulation in brain	Acumulación de hierro en el cerebro
 Iron deposition in globus pallidus	Depósito de hierro en el globo pálido
@@ -4487,6 +4542,7 @@ Leprosy, early-onset, susceptibility to	Susceptibilidad a la lepra de inicio tem
 Leptin dysfunction	Disfunción de la leptina
 Lesch-Nyhan spectrum	Espectro de Lesch-Nyhan
 Lesch-nyhan syndrome, neurologic variant	Síndrome de Lesch-Nyhan, variante neurológica
+Lesinurad response	Respuesta a lesinurad
 Lessel-Kreienkamp syndrome	Síndrome de Lessel-Kreienkamp
 Lessel-kubisch syndrome	Síndrome de Lessel-Kubisch
 Lethal congenital contractural syndrome Finnish type	Síndrome de contracturas congénitas letal, tipo finlandés
@@ -4498,6 +4554,7 @@ lethal neurodevelopmental disorder	Trastorno del neurodesarrollo letal
 Lethal short-limbed short stature	Talla baja letal con extremidades cortas
 Lethal skeletal dysplasia	Displasia esquelética letal
 LETM1-associated clinical spectrum with predominant nervous system involvement	Espectro clínico asociado a LETM1 con afectación predominante del sistema nervioso
+Letrozole response	Respuesta a letrozol
 Leucine-induced hypoglycemia	Hipoglucemia inducida por leucina
 leukemia, acute lymphoblastic, susceptibility to, 3	Susceptibilidad a la leucemia linfoblástica aguda tipo 3
 Leukemia, acute lymphocytic, susceptibility to, 1	Susceptibilidad a la leucemia linfocítica aguda 1
@@ -4614,6 +4671,9 @@ Long-Olsen-Distelmaier syndrome	Síndrome de Long-Olsen-Distelmaier
 LOR-related disorders	Trastornos relacionados con LOR
 Loss of ambulation	Pérdida de la deambulación
 Loss of consciousness	Pérdida de conciencia
+lovastatin acid response - Metabolism/PK	Respuesta a ácido de lovastatina - metabolismo/farmacocinética
+lovastatin response - Metabolism/PK	Respuesta a lovastatina - metabolismo/farmacocinética
+lovastatin response - Toxicity	Respuesta a lovastatina - toxicidad
 Low anterior hairline	Implantación baja del cabello en la frente
 Low back pain	Dolor lumbar
 Low density lipoprotein cholesterol level quantitative trait locus 1	Locus de rasgo cuantitativo del nivel de colesterol de lipoproteínas de baja densidad 1
@@ -4660,6 +4720,7 @@ Lumbar scoliosis	Escoliosis lumbar
 Lumbosacral myelomeningocele	Mielomeningocele lumbosacro
 Lung adenocarcinoma	Adenocarcinoma de pulmón
 Lung cancer	Cáncer de pulmón
+LUNG CANCER SUSCEPTIBILITY 2	Predisposición al cáncer de pulmón 2
 Lung cancer, protection against	Protección frente al cáncer de pulmón
 Lung cancer, protection against, in smokers	Protección frente al cáncer de pulmón en fumadores
 LUNG CANCER, SUSCEPTIBILITY TO	Susceptibilidad al cáncer de pulmón
@@ -4863,6 +4924,8 @@ Menkes disease, copper-replacement responsive	Enfermedad de Menkes sensible a la
 Menkes disease, mild	Enfermedad de Menkes leve
 Mental deterioration	Deterioro mental
 Mental disorder	Trastorno mental
+MEPHENYTOIN, POOR METABOLISM OF	Metabolismo lento de la mefenitoína
+mercaptopurine response - Dosage	Respuesta a mercaptopurina - dosis
 MERRF/MELAS overlap syndrome	Síndrome de solapamiento MERRF/MELAS
 MERTK-related retinopathy	Retinopatía relacionada con MERTK
 Mesangiocapillary glomerulonephritis	Glomerulonefritis mesangiocapilar
@@ -4892,6 +4955,7 @@ methemoglobinemia type 4	Metahemoglobinemia tipo 4
 methemoglobinemia, alpha type	Metahemoglobinemia de tipo alfa
 METHEMOGLOBINEMIA, TYPE I	Metahemoglobinemia tipo I
 METHEMOGLOBINEMIA, TYPE II	Metahemoglobinemia tipo II
+methotrexate response - Efficacy	Respuesta a metotrexato - eficacia
 methoxyflurane response - Toxicity	Respuesta a metoxiflurano - toxicidad
 Methylmalonic acidemia	Acidemia metilmalónica
 Methylmalonic aciduria	Aciduria metilmalónica
@@ -5093,6 +5157,7 @@ MT-TH-related disorders	Trastornos relacionados con MT-TH
 MT-TK-related mitochondrial disorder	Trastorno mitocondrial relacionado con MT-TK
 MT-TL1-related disorders	Trastornos relacionados con MT-TL1
 MTFMT-Related Disorders	Trastornos relacionados con MTFMT
+MTHFR THERMOLABILE POLYMORPHISM	Polimorfismo termolábil de MTHFR
 MTMR2-related disorders	Trastornos relacionados con MTMR2
 MTOR-related megalencephaly and pigmentary mosaicism in skin	Megalencefalia y mosaicismo pigmentario cutáneo relacionados con MTOR
 MTSS1L-related disorders	Trastornos relacionados con MTSS1L
@@ -5520,6 +5585,8 @@ Neutropenia, severe congenital, 10, autosomal recessive	Neutropenia congénita g
 Neutropenia, severe congenital, 11, autosomal dominant	Neutropenia congénita grave tipo 11 autosómica dominante
 Neutropenia, severe congenital, 12, autosomal recessive	Neutropenia congénita grave tipo 12 autosómica recesiva
 NEUTROPENIA, SEVERE CONGENITAL, 14, AUTOSOMAL RECESSIVE	Neutropenia congénita grave tipo 14 autosómica recesiva
+nevirapine response - Metabolism/PK	Respuesta a nevirapina - metabolismo/farmacocinética
+nevirapine response - Toxicity	Respuesta a nevirapina - toxicidad
 Nevus sebaceous	Nevus sebáceo
 NEVUS SPILUS, SOMATIC	Nevus spilus, somático
 Newfoundland cone-rod dystrophy	Distrofia de conos y bastones de Terranova
@@ -5528,6 +5595,8 @@ NFIA-Related Disorder	Trastorno relacionado con NFIA
 NHEJ1-related disorders	Trastornos relacionados con NHEJ1
 NICE approved PARP inhibitor treatment	Tratamiento con inhibidores de PARP aprobado por NICE
 Nicotine dependence, protection against	Protección frente a la dependencia de la nicotina
+nicotine response - Toxicity	Respuesta a la nicotina - toxicidad
+NICOTINE, POOR METABOLISM OF	Metabolismo lento de la nicotina
 Niemann-pick disease, intermediate, protracted neurovisceral	Enfermedad de Niemann-Pick intermedia, neurovisceral protraída
 Niemann-Pick disease, type C1	Enfermedad de Niemann-Pick tipo C1
 Niemann-Pick disease, type C1, adult form	Enfermedad de Niemann-Pick de tipo C1, forma del adulto
@@ -5537,6 +5606,7 @@ Niemann-Pick disease, type D	Enfermedad de Niemann-Pick de tipo D
 Night blindness	Ceguera nocturna
 Nil-Deshwar neurodevelopmental syndrome	Síndrome del neurodesarrollo de Nil-Deshwar
 NIPAL4-related disorders	Trastornos relacionados con NIPAL4
+NITROGLYCERIN, POOR RESPONSE TO	Respuesta escasa a la nitroglicerina
 Nizon-Isidor syndrome	Síndrome de Nizon-Isidor
 NKX2-1 related choreoathetosis and congenital hypothyroidism with or without pulmonary dysfunction	Coreoatetosis e hipotiroidismo congénito con o sin disfunción pulmonar relacionados con NKX2-1
 NKX2-1-Related Disorders	Trastornos relacionados con NKX2-1
@@ -5648,6 +5718,7 @@ Odontochondrodysplasia 2 with hearing loss and diabetes	Odontocondrodisplasia ti
 ODONTOCHONDRODYSPLASIA WITH HEARING LOSS AND DIABETES	Odontocondrodisplasia con hipoacusia y diabetes
 Odontochondrodysplasia2 with hearing loss and diabetes	Odontocondrodisplasia tipo 2 con hipoacusia y diabetes
 OFD1-related ciliopathy	Ciliopatía relacionada con OFD1
+Olaparib response	Respuesta a olaparib
 Oligoasthenoteratozoospermia	Oligoastenoteratozoospermia
 Oligodontia	Oligodoncia
 Oligohydramnios	Oligohidramnios
@@ -5669,6 +5740,7 @@ Open-angle glaucoma	Glaucoma de ángulo abierto
 Ophthalmoplegia	Oftalmoplejía
 Ophthalmoplegia, external, with rib and vertebral anomalies	Oftalmoplejía externa con anomalías costales y vertebrales
 Ophthalmoplegia, isolated	Oftalmoplejía aislada
+Opioid dependence, susceptibility to, 1	Predisposición a la dependencia de opioides 1
 OPN1LW-related disorders	Trastornos relacionados con OPN1LW
 Opsoclonus	Opsoclono
 Optic atrophy	Atrofia óptica
@@ -5843,6 +5915,7 @@ PAX2-Related Disorder	Trastorno relacionado con PAX2
 PAX5-related B lymphopenia and autism spectrum disorder	Linfopenia B y trastorno del espectro autista relacionados con PAX5
 PAX6 Aniridia Syndrome	Síndrome de aniridia por PAX6
 PAX6-related ocular dysgenesis	Disgenesia ocular relacionada con PAX6
+Pazopanib response	Respuesta a pazopanib
 PBX1-related intellectual disability and pleiotropic developmental defects	Discapacidad intelectual y defectos pleiotrópicos del desarrollo relacionados con PBX1
 PC-related disorders	Trastornos relacionados con PC
 PCARE-related retinopathy	Retinopatía relacionada con PCARE
@@ -5861,6 +5934,11 @@ Pectus carinatum	Pectus carinatum
 Pectus excavatum	Pectus excavatum
 Pedal edema	Edema pedio
 Pediatric high-grade glioma	Glioma de alto grado pediátrico
+peginterferon alfa-2a response - Efficacy	Respuesta a peginterferón alfa-2a - eficacia
+peginterferon alfa-2a, peginterferon alfa-2b, and ribavirin response - Efficacy	Respuesta a peginterferón alfa-2a, peginterferón alfa-2b y ribavirina - eficacia
+peginterferon alfa-2a, peginterferon alfa-2b, ribavirin, and telaprevir response - Efficacy	Respuesta a peginterferón alfa-2a, peginterferón alfa-2b, ribavirina y telaprevir - eficacia
+peginterferon alfa-2b and ribavirin response - Toxicity	Respuesta a peginterferón alfa-2b y ribavirina - toxicidad
+peginterferon alfa-2b response - Efficacy	Respuesta a peginterferón alfa-2b - eficacia
 Pelger-Huët anomaly	Anomalía de Pelger-Huët
 Pelizaeus-Merzbacher disease, atypical	Enfermedad de Pelizaeus-Merzbacher atípica
 Pelizaeus-Merzbacher disease, connatal	Enfermedad de Pelizaeus-Merzbacher connatal
@@ -5921,6 +5999,10 @@ PGAP1-related disorders	Trastornos relacionados con PGAP1
 PGM2L1-related disorders	Trastornos relacionados con PGM2L1
 PHC1-related disorders	Trastornos relacionados con PHC1
 Phelan-McDermid syndrome	Síndrome de Phelan-McDermid
+phenprocoumon response - Dosage	Respuesta a fenprocumona - dosis
+phenprocoumon response - Toxicity	Respuesta a fenprocumona - toxicidad
+Phenylthiocarbamide tasting	Percepción del sabor de la feniltiocarbamida
+Phenytoin response	Respuesta a fenitoína
 Pheochromocytoma, susceptibility to	Susceptibilidad al feocromocitoma
 PHEOCHROMOCYTOMA/PARAGANGLIOMA SYNDROME 8	Síndrome de feocromocitoma/paraganglioma tipo 8
 Phonophobia	Fonofobia
@@ -5971,7 +6053,9 @@ PIK3CA-Related Overgrowth Spectrum Disorders	Trastornos del espectro de sobrecre
 PIK3R1-related immunodeficiency and SHORT syndrome	Inmunodeficiencia y síndrome SHORT relacionados con PIK3R1
 PINK1-Related Parkinsonism	Parkinsonismo relacionado con PINK1
 PIP5K1C-related neurodevelopmental disorder	Trastorno del neurodesarrollo relacionado con PIP5K1C
+Piroxicam response	Respuesta a piroxicam
 PISD-related mitochondrial disease	Enfermedad mitocondrial relacionada con PISD
+pitavastatin response - Metabolism/PK	Respuesta a pitavastatina - metabolismo/farmacocinética
 Pitt-Hopkins-like syndrome	Síndrome similar al de Pitt-Hopkins
 Pituitary adenoma 3, multiple types	Adenoma hipofisario tipo 3, de múltiples tipos
 PITUITARY ADENOMA 6, ACTH-SECRETING, SOMATIC	Adenoma hipofisario tipo 6 secretor de ACTH, somático
@@ -5994,6 +6078,7 @@ platelet-type bleeding disorder 15	Trastorno hemorrágico de tipo plaquetario ti
 platelet-type bleeding disorder 16	Trastorno hemorrágico de tipo plaquetario tipo 16
 platelet-type bleeding disorder 17	Trastorno hemorrágico de tipo plaquetario tipo 17
 platelet-type bleeding disorder 20	Trastorno hemorrágico de tipo plaquetario tipo 20
+Platinum compounds response - Efficacy	Respuesta a compuestos de platino - eficacia
 Platyspondyly	Platispondilia
 PLD1-related congenital heart disease	Cardiopatía congénita relacionada con PLD1
 PLEC-related muscular dystrophy-epidermolysis bullosa simplex spectrum disorder	Trastorno del espectro distrofia muscular-epidermólisis bullosa simple relacionado con PLEC
@@ -6075,6 +6160,8 @@ PPFIA3-associated neurodevelopmental disorder	Trastorno del neurodesarrollo asoc
 PPFIA3-related condition	Afección relacionada con PPFIA3
 PPFIA3-related disorders	Trastornos relacionados con PPFIA3
 PPP2R1A-related neurodevelopmental disorders	Trastornos del neurodesarrollo relacionados con PPP2R1A
+pravastatin response - Efficacy	Respuesta a pravastatina - eficacia
+pravastatin response - Toxicity	Respuesta a pravastatina - toxicidad
 PRB3M(NULL)	PRB3M(nulo)
 PRB3S(CYS)	PRB3S(Cys)
 PRCD-related disorders	Trastornos relacionados con PRCD
@@ -6086,6 +6173,7 @@ Precocious puberty in males	Pubertad precoz en varones
 Precursor Cell Lymphoblastic Leukemia-Lymphoma	Leucemia-linfoma linfoblástico de células precursoras
 Predisposition to cancer	Predisposición al cáncer
 Predisposition to Wilms tumor	Predisposición al tumor de Wilms
+Prednisolone response	Respuesta a prednisolona
 Pregnancy loss, recurrent, susceptibility to, 1	Susceptibilidad a la pérdida gestacional recurrente tipo 1
 Pregnancy loss, recurrent, susceptibility to, 2	Susceptibilidad a la pérdida gestacional recurrente tipo 2
 Pregnancy loss, recurrent, susceptibility to, 3	Susceptibilidad a la pérdida gestacional recurrente tipo 3
@@ -6220,6 +6308,7 @@ Progressive spastic paraparesis	Paraparesia espástica progresiva
 Progressive supranuclear ophthalmoplegia	Oftalmoplejía supranuclear progresiva
 Progressive ventriculomegaly	Ventriculomegalia progresiva
 Progressive visual loss	Pérdida visual progresiva
+PROGUANIL, POOR METABOLISM OF	Metabolismo lento del proguanil
 proliferative vasculopathy and hydranencephaly-hydrocephaly syndrome	Síndrome de vasculopatía proliferativa e hidranencefalia-hidrocefalia
 Prolonged bleeding time	Tiempo de hemorragia prolongado
 Prolonged neonatal jaundice	Ictericia neonatal prolongada
@@ -6409,6 +6498,7 @@ refractory myasthenia gravis	Miastenia grave refractaria
 REFSUM DISEASE, ADULT, 1	Enfermedad de Refsum del adulto tipo 1
 Refsum syndrome	Síndrome de Refsum
 Regional enteritis	Enteritis regional
+Regorafenib response	Respuesta a regorafenib
 Regression of motor development with severe dystonia and corresponding basal ganglia lesions	Regresión del desarrollo motor con distonía grave y lesiones correspondientes de los ganglios basales
 Relapsing remitting multiple sclerosis	Esclerosis múltiple remitente-recurrente
 Relative macrocephaly	Macrocefalia relativa
@@ -6519,12 +6609,14 @@ RHIZOMELIC SKELETAL DYSPLASIA WITH PELGER-HUET ANOMALY	Displasia esquelética ri
 RHIZOMELIC SKELETAL DYSPLASIA WITHOUT PELGER-HUET ANOMALY	Displasia esquelética rizomélica sin anomalía de Pelger-Huët
 RHO-related retinopathy	Retinopatía relacionada con RHO
 Rib fusion	Fusión de costillas
+ribavirin response - Efficacy	Respuesta a ribavirina - eficacia
 Rickets	Raquitismo
 Right ventricular cardiomyopathy	Miocardiopatía del ventrículo derecho
 Right ventricular hypertrophy	Hipertrofia del ventrículo derecho
 Rigidity	Rigidez
 Rimmed vacuoles	Vacuolas ribeteadas
 Rippling muscle disease 2, autosomal recessive	Enfermedad muscular en ondulación 2 autosómica recesiva
+Risk of requirement of invasive mechanical ventilation in patients with severe COVID-19	Riesgo de necesitar ventilación mecánica invasiva en pacientes con COVID-19 grave
 Ritscher-Schinzel syndrome 1	Síndrome de Ritscher-Schinzel tipo 1
 Ritscher-Schinzel syndrome 2	Síndrome de Ritscher-Schinzel tipo 2
 RLBP1-related retinopathy	Retinopatía relacionada con RLBP1
@@ -6550,6 +6642,9 @@ Robinow syndrome, autosomal recessive, with aplasia/hypoplasia of phalanges and 
 Robinow syndrome, autosomal recessive, with brachy-syn-polydactyly	Síndrome de Robinow autosómico recesivo con braqui-sin-polidactilia
 Rod-cone dystrophy	Distrofia de bastones y conos
 Rod-cone dystrophy, sensorineural deafness, and Fanconi-type renal dysfunction	Distrofia de bastones y conos, sordera neurosensorial y disfunción renal de tipo Fanconi
+rosuvastatin response - Efficacy	Respuesta a rosuvastatina - eficacia
+rosuvastatin response - Metabolism/PK	Respuesta a rosuvastatina - metabolismo/farmacocinética
+rosuvastatin response - Toxicity	Respuesta a rosuvastatina - toxicidad
 Rotary nystagmus	Nistagmo rotatorio
 Round ear	Oreja redondeada
 Round face	Cara redonda
@@ -6572,6 +6667,7 @@ Saethre-Chotzen syndrome with eyelid anomalies	Síndrome de Saethre-Chotzen con 
 Sagittal craniosynostosis	Craneosinostosis sagital
 Salivary gland neoplasm	Neoplasia de glándula salival
 SALL4-Related Disorders	Trastornos relacionados con SALL4
+salmeterol response - Efficacy	Respuesta a salmeterol - eficacia
 SAMD9-related spectrum and myeloid neoplasm risk	Espectro relacionado con SAMD9 y riesgo de neoplasia mieloide
 SAMD9L-related spectrum and myeloid neoplasm risk	Espectro relacionado con SAMD9L y riesgo de neoplasia mieloide
 SAMHD1-related type 1 interferonopathy	Interferonopatía de tipo 1 relacionada con SAMHD1
@@ -6771,6 +6867,9 @@ Silver-Russell syndrome 3	Síndrome de Silver-Russell tipo 3
 Silver-Russell syndrome 5	Síndrome de Silver-Russell tipo 5
 SIM1-associated metabolic syndrome	Síndrome metabólico asociado a SIM1
 Simplex epidermolysis bullosa Ogna type	Epidermólisis ampollosa simple de tipo Ogna
+simvastatin acid response - Metabolism/PK	Respuesta a ácido de simvastatina - metabolismo/farmacocinética
+simvastatin response - Metabolism/PK	Respuesta a simvastatina - metabolismo/farmacocinética
+simvastatin response - Toxicity	Respuesta a simvastatina - toxicidad
 SIN3B-related neurodevelopmental disorder	Trastorno del neurodesarrollo relacionado con SIN3B
 Single umbilical artery	Arteria umbilical única
 Sinoatrial node disorder	Trastorno del nódulo sinoauricular
@@ -6859,6 +6958,7 @@ SNUPN-related muscular dystrophy with or without multi-system involvement	Distro
 SNW1-associated neurodevelopmental disorder	Trastorno del neurodesarrollo asociado a SNW1
 Sodium serum level quantitative trait locus 1	Locus de rasgo cuantitativo del nivel sérico de sodio 1
 Soft skin	Piel blanda
+sorafenib response - Toxicity	Respuesta a sorafenib - toxicidad
 SORD-related disorders	Trastornos relacionados con SORD
 SOX11-related complex neurodevelopmental disorder with or without congenital anomalies	Trastorno complejo del neurodesarrollo con o sin anomalías congénitas relacionado con SOX11
 Sox17- related disorders	Trastornos relacionados con Sox17
@@ -7004,6 +7104,7 @@ Stargardt disease 5	Enfermedad de Stargardt 5
 STAT1-Related Immunodeficiency	Inmunodeficiencia relacionada con STAT1
 STAT3 gain of function	Ganancia de función de STAT3
 STAT5B-associated immune disease	Enfermedad inmunitaria asociada a STAT5B
+Statins, attenuated cholesterol lowering by	Menor descenso del colesterol con estatinas
 Status epilepticus	Estado epiléptico
 Stenosis of the external auditory canal	Estenosis del conducto auditivo externo
 Stereotypic movement disorder	Trastorno de movimientos estereotipados
@@ -7047,6 +7148,7 @@ Sulfate transporter-related osteochondrodysplasia	Osteocondrodisplasia relaciona
 Sulfide quinone oxidoreductase deficiency	Deficiencia de sulfuro quinona oxidorreductasa
 sulfite oxidase deficiency due to molybdenum cofactor deficiency type B2	Deficiencia de sulfito oxidasa por deficiencia del cofactor de molibdeno tipo B2
 Sulfocysteinuria	Sulfocisteinuria
+sulfonylureas response	Respuesta a sulfonilureas
 Supernumerary ribs	Costillas supernumerarias
 Supratentorial primitive neuroectodermal tumor	Tumor neuroectodérmico primitivo supratentorial
 Supraventricular tachycardia	Taquicardia supraventricular
@@ -7054,13 +7156,18 @@ SUPT5H-related disorders	Trastornos relacionados con SUPT5H
 surfactant metabolism dysfunction, pulmonary, 4	Disfunción del metabolismo del surfactante pulmonar tipo 4
 surfactant metabolism dysfunction, pulmonary, 5	Disfunción del metabolismo del surfactante pulmonar tipo 5
 Susceptibility to coronavirus disease (COVID-19) severity and mortality due to low plasma levels of MUC5B	Susceptibilidad a la gravedad y la mortalidad de la COVID-19 por niveles plasmáticos bajos de MUC5B
+Susceptibility to hangover	Predisposición a la resaca
 Susceptibility to HIV infection	Susceptibilidad a la infección por VIH
 Susceptibility to leprosy and multibacillary leprosy	Susceptibilidad a la lepra y a la lepra multibacilar
 Susceptibility to mononeuropathy of the median nerve, mild	Susceptibilidad a la mononeuropatía leve del nervio mediano
 Susceptibility to nonsyndromic otitis media	Susceptibilidad a la otitis media no sindrómica
 Susceptibility to severe coronavirus disease (COVID-19)	Susceptibilidad a la enfermedad grave por coronavirus (COVID-19)
+Susceptibility to severe coronavirus disease (COVID-19) due to an impaired coagulation process	Predisposición a la COVID-19 grave por una alteración de la coagulación
+Susceptibility to severe coronavirus disease (COVID-19) due to high levels of fibrinogen and C-reactive protein	Predisposición a la COVID-19 grave por niveles altos de fibrinógeno y proteína C reactiva
+Susceptibility to severe coronavirus disease (COVID-19) due to high plasma levels of TNF, TNFR, and/or TNFR4	Predisposición a la COVID-19 grave por niveles plasmáticos altos de TNF, TNFR o TNFR4
 Susceptibility to severe COVID-19	Susceptibilidad a la COVID-19 grave
 Susceptibility to severe depressive disorder	Susceptibilidad al trastorno depresivo grave
+Suxamethonium response - slow metabolism	Respuesta a suxametonio - metabolismo lento
 SWEAT CHLORIDE ELEVATION WITHOUT CYSTIC FIBROSIS	Elevación del cloruro en el sudor sin fibrosis quística
 Sweeney-Cox syndrome	Síndrome de Sweeney-Cox
 SYCE1-related gametogenic failure	Fallo gametogénico relacionado con SYCE1
@@ -7109,10 +7216,12 @@ T-substance anomaly	Anomalía de la sustancia T
 Tachycardia	Taquicardia
 Tachypnea	Taquipnea
 Tacrolimus response	Respuesta a tacrólimus
+tacrolimus response - Metabolism/PK	Respuesta a tacrolimus - metabolismo/farmacocinética
 TAF1-related syndromic intellectual disability	Discapacidad intelectual sindrómica relacionada con TAF1
 TAF4-related disorders	Trastornos relacionados con TAF4
 Talipes cavus equinovarus	Pie cavo equinovaro
 Tall stature	Talla alta
+Tamoxifen response	Respuesta a tamoxifeno
 Tan-Almurshedi syndrome	Síndrome de Tan-Almurshedi
 Tangier disease, variant	Enfermedad de Tangier, variante
 TAOK2-associated neurodevelopmental disorder	Trastorno del neurodesarrollo asociado a TAOK2
@@ -7129,6 +7238,7 @@ TCEAL1-related disorders	Trastornos relacionados con TCEAL1
 TCF7L2-related neurodevelopmental disorder	Trastorno del neurodesarrollo relacionado con TCF7L2
 Teebi hypertelorism syndrome 2	Síndrome de hipertelorismo de Teebi 2
 Teeth, supernumerary	Dientes supernumerarios
+tegafur response - Toxicity	Respuesta a tegafur - toxicidad
 TEK-related primary glaucoma	Glaucoma primario relacionado con TEK
 Telangiectasia	Telangiectasia
 Telangiectasia of the skin	Telangiectasia cutánea
@@ -7158,6 +7268,7 @@ TFAP2B-related congenital heart disease spectrum disorder	Trastorno del espectro
 TGFB3-related connective tissue disorders	Trastornos del tejido conjuntivo relacionados con TGFB3
 TH-related disorders	Trastornos relacionados con TH
 Thalassemia	Talasemia
+Thalidomide response	Respuesta a talidomida
 THECOMA, SOMATIC	Tecoma somático
 Thiamine metabolism dysfunction syndrome 2 (biotin/thiamine-responsive basal ganglia disease type)	Síndrome de disfunción del metabolismo de la tiamina 2 (tipo enfermedad de los ganglios basales sensible a biotina y tiamina)
 Thick corpus callosum	Cuerpo calloso grueso
@@ -7169,6 +7280,9 @@ Thickened nuchal skin fold	Pliegue cutáneo nucal engrosado
 Thin skin	Piel fina
 Thin upper lip vermilion	Bermellón del labio superior fino
 Thin vermilion border	Borde bermellón fino
+Thiopurine response	Respuesta a tiopurinas
+Thiopurine S-methyltransferase deficiency	Déficit de tiopurina S-metiltransferasa
+Thiopurines, poor metabolism of, 2	Metabolismo lento de las tiopurinas 2
 Third degree atrioventricular block	Bloqueo auriculoventricular de tercer grado
 Thoracic aortic aneurysm	Aneurisma de la aorta torácica
 Thoracic aortic aneurysm and aortic dissection	Aneurisma de la aorta torácica y disección aórtica
@@ -7242,6 +7356,7 @@ tobramycin response - Toxicity	Respuesta a tobramicina - toxicidad
 Toe clinodactyly	Clinodactilia de los dedos del pie
 Toe syndactyly	Sindactilia de los dedos del pie
 TOGARAM1-related condition	Trastorno relacionado con TOGARAM1
+Tolbutamide response	Respuesta a tolbutamida
 Tooth agenesis	Agenesia dental
 tooth agenesis, selective, 1	Agenesia dental selectiva tipo 1
 Tooth agenesis, selective, 2	Agenesia dental selectiva 2
@@ -7267,6 +7382,7 @@ TRA2B-related condition	Trastorno relacionado con TRA2B
 TRAF3 haploinsufficiency	Haploinsuficiencia de TRAF3
 TRAF7-associated heart defect-digital anomalies-facial dysmorphism-motor and speech delay syndrome	Síndrome de cardiopatía, anomalías digitales, dismorfia facial y retraso motor y del habla asociado a TRAF7
 TRAF7-related syndrome	Síndrome relacionado con TRAF7
+Tramadol response	Respuesta a tramadol
 TRANSFERRIN SERUM LEVEL QUANTITATIVE TRAIT LOCUS 2	Locus de rasgo cuantitativo del nivel sérico de transferrina 2
 Transferrin variant Bv	Variante de transferrina Bv
 Transferrin variant D1	Variante de transferrina D1
@@ -7282,6 +7398,7 @@ Tremor	Temblor
 Tremor, hereditary essential, 4	Temblor esencial hereditario 4
 Tremor, hereditary essential, 5	Temblor esencial hereditario 5
 Tremor, hereditary essential, 6	Temblor esencial hereditario 6
+Tretinoin response	Respuesta a tretinoína
 TREX1-related type 1 interferonopathy	Interferonopatía de tipo 1 relacionada con TREX1
 Triangular face	Cara triangular
 Trichiasis	Triquiasis
@@ -7491,6 +7608,9 @@ WAC-related neurodevelopmental disorder	Trastorno del neurodesarrollo relacionad
 Waddling gait	Marcha anserina
 Warburg-cinotti syndrome	Síndrome de Warburg-Cinotti
 Warfarin response	Respuesta a warfarina
+warfarin response - Dosage	Respuesta a warfarina - dosis
+warfarin response - Efficacy	Respuesta a warfarina - eficacia
+warfarin response - Toxicity	Respuesta a warfarina - toxicidad
 Warfarin sensitivity, X-linked	Sensibilidad a la warfarina ligada al cromosoma X
 WARS-related disorders	Trastornos relacionados con WARS
 Warts, hypogammaglobulinemia, infections, and myelokathexis	Verrugas, hipogammaglobulinemia, infecciones y mielocatexis
@@ -7504,6 +7624,7 @@ WDR83OS-related condition	Trastorno relacionado con WDR83OS
 weakened D expression by serology	Expresión débil de D por serología
 Weakened expression of D antigen	Expresión debilitada del antígeno D
 Webbed neck	Cuello alado
+Wee1 Inhibitor response	Respuesta a inhibidores de Wee1
 Weiss-Kruszka syndrome	Síndrome de Weiss-Kruszka
 WFS1 Spectrum Disorder	Trastorno del espectro de WFS1
 WFS1-Related Spectrum Disorders	Trastornos del espectro relacionados con WFS1

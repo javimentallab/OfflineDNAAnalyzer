@@ -917,6 +917,15 @@
     "fin": "Finland",
     "nfe": "Europe (non-Finnish)"
   },
+  "chart": {
+    "position": "Position",
+    "people": "People",
+    "median": "Median",
+    "middle_half": "Middle half",
+    "p10_p90": "10 % to 90 %",
+    "you": "You",
+    "probability": "Probability"
+  },
   "clinvar_card": {
     "headline": "ClinVar classifies it as “{{category}}”. You carry {{zygosity}}."
   },

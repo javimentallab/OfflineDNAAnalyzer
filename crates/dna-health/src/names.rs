@@ -115,3 +115,20 @@ impl Namer {
         plain
     }
 }
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn spanish_table_is_well_formed() {
+        let mut seen = std::collections::HashSet::new();
+        for l in super::table("es").lines() {
+            let (en, es) = l.split_once('\t').expect("two columns");
+            assert!(!en.is_empty() && !es.is_empty() && !es.contains('\t'), "{l}");
+            assert!(seen.insert(en.to_lowercase()), "repeated: {en}");
+        }
+        // A drug response, from the names Extras used to translate on its own.
+        let n = super::Namer::new("es", None).name("Warfarin response - Dosage", "");
+        assert_eq!(n.local.as_deref(), Some("Respuesta a warfarina - dosis"));
+        assert_eq!(n.origin, Some(super::NameOrigin::Automatic));
+    }
+}

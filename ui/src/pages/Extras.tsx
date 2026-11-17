@@ -645,7 +645,7 @@ function ClinvarTab({ extras, textOk }: { extras: ExtrasReport; textOk: (x: stri
             <p>{c.source ? t("extras.cv.no_previous", { version: c.current_version }) : t("extras.cv.no_clinvar")}</p>
           </CardContent>
         </Card>
-        {!c.source && <Offer id={extras.build === "GRCh38" ? "clinvar_grch38" : "clinvar_grch37"} text={t("analysis.tab_needs_base")} />}
+        {!c.source && <Offer id={extras.build === "GRCh38" ? "clinvar_grch38" : "clinvar_grch37"} text={t("health.tab_needs_base")} />}
       </>
     );
   }
