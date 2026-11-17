@@ -28,6 +28,7 @@ import HomePage from "@/pages/Home";
 import HealthPage from "@/pages/Health";
 import DrugsPage from "@/pages/Drugs";
 import ArchaicPage from "@/pages/Archaic";
+import HaplogroupsPage from "@/pages/Haplogroups";
 import BasesPage from "@/pages/Bases";
 import SettingsPage from "@/pages/Settings";
 import GuidePage from "@/pages/Guide";
@@ -45,7 +46,7 @@ const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
   { key: "ancient", icon: Landmark },
   { key: "history", icon: History },
   { key: "archaic", icon: Footprints, page: "archaic" },
-  { key: "haplogroups", icon: Users },
+  { key: "haplogroups", icon: Users, page: "haplogroups" },
   { key: "extras", icon: FlaskConical, page: "extras" },
 ];
 
@@ -131,6 +132,7 @@ export default function App() {
         {page === "extras" && <ExtrasPage />}
         {page === "archaic" && <ArchaicPage />}
         {page === "traits" && <TraitsPage />}
+        {page === "haplogroups" && <HaplogroupsPage />}
       </main>
       <Dialog
         open={!settings.notice_accepted}

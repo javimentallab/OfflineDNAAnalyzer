@@ -140,7 +140,11 @@
     "sprime": "Tramos de ADN de origen arcaico encontrados en personas actuales de 19 poblaciones no africanas de 1000 Genomes y en papúes, con cada alelo arcaico y si lo llevan los genomas neandertal y denisovano de Altái. Unas 860.000 posiciones.",
     "archaic_vindija": "El genoma de una mujer neandertal de la cueva de Vindija (Croacia), de unos 50.000 años, leído 30 veces. Pertenece al grupo neandertal más cercano al que se mezcló con los humanos modernos. 50 GB de descarga; el programa guarda solo las posiciones en las que difiere de la referencia y los tramos que se pueden leer (unos 200 MB).",
     "archaic_denisova": "El genoma de la niña denisovana de la cueva de Denísova (Siberia), sacado de un hueso de un dedo y leído 30 veces. 48 GB de descarga; el programa guarda solo las posiciones en las que difiere de la referencia y los tramos que se pueden leer (unos 200 MB).",
-    "gwas_catalog": "Las asociaciones publicadas en estudios de genoma completo (GWAS) entre una variante y un rasgo o una enfermedad: el alelo asociado, el p-valor, el tamaño del efecto y el estudio. El programa usa solo rasgos que no son enfermedades: aspecto, sentidos, sueño, café, alcohol…"
+    "gwas_catalog": "Las asociaciones publicadas en estudios de genoma completo (GWAS) entre una variante y un rasgo o una enfermedad: el alelo asociado, el p-valor, el tamaño del efecto y el estudio. El programa usa solo rasgos que no son enfermedades: aspecto, sentidos, sueño, café, alcohol…",
+    "phylotree": "El árbol de los linajes mitocondriales humanos, versión 17 (febrero de 2016, la última publicada): unas 5400 ramas desde la raíz hasta hoy, cada una con las mutaciones que la definen. El ADN mitocondrial viene solo de la madre.",
+    "yfull_ytree": "El árbol de los linajes del cromosoma Y, actualizado cada mes: unas 70 000 ramas con los nombres de sus SNP y una estimación de la edad de cada una. El cromosoma Y pasa solo de padre a hijo.",
+    "ybrowse_snps": "Dónde está en GRCh38 cada SNP del cromosoma Y con nombre y qué letra es la antigua y cuál la nueva. Sitúa en tu fichero los SNP del árbol de YFull. Unos 3 millones de SNP; 39 MB de descarga y unos 110 MB una vez procesada.",
+    "chain_grch37_38": "Dónde cae en GRCh38 cada posición de GRCh37. Solo sirve para situar en GRCh38, el genoma de YBrowse, el cromosoma Y de los ficheros GRCh36 y GRCh37."
   },
   "settings": {
     "title": "Ajustes",
@@ -268,7 +272,8 @@
     "pdf": "No se ha podido guardar el PDF.",
     "missing_scores": "Descarga primero el PGS Catalog.",
     "no_overlap": "Los dos ficheros tienen muy pocas posiciones en común para compararlos.",
-    "missing_sprime": "Sprime no está instalada: descárgala en Bases de datos."
+    "missing_sprime": "Sprime no está instalada: descárgala en Bases de datos.",
+    "missing_phylotree": "PhyloTree no está instalada: descárgala en Bases de datos."
   },
   "classic_generic": {
     "not_tested": "Tu fichero no incluye este marcador.",
@@ -460,7 +465,11 @@
     "sprime": "Sprime (segmentos arcaicos)",
     "archaic_vindija": "Genoma neandertal Vindija 33.19",
     "archaic_denisova": "Genoma Denisova 3",
-    "gwas_catalog": "GWAS Catalog"
+    "gwas_catalog": "GWAS Catalog",
+    "phylotree": "PhyloTree (árbol mitocondrial)",
+    "yfull_ytree": "YFull YTree (árbol del cromosoma Y)",
+    "ybrowse_snps": "SNP del Y de YBrowse (GRCh38)",
+    "chain_grch37_38": "Equivalencias de genoma GRCh37 → GRCh38"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -481,7 +490,11 @@
     "sprime": "Browning, Browning, Zhou, Tucci y Akey (Universidad de Washington), Mendeley Data",
     "archaic_vindija": "Instituto Max Planck de Antropología Evolutiva (Leipzig)",
     "archaic_denisova": "Instituto Max Planck de Antropología Evolutiva (Leipzig)",
-    "gwas_catalog": "EMBL-EBI y el Instituto Nacional de Investigación del Genoma Humano de EE. UU. (NHGRI)"
+    "gwas_catalog": "EMBL-EBI y el Instituto Nacional de Investigación del Genoma Humano de EE. UU. (NHGRI)",
+    "phylotree": "Mannis van Oven y Manfred Kayser (PhyloTree.org)",
+    "yfull_ytree": "YFull",
+    "ybrowse_snps": "Thomas Krahn, YSEQ (YBrowse)",
+    "chain_grch37_38": "UCSC Genome Browser"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -502,7 +515,11 @@
     "sprime": "CC BY 4.0",
     "archaic_vindija": "Uso libre (principios de Fort Lauderdale)",
     "archaic_denisova": "Uso libre (principios de Fort Lauderdale)",
-    "gwas_catalog": "Condiciones de uso de los servicios de EMBL-EBI"
+    "gwas_catalog": "Condiciones de uso de los servicios de EMBL-EBI",
+    "phylotree": "sin licencia publicada (acceso libre; piden que se cite)",
+    "yfull_ytree": "CC BY 4.0",
+    "ybrowse_snps": "CC BY-SA",
+    "chain_grch37_38": "uso libre"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -524,7 +541,11 @@
     "sprime": "dónde tiene tu ADN tramos arcaicos y cuánto procede de neandertales y denisovanos.",
     "archaic_vindija": "si un genoma neandertal lleva tus alelos arcaicos.",
     "archaic_denisova": "si un genoma denisovano lleva tus alelos arcaicos.",
-    "gwas_catalog": "otros rasgos ligados a tus variantes en estudios publicados (pestaña propia)."
+    "gwas_catalog": "otros rasgos ligados a tus variantes en estudios publicados (pestaña propia).",
+    "phylotree": "tu haplogrupo mitocondrial y los marcadores de cada rama de tu línea.",
+    "yfull_ytree": "tu haplogrupo del cromosoma Y y la edad de cada rama de tu línea.",
+    "ybrowse_snps": "sitúa en tu fichero los SNP de YFull.",
+    "chain_grch37_38": "sitúa tu cromosoma Y en GRCh38."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -554,7 +575,11 @@
     "sprime": "Neandertal y denisovano (porcentaje y regiones arcaicas).",
     "archaic_vindija": "Neandertal y denisovano (si tus alelos arcaicos son neandertales).",
     "archaic_denisova": "Neandertal y denisovano (si tus alelos arcaicos son denisovanos).",
-    "gwas_catalog": "Rasgos (pestaña «GWAS Catalog»: otros rasgos ligados a tus variantes)."
+    "gwas_catalog": "Rasgos (pestaña «GWAS Catalog»: otros rasgos ligados a tus variantes).",
+    "phylotree": "Haplogrupos (tu haplogrupo mitocondrial, la línea materna).",
+    "yfull_ytree": "Haplogrupos (tu haplogrupo del cromosoma Y, la línea paterna, solo en hombres).",
+    "ybrowse_snps": "Haplogrupos (encontrar en tu fichero los SNP de YFull).",
+    "chain_grch37_38": "Haplogrupos (situar en GRCh38 el cromosoma Y de los ficheros GRCh36 y GRCh37)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -575,7 +600,11 @@
     "sprime": "«Resultados de Sprime para las poblaciones no africanas de 1000 Genomes y los papúes del SGDP»: lo que produce Sprime, un método que encuentra segmentos arcaicos introgresados sin necesitar el genoma arcaico (Browning et al. 2018, Cell 173:53).",
     "archaic_vindija": "«Un genoma neandertal de alta cobertura de la cueva de Vindija, en Croacia» (Prüfer et al. 2017, Science 358:655). Todos los datos son de libre acceso.",
     "archaic_denisova": "«Secuencia genómica de alta cobertura de un individuo denisovano arcaico» (Meyer et al. 2012, Science 338:222), procesada de nuevo junto con el genoma de Vindija.",
-    "gwas_catalog": "Una colección revisada a mano de todos los estudios de asociación de genoma completo publicados que analizan al menos 100 000 SNP, con todas las asociaciones entre un SNP y un rasgo con un p-valor menor que 1,0 × 10⁻⁵."
+    "gwas_catalog": "Una colección revisada a mano de todos los estudios de asociación de genoma completo publicados que analizan al menos 100 000 SNP, con todas las asociaciones entre un SNP y un rasgo con un p-valor menor que 1,0 × 10⁻⁵.",
+    "phylotree": "«Árbol filogenético completo y actualizado de la variación global del ADN mitocondrial humano» (van Oven y Kayser 2009, Hum Mutat 30:E386). La versión 17, del 18 de febrero de 2016, se construyó con 24 275 secuencias mitocondriales completas.",
+    "yfull_ytree": "«YTree es un árbol de la empresa YFull creado en 2013 a partir del árbol del ISOGG»; crece con ramas nuevas de las muestras de secuenciación completa de los clientes de YFull y de artículos científicos, se actualiza cada mes y da una estimación de edad para casi todas sus subramas (Adamov et al. 2015).",
+    "ybrowse_snps": "«Human Y Chromosome Pangenome Browser»: el navegador del cromosoma Y que mantiene Thomas Krahn (YSEQ) con el ISOGG. Su lista de SNP da, para cada SNP del Y con nombre, su posición en GRCh38, sus alelos ancestral y derivado y quién lo dio a conocer.",
+    "chain_grch37_38": "Los ficheros de cadenas liftOver de UCSC describen cómo se alinean dos ensamblajes del mismo genoma, para poder convertir coordenadas de uno a otro."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -593,7 +622,10 @@
     "archaic_vindija": "Qué lleva el genoma neandertal Vindija 33.19 en tus alelos arcaicos y en las variantes estudiadas.",
     "archaic_denisova": "Qué lleva el genoma Denisova 3 en tus alelos arcaicos y en las variantes estudiadas.",
     "archaic_thousand_genomes": "Frecuencia en cada continente de los alelos arcaicos de las variantes estudiadas y de tus regiones arcaicas (1000 Genomes).",
-    "archaic_genes": "Los genes que hay en tus tramos arcaicos y en las variantes estudiadas (NCBI RefSeq)."
+    "archaic_genes": "Los genes que hay en tus tramos arcaicos y en las variantes estudiadas (NCBI RefSeq).",
+    "phylotree": "Tu línea materna: desde el antepasado común de todos los linajes mitocondriales hasta tu rama de PhyloTree, con los marcadores que lee tu fichero a favor y en contra de cada rama.",
+    "yfull_ytree": "Tu línea paterna: desde el antepasado común de todos los cromosomas Y hasta tu rama de YFull, con los marcadores que lee tu fichero a favor y en contra de cada rama y las edades que estima YFull.",
+    "ybrowse_snps": "Cada SNP del Y de tu fichero que está en YBrowse, y cómo encaja en el árbol de YFull y en tu línea."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -825,6 +857,16 @@
       "title": "Tamaño del efecto: OR y beta",
       "body": "El OR (razón de odds) compara a quien lleva el alelo con quien no: un OR de 1,3 quiere decir que las probabilidades a favor del rasgo son un 30 % mayores por cada copia; un OR de 1 es no tener efecto.\n\nLa beta (β) se usa con medidas continuas, como las horas de sueño o las tazas de café: es cuánto cambia la medida, en las unidades del estudio, por cada copia del alelo. Su signo dice si sube o baja.\n\nUn efecto pequeño puede ser muy seguro (medido en millones de personas) y aun así decir poco de una persona concreta.",
       "example": "«OR 1,35» o «β +0,05» en los estudios de cada tarjeta."
+    },
+    "haplogroup": {
+      "title": "Haplogrupo",
+      "body": "Dos trozos de ADN se heredan casi sin cambios durante miles de años: las mitocondrias, de la madre a todos sus hijos, y el cromosoma Y, del padre a sus hijos varones. Cada mutación nueva en ellos inicia una rama, y las ramas forman un árbol genealógico de toda la humanidad.\n\nTu haplogrupo es tu rama de ese árbol. Dice dónde y cuándo surgió y se extendió tu línea materna (o la paterna), pero es solo un antepasado en cada generación: no dice nada del resto de tu ascendencia.",
+      "example": "«Haplogrupo mitocondrial H1» o «Haplogrupo del Y R-DF27» en Haplogrupos, con el globo de dónde surgió cada rama."
+    },
+    "haplogroup_markers": {
+      "title": "Marcadores a favor y en contra de una rama",
+      "body": "Cada rama se define por mutaciones (marcadores): una letra que cambió de la ancestral a la derivada. Si tu fichero lee la letra derivada, cuenta a favor de la rama; la ancestral, en contra.\n\nEl programa baja por el árbol mientras tu fichero tenga marcadores a favor. Un chip lee solo algunos, así que a menudo se queda en una rama principal: no llegar a una rama más fina no quiere decir que no estés en ella.",
+      "example": "«Tu fichero lee 3 de sus 5 marcadores: 3 a favor y 0 en contra» en la tarjeta de cada rama."
     }
   },
   "crash": {
@@ -872,6 +914,10 @@
     "associations": {
       "title": "Asociaciones con rasgos",
       "desc": "Variantes ligadas a rasgos en estudios publicados de genoma completo."
+    },
+    "haplogroups": {
+      "title": "Árboles de linajes",
+      "desc": "Los árboles de la línea materna (mitocondrias) y la paterna (cromosoma Y) y los marcadores que definen cada rama."
     }
   },
   "section_plan": {
@@ -2032,5 +2078,158 @@
         "about": "Una región del cromosoma 20, cerca de PAX1 y FOXA2, es la que más pesa en la calvicie masculina después del receptor de andrógenos del cromosoma X. Se ha repetido en varios estudios grandes, pero la calvicie depende de cientos de variantes: una sola no la predice."
       }
     }
+  },
+  "base_role_haplo": {
+    "phylotree": "el árbol mitocondrial: tu rama y los marcadores a favor y en contra de cada una.",
+    "yfull_ytree": "el árbol del cromosoma Y: tu rama, los marcadores de cada una y su edad.",
+    "ybrowse_snps": "dónde está en GRCh38 cada SNP de YFull, para encontrarlo en tu fichero.",
+    "chain_grch37_38": "traslada tu cromosoma Y de GRCh37 a GRCh38, el genoma de YBrowse.",
+    "liftover_grch36": "traslada tu cromosoma Y de GRCh36 a GRCh37 (y de ahí a GRCh38).",
+    "origins": "dónde y cuándo surgieron o se extendieron las ramas principales, redactado para el programa a partir de los estudios que cita."
+  },
+  "haplo": {
+    "subtitle": "Tu línea materna (mitocondrias) y, en los hombres, la paterna (cromosoma Y): desde la raíz de cada árbol hasta la rama más profunda que confirma tu fichero, con los marcadores a favor y en contra y dónde y cuándo surgió cada rama principal.",
+    "no_imputation": "Este apartado tiene un solo tipo de análisis: la imputación del programa solo deduce posiciones autosómicas (cromosomas 1 a 22), nunca mitocondriales ni del Y, así que aquí no aportaría nada.",
+    "search": "Busca una rama, un marcador o un rsID",
+    "following": "Siguiendo la rama {{branch}} en todas las bases",
+    "root_mt": "Raíz (Eva mitocondrial)",
+    "root_y": "Raíz (Adán cromosómico)",
+    "unnamed": "Rama sin nombre ({{muts}})",
+    "years_ago": "hace {{n}} años",
+    "years_ago_range": "hace {{n}} años ({{low}}–{{high}})",
+    "formed": "surgió {{when}}",
+    "tmrca": "antepasado común de quienes la llevan hoy: {{when}}",
+    "ybrowse_good": "Marcadores que encajan en el árbol y en tu línea: derivados en tu línea o ancestrales fuera de ella.",
+    "ybrowse_fair": "Marcadores que YFull no sitúa en su árbol, o leídos con una letra que no es ninguna de las dos esperadas.",
+    "ybrowse_poor": "Marcadores en contra de tu línea: ancestrales en ella o derivados en otra. Errores del chip, SNP recurrentes o una señal que conviene comprobar.",
+    "branches_good": "Ramas con dos o más marcadores leídos a favor y ninguno en contra.",
+    "branches_fair": "Ramas con un solo marcador a favor, o con más a favor que en contra.",
+    "branches_poor": "Ramas que tu fichero no lee (deducidas de las de debajo) o con tantos marcadores en contra como a favor.",
+    "y_female": "Tu fichero no tiene cromosoma Y (sexo cromosómico XX): la línea paterna no se puede leer en tu ADN. Un hermano, tu padre o un tío paterno podrían encontrarla en el suyo.",
+    "y_unknown_build": "El programa no sabe en qué genoma de referencia está tu fichero, así que no puede situar su cromosoma Y.",
+    "y_no_data": "Tu fichero solo lee {{n}} SNP del árbol de YFull: son muy pocos para un haplogrupo del Y.",
+    "y_missing": "Para leer la línea paterna el programa necesita estas bases.",
+    "mt_no_data": "Tu fichero solo lee {{n}} posiciones del árbol mitocondrial: son muy pocas para un haplogrupo.",
+    "source": "Fuente",
+    "globe_caption": "Dónde surgieron o se extendieron las ramas principales de tu línea, en orden desde la raíz (la última, en amarillo, es la más cercana a ti). Pulsa un punto o una parada para ver su ficha. Lugares y fechas son aproximados.",
+    "chart_next": "{{read}} de {{total}} leídos · {{derived}} a favor, {{ancestral}} en contra",
+    "chart_branch": "{{derived}} a favor, {{ancestral}} en contra, de {{total}}",
+    "chart_markers": "Marcadores",
+    "chart_label": "Árbol desde la raíz hasta tu rama",
+    "chart_caption": "De la raíz (arriba) a tu rama (en amarillo). Color = fiabilidad de cada rama; en gris, las ramas que hay justo debajo de la tuya.",
+    "reason": {
+      "consistent": "Los marcadores de tu línea coinciden: casi ninguno en contra.",
+      "some_against": "Algunos marcadores de tu línea van en contra (entre el 10 % y el 25 %).",
+      "many_against": "Muchos marcadores de tu línea van en contra: el haplogrupo es dudoso.",
+      "last_inferred": "Tu fichero no lee ningún marcador propio de la última rama: se deduce de las de arriba y de las descartadas debajo.",
+      "few_markers": "Menos de tres marcadores a favor en toda la línea.",
+      "conflict": "Dos ramas hermanas encajan igual con tu fichero: la línea se queda en la rama que comparten.",
+      "many_unexplained": "Muchos de tus marcadores no encajan en tu línea: posibles errores del chip o una muestra mezclada.",
+      "branch_several_for": "Dos o más marcadores leídos a favor y ninguno en contra.",
+      "branch_one_for": "Un solo marcador leído, a favor.",
+      "branch_mostly_for": "Más marcadores a favor que en contra.",
+      "branch_against": "Tantos marcadores en contra como a favor, o más.",
+      "branch_not_read": "Tu fichero no lee sus marcadores: la rama se deduce de las de debajo.",
+      "branch_no_markers": "El árbol no da marcadores para esta rama.",
+      "branch_recurrent": "Algunos de sus marcadores mutan en muchas ramas del árbol y pesan menos."
+    },
+    "unstable": "inestable, no cuenta",
+    "reverted_later": "vuelve a cambiar más abajo en tu línea, no cuenta",
+    "recurrent": "recurrente",
+    "state": {
+      "derived": "a favor",
+      "ancestral": "en contra",
+      "other": "otra letra",
+      "unread": "no lo lee"
+    },
+    "col_marker": "Marcador",
+    "col_pos_mt": "Posición (rCRS)",
+    "col_pos_y": "Posición (GRCh38)",
+    "col_change": "Cambio",
+    "col_yours": "Tu fichero",
+    "col_state": "Lectura",
+    "col_branch": "Rama",
+    "col_markers": "Marcadores",
+    "col_read": "Leídos",
+    "col_for": "A favor",
+    "col_against": "En contra",
+    "col_fit": "Encaje",
+    "in_file": "{{pos}} en tu fichero",
+    "see_on_globe": "Ver en el globo",
+    "kind_mt": "Mitocondrial",
+    "kind_y": "Cromosoma Y",
+    "your_branch": "Tu rama",
+    "major_branch": "Rama principal",
+    "branch_sub": "Nivel {{depth}} del árbol · {{children}} ramas debajo",
+    "branch_no_markers": "El árbol no da marcadores para esta rama.",
+    "branch_unread": "Tu fichero no lee ninguno de sus {{total}} marcadores.",
+    "branch_headline": "Tu fichero lee {{read}} de sus {{total}} marcadores: {{derived}} a favor y {{ancestral}} en contra.",
+    "written": "Mutaciones tal como las escribe PhyloTree",
+    "y_markers_unread_one": "{{count}} SNP más de esta rama no está en tu fichero.",
+    "y_markers_unread_other": "{{count}} SNP más de esta rama no están en tu fichero.",
+    "result_title_mt": "Haplogrupo mitocondrial {{hg}}",
+    "result_title_y": "Haplogrupo del Y {{hg}}",
+    "chip_badge": "Chip: ramas principales",
+    "result_major": "Rama principal: {{branch}} · {{place}}",
+    "result_headline": "En toda la línea tu fichero lee {{for}} marcadores a favor y {{against}} en contra ({{read}} posiciones del árbol leídas).",
+    "stop": {
+      "leaf": "{{hg}} es una rama final del árbol: no hay nada debajo.",
+      "next_unread": "Tu fichero no lee los marcadores de las ramas que hay debajo de {{hg}}: no puede llegar más lejos (una secuenciación sí).",
+      "next_ancestral": "Tu fichero lee marcadores de las ramas que hay debajo de {{hg}} y no llevas ninguno: perteneces a {{hg}}, pero a ninguna de sus subramas conocidas.",
+      "next_mixed": "Las ramas que hay debajo de {{hg}} tienen en tu fichero marcadores a favor y en contra: ninguna es lo bastante clara para seguir.",
+      "conflict": "Dos ramas de debajo de {{hg}} encajan igual con tu fichero: se queda en la rama que comparten."
+    },
+    "next_title": "Las ramas que hay justo debajo",
+    "next_more_one": "Y {{count}} rama más sin marcadores en tu fichero.",
+    "next_more_other": "Y {{count}} ramas más sin marcadores en tu fichero.",
+    "chip_note_mt": "Un chip lee solo algunas posiciones de las mitocondrias: llega bien a las ramas principales, y las más finas necesitan la secuencia mitocondrial completa.",
+    "chip_note_y": "Un chip lee solo unos miles de los SNP del Y: llega a las ramas principales, y las más recientes (los últimos siglos) necesitan una prueba de secuenciación del Y.",
+    "alternatives": "Las siguientes mejores ramas fuera de tu línea: {{list}}.",
+    "behind_one": "{{count}} punto por detrás",
+    "behind_other": "{{count}} puntos por detrás",
+    "unexplained_mt_one": "{{count}} diferencia entre tu fichero y la secuencia esperada para tu rama: una mutación propia, un error del chip o una mutación que el árbol no usa.",
+    "unexplained_mt_other": "{{count}} diferencias entre tu fichero y la secuencia esperada para tu rama: mutaciones propias, errores del chip o mutaciones que el árbol no usa.",
+    "unexplained_y_one": "{{count}} marcador derivado fuera de tu línea: un error del chip o un SNP recurrente.",
+    "unexplained_y_other": "{{count}} marcadores derivados fuera de tu línea: errores del chip o SNP recurrentes.",
+    "mother_line": "El ADN mitocondrial viene solo de la madre: es la línea de tu madre, la madre de tu madre, y así hacia atrás. No dice nada del resto de tus antepasados.",
+    "father_line": "El cromosoma Y pasa solo de padre a hijo: es la línea de tu padre, el padre de tu padre, y así hacia atrás. No dice nada del resto de tus antepasados.",
+    "fit_tag": {
+      "on_path": "En tu línea",
+      "off_path": "Descartada",
+      "no_branch": "No está en YFull",
+      "other_allele": "Otra letra",
+      "against": "En contra de tu línea",
+      "outside": "Otra línea",
+      "below": "Debajo de tu rama"
+    },
+    "fit": {
+      "on_path": "Llevas el alelo derivado de este SNP de {{branch}}, que está en tu línea: a favor.",
+      "off_path": "Llevas el alelo ancestral de este SNP de {{branch}}, una rama fuera de tu línea: lo esperado.",
+      "no_branch": "YBrowse conoce {{name}}, pero YFull no lo sitúa en su árbol.",
+      "other_allele": "Tu fichero lee una letra que no es ni la ancestral ni la derivada.",
+      "against": "Llevas el alelo ancestral de este SNP de {{branch}}, que está en tu línea: en contra.",
+      "outside": "Llevas el alelo derivado de este SNP de {{branch}}, fuera de tu línea: un error del chip, un SNP recurrente o una señal que conviene comprobar.",
+      "below": "Llevas el alelo derivado de este SNP de {{branch}}, debajo de tu rama, pero por sí solo no basta para seguir bajando."
+    },
+    "also_named": "También se llama {{list}}",
+    "yfull_branch": "Rama de YFull",
+    "coverage_title": "Lo que tu fichero puede decir",
+    "cov_mt": "Mitocondrias: tu fichero lee {{calls}} posiciones; {{read}} de ellas están entre las {{total}} que usa el árbol.",
+    "cov_yoruba": "Tu fichero numera las mitocondrias con la secuencia de referencia antigua (yoruba, NC_001807, la de GRCh36): el programa las pasa a la numeración rCRS del árbol. Los dos tramos de C cerca de las posiciones 310 y 16193 no se pueden emparejar y se dejan fuera.",
+    "cov_turned_one": "{{count}} posición mitocondrial se leyó en la otra hebra y se ha dado la vuelta.",
+    "cov_turned_other": "{{count}} posiciones mitocondriales se leyeron en la otra hebra y se les ha dado la vuelta.",
+    "cov_mixed_one": "{{count}} posición mitocondrial tiene dos letras distintas (heteroplasmia o un error del chip) y no se usa.",
+    "cov_mixed_other": "{{count}} posiciones mitocondriales tienen dos letras distintas (heteroplasmia o errores del chip) y no se usan.",
+    "cov_y_female": "Cromosoma Y: ninguno (sexo cromosómico XX).",
+    "cov_y": "Cromosoma Y: tu fichero lee {{calls}} posiciones, {{placed}} situadas en GRCh38; {{ybrowse}} son SNP con nombre en YBrowse y {{yfull}} de ellas están en el árbol de YFull.",
+    "cov_lifted": "Tu fichero está en {{build}}: su cromosoma Y se ha trasladado a GRCh38 con las cadenas de UCSC. Las posiciones que no se trasladan limpiamente se dejan fuera.",
+    "cov_turned_y_one": "{{count}} SNP del Y se leyó en la otra hebra y se ha dado la vuelta.",
+    "cov_turned_y_other": "{{count}} SNP del Y se leyeron en la otra hebra y se les ha dado la vuelta.",
+    "cov_chip": "Un chip lee unos miles de posiciones elegidas: bastan para las ramas principales, no para las más finas. Las inserciones y deleciones no se usan.",
+    "cov_vcf": "En un VCF, las posiciones mitocondriales que no lista se leen como la referencia (rCRS) si tiene registros mitocondriales; en el Y solo cuentan las posiciones listadas.",
+    "cov_imputation": "La imputación del programa solo deduce los cromosomas 1 a 22: aquí no se usa nunca.",
+    "cov_not_found": "No llegar a una rama fina no quiere decir que no estés en ella: puede que tu fichero no lea sus marcadores.",
+    "origins_table": "Orígenes de las ramas principales",
+    "follow_this": "Seguir {{branch}} en todas las bases"
   }
 }

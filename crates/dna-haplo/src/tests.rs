@@ -1,0 +1,214 @@
+use crate::mt::{self, MtTree};
+use crate::origins::Origins;
+use crate::tree::Tree;
+use crate::y::{self, YCall, YTree};
+use crate::{Reliability, State};
+use std::collections::HashMap;
+
+// A, C, G, T = 0, 1, 2, 3.
+const A: u8 = 0;
+const C: u8 = 1;
+const G: u8 = 2;
+const T: u8 = 3;
+
+/// A small mitochondrial tree in PhyloTree notation:
+/// mt-MRCA > L3 (A100G) > N (C200T G210A) > R (T250C) > H (G300A T400C) > H1 (G450A)
+///                                        > U (A500G C510T) > U5 (T600C)
+///                      > M (C700T)
+fn mt_tree() -> MtTree {
+    let rows = vec![
+        (0, None, "mt-MRCA".to_string(), String::new()),
+        (1, Some(0), "L3".into(), "A100G".into()),
+        (2, Some(1), "N".into(), "C200T G210A".into()),
+        (3, Some(2), "R".into(), "T250C (C64T)".into()),
+        (4, Some(3), "H".into(), "G300A T400C".into()),
+        (5, Some(4), "H1".into(), "G450A".into()),
+        (6, Some(3), "U".into(), "A500G C510T".into()),
+        (7, Some(6), "U5".into(), "T600C".into()),
+        (8, Some(1), "M".into(), "C700T".into()),
+    ];
+    MtTree::from_rows(rows)
+}
+
+fn calls(list: &[(u32, u8)]) -> HashMap<u32, u8> {
+    list.iter().copied().collect()
+}
+
+/// Positions of the small tree with the root (RSRS) allele, plus padding so the file
+/// reads enough positions.
+fn padded(mut c: HashMap<u32, u8>) -> HashMap<u32, u8> {
+    let t = mt_tree();
+    for (p, b) in &t.root {
+        c.entry(*p).or_insert(*b);
+    }
+    c
+}
+
+#[test]
+fn mt_reaches_the_deepest_branch_read() {
+    let t = mt_tree();
+    // H1 carrier: every marker of the line read and derived.
+    let c = padded(calls(&[(100, G), (200, T), (210, A), (250, C), (300, A), (400, C), (450, A)]));
+    let s = t.scores(&c);
+    let (best, _, _) = t.tree.best(&s);
+    assert_eq!(t.names[best as usize], "H1");
+}
+
+#[test]
+fn mt_stops_where_the_file_stops() {
+    let t = mt_tree();
+    // H carrier whose file does not read 450: the line stops at H, the next branch unread.
+    let mut c = padded(calls(&[(100, G), (200, T), (210, A), (250, C), (300, A), (400, C)]));
+    c.remove(&450);
+    let s = t.scores(&c);
+    let (best, _, _) = t.tree.best(&s);
+    assert_eq!(t.names[best as usize], "H");
+}
+
+#[test]
+fn mt_a_contradiction_lowers_the_score() {
+    let t = mt_tree();
+    // U5 carrier with one ancestral read at U (510): still U5, with one marker against.
+    let c = padded(calls(&[(100, G), (200, T), (210, A), (250, C), (500, G), (510, C), (600, C)]));
+    let s = t.scores(&c);
+    let (best, max, _) = t.tree.best(&s);
+    assert_eq!(t.names[best as usize], "U5");
+    // L3 + N + R + U (one for, one against) + U5, two points each.
+    assert_eq!(max, 2 * (1 + 2 + 1 + 1 - 1 + 1));
+}
+
+#[test]
+fn mt_unstable_mutations_do_not_count() {
+    let t = mt_tree();
+    let a = t.scores(&padded(calls(&[(100, G), (64, T)])));
+    let b = t.scores(&padded(calls(&[(100, G), (64, C)])));
+    assert_eq!(a, b);
+}
+
+#[test]
+fn mt_rcrs_is_branch_h2a2a1() {
+    let rows = vec![(0, None, "mt-MRCA".to_string(), String::new()), (1, Some(0), "H2a2a1".to_string(), "A100G".to_string())];
+    let t = MtTree::from_rows(rows);
+    assert_eq!(t.rcrs().get(&100), Some(&G));
+}
+
+#[test]
+fn stop_reasons() {
+    use crate::Next;
+    let n = |read, derived| Next { name: "x".into(), markers_total: 3, markers_read: read, derived, ancestral: read - derived };
+    assert_eq!(mt::stop_reason(&[], false), "leaf");
+    assert_eq!(mt::stop_reason(&[n(0, 0), n(0, 0)], false), "next_unread");
+    assert_eq!(mt::stop_reason(&[n(2, 0), n(0, 0)], false), "next_ancestral");
+    assert_eq!(mt::stop_reason(&[n(2, 1), n(2, 1)], true), "conflict");
+}
+
+/// root > A00 / A0-T > BT > CT > R1b (M343) > M269 > P312 / U106
+fn y_tree() -> YTree {
+    let parent = vec![None, Some(0), Some(0), Some(2), Some(3), Some(4), Some(5), Some(6), Some(6)];
+    let names = ["", "A00", "A0-T", "BT", "CT", "R1b", "R-M269", "R-P312", "R-U106"];
+    YTree {
+        names: names.iter().map(|s| s.to_string()).collect(),
+        snps: vec![0, 10, 10, 10, 10, 10, 10, 10, 10],
+        formed: vec![None; 9],
+        tmrca: vec![None; 9],
+        tree: Tree::new(parent),
+    }
+}
+
+fn yc(pos: u32, node: u32, anc: u8, der: u8, you: u8) -> YCall {
+    YCall { pos38: pos, file_pos: pos, rsid: None, anc, der, you, names: vec![format!("S{pos}")], nodes: vec![node] }
+}
+
+#[test]
+fn y_line_and_markers() {
+    let t = y_tree();
+    let calls = vec![
+        yc(1, 1, A, G, A),  // A00 ancestral
+        yc(2, 2, C, T, T),  // A0-T derived
+        yc(3, 3, C, T, T),  // BT
+        yc(4, 4, G, A, A),  // CT
+        yc(5, 5, A, C, C),  // R1b
+        yc(6, 6, T, C, C),  // M269
+        yc(7, 6, G, T, T),  // M269, second
+        yc(8, 7, C, T, C),  // P312 ancestral
+        yc(9, 8, C, T, C),  // U106 ancestral
+    ];
+    let r = y::judge(&t, &calls, false, &Origins::load("es"));
+    assert_eq!(r.status, "ok");
+    assert_eq!(r.haplogroup, "R-M269");
+    assert_eq!(r.stop, "next_ancestral");
+    assert_eq!(r.path.last().unwrap().derived, 2);
+    assert_eq!(r.path.last().unwrap().reliability, Reliability::Good);
+    assert_eq!(r.reliability, Reliability::Good);
+    assert!(r.path.iter().any(|b| b.name.is_empty() && b.origin.is_some()));
+    assert_eq!(r.path_against, 0);
+    assert!(r.path.last().unwrap().markers.iter().all(|m| m.state == State::Derived));
+}
+
+#[test]
+fn y_stops_when_the_next_branches_are_unread() {
+    let t = y_tree();
+    let calls = vec![yc(2, 2, C, T, T), yc(3, 3, C, T, T), yc(4, 4, G, A, A), yc(5, 5, A, C, C), yc(6, 6, T, C, C)];
+    let r = y::judge(&t, &calls, false, &Origins::load("en"));
+    assert_eq!(r.haplogroup, "R-M269");
+    assert_eq!(r.stop, "next_unread");
+    // One own marker only: the branch is "Con dudas".
+    assert_eq!(r.path.last().unwrap().reliability, Reliability::Fair);
+}
+
+#[test]
+fn y_a_lone_derived_marker_elsewhere_is_unexplained() {
+    let t = y_tree();
+    let calls = vec![yc(2, 2, C, T, T), yc(3, 3, C, T, T), yc(4, 4, G, A, A), yc(5, 5, A, C, C), yc(6, 6, T, C, C), yc(7, 6, G, T, T), yc(1, 1, A, G, G)];
+    let r = y::judge(&t, &calls, false, &Origins::load("en"));
+    assert_eq!(r.haplogroup, "R-M269");
+    assert_eq!(r.unexplained_total, 1);
+    assert_eq!(r.alternatives.first().map(|a| a.name.as_str()), Some("A00"));
+}
+
+#[test]
+fn judging_branches() {
+    assert_eq!(crate::judge_branch(2, 0, 5).0, Reliability::Good);
+    assert_eq!(crate::judge_branch(1, 0, 5).0, Reliability::Fair);
+    assert_eq!(crate::judge_branch(3, 1, 5).0, Reliability::Fair);
+    assert_eq!(crate::judge_branch(1, 1, 5).0, Reliability::Poor);
+    assert_eq!(crate::judge_branch(0, 0, 5), (Reliability::Poor, vec!["not_read".to_string()]));
+    assert_eq!(crate::judge_result(10, 0, 2, false).0, Reliability::Good);
+    assert_eq!(crate::judge_result(10, 0, 2, true).0, Reliability::Fair);
+    assert_eq!(crate::judge_result(10, 5, 2, false).0, Reliability::Poor);
+}
+
+#[test]
+fn yoruba_numbering_is_detected() {
+    use crate::mt::yoruba_to_rcrs;
+    assert_eq!(yoruba_to_rcrs(73), Some(73));
+    assert_eq!(yoruba_to_rcrs(310), None);
+    assert_eq!(yoruba_to_rcrs(2708), Some(2706));
+    assert_eq!(yoruba_to_rcrs(7029), Some(7028));
+    assert_eq!(yoruba_to_rcrs(16225), Some(16223));
+    // A tree with a mutation every 397 positions; a file numbered on the Yoruba sequence
+    // reads them one or two places further on.
+    let mut rows = vec![(0, None, "mt-MRCA".to_string(), String::new())];
+    let positions: Vec<u32> = (0..40).map(|i| 400 + i * 397).collect();
+    for (i, p) in positions.iter().enumerate() {
+        rows.push(((i + 1) as u32, Some(0), format!("X{i}"), format!("A{p}G")));
+    }
+    let t = MtTree::from_rows(rows);
+    let yoruba: HashMap<u32, u8> = positions.iter().map(|&p| (if p <= 3106 { p + 2 } else { p + 1 }, G)).collect();
+    let (back, was) = t.renumber(yoruba);
+    assert!(was);
+    assert!(positions.iter().all(|p| back.get(p) == Some(&G)));
+    // Already on the rCRS: left as it is.
+    let (_, was) = t.renumber(calls(&positions.iter().map(|&p| (p, A)).collect::<Vec<_>>()));
+    assert!(!was);
+}
+
+#[test]
+fn strand_is_turned_only_when_unambiguous() {
+    let t = mt_tree();
+    // 100 is A/G: a T read is the other strand of A.
+    let mut c = calls(&[(100, T), (200, C)]);
+    assert_eq!(t.resolve_strand(&mut c), 1);
+    assert_eq!(c[&100], A);
+    assert_eq!(c[&200], C);
+}

@@ -729,6 +729,21 @@ async fn analyse_archaic(app: AppHandle, st: State<'_, AppState>, lang: String, 
         })
 }
 
+/// Haplogroups: mitochondria and Y. Always on the file as read: the imputation only deduces
+/// autosomal positions, so it adds nothing here.
+#[tauri::command]
+async fn analyse_haplogroups(st: State<'_, AppState>, lang: String) -> R<dna_haplo::HaploReport> {
+    let g = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
+    let store = st.store();
+    tauri::async_runtime::spawn_blocking(move || dna_haplo::analyse(&g, &store, &lang))
+        .await
+        .map_err(|e| UiError::new("analysis", e))?
+        .map_err(|e| match e {
+            dna_haplo::HaploError::MissingPhyloTree => UiError::new("missing_phylotree", e),
+            _ => UiError::new("analysis", e),
+        })
+}
+
 fn extras_error(e: dna_extras::ExtrasError) -> UiError {
     match e {
         dna_extras::ExtrasError::Kinship(dna_extras::kinship::KinshipError::NoLiftover) => UiError::new("no_liftover", e),
@@ -870,6 +885,7 @@ pub fn run() {
             open_relative,
             close_relative,
             analyse_archaic,
+            analyse_haplogroups,
             analyse_traits,
         ])
         .run(tauri::generate_context!())
