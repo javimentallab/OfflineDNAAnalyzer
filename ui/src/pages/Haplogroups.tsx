@@ -339,7 +339,7 @@ function LineGlobe({ tree, kind, selected, onSelect }: { tree: HaploTree; kind: 
     <div className="space-y-2">
       <div className="grid gap-3 lg:grid-cols-[3fr_2fr]">
         <figure className="space-y-1">
-          <Globe points={points} arcs={arcs} selectedId={selected} onSelect={onSelect} height={380} center={[last.origin!.lon, Math.max(-50, Math.min(50, last.origin!.lat))]} />
+          <Globe points={points} arcs={arcs} selectedId={selected} onSelect={onSelect} height={440} center={[last.origin!.lon, Math.max(-50, Math.min(50, last.origin!.lat))]} />
           <figcaption className="text-xs text-muted-foreground">{t("haplo.globe_caption")}</figcaption>
         </figure>
         <LineChart tree={tree} kind={kind} />

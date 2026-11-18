@@ -105,10 +105,10 @@ ui/src/assets/globe/earth.jpg
   NASA images are not protected by copyright in the United States; NASA asks to be
   credited. Built by tools/globe/make_assets.py.
 
-ui/src/assets/globe/flat.json and lines.json
-  Coastlines, land and country borders of the globe and of the printed map, reduced from
-  Natural Earth 1:50m and 1:110m vectors (https://www.naturalearthdata.com/). Public
-  domain. Built by tools/globe/make_assets.py.
+ui/src/assets/globe/flat.json
+  Land and country borders of the globe and of the printed map, reduced from Natural
+  Earth 1:110m vectors (https://www.naturalearthdata.com/). Public domain. Built by
+  tools/globe/make_assets.py.
 
 
 2. Public databases the program downloads
@@ -230,7 +230,7 @@ YBrowse Y-SNP list (GRCh38) - Thomas Krahn, YSEQ
 ===========
 
 The program is written in Rust (Tauri 2) with a web interface (React, Radix UI,
-Tailwind CSS, Apache ECharts and MapLibre GL JS). The dependencies below are not included in this
+Tailwind CSS, Apache ECharts and d3-geo). The dependencies below are not included in this
 repository: Cargo and npm download them when the program is built, and each one keeps
 its own licence. Their versions are fixed in Cargo.lock and ui/package-lock.json, and the
 licence given here is the one each package declares in its registry entry.
@@ -247,14 +247,13 @@ Points worth noting:
 - The MPL-2.0 crates (cssparser, cssparser-macros, dtoa-short, option-ext, selectors)
   are used unmodified, as libraries. Their source code is available at
   https://crates.io/.
-- MapLibre GL JS (maplibre-gl, BSD-3-Clause), which draws the globe, is bundled into
-  the program, worker included. Its licence asks that binary distributions reproduce its
-  copyright notices and licences: Copyright (c) 2023, MapLibre contributors (BSD-3-Clause);
-  it contains code from mapbox-gl-js v1.13 and earlier, Copyright (c) 2020, Mapbox
-  (BSD-3-Clause), from glfx.js, Copyright (C) 2011 by Evan Wallace (MIT), and from
-  d3-color, Copyright 2010-2016 Mike Bostock (BSD-3-Clause). The full texts are in
-  node_modules/maplibre-gl/LICENSE.txt once the interface is built; they must go with
-  the installers when the program is published (NOT DONE YET).
+- d3-geo and d3-array (ISC), which compute the globe's projection, are bundled into the
+  program: d3-geo Copyright 2010-2024 Mike Bostock, with code from GeographicLib,
+  Copyright 2008-2012 Charles Karney (MIT); d3-array Copyright 2010-2023 Mike Bostock.
+  Both licences ask that the copyright and permission notices go with copies: the full
+  texts are in node_modules/d3-geo/LICENSE and node_modules/d3-array/LICENSE once the
+  interface is built; they must go with the installers when the program is published
+  (NOT DONE YET).
 - The MPL-2.0 npm packages (lightningcss) and the BlueOak-1.0.0 package (graceful-fs)
   are only used to build the program and are not bundled into it.
 
@@ -463,18 +462,18 @@ CDLA-Permissive-2.0 (1):
 MIT OR Unlicense (1):
   jiff-static 0.2.46
 
-JavaScript packages of the program's window, bundled into it when it is built (142,
+JavaScript packages of the program's window, bundled into it when it is built (119,
 from ui/package-lock.json):
 
-MIT (95):
+MIT (86):
   @babel/runtime 7.29.14, @floating-ui/core 1.8.0, @floating-ui/dom 1.8.0, @floating-ui/react-dom
-  2.1.9, @floating-ui/utils 0.2.12, @mapbox/jsonlint-lines-primitives 2.0.3, @maplibre/vt-pbf 4.3.2,
-  @radix-ui/number 1.1.3, @radix-ui/primitive 1.2.0, @radix-ui/react-accessible-icon 1.2.0,
-  @radix-ui/react-accordion 1.3.1, @radix-ui/react-alert-dialog 1.2.1, @radix-ui/react-arrow 1.1.17,
-  @radix-ui/react-aspect-ratio 1.2.0, @radix-ui/react-avatar 1.3.1, @radix-ui/react-checkbox 1.4.1,
-  @radix-ui/react-collapsible 1.2.1, @radix-ui/react-collection 1.2.0, @radix-ui/react-compose-refs
-  1.1.5, @radix-ui/react-context 1.3.0, @radix-ui/react-context-menu 2.4.1, @radix-ui/react-dialog
-  1.3.1, @radix-ui/react-direction 1.2.0, @radix-ui/react-dismissable-layer 1.2.1,
+  2.1.9, @floating-ui/utils 0.2.12, @radix-ui/number 1.1.3, @radix-ui/primitive 1.2.0,
+  @radix-ui/react-accessible-icon 1.2.0, @radix-ui/react-accordion 1.3.1,
+  @radix-ui/react-alert-dialog 1.2.1, @radix-ui/react-arrow 1.1.17, @radix-ui/react-aspect-ratio
+  1.2.0, @radix-ui/react-avatar 1.3.1, @radix-ui/react-checkbox 1.4.1, @radix-ui/react-collapsible
+  1.2.1, @radix-ui/react-collection 1.2.0, @radix-ui/react-compose-refs 1.1.5,
+  @radix-ui/react-context 1.3.0, @radix-ui/react-context-menu 2.4.1, @radix-ui/react-dialog 1.3.1,
+  @radix-ui/react-direction 1.2.0, @radix-ui/react-dismissable-layer 1.2.1,
   @radix-ui/react-dropdown-menu 2.2.1, @radix-ui/react-focus-guards 1.2.0,
   @radix-ui/react-focus-scope 1.3.1, @radix-ui/react-form 0.3.0, @radix-ui/react-hover-card 1.2.1,
   @radix-ui/react-id 1.1.4, @radix-ui/react-label 2.1.17, @radix-ui/react-menu 2.2.1,
@@ -491,13 +490,12 @@ MIT (95):
   @radix-ui/react-use-escape-keydown 1.1.6, @radix-ui/react-use-is-hydrated 0.1.3,
   @radix-ui/react-use-layout-effect 1.1.4, @radix-ui/react-use-previous 1.1.4,
   @radix-ui/react-use-rect 1.1.4, @radix-ui/react-use-size 1.1.5, @radix-ui/react-visually-hidden
-  1.2.13, @radix-ui/rect 1.1.3, @types/geojson 7946.0.16, @types/react 19.3.0, @types/react-dom
-  19.3.0, aria-hidden 1.2.6, clsx 2.1.1, csstype 3.2.3, detect-node-es 1.1.0, get-nonce 1.0.1,
-  gl-matrix 3.4.4, html-parse-stringify 4.0.1, i18next 26.4.7, json-stringify-pretty-compact 4.0.0,
-  minimist 1.2.8, murmurhash-js 1.0.0, protocol-buffers-schema 3.6.1, radix-ui 1.8.1, react 19.3.1,
-  react-dom 19.3.1, react-i18next 17.0.20, react-remove-scroll 2.7.2, react-remove-scroll-bar 2.3.8,
-  react-style-singleton 2.2.3, resolve-protobuf-schema 2.1.0, scheduler 0.28.0, tailwind-merge
-  3.7.0, use-callback-ref 1.3.3, use-sidecar 1.1.3, use-sync-external-store 1.7.0
+  1.2.13, @radix-ui/rect 1.1.3, @types/react 19.3.0, @types/react-dom 19.3.0, aria-hidden 1.2.6,
+  clsx 2.1.1, csstype 3.2.3, detect-node-es 1.1.0, get-nonce 1.0.1, html-parse-stringify 4.0.1,
+  i18next 26.4.7, radix-ui 1.8.1, react 19.3.1, react-dom 19.3.1, react-i18next 17.0.20,
+  react-remove-scroll 2.7.2, react-remove-scroll-bar 2.3.8, react-style-singleton 2.2.3, scheduler
+  0.28.0, tailwind-merge 3.7.0, use-callback-ref 1.3.3, use-sidecar 1.1.3, use-sync-external-store
+  1.7.0
 
 Apache-2.0 (23):
   @typescript/typescript-aix-ppc64 7.0.2, @typescript/typescript-darwin-arm64 7.0.2,
@@ -512,16 +510,8 @@ Apache-2.0 (23):
   @typescript/typescript-win32-arm64 7.0.2, @typescript/typescript-win32-x64 7.0.2,
   class-variance-authority 0.7.1, echarts 6.1.0, typescript 7.0.2
 
-ISC (10):
-  @mapbox/point-geometry 1.1.0, @mapbox/whoots-js 3.1.0, @maplibre/geojson-vt 6.3.0,
-  @maplibre/maplibre-gl-style-spec 24.10.0, earcut 3.2.4, kdbush 4.1.0, lucide-react 1.58.0, potpack
-  2.1.0, quickselect 3.0.0, tinyqueue 3.0.0
-
-BSD-3-Clause (5):
-  @mapbox/vector-tile 2.0.5, maplibre-gl 5.24.0, pbf 4.0.2, pbf 5.1.2, zrender 6.1.0
-
-BSD-2-Clause (3):
-  @mapbox/tiny-sdf 2.3.0, @mapbox/unitbezier 0.0.1, @mapbox/unitbezier 1.0.0
+ISC (4):
+  d3-array 3.2.4, d3-geo 3.1.1, internmap 2.0.3, lucide-react 1.58.0
 
 MIT OR Apache-2.0 (3):
   @tauri-apps/api 2.12.4, @tauri-apps/plugin-dialog 2.8.3, @tauri-apps/plugin-opener 2.7.2
@@ -529,12 +519,12 @@ MIT OR Apache-2.0 (3):
 0BSD (2):
   tslib 2.3.0, tslib 2.9.1
 
-(MIT OR Apache-2.0) (1):
-  @maplibre/mlt 1.3.0
+BSD-3-Clause (1):
+  zrender 6.1.0
 
-JavaScript packages used only to build and test the program, not bundled (116):
+JavaScript packages used only to build and test the program, not bundled (118):
 
-MIT (74):
+MIT (76):
   @emnapi/core 2.0.0-beta.2, @emnapi/runtime 2.0.0-beta.2, @emnapi/wasi-threads 2.2.0,
   @jridgewell/gen-mapping 0.3.13, @jridgewell/remapping 2.3.5, @jridgewell/resolve-uri 3.1.3,
   @jridgewell/sourcemap-codec 1.6.0, @jridgewell/trace-mapping 0.3.31, @napi-rs/wasm-runtime 1.2.6,
@@ -553,13 +543,14 @@ MIT (74):
   @tailwindcss/oxide-linux-arm64-musl 4.3.3, @tailwindcss/oxide-linux-x64-gnu 4.3.3,
   @tailwindcss/oxide-linux-x64-musl 4.3.3, @tailwindcss/oxide-wasm32-wasi 4.3.3,
   @tailwindcss/oxide-win32-arm64-msvc 4.3.3, @tailwindcss/oxide-win32-x64-msvc 4.3.3,
-  @tailwindcss/vite 4.3.3, @tybys/wasm-util 0.10.4, @types/chai 5.2.3, @types/deep-eql 4.0.2,
-  @types/estree 1.0.10, @vitejs/plugin-react 6.1.2, @vitest/mocker 5.0.5, @vitest/spy 5.0.5,
-  assertion-error 2.0.1, chai 6.3.0, enhanced-resolve 5.27.0, es-module-lexer 2.3.2, estree-walker
-  3.0.3, fdir 6.5.0, fsevents 2.3.3, jiti 2.7.0, magic-string 0.30.21, magic-string 1.4.5, nanoid
-  3.3.20, obug 3.0.0, picomatch 4.0.7, postcss 8.5.33, rolldown 1.2.19, std-env 4.3.0, tailwindcss
-  4.3.3, tapable 2.3.4, tinybench 6.2.3, tinyexec 1.3.1, tinyglobby 0.2.17, tw-animate-css 1.4.0,
-  vite 8.3.4, vitest 5.0.5, why-is-node-running 3.2.1
+  @tailwindcss/vite 4.3.3, @tybys/wasm-util 0.10.4, @types/chai 5.2.3, @types/d3-geo 3.1.0,
+  @types/deep-eql 4.0.2, @types/estree 1.0.10, @types/geojson 7946.0.16, @vitejs/plugin-react 6.1.2,
+  @vitest/mocker 5.0.5, @vitest/spy 5.0.5, assertion-error 2.0.1, chai 6.3.0, enhanced-resolve
+  5.27.0, es-module-lexer 2.3.2, estree-walker 3.0.3, fdir 6.5.0, fsevents 2.3.3, jiti 2.7.0,
+  magic-string 0.30.21, magic-string 1.4.5, nanoid 3.3.20, obug 3.0.0, picomatch 4.0.7, postcss
+  8.5.33, rolldown 1.2.19, std-env 4.3.0, tailwindcss 4.3.3, tapable 2.3.4, tinybench 6.2.3,
+  tinyexec 1.3.1, tinyglobby 0.2.17, tw-animate-css 1.4.0, vite 8.3.4, vitest 5.0.5,
+  why-is-node-running 3.2.1
 
 MPL-2.0 (24):
   lightningcss 1.32.0, lightningcss 1.33.0, lightningcss-android-arm64 1.32.0,

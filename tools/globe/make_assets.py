@@ -4,8 +4,7 @@ Sources, both public domain:
 - NASA Blue Marble Next Generation, topography and bathymetry, July 2004, 21600x10800
   (https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/):
   world.topo.bathy.200407.3x21600x10800.jpg
-- Natural Earth 1:50m and 1:110m vectors (https://www.naturalearthdata.com/):
-  ne_50m_admin_0_boundary_lines_land, ne_50m_coastline, ne_110m_land,
+- Natural Earth 1:110m vectors (https://www.naturalearthdata.com/): ne_110m_land,
   ne_110m_admin_0_boundary_lines_land (each .zip unpacked into a folder of its name).
 
 Usage: python -I make_assets.py <folder with the downloads> <ui/src/assets/globe>
@@ -79,19 +78,14 @@ def main():
     img = Image.open(os.path.join(src, "world.topo.bathy.200407.3x21600x10800.jpg"))
     img = img.resize((8192, 4096), Image.LANCZOS)
     img.save(os.path.join(dest, "earth.jpg"), quality=84, optimize=True, progressive=False)
-    vec = {
-        "borders": lines(src, "ne_50m_admin_0_boundary_lines_land"),
-        "coast": lines(src, "ne_50m_coastline"),
-    }
-    with open(os.path.join(dest, "lines.json"), "w", encoding="utf-8") as f:
-        json.dump(vec, f, separators=(",", ":"))
+    # The same land and borders serve the live globe (on top of the picture) and the printed map.
     flatmap = {
         "land": polygons(src, "ne_110m_land"),
         "borders": lines(src, "ne_110m_admin_0_boundary_lines_land", 0.05),
     }
     with open(os.path.join(dest, "flat.json"), "w", encoding="utf-8") as f:
         json.dump(flatmap, f, separators=(",", ":"))
-    for n in ("earth.jpg", "lines.json", "flat.json"):
+    for n in ("earth.jpg", "flat.json"):
         print(n, os.path.getsize(os.path.join(dest, n)))
 
 

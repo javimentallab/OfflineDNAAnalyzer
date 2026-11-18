@@ -2925,5 +2925,10 @@
     "cov_not_found": "No llegar a una rama fina no quiere decir que no estés en ella: puede que tu fichero no lea sus marcadores.",
     "origins_table": "Orígenes de las ramas principales",
     "follow_this": "Seguir {{branch}} en todas las bases"
+  },
+  "globe": {
+    "zoom_in": "Acercar",
+    "zoom_out": "Alejar",
+    "close": "Cerrar"
   }
 }

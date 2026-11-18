@@ -1,9 +1,10 @@
 // The globe of the geographic sections (Ancestry, Ancient populations, Your traits in history,
-// Haplogroups): a 3D Earth that turns slowly until touched, can be dragged and zoomed, flies to
-// what is selected and shows a small card for each point. It works without any network: the
-// Earth image and the borders are inside the program.
+// Haplogroups): a 3D Earth that can be dragged and zoomed, flies to what is selected and shows a
+// small card for each point. It works without any network: the Earth image and the borders are
+// inside the program.
 //
-// On screen: MapLibre GL with the globe projection (loaded only when a globe is shown).
+// On screen: the Earth drawn by the graphics card with the points on top (globe/GlobeLive.tsx,
+// loaded only when a globe is shown).
 // When printing or saving as PDF: a flat map of the whole world in SVG, light colours, with
 // every point and its name (a live 3D view inside the hidden report would have no size).
 //
@@ -43,7 +44,6 @@ export interface GlobeProps {
   selectedId?: string | null;
   onSelect?: (id: string | null) => void;
   height?: number;
-  autoRotate?: boolean;
   center?: [number, number];
 }
 
