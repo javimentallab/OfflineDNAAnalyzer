@@ -5,10 +5,19 @@ Sources, both public domain:
   (https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/):
   world.topo.bathy.200407.3x21600x10800.jpg
 - Natural Earth 1:110m vectors (https://www.naturalearthdata.com/): ne_110m_land,
-  ne_110m_admin_0_boundary_lines_land (each .zip unpacked into a folder of its name).
+  ne_110m_admin_0_boundary_lines_land and ne_110m_admin_0_countries (each .zip unpacked
+  into a folder of its name).
 
 Usage: python -I make_assets.py <folder with the downloads> <ui/src/assets/globe>
+       python -I make_assets.py --countries <folder with the downloads> <ui/src/assets/globe>
+       (only the countries, without Pillow or the Earth picture)
 Needs Pillow. Lines are kept as flat [lon, lat, lon, lat, ...] lists rounded to 0.01°.
+
+countries.json, for maps coloured by country (the Ancestry section by country): one entry per
+country of Natural Earth with its ISO 3166-1 alpha-2 code ("i"), continent ("k"), the point
+where Natural Earth places its label ("c": [lon, lat]) and its rings ("r", flat lists). The
+rings of one country are drawn together with the even-odd rule, so holes (Lesotho inside South
+Africa) stay empty.
 """
 
 import json
@@ -72,7 +81,74 @@ def polygons(src, name, step=0.05):
     return out
 
 
+def read_dbf(path):
+    """Records of a dBASE file as dicts of text."""
+    with open(path, "rb") as f:
+        data = f.read()
+    n, header, size = struct.unpack("<IHH", data[4:12])
+    fields = []
+    pos = 32
+    while data[pos] != 0x0D:
+        name = data[pos : pos + 11].split(b"\0")[0].decode("ascii")
+        fields.append((name, data[pos + 16]))
+        pos += 32
+    out = []
+    for i in range(n):
+        rec = data[header + i * size : header + (i + 1) * size]
+        at = 1
+        row = {}
+        for name, length in fields:
+            row[name] = rec[at : at + length].decode("utf-8", "replace").strip("\x00 ")
+            at += length
+        out.append(row)
+    return out
+
+
+CONTINENTS = {
+    "Europe": "eu",
+    "Asia": "as",
+    "Africa": "af",
+    "North America": "na",
+    "South America": "sa",
+    "Oceania": "oc",
+    "Antarctica": "an",
+    "Seven seas (open ocean)": "oc",
+}
+
+
+def countries(src, step=0.05):
+    name = "ne_110m_admin_0_countries"
+    shapes = read_shp(os.path.join(src, name, name + ".shp"))
+    rows = read_dbf(os.path.join(src, name, name + ".dbf"))
+    out = []
+    for (_, rings), row in zip(shapes, rows):
+        iso = row.get("ISO_A2_EH", "-99")
+        if iso in ("-99", ""):
+            iso = row.get("ISO_A2", "-99")
+        if iso in ("-99", ""):
+            continue
+        rs = [f for r in rings if len(f := flat(r, step)) >= 6]
+        if not rs:
+            continue
+        out.append(
+            {
+                "i": iso,
+                "k": CONTINENTS.get(row.get("CONTINENT", ""), "oc"),
+                "c": [round(float(row["LABEL_X"]), 2), round(float(row["LABEL_Y"]), 2)],
+                "r": rs,
+            }
+        )
+    out.sort(key=lambda x: x["i"])
+    return out
+
+
 def main():
+    if sys.argv[1] == "--countries":
+        src, dest = sys.argv[2], sys.argv[3]
+        with open(os.path.join(dest, "countries.json"), "w", encoding="utf-8") as f:
+            json.dump(countries(src), f, separators=(",", ":"))
+        print("countries.json", os.path.getsize(os.path.join(dest, "countries.json")))
+        return
     src, dest = sys.argv[1], sys.argv[2]
     os.makedirs(dest, exist_ok=True)
     img = Image.open(os.path.join(src, "world.topo.bathy.200407.3x21600x10800.jpg"))
@@ -85,7 +161,9 @@ def main():
     }
     with open(os.path.join(dest, "flat.json"), "w", encoding="utf-8") as f:
         json.dump(flatmap, f, separators=(",", ":"))
-    for n in ("earth.jpg", "flat.json"):
+    with open(os.path.join(dest, "countries.json"), "w", encoding="utf-8") as f:
+        json.dump(countries(src), f, separators=(",", ":"))
+    for n in ("earth.jpg", "flat.json", "countries.json"):
         print(n, os.path.getsize(os.path.join(dest, n)))
 
 

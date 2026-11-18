@@ -104,8 +104,10 @@ const COMPONENT_REGION: Record<string, WorldRegionId> = {
   sgdp_america: "central_south_america",
 };
 
-/// References in order of preference: the ones with more peoples of the world first.
-const REFERENCE_ORDER = ["sgdp", "hgdp", "imputation_panel"];
+/// References in order of preference: the ones with more peoples of the world first. The
+/// reference by country (aadr_ho) only when there is no other: its components carry their
+/// region of the world themselves (`world_region`).
+const REFERENCE_ORDER = ["sgdp", "hgdp", "imputation_panel", "aadr_ho"];
 
 export interface ReferenceRegion {
   region: WorldRegionId;
@@ -122,7 +124,7 @@ export function regionFromAncestry(a: AncestryReport | null | undefined): Refere
   for (const ref of refs) {
     const sums = new Map<WorldRegionId, number>();
     for (const c of ref.components ?? []) {
-      const region = COMPONENT_REGION[c.code];
+      const region = COMPONENT_REGION[c.code] ?? (c.world_region as WorldRegionId | undefined);
       if (region && c.share > 0) sums.set(region, (sums.get(region) ?? 0) + c.share);
     }
     const best = [...sums].sort((x, y) => y[1] - x[1])[0];

@@ -1257,6 +1257,29 @@ export interface AncestryComponent {
   lon: number | null;
   reliability: Reliability;
   reasons: string[];
+  /// AADR Human Origins (added later, optional): ISO code of its country, its kind (`country`,
+  /// `area`: a region of it, `people`: living among others) and its region of the world.
+  country?: string;
+  kind?: "country" | "area" | "people";
+  world_region?: string;
+}
+
+/// Your share of one country (AADR Human Origins): its components added up.
+export interface AncestryCountry {
+  /// ISO 3166-1 alpha-2.
+  code: string;
+  continent: string;
+  /// Its components (codes), the country's own first.
+  components: string[];
+  samples: number;
+  share: number;
+  se: number;
+  low: number;
+  high: number;
+  lat: number;
+  lon: number;
+  reliability: Reliability;
+  reasons: string[];
 }
 
 /// How much one reference population resembles the file.
@@ -1275,12 +1298,16 @@ export interface AncestryPopulation {
   mixed: boolean;
   reliability: Reliability;
   reasons: string[];
+  /// AADR Human Origins (optional): the AADR group label (the code is `<label>@<component>`)
+  /// and the ISO code of its country.
+  label?: string;
+  country?: string;
 }
 
 export interface AncestryReference {
-  /// Database: imputation_panel (1000 Genomes), hgdp, sgdp.
+  /// Database: imputation_panel (1000 Genomes), hgdp, sgdp, aadr_ho.
   id: string;
-  tab: "kg" | "hgdp" | "sgdp";
+  tab: "kg" | "hgdp" | "sgdp" | "ho";
   version: string;
   sites: number;
   deduced_sites: number;
@@ -1289,6 +1316,10 @@ export interface AncestryReference {
   people: number;
   components: AncestryComponent[];
   populations: AncestryPopulation[];
+  /// AADR Human Origins (optional): your share of each country, and the countries and peoples
+  /// left out for having too few people.
+  countries?: AncestryCountry[];
+  few?: { code: string; country: string; people: number }[];
 }
 
 export interface AncestryReport {

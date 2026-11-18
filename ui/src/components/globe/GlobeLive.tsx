@@ -9,6 +9,7 @@
 //
 // Drag with the mouse or a finger to turn it, wheel or the buttons to zoom, click a point or a
 // line to open its card. Without WebGL 2 the picture is replaced by a plain map (land and sea).
+// With `choropleth`, countries are filled by their value under the borders (and can be clicked).
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { Minus, Plus, X } from "lucide-react";
@@ -16,6 +17,7 @@ import { geoArea, geoContains, geoDistance, geoInterpolate, geoOrthographic, geo
 import flat from "@/assets/globe/flat.json";
 import type { GlobeProps } from "@/components/Globe";
 import { createEarthGl, type EarthGl } from "./earthGl";
+import { countryShapes } from "./countries";
 import { features, findSelected } from "./geo";
 
 const MIN_ZOOM = 1;
@@ -42,6 +44,33 @@ const LAND: GeoJSON.FeatureCollection = {
 };
 const BORDERS: GeoJSON.MultiLineString = { type: "MultiLineString", coordinates: (flat.borders as number[][]).map(pairs) };
 const SPHERE = { type: "Sphere" } as const;
+
+/// The countries for the choropleth: each ring a polygon of its own, wound the way d3 fills its
+/// inside (drawn together with the even-odd rule, a hole such as Lesotho stays empty).
+interface CountryGeo {
+  iso: string;
+  polygons: GeoJSON.Feature<GeoJSON.Polygon>[];
+  all: GeoJSON.FeatureCollection;
+}
+let countryGeo: CountryGeo[] | null = null;
+function countries(): CountryGeo[] {
+  if (!countryGeo) {
+    countryGeo = countryShapes().map((c) => {
+      const polygons = c.rings.map((ring) => {
+        const f: GeoJSON.Feature<GeoJSON.Polygon> = { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [ring] } };
+        if (geoArea(f) > 2 * Math.PI) f.geometry.coordinates = [[...ring].reverse()];
+        return f;
+      });
+      return { iso: c.iso, polygons, all: { type: "FeatureCollection", features: polygons } };
+    });
+  }
+  return countryGeo;
+}
+
+/// Inside a country: inside an odd number of its rings.
+function inCountry(c: CountryGeo, ll: [number, number]): boolean {
+  return c.polygons.filter((f) => geoContains(f, ll)).length % 2 === 1;
+}
 
 function useDark(): boolean {
   const q = React.useMemo(() => window.matchMedia?.("(prefers-color-scheme: dark)"), []);
@@ -141,7 +170,7 @@ export default function GlobeLive(props: GlobeProps) {
   const [ready, setReady] = React.useState(false);
   const [hover, setHover] = React.useState<{ label: string; x: number; y: number } | null>(null);
   const view = React.useRef<View>({ lon: center?.[0] ?? 10, lat: clampLat(center?.[1] ?? 30), zoom: 1, w: 0 });
-  const selected = React.useMemo(() => findSelected(props, selectedId), [props.points, props.areas, props.arcs, selectedId]);
+  const selected = React.useMemo(() => findSelected(props, selectedId), [props.points, props.areas, props.arcs, props.choropleth, selectedId]);
   const latest = React.useRef({ props, selected, colours, height, plain });
   latest.current = { props, selected, colours, height, plain };
   const frame = React.useRef(0);
@@ -193,6 +222,27 @@ export default function GlobeLive(props: GlobeProps) {
       ctx.fillStyle = col.land;
       ctx.fill();
     }
+    const selId = p.selectedId ?? null;
+    if (p.choropleth) {
+      const ch = p.choropleth;
+      for (const c of countries()) {
+        const v = ch.values[c.iso];
+        const fill = v === undefined ? (ch.noData ?? null) : ch.color(v);
+        if (!fill) continue;
+        ctx.beginPath();
+        path(c.all);
+        ctx.fillStyle = fill;
+        ctx.fill("evenodd");
+      }
+      const sel = selId?.startsWith("country:") ? countries().find((c) => `country:${c.iso}` === selId) : undefined;
+      if (sel) {
+        ctx.beginPath();
+        path(sel.all);
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = col.point;
+        ctx.stroke();
+      }
+    }
     // Solid, not dashed: a dashed line of thousands of pieces is slow to paint.
     ctx.beginPath();
     path(BORDERS);
@@ -200,7 +250,6 @@ export default function GlobeLive(props: GlobeProps) {
     ctx.strokeStyle = col.border;
     ctx.stroke();
 
-    const selId = p.selectedId ?? null;
     for (const a of p.areas ?? []) {
       ctx.beginPath();
       path({ type: "FeatureCollection", features: features(a.geojson) });
@@ -342,7 +391,7 @@ export default function GlobeLive(props: GlobeProps) {
   }, [schedule]);
 
   // Anything shown changed: draw again (the card may have changed size too).
-  React.useLayoutEffect(() => schedule(), [schedule, props.points, props.areas, props.arcs, selectedId, dark, height, plain, selected]);
+  React.useLayoutEffect(() => schedule(), [schedule, props.points, props.areas, props.arcs, props.choropleth, selectedId, dark, height, plain, selected]);
 
   // Fly to what is selected, and to a new centre asked for by the page.
   React.useEffect(() => {
@@ -382,6 +431,10 @@ export default function GlobeLive(props: GlobeProps) {
       if (ll && geoDistance(ll, centre) < HALF_PI) {
         for (const a of p.areas ?? []) {
           if (features(a.geojson).some((f) => geoContains(f, ll))) return { id: a.id, label: a.label };
+        }
+        if (p.choropleth) {
+          const c = countries().find((x) => inCountry(x, ll as [number, number]));
+          if (c) return { id: `country:${c.iso}`, label: p.choropleth.label?.(c.iso) ?? c.iso };
         }
       }
       return null;

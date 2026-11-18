@@ -1,5 +1,6 @@
 // Small geometry helpers shared by the live globe and the printed map.
 import type { GlobeArc, GlobeArea, GlobePoint, GlobeProps } from "@/components/Globe";
+import { countryShapes } from "./countries";
 
 const rad = Math.PI / 180;
 
@@ -87,6 +88,11 @@ export function findSelected(
   if (arc) {
     const line = greatCircle(arc.from, arc.to, 2);
     return { center: line[1], label: arc.label, kind: "arc" };
+  }
+  if (p.choropleth && id.startsWith("country:")) {
+    const iso = id.slice("country:".length);
+    const shape = countryShapes().find((c) => c.iso === iso);
+    if (shape) return { center: shape.label, label: p.choropleth.label?.(iso) ?? iso, detail: p.choropleth.detail?.(iso), kind: "area" };
   }
   return null;
 }

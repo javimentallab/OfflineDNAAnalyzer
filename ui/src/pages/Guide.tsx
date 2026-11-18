@@ -37,6 +37,7 @@ export const TOPICS = [
   "admixed_ancestry",
   "reference_populations",
   "closest_population",
+  "country_reference",
   "score_agreement",
   "not_diagnosis",
   "roh",

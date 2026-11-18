@@ -3,6 +3,7 @@
 // PDF does not depend on a live 3D view. Land and borders: Natural Earth 1:110m (public domain).
 import flat from "@/assets/globe/flat.json";
 import type { GlobeProps } from "@/components/Globe";
+import { countryShapes } from "./countries";
 import { features, greatCircle } from "./geo";
 
 const A1 = 1.340264;
@@ -20,7 +21,8 @@ const S = W / (2 * X_MAX);
 const H = Math.ceil(2 * Y_MAX * S);
 
 function project(lon: number, lat: number): [number, number] {
-  const l = (((lon + 180) % 360) + 360) % 360 - 180;
+  // 180° stays on the right edge (a shape that reaches it, such as Russia, is not torn across).
+  const l = lon >= -180 && lon <= 180 ? lon : (((lon + 180) % 360) + 360) % 360 - 180;
   const lam = (l * Math.PI) / 180;
   const th = Math.asin(M * Math.sin((lat * Math.PI) / 180));
   const t2 = th * th;
@@ -61,6 +63,11 @@ const OUTLINE = (() => {
 })();
 
 const LAND = flat.land.map((poly) => poly.map((r) => path(flatPairs(r), true)).join("")).join("");
+let countryPaths: { iso: string; d: string }[] | null = null;
+function countries(): { iso: string; d: string }[] {
+  countryPaths ??= countryShapes().map((c) => ({ iso: c.iso, d: c.rings.map((r) => path(r, true)).join("") }));
+  return countryPaths;
+}
 const BORDERS = flat.borders.map((l) => path(flatPairs(l))).join("");
 
 function geometryPath(g: GeoJSON.Geometry | null): string {
@@ -100,6 +107,12 @@ export function GlobePrint(p: GlobeProps) {
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ maxHeight: p.height ? p.height * 1.2 : undefined }} role="img">
       <path d={OUTLINE} fill="#eef5f8" stroke="#9fb3bd" strokeWidth={0.8} />
       <path d={LAND} fill="#dde3d5" stroke="#9aa58f" strokeWidth={0.4} fillRule="evenodd" />
+      {p.choropleth &&
+        countries().map((c) => {
+          const v = p.choropleth!.values[c.iso];
+          const fill = v === undefined ? (p.choropleth!.noDataPrint ?? null) : p.choropleth!.color(v);
+          return fill ? <path key={c.iso} d={c.d} fill={fill} fillRule="evenodd" stroke={c.iso === p.selectedId?.slice(8) ? "#000" : "none"} strokeWidth={0.8} /> : null;
+        })}
       <path d={BORDERS} fill="none" stroke="#a7ad9f" strokeWidth={0.35} strokeDasharray="2 1.5" />
       {(p.areas ?? []).map((a) => (
         <path

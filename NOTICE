@@ -110,6 +110,17 @@ ui/src/assets/globe/flat.json
   Earth 1:110m vectors (https://www.naturalearthdata.com/). Public domain. Built by
   tools/globe/make_assets.py.
 
+ui/src/assets/globe/countries.json
+  The shape, ISO code and label point of each country, for the Ancestry map coloured by
+  country, reduced from Natural Earth 1:110m Admin 0 - Countries, version 5.1.1
+  (https://www.naturalearthdata.com/). Public domain. Built by tools/globe/make_assets.py.
+  Country names on screen come from the browser's own list (Intl.DisplayNames).
+
+crates/dna-ancestry/data/ho_components.tsv
+  How the present-day people of the AADR Human Origins set are grouped into countries,
+  regions and peoples for the Ancestry section, written for this project from the AADR
+  annotation (group, country and locality of each person).
+
 
 2. Public databases the program downloads
 =========================================
@@ -211,6 +222,14 @@ Medical School, via Harvard Dataverse
   https://doi.org/10.7910/DVN/FFIDCW
   CC0 1.0; citing the AADR and the original papers is requested. Mallick S et al.,
   Scientific Data 11:182 (2024).
+
+AADR Human Origins (present-day people) - Swapan Mallick and David Reich, Harvard
+Medical School, via Harvard Dataverse
+  https://doi.org/10.7910/DVN/FFIDCW (files v66.p1_HO.aadr.*: the same release as above,
+  "Human Origins" set of 584,131 positions; the program keeps only its present-day people)
+  CC0 1.0; citing the AADR and the original papers is requested. Mallick S et al.,
+  Scientific Data 11:182 (2024); Patterson N et al., Genetics 192:1065-1093 (2012) for
+  the Human Origins array.
 
 PhyloTree mtDNA tree Build 17 - Mannis van Oven and Manfred Kayser
   https://www.phylotree.org/

@@ -1,33 +1,42 @@
 // Present-day ancestry: your mixture of reference populations and the populations you
-// resemble most, against 1000 Genomes, HGDP and SGDP. Same skeleton as the other sections:
-// one tab per database, inside them the reliability (Reliable / Doubtful / Unreliable); the
-// kind of result (mixture component, closest population) is a tag. Above the tabs, the globe
-// with the populations of the open tab.
+// resemble most, against the AADR Human Origins people (by country and region), 1000 Genomes,
+// HGDP and SGDP. Same skeleton as the other sections: one tab per database, inside them the
+// reliability (Reliable / Doubtful / Unreliable); the kind of result (country, mixture
+// component, closest population) is a tag. Above the tabs, the globe of the open tab: for the
+// reference by country, the countries coloured by your share of each.
 import * as React from "react";
 import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import type { TFunction } from "i18next";
 import { Crosshair, MapPin } from "lucide-react";
-import type { AncestryComponent, AncestryPopulation, AncestryReference, AncestryReport, Reliability } from "@/lib/api";
+import type { AncestryComponent, AncestryCountry, AncestryPopulation, AncestryReference, AncestryReport, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
+import { countriesWithout, countryName, countryValues, isCountryCode, NO_REFERENCE, NO_REFERENCE_PRINT, presentCountries, SHARE_CLASSES, shareColor } from "@/lib/countryShares";
 import { useApp } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
-import { Globe, type GlobePoint } from "@/components/Globe";
+import { Globe, type GlobeChoropleth, type GlobePoint } from "@/components/Globe";
+import { countryShapes, hasShape } from "@/components/globe/countries";
 import { BaseCard, family } from "@/pages/Bases";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
-type Tab = "kg" | "hgdp" | "sgdp";
-const TABS: Tab[] = ["kg", "hgdp", "sgdp"];
+type Tab = "ho" | "kg" | "hgdp" | "sgdp";
+/// The reference by country first: it is the most detailed.
+const TABS: Tab[] = ["ho", "kg", "hgdp", "sgdp"];
 /// Database behind each tab.
-const TAB_BASE: Record<Tab, string> = { kg: "imputation_panel", hgdp: "hgdp", sgdp: "sgdp" };
-const TAB_NAME: Record<Tab, string> = { kg: "1000 Genomes", hgdp: "HGDP", sgdp: "SGDP" };
+const TAB_BASE: Record<Tab, string> = { ho: "aadr_ho", kg: "imputation_panel", hgdp: "hgdp", sgdp: "sgdp" };
+const TAB_NAME: Record<Tab, string> = { ho: "AADR Human Origins", kg: "1000 Genomes", hgdp: "HGDP", sgdp: "SGDP" };
 /// Closest populations shown as cards (all of them are on the globe and in the table).
 const TOP_POPULATIONS = 10;
 /// Components that speak of Spain: the regional warning stands out when they matter.
 const SPAIN_COMPONENTS = ["kg_iberia", "hgdp_basque", "sgdp_iberia"];
 const SPAIN_POPULATIONS = ["IBS", "Basque", "Spanish"];
+/// Groups of a country named under its card; the rest are counted.
+const GROUPS_SHOWN = 8;
+/// Continents of the countries of the map, in the order they are listed.
+const MAP_CONTINENTS = ["eu", "as", "af", "na", "sa", "oc"];
 
 /// Colour of each broad area, on the globe and in the charts.
 export const CONTINENT_COLOUR: Record<string, string> = {
@@ -52,8 +61,20 @@ export function popName(code: string, t: TFunction): string {
   return t(`ancestry.pop.${code}`, { defaultValue: plain });
 }
 
+/// Name of a component: a country (its ISO code, named by the browser), a region or people of
+/// the reference by country (`ES_catalonia`), or a group of the other references.
 function compName(code: string, t: TFunction): string {
+  if (isCountryCode(code)) return countryName(code, i18n.language);
+  if (/^[A-Z]{2}_/.test(code)) return t(`ancestry.ho_region.${code}`, { defaultValue: code });
   return t(`ancestry.comp.${code}`, { defaultValue: code });
+}
+
+/// A component of the reference by country with its country: "Catalonia (Spain)"; the
+/// country's own component says it is the rest of the country.
+function compFullName(c: AncestryComponent, t: TFunction): string {
+  const country = c.country ? countryName(c.country, i18n.language) : "";
+  if (c.kind === "country") return t("ancestry.ho_rest", { country });
+  return country ? `${compName(c.code, t)} (${country})` : compName(c.code, t);
 }
 
 function pct(x: number, lng: string): string {
@@ -61,7 +82,7 @@ function pct(x: number, lng: string): string {
 }
 
 /// "41 % (37–45 %)".
-function shareText(c: AncestryComponent, lng: string): string {
+function shareText(c: { share: number; low: number; high: number }, lng: string): string {
   return c.high > 0 ? `${pct(c.share, lng)} (${pct(c.low, lng).replace(/\s*%$/, "")}–${pct(c.high, lng)})` : pct(c.share, lng);
 }
 
@@ -77,23 +98,36 @@ function continents(r: AncestryReference): { code: string; share: number }[] {
   return [...m.entries()].map(([code, share]) => ({ code, share })).filter((x) => x.share >= 0.005).sort((a, b) => b.share - a.share);
 }
 
-/// One result of a tab: a mixture component or one of the closest populations.
-type Item = { kind: "component"; c: AncestryComponent } | { kind: "population"; p: AncestryPopulation };
+/// Reference by country: shares added up by region of the world (more reliable than each
+/// country, since neighbours are so alike).
+function worldRegions(r: AncestryReference): { code: string; share: number }[] {
+  const m = new Map<string, number>();
+  for (const c of r.components ?? []) if (c.world_region && c.share > 0) m.set(c.world_region, (m.get(c.world_region) ?? 0) + c.share);
+  return [...m.entries()].map(([code, share]) => ({ code, share })).filter((x) => x.share >= 0.01).sort((a, b) => b.share - a.share);
+}
+
+/// One result of a tab: a country (reference by country), a mixture component or one of the
+/// closest populations.
+type Item = { kind: "country"; k: AncestryCountry } | { kind: "component"; c: AncestryComponent } | { kind: "population"; p: AncestryPopulation };
 
 function items(r: AncestryReference): Item[] {
   return [
-    ...present(r).map((c) => ({ kind: "component" as const, c })),
+    // The reference by country gives countries (their regions inside); the others, components.
+    ...(r.countries ? presentCountries(r).map((k) => ({ kind: "country" as const, k })) : present(r).map((c) => ({ kind: "component" as const, c }))),
     // Without positions in common every population is equally (un)alike: no cards.
     ...(r.sites > 0 ? (r.populations ?? []).slice(0, TOP_POPULATIONS) : []).map((p) => ({ kind: "population" as const, p })),
   ];
 }
 
-const itemReliability = (x: Item) => (x.kind === "component" ? x.c.reliability : x.p.reliability);
-const itemContinent = (x: Item) => (x.kind === "component" ? x.c.continent : x.p.continent);
+const itemReliability = (x: Item) => (x.kind === "country" ? x.k.reliability : x.kind === "component" ? x.c.reliability : x.p.reliability);
+const itemContinent = (x: Item) => (x.kind === "country" ? x.k.continent : x.kind === "component" ? x.c.continent : x.p.continent);
+
+/// Name of a population: for the reference by country, its AADR group.
+const popTitle = (p: AncestryPopulation, t: TFunction) => popName(p.label ?? p.code, t);
 
 export default function AncestryPage() {
-  const { t, i18n } = useTranslation();
-  const lng = i18n.language;
+  const { t, i18n: i18nInstance } = useTranslation();
+  const lng = i18nInstance.language;
   const { opened, setPage, bases, ancestry, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
   const busy = !!running.ancestry;
   const printing = usePrinting();
@@ -102,9 +136,12 @@ export default function AncestryPage() {
   const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   const [query, setQuery] = React.useState("");
   const [followed, setFollowed] = React.useState<string | null>(null);
-  const [topTab, setTopTab] = React.useState<Tab>("kg");
+  const [topTab, setTopTab] = React.useState<Tab>("ho");
   const [selected, setSelected] = React.useState<string | null>(null);
   const globeRef = React.useRef<HTMLDivElement>(null);
+  // A new result opens on the first reference it has (an older one may lack the newest).
+  const firstTab = React.useMemo(() => TABS.find((tab) => ancestry?.references?.some((r) => r.tab === tab)) ?? "ho", [ancestry]);
+  React.useEffect(() => setTopTab(firstTab), [firstTab]);
 
   const build = opened?.summary.build;
   const liftId = build === "GRCh36" ? "liftover_grch36" : build === "GRCh38" ? "liftover_grch38" : null;
@@ -129,9 +166,11 @@ export default function AncestryPage() {
     if (followed && itemContinent(x) !== followed) return false;
     if (!q) return true;
     const names =
-      x.kind === "component"
-        ? [x.c.code, compName(x.c.code, t), ...x.c.pops, ...x.c.pops.map((p) => popName(p, t))]
-        : [x.p.code, popName(x.p.code, t), x.p.region, x.p.component ? compName(x.p.component, t) : ""];
+      x.kind === "country"
+        ? [x.k.code, countryName(x.k.code, lng), ...x.k.components.map((c) => compName(c, t))]
+        : x.kind === "component"
+          ? [x.c.code, compName(x.c.code, t), ...x.c.pops, ...x.c.pops.map((p) => popName(p, t))]
+          : [x.p.code, popTitle(x.p, t), x.p.region, x.p.component ? compName(x.p.component, t) : "", x.p.country ? countryName(x.p.country, lng) : ""];
     return names.some((n) => n.toLowerCase().includes(q)) || t(`ancestry.continent.${itemContinent(x)}`).toLowerCase().includes(q);
   };
   const shown = (tab: Tab) => {
@@ -142,7 +181,7 @@ export default function AncestryPage() {
     setFollowed(code);
     if (tab) setTopTab(tab as Tab);
   }, []);
-  // A broad area can be followed across the three references.
+  // A broad area can be followed across the references.
   const followApi = React.useMemo(
     () => ({
       follow,
@@ -157,8 +196,17 @@ export default function AncestryPage() {
   };
   const active = refOf(topTab);
   const spain = (ancestry?.references ?? []).some(
-    (r) => present(r).some((c) => SPAIN_COMPONENTS.includes(c.code) && c.share >= 0.1) || (r.populations ?? []).slice(0, 5).some((p) => SPAIN_POPULATIONS.includes(p.code)),
+    (r) =>
+      present(r).some((c) => SPAIN_COMPONENTS.includes(c.code) && c.share >= 0.1) ||
+      (r.countries ?? []).some((c) => c.code === "ES" && c.share >= 0.1) ||
+      (!r.countries && (r.populations ?? []).slice(0, 5).some((p) => SPAIN_POPULATIONS.includes(p.code))),
   );
+  const choropleth = React.useMemo(() => (active?.countries ? countryMap(active, t, lng) : undefined), [active, t, lng]);
+  // The map by country opens on the country you have most of.
+  const hoCenter = React.useMemo((): [number, number] | undefined => {
+    const top = active?.countries ? presentCountries(active)[0] : undefined;
+    return top ? [top.lon, top.lat] : undefined;
+  }, [active]);
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-8">
@@ -179,12 +227,14 @@ export default function AncestryPage() {
           {spain && <SpainNote />}
           <div ref={globeRef} className="no-print space-y-2">
             <Globe
-              points={active ? globePoints(active, t, lng) : []}
+              points={active ? (active.countries ? hoPoints(active, t, lng) : globePoints(active, t, lng)) : []}
+              choropleth={choropleth}
+              center={hoCenter}
               selectedId={selected}
               onSelect={setSelected}
               height={440}
             />
-            <GlobeLegend r={active} />
+            {active?.countries ? <MapLegend /> : <GlobeLegend r={active} />}
           </div>
           <SearchBox value={query} onChange={setQuery} placeholder={t("ancestry.search")} />
           <FollowBanner gene={followed} text={followed ? t("ancestry.following", { name: t(`ancestry.continent.${followed}`) }) : undefined} onStop={() => setFollowed(null)} />
@@ -216,6 +266,8 @@ export default function AncestryPage() {
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <CoverageTable report={ancestry} />
+              {refOf("ho") && <CountryCoverage r={refOf("ho")!} />}
+              <p>{t("ancestry.neighbours_body")}</p>
               <p>{t("ancestry.spain_body")}</p>
               <p>{t("ancestry.not_origin")}</p>
               <p>{t("ancestry.chip_note")}</p>
@@ -277,6 +329,64 @@ function globePoints(r: AncestryReference, t: TFunction, lng: string): GlobePoin
     .sort((a, b) => a.size - b.size);
 }
 
+/// Reference by country: the countries coloured by your share of each; those without anybody
+/// of reference veiled.
+function countryMap(r: AncestryReference, t: TFunction, lng: string): GlobeChoropleth {
+  const values = countryValues(r);
+  const by = new Map((r.countries ?? []).map((c) => [c.code, c]));
+  const comps = new Map((r.components ?? []).map((c) => [c.code, c]));
+  const few = new Map((r.few ?? []).filter((f) => isCountryCode(f.code)).map((f) => [f.code, f.people]));
+  return {
+    values,
+    color: (v) => {
+      const c = shareColor(v);
+      return c ? `${c}e0` : null;
+    },
+    noData: NO_REFERENCE,
+    noDataPrint: NO_REFERENCE_PRINT,
+    label: (iso) => countryName(iso, lng),
+    detail: (iso) => {
+      const c = by.get(iso);
+      if (!c) return few.has(iso) ? t("ancestry.map_few", { count: few.get(iso)!, n: formatNumber(few.get(iso)!, lng) }) : t("ancestry.map_no_reference");
+      const parts = c.components
+        .map((code) => comps.get(code))
+        .filter((x): x is AncestryComponent => !!x && x.share > 0 && c.components.length > 1)
+        .sort((a, b) => b.share - a.share)
+        .map((x) => `${x.kind === "country" ? t("ancestry.ho_rest_short") : compName(x.code, t)}: ${pct(x.share, lng)}`);
+      return [t("ancestry.map_share", { pct: shareText(c, lng) }), t("ancestry.people", { count: c.samples, n: formatNumber(c.samples, lng) }), ...parts].join("\n");
+    },
+  };
+}
+
+/// Reference by country: a dot for each region or people you have something of, and for the
+/// small countries the map has no shape for.
+function hoPoints(r: AncestryReference, t: TFunction, lng: string): GlobePoint[] {
+  const out: GlobePoint[] = [];
+  for (const c of r.components ?? []) {
+    if (c.share <= 0 || c.lat === null || c.lon === null) continue;
+    if (c.kind === "country" && hasShape(c.country ?? c.code)) continue;
+    out.push({
+      id: `c-${c.code}`,
+      lat: c.lat,
+      lon: c.lon,
+      label: c.kind === "country" ? countryName(c.code, lng) : compFullName(c, t),
+      detail: [t("ancestry.map_share", { pct: shareText(c, lng) }), t("ancestry.people", { count: c.samples, n: formatNumber(c.samples, lng) })].join("\n"),
+      color: shareColor(c.share) ?? SHARE_CLASSES[0].color,
+      size: 4 + 12 * Math.sqrt(c.share),
+    });
+  }
+  return out.sort((a, b) => (a.size ?? 0) - (b.size ?? 0));
+}
+
+/// Where the globe goes for a component of the reference by country: its dot, or its country.
+function hoTarget(r: AncestryReference, code: string): string | null {
+  const c = (r.components ?? []).find((x) => x.code === code);
+  if (!c) return null;
+  if (c.kind !== "country" && c.share > 0) return `c-${c.code}`;
+  const iso = c.country ?? c.code;
+  return hasShape(iso) ? `country:${iso}` : c.share > 0 ? `c-${c.code}` : null;
+}
+
 function GlobeLegend({ r }: { r: AncestryReference | null }) {
   const { t, i18n } = useTranslation();
   if (!r) return null;
@@ -294,12 +404,53 @@ function GlobeLegend({ r }: { r: AncestryReference | null }) {
   );
 }
 
+/// The scale of the map by country.
+function MapLegend() {
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
+  const edges = SHARE_CLASSES.map((x) => x.from);
+  const range = (i: number) => (i + 1 < edges.length ? `${pct(edges[i], lng).replace(/\s*%$/, "")}–${pct(edges[i + 1], lng)}` : `≥ ${pct(edges[i], lng)}`);
+  return (
+    <div className="space-y-1 text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span>{t("ancestry.map_legend")}</span>
+        {SHARE_CLASSES.map((x, i) => (
+          <span key={x.from} className="inline-flex items-center gap-1">
+            <span className="inline-block h-2.5 w-4 rounded-sm border border-black/10" style={{ background: x.color }} />
+            {range(i)}
+          </span>
+        ))}
+        <span className="inline-flex items-center gap-1">
+          <span className="inline-block h-2.5 w-4 rounded-sm border border-muted-foreground/60" />
+          {t("ancestry.map_nothing")}
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="inline-block h-2.5 w-4 rounded-sm" style={{ background: NO_REFERENCE_PRINT }} />
+          {t("ancestry.map_no_reference_short")}
+        </span>
+      </div>
+      <p>{t("ancestry.map_dots")}</p>
+    </div>
+  );
+}
+
 function SpainNote() {
   const { t } = useTranslation();
   return (
     <div className="rounded-lg border border-fair/50 bg-fair/10 p-3 text-sm">
       <p className="font-medium">{t("ancestry.spain_title")}</p>
       <p>{t("ancestry.spain_body")}</p>
+    </div>
+  );
+}
+
+/// Reference by country: neighbouring countries differ very little.
+function NeighboursNote() {
+  const { t } = useTranslation();
+  return (
+    <div className="rounded-lg border bg-muted/40 p-3 text-sm">
+      <p className="font-medium">{t("ancestry.neighbours_title")}</p>
+      <p>{t("ancestry.neighbours_body")}</p>
     </div>
   );
 }
@@ -335,6 +486,7 @@ function BaseTab({
   return (
     <>
       <p className="text-sm text-muted-foreground">{t(`ancestry.tab.${tab}`)}</p>
+      {r.countries && <NeighboursNote />}
       <MixtureCard r={r} />
       {/* Opens on the first level with results. */}
       <Tabs defaultValue={RELIABILITY.find((rel) => list.some((x) => itemReliability(x) === rel)) ?? "good"}>
@@ -350,7 +502,7 @@ function BaseTab({
         </TabsList>
         {RELIABILITY.map((rel) => (
           <TabsContent key={rel} value={rel} className="space-y-3">
-            <p className="text-sm text-muted-foreground">{t(`ancestry.rel_intro.${rel}`)}</p>
+            <p className="text-sm text-muted-foreground">{t(r.countries ? `ancestry.rel_intro_ho.${rel}` : `ancestry.rel_intro.${rel}`)}</p>
             {list.some((x) => itemReliability(x) === rel && x.kind === "population") && <p className="text-xs text-muted-foreground">{t("ancestry.distance_help")}</p>}
             <PagedList items={list.filter((x) => itemReliability(x) === rel)} render={(x) => <ItemCard key={key(x)} x={x} r={r} tab={tab} onFollow={onFollow} onShow={onShow} />} />
           </TabsContent>
@@ -360,10 +512,12 @@ function BaseTab({
   );
 }
 
-const key = (x: Item) => (x.kind === "component" ? `c-${x.c.code}` : `p-${x.p.code}`);
+const key = (x: Item) => (x.kind === "country" ? `k-${x.k.code}` : x.kind === "component" ? `c-${x.c.code}` : `p-${x.p.code}`);
 
 function ItemCard(props: { x: Item; r: AncestryReference; tab: Tab; onFollow: (code: string) => void; onShow: (id: string) => void }) {
-  return props.x.kind === "component" ? <ComponentCard c={props.x.c} {...props} /> : <PopulationCard p={props.x.p} {...props} />;
+  const x = props.x;
+  if (x.kind === "country") return <CountryCard k={x.k} {...props} />;
+  return x.kind === "component" ? <ComponentCard c={x.c} {...props} /> : <PopulationCard p={x.p} {...props} />;
 }
 
 /// The broad area as a tag that follows it across the references.
@@ -401,6 +555,78 @@ function ShowButton({ id, onShow }: { id: string; onShow: (id: string) => void }
     <Button variant="link" size="sm" className="no-print h-auto" onClick={() => onShow(id)}>
       <MapPin /> {t("ancestry.show_on_globe")}
     </Button>
+  );
+}
+
+/// Reference by country: your share of one country, with its regions and peoples.
+function CountryCard({ k, r, tab, onFollow, onShow }: { k: AncestryCountry; r: AncestryReference; tab: Tab; onFollow: (code: string) => void; onShow: (id: string) => void }) {
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
+  const comps = k.components.map((code) => (r.components ?? []).find((c) => c.code === code)).filter((c): c is AncestryComponent => !!c);
+  // Its regions and peoples you have something of (the others are 0 %).
+  const parts = comps.length > 1 || comps.some((c) => c.kind !== "country") ? comps.filter((c) => c.share > 0).sort((a, b) => b.share - a.share) : [];
+  const groups = [...new Set((r.populations ?? []).filter((p) => p.country === k.code).map((p) => popTitle(p, t)))];
+  const shownGroups = groups.length > GROUPS_SHOWN ? [...groups.slice(0, GROUPS_SHOWN), t("ancestry.more_groups", { count: groups.length - GROUPS_SHOWN })] : groups;
+  const target = hasShape(k.code) ? `country:${k.code}` : hoTarget(r, k.code);
+  return (
+    <ResultCard
+      title={countryName(k.code, lng)}
+      badges={
+        <>
+          <ReliabilityBadge r={k.reliability} />
+          <Badge variant="secondary">{t("ancestry.kind.country")}</Badge>
+          <AreaTag code={k.continent} onFollow={onFollow} />
+        </>
+      }
+      subtitle={<span className="text-muted-foreground">{shownGroups.join(" · ")}</span>}
+      headline={t("ancestry.country_headline", { pct: pct(k.share, lng), low: pct(k.low, lng), high: pct(k.high, lng), country: countryName(k.code, lng) })}
+      rows={[]}
+      details={
+        <>
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-4">
+            <div>
+              <dt className="text-muted-foreground">{t("ancestry.col.share")}</dt>
+              <dd>{pct(k.share, lng)}</dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">{t("ancestry.col.interval")}</dt>
+              <dd>
+                {pct(k.low, lng)} – {pct(k.high, lng)}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">{t("ancestry.col.people")}</dt>
+              <dd>{formatNumber(k.samples, lng)}</dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">{t("ancestry.col.positions")}</dt>
+              <dd>{formatNumber(r.sites, lng)}</dd>
+            </div>
+          </dl>
+          {parts.length > 0 && (
+            <div className="space-y-1">
+              <p className="text-xs font-medium">{t("ancestry.parts_title")}</p>
+              <ul className="space-y-1 text-xs">
+                {parts.map((c) => (
+                  <li key={c.code} className="flex flex-wrap items-center gap-2">
+                    <span className="min-w-40">{c.kind === "country" ? t("ancestry.ho_rest_short") : compName(c.code, t)}</span>
+                    <span className="tabular-nums">{shareText(c, lng)}</span>
+                    <ReliabilityBadge r={c.reliability} />
+                    <span className="text-muted-foreground">
+                      {t(c.kind === "people" ? "ancestry.kind_people" : c.kind === "area" ? "ancestry.kind_area" : "ancestry.kind_rest")} · {t("ancestry.people", { count: c.samples, n: formatNumber(c.samples, lng) })}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-muted-foreground">{t("ancestry.parts_note")}</p>
+            </div>
+          )}
+          <Reasons list={k.reasons} />
+          {target && <ShowButton id={target} onShow={onShow} />}
+          <AlsoIn genes={[k.continent]} current={tab} />
+        </>
+      }
+    />
   );
 }
 
@@ -460,9 +686,13 @@ function PopulationCard({ p, r, tab, onFollow, onShow }: { p: AncestryPopulation
   const lng = i18n.language;
   const total = (r.populations ?? []).length;
   const dec = (x: number) => new Intl.NumberFormat(lng, { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(x);
+  // The reference by country shows its components on the globe, not each group.
+  const target = r.countries ? (p.component ? hoTarget(r, p.component) : null) : p.lat !== null ? p.code : null;
+  const comp = p.component ? (r.components ?? []).find((c) => c.code === p.component) : undefined;
+  const where = r.countries && comp ? (comp.kind === "country" ? countryName(comp.country ?? comp.code, lng) : compFullName(comp, t)) : null;
   return (
     <ResultCard
-      title={popName(p.code, t)}
+      title={popTitle(p, t)}
       badges={
         <>
           <ReliabilityBadge r={p.reliability} />
@@ -473,7 +703,7 @@ function PopulationCard({ p, r, tab, onFollow, onShow }: { p: AncestryPopulation
       }
       subtitle={
         <span className="text-muted-foreground">
-          {p.component ? compName(p.component, t) : t(`ancestry.continent.${p.continent}`)} · {t("ancestry.people", { count: p.samples, n: formatNumber(p.samples, lng) })}
+          {where ?? (p.component ? compName(p.component, t) : t(`ancestry.continent.${p.continent}`))} · {t("ancestry.people", { count: p.samples, n: formatNumber(p.samples, lng) })}
         </span>
       }
       headline={p.rank === 1 ? t("ancestry.population_first", { total }) : t("ancestry.population_headline", { rank: p.rank, total, d: dec(p.distance) })}
@@ -481,7 +711,7 @@ function PopulationCard({ p, r, tab, onFollow, onShow }: { p: AncestryPopulation
       details={
         <>
           <Reasons list={p.reasons} />
-          {p.lat !== null && <ShowButton id={p.code} onShow={onShow} />}
+          {target && <ShowButton id={target} onShow={onShow} />}
           <AlsoIn genes={[p.continent]} current={tab} />
         </>
       }
@@ -489,12 +719,20 @@ function PopulationCard({ p, r, tab, onFollow, onShow }: { p: AncestryPopulation
   );
 }
 
-/// Your mixture in one reference: a bar per component with its 95 % interval.
+/// Your mixture in one reference: a bar per component (per country in the reference by
+/// country) with its 95 % interval.
 function MixtureCard({ r }: { r: AncestryReference }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const comps = present(r);
-  const top = comps[0];
+  const byCountry = !!r.countries;
+  const rows = React.useMemo(
+    () =>
+      byCountry
+        ? presentCountries(r).map((k) => ({ name: countryName(k.code, lng), share: k.share, low: k.low, high: k.high, samples: k.samples, continent: k.continent }))
+        : present(r).map((c) => ({ name: compName(c.code, t), share: c.share, low: c.low, high: c.high, samples: c.samples, continent: c.continent })),
+    [r, byCountry, lng, t],
+  );
+  const top = rows[0];
   const build = React.useCallback(
     (c: ChartTheme) => {
       type Api = { value: (i: number) => number; coord: (v: number[]) => number[] };
@@ -515,7 +753,7 @@ function MixtureCard({ r }: { r: AncestryReference }) {
           {
             type: "category",
             inverse: true,
-            data: comps.map((x) => compName(x.code, t)),
+            data: rows.map((x) => x.name),
             axisLabel: { color: c.text, fontSize: 11, width: 180, overflow: "truncate" },
             axisLine: { show: false },
             axisTick: { show: false },
@@ -524,7 +762,7 @@ function MixtureCard({ r }: { r: AncestryReference }) {
             type: "category",
             inverse: true,
             position: "right",
-            data: comps.map((x) => shareText(x, lng)),
+            data: rows.map((x) => shareText(x, lng)),
             axisLabel: { color: c.muted, fontSize: 10 },
             axisLine: { show: false },
             axisTick: { show: false },
@@ -534,11 +772,11 @@ function MixtureCard({ r }: { r: AncestryReference }) {
           {
             type: "bar",
             barWidth: 14,
-            data: comps.map((x) => ({ value: x.share, itemStyle: { color: colour(x.continent) } })),
+            data: rows.map((x) => ({ value: x.share, itemStyle: { color: colour(x.continent) } })),
             tooltip: {
               formatter: (x: { dataIndex: number }) => {
-                const p = comps[x.dataIndex];
-                return tooltipHtml(compName(p.code, t), [
+                const p = rows[x.dataIndex];
+                return tooltipHtml(p.name, [
                   [t("ancestry.col.share"), formatPercent(p.share, lng, 1)],
                   [t("ancestry.col.interval"), `${formatPercent(p.low, lng, 1)} – ${formatPercent(p.high, lng, 1)}`],
                   [t("ancestry.col.people"), formatNumber(p.samples, lng)],
@@ -549,7 +787,7 @@ function MixtureCard({ r }: { r: AncestryReference }) {
           {
             type: "custom",
             silent: true,
-            data: comps.map((x, i) => [i, x.low, x.high]),
+            data: rows.map((x, i) => [i, x.low, x.high]),
             renderItem: (_: unknown, api: Api) => {
               const y = api.value(0);
               const p0 = api.coord([api.value(1), y]);
@@ -569,26 +807,27 @@ function MixtureCard({ r }: { r: AncestryReference }) {
         ],
       };
     },
-    [comps, lng, t],
+    [rows, lng, t],
   );
   return (
     <Card className="print-break">
       <CardHeader className="pb-2">
         <CardTitle className="flex flex-wrap items-center gap-2">
-          {t("ancestry.mixture_title", { base: TAB_NAME[r.tab] ?? r.tab })}
-          {top && <Badge variant="secondary">{t("ancestry.mostly", { name: compName(top.code, t), pct: pct(top.share, lng) })}</Badge>}
+          {t(byCountry ? "ancestry.mixture_title_ho" : "ancestry.mixture_title", { base: TAB_NAME[r.tab] ?? r.tab })}
+          {top && <Badge variant="secondary">{t("ancestry.mostly", { name: top.name, pct: pct(top.share, lng) })}</Badge>}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-2 text-sm">
         {r.sites > 0 ? (
           <>
             <p>
-              {t("ancestry.mixture_desc", {
+              {t(byCountry ? "ancestry.mixture_desc_ho" : "ancestry.mixture_desc", {
                 n: formatNumber(r.sites, lng),
                 kb: formatNumber(r.spacing / 1000, lng),
                 on_chromosomes: t("ancestry.on_chromosomes", { count: r.chromosomes }),
                 people: formatNumber(r.people, lng),
                 pops: formatNumber((r.populations ?? []).length, lng),
+                countries: formatNumber((r.countries ?? []).length, lng),
               })}
             </p>
             <p className="text-xs">
@@ -596,7 +835,15 @@ function MixtureCard({ r }: { r: AncestryReference }) {
                 .map((a) => `${t(`ancestry.continent.${a.code}`)} ${pct(a.share, lng)}`)
                 .join(" · ")}
             </p>
-            {comps.length > 0 && <EChart build={build} height={comps.length * 28 + 32} label={t("ancestry.chart_label")} className="max-w-3xl" />}
+            {byCountry && worldRegions(r).length > 0 && (
+              <p className="text-xs">
+                <span className="font-medium">{t("ancestry.by_zone")}</span>{" "}
+                {worldRegions(r)
+                  .map((a) => `${t(`world_region.${a.code}`)} ${pct(a.share, lng)}`)
+                  .join(" · ")}
+              </p>
+            )}
+            {rows.length > 0 && <EChart build={build} height={rows.length * 28 + 32} label={t("ancestry.chart_label")} className="max-w-3xl" />}
             <p className="text-xs text-muted-foreground">{t("ancestry.interval_note")}</p>
             {r.deduced_sites > 0 && <p className="text-xs text-muted-foreground">{t("ancestry.deduced_sites", { n: formatNumber(r.deduced_sites, lng) })}</p>}
           </>
@@ -642,6 +889,49 @@ function CoverageTable({ report }: { report: AncestryReport }) {
   );
 }
 
+/// Reference by country: the countries it has, those it does not, and the peoples left out.
+function CountryCoverage({ r }: { r: AncestryReference }) {
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
+  const without = countriesWithout(r, countryShapes(), lng);
+  const comps = r.components ?? [];
+  // Countries represented only by peoples living among others (no general population).
+  const onlyPeoples = (r.countries ?? []).filter((k) => k.components.every((code) => comps.find((c) => c.code === code)?.kind === "people"));
+  // A country that has regions in the reference: its people of no region were too few.
+  const has = new Set((r.countries ?? []).map((k) => k.code));
+  const fewName = (f: { code: string; country: string }) =>
+    isCountryCode(f.code) ? (has.has(f.code) ? t("ancestry.ho_rest", { country: countryName(f.code, lng) }) : countryName(f.code, lng)) : `${compName(f.code, t)} (${countryName(f.country, lng)})`;
+  const few = (r.few ?? []).map((f) => `${fewName(f)}: ${formatNumber(f.people, lng)}`);
+  return (
+    <div className="space-y-2">
+      <p className="font-medium">{t("ancestry.ho_coverage_title")}</p>
+      <p>{t("ancestry.ho_coverage_body", { countries: formatNumber((r.countries ?? []).length, lng), people: formatNumber(r.people, lng) })}</p>
+      <p>{t("ancestry.ho_without_intro")}</p>
+      <ul className="list-disc space-y-1 pl-5">
+        {MAP_CONTINENTS.filter((k) => without[k]?.length).map((k) => (
+          <li key={k}>
+            <span className="font-medium">{t(`ancestry.map_continent.${k}`)}:</span> {without[k].join(", ")}
+          </li>
+        ))}
+      </ul>
+      {onlyPeoples.length > 0 && (
+        <p>
+          {t("ancestry.ho_only_peoples")}{" "}
+          {onlyPeoples
+            .map((k) => `${countryName(k.code, lng)} (${k.components.map((code) => compName(code, t)).join(", ")})`)
+            .join("; ")}
+        </p>
+      )}
+      {few.length > 0 && (
+        <p>
+          {t("ancestry.ho_few", { min: 5 })} {few.join("; ")}.
+        </p>
+      )}
+      <p>{t("ancestry.ho_minimum")}</p>
+    </div>
+  );
+}
+
 /// Every population of a reference, the most alike first (printed report).
 function PopulationTable({ r }: { r: AncestryReference }) {
   const { t, i18n } = useTranslation();
@@ -662,7 +952,7 @@ function PopulationTable({ r }: { r: AncestryReference }) {
         {(r.populations ?? []).map((p) => (
           <tr key={p.code} className="border-t">
             <td className="py-0.5 pr-3">{p.rank}</td>
-            <td className="py-0.5 pr-3">{popName(p.code, t)}</td>
+            <td className="py-0.5 pr-3">{popTitle(p, t)}</td>
             <td className="py-0.5 pr-3">{p.component ? compName(p.component, t) : "—"}</td>
             <td className="py-0.5 pr-3">{formatNumber(p.samples, lng)}</td>
             <td className="py-0.5 pr-3">{dec(p.distance)}</td>
@@ -676,6 +966,7 @@ function PopulationTable({ r }: { r: AncestryReference }) {
 /// The whole analysis, reference by reference and level by level, for printing or PDF.
 function AncestryPrint({ report }: { report: AncestryReport }) {
   const { t, i18n } = useTranslation();
+  const lng = i18n.language;
   return (
     <div className="print-only space-y-4">
       {TABS.map((tab) => {
@@ -688,7 +979,15 @@ function AncestryPrint({ report }: { report: AncestryReport }) {
               <p className="text-sm text-muted-foreground">{t("ancestry.missing_base", { name: t(`base_name.${TAB_BASE[tab]}`) })}</p>
             ) : (
               <>
-                <Globe points={globePoints(r, t, i18n.language)} height={420} />
+                {r.countries ? (
+                  <>
+                    <Globe points={hoPoints(r, t, lng)} choropleth={countryMap(r, t, lng)} height={420} />
+                    <MapLegend />
+                    <NeighboursNote />
+                  </>
+                ) : (
+                  <Globe points={globePoints(r, t, lng)} height={420} />
+                )}
                 <MixtureCard r={r} />
                 {RELIABILITY.map((rel) => {
                   const list = items(r).filter((x) => itemReliability(x) === rel);
@@ -707,12 +1006,14 @@ function AncestryPrint({ report }: { report: AncestryReport }) {
                 })}
                 <h3 className="text-base font-semibold">{t("ancestry.all_populations")}</h3>
                 <PopulationTable r={r} />
+                {r.countries && <CountryCoverage r={r} />}
               </>
             )}
           </section>
         );
       })}
       <div className="print-break space-y-2 text-sm">
+        <p>{t("ancestry.neighbours_body")}</p>
         <p>{t("ancestry.spain_body")}</p>
         <p>{t("ancestry.not_origin")}</p>
       </div>

@@ -31,6 +31,24 @@ describe("regionFromAncestry", () => {
     expect(r).toMatchObject({ region: "italy", reference: "hgdp" });
   });
 
+  it("uses the reference by country only when there is no other", () => {
+    const ho = {
+      references: [
+        {
+          id: "aadr_ho",
+          components: [
+            { code: "ES_catalonia", share: 0.4, world_region: "iberia" },
+            { code: "IT", share: 0.3, world_region: "italy" },
+            { code: "ES", share: 0.2, world_region: "iberia" },
+          ],
+        },
+      ],
+    } as unknown as AncestryReport;
+    expect(regionFromAncestry(ho)).toMatchObject({ region: "iberia", reference: "aadr_ho" });
+    const both = { references: [...ho.references, ...report({ hgdp: [["hgdp_italy", 0.6]] }).references] } as AncestryReport;
+    expect(regionFromAncestry(both)).toMatchObject({ region: "italy", reference: "hgdp" });
+  });
+
   it("gives nothing without Ancestry", () => {
     expect(regionFromAncestry(null)).toBeNull();
     expect(regionFromAncestry(report({ sgdp: [] }))).toBeNull();
