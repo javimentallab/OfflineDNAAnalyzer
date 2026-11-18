@@ -1,5 +1,5 @@
-use crate::ancient::{self, AncientGenomes, AncientSample, SiteCalls};
-use crate::{analyse_with, judge_aadr, Reliability};
+use crate::ancient::{self, AncientGenomes, AncientSample, Layout, SiteCalls, WORLD};
+use crate::{analyse_with, Reliability};
 use dna_core::{Allele, Build, Chrom, Format, Genome, Genotype, Sex, Variant};
 
 fn al(c: char) -> Allele {
@@ -15,8 +15,8 @@ fn v(rsid: u32, chrom: u8, pos: u32, gt: &str, imputed: bool) -> Variant {
     x
 }
 
-fn sample(id: &str, bp: f64, country: &str, lon: f64) -> AncientSample {
-    AncientSample { id: id.into(), date_bp: bp, lat: Some(40.0), lon: Some(lon), country: country.into(), group: format!("{country}_{bp}") }
+fn sample(id: &str, bp: f64, country: &str, lat: f64, lon: f64) -> AncientSample {
+    AncientSample { id: id.into(), date_bp: bp, lat: Some(lat), lon: Some(lon), country: country.into(), group: format!("{country}_{bp}") }
 }
 
 /// A small set of ancient people with fixed genotypes at the lactase SNP.
@@ -37,18 +37,19 @@ impl AncientGenomes for Fake {
 fn fake() -> Fake {
     // Copies of G (the first allele): 2 = no persistence allele, 0 = two copies of A.
     let samples = vec![
-        sample("N1.AG", 7000.0, "Spain", -4.0), // Neolithic
-        sample("N2.AG", 6500.0, "Portugal", -8.0),
-        sample("B1.AG", 3800.0, "Spain", -3.0),  // Bronze Age (1850 BC)
-        sample("B1.SG", 3800.0, "Spain", -3.0),  // the same person again
-        sample("R1.AG", 1800.0, "Spain", -5.0),  // Roman (150 AD)
-        sample("R2.AG", 1800.0, "Spain", -5.0),
-        sample("M1.AG", 700.0, "Spain", -4.0),   // medieval
-        sample("X1.AG", 3000.0, "Germany", 10.0),
-        sample("Z1.AG", 3000.0, "China", 110.0), // outside the regions
-        sample("P1.AG", 0.0, "Spain", -4.0),     // present-day
+        sample("N1.AG", 7200.0, "Spain", 40.0, -4.0),    // 5250 BC: 10,000-7,000 years ago
+        sample("N2.AG", 7100.0, "Portugal", 40.0, -8.0), // 5150 BC
+        sample("B1.AG", 3800.0, "Spain", 40.0, -3.0),    // 1850 BC: 4,000-3,000 years ago
+        sample("B1.SG", 3800.0, "Spain", 40.0, -3.0),    // the same person again
+        sample("R1.AG", 1800.0, "Spain", 40.0, -5.0),    // 150 AD: 2,000-1,000 years ago
+        sample("R2.AG", 1800.0, "Spain", 40.0, -5.0),
+        sample("M1.AG", 700.0, "Spain", 40.0, -4.0),     // 1250 AD, no data
+        sample("X1.AG", 3000.0, "Germany", 50.0, 10.0),  // 1050 BC
+        sample("Z1.AG", 3000.0, "China", 35.0, 110.0),   // 1050 BC, East Asia
+        sample("A1.AG", 2000.0, "Atlantis", 0.0, 0.0),   // a place of no region
+        sample("P1.AG", 0.0, "Spain", 40.0, -4.0),       // present-day
     ];
-    let lct = vec![Some(2), Some(2), Some(1), Some(0), Some(2), Some(0), None, Some(1), Some(0), Some(0)];
+    let lct = vec![Some(2), Some(2), Some(1), Some(0), Some(2), Some(0), None, Some(1), Some(0), Some(0), Some(0)];
     Fake { samples, lct }
 }
 
@@ -56,26 +57,46 @@ fn fake() -> Fake {
 fn frequencies_by_region_and_period() {
     let f = fake();
     let calls = f.calls(&[(2, 136608646)]).pop().unwrap().unwrap();
-    let r = ancient::frequencies(&f.samples, &calls, 'A');
+    let layout = Layout::new(&f.samples);
+    let r = ancient::frequencies(&layout, &f.samples, &calls, 'A', false);
     assert!(r.found);
     let cell = |reg: &str, ep: &str| r.cells.iter().find(|c| c.region == reg && c.epoch == ep);
-    assert_eq!(cell("iberia", "neolithic").unwrap().freq, 0.0);
-    assert_eq!(cell("iberia", "neolithic").unwrap().n, 2);
+    assert_eq!(cell("iberia", "ago_7000").unwrap().freq, 0.0);
+    assert_eq!(cell("iberia", "ago_7000").unwrap().n, 2);
     // The person listed twice counts once (the first one).
-    assert_eq!(cell("iberia", "bronze").unwrap().n, 1);
-    assert_eq!(cell("iberia", "bronze").unwrap().freq, 0.5);
-    assert_eq!(cell("iberia", "roman").unwrap().freq, 0.5);
-    assert!(cell("iberia", "medieval").is_none());
-    assert_eq!(cell("west_europe", "bronze").unwrap().freq, 0.5);
-    assert_eq!(r.iberia_n, 5);
-    assert_eq!(r.total_n, 6);
-    let first = r.first_iberia.unwrap();
+    assert_eq!(cell("iberia", "ago_3000").unwrap().n, 1);
+    assert_eq!(cell("iberia", "ago_3000").unwrap().freq, 0.5);
+    assert_eq!(cell("iberia", "ago_1000").unwrap().freq, 0.5);
+    assert!(cell("iberia", "ago_500").is_none());
+    assert_eq!(cell("west_central_europe", "ago_3000").unwrap().freq, 0.5);
+    assert_eq!(cell("east_asia", "ago_3000").unwrap().freq, 1.0);
+    // The whole world adds up every region of the period.
+    let w = cell(WORLD, "ago_3000").unwrap();
+    assert_eq!(w.n, 3);
+    assert!((w.freq - 2.0 / 3.0).abs() < 1e-9);
+    assert_eq!(r.total_n, 7);
+    // Every region and the world are summarised, also those without data.
+    assert_eq!(r.regions.len(), ancient::region_ids().len() + 1);
+    let iberia = r.region("iberia").unwrap();
+    assert_eq!(iberia.n, 5);
+    let first = iberia.first.as_ref().unwrap();
     assert_eq!((first.id.as_str(), first.year), ("B1.AG", -1850));
-    assert_eq!(r.first_any.unwrap().id, "B1.AG");
+    assert_eq!(iberia.common_from, None, "no period with 5 people");
+    assert_eq!(r.region(WORLD).unwrap().first.as_ref().unwrap().id, "B1.AG");
+    assert_eq!(r.region("east_asia").unwrap().first.as_ref().unwrap().id, "Z1.AG");
+    let oceania = r.region("oceania").unwrap();
+    assert_eq!((oceania.n, oceania.reliability, oceania.reasons[0].as_str()), (0, Reliability::Poor, "region_none"));
     // Same allele asked on the other strand.
-    let other = ancient::frequencies(&f.samples, &calls, 'T');
+    let other = ancient::frequencies(&layout, &f.samples, &calls, 'T', false);
     assert_eq!(other.cells.len(), r.cells.len());
-    assert!(r.places.iter().all(|p| !p.epoch.is_empty()));
+    // The globe: the points name places of the layout, with the people with data there.
+    for p in &r.points {
+        assert!((p.0 as usize) < layout.places.len());
+    }
+    let china = layout.places.iter().position(|p| p.region == "east_asia").unwrap() as u32;
+    let pt = r.points.iter().find(|p| p.0 == china).unwrap();
+    assert_eq!((pt.1, pt.2), (1, 1.0));
+    assert!(layout.places.iter().all(|p| p.region != "iberia" || p.epoch != "ago_0"), "present-day people are not places");
 }
 
 #[test]
@@ -86,15 +107,20 @@ fn wilson_interval() {
 }
 
 #[test]
-fn regions_and_periods() {
-    assert_eq!(ancient::region_of("Spain", Some(-3.0)), Some("iberia"));
-    assert_eq!(ancient::region_of("Russia", Some(50.0)), Some("steppe"));
-    assert_eq!(ancient::region_of("Russia", Some(100.0)), None);
-    assert_eq!(ancient::region_of("Canary Islands", Some(-15.0)), Some("north_africa"));
-    assert_eq!(ancient::epoch_of(-6000.0), Some("hunter_gatherers"));
-    assert_eq!(ancient::epoch_of(-2500.0), Some("chalcolithic"));
-    assert_eq!(ancient::epoch_of(800.0), Some("medieval"));
-    assert_eq!(ancient::region_ids()[0], "iberia");
+fn equal_periods_for_the_whole_world() {
+    assert_eq!(ancient::epoch_of(-9000.0), Some("ago_10000"));
+    assert_eq!(ancient::epoch_of(-6000.0), Some("ago_7000"));
+    assert_eq!(ancient::epoch_of(-2500.0), Some("ago_4000"));
+    assert_eq!(ancient::epoch_of(-0.5), Some("ago_2000"));
+    assert_eq!(ancient::epoch_of(800.0), Some("ago_1000"));
+    assert_eq!(ancient::epoch_of(1700.0), Some("ago_0"));
+    assert_eq!(ancient::epoch_of(1950.0), None);
+    // The bands follow each other without gaps, in calendar years and in years ago.
+    for w in ancient::EPOCHS.windows(2) {
+        assert_eq!(w[0].2, w[1].1);
+        assert_eq!(w[1].3, Some(w[0].4));
+    }
+    assert_eq!(ancient::region_ids().len(), 21);
 }
 
 #[test]
@@ -109,41 +135,49 @@ fn whole_analysis_with_a_fake_aadr() {
         vec![v(4988235, 2, 136608646, "AG", false), v(12913832, 15, 28365618, "GG", true), v(1426654, 15, 48426484, "TT", false)],
     );
     let r = analyse_with(&g, &store, "es", &fake());
+    assert_eq!(r.format, crate::REPORT_FORMAT);
     assert_eq!(r.variants.len(), 3);
     let lct = r.variants.iter().find(|x| x.id == "lct_lactase").unwrap();
     assert_eq!((lct.copies, lct.genotype.as_str()), (1, "AG"));
     assert!(lct.title.contains("lactasa"));
     assert_eq!(lct.study_reliability, Reliability::Good);
-    assert_eq!(lct.peoples, vec!["steppe".to_string()]);
-    assert!(lct.references.iter().any(|x| x.url == "https://doi.org/10.1126/science.aav4040"));
+    let iberia = lct.arrivals.iter().find(|a| a.region == "iberia").unwrap();
+    assert_eq!((iberia.people.as_str(), iberia.year), ("steppe", Some(-2500)));
+    assert!(iberia.references.iter().any(|x| x.url == "https://doi.org/10.1126/science.aav4040"));
     let a = lct.aadr.as_ref().unwrap();
-    assert!(a.found && a.iberia_n == 5);
-    assert_eq!(lct.aadr_reliability, Reliability::Poor);
+    assert!(a.found && a.region("iberia").unwrap().n == 5);
+    assert_eq!(a.region("iberia").unwrap().reliability, Reliability::Poor);
+    assert!(lct.today.is_none(), "no present-day base installed");
     let eyes = r.variants.iter().find(|x| x.id == "herc2_eyes").unwrap();
     assert!(eyes.imputed && eyes.copies == 2);
     assert_eq!(eyes.study_reliability, Reliability::Fair);
-    assert!(!eyes.aadr.as_ref().unwrap().found);
+    let ea = eyes.aadr.as_ref().unwrap();
+    assert!(!ea.found);
+    // Not in the AADR, and deduced: every region says so.
+    assert!(ea.regions.iter().all(|x| x.reliability == Reliability::Poor && x.reasons == ["not_in_aadr", "imputed"]));
     let skin = r.variants.iter().find(|x| x.id == "slc24a5_skin").unwrap();
     assert_eq!((skin.copies, skin.genotype.as_str()), (2, "AA"));
     assert_eq!(r.unread.len(), crate::variants::table().len() - 3);
-    assert_eq!(r.regions[0], "iberia");
+    assert_eq!(r.regions.len(), 21);
+    assert_eq!(r.epochs.len(), ancient::EPOCHS.len());
+    assert_eq!((r.epochs[0].start, r.epochs[0].older, r.epochs[0].younger), (None, None, 10000));
+    assert!(!r.places.is_empty());
     assert_eq!(r.bases_used[0].id, "history_table");
-    // The report goes to the interface as JSON.
+    // The report goes to the interface as JSON; the globe points are short arrays.
     let json = serde_json::to_string(&r).unwrap();
     assert!(json.contains("\"trait\":"));
+    assert!(json.contains("\"points\":[["));
 }
 
 #[test]
-fn reliability_of_the_curve() {
-    let mut a = ancient::not_found();
-    assert_eq!(judge_aadr(&a, false).0, Reliability::Poor);
-    a.found = true;
-    a.iberia_n = 300;
-    a.iberia_epochs = 6;
-    assert_eq!(judge_aadr(&a, false).0, Reliability::Good);
-    assert_eq!(judge_aadr(&a, true).0, Reliability::Fair);
-    a.iberia_n = 40;
-    assert_eq!(judge_aadr(&a, false).0, Reliability::Fair);
+fn reliability_of_a_region() {
+    assert_eq!(ancient::judge(false, 0, 0, false).0, Reliability::Poor);
+    assert_eq!(ancient::judge(true, 300, 6, false).0, Reliability::Good);
+    assert_eq!(ancient::judge(true, 300, 6, true).0, Reliability::Fair);
+    assert_eq!(ancient::judge(true, 300, 3, false).0, Reliability::Fair);
+    assert_eq!(ancient::judge(true, 40, 2, false).0, Reliability::Fair);
+    assert_eq!(ancient::judge(true, 12, 2, false), (Reliability::Poor, vec!["region_small".to_string()]));
+    assert_eq!(ancient::judge(true, 0, 0, false).1, ["region_none"]);
 }
 
 /// A release in the AADR formats (annotation, people, positions, TGENO genotypes), imported
@@ -193,9 +227,12 @@ fn reader_over_the_shared_aadr() {
         ("D.AG", "D", 1500, "Spain_Roman", "PROVISIONAL_PASS", 500_000),
         ("E.AG", "E", 1200, "Spain_Visigoth", "CRITICAL", 500_000),
         ("F.DG", "F", 0, "Spain_IBS", "PASS", 1_100_000),
+        // Archaic humans are left out.
+        ("G.DG", "G", 53950, "France_GrotteMandrin_Neanderthal", "PASS", 900_000),
+        ("H.DG", "H", 63900, "Russia_Denisova", "PASS", 900_000),
     ];
     let snps = [("rs1", 1, 100, 'A', 'C'), ("rs4988235", 2, 136608646, 'G', 'A'), ("rs3", 23, 10, 'A', 'G')];
-    let calls = [vec![0, 2, 3], vec![1, 0, 3], vec![1, 2, 3], vec![1, 0, 3], vec![1, 2, 3], vec![1, 0, 3], vec![1, 1, 3]];
+    let calls = [vec![0, 2, 3], vec![1, 0, 3], vec![1, 2, 3], vec![1, 0, 3], vec![1, 2, 3], vec![1, 0, 3], vec![1, 1, 3], vec![1, 0, 3], vec![1, 0, 3]];
     let parts = aadr_release(dir.path(), &people, &snps, &calls);
     let src = dna_db::catalog::source("aadr").unwrap();
     dna_db::import::import(&store, src, &parts, "v66.p1", &mut |_| {}, &|| false).unwrap();
@@ -212,7 +249,7 @@ fn reader_over_the_shared_aadr() {
     assert!(c[1].is_none(), "not in the AADR");
     assert!(c[2].is_none(), "only autosomes");
     // Present-day people are left out of the frequencies: three ancient people with G G.
-    let f = ancient::frequencies(a.samples(), lct, 'A');
+    let f = ancient::frequencies(&Layout::new(a.samples()), a.samples(), lct, 'A', false);
     assert_eq!(f.total_n, 3);
     assert!(f.cells.iter().all(|cell| cell.freq == 0.0));
     // Not installed: None.

@@ -1,25 +1,35 @@
 //! "Your traits in history": for well-studied variants with a visible effect (eye and skin
-//! colour, lactase, diet, immunity), what you carry, when and with which people each allele
-//! reached the Iberian Peninsula according to the articles (`data/variants.tsv`), and how
-//! common it was in each period and region in the ancient genomes of the AADR, next to its
-//! frequency today (1000 Genomes). Positions are read on the file's own build (by rsid first).
+//! colour, lactase, diet, immunity), what you carry, where and when each allele appeared and
+//! spread according to the articles (`data/variants.tsv`, texts and `data/arrivals.tsv`), how
+//! common it was in each world region and period in the ancient genomes of the AADR, and how
+//! common it is in each region today (1000 Genomes, HGDP, SGDP). Positions are read on the
+//! file's own build (by rsid first).
+//!
+//! The report holds every region of `dna_core::world` and the whole world: the interface picks
+//! the reference region (from the Ancestry result, changeable) without analysing again.
 
 pub mod aadr;
 pub mod ancient;
+pub mod today;
 pub mod variants;
 #[cfg(test)]
 mod tests;
 
 pub use dna_health::classic::Reliability;
-use ancient::{AncientGenomes, AncientResult};
+use ancient::{AncientGenomes, AncientResult, Layout};
 use dna_core::{Build, Format, Genome};
 use dna_db::Store;
 use dna_health::BaseUse;
 use serde::Serialize;
 use std::collections::BTreeMap;
+use today::Today;
 
-/// Date of the embedded tables (variants, texts, regions).
-pub const TABLES_VERSION: &str = "2026-11-17";
+/// Date of the embedded tables (variants, texts, arrivals, present-day populations).
+pub const TABLES_VERSION: &str = "2026-11-18";
+
+/// Layout of the report: 2 = world regions and equal periods (the reports saved before have no
+/// `format` and were centred on the Iberian Peninsula).
+pub const REPORT_FORMAT: u32 = 2;
 
 #[derive(Debug, thiserror::Error)]
 pub enum HistoryError {
@@ -35,14 +45,15 @@ pub struct Reference {
     pub url: String,
 }
 
-/// Frequency of the allele today, from 1000 Genomes.
+/// Who brought the allele to a region, and when, according to the articles.
 #[derive(Clone, Debug, Serialize)]
-pub struct Today {
-    /// 1000 Genomes sites: all, East Asia, Americas, Africa, Europe, South Asia.
-    pub continents: Option<Vec<(String, f64)>>,
-    /// Phased haplotypes (imputation panel): European populations of 1000 Genomes, with the
-    /// number of people (IBS = Spain).
-    pub populations: Option<Vec<(String, f64, u32)>>,
+pub struct Arrival {
+    pub region: String,
+    /// hunter_gatherers, farmers or steppe.
+    pub people: String,
+    /// Calendar year (negative = BC), None when the articles do not date it.
+    pub year: Option<i32>,
+    pub references: Vec<Reference>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -68,18 +79,18 @@ pub struct VariantResult {
     pub note: String,
     /// The texts are the English ones: this language has none yet.
     pub untranslated: bool,
-    /// Studies tab: how well the articles date the arrival, and that after your file.
+    /// Articles tab: how well the articles date where and when the allele appeared and spread,
+    /// and that after your file.
     pub evidence: Reliability,
     pub study_reliability: Reliability,
     pub study_reasons: Vec<String>,
-    pub peoples: Vec<String>,
-    pub year: Option<i32>,
     pub references: Vec<Reference>,
-    /// AADR tab: frequencies by period and region (None when the AADR is not installed).
+    /// Regions where an article says who brought it and when.
+    pub arrivals: Vec<Arrival>,
+    /// AADR tab: frequencies by region and period, and how far each region can be trusted
+    /// (None when the AADR is not installed).
     pub aadr: Option<AncientResult>,
-    pub aadr_reliability: Reliability,
-    pub aadr_reasons: Vec<String>,
-    /// 1000 Genomes tab.
+    /// 1000 Genomes, HGDP and SGDP tabs.
     pub today: Option<Today>,
 }
 
@@ -89,6 +100,9 @@ pub struct Epoch {
     /// Calendar years (negative = BC); None = open.
     pub start: Option<i32>,
     pub end: Option<i32>,
+    /// The same limits in years before present: older (None = open) and younger (0 = today).
+    pub older: Option<u32>,
+    pub younger: u32,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -110,21 +124,28 @@ pub struct GeneLoc {
 
 #[derive(Clone, Debug, Serialize)]
 pub struct HistoryReport {
+    /// [`REPORT_FORMAT`].
+    pub format: u32,
     pub chip: bool,
     pub build: Build,
     /// Positions deduced by imputation in the analysed genome (0 = normal analysis).
     pub imputed_positions: u64,
     /// Ancient people with quality data in the AADR (before choosing regions and periods).
     pub aadr_samples: u32,
+    /// The regions of `dna_core::world`, in order.
     pub regions: Vec<String>,
     pub epochs: Vec<Epoch>,
     pub peoples: Vec<People>,
+    /// Places of the globe, shared by every variant (`points` of each variant point here).
+    pub places: Vec<ancient::Place>,
     pub variants: Vec<VariantResult>,
     /// Variants of the table that the file does not read.
     pub unread: Vec<String>,
     pub unread_titles: Vec<String>,
     pub thousand_genomes_installed: bool,
     pub panel_installed: bool,
+    pub hgdp_installed: bool,
+    pub sgdp_installed: bool,
     pub genes: Vec<GeneLoc>,
     pub genes_installed: bool,
     pub bases_used: Vec<BaseUse>,
@@ -135,40 +156,40 @@ pub fn imputation_sites() -> Vec<(u8, u32)> {
     variants::table().iter().map(|v| (v.snp.chrom, v.snp.pos37)).collect()
 }
 
-fn lower(r: Reliability) -> Reliability {
-    match r {
-        Reliability::Good => Reliability::Fair,
-        _ => Reliability::Poor,
-    }
-}
-
-/// How far the curve of the peninsula can be trusted: people with data and periods covered.
-pub fn judge_aadr(a: &AncientResult, imputed: bool) -> (Reliability, Vec<String>) {
-    let mut reasons = Vec::new();
-    let mut r = if !a.found {
-        reasons.push("not_in_aadr".into());
-        Reliability::Poor
-    } else if a.iberia_n >= 100 && a.iberia_epochs >= 4 {
-        reasons.push("iberia_large".into());
-        Reliability::Good
-    } else if a.iberia_n >= 30 {
-        reasons.push("iberia_medium".into());
-        Reliability::Fair
-    } else {
-        reasons.push("iberia_small".into());
-        Reliability::Poor
-    };
-    if imputed {
-        reasons.push("imputed".into());
-        r = lower(r);
-    }
-    (r, reasons)
-}
-
 pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HistoryReport, HistoryError> {
     // The same AADR as "Ancient populations" (see `aadr`).
     let aadr = aadr::AadrGenomes::open(store)?.ok_or(HistoryError::MissingAadr)?;
     Ok(analyse_with(g, store, lang, &aadr))
+}
+
+fn refs(list: &[(String, String)]) -> Vec<Reference> {
+    list.iter().map(|(label, doi)| Reference { label: label.clone(), url: format!("https://doi.org/{doi}") }).collect()
+}
+
+/// The continents of the 1000 Genomes sites table for one variant.
+fn continents(recs: &[dna_db::postable::Record], v: &variants::VariantDef) -> Option<Vec<(String, f64)>> {
+    let ref_code = dna_db::postable::base_code(&v.snp.reference.to_string())?;
+    let at: Vec<_> = recs.iter().filter(|r| r.chrom == v.snp.chrom && r.pos == v.snp.pos37 && r.reference == ref_code).collect();
+    if at.is_empty() {
+        return None;
+    }
+    let allele = dna_db::postable::base_code(&v.allele.to_string())?;
+    Some(
+        dna_db::big::KG_POPS
+            .iter()
+            .enumerate()
+            .map(|(k, p)| {
+                let label = p.trim_end_matches("_AF").trim_end_matches("AF");
+                let label = if label.is_empty() { "ALL" } else { label };
+                let f = if allele == ref_code {
+                    1.0 - at.iter().map(|r| r.values[k] as f64).filter(|x| x.is_finite()).sum::<f64>()
+                } else {
+                    at.iter().find(|r| r.alt == allele).map(|r| r.values[k] as f64).unwrap_or(0.0)
+                };
+                (label.to_string(), f.clamp(0.0, 1.0))
+            })
+            .collect(),
+    )
 }
 
 pub fn analyse_with(g: &Genome, store: &Store, lang: &str, aadr: &dyn AncientGenomes) -> HistoryReport {
@@ -190,14 +211,15 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, aadr: &dyn AncientGen
     let sites: Vec<(u8, u32)> = read.iter().map(|(v, _)| (v.snp.chrom, v.snp.pos37)).collect();
     let calls = aadr.calls(&sites);
     let samples = aadr.samples();
-    // 1000 Genomes today.
-    let kg = store.table("thousand_genomes").ok().flatten().and_then(|t| {
+    let layout = Layout::new(samples);
+    // Today: 1000 Genomes sites, and the populations of 1000 Genomes, HGDP and SGDP.
+    let kg = store.table(today::SITES).ok().flatten().and_then(|t| {
         let mut w = sites.clone();
         w.sort();
         w.dedup();
         t.lookup(&w).ok()
     });
-    let panel = panel_frequencies(store, &read.iter().map(|(v, _)| *v).collect::<Vec<_>>());
+    let sources = today::Sources::read(store, &read.iter().map(|(v, _)| *v).collect::<Vec<_>>());
 
     let mut out = Vec::new();
     for (i, (v, c)) in read.iter().enumerate() {
@@ -207,39 +229,13 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, aadr: &dyn AncientGen
         let mut study_reliability = v.evidence;
         if c.imputed {
             study_reasons.push("imputed".into());
-            study_reliability = lower(study_reliability);
+            study_reliability = ancient::lower(study_reliability);
         }
         let a = match &calls[i] {
-            Some(sc) => ancient::frequencies(samples, sc, v.allele),
-            None => ancient::not_found(),
+            Some(sc) => ancient::frequencies(&layout, samples, sc, v.allele, c.imputed),
+            None => ancient::not_found(c.imputed),
         };
-        let (aadr_reliability, aadr_reasons) = judge_aadr(&a, c.imputed);
-        let continents = kg.as_ref().and_then(|recs| {
-            let ref_code = dna_db::postable::base_code(&v.snp.reference.to_string())?;
-            let at: Vec<_> = recs.iter().filter(|r| r.chrom == v.snp.chrom && r.pos == v.snp.pos37 && r.reference == ref_code).collect();
-            if at.is_empty() {
-                return None;
-            }
-            let allele = dna_db::postable::base_code(&v.allele.to_string())?;
-            Some(
-                dna_db::big::KG_POPS
-                    .iter()
-                    .enumerate()
-                    .map(|(k, p)| {
-                        let label = p.trim_end_matches("_AF").trim_end_matches("AF");
-                        let label = if label.is_empty() { "ALL" } else { label };
-                        let f = if allele == ref_code {
-                            1.0 - at.iter().map(|r| r.values[k] as f64).filter(|x| x.is_finite()).sum::<f64>()
-                        } else {
-                            at.iter().find(|r| r.alt == allele).map(|r| r.values[k] as f64).unwrap_or(0.0)
-                        };
-                        (label.to_string(), f.clamp(0.0, 1.0))
-                    })
-                    .collect(),
-            )
-        });
-        let populations = panel.get(&v.id).cloned();
-        let today = (continents.is_some() || populations.is_some()).then_some(Today { continents, populations });
+        let today = sources.today(&v.id, kg.as_ref().and_then(|recs| continents(recs, v)));
         out.push(VariantResult {
             id: v.id.clone(),
             rsid: v.snp.rsid,
@@ -261,12 +257,9 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, aadr: &dyn AncientGen
             evidence: v.evidence,
             study_reliability,
             study_reasons,
-            peoples: v.peoples.clone(),
-            year: v.year,
-            references: v.references.iter().map(|(label, doi)| Reference { label: label.clone(), url: format!("https://doi.org/{doi}") }).collect(),
+            references: refs(&v.references),
+            arrivals: v.arrivals.iter().map(|a| Arrival { region: a.region.clone(), people: a.people.clone(), year: a.year, references: refs(&a.references) }).collect(),
             aadr: Some(a),
-            aadr_reliability,
-            aadr_reasons,
             today,
         });
     }
@@ -284,16 +277,17 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, aadr: &dyn AncientGen
     }
 
     let mut bases_used = vec![BaseUse { id: "history_table".into(), version: TABLES_VERSION.into() }];
-    let mut optional = vec!["aadr".to_string(), "thousand_genomes".to_string(), "genes_grch37".to_string()];
-    if !panel.is_empty() || g.imputed_count() > 0 {
-        optional.push("imputation_panel".into());
+    let mut optional = vec!["aadr", today::SITES, "hgdp", "sgdp", "genes_grch37"];
+    if store.is_current("imputation_panel") || g.imputed_count() > 0 {
+        optional.push("imputation_panel");
     }
     for id in optional {
-        if store.is_current(&id) {
-            bases_used.push(BaseUse { version: store.installed(&id).map(|i| i.version).unwrap_or_default(), id });
+        if store.is_current(id) {
+            bases_used.push(BaseUse { version: store.installed(id).map(|i| i.version).unwrap_or_default(), id: id.into() });
         }
     }
     HistoryReport {
+        format: REPORT_FORMAT,
         chip: g.format != Format::Vcf,
         build: g.build,
         imputed_positions: g.imputed_count() as u64,
@@ -301,14 +295,17 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, aadr: &dyn AncientGen
         regions: ancient::region_ids().into_iter().map(String::from).collect(),
         epochs: ancient::EPOCHS
             .iter()
-            .map(|(id, a, b)| Epoch { id: id.to_string(), start: (*a != i32::MIN).then_some(*a), end: (*b != 1950).then_some(*b) })
+            .map(|(id, a, b, older, younger)| Epoch { id: id.to_string(), start: (*a != i32::MIN).then_some(*a), end: (*b != 1950).then_some(*b), older: *older, younger: *younger })
             .collect(),
         peoples: variants::PEOPLES.iter().map(|(id, from)| People { id: id.to_string(), from: *from }).collect(),
+        places: layout.places,
         variants: out,
         unread,
         unread_titles,
         thousand_genomes_installed: kg.is_some(),
         panel_installed: store.is_current("imputation_panel"),
+        hgdp_installed: store.is_current("hgdp"),
+        sgdp_installed: store.is_current("sgdp"),
         genes: genes.into_values().collect(),
         genes_installed: genes_db.is_some(),
         bases_used,
@@ -321,54 +318,4 @@ fn key(r: Reliability) -> &'static str {
         Reliability::Fair => "fair",
         Reliability::Poor => "poor",
     }
-}
-
-/// Populations of 1000 Genomes shown for today (Spain first), from the phased haplotypes.
-const PANEL_POPS: [&str; 5] = ["IBS", "TSI", "CEU", "GBR", "FIN"];
-
-/// Frequency of each variant's allele in the European populations of the imputation panel.
-fn panel_frequencies(store: &Store, list: &[&variants::VariantDef]) -> BTreeMap<String, Vec<(String, f64, u32)>> {
-    let mut out = BTreeMap::new();
-    if !store.is_current("imputation_panel") {
-        return out;
-    }
-    let pops = dna_archaic::reference::sample_pops();
-    let dir = store.panel_dir("imputation_panel");
-    let mut by_chrom: BTreeMap<u8, Vec<&variants::VariantDef>> = BTreeMap::new();
-    for v in list {
-        by_chrom.entry(v.snp.chrom).or_default().push(v);
-    }
-    for (chrom, vs) in by_chrom {
-        let Ok(mut panel) = dna_db::panel::Panel::open(&dir, chrom) else { continue };
-        if panel.n_haps != pops.len() * 2 {
-            return BTreeMap::new();
-        }
-        for v in vs {
-            let (Some(r), Some(a)) = (dna_db::postable::base_code(&v.snp.reference.to_string()), dna_db::postable::base_code(&v.snp.alt.to_string())) else { continue };
-            let from = panel.sites.partition_point(|s| s.pos < v.snp.pos37);
-            let Some(j) = (from..panel.sites.len()).take_while(|&j| panel.sites[j].pos == v.snp.pos37).find(|&j| panel.sites[j].reference == r && panel.sites[j].alt == a) else { continue };
-            let Ok(bits) = panel.site_bits(j) else { continue };
-            let mut row = Vec::new();
-            for p in PANEL_POPS {
-                let (mut alt, mut haps) = (0u32, 0u32);
-                for (s, pop) in pops.iter().enumerate() {
-                    if *pop != p {
-                        continue;
-                    }
-                    for h in [2 * s, 2 * s + 1] {
-                        haps += 1;
-                        alt += dna_db::panel::bit(bits, h) as u32;
-                    }
-                }
-                if haps == 0 {
-                    continue;
-                }
-                let f_alt = alt as f64 / haps as f64;
-                let f = if v.allele == v.snp.alt { f_alt } else { 1.0 - f_alt };
-                row.push((p.to_string(), f, haps / 2));
-            }
-            out.insert(v.id.clone(), row);
-        }
-    }
-    out
 }

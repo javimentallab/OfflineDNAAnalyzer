@@ -1,11 +1,13 @@
 //! The variants of the section: a small table curated for the program (`data/variants.tsv`)
 //! with its texts in each language (`data/texts/<lang>.tsv`; English when a language has
-//! none yet).
+//! none yet), and who brought each allele to a region where an article says so
+//! (`data/arrivals.tsv`).
 
 use crate::Reliability;
 use dna_traits::snp::Snp;
 
 const TABLE: &str = include_str!("../data/variants.tsv");
+const ARRIVALS: &str = include_str!("../data/arrivals.tsv");
 const EN: &str = include_str!("../data/texts/en.tsv");
 const ES: &str = include_str!("../data/texts/es.tsv");
 
@@ -37,11 +39,24 @@ pub struct VariantDef {
     /// The allele whose history is told (plus strand of GRCh37).
     pub allele: char,
     pub category: String,
-    /// How well the articles establish when and with whom it arrived.
+    /// How well the articles establish where and when it appeared and how it spread.
     pub evidence: Reliability,
-    pub peoples: Vec<String>,
+    pub references: Vec<(String, String)>,
+    /// Regions where an article says who brought it and when.
+    pub arrivals: Vec<ArrivalDef>,
+}
+
+#[derive(Clone, Debug)]
+pub struct ArrivalDef {
+    pub region: String,
+    pub people: String,
+    /// Calendar year (negative = BC), None when the articles do not date it.
     pub year: Option<i32>,
     pub references: Vec<(String, String)>,
+}
+
+fn refs(s: &str) -> Vec<(String, String)> {
+    s.split(';').filter_map(|r| r.split_once('|').map(|(a, b)| (a.to_string(), b.to_string()))).collect()
 }
 
 fn leak(s: &str) -> &'static str {
@@ -62,7 +77,7 @@ fn parse() -> Vec<VariantDef> {
             continue;
         }
         let c: Vec<&str> = line.split('\t').collect();
-        if c.len() < 14 {
+        if c.len() < 12 {
             continue;
         }
         let ch = |s: &str| s.chars().next().unwrap_or('N');
@@ -86,15 +101,27 @@ fn parse() -> Vec<VariantDef> {
             allele: ch(c[8]),
             category: c[9].into(),
             evidence,
-            peoples: c[11].split(';').filter(|s| !s.is_empty()).map(String::from).collect(),
-            year: c[12].parse().ok(),
-            references: c[13].split(';').filter_map(|r| r.split_once('|').map(|(a, b)| (a.to_string(), b.to_string()))).collect(),
+            references: refs(c[11]),
+            arrivals: Vec::new(),
         });
+    }
+    for line in ARRIVALS.lines() {
+        if line.starts_with('#') || line.trim().is_empty() {
+            continue;
+        }
+        let c: Vec<&str> = line.split('\t').collect();
+        if c.len() < 5 {
+            continue;
+        }
+        if let Some(v) = out.iter_mut().find(|v| v.id == c[0]) {
+            v.arrivals.push(ArrivalDef { region: c[1].into(), people: c[2].into(), year: c[3].parse().ok(), references: refs(c[4]) });
+        }
     }
     out
 }
 
-/// The peoples whose arrival the globe draws: where they came from (longitude, latitude).
+/// The peoples of `data/arrivals.tsv` and where they came from (longitude, latitude), for the
+/// arrows of the globe (none for the hunter-gatherers, who were already there).
 pub const PEOPLES: &[(&str, [f64; 2])] = &[("hunter_gatherers", [-4.5, 42.9]), ("farmers", [32.9, 39.0]), ("steppe", [45.0, 47.5])];
 
 #[cfg(test)]
@@ -116,8 +143,10 @@ mod tests {
             for (_, doi) in &v.references {
                 assert!(doi.starts_with("10."), "{} {doi}", v.id);
             }
-            for p in &v.peoples {
-                assert!(PEOPLES.iter().any(|(id, _)| id == p), "{} {p}", v.id);
+            for a in &v.arrivals {
+                assert!(PEOPLES.iter().any(|(id, _)| *id == a.people), "{} {}", v.id, a.people);
+                assert!(dna_core::world::world_region(&a.region).is_some(), "{} {}", v.id, a.region);
+                assert!(!a.references.is_empty(), "{} {}", v.id, a.region);
             }
             for lang in ["en", "es"] {
                 let ([title, tr, history, note], untranslated) = text_of(lang, &v.id);
@@ -125,5 +154,10 @@ mod tests {
             }
         }
         assert!(text_of("fr", "lct_lactase").1);
+        // Every line of arrivals.tsv belongs to a variant.
+        let lines = ARRIVALS.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()).count();
+        assert_eq!(lines, t.iter().map(|v| v.arrivals.len()).sum::<usize>());
+        let lct = t.iter().find(|v| v.id == "lct_lactase").unwrap();
+        assert!(lct.arrivals.iter().any(|a| a.region == "iberia" && a.people == "steppe" && a.year == Some(-2500)));
     }
 }

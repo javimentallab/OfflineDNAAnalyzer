@@ -590,7 +590,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "hgdp",
         kind: Kind::Populations,
-        used_in: &[Section::Ancestry],
+        used_in: &[Section::Ancestry, Section::History],
         later_in: &[],
         name: "Human Genome Diversity Project (HGDP)",
         publisher: "Wellcome Sanger Institute (Bergström et al. 2020), from the HGDP-CEPH collection",
@@ -611,7 +611,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "sgdp",
         kind: Kind::Populations,
-        used_in: &[Section::Ancestry],
+        used_in: &[Section::Ancestry, Section::History],
         later_in: &[],
         name: "Simons Genome Diversity Project (SGDP)",
         publisher: "Reich laboratory, Harvard Medical School (Mallick et al. 2016)",

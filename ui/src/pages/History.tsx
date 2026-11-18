@@ -1,39 +1,65 @@
 // Your traits in history: for well-studied variants (eye and skin colour, lactase, diet,
-// immunity), what you carry, when and with which people each allele reached the Iberian
-// Peninsula according to the articles, and how common it was in each period and region in the
-// ancient genomes of the AADR. The page follows the common skeleton (one tab per database,
-// inside it Fiable / Con dudas / Poco fiable) and adds a globe above the tabs.
+// immunity), what you carry, where and when each allele appeared and spread according to the
+// articles, how common it was in each world region and period in the ancient genomes of the
+// AADR, and how common it is today (1000 Genomes, HGDP, SGDP).
+// Everything is shown for a reference region (from your Ancestry result, changeable with the
+// selector) or for the whole world: the report holds every region, so changing it does not
+// analyse again. The page follows the common skeleton (one tab per database, inside it
+// Fiable / Con dudas / Poco fiable) and adds a globe above the tabs.
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink, Globe2 } from "lucide-react";
-import type { HistoryReport, HistoryVariant, Reliability } from "@/lib/api";
+import type { HistoryArrival, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
+import { RegionSelect, useReferenceRegion, type RegionChoice } from "@/components/RegionSelect";
+import { WORLD_REGIONS, worldRegion } from "@/lib/worldRegions";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
-type Tab = "aadr" | "studies" | "thousand_genomes" | "genes";
-const TABS: Tab[] = ["aadr", "studies", "thousand_genomes", "genes"];
-/// Where the arrows of the globe end: the middle of the peninsula ([lon, lat]).
-const IBERIA: [number, number] = [-3.7, 40.2];
-/// Line colours of the regions on the chart (the peninsula stands out).
-const REGION_COLOURS: Record<string, string> = {
-  iberia: "#ca8a04",
-  north_africa: "#b45309",
-  west_europe: "#2563eb",
-  north_europe: "#0891b2",
-  italy_balkans: "#7c3aed",
-  steppe: "#dc2626",
-  near_east: "#16a34a",
-};
+type Tab = "aadr" | "studies" | "thousand_genomes" | "hgdp" | "sgdp" | "genes";
+const TABS: Tab[] = ["aadr", "studies", "thousand_genomes", "hgdp", "sgdp", "genes"];
+/// The present-day tabs and the source of their populations.
+const TODAY_SOURCE: Partial<Record<Tab, string>> = { thousand_genomes: "imputation_panel", hgdp: "hgdp", sgdp: "sgdp" };
+const WORLD = "world";
+/// Where the globe looks with "the whole world" ([lon, lat]).
+const WORLD_VIEW: [number, number] = [25, 30];
+/// The report layout this page draws (see `REPORT_FORMAT` in crates/dna-history).
+const FORMAT = 2;
+/// Inside the printed report: tables open, chart legends without buttons. (`usePrinting` cannot
+/// tell, because the report is drawn after the "beforeprint" event.)
+const InPrint = React.createContext(false);
 const PEOPLE_COLOURS: Record<string, string> = { farmers: "#16a34a", steppe: "#dc2626", hunter_gatherers: "#0891b2" };
+
+/// Line colours of the regions on the chart: one colour per part of the world (light, dark),
+/// and inside it a different dash and symbol per region. The reference region is drawn in the
+/// accent colour and the world in grey, whatever their part of the world.
+const AREAS: [string, string, string[]][] = [
+  ["#2a78d6", "#3987e5", ["iberia", "british_isles", "west_central_europe", "north_europe", "italy", "balkans", "east_europe"]],
+  ["#1baf7a", "#199e70", ["caucasus", "near_east", "iran_central_asia"]],
+  ["#eb6834", "#d95926", ["south_asia"]],
+  ["#6250d6", "#9085e9", ["siberia_mongolia", "east_asia", "southeast_asia"]],
+  ["#e87ba4", "#d55181", ["oceania"]],
+  ["#008300", "#0ca30c", ["north_africa", "east_africa", "west_central_africa", "southern_africa"]],
+  ["#e34948", "#e66767", ["north_america", "central_south_america"]],
+];
+const DASHES = ["solid", "dashed", "dotted"] as const;
+const SYMBOLS = ["circle", "rect", "triangle", "diamond", "roundRect", "pin", "arrow"];
+
+function lineStyleOf(region: string, dark: boolean): { color: string; type: (typeof DASHES)[number]; symbol: string } {
+  for (const [light, darkColour, list] of AREAS) {
+    const i = list.indexOf(region);
+    if (i >= 0) return { color: dark ? darkColour : light, type: DASHES[i % DASHES.length], symbol: SYMBOLS[i % SYMBOLS.length] };
+  }
+  return { color: "#888", type: "solid", symbol: "circle" };
+}
 
 /// A frequency as a colour: pale yellow (0 %) to dark red (100 %).
 export function freqColour(f: number): string {
@@ -57,19 +83,60 @@ export function yearLabel(y: number, t: TFunction, lng: string): string {
   return y < 0 ? t("history.year_bc", { y: n }) : t("history.year_ad", { y: n });
 }
 
-function epochRange(e: { start: number | null; end: number | null }, t: TFunction, lng: string): string {
+/// A period in years before present, inside a sentence: "hace 7000-5000 años".
+export function epochName(e: HistoryEpoch | undefined, t: TFunction, lng: string): string {
+  if (!e) return "";
+  const n = (x: number) => formatNumber(x, lng);
+  if (e.older === null) return t("history.band_before", { n: n(e.younger) });
+  if (e.younger === 0) return t("history.band_last", { n: n(e.older) });
+  return t("history.band", { a: n(e.older), b: n(e.younger) });
+}
+
+/// Short label of a period for the axis and the buttons of the globe: "7000-5000".
+function epochShort(e: HistoryEpoch, t: TFunction, lng: string): string {
+  const n = (x: number) => formatNumber(x, lng);
+  if (e.older === null) return t("history.band_short_before", { n: n(e.younger) });
+  if (e.younger === 0) return t("history.band_short_last", { n: n(e.older) });
+  return t("history.band_short", { a: n(e.older), b: n(e.younger) });
+}
+
+/// The same period in calendar years: "5000 a. C. – 3000 a. C.".
+function epochCalendar(e: HistoryEpoch, t: TFunction, lng: string): string {
   if (e.start === null && e.end !== null) return t("history.before", { y: yearLabel(e.end, t, lng) });
   if (e.end === null && e.start !== null) return t("history.after", { y: yearLabel(e.start, t, lng) });
   return `${yearLabel(e.start ?? 0, t, lng)} – ${yearLabel(e.end ?? 0, t, lng)}`;
+}
+
+function cap(s: string): string {
+  return s.charAt(0).toLocaleUpperCase() + s.slice(1);
+}
+
+export function regionName(region: string, t: TFunction): string {
+  return region === WORLD ? t("world_region.world") : t(`world_region.${region}`);
 }
 
 function copiesText(v: HistoryVariant, t: TFunction): string {
   return t(v.copies === 2 ? "history.copies_two" : v.copies === 1 ? "history.copies_one" : "history.copies_none", { allele: v.allele });
 }
 
+/// What the AADR says of one region (or the world) for a variant.
+function summaryOf(v: HistoryVariant, region: string): HistoryRegionSummary | null {
+  return v.aadr?.regions.find((r) => r.region === region) ?? null;
+}
+
+/// Reliability of the AADR curve of the chosen region.
+function aadrReliability(v: HistoryVariant, region: string): Reliability {
+  return summaryOf(v, region)?.reliability ?? "poor";
+}
+
+/// The report has the layout of this page (older saved reports were centred on the peninsula).
+export function isWorldReport(r: HistoryReport | null | undefined): r is HistoryReport {
+  return !!r && (r.format ?? 0) >= FORMAT && Array.isArray(r.places);
+}
+
 export default function HistoryPage() {
   const { t } = useTranslation();
-  const { opened, setPage, bases, history, analyse: run, running, waitingAncestry, analysisErrors, imputing: imputingAll } = useApp();
+  const { opened, setPage, bases, history: saved, analyse: run, running, waitingAncestry, analysisErrors, imputing: imputingAll } = useApp();
   const busy = !!running.history;
   const printing = usePrinting();
   const imputing = running.history === "imputed" ? imputingAll : null;
@@ -80,6 +147,10 @@ export default function HistoryPage() {
   const [topTab, setTopTab] = React.useState<string>("aadr");
   const [globeVariant, setGlobeVariant] = React.useState<string | null>(null);
   const globeRef = React.useRef<HTMLDivElement>(null);
+  const { region, auto, setRegion } = useReferenceRegion();
+  // A report saved by an older version: only a notice, until "Analyse" is pressed.
+  const legacy = !!saved && !isWorldReport(saved);
+  const history = isWorldReport(saved) ? saved : null;
 
   const needed = bases.filter((b) => b.source.id === "aadr");
   const ready = needed.length > 0 && needed.every((b) => b.current);
@@ -89,18 +160,20 @@ export default function HistoryPage() {
     run("history", mode);
   };
 
-  // Older saved reports may lack fields: everything below reads them with defaults.
   const all = history?.variants ?? [];
   const q = query.trim().toLowerCase();
   const hit = (v: HistoryVariant) =>
     (!followed || v.gene === followed) && (!q || v.gene.toLowerCase().includes(q) || v.title.toLowerCase().includes(q) || `rs${v.rsid}` === q);
   const list = all.filter(hit);
   const withAadr = list.filter((v) => v.aadr?.found);
-  const withToday = list.filter((v) => v.today);
+  const todayOf = (tab: Tab) => (tab === "thousand_genomes" ? list.filter((v) => v.today && (v.today.continents || v.today.pops.some((p) => p.source === "imputation_panel"))) : list.filter((v) => v.today?.pops.some((p) => p.source === TODAY_SOURCE[tab])));
   const genes = (history?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q)));
 
-  const label = React.useCallback((tab: Tab) => (tab === "aadr" ? "AADR" : tab === "studies" ? t("history.tab_studies") : tab === "thousand_genomes" ? "1000 Genomes" : "RefSeq"), [t]);
-  const count = (tab: Tab): number => (tab === "aadr" ? withAadr.length : tab === "studies" ? list.length : tab === "thousand_genomes" ? withToday.length : genes.length);
+  const label = React.useCallback(
+    (tab: Tab) => (tab === "aadr" ? "AADR" : tab === "studies" ? t("history.tab_studies") : tab === "thousand_genomes" ? "1000 Genomes" : tab === "hgdp" ? "HGDP" : tab === "sgdp" ? "SGDP" : "RefSeq"),
+    [t],
+  );
+  const count = (tab: Tab): number => (tab === "aadr" ? withAadr.length : tab === "studies" ? list.length : tab === "genes" ? genes.length : todayOf(tab).length);
 
   const follow = React.useCallback((g: string, tab?: string) => {
     setFollowed(g);
@@ -108,11 +181,11 @@ export default function HistoryPage() {
   }, []);
   const followApi = React.useMemo(() => {
     const has = (g: string, tab: Tab): boolean => {
-      const vs = history?.variants ?? [];
-      if (tab === "aadr") return vs.some((v) => v.gene === g && v.aadr?.found);
-      if (tab === "studies") return vs.some((v) => v.gene === g);
-      if (tab === "thousand_genomes") return vs.some((v) => v.gene === g && v.today);
-      return (history?.genes ?? []).some((x) => x.symbol === g);
+      const vs = (history?.variants ?? []).filter((v) => v.gene === g);
+      if (tab === "aadr") return vs.some((v) => v.aadr?.found);
+      if (tab === "studies") return vs.length > 0;
+      if (tab === "genes") return (history?.genes ?? []).some((x) => x.symbol === g);
+      return vs.some((v) => v.today?.pops.some((p) => p.source === TODAY_SOURCE[tab]) || (tab === "thousand_genomes" && v.today?.continents));
     };
     return { follow, tabsFor: (g: string) => TABS.filter((x) => has(g, x)).map((x) => ({ tab: x as string, label: label(x) })) };
   }, [history, follow, label]);
@@ -122,9 +195,13 @@ export default function HistoryPage() {
     globeRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
-  const optionalIds = ["thousand_genomes", "genes_grch37", "imputation_panel"];
+  const optionalIds = ["thousand_genomes", "imputation_panel", "hgdp", "sgdp", "genes_grch37"];
   const newBases = history ? bases.filter((b) => b.current && [...optionalIds, "aadr"].includes(b.source.id) && !history.bases_used.some((u) => u.id === b.source.id)) : [];
   const optionalMissing = bases.filter((b) => optionalIds.includes(b.source.id) && !b.current);
+  const installed: Record<string, boolean> = history
+    ? { thousand_genomes: history.thousand_genomes_installed || history.panel_installed, hgdp: history.hgdp_installed, sgdp: history.sgdp_installed, genes: history.genes_installed }
+    : {};
+  const baseOf: Record<string, string> = { thousand_genomes: "imputation_panel", hgdp: "hgdp", sgdp: "sgdp", genes: "genes_grch37" };
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-8">
@@ -140,13 +217,26 @@ export default function HistoryPage() {
       />
       <SectionIntro hasResults={!!history} newBases={newBases} ready={ready} needed={needed} busy={busy} imputing={imputing} panelReady={panelReady} error={error} waitingAncestry={!!waitingAncestry.history} />
 
+      {legacy && (
+        <Card className="border-primary/40">
+          <CardHeader>
+            <CardTitle className="text-base">{t("history.legacy_title")}</CardTitle>
+            <CardDescription>{t("history.legacy")}</CardDescription>
+          </CardHeader>
+        </Card>
+      )}
+
       {history && (
         <>
+          <div className="no-print">
+            <RegionSelect region={region} auto={auto} onChange={setRegion} />
+          </div>
+          <p className="print-only text-sm font-medium">{t("history.print_region", { region: regionName(region, t) })}</p>
           <SearchBox value={query} onChange={setQuery} placeholder={t("history.search")} />
           <FollowBanner gene={followed} onStop={() => setFollowed(null)} />
           {!printing && (
             <div ref={globeRef} className="no-print">
-              <HistoryGlobe report={history} variantId={globeVariant ?? withAadr[0]?.id ?? all.find((v) => v.aadr?.found)?.id ?? null} onVariant={setGlobeVariant} />
+              <HistoryGlobe report={history} region={region} variantId={globeVariant ?? withAadr[0]?.id ?? all.find((v) => v.aadr?.found)?.id ?? null} onVariant={setGlobeVariant} />
             </div>
           )}
           <FollowContext.Provider value={followApi}>
@@ -167,11 +257,11 @@ export default function HistoryPage() {
                 <p className="text-sm text-muted-foreground">{t("base_tab.aadr_history")}</p>
                 <ReliabilityTabs
                   followed={!!followed}
-                  count={(r) => withAadr.filter((v) => v.aadr_reliability === r).length}
+                  count={(r) => withAadr.filter((v) => aadrReliability(v, region) === r).length}
                   render={(r) => (
                     <>
-                      <p className="text-sm text-muted-foreground">{t(`history.aadr_${r}`)}</p>
-                      <PagedList items={withAadr.filter((v) => v.aadr_reliability === r)} render={(v) => <AadrCard key={v.id} v={v} report={history} onGlobe={showOnGlobe} />} />
+                      <p className="text-sm text-muted-foreground">{t(`history.aadr_${r}`, { region: regionName(region, t) })}</p>
+                      <PagedList items={withAadr.filter((v) => aadrReliability(v, region) === r)} render={(v) => <AadrCard key={v.id} v={v} report={history} region={region} onGlobe={showOnGlobe} />} />
                     </>
                   )}
                 />
@@ -185,23 +275,32 @@ export default function HistoryPage() {
                   render={(r) => (
                     <>
                       <p className="text-sm text-muted-foreground">{t(`history.studies_${r}`)}</p>
-                      <PagedList items={list.filter((v) => v.study_reliability === r)} render={(v) => <StudyCard key={v.id} v={v} onGlobe={v.aadr?.found ? showOnGlobe : undefined} />} />
+                      <PagedList items={list.filter((v) => v.study_reliability === r)} render={(v) => <StudyCard key={v.id} v={v} region={region} onGlobe={v.aadr?.found ? showOnGlobe : undefined} />} />
                     </>
                   )}
                 />
               </TabsContent>
 
-              <TabsContent value="thousand_genomes" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.history_thousand_genomes")}</p>
-                {!history.thousand_genomes_installed && !history.panel_installed ? <NeedBase id="thousand_genomes" /> : <PagedList items={withToday} render={(v) => <TodayCard key={v.id} v={v} />} />}
-              </TabsContent>
+              {(["thousand_genomes", "hgdp", "sgdp"] as const).map((tab) => (
+                <TabsContent key={tab} value={tab} className="space-y-3">
+                  <p className="text-sm text-muted-foreground">{t(`base_tab.history_${tab}`)}</p>
+                  {!installed[tab] ? (
+                    <NeedBase id={baseOf[tab]} />
+                  ) : (
+                    <>
+                      {todayOf(tab).length === 0 && <Empty />}
+                      <PagedList items={todayOf(tab)} render={(v) => <TodayCard key={v.id} v={v} tab={tab} region={region} label={label(tab)} />} />
+                    </>
+                  )}
+                </TabsContent>
+              ))}
 
               <TabsContent value="genes" className="space-y-3">
                 <p className="text-sm text-muted-foreground">{t("base_tab.history_genes")}</p>
                 {!history.genes_installed ? <NeedBase id="genes_grch37" /> : <PagedList items={genes} render={(g) => <GeneLocCard key={g.symbol} g={g} report={history} />} />}
               </TabsContent>
             </Tabs>
-            {printing && <HistoryPrint r={history} label={label} />}
+            {printing && <HistoryPrint r={history} region={region} label={label} />}
           </FollowContext.Provider>
 
           <Fold title={t("history.coverage_title")}>
@@ -270,13 +369,13 @@ function NeedBase({ id }: { id: string }) {
   );
 }
 
-function Reasons({ reasons, v }: { reasons: string[]; v?: HistoryVariant }) {
+function Reasons({ reasons, s, region }: { reasons: string[]; s?: HistoryRegionSummary | null; region?: string }) {
   const { t, i18n } = useTranslation();
   if (reasons.length === 0) return null;
   return (
     <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
       {reasons.map((r) => (
-        <li key={r}>{t(`history.reason.${r}`, { n: formatNumber(v?.aadr?.iberia_n ?? 0, i18n.language), epochs: v?.aadr?.iberia_epochs ?? 0 })}</li>
+        <li key={r}>{t(`history.reason.${r}`, { n: formatNumber(s?.n ?? 0, i18n.language), epochs: s?.epochs ?? 0, region: region ? regionName(region, t) : "" })}</li>
       ))}
     </ul>
   );
@@ -286,35 +385,39 @@ function variantText(v: HistoryVariant, lng: string): string {
   return `rs${v.rsid} · ${v.chrom}:${formatNumber(v.pos37, lng)} ${v.reference}>${v.alt}`;
 }
 
-/// Frequency in the peninsula: from the first period with data to the last one.
-function iberiaSpan(v: HistoryVariant): { from?: { epoch: string; freq: number }; to?: { epoch: string; freq: number } } {
-  const cells = (v.aadr?.cells ?? []).filter((c) => c.region === "iberia" && c.n >= 5);
+/// Frequency in one region: from the first period with 5 people with data to the last one.
+function regionSpan(v: HistoryVariant, region: string) {
+  const cells = (v.aadr?.cells ?? []).filter((c) => c.region === region && c.n >= 5);
   return { from: cells[0], to: cells[cells.length - 1] };
 }
 
-function AadrCard({ v, report, onGlobe }: { v: HistoryVariant; report: HistoryReport; onGlobe: (id: string) => void }) {
+function epochById(report: HistoryReport, id: string | null | undefined): HistoryEpoch | undefined {
+  return report.epochs.find((e) => e.id === id);
+}
+
+function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: HistoryReport; region: string; onGlobe: (id: string) => void }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const a = v.aadr!;
-  const { from, to } = iberiaSpan(v);
-  const first = a.first_iberia;
+  const s = summaryOf(v, region);
+  const world = summaryOf(v, WORLD);
+  const name = regionName(region, t);
+  const { from, to } = regionSpan(v, region);
+  const first = s?.first ?? null;
+  const ep = (id: string) => epochName(epochById(report, id), t, lng);
   const headline =
-    from && to
-      ? t("history.aadr_headline", {
-          copies: copiesText(v, t),
-          from: formatPercent(from.freq, lng, 0),
-          from_epoch: t(`history.epoch.${from.epoch}`),
-          to: formatPercent(to.freq, lng, 0),
-          to_epoch: t(`history.epoch.${to.epoch}`),
-        })
-      : copiesText(v, t);
+    from && to && from !== to
+      ? t("history.aadr_headline", { copies: copiesText(v, t), region: name, from: formatPercent(from.freq, lng, 0), from_epoch: ep(from.epoch), to: formatPercent(to.freq, lng, 0), to_epoch: ep(to.epoch) })
+      : from
+        ? t("history.aadr_headline_single", { copies: copiesText(v, t), region: name, pct: formatPercent(from.freq, lng, 0), epoch: ep(from.epoch) })
+        : t("history.aadr_headline_none", { copies: copiesText(v, t), region: name });
   return (
     <ResultCard
       title={v.title}
       genes={[v.gene]}
       badges={
         <>
-          <ReliabilityBadge r={v.aadr_reliability} />
+          <ReliabilityBadge r={s?.reliability ?? "poor"} />
           <Badge variant="outline">{t(`history.category.${v.category}`)}</Badge>
           {v.imputed && <Badge variant="poor">{t("health.deduced")}</Badge>}
           {v.untranslated && <Badge variant="outline">{t("condition.english")}</Badge>}
@@ -327,21 +430,23 @@ function AadrCard({ v, report, onGlobe }: { v: HistoryVariant; report: HistoryRe
           genotype: v.genotype,
           zygosity: t(v.copies === 2 ? "history.zyg_two" : v.copies === 1 ? "history.zyg_one" : "history.zyg_none"),
           variant: variantText(v, lng),
-          scoreLabel: t("history.col_first"),
+          scoreLabel: t("history.col_first", { region: name }),
           score: first ? `${first.group} · ${yearLabel(first.year, t, lng)}` : t("history.no_carrier"),
         },
       ]}
       details={
         <>
-          <FrequencyChart v={v} report={report} />
-          <IberiaTable v={v} report={report} />
-          {a.common_from && <p className="text-xs">{t("history.common_from", { epoch: t(`history.epoch.${a.common_from}`) })}</p>}
-          {first && <p className="text-xs text-muted-foreground">{t("history.first_line", { id: first.id, group: first.group, year: yearLabel(first.year, t, lng) })}</p>}
-          {a.first_any && a.first_any.id !== first?.id && (
-            <p className="text-xs text-muted-foreground">{t("history.first_any_line", { id: a.first_any.id, group: a.first_any.group, year: yearLabel(a.first_any.year, t, lng), region: a.first_any.country })}</p>
+          <FrequencyChart v={v} report={report} region={region} />
+          <RegionTable v={v} report={report} region={region} />
+          {s?.common_from && <p className="text-xs">{t("history.common_from", { region: name, epoch: ep(s.common_from) })}</p>}
+          {first && <p className="text-xs text-muted-foreground">{t("history.first_line", { region: name, id: first.id, group: first.group, year: yearLabel(first.year, t, lng) })}</p>}
+          {region !== WORLD && world?.first && world.first.id !== first?.id && (
+            <p className="text-xs text-muted-foreground">{t("history.first_any_line", { id: world.first.id, group: world.first.group, year: yearLabel(world.first.year, t, lng) })}</p>
           )}
-          <p className="text-xs text-muted-foreground">{t("history.people_line", { iberia: formatNumber(a.iberia_n, lng), total: formatNumber(a.total_n, lng) })}</p>
-          <Reasons reasons={v.aadr_reasons} v={v} />
+          <p className="text-xs text-muted-foreground">
+            {region === WORLD ? t("history.people_line_world", { total: formatNumber(a.total_n, lng) }) : t("history.people_line", { region: name, n: formatNumber(s?.n ?? 0, lng), total: formatNumber(a.total_n, lng) })}
+          </p>
+          <Reasons reasons={s?.reasons ?? []} s={s} region={region} />
           <Button variant="link" size="sm" className="no-print h-auto px-0" onClick={() => onGlobe(v.id)}>
             <Globe2 /> {t("history.see_globe")}
           </Button>
@@ -352,16 +457,23 @@ function AadrCard({ v, report, onGlobe }: { v: HistoryVariant; report: HistoryRe
   );
 }
 
-/// Frequency of the allele by period: one line per region, the peninsula thicker.
-function FrequencyChart({ v, report }: { v: HistoryVariant; report: HistoryReport }) {
+/// Frequency of the allele by period: one line per region with data. The reference region is
+/// drawn thick in the accent colour and the world in grey; the other regions are in the legend,
+/// off at first, and thin when turned on.
+function FrequencyChart({ v, report, region }: { v: HistoryVariant; report: HistoryReport; region: string }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const epochs = report.epochs ?? [];
-  const regions = report.regions ?? [];
+  const epochs = report.epochs;
+  const inPrint = React.useContext(InPrint);
   const build = React.useCallback(
     (c: ChartTheme) => {
+      const print = c.print || inPrint;
+      const dark = !print && !!window.matchMedia?.("(prefers-color-scheme: dark)").matches;
       const cells = v.aadr?.cells ?? [];
-      const series = regions
+      const selected: Record<string, boolean> = {};
+      // The reference region and the world first, so they lead the legend.
+      const order = [...new Set([region, WORLD, ...report.regions])];
+      const series = order
         .map((reg) => {
           const data = epochs.map((e) => {
             const cell = cells.find((x) => x.region === reg && x.epoch === e.id);
@@ -369,26 +481,47 @@ function FrequencyChart({ v, report }: { v: HistoryVariant; report: HistoryRepor
             return cell && cell.n >= 3 ? { value: Math.round(cell.freq * 1000) / 10, n: cell.n, low: cell.low, high: cell.high } : null;
           });
           if (!data.some(Boolean)) return null;
-          const main = reg === "iberia";
-          const colour = REGION_COLOURS[reg];
+          const main = reg === region;
+          const isWorld = reg === WORLD;
+          const name = regionName(reg, t);
+          selected[name] = main || isWorld;
+          const style = lineStyleOf(reg, dark);
+          const colour = main ? c.you : isWorld ? c.muted : style.color;
           return {
             type: "line",
-            name: t(`history.region.${reg}`),
-            data: data.map((d) => (d ? { value: d.value, n: d.n, low: d.low, high: d.high } : null)),
+            name,
+            data,
             connectNulls: true,
-            symbolSize: main ? 7 : 4,
-            z: main ? 10 : 2,
-            lineStyle: { width: main ? 3.5 : 1.3, color: colour, opacity: main ? 1 : 0.75 },
+            symbol: isWorld ? "emptyCircle" : style.symbol,
+            symbolSize: main ? 8 : isWorld ? 6 : 5,
+            z: main ? 10 : isWorld ? 6 : 2,
+            lineStyle: { width: main ? 3.5 : isWorld ? 2.5 : 1.3, color: colour, type: main || isWorld ? "solid" : style.type, opacity: main || isWorld ? 1 : 0.8 },
             itemStyle: { color: colour },
             emphasis: { focus: "series" },
           };
         })
         .filter(Boolean);
-      const eur = v.today?.populations?.find((p) => p[0] === "IBS");
-      const today = eur ? eur[1] : v.today?.continents?.find((x) => x[0] === "EUR")?.[1];
+      const today = v.today?.by_region.find((x) => x.region === region);
+      const todayName = t("history.today_series", { region: regionName(region, t) });
+      if (today) selected[todayName] = true;
       return {
-        grid: { left: 44, right: 16, top: 40, bottom: 56 },
-        legend: { top: 0, textStyle: { color: c.text, fontSize: 10 }, itemWidth: 14, itemHeight: 8 },
+        grid: { left: 44, right: 16, top: 56, bottom: 64 },
+        // On paper only the lines drawn are in the legend (nothing there can be turned on).
+        legend: print
+          ? { type: "plain", top: 0, selected, data: Object.keys(selected).filter((k) => selected[k]), textStyle: { color: c.text, fontSize: 10 }, itemWidth: 18, itemHeight: 8 }
+          : {
+              type: "scroll",
+              top: 0,
+              selected,
+              textStyle: { color: c.text, fontSize: 10 },
+              // The regions turned off, dim in both themes (the ECharts default is a fixed light grey).
+              inactiveColor: dark ? alpha(c.muted, 0.55) : alpha(c.muted, 0.45),
+              itemWidth: 18,
+              itemHeight: 8,
+              pageTextStyle: { color: c.muted },
+              pageIconColor: c.text,
+              pageIconInactiveColor: c.axis,
+            },
         tooltip: c.print
           ? undefined
           : {
@@ -396,7 +529,7 @@ function FrequencyChart({ v, report }: { v: HistoryVariant; report: HistoryRepor
               confine: true,
               ...c.tooltip,
               formatter: (x: { seriesName: string; dataIndex: number; data: { value: number; n: number; low: number; high: number } }) =>
-                tooltipHtml(`${x.seriesName} · ${t(`history.epoch.${epochs[x.dataIndex].id}`)}`, [
+                tooltipHtml(`${x.seriesName} · ${epochName(epochs[x.dataIndex], t, lng)}`, [
                   [t("history.chart_freq"), formatPercent(x.data.value / 100, lng, 0)],
                   [t("history.chart_interval"), `${formatPercent(x.data.low, lng, 0)} – ${formatPercent(x.data.high, lng, 0)}`],
                   [t("chart.people"), formatNumber(x.data.n, lng)],
@@ -404,7 +537,11 @@ function FrequencyChart({ v, report }: { v: HistoryVariant; report: HistoryRepor
             },
         xAxis: {
           type: "category",
-          data: epochs.map((e) => t(`history.epoch_short.${e.id}`)),
+          data: epochs.map((e) => epochShort(e, t, lng)),
+          name: t("history.axis_years_ago"),
+          nameLocation: "middle",
+          nameGap: 46,
+          nameTextStyle: { color: c.muted, fontSize: 10 },
           axisLabel: { color: c.muted, fontSize: 10, interval: 0, rotate: 30 },
           axisLine: { lineStyle: { color: c.axis } },
         },
@@ -417,18 +554,26 @@ function FrequencyChart({ v, report }: { v: HistoryVariant; report: HistoryRepor
         },
         series: [
           ...series,
-          ...(today !== undefined
+          ...(today
             ? [
                 {
                   type: "line",
-                  name: t(eur ? "history.today_ibs" : "history.today_eur"),
+                  name: todayName,
                   data: [],
                   markLine: {
                     symbol: "none",
                     silent: true,
                     lineStyle: { color: alpha(c.muted, 0.9), type: "dashed", width: 1.5 },
-                    label: { formatter: t(eur ? "history.today_ibs_short" : "history.today_eur_short", { pct: formatPercent(today, lng, 0) }), color: c.muted, fontSize: 10, position: "insideEndTop" },
-                    data: [{ yAxis: Math.round(today * 1000) / 10 }],
+                    label: {
+                      formatter:
+                        today.source === "thousand_genomes" && region !== WORLD
+                          ? t("history.today_short_continent", { pct: formatPercent(today.freq, lng, 0), continent: t(`pop.${(today.pops[0] ?? "all").toLowerCase()}`) })
+                          : t("history.today_short", { pct: formatPercent(today.freq, lng, 0) }),
+                      color: c.muted,
+                      fontSize: 10,
+                      position: "insideEndTop",
+                    },
+                    data: [{ yAxis: Math.round(today.freq * 1000) / 10 }],
                   },
                   itemStyle: { color: c.muted },
                   lineStyle: { color: c.muted, type: "dashed" },
@@ -438,26 +583,30 @@ function FrequencyChart({ v, report }: { v: HistoryVariant; report: HistoryRepor
         ],
       };
     },
-    [v, epochs, regions, lng, t],
+    [v, epochs, report.regions, region, inPrint, lng, t],
   );
   return (
     <figure className="space-y-1">
       <figcaption className="text-xs font-medium">{t("history.chart_title", { allele: v.allele })}</figcaption>
-      <EChart build={build} height={290} label={t("history.chart_title", { allele: v.allele })} className="max-w-3xl" />
-      <p className="text-xs text-muted-foreground">{t("history.chart_legend")}</p>
+      <EChart build={build} height={320} label={t("history.chart_title", { allele: v.allele })} className="max-w-3xl" />
+      <p className="text-xs text-muted-foreground">
+        {t(`history.chart_legend${region === WORLD ? "_world" : ""}${inPrint ? "_print" : ""}`, { region: regionName(region, t) })}
+      </p>
     </figure>
   );
 }
 
-/// The peninsula, period by period (also in the printed report, where the chart has no tooltips).
-function IberiaTable({ v, report }: { v: HistoryVariant; report: HistoryReport }) {
+/// The chosen region, period by period (also in the printed report, where the chart has no tooltips).
+function RegionTable({ v, report, region }: { v: HistoryVariant; report: HistoryReport; region: string }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const cells = (v.aadr?.cells ?? []).filter((c) => c.region === "iberia");
-  if (cells.length === 0) return <p className="text-xs text-muted-foreground">{t("history.no_iberia")}</p>;
+  const printing = React.useContext(InPrint);
+  const cells = (v.aadr?.cells ?? []).filter((c) => c.region === region);
+  const name = regionName(region, t);
+  if (cells.length === 0) return <p className="text-xs text-muted-foreground">{t("history.no_region", { region: name })}</p>;
   return (
-    <details className="rounded-md border p-2 text-xs" open={false}>
-      <summary className="cursor-pointer">{t("history.table_title")}</summary>
+    <details className="rounded-md border p-2 text-xs" open={printing || undefined}>
+      <summary className="cursor-pointer">{t("history.table_title", { region: name })}</summary>
       <div className="mt-1 overflow-x-auto">
         <table className="w-full">
           <thead>
@@ -469,13 +618,13 @@ function IberiaTable({ v, report }: { v: HistoryVariant; report: HistoryReport }
             </tr>
           </thead>
           <tbody>
-            {(report.epochs ?? []).map((e) => {
+            {report.epochs.map((e) => {
               const c = cells.find((x) => x.epoch === e.id);
               if (!c) return null;
               return (
                 <tr key={e.id} className="border-t">
                   <td className="py-0.5 pr-3">
-                    {t(`history.epoch.${e.id}`)} <span className="text-muted-foreground">({epochRange(e, t, lng)})</span>
+                    {cap(epochName(e, t, lng))} <span className="text-muted-foreground">({epochCalendar(e, t, lng)})</span>
                   </td>
                   <td className="py-0.5 pr-3">{formatPercent(c.freq, lng, 0)}</td>
                   <td className="py-0.5 pr-3">
@@ -492,9 +641,33 @@ function IberiaTable({ v, report }: { v: HistoryVariant; report: HistoryReport }
   );
 }
 
-function StudyCard({ v, onGlobe }: { v: HistoryVariant; onGlobe?: (id: string) => void }) {
+function refsText(a: HistoryArrival): string {
+  return a.references.map((r) => r.label.replace(/, [^,]+$/, "")).join("; ");
+}
+
+/// What the articles say of the arrival of the allele in one region, as a sentence.
+function arrivalSentence(a: HistoryArrival, t: TFunction, lng: string): string {
+  const base = { region: regionName(a.region, t), people: t(`history.people.${a.people}`), refs: refsText(a) };
+  if (a.people === "hunter_gatherers") return t("history.arrival_before_farming", base);
+  return a.year !== null ? t("history.arrival_line", { ...base, year: yearLabel(a.year, t, lng) }) : t("history.arrival_line_undated", base);
+}
+
+function StudyCard({ v, region, onGlobe }: { v: HistoryVariant; region: string; onGlobe?: (id: string) => void }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
+  const name = regionName(region, t);
+  const arrivals = v.arrivals ?? [];
+  const here = arrivals.filter((a) => a.region === region);
+  const others = arrivals.filter((a) => a.region !== region);
+  const first = summaryOf(v, region)?.first ?? null;
+  const score =
+    region === WORLD
+      ? arrivals.length
+        ? [...new Set(arrivals.map((a) => regionName(a.region, t)))].join(", ")
+        : t("history.arrival_none_world")
+      : here.length
+        ? here.map((a) => `${t(`history.people.${a.people}`)}${a.year !== null ? ` · ${t("history.around", { y: yearLabel(a.year, t, lng) })}` : a.people === "hunter_gatherers" ? ` · ${t("history.already_there")}` : ""}`).join("; ")
+        : t("history.arrival_unknown");
   return (
     <ResultCard
       title={v.title}
@@ -503,9 +676,9 @@ function StudyCard({ v, onGlobe }: { v: HistoryVariant; onGlobe?: (id: string) =
         <>
           <ReliabilityBadge r={v.study_reliability} />
           <Badge variant="outline">{t(`history.category.${v.category}`)}</Badge>
-          {(v.peoples ?? []).map((p) => (
-            <Badge key={p} variant="secondary">
-              {t(`history.people.${p}`)}
+          {here.map((a) => (
+            <Badge key={a.people} variant="secondary">
+              {t(`history.people.${a.people}`)}
             </Badge>
           ))}
           {v.imputed && <Badge variant="poor">{t("health.deduced")}</Badge>}
@@ -519,13 +692,31 @@ function StudyCard({ v, onGlobe }: { v: HistoryVariant; onGlobe?: (id: string) =
           genotype: v.genotype,
           zygosity: t(v.copies === 2 ? "history.zyg_two" : v.copies === 1 ? "history.zyg_one" : "history.zyg_none"),
           variant: variantText(v, lng),
-          scoreLabel: t("history.col_arrival"),
-          score: v.peoples?.length ? `${v.peoples.map((p) => t(`history.people.${p}`)).join(", ")}${v.year !== null ? ` · ${t("history.around", { y: yearLabel(v.year, t, lng) })}` : ""}` : t("history.arrival_unknown"),
+          scoreLabel: region === WORLD ? t("history.col_arrival_world") : t("history.col_arrival", { region: name }),
+          score,
         },
       ]}
       details={
         <>
           <p className="text-xs">{v.history}</p>
+          {here.map((a) => (
+            <p key={a.people} className="text-xs font-medium">
+              {arrivalSentence(a, t, lng)}
+            </p>
+          ))}
+          {region !== WORLD && here.length === 0 && (
+            <p className="text-xs">
+              {t("history.arrival_from_aadr", { region: name })}{" "}
+              {first ? t("history.arrival_first", { id: first.id, group: first.group, year: yearLabel(first.year, t, lng) }) : v.aadr?.found ? t("history.arrival_no_carrier") : t("history.arrival_not_in_aadr")}
+            </p>
+          )}
+          {(region === WORLD ? arrivals : others).length > 0 && (
+            <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+              {(region === WORLD ? arrivals : others).map((a) => (
+                <li key={`${a.region}-${a.people}`}>{arrivalSentence(a, t, lng)}</li>
+              ))}
+            </ul>
+          )}
           <p className="text-xs text-muted-foreground">{v.note}</p>
           <Reasons reasons={v.study_reasons} />
           <div className="no-print flex flex-wrap gap-x-3">
@@ -548,21 +739,69 @@ function StudyCard({ v, onGlobe }: { v: HistoryVariant; onGlobe?: (id: string) =
   );
 }
 
-function TodayCard({ v }: { v: HistoryVariant }) {
+/// Frequency of a group of populations, weighted by their people.
+function pooled(pops: HistoryTodayPop[]): { freq: number; people: number } | null {
+  const people = pops.reduce((s, p) => s + p.people, 0);
+  if (people === 0) return null;
+  return { freq: pops.reduce((s, p) => s + p.freq * p.people, 0) / people, people };
+}
+
+/// Continent of the 1000 Genomes sites table for a region (when the phased genotypes are not installed).
+const CONTINENT: Record<string, string> = {
+  iberia: "EUR",
+  british_isles: "EUR",
+  west_central_europe: "EUR",
+  north_europe: "EUR",
+  italy: "EUR",
+  balkans: "EUR",
+  east_europe: "EUR",
+  south_asia: "SAS",
+  east_asia: "EAS",
+  southeast_asia: "EAS",
+  west_central_africa: "AFR",
+  east_africa: "AFR",
+  southern_africa: "AFR",
+  central_south_america: "AMR",
+  world: "ALL",
+};
+
+/// Today, in one present-day base (1000 Genomes, HGDP or SGDP): the chosen region first.
+function TodayCard({ v, tab, region, label }: { v: HistoryVariant; tab: "thousand_genomes" | "hgdp" | "sgdp"; region: string; label: string }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const cont = v.today?.continents ?? null;
-  const pops = v.today?.populations ?? null;
-  const eur = cont?.find((x) => x[0] === "EUR")?.[1];
-  const ibs = pops?.find((x) => x[0] === "IBS")?.[1];
+  const printing = React.useContext(InPrint);
+  const source = TODAY_SOURCE[tab]!;
+  const name = regionName(region, t);
+  const pops = (v.today?.pops ?? []).filter((p) => p.source === source);
+  const here = region === WORLD ? pops : pops.filter((p) => p.region === region);
+  const total = pooled(here);
+  const cont = tab === "thousand_genomes" ? (v.today?.continents ?? null) : null;
+  const contHere = cont?.find((x) => x[0] === CONTINENT[region]);
+  const popName = (code: string) => t(`ancestry.pop.${code}`, { defaultValue: code });
+  const headline = total
+    ? t("history.today_headline", { region: name, allele: v.allele, pct: formatPercent(total.freq, lng, 0), n: formatNumber(total.people, lng), base: label })
+    : contHere
+      ? t("history.today_headline_continent", { region: name, allele: v.allele, pct: formatPercent(contHere[1], lng, 0), continent: t(`pop.${contHere[0].toLowerCase()}`) })
+      : t("history.today_none", { region: name, base: label });
+  // Every population of the base, the chosen region's first, then in the order of the regions.
+  const order = (p: HistoryTodayPop) => (p.region === region ? -1 : p.region ? WORLD_REGIONS.findIndex((r) => r.id === p.region) : 99);
+  const sorted = [...pops].sort((a, b) => order(a) - order(b) || a.code.localeCompare(b.code));
   return (
     <ResultCard
       title={v.title}
       genes={[v.gene]}
-      headline={ibs !== undefined ? t("history.today_headline_ibs", { allele: v.allele, pct: formatPercent(ibs, lng, 0) }) : eur !== undefined ? t("history.today_headline_eur", { allele: v.allele, pct: formatPercent(eur, lng, 0) }) : t("history.allele_of", { allele: v.allele, rsid: v.rsid })}
+      headline={headline}
       rows={[{ genotype: v.genotype, variant: variantText(v, lng), scoreLabel: t("history.col_allele"), score: v.allele }]}
       details={
         <>
+          {region !== WORLD && here.length > 0 && (
+            <p className="text-xs">
+              {t("history.today_pops", {
+                region: name,
+                list: here.map((p) => t("history.today_pop_item", { pop: popName(p.code), pct: formatPercent(p.freq, lng, 0), n: formatNumber(p.people, lng) })).join("; "),
+              })}
+            </p>
+          )}
           {cont && (
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
@@ -587,14 +826,36 @@ function TodayCard({ v }: { v: HistoryVariant }) {
               </table>
             </div>
           )}
-          {pops && pops.length > 0 && (
-            <p className="text-xs">
-              {t("history.today_pops", {
-                list: pops.map(([p, f, n]) => t("history.today_pop_item", { pop: t(`history.kg_pop.${p}`, { defaultValue: p }), pct: formatPercent(f, lng, 0), n: formatNumber(n, lng) })).join("; "),
-              })}
-            </p>
+          {sorted.length > 0 && (
+            <details className="rounded-md border p-2 text-xs" open={printing || undefined}>
+              <summary className="cursor-pointer">{t("history.today_all", { base: label, n: sorted.length })}</summary>
+              <div className="mt-1 overflow-x-auto">
+                <table className="w-full">
+                  <thead>
+                    <tr className="text-left text-muted-foreground">
+                      <th className="py-0.5 pr-3 font-normal">{t("history.col_population")}</th>
+                      <th className="py-0.5 pr-3 font-normal">{t("history.col_region")}</th>
+                      <th className="py-0.5 pr-3 font-normal">{t("history.col_freq")}</th>
+                      <th className="py-0.5 pr-3 font-normal">{t("chart.people")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sorted.map((p) => (
+                      <tr key={p.code} className={`border-t ${p.region === region ? "font-medium" : ""}`}>
+                        <td className="py-0.5 pr-3">
+                          {popName(p.code)} <span className="text-muted-foreground">({p.code})</span>
+                        </td>
+                        <td className="py-0.5 pr-3">{p.region ? regionName(p.region, t) : t("history.region_mixed")}</td>
+                        <td className="py-0.5 pr-3">{formatPercent(p.freq, lng, 0)}</td>
+                        <td className="py-0.5 pr-3">{formatNumber(p.people, lng)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
           )}
-          <AlsoIn genes={[v.gene]} current="thousand_genomes" />
+          <AlsoIn genes={[v.gene]} current={tab} />
         </>
       }
     />
@@ -631,50 +892,66 @@ function GeneLocCard({ g, report }: { g: HistoryReport["genes"][number]; report:
   );
 }
 
-/// The globe: the chosen allele in each place and period of the AADR, and the arrival of the
-/// people who brought it to the peninsula according to the articles.
-function HistoryGlobe({ report, variantId, onVariant }: { report: HistoryReport; variantId: string | null; onVariant: (id: string) => void }) {
+/// The globe: the chosen allele in every place of the world with ancient genomes in the chosen
+/// period, and the arrows of the peoples who brought it to the reference region according to the
+/// articles (to every region with an article, for the whole world). It flies to the region.
+function HistoryGlobe({ report, region, variantId, onVariant }: { report: HistoryReport; region: RegionChoice; variantId: string | null; onVariant: (id: string) => void }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const variants = (report.variants ?? []).filter((v) => v.aadr?.found);
+  const variants = report.variants.filter((v) => v.aadr?.found);
   const v = variants.find((x) => x.id === variantId) ?? variants[0];
-  const epochs = report.epochs ?? [];
-  const firstWithData = epochs.find((e) => v?.aadr?.places.some((p) => p.epoch === e.id))?.id ?? epochs[0]?.id;
+  const epochs = report.epochs;
+  const placeEpoch = (p: number) => report.places[p]?.epoch;
+  const has = (id: string) => !!v?.aadr?.points.some((p) => placeEpoch(p[0]) === id);
+  // The first period with data in the region, else anywhere.
+  const inRegion = (id: string) => (v?.aadr?.cells ?? []).some((c) => c.region === region && c.epoch === id);
+  const firstWithData = epochs.find((e) => inRegion(e.id))?.id ?? epochs.find((e) => has(e.id))?.id ?? epochs[0]?.id;
   const [epoch, setEpoch] = React.useState<string | null>(null);
   const [selected, setSelected] = React.useState<string | null>(null);
   const ep = epoch ?? firstWithData ?? null;
+  const name = regionName(region, t);
   const points: GlobePoint[] = React.useMemo(() => {
     if (!v?.aadr || !ep) return [];
-    return v.aadr.places
-      .filter((p) => p.epoch === ep)
-      .map((p, i) => ({
-        id: `${ep}-${i}`,
-        lat: p.lat,
-        lon: p.lon,
-        label: `${p.groups.join(", ")}`,
-        detail: t("history.globe_point", { pct: formatPercent(p.freq, lng, 0), n: formatNumber(p.n, lng), region: t(`history.region.${p.region}`) }),
-        color: freqColour(p.freq),
-        size: 4 + Math.min(10, Math.sqrt(p.n) * 2.2),
-      }));
-  }, [v, ep, t, lng]);
-  const arcs: GlobeArc[] = React.useMemo(() => {
-    if (!v) return [];
-    return (v.peoples ?? [])
-      .filter((p) => p !== "hunter_gatherers")
-      .map((p) => {
-        const from = report.peoples?.find((x) => x.id === p)?.from ?? IBERIA;
+    return v.aadr.points
+      .filter(([p]) => report.places[p]?.epoch === ep)
+      .map(([p, n, freq]) => {
+        const place = report.places[p];
         return {
-          id: `arc-${p}`,
-          from,
-          to: IBERIA,
-          color: PEOPLE_COLOURS[p] ?? "#f97316",
-          label: t("history.globe_arc", { people: t(`history.people.${p}`), year: v.year !== null ? yearLabel(v.year, t, lng) : "?" }),
+          id: `p${p}`,
+          lat: place.lat,
+          lon: place.lon,
+          label: place.groups.join(", "),
+          detail: t("history.globe_point", { pct: formatPercent(freq, lng, 0), n: formatNumber(n, lng), region: regionName(place.region, t) }),
+          color: freqColour(freq),
+          size: 4 + Math.min(10, Math.sqrt(n) * 2.2),
         };
       });
-  }, [v, report.peoples, t, lng]);
+  }, [v, ep, report.places, t, lng]);
+  const arcs: GlobeArc[] = React.useMemo(() => {
+    if (!v) return [];
+    return (v.arrivals ?? [])
+      .filter((a) => a.people !== "hunter_gatherers" && (region === WORLD || a.region === region))
+      .map((a): GlobeArc | null => {
+        const to = worldRegion(a.region);
+        const from = report.peoples.find((x) => x.id === a.people)?.from;
+        if (!to || !from) return null;
+        return {
+          id: `arc-${a.region}-${a.people}`,
+          from,
+          to: [to.lon, to.lat],
+          color: PEOPLE_COLOURS[a.people] ?? "#f97316",
+          label: t("history.globe_arc", { people: cap(t(`history.people.${a.people}`)), region: regionName(a.region, t), year: a.year !== null ? yearLabel(a.year, t, lng) : "?" }),
+        };
+      })
+      .filter((a): a is GlobeArc => a !== null);
+  }, [v, region, report.peoples, t, lng]);
+  const centre = React.useMemo<[number, number]>(() => {
+    const r = worldRegion(region);
+    return r ? [r.lon, r.lat] : WORLD_VIEW;
+  }, [region]);
   if (!v) return null;
-  const cells = (v.aadr?.cells ?? []).filter((c) => c.epoch === ep);
-  const iberia = cells.find((c) => c.region === "iberia");
+  const e = epochs.find((x) => x.id === ep);
+  const cell = (v.aadr?.cells ?? []).find((c) => c.region === region && c.epoch === ep);
   return (
     <Card>
       <CardHeader className="pb-2">
@@ -683,8 +960,8 @@ function HistoryGlobe({ report, variantId, onVariant }: { report: HistoryReport;
           <select
             className="h-9 rounded-md border bg-background px-2 text-sm"
             value={v.id}
-            onChange={(e) => {
-              onVariant(e.target.value);
+            onChange={(ev) => {
+              onVariant(ev.target.value);
               setSelected(null);
             }}
             aria-label={t("history.globe_variant")}
@@ -696,30 +973,28 @@ function HistoryGlobe({ report, variantId, onVariant }: { report: HistoryReport;
             ))}
           </select>
         </div>
-        <div className="flex flex-wrap gap-1 pt-1" role="group" aria-label={t("history.globe_epoch")}>
-          {epochs.map((e) => {
-            const has = v.aadr?.places.some((p) => p.epoch === e.id);
-            return (
-              <button
-                key={e.id}
-                type="button"
-                aria-pressed={ep === e.id}
-                disabled={!has}
-                title={epochRange(e, t, lng)}
-                onClick={() => {
-                  setEpoch(e.id);
-                  setSelected(null);
-                }}
-                className={`rounded-md border px-2 py-1 text-xs transition-colors ${ep === e.id ? "border-primary bg-primary text-primary-foreground" : "hover:border-primary"} ${has ? "" : "opacity-40"}`}
-              >
-                {t(`history.epoch_short.${e.id}`)}
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-1 pt-1" role="group" aria-label={t("history.globe_epoch")}>
+          <span className="mr-1 text-xs text-muted-foreground">{t("history.axis_years_ago")}:</span>
+          {epochs.map((x) => (
+            <button
+              key={x.id}
+              type="button"
+              aria-pressed={ep === x.id}
+              disabled={!has(x.id)}
+              title={`${cap(epochName(x, t, lng))} (${epochCalendar(x, t, lng)})`}
+              onClick={() => {
+                setEpoch(x.id);
+                setSelected(null);
+              }}
+              className={`rounded-md border px-2 py-1 text-xs transition-colors ${ep === x.id ? "border-primary bg-primary text-primary-foreground" : "hover:border-primary"} ${has(x.id) ? "" : "opacity-40"}`}
+            >
+              {epochShort(x, t, lng)}
+            </button>
+          ))}
         </div>
       </CardHeader>
       <CardContent className="space-y-2">
-        <Globe points={points} arcs={arcs} selectedId={selected} onSelect={setSelected} height={440} center={[2, 40]} />
+        <Globe points={points} arcs={arcs} selectedId={selected} onSelect={setSelected} height={440} center={centre} />
         <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
           <span>{t("history.globe_scale")}</span>
           <span className="inline-flex items-center gap-1">
@@ -733,11 +1008,11 @@ function HistoryGlobe({ report, variantId, onVariant }: { report: HistoryReport;
             </span>
           ))}
         </div>
-        {ep && (
+        {e && (
           <p className="text-xs">
-            {iberia
-              ? t("history.globe_summary", { epoch: t(`history.epoch.${ep}`), range: epochRange(epochs.find((e) => e.id === ep)!, t, lng), pct: formatPercent(iberia.freq, lng, 0), n: formatNumber(iberia.n, lng), allele: v.allele })
-              : t("history.globe_no_iberia", { epoch: t(`history.epoch.${ep}`) })}
+            {cell
+              ? t("history.globe_summary", { epoch: cap(epochName(e, t, lng)), range: epochCalendar(e, t, lng), region: name, pct: formatPercent(cell.freq, lng, 0), n: formatNumber(cell.n, lng), allele: v.allele })
+              : t("history.globe_no_region", { epoch: cap(epochName(e, t, lng)), region: name })}
           </p>
         )}
       </CardContent>
@@ -749,28 +1024,31 @@ function HistoryGlobe({ report, variantId, onVariant }: { report: HistoryReport;
 function Coverage({ r }: { r: HistoryReport }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const total = (r.variants?.length ?? 0) + (r.unread?.length ?? 0);
+  const total = r.variants.length + r.unread.length;
   return (
     <>
       <CardHeader>
-        <CardDescription>{t("history.coverage", { read: r.variants?.length ?? 0, total })}</CardDescription>
+        <CardDescription>{t("history.coverage", { read: r.variants.length, total })}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-2 text-sm">
-        {(r.unread_titles?.length ?? 0) > 0 && <p>{t("history.coverage_unread", { list: r.unread_titles.join("; ") })}</p>}
-        <p>{t("history.coverage_aadr", { n: formatNumber(r.aadr_samples ?? 0, lng) })}</p>
+        {r.unread_titles.length > 0 && <p>{t("history.coverage_unread", { list: r.unread_titles.join("; ") })}</p>}
+        <p>{t("history.coverage_aadr", { n: formatNumber(r.aadr_samples, lng) })}</p>
+        <p>{t("history.coverage_regions")}</p>
+        <p>{t("history.coverage_today")}</p>
         <p className="font-medium">{t("history.coverage_not_ancestry")}</p>
         <p>{t("history.coverage_sampling")}</p>
         {r.chip && <p className="text-muted-foreground">{t("history.coverage_chip")}</p>}
-        {(r.imputed_positions ?? 0) > 0 && <p className="text-muted-foreground">{t("history.coverage_imputed")}</p>}
+        {r.imputed_positions > 0 && <p className="text-muted-foreground">{t("history.coverage_imputed")}</p>}
       </CardContent>
     </>
   );
 }
 
-/// The whole analysis, base by base and level by level, for printing or saving as PDF.
-function HistoryPrint({ r, label }: { r: HistoryReport; label: (t: Tab) => string }) {
+/// The whole analysis for the chosen region, base by base and level by level, for printing or
+/// saving as PDF.
+function HistoryPrint({ r, region, label }: { r: HistoryReport; region: string; label: (t: Tab) => string }) {
   const { t } = useTranslation();
-  const vs = r.variants ?? [];
+  const vs = r.variants;
   const section = (title: string, intro: string, children: React.ReactNode) => (
     <section className="space-y-3 pt-4">
       <h2 className="border-b pb-1 text-xl font-semibold">{title}</h2>
@@ -787,34 +1065,45 @@ function HistoryPrint({ r, label }: { r: HistoryReport; label: (t: Tab) => strin
     </div>
   );
   const withAadr = vs.filter((v) => v.aadr?.found);
+  const installed: Record<string, boolean> = { thousand_genomes: r.thousand_genomes_installed || r.panel_installed, hgdp: r.hgdp_installed, sgdp: r.sgdp_installed };
   return (
-    <div className="print-only space-y-4">
-      {section(
-        label("aadr"),
-        t("base_tab.aadr_history"),
-        RELIABILITY.map((rel) => {
-          const l = withAadr.filter((v) => v.aadr_reliability === rel);
-          return <React.Fragment key={rel}>{sub(t(`reliability.${rel}`), l.length, l.map((v) => <AadrCard key={v.id} v={v} report={r} onGlobe={() => {}} />))}</React.Fragment>;
-        }),
-      )}
-      {section(
-        label("studies"),
-        t("base_tab.history_studies"),
-        RELIABILITY.map((rel) => {
-          const l = vs.filter((v) => v.study_reliability === rel);
-          return <React.Fragment key={rel}>{sub(t(`reliability.${rel}`), l.length, l.map((v) => <StudyCard key={v.id} v={v} />))}</React.Fragment>;
-        }),
-      )}
-      {section(
-        label("thousand_genomes"),
-        t("base_tab.history_thousand_genomes"),
-        !r.thousand_genomes_installed && !r.panel_installed ? <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p> : vs.filter((v) => v.today).map((v) => <TodayCard key={v.id} v={v} />),
-      )}
-      {section(
-        label("genes"),
-        t("base_tab.history_genes"),
-        !r.genes_installed ? <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p> : (r.genes ?? []).map((g) => <GeneLocCard key={g.symbol} g={g} report={r} />),
-      )}
-    </div>
+    <InPrint.Provider value={true}>
+      <div className="print-only space-y-4">
+        {section(
+          label("aadr"),
+          `${t("base_tab.aadr_history")} ${t("history.print_region", { region: regionName(region, t) })}`,
+          RELIABILITY.map((rel) => {
+            const l = withAadr.filter((v) => aadrReliability(v, region) === rel);
+            return <React.Fragment key={rel}>{sub(t(`reliability.${rel}`), l.length, l.map((v) => <AadrCard key={v.id} v={v} report={r} region={region} onGlobe={() => {}} />))}</React.Fragment>;
+          }),
+        )}
+        {section(
+          label("studies"),
+          t("base_tab.history_studies"),
+          RELIABILITY.map((rel) => {
+            const l = vs.filter((v) => v.study_reliability === rel);
+            return <React.Fragment key={rel}>{sub(t(`reliability.${rel}`), l.length, l.map((v) => <StudyCard key={v.id} v={v} region={region} />))}</React.Fragment>;
+          }),
+        )}
+        {(["thousand_genomes", "hgdp", "sgdp"] as const).map((tab) => (
+          <React.Fragment key={tab}>
+            {section(
+              label(tab),
+              t(`base_tab.history_${tab}`),
+              !installed[tab] ? (
+                <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+              ) : (
+                vs.filter((v) => v.today && (v.today.pops.some((p) => p.source === TODAY_SOURCE[tab]) || (tab === "thousand_genomes" && v.today.continents))).map((v) => <TodayCard key={v.id} v={v} tab={tab} region={region} label={label(tab)} />)
+              ),
+            )}
+          </React.Fragment>
+        ))}
+        {section(
+          label("genes"),
+          t("base_tab.history_genes"),
+          !r.genes_installed ? <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p> : r.genes.map((g) => <GeneLocCard key={g.symbol} g={g} report={r} />),
+        )}
+      </div>
+    </InPrint.Provider>
   );
 }

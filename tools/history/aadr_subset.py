@@ -1,11 +1,13 @@
 """Small AADR subset for developing "Your traits in history" without the 7 GB genotype file.
 
 Reads the AADR annotation (.anno), individuals (.ind) and SNPs (.snp) already downloaded, picks
-every ancient Iberian individual that passed the AADR assessment plus a capped sample of the
-other regions of `crates/dna-history/data/regions.tsv`, downloads ONLY their rows of the
-transposed genotype file (TGENO: one row per person) with HTTP range requests, and writes a
-subset in the same AADR formats with just the wanted SNPs:
+every ancient individual of one region (FULL_REGION, iberia by default) that passed the AADR
+assessment plus a capped sample of every other region and period (the world regions of
+`crates/dna-core/data/world_regions.tsv` and the periods of `crates/dna-history/src/ancient.rs`),
+downloads ONLY their rows of the transposed genotype file (TGENO: one row per person) with HTTP
+range requests, and writes a subset in the same AADR formats with just the wanted SNPs:
   subset.anno, subset.ind, subset.snp, subset.geno (TGENO, same packing).
+(With the whole AADR installed, `dump_history` can connect it instead.)
 
 Usage: python -I tools/history/aadr_subset.py <anno> <ind> <snp> <out dir> <geno url> rsid...
 """
@@ -17,23 +19,37 @@ import urllib.request
 
 anno_path, ind_path, snp_path, out, url, *rsids = sys.argv[1:]
 here = os.path.dirname(os.path.abspath(__file__))
-regions_tsv = os.path.join(here, "..", "..", "crates", "dna-history", "data", "regions.tsv")
+regions_tsv = os.path.join(here, "..", "..", "crates", "dna-core", "data", "world_regions.tsv")
 CAP = 12
+FULL = os.environ.get("FULL_REGION", "iberia")
 
-regions = []
+# Country -> [(region, conditions)], tried in order (see world_regions.tsv).
+countries = {}
 for line in open(regions_tsv, encoding="utf8"):
     if line.startswith("#") or not line.strip():
         continue
-    name, max_lon, countries = line.rstrip("\n").split("\t")
-    regions.append((name, float(max_lon) if max_lon else None, set(countries.split(";"))))
+    c = line.rstrip("\n").split("\t")
+    if c[0] == "country":
+        countries.setdefault(c[1], []).append((c[2], [x for r in c[3:] for x in r.split()]))
 
-EPOCHS = [(-1e9, -5500), (-5500, -3000), (-3000, -2200), (-2200, -900), (-900, -200), (-200, 500), (500, 711), (711, 1500), (1500, 1950)]
+# Calendar years where the periods change (the same for the whole world).
+CUTS = [-8000, -5000, -3000, -2000, -1000, 1, 1000, 1500, 1950]
 
 
-def region_of(country, lon):
-    for name, max_lon, cs in regions:
-        if country in cs and (max_lon is None or lon <= max_lon):
-            return name
+def holds(cond, lat, lon):
+    x = lat if cond.startswith("lat") else lon
+    rest = cond[3:]
+    for op in ("<=", ">=", "<", ">"):
+        if rest.startswith(op):
+            v = float(rest[len(op):])
+            return {"<=": x <= v, ">=": x >= v, "<": x < v, ">": x > v}[op]
+    raise ValueError(cond)
+
+
+def region_of(country, lat, lon):
+    for region, conds in countries.get(country, []):
+        if all(holds(c, lat, lon) for c in conds):
+            return region
     return None
 
 
@@ -54,12 +70,13 @@ for i, l in enumerate(rows):
         continue
     if bp <= 0:
         continue
-    reg = region_of(c[16], lon)
-    if reg is None:
+    reg = region_of(c[16], lat, lon)
+    # Older than 50,000 years: Neanderthals and Denisovans (see crates/dna-history/src/aadr.rs).
+    if reg is None or bp > 50000:
         continue
     year = 1950 - bp
-    ep = next(k for k, (a, b) in enumerate(EPOCHS) if a <= year < b)
-    if reg == "iberia":
+    ep = next(k for k, cut in enumerate(CUTS) if year < cut)
+    if reg == FULL:
         chosen.append(i)
     else:
         key = hashlib.md5(c[0].encode()).hexdigest()
@@ -68,7 +85,7 @@ for k, v in cells.items():
     v.sort()
     chosen.extend(i for _, i in v[:CAP])
 chosen.sort()
-print("individuals", len(chosen), "of which Iberia", sum(1 for i in chosen if region_of(rows[i].split("\t")[16], float(rows[i].split("\t")[18])) == "iberia"))
+print("individuals", len(chosen), "of which", FULL, sum(1 for i in chosen if region_of(rows[i].split("\t")[16], float(rows[i].split("\t")[17]), float(rows[i].split("\t")[18])) == FULL))
 
 snps = []
 wanted = set(rsids)

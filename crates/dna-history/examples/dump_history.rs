@@ -1,15 +1,27 @@
 //! Developer tool: the "Your traits in history" report as JSON (interface tests and
-//! screenshots), with an AADR subset in the AADR formats (`tools/history/aadr_subset.py`).
-//! cargo run -p dna-history --example dump_history -- <new data dir> <dna file> <lang> <out dir> <aadr subset dir> [bases dir]
-//! `bases dir`: a folder of processed databases to borrow 1000 Genomes (connected, not
-//! copied) and the RefSeq genes (copied) from.
-use dna_db::{Installed, Store};
+//! screenshots).
+//! cargo run -p dna-history --example dump_history -- <new data dir> <dna file> <lang> <out dir> <aadr subset dir | -> [bases dir ...]
+//! `aadr subset dir`: an AADR subset in the AADR formats (`tools/history/aadr_subset.py`),
+//! imported into the new data dir; `-` to take the AADR from a bases dir instead.
+//! `bases dir`: folders of processed databases (e.g. the default `bases` folder and the one
+//! chosen for the big ones). The AADR, 1000 Genomes, the imputation panel, HGDP, SGDP and the
+//! RefSeq genes found there are CONNECTED (read where they are, never copied or changed).
+use dna_db::Store;
 use std::path::Path;
+
+const CONNECT: [&str; 6] = ["aadr", "thousand_genomes", "imputation_panel", "hgdp", "sgdp", "genes_grch37"];
 
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let store = Store::new(&a[1]).unwrap();
-    if !store.is_current("aadr") {
+    for dir in a.iter().skip(6).map(Path::new) {
+        for id in CONNECT {
+            if !store.is_current(id) && store.connect(id, dir).is_ok() {
+                eprintln!("{id}: connected from {}", dir.display());
+            }
+        }
+    }
+    if !store.is_current("aadr") && a[5] != "-" {
         let sub = Path::new(&a[5]);
         let tmp = Path::new(&a[1]).join("downloads");
         let parts: Vec<_> = ["subset.anno", "subset.ind", "subset.snp", "subset.geno"]
@@ -25,23 +37,15 @@ fn main() {
         let src = dna_db::catalog::source("aadr").unwrap();
         dna_db::import::import(&store, src, &parts, "v66.p1 (subset)", &mut |_| {}, &|| false).unwrap();
     }
-    if let Some(bases) = a.get(6).map(Path::new) {
-        if !store.is_current("thousand_genomes") {
-            let _ = store.connect("thousand_genomes", bases);
-        }
-        if !store.is_current("genes_grch37") && bases.join("genes_grch37.sqlite").exists() {
-            std::fs::copy(bases.join("genes_grch37.sqlite"), store.db_path("genes_grch37")).unwrap();
-            let info = Installed { version: "test".into(), installed_at: dna_db::import::today(), disk_bytes: 1, rows: 1, schema: 1 };
-            store.mark_installed("genes_grch37", info).unwrap();
-        }
-    }
     let g = dna_core::Genome::open(Path::new(&a[2])).unwrap();
     let t = std::time::Instant::now();
     let r = dna_history::analyse(&g, &store, &a[3]).unwrap();
     eprintln!("history in {:.2}s", t.elapsed().as_secs_f64());
     let out = Path::new(&a[4]);
     std::fs::create_dir_all(out).unwrap();
-    std::fs::write(out.join(format!("history-{}.json", a[3])), serde_json::to_vec(&r).unwrap()).unwrap();
+    let json = serde_json::to_vec(&r).unwrap();
+    eprintln!("report: {} KB, {} places", json.len() / 1024, r.places.len());
+    std::fs::write(out.join(format!("history-{}.json", a[3])), json).unwrap();
     std::fs::write(out.join("summary.json"), serde_json::to_vec(&g.summary()).unwrap()).unwrap();
     let bases: Vec<serde_json::Value> = store
         .list()
@@ -50,24 +54,23 @@ fn main() {
         .collect();
     std::fs::write(out.join("bases.json"), serde_json::to_vec(&bases).unwrap()).unwrap();
     println!("AADR people: {}; unread: {:?}", r.aadr_samples, r.unread);
+    let show = std::env::var("REGIONS").unwrap_or_else(|_| "south_asia,iberia,world".into());
     for v in &r.variants {
         let a = v.aadr.as_ref().unwrap();
-        let iberia: Vec<String> = a.cells.iter().filter(|c| c.region == "iberia").map(|c| format!("{}:{:.2}({})", c.epoch, c.freq, c.n)).collect();
-        println!(
-            "{} {} {} copies={} study={:?} aadr={:?} {:?} first={:?} common_from={:?}\n   {}",
-            v.id,
-            v.gene,
-            v.genotype,
-            v.copies,
-            v.study_reliability,
-            v.aadr_reliability,
-            v.aadr_reasons,
-            a.first_iberia.as_ref().map(|c| (&c.id, &c.group, c.year)),
-            a.common_from,
-            iberia.join(" ")
-        );
-        if let Some(t) = &v.today {
-            println!("   today {:?} {:?}", t.continents, t.populations);
+        println!("{} {} {} copies={} study={:?} found={}", v.id, v.gene, v.genotype, v.copies, v.study_reliability, a.found);
+        for reg in show.split(',') {
+            let cells: Vec<String> = a.cells.iter().filter(|c| c.region == reg).map(|c| format!("{}:{:.2}({})", c.epoch, c.freq, c.n)).collect();
+            let s = a.region(reg);
+            let today = v.today.as_ref().and_then(|t| t.by_region.iter().find(|x| x.region == reg)).map(|x| format!("{:.2} {} {:?}", x.freq, x.source, x.people));
+            println!(
+                "   {reg}: {:?} {:?} first={:?} common_from={:?} today={:?}\n      {}",
+                s.map(|s| s.reliability),
+                s.map(|s| &s.reasons),
+                s.and_then(|s| s.first.as_ref()).map(|c| (&c.id, &c.group, c.year)),
+                s.and_then(|s| s.common_from.as_ref()),
+                today,
+                cells.join(" ")
+            );
         }
     }
 }

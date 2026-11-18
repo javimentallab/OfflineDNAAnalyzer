@@ -3,8 +3,9 @@
 //!
 //! Kept: the people of the AADR whose quality assessment passes (`Pass`, also
 //! `PROVISIONAL_PASS`; never `Questionable` or `CRITICAL`), once each (the record with most
-//! positions of every person). Present-day people stay in the list; [`crate::ancient`]
-//! leaves out everyone dated 1950 or later.
+//! positions of every person), but not the Neanderthals and Denisovans ([`archaic`]).
+//! Present-day people stay in the list; [`crate::ancient`] leaves out everyone dated 1950 or
+//! later.
 
 use crate::ancient::{AncientGenomes, AncientSample, SiteCalls};
 use dna_db::aadr::{Aadr, AadrError};
@@ -23,6 +24,13 @@ pub struct AadrGenomes {
 pub fn passes(assessment: &str) -> bool {
     let a = assessment.to_ascii_uppercase();
     a.contains("PASS") && !a.contains("CRITICAL") && !a.contains("QUESTIONABLE")
+}
+
+/// Neanderthals and Denisovans are in the AADR too, but this section follows alleles in
+/// modern humans: groups named Neanderthal, and everyone older than 50,000 years (the oldest
+/// modern human genomes are about 45,000 years old; the Denisovans of the AADR are older).
+pub fn archaic(group: &str, date_bp: Option<u32>) -> bool {
+    group.to_ascii_lowercase().contains("neanderthal") || date_bp.is_some_and(|d| d > 50_000)
 }
 
 fn base(code: u8) -> char {
@@ -45,7 +53,7 @@ impl AadrGenomes {
         // One record per person: the one with most positions among those that pass.
         let mut best: HashMap<&str, usize> = HashMap::new();
         for (i, s) in db.samples.iter().enumerate() {
-            if !passes(&s.assessment) {
+            if !passes(&s.assessment) || archaic(&s.group_id, s.date_bp) {
                 continue;
             }
             let e = best.entry(s.individual_id.as_str()).or_insert(i);

@@ -1,0 +1,29 @@
+# Who brought each allele to a world region, and when, ONLY where published articles say
+# so (the people that carried the allele, and the date that people reached the region). For
+# every other region the program shows what the AADR says instead: the oldest ancient genome
+# with the allele found there. Curated by hand for OfflineDNAAnalyzer on 18-nov-2026.
+# Columns:
+#   variant id (variants.tsv), region (crates/dna-core/data/world_regions.tsv),
+#   people (hunter_gatherers: already there before farming; farmers: the first farmers, who
+#     came from Anatolia; steppe: the herders with ancestry from the Pontic-Caspian steppe),
+#   year: about when that people reached the region (calendar year, negative = BC), empty if
+#     the articles do not date it,
+#   references (label|doi;): the article that links the allele with that people, and the one
+#     that dates the arrival.
+# Sources of the dates: Olalde et al. 2019 (Iberia: farmers around 5500 BC, steppe ancestry
+# from around 2500 BC); Haak et al. 2015 (Germany, Hungary: first farmers 8,000-7,000 years
+# ago; steppe ancestry about 4,500 years ago); Olalde et al. 2018 (Britain: steppe ancestry
+# with the Beaker complex, which spread from around 2750-2500 BC).
+herc2_eyes	iberia	hunter_gatherers		Olalde et al. 2014, Nature|10.1038/nature12960
+slc24a5_skin	iberia	farmers	-5500	Mathieson et al. 2015, Nature|10.1038/nature16152;Olalde et al. 2019, Science|10.1126/science.aav4040
+slc24a5_skin	west_central_europe	farmers	-5500	Mathieson et al. 2015, Nature|10.1038/nature16152;Haak et al. 2015, Nature|10.1038/nature14317
+slc45a2_skin	iberia	farmers	-5500	Mathieson et al. 2015, Nature|10.1038/nature16152;Olalde et al. 2019, Science|10.1126/science.aav4040
+slc45a2_skin	west_central_europe	farmers	-5500	Mathieson et al. 2015, Nature|10.1038/nature16152;Haak et al. 2015, Nature|10.1038/nature14317
+lct_lactase	west_central_europe	steppe	-2500	Irving-Pease et al. 2024, Nature|10.1038/s41586-023-06705-1;Haak et al. 2015, Nature|10.1038/nature14317
+lct_lactase	british_isles	steppe	-2500	Irving-Pease et al. 2024, Nature|10.1038/s41586-023-06705-1;Olalde et al. 2018, Nature|10.1038/nature25738
+lct_lactase	iberia	steppe	-2500	Irving-Pease et al. 2024, Nature|10.1038/s41586-023-06705-1;Olalde et al. 2019, Science|10.1126/science.aav4040
+fads1_diet	west_central_europe	farmers	-5500	Mathieson & Mathieson 2018, Molecular Biology and Evolution|10.1093/molbev/msy180;Haak et al. 2015, Nature|10.1038/nature14317
+fads1_diet	iberia	farmers	-5500	Mathieson & Mathieson 2018, Molecular Biology and Evolution|10.1093/molbev/msy180;Olalde et al. 2019, Science|10.1126/science.aav4040
+hla_drb1_1501	west_central_europe	steppe	-2500	Barrie et al. 2024, Nature|10.1038/s41586-023-06618-z;Haak et al. 2015, Nature|10.1038/nature14317
+hla_drb1_1501	british_isles	steppe	-2500	Barrie et al. 2024, Nature|10.1038/s41586-023-06618-z;Olalde et al. 2018, Nature|10.1038/nature25738
+hla_drb1_1501	iberia	steppe	-2500	Barrie et al. 2024, Nature|10.1038/s41586-023-06618-z;Olalde et al. 2019, Science|10.1126/science.aav4040

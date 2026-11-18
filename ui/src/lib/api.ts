@@ -1267,9 +1267,13 @@ export interface AncestryReport {
   references: AncestryReference[];
 }
 
-// Your traits in history: what you carry of well-studied variants, when and with whom each
-// allele reached the Iberian Peninsula (articles) and its frequency through time (AADR).
+// Your traits in history: what you carry of well-studied variants, where and when each allele
+// appeared and spread (articles), its frequency by world region and period (AADR) and today
+// (1000 Genomes, HGDP, SGDP). Every region is in the report: the page picks the reference one.
+// Reports saved before `format` 2 were centred on the Iberian Peninsula and have another shape:
+// the page only tells to analyse again (see `isWorldReport` in pages/History.tsx).
 export interface HistoryCell {
+  /// Region id, or "world".
   region: string;
   epoch: string;
   n: number;
@@ -1278,13 +1282,12 @@ export interface HistoryCell {
   high: number;
 }
 
+/// A place of the globe in one period, shared by every variant.
 export interface HistoryPlace {
   lat: number;
   lon: number;
   region: string;
   epoch: string;
-  n: number;
-  freq: number;
   groups: string[];
 }
 
@@ -1297,16 +1300,57 @@ export interface HistoryCarrier {
   copies: number;
 }
 
+/// One region (or "world") for one variant.
+export interface HistoryRegionSummary {
+  region: string;
+  n: number;
+  epochs: number;
+  first: HistoryCarrier | null;
+  common_from: string | null;
+  reliability: Reliability;
+  reasons: string[];
+}
+
 export interface HistoryAncient {
   found: boolean;
   cells: HistoryCell[];
-  places: HistoryPlace[];
-  iberia_n: number;
+  /// [index in HistoryReport.places, people with data, frequency].
+  points: [number, number, number][];
+  /// Every region (also without data) and then "world".
+  regions: HistoryRegionSummary[];
   total_n: number;
-  iberia_epochs: number;
-  first_iberia: HistoryCarrier | null;
-  first_any: HistoryCarrier | null;
-  common_from: string | null;
+}
+
+export interface HistoryTodayPop {
+  /// imputation_panel (1000 Genomes), hgdp or sgdp.
+  source: string;
+  code: string;
+  region: string | null;
+  freq: number;
+  people: number;
+}
+
+export interface HistoryTodayRegion {
+  region: string;
+  /// imputation_panel, hgdp, sgdp, or thousand_genomes (a continent of the sites table).
+  source: string;
+  freq: number;
+  people: number | null;
+  pops: string[];
+}
+
+export interface HistoryToday {
+  continents: [string, number][] | null;
+  pops: HistoryTodayPop[];
+  by_region: HistoryTodayRegion[];
+}
+
+export interface HistoryArrival {
+  region: string;
+  /// hunter_gatherers, farmers or steppe.
+  people: string;
+  year: number | null;
+  references: { label: string; url: string }[];
 }
 
 export interface HistoryVariant {
@@ -1330,28 +1374,40 @@ export interface HistoryVariant {
   evidence: Reliability;
   study_reliability: Reliability;
   study_reasons: string[];
-  peoples: string[];
-  year: number | null;
   references: { label: string; url: string }[];
+  arrivals: HistoryArrival[];
   aadr: HistoryAncient | null;
-  aadr_reliability: Reliability;
-  aadr_reasons: string[];
-  today: { continents: [string, number][] | null; populations: [string, number, number][] | null } | null;
+  today: HistoryToday | null;
+}
+
+export interface HistoryEpoch {
+  id: string;
+  /// Calendar years, negative = BC; null = open.
+  start: number | null;
+  end: number | null;
+  /// Years before present: older (null = open) and younger (0 = today).
+  older: number | null;
+  younger: number;
 }
 
 export interface HistoryReport {
+  /// 2 = world regions and equal periods; missing in the reports saved before.
+  format?: number;
   chip: boolean;
   build: Build;
   imputed_positions: number;
   aadr_samples: number;
   regions: string[];
-  epochs: { id: string; start: number | null; end: number | null }[];
+  epochs: HistoryEpoch[];
   peoples: { id: string; from: [number, number] }[];
+  places: HistoryPlace[];
   variants: HistoryVariant[];
   unread: string[];
   unread_titles: string[];
   thousand_genomes_installed: boolean;
   panel_installed: boolean;
+  hgdp_installed: boolean;
+  sgdp_installed: boolean;
   genes: { symbol: string; chrom: number; start: number; end: number; variants: string[] }[];
   genes_installed: boolean;
   bases_used: { id: string; version: string }[];

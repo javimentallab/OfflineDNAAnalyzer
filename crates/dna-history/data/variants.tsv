@@ -1,28 +1,27 @@
 # Variants of "Your traits in history": well-studied variants with a visible effect whose
 # frequency through time has been followed in ancient genomes. Curated by hand for
-# OfflineDNAAnalyzer on 17-nov-2026.
+# OfflineDNAAnalyzer on 17-nov-2026; history rewritten at world scale on 18-nov-2026.
 # Positions: GRCh37 checked against the AADR 1240K SNP file (v66.p1) and the 1000 Genomes
 # phase 3 sites; GRCh38 against dbSNP. Alleles on the plus strand of GRCh37.
-# Texts (title, trait, history, note) are in texts/<language>.tsv.
+# Texts (title, trait, history, note) are in texts/<language>.tsv; who brought the allele to
+# a region, and when, where an article says so, in arrivals.tsv.
 # Columns:
 #   id, rsid, gene, chrom, pos37, pos38, reference, alternative, allele (the allele whose
 #   history is told), category (eyes|skin|hair|diet|immunity),
-#   evidence (good|fair|poor): how well the published articles establish when and with whom the
-#     allele reached Europe and Iberia: good = several ancient-DNA studies agree; fair = one
-#     study, or only partly; poor = no article dates its arrival (only its frequency in the AADR),
-#   peoples (;): who brought it, as the articles say (hunter_gatherers, farmers, steppe), empty if
-#     unknown,
-#   year: about when it reached Iberia with them (negative = BC), empty if unknown,
+#   evidence (good|fair|poor): how well the published articles establish where and when the
+#     allele appeared and how it spread: good = several ancient-DNA or population studies agree;
+#     fair = one study, or only partly; poor = no article dates it (only its frequency in the
+#     AADR),
 #   references (label|doi;).
-herc2_eyes	12913832	HERC2	15	28365618	28120472	A	G	G	eyes	good	hunter_gatherers		Olalde et al. 2014, Nature|10.1038/nature12960;Mathieson et al. 2015, Nature|10.1038/nature16152;Eiberg et al. 2008, Human Genetics|10.1007/s00439-007-0460-x
-slc24a5_skin	1426654	SLC24A5	15	48426484	48134287	A	G	A	skin	good	farmers	-5500	Olalde et al. 2014, Nature|10.1038/nature12960;Mathieson et al. 2015, Nature|10.1038/nature16152;Olalde et al. 2019, Science|10.1126/science.aav4040;Lamason et al. 2005, Science|10.1126/science.1116238
-slc45a2_skin	16891982	SLC45A2	5	33951693	33951588	C	G	G	skin	fair	farmers	-5500	Mathieson et al. 2015, Nature|10.1038/nature16152;Olalde et al. 2014, Nature|10.1038/nature12960;Irving-Pease et al. 2024, Nature|10.1038/s41586-023-06705-1
-lct_lactase	4988235	MCM6	2	136608646	135851076	G	A	A	diet	good	steppe	-2500	Mathieson et al. 2015, Nature|10.1038/nature16152;Evershed et al. 2022, Nature|10.1038/s41586-022-05010-7;Irving-Pease et al. 2024, Nature|10.1038/s41586-023-06705-1;Olalde et al. 2019, Science|10.1126/science.aav4040;Enattah et al. 2002, Nature Genetics|10.1038/ng826
-fads1_diet	174546	FADS1	11	61569830	61802358	C	T	C	diet	fair	farmers	-5500	Mathieson & Mathieson 2018, Molecular Biology and Evolution|10.1093/molbev/msy180;Mathieson et al. 2015, Nature|10.1038/nature16152
-hla_drb1_1501	3135388	HLA-DRB1	6	32413051	32445274	A	G	A	immunity	fair	steppe	-2500	Barrie et al. 2024, Nature|10.1038/s41586-023-06618-z;Olalde et al. 2019, Science|10.1126/science.aav4040
-sh2b3_immunity	3184504	SH2B3	12	111884608	111446804	T	C	T	immunity	poor			Mathieson et al. 2015, Nature|10.1038/nature16152
-tyr_skin	1042602	TYR	11	88911696	89178528	C	A	A	skin	poor			Stokowski et al. 2007, American Journal of Human Genetics|10.1086/522235;Sulem et al. 2007, Nature Genetics|10.1038/ng.2007.13
-irf4_pigment	12203592	IRF4	6	396321	396321	C	T	T	skin	poor			Praetorius et al. 2013, Cell|10.1016/j.cell.2013.10.022
-oca2_eyes	1800407	OCA2	15	28230318	27985172	C	T	T	eyes	poor			Sulem et al. 2007, Nature Genetics|10.1038/ng.2007.13
-slc24a4_eyes	12896399	SLC24A4	14	92773663	92307319	G	T	T	eyes	poor			Sulem et al. 2007, Nature Genetics|10.1038/ng.2007.13
-kitlg_blond	12821256	KITLG	12	89328335	88934558	T	C	C	hair	poor			Sulem et al. 2007, Nature Genetics|10.1038/ng.2007.13;Guenther et al. 2014, Nature Genetics|10.1038/ng.2991
+herc2_eyes	12913832	HERC2	15	28365618	28120472	A	G	G	eyes	good	Eiberg et al. 2008, Human Genetics|10.1007/s00439-007-0460-x;Olalde et al. 2014, Nature|10.1038/nature12960;Mathieson et al. 2015, Nature|10.1038/nature16152;Wilde et al. 2014, PNAS|10.1073/pnas.1316513111
+slc24a5_skin	1426654	SLC24A5	15	48426484	48134287	A	G	A	skin	good	Lamason et al. 2005, Science|10.1126/science.1116238;Basu Mallick et al. 2013, PLoS Genetics|10.1371/journal.pgen.1003912;Olalde et al. 2014, Nature|10.1038/nature12960;Mathieson et al. 2015, Nature|10.1038/nature16152;Crawford et al. 2017, Science|10.1126/science.aan8433;Haak et al. 2015, Nature|10.1038/nature14317;Olalde et al. 2019, Science|10.1126/science.aav4040
+slc45a2_skin	16891982	SLC45A2	5	33951693	33951588	C	G	G	skin	fair	Olalde et al. 2014, Nature|10.1038/nature12960;Mathieson et al. 2015, Nature|10.1038/nature16152;Wilde et al. 2014, PNAS|10.1073/pnas.1316513111;Haak et al. 2015, Nature|10.1038/nature14317;Olalde et al. 2019, Science|10.1126/science.aav4040
+lct_lactase	4988235	MCM6	2	136608646	135851076	G	A	A	diet	good	Enattah et al. 2002, Nature Genetics|10.1038/ng826;Mathieson et al. 2015, Nature|10.1038/nature16152;Irving-Pease et al. 2024, Nature|10.1038/s41586-023-06705-1;Evershed et al. 2022, Nature|10.1038/s41586-022-05010-7;Gallego Romero et al. 2012, Molecular Biology and Evolution|10.1093/molbev/msr190;Tishkoff et al. 2007, Nature Genetics|10.1038/ng1946;Haak et al. 2015, Nature|10.1038/nature14317;Olalde et al. 2018, Nature|10.1038/nature25738;Olalde et al. 2019, Science|10.1126/science.aav4040
+fads1_diet	174546	FADS1	11	61569830	61802358	C	T	C	diet	fair	Mathieson & Mathieson 2018, Molecular Biology and Evolution|10.1093/molbev/msy180;Irving-Pease et al. 2024, Nature|10.1038/s41586-023-06705-1;Mathieson et al. 2015, Nature|10.1038/nature16152;Haak et al. 2015, Nature|10.1038/nature14317;Olalde et al. 2019, Science|10.1126/science.aav4040
+hla_drb1_1501	3135388	HLA-DRB1	6	32413051	32445274	A	G	A	immunity	fair	Barrie et al. 2024, Nature|10.1038/s41586-023-06618-z;Haak et al. 2015, Nature|10.1038/nature14317;Olalde et al. 2018, Nature|10.1038/nature25738;Olalde et al. 2019, Science|10.1126/science.aav4040
+sh2b3_immunity	3184504	SH2B3	12	111884608	111446804	T	C	T	immunity	fair	Zhernakova et al. 2010, American Journal of Human Genetics|10.1016/j.ajhg.2010.05.004;Mathieson et al. 2015, Nature|10.1038/nature16152
+tyr_skin	1042602	TYR	11	88911696	89178528	C	A	A	skin	fair	Stokowski et al. 2007, American Journal of Human Genetics|10.1086/522235;Sulem et al. 2007, Nature Genetics|10.1038/ng.2007.13;Wilde et al. 2014, PNAS|10.1073/pnas.1316513111
+irf4_pigment	12203592	IRF4	6	396321	396321	C	T	T	skin	poor	Praetorius et al. 2013, Cell|10.1016/j.cell.2013.10.022
+oca2_eyes	1800407	OCA2	15	28230318	27985172	C	T	T	eyes	poor	Sulem et al. 2007, Nature Genetics|10.1038/ng.2007.13
+slc24a4_eyes	12896399	SLC24A4	14	92773663	92307319	G	T	T	eyes	poor	Sulem et al. 2007, Nature Genetics|10.1038/ng.2007.13
+kitlg_blond	12821256	KITLG	12	89328335	88934558	T	C	C	hair	poor	Sulem et al. 2007, Nature Genetics|10.1038/ng.2007.13;Guenther et al. 2014, Nature Genetics|10.1038/ng.2991
