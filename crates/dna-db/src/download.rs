@@ -114,12 +114,14 @@ pub async fn dataverse_release(c: &reqwest::Client, s: &Source) -> Result<(Strin
     parse_dataverse(files, wanted).ok_or_else(|| bad("the expected files are not in the latest version"))
 }
 
-/// Find each wanted file (by the end of its name) in a Dataverse file list.
+/// Find each wanted file (by the end of its name) in a Dataverse file list. What comes before
+/// that end is the release (`v66.p1`), without `_`: `v66.p1_compatibility_HO.aadr.PUB.anno`
+/// is not the file `_HO.aadr.PUB.anno` of release `v66.p1`.
 fn parse_dataverse(files: &[serde_json::Value], wanted: &[(&str, &str)]) -> Option<(String, Vec<(String, String)>)> {
     let mut label = String::new();
     let mut out = Vec::new();
     for (suffix, _) in wanted {
-        let f = files.iter().find(|f| f["dataFile"]["filename"].as_str().is_some_and(|n| n.ends_with(suffix)))?;
+        let f = files.iter().find(|f| f["dataFile"]["filename"].as_str().is_some_and(|n| n.strip_suffix(suffix).is_some_and(|r| !r.is_empty() && !r.contains('_'))))?;
         let name = f["dataFile"]["filename"].as_str()?;
         let id = f["dataFile"]["id"].as_u64()?;
         let md5 = f["dataFile"]["md5"].as_str().or_else(|| f["dataFile"]["checksum"]["value"].as_str()).unwrap_or("");
@@ -674,6 +676,15 @@ mod tests {
         assert_eq!(label, "v66.p1");
         assert_eq!(files, vec![(format!("{DATAVERSE_API}/access/datafile/11"), "aa".to_string()), (format!("{DATAVERSE_API}/access/datafile/13"), "cc".to_string())]);
         assert!(parse_dataverse(v.as_array().unwrap(), &[("_1240K.aadr.patch.PUB.ind", "")]).is_none());
+        // The Human Origins set, not its "compatibility" subset listed before it.
+        let v: serde_json::Value = serde_json::from_str(
+            r#"[{"dataFile":{"id":21,"filename":"v66.p1_compatibility_HO.aadr.patch.PUB.snp","md5":"x"}},
+                {"dataFile":{"id":22,"filename":"v66.p1_HO.aadr.patch.PUB.snp","md5":"y"}}]"#,
+        )
+        .unwrap();
+        let (label, files) = parse_dataverse(v.as_array().unwrap(), &[("_HO.aadr.patch.PUB.snp", "")]).unwrap();
+        assert_eq!(label, "v66.p1");
+        assert_eq!(files[0].1, "y");
     }
 
     #[test]

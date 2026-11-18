@@ -92,6 +92,8 @@ pub enum Importer {
     HgdpReference,
     /// SGDP variant set (Reich lab, PLINK) and sample list; allele counts per population.
     SgdpReference,
+    /// AADR "Human Origins" release: its present-day people and their genotypes (`aadr_ho`).
+    AadrHo,
 }
 
 impl Importer {
@@ -116,6 +118,7 @@ impl Importer {
             Importer::PhyloTree | Importer::YFull | Importer::YBrowse => 1,
             Importer::Aadr => 1,
             Importer::HgdpReference | Importer::SgdpReference => 1,
+            Importer::AadrHo => 1,
         }
     }
 
@@ -629,6 +632,27 @@ pub const SOURCES: &[Source] = &[
         language: None,
         parts: SGDP_PARTS,
     },
+    Source {
+        id: "aadr_ho",
+        kind: Kind::Populations,
+        used_in: &[Section::Ancestry],
+        later_in: &[],
+        name: "AADR Human Origins (present-day people)",
+        publisher: "Swapan Mallick and David Reich (Harvard Medical School), via Harvard Dataverse",
+        url: AADR_HO_PARTS[0],
+        md5_url: None,
+        homepage: "https://doi.org/10.7910/DVN/FFIDCW",
+        licence: "CC0 1.0 (cite the AADR and the original papers)",
+        licence_note: None,
+        approx_download_mb: 4082,
+        approx_disk_mb: 690,
+        importer: Importer::AadrHo,
+        probe: VersionProbe::Dataverse,
+        required: false,
+        build: None,
+        language: None,
+        parts: AADR_HO_PARTS,
+    },
     archaic_genome("archaic_vindija", "Vindija 33.19 Neanderthal genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", VINDIJA_PARTS, 50505),
     archaic_genome("archaic_denisova", "Denisova 3 genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", DENISOVA_PARTS, 48494),
 ];
@@ -679,16 +703,28 @@ const fn archaic_genome(id: &'static str, name: &'static str, homepage: &'static
 /// Datasets on Harvard Dataverse: source id, dataset DOI and, for each part (same order as
 /// `parts`), the end of its file name (after the release prefix such as `v66.p1_`) and the
 /// MD5 of the pinned release, used when Dataverse cannot be asked for the latest one.
-pub const DATAVERSE: &[(&str, &str, &[(&str, &str)])] = &[(
-    "aadr",
-    "doi:10.7910/DVN/FFIDCW",
-    &[
-        ("_1240K.aadr.PUB.anno", "a2db1ac16f0f3558ed66fb251e1d5c7d"),
-        ("_1240K.aadr.patch.PUB.ind", "19a434ac954bcd10dbb8dba1d1188a09"),
-        ("_1240K.aadr.patch.PUB.snp", "50f66178fc81b8aa087cc4b135317e59"),
-        ("_1240K.aadr.patch.PUB.geno", "5ea1d2675a271c81e55b8f8b08b3ff3b"),
-    ],
-)];
+pub const DATAVERSE: &[(&str, &str, &[(&str, &str)])] = &[
+    (
+        "aadr",
+        "doi:10.7910/DVN/FFIDCW",
+        &[
+            ("_1240K.aadr.PUB.anno", "a2db1ac16f0f3558ed66fb251e1d5c7d"),
+            ("_1240K.aadr.patch.PUB.ind", "19a434ac954bcd10dbb8dba1d1188a09"),
+            ("_1240K.aadr.patch.PUB.snp", "50f66178fc81b8aa087cc4b135317e59"),
+            ("_1240K.aadr.patch.PUB.geno", "5ea1d2675a271c81e55b8f8b08b3ff3b"),
+        ],
+    ),
+    (
+        "aadr_ho",
+        "doi:10.7910/DVN/FFIDCW",
+        &[
+            ("_HO.aadr.PUB.anno", "548b011b4adbcd46f0ff66b957c59c3f"),
+            ("_HO.aadr.patch.PUB.ind", "a14985ffae6dd33a00f4fd5bfefe58c5"),
+            ("_HO.aadr.patch.PUB.snp", "fbd2cfe09ec6bad794f7607768b57a3a"),
+            ("_HO.aadr.patch.PUB.geno", "9f9f0629f803835985bc38856e989995"),
+        ],
+    ),
+];
 
 /// AADR v66.p1 (Dataverse version 14.0, 8 June 2026), 1240K set: annotations, people,
 /// positions, genotypes (order used by the importer, see `aadr`).
@@ -697,6 +733,18 @@ const AADR_PARTS: &[&str] = &[
     "https://dataverse.harvard.edu/api/access/datafile/13994513",
     "https://dataverse.harvard.edu/api/access/datafile/13994514",
     "https://dataverse.harvard.edu/api/access/datafile/13994829",
+];
+
+/// AADR v66.p1, Human Origins set (584,131 positions): annotations, people, positions,
+/// genotypes (order used by the importer, see `aadr_ho`). The release also has a
+/// "compatibility_HO" set (276,725 of these positions, chosen to mix ancient capture and
+/// shotgun data with the array); it is not used: only present-day people are kept, and the
+/// full set has half as many positions again in common with a chip file.
+const AADR_HO_PARTS: &[&str] = &[
+    "https://dataverse.harvard.edu/api/access/datafile/13994528",
+    "https://dataverse.harvard.edu/api/access/datafile/13994526",
+    "https://dataverse.harvard.edu/api/access/datafile/13994527",
+    "https://dataverse.harvard.edu/api/access/datafile/13994808",
 ];
 
 /// Sprime results, one archive per population, in the order of `archaic::SPRIME_POPS`.
