@@ -23,8 +23,8 @@
 //! How precise it is (checked with people of the AADR taken out of the reference and read only
 //! at the positions of a 23andMe chip, `examples/ho_check.rs`): the person's own country comes
 //! first for Spaniards, Italians, Britons, Russians, Finns and people from outside Europe, but
-//! with a third to a half of the genome for Europeans (the rest goes to neighbours); a French
-//! or Greek person is spread among their neighbours (a population between others fits as a
+//! with a third to a half of the genome for Europeans (the rest goes to neighbours); a French,
+//! Greek or Turkish person is spread among their neighbours (a population between others fits as a
 //! mixture of them), and a well-sampled neighbour (Tuscany, 116 people) predicts a person
 //! better than a small reference of their own country (Greece, 21). Two remedies were tried
 //! and dropped: taking into account how uncertain each frequency is (no change) and pulling
