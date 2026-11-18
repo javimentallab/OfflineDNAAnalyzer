@@ -274,7 +274,57 @@ pub fn proportions(f: &[f64], k: usize, present: &[bool], g: &[u8], ranges: &[Ra
 
 /// As `proportions`, starting the EM at `start` (a nearby answer converges sooner).
 fn proportions_from(f: &[f64], k: usize, present: &[bool], g: &[u8], ranges: &[Range<usize>], start: Option<&[f64]>) -> Vec<f64> {
+    proportions_with(f, k, present, g, ranges, start, 1, TOL, LL_TOL)
+}
+
+/// The ranges of sites split into `parts` runs of about the same number of sites.
+fn split(ranges: &[Range<usize>], parts: usize) -> Vec<Vec<Range<usize>>> {
     let m: usize = ranges.iter().map(|r| r.len()).sum();
+    let per = m.div_ceil(parts.max(1)).max(1);
+    let mut out: Vec<Vec<Range<usize>>> = vec![Vec::new()];
+    let mut room = per;
+    for r in ranges {
+        let mut r = r.clone();
+        while !r.is_empty() {
+            if room == 0 {
+                out.push(Vec::new());
+                room = per;
+            }
+            let take = r.len().min(room);
+            out.last_mut().unwrap().push(r.start..r.start + take);
+            r.start += take;
+            room -= take;
+        }
+    }
+    out
+}
+
+/// One EM step from `q` over some ranges of sites: the sums for the new proportions (not yet
+/// divided by the alleles) and the log-likelihood of `q`.
+fn step_sums(f: &[f64], k: usize, g: &[u8], ranges: &[Range<usize>], q: &[f64]) -> (Vec<f64>, f64) {
+    let mut s = vec![0.0; k];
+    let mut ll = 0.0;
+    for r in ranges {
+        for j in r.clone() {
+            let fj = &f[j * k..(j + 1) * k];
+            let p: f64 = (0..k).map(|c| q[c] * fj[c]).sum::<f64>().clamp(1e-9, 1.0 - 1e-9);
+            let (x, y) = (g[j] as f64, (2 - g[j]) as f64);
+            ll += x * p.ln() + y * (1.0 - p).ln();
+            let a = x / p;
+            let b = y / (1.0 - p);
+            for c in 0..k {
+                s[c] += q[c] * (fj[c] * a + (1.0 - fj[c]) * b);
+            }
+        }
+    }
+    (s, ll)
+}
+
+/// The EM of `proportions` with its sites split among `threads`, and its own tolerances.
+#[allow(clippy::too_many_arguments)]
+fn proportions_with(f: &[f64], k: usize, present: &[bool], g: &[u8], ranges: &[Range<usize>], start: Option<&[f64]>, threads: usize, tol: f64, ll_tol: f64) -> Vec<f64> {
+    let m: usize = ranges.iter().map(|r| r.len()).sum();
+    let parts = if threads > 1 { split(ranges, threads) } else { Vec::new() };
     let np = present.iter().filter(|&&p| p).count().max(1) as f64;
     let mut q: Vec<f64> = (0..k)
         .map(|c| match (present[c], start) {
@@ -291,21 +341,21 @@ fn proportions_from(f: &[f64], k: usize, present: &[bool], g: &[u8], ranges: &[R
     }
     // One EM step from `q`: the new proportions and the log-likelihood of `q`.
     let step = |q: &[f64]| -> (Vec<f64>, f64) {
-        let mut s = vec![0.0; k];
-        let mut ll = 0.0;
-        for r in ranges {
-            for j in r.clone() {
-                let fj = &f[j * k..(j + 1) * k];
-                let p: f64 = (0..k).map(|c| q[c] * fj[c]).sum::<f64>().clamp(1e-9, 1.0 - 1e-9);
-                let (x, y) = (g[j] as f64, (2 - g[j]) as f64);
-                ll += x * p.ln() + y * (1.0 - p).ln();
-                let a = x / p;
-                let b = y / (1.0 - p);
-                for c in 0..k {
-                    s[c] += q[c] * (fj[c] * a + (1.0 - fj[c]) * b);
+        let (s, ll) = if parts.len() > 1 {
+            std::thread::scope(|sc| {
+                let hs: Vec<_> = parts.iter().map(|p| sc.spawn(move || step_sums(f, k, g, p, q))).collect();
+                let mut s = vec![0.0; k];
+                let mut ll = 0.0;
+                for h in hs {
+                    let (ps, pl) = h.join().expect("admixture thread");
+                    s.iter_mut().zip(&ps).for_each(|(a, b)| *a += b);
+                    ll += pl;
                 }
-            }
-        }
+                (s, ll)
+            })
+        } else {
+            step_sums(f, k, g, ranges, q)
+        };
         (s.iter().map(|x| x / (2.0 * m as f64)).collect(), ll)
     };
     // Accelerated as `reference` (SQUAREM); absent components stay at exactly 0.
@@ -336,7 +386,7 @@ fn proportions_from(f: &[f64], k: usize, present: &[bool], g: &[u8], ranges: &[R
         // Also done when the likelihood no longer moves: a share heading for zero creeps
         // there very slowly, and its last thousandths change nothing.
         let ll = ll1.max(llx);
-        if change < TOL || (ll - last_ll).abs() < LL_TOL {
+        if change < tol || (ll - last_ll).abs() < ll_tol {
             break;
         }
         last_ll = ll;
@@ -359,13 +409,91 @@ pub struct Estimate {
 }
 
 pub fn estimate(f: &[f64], k: usize, present: &[bool], g: &[u8], blocks: &[Range<usize>], threads: usize) -> Estimate {
-    let q = proportions(f, k, present, g, blocks);
+    estimate_jackknife(f, k, present, g, blocks, threads, false).0
+}
+
+/// The estimates without each chromosome, to give the standard error of a sum of shares
+/// (a country made of several components) as `estimate` gives that of each one.
+pub struct Jackknife {
+    /// Shares with all the chromosomes.
+    pub q: Vec<f64>,
+    /// Shares without each block.
+    pub without: Vec<Vec<f64>>,
+    /// Sites of each block.
+    pub sizes: Vec<usize>,
+}
+
+impl Jackknife {
+    /// Standard error of the sum of the shares of `members` (weighted delete-one-block
+    /// jackknife, as `estimate`).
+    pub fn se(&self, members: &[usize]) -> f64 {
+        let nb = self.sizes.len();
+        let n: f64 = self.sizes.iter().map(|&s| s as f64).sum();
+        if nb < 2 || n == 0.0 {
+            return 0.0;
+        }
+        let sum = |q: &[f64]| members.iter().map(|&c| q[c]).sum::<f64>();
+        let theta = sum(&self.q);
+        let w: Vec<f64> = self.without.iter().map(|q| sum(q)).collect();
+        let tj: f64 = nb as f64 * theta - (0..nb).map(|b| (1.0 - self.sizes[b] as f64 / n) * w[b]).sum::<f64>();
+        let var: f64 = (0..nb)
+            .map(|b| {
+                let h = n / self.sizes[b] as f64;
+                let pseudo = h * theta - (h - 1.0) * w[b];
+                (pseudo - tj).powi(2) / (h - 1.0)
+            })
+            .sum::<f64>()
+            / nb as f64;
+        var.max(0.0).sqrt()
+    }
+}
+
+/// Share below which a first rough fit leaves a component out (`estimate_jackknife` with
+/// `prune`).
+const SCREEN: f64 = 1e-3;
+
+/// As `estimate`, also giving the jackknife estimates. With `prune` (a hundred components, such as countries, of which a
+/// person has a few): a first rough fit on all of them, with the sites split among threads,
+/// keeps those of 0.1 % or more; the exact fit and the jackknife only use those (the others
+/// are 0), with tighter tolerances (a jackknife magnifies small differences between fits).
+#[allow(clippy::too_many_arguments)]
+pub fn estimate_jackknife(f: &[f64], k: usize, present: &[bool], g: &[u8], blocks: &[Range<usize>], threads: usize, prune: bool) -> (Estimate, Jackknife) {
+    if prune {
+        let m = if k == 0 { 0 } else { f.len() / k };
+        let rough = proportions_with(f, k, present, g, blocks, None, threads, 1e-4, 1e-2);
+        let mut active: Vec<usize> = (0..k).filter(|&c| present[c] && rough[c] >= SCREEN).collect();
+        if active.is_empty() {
+            active = (0..k).filter(|&c| present[c]).collect();
+        }
+        let ka = active.len();
+        let fa: Vec<f64> = (0..m).flat_map(|j| active.iter().map(move |&c| f[j * k + c])).collect();
+        let (e, j) = fit_jackknife(&fa, ka, &vec![true; ka], g, blocks, threads, threads, TOL, LL_TOL / 10.0);
+        let expand = |x: &[f64]| {
+            let mut out = vec![0.0; k];
+            for (i, &c) in active.iter().enumerate() {
+                out[c] = x[i];
+            }
+            out
+        };
+        let jack = Jackknife { q: expand(&j.q), without: j.without.iter().map(|w| expand(w)).collect(), sizes: j.sizes };
+        return (Estimate { q: expand(&e.q), se: expand(&e.se) }, jack);
+    }
+    fit_jackknife(f, k, present, g, blocks, threads, 1, TOL, LL_TOL)
+}
+
+/// The fit with all the chromosomes and without each one.
+#[allow(clippy::too_many_arguments)]
+fn fit_jackknife(f: &[f64], k: usize, present: &[bool], g: &[u8], blocks: &[Range<usize>], threads: usize, fit_threads: usize, tol: f64, ll_tol: f64) -> (Estimate, Jackknife) {
+    let q = proportions_with(f, k, present, g, blocks, None, fit_threads, tol, ll_tol);
     let n: f64 = blocks.iter().map(|b| b.len() as f64).sum();
     let nb = blocks.len();
+    let sizes: Vec<usize> = blocks.iter().map(|b| b.len()).collect();
     let mut se = vec![0.0; k];
     if nb < 2 || n == 0.0 {
-        return Estimate { q, se };
+        let jack = Jackknife { q: q.clone(), without: Vec::new(), sizes: Vec::new() };
+        return (Estimate { q, se }, jack);
     }
+    let present_jack = present;
     // Each estimate without one chromosome, in parallel, starting from the whole one.
     let next = std::sync::atomic::AtomicUsize::new(0);
     let mut without = vec![vec![0.0; k]; nb];
@@ -380,7 +508,7 @@ pub fn estimate(f: &[f64], k: usize, present: &[bool], g: &[u8], blocks: &[Range
                             break;
                         }
                         let rest: Vec<Range<usize>> = blocks.iter().enumerate().filter(|(i, _)| *i != b).map(|(_, r)| r.clone()).collect();
-                        out.push((b, proportions_from(f, k, present, g, &rest, Some(&q))));
+                        out.push((b, proportions_with(f, k, present_jack, g, &rest, Some(&q), 1, tol, ll_tol)));
                     }
                     out
                 })
@@ -391,20 +519,11 @@ pub fn estimate(f: &[f64], k: usize, present: &[bool], g: &[u8], blocks: &[Range
     for (b, x) in found {
         without[b] = x;
     }
-    for c in 0..k {
-        let theta = q[c];
-        let tj: f64 = nb as f64 * theta - (0..nb).map(|b| (1.0 - blocks[b].len() as f64 / n) * without[b][c]).sum::<f64>();
-        let var: f64 = (0..nb)
-            .map(|b| {
-                let h = n / blocks[b].len() as f64;
-                let pseudo = h * theta - (h - 1.0) * without[b][c];
-                (pseudo - tj).powi(2) / (h - 1.0)
-            })
-            .sum::<f64>()
-            / nb as f64;
-        se[c] = var.max(0.0).sqrt();
+    let jack = Jackknife { q: q.clone(), without, sizes };
+    for (c, s) in se.iter_mut().enumerate() {
+        *s = jack.se(&[c]);
     }
-    Estimate { q, se }
+    (Estimate { q, se }, jack)
 }
 
 #[cfg(test)]
@@ -439,6 +558,32 @@ mod tests {
             assert!(e.se[c] > 0.0 && e.se[c] < 0.05, "se {}", e.se[c]);
         }
         assert!((e.q.iter().sum::<f64>() - 1.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn standard_error_of_a_sum_of_components() {
+        let (k, m) = (4, 6000);
+        let mut r = Lcg(5);
+        let f: Vec<f64> = (0..m * k).map(|_| clip(0.05 + 0.9 * r.next())).collect();
+        let truth = [0.4, 0.3, 0.2, 0.1];
+        let g: Vec<u8> = (0..m)
+            .map(|j| {
+                let p: f64 = (0..k).map(|c| truth[c] * f[j * k + c]).sum();
+                (r.next() < p) as u8 + (r.next() < p) as u8
+            })
+            .collect();
+        let chrom: Vec<u8> = (0..m).map(|j| (j * 22 / m) as u8 + 1).collect();
+        let (e, jack) = estimate_jackknife(&f, k, &[true; 4], &g, &blocks(&chrom), 4, true);
+        let plain = estimate(&f, k, &[true; 4], &g, &blocks(&chrom), 4);
+        for c in 0..k {
+            // The pruned fit stops a little later (tighter tolerance).
+            assert!((e.q[c] - plain.q[c]).abs() < 1e-3 && (e.se[c] - plain.se[c]).abs() < 1e-3, "as estimate");
+            assert!((jack.se(&[c]) - e.se[c]).abs() < 1e-12);
+        }
+        // All of them add up to 1 in every estimate: no uncertainty.
+        assert!(jack.se(&[0, 1, 2, 3]) < 1e-9);
+        let pair = jack.se(&[0, 1]);
+        assert!(pair > 0.0 && pair < e.se[0] + e.se[1] + 1e-12);
     }
 
     #[test]

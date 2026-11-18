@@ -1,0 +1,534 @@
+# Ancestry by country and region: how the present-day people of the AADR Human Origins set
+# (base aadr_ho) are grouped into mixture components. Tab-separated; '#' starts a comment.
+#
+# iso      <AADR "Political Entity">  <ISO 3166-1 alpha-2 code of the country it belongs to>
+# country  <ISO>  <broad area>  <lat>  <lon>
+#     A country's own component (code = its ISO code): its people not in any region below.
+#     Broad areas as in the other references: europe, middle_east, africa, south_asia,
+#     central_asia, east_asia, siberia, america, oceania. lat/lon: where its dot goes.
+# region   <code>  <ISO>  <lat>  <lon>  <broad area or ->  <area|people>
+#     A part of a country as a component of its own. "area": a part of the territory (a region,
+#     an island); with fewer than 10 people it goes back into the country. "people": a people
+#     or community living among others (a minority, a Jewish community); it is never mixed
+#     into the country and with fewer than 5 people it is left out.
+# group    <AADR country or *>  <group label, * as wildcard>  <locality contains, or *>  <target>  [<lat> <lon>]
+#     Where the people of an AADR group go: a region code, a country ISO code, or - to leave
+#     them out. Optionally where their dot goes, when the AADR coordinates are not theirs.
+#     The first matching line wins; without one, people go to the country of their "iso" line.
+#
+# A country with fewer than 5 people is left out (listed as "very few people").
+
+# ---- AADR place names ----
+iso	Abkhazia	GE
+iso	Albania	AL
+iso	Algeria	DZ
+iso	Angola	AO
+iso	Armenia	AM
+iso	Australia	AU
+iso	Azerbaijan	AZ
+iso	Bangladesh	BD
+iso	Barbados	BB
+iso	Belarus	BY
+iso	Bolivia	BO
+iso	Bosnia-Herzegovina	BA
+iso	Brazil	BR
+iso	Brunei	BN
+iso	Bulgaria	BG
+iso	Cambodia	KH
+iso	Cameroon	CM
+iso	Canada	CA
+iso	Central African Republic	CF
+iso	China	CN
+iso	Colombia	CO
+iso	Congo	CD
+iso	Croatia	HR
+iso	Cyprus	CY
+iso	Czechia	CZ
+iso	Egypt	EG
+iso	Eritrea	ER
+iso	Estonia	EE
+iso	Ethiopia	ET
+iso	Federated States of Micronesia	FM
+iso	Finland	FI
+iso	France	FR
+iso	Gambia	GM
+iso	Georgia	GE
+iso	Greece	GR
+iso	Hungary	HU
+iso	Iceland	IS
+iso	India	IN
+iso	Iran	IR
+iso	Iraq	IQ
+iso	Israel	IL
+iso	Italy	IT
+iso	Japan	JP
+iso	Jordan	JO
+iso	Kazakhstan	KZ
+iso	Kenya	KE
+iso	Kyrgyzstan	KG
+iso	Laos	LA
+iso	Lebanon	LB
+iso	Lesotho	LS
+iso	Libya	LY
+iso	Lithuania	LT
+iso	Malawi	MW
+iso	Malaysia	MY
+iso	Malta	MT
+iso	Mexico	MX
+iso	Moldova	MD
+iso	Mongolia	MN
+iso	Montenegro	ME
+iso	Morocco	MA
+iso	Myanmar	MM
+iso	Namibia	NA
+iso	Nepal	NP
+iso	New Zealand	NZ
+iso	Nigeria	NG
+iso	North Macedonia	MK
+iso	Norway	NO
+iso	Pakistan	PK
+iso	Palestine	PS
+iso	Papua New Guinea	PG
+iso	Peru	PE
+iso	Philippines	PH
+iso	Poland	PL
+iso	Puerto Rico	PR
+iso	Republic of Korea	KR
+iso	Romania	RO
+iso	Russia	RU
+iso	Saudi Arabia	SA
+iso	Senegal	SN
+iso	Serbia	RS
+iso	Sierra Leone	SL
+iso	Singapore	SG
+iso	South Africa	ZA
+iso	South Sudan	SS
+iso	Spain	ES
+iso	Sri Lanka	LK
+iso	Sudan	SD
+iso	Syria	SY
+iso	Taiwan	TW
+iso	Tajikistan	TJ
+iso	Tanzania	TZ
+iso	Thailand	TH
+iso	Tunisia	TN
+iso	Turkey	TR
+iso	Turkmenistan	TM
+iso	USA	US
+iso	Ukraine	UA
+iso	United Arab Emirates	AE
+iso	United Kingdom	GB
+iso	Uzbekistan	UZ
+iso	Venezuela	VE
+iso	Vietnam	VN
+iso	Yemen	YE
+
+# ---- Countries ----
+country	ES	europe	40.2	-3.7
+country	FR	europe	46.6	2.4
+country	IT	europe	42.8	12.5
+country	GB	europe	52.6	-1.6
+country	IS	europe	64.9	-18.6
+country	NO	europe	61.0	9.5
+country	FI	europe	63.0	26.0
+country	EE	europe	58.7	25.5
+country	LT	europe	55.3	23.9
+country	BY	europe	53.7	28.0
+country	PL	europe	52.1	19.4
+country	CZ	europe	49.8	15.5
+country	HU	europe	47.1	19.4
+country	UA	europe	49.0	31.4
+country	MD	europe	47.2	28.5
+country	RO	europe	45.9	25.0
+country	BG	europe	42.7	25.3
+country	RS	europe	44.0	20.9
+country	HR	europe	45.3	16.0
+country	BA	europe	44.2	17.8
+country	ME	europe	42.8	19.3
+country	MK	europe	41.6	21.7
+country	AL	europe	41.1	20.0
+country	GR	europe	39.3	22.0
+country	MT	europe	35.9	14.4
+country	CY	europe	35.0	33.2
+country	RU	europe	56.0	38.0
+country	GE	europe	42.2	43.5
+country	AM	europe	40.2	45.0
+country	AZ	europe	40.3	47.7
+country	TR	middle_east	39.0	35.0
+country	IL	middle_east	31.4	35.0
+country	PS	middle_east	31.9	35.2
+country	JO	middle_east	31.3	36.5
+country	LB	middle_east	33.9	35.8
+country	SY	middle_east	35.0	38.5
+country	IQ	middle_east	33.2	43.7
+country	IR	middle_east	32.5	53.5
+country	SA	middle_east	23.9	45.1
+country	AE	middle_east	24.0	54.2
+country	YE	middle_east	15.6	47.6
+country	EG	middle_east	26.8	30.8
+country	LY	middle_east	27.0	17.0
+country	TN	middle_east	34.0	9.5
+country	DZ	middle_east	28.0	2.6
+country	MA	middle_east	31.8	-7.1
+country	NG	africa	8.0	4.5
+country	GM	africa	13.4	-15.3
+country	SL	africa	8.5	-11.8
+country	SN	africa	14.5	-14.5
+country	KE	africa	0.2	37.9
+country	TZ	africa	-6.4	34.9
+country	MW	africa	-13.3	34.3
+country	CF	africa	3.9	17.5
+country	CD	africa	1.5	28.5
+country	CM	africa	5.7	12.4
+country	AO	africa	-12.3	17.5
+country	NA	africa	-22.0	17.1
+country	ZA	africa	-29.0	25.0
+country	LS	africa	-29.6	28.2
+country	ET	africa	9.1	40.5
+country	ER	africa	15.2	39.8
+country	SD	africa	15.5	32.5
+country	SS	africa	7.0	30.0
+country	PK	south_asia	30.0	69.3
+country	IN	south_asia	22.0	79.0
+country	BD	south_asia	23.7	90.4
+country	LK	south_asia	7.9	80.8
+country	NP	south_asia	28.4	84.1
+country	KZ	central_asia	48.0	67.0
+country	UZ	central_asia	41.4	64.6
+country	TM	central_asia	39.0	59.6
+country	TJ	central_asia	38.9	71.3
+country	KG	central_asia	41.2	74.8
+country	MN	east_asia	46.9	103.8
+country	CN	east_asia	34.0	112.0
+country	KR	east_asia	36.5	127.9
+country	JP	east_asia	36.2	138.3
+country	TW	east_asia	23.7	121.0
+country	VN	east_asia	16.0	106.5
+country	LA	east_asia	19.9	102.5
+country	TH	east_asia	15.9	100.9
+country	KH	east_asia	12.6	104.9
+country	MM	east_asia	21.9	95.9
+country	MY	east_asia	4.2	101.9
+country	SG	east_asia	1.35	103.8
+country	BN	east_asia	4.5	114.7
+country	PH	east_asia	13.0	122.0
+country	PG	oceania	-6.3	145.0
+country	AU	oceania	-25.0	134.0
+country	FM	oceania	6.9	158.2
+country	NZ	oceania	-41.0	174.0
+country	US	america	33.0	-90.0
+country	CA	america	54.0	-128.0
+country	MX	america	23.6	-102.5
+country	PR	america	18.2	-66.5
+country	BB	america	13.2	-59.5
+country	CO	america	4.6	-74.1
+country	VE	america	9.5	-72.5
+country	PE	america	-9.2	-75.0
+country	BO	america	-16.3	-63.6
+country	BR	america	-10.0	-63.0
+
+# ---- Regions, peoples and communities ----
+region	ES_catalonia	ES	41.8	1.5	-	area
+region	ES_valencia	ES	39.4	-0.5	-	area
+region	ES_balearic	ES	39.3	2.4	-	area
+region	ES_basque	ES	43.0	-2.6	-	area
+region	ES_castile_leon	ES	41.7	-4.7	-	area
+region	ES_galicia	ES	42.8	-8.0	-	area
+region	ES_andalusia	ES	37.4	-4.5	-	area
+region	ES_canary	ES	28.3	-15.8	-	area
+region	FR_basque	FR	43.2	-1.0	-	area
+region	IT_north	IT	45.4	9.9	-	area
+region	IT_tuscany	IT	43.4	11.1	-	area
+region	IT_central	IT	43.0	12.8	-	area
+region	IT_south	IT	40.4	16.2	-	area
+region	IT_sicily	IT	37.6	14.1	-	area
+region	IT_sardinia	IT	40.1	9.0	-	area
+region	GB_orkney	GB	59.0	-3.0	-	area
+region	RU_west	RU	58.0	38.0	-	area
+region	RU_volga_ural	RU	55.0	52.0	-	area
+region	RU_caucasus	RU	43.3	45.5	-	area
+region	RU_kalmykia	RU	46.3	45.0	central_asia	people
+region	RU_siberia	RU	56.0	88.0	siberia	area
+region	RU_far_east	RU	62.0	135.0	siberia	area
+region	GE_abkhazia	GE	43.0	41.0	-	area
+region	GE_jews	GE	41.7	44.8	-	people
+region	AM_yazidi	AM	40.4	44.0	-	people
+region	TR_jews	TR	41.0	29.0	-	people
+region	PL_ashkenazi	PL	52.2	21.0	-	people
+region	IL_druze	IL	32.7	35.1	-	people
+region	IL_bedouin	IL	31.2	34.8	-	people
+region	IL_samaritan	IL	32.2	35.3	-	people
+region	IQ_assyrian	IQ	36.3	43.2	-	people
+region	IQ_jews	IQ	33.3	44.4	-	people
+region	IR_zoroastrian	IR	31.9	54.4	-	people
+region	IR_jews	IR	35.7	51.4	-	people
+region	YE_jews	YE	15.4	44.2	-	people
+region	LY_jews	LY	32.9	13.2	-	people
+region	TN_jews	TN	36.8	10.2	-	people
+region	DZ_mozabite	DZ	32.5	3.7	-	people
+region	MA_saharawi	MA	27.3	-8.9	-	people
+region	MA_jews	MA	34.0	-6.8	-	people
+region	NG_esan	NG	6.7	6.2	-	people
+region	KE_swahili	KE	-2.2	40.9	-	area
+region	KE_nilotic	KE	-0.5	35.5	-	people
+region	KE_somali	KE	-0.5	39.7	-	people
+region	TZ_hadza	TZ	-3.6	35.2	-	people
+region	NA_san	NA	-19.5	20.5	-	people
+region	ZA_san	ZA	-26.5	20.5	-	people
+region	PK_punjab	PK	31.5	73.5	-	area
+region	PK_sindh	PK	25.9	68.5	-	area
+region	PK_balochistan	PK	28.0	65.0	-	area
+region	PK_kpk	PK	34.0	71.6	-	area
+region	PK_gilgit	PK	36.0	75.0	-	area
+region	PK_kalash	PK	35.7	71.7	-	people
+region	PK_hazara	PK	30.2	67.0	-	people
+region	IN_gujarat	IN	22.7	71.6	-	area
+region	IN_north	IN	27.0	80.0	-	area
+region	IN_south	IN	15.5	79.0	-	area
+region	IN_birhor	IN	23.6	85.3	-	people
+region	IN_riang	IN	23.8	91.5	-	people
+region	IN_andaman	IN	12.0	92.8	-	people
+region	IN_cochin_jews	IN	10.0	76.3	-	people
+region	UZ_dungan	UZ	41.3	69.3	east_asia	people
+region	KG_dungan	KG	42.9	74.6	east_asia	people
+region	TJ_pamir	TJ	37.5	72.5	-	area
+region	CN_north	CN	37.5	115.5	-	area
+region	CN_south	CN	25.5	116.0	-	area
+region	CN_southwest	CN	24.5	102.0	-	area
+region	CN_guangxi	CN	24.0	108.5	-	area
+region	CN_tibet	CN	31.0	92.0	-	area
+region	CN_northwest	CN	36.5	102.5	-	area
+region	CN_xinjiang	CN	42.0	84.0	central_asia	area
+region	CN_northeast	CN	46.5	125.0	-	area
+region	TH_hill	TH	19.5	99.5	-	people
+region	TH_maniq	TH	7.2	100.0	-	people
+region	PG_bougainville	PG	-6.2	155.4	-	area
+region	US_african	US	33.0	-90.0	africa	people
+region	MX_maya	MX	20.5	-88.8	-	people
+region	MX_pima	MX	29.0	-109.0	-	people
+region	MX_oaxaca	MX	17.0	-96.5	-	people
+region	MX_native_other	MX	21.5	-104.0	-	people
+region	CO_piapoco	CO	3.5	-69.5	-	people
+
+# ---- Where each group goes ----
+# Spain: regions from the locality of each person.
+group	Spain	IBS_CanaryIslands	*	ES_canary
+group	Spain	Basque	*	ES_basque
+group	Spain	Spanish_North	*	ES_basque
+group	Spain	*	Pais Vasco	ES_basque
+group	Spain	*	Catalonia	ES_catalonia
+group	Spain	*	Cataluna	ES_catalonia
+group	Spain	*	Valencian	ES_valencia
+group	Spain	*	Balearic	ES_balearic
+group	Spain	*	Baleares	ES_balearic
+group	Spain	*	Castilla y Le	ES_castile_leon
+group	Spain	*	Galicia	ES_galicia
+group	Spain	*	Andaluc	ES_andalusia
+group	Spain	*	Canary	ES_canary
+# France: the French Basque Country.
+group	France	Basque	*	FR_basque
+# Italy. 1000 Genomes TSI are Tuscans (the AADR places them in Sardinia); the HGDP Tuscans
+# are "Italy, modern 3".
+group	Italy	TSI	*	IT_tuscany	43.4	11.1
+group	Italy	Italian_North	modern 3	IT_tuscany	43.4	11.1
+group	Italy	Italian_North	*	IT_north
+group	Italy	Italian_Central	*	IT_central
+group	Italy	Italian_South	*	IT_south
+group	Italy	Sicilian	*	IT_sicily
+group	Italy	Sardinian	*	IT_sardinia
+# United Kingdom: Orkney. 1000 Genomes GBR are British from England and Scotland.
+group	United Kingdom	Orcadian	*	GB_orkney
+group	United Kingdom	GBR	*	GB	52.6	-1.6
+# Russia.
+group	Russia	Ukrainian	*	UA
+group	Russia	Armenian_Hemsheni	*	AM
+group	Russia	Russian*	*	RU_west
+group	Russia	Karelian	*	RU_west
+group	Russia	Veps	*	RU_west
+group	Russia	Bashkir	*	RU_volga_ural
+group	Russia	Tatar_Kazan	*	RU_volga_ural
+group	Russia	Tatar_Mishar	*	RU_volga_ural
+group	Russia	Tatar_Volga	*	RU_volga_ural
+group	Russia	Tatar_Astrakhan	*	RU_volga_ural
+group	Russia	Chuvash	*	RU_volga_ural
+group	Russia	Mordovian	*	RU_volga_ural
+group	Russia	Udmurt	*	RU_volga_ural
+group	Russia	Mari	*	RU_volga_ural
+group	Russia	Komi*	*	RU_volga_ural
+group	Russia	Besermyan	*	RU_volga_ural
+group	Russia	Kalmyk	*	RU_kalmykia
+group	Russia	Adygei	*	RU_caucasus
+group	Russia	Circassian	*	RU_caucasus
+group	Russia	Kabardinian	*	RU_caucasus
+group	Russia	Abazin	*	RU_caucasus
+group	Russia	Ossetian	*	RU_caucasus
+group	Russia	Ingushian	*	RU_caucasus
+group	Russia	Chechen	*	RU_caucasus
+group	Russia	Balkar	*	RU_caucasus
+group	Russia	Karachai	*	RU_caucasus
+group	Russia	Avar	*	RU_caucasus
+group	Russia	Lak	*	RU_caucasus
+group	Russia	Lezgin	*	RU_caucasus
+group	Russia	Tabasaran	*	RU_caucasus
+group	Russia	Darginian	*	RU_caucasus
+group	Russia	Kaitag	*	RU_caucasus
+group	Russia	Kubachinian	*	RU_caucasus
+group	Russia	Kumyk	*	RU_caucasus
+group	Russia	Nogai*	*	RU_caucasus
+group	Russia	Azeri_Dagestan	*	RU_caucasus
+group	Russia	Kurd	*	RU_caucasus
+group	Russia	Yakut*	*	RU_far_east
+group	Russia	Even	*	RU_far_east
+group	Russia	Evenk_FarEast	*	RU_far_east
+group	Russia	Yukagir*	*	RU_far_east
+group	Russia	Chukchi	*	RU_far_east
+group	Russia	Koryak	*	RU_far_east
+group	Russia	Itelmen	*	RU_far_east
+group	Russia	Eskimo*	*	RU_far_east
+group	Russia	Aleut	*	RU_far_east
+group	Russia	Tlingit	*	RU_far_east
+group	Russia	Ulchi	*	RU_far_east
+group	Russia	Nanai	*	RU_far_east
+group	Russia	Nivh	*	RU_far_east
+group	Russia	Negidal	*	RU_far_east
+group	Russia	*	*	RU_siberia
+# Caucasus, Turkey and the Near East.
+group	Abkhazia	*	*	GE_abkhazia
+group	*	Jew_Georgian	*	GE_jews
+group	Turkey	Georgian	*	GE
+group	*	Ezid	*	AM_yazidi
+group	*	Ain_Touta	*	-
+group	*	Assyrian	*	IQ_assyrian
+group	*	Jew_Turkish	*	TR_jews
+group	*	Jew_Ashkenazi	*	PL_ashkenazi
+group	*	Druze	*	IL_druze
+group	*	Bedouin*	*	IL_bedouin
+group	*	Samaritan	*	IL_samaritan
+group	*	Palestinian	*	PS
+group	*	Jew_Iraqi	*	IQ_jews
+group	*	Iranian_Zoroastrian	*	IR_zoroastrian
+group	*	Jew_Iranian	*	IR_jews
+group	*	Jew_Yemenite	*	YE_jews
+group	*	Jew_Libyan	*	LY_jews
+group	*	Jew_Tunisian	*	TN_jews
+group	*	Mozabite	*	DZ_mozabite
+group	*	Saharawi	*	MA_saharawi
+group	*	Jew_Moroccan	*	MA_jews
+# Africa.
+group	Nigeria	ESN	*	NG_esan
+group	Kenya	*Bajun*	*	KE_swahili
+group	Kenya	Jomvu_*	*	KE_swahili
+group	Kenya	Pate_*	*	KE_swahili
+group	Kenya	Siyu_*	*	KE_swahili
+group	Kenya	Wasini_*	*	KE_swahili
+group	Kenya	Luo	*	KE_nilotic
+group	Kenya	Masai	*	KE_nilotic
+group	Kenya	*Somali	*	KE_somali
+group	*	Hadza*	*	TZ_hadza
+group	*	Ju_hoan*	*	NA_san
+group	*	Khomani*	*	ZA_san
+group	*	BantuSA	*	ZA
+group	Congo	Kongo	*	-
+# South and Central Asia.
+group	Pakistan	PJL	*	PK_punjab
+group	Pakistan	Punjabi	*	PK_punjab
+group	Pakistan	Sindhi*	*	PK_sindh
+group	Pakistan	Balochi	*	PK_balochistan
+group	Pakistan	Brahui	*	PK_balochistan
+group	Pakistan	Makrani	*	PK_balochistan
+group	Pakistan	Pathan	*	PK_kpk
+group	Pakistan	Burusho	*	PK_gilgit
+group	Pakistan	Balti	*	PK_gilgit
+group	Pakistan	Kalash	*	PK_kalash
+group	Pakistan	Hazara	*	PK_hazara
+group	USA	GIH	*	IN_gujarat	22.7	71.6
+group	USA	Gujarati*	*	IN_gujarat	22.7	71.6
+group	India	ITU	*	IN_south	16.5	79.5
+group	India	VLR	*	IN_south	10.8	78.7
+group	India	ILA	*	IN_south	12.5	79.5
+group	India	Irula	*	IN_south
+group	India	Brahmin	*	IN_south
+group	India	Kapu	*	IN_south
+group	India	Madiga	*	IN_south
+group	India	Mala	*	IN_south
+group	India	Yadava	*	IN_south
+group	India	Khonda_Dora	*	IN_south
+group	India	RAJ	*	IN_north	26.9	75.8
+group	India	UBR	*	IN_north	26.8	80.9
+group	India	PUN	*	IN_north	30.9	75.8
+group	India	BIR	*	IN_birhor	23.6	85.3
+group	India	RIA	*	IN_riang	23.8	91.5
+group	India	ONG	*	IN_andaman	10.7	92.5
+group	India	JAR	*	IN_andaman	12.0	92.8
+group	*	Jew_Cochin	*	IN_cochin_jews
+group	India	Sherpa	*	NP
+group	Uzbekistan	Turkmen	*	TM
+group	Uzbekistan	Dungan	*	UZ_dungan
+group	Kyrgyzstan	Dungan	*	KG_dungan
+group	Tajikistan	Kyrgyz_Tajikistan	*	KG
+group	Tajikistan	Tajik_Pamiri	*	TJ_pamir
+# East Asia. China by province or people; the HGDP Han of unknown province stay in China.
+group	China	CHB	*	CN_north	39.9	116.4
+group	China	Han	Shandong	CN_north
+group	China	Han	Shanxi	CN_north
+group	China	Han	Henan	CN_north
+group	China	CHS	*	CN_south	26.5	115.0
+group	China	Han	Guangdong	CN_south
+group	China	Han	Fujian	CN_south
+group	China	Han	Zhejiang	CN_south
+group	China	Han	Jiangsu	CN_south
+group	China	Han	Shanghai	CN_south
+group	China	Han	Hubei	CN_south
+group	China	She	*	CN_south
+group	China	Han	Sichuan	CN_southwest
+group	China	Han	Chongqing	CN_southwest
+group	China	CDX	*	CN_southwest	22.0	100.8
+group	China	Dai	*	CN_southwest
+group	China	Naxi	*	CN_southwest
+group	China	Yi	*	CN_southwest
+group	China	China_Lahu	*	CN_southwest
+group	China	Miao	*	CN_southwest
+group	China	Tujia	*	CN_southwest
+group	China	Qiang	*	CN_southwest
+group	China	Zhuang	*	CN_guangxi
+group	China	Mulam	*	CN_guangxi
+group	China	Maonan	*	CN_guangxi
+group	China	Dong	*	CN_guangxi
+group	China	Gelao	*	CN_guangxi
+group	China	Li	*	CN_guangxi
+group	China	Tibetan*	*	CN_tibet
+group	China	Uyghur	*	CN_xinjiang
+group	China	Kyrgyz_China	*	CN_xinjiang
+group	China	Kazakh_China	*	CN_xinjiang
+group	China	Tu	*	CN_northwest
+group	China	Yugur	*	CN_northwest
+group	China	Bonan	*	CN_northwest
+group	China	Salar	*	CN_northwest
+group	China	Dongxiang	*	CN_northwest
+group	China	Oroqen	*	CN_northeast
+group	China	Hezhen	*	CN_northeast
+group	China	Daur	*	CN_northeast
+group	China	Xibo	*	CN_northeast
+group	China	Mongola	*	CN_northeast
+group	Thailand	Akha	*	TH_hill
+group	Thailand	Hmong	*	TH_hill
+group	Thailand	Karen*	*	TH_hill
+group	Thailand	Lawa	*	TH_hill
+group	Thailand	Htin_Mal	*	TH_hill
+group	Thailand	Mlabri	*	TH_hill
+group	Thailand	Maniq	*	TH_maniq
+group	Papua New Guinea	Nasioi	*	PG_bougainville
+# America. CEU are people of Utah of northern and western European origin (no single country).
+group	USA	CEU	*	-
+group	USA	Hawaiian	*	-
+group	USA	MXL	*	MX	19.4	-99.1
+group	USA	ASW	*	US_african
+group	USA	AfricanAmericans	*	US_african
+group	*	Mayan	*	MX_maya
+group	*	Pima	*	MX_pima
+group	*	Mixe	*	MX_oaxaca
+group	*	Mixtec	*	MX_oaxaca
+group	*	*Zapotec	*	MX_oaxaca
+group	*	Nahua	*	MX_native_other
+group	*	Huichol	*	MX_native_other
+group	*	Piapoco	*	CO_piapoco

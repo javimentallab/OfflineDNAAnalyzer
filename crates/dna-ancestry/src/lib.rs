@@ -1,9 +1,11 @@
 //! Present-day ancestry: what part of the file resembles each group of reference
-//! populations (a mixture), and which populations it resembles most, against three public
+//! populations (a mixture), and which populations it resembles most, against four public
 //! references analysed separately, each with its own populations:
 //! - 1000 Genomes (2,504 people, 26 populations; the phased genotypes of the imputation panel),
 //! - HGDP (929 genomes, 54 populations; Bergström et al. 2020),
-//! - SGDP (279 public genomes, 130 populations; Mallick et al. 2016).
+//! - SGDP (279 public genomes, 130 populations; Mallick et al. 2016),
+//! - the present-day people of the AADR Human Origins set (about 6,800 people of some 100
+//!   countries), whose components are countries and regions (`ho`).
 //!
 //! Mixture: supervised admixture (`admix`) with the components of `refs` (groups of close
 //! populations with enough people), its uncertainty by a jackknife over chromosomes.
@@ -19,12 +21,13 @@
 //! mixture towards whichever populations carry it).
 //!
 //! What it cannot say: resemblance is not origin, the references sample a few places per
-//! country, and within a country such as Spain the regions differ too little for a chip
-//! and these references to tell them apart (the only Spanish samples are 107 people of 1000
-//! Genomes from unstated regions, the Basques of HGDP and two Spaniards and two Basques of
-//! SGDP).
+//! country, and neighbouring countries (and the regions of one) differ very little: in 1000
+//! Genomes, HGDP and SGDP Spain is 107 people of 1000 Genomes from unstated regions, the
+//! Basques of HGDP and two Spaniards and two Basques of SGDP; the AADR has some 280 people of
+//! Spain with their region, still a few dozen per region at most.
 
 pub mod admix;
+pub mod ho;
 pub mod refs;
 
 use dna_core::{Allele, Build, Chrom, Genome, Genotype, Sex};
@@ -32,6 +35,7 @@ use dna_db::ancref;
 use dna_db::panel::{bit, Panel};
 use dna_db::Store;
 use refs::CompDef;
+pub use ho::{CountryShare, FewPeople};
 use serde::Serialize;
 use std::collections::HashMap;
 use std::path::Path;
@@ -73,7 +77,7 @@ pub struct BaseUse {
 /// Your share of one group of reference populations.
 #[derive(Clone, Debug, Serialize)]
 pub struct Component {
-    pub code: &'static str,
+    pub code: String,
     pub continent: &'static str,
     /// Its populations (codes of the reference).
     pub pops: Vec<String>,
@@ -90,13 +94,22 @@ pub struct Component {
     pub lon: Option<f64>,
     pub reliability: Reliability,
     pub reasons: Vec<&'static str>,
+    /// AADR Human Origins: ISO 3166-1 alpha-2 code of its country.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub country: Option<String>,
+    /// AADR Human Origins: `country`, `area` (a region) or `people` (living among others).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<&'static str>,
+    /// AADR Human Origins: region of the world (`dna_core::world`) it lies in.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub world_region: Option<&'static str>,
 }
 
 /// How much one reference population resembles the file.
 #[derive(Clone, Debug, Serialize)]
 pub struct Population {
     pub code: String,
-    pub component: Option<&'static str>,
+    pub component: Option<String>,
     pub continent: &'static str,
     /// Region named by the reference.
     pub region: String,
@@ -111,6 +124,12 @@ pub struct Population {
     pub mixed: bool,
     pub reliability: Reliability,
     pub reasons: Vec<&'static str>,
+    /// AADR Human Origins: the AADR group label (the code is `<label>@<component>`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub label: Option<String>,
+    /// AADR Human Origins: ISO code of its country.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub country: Option<String>,
 }
 
 /// The analysis against one reference.
@@ -130,6 +149,12 @@ pub struct RefReport {
     pub components: Vec<Component>,
     /// Every population, the most alike first.
     pub populations: Vec<Population>,
+    /// AADR Human Origins: your share of each country (its components added up).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub countries: Option<Vec<CountryShare>>,
+    /// AADR Human Origins: countries and peoples left out for having too few people.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub few: Option<Vec<FewPeople>>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -172,8 +197,14 @@ fn dosage(a: u8, b: u8, r: u8, alt: u8) -> Option<u8> {
     None
 }
 
-/// Your genotypes on GRCh37, per autosome, sorted: position, alleles, deduced.
-type UserSites = HashMap<u8, Vec<(u32, u8, u8, bool)>>;
+/// Your genotypes on GRCh37, per autosome, sorted: position, alleles (A=0 C=1 G=2 T=3),
+/// deduced.
+pub type UserSites = HashMap<u8, Vec<(u32, u8, u8, bool)>>;
+
+/// The genotypes of a file as the analysis reads them (for developer tools).
+pub fn genome_sites(g: &Genome, store: &Store) -> Result<UserSites, AncestryError> {
+    user_sites(g, store)
+}
 
 fn user_sites(g: &Genome, store: &Store) -> Result<UserSites, AncestryError> {
     let lift = match g.build {
@@ -211,11 +242,11 @@ fn user_sites(g: &Genome, store: &Store) -> Result<UserSites, AncestryError> {
 /// Positions to use on one chromosome: reference index, your copies of its alt allele and
 /// whether deduced. Read positions first, one every `SPACING` bases; deduced ones only
 /// where no chosen position is that close. `find` gives the reference site at a position.
-fn select(user: &[(u32, u8, u8, bool)], deduced_ok: impl Fn(u32) -> bool, find: impl Fn(u32) -> Option<(usize, u8, u8)>) -> Vec<(usize, u8, bool)> {
+fn select(user: &[(u32, u8, u8, bool)], spacing: u32, deduced_ok: impl Fn(u32) -> bool, find: impl Fn(u32) -> Option<(usize, u8, u8)>) -> Vec<(usize, u8, bool)> {
     let mut chosen: Vec<(u32, usize, u8, bool)> = Vec::new();
     let mut last: Option<u32> = None;
     for &(pos, a, b, deduced) in user {
-        if deduced || last.is_some_and(|l| pos < l + SPACING) {
+        if deduced || last.is_some_and(|l| pos < l + spacing) {
             continue;
         }
         if let Some((k, r, alt)) = find(pos)
@@ -229,11 +260,11 @@ fn select(user: &[(u32, u8, u8, bool)], deduced_ok: impl Fn(u32) -> bool, find: 
     let mut extra: Vec<(u32, usize, u8, bool)> = Vec::new();
     let mut last: Option<u32> = None;
     for &(pos, a, b, deduced) in user {
-        if !deduced || last.is_some_and(|l| pos < l + SPACING) || !deduced_ok(pos) {
+        if !deduced || last.is_some_and(|l| pos < l + spacing) || !deduced_ok(pos) {
             continue;
         }
         let i = read_pos.partition_point(|&p| p < pos);
-        let near = |j: usize| read_pos.get(j).is_some_and(|&p| p.abs_diff(pos) < SPACING);
+        let near = |j: usize| read_pos.get(j).is_some_and(|&p| p.abs_diff(pos) < spacing);
         if near(i) || (i > 0 && near(i - 1)) {
             continue;
         }
@@ -283,7 +314,7 @@ struct KgPeople {
 }
 
 /// Where a deduced position may be used (see the module notes); None = nowhere.
-type DeducedOk<'a> = Option<&'a dna_impute::Sites>;
+pub type DeducedOk<'a> = Option<&'a dna_impute::Sites>;
 
 fn kg_chromosome(dir: &Path, chrom: u8, user: &[(u32, u8, u8, bool)], ok: DeducedOk, people: &KgPeople, n_pops: usize) -> std::io::Result<Gathered> {
     let mut out = Gathered::default();
@@ -295,7 +326,7 @@ fn kg_chromosome(dir: &Path, chrom: u8, user: &[(u32, u8, u8, bool)], ok: Deduce
         return Err(std::io::Error::new(std::io::ErrorKind::InvalidData, "the imputation panel does not have the 2,504 people of 1000 Genomes"));
     }
     let sites = &panel.sites;
-    let chosen = select(user, |pos| ok.is_some_and(|s| s.contains(chrom, pos)), |pos| {
+    let chosen = select(user, SPACING, |pos| ok.is_some_and(|s| s.contains(chrom, pos)), |pos| {
         let k = sites.partition_point(|s| s.pos < pos);
         let s = sites.get(k)?;
         if s.pos != pos || sites.get(k + 1).is_some_and(|x| x.pos == pos) || complement(s.reference) == s.alt || !(MIN_MAF..=1.0 - MIN_MAF).contains(&s.af) {
@@ -334,7 +365,7 @@ fn ref_chromosome(dir: &Path, chrom: u8, user: &[(u32, u8, u8, bool)], ok: Deduc
         return Err(std::io::Error::new(std::io::ErrorKind::InvalidData, "population list and genotypes do not match"));
     }
     let sites = &r.sites;
-    let chosen = select(user, |pos| ok.is_some_and(|s| s.contains(chrom, pos)), |pos| {
+    let chosen = select(user, SPACING, |pos| ok.is_some_and(|s| s.contains(chrom, pos)), |pos| {
         let k = sites.partition_point(|s| s.pos < pos);
         let s = sites.get(k)?;
         (s.pos == pos).then_some((k, s.reference, s.alt))
@@ -403,7 +434,21 @@ fn mean(v: impl Iterator<Item = f64>) -> Option<f64> {
     (n > 0).then(|| s / n as f64)
 }
 
-/// The mixture and the closest populations from what was gathered.
+/// A mixture component as the analysis sees it.
+pub(crate) struct CompSpec {
+    code: String,
+    continent: &'static str,
+    /// Its populations, as listed in the report.
+    pops: Vec<String>,
+    country: Option<String>,
+    kind: Option<&'static str>,
+    world_region: Option<&'static str>,
+    /// Where its dot goes; otherwise the middle of its populations.
+    place: Option<(f64, f64)>,
+}
+
+/// The mixture and the closest populations from what was gathered, with the components of
+/// one of the fixed references (`refs`).
 fn analyse_reference(
     id: &'static str,
     tab: &'static str,
@@ -414,10 +459,34 @@ fn analyse_reference(
     free: Option<(&'static str, &[&str])>,
     threads: usize,
 ) -> RefReport {
+    let specs: Vec<CompSpec> = defs
+        .iter()
+        .map(|d| CompSpec { code: d.code.to_string(), continent: d.continent, pops: d.pops.iter().map(|s| s.to_string()).collect(), country: None, kind: None, world_region: None, place: None })
+        .collect();
+    let comp_of: Vec<Option<usize>> = pops.iter().map(|p| defs.iter().position(|d| d.pops.contains(&p.code.as_str()))).collect();
+    analyse_with_specs(id, tab, version, &specs, &comp_of, pops, data, free, threads, false).0
+}
+
+/// The mixture and the closest populations from what was gathered: `comp_of` gives the
+/// component of each population. With `prune` (a reference of many components), the
+/// jackknife only moves the components that are not zero, and its estimates are returned.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn analyse_with_specs(
+    id: &'static str,
+    tab: &'static str,
+    version: String,
+    defs: &[CompSpec],
+    comp_of: &[Option<usize>],
+    pops: &[PopMeta],
+    data: &Gathered,
+    free: Option<(&'static str, &[&str])>,
+    threads: usize,
+    prune: bool,
+) -> (RefReport, Option<admix::Jackknife>) {
     let m = data.len();
     let np = pops.len();
     let k = defs.len();
-    let comp_of: Vec<Option<usize>> = pops.iter().map(|p| defs.iter().position(|d| d.pops.contains(&p.code.as_str()))).collect();
+    let comp_of = comp_of.to_vec();
     let free_c = free.and_then(|(code, _)| defs.iter().position(|d| d.code == code));
     let mixed_pops: Vec<usize> = free.map(|(_, list)| (0..np).filter(|&p| list.contains(&pops[p].code.as_str())).collect()).unwrap_or_default();
     let n_mixed: usize = mixed_pops.iter().map(|&p| pops[p].samples as usize).sum();
@@ -452,7 +521,12 @@ fn analyse_reference(
     }
     let present: Vec<bool> = samples.iter().map(|&s| s > 0).collect();
     let blocks = admix::blocks(&data.chrom);
-    let est = if m > 0 { admix::estimate(&f, k, &present, &data.you, &blocks, threads) } else { admix::Estimate { q: vec![0.0; k], se: vec![0.0; k] } };
+    let (est, jack) = if m > 0 {
+        let (e, j) = admix::estimate_jackknife(&f, k, &present, &data.you, &blocks, threads, prune);
+        (e, Some(j))
+    } else {
+        (admix::Estimate { q: vec![0.0; k], se: vec![0.0; k] }, None)
+    };
     let components = (0..k)
         .map(|ci| {
             let d = &defs[ci];
@@ -463,19 +537,22 @@ fn analyse_reference(
             let (reliability, reasons) = component_reliability(q, se, low, samples[ci], m, from_mixed);
             let places: Vec<&PopMeta> = pops.iter().enumerate().filter(|(p, _)| comp_of[*p] == Some(ci) || (from_mixed && mixed_pops.contains(p))).map(|(_, x)| x).collect();
             Component {
-                code: d.code,
+                code: d.code.clone(),
                 continent: d.continent,
-                pops: if from_mixed { mixed_pops.iter().map(|&p| pops[p].code.clone()).collect() } else { d.pops.iter().map(|s| s.to_string()).collect() },
+                pops: if from_mixed { mixed_pops.iter().map(|&p| pops[p].code.clone()).collect() } else { d.pops.clone() },
                 samples: samples[ci],
                 share: q,
                 se,
                 low,
                 high,
                 from_mixed,
-                lat: mean(places.iter().filter_map(|p| p.lat)),
-                lon: mean(places.iter().filter_map(|p| p.lon)),
+                lat: d.place.map(|p| p.0).or_else(|| mean(places.iter().filter_map(|p| p.lat))),
+                lon: d.place.map(|p| p.1).or_else(|| mean(places.iter().filter_map(|p| p.lon))),
                 reliability,
                 reasons,
+                country: d.country.clone(),
+                kind: d.kind,
+                world_region: d.world_region,
             }
         })
         .collect();
@@ -500,7 +577,7 @@ fn analyse_reference(
             let (reliability, reasons) = population_reliability(pm.samples, m, pm.mixed);
             Population {
                 code: pm.code.clone(),
-                component: comp_of[p].map(|ci| defs[ci].code),
+                component: comp_of[p].map(|ci| defs[ci].code.clone()),
                 continent: pm.continent,
                 region: pm.region.clone(),
                 lat: pm.lat,
@@ -511,10 +588,12 @@ fn analyse_reference(
                 mixed: pm.mixed,
                 reliability,
                 reasons,
+                label: None,
+                country: None,
             }
         })
         .collect();
-    RefReport {
+    let report = RefReport {
         id,
         tab,
         version,
@@ -525,7 +604,10 @@ fn analyse_reference(
         people: pops.iter().map(|p| p.samples).sum(),
         components,
         populations,
-    }
+        countries: None,
+        few: None,
+    };
+    (report, jack)
 }
 
 /// Fewer positions than this: nothing is reliable.
@@ -655,7 +737,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<AncestryReport, 
 /// every deduced genotype (`dna_impute::Options::keep_reference_at`): deduced positions
 /// are used only there.
 pub fn analyse_with(g: &Genome, store: &Store, _lang: &str, kept: DeducedOk) -> Result<AncestryReport, AncestryError> {
-    let any = ["imputation_panel", "hgdp", "sgdp"].iter().any(|id| store.is_current(id));
+    let any = ["imputation_panel", "hgdp", "sgdp", "aadr_ho"].iter().any(|id| store.is_current(id));
     if !any {
         return Err(AncestryError::NoReference);
     }
@@ -669,6 +751,9 @@ pub fn analyse_with(g: &Genome, store: &Store, _lang: &str, kept: DeducedOk) -> 
         references.push(r);
     }
     if let Some(r) = analyse_ref(store, "sgdp", "sgdp", refs::SGDP, &user, kept, threads)? {
+        references.push(r);
+    }
+    if let Some(r) = ho::analyse(store, &user, kept, threads)? {
         references.push(r);
     }
     let version = |id: &str| store.installed(id).map(|i| i.version).unwrap_or_default();

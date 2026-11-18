@@ -98,11 +98,11 @@ fn nothing_installed_is_an_error() {
 fn deduced_positions_only_fill_gaps() {
     // Read at 0 and 50 kb; deduced at 10 kb (too close), 30 kb (free) and 35 kb (too close to 30).
     let user = vec![(0, 0, 2, false), (10_000, 0, 2, true), (30_000, 0, 2, true), (35_000, 0, 2, true), (50_000, 2, 2, false)];
-    let sel = select(&user, |_| true, |pos| Some((pos as usize / 1000, 0, 2)));
+    let sel = select(&user, SPACING, |_| true, |pos| Some((pos as usize / 1000, 0, 2)));
     assert_eq!(sel, vec![(0, 1, false), (30, 1, true), (50, 2, false)]);
     // Deduced positions where the imputation drops "same as the reference": never used
     // (35 kb would be the next candidate, but it is too close to the read 50 kb).
-    let sel = select(&user, |pos| pos != 30_000, |pos| Some((pos as usize / 1000, 0, 2)));
+    let sel = select(&user, SPACING, |pos| pos != 30_000, |pos| Some((pos as usize / 1000, 0, 2)));
     assert_eq!(sel, vec![(0, 1, false), (50, 2, false)]);
 }
 
