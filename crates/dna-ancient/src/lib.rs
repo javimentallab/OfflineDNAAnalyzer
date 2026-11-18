@@ -1,17 +1,21 @@
 //! Ancient populations section, with the Allen Ancient DNA Resource (AADR):
 //!
-//! * your shares of the three-component model of European prehistory (western
-//!   hunter-gatherers, Anatolian farmers, steppe herders; see `model`);
-//! * the ancient groups and people whose DNA is most like yours, with their date and place:
-//!   the nearest to you among the principal components of the AADR (computed when it is
-//!   imported, see `dna_db::aadr_pca`). Being alike is not descending from them.
+//! * your shares of the ancient populations of the published models of each part of the
+//!   world (Europe: hunter-gatherers, Anatolian farmers and steppe herders; South Asia,
+//!   East Asia…; see `models`), all of them fitted at once with qpAdm (see `qpadm`), so the
+//!   interface can show the one of your region and the others without analysing again;
+//! * the ancient groups and people of the whole world whose DNA is most like yours, with their
+//!   date, place and world region: the nearest to you among the principal components of the
+//!   AADR (computed when it is imported, see `dna_db::aadr_pca`). Being alike is not
+//!   descending from them.
 //!
 //! Everything on GRCh37; files on other builds are moved with the UCSC chains.
 
 pub mod calls;
 pub mod countries;
-pub mod model;
+pub mod models;
 pub mod periods;
+pub mod qpadm;
 
 use calls::Calls;
 use dna_core::{Format, Genome};
@@ -53,44 +57,23 @@ impl Reliability {
     }
 }
 
-/// The source groups of the three-component model, as the AADR labels them. Western
-/// hunter-gatherers: Mesolithic and late Upper Palaeolithic people of western and central
-/// Europe (Loschbour, La Braña, Bichon, Villabruna…); Anatolian farmers: Neolithic
-/// north-western Anatolia (Barcın, Menteşe; Mathieson et al. 2015); steppe: Yamnaya of
-/// Samara (Haak et al. 2015).
-pub const SOURCES: &[(&str, &[&str])] = &[
-    (
-        "whg",
-        &[
-            "Luxembourg_Loschbour_Mesolithic",
-            "Spain_Mesolithic",
-            "France_Mesolithic",
-            "Belgium_Mesolithic",
-            "England_Mesolithic",
-            "Switzerland_Epipaleolithic",
-            "Italy_Veneto_Epigravettian",
-            "Germany_FalkensteinHohle_Mesolithic",
-            "Germany_BadDurrenberg_Mesolithic",
-            "Germany_Ofnet_Mesolithic",
-            "Germany_Bottendorf_Mesolithic",
-        ],
-    ),
-    ("anatolia_n", &["Turkey_N"]),
-    ("steppe", &["Russia_Samara_EBA_Yamnaya"]),
-];
-
-/// Minimum alleles seen in a source for a position to count.
-const MIN_ALLELES: f32 = 4.0;
+/// Positions per jackknife block of the models (consecutive in the AADR order, about 6 Mb,
+/// some 460 blocks over the genome: about the 5 cM blocks of ADMIXTOOLS).
+pub const QP_BLOCK: u32 = 2_500;
 
 #[derive(Clone, Debug, Serialize)]
 pub struct Component {
-    /// `whg`, `anatolia_n` or `steppe`.
+    /// Key of the source (`whg`, `anatolia_n`, `steppe`, `aasi`…; see `models`).
     pub key: String,
     pub share: f64,
     pub se: Option<f64>,
+    /// Left out of the fit: with it, its share came out below zero (you have none of it that
+    /// the model can tell apart, or the model does not suit you).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub dropped: bool,
 }
 
-/// A source group of the model, for the map.
+/// A source group of a model, for the map.
 #[derive(Clone, Debug, Serialize)]
 pub struct SourceGroup {
     pub key: String,
@@ -101,14 +84,29 @@ pub struct SourceGroup {
     pub date_bp: u32,
 }
 
+/// One published model fitted to your genome.
 #[derive(Clone, Debug, Serialize)]
-pub struct Components {
+pub struct ModelFit {
+    /// `europe`, `south_asia`… (see `models::MODELS`).
+    pub id: String,
+    /// World regions it is meant for.
+    pub regions: Vec<String>,
+    pub paper: String,
+    pub doi: String,
+    /// Shares of the sources, in the order of the model; empty when it could not be fitted.
     pub parts: Vec<Component>,
-    /// Positions used: read or deduced in your file and seen in the three sources.
+    pub sources: Vec<SourceGroup>,
+    /// The outgroups, one per group: its AADR labels joined with " + ".
+    pub right: Vec<String>,
+    /// Positions used: read or deduced in your file and seen in every group of the model.
     pub snps: u32,
     pub snps_imputed: u32,
     pub blocks: u32,
-    pub sources: Vec<SourceGroup>,
+    /// Fit: χ² of what the model leaves unexplained, its degrees of freedom and p-value
+    /// (above 0.05 the model fits); `None` when it could not be fitted.
+    pub chisq: Option<f64>,
+    pub dof: u32,
+    pub p_value: Option<f64>,
     pub reliability: Reliability,
     pub reasons: Vec<String>,
 }
@@ -121,6 +119,8 @@ pub struct GroupMatch {
     pub cultures: Vec<String>,
     pub country: String,
     pub country_code: Option<String>,
+    /// World region of the place (`dna_core::world`), if known.
+    pub region: Option<String>,
     /// The most frequent place of its people.
     pub locality: String,
     pub lat: Option<f64>,
@@ -153,6 +153,7 @@ pub struct IndividualMatch {
     pub cultures: Vec<String>,
     pub country: String,
     pub country_code: Option<String>,
+    pub region: Option<String>,
     pub locality: String,
     pub lat: Option<f64>,
     pub lon: Option<f64>,
@@ -209,7 +210,9 @@ pub struct AncientReport {
     pub chip: bool,
     pub lifted: bool,
     pub imputed_positions: u64,
-    pub components: Option<Components>,
+    /// Every published model, fitted (or not available) for you. Saved reports of the first
+    /// version have a `components` field (the European model only) instead.
+    pub models: Vec<ModelFit>,
     /// Your first two principal components.
     pub you_pc: [f32; 2],
     pub groups: Vec<GroupMatch>,
@@ -226,11 +229,14 @@ const MIN_SNPS: u32 = 2_000;
 /// Positions of your file placed among the components needed for each level.
 const YOU_GOOD: u32 = 100_000;
 const YOU_FAIR: u32 = 20_000;
-/// Listed per reliability level: the most alike overall, and the most alike of each period.
+/// Listed per reliability level: the most alike overall, and the most alike of each period
+/// and of each world region.
 const TOP: usize = 60;
 const TOP_PER_PERIOD: usize = 8;
+const TOP_PER_REGION: usize = 10;
 const TOP_GROUPS: usize = 40;
 const TOP_GROUPS_PER_PERIOD: usize = 5;
+const TOP_GROUPS_PER_REGION: usize = 5;
 
 fn assessment_rank(a: &str) -> u8 {
     let a = a.to_ascii_lowercase();
@@ -295,27 +301,55 @@ pub fn judge_group(snps: u32, people: u32, you: u32) -> (Reliability, Vec<String
     (r, reasons)
 }
 
-/// Fiable: 50,000 positions or more and every share known to within 3 points. Con dudas:
-/// 10,000 or more and within 7 points. Mostly deduced by imputation: one level lower.
-pub fn judge_components(snps: u32, imputed: u32, se: &[f64]) -> (Reliability, Vec<String>) {
-    let worst = se.iter().copied().fold(0.0, f64::max);
+/// p-value of the fit from which a model fits (as in the papers) and below which it clearly
+/// does not.
+const FITS: f64 = 0.05;
+const FITS_BARELY: f64 = 0.01;
+
+/// A model: Fiable when it fits (p ≥ 0.05), every share is known to within 5 points and many
+/// positions were used. Con dudas: it fits only barely (p ≥ 0.01) or the shares are known to
+/// within 10 points. Poco fiable: it does not fit (what it leaves unexplained is too much to be
+/// chance), the shares are imprecise or few positions. Mostly deduced by imputation: one level
+/// lower.
+pub fn judge_model(snps: u32, imputed: u32, se: &[f64], p: f64, dropped: bool) -> (Reliability, Vec<String>) {
+    let worst = se.iter().copied().filter(|x| x.is_finite()).fold(0.0, f64::max);
     let mut reasons = Vec::new();
-    let mut r = if snps >= 50_000 && worst <= 0.03 {
-        reasons.extend(["many_snps".to_string(), "precise".to_string()]);
-        Reliability::Good
-    } else if snps >= 10_000 && worst <= 0.07 {
-        reasons.push(if snps >= 50_000 { "many_snps" } else { "some_snps" }.into());
-        reasons.push(if worst <= 0.03 { "precise" } else { "imprecise" }.into());
-        Reliability::Fair
+    let mut r = Reliability::Good;
+    if p >= FITS {
+        reasons.push("fits".to_string());
+    } else if p >= FITS_BARELY {
+        reasons.push("fits_barely".to_string());
+        r = Reliability::Fair;
     } else {
-        reasons.push(if snps < 10_000 { "few_snps" } else { "imprecise" }.into());
-        Reliability::Poor
-    };
+        reasons.push("does_not_fit".to_string());
+        r = Reliability::Poor;
+    }
+    if se.iter().any(|x| !x.is_finite()) || worst > 0.10 {
+        reasons.push("very_imprecise".into());
+        r = Reliability::Poor;
+    } else if worst > 0.05 {
+        reasons.push("imprecise".into());
+        r = r.max(Reliability::Fair);
+    } else {
+        reasons.push("precise".into());
+    }
+    if snps < 10_000 {
+        reasons.push("model_few_snps".into());
+        r = Reliability::Poor;
+    } else if snps < 50_000 {
+        reasons.push("model_some_snps".into());
+        r = r.max(Reliability::Fair);
+    } else {
+        reasons.push("model_many_snps".into());
+    }
     if imputed * 2 > snps {
         reasons.push("mostly_imputed".into());
         r = r.lower();
     }
-    reasons.push("three_way_simplification".into());
+    if dropped {
+        reasons.push("dropped_source".into());
+    }
+    reasons.push("model_simplification".into());
     (r, reasons)
 }
 
@@ -332,35 +366,63 @@ fn usable(s: &Sample) -> bool {
     s.best && assessment_rank(&s.assessment) < 2
 }
 
-/// Allele-1 copies and alleles seen at every one of your positions, added over `who`.
-fn counts(aadr: &Aadr, calls: &Calls, who: &[u32], cancelled: &(dyn Fn() -> bool + Sync)) -> Result<(Vec<f32>, Vec<f32>), AncientError> {
-    let n = calls.list.len();
-    let total = std::sync::Mutex::new((vec![0f32; n], vec![0f32; n]));
-    let diploid: HashMap<u32, bool> = who.iter().map(|&i| (i, aadr.samples[i as usize].diploid)).collect();
+/// People of a group in the models: at most this many, those with most positions read (so
+/// the counts fit in a byte and a big present-day group does not slow everything down).
+pub const MAX_PER_GROUP: usize = 40;
+
+/// The usable people of some AADR groups, those with most positions first, at most
+/// `MAX_PER_GROUP`; `exclude` leaves out one person (to test the models on AADR people).
+pub fn group_members(aadr: &Aadr, labels: &[&str], exclude: Option<&str>) -> Vec<u32> {
+    let mut who: Vec<&Sample> = aadr
+        .samples
+        .iter()
+        .filter(|s| usable(s) && models::belongs(labels, &s.group_id, &s.individual_id) && exclude != Some(s.individual_id.as_str()))
+        .collect();
+    who.sort_by(|a, b| b.snps.cmp(&a.snps).then(a.idx.cmp(&b.idx)));
+    who.truncate(MAX_PER_GROUP);
+    who.iter().map(|s| s.idx).collect()
+}
+
+/// Allele-1 copies and alleles of each group (lists of AADR records) at the positions `snps`
+/// (indices of the AADR positions), reading every record once.
+pub fn group_counts(aadr: &Aadr, snps: &[u32], groups: &[Vec<u32>], cancelled: &(dyn Fn() -> bool + Sync)) -> Result<Vec<qpadm::Pop>, AncientError> {
+    let n = snps.len();
+    let mut of: HashMap<u32, Vec<usize>> = HashMap::new();
+    for (g, who) in groups.iter().enumerate() {
+        for &i in who {
+            of.entry(i).or_default().push(g);
+        }
+    }
+    let pops: Vec<std::sync::Mutex<qpadm::Pop>> = groups.iter().map(|_| std::sync::Mutex::new(qpadm::Pop::new(n))).collect();
+    let idx: Vec<u32> = of.keys().copied().collect();
     aadr.scan(
-        who,
+        &idx,
         4,
-        &|idx, rec| {
-            let two = diploid[&idx];
-            let mut c = vec![0f32; n];
-            let mut a = vec![0f32; n];
-            for (k, call) in calls.list.iter().enumerate() {
-                let v = dna_db::aadr::genotype(rec, call.snp as usize);
-                if v == 3 {
-                    continue;
-                }
-                if two {
-                    c[k] = v as f32;
-                    a[k] = 2.0;
-                } else {
-                    c[k] = v as f32 / 2.0;
-                    a[k] = 1.0;
+        &|i, rec| {
+            let two = aadr.samples[i as usize].diploid;
+            let mut c = vec![0u8; n];
+            let mut a = vec![0u8; n];
+            for (k, &j) in snps.iter().enumerate() {
+                match dna_db::aadr::genotype(rec, j as usize) {
+                    3 => {}
+                    v if two => {
+                        c[k] = v;
+                        a[k] = 2;
+                    }
+                    // One read per position: 0 or 2 copies (a 1 would be an error).
+                    1 => {}
+                    v => {
+                        c[k] = v / 2;
+                        a[k] = 1;
+                    }
                 }
             }
-            let mut t = total.lock().unwrap();
-            for k in 0..n {
-                t.0[k] += c[k];
-                t.1[k] += a[k];
+            for &g in &of[&i] {
+                let mut p = pops[g].lock().unwrap();
+                for k in 0..n {
+                    p.copies[k] += c[k];
+                    p.alleles[k] += a[k];
+                }
             }
         },
         cancelled,
@@ -368,11 +430,7 @@ fn counts(aadr: &Aadr, calls: &Calls, who: &[u32], cancelled: &(dyn Fn() -> bool
     if cancelled() {
         return Err(AncientError::Cancelled);
     }
-    Ok(total.into_inner().unwrap())
-}
-
-fn members(aadr: &Aadr, groups: &[&str]) -> Vec<u32> {
-    aadr.samples.iter().filter(|s| usable(s) && groups.contains(&s.group_id.as_str())).map(|s| s.idx).collect()
+    Ok(pops.into_iter().map(|p| p.into_inner().unwrap()).collect())
 }
 
 fn mean(v: impl Iterator<Item = f64>) -> Option<f64> {
@@ -385,64 +443,136 @@ fn distance(a: &[f32; K], b: &[f32; K]) -> f64 {
     a.iter().zip(b).map(|(x, y)| ((x - y) as f64).powi(2)).sum::<f64>().sqrt()
 }
 
-fn three_components(aadr: &Aadr, calls: &Calls, cancelled: &(dyn Fn() -> bool + Sync)) -> Result<Option<Components>, AncientError> {
-    let source_people: Vec<Vec<u32>> = SOURCES.iter().map(|(_, gs)| members(aadr, gs)).collect();
-    if source_people.iter().any(|p| p.is_empty()) {
-        return Ok(None);
+/// A group of a model as found in the AADR: the labels it has people of (a single person as
+/// "I8726 (Iran_ShahriSokhta_BA2-2)"), how many and where.
+fn source_group(aadr: &Aadr, key: &str, labels: &[&str], who: &[u32]) -> SourceGroup {
+    let ss: Vec<&Sample> = who.iter().map(|&i| &aadr.samples[i as usize]).collect();
+    SourceGroup {
+        key: key.to_string(),
+        groups: labels
+            .iter()
+            .filter_map(|l| match l.strip_prefix('@') {
+                Some(id) => ss.iter().find(|s| s.individual_id == id).map(|s| format!("{id} ({})", s.group_id)),
+                None => ss.iter().any(|s| s.group_id == *l).then(|| l.to_string()),
+            })
+            .collect(),
+        people: ss.len() as u32,
+        lat: mean(ss.iter().filter_map(|s| s.lat)).unwrap_or(0.0),
+        lon: mean(ss.iter().filter_map(|s| s.lon)).unwrap_or(0.0),
+        date_bp: mean(ss.iter().filter_map(|s| s.date_bp.map(f64::from))).unwrap_or(0.0).round() as u32,
     }
-    let mut source_counts = Vec::new();
-    for who in &source_people {
-        source_counts.push(counts(aadr, calls, who, cancelled)?);
+}
+
+/// Fit every published model to your calls. The groups of all the models are read from the
+/// AADR in one pass. A model whose sources are missing from the installed AADR, or that has
+/// too few positions in common with your file, is listed without shares.
+fn fit_models(aadr: &Aadr, calls: &Calls, exclude: Option<&str>, cancelled: &(dyn Fn() -> bool + Sync)) -> Result<Vec<ModelFit>, AncientError> {
+    // Every distinct group of every model, once.
+    let mut groups: Vec<&'static [&'static str]> = Vec::new();
+    for m in models::MODELS {
+        for gr in m.sources.iter().chain(m.right) {
+            if !groups.contains(&gr.labels) {
+                groups.push(gr.labels);
+            }
+        }
     }
-    let mut rows = Vec::new();
-    let mut rows_imputed = 0u32;
-    for (k, c) in calls.list.iter().enumerate() {
-        if source_counts.iter().any(|(_, a)| a[k] < MIN_ALLELES) {
+    let members: Vec<Vec<u32>> = groups.iter().map(|labels| group_members(aadr, labels, exclude)).collect();
+    let snps: Vec<u32> = calls.list.iter().map(|c| c.snp).collect();
+    let pops = group_counts(aadr, &snps, &members, cancelled)?;
+    let target: Vec<u8> = calls.list.iter().map(|c| c.copies).collect();
+    let block: Vec<u32> = calls.list.iter().map(|c| c.snp / QP_BLOCK).collect();
+    let at = |labels: &[&str]| groups.iter().position(|g| *g == labels).expect("group of a model");
+
+    let mut out = Vec::new();
+    for m in models::MODELS {
+        let src: Vec<usize> = m.sources.iter().map(|s| at(s.labels)).collect();
+        let right: Vec<usize> = m.right.iter().map(|r| at(r.labels)).collect();
+        let mut fit = ModelFit {
+            id: m.id.into(),
+            regions: m.regions.iter().map(|r| r.to_string()).collect(),
+            paper: m.paper.into(),
+            doi: m.doi.into(),
+            parts: Vec::new(),
+            sources: m.sources.iter().zip(&src).map(|(s, &i)| source_group(aadr, s.key, s.labels, &members[i])).collect(),
+            right: m
+                .right
+                .iter()
+                .zip(&right)
+                .map(|(r, &i)| source_group(aadr, r.key, r.labels, &members[i]).groups.join(" + "))
+                .filter(|s| !s.is_empty())
+                .collect(),
+            snps: 0,
+            snps_imputed: 0,
+            blocks: 0,
+            chisq: None,
+            dof: 0,
+            p_value: None,
+            reliability: Reliability::Poor,
+            reasons: Vec::new(),
+        };
+        if src.iter().any(|&i| members[i].is_empty()) {
+            fit.reasons.push("missing_sources".into());
+            out.push(fit);
             continue;
         }
-        let p: [f32; 3] = std::array::from_fn(|s| model::freq(source_counts[s].0[k], source_counts[s].1[k]));
-        rows.push(model::Row { copies: c.copies as f32, n: 2.0, p, block: (c.snp / model::BLOCK) as u16 });
-        rows_imputed += c.imputed as u32;
-    }
-    if rows.is_empty() {
-        return Ok(None);
-    }
-    let f = model::fit(&rows);
-    let (reliability, reasons) = judge_components(rows.len() as u32, rows_imputed, &f.se);
-    let sources = SOURCES
-        .iter()
-        .zip(&source_people)
-        .map(|((key, groups), who)| {
-            let ss: Vec<&Sample> = who.iter().map(|&i| &aadr.samples[i as usize]).collect();
-            SourceGroup {
-                key: key.to_string(),
-                groups: groups.iter().filter(|g| ss.iter().any(|s| s.group_id == **g)).map(|g| g.to_string()).collect(),
-                people: ss.len() as u32,
-                lat: mean(ss.iter().filter_map(|s| s.lat)).unwrap_or(0.0),
-                lon: mean(ss.iter().filter_map(|s| s.lon)).unwrap_or(0.0),
-                date_bp: mean(ss.iter().filter_map(|s| s.date_bp.map(f64::from))).unwrap_or(0.0).round() as u32,
+        // Outgroups the installed AADR does not have are left out (the model may still have
+        // enough of them).
+        let right: Vec<usize> = right.into_iter().filter(|&i| !members[i].is_empty()).collect();
+        // A source whose share comes out below zero is dropped and the rest fitted again, as
+        // the papers do: you have none of it that the model can tell apart.
+        let mut active: Vec<usize> = (0..src.len()).collect();
+        let result = loop {
+            let s: Vec<&qpadm::Pop> = active.iter().map(|&j| &pops[src[j]]).collect();
+            let r: Vec<&qpadm::Pop> = right.iter().map(|&i| &pops[i]).collect();
+            let Some(f) = qpadm::fit(&target, &block, &s, &r) else { break None };
+            match f.weights.iter().enumerate().filter(|(_, w)| **w < 0.0).min_by(|a, b| a.1.total_cmp(b.1)) {
+                Some((j, _)) if active.len() > 1 => {
+                    active.remove(j);
+                }
+                _ => break Some(f),
             }
-        })
-        .collect();
-    Ok(Some(Components {
-        parts: SOURCES
+        };
+        let Some(f) = result else {
+            fit.reasons.push("too_few_snps".into());
+            out.push(fit);
+            continue;
+        };
+        let used: Vec<&qpadm::Pop> = active.iter().map(|&j| &pops[src[j]]).chain(right.iter().map(|&i| &pops[i])).collect();
+        let imputed = (0..target.len()).filter(|&k| calls.list[k].imputed && used.iter().all(|p| p.alleles[k] > 0)).count() as u32;
+        fit.parts = m
+            .sources
             .iter()
             .enumerate()
-            .map(|(k, (key, _))| Component { key: key.to_string(), share: f.share[k], se: f.se[k].is_finite().then_some(f.se[k]) })
-            .collect(),
-        snps: rows.len() as u32,
-        snps_imputed: rows_imputed,
-        blocks: f.blocks as u32,
-        sources,
-        reliability,
-        reasons,
-    }))
+            .map(|(j, s)| match active.iter().position(|&a| a == j) {
+                Some(a) => Component { key: s.key.into(), share: f.weights[a], se: f.se[a].is_finite().then_some(f.se[a]), dropped: false },
+                None => Component { key: s.key.into(), share: 0.0, se: None, dropped: true },
+            })
+            .collect();
+        let dropped = active.len() < src.len();
+        let (reliability, reasons) = judge_model(f.snps as u32, imputed, &f.se, f.p, dropped);
+        fit.snps = f.snps as u32;
+        fit.snps_imputed = imputed;
+        fit.blocks = f.blocks as u32;
+        fit.chisq = Some(f.chisq);
+        fit.dof = f.dof as u32;
+        fit.p_value = Some(f.p);
+        fit.reliability = reliability;
+        fit.reasons = reasons;
+        out.push(fit);
+    }
+    Ok(out)
 }
 
 pub fn analyse(g: &Genome, store: &Store, cancelled: &(dyn Fn() -> bool + Sync)) -> Result<AncientReport, AncientError> {
+    analyse_excluding(g, store, None, cancelled)
+}
+
+/// The analysis leaving one AADR person (`individual_id`) out of every group: to test the
+/// models on the AADR people themselves.
+pub fn analyse_excluding(g: &Genome, store: &Store, exclude: Option<&str>, cancelled: &(dyn Fn() -> bool + Sync)) -> Result<AncientReport, AncientError> {
     let aadr = Aadr::open(store, AADR)?.ok_or(AncientError::MissingAadr)?;
     let calls = Calls::new(g, &aadr, store).ok_or(AncientError::NoLiftover)?;
-    let components = three_components(&aadr, &calls, cancelled)?;
+    let models = fit_models(&aadr, &calls, exclude, cancelled)?;
 
     // Where you fall among the components, and every ancient person's distance to you.
     let (pca, coords) = aadr.pca()?;
@@ -454,6 +584,7 @@ pub fn analyse(g: &Genome, store: &Store, cancelled: &(dyn Fn() -> bool + Sync))
     let mut by_group: BTreeMap<&str, Vec<&Sample>> = BTreeMap::new();
     for s in aadr.samples.iter().filter(|s| s.best && !s.present_day() && s.date_bp.is_some() && !periods::is_archaic(&s.group_id)) {
         let c = &coords[s.idx as usize];
+        let region = dna_core::world::world_region_of(&s.country, s.lat, s.lon);
         if c.positions < MIN_SNPS {
             too_few += 1;
             continue;
@@ -470,10 +601,11 @@ pub fn analyse(g: &Genome, store: &Store, cancelled: &(dyn Fn() -> bool + Sync))
             genetic_id: s.genetic_id.clone(),
             individual_id: s.individual_id.clone(),
             group_id: s.group_id.clone(),
-            period: periods::period(&s.group_id, s.date_bp).into(),
+            period: periods::period(&s.group_id, s.date_bp, region).into(),
             cultures: periods::cultures(&s.group_id),
             country: s.country.clone(),
             country_code: countries::code(&s.country).map(String::from),
+            region: region.map(String::from),
             locality: s.locality.clone(),
             lat: s.lat,
             lon: s.lon,
@@ -532,15 +664,18 @@ pub fn analyse(g: &Genome, store: &Store, cancelled: &(dyn Fn() -> bool + Sync))
         let locality = places.into_iter().max_by(|a, b| a.1.cmp(&b.1).then(b.0.cmp(a.0))).map(|(l, _)| l.to_string()).unwrap_or_default();
         let date_bp = mean(dates.iter().map(|&d| d as f64)).unwrap_or(0.0).round() as u32;
         let country = ss[0].country.clone();
+        let (lat, lon) = (mean(ss.iter().filter_map(|s| s.lat)), mean(ss.iter().filter_map(|s| s.lon)));
+        let region = dna_core::world::world_region_of(&country, lat, lon);
         groups.push(GroupMatch {
             group_id: gid.to_string(),
-            period: periods::period(gid, Some(date_bp)).into(),
+            period: periods::period(gid, Some(date_bp), region).into(),
             cultures: periods::cultures(gid),
             country_code: countries::code(&country).map(String::from),
+            region: region.map(String::from),
             country,
             locality,
-            lat: mean(ss.iter().filter_map(|s| s.lat)),
-            lon: mean(ss.iter().filter_map(|s| s.lon)),
+            lat,
+            lon,
             date_bp,
             date_from: dates.iter().copied().max().unwrap_or(0),
             date_to: dates.iter().copied().min().unwrap_or(0),
@@ -571,8 +706,8 @@ pub fn analyse(g: &Genome, store: &Store, cancelled: &(dyn Fn() -> bool + Sync))
         people_too_few: too_few,
         present_day_skipped: present_day,
     };
-    let individuals = shortlist(people, |p| (p.reliability, p.period.as_str()), TOP, TOP_PER_PERIOD);
-    let groups = shortlist(groups, |g| (g.reliability, g.period.as_str()), TOP_GROUPS, TOP_GROUPS_PER_PERIOD);
+    let individuals = shortlist(people, |p| (p.reliability, p.period.as_str(), p.region.as_deref()), TOP, TOP_PER_PERIOD, TOP_PER_REGION);
+    let groups = shortlist(groups, |g| (g.reliability, g.period.as_str(), g.region.as_deref()), TOP_GROUPS, TOP_GROUPS_PER_PERIOD, TOP_GROUPS_PER_REGION);
 
     let mut bases_used = Vec::new();
     let mut used = |id: &str| {
@@ -594,7 +729,7 @@ pub fn analyse(g: &Genome, store: &Store, cancelled: &(dyn Fn() -> bool + Sync))
         chip: g.format != Format::Vcf,
         lifted: calls.lifted,
         imputed_positions: g.imputed_count() as u64,
-        components,
+        models,
         you_pc: [you.pc[0], you.pc[1]],
         groups,
         individuals,
@@ -603,19 +738,23 @@ pub fn analyse(g: &Genome, store: &Store, cancelled: &(dyn Fn() -> bool + Sync))
     })
 }
 
-/// Of a list sorted from most to least alike, keep per reliability level the first `top`
-/// and the first `per_period` of each period (in the same order).
-fn shortlist<T>(list: Vec<T>, key: impl Fn(&T) -> (Reliability, &str), top: usize, per_period: usize) -> Vec<T> {
+/// Of a list sorted from most to least alike, keep per reliability level the first `top`,
+/// the first `per_period` of each period and the first `per_region` of each world region (in
+/// the same order), so every period and region can be looked at on its own.
+fn shortlist<T>(list: Vec<T>, key: impl Fn(&T) -> (Reliability, &str, Option<&str>), top: usize, per_period: usize, per_region: usize) -> Vec<T> {
     let mut seen: HashMap<Reliability, usize> = HashMap::new();
     let mut seen_period: HashMap<(Reliability, String), usize> = HashMap::new();
+    let mut seen_region: HashMap<(Reliability, String), usize> = HashMap::new();
     list.into_iter()
         .filter(|x| {
-            let (r, p) = key(x);
+            let (r, p, region) = key(x);
             let a = seen.entry(r).or_default();
             let b = seen_period.entry((r, p.to_string())).or_default();
+            let c = seen_region.entry((r, region.unwrap_or("").to_string())).or_default();
             *a += 1;
             *b += 1;
-            *a <= top || *b <= per_period
+            *c += 1;
+            *a <= top || *b <= per_period || *c <= per_region
         })
         .collect()
 }

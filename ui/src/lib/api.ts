@@ -534,9 +534,12 @@ export const api = {
 // Ancient populations (AADR). Fields added later must stay optional: saved reports are
 // never thrown away.
 export interface AncientComponent {
-  key: "whg" | "anatolia_n" | "steppe";
+  /** Source of a model: whg, anatolia_n, steppe, aasi… (texts `ancient.component.<key>`). */
+  key: string;
   share: number;
   se: number | null;
+  /** Left out of the fit: with it, its share came out below zero. */
+  dropped?: boolean;
 }
 
 export interface AncientSourceGroup {
@@ -548,6 +551,7 @@ export interface AncientSourceGroup {
   date_bp: number;
 }
 
+/** First version of the section: the European three-component model only. */
 export interface AncientComponents {
   parts: AncientComponent[];
   snps: number;
@@ -558,12 +562,36 @@ export interface AncientComponents {
   reasons: string[];
 }
 
+/** A published model of a part of the world fitted to your genome (qpAdm). */
+export interface AncientModel {
+  /** europe, south_asia… (texts `ancient.model.<id>`). */
+  id: string;
+  /** World regions it is meant for. */
+  regions: string[];
+  paper: string;
+  doi: string;
+  /** Empty when it could not be fitted (see reasons). */
+  parts: AncientComponent[];
+  sources: AncientSourceGroup[];
+  right: string[];
+  snps: number;
+  snps_imputed: number;
+  blocks: number;
+  chisq: number | null;
+  dof: number;
+  p_value: number | null;
+  reliability: Reliability;
+  reasons: string[];
+}
+
 export interface AncientGroup {
   group_id: string;
   period: string;
   cultures: string[];
   country: string;
   country_code: string | null;
+  /** World region of the place; missing in reports of the first version. */
+  region?: string | null;
   locality: string;
   lat: number | null;
   lon: number | null;
@@ -589,6 +617,8 @@ export interface AncientPerson {
   cultures: string[];
   country: string;
   country_code: string | null;
+  /** World region of the place; missing in reports of the first version. */
+  region?: string | null;
   locality: string;
   lat: number | null;
   lon: number | null;
@@ -630,7 +660,10 @@ export interface AncientReport {
   chip: boolean;
   lifted: boolean;
   imputed_positions: number;
-  components: AncientComponents | null;
+  /** Every published model (since the second version of the section). */
+  models?: AncientModel[];
+  /** First version only: the European model. */
+  components?: AncientComponents | null;
   you_pc: [number, number];
   groups: AncientGroup[];
   individuals: AncientPerson[];

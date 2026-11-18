@@ -1,5 +1,6 @@
 //! A small simulated AADR: populations drifted from a common ancestor, ancient people drawn
-//! from them, and a file drawn from one of them.
+//! from them, and a file drawn from one of them. The groups of the European model (its
+//! sources and outgroups) are simulated under their AADR labels, so the model can be fitted.
 use super::*;
 use dna_core::{Allele, Build, Chrom, Genotype, Sex, Variant};
 use std::path::{Path, PathBuf};
@@ -10,22 +11,85 @@ impl Lcg {
         self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
         (self.0 >> 11) as f64 / (1u64 << 53) as f64
     }
+    /// Allele frequency drifted from `x`.
+    fn drift(&mut self, x: f64, d: f64) -> f64 {
+        let z = (self.next() + self.next() + self.next() - 1.5) * 2.0;
+        (x + z * d * (x * (1.0 - x)).sqrt()).clamp(0.01, 0.99)
+    }
 }
 
-/// Group, number of people, diploid, population index, date.
-const PEOPLE: &[(&str, usize, bool, usize, u32)] = &[
-    ("Mbuti", 6, true, 0, 0),
-    ("Spain_Mesolithic", 6, false, 1, 8000),
-    ("Turkey_N", 6, false, 2, 8200),
-    ("Russia_Samara_EBA_Yamnaya", 6, false, 3, 4900),
-    ("Spain_BA", 4, false, 4, 3600),
-    ("Italy_Lazio_ImperialRoman", 4, false, 5, 1800),
-    ("CEU", 15, true, 6, 0),
-    ("IBS", 15, true, 7, 0),
-];
-const SNPS: usize = 30_000;
+const SNPS: usize = 100_000;
+const TRUTH: [f64; 3] = [0.3, 0.4, 0.3];
 
-fn write_release(dir: &Path, freqs: &[Vec<f64>], r: &mut Lcg) -> Vec<PathBuf> {
+/// Group, number of people, diploid, population, date, country.
+struct Group {
+    label: &'static str,
+    people: usize,
+    date: u32,
+    country: &'static str,
+    pop: Pop,
+}
+
+#[derive(Clone, Copy)]
+enum Pop {
+    /// Proxy of one of the three true sources.
+    Source(usize),
+    /// Outgroup: drifted from the root (`None`) or from one source lineage.
+    Right(Option<usize>),
+    /// The mixture of the three true sources (the people most like the file).
+    Mixed,
+    /// Present-day people descended from the mixture.
+    MixedToday,
+    /// Unrelated Europeans.
+    Other,
+    OtherToday,
+}
+
+fn groups() -> Vec<Group> {
+    let europe = models::model("europe").unwrap();
+    let mut out: Vec<Group> = Vec::new();
+    for (j, s) in europe.sources.iter().enumerate() {
+        out.push(Group { label: s.labels[0], people: 6, date: 8000, country: "Spain", pop: Pop::Source(j) });
+    }
+    for (i, r) in europe.right.iter().enumerate() {
+        let lineage = if i == 0 { None } else { Some((i - 1) % 3) };
+        let date = if i % 2 == 0 { 0 } else { 30_000 };
+        out.push(Group { label: r.labels[0], people: 5, date, country: "Russia", pop: Pop::Right(lineage) });
+    }
+    out.push(Group { label: "Spain_BA", people: 4, date: 3600, country: "Spain", pop: Pop::Mixed });
+    out.push(Group { label: "Italy_Lazio_ImperialRoman", people: 4, date: 1800, country: "Italy", pop: Pop::Other });
+    out.push(Group { label: "CEU", people: 12, date: 0, country: "USA", pop: Pop::OtherToday });
+    out.push(Group { label: "IBS", people: 12, date: 0, country: "Spain", pop: Pop::MixedToday });
+    out
+}
+
+/// Allele frequencies of every group, and of the mixture the file is drawn from.
+fn frequencies(gs: &[Group], r: &mut Lcg) -> (Vec<Vec<f64>>, Vec<f64>) {
+    let mut out = vec![Vec::with_capacity(SNPS); gs.len()];
+    let mut mixed = Vec::with_capacity(SNPS);
+    for _ in 0..SNPS {
+        let root = 0.05 + 0.9 * r.next();
+        let lineage: [f64; 3] = std::array::from_fn(|_| r.drift(root, 0.25));
+        let truth: [f64; 3] = std::array::from_fn(|j| r.drift(lineage[j], 0.12));
+        let mix = r.drift((0..3).map(|j| TRUTH[j] * truth[j]).sum(), 0.05);
+        mixed.push(mix);
+        let other = r.drift(root, 0.3);
+        for (g, f) in gs.iter().zip(out.iter_mut()) {
+            f.push(match g.pop {
+                Pop::Source(j) => r.drift(truth[j], 0.15),
+                Pop::Right(None) => r.drift(root, 0.5),
+                Pop::Right(Some(l)) => r.drift(lineage[l], 0.2),
+                Pop::Mixed => r.drift(mix, 0.05),
+                Pop::MixedToday => r.drift(mix, 0.08),
+                Pop::Other => other,
+                Pop::OtherToday => r.drift(other, 0.1),
+            });
+        }
+    }
+    (out, mixed)
+}
+
+fn write_release(dir: &Path, gs: &[Group], freqs: &[Vec<f64>], r: &mut Lcg) -> Vec<PathBuf> {
     let mut anno = String::from(
         "Genetic ID\tIndividual ID\tDate mean in BP in years before 1950 CE\tGroup ID\tLocality\tPolitical Entity\tLatitude\tLongitude\tData type\tSNPs hit on autosomal targets (1240k snpset)\tASSESSMENT\n",
     );
@@ -33,14 +97,26 @@ fn write_release(dir: &Path, freqs: &[Vec<f64>], r: &mut Lcg) -> Vec<PathBuf> {
     let rl = SNPS.div_ceil(4);
     let mut records: Vec<u8> = Vec::new();
     let mut n = 0;
-    for &(group, count, diploid, pop, date) in PEOPLE {
-        for i in 0..count {
-            let id = format!("{group}{i}");
+    for (g, f) in gs.iter().zip(freqs) {
+        let diploid = g.date == 0;
+        // A model group that is one person ("@ElMiron") is that person in a group of their own.
+        let (label, single) = match g.label.strip_prefix('@') {
+            Some(id) => (format!("{id}_Group"), Some(id)),
+            None => (g.label.to_string(), None),
+        };
+        for i in 0..if single.is_some() { 1 } else { g.people } {
+            let id = single.map(String::from).unwrap_or_else(|| format!("{label}{i}"));
             let suffix = if diploid { "DG" } else { "AG" };
-            anno.push_str(&format!("{id}.{suffix}\t{id}\t{date}\t{group}\tSomewhere\tSpain\t40.0\t-3.0\t{}\t{SNPS}\tPass\n", if diploid { "Shotgun.diploid" } else { "1240k" }));
-            ind.push_str(&format!("{id}.{suffix} U {group}\n"));
+            let (lat, lon) = if g.country == "Spain" { (40.0, -3.0) } else if g.country == "Italy" { (41.9, 12.5) } else { (55.0, 37.0) };
+            anno.push_str(&format!(
+                "{id}.{suffix}\t{id}\t{}\t{label}\tSomewhere\t{}\t{lat}\t{lon}\t{}\t{SNPS}\tPass\n",
+                g.date,
+                g.country,
+                if diploid { "Shotgun.diploid" } else { "1240k" }
+            ));
+            ind.push_str(&format!("{id}.{suffix} U {label}\n"));
             let mut rec = vec![0u8; rl];
-            for (j, &p) in freqs[pop].iter().enumerate() {
+            for (j, &p) in f.iter().enumerate() {
                 let v: u8 = if r.next() < 0.1 {
                     3
                 } else if diploid {
@@ -56,7 +132,7 @@ fn write_release(dir: &Path, freqs: &[Vec<f64>], r: &mut Lcg) -> Vec<PathBuf> {
     }
     let mut snp = String::new();
     for j in 0..SNPS {
-        snp.push_str(&format!("rs{} {} 0.0 {} A G\n", j + 1, 1 + j / 1500, 1000 + (j % 1500) * 1000));
+        snp.push_str(&format!("rs{} {} 0.0 {} A G\n", j + 1, 1 + j / 5000, 1000 + (j % 5000) * 1000));
     }
     let mut geno = format!("TGENO {n} {SNPS} 0 0").into_bytes();
     geno.resize(48, 0);
@@ -69,39 +145,14 @@ fn write_release(dir: &Path, freqs: &[Vec<f64>], r: &mut Lcg) -> Vec<PathBuf> {
     paths
 }
 
-/// Populations: 0 = outgroup; 1-3 = the sources; 4 = a mixture of them (40 % farmer, 30 %
-/// each of the others) with its own drift; 5 = unrelated to 4; 6 and 7 = today's people
-/// (7 descends from 4).
-fn populations(r: &mut Lcg) -> Vec<Vec<f64>> {
-    let mut out = vec![Vec::new(); 8];
-    for _ in 0..SNPS {
-        let anc = 0.1 + 0.8 * r.next();
-        let drift = |r: &mut Lcg, x: f64, d: f64| (x + (r.next() - 0.5) * d).clamp(0.02, 0.98);
-        let o = drift(r, anc, 0.5);
-        let euro = drift(r, anc, 0.3);
-        let s: [f64; 3] = std::array::from_fn(|_| drift(r, euro, 0.4));
-        let mix = 0.3 * s[0] + 0.4 * s[1] + 0.3 * s[2];
-        out[0].push(o);
-        out[1].push(s[0]);
-        out[2].push(s[1]);
-        out[3].push(s[2]);
-        let four = drift(r, mix, 0.3);
-        out[4].push(four);
-        out[5].push(drift(r, euro, 0.5));
-        out[6].push(drift(r, euro, 0.2));
-        out[7].push(drift(r, four, 0.1));
-    }
-    out
-}
-
 fn genome_from(freqs: &[f64], r: &mut Lcg) -> Genome {
     let base = |b: bool| if b { Allele::A } else { Allele::G };
     let variants = freqs
         .iter()
         .enumerate()
         .map(|(j, &p)| Variant {
-            chrom: Chrom::autosome(1 + (j / 1500) as u8).unwrap(),
-            pos: 1000 + (j % 1500) as u32 * 1000,
+            chrom: Chrom::autosome(1 + (j / 5000) as u8).unwrap(),
+            pos: 1000 + (j % 5000) as u32 * 1000,
             rsid: Some(j as u32 + 1),
             reference: None,
             genotype: Genotype::Diploid(base(r.next() < p), base(r.next() < p)),
@@ -112,31 +163,46 @@ fn genome_from(freqs: &[f64], r: &mut Lcg) -> Genome {
 }
 
 #[test]
-fn closest_people_and_components() {
+fn closest_people_and_models() {
     let dir = tempfile::tempdir().unwrap();
     let store = Store::new(dir.path().join("data")).unwrap();
     let mut r = Lcg(7);
-    let pops = populations(&mut r);
-    let parts = write_release(dir.path(), &pops, &mut r);
+    let gs = groups();
+    let (freqs, mixed) = frequencies(&gs, &mut r);
+    let parts = write_release(dir.path(), &gs, &freqs, &mut r);
     dna_db::import::import(&store, dna_db::catalog::source(AADR).unwrap(), &parts, "v1", &mut |_| {}, &|| false).unwrap();
-    let g = genome_from(&pops[4], &mut r);
+    let g = genome_from(&mixed, &mut r);
     let rep = analyse(&g, &store, &|| false).unwrap();
 
-    // The model: about 30 / 40 / 30.
-    let c = rep.components.as_ref().unwrap();
-    let share: Vec<f64> = c.parts.iter().map(|p| p.share).collect();
-    assert!((share[0] - 0.3).abs() < 0.08 && (share[1] - 0.4).abs() < 0.08 && (share[2] - 0.3).abs() < 0.08, "{share:?}");
-    assert_eq!(c.sources.iter().map(|s| s.people).collect::<Vec<_>>(), vec![6, 6, 6]);
+    // Every model is listed; the European one is fitted: about 30 / 40 / 30, and it fits.
+    assert_eq!(rep.models.len(), models::MODELS.len());
+    let m = rep.models.iter().find(|m| m.id == "europe").unwrap();
+    let share: Vec<f64> = m.parts.iter().map(|p| p.share).collect();
+    for (s, t) in share.iter().zip(TRUTH) {
+        assert!((s - t).abs() < 0.12, "{share:?} {:?}", m.parts);
+    }
+    assert!(m.p_value.unwrap() > 0.001, "{m:?}");
+    assert_eq!(m.sources.iter().map(|s| s.people).collect::<Vec<_>>(), vec![6, 6, 6]);
+    assert_eq!(m.right.len(), models::model("europe").unwrap().right.len());
+    assert!(m.right.contains(&"ElMiron (ElMiron_Group)".to_string()), "{:?}", m.right);
+    assert!(m.snps > 20_000 && m.blocks >= 10);
+    // The models of other regions have no sources in this small AADR.
+    for other in rep.models.iter().filter(|m| m.id != "europe") {
+        assert!(other.parts.is_empty() && other.reasons == ["missing_sources"], "{other:?}");
+    }
 
     // The group drawn from the same population is the most alike; the unrelated one, not.
     assert_eq!(rep.groups[0].group_id, "Spain_BA");
     assert_eq!(rep.groups[0].period, "bronze_age");
     assert_eq!(rep.groups[0].country_code.as_deref(), Some("ES"));
+    assert_eq!(rep.groups[0].region.as_deref(), Some("iberia"));
     let roman = rep.groups.iter().find(|g| g.group_id == "Italy_Lazio_ImperialRoman").unwrap();
     assert!(roman.distance > rep.groups[0].distance);
+    assert_eq!(roman.region.as_deref(), Some("italy"));
     assert_eq!(rep.individuals[0].group_id, "Spain_BA");
-    assert!(rep.individuals.iter().all(|p| p.group_id != "Mbuti" && p.group_id != "IBS"), "present-day people are not compared");
-    assert_eq!(rep.coverage.present_day_skipped, 36);
+    assert!(rep.individuals.iter().all(|p| p.date_bp > 0), "present-day people are not compared");
+    let today: usize = gs.iter().filter(|g| g.date == 0).map(|g| if g.label.starts_with('@') { 1 } else { g.people }).sum();
+    assert_eq!(rep.coverage.present_day_skipped as usize, today);
     assert!(rep.individuals[0].snps > 10_000 && rep.coverage.snps_compared > 10_000);
     assert_eq!(rep.bases_used[0].id, "aadr");
 
@@ -156,8 +222,14 @@ fn reliability_levels() {
     // Your file read on few positions lowers everything.
     assert_eq!(judge_person(400_000, "Pass", 50_000).0, Reliability::Fair);
     assert_eq!(judge_person(400_000, "Pass", 5_000).0, Reliability::Poor);
-    assert_eq!(judge_components(200_000, 0, &[0.01, 0.02, 0.01]).0, Reliability::Good);
-    assert_eq!(judge_components(200_000, 150_000, &[0.01, 0.02, 0.01]).0, Reliability::Fair);
-    assert_eq!(judge_components(20_000, 0, &[0.05, 0.02, 0.01]).0, Reliability::Fair);
-    assert_eq!(judge_components(5_000, 0, &[0.05, 0.02, 0.01]).0, Reliability::Poor);
+    // Models: the fit, the precision of the shares, the positions and the imputation.
+    assert_eq!(judge_model(200_000, 0, &[0.01, 0.03, 0.02], 0.4, false).0, Reliability::Good);
+    assert_eq!(judge_model(200_000, 0, &[0.01, 0.03, 0.02], 0.02, false).0, Reliability::Fair);
+    assert_eq!(judge_model(200_000, 0, &[0.01, 0.03, 0.02], 0.001, false).0, Reliability::Poor);
+    assert_eq!(judge_model(200_000, 0, &[0.01, 0.08, 0.02], 0.4, false).0, Reliability::Fair);
+    assert_eq!(judge_model(200_000, 0, &[0.01, 0.15, 0.02], 0.4, false).0, Reliability::Poor);
+    assert_eq!(judge_model(200_000, 150_000, &[0.01, 0.03, 0.02], 0.4, false).0, Reliability::Fair);
+    assert_eq!(judge_model(20_000, 0, &[0.01, 0.03, 0.02], 0.4, false).0, Reliability::Fair);
+    assert_eq!(judge_model(5_000, 0, &[0.01, 0.03, 0.02], 0.4, false).0, Reliability::Poor);
+    assert!(judge_model(200_000, 0, &[0.01, 0.03], 0.4, true).1.contains(&"dropped_source".to_string()));
 }
