@@ -44,9 +44,9 @@ export function countryValues(r: AncestryReference): Record<string, number> {
   return out;
 }
 
-/// The countries you have something of, the largest first.
+/// The countries you have something of (that does not round to 0 %), the largest first.
 export function presentCountries(r: AncestryReference): AncestryCountry[] {
-  return [...(r.countries ?? [])].filter((c) => c.share > 0).sort((a, b) => b.share - a.share);
+  return [...(r.countries ?? [])].filter((c) => c.share >= 0.0005).sort((a, b) => b.share - a.share);
 }
 
 /// Countries of the map with nobody of reference, by continent of the map (eu, as, af, na, sa,

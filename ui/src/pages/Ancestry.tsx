@@ -35,6 +35,8 @@ const SPAIN_COMPONENTS = ["kg_iberia", "hgdp_basque", "sgdp_iberia"];
 const SPAIN_POPULATIONS = ["IBS", "Basque", "Spanish"];
 /// Groups of a country named under its card; the rest are counted.
 const GROUPS_SHOWN = 8;
+/// Parts of a country shown: those that do not round to 0 %.
+const PART_MIN = 0.0005;
 /// Continents of the countries of the map, in the order they are listed.
 const MAP_CONTINENTS = ["eu", "as", "af", "na", "sa", "oc"];
 
@@ -350,7 +352,7 @@ function countryMap(r: AncestryReference, t: TFunction, lng: string): GlobeChoro
       if (!c) return few.has(iso) ? t("ancestry.map_few", { count: few.get(iso)!, n: formatNumber(few.get(iso)!, lng) }) : t("ancestry.map_no_reference");
       const parts = c.components
         .map((code) => comps.get(code))
-        .filter((x): x is AncestryComponent => !!x && x.share > 0 && c.components.length > 1)
+        .filter((x): x is AncestryComponent => !!x && x.share >= PART_MIN && c.components.length > 1)
         .sort((a, b) => b.share - a.share)
         .map((x) => `${x.kind === "country" ? t("ancestry.ho_rest_short") : compName(x.code, t)}: ${pct(x.share, lng)}`);
       return [t("ancestry.map_share", { pct: shareText(c, lng) }), t("ancestry.people", { count: c.samples, n: formatNumber(c.samples, lng) }), ...parts].join("\n");
@@ -564,7 +566,7 @@ function CountryCard({ k, r, tab, onFollow, onShow }: { k: AncestryCountry; r: A
   const lng = i18n.language;
   const comps = k.components.map((code) => (r.components ?? []).find((c) => c.code === code)).filter((c): c is AncestryComponent => !!c);
   // Its regions and peoples you have something of (the others are 0 %).
-  const parts = comps.length > 1 || comps.some((c) => c.kind !== "country") ? comps.filter((c) => c.share > 0).sort((a, b) => b.share - a.share) : [];
+  const parts = comps.length > 1 || comps.some((c) => c.kind !== "country") ? comps.filter((c) => c.share >= PART_MIN).sort((a, b) => b.share - a.share) : [];
   const groups = [...new Set((r.populations ?? []).filter((p) => p.country === k.code).map((p) => popTitle(p, t)))];
   const shownGroups = groups.length > GROUPS_SHOWN ? [...groups.slice(0, GROUPS_SHOWN), t("ancestry.more_groups", { count: groups.length - GROUPS_SHOWN })] : groups;
   const target = hasShape(k.code) ? `country:${k.code}` : hoTarget(r, k.code);
