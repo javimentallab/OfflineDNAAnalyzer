@@ -39,13 +39,14 @@ import AncientPage from "@/pages/Ancient";
 import AncestryPage from "@/pages/Ancestry";
 import HistoryPage from "@/pages/History";
 
-/// The ten sections; only the ones with `page` are available yet.
+/// The ten sections; only the ones with `page` are available yet. Ancestry goes first: other
+/// sections take your reference region from it (and analyse it first if it is not done).
 const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
+  { key: "ancestry", icon: Globe2, page: "ancestry" },
   { key: "health", icon: Activity, page: "health" },
   { key: "drugs", icon: Pill, page: "drugs" },
   { key: "polygenic", icon: LineChart, page: "polygenic" },
   { key: "traits", icon: Sparkles, page: "traits" },
-  { key: "ancestry", icon: Globe2, page: "ancestry" },
   { key: "ancient", icon: Landmark, page: "ancient" },
   { key: "history", icon: History, page: "history" },
   { key: "archaic", icon: Footprints, page: "archaic" },

@@ -75,7 +75,7 @@ function periodLabel(p: string, t: (k: string) => string) {
 export default function AncientPage() {
   const { t } = useTranslation();
   const region = useRegion();
-  const { opened, setPage, bases, ancient, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
+  const { opened, setPage, bases, ancient, analyse: run, running, waitingAncestry, analysisErrors, imputing: imputingAll } = useApp();
   const busy = !!running.ancient;
   const printing = usePrinting();
   const imputing = running.ancient === "imputed" ? imputingAll : null;
@@ -137,7 +137,7 @@ export default function AncientPage() {
         panelReady={panelReady}
         onAnalyse={analyse}
       />
-      <SectionIntro hasResults={!!ancient} newBases={newBases} ready={ready} needed={needed} busy={busy} imputing={imputing} panelReady={panelReady} error={error} />
+      <SectionIntro hasResults={!!ancient} newBases={newBases} ready={ready} needed={needed} busy={busy} imputing={imputing} panelReady={panelReady} error={error} waitingAncestry={!!waitingAncestry.ancient} />
       {busy && !imputing && <p className="no-print text-sm text-muted-foreground">{t("ancient.slow")}</p>}
 
       {ancient && (

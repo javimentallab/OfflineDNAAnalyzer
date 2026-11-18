@@ -1088,7 +1088,8 @@
     "print_only": "Imprimir",
     "pdf_saved": "PDF guardado en {{path}}",
     "pdf_failed": "No se ha podido guardar el PDF.",
-    "show_more": "Mostrar 50 más ({{shown}} de {{total}})"
+    "show_more": "Mostrar 50 más ({{shown}} de {{total}})",
+    "ancestry_first": "Paso 1 de 2: primero se analiza tu Ascendencia, porque de ella sale tu región de referencia. Después, este apartado."
   },
   "drugs": {
     "subtitle": "Cómo pueden cambiar tus variantes la respuesta a los medicamentos: eficacia, dosis y efectos adversos.",
@@ -2930,5 +2931,33 @@
     "zoom_in": "Acercar",
     "zoom_out": "Alejar",
     "close": "Cerrar"
+  },
+  "world_region": {
+    "label": "Región de referencia",
+    "world": "Todo el mundo",
+    "yours": "la tuya",
+    "from_ancestry": "Elegida según tu Ascendencia: {{region}} ({{share}} de tu genoma). Puedes elegir otra.",
+    "no_ancestry": "Sin resultado de Ascendencia no hay una región tuya: se muestra todo el mundo. Analiza Ascendencia para que se destaque la tuya.",
+    "iberia": "Península ibérica",
+    "british_isles": "Islas británicas",
+    "west_central_europe": "Europa occidental y central",
+    "north_europe": "Norte de Europa",
+    "italy": "Italia",
+    "balkans": "Balcanes y Grecia",
+    "east_europe": "Europa del Este y la estepa",
+    "caucasus": "Cáucaso",
+    "near_east": "Anatolia, Levante y Arabia",
+    "iran_central_asia": "Irán y Asia central",
+    "south_asia": "Sur de Asia",
+    "siberia_mongolia": "Siberia y Mongolia",
+    "east_asia": "Asia oriental",
+    "southeast_asia": "Sudeste asiático",
+    "oceania": "Oceanía",
+    "north_africa": "Norte de África",
+    "east_africa": "África oriental",
+    "west_central_africa": "África occidental y central",
+    "southern_africa": "África austral",
+    "north_america": "Norteamérica",
+    "central_south_america": "México, Centroamérica, el Caribe y Sudamérica"
   }
 }

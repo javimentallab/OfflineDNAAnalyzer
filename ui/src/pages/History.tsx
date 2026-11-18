@@ -69,7 +69,7 @@ function copiesText(v: HistoryVariant, t: TFunction): string {
 
 export default function HistoryPage() {
   const { t } = useTranslation();
-  const { opened, setPage, bases, history, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
+  const { opened, setPage, bases, history, analyse: run, running, waitingAncestry, analysisErrors, imputing: imputingAll } = useApp();
   const busy = !!running.history;
   const printing = usePrinting();
   const imputing = running.history === "imputed" ? imputingAll : null;
@@ -138,7 +138,7 @@ export default function HistoryPage() {
         panelReady={panelReady}
         onAnalyse={analyse}
       />
-      <SectionIntro hasResults={!!history} newBases={newBases} ready={ready} needed={needed} busy={busy} imputing={imputing} panelReady={panelReady} error={error} />
+      <SectionIntro hasResults={!!history} newBases={newBases} ready={ready} needed={needed} busy={busy} imputing={imputing} panelReady={panelReady} error={error} waitingAncestry={!!waitingAncestry.history} />
 
       {history && (
         <>

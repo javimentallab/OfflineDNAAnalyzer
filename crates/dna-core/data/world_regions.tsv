@@ -1,0 +1,218 @@
+# Regions of the world shared by the sections that compare you with places (Your traits in
+# history, Ancient populations) and by the interface (ui/src/lib/worldRegions.ts has the same
+# ids and centres, and maps the Ancestry components to them).
+#
+# "region" lines: id, longitude and latitude of the centre (where the globe flies), in the
+# order regions are listed.
+# "country" lines: the AADR "Political Entity", its region and, optionally, conditions on the
+# place (lat<44.8, lon>=38…). The lines of one country are tried in order; the first whose
+# conditions hold wins, so the line without conditions goes last.
+region	iberia	-4	40
+region	british_isles	-3	54
+region	west_central_europe	8	49
+region	north_europe	15	60
+region	italy	12.5	42.5
+region	balkans	22	42.5
+region	east_europe	32	51
+region	caucasus	44	42
+region	near_east	38	33
+region	iran_central_asia	62	38
+region	south_asia	78	22
+region	siberia_mongolia	100	56
+region	east_asia	113	34
+region	southeast_asia	108	8
+region	oceania	147	-8
+region	north_africa	8	30
+region	east_africa	37	3
+region	west_central_africa	8	6
+region	southern_africa	25	-22
+region	north_america	-98	45
+region	central_south_america	-68	-8
+country	Spain	iberia
+country	Portugal	iberia
+country	Gibraltar	iberia
+country	Andorra	iberia
+country	United Kingdom	british_isles
+country	Ireland	british_isles
+country	Isle of Man	british_isles
+country	Channel Islands	british_isles
+country	France	west_central_europe
+country	Monaco	west_central_europe
+country	Belgium	west_central_europe
+country	Netherlands	west_central_europe
+country	Luxembourg	west_central_europe
+country	Switzerland	west_central_europe
+country	Germany	west_central_europe
+country	Austria	west_central_europe
+country	Czechia	west_central_europe
+country	Czech Republic	west_central_europe
+country	Slovakia	west_central_europe
+country	Poland	west_central_europe
+country	Hungary	west_central_europe
+country	Slovenia	west_central_europe
+country	Denmark	north_europe
+country	Sweden	north_europe
+country	Norway	north_europe
+country	Finland	north_europe
+country	Iceland	north_europe
+country	Faroe Islands	north_europe
+country	Estonia	north_europe
+country	Latvia	north_europe
+country	Lithuania	north_europe
+country	Italy	italy
+country	Malta	italy
+country	Greece	balkans
+country	Croatia	balkans
+country	Serbia	balkans
+country	Bosnia-Herzegovina	balkans
+country	Bosnia and Herzegovina	balkans
+country	Montenegro	balkans
+country	North Macedonia	balkans
+country	Albania	balkans
+country	Bulgaria	balkans
+country	Romania	balkans
+country	Kosovo	balkans
+country	Ukraine	east_europe
+country	Crimea	east_europe
+country	Moldova	east_europe
+country	Belarus	east_europe
+# Russia: the North Caucasus, the European part with the Pontic-Caspian steppe, and Siberia.
+country	Russia	caucasus	lat<44.8 lon>=38 lon<=49
+country	Russia	east_europe	lon<=60
+country	Russia	siberia_mongolia
+country	Georgia	caucasus
+country	Abkhazia	caucasus
+country	Armenia	caucasus
+country	Azerbaijan	caucasus
+country	Turkey	near_east
+country	Cyprus	near_east
+country	Syria	near_east
+country	Lebanon	near_east
+country	Israel	near_east
+country	Palestine	near_east
+country	Jordan	near_east
+country	Iraq	near_east
+country	Kuwait	near_east
+country	Saudi Arabia	near_east
+country	Yemen	near_east
+country	Oman	near_east
+country	Qatar	near_east
+country	Bahrain	near_east
+country	United Arab Emirates	near_east
+country	Iran	iran_central_asia
+country	Afghanistan	iran_central_asia
+country	Turkmenistan	iran_central_asia
+country	Uzbekistan	iran_central_asia
+country	Tajikistan	iran_central_asia
+country	Kyrgyzstan	iran_central_asia
+country	Kazakhstan	iran_central_asia
+country	India	south_asia
+country	Pakistan	south_asia
+country	Nepal	south_asia
+country	Bhutan	south_asia
+country	Bangladesh	south_asia
+country	Sri Lanka	south_asia
+country	Maldives	south_asia
+country	Mongolia	siberia_mongolia
+country	China	east_asia
+country	Taiwan	east_asia
+country	Japan	east_asia
+country	Republic of Korea	east_asia
+country	South Korea	east_asia
+country	North Korea	east_asia
+country	Vietnam	southeast_asia
+country	Laos	southeast_asia
+country	Cambodia	southeast_asia
+country	Thailand	southeast_asia
+country	Myanmar	southeast_asia
+country	Malaysia	southeast_asia
+country	Singapore	southeast_asia
+country	Indonesia	southeast_asia
+country	Philippines	southeast_asia
+country	Brunei	southeast_asia
+country	Timor-Leste	southeast_asia
+country	Papua New Guinea	oceania
+country	Australia	oceania
+country	Vanuatu	oceania
+country	Solomon Islands	oceania
+country	Tonga	oceania
+country	New Zealand	oceania
+country	French Polynesia	oceania
+country	Federated States of Micronesia	oceania
+country	Guam	oceania
+country	Palau	oceania
+country	Morocco	north_africa
+country	Algeria	north_africa
+country	Tunisia	north_africa
+country	Libya	north_africa
+country	Egypt	north_africa
+country	Canary Islands	north_africa
+country	Mauritania	north_africa
+country	Ethiopia	east_africa
+country	Eritrea	east_africa
+country	Djibouti	east_africa
+country	Somalia	east_africa
+country	Kenya	east_africa
+country	Tanzania	east_africa
+country	Uganda	east_africa
+country	Rwanda	east_africa
+country	Burundi	east_africa
+country	Malawi	east_africa
+country	Sudan	east_africa
+country	South Sudan	east_africa
+country	Nigeria	west_central_africa
+country	Cameroon	west_central_africa
+country	Ghana	west_central_africa
+country	Gambia	west_central_africa
+country	Senegal	west_central_africa
+country	Sierra Leone	west_central_africa
+country	Mali	west_central_africa
+country	Niger	west_central_africa
+country	Chad	west_central_africa
+country	Central African Republic	west_central_africa
+country	Congo	west_central_africa
+country	Democratic Republic of the Congo	west_central_africa
+country	Gabon	west_central_africa
+# Saint Helena: the people studied there were Africans freed from slave ships, most from
+# West-Central Africa (Sandoval-Velasco et al. 2023); the island itself is far from any region.
+country	Saint Helena	west_central_africa
+country	South Africa	southern_africa
+country	Botswana	southern_africa
+country	Namibia	southern_africa
+country	Zambia	southern_africa
+country	Zimbabwe	southern_africa
+country	Mozambique	southern_africa
+country	Lesotho	southern_africa
+country	Eswatini	southern_africa
+country	Angola	southern_africa
+country	Madagascar	southern_africa
+country	USA	north_america
+country	United States	north_america
+country	Canada	north_america
+country	Greenland	north_america
+country	Mexico	central_south_america
+country	Belize	central_south_america
+country	Guatemala	central_south_america
+country	Honduras	central_south_america
+country	Nicaragua	central_south_america
+country	Panama	central_south_america
+country	Cuba	central_south_america
+country	Haiti	central_south_america
+country	Dominican Republic	central_south_america
+country	Puerto Rico	central_south_america
+country	Bahamas	central_south_america
+country	Barbados	central_south_america
+country	Curacao	central_south_america
+country	Guadeloupe	central_south_america
+country	Saint Lucia	central_south_america
+country	Sint Maarten	central_south_america
+country	Colombia	central_south_america
+country	Venezuela	central_south_america
+country	Ecuador	central_south_america
+country	Peru	central_south_america
+country	Bolivia	central_south_america
+country	Brazil	central_south_america
+country	Paraguay	central_south_america
+country	Uruguay	central_south_america
+country	Argentina	central_south_america
+country	Chile	central_south_america

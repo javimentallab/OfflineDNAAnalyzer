@@ -1088,7 +1088,8 @@
     "print_only": "Print",
     "pdf_saved": "PDF saved to {{path}}",
     "pdf_failed": "The PDF could not be saved.",
-    "show_more": "Show 50 more ({{shown}} of {{total}})"
+    "show_more": "Show 50 more ({{shown}} of {{total}})",
+    "ancestry_first": "Step 1 of 2: your Ancestry is analysed first, because your reference region comes from it. Then this section."
   },
   "drugs": {
     "subtitle": "How your variants may change the response to medicines: efficacy, dose and side effects.",
@@ -2930,5 +2931,33 @@
     "zoom_in": "Zoom in",
     "zoom_out": "Zoom out",
     "close": "Close"
+  },
+  "world_region": {
+    "label": "Reference region",
+    "world": "Whole world",
+    "yours": "yours",
+    "from_ancestry": "Chosen from your Ancestry: {{region}} ({{share}} of your genome). You can choose another.",
+    "no_ancestry": "Without an Ancestry result there is no region of yours: the whole world is shown. Analyse Ancestry to have yours stand out.",
+    "iberia": "Iberian Peninsula",
+    "british_isles": "British Isles",
+    "west_central_europe": "Western and Central Europe",
+    "north_europe": "Northern Europe",
+    "italy": "Italy",
+    "balkans": "Balkans and Greece",
+    "east_europe": "Eastern Europe and the steppe",
+    "caucasus": "Caucasus",
+    "near_east": "Anatolia, the Levant and Arabia",
+    "iran_central_asia": "Iran and Central Asia",
+    "south_asia": "South Asia",
+    "siberia_mongolia": "Siberia and Mongolia",
+    "east_asia": "East Asia",
+    "southeast_asia": "Southeast Asia",
+    "oceania": "Oceania",
+    "north_africa": "North Africa",
+    "east_africa": "East Africa",
+    "west_central_africa": "West and Central Africa",
+    "southern_africa": "Southern Africa",
+    "north_america": "North America",
+    "central_south_america": "Mexico, Central America, the Caribbean and South America"
   }
 }

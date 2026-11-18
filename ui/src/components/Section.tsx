@@ -192,6 +192,7 @@ export function SectionIntro({
   panelReady,
   error,
   noImputation,
+  waitingAncestry,
 }: {
   hasResults: boolean;
   newBases: BaseView[];
@@ -203,6 +204,8 @@ export function SectionIntro({
   error: string | null;
   /** The section cannot use the imputation: this text replaces the choice between the two analyses. */
   noImputation?: string;
+  /** Ancestry is being analysed first (step 1 of 2), because this section needs it. */
+  waitingAncestry?: boolean;
 }) {
   const { t } = useTranslation();
   const { opened, setPage } = useApp();
@@ -253,6 +256,11 @@ export function SectionIntro({
             )}
           </CardContent>
         </Card>
+      )}
+      {busy && waitingAncestry && (
+        <p className="no-print flex items-center gap-2 rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm">
+          <Loader2 className="size-4 shrink-0 animate-spin" /> {t("analysis.ancestry_first")}
+        </p>
       )}
       {busy && imputing && (
         <Card className="no-print">

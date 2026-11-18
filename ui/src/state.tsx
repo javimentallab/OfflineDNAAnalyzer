@@ -8,6 +8,9 @@ export type Section = "health" | "drugs" | "polygenic" | "extras" | "archaic" | 
 import type { AncestryReport, AncientReport, ArchaicReport, HaploReport, HistoryReport, TraitsReport } from "@/lib/api";
 
 export type Mode = "normal" | "imputed";
+
+/// Sections whose reference region comes from your Ancestry: Ancestry is analysed before them.
+export const NEEDS_ANCESTRY: readonly Section[] = ["history", "ancient"];
 /// An analysis that failed: error code and technical detail.
 export interface AnalysisError {
   code: string;
@@ -52,6 +55,8 @@ interface AppState {
   /// person looks at another page.
   analyse: (section: Section, mode: Mode) => void;
   running: Partial<Record<Section, Mode>>;
+  /// Sections waiting for the Ancestry analysis they need, before their own.
+  waitingAncestry: Partial<Record<Section, true>>;
   analysisErrors: Partial<Record<Section, AnalysisError>>;
   /// Chromosomes deduced so far, while an imputation runs.
   imputing: { done: number; total: number } | null;
@@ -100,6 +105,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [history, setHistory] = React.useState<HistoryReport | null>(null);
   const [healthMode, setHealthMode] = React.useState<"normal" | "imputed">("normal");
   const [running, setRunning] = React.useState<Partial<Record<Section, Mode>>>({});
+  const [waitingAncestry, setWaitingAncestry] = React.useState<Partial<Record<Section, true>>>({});
   const [analysisErrors, setAnalysisErrors] = React.useState<Partial<Record<Section, AnalysisError>>>({});
   const [imputing, setImputing] = React.useState<{ done: number; total: number } | null>(null);
   const [extras, setExtras] = React.useState<ExtrasReport | null>(null);
@@ -145,79 +151,101 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setRelative(null);
   }, []);
 
-  const analyse = React.useCallback((section: Section, mode: Mode) => {
+  // Sections whose reference region comes from your Ancestry: if there is no Ancestry result,
+  // pressing "Analyse" in them analyses Ancestry first (or waits for the one running), then the
+  // section. If Ancestry fails (e.g. its databases are missing), the section goes on without it.
+  const ancestryRef = React.useRef<AncestryReport | null>(null);
+  ancestryRef.current = ancestry;
+  const runningRef = React.useRef<Partial<Record<Section, Mode>>>({});
+  const jobs = React.useRef<Partial<Record<Section, Promise<unknown>>>>({});
+
+  const analyse = React.useCallback(function start(section: Section, mode: Mode): void {
+    if (runningRef.current[section]) return;
     const imputed = mode === "imputed";
     const lang = i18n.language;
-    setRunning((r) => {
-      if (r[section]) return r;
-      setAnalysisErrors((e) => ({ ...e, [section]: undefined }));
-      if (section === "health") {
-        setHealthMode(mode);
-        setHealth(null);
-      } else if (section === "polygenic") {
-        setPolygenic(null);
-      } else if (section === "extras") {
-        setExtrasMode(mode);
-        setExtras(null);
-      } else if (section === "archaic") {
-        setArchaic(null);
-      } else if (section === "traits") {
-        setTraits(null);
-      } else if (section === "haplogroups") {
-        setHaplogroups(null);
-      } else if (section === "ancient") {
-        setAncient(null);
-      } else if (section === "ancestry") {
-        setAncestryMode(mode);
-        setAncestry(null);
-      } else if (section === "history") {
-        setHistory(null);
-      } else {
-        setDrugs(null);
-      }
-      if (imputed && section !== "haplogroups") setImputing((p) => p ?? { done: 0, total: 22 });
-      const run: Record<Section, () => Promise<unknown>> = {
-        health: () => api.analyseHealth(lang, imputed),
-        drugs: () => api.analyseDrugs(lang, imputed),
-        polygenic: () => api.analysePolygenic(lang, imputed),
-        extras: () => api.analyseExtras(lang, imputed),
-        archaic: () => api.analyseArchaic(lang, imputed),
-        traits: () => api.analyseTraits(lang, imputed),
-        // Mitochondria and Y only: the imputation has nothing to add there.
-        haplogroups: () => api.analyseHaplogroups(lang),
-        ancient: () => api.analyseAncient(imputed),
-        ancestry: () => api.analyseAncestry(lang, imputed),
-        history: () => api.analyseHistory(lang, imputed),
-      };
-      const job = run[section]();
-      void job
-        .then((res) => {
-          resultLang.current[section] = lang;
-          if (section === "health") setHealth(res as HealthReport);
-          else if (section === "polygenic") setPolygenic(res as PolygenicReport);
-          else if (section === "extras") setExtras(res as ExtrasReport);
-          else if (section === "archaic") setArchaic(res as ArchaicReport);
-          else if (section === "traits") setTraits(res as TraitsReport);
-          else if (section === "haplogroups") setHaplogroups(res as HaploReport);
-          else if (section === "ancient") setAncient(res as AncientReport);
-          else if (section === "ancestry") setAncestry(res as AncestryReport);
-          else if (section === "history") setHistory(res as HistoryReport);
-          else setDrugs(res as DrugsReport);
-        })
-        .catch((e) => {
-          if (isUiError(e) && e.code === "cancelled") return;
-          setAnalysisErrors((x) => ({ ...x, [section]: isUiError(e) ? { code: e.code, detail: e.detail } : { code: "analysis", detail: String(e) } }));
-        })
-        .finally(() => {
-          setRunning((cur) => {
-            const next = { ...cur };
+    runningRef.current = { ...runningRef.current, [section]: mode };
+    setRunning(runningRef.current);
+    setAnalysisErrors((e) => ({ ...e, [section]: undefined }));
+    if (section === "health") {
+      setHealthMode(mode);
+      setHealth(null);
+    } else if (section === "polygenic") {
+      setPolygenic(null);
+    } else if (section === "extras") {
+      setExtrasMode(mode);
+      setExtras(null);
+    } else if (section === "archaic") {
+      setArchaic(null);
+    } else if (section === "traits") {
+      setTraits(null);
+    } else if (section === "haplogroups") {
+      setHaplogroups(null);
+    } else if (section === "ancient") {
+      setAncient(null);
+    } else if (section === "ancestry") {
+      setAncestryMode(mode);
+      setAncestry(null);
+    } else if (section === "history") {
+      setHistory(null);
+    } else {
+      setDrugs(null);
+    }
+    if (imputed && section !== "haplogroups") setImputing((p) => p ?? { done: 0, total: 22 });
+    const run: Record<Section, () => Promise<unknown>> = {
+      health: () => api.analyseHealth(lang, imputed),
+      drugs: () => api.analyseDrugs(lang, imputed),
+      polygenic: () => api.analysePolygenic(lang, imputed),
+      extras: () => api.analyseExtras(lang, imputed),
+      archaic: () => api.analyseArchaic(lang, imputed),
+      traits: () => api.analyseTraits(lang, imputed),
+      // Mitochondria and Y only: the imputation has nothing to add there.
+      haplogroups: () => api.analyseHaplogroups(lang),
+      ancient: () => api.analyseAncient(imputed),
+      ancestry: () => api.analyseAncestry(lang, imputed),
+      history: () => api.analyseHistory(lang, imputed),
+    };
+    let before: Promise<unknown> = Promise.resolve();
+    if (NEEDS_ANCESTRY.includes(section) && !ancestryRef.current) {
+      if (!jobs.current.ancestry) start("ancestry", mode);
+      setWaitingAncestry((w) => ({ ...w, [section]: true }));
+      before = (jobs.current.ancestry ?? Promise.resolve())
+        .catch(() => undefined)
+        .finally(() =>
+          setWaitingAncestry((w) => {
+            const next = { ...w };
             delete next[section];
-            if (!Object.values(next).includes("imputed")) setImputing(null);
             return next;
-          });
-        });
-      return { ...r, [section]: mode };
-    });
+          }),
+        );
+    }
+    const job = before.then(() => run[section]());
+    jobs.current[section] = job;
+    void job
+      .then((res) => {
+        resultLang.current[section] = lang;
+        if (section === "health") setHealth(res as HealthReport);
+        else if (section === "polygenic") setPolygenic(res as PolygenicReport);
+        else if (section === "extras") setExtras(res as ExtrasReport);
+        else if (section === "archaic") setArchaic(res as ArchaicReport);
+        else if (section === "traits") setTraits(res as TraitsReport);
+        else if (section === "haplogroups") setHaplogroups(res as HaploReport);
+        else if (section === "ancient") setAncient(res as AncientReport);
+        else if (section === "ancestry") setAncestry(res as AncestryReport);
+        else if (section === "history") setHistory(res as HistoryReport);
+        else setDrugs(res as DrugsReport);
+      })
+      .catch((e) => {
+        if (isUiError(e) && e.code === "cancelled") return;
+        setAnalysisErrors((x) => ({ ...x, [section]: isUiError(e) ? { code: e.code, detail: e.detail } : { code: "analysis", detail: String(e) } }));
+      })
+      .finally(() => {
+        delete jobs.current[section];
+        const next = { ...runningRef.current };
+        delete next[section];
+        runningRef.current = next;
+        setRunning(next);
+        if (!Object.values(next).includes("imputed")) setImputing(null);
+      });
   }, []);
 
   // Progress of the imputation, shared by every analysis that waits for it.
@@ -341,6 +369,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     forgetAnalysis,
     analyse,
     running,
+    waitingAncestry,
     analysisErrors,
     imputing,
     extras,

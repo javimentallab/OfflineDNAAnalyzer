@@ -4,6 +4,7 @@
 pub mod genome;
 pub mod model;
 pub mod reader;
+pub mod world;
 
 pub use genome::{Genome, Summary};
 pub use model::*;
