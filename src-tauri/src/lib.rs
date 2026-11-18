@@ -815,8 +815,9 @@ fn close_relative(st: State<AppState>) {
     *st.relative.lock().unwrap() = None;
 }
 
-/// Ancient populations: the three-component model and the ancient people most like you
-/// (AADR). Reads the whole genotype file of the AADR (several GB).
+/// Ancient populations: the published mixture models of every region of the world (all of them
+/// at once, the interface shows the one of your region) and the ancient people most like you
+/// (AADR). Reads the genotypes of the AADR people it needs.
 #[tauri::command]
 async fn analyse_ancient(app: AppHandle, st: State<'_, AppState>, imputed: bool) -> R<dna_ancient::AncientReport> {
     let g = if imputed {

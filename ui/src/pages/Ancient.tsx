@@ -1,14 +1,17 @@
-// Ancient populations (AADR): the three-component model of European prehistory and the
-// ancient groups and people most like you, on a globe with their date and place. The page
-// follows the common skeleton: one tab per database (here only the AADR gives results),
-// inside it Fiable / Con dudas / Poco fiable; the AADR quality and the period are tags.
-// Reports saved by older versions must keep working: every field read here exists since
-// the first version of the section, and new ones must be optional.
+// Ancient populations (AADR): the published models of each part of the world (your genome as
+// a mixture of ancient populations, fitted with qpAdm) and the ancient groups and people of
+// the whole world most like you, on a globe with their date and place. The page follows the
+// common skeleton: one tab per database (here only the AADR gives results), inside it
+// Fiable / Con dudas / Poco fiable; the AADR quality, the period and the region are tags.
+// The model shown is the one of your reference region (from your Ancestry), and the others
+// can be chosen; all of them come in the same report, so nothing is analysed again.
+// Reports saved by older versions must keep working: the first version had only the
+// European model (`components`) and no region per person; new fields are optional.
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { Crosshair, ExternalLink, MapPin } from "lucide-react";
-import type { AncientComponents, AncientGroup, AncientPerson, AncientReport, Reliability } from "@/lib/api";
+import type { AncientComponent, AncientGroup, AncientModel, AncientPerson, AncientReport, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
@@ -17,23 +20,105 @@ import { Count, Empty, Fold, FollowBanner, PagedList, SearchBox, SectionHeader, 
 import { family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
+import { RegionSelect, useReferenceRegion, type RegionChoice } from "@/components/RegionSelect";
+import { worldRegion } from "@/lib/worldRegions";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
-const PERIODS = ["upper_paleolithic", "mesolithic", "neolithic", "chalcolithic", "bronze_age", "iron_age", "roman", "late_antiquity", "medieval", "modern"];
-/// One colour per period, oldest (cold) to newest (warm).
+/// Periods oldest first: the European chronology, Antiquity for the rest of Asia and the
+/// divisions of the Holocene for the Americas, Africa south of the Sahara and Oceania (see
+/// crates/dna-ancient/src/periods.rs), interleaved by date.
+const PERIODS = [
+  "upper_paleolithic",
+  "pleistocene",
+  "mesolithic",
+  "early_holocene",
+  "neolithic",
+  "middle_holocene",
+  "chalcolithic",
+  "bronze_age",
+  "late_holocene",
+  "iron_age",
+  "roman",
+  "antiquity",
+  "late_antiquity",
+  "medieval",
+  "modern",
+];
+/// One colour per period, oldest (cold) to newest (warm); a Holocene division looks like the
+/// Eurasian periods of the same time.
 const PERIOD_COLOURS: Record<string, string> = {
   upper_paleolithic: "#6366f1",
+  pleistocene: "#818cf8",
   mesolithic: "#0ea5e9",
+  early_holocene: "#38bdf8",
   neolithic: "#14b8a6",
+  middle_holocene: "#2dd4bf",
   chalcolithic: "#22c55e",
   bronze_age: "#eab308",
+  late_holocene: "#ca8a04",
   iron_age: "#f97316",
   roman: "#ef4444",
+  antiquity: "#f43f5e",
   late_antiquity: "#db2777",
   medieval: "#a855f7",
   modern: "#64748b",
 };
-const COMPONENT_COLOURS: Record<string, string> = { whg: "#0ea5e9", anatolia_n: "#22c55e", steppe: "#f59e0b" };
+/// Colours of the sources of a model, in their order (the European ones keep their colour).
+const SOURCE_COLOURS = ["#0ea5e9", "#22c55e", "#f59e0b", "#a855f7", "#ef4444", "#14b8a6"];
+const KNOWN_COLOURS: Record<string, string> = { whg: "#0ea5e9", anatolia_n: "#22c55e", steppe: "#f59e0b" };
+/// The regions of the European model, for reports of the first version.
+const EUROPE = ["iberia", "british_isles", "west_central_europe", "north_europe", "italy", "balkans", "east_europe"];
+
+/// A model as the page shows it; `legacy` = the European model of a report of the first
+/// version (supervised mixture, no fit test).
+type ShownModel = AncientModel & { legacy?: boolean };
+
+function sourceColour(m: { parts: AncientComponent[] }, key: string): string {
+  return KNOWN_COLOURS[key] ?? SOURCE_COLOURS[Math.max(0, m.parts.findIndex((p) => p.key === key)) % SOURCE_COLOURS.length];
+}
+
+/// The models of a report; a report of the first version only has the European one.
+function reportModels(a: AncientReport): ShownModel[] {
+  if (a.models) return a.models;
+  const c = a.components;
+  if (!c) return [];
+  return [
+    {
+      id: "europe",
+      regions: EUROPE,
+      paper: "Haak et al. 2015, Nature 522:207–211",
+      doi: "10.1038/nature14317",
+      parts: c.parts,
+      sources: c.sources,
+      right: [],
+      snps: c.snps,
+      snps_imputed: c.snps_imputed,
+      blocks: c.blocks,
+      chisq: null,
+      dof: 0,
+      p_value: null,
+      reliability: c.reliability,
+      reasons: c.reasons,
+      legacy: true,
+    },
+  ];
+}
+
+/// The model shown: the one chosen; otherwise the one of the region; for the whole world, the
+/// one of your region from Ancestry if it has one, else the one that fits your DNA best.
+function pickModel(models: ShownModel[], region: RegionChoice, chosen: string | null, yours: string | null): ShownModel | null {
+  if (chosen) return models.find((m) => m.id === chosen) ?? null;
+  if (region !== "world") return models.find((m) => m.regions.includes(region)) ?? null;
+  const own = yours ? models.find((m) => m.regions.includes(yours) && m.parts.length > 0) : undefined;
+  if (own) return own;
+  const fitted = models.filter((m) => m.parts.length > 0);
+  return [...fitted].sort((a, b) => (b.p_value ?? -1) - (a.p_value ?? -1) || b.snps - a.snps)[0] ?? null;
+}
+
+/// "Haak et al. 2015, Nature 522:207–211" → "Haak et al. 2015".
+function shortPaper(p: string): string {
+  return p.split(",")[0];
+}
 
 /// Years before 1950 as a calendar year: "1650 a. C." / "820 d. C.".
 function calendar(bp: number, t: (k: string, o?: Record<string, unknown>) => string, lng: string): string {
@@ -43,7 +128,7 @@ function calendar(bp: number, t: (k: string, o?: Record<string, unknown>) => str
   return t(year <= 0 ? "ancient.bce" : "ancient.ce", { year: formatNumber(rounded, lng) });
 }
 
-function useRegion() {
+function useCountryName() {
   const { i18n } = useTranslation();
   return React.useMemo(() => {
     let names: Intl.DisplayNames | null = null;
@@ -68,24 +153,37 @@ function dist(x: number, lng: string): string {
   return new Intl.NumberFormat(lng, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(x);
 }
 
+/// A p-value as "p = 0,31", or "p < 0,0001" below that.
+function pValue(p: number, lng: string): string {
+  if (p < 1e-4) return `p < ${new Intl.NumberFormat(lng, { maximumFractionDigits: 4 }).format(0.0001)}`;
+  return `p = ${new Intl.NumberFormat(lng, { maximumSignificantDigits: 2 }).format(p)}`;
+}
+
 function periodLabel(p: string, t: (k: string) => string) {
   return t(`ancient.period.${p}`);
 }
 
+function cap(s: string): string {
+  return s.charAt(0).toLocaleUpperCase() + s.slice(1);
+}
+
 export default function AncientPage() {
   const { t } = useTranslation();
-  const region = useRegion();
+  const country = useCountryName();
   const { opened, setPage, bases, ancient, analyse: run, running, waitingAncestry, analysisErrors, imputing: imputingAll } = useApp();
   const busy = !!running.ancient;
   const printing = usePrinting();
   const imputing = running.ancient === "imputed" ? imputingAll : null;
   const err = analysisErrors.ancient;
   const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
+  const { region, auto, setRegion } = useReferenceRegion();
   const [query, setQuery] = React.useState("");
   const [period, setPeriod] = React.useState("all");
+  const [onlyRegion, setOnlyRegion] = React.useState(false);
   const [followed, setFollowed] = React.useState<string | null>(null);
   const [selected, setSelected] = React.useState<string | null>(null);
   const [level, setLevel] = React.useState<Reliability>("good");
+  const [chosenModel, setChosenModel] = React.useState<string | null>(null);
 
   const build = opened?.summary.build;
   const liftId = build === "GRCh36" ? "liftover_grch36" : build === "GRCh38" ? "liftover_grch38" : null;
@@ -97,17 +195,42 @@ export default function AncientPage() {
     run("ancient", mode);
   };
 
+  const models = React.useMemo(() => (ancient ? reportModels(ancient) : []), [ancient]);
+  const legacy = !!ancient && !ancient.models;
+  const model = pickModel(models, region, chosenModel, auto?.region ?? null);
+  const regionModel = region === "world" ? null : (models.find((m) => m.regions.includes(region)) ?? null);
+  // A new region shows its own model again; and the level of the model shown is opened.
+  React.useEffect(() => setChosenModel(null), [region]);
+  const shownId = model?.id ?? null;
+  React.useEffect(() => {
+    if (model && model.parts.length > 0) setLevel(model.reliability);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shownId, ancient]);
+  const hasRegions = !legacy && region !== "world";
+  const filterRegion = hasRegions && onlyRegion;
+
   const q = query.trim().toLowerCase();
   const describe = React.useCallback(
-    (x: { group_id: string; period: string; cultures: string[]; country: string; country_code: string | null; locality: string }) =>
-      [x.group_id, x.locality, x.country, region(x.country_code, x.country), periodLabel(x.period, t), ...x.cultures.map((c) => cultureLabel(c, x.country_code, t))].join(" ").toLowerCase(),
-    [region, t],
+    (x: { group_id: string; period: string; cultures: string[]; country: string; country_code: string | null; locality: string; region?: string | null }) =>
+      [
+        x.group_id,
+        x.locality,
+        x.country,
+        country(x.country_code, x.country),
+        periodLabel(x.period, t),
+        x.region ? t(`world_region.${x.region}`) : "",
+        ...x.cultures.map((c) => cultureLabel(c, x.country_code, t)),
+      ]
+        .join(" ")
+        .toLowerCase(),
+    [country, t],
   );
-  const keep = (x: AncientGroup | AncientPerson) => (period === "all" || x.period === period) && (!followed || x.group_id === followed) && (!q || describe(x).includes(q));
+  const keep = (x: AncientGroup | AncientPerson) =>
+    (period === "all" || x.period === period) && (!followed || x.group_id === followed) && (!filterRegion || x.region === region) && (!q || describe(x).includes(q));
   const people = (ancient?.individuals ?? []).filter(keep);
   const groups = (ancient?.groups ?? []).filter(keep);
-  const components = !q && period === "all" && !followed ? (ancient?.components ?? null) : null;
-  const count = (r: Reliability) => (components?.reliability === r ? 1 : 0) + groups.filter((g) => g.reliability === r).length + people.filter((p) => p.reliability === r).length;
+  const card = !q && period === "all" && !followed && model && model.parts.length > 0 ? model : null;
+  const count = (r: Reliability) => (card?.reliability === r ? 1 : 0) + groups.filter((g) => g.reliability === r).length + people.filter((p) => p.reliability === r).length;
   // The nearest and the farthest listed, for the bars of the cards.
   const near = Math.min(...(ancient?.individuals ?? []).map((p) => p.distance), Infinity);
   const far = Math.max(...(ancient?.individuals ?? []).map((p) => p.distance), 0);
@@ -119,8 +242,9 @@ export default function AncientPage() {
   };
   const groupName = (gid: string) => {
     const g = ancient?.groups.find((x) => x.group_id === gid);
-    return g ? groupTitle(g, t, region) : gid;
+    return g ? groupTitle(g, t, country) : gid;
   };
+  const regionName = region === "world" ? t("world_region.world") : t(`world_region.${region}`);
 
   // Only the AADR gives results (the imputation panel is used only when asked for).
   const newBases: typeof bases = [];
@@ -143,7 +267,30 @@ export default function AncientPage() {
       {ancient && (
         <>
           <p className="rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm">{t("ancient.not_descent")}</p>
+          {legacy && <p className="no-print rounded-lg border border-amber-500/50 bg-amber-500/10 p-3 text-sm">{t("ancient.legacy_report")}</p>}
+          <div className="no-print flex flex-wrap items-start justify-between gap-4">
+            <RegionSelect region={region} auto={auto} onChange={setRegion} />
+            <ModelSelect models={models} model={model} regionModel={regionModel} region={region} yours={auto?.region ?? null} chosen={chosenModel !== null} onChange={setChosenModel} />
+          </div>
+          <p className="print-only text-sm">
+            {t("ancient.print_region", { region: regionName })} {model ? t("ancient.print_model", { model: `${t(`ancient.model.${model.id}`)} (${shortPaper(model.paper)})` }) : ""}
+          </p>
+          {region !== "world" && !regionModel && !legacy && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.no_model_region", { region: regionName })}</p>}
           <div className="no-print flex flex-wrap items-center justify-end gap-2">
+            {hasRegions && (
+              <select
+                className="h-9 rounded-md border bg-background px-2 text-sm"
+                value={onlyRegion ? "region" : "world"}
+                aria-label={t("ancient.place_filter")}
+                onChange={(e) => {
+                  setOnlyRegion(e.target.value === "region");
+                  setSelected(null);
+                }}
+              >
+                <option value="world">{t("ancient.place_world")}</option>
+                <option value="region">{t("ancient.place_region", { region: regionName })}</option>
+              </select>
+            )}
             <select
               className="h-9 rounded-md border bg-background px-2 text-sm"
               value={period}
@@ -183,15 +330,13 @@ export default function AncientPage() {
                 {RELIABILITY.map((r) => {
                   const ps = people.filter((p) => p.reliability === r);
                   const gs = groups.filter((g) => g.reliability === r);
-                  const comp = components?.reliability === r ? components : null;
+                  const comp = card?.reliability === r ? card : null;
                   return (
                     <TabsContent key={r} value={r} className="space-y-3">
                       <p className="text-sm text-muted-foreground">{t(`ancient.level_${r}`)}</p>
                       {count(r) === 0 && <Empty />}
-                      {comp && <ComponentsCard c={comp} />}
-                      {(ps.length > 0 || comp) && (
-                        <AncientGlobe people={ps} groups={gs} components={comp} selected={selected} onSelect={setSelected} />
-                      )}
+                      {comp && <ModelCard m={comp} />}
+                      {(ps.length > 0 || comp) && <AncientGlobe people={ps} groups={gs} model={comp} region={hasRegions ? region : null} selected={selected} onSelect={setSelected} />}
                       {ps.length > 1 && <Timeline people={ps} />}
                       {(ps.length > 0 || gs.length > 0) && <p className="text-xs text-muted-foreground">{t("ancient.method")}</p>}
                       {gs.length > 0 && (
@@ -199,7 +344,7 @@ export default function AncientPage() {
                           {t("ancient.groups_title")} <Count n={gs.length} />
                         </h3>
                       )}
-                      <PagedList items={gs} render={(g) => <GroupCard key={g.group_id} g={g} total={ancient.coverage.groups} onFollow={follow} />} />
+                      <PagedList items={gs} render={(g) => <GroupCard key={g.group_id} g={g} region={hasRegions ? region : null} total={ancient.coverage.groups} onFollow={follow} />} />
                       {ps.length > 0 && (
                         <h3 className="pt-2 text-base font-semibold">
                           {t("ancient.people_title")} <Count n={ps.length} />
@@ -208,7 +353,15 @@ export default function AncientPage() {
                       <PagedList
                         items={ps}
                         render={(p) => (
-                          <PersonCard key={p.genetic_id} p={p} scale={scale} total={ancient.coverage.people} onFollow={follow} onShow={p.lat !== null ? () => setSelected(p.genetic_id) : undefined} />
+                          <PersonCard
+                            key={p.genetic_id}
+                            p={p}
+                            region={hasRegions ? region : null}
+                            scale={scale}
+                            total={ancient.coverage.people}
+                            onFollow={follow}
+                            onShow={p.lat !== null ? () => setSelected(p.genetic_id) : undefined}
+                          />
                         )}
                       />
                     </TabsContent>
@@ -217,10 +370,10 @@ export default function AncientPage() {
               </Tabs>
             </TabsContent>
           </Tabs>
-          {printing && <AncientPrint a={ancient} scale={scale} />}
+          {printing && <AncientPrint a={ancient} models={models} model={model} scale={scale} />}
 
           <Fold title={t("ancient.coverage_title")}>
-            <Coverage a={ancient} />
+            <Coverage a={ancient} models={models} />
           </Fold>
           <Fold title={t("health.bases_title")}>
             <CardContent className="space-y-2 pt-6 text-sm">
@@ -231,6 +384,14 @@ export default function AncientPage() {
                   {t(`base_role_ancient.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
                 </p>
               ))}
+              <p className="text-muted-foreground">{t("ancient.models_papers")}</p>
+              <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+                {models.map((m) => (
+                  <li key={m.id}>
+                    {t(`ancient.model.${m.id}`)}: {m.paper} (doi:{m.doi})
+                  </li>
+                ))}
+              </ul>
               {!panelReady && (
                 <p className="no-print text-muted-foreground">
                   {t("health.optional_missing", { list: t("base_name.imputation_panel") })}{" "}
@@ -247,64 +408,126 @@ export default function AncientPage() {
   );
 }
 
+/// The model shown, and the others to choose from.
+function ModelSelect({
+  models,
+  model,
+  regionModel,
+  region,
+  yours,
+  chosen,
+  onChange,
+}: {
+  models: ShownModel[];
+  model: ShownModel | null;
+  regionModel: ShownModel | null;
+  region: RegionChoice;
+  yours: string | null;
+  chosen: boolean;
+  onChange: (id: string) => void;
+}) {
+  const { t } = useTranslation();
+  const id = React.useId();
+  if (models.length === 0) return null;
+  const note = !model
+    ? null
+    : regionModel?.id === model.id
+      ? t("ancient.model_of_region")
+      : region === "world" && !chosen
+        ? t(yours && model.regions.includes(yours) ? "ancient.model_of_yours" : "ancient.model_best_fit")
+        : t("ancient.model_other_region");
+  return (
+    <div className="space-y-1">
+      <div className="flex flex-wrap items-center gap-2">
+        <label htmlFor={id} className="text-sm font-medium">
+          {t("ancient.model_label")}
+        </label>
+        <select id={id} className="h-9 max-w-[22rem] rounded-md border bg-background px-2 text-sm" value={model?.id ?? ""} onChange={(e) => onChange(e.target.value)}>
+          {!model && <option value="">{t("ancient.model_none")}</option>}
+          {models.map((m) => (
+            <option key={m.id} value={m.id}>
+              {t(`ancient.model.${m.id}`)} · {shortPaper(m.paper)}
+              {regionModel?.id === m.id ? ` · ${t("world_region.yours")}` : ""}
+            </option>
+          ))}
+        </select>
+      </div>
+      {note && <p className="text-xs text-muted-foreground">{note}</p>}
+    </div>
+  );
+}
+
 /// Culture name; the Islamic period of the Iberian Peninsula is al-Andalus.
 function cultureLabel(c: string, countryCode: string | null, t: (k: string) => string): string {
   return t(`ancient.culture.${c === "islamic" && (countryCode === "ES" || countryCode === "PT") ? "andalusi" : c}`);
 }
 
-function groupTitle(g: { period: string; cultures: string[]; country: string; country_code: string | null }, t: (k: string) => string, region: (c: string | null, f: string) => string): string {
-  return [region(g.country_code, g.country), periodLabel(g.period, t), ...g.cultures.map((c) => cultureLabel(c, g.country_code, t))].filter(Boolean).join(" · ");
+function groupTitle(g: { period: string; cultures: string[]; country: string; country_code: string | null }, t: (k: string) => string, country: (c: string | null, f: string) => string): string {
+  return [country(g.country_code, g.country), periodLabel(g.period, t), ...g.cultures.map((c) => cultureLabel(c, g.country_code, t))].filter(Boolean).join(" · ");
 }
 
-/// The people of a level on the globe, coloured by period; the three sources of the model
-/// with arcs towards the group most like you.
+/// The people of a level on the globe, coloured by period (those outside the reference region
+/// smaller and paler); the sources of the model shown with arcs towards your region (or the
+/// group most like you).
 function AncientGlobe({
   people,
   groups,
-  components,
+  model,
+  region,
   selected,
   onSelect,
 }: {
   people: AncientPerson[];
   groups: AncientGroup[];
-  components: AncientComponents | null;
+  model: ShownModel | null;
+  region: string | null;
   selected: string | null;
   onSelect: (id: string | null) => void;
 }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const region = useRegion();
+  const country = useCountryName();
   const points: GlobePoint[] = React.useMemo(
     () =>
       people
         .filter((p) => p.lat !== null && p.lon !== null)
-        .map((p, i) => ({
-          id: p.genetic_id,
-          lat: p.lat!,
-          lon: p.lon!,
-          label: [p.locality, region(p.country_code, p.country)].filter(Boolean).join(", "),
-          detail: `${periodLabel(p.period, t)} · ${calendar(p.date_bp, t, lng)} · ${t("ancient.rank_short", { rank: formatNumber(p.rank, lng) })}`,
-          color: PERIOD_COLOURS[p.period] ?? "#64748b",
-          size: i < 10 ? 7 : i < 30 ? 5.5 : 4,
-        })),
-    [people, region, t, lng],
+        .map((p, i) => {
+          const away = !!region && p.region !== region;
+          const size = i < 10 ? 7 : i < 30 ? 5.5 : 4;
+          return {
+            id: p.genetic_id,
+            lat: p.lat!,
+            lon: p.lon!,
+            label: [p.locality, country(p.country_code, p.country)].filter(Boolean).join(", "),
+            detail: `${periodLabel(p.period, t)} · ${calendar(p.date_bp, t, lng)} · ${t("ancient.rank_short", { rank: formatNumber(p.rank, lng) })}`,
+            color: away ? alpha(PERIOD_COLOURS[p.period] ?? "#64748b", 0.55) : (PERIOD_COLOURS[p.period] ?? "#64748b"),
+            size: away ? Math.min(size, 4) : size,
+          };
+        }),
+    [people, region, country, t, lng],
   );
+  const centre = region ? worldRegion(region) : undefined;
   const arcs: GlobeArc[] = React.useMemo(() => {
-    const target = groups.find((g) => g.lat !== null && g.lon !== null) ?? null;
-    if (!components || !target) return [];
-    return components.sources.map((s) => ({
-      id: s.key,
-      from: [s.lon, s.lat] as [number, number],
-      to: [target.lon!, target.lat!] as [number, number],
-      color: COMPONENT_COLOURS[s.key],
-      label: t(`ancient.component.${s.key}`),
-    }));
-  }, [components, groups, t]);
+    const target: [number, number] | null = centre
+      ? [centre.lon, centre.lat]
+      : ((g) => (g ? ([g.lon!, g.lat!] as [number, number]) : null))(groups.find((g) => g.lat !== null && g.lon !== null));
+    if (!model || !target) return [];
+    return model.sources
+      .filter((s) => model.parts.some((p) => p.key === s.key && !p.dropped && p.share > 0))
+      .map((s) => ({
+        id: s.key,
+        from: [s.lon, s.lat] as [number, number],
+        to: target,
+        color: sourceColour(model, s.key),
+        label: cap(t(`ancient.component.${s.key}`)),
+      }));
+  }, [model, groups, centre, t]);
   const shown = PERIODS.filter((p) => people.some((x) => x.period === p));
   const first = points[0];
+  const center: [number, number] = centre ? [centre.lon, centre.lat] : first ? [first.lon, first.lat] : [10, 40];
   return (
     <figure className="no-print space-y-2">
-      <Globe points={points} arcs={arcs} selectedId={selected} onSelect={onSelect} height={440} center={first ? [first.lon, first.lat] : [10, 40]} />
+      <Globe points={points} arcs={arcs} selectedId={selected} onSelect={onSelect} height={440} center={center} />
       <figcaption className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
         {shown.map((p) => (
           <span key={p} className="inline-flex items-center gap-1">
@@ -312,7 +535,8 @@ function AncientGlobe({
             {periodLabel(p, t)}
           </span>
         ))}
-        {arcs.length > 0 && <span>{t("ancient.globe_arcs")}</span>}
+        {arcs.length > 0 && <span>{t(region ? "ancient.globe_arcs_region" : "ancient.globe_arcs")}</span>}
+        {region && <span>{t("ancient.globe_region", { region: t(`world_region.${region}`) })}</span>}
         <span>{t("ancient.globe_help")}</span>
       </figcaption>
     </figure>
@@ -323,7 +547,7 @@ function AncientGlobe({
 function Timeline({ people }: { people: AncientPerson[] }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const region = useRegion();
+  const country = useCountryName();
   const build = React.useCallback(
     (c: ChartTheme) => {
       const byPeriod = PERIODS.filter((p) => people.some((x) => x.period === p));
@@ -338,6 +562,7 @@ function Timeline({ people }: { people: AncientPerson[] }) {
         xAxis: {
           type: "value",
           scale: true,
+          max: "dataMax",
           axisLabel: { color: c.muted, fontSize: 10, formatter: (v: number) => calendar(1950 - v, t, lng) },
           splitLine: { lineStyle: { color: c.axis } },
         },
@@ -358,12 +583,12 @@ function Timeline({ people }: { people: AncientPerson[] }) {
           lineStyle: { width: 0 },
           symbol: "circle",
           symbolSize: 7,
-          itemStyle: { color: alpha(c.print ? PERIOD_COLOURS[p] : PERIOD_COLOURS[p], 0.85) },
+          itemStyle: { color: alpha(PERIOD_COLOURS[p], 0.85) },
           data: people.filter((x) => x.period === p && x.distance <= top).map((x) => ({ value: [1950 - x.date_bp, x.distance], person: x })),
           tooltip: {
             formatter: (d: { data: { person: AncientPerson } }) => {
               const x = d.data.person;
-              return tooltipHtml([x.locality, region(x.country_code, x.country)].filter(Boolean).join(", "), [
+              return tooltipHtml([x.locality, country(x.country_code, x.country)].filter(Boolean).join(", "), [
                 [t("ancient.date"), calendar(x.date_bp, t, lng)],
                 [t("ancient.distance"), dist(x.distance, lng)],
                 [t("ancient.rank"), formatNumber(x.rank, lng)],
@@ -373,7 +598,7 @@ function Timeline({ people }: { people: AncientPerson[] }) {
         })),
       };
     },
-    [people, t, lng, region],
+    [people, t, lng, country],
   );
   return (
     <figure className="space-y-1">
@@ -395,73 +620,123 @@ function Reasons({ reasons }: { reasons: string[] }) {
   );
 }
 
-function ComponentsCard({ c }: { c: AncientComponents }) {
+/// The headline of a model: "Your DNA is explained as 6 % of …, 57 % of … and 37 % of …".
+function modelHeadline(m: ShownModel, t: (k: string, o?: Record<string, unknown>) => string, lng: string): string {
+  const pct = (x: number) => formatPercent(Math.max(0, x), lng, 0);
+  const items = m.parts.filter((p) => !p.dropped).map((p) => t("ancient.share_of", { pct: pct(p.share), name: t(`ancient.component.${p.key}`) }));
+  let list = items.join(", ");
+  try {
+    list = new Intl.ListFormat(lng, { type: "conjunction" }).format(items);
+  } catch {
+    // Older engines: the plain list.
+  }
+  return t("ancient.model_headline", { list });
+}
+
+/// The fit of a model in words.
+function fitText(m: ShownModel, t: (k: string, o?: Record<string, unknown>) => string, lng: string): string | null {
+  if (m.p_value === null) return null;
+  const key = m.p_value >= 0.05 ? "fit_good" : m.p_value >= 0.01 ? "fit_barely" : "fit_bad";
+  return t(`ancient.${key}`, { p: pValue(m.p_value, lng) });
+}
+
+function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const pct = (x: number) => formatPercent(x, lng, 0);
-  const part = (k: string) => c.parts.find((p) => p.key === k)?.share ?? 0;
-  const deduced = c.snps_imputed * 2 > c.snps;
+  const deduced = m.snps_imputed * 2 > m.snps;
+  const fitted = m.parts.length > 0;
+  const shown = m.parts.filter((p) => !p.dropped);
   const build = React.useCallback(
     (th: ChartTheme) => ({
       grid: { left: 8, right: 8, top: 8, bottom: 8 },
       tooltip: th.print ? undefined : { trigger: "item", confine: true, ...th.tooltip },
-      xAxis: { type: "value", max: 1, show: false },
+      xAxis: { type: "value", max: Math.max(1, shown.reduce((s, p) => s + Math.max(0, p.share), 0)), show: false },
       yAxis: { type: "category", data: [""], show: false },
-      series: c.parts.map((p) => ({
-        name: t(`ancient.component.${p.key}`),
+      series: shown.map((p) => ({
+        name: cap(t(`ancient.component.${p.key}`)),
         type: "bar",
         stack: "all",
         barWidth: 34,
-        itemStyle: { color: COMPONENT_COLOURS[p.key] },
+        itemStyle: { color: sourceColour(m, p.key) },
         label: { show: p.share >= 0.06, color: "#111", fontSize: 12, fontWeight: 600, formatter: () => pct(p.share) },
-        data: [p.share],
+        data: [Math.max(0, p.share)],
         tooltip: {
-          formatter: () =>
-            tooltipHtml(t(`ancient.component.${p.key}`), [[t("ancient.share"), `${pct(p.share)}${p.se !== null ? ` ± ${formatPercent(p.se, lng, 1)}` : ""}`]]),
+          formatter: () => tooltipHtml(cap(t(`ancient.component.${p.key}`)), [[t("ancient.share"), `${pct(p.share)}${p.se !== null && p.se > 0 ? ` ± ${formatPercent(p.se, lng, 1)}` : ""}`]]),
         },
       })),
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [c, t, lng],
+    [m, t, lng],
   );
+  const doi = `https://doi.org/${m.doi}`;
   return (
     <ResultCard
-      title={t("ancient.components_title")}
+      title={t(`ancient.model_title.${m.id}`)}
       badges={
         <>
-          <ReliabilityBadge r={c.reliability} />
+          {fitted && <ReliabilityBadge r={m.reliability} />}
+          <Badge variant="secondary">{t(`ancient.model.${m.id}`)}</Badge>
           <Badge variant="outline">{t("ancient.approximate")}</Badge>
           {deduced && <Badge variant="poor">{t("health.deduced")}</Badge>}
         </>
       }
-      subtitle={t("ancient.components_sub", { snps: formatNumber(c.snps, lng) })}
-      headline={t("ancient.components_headline", { whg: pct(part("whg")), anatolia: pct(part("anatolia_n")), steppe: pct(part("steppe")) })}
+      subtitle={t("ancient.model_sub", { paper: m.paper, snps: formatNumber(m.snps, lng) })}
+      headline={fitted ? modelHeadline(m, t, lng) : t("ancient.model_unfitted")}
       rows={[]}
       details={
         <>
-          <EChart build={build} height={56} label={t("ancient.components_title")} className="max-w-3xl" />
+          {fitted && <EChart build={build} height={56} label={t(`ancient.model_title.${m.id}`)} className="max-w-3xl" />}
+          {fitted && fitText(m, t, lng) && <p className="text-sm">{fitText(m, t, lng)}</p>}
           <ul className="space-y-1 text-xs">
-            {c.parts.map((p) => {
-              const s = c.sources.find((x) => x.key === p.key);
+            {m.parts.map((p) => {
+              const s = m.sources.find((x) => x.key === p.key);
               return (
                 <li key={p.key} className="flex items-start gap-2">
-                  <span className="mt-1 inline-block size-2.5 shrink-0 rounded-sm" style={{ background: COMPONENT_COLOURS[p.key] }} />
+                  <span className="mt-1 inline-block size-2.5 shrink-0 rounded-sm" style={{ background: p.dropped ? "transparent" : sourceColour(m, p.key), border: p.dropped ? "1px solid currentColor" : undefined }} />
                   <span>
                     <span className="font-medium">
-                      {t(`ancient.component.${p.key}`)}: {pct(p.share)}
-                      {p.se !== null && ` ± ${formatPercent(p.se, lng, 1)}`}
+                      {cap(t(`ancient.component.${p.key}`))}: {p.dropped ? t("ancient.dropped") : pct(p.share)}
+                      {!p.dropped && p.se !== null && p.se > 0 && ` ± ${formatPercent(p.se, lng, 1)}`}
                     </span>
-                    {" — "}
-                    {t(`ancient.component_desc.${p.key}`)}
-                    {s && <span className="text-muted-foreground"> {t("ancient.component_people", { count: s.people, groups: s.groups.join(", ") })}</span>}
+                    {!compact && (
+                      <>
+                        {" — "}
+                        {t(`ancient.component_desc.${p.key}`)}
+                        {s && <span className="text-muted-foreground"> {t("ancient.component_people", { count: s.people, groups: s.groups.join(", ") })}</span>}
+                      </>
+                    )}
                   </span>
                 </li>
               );
             })}
+            {!fitted &&
+              m.sources.map((s) => (
+                <li key={s.key} className="flex items-start gap-2">
+                  <span className="mt-1 inline-block size-2.5 shrink-0 rounded-sm border" />
+                  <span>
+                    <span className="font-medium">{cap(t(`ancient.component.${s.key}`))}</span>
+                    {s.people > 0 && <span className="text-muted-foreground"> {t("ancient.component_people", { count: s.people, groups: s.groups.join(", ") })}</span>}
+                  </span>
+                </li>
+              ))}
           </ul>
-          <p className="text-xs text-muted-foreground">{t("ancient.components_method", { blocks: c.blocks })}</p>
-          <p className="text-xs text-muted-foreground">{t("ancient.components_limits")}</p>
-          <Reasons reasons={c.reasons} />
+          {!compact && (
+            <>
+              {!m.legacy && <p className="text-xs text-muted-foreground">{t(`ancient.model_note.${m.id}`)}</p>}
+              <p className="text-xs text-muted-foreground">
+                {m.legacy
+                  ? t("ancient.components_method", { blocks: m.blocks })
+                  : t("ancient.qpadm_method", { blocks: formatNumber(m.blocks, lng), count: m.right.length, right: m.right.join("; ") })}
+              </p>
+              <p className="text-xs text-muted-foreground">{t(m.legacy ? "ancient.components_limits" : "ancient.qpadm_limits")}</p>
+              <Reasons reasons={m.reasons} />
+              <Button variant="link" size="sm" className="no-print h-auto px-0" onClick={() => void openUrl(doi)}>
+                <ExternalLink /> {t("ancient.open_model_paper")}
+              </Button>
+              <p className="print-only text-xs">{doi}</p>
+            </>
+          )}
         </>
       }
     />
@@ -487,18 +762,26 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-function GroupCard({ g, total, onFollow }: { g: AncientGroup; total: number; onFollow?: (g: string) => void }) {
+/// The world region of a place as a tag; the reference region stands out.
+function RegionBadge({ id, reference }: { id: string | null | undefined; reference: string | null }) {
+  const { t } = useTranslation();
+  if (!id) return null;
+  return <Badge variant={id === reference ? "default" : "outline"}>{t(`world_region.${id}`)}</Badge>;
+}
+
+function GroupCard({ g, region, total, onFollow }: { g: AncientGroup; region: string | null; total: number; onFollow?: (g: string) => void }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const region = useRegion();
+  const country = useCountryName();
   const dates = g.date_from === g.date_to ? calendar(g.date_bp, t, lng) : `${calendar(g.date_from, t, lng)} – ${calendar(g.date_to, t, lng)}`;
   return (
     <ResultCard
-      title={groupTitle(g, t, region)}
+      title={groupTitle(g, t, country)}
       badges={
         <>
           <ReliabilityBadge r={g.reliability} />
           <Badge variant="secondary">{periodLabel(g.period, t)}</Badge>
+          <RegionBadge id={g.region} reference={region} />
           {g.outlier && <Badge variant="outline">{t("ancient.outlier")}</Badge>}
         </>
       }
@@ -529,12 +812,14 @@ function GroupCard({ g, total, onFollow }: { g: AncientGroup; total: number; onF
 
 function PersonCard({
   p,
+  region,
   scale,
   total,
   onFollow,
   onShow,
 }: {
   p: AncientPerson;
+  region: string | null;
   scale: { near: number; far: number };
   total: number;
   onFollow?: (g: string) => void;
@@ -542,8 +827,8 @@ function PersonCard({
 }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const region = useRegion();
-  const place = [p.locality, region(p.country_code, p.country)].filter(Boolean).join(", ");
+  const country = useCountryName();
+  const place = [p.locality, country(p.country_code, p.country)].filter(Boolean).join(", ");
   const sex = p.sex === "M" ? t("ancient.sex_m") : p.sex === "F" ? t("ancient.sex_f") : null;
   const doi = p.doi && /^10\.|doi\.org/.test(p.doi) ? (p.doi.startsWith("http") ? p.doi : `https://doi.org/${p.doi}`) : null;
   return (
@@ -553,6 +838,7 @@ function PersonCard({
         <>
           <ReliabilityBadge r={p.reliability} />
           <Badge variant="secondary">{periodLabel(p.period, t)}</Badge>
+          <RegionBadge id={p.region} reference={region} />
           {p.cultures.map((c) => (
             <Badge key={c} variant="outline">
               {cultureLabel(c, p.country_code, t)}
@@ -609,11 +895,12 @@ function PersonCard({
 }
 
 /// What the file can and cannot say.
-function Coverage({ a }: { a: AncientReport }) {
+function Coverage({ a, models }: { a: AncientReport; models: ShownModel[] }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const c = a.coverage;
   const n = (x: number) => formatNumber(x, lng);
+  const unfitted = models.filter((m) => m.parts.length === 0);
   return (
     <>
       <CardHeader>
@@ -627,9 +914,13 @@ function Coverage({ a }: { a: AncientReport }) {
           <li>{t("ancient.coverage_present", { n: n(c.present_day_skipped) })}</li>
           {c.ambiguous > 0 && <li>{t("ancient.coverage_ambiguous", { n: n(c.ambiguous) })}</li>}
           {c.mismatched > 0 && <li>{t("ancient.coverage_mismatched", { n: n(c.mismatched) })}</li>}
+          {unfitted.map((m) => (
+            <li key={m.id}>{t(m.reasons.includes("missing_sources") ? "ancient.coverage_model_missing" : "ancient.coverage_model_unfitted", { model: t(`ancient.model.${m.id}`) })}</li>
+          ))}
         </ul>
         <p className="font-medium">{t("ancient.coverage_absence")}</p>
         <p>{t("ancient.coverage_sampling")}</p>
+        <p>{t("ancient.coverage_models")}</p>
         {a.chip && <p className="text-muted-foreground">{t("ancient.coverage_chip")}</p>}
         {a.lifted && <p className="text-muted-foreground">{t("ancient.coverage_lifted", { placed: n(c.placed) })}</p>}
         {a.imputed_positions > 0 && <p className="text-muted-foreground">{t("ancient.coverage_imputed", { n: n(c.snps_imputed) })}</p>}
@@ -638,8 +929,9 @@ function Coverage({ a }: { a: AncientReport }) {
   );
 }
 
-/// The whole analysis, level by level, for printing or saving as PDF.
-function AncientPrint({ a, scale }: { a: AncientReport; scale: { near: number; far: number } }) {
+/// The whole analysis, level by level, for printing or saving as PDF: the model shown in its
+/// level, every other model in short, then the groups and people of the whole world.
+function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: ShownModel[]; model: ShownModel | null; scale: { near: number; far: number } }) {
   const { t } = useTranslation();
   const sub = (title: string, count: number, children: React.ReactNode) => (
     <div className="space-y-2">
@@ -649,6 +941,8 @@ function AncientPrint({ a, scale }: { a: AncientReport; scale: { near: number; f
       {count === 0 ? <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p> : children}
     </div>
   );
+  const shown = model && model.parts.length > 0 ? model : null;
+  const others = models.filter((m) => m.id !== shown?.id);
   return (
     <div className="print-only space-y-4">
       <section className="space-y-3 pt-4">
@@ -657,28 +951,36 @@ function AncientPrint({ a, scale }: { a: AncientReport; scale: { near: number; f
         {RELIABILITY.map((r) => {
           const gs = a.groups.filter((g) => g.reliability === r);
           const ps = a.individuals.filter((p) => p.reliability === r);
-          const comp = a.components?.reliability === r ? a.components : null;
+          const comp = shown?.reliability === r ? shown : null;
           return (
             <React.Fragment key={r}>
               {sub(
                 t(`reliability.${r}`),
                 gs.length + ps.length + (comp ? 1 : 0),
                 <>
-                  {comp && <ComponentsCard c={comp} />}
+                  {comp && <ModelCard m={comp} />}
                   {ps.length > 1 && <Timeline people={ps} />}
                   {gs.length > 0 && <h4 className="font-semibold">{t("ancient.groups_title")}</h4>}
                   {gs.map((g) => (
-                    <GroupCard key={g.group_id} g={g} total={a.coverage.groups} />
+                    <GroupCard key={g.group_id} g={g} region={null} total={a.coverage.groups} />
                   ))}
                   {ps.length > 0 && <h4 className="font-semibold">{t("ancient.people_title")}</h4>}
                   {ps.map((p) => (
-                    <PersonCard key={p.genetic_id} p={p} scale={scale} total={a.coverage.people} />
+                    <PersonCard key={p.genetic_id} p={p} region={null} scale={scale} total={a.coverage.people} />
                   ))}
                 </>,
               )}
             </React.Fragment>
           );
         })}
+        {others.length > 0 && (
+          <div className="space-y-2">
+            <h3 className="text-base font-semibold">{t("ancient.other_models")}</h3>
+            {others.map((m) => (
+              <ModelCard key={m.id} m={m} compact />
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );
