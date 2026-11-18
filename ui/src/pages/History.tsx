@@ -36,7 +36,14 @@ const FORMAT = 2;
 /// Inside the printed report: tables open, chart legends without buttons. (`usePrinting` cannot
 /// tell, because the report is drawn after the "beforeprint" event.)
 const InPrint = React.createContext(false);
-const PEOPLE_COLOURS: Record<string, string> = { farmers: "#16a34a", steppe: "#dc2626", hunter_gatherers: "#0891b2" };
+const PEOPLE_COLOURS: Record<string, string> = {
+  farmers: "#16a34a",
+  steppe: "#dc2626",
+  hunter_gatherers: "#0891b2",
+  west_eurasians: "#9333ea",
+  east_african_herders: "#ca8a04",
+  north_africans: "#db2777",
+};
 
 /// Line colours of the regions on the chart: one colour per part of the world (light, dark),
 /// and inside it a different dash and symbol per region. The reference region is drawn in the

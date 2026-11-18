@@ -30,9 +30,8 @@ const TAB_BASE: Record<Tab, string> = { ho: "aadr_ho", kg: "imputation_panel", h
 const TAB_NAME: Record<Tab, string> = { ho: "AADR Human Origins", kg: "1000 Genomes", hgdp: "HGDP", sgdp: "SGDP" };
 /// Closest populations shown as cards (all of them are on the globe and in the table).
 const TOP_POPULATIONS = 10;
-/// Components that speak of Spain: the regional warning stands out when they matter.
-const SPAIN_COMPONENTS = ["kg_iberia", "hgdp_basque", "sgdp_iberia"];
-const SPAIN_POPULATIONS = ["IBS", "Basque", "Spanish"];
+/// The regional warning stands out for the countries you have at least this share of.
+const REGION_NOTE_MIN = 0.1;
 /// Groups of a country named under its card; the rest are counted.
 const GROUPS_SHOWN = 8;
 /// Parts of a country shown: those that do not round to 0 %.
@@ -197,12 +196,8 @@ export default function AncestryPage() {
     globeRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const active = refOf(topTab);
-  const spain = (ancestry?.references ?? []).some(
-    (r) =>
-      present(r).some((c) => SPAIN_COMPONENTS.includes(c.code) && c.share >= 0.1) ||
-      (r.countries ?? []).some((c) => c.code === "ES" && c.share >= 0.1) ||
-      (!r.countries && (r.populations ?? []).slice(0, 5).some((p) => SPAIN_POPULATIONS.includes(p.code))),
-  );
+  const byCountry = refOf("ho");
+  const noted = byCountry ? notedCountries(byCountry) : [];
   const choropleth = React.useMemo(() => (active?.countries ? countryMap(active, t, lng) : undefined), [active, t, lng]);
   // The map by country opens on the country you have most of.
   const hoCenter = React.useMemo((): [number, number] | undefined => {
@@ -226,7 +221,7 @@ export default function AncestryPage() {
 
       {ancestry && (
         <>
-          {spain && <SpainNote />}
+          {byCountry && noted.length > 0 && <RegionNote r={byCountry} countries={noted} />}
           <div ref={globeRef} className="no-print space-y-2">
             <Globe
               points={active ? (active.countries ? hoPoints(active, t, lng) : globePoints(active, t, lng)) : []}
@@ -270,7 +265,7 @@ export default function AncestryPage() {
               <CoverageTable report={ancestry} />
               {refOf("ho") && <CountryCoverage r={refOf("ho")!} />}
               <p>{t("ancestry.neighbours_body")}</p>
-              <p>{t("ancestry.spain_body")}</p>
+              <p>{t("ancestry.region_body")}</p>
               <p>{t("ancestry.not_origin")}</p>
               <p>{t("ancestry.chip_note")}</p>
               {ancestry.imputed_positions === 0 && panelReady && <p>{t("ancestry.imputation_hint")}</p>}
@@ -436,12 +431,46 @@ function MapLegend() {
   );
 }
 
-function SpainNote() {
-  const { t } = useTranslation();
+/// Countries of the reference by country whose regional warning stands out, the largest first.
+function notedCountries(r: AncestryReference): AncestryCountry[] {
+  return presentCountries(r).filter((k) => k.share >= REGION_NOTE_MIN);
+}
+
+/// What the reference by country has of a country: its people, and which of its regions or
+/// peoples have enough of them to stand apart. Built from the data, for any country.
+function countryLine(r: AncestryReference, k: AncestryCountry, t: TFunction, lng: string): string {
+  const people = (n: number) => t("ancestry.people", { count: n, n: formatNumber(n, lng) });
+  const parts = k.components
+    .filter((code) => code !== k.code)
+    .map((code) => r.components.find((c) => c.code === code))
+    .filter((c): c is AncestryComponent => !!c)
+    .map((c) => t("ancestry.region_part", { name: compName(c.code, t), people: people(c.samples) }));
+  let list = parts.join(", ");
+  try {
+    list = new Intl.ListFormat(lng, { type: "conjunction" }).format(parts);
+  } catch {
+    // Older engines: the plain list.
+  }
+  return [
+    t("ancestry.region_country", { country: countryName(k.code, lng), people: people(k.samples) }),
+    parts.length > 0 ? t("ancestry.region_parts", { list }) : t("ancestry.region_no_parts"),
+    // What articles say of the regions of that country, where the program has it.
+    i18n.exists(`ancestry.country_note.${k.code}`) ? t(`ancestry.country_note.${k.code}`) : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+/// Little precision inside a country: shown for the countries you have most of.
+function RegionNote({ r, countries }: { r: AncestryReference; countries: AncestryCountry[] }) {
+  const { t, i18n } = useTranslation();
   return (
-    <div className="rounded-lg border border-fair/50 bg-fair/10 p-3 text-sm">
-      <p className="font-medium">{t("ancestry.spain_title")}</p>
-      <p>{t("ancestry.spain_body")}</p>
+    <div className="space-y-1 rounded-lg border border-fair/50 bg-fair/10 p-3 text-sm">
+      <p className="font-medium">{t("ancestry.region_title")}</p>
+      <p>{t("ancestry.region_body")}</p>
+      {countries.map((k) => (
+        <p key={k.code}>{countryLine(r, k, t, i18n.language)}</p>
+      ))}
     </div>
   );
 }
@@ -1016,7 +1045,10 @@ function AncestryPrint({ report }: { report: AncestryReport }) {
       })}
       <div className="print-break space-y-2 text-sm">
         <p>{t("ancestry.neighbours_body")}</p>
-        <p>{t("ancestry.spain_body")}</p>
+        <p>{t("ancestry.region_body")}</p>
+        {(report.references ?? [])
+          .filter((r) => r.tab === "ho")
+          .flatMap((r) => notedCountries(r).map((k) => <p key={k.code}>{countryLine(r, k, t, lng)}</p>))}
         <p>{t("ancestry.not_origin")}</p>
       </div>
     </div>

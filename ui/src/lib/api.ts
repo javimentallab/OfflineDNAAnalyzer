@@ -1411,7 +1411,8 @@ export interface HistoryToday {
 
 export interface HistoryArrival {
   region: string;
-  /// hunter_gatherers, farmers or steppe.
+  /// One of the peoples of `HistoryReport.peoples` (hunter_gatherers, farmers, steppe,
+  /// west_eurasians…; texts `history.people.<id>`).
   people: string;
   year: number | null;
   references: { label: string; url: string }[];

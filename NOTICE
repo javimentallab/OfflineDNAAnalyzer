@@ -160,8 +160,9 @@ gnomAD exomes v2.1.1 - Broad Institute
   CC0 1.0.
 
 AlphaMissense (hg19 and hg38) - Google DeepMind
-  https://alphamissense.hegelab.org/
-  CC BY-NC-SA 4.0: non-commercial use only.
+  https://github.com/google-deepmind/alphamissense (doi:10.5281/zenodo.10813168)
+  CC BY 4.0. The header of the 2023 files still says CC BY-NC-SA 4.0; the current terms
+  on GitHub and Zenodo are CC BY 4.0. Not validated or approved for any clinical use.
 
 CADD v1.7 (GRCh37 and GRCh38) - University of Washington, HudsonAlpha Institute for
 Biotechnology and Berlin Institute of Health

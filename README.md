@@ -23,7 +23,7 @@ The program has ten analyses.
 | Extras | Available | Consanguinity (runs of homozygosity), sex chromosomes, kinship with a relative's file, what imputation adds, and what changed for you in a new ClinVar release. | The databases of the other analyses, HapMap genetic map |
 | Ancestry | Available | How much of your genome resembles each group of present-day peoples of the world, and the peoples most like you, on a globe. | 1000 Genomes, HGDP, SGDP |
 | Ancient populations | Available | Your shares of western hunter-gatherers, Anatolian farmers and steppe herders, and the ancient groups and people whose DNA is most like yours, with their date and place on a globe. Being alike is not descending from them. | Allen Ancient DNA Resource (AADR) |
-| Your traits in history | Available | For well-studied variants with a visible effect (eyes, skin, lactase, diet, immunity), what you carry, when and with which people each allele reached the Iberian Peninsula according to the articles, and how common it was in each period in ancient genomes. | AADR, 1000 Genomes, published studies |
+| Your traits in history | Available | For well-studied variants with a visible effect (eyes, skin, lactase, diet, immunity), what you carry, when and with which people each allele reached each region of the world according to the articles, and how common it was in each period in ancient genomes. | AADR, 1000 Genomes, published studies |
 | Haplogroups | Available | Maternal (mitochondrial) and paternal (Y chromosome) lineages, when the file has those markers, with where each main branch arose on a globe. | PhyloTree, YFull YTree, YBrowse |
 
 Every analysis except Haplogroups can also run with **imputation**, which deduces the positions your chip does not read from the 1000 Genomes reference genomes. It is optional and slower, and everything deduced is marked as such and counted as unreliable.
@@ -44,7 +44,7 @@ No database comes with the program. On the **Databases** page each analysis list
 
 Sizes vary a lot. The databases most analyses need are small, from a few megabytes to a few hundred. Polygenic risk and imputation need the 1000 Genomes reference genomes, about 15 GB to download and 3 GB once processed. The largest optional databases (CADD, gnomAD and the archaic genomes) are 50 to 85 GB each to download, and much smaller once processed.
 
-Some databases allow only non-commercial use (AlphaMissense and CADD) or forbid selling their data (ClinPGx, also for the DPWG guidelines it publishes). The program says so before each download. The licence of every database is listed in [NOTICE](NOTICE).
+Some databases allow only non-commercial use (CADD) or forbid selling their data (ClinPGx, also for the DPWG guidelines it publishes). The program says so before each download. The licence of every database is listed in [NOTICE](NOTICE).
 
 ## Languages
 

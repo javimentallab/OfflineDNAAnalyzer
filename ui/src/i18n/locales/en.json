@@ -518,7 +518,7 @@
     "genes": "free use",
     "thousand_genomes": "free use, no restrictions",
     "gnomad_exomes": "CC0 1.0",
-    "alphamissense": "CC BY-NC-SA 4.0 (non-commercial)",
+    "alphamissense": "CC BY 4.0",
     "cadd": "free for non-commercial use",
     "liftover": "free use",
     "imputation_panel": "free use, no restrictions",
@@ -941,13 +941,13 @@
     },
     "reference_region": {
       "title": "Reference region",
-      "body": "Some sections compare you with places of the world. Not to show everything at once, they highlight a reference region: one of the 21 the program divides the world into (Iberian Peninsula, South Asia, East Africa…).\n\nIt comes from your Present-day ancestry: the program adds up the part of your genome that resembles the populations of each region and picks the largest. It is only a starting point: with the selector you can choose another region or “Whole world”, and the results change without analysing again.\n\nThe reference region does not say where you are from or where your ancestors were from: it is the region most like your DNA among the reference populations available.",
+      "body": "Some sections compare you with places of the world. Not to show everything at once, they highlight a reference region: one of the 21 the program divides the world into (South Asia, East Africa, British Isles…).\n\nIt comes from your Present-day ancestry: the program adds up the part of your genome that resembles the populations of each region and picks the largest. It is only a starting point: with the selector you can choose another region or “Whole world”, and the results change without analysing again.\n\nThe reference region does not say where you are from or where your ancestors were from: it is the region most like your DNA among the reference populations available.",
       "example": "“Reference region”, above the results of Your traits in history."
     },
     "country_reference": {
       "title": "Reference by country",
       "body": "The AADR Human Origins tab of Ancestry splits your genome among countries, and within some countries among regions (Catalonia, Sicily, Orkney…) or peoples (Druze, Kalash, Moroccan Jews…). It is the same mixture as with the other references: each country is a group of present-day people sampled there, and the program looks for the mixture of countries that best explains your DNA. The regions and peoples of a country add up to its total.\n\nIt has a wide margin. Neighbouring countries differ very little, and with a chip and a few dozen people of reference per country the program cannot tell them apart well: part of your genome will go to neighbouring countries even if all your ancestors came from one. The total of an area (south-western Europe, the Balkans…) is more reliable than each country.\n\nCountries without reference: if there is nobody from your country (Portugal, Germany…), your share goes to the neighbouring countries that are there. On the map they are veiled.",
-      "example": "“Spain 45 %, Italy 25 %, France 15 %” for a person from Spain: what matters is that almost everything is in south-western Europe."
+      "example": "“45 % of one country, 25 % of a neighbour and 15 % of another”: what matters is that almost everything is in the same area of the world."
     }
   },
   "crash": {
@@ -2232,7 +2232,10 @@
     "people": {
       "hunter_gatherers": "hunter-gatherers",
       "farmers": "first farmers, who came from Anatolia",
-      "steppe": "peoples with ancestry from the Pontic steppe"
+      "steppe": "peoples with ancestry from the Pontic steppe",
+      "west_eurasians": "peoples who came from western Eurasia",
+      "east_african_herders": "herders who came from eastern Africa",
+      "north_africans": "North African ancestors of the Fulani"
     },
     "category": {
       "eyes": "Eyes",
@@ -2312,7 +2315,7 @@
     "follow_this": "Follow {{name}} in every reference",
     "show_on_globe": "Show on the globe",
     "tab": {
-      "kg": "1000 Genomes: 2,504 people from 26 populations of Africa, the Americas, East Asia, South Asia and Europe, about a hundred each, among them 107 “Iberians in Spain”. Native American ancestry is deduced from the four Latin American populations, which are mixtures.",
+      "kg": "1000 Genomes: 2,504 people from 26 populations of Africa, the Americas, East Asia, South Asia and Europe, about a hundred each. Native American ancestry is deduced from the four Latin American populations, which are mixtures.",
       "hgdp": "HGDP (Human Genome Diversity Project): 929 whole genomes from 54 populations around the world, many of them indigenous and rare in other references (Basques, Sardinians, Mozabites, Kalash, peoples of Siberia and the Americas). Each has between 6 and 46 people.",
       "sgdp": "SGDP (Simons Genome Diversity Project): 279 public genomes from 130 populations, mostly two people each. Great variety and few people per population: the mixture groups join neighbouring populations, and the resemblance to each population on its own is only a guide.",
       "ho": "AADR Human Origins: about 6,800 present-day people from some 100 countries, most genotyped with the Human Origins chip and the rest from whole genomes (among them those of 1000 Genomes, HGDP and SGDP). Each mixture component is a country or, where the annotation tells them apart and there are enough people, a region or a people within it. There is nobody from Portugal, Germany, the Netherlands, Sweden and other countries: see the list in “What your file can tell”."
@@ -2363,11 +2366,18 @@
     "globe_no_component": "Outside the mixture groups",
     "globe_rank": "Similarity: number {{rank}} of {{total}}",
     "globe_legend": "Each dot is a population of the open reference; its size, your share of its group.",
-    "spain_title": "Little regional precision in Spain",
-    "spain_body": "The genetic differences between Spanish regions are small (the largest, in Galicia, the Basque Country and the east of the peninsula; Bycroft et al., Nature Communications 2019), and seeing them well needs hundreds of people of known origin from each region. 1000 Genomes, HGDP and SGDP only have 107 people from Spain with no region given, Basques from the French side and two Spaniards from Castile-La Mancha. The AADR (AADR Human Origins tab) has some 230 people from Spain with their region, but only a few dozen from each (Catalonia, Valencian Community, Balearic Islands, Basque Country, Castile and León): its split by region is a hint, not your region of origin. A high share of Spain says you resemble the Spanish population in general.",
+    "region_title": "Little regional precision inside each country",
+    "region_body": "The genetic differences between the regions of one country are usually small, and seeing them well needs hundreds of people of known origin from each region. The references have a few dozen people from each country, often with no region given. The AADR (AADR Human Origins tab) tells regions apart in some countries, but with a few dozen people from each: its split by region is a hint, not your region of origin. A high share of a country says you resemble its population in general.",
+    "region_country": "{{country}}: {{people}} in the reference by country.",
+    "region_parts": "With a region or people of their own: {{list}}.",
+    "region_no_parts": "None of its regions has enough people to stand apart.",
+    "region_part": "{{name}} ({{people}})",
+    "country_note": {
+      "ES": "In Spain, the largest differences are in Galicia, the Basque Country and the east of the peninsula (Bycroft et al., Nature Communications 2019)."
+    },
     "coverage_title": "What your file can tell",
     "coverage_intro": "How many positions of your file could be compared with each reference.",
-    "chip_note": "With a chip, tens of thousands of positions spread over the whole genome are compared: enough for the mixture by continents and large regions. Between neighbouring populations (Spain and Italy, for instance) the differences are small and the shares less certain: read them with their interval.",
+    "chip_note": "With a chip, tens of thousands of positions spread over the whole genome are compared: enough for the mixture by continents and large regions. Between neighbouring populations the differences are small and the shares less certain: read them with their interval.",
     "imputation_hint": "“Analyse with imputation” can fill the gaps between read positions with deduced ones; here it adds little, because the read positions are already enough.",
     "imputed_note": "Analysis with imputation: deduced positions only fill the gaps between read ones, and only where the imputation keeps every genotype (“same as the reference” too), so as not to tilt the mixture.",
     "missing_base": "{{name}}: not downloaded; its tab fills in once it is downloaded and you press “Analyse”.",
@@ -2740,7 +2750,7 @@
       "oc": "Oceania"
     },
     "neighbours_title": "Neighbouring countries are very much alike",
-    "neighbours_body": "Between neighbouring countries, especially in Europe, the genetic differences are tiny: someone from Spain shares almost everything with someone from France or Italy. So the shares by country have a wide margin, and it is normal for part of your genome to go to neighbouring countries even if all your ancestors came from one. Look at the total of the area more than at each country, and at the interval of each share.",
+    "neighbours_body": "Between neighbouring countries, especially in Europe, the genetic differences are tiny: someone from one country shares almost everything with people from the countries next to it. So the shares by country have a wide margin, and it is normal for part of your genome to go to neighbouring countries even if all your ancestors came from one. Look at the total of the area more than at each country, and at the interval of each share.",
     "rel_intro_ho": {
       "good": "Countries with a clear share (10 % or more) and a narrow interval, and populations with 15 people or more, with enough positions.",
       "fair": "Small shares (2-10 %) or with a wide interval, countries with fewer than 10 people, and populations with fewer than 15 people: take them as a guide.",

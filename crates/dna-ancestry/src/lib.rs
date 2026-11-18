@@ -21,10 +21,10 @@
 //! mixture towards whichever populations carry it).
 //!
 //! What it cannot say: resemblance is not origin, the references sample a few places per
-//! country, and neighbouring countries (and the regions of one) differ very little: in 1000
-//! Genomes, HGDP and SGDP Spain is 107 people of 1000 Genomes from unstated regions, the
-//! Basques of HGDP and two Spaniards and two Basques of SGDP; the AADR has some 280 people of
-//! Spain with their region, still a few dozen per region at most.
+//! country, and neighbouring countries (and the regions of one) differ very little: 1000
+//! Genomes, HGDP and SGDP have a few dozen people per country, often from unstated regions, and
+//! the AADR, where it gives the region, a few dozen per region at most. The page says how many
+//! people the reference has of each country and region the file resembles.
 
 pub mod admix;
 pub mod ho;

@@ -121,8 +121,19 @@ fn parse() -> Vec<VariantDef> {
 }
 
 /// The peoples of `data/arrivals.tsv` and where they came from (longitude, latitude), for the
-/// arrows of the globe (none for the hunter-gatherers, who were already there).
-pub const PEOPLES: &[(&str, [f64; 2])] = &[("hunter_gatherers", [-4.5, 42.9]), ("farmers", [32.9, 39.0]), ("steppe", [45.0, 47.5])];
+/// arrows of the globe (none for the hunter-gatherers, who were already there). Each one has
+/// its text in `history.people` of the interface.
+pub const PEOPLES: &[(&str, [f64; 2])] = &[
+    ("hunter_gatherers", [-4.5, 42.9]),
+    ("farmers", [32.9, 39.0]),
+    ("steppe", [45.0, 47.5]),
+    // People from western Eurasia who reached East Africa (Crawford et al. 2017): the Levant.
+    ("west_eurasians", [36.0, 31.0]),
+    // Herders of eastern Africa who reached southern Africa (Lin et al. 2018): Kenya, Tanzania.
+    ("east_african_herders", [36.0, -2.0]),
+    // North African people who mixed with the ancestors of the Fulani (Vicente et al. 2019).
+    ("north_africans", [3.0, 30.0]),
+];
 
 #[cfg(test)]
 mod tests {
@@ -147,7 +158,19 @@ mod tests {
                 assert!(PEOPLES.iter().any(|(id, _)| *id == a.people), "{} {}", v.id, a.people);
                 assert!(dna_core::world::world_region(&a.region).is_some(), "{} {}", v.id, a.region);
                 assert!(!a.references.is_empty(), "{} {}", v.id, a.region);
+                for (label, doi) in &a.references {
+                    assert!(doi.starts_with("10.") && label.is_ascii(), "{} {} {label} {doi}", v.id, a.region);
+                    // The articles of an arrival are also among those of its variant.
+                    assert!(v.references.iter().any(|(_, d)| d == doi), "{} {} {doi}", v.id, a.region);
+                }
+                // The hunter-gatherers were already there: no date of arrival.
+                assert!(a.people != "hunter_gatherers" || a.year.is_none(), "{} {}", v.id, a.region);
             }
+            // One line for each region and people.
+            let mut keys: Vec<(&str, &str)> = v.arrivals.iter().map(|a| (a.region.as_str(), a.people.as_str())).collect();
+            keys.sort();
+            keys.dedup();
+            assert_eq!(keys.len(), v.arrivals.len(), "{}", v.id);
             for lang in ["en", "es"] {
                 let ([title, tr, history, note], untranslated) = text_of(lang, &v.id);
                 assert!(!untranslated && !title.is_empty() && !tr.is_empty() && !history.is_empty() && !note.is_empty(), "{} {lang}", v.id);
@@ -159,5 +182,13 @@ mod tests {
         assert_eq!(lines, t.iter().map(|v| v.arrivals.len()).sum::<usize>());
         let lct = t.iter().find(|v| v.id == "lct_lactase").unwrap();
         assert!(lct.arrivals.iter().any(|a| a.region == "iberia" && a.people == "steppe" && a.year == Some(-2500)));
+        // Not only Europe: every people of PEOPLES is used, and there are arrivals in Africa.
+        let all: Vec<&ArrivalDef> = t.iter().flat_map(|v| &v.arrivals).collect();
+        for (id, _) in PEOPLES {
+            assert!(all.iter().any(|a| a.people == *id), "{id}");
+        }
+        let skin = t.iter().find(|v| v.id == "slc24a5_skin").unwrap();
+        assert!(skin.arrivals.iter().any(|a| a.region == "southern_africa" && a.people == "east_african_herders" && a.year == Some(-50)));
+        assert!(skin.arrivals.iter().any(|a| a.region == "north_europe" && a.people == "hunter_gatherers" && a.year.is_none()));
     }
 }

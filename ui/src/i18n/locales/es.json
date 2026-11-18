@@ -518,7 +518,7 @@
     "genes": "uso libre",
     "thousand_genomes": "uso libre, sin restricciones",
     "gnomad_exomes": "CC0 1.0",
-    "alphamissense": "CC BY-NC-SA 4.0 (no comercial)",
+    "alphamissense": "CC BY 4.0",
     "cadd": "libre para uso no comercial",
     "liftover": "uso libre",
     "imputation_panel": "uso libre, sin restricciones",
@@ -941,13 +941,13 @@
     },
     "reference_region": {
       "title": "Región de referencia",
-      "body": "Algunos apartados te comparan con lugares del mundo. Para no enseñarlo todo a la vez, destacan una región de referencia: una de las 21 en que el programa divide el mundo (península ibérica, sur de Asia, África oriental…).\n\nSale de tu Ascendencia actual: el programa suma la parte de tu genoma que se parece a las poblaciones de cada región y elige la que más suma. Es solo un punto de partida: con el selector puedes elegir otra región o «Todo el mundo», y los resultados cambian sin volver a analizar.\n\nLa región de referencia no dice de dónde eres ni de dónde eran tus antepasados: es la región que más se parece a tu ADN entre las poblaciones de referencia que hay.",
+      "body": "Algunos apartados te comparan con lugares del mundo. Para no enseñarlo todo a la vez, destacan una región de referencia: una de las 21 en que el programa divide el mundo (sur de Asia, África oriental, islas británicas…).\n\nSale de tu Ascendencia actual: el programa suma la parte de tu genoma que se parece a las poblaciones de cada región y elige la que más suma. Es solo un punto de partida: con el selector puedes elegir otra región o «Todo el mundo», y los resultados cambian sin volver a analizar.\n\nLa región de referencia no dice de dónde eres ni de dónde eran tus antepasados: es la región que más se parece a tu ADN entre las poblaciones de referencia que hay.",
       "example": "«Región de referencia», arriba de los resultados de Tus rasgos en la historia."
     },
     "country_reference": {
       "title": "Referencia por países",
       "body": "La pestaña AADR Human Origins de Ascendencia reparte tu genoma entre países y, dentro de algunos, entre regiones (Cataluña, Sicilia, las Orcadas…) o pueblos (drusos, kalash, judíos marroquíes…). Es la misma mezcla que con las otras referencias: cada país es un grupo de personas actuales tomadas allí, y el programa busca la mezcla de países que mejor explica tu ADN. Las regiones y pueblos de un país suman su total.\n\nTiene mucho margen. Los países vecinos se diferencian muy poco, y con un chip y unas decenas de personas de referencia por país el programa no puede separarlos bien: una parte de tu genoma irá a países vecinos aunque todos tus antepasados fueran de uno. El total de una zona (suroeste de Europa, los Balcanes…) es más fiable que cada país por separado.\n\nPaíses sin referencia: si no hay nadie de tu país (Portugal, Alemania…), tu parte irá a los países vecinos que sí están. En el mapa salen velados.",
-      "example": "«España 45 %, Italia 25 %, Francia 15 %» en una persona de España: lo importante es que casi todo está en el suroeste de Europa."
+      "example": "«45 % de un país, 25 % de un vecino y 15 % de otro»: lo importante es que casi todo está en la misma zona del mundo."
     }
   },
   "crash": {
@@ -2232,7 +2232,10 @@
     "people": {
       "hunter_gatherers": "cazadores-recolectores",
       "farmers": "primeros agricultores venidos de Anatolia",
-      "steppe": "pueblos con ascendencia de la estepa póntica"
+      "steppe": "pueblos con ascendencia de la estepa póntica",
+      "west_eurasians": "pueblos venidos de Eurasia occidental",
+      "east_african_herders": "pastores venidos del este de África",
+      "north_africans": "antepasados norteafricanos de los fulani"
     },
     "category": {
       "eyes": "Ojos",
@@ -2312,7 +2315,7 @@
     "follow_this": "Seguir {{name}} en todas las referencias",
     "show_on_globe": "Ver en el globo",
     "tab": {
-      "kg": "1000 Genomes: 2504 personas de 26 poblaciones de África, América, Asia oriental, Asia meridional y Europa, unas cien de cada una; entre ellas, 107 «ibéricos de España». La ascendencia nativa americana se deduce de las cuatro poblaciones latinoamericanas, que son mezclas.",
+      "kg": "1000 Genomes: 2504 personas de 26 poblaciones de África, América, Asia oriental, Asia meridional y Europa, unas cien de cada una. La ascendencia nativa americana se deduce de las cuatro poblaciones latinoamericanas, que son mezclas.",
       "hgdp": "HGDP (Human Genome Diversity Project): 929 genomas completos de 54 poblaciones de todo el mundo, muchas indígenas y raras en otras referencias (vascos, sardos, mozabitas, kalash, pueblos de Siberia y de América). Cada una tiene entre 6 y 46 personas.",
       "sgdp": "SGDP (Simons Genome Diversity Project): 279 genomas públicos de 130 poblaciones, casi siempre dos personas de cada una. Mucha variedad y poca gente por población: los grupos de la mezcla juntan poblaciones vecinas, y el parecido con cada población por separado es solo orientativo.",
       "ho": "AADR Human Origins: unas 6800 personas actuales de un centenar de países, la mayoría genotipadas con el chip Human Origins y el resto con genomas completos (entre ellas, las de 1000 Genomes, HGDP y SGDP). Cada componente de la mezcla es un país o, donde la anotación lo distingue y hay personas suficientes, una región o un pueblo dentro de él. No hay nadie de Portugal, Alemania, Países Bajos, Suecia y otros países: mira la lista en «Lo que tu fichero puede decir»."
@@ -2363,11 +2366,18 @@
     "globe_no_component": "Fuera de los grupos de la mezcla",
     "globe_rank": "Parecido: n.º {{rank}} de {{total}}",
     "globe_legend": "Cada punto es una población de la referencia abierta; su tamaño, tu porcentaje de su grupo.",
-    "spain_title": "Poca precisión regional en España",
-    "spain_body": "Las diferencias genéticas entre las regiones españolas son pequeñas (las mayores, en Galicia, el País Vasco y el este peninsular; Bycroft y otros, Nature Communications 2019), y para verlas bien hacen falta cientos de personas de origen conocido de cada región. 1000 Genomes, HGDP y SGDP solo tienen 107 personas de España sin región conocida, vascos del lado francés y dos españoles de Castilla-La Mancha. La AADR (pestaña AADR Human Origins) tiene unas 230 personas de España con su región, pero solo unas decenas de cada una (Cataluña, Comunidad Valenciana, Baleares, País Vasco, Castilla y León): su reparto por regiones es una pista, no tu región de origen. Un porcentaje alto de España dice que te pareces a la población española en general.",
+    "region_title": "Poca precisión regional dentro de cada país",
+    "region_body": "Las diferencias genéticas entre las regiones de un mismo país suelen ser pequeñas, y para verlas bien hacen falta cientos de personas de origen conocido de cada región. Las referencias tienen de cada país unas decenas de personas, muchas veces sin región conocida. La AADR (pestaña AADR Human Origins) separa regiones en algunos países, pero con unas decenas de personas de cada una: su reparto por regiones es una pista, no tu región de origen. Un porcentaje alto de un país dice que te pareces a su población en general.",
+    "region_country": "{{country}}: {{people}} en la referencia por países.",
+    "region_parts": "Con región o pueblo propios: {{list}}.",
+    "region_no_parts": "Ninguna de sus regiones tiene personas suficientes para separarla.",
+    "region_part": "{{name}} ({{people}})",
+    "country_note": {
+      "ES": "En España, las mayores diferencias están en Galicia, el País Vasco y el este peninsular (Bycroft y otros, Nature Communications 2019)."
+    },
     "coverage_title": "Lo que tu fichero puede decir",
     "coverage_intro": "Cuántas posiciones de tu fichero se han podido comparar con cada referencia.",
-    "chip_note": "Con un chip se comparan decenas de miles de posiciones repartidas por todo el genoma: bastan para la mezcla por continentes y grandes regiones. Entre poblaciones vecinas (por ejemplo, España e Italia) las diferencias son pequeñas y los porcentajes, menos seguros: míralos con su intervalo.",
+    "chip_note": "Con un chip se comparan decenas de miles de posiciones repartidas por todo el genoma: bastan para la mezcla por continentes y grandes regiones. Entre poblaciones vecinas las diferencias son pequeñas y los porcentajes, menos seguros: míralos con su intervalo.",
     "imputation_hint": "«Analizar con imputación» puede rellenar los huecos entre posiciones leídas con posiciones deducidas; aquí aporta poco, porque las posiciones leídas ya bastan.",
     "imputed_note": "Análisis con imputación: las posiciones deducidas solo rellenan los huecos entre las leídas, y solo donde la imputación guarda todos los genotipos (también «igual que la referencia»), para no inclinar la mezcla.",
     "missing_base": "{{name}}: sin descargar; su pestaña se rellena al descargarla y pulsar «Analizar».",
@@ -2740,7 +2750,7 @@
       "oc": "Oceanía"
     },
     "neighbours_title": "Los países vecinos se parecen mucho",
-    "neighbours_body": "Entre países vecinos, sobre todo en Europa, las diferencias genéticas son mínimas: una persona de España lo comparte casi todo con una de Francia o de Italia. Por eso los porcentajes por país tienen mucho margen, y es normal que una parte de tu genoma vaya a países vecinos aunque todos tus antepasados fueran de uno. Fíjate más en el total de la zona que en cada país, y en el intervalo de cada porcentaje.",
+    "neighbours_body": "Entre países vecinos, sobre todo en Europa, las diferencias genéticas son mínimas: una persona de un país lo comparte casi todo con las de los países de al lado. Por eso los porcentajes por país tienen mucho margen, y es normal que una parte de tu genoma vaya a países vecinos aunque todos tus antepasados fueran de uno. Fíjate más en el total de la zona que en cada país, y en el intervalo de cada porcentaje.",
     "rel_intro_ho": {
       "good": "Países con un porcentaje claro (10 % o más) y un intervalo estrecho, y poblaciones con 15 personas o más, con bastantes posiciones.",
       "fair": "Porcentajes pequeños (del 2 al 10 %) o con un intervalo ancho, países con menos de 10 personas y poblaciones con menos de 15: tómalos como orientación.",

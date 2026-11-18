@@ -23,7 +23,7 @@ El programa tiene diez apartados.
 | Extras | Disponible | Consanguinidad (tramos de homocigosis), cromosomas sexuales, parentesco con el fichero de un familiar, qué aporta la imputación y qué ha cambiado para ti en una versión nueva de ClinVar. | Las bases de los demás apartados, mapa genético de HapMap |
 | Ascendencia | Disponible | Qué parte de tu genoma se parece a cada grupo de pueblos actuales del mundo y a qué pueblos te pareces más, en un globo. | 1000 Genomes, HGDP, SGDP |
 | Poblaciones antiguas | Disponible | Tu parte de cazadores-recolectores occidentales, agricultores de Anatolia y pastores de la estepa, y los grupos y las personas antiguas que más se parecen a ti, con su época y su lugar en un globo. Parecerse no es descender. | Allen Ancient DNA Resource (AADR) |
-| Tus rasgos en la historia | Disponible | En variantes muy estudiadas con un efecto visible (ojos, piel, lactasa, dieta, defensas), qué llevas, cuándo y con qué pueblo llegó cada alelo a la península según los artículos y lo común que era en cada época en los genomas antiguos. | AADR, 1000 Genomes, artículos publicados |
+| Tus rasgos en la historia | Disponible | En variantes muy estudiadas con un efecto visible (ojos, piel, lactasa, dieta, defensas), qué llevas, cuándo y con qué pueblo llegó cada alelo a cada región del mundo según los artículos y lo común que era en cada época en los genomas antiguos. | AADR, 1000 Genomes, artículos publicados |
 | Haplogrupos | Disponible | Linajes materno (mitocondrial) y paterno (cromosoma Y), si el fichero trae esos marcadores, con dónde surgió cada rama principal en un globo. | PhyloTree, YFull YTree, YBrowse |
 
 Todos los apartados menos Haplogrupos pueden analizarse también **con imputación**, que deduce las posiciones que tu chip no lee a partir de los genomas de referencia de 1000 Genomes. Es opcional y más lenta, y todo lo deducido se marca como tal y cuenta como poco fiable.
@@ -44,7 +44,7 @@ El programa no trae ninguna base. En la página **Bases de datos**, cada apartad
 
 Los tamaños varían mucho. Las bases que necesitan casi todos los apartados son pequeñas, de unos pocos megabytes a unos cientos. El riesgo poligénico y la imputación necesitan los genomas de referencia de 1000 Genomes: unos 15 GB de descarga y 3 GB una vez procesados. Las bases opcionales más grandes (CADD, gnomAD y los genomas arcaicos) ocupan de 50 a 85 GB de descarga cada una, y mucho menos una vez procesadas.
 
-Algunas bases solo permiten el uso no comercial (AlphaMissense y CADD) o prohíben vender sus datos (ClinPGx, también en las guías del DPWG que publica). El programa lo avisa antes de cada descarga. La licencia de cada base figura en [NOTICE](NOTICE), en inglés.
+Algunas bases solo permiten el uso no comercial (CADD) o prohíben vender sus datos (ClinPGx, también en las guías del DPWG que publica). El programa lo avisa antes de cada descarga. La licencia de cada base figura en [NOTICE](NOTICE), en inglés.
 
 ## Idiomas
 
