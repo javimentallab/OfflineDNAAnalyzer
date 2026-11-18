@@ -450,24 +450,25 @@ impl Jackknife {
 
 /// Share below which a first rough fit leaves a component out (`estimate_jackknife` with
 /// `prune`).
-const SCREEN: f64 = 1e-3;
+const SCREEN: f64 = 2e-3;
 
-/// As `estimate`, also giving the jackknife estimates. With `prune` (a hundred components, such as countries, of which a
-/// person has a few): a first rough fit on all of them, with the sites split among threads,
-/// keeps those of 0.1 % or more; the exact fit and the jackknife only use those (the others
-/// are 0), with tighter tolerances (a jackknife magnifies small differences between fits).
+/// As `estimate`, also giving the jackknife estimates. With `prune` (a hundred components,
+/// such as countries, of which a person has a few): a first rough fit on all of them, with the
+/// sites split among threads, keeps those of 0.2 % or more; the exact fit (also split among
+/// threads) and the jackknife only use those (the others are 0): a few seconds instead of a
+/// minute.
 #[allow(clippy::too_many_arguments)]
 pub fn estimate_jackknife(f: &[f64], k: usize, present: &[bool], g: &[u8], blocks: &[Range<usize>], threads: usize, prune: bool) -> (Estimate, Jackknife) {
     if prune {
         let m = if k == 0 { 0 } else { f.len() / k };
-        let rough = proportions_with(f, k, present, g, blocks, None, threads, 1e-4, 1e-2);
+        let rough = proportions_with(f, k, present, g, blocks, None, threads, 1e-5, 1e-3);
         let mut active: Vec<usize> = (0..k).filter(|&c| present[c] && rough[c] >= SCREEN).collect();
         if active.is_empty() {
             active = (0..k).filter(|&c| present[c]).collect();
         }
         let ka = active.len();
         let fa: Vec<f64> = (0..m).flat_map(|j| active.iter().map(move |&c| f[j * k + c])).collect();
-        let (e, j) = fit_jackknife(&fa, ka, &vec![true; ka], g, blocks, threads, threads, TOL, LL_TOL / 10.0);
+        let (e, j) = fit_jackknife(&fa, ka, &vec![true; ka], g, blocks, threads, threads, TOL, LL_TOL);
         let expand = |x: &[f64]| {
             let mut out = vec![0.0; k];
             for (i, &c) in active.iter().enumerate() {

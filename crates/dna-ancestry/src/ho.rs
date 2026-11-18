@@ -18,7 +18,7 @@
 //!
 //! With a hundred and fifty components the fit runs in two steps (`admix::estimate_jackknife`
 //! with `prune`): a rough fit on all of them, then the exact fit and the jackknife on those
-//! above 0.1 %.
+//! of 0.2 % or more (2 to 10 seconds).
 //!
 //! How precise it is (checked with people of the AADR taken out of the reference and read only
 //! at the positions of a 23andMe chip, `examples/ho_check.rs`): the person's own country comes
