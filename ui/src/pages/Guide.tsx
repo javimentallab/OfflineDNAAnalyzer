@@ -35,6 +35,8 @@ export const TOPICS = [
   "actionability",
   "pharmacogenomics",
   "star_alleles",
+  "cyp2d6_copies",
+  "hla_typing",
   "metabolizer",
   "recommendation_strength",
   "evidence_levels",

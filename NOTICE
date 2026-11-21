@@ -69,6 +69,16 @@ crates/dna-health/data/conditions/<language>.tsv
   translation. The translations were made by machine for this project and are marked
   as such in the program.
 
+crates/dna-pgxseq/data/d6d7.tsv
+  The positions where the genes CYP2D6 and CYP2D7 differ by one base, and the stretches
+  where they can be aligned, made by tools/pgx/d6d7_table.py from the human reference
+  genome (GRCh38 and GRCh37, Genome Reference Consortium, via UCSC; public domain). The
+  program counts the copies of CYP2D6 with it. The method follows published work (Cyrius:
+  Chen X et al., Pharmacogenomics J 21:251-261 (2021); Aldy: Numanagic I et al., Nat
+  Commun 9:828 (2018); StellarPGx: Twesigomwe D et al., Clin Pharmacol Ther 110:741-749
+  (2021)); no code or data of those tools is used (Cyrius is under the PolyForm Strict
+  License).
+
 crates/dna-health/data/cpic/<language>.tsv
   Texts of the CPIC guidelines (CC0 1.0), with their machine translation.
 
@@ -188,6 +198,15 @@ Biotechnology and Berlin Institute of Health
 CPIC - Clinical Pharmacogenetics Implementation Consortium
   https://cpicpgx.org/
   CC0 1.0.
+
+IPD-IMGT/HLA Database - Anthony Nolan Research Institute
+  https://www.ebi.ac.uk/ipd/imgt/hla/ (files: https://github.com/ANHIG/IMGTHLA)
+  Creative Commons Attribution-NoDerivs. The user downloads the alignments from the
+  original source and the program keeps only the exons it types (a reduced copy on that
+  computer, never passed on); the licence asks to cite Barker DJ et al., Nucleic Acids
+  Res 54(D1):D1152-D1158 (2026). The HLA typing follows the idea of OptiType (Szolek A et
+  al., Bioinformatics 30:3310-3317 (2014)) and HLA-HD (Kawaguchi S et al., Hum Mutat
+  38:788-797 (2017)); no code of those tools is used.
 
 ClinPGx clinical annotations - ClinPGx (formerly PharmGKB), Stanford University
   https://www.clinpgx.org/

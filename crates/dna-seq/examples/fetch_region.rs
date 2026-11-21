@@ -98,7 +98,15 @@ fn coordinate_sorted(mut header: sam::Header) -> sam::Header {
 }
 
 fn fetch_all(url: &str) -> Vec<u8> {
-    Command::new("curl").args(["-s", "-m", "300", url]).output().expect("curl").stdout
+    let want = HttpFile::open(url).len as usize;
+    for _ in 0..8 {
+        let out = Command::new("curl").args(["-s", "-m", "300", "--retry", "3", url]).output().expect("curl").stdout;
+        if out.len() == want {
+            return out;
+        }
+        std::thread::sleep(std::time::Duration::from_secs(3));
+    }
+    panic!("could not fetch {url}");
 }
 
 fn main() {
@@ -146,10 +154,16 @@ fn main() {
             eprintln!("{region}: {n} reads so far, {:.1} MB fetched", r.get_ref().fetched as f64 / 1e6);
         }
         w.try_finish().unwrap();
+        drop(w);
+        let bam::Index::Bai(ix) = bam::fs::index(&bam_out).expect("index") else { panic!() };
+        bam::bai::fs::write(bam_out.with_added_extension("bai"), &ix).unwrap();
         cw.try_finish(&header).unwrap();
         drop(cw);
-        let ix = cram::fs::index(&cram_out).expect("crai");
-        cram::crai::fs::write(cram_out.with_added_extension("crai"), &ix).unwrap();
+        // The CRAM copy is only a test file: a failure to index it must not lose the BAM.
+        let _ = std::panic::catch_unwind(|| {
+            let ix = cram::fs::index(&cram_out).expect("crai");
+            cram::crai::fs::write(cram_out.with_added_extension("crai"), &ix).unwrap();
+        });
     } else {
         let bai = bam::bai::io::Reader::new(&fetch_all(&format!("{url}.bai"))[..]).read_index().expect("bai");
         let mut r = bam::io::Reader::new(HttpFile::open(url));
@@ -168,7 +182,9 @@ fn main() {
         }
         w.try_finish().unwrap();
     }
-    let bam::Index::Bai(ix) = bam::fs::index(&bam_out).expect("index") else { panic!() };
-    bam::bai::fs::write(bam_out.with_added_extension("bai"), &ix).unwrap();
+    if !bam_out.with_added_extension("bai").exists() {
+        let bam::Index::Bai(ix) = bam::fs::index(&bam_out).expect("index") else { panic!() };
+        bam::bai::fs::write(bam_out.with_added_extension("bai"), &ix).unwrap();
+    }
     eprintln!("done in {:.0} s", t0.elapsed().as_secs_f64());
 }

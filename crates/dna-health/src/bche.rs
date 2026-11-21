@@ -83,6 +83,7 @@ pub(crate) fn call(g: &Genome, lift: Option<&dna_db::liftover::Liftover>) -> Gen
         positions_total: snps.len() as u32,
         missing,
         lookup_value: None,
+        lookup_values: vec![],
         alternatives: vec![],
     };
     if positions_read == 0 {
@@ -122,7 +123,7 @@ pub(crate) fn call(g: &Genome, lift: Option<&dna_db::liftover::Liftover>) -> Gen
         "U" => "Normal function",
         _ => "Decreased function",
     };
-    gene.alleles = copy_names.iter().map(|n| CalledAllele { name: n.clone(), function: function(n).to_string(), activity: None }).collect();
+    gene.alleles = copy_names.iter().map(|n| CalledAllele { name: n.clone(), function: function(n).to_string(), activity: None, also: vec![] }).collect();
     gene.diplotype = Some(copy_names.join("/"));
     let phenotype = match severe {
         0 => "Normal Metabolizer",

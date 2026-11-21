@@ -1,0 +1,18 @@
+[package]
+name = "dna-pgxseq"
+description = "Pharmacogenes that need the reads of a whole genome: CYP2D6 (copy number, hybrids and star alleles) and HLA typing (IPD-IMGT/HLA), from a BAM or CRAM"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+dna-core.workspace = true
+dna-seq.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+rusqlite.workspace = true
+dna-db.workspace = true

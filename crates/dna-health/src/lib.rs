@@ -20,6 +20,7 @@ pub mod disease_variants;
 pub mod medline;
 pub mod phenotypes;
 pub mod fda;
+pub mod pgx_seq;
 pub mod seq_sites;
 pub mod rsid_sites;
 mod bche;

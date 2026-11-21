@@ -117,6 +117,8 @@ struct Want {
     snp: Option<(Snp, Vec<u8>)>,
     /// APOE ε4/ε4.
     apoe44: bool,
+    /// HLA: the allele the group is about (`*57:01`).
+    hla: Option<String>,
 }
 
 const SLCO1B1_521: Snp = Snp { rs: 4149056, reference: "T", alt: "C" };
@@ -158,6 +160,10 @@ fn want(gene: &str, subgroup: &str) -> Want {
             return w;
         }
         _ => {}
+    }
+    if gene.starts_with("HLA-") {
+        w.hla = s.split_whitespace().find(|x| x.starts_with('*')).map(str::to_string);
+        return w;
     }
     if s.contains("deficiency") {
         if s.contains("partial") {
@@ -244,8 +250,22 @@ fn gene_outcome(g: &Genome, sites: &RsidSites, gene: &str, subgroup: &str, call:
         let hit = a.0 == 2 && b.0 == 0;
         return GeneOutcome::Read(hit, FdaReading { gene: gene.to_string(), phenotype: None, value: format!("{} · {}", a.1, b.1) }, worse(a.2, b.2), a.3 || b.3);
     }
-    if chip_unreadable(gene) || call.is_some_and(|c| c.notes.contains(&CallNote::NotReadableFromChip)) {
+    // Genes read from the reads of a whole genome (CYP2D6, HLA).
+    let from_reads = call.is_some_and(|c| c.notes.contains(&CallNote::FromReads));
+    if let (Some(target), true) = (&w.hla, from_reads) {
+        let Some(c) = call.filter(|c| c.diplotype.is_some()) else { return GeneOutcome::NotRead };
+        let want = format!("{gene}*{}", target.trim_start_matches('*'));
+        let exact = c.alleles.iter().any(|a| a.name == want);
+        let shared = c.alleles.iter().any(|a| a.also.iter().any(|x| *x == want));
+        let rel = if !exact && shared { worse(c.reliability, Reliability::Fair) } else { c.reliability };
+        let reading = FdaReading { gene: gene.to_string(), phenotype: None, value: c.diplotype.clone().unwrap_or_default() };
+        return GeneOutcome::Read(exact || shared, reading, rel, false);
+    }
+    if !from_reads && (chip_unreadable(gene) || call.is_some_and(|c| c.notes.contains(&CallNote::NotReadableFromChip))) {
         return GeneOutcome::Unreadable;
+    }
+    if from_reads && call.is_some_and(|c| c.diplotype.is_none()) {
+        return GeneOutcome::NotRead;
     }
     let Some(c) = call.filter(|c| c.diplotype.is_some()) else { return GeneOutcome::NotRead };
     let reading = FdaReading { gene: gene.to_string(), phenotype: c.phenotype.clone(), value: c.diplotype.clone().unwrap_or_default() };
@@ -387,7 +407,7 @@ mod tests {
         GeneCall {
             gene: gene.into(),
             diplotype: Some(alleles.join("/")),
-            alleles: alleles.iter().map(|a| CalledAllele { name: a.to_string(), function: String::new(), activity: None }).collect(),
+            alleles: alleles.iter().map(|a| CalledAllele { name: a.to_string(), function: String::new(), activity: None, also: vec![] }).collect(),
             phenotype: Some(phenotype.into()),
             activity_score: None,
             consultation: None,
@@ -398,6 +418,7 @@ mod tests {
             missing: vec![],
             lookup_value: None,
             alternatives: vec![],
+            lookup_values: vec![],
         }
     }
 
@@ -457,6 +478,37 @@ mod tests {
         assert!(hit(gene_outcome(&g, &RsidSites::default(), "BCHE", "intermediate or poor metabolizers", Some(&bche))));
         let bche = call("BCHE", &["U", "UK"], "Normal Metabolizer", vec![CallNote::OwnPanel]);
         assert!(!hit(gene_outcome(&g, &RsidSites::default(), "BCHE", "intermediate or poor metabolizers", Some(&bche))));
+    }
+
+    /// Genes read from the reads of a whole genome (HLA, CYP2D6) are compared like the others.
+    #[test]
+    fn genes_read_from_the_reads() {
+        let g = genome("rs4149056	12	21331549	CT
+");
+        let reads = vec![CallNote::FromReads];
+        let hit = |o: GeneOutcome| matches!(o, GeneOutcome::Read(true, ..));
+        let carrier = call("HLA-B", &["HLA-B*07:02", "HLA-B*57:01"], "*57:01 positive", reads.clone());
+        let other = call("HLA-B", &["HLA-B*07:02", "HLA-B*08:01"], "*57:01 negative", reads.clone());
+        assert!(hit(gene_outcome(&g, &RsidSites::default(), "HLA-B", "*57:01 allele positive", Some(&carrier))));
+        assert!(!hit(gene_outcome(&g, &RsidSites::default(), "HLA-B", "*57:01 allele positive", Some(&other))));
+        assert!(matches!(gene_outcome(&g, &RsidSites::default(), "HLA-B", "*57:01 allele positive", Some(&other)), GeneOutcome::Read(false, ..)));
+        // The same exons as the allele: possible, and not Good.
+        let mut shared = call("HLA-B", &["HLA-B*07:02", "HLA-B*57:03"], "", reads.clone());
+        shared.alleles[1].also = vec!["HLA-B*57:01".into()];
+        match gene_outcome(&g, &RsidSites::default(), "HLA-B", "*57:01 allele positive", Some(&shared)) {
+            GeneOutcome::Read(true, _, rel, _) => assert_eq!(rel, Reliability::Fair),
+            _ => panic!("expected a doubtful positive"),
+        }
+        // A gene the reads could not type.
+        let mut none = call("HLA-B", &[], "", reads.clone());
+        none.diplotype = None;
+        assert!(matches!(gene_outcome(&g, &RsidSites::default(), "HLA-B", "*57:01 allele positive", Some(&none)), GeneOutcome::NotRead));
+        // CYP2D6 from the reads goes through its phenotype.
+        let im = call("CYP2D6", &["*1", "*4"], "Intermediate Metabolizer", reads);
+        assert!(hit(gene_outcome(&g, &RsidSites::default(), "CYP2D6", "intermediate or poor metabolizers", Some(&im))));
+        assert!(!hit(gene_outcome(&g, &RsidSites::default(), "CYP2D6", "ultrarapid metabolizers", Some(&im))));
+        // From a chip they stay unreadable.
+        assert!(matches!(gene_outcome(&g, &RsidSites::default(), "CYP2D6", "poor metabolizers", None), GeneOutcome::Unreadable));
     }
 
     #[test]

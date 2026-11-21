@@ -218,6 +218,7 @@ pub(crate) fn call(
         positions_total,
         missing: missing.clone(),
         lookup_value: None,
+        lookup_values: vec![],
         alternatives: vec![],
     };
     let functional_read = PANEL.iter().zip(read.copies.iter()).filter(|(s, c)| s.functional && c.is_some()).count();
@@ -237,7 +238,7 @@ pub(crate) fn call(
         .map(|(a, b)| {
             let (na, fa, pa) = name_haplotype(a, read_mask, &table);
             let (nb, fb, pb) = name_haplotype(b, read_mask, &table);
-            ([CalledAllele { name: na, function: fa, activity: None }, CalledAllele { name: nb, function: fb, activity: None }], pa * pb)
+            ([CalledAllele { name: na, function: fa, activity: None, also: vec![] }, CalledAllele { name: nb, function: fb, activity: None, also: vec![] }], pa * pb)
         })
         .collect();
     pairs.sort_by(|x, y| y.1.total_cmp(&x.1).then_with(|| (&x.0[0].name, &x.0[1].name).cmp(&(&y.0[0].name, &y.0[1].name))));
@@ -281,6 +282,7 @@ pub(crate) fn call(
         positions_total,
         missing,
         lookup_value: pheno,
+        lookup_values: vec![],
         alternatives,
     }
 }

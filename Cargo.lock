@@ -1153,6 +1153,8 @@ dependencies = [
  "dna-core",
  "dna-db",
  "dna-impute",
+ "dna-pgxseq",
+ "dna-seq",
  "flate2",
  "rusqlite",
  "serde",
@@ -1187,6 +1189,18 @@ dependencies = [
  "dna-db",
  "serde",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "dna-pgxseq"
+version = "0.1.0"
+dependencies = [
+ "dna-core",
+ "dna-db",
+ "dna-seq",
+ "rusqlite",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

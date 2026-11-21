@@ -12,6 +12,7 @@ import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, Section
 import { BaseCard, family } from "@/pages/Bases";
 import { FindingCard } from "@/pages/Health";
 import { FdaCoverage, FdaPrint, FdaTab, fdaFilter } from "@/pages/DrugsFda";
+import { HlaPrint, HlaTab, ReadsCoverage, hlaFilter, hlaPhenotypeText } from "@/pages/DrugsReads";
 
 /// CPIC population labels and their translation keys.
 const POPULATION: Record<string, string> = {
@@ -58,6 +59,16 @@ function phenotypeLabel(p: string | null, t: (k: string, o?: Record<string, unkn
   return t(`cpic_pheno.${p}`, { defaultValue: p });
 }
 
+/// The phenotype of a gene call: HLA genes say which alleles CPIC asks about are there.
+function callPhenotype(c: GeneCall, t: (k: string, o?: Record<string, unknown>) => string): string {
+  return c.gene.startsWith("HLA-") ? hlaPhenotypeText(c, t) : phenotypeLabel(c.phenotype, t);
+}
+
+/// "Positions read: 5 of 9", or that the gene was read from the reads of the file.
+function readingOf(c: GeneCall, t: (k: string, o?: Record<string, unknown>) => string): string {
+  return c.notes.includes("from_reads") ? t("drugs.positions_reads") : t("drugs.positions", { read: c.positions_read, total: c.positions_total });
+}
+
 export default function DrugsPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
@@ -89,6 +100,7 @@ export default function DrugsPage() {
   const recs = (drugs?.cpic.recommendations ?? []).filter((r) => hasGene(r.genes) && (!q || r.drug.toLowerCase().includes(q) || r.genes.some((g) => g.toLowerCase().includes(q))));
   const dpwg = (drugs?.dpwg.findings ?? []).filter((f) => hasGene([f.gene]) && (!q || f.gene.toLowerCase().includes(q) || f.drug.toLowerCase().includes(q)));
   const fda = fdaFilter(drugs?.fda, followed, q);
+  const hla = hlaFilter(drugs?.from_reads, followed, q);
   const pgx = (drugs?.clinpgx.findings ?? []).filter(
     (f) => hasGene(genesOf(f.gene)) && (!q || f.gene.toLowerCase().includes(q) || f.drugs.some((d) => d.toLowerCase().includes(q)) || f.phenotypes.some((p) => p.toLowerCase().includes(q))),
   );
@@ -110,19 +122,21 @@ export default function DrugsPage() {
       if (tab === "clinpgx") return drugs.clinpgx.findings.some((f) => genesOf(f.gene).includes(g));
       if (tab === "dpwg") return drugs.dpwg.findings.some((f) => f.gene === g);
       if (tab === "fda") return !!drugs.fda?.findings.some((f) => f.genes.includes(g));
+      if (tab === "hla") return !!drugs.from_reads?.hla.some((h) => h.gene === g);
       return genesFor(tab as GeneTab, drugs.genes).some((x) => x.symbol === g);
     };
-    const tabs = [{ tab: "cpic", label: "CPIC" }, { tab: "dpwg", label: "DPWG" }, { tab: "fda", label: "FDA" }, { tab: "clinpgx", label: "ClinPGx" }, { tab: "clinvar", label: "ClinVar" }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
+    const tabs = [{ tab: "cpic", label: "CPIC" }, { tab: "dpwg", label: "DPWG" }, { tab: "fda", label: "FDA" }, { tab: "hla", label: "HLA" }, { tab: "clinpgx", label: "ClinPGx" }, { tab: "clinvar", label: "ClinVar" }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
     return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [drugs, follow, suffix]);
-  const optionalIds = ["thousand_genomes", "gnomad_exomes", `genes_${suffix}`, "imputation_panel", "fda_pgx"];
+  const optionalIds = ["thousand_genomes", "gnomad_exomes", `genes_${suffix}`, "imputation_panel", "fda_pgx", "imgt_hla"];
   const newBases = drugs ? bases.filter((b) => b.current && optionalIds.includes(b.source.id) && !drugs.bases_used.some((u) => u.id === b.source.id)) : [];
 
   const tabsTop: [string, string, number][] = [
     ["cpic", "CPIC", recs.length],
     ["dpwg", "DPWG", dpwg.length],
     ["fda", "FDA", fda.length],
+    ["hla", "HLA", hla.length],
     ["clinpgx", "ClinPGx", pgx.length],
     ["clinvar", "ClinVar", findings.length],
     ...GENE_TABS.map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as [string, string, number]),
@@ -237,6 +251,10 @@ export default function DrugsPage() {
                 <FdaTab fda={drugs.fda} list={fda} followed={followed} />
               </TabsContent>
 
+              <TabsContent value="hla" className="space-y-3">
+                <HlaTab reads={drugs.from_reads} list={hla} followed={followed} calls={drugs.cpic.calls} />
+              </TabsContent>
+
               <TabsContent value="clinpgx" className="space-y-3">
                 <p className="text-sm text-muted-foreground">{t("drugs.clinpgx_intro")}</p>
                 {!drugs.clinpgx.installed ? (
@@ -294,10 +312,11 @@ export default function DrugsPage() {
               )}
               {drugs.dpwg.installed && drugs.dpwg.unreadable.length > 0 && <p>{t("drugs.dpwg_unreadable", { genes: drugs.dpwg.unreadable.join(", ") })}</p>}
               <FdaCoverage fda={drugs.fda} />
+              <ReadsCoverage reads={drugs.from_reads} />
               {drugs.clinpgx.installed && (
                 <p>{t("drugs.clinpgx_coverage", { total: formatNumber(drugs.clinpgx.total, lng), found: formatNumber(drugs.clinpgx.findings.length, lng) })}</p>
               )}
-              <p>{t("drugs.chip_limits")}</p>
+              {!drugs.from_reads && <p>{t("drugs.chip_limits")}</p>}
               {drugs.matched_by_rsid && <p className="text-muted-foreground">{t("health.by_rsid")}</p>}
             </CardContent>
           </Fold>
@@ -362,7 +381,7 @@ function CpicCoverage({ calls, recs }: { calls: GeneCall[]; recs: DrugRecommenda
               {": "}
               {c.diplotype ? (
                 <>
-                  {phenotypeLabel(c.phenotype, t)} ({alleleLabel(c.diplotype, t)}) · {t("drugs.positions", { read: c.positions_read, total: c.positions_total })}
+                  {callPhenotype(c, t)} ({alleleLabel(c.diplotype, t)}) · {readingOf(c, t)}
                   {!used && <span className="text-muted-foreground"> · {t("drugs.no_recommendation_for_result")}</span>}
                 </>
               ) : (
@@ -389,8 +408,8 @@ function GeneReading({ c }: { c: GeneCall }) {
   return (
     <details ref={ref} className="rounded-md border p-2 text-xs">
       <summary className="cursor-pointer">
-        <span className="font-mono font-medium">{c.gene}</span> · {t("drugs.diplotype", { diplotype: alleleLabel(c.diplotype, t) })} · {phenotypeLabel(c.phenotype, t)}
-        {c.activity_score ? ` · ${t("drugs.activity", { score: c.activity_score })}` : ""} · {t("drugs.positions", { read: c.positions_read, total: c.positions_total })}{" "}
+        <span className="font-mono font-medium">{c.gene}</span> · {t("drugs.diplotype", { diplotype: alleleLabel(c.diplotype, t) })} · {callPhenotype(c, t)}
+        {c.activity_score ? ` · ${t("drugs.activity", { score: c.activity_score })}` : ""} · {readingOf(c, t)}{" "}
         <span className="text-muted-foreground">({t("drugs.how_read")})</span>
       </summary>
       <div className="mt-1 space-y-1">
@@ -483,6 +502,7 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
         ),
       )}
       <FdaPrint fda={drugs.fda} />
+      <HlaPrint reads={drugs.from_reads} calls={drugs.cpic.calls} />
       {section(
         "ClinPGx",
         t("drugs.clinpgx_intro"),
