@@ -153,7 +153,8 @@
     "clingen_actionability": "For each gene and disease, whether something can be done medically (prevention, surveillance, treatment) when a variant that causes it is found, in adults and in children. Small.",
     "medlineplus_genetics": "Plain-language summaries, written for the general public, of about 1,300 genetic conditions and 1,500 genes: what each condition is, how it is inherited and which genes are involved, and what each gene does. They exist only in English: the program shows them as they are, without translating them. Small (8 MB).",
     "hpo": "The signs and symptoms described in each of some 13,000 diseases (OMIM, Orphanet and DECIPHER), with how often each one appears, when it begins and how well it is documented: a published clinical study (PCS), a statement by experts (TAS) or an automatic inference (IEA). Also the genes of each disease. About 68 MB to download, 20 MB once processed.",
-    "hpo_translation": "The official translation into your language of the names of the HPO signs and symptoms. Only the names marked as official are used; the ones not translated yet stay in English. Small (1 to 7 MB depending on the language)."
+    "hpo_translation": "The official translation into your language of the names of the HPO signs and symptoms. Only the names marked as official are used; the ones not translated yet stay in English. Small (1 to 7 MB depending on the language).",
+    "fda_pgx": "The table of the U.S. Food and Drug Administration (FDA) with the gene-medicine associations found in drug labels: for each medicine and gene, the group of people affected (poor metabolizers, carriers of an allele…) and what it means for them. It is a single web page of about 80 KB; the program reads its three sections."
   },
   "settings": {
     "title": "Settings",
@@ -504,7 +505,8 @@
     "hpo_it": "HPO (official Italian names)",
     "hpo_nl": "HPO (official Dutch names)",
     "hpo_ja": "HPO (official Japanese names)",
-    "hpo_zh": "HPO (official Chinese names)"
+    "hpo_zh": "HPO (official Chinese names)",
+    "fda_pgx": "FDA: Table of Pharmacogenetic Associations"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -538,7 +540,8 @@
     "clingen_actionability": "Clinical Genome Resource (ClinGen), Actionability Working Group",
     "medlineplus_genetics": "U.S. National Library of Medicine (MedlinePlus)",
     "hpo": "Human Phenotype Ontology Consortium (Monarch Initiative)",
-    "hpo_translation": "Human Phenotype Ontology Consortium (Monarch Initiative)"
+    "hpo_translation": "Human Phenotype Ontology Consortium (Monarch Initiative)",
+    "fda_pgx": "U.S. Food and Drug Administration (FDA)"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -572,7 +575,8 @@
     "clingen_actionability": "CC0 1.0",
     "medlineplus_genetics": "Public domain (U.S. Government work); credit to MedlinePlus requested",
     "hpo": "HPO licence: free use, citing the HPO and its version, without altering the data",
-    "hpo_translation": "HPO licence: free use, citing the HPO and its version, without altering the data"
+    "hpo_translation": "HPO licence: free use, citing the HPO and its version, without altering the data",
+    "fda_pgx": "Public domain (U.S. Government work)"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -607,7 +611,8 @@
     "clingen_actionability": "whether something can be done medically for the diseases of the genes of your results (own tab).",
     "medlineplus_genetics": "plain-language summaries, in English, of the genes and conditions of your results.",
     "hpo": "signs and symptoms of the diseases of your results, with how well each one is documented.",
-    "hpo_translation": "official names in your language of the HPO signs and symptoms."
+    "hpo_translation": "official names in your language of the HPO signs and symptoms.",
+    "fda_pgx": "the FDA gene-medicine associations whose group you are in."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -650,7 +655,8 @@
     "clingen_actionability": "Health (ClinGen Actionability tab).",
     "medlineplus_genetics": "Health (what each gene of your results does and the conditions linked to it).",
     "hpo": "Health (signs and symptoms of the diseases of your results).",
-    "hpo_translation": "Health (names of the HPO signs and symptoms in your language)."
+    "hpo_translation": "Health (names of the HPO signs and symptoms in your language).",
+    "fda_pgx": "Medicines (FDA tab)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -684,7 +690,8 @@
     "clingen_actionability": "“Actionability aims to identify those human genes that, when significantly altered, confer a high risk of serious disease that could be prevented or mitigated if the risk were known” (clinicalgenome.org, Actionability Working Group).",
     "medlineplus_genetics": "MedlinePlus Genetics provides information about the effects of genetic variation on human health, in language that people without medical training can understand.",
     "hpo": "The Human Phenotype Ontology provides a standardized vocabulary of the phenotypic abnormalities found in human disease, used by clinicians, laboratories and researchers around the world.",
-    "hpo_translation": "The HPO Consortium coordinates the translation of the ontology into other languages, so that clinicians can use it in their own language."
+    "hpo_translation": "The HPO Consortium coordinates the translation of the ontology into other languages, so that clinicians can use it in their own language.",
+    "fda_pgx": "“For the pharmacogenetic associations listed in this table, the FDA has evaluated and believes there is sufficient scientific evidence to suggest that subgroups of patients with certain genetic variants, or genetic variant-inferred phenotypes […], are likely to have altered drug metabolism, and in certain cases, differential therapeutic effects, including differences in risks of adverse events.” (FDA, Table of Pharmacogenetic Associations)"
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -719,7 +726,8 @@
     "gencc": "Each gene of your results with the diseases that GenCC's curation groups tie to it, each source with its classification and date. ClinGen's own curations are in the ClinGen tab.",
     "actionability": "Each gene of your results that ClinGen has assessed for actionability: whether, once a variant that causes the disease is confirmed, there are proven measures to prevent it, detect it early or treat it. It says nothing about whether you have such a variant.",
     "medlineplus": "What MedlinePlus Genetics, of the U.S. National Library of Medicine, explains in plain language about each gene of your results and the conditions linked to it. Only in English.",
-    "hpo": "The signs and symptoms that the Human Phenotype Ontology describes in the diseases of each gene of your results. They describe the disease as seen in the people who have it, not you: a variant does not mean having them or going to have them."
+    "hpo": "The signs and symptoms that the Human Phenotype Ontology describes in the diseases of each gene of your results. They describe the disease as seen in the people who have it, not you: a variant does not mean having them or going to have them.",
+    "fda_pgx": "The associations between a gene and a medicine that the FDA has evaluated from drug labels: for each one, whether you are in the group of people affected according to what your file says of the gene, and what it means. It is not a recommendation to take a genetic test or to change a treatment."
   },
   "prediction": {
     "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
@@ -1016,6 +1024,11 @@
       "title": "Phenotype and HPO",
       "body": "The phenotype is what can be observed in a person: height, eye colour, or the signs and symptoms of a disease. The Human Phenotype Ontology (HPO) gives each sign or symptom a name and a code (such as HP:0001250, seizure) and lists the ones described in each disease.\n\nThose lists describe the disease as seen in the people who have it, not you: a variant in a gene does not mean having them or going to have them, and many signs appear only in some patients (the frequency says how many). Each one says how well it is documented: PCS (a published clinical study), TAS (a statement by experts, without individual patients) or IEA (an automatic inference).",
       "example": "The HPO tab of Health, with the signs grouped by body system."
+    },
+    "drug_label": {
+      "title": "Drug label and the FDA table",
+      "body": "Every medicine comes with a label (the prescribing information), written by the company and approved by the health authority of each country. Some labels say that people with a certain genetic result should take another dose, avoid the medicine or be watched more closely.\n\nThe FDA, the medicines agency of the United States, gathers those statements in a table and sorts them into three sections by how far the data go: 1, enough to recommend something about the treatment; 2, a possible effect on safety or response; 3, an effect only on how the body handles the medicine. Labels in other countries may say something different.",
+      "example": "The tag “FDA section 1” on the cards of the FDA tab."
     }
   },
   "crash": {
@@ -1214,7 +1227,16 @@
     "dpwg_no_change": "DPWG indicates no change for your genes in:",
     "dpwg_unreadable": "Genes in DPWG guidelines a chip cannot read: {{genes}}.",
     "clinpgx_coverage": "ClinPGx has {{total}} clinical annotations; your file can read {{found}}.",
-    "evidence_col": "Evidence"
+    "evidence_col": "Evidence",
+    "fda_section_tag": "FDA section {{n}}",
+    "fda_group": "Group affected according to the FDA: {{group}}",
+    "fda_phenotype": "Phenotype",
+    "fda_translated": "Text of the FDA table, machine-translated by the program.",
+    "fda_link": "See the table on fda.gov",
+    "fda_coverage": "The FDA table has {{total}} gene-medicine associations; according to your file you are in the group of {{found}}.",
+    "fda_no_change": "Medicines of the FDA table whose genes were read and whose group you are not in:",
+    "fda_unreadable": "Genes of the FDA table a chip cannot read: {{genes}}.",
+    "fda_not_read": "Genes of the FDA table that could not be read from your file (positions missing, or genes the program does not interpret yet): {{genes}}."
   },
   "strength": {
     "Strong": "Strong",
@@ -1278,7 +1300,8 @@
     "cpic": "the alleles of each gene, your phenotype and the recommendations for each medicine.",
     "genes": "where each gene is.",
     "clinpgx_clinical": "what is known of each variant and medicine, with its level of evidence.",
-    "dpwg": "the Dutch guidelines' recommendation for each medicine according to your result."
+    "dpwg": "the Dutch guidelines' recommendation for each medicine according to your result.",
+    "fda_pgx": "the FDA gene-medicine associations whose group you are in."
   },
   "population": {
     "adults": "Adults",
@@ -3483,5 +3506,15 @@
     "good_intro": "What MedlinePlus says about the diseases that a reliable result of yours names (same code or same name).",
     "fair_intro": "About diseases named by a result with doubts, or that MedlinePlus links to the gene although no result of yours names them: they may not be the disease of your variant.",
     "poor_intro": "About diseases named only by unreliable or deduced results. Do not rely on them without a clinical test."
+  },
+  "fda_section": {
+    "1": "Section 1 of the FDA table: the data support therapeutic management recommendations.",
+    "2": "Section 2 of the FDA table: the data indicate a potential impact on safety or response.",
+    "3": "Section 3 of the FDA table: the data show a potential impact on pharmacokinetics only (how the body absorbs, transforms and removes the medicine)."
+  },
+  "fda_rel": {
+    "good": "Section 1 of the FDA table (the data support recommendations on the treatment), with the gene read without doubts.",
+    "fair": "Section 2 (possible effect on safety or response), or section 1 with a doubtful reading of the gene.",
+    "poor": "Section 3 (effect on pharmacokinetics only), readings that need a clinical test before trusting them, and what was deduced by imputation."
   }
 }

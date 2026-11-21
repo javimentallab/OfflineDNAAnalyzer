@@ -16,6 +16,8 @@ pub enum Act {
     IgnoreRange,
     /// Answer 206 starting this many bytes before the offset asked for.
     StartEarlier(u64),
+    /// Answer nothing for a few seconds, then close (the next requests are served meanwhile).
+    Hang,
 }
 
 #[derive(Clone)]
@@ -42,6 +44,13 @@ pub fn serve(data: Vec<u8>, plan: Vec<Act>) -> Server {
         for (n, conn) in listener.incoming().enumerate() {
             let Ok(conn) = conn else { continue };
             let act = plan.get(n).copied().unwrap_or(Act::Normal);
+            if matches!(act, Act::Hang) {
+                std::thread::spawn(move || {
+                    std::thread::sleep(std::time::Duration::from_secs(4));
+                    drop(conn);
+                });
+                continue;
+            }
             let _ = answer(&s2, conn, act);
         }
     });

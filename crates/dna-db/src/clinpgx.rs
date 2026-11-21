@@ -77,7 +77,7 @@ pub fn import_clinical(conn: &mut Connection, zip_path: &Path) -> Result<u64, Im
 }
 
 /// Text of an HTML fragment: tags removed, entities decoded, spaces collapsed.
-fn html_text(s: &str) -> String {
+pub(crate) fn html_text(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     let mut in_tag = false;
     for c in s.chars() {
@@ -99,7 +99,7 @@ fn html_text(s: &str) -> String {
 }
 
 /// Pieces between `open` and `close`, in order.
-fn between<'a>(s: &'a str, open: &str, close: &str) -> Vec<&'a str> {
+pub(crate) fn between<'a>(s: &'a str, open: &str, close: &str) -> Vec<&'a str> {
     let mut v = vec![];
     let mut rest = s;
     while let Some(i) = rest.find(open) {

@@ -104,6 +104,8 @@ pub enum Importer {
     Hpo,
     /// Official translations of the HPO term names into one language (see `hpo`).
     HpoTranslation,
+    /// FDA Table of Pharmacogenetic Associations: one web page with three tables (`fda`).
+    FdaPgx,
 }
 
 impl Importer {
@@ -131,6 +133,7 @@ impl Importer {
             Importer::AadrHo => 1,
             Importer::Gencc | Importer::ClinGenActionability => 1,
             Importer::MedlinePlus | Importer::Hpo | Importer::HpoTranslation => 1,
+            Importer::FdaPgx => 1,
         }
     }
 
@@ -167,6 +170,10 @@ pub enum VersionProbe {
     /// The last commit of a file in a GitHub repository, from this GitHub API address
     /// (`.../commits?path=...&per_page=1`): for files kept in a repository, not released.
     GitHubCommit(&'static str),
+    /// The date the page itself gives after this text (`<time datetime="2026-09-10…">` or
+    /// `09/10/2026`), for pages whose `Last-Modified` changes on every request (fda.gov);
+    /// without it, a fingerprint of the page's tables.
+    PageDate(&'static str),
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -464,6 +471,30 @@ pub const SOURCES: &[Source] = &[
         approx_disk_mb: 15,
         importer: Importer::ClinPgxClinical,
         probe: VersionProbe::LastModified,
+        required: false,
+        build: None,
+        language: None,
+        parts: &[],
+    },
+    Source {
+        id: "fda_pgx",
+        kind: Kind::Pharmacogenomics,
+        used_in: &[Section::Drugs],
+        later_in: &[],
+        name: "FDA Table of Pharmacogenetic Associations",
+        publisher: "U.S. Food and Drug Administration (FDA)",
+        // Only published as a web page (the Excel button is made by the browser).
+        url: "https://www.fda.gov/medical-devices/precision-medicine/table-pharmacogenetic-associations",
+        md5_url: None,
+        homepage: "https://www.fda.gov/medical-devices/precision-medicine/table-pharmacogenetic-associations",
+        // https://www.fda.gov/about-fda/about-website/website-policies: "not copyrighted",
+        // "in the public domain and may be republished, reprinted and otherwise used freely".
+        licence: "Public domain (U.S. Government work, FDA website policies)",
+        licence_note: None,
+        approx_download_mb: 1,
+        approx_disk_mb: 1,
+        importer: Importer::FdaPgx,
+        probe: VersionProbe::PageDate("Content current as of"),
         required: false,
         build: None,
         language: None,

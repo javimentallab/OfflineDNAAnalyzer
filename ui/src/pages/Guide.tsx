@@ -62,6 +62,7 @@ export const TOPICS = [
   "allele_through_time",
   "reference_region",
   "phenotype",
+  "drug_label",
 ] as const;
 
 export default function GuidePage() {

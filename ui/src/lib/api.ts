@@ -436,6 +436,38 @@ export interface DrugsReport {
   cpic_installed: boolean;
   clinpgx: { installed: boolean; findings: ClinPgxFinding[]; total: number };
   dpwg: { installed: boolean; findings: DpwgFinding[]; no_change: string[]; unreadable: string[] };
+  /** Missing in reports saved before the FDA table was added. */
+  fda?: FdaResult;
+}
+
+export interface FdaReading {
+  gene: string;
+  phenotype: string | null;
+  /** Diplotype (`*1/*2`) or genotype read by rsid (`rs4149056 TC`). */
+  value: string;
+}
+
+export interface FdaFinding {
+  /** 1, 2 or 3: the section of the FDA table. */
+  section: number;
+  drug: string;
+  genes: string[];
+  subgroup: string;
+  description: string;
+  readings: FdaReading[];
+  reliability: Reliability;
+  imputed: boolean;
+  translated?: boolean;
+}
+
+export interface FdaResult {
+  installed: boolean;
+  findings: FdaFinding[];
+  total: number;
+  no_change: string[];
+  unreadable: string[];
+  not_read: string[];
+  url: string;
 }
 
 export interface GeneVariant {

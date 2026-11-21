@@ -11,6 +11,7 @@ import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
 import { FindingCard } from "@/pages/Health";
+import { FdaCoverage, FdaPrint, FdaTab, fdaFilter } from "@/pages/DrugsFda";
 
 /// CPIC population labels and their translation keys.
 const POPULATION: Record<string, string> = {
@@ -87,6 +88,7 @@ export default function DrugsPage() {
   const findings = (drugs?.findings ?? []).filter((f) => hasGene(f.genes) && (!q || f.genes.some((g) => g.toLowerCase().includes(q)) || f.conditions.some((c) => c.en.toLowerCase().includes(q))));
   const recs = (drugs?.cpic.recommendations ?? []).filter((r) => hasGene(r.genes) && (!q || r.drug.toLowerCase().includes(q) || r.genes.some((g) => g.toLowerCase().includes(q))));
   const dpwg = (drugs?.dpwg.findings ?? []).filter((f) => hasGene([f.gene]) && (!q || f.gene.toLowerCase().includes(q) || f.drug.toLowerCase().includes(q)));
+  const fda = fdaFilter(drugs?.fda, followed, q);
   const pgx = (drugs?.clinpgx.findings ?? []).filter(
     (f) => hasGene(genesOf(f.gene)) && (!q || f.gene.toLowerCase().includes(q) || f.drugs.some((d) => d.toLowerCase().includes(q)) || f.phenotypes.some((p) => p.toLowerCase().includes(q))),
   );
@@ -107,18 +109,20 @@ export default function DrugsPage() {
       if (tab === "cpic") return drugs.cpic.recommendations.some((r) => r.genes.includes(g));
       if (tab === "clinpgx") return drugs.clinpgx.findings.some((f) => genesOf(f.gene).includes(g));
       if (tab === "dpwg") return drugs.dpwg.findings.some((f) => f.gene === g);
+      if (tab === "fda") return !!drugs.fda?.findings.some((f) => f.genes.includes(g));
       return genesFor(tab as GeneTab, drugs.genes).some((x) => x.symbol === g);
     };
-    const tabs = [{ tab: "cpic", label: "CPIC" }, { tab: "dpwg", label: "DPWG" }, { tab: "clinpgx", label: "ClinPGx" }, { tab: "clinvar", label: "ClinVar" }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
+    const tabs = [{ tab: "cpic", label: "CPIC" }, { tab: "dpwg", label: "DPWG" }, { tab: "fda", label: "FDA" }, { tab: "clinpgx", label: "ClinPGx" }, { tab: "clinvar", label: "ClinVar" }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
     return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [drugs, follow, suffix]);
-  const optionalIds = ["thousand_genomes", "gnomad_exomes", `genes_${suffix}`, "imputation_panel"];
+  const optionalIds = ["thousand_genomes", "gnomad_exomes", `genes_${suffix}`, "imputation_panel", "fda_pgx"];
   const newBases = drugs ? bases.filter((b) => b.current && optionalIds.includes(b.source.id) && !drugs.bases_used.some((u) => u.id === b.source.id)) : [];
 
   const tabsTop: [string, string, number][] = [
     ["cpic", "CPIC", recs.length],
     ["dpwg", "DPWG", dpwg.length],
+    ["fda", "FDA", fda.length],
     ["clinpgx", "ClinPGx", pgx.length],
     ["clinvar", "ClinVar", findings.length],
     ...GENE_TABS.map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as [string, string, number]),
@@ -229,6 +233,10 @@ export default function DrugsPage() {
                 )}
               </TabsContent>
 
+              <TabsContent value="fda" className="space-y-3">
+                <FdaTab fda={drugs.fda} list={fda} followed={followed} />
+              </TabsContent>
+
               <TabsContent value="clinpgx" className="space-y-3">
                 <p className="text-sm text-muted-foreground">{t("drugs.clinpgx_intro")}</p>
                 {!drugs.clinpgx.installed ? (
@@ -285,6 +293,7 @@ export default function DrugsPage() {
                 </p>
               )}
               {drugs.dpwg.installed && drugs.dpwg.unreadable.length > 0 && <p>{t("drugs.dpwg_unreadable", { genes: drugs.dpwg.unreadable.join(", ") })}</p>}
+              <FdaCoverage fda={drugs.fda} />
               {drugs.clinpgx.installed && (
                 <p>{t("drugs.clinpgx_coverage", { total: formatNumber(drugs.clinpgx.total, lng), found: formatNumber(drugs.clinpgx.findings.length, lng) })}</p>
               )}
@@ -470,6 +479,7 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
           })
         ),
       )}
+      <FdaPrint fda={drugs.fda} />
       {section(
         "ClinPGx",
         t("drugs.clinpgx_intro"),

@@ -153,7 +153,8 @@
     "clingen_actionability": "Para cada gen y enfermedad, si se puede hacer algo médicamente (prevención, vigilancia, tratamiento) cuando se encuentra una variante que la causa, en adultos y en niños. Pequeña.",
     "medlineplus_genetics": "Resúmenes en lenguaje sencillo, escritos para el público general, de unas 1300 enfermedades genéticas y 1500 genes: qué es cada enfermedad, cómo se hereda y qué genes intervienen, y qué hace cada gen. Solo existen en inglés: el programa los muestra tal cual, sin traducirlos. Pequeña (8 MB).",
     "hpo": "Los signos y síntomas descritos en cada una de unas 13 000 enfermedades (OMIM, Orphanet y DECIPHER), con la frecuencia con que aparece cada uno, cuándo empieza y lo bien documentado que está: un estudio clínico publicado (PCS), una afirmación de expertos (TAS) o una deducción automática (IEA). También los genes de cada enfermedad. Unos 68 MB de descarga y 20 MB una vez procesada.",
-    "hpo_translation": "La traducción oficial a tu idioma de los nombres de los signos y síntomas de la HPO. Solo se usan los nombres marcados como oficiales; los que aún no están traducidos se quedan en inglés. Pequeña (de 1 a 7 MB según el idioma)."
+    "hpo_translation": "La traducción oficial a tu idioma de los nombres de los signos y síntomas de la HPO. Solo se usan los nombres marcados como oficiales; los que aún no están traducidos se quedan en inglés. Pequeña (de 1 a 7 MB según el idioma).",
+    "fda_pgx": "La tabla de la FDA, la agencia del medicamento de Estados Unidos, con las asociaciones entre genes y medicamentos que recogen las fichas técnicas: para cada fármaco y gen, el grupo de personas afectado (metabolizadores lentos, portadores de un alelo…) y lo que supone para ellas. Es una sola página web de unos 80 kB; el programa lee sus tres secciones."
   },
   "settings": {
     "title": "Ajustes",
@@ -504,7 +505,8 @@
     "hpo_it": "HPO (nombres oficiales en italiano)",
     "hpo_nl": "HPO (nombres oficiales en neerlandés)",
     "hpo_ja": "HPO (nombres oficiales en japonés)",
-    "hpo_zh": "HPO (nombres oficiales en chino)"
+    "hpo_zh": "HPO (nombres oficiales en chino)",
+    "fda_pgx": "FDA: tabla de asociaciones farmacogenéticas"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -538,7 +540,8 @@
     "clingen_actionability": "Clinical Genome Resource (ClinGen), grupo de trabajo de accionabilidad",
     "medlineplus_genetics": "Biblioteca Nacional de Medicina de EE. UU. (MedlinePlus)",
     "hpo": "Consorcio de la Human Phenotype Ontology (Monarch Initiative)",
-    "hpo_translation": "Consorcio de la Human Phenotype Ontology (Monarch Initiative)"
+    "hpo_translation": "Consorcio de la Human Phenotype Ontology (Monarch Initiative)",
+    "fda_pgx": "Administración de Alimentos y Medicamentos de Estados Unidos (FDA)"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -572,7 +575,8 @@
     "clingen_actionability": "CC0 1.0",
     "medlineplus_genetics": "Dominio público (obra del Gobierno de EE. UU.); se pide citar a MedlinePlus",
     "hpo": "Licencia de la HPO: uso libre citando la HPO y su versión, sin alterar los datos",
-    "hpo_translation": "Licencia de la HPO: uso libre citando la HPO y su versión, sin alterar los datos"
+    "hpo_translation": "Licencia de la HPO: uso libre citando la HPO y su versión, sin alterar los datos",
+    "fda_pgx": "Dominio público (obra del Gobierno de Estados Unidos)"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -607,7 +611,8 @@
     "clingen_actionability": "si se puede hacer algo médicamente ante las enfermedades de los genes de tus resultados (pestaña propia).",
     "medlineplus_genetics": "resúmenes en lenguaje sencillo, en inglés, de los genes y las enfermedades de tus resultados.",
     "hpo": "signos y síntomas de las enfermedades de tus resultados, con lo bien documentado que está cada uno.",
-    "hpo_translation": "nombres oficiales en tu idioma de los signos y síntomas de la HPO."
+    "hpo_translation": "nombres oficiales en tu idioma de los signos y síntomas de la HPO.",
+    "fda_pgx": "las asociaciones entre genes y fármacos de la FDA en cuyo grupo estás."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -650,7 +655,8 @@
     "clingen_actionability": "Salud (pestaña ClinGen Actionability).",
     "medlineplus_genetics": "Salud (qué hace cada gen de tus resultados y las enfermedades ligadas a él).",
     "hpo": "Salud (signos y síntomas de las enfermedades de tus resultados).",
-    "hpo_translation": "Salud (nombres de los signos y síntomas de la HPO en tu idioma)."
+    "hpo_translation": "Salud (nombres de los signos y síntomas de la HPO en tu idioma).",
+    "fda_pgx": "Fármacos (pestaña FDA)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -684,7 +690,8 @@
     "clingen_actionability": "«La accionabilidad pretende identificar los genes humanos que, cuando están alterados de forma significativa, confieren un riesgo alto de una enfermedad grave que podría prevenirse o mitigarse si se conociera el riesgo» (clinicalgenome.org, Actionability Working Group).",
     "medlineplus_genetics": "MedlinePlus Genetics ofrece información sobre los efectos de la variación genética en la salud humana, en un lenguaje que entienden las personas sin formación médica.",
     "hpo": "La Human Phenotype Ontology ofrece un vocabulario normalizado de las anomalías fenotípicas que aparecen en las enfermedades humanas, usado por médicos, laboratorios e investigadores de todo el mundo.",
-    "hpo_translation": "El Consorcio de la HPO coordina la traducción de la ontología a otros idiomas, para que los médicos puedan usarla en el suyo."
+    "hpo_translation": "El Consorcio de la HPO coordina la traducción de la ontología a otros idiomas, para que los médicos puedan usarla en el suyo.",
+    "fda_pgx": "«Para las asociaciones farmacogenéticas de esta tabla, la FDA ha evaluado y considera que hay pruebas científicas suficientes para pensar que los subgrupos de pacientes con ciertas variantes genéticas, o con fenotipos deducidos de ellas […], probablemente metabolizan el fármaco de otra manera y, en ciertos casos, tienen efectos terapéuticos distintos, incluidas diferencias en el riesgo de efectos adversos.» (FDA, Table of Pharmacogenetic Associations; traducción del programa)"
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -719,7 +726,8 @@
     "gencc": "Cada gen de tus resultados con las enfermedades que le atribuyen los grupos de curación de GenCC, cada fuente con su clasificación y su fecha. Las curaciones de ClinGen están en la pestaña ClinGen.",
     "actionability": "Cada gen de tus resultados que ClinGen ha evaluado por su accionabilidad: si, confirmada una variante que causa la enfermedad, hay medidas probadas para prevenirla, detectarla pronto o tratarla. No dice nada de si tienes una variante así.",
     "medlineplus": "Lo que MedlinePlus Genetics, de la Biblioteca Nacional de Medicina de EE. UU., explica en lenguaje sencillo sobre cada gen de tus resultados y las enfermedades ligadas a él. Solo en inglés.",
-    "hpo": "Los signos y síntomas que la Human Phenotype Ontology describe en las enfermedades de cada gen de tus resultados. Describen la enfermedad tal como se ve en quienes la tienen, no a ti: tener una variante no significa tenerlos ni que vayas a tenerlos."
+    "hpo": "Los signos y síntomas que la Human Phenotype Ontology describe en las enfermedades de cada gen de tus resultados. Describen la enfermedad tal como se ve en quienes la tienen, no a ti: tener una variante no significa tenerlos ni que vayas a tenerlos.",
+    "fda_pgx": "Las asociaciones entre un gen y un fármaco que ha evaluado la FDA a partir de las fichas técnicas: para cada una, si estás en el grupo de personas afectado según lo que tu fichero dice del gen, y lo que supone. No es una recomendación de hacerse una prueba genética ni de cambiar un tratamiento."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -1016,6 +1024,11 @@
       "title": "Fenotipo y HPO",
       "body": "El fenotipo es lo que se puede observar en una persona: la estatura, el color de ojos o los signos y síntomas de una enfermedad. La Human Phenotype Ontology (HPO) da a cada signo o síntoma un nombre y un código (como HP:0001250, convulsión) y enumera los que se describen en cada enfermedad.\n\nEsas listas describen la enfermedad tal como se ve en quienes la tienen, no a ti: una variante en un gen no significa tenerlos ni que vayas a tenerlos, y muchos signos solo aparecen en parte de los pacientes (la frecuencia dice en cuántos). Cada uno indica lo bien documentado que está: PCS (un estudio clínico publicado), TAS (una afirmación de expertos, sin pacientes concretos) o IEA (una deducción automática).",
       "example": "La pestaña HPO de Salud, con los signos agrupados por aparato o sistema del cuerpo."
+    },
+    "drug_label": {
+      "title": "Ficha técnica y tabla de la FDA",
+      "body": "Cada medicamento tiene una ficha técnica (la información para quien lo receta), que redacta el laboratorio y aprueba la autoridad sanitaria de cada país. Algunas dicen que las personas con cierto resultado genético deben tomar otra dosis, evitar el fármaco o vigilarse más.\n\nLa FDA, la agencia del medicamento de Estados Unidos, reúne esas indicaciones en una tabla y las reparte en tres secciones según hasta dónde llegan los datos: 1, bastan para recomendar algo sobre el tratamiento; 2, un posible efecto en la seguridad o en la respuesta; 3, un efecto solo en cómo el cuerpo maneja el fármaco. Las fichas de otros países pueden decir otra cosa.",
+      "example": "La etiqueta «Sección 1 de la FDA» en las tarjetas de la pestaña FDA."
     }
   },
   "crash": {
@@ -1214,7 +1227,16 @@
     "dpwg_no_change": "DPWG no indica ningún cambio para tus genes en:",
     "dpwg_unreadable": "Genes de las guías DPWG que no se pueden leer con un chip: {{genes}}.",
     "clinpgx_coverage": "ClinPGx tiene {{total}} anotaciones clínicas; tu fichero permite leer {{found}}.",
-    "evidence_col": "Evidencia"
+    "evidence_col": "Evidencia",
+    "fda_section_tag": "Sección {{n}} de la FDA",
+    "fda_group": "Grupo afectado según la FDA: {{group}}",
+    "fda_phenotype": "Fenotipo",
+    "fda_translated": "Texto de la tabla de la FDA, traducido automáticamente por el programa.",
+    "fda_link": "Ver la tabla en fda.gov (en inglés)",
+    "fda_coverage": "La tabla de la FDA tiene {{total}} asociaciones entre genes y fármacos; según tu fichero, estás en el grupo de {{found}}.",
+    "fda_no_change": "Fármacos de la tabla de la FDA cuyos genes se han leído y en cuyo grupo no estás:",
+    "fda_unreadable": "Genes de la tabla de la FDA que no se pueden leer con un chip: {{genes}}.",
+    "fda_not_read": "Genes de la tabla de la FDA que no se han podido leer de tu fichero (faltan posiciones o el programa aún no los interpreta): {{genes}}."
   },
   "strength": {
     "Strong": "fuerte",
@@ -1278,7 +1300,8 @@
     "cpic": "los alelos de cada gen, tu fenotipo y las recomendaciones para cada fármaco.",
     "genes": "dónde está cada gen.",
     "clinpgx_clinical": "lo que se sabe de cada variante y fármaco, con su nivel de evidencia.",
-    "dpwg": "la recomendación de las guías neerlandesas para cada fármaco según tu resultado."
+    "dpwg": "la recomendación de las guías neerlandesas para cada fármaco según tu resultado.",
+    "fda_pgx": "las asociaciones entre genes y fármacos de la FDA en cuyo grupo estás."
   },
   "population": {
     "adults": "Adultos",
@@ -3483,5 +3506,15 @@
     "good_intro": "Lo que dice MedlinePlus de las enfermedades que nombra un resultado tuyo fiable (mismo código o mismo nombre).",
     "fair_intro": "Sobre enfermedades que nombra un resultado con dudas, o que MedlinePlus liga al gen aunque ningún resultado tuyo las nombre: puede que no sean la enfermedad de tu variante.",
     "poor_intro": "Sobre enfermedades que solo nombran resultados poco fiables o deducidos. No te fíes de ellas sin una prueba clínica."
+  },
+  "fda_section": {
+    "1": "Sección 1 de la tabla de la FDA: los datos apoyan recomendaciones sobre el tratamiento.",
+    "2": "Sección 2 de la tabla de la FDA: los datos indican un posible efecto en la seguridad o en la respuesta.",
+    "3": "Sección 3 de la tabla de la FDA: los datos muestran un posible efecto solo en la farmacocinética (cómo el cuerpo absorbe, transforma y elimina el fármaco)."
+  },
+  "fda_rel": {
+    "good": "Sección 1 de la tabla de la FDA (los datos apoyan recomendaciones sobre el tratamiento), con el gen leído sin dudas.",
+    "fair": "Sección 2 (posible efecto en la seguridad o en la respuesta), o sección 1 con una lectura dudosa del gen.",
+    "poor": "Sección 3 (efecto solo en la farmacocinética), lecturas que necesitan una prueba clínica para fiarse de ellas, y lo deducido por imputación."
   }
 }
