@@ -6,8 +6,9 @@ import { FileUp, Loader2, Trash2, X } from "lucide-react";
 import { api, isUiError } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Switch } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
 import { OfflineNote } from "@/components/Notice";
+import { KeepAnalysisControl } from "@/components/Vault";
 
 export default function HomePage() {
   const { t, i18n } = useTranslation();
@@ -109,18 +110,13 @@ export default function HomePage() {
           <CardContent className="space-y-5">
             {opened.missing && <p className="rounded-md border border-dashed p-3 text-sm">{t("home.missing")}</p>}
             <div className="space-y-2 rounded-md border p-3">
-              <label className="flex items-center gap-3 text-sm font-medium">
-                <Switch
-                  checked={keep}
-                  onCheckedChange={async (v) => {
-                    await api.setKeepAnalysis(v);
-                    await reloadSettings();
-                    setForgotten(false);
-                  }}
-                />
-                {t("home.keep")}
-              </label>
-              <p className="text-xs text-muted-foreground">{t("home.keep_help")}</p>
+              <KeepAnalysisControl
+                keep={keep}
+                onChanged={async () => {
+                  await reloadSettings();
+                  setForgotten(false);
+                }}
+              />
               <div className="flex flex-wrap items-center gap-3">
                 <Button
                   variant="outline"

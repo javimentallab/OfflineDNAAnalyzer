@@ -47,7 +47,7 @@
     "dna_files": "Ficheros de ADN",
     "kept": "El análisis queda guardado en este ordenador hasta que abras otro fichero, lo cierres o lo borres.",
     "keep": "Guardar el análisis en este ordenador",
-    "keep_help": "Al cerrar el programa se conservan el fichero abierto y los resultados, y al volver a abrirlo siguen ahí. Se guardan sin cifrar en la carpeta de ajustes del programa. Abrir otro fichero o cerrar este borra lo guardado; apagar esta opción, también.",
+    "keep_help": "Al cerrar el programa se conservan el fichero abierto y los resultados, y al volver a abrirlo siguen ahí. Se guardan cifrados con una contraseña tuya en la carpeta de ajustes del programa. Abrir otro fichero o cerrar este borra lo guardado; apagar esta opción, también.",
     "forget": "Borrar el análisis guardado",
     "forgotten": "Borrado. El fichero sigue abierto: puedes analizarlo de nuevo.",
     "missing": "El fichero ya no está donde estaba. Puedes ver los resultados guardados; para analizar de nuevo, vuelve a abrirlo."
@@ -65,6 +65,45 @@
     "old_build": "Genoma de referencia antiguo (GRCh36): las variantes se buscan por su rsID.",
     "multi_sample": "El VCF tiene varias muestras: solo se usa la primera.",
     "sparse": "Fichero de secuenciación: solo lista lo que difiere de la referencia."
+  },
+  "vault": {
+    "setup_title": "Proteger el análisis guardado con contraseña",
+    "setup_intro": "Los resultados son datos de salud: se guardan cifrados con una contraseña que eliges tú y que se pide cada vez que abres el programa.",
+    "forget_warning": "Si olvidas la contraseña, no hay ninguna forma de recuperar los resultados guardados, ni siquiera para quien ha hecho el programa: tendrías que volver a analizar el fichero.",
+    "password": "Contraseña",
+    "repeat": "Repite la contraseña",
+    "new": "Contraseña nueva",
+    "current": "Contraseña actual",
+    "min_length": "Al menos {{n}} caracteres. Una frase de varias palabras es fácil de recordar y difícil de adivinar.",
+    "too_short": "Al menos {{n}} caracteres.",
+    "mismatch": "Las dos contraseñas no coinciden.",
+    "save_encrypted": "Guardar con contraseña",
+    "working": "Cifrando…",
+    "cancel": "Cancelar",
+    "plain_show": "Guardar sin contraseña…",
+    "plain_warning": "Sin contraseña, los resultados quedan sin cifrar en la carpeta de ajustes del programa: cualquiera que use este ordenador o llegue a sus ficheros (o a una copia de seguridad) puede leerlos. Solo es aconsejable si el disco ya está cifrado y nadie más usa tu cuenta.",
+    "plain_confirm": "Guardar sin cifrar",
+    "unlock_title": "Desbloquear el análisis guardado",
+    "unlock_intro": "El análisis guardado está cifrado. Escribe tu contraseña para verlo.",
+    "unlock_forgot": "Si la has olvidado, no se puede recuperar: olvida el análisis guardado y vuelve a analizar el fichero.",
+    "unlock": "Desbloquear",
+    "unlocking": "Comprobando…",
+    "forget": "Olvidar el análisis guardado",
+    "forget_confirm": "Se borrarán los resultados guardados y dejarán de guardarse. Tu fichero de ADN no se toca: puedes volver a abrirlo y analizarlo. ¿Seguro?",
+    "forget_yes": "Sí, borrarlo",
+    "back": "Volver",
+    "migrate_title": "Cifra tu análisis guardado",
+    "migrate_intro": "Tu análisis guardado está sin cifrar en este ordenador. Ahora se puede proteger con una contraseña, sin perder los resultados.",
+    "migrate_plain": "Dejarlo sin cifrar…",
+    "later": "Ahora no",
+    "status_encrypted": "Guardado cifrado con tu contraseña.",
+    "status_plain": "Guardado sin cifrar, como elegiste.",
+    "status_legacy": "Guardado sin cifrar (por una versión anterior).",
+    "status_needs_password": "Falta una contraseña: hasta que la crees, no se guarda nada.",
+    "set_password": "Poner contraseña",
+    "create_password": "Crear contraseña",
+    "change": "Cambiar contraseña",
+    "change_title": "Cambiar la contraseña"
   },
   "format": {
     "TwentyThreeAndMe": "23andMe",
@@ -295,7 +334,13 @@
     "missing_reference": "Descarga primero una referencia de poblaciones: el panel de 1000 Genomes, HGDP o SGDP.",
     "missing_aadr": "La AADR no está instalada: descárgala en Bases de datos.",
     "missing_phylotree": "PhyloTree no está instalada: descárgala en Bases de datos.",
-    "rate_limited": "La fuente solo permite unas pocas descargas al día desde cada dirección de internet y ya se ha llegado al límite. Vuelve a intentarlo mañana."
+    "rate_limited": "La fuente solo permite unas pocas descargas al día desde cada dirección de internet y ya se ha llegado al límite. Vuelve a intentarlo mañana.",
+    "wrong_password": "La contraseña no es correcta, o el fichero guardado se ha dañado o modificado.",
+    "vault_damaged": "El fichero del análisis guardado está dañado o no lo ha hecho este programa.",
+    "password_short": "La contraseña es demasiado corta.",
+    "vault_kdf": "No se ha podido cifrar (falta memoria).",
+    "vault_locked": "El análisis guardado está bloqueado: escribe antes tu contraseña.",
+    "vault_unlocked": "Ya está protegido con contraseña."
   },
   "classic_generic": {
     "not_tested": "Tu fichero no incluye este marcador.",
@@ -868,6 +913,11 @@
       "title": "Qué hacer con un resultado",
       "body": "Nada de este programa es un diagnóstico. Si algo te preocupa, no cambies tratamientos ni hábitos por ello: lleva el informe a un médico o a un asesor genético, que puede pedir una prueba clínica para confirmarlo.\n\nY recuerda: casi todo el mundo lleva alguna variante de enfermedad sin ninguna consecuencia.",
       "example": "«Imprimir o guardar en PDF» prepara el informe para llevarlo a la consulta."
+    },
+    "saved_encryption": {
+      "title": "Cifrado del análisis guardado",
+      "body": "Si activas «Guardar el análisis en este ordenador», los resultados se guardan cifrados: convertidos en un revoltijo que solo se puede leer con tu contraseña. La contraseña no se guarda en ningún sitio: con ella se calcula la clave, que solo está en la memoria mientras el programa sigue abierto.\n\nLa clave sale de la contraseña con Argon2id, un método hecho a propósito para ser lento y gastar mucha memoria, de modo que probar contraseñas una tras otra cueste muchísimo. Los resultados se cifran con XChaCha20-Poly1305, que además detecta cualquier cambio en el fichero. Por eso, si olvidas la contraseña, nadie puede recuperar lo guardado: hay que volver a analizar el fichero de ADN, que nunca se toca.",
+      "example": "«Guardar el análisis en este ordenador», en la página Tu fichero, y la ventana que pide la contraseña al abrir el programa."
     },
     "imputation": {
       "title": "Imputación",

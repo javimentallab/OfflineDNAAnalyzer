@@ -11,6 +11,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use tauri::{AppHandle, Emitter, Manager, State};
 
+mod vault;
+
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(default)]
 struct Settings {
@@ -24,11 +26,13 @@ struct Settings {
     check_updates_on_start: bool,
     /// Keep the open file and its analysis on disk until another file is opened.
     keep_analysis: bool,
+    /// The person chose to keep it without a password (see vault.rs).
+    keep_unencrypted: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { language: String::new(), data_dir: String::new(), notice_accepted: false, check_updates_on_start: true, keep_analysis: false }
+        Settings { language: String::new(), data_dir: String::new(), notice_accepted: false, check_updates_on_start: true, keep_analysis: false, keep_unencrypted: false }
     }
 }
 
@@ -81,6 +85,7 @@ impl AppState {
 
     fn forget_saved(&self) {
         let _ = std::fs::remove_file(self.saved_path());
+        let _ = std::fs::remove_file(self.encrypted_path());
     }
 
     fn save_settings(&self) -> R<()> {
@@ -132,9 +137,11 @@ fn accept_notice(st: State<AppState>) -> R<()> {
 
 /// Keep the analysis on disk; turning it off deletes what was saved.
 #[tauri::command]
-fn set_keep_analysis(st: State<AppState>, enabled: bool) -> R<()> {
+fn set_keep_analysis(st: State<AppState>, vault: State<vault::Vault>, enabled: bool) -> R<()> {
     st.settings.lock().unwrap().keep_analysis = enabled;
     if !enabled {
+        st.settings.lock().unwrap().keep_unencrypted = false;
+        vault.lock();
         st.forget_saved();
     }
     st.save_settings()
@@ -142,23 +149,13 @@ fn set_keep_analysis(st: State<AppState>, enabled: bool) -> R<()> {
 
 /// Save the open file and its results, only when the person chose to keep them.
 #[tauri::command]
-fn save_analysis(st: State<AppState>, data: serde_json::Value) -> R<()> {
-    if !st.settings.lock().unwrap().keep_analysis {
-        return Ok(());
-    }
-    let json = serde_json::to_vec(&data).map_err(|e| UiError::new("disk", e))?;
-    let tmp = st.saved_path().with_extension("json.tmp");
-    std::fs::write(&tmp, json).map_err(|e| UiError::new("disk", e))?;
-    std::fs::rename(&tmp, st.saved_path()).map_err(|e| UiError::new("disk", e))
+fn save_analysis(st: State<AppState>, vault: State<vault::Vault>, data: serde_json::Value) -> R<()> {
+    vault::save(&st, &vault, &data)
 }
 
 #[tauri::command]
-fn load_analysis(st: State<AppState>) -> Option<serde_json::Value> {
-    if !st.settings.lock().unwrap().keep_analysis {
-        return None;
-    }
-    let bytes = std::fs::read(st.saved_path()).ok()?;
-    serde_json::from_slice(&bytes).ok()
+fn load_analysis(st: State<AppState>, vault: State<vault::Vault>) -> Option<serde_json::Value> {
+    vault::load(&st, &vault)
 }
 
 #[tauri::command]
@@ -926,6 +923,7 @@ pub fn run() {
                 jobs: Mutex::new(HashMap::new()),
                 relative: Mutex::new(None),
             });
+            app.manage(vault::Vault::default());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -937,6 +935,11 @@ pub fn run() {
             save_analysis,
             load_analysis,
             clear_analysis,
+            vault::vault_status,
+            vault::vault_unlock,
+            vault::vault_enable,
+            vault::vault_change_password,
+            vault::vault_forget,
             set_data_dir,
             open_dna,
             close_dna,
@@ -963,6 +966,12 @@ pub fn run() {
             analyse_ancestry,
             analyse_history,
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running OfflineDNAAnalyzer");
+        .build(tauri::generate_context!())
+        .expect("error while running OfflineDNAAnalyzer")
+        .run(|app, event| {
+            // The key of the saved analysis does not outlive the program.
+            if let tauri::RunEvent::Exit = event {
+                app.state::<vault::Vault>().lock();
+            }
+        });
 }
