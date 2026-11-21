@@ -1121,6 +1121,8 @@ export interface TraitsReport {
   gwas: { installed: boolean; findings: GwasFinding[]; associations: number; variants: number; variants_read: number };
   genes: GeneInfo[];
   bases_used: { id: string; version: string }[];
+  /** Blood groups; missing in reports saved before the tab existed. */
+  blood?: BloodReport | null;
 }
 
 // Haplogroups (mitochondria with PhyloTree, Y with YFull YTree and YBrowse). Every field a
@@ -1476,4 +1478,43 @@ export interface HistoryReport {
   genes: { symbol: string; chrom: number; start: number; end: number; variants: string[] }[];
   genes_installed: boolean;
   bases_used: { id: string; version: string }[];
+}
+
+// Blood groups (Traits, tab of their own). Every field a later version adds must be optional.
+export interface BloodRead {
+  rsid: number;
+  gene: string;
+  chrom: number;
+  pos37: number;
+  reference: string;
+  alt: string;
+  genotype: string;
+  counted: string;
+  marks: string;
+  change: string;
+  copies: number | null;
+  imputed: boolean;
+  assumed_reference: boolean;
+}
+
+export interface BloodResult {
+  id: string;
+  system: string;
+  isbt: string;
+  gene: string;
+  phenotype: string;
+  result: string;
+  antigens: [string, string];
+  reliability: Reliability;
+  level: Reliability;
+  imputed: boolean;
+  reads: BloodRead[];
+  missing: number[];
+  reasons: string[];
+  refs: { pmid: number | null; cite: string }[];
+}
+
+export interface BloodReport {
+  results: BloodResult[];
+  missing: string[];
 }

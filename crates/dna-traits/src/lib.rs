@@ -3,12 +3,15 @@
 //! (caffeine, alcohol, bitter taste, earwax…) and other traits from the GWAS Catalog.
 //! Every result says how far it can be trusted (good, fair, poor) and why.
 
+pub mod blood;
 pub mod gwas;
 pub mod hirisplex;
 pub mod snp;
 pub mod table;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod blood_tests;
 
 pub use dna_health::classic::Reliability;
 use dna_core::{Build, Format, Genome, Sex};
@@ -43,6 +46,8 @@ pub struct TraitsReport {
     /// Every gene in the results, with its position and the 1000 Genomes frequencies.
     pub genes: Vec<GeneInfo>,
     pub bases_used: Vec<BaseUse>,
+    /// Blood groups (tab of their own; absent in reports saved before it).
+    pub blood: blood::BloodReport,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -68,6 +73,7 @@ pub fn imputation_sites(store: &Store) -> dna_impute::Sites {
         .map(|x| (x.chrom, x.pos37))
         .chain(table::TRAITS.iter().map(|t| (t.snp.chrom, t.snp.pos37)))
         .chain(gwas::sites37(store))
+        .chain(blood::sites())
         .collect()
 }
 
@@ -75,9 +81,11 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, Tr
     let hirisplex::Pigmentation { eye, hair, skin, blocked, coverage: hirisplex } = hirisplex::analyse(g);
     let (traits, traits_missing) = table::analyse(g);
     let gwas = gwas::analyse(g, store, lang)?;
-    let genes = gene_infos(g, store, [&eye, &hair, &skin], &traits, &gwas);
+    let blood = blood::analyse(g);
+    let genes = gene_infos(g, store, [&eye, &hair, &skin], &traits, &gwas, &blood);
     let suffix = if g.build == Build::GRCh38 { "grch38" } else { "grch37" };
     let mut bases_used: Vec<BaseUse> = ["hirisplex_s", "traits_table"].iter().map(|id| BaseUse { id: id.to_string(), version: TABLES_VERSION.into() }).collect();
+    bases_used.push(BaseUse { id: "blood_groups".into(), version: blood::VERSION.into() });
     let mut optional = vec!["gwas_catalog".to_string(), "thousand_genomes".to_string(), format!("genes_{suffix}")];
     match g.build {
         Build::GRCh36 => optional.push("liftover_grch36".into()),
@@ -108,6 +116,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, Tr
         gwas,
         genes,
         bases_used,
+        blood,
     })
 }
 
@@ -133,6 +142,7 @@ fn gene_infos(
     pigmentation: [&Option<hirisplex::Prediction>; 3],
     traits: &[table::TraitResult],
     gw: &gwas::GwasResult,
+    blood: &blood::BloodReport,
 ) -> Vec<GeneInfo> {
     let mut genes: BTreeMap<String, GeneInfo> = BTreeMap::new();
     let mut add = |gene: &str, v: GeneVariant| {
@@ -150,6 +160,11 @@ fn gene_infos(
     }
     for t in traits {
         add(t.gene, variant(t.chrom, Some(t.pos37), t.rsid as i64, t.reference.to_string(), t.alt.to_string(), t.genotype.clone(), "traits_table"));
+    }
+    for u in blood.results.iter().flat_map(|b| b.reads.iter()) {
+        if u.reference.len() == 1 && u.alt.len() == 1 && !u.genotype.is_empty() {
+            add(u.gene, variant(u.chrom, Some(u.pos37), u.rsid as i64, u.reference.to_string(), u.alt.to_string(), u.genotype.clone(), "blood_groups"));
+        }
     }
     // Catalogue variants: their GRCh37 position, to look up the frequencies.
     let lift = store.open("liftover_grch38").ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok());

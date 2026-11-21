@@ -59,6 +59,7 @@ export const TOPICS = [
   "three_components",
   "allele_through_time",
   "reference_region",
+  "blood_group",
 ] as const;
 
 export default function GuidePage() {

@@ -12,6 +12,7 @@ import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
+import { BLOOD_TAB, BloodCoverage, BloodPrint, BloodTab, bloodCount, bloodGenes, bloodResults } from "@/pages/BloodGroups";
 
 const RELIABILITY = ["good", "fair", "poor"] as const;
 
@@ -90,6 +91,7 @@ export default function TraitsPage() {
   );
   const table = (traits?.traits ?? []).filter((x) => hasGene([x.gene]) && matches([x.gene, `rs${x.rsid}`, t(`traits.trait.${x.id}.name`)]));
   const gwas = (traits?.gwas.findings ?? []).filter((f) => hasGene(f.genes) && matches([f.name, `rs${f.rsid}`, ...f.genes]));
+  const blood = bloodResults(traits?.blood, followed, matches, t);
   const geneList = (traits?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && matches([g.symbol]));
   const GENE_TABS: { tab: GeneTab; base: string; label: string }[] = [
     { tab: "thousand_genomes", base: "thousand_genomes", label: "1000 Genomes" },
@@ -112,9 +114,10 @@ export default function TraitsPage() {
       if (tab === "hirisplex_s") return pigmentsOf(traits).some((p) => genesOfPrediction(p).includes(g));
       if (tab === "traits_table") return traits.traits.some((x) => x.gene === g);
       if (tab === "gwas_catalog") return traits.gwas.findings.some((f) => f.genes.includes(g));
+      if (tab === BLOOD_TAB) return bloodGenes(traits.blood).includes(g);
       return genesFor(tab as GeneTab, traits.genes).some((x) => x.symbol === g);
     };
-    const tabs = [...MODEL_TABS.map((x) => ({ tab: x as string, label: t(`traits.tab.${x}`) })), ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
+    const tabs = [...MODEL_TABS.map((x) => ({ tab: x as string, label: t(`traits.tab.${x}`) })), { tab: BLOOD_TAB, label: t("blood.tab") }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
     return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [traits, follow, suffix, lng]);
@@ -125,6 +128,7 @@ export default function TraitsPage() {
 
   const tabsTop: [string, string, number][] = [
     ...MODEL_TABS.map((x) => [x, t(`traits.tab.${x}`), count(x)] as [string, string, number]),
+    [BLOOD_TAB, t("blood.tab"), bloodCount(blood)] as [string, string, number],
     ...GENE_TABS.map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as [string, string, number]),
   ];
 
@@ -184,6 +188,9 @@ export default function TraitsPage() {
                   )}
                 </TabsContent>
               ))}
+              <TabsContent value={BLOOD_TAB} className="space-y-3">
+                <BloodTab blood={traits.blood} list={blood} followed={followed} />
+              </TabsContent>
               {GENE_TABS.map(({ tab, base: baseId }) => {
                 const base = bases.find((b) => b.source.id === baseId);
                 const list = genesFor(tab, geneList);
@@ -214,10 +221,10 @@ export default function TraitsPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {traits.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`traits.base.${u.id}`, { defaultValue: t(`base_name.${u.id}`) })}</span>{" "}
+                  <span className="font-medium">{u.id === BLOOD_TAB ? t("blood.base") : t(`traits.base.${u.id}`, { defaultValue: t(`base_name.${u.id}`) })}</span>{" "}
                   <span className="text-muted-foreground">({u.version})</span>
                   {": "}
-                  {t(`traits.role.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
+                  {u.id === BLOOD_TAB ? t("blood.role") : t(`traits.role.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
                 </p>
               ))}
               {!traits.gwas.installed && <p className="text-muted-foreground">{t("traits.gwas_missing")}</p>}
@@ -620,6 +627,7 @@ function Coverage({ traits }: { traits: TraitsReport }) {
           <p className="text-muted-foreground">{t("traits.gwas_missing")}</p>
         )}
       </div>
+      <BloodCoverage blood={traits.blood} />
       <p>{t("traits.cov.not_found")}</p>
       {traits.imputed_positions > 0 && <p>{t("traits.cov.imputed", { n: formatNumber(traits.imputed_positions, lng) })}</p>}
     </>
@@ -674,6 +682,7 @@ function TraitsPrint({ traits, geneTabs }: { traits: TraitsReport; geneTabs: { t
           )}
         </React.Fragment>
       ))}
+      <BloodPrint blood={traits.blood} />
       {geneTabs.map(({ tab, label }) => {
         const list = genesFor(tab, traits.genes);
         return (

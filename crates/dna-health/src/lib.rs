@@ -2,6 +2,7 @@
 //! genes and the classic markers. Not a diagnosis: every result tells how far it can be
 //! trusted and the interface asks to confirm anything relevant with a clinical test.
 
+pub mod abo;
 pub mod classic;
 pub mod clinpgx;
 pub mod cpic;
