@@ -239,6 +239,66 @@ export interface HealthReport {
   cadd: PredictionSummary;
   imputed_positions: number;
   genes: GeneInfo[];
+  /// Missing in the analyses saved before GenCC and ClinGen Actionability.
+  gencc?: GenccSection;
+  actionability?: ActionabilitySection;
+  /// The 84 ACMG SF v3.3 genes, and those of your results that count for the list (in its
+  /// recessive genes, only two copies). Missing in older analyses.
+  acmg_genes?: string[];
+  acmg_in_results?: string[];
+}
+
+/// GenCC: one submission about a gene and a disease.
+export interface GenccSource {
+  submitter: string;
+  classification: string;
+  moi: string;
+  date: string;
+  url: string | null;
+}
+
+export interface GenccDisease {
+  disease: ConditionName;
+  mondo: string;
+  moi: string[];
+  best: string;
+  sources: GenccSource[];
+  reliability: Reliability;
+  disagree: boolean;
+  in_clingen: boolean;
+}
+
+export interface GenccGene {
+  symbol: string;
+  hgnc: string | null;
+  clingen_curated: boolean;
+  inheritance: string[];
+  diseases: GenccDisease[];
+}
+
+export interface GenccSection {
+  installed: boolean;
+  version: string | null;
+  genes: GenccGene[];
+}
+
+/// ClinGen Actionability: one assessment of a gene and a disease, for adults or children.
+export interface ActionItem {
+  disease: ConditionName;
+  mondo: string | null;
+  omim: string | null;
+  assertion: string;
+  context: "adult" | "pediatric";
+  updated: string | null;
+  url: string;
+  matches_results: boolean;
+  reliability: Reliability;
+}
+
+export interface ActionabilitySection {
+  installed: boolean;
+  version: string | null;
+  genes: { symbol: string; items: ActionItem[] }[];
 }
 
 export interface GeneCall {

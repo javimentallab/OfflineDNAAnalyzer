@@ -94,6 +94,10 @@ pub enum Importer {
     SgdpReference,
     /// AADR "Human Origins" release: its present-day people and their genotypes (`aadr_ho`).
     AadrHo,
+    /// GenCC submissions: gene-disease validity from many curation groups (`gencc`).
+    Gencc,
+    /// ClinGen Actionability: the adult and paediatric summaries (`actionability`).
+    ClinGenActionability,
 }
 
 impl Importer {
@@ -119,6 +123,7 @@ impl Importer {
             Importer::Aadr => 1,
             Importer::HgdpReference | Importer::SgdpReference => 1,
             Importer::AadrHo => 1,
+            Importer::Gencc | Importer::ClinGenActionability => 1,
         }
     }
 
@@ -146,6 +151,9 @@ pub enum VersionProbe {
     /// The latest release of a Harvard Dataverse dataset (see `DATAVERSE`): its files are
     /// looked up there, so an update downloads the new ones.
     Dataverse,
+    /// The newest date in this column of the source's own tab-separated files, for small
+    /// files served by an API without a date header (ClinGen Actionability, `lastUpdated`).
+    NewestInColumn(&'static str),
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -242,6 +250,51 @@ pub const SOURCES: &[Source] = &[
         build: None,
         language: None,
         parts: &[],
+    },
+    Source {
+        id: "gencc",
+        kind: Kind::GenesDiseases,
+        used_in: &[Section::Health],
+        later_in: &[],
+        name: "GenCC gene-disease validity",
+        publisher: "The Gene Curation Coalition (GenCC), with the data of each submitter",
+        // The "new" format; the address without `format=new` gives the old one, announced to
+        // be withdrawn. GenCC allows about 20 downloads a day from one address (HEAD is free).
+        url: "https://thegencc.org/download/action/submissions-export-tsv?format=new",
+        md5_url: None,
+        homepage: "https://thegencc.org/",
+        licence: "CC0 1.0 (cite GenCC and each submitter)",
+        licence_note: None,
+        approx_download_mb: 26,
+        approx_disk_mb: 6,
+        importer: Importer::Gencc,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: None,
+        language: None,
+        parts: &[],
+    },
+    Source {
+        id: "clingen_actionability",
+        kind: Kind::GenesDiseases,
+        used_in: &[Section::Health],
+        later_in: &[],
+        name: "ClinGen Actionability (adult and paediatric)",
+        publisher: "Clinical Genome Resource (ClinGen), Actionability Working Group",
+        url: ACTIONABILITY_PARTS[0],
+        md5_url: None,
+        homepage: "https://actionability.clinicalgenome.org/",
+        licence: "CC0 1.0",
+        licence_note: None,
+        approx_download_mb: 1,
+        approx_disk_mb: 1,
+        importer: Importer::ClinGenActionability,
+        // The service sends no date header: the newest curation date in the files.
+        probe: VersionProbe::NewestInColumn("lastUpdated"),
+        required: false,
+        build: None,
+        language: None,
+        parts: ACTIONABILITY_PARTS,
     },
     genes("genes_grch37", "GRCh37", "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refGene.txt.gz"),
     genes("genes_grch38", "GRCh38", "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.txt.gz"),
@@ -657,6 +710,13 @@ pub const SOURCES: &[Source] = &[
     archaic_genome("archaic_denisova", "Denisova 3 genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", DENISOVA_PARTS, 48494),
 ];
 
+/// ClinGen Actionability summaries of consensus assertions: adults, then children and
+/// adolescents (order used by the importer, see `actionability`).
+const ACTIONABILITY_PARTS: &[&str] = &[
+    "https://actionability.clinicalgenome.org/ac/Adult/api/summ/assertion?format=tsv",
+    "https://actionability.clinicalgenome.org/ac/Pediatric/api/summ/assertion?format=tsv",
+];
+
 /// HGDP: the phased genomes (GRCh38), the sample list (population, place) and the UCSC
 /// chain that moves GRCh38 positions to GRCh37. In this order (`ancimport::hgdp`).
 const HGDP_PARTS: &[&str] = &[
@@ -1049,8 +1109,9 @@ pub fn source(id: &str) -> Option<&'static Source> {
 }
 
 /// ACMG SF v3.3 genes (84): where a confirmed pathogenic variant is worth acting on.
-/// Lee K. et al., Genetics in Medicine 2025;27(8):101454. A list of gene symbols,
-/// updated with each release of the program.
+/// Lee K. et al., Genetics in Medicine 2025;27(8):101454, doi:10.1016/j.gim.2025.101454.
+/// Only the gene symbols, updated with each release of the program. In its recessive
+/// genes the list asks to report only two copies (see the Health page).
 pub const ACMG_SF_V3_3: &[&str] = &[
     "ABCD1", "ACTA2", "ACTC1", "ACVRL1", "APC", "APOB", "ATP7B", "BAG3", "BMPR1A", "BRCA1", "BRCA2", "BTD",
     "CACNA1S", "CALM1", "CALM2", "CALM3", "CASQ2", "COL3A1", "CYP27A1", "DES", "DSC2", "DSG2", "DSP", "ENG",

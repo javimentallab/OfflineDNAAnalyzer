@@ -350,7 +350,9 @@ async fn install_base(app: AppHandle, st: State<'_, AppState>, id: String) -> R<
 
 async fn run_install(app: &AppHandle, store: &Store, src: &'static dna_db::Source, cancel: Arc<AtomicBool>) -> R<()> {
     let c = download::client();
-    let version = download::latest_version(&c, src).await.map_err(|e| UiError::new("network", e))?;
+    let version = download::latest_version(&c, src)
+        .await
+        .map_err(|e| UiError::new(if e.rate_limited() { "rate_limited" } else { "network" }, e))?;
     let id = src.id.to_string();
     // One file, or several (one per chromosome): progress adds them up. Each with its MD5
     // when it is known (published next to it, or in the 1000 Genomes index).
@@ -411,6 +413,8 @@ async fn run_install(app: &AppHandle, store: &Store, src: &'static dna_db::Sourc
                     return Err(match e {
                         download::DownloadError::Cancelled => UiError::new("cancelled", ""),
                         download::DownloadError::Checksum | download::DownloadError::Corrupt(_) => UiError::new("checksum", e),
+                        // Too many downloads from this address: said as such, not tried again.
+                        _ if e.rate_limited() => UiError::new("rate_limited", e),
                         _ => UiError::new("network", e),
                     })
                 }

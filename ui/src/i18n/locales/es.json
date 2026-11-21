@@ -148,7 +148,9 @@
     "yfull_ytree": "El árbol de los linajes del cromosoma Y, actualizado cada mes: unas 70 000 ramas con los nombres de sus SNP y una estimación de la edad de cada una. El cromosoma Y pasa solo de padre a hijo.",
     "ybrowse_snps": "Dónde está en GRCh38 cada SNP del cromosoma Y con nombre y qué letra es la antigua y cuál la nueva. Sitúa en tu fichero los SNP del árbol de YFull. Unos 3 millones de SNP; 39 MB de descarga y unos 110 MB una vez procesada.",
     "chain_grch37_38": "Dónde cae en GRCh38 cada posición de GRCh37. Solo sirve para situar en GRCh38, el genoma de YBrowse, el cromosoma Y de los ficheros GRCh36 y GRCh37.",
-    "aadr_ho": "La versión «Human Origins» de la AADR: miles de personas antiguas y actuales en 584 131 posiciones (4,1 GB de descarga, en GRCh37). El programa se queda solo con las personas actuales que se pueden usar (unas 6800 de un centenar de países, con su región cuando la anotación la da) y con las posiciones comunes entre ellas (unas 400 000); ocupa unos 690 MB."
+    "aadr_ho": "La versión «Human Origins» de la AADR: miles de personas antiguas y actuales en 584 131 posiciones (4,1 GB de descarga, en GRCh37). El programa se queda solo con las personas actuales que se pueden usar (unas 6800 de un centenar de países, con su región cuando la anotación la da) y con las posiciones comunes entre ellas (unas 400 000); ocupa unos 690 MB.",
+    "gencc": "Lo que dicen una veintena de grupos de curación (ClinGen, Orphanet, los PanelApp, G2P, laboratorios clínicos…) sobre qué genes causan qué enfermedades, con qué solidez de pruebas y cómo se hereda cada una. Abarca muchos genes que ClinGen aún no ha revisado.",
+    "clingen_actionability": "Para cada gen y enfermedad, si se puede hacer algo médicamente (prevención, vigilancia, tratamiento) cuando se encuentra una variante que la causa, en adultos y en niños. Pequeña."
   },
   "settings": {
     "title": "Ajustes",
@@ -179,7 +181,7 @@
     "poor_intro": "Resultados que probablemente son falsas alarmas o que no se pueden leer con seguridad. Se enseñan para no ocultar nada; no te fíes de ellos sin una prueba clínica.",
     "stars_one": "Revisión en ClinVar: {{count}} estrella de 4",
     "stars_other": "Revisión en ClinVar: {{count}} estrellas de 4",
-    "acmg_help": "Uno de los 84 genes en los que la ACMG recomienda informar de un hallazgo confirmado porque se puede hacer algo al respecto.",
+    "acmg_help": "Uno de los 84 genes en los que la ACMG recomienda informar de un hallazgo confirmado porque se puede hacer algo al respecto. En sus genes recesivos solo aparece con dos copias.",
     "less": "ver menos",
     "more_one": "y {{count}} más",
     "more_other": "y {{count}} más",
@@ -195,7 +197,7 @@
     "base_unused": "{{name}}: descargada, pero no se usa con tu fichero ({{build}}). Puedes borrarla.",
     "orphanet_offer": "Descarga Orphanet para ver en tu idioma los nombres oficiales de las enfermedades raras.",
     "classic_intro": "Marcadores muy conocidos, leídos directamente de tu genotipo.",
-    "sources_note": "Fuentes: ClinVar (NCBI), ClinGen, ACMG SF v3.3 (Lee et al., Genet Med 2025) y Orphanet (CC BY 4.0).",
+    "sources_note": "Fuentes: ClinVar (NCBI), ClinGen (validez gen-enfermedad y accionabilidad, CC0), GenCC (CC0), ACMG SF v3.3 (Lee et al., Genet Med 2025) y Orphanet (CC BY 4.0).",
     "clingen": "Lo que dice ClinGen del gen",
     "allele": "alelo {{allele}}",
     "good_intro": "Resultados leídos con una fiabilidad razonable: una clasificación bien revisada y una variante que el fichero lee bien. Aun así, confirma lo relevante con una prueba clínica.",
@@ -205,7 +207,9 @@
     "mode_normal": "Análisis normal: solo lo que lee tu fichero.",
     "mode_imputed_one": "Análisis con imputación: {{n}} posición deducida, marcada «deducido» y siempre poco fiable.",
     "mode_imputed_other": "Análisis con imputación: {{n}} posiciones deducidas, marcadas «deducido» y siempre poco fiables.",
-    "deduced": "Deducido"
+    "deduced": "Deducido",
+    "acmg_only": "Solo genes ACMG SF",
+    "acmg_only_help": "Solo los genes de la lista ACMG SF v3.3 de tus resultados, en todas las pestañas. En sus genes recesivos solo cuentan dos copias: quien lleva una sola copia (portador) queda fuera."
   },
   "reliability": {
     "good": "Fiable",
@@ -242,7 +246,11 @@
     "XL": "ligada al X",
     "SD": "semidominante",
     "MT": "mitocondrial",
-    "UD": "sin determinar"
+    "UD": "sin determinar",
+    "XLR": "recesiva ligada al X",
+    "XLD": "dominante ligada al X",
+    "YL": "ligada al Y",
+    "DG": "digénica"
   },
   "reason": {
     "chip_rare": "Variante muy rara leída por un chip: la mayoría de estos resultados son falsas alarmas (Weedon et al., BMJ 2021).",
@@ -279,7 +287,8 @@
     "missing_sprime": "Sprime no está instalada: descárgala en Bases de datos.",
     "missing_reference": "Descarga primero una referencia de poblaciones: el panel de 1000 Genomes, HGDP o SGDP.",
     "missing_aadr": "La AADR no está instalada: descárgala en Bases de datos.",
-    "missing_phylotree": "PhyloTree no está instalada: descárgala en Bases de datos."
+    "missing_phylotree": "PhyloTree no está instalada: descárgala en Bases de datos.",
+    "rate_limited": "La fuente solo permite unas pocas descargas al día desde cada dirección de internet y ya se ha llegado al límite. Vuelve a intentarlo mañana."
   },
   "classic_generic": {
     "not_tested": "Tu fichero no incluye este marcador.",
@@ -480,7 +489,9 @@
     "yfull_ytree": "YFull YTree (árbol del cromosoma Y)",
     "ybrowse_snps": "SNP del Y de YBrowse (GRCh38)",
     "chain_grch37_38": "Equivalencias de genoma GRCh37 → GRCh38",
-    "aadr_ho": "AADR Human Origins (personas actuales)"
+    "aadr_ho": "AADR Human Origins (personas actuales)",
+    "gencc": "GenCC: validez gen-enfermedad",
+    "clingen_actionability": "ClinGen: accionabilidad clínica"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -509,7 +520,9 @@
     "yfull_ytree": "YFull",
     "ybrowse_snps": "Thomas Krahn, YSEQ (YBrowse)",
     "chain_grch37_38": "UCSC Genome Browser",
-    "aadr_ho": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse"
+    "aadr_ho": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse",
+    "gencc": "Gene Curation Coalition (GenCC), con los datos de cada grupo que los envía",
+    "clingen_actionability": "Clinical Genome Resource (ClinGen), grupo de trabajo de accionabilidad"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -538,7 +551,9 @@
     "yfull_ytree": "CC BY 4.0",
     "ybrowse_snps": "CC BY-SA",
     "chain_grch37_38": "uso libre",
-    "aadr_ho": "CC0 1.0 (se pide citar la AADR y los artículos originales)"
+    "aadr_ho": "CC0 1.0 (se pide citar la AADR y los artículos originales)",
+    "gencc": "CC0 1.0 (se pide citar a GenCC y a cada grupo que envía datos)",
+    "clingen_actionability": "CC0 1.0"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -568,7 +583,9 @@
     "yfull_ytree": "tu haplogrupo del cromosoma Y y la edad de cada rama de tu línea.",
     "ybrowse_snps": "sitúa en tu fichero los SNP de YFull.",
     "chain_grch37_38": "sitúa tu cromosoma Y en GRCh38.",
-    "aadr_ho": "da las frecuencias de un centenar de países, y de regiones y pueblos dentro de ellos, para tu mezcla por países y las poblaciones más parecidas (pestaña AADR Human Origins)."
+    "aadr_ho": "da las frecuencias de un centenar de países, y de regiones y pueblos dentro de ellos, para tu mezcla por países y las poblaciones más parecidas (pestaña AADR Human Origins).",
+    "gencc": "lo que dice cada grupo de curación de los genes de tus resultados (pestaña propia), y la herencia de los genes que ClinGen no ha revisado.",
+    "clingen_actionability": "si se puede hacer algo médicamente ante las enfermedades de los genes de tus resultados (pestaña propia)."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -606,7 +623,9 @@
     "yfull_ytree": "Haplogrupos (tu haplogrupo del cromosoma Y, la línea paterna, solo en hombres).",
     "ybrowse_snps": "Haplogrupos (encontrar en tu fichero los SNP de YFull).",
     "chain_grch37_38": "Haplogrupos (situar en GRCh38 el cromosoma Y de los ficheros GRCh36 y GRCh37).",
-    "aadr_ho": "Ascendencia actual (tu mezcla por países y regiones en el mapa, y las poblaciones más parecidas; pestaña AADR Human Origins)."
+    "aadr_ho": "Ascendencia actual (tu mezcla por países y regiones en el mapa, y las poblaciones más parecidas; pestaña AADR Human Origins).",
+    "gencc": "Salud (pestaña GenCC; herencia de los genes que ClinGen no ha revisado, con la que AlphaMissense y CADD también los miran).",
+    "clingen_actionability": "Salud (pestaña ClinGen Actionability)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -635,12 +654,14 @@
     "yfull_ytree": "«YTree es un árbol de la empresa YFull creado en 2013 a partir del árbol del ISOGG»; crece con ramas nuevas de las muestras de secuenciación completa de los clientes de YFull y de artículos científicos, se actualiza cada mes y da una estimación de edad para casi todas sus subramas (Adamov et al. 2015).",
     "ybrowse_snps": "«Human Y Chromosome Pangenome Browser»: el navegador del cromosoma Y que mantiene Thomas Krahn (YSEQ) con el ISOGG. Su lista de SNP da, para cada SNP del Y con nombre, su posición en GRCh38, sus alelos ancestral y derivado y quién lo dio a conocer.",
     "chain_grch37_38": "Los ficheros de cadenas liftOver de UCSC describen cómo se alinean dos ensamblajes del mismo genoma, para poder convertir coordenadas de uno a otro.",
-    "aadr_ho": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182). Del conjunto «Human Origins»: «el número de individuos actuales es mayor en los paneles “HO”, que incluyen muestras actuales genotipadas a propósito con el chip Human Origins» (notas de la versión v66.p1, Harvard Dataverse)."
+    "aadr_ho": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182). Del conjunto «Human Origins»: «el número de individuos actuales es mayor en los paneles “HO”, que incluyen muestras actuales genotipadas a propósito con el chip Human Origins» (notas de la versión v66.p1, Harvard Dataverse).",
+    "gencc": "«La Gene Curation Coalition reúne a grupos que evalúan la validez de las relaciones gen-enfermedad y están dispuestos a compartir sus datos públicamente, para desarrollar una terminología coherente en la curación de genes y facilitar una evaluación coherente de los genes que se han relacionado con enfermedades». Y añade: «GenCC no verifica por su cuenta la información enviada» (thegencc.org, About).",
+    "clingen_actionability": "«La accionabilidad pretende identificar los genes humanos que, cuando están alterados de forma significativa, confieren un riesgo alto de una enfermedad grave que podría prevenirse o mitigarse si se conociera el riesgo» (clinicalgenome.org, Actionability Working Group)."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
-    "alphamissense": "Cambios de un aminoácido de tu fichero que AlphaMissense predice como dañinos, solo en genes con una enfermedad probada (ClinGen) y solo si no son comunes. Son predicciones, no clasificaciones clínicas.",
-    "cadd": "Cambios de tu fichero con una puntuación CADD de 30 o más (el 0,1 % más dañino), solo en genes con una enfermedad probada (ClinGen), que no son comunes y que no están ya en ClinVar ni en AlphaMissense.",
+    "alphamissense": "Cambios de un aminoácido de tu fichero que AlphaMissense predice como dañinos, solo en genes con una enfermedad probada (ClinGen, o GenCC en los genes que ClinGen no ha revisado) y solo si no son comunes. Son predicciones, no clasificaciones clínicas.",
+    "cadd": "Cambios de tu fichero con una puntuación CADD de 30 o más (el 0,1 % más dañino), solo en genes con una enfermedad probada (ClinGen, o GenCC en los genes que ClinGen no ha revisado), que no son comunes y que no están ya en ClinVar ni en AlphaMissense.",
     "clingen": "Cada gen de tus resultados, con las enfermedades que causa de forma probada, la solidez de las pruebas y cómo se hereda.",
     "orphanet": "Enfermedades raras ligadas a los genes de tus resultados, con su nombre y código oficiales de Orphanet.",
     "thousand_genomes": "Tus variantes de cada gen y lo comunes que son en cada continente (1000 Genomes).",
@@ -666,7 +687,9 @@
     "ybrowse_snps": "Cada SNP del Y de tu fichero que está en YBrowse, y cómo encaja en el árbol de YFull y en tu línea.",
     "history_hgdp": "Lo comunes que son hoy esos alelos en los 54 pueblos de HGDP (solo guarda variantes comunes).",
     "history_sgdp": "Lo comunes que son hoy esos alelos en los 130 pueblos de SGDP (solo guarda variantes comunes).",
-    "aadr_ho": "Tu mezcla por países y regiones, y las poblaciones de la AADR más parecidas."
+    "aadr_ho": "Tu mezcla por países y regiones, y las poblaciones de la AADR más parecidas.",
+    "gencc": "Cada gen de tus resultados con las enfermedades que le atribuyen los grupos de curación de GenCC, cada fuente con su clasificación y su fecha. Las curaciones de ClinGen están en la pestaña ClinGen.",
+    "actionability": "Cada gen de tus resultados que ClinGen ha evaluado por su accionabilidad: si, confirmada una variante que causa la enfermedad, hay medidas probadas para prevenirla, detectarla pronto o tratarla. No dice nada de si tienes una variante así."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -948,6 +971,16 @@
       "title": "Referencia por países",
       "body": "La pestaña AADR Human Origins de Ascendencia reparte tu genoma entre países y, dentro de algunos, entre regiones (Cataluña, Sicilia, las Orcadas…) o pueblos (drusos, kalash, judíos marroquíes…). Es la misma mezcla que con las otras referencias: cada país es un grupo de personas actuales tomadas allí, y el programa busca la mezcla de países que mejor explica tu ADN. Las regiones y pueblos de un país suman su total.\n\nTiene mucho margen. Los países vecinos se diferencian muy poco, y con un chip y unas decenas de personas de referencia por país el programa no puede separarlos bien: una parte de tu genoma irá a países vecinos aunque todos tus antepasados fueran de uno. El total de una zona (suroeste de Europa, los Balcanes…) es más fiable que cada país por separado.\n\nPaíses sin referencia: si no hay nadie de tu país (Portugal, Alemania…), tu parte irá a los países vecinos que sí están. En el mapa salen velados.",
       "example": "«45 % de un país, 25 % de un vecino y 15 % de otro»: lo importante es que casi todo está en la misma zona del mundo."
+    },
+    "gene_validity": {
+      "title": "Solidez de la relación gen-enfermedad",
+      "body": "Antes de leer una variante hay que saber si su gen causa de verdad la enfermedad. Grupos de expertos revisan los estudios publicados y gradúan cada par gen-enfermedad: definitiva, sólida, moderada, limitada, en disputa o refutada. ClinGen lo hace con sus propios expertos; GenCC reúne lo que dicen una veintena de grupos, ClinGen entre ellos.\n\nAlgunas fuentes, como Orphanet, no gradúan las pruebas: GenCC llama «de apoyo» a lo que aportan. Cuando las fuentes discrepan, el programa lo dice y se fía menos de ese par.",
+      "example": "La pestaña GenCC: «Sólida · Labcorp Genetics · 2023-01-02» bajo cada enfermedad, y la etiqueta «Las fuentes discrepan»."
+    },
+    "actionability": {
+      "title": "Accionabilidad clínica",
+      "body": "Un par gen-enfermedad es «accionable» cuando conocer el riesgo permite hacer algo útil: prevenir la enfermedad, detectarla pronto o tratarla mejor. El grupo de accionabilidad de ClinGen puntúa, por separado para adultos y para niños, lo grave que es la enfermedad, lo probable que es con la variante, lo bien que funcionan las medidas y lo pesadas que son.\n\nLa accionabilidad habla de la enfermedad, no de ti: dice qué se podría hacer si una prueba clínica confirmara una variante que la causa.",
+      "example": "La pestaña ClinGen Actionability: «Accionabilidad sólida · Adultos»."
     }
   },
   "crash": {
@@ -3325,5 +3358,52 @@
     "southern_africa": "África austral",
     "north_america": "Norteamérica",
     "central_south_america": "México, Centroamérica, el Caribe y Sudamérica"
+  },
+  "gencc": {
+    "good_intro": "Enfermedades cuyas fuentes dan pruebas definitivas o sólidas y coinciden entre sí.",
+    "fair_intro": "Pruebas moderadas, o solo «de apoyo» (fuentes como Orphanet que no gradúan las pruebas), o pruebas sólidas que otras fuentes ponen en duda.",
+    "poor_intro": "Pruebas limitadas, relaciones en disputa o refutadas, solo modelos animales, o sin relación conocida con una enfermedad.",
+    "headline_one": "{{count}} enfermedad atribuida al gen en este nivel.",
+    "headline_other": "{{count}} enfermedades atribuidas al gen en este nivel.",
+    "inheritance": "Herencia (GenCC)",
+    "inheritance_used": "ClinGen no ha revisado este gen: el programa lee tus variantes con esta herencia.",
+    "from_clingen": "ClinGen ha revisado este gen: su herencia y la lectura de tus variantes vienen de ClinGen.",
+    "disagree": "Las fuentes discrepan",
+    "in_clingen": "También en ClinGen",
+    "page": "Gen en GenCC",
+    "report": "informe",
+    "class": {
+      "Definitive": "Definitiva",
+      "Strong": "Sólida",
+      "Moderate": "Moderada",
+      "Supportive": "De apoyo",
+      "Limited": "Limitada",
+      "Disputed": "En disputa",
+      "Refuted": "Refutada",
+      "Animal Model Only": "Solo modelo animal",
+      "No Known Disease Relationship": "Sin relación conocida"
+    }
+  },
+  "actionability": {
+    "good_intro": "Accionabilidad definitiva o sólida: hay buenas pruebas de que conocer el riesgo permite prevenir, detectar pronto o tratar con eficacia.",
+    "fair_intro": "Accionabilidad moderada: probablemente se puede hacer algo, con menos pruebas.",
+    "poor_intro": "Accionabilidad limitada, o pruebas insuficientes para afirmarlo.",
+    "headline_one": "{{count}} evaluación en este nivel.",
+    "headline_other": "{{count}} evaluaciones en este nivel.",
+    "yours": "Enfermedad de tus resultados",
+    "other": "Otra enfermedad del gen",
+    "updated": "actualizada el {{date}}",
+    "report": "Informe de ClinGen",
+    "assertion": {
+      "Definitive": "Accionabilidad definitiva",
+      "Strong": "Accionabilidad sólida",
+      "Moderate": "Accionabilidad moderada",
+      "Limited": "Accionabilidad limitada",
+      "Insufficient": "Pruebas insuficientes"
+    },
+    "context": {
+      "adult": "Adultos",
+      "pediatric": "Niños y adolescentes"
+    }
   }
 }

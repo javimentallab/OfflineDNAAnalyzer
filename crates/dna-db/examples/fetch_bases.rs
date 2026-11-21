@@ -123,7 +123,9 @@ async fn run(store: Store, id: String) {
                 Err(e) => {
                     attempts += 1;
                     log(&store, &format!("{id}: part {n} failed ({e}), attempt {attempts}"));
-                    if attempts >= 20 {
+                    // Too many downloads from this address (GenCC allows about 20 a day):
+                    // trying again only uses up the rest.
+                    if attempts >= 20 || e.rate_limited() {
                         phase(&store, &id, "error", Some(e.to_string()));
                         return;
                     }

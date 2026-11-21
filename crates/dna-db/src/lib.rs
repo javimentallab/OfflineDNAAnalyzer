@@ -24,6 +24,8 @@ pub mod ancref;
 pub mod ancimport;
 pub mod gwas;
 pub mod haplo;
+pub mod gencc;
+pub mod actionability;
 #[cfg(test)]
 mod testserver;
 

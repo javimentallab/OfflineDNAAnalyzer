@@ -169,6 +169,8 @@ pub fn import(
         Importer::PhyloTree => crate::haplo::import_phylotree(&mut conn, downloaded)?,
         Importer::YFull => crate::haplo::import_yfull(&mut conn, downloaded, cancelled)?,
         Importer::YBrowse => crate::haplo::import_ybrowse(&mut conn, downloaded, on_progress, cancelled)?,
+        Importer::Gencc => crate::gencc::import(&mut conn, downloaded, cancelled)?,
+        Importer::ClinGenActionability => crate::actionability::import(&mut conn, all_parts)?,
         _ => unreachable!("tables are handled above"),
     };
     conn.execute("INSERT INTO meta VALUES('source', ?1), ('version', ?2)", params![s.id, version])?;

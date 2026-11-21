@@ -37,13 +37,20 @@ pub enum DownloadError {
 }
 
 impl DownloadError {
-    /// Worth another attempt: the network, or a damaged file that was deleted.
+    /// Worth another attempt: the network, or a damaged file that was deleted. Not "too many
+    /// requests" (429): some sources allow a few downloads a day (GenCC, about 20), and
+    /// trying again only uses them up.
     pub fn retryable(&self) -> bool {
         match self {
             DownloadError::Net(_) | DownloadError::Checksum | DownloadError::Corrupt(_) | DownloadError::Size { .. } => true,
-            DownloadError::Status(s) => *s >= 500 || *s == 408 || *s == 429,
+            DownloadError::Status(s) => *s >= 500 || *s == 408,
             DownloadError::Io(_) | DownloadError::Cancelled => false,
         }
+    }
+
+    /// The source refuses because of too many downloads from this address.
+    pub fn rate_limited(&self) -> bool {
+        matches!(self, DownloadError::Status(429))
     }
 }
 
@@ -93,7 +100,35 @@ pub async fn latest_version(c: &reqwest::Client, s: &Source) -> Result<String, D
             Ok(if v.is_empty() || v.len() > 40 { crate::import::today() } else { v.to_string() })
         }
         VersionProbe::Dataverse => Ok(dataverse_release(c, s).await?.0),
+        VersionProbe::NewestInColumn(column) => {
+            let urls: Vec<&str> = if s.parts.is_empty() { vec![s.url] } else { s.parts.to_vec() };
+            let mut newest: Option<String> = None;
+            for u in urls {
+                let r = c.get(u).send().await?;
+                if !r.status().is_success() {
+                    return Err(DownloadError::Status(r.status().as_u16()));
+                }
+                if let Some(d) = newest_in_column(&r.text().await?, column) {
+                    newest = newest.max(Some(d));
+                }
+            }
+            // No date at all: the service answered something else (an error page).
+            newest.ok_or_else(|| DownloadError::Corrupt(format!("no {column} column in the answer")))
+        }
     }
+}
+
+/// The newest date (`YYYY-MM-DD`) in a column of a tab-separated text whose first line names
+/// the columns (it may start with `#`). Dates as in HTTP headers or already `YYYY-MM-DD`.
+pub fn newest_in_column(text: &str, column: &str) -> Option<String> {
+    let mut lines = text.lines();
+    let header = lines.next()?;
+    let at = header.split('\t').position(|h| h.trim().trim_start_matches('#').trim() == column)?;
+    lines
+        .filter_map(|l| l.split('\t').nth(at))
+        .map(|v| http_date_to_iso(v.trim()))
+        .filter(|d| d.len() == 10 && d.as_bytes()[4] == b'-' && d.as_bytes()[7] == b'-')
+        .max()
 }
 
 /// Harvard Dataverse API: the files of the latest published version of a dataset.
@@ -488,6 +523,11 @@ mod tests {
             Some("2026-11-08")
         );
         assert_eq!(http_date_to_iso("Mon, 09 Nov 2026 15:02:07 GMT"), "2026-11-09");
+        let tsv = "# docId\tlastUpdated\tgene\nAC1\tThu, 04 Apr 2019 16:27:31 -0000\tA\nAC2\tTue, 10 Nov 2026 08:00:00 -0000\tB\nAC3\t\tC\n";
+        assert_eq!(newest_in_column(tsv, "lastUpdated").as_deref(), Some("2026-11-10"));
+        assert_eq!(newest_in_column("<html>error</html>", "lastUpdated"), None);
+        assert!(DownloadError::Status(429).rate_limited() && !DownloadError::Status(429).retryable());
+        assert!(DownloadError::Status(503).retryable());
     }
 
     use crate::testserver::{noise, serve, Act};

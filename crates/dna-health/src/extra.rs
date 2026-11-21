@@ -142,13 +142,18 @@ fn copies(gt: &Genotype, reference: &str, alt: &str) -> Option<u8> {
     Some(al.iter().filter(|x| ***x == a).count() as u8)
 }
 
-/// Genes with a disease relationship of at least moderate evidence in ClinGen.
+/// Genes with a disease relationship of at least moderate evidence in ClinGen, and the
+/// genes ClinGen has not curated that GenCC gives an inheritance to (definitive or strong
+/// evidence, its sources agreeing; see `gencc`).
 fn disease_genes(inh: &Inheritance) -> HashSet<&str> {
-    inh.curations
+    let mut s: HashSet<&str> = inh
+        .curations
         .iter()
         .filter(|(_, v)| v.iter().any(|c| matches!(c.classification.as_str(), "Definitive" | "Strong" | "Moderate")))
         .map(|(g, _)| g.as_str())
-        .collect()
+        .collect();
+    s.extend(inh.by_gene.keys().filter(|g| !inh.curations.contains_key(*g)).map(String::as_str));
+    s
 }
 
 pub struct Predictions {

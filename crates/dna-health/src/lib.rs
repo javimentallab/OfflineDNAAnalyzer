@@ -2,6 +2,8 @@
 //! genes and the classic markers. Not a diagnosis: every result tells how far it can be
 //! trusted and the interface asks to confirm anything relevant with a clinical test.
 
+pub mod acmg;
+pub mod actionability;
 pub mod classic;
 pub mod clinpgx;
 pub mod cpic;
@@ -9,6 +11,7 @@ pub mod dpwg;
 pub mod drugs;
 pub mod extra;
 pub mod findings;
+pub mod gencc;
 pub mod genes;
 pub mod names;
 
@@ -54,6 +57,15 @@ pub struct HealthReport {
     pub imputed_positions: u64,
     /// Every gene in the results, with what each database says about it.
     pub genes: Vec<genes::GeneInfo>,
+    /// GenCC: what many curation groups say about each gene of the results.
+    pub gencc: gencc::GenccSection,
+    /// ClinGen Actionability: what can be done medically, for each gene of the results.
+    pub actionability: actionability::ActionabilitySection,
+    /// The ACMG SF v3.3 genes.
+    pub acmg_genes: Vec<&'static str>,
+    /// The genes of your results that count for ACMG SF (in its recessive genes, only two
+    /// copies), for the page's filter.
+    pub acmg_in_results: Vec<String>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -98,21 +110,28 @@ pub(crate) fn load_inheritance(store: &Store) -> rusqlite::Result<Inheritance> {
             curations.entry(gene).or_default().push(Curation { disease, mondo, moi, classification, report });
         }
     }
+    // Genes ClinGen has not curated: the inheritance of GenCC's reliable pairs.
+    gencc::add_inheritance(store, &curations, &mut by_gene)?;
     for v in curations.values_mut() {
         v.sort_by_key(|c| classification_rank(&c.classification));
     }
     Ok(Inheritance { by_gene, curations })
 }
 
-fn classification_rank(c: &str) -> u8 {
-    match c {
+/// Strongest first: ClinGen's levels and GenCC's (`Supportive`, `Animal Model Only`, and
+/// `Disputed Evidence` / `Refuted Evidence` as GenCC writes them).
+pub(crate) fn classification_rank(c: &str) -> u8 {
+    match c.strip_suffix(" Evidence").unwrap_or(c) {
         "Definitive" => 0,
         "Strong" => 1,
         "Moderate" => 2,
-        "Limited" => 3,
-        "Disputed" => 4,
-        "Refuted" => 5,
-        _ => 6,
+        "Supportive" => 3,
+        "Limited" => 4,
+        "Disputed" => 5,
+        "Refuted" => 6,
+        "Animal Model Only" => 7,
+        "No Known Disease Relationship" => 8,
+        _ => 9,
     }
 }
 
@@ -198,6 +217,8 @@ fn health_rest(
     orpha_exists: bool,
 ) -> Result<HealthReport, HealthError> {
     let _ = lang;
+    // The ACMG SF tag: carriers of one copy in its recessive genes do not count.
+    acmg::tag_findings(&mut findings);
     // AlphaMissense and CADD scores for the ClinVar findings.
     let mut wanted: Vec<(u8, u32)> = findings
         .iter()
@@ -272,6 +293,8 @@ fn health_rest(
         format!("alphamissense_{suffix}"),
         format!("cadd_{suffix}"),
         format!("genes_{suffix}"),
+        gencc::ID.to_string(),
+        actionability::ID.to_string(),
     ];
     let mut extras = extras.to_vec();
     if g.imputed_count() > 0 {
@@ -292,6 +315,12 @@ fn health_rest(
     }
     let orphanet_available = (orpha_exists && !namer.has_official()).then(|| orpha_id.clone());
     let gene_list = genes::gene_infos(store, suffix, &findings, &preds.items, &classic, &inh, &namer);
+    // GenCC and ClinGen Actionability: about the genes of the results.
+    let symbols: Vec<String> = gene_list.iter().map(|g| g.symbol.clone()).collect();
+    let gencc = gencc::section(store, &symbols, &inh, &namer)?;
+    let result_diseases = actionability::result_diseases(conn, &findings, &preds.items, &classic, &inh, &gencc);
+    let actionability = actionability::section(store, &symbols, &result_diseases, &namer)?;
+    let acmg_in_results = acmg::genes_in_results(&findings, &preds.items, &classic);
     Ok(HealthReport {
         clinvar_source: id.to_string(),
         clinvar_version: store.installed(id).map(|i| i.version).unwrap_or_default(),
@@ -309,6 +338,10 @@ fn health_rest(
         cadd: preds.cadd,
         imputed_positions: g.imputed_count() as u64,
         genes: gene_list,
+        gencc,
+        actionability,
+        acmg_genes: ACMG_SF_V3_3.to_vec(),
+        acmg_in_results,
     })
 }
 
@@ -323,3 +356,5 @@ fn chrom_name(n: u8) -> String {
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_gencc;

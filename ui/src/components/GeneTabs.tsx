@@ -91,6 +91,50 @@ function FreqTable({ g, kind }: { g: GeneInfo; kind: "kg" | "gnomad" }) {
   );
 }
 
+/// Your variants in a gene, read with its inheritance: one line per variant, naming every
+/// database that reports it.
+export function YourVariants({
+  g,
+  interpretations,
+}: {
+  g: GeneInfo;
+  interpretations: Map<string, { interpretation: string; zygosity: string; label: string }>;
+}) {
+  const { t } = useTranslation();
+  const grouped = new Map<string, { v: GeneVariant; i: { interpretation: string; label: string }; sources: string[] }>();
+  for (const v of g.variants) {
+    const i = interpretations.get(`${v.pos}-${v.alternate}-${v.from}`);
+    if (!i) continue;
+    const key = `${v.pos}-${v.alternate}`;
+    const src = `${t(`gene_from.${v.from}`)}, ${i.label}`;
+    const cur = grouped.get(key);
+    if (cur) {
+      cur.sources.push(src);
+      // ClinVar's reading goes first when both have one.
+      if (v.from === "clinvar") cur.i = i;
+    } else grouped.set(key, { v, i, sources: [src] });
+  }
+  const yours = [...grouped.values()];
+  if (yours.length === 0) return null;
+  return (
+    <div>
+      <p className="font-medium">{t("gene.your_variants")}</p>
+      <ul className="list-disc space-y-1 pl-5">
+        {yours.map(({ v, i, sources }) => (
+          <li key={`${v.pos}-${v.alternate}`}>
+            <span className="font-mono text-xs">
+              {variantLabel(v)} · {v.genotype}
+            </span>{" "}
+            <span className="text-xs text-muted-foreground">({sources.join("; ")})</span>
+            <br />
+            {t(`interpretation.${i.interpretation}`)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function GeneCard({
   g,
   tab,
@@ -126,21 +170,6 @@ export function GeneCard({
       <CardContent className="space-y-2 text-sm">
         {tab === "clingen" && (() => {
           const moi = [...new Set(g.clingen.filter((c) => ["Definitive", "Strong", "Moderate"].includes(c.classification)).map((c) => c.moi))].filter(Boolean);
-          // One line per variant, naming every database that reports it.
-          const grouped = new Map<string, { v: (typeof g.variants)[number]; i: { interpretation: string; label: string }; sources: string[] }>();
-          for (const v of g.variants) {
-            const i = interpretations.get(`${v.pos}-${v.alternate}-${v.from}`);
-            if (!i) continue;
-            const key = `${v.pos}-${v.alternate}`;
-            const src = `${t(`gene_from.${v.from}`)}, ${i.label}`;
-            const cur = grouped.get(key);
-            if (cur) {
-              cur.sources.push(src);
-              // ClinVar's reading goes first when both have one.
-              if (v.from === "clinvar") cur.i = i;
-            } else grouped.set(key, { v, i, sources: [src] });
-          }
-          const yours = [...grouped.values()];
           return (
             <div className="space-y-1">
               {moi.length > 0 && (
@@ -148,23 +177,7 @@ export function GeneCard({
                   <span className="font-medium">{t("health.inheritance")}:</span> {moi.map((m) => t(`moi.${m}`, { defaultValue: m })).join(", ")}
                 </p>
               )}
-              {yours.length > 0 && (
-                <div>
-                  <p className="font-medium">{t("gene.your_variants")}</p>
-                  <ul className="list-disc space-y-1 pl-5">
-                    {yours.map(({ v, i, sources }) => (
-                      <li key={`${v.pos}-${v.alternate}`}>
-                        <span className="font-mono text-xs">
-                          {variantLabel(v)} · {v.genotype}
-                        </span>{" "}
-                        <span className="text-xs text-muted-foreground">({sources.join("; ")})</span>
-                        <br />
-                        {t(`interpretation.${i.interpretation}`)}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              <YourVariants g={g} interpretations={interpretations} />
             </div>
           );
         })()}

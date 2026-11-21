@@ -148,7 +148,9 @@
     "yfull_ytree": "The tree of Y-chromosome lineages, updated every month: about 70,000 branches with the names of their SNPs and an age estimate for each one. The Y chromosome goes only from father to son.",
     "ybrowse_snps": "Where each named Y-chromosome SNP is on GRCh38 and which letter is the old one and which the new one. It places the SNPs of the YFull tree on your file. About 3 million SNPs; 39 MB to download, about 110 MB once processed.",
     "chain_grch37_38": "Where each GRCh37 position falls on GRCh38. It only places the Y chromosome of files on GRCh36 and GRCh37 on GRCh38, the build of YBrowse.",
-    "aadr_ho": "The “Human Origins” version of the AADR: thousands of ancient and present-day people at 584,131 positions (4.1 GB to download, on GRCh37). The program keeps only the present-day people that can be used (about 6,800 from some 100 countries, with their region when the annotation gives it) and the positions common among them (about 400,000); it takes about 690 MB."
+    "aadr_ho": "The “Human Origins” version of the AADR: thousands of ancient and present-day people at 584,131 positions (4.1 GB to download, on GRCh37). The program keeps only the present-day people that can be used (about 6,800 from some 100 countries, with their region when the annotation gives it) and the positions common among them (about 400,000); it takes about 690 MB.",
+    "gencc": "What some twenty curation groups (ClinGen, Orphanet, the PanelApps, G2P, clinical laboratories…) say about which genes cause which diseases, how strong the evidence is and how each one is inherited. It covers many genes ClinGen has not curated yet.",
+    "clingen_actionability": "For each gene and disease, whether something can be done medically (prevention, surveillance, treatment) when a variant that causes it is found, in adults and in children. Small."
   },
   "settings": {
     "title": "Settings",
@@ -179,7 +181,7 @@
     "poor_intro": "Results that are probably false alarms or cannot be read with confidence. They are shown so nothing is hidden; do not rely on them without a clinical test.",
     "stars_one": "ClinVar review status: {{count}} star of 4",
     "stars_other": "ClinVar review status: {{count}} stars of 4",
-    "acmg_help": "One of the 84 genes where the ACMG recommends reporting a confirmed finding because something can be done about it.",
+    "acmg_help": "One of the 84 genes where the ACMG recommends reporting a confirmed finding because something can be done about it. In its recessive genes it is shown only with two copies.",
     "less": "show less",
     "more_one": "and {{count}} more",
     "more_other": "and {{count}} more",
@@ -195,7 +197,7 @@
     "base_unused": "{{name}}: downloaded, but not used with your file ({{build}}). You can delete it.",
     "orphanet_offer": "Download Orphanet to see the official names of rare diseases in your language.",
     "classic_intro": "Well-known markers, read directly from your genotype.",
-    "sources_note": "Sources: ClinVar (NCBI), ClinGen, ACMG SF v3.3 (Lee et al., Genet Med 2025) and Orphanet (CC BY 4.0).",
+    "sources_note": "Sources: ClinVar (NCBI), ClinGen (gene-disease validity and actionability, CC0), GenCC (CC0), ACMG SF v3.3 (Lee et al., Genet Med 2025) and Orphanet (CC BY 4.0).",
     "clingen": "What ClinGen says about the gene",
     "allele": "allele {{allele}}",
     "good_intro": "Results read with reasonable reliability: a well-reviewed classification and a variant that the file reads well. Even so, confirm anything relevant with a clinical test.",
@@ -205,7 +207,9 @@
     "mode_normal": "Normal analysis: only what your file reads.",
     "mode_imputed_one": "Analysis with imputation: {{n}} position deduced, marked “deduced” and always unreliable.",
     "mode_imputed_other": "Analysis with imputation: {{n}} positions deduced, marked “deduced” and always unreliable.",
-    "deduced": "Deduced"
+    "deduced": "Deduced",
+    "acmg_only": "Only ACMG SF genes",
+    "acmg_only_help": "Only the genes of the ACMG SF v3.3 list in your results, in every tab. In its recessive genes only two copies count: a carrier of one copy is left out."
   },
   "reliability": {
     "good": "Reliable",
@@ -242,7 +246,11 @@
     "XL": "X-linked",
     "SD": "semidominant",
     "MT": "mitochondrial",
-    "UD": "undetermined"
+    "UD": "undetermined",
+    "XLR": "X-linked recessive",
+    "XLD": "X-linked dominant",
+    "YL": "Y-linked",
+    "DG": "digenic"
   },
   "reason": {
     "chip_rare": "Very rare variant read by a chip: most such results are false alarms (Weedon et al., BMJ 2021).",
@@ -279,7 +287,8 @@
     "missing_sprime": "Sprime is not installed: download it in Databases.",
     "missing_reference": "Download a population reference first: the 1000 Genomes panel, HGDP or SGDP.",
     "missing_aadr": "The AADR is not installed: download it in Databases.",
-    "missing_phylotree": "PhyloTree is not installed: download it in Databases."
+    "missing_phylotree": "PhyloTree is not installed: download it in Databases.",
+    "rate_limited": "The source allows only a few downloads a day from each internet address and the limit has been reached. Try again tomorrow."
   },
   "classic_generic": {
     "not_tested": "Your file does not include this marker.",
@@ -480,7 +489,9 @@
     "yfull_ytree": "YFull YTree (Y-chromosome tree)",
     "ybrowse_snps": "YBrowse Y SNPs (GRCh38)",
     "chain_grch37_38": "Genome equivalences GRCh37 → GRCh38",
-    "aadr_ho": "AADR Human Origins (present-day people)"
+    "aadr_ho": "AADR Human Origins (present-day people)",
+    "gencc": "GenCC: gene-disease validity",
+    "clingen_actionability": "ClinGen: clinical actionability"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -509,7 +520,9 @@
     "yfull_ytree": "YFull",
     "ybrowse_snps": "Thomas Krahn, YSEQ (YBrowse)",
     "chain_grch37_38": "UCSC Genome Browser",
-    "aadr_ho": "Swapan Mallick and David Reich (Harvard Medical School), Harvard Dataverse"
+    "aadr_ho": "Swapan Mallick and David Reich (Harvard Medical School), Harvard Dataverse",
+    "gencc": "The Gene Curation Coalition (GenCC), with the data of each submitter",
+    "clingen_actionability": "Clinical Genome Resource (ClinGen), Actionability Working Group"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -538,7 +551,9 @@
     "yfull_ytree": "CC BY 4.0",
     "ybrowse_snps": "CC BY-SA",
     "chain_grch37_38": "free use",
-    "aadr_ho": "CC0 1.0 (citing the AADR and the original papers is requested)"
+    "aadr_ho": "CC0 1.0 (citing the AADR and the original papers is requested)",
+    "gencc": "CC0 1.0 (citing GenCC and each submitter is requested)",
+    "clingen_actionability": "CC0 1.0"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -568,7 +583,9 @@
     "yfull_ytree": "your Y-chromosome haplogroup and the age of each branch of your line.",
     "ybrowse_snps": "places the YFull SNPs in your file.",
     "chain_grch37_38": "places your Y chromosome on GRCh38.",
-    "aadr_ho": "gives the frequencies of some 100 countries, and of regions and peoples within them, for your mixture by country and the closest populations (AADR Human Origins tab)."
+    "aadr_ho": "gives the frequencies of some 100 countries, and of regions and peoples within them, for your mixture by country and the closest populations (AADR Human Origins tab).",
+    "gencc": "what each curation group says about the genes of your results (own tab), and the inheritance of the genes ClinGen has not curated.",
+    "clingen_actionability": "whether something can be done medically for the diseases of the genes of your results (own tab)."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -606,7 +623,9 @@
     "yfull_ytree": "Haplogroups (your Y-chromosome haplogroup, the father's line, men only).",
     "ybrowse_snps": "Haplogroups (finding the YFull SNPs in your file).",
     "chain_grch37_38": "Haplogroups (placing the Y chromosome of files on GRCh36 and GRCh37 on GRCh38).",
-    "aadr_ho": "Present-day ancestry (your mixture by country and region on the map, and the closest populations; AADR Human Origins tab)."
+    "aadr_ho": "Present-day ancestry (your mixture by country and region on the map, and the closest populations; AADR Human Origins tab).",
+    "gencc": "Health (GenCC tab; inheritance of the genes ClinGen has not curated, which also lets AlphaMissense and CADD look at them).",
+    "clingen_actionability": "Health (ClinGen Actionability tab)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -635,12 +654,14 @@
     "yfull_ytree": "“YTree is a tree of the company YFull, created in 2013 from the ISOGG tree”; it grows with new branches from the full-sequencing samples of YFull's clients and from scientific papers, is updated every month and gives an age estimate for almost every subclade (Adamov et al. 2015).",
     "ybrowse_snps": "“Human Y Chromosome Pangenome Browser”: the Y-chromosome browser kept by Thomas Krahn (YSEQ) with the ISOGG. Its SNP list gives, for each named Y SNP, its GRCh38 position, its ancestral and derived alleles and who reported it.",
     "chain_grch37_38": "The UCSC liftOver chain files describe how two assemblies of the same genome line up, so coordinates can be converted from one to the other.",
-    "aadr_ho": "“The Allen Ancient DNA Resource (AADR) seeks to provide a publicly available, uniformly curated dataset that is maximally useful for scientists carrying out analyses of population history and natural selection” (Mallick et al. 2024, Scientific Data 11:182). For the “Human Origins” set: “the number of modern individuals is greater for ‘HO’ panels which include targeted modern samples genotyped on the HO=Human Origins array” (release v66.p1 notes, Harvard Dataverse)."
+    "aadr_ho": "“The Allen Ancient DNA Resource (AADR) seeks to provide a publicly available, uniformly curated dataset that is maximally useful for scientists carrying out analyses of population history and natural selection” (Mallick et al. 2024, Scientific Data 11:182). For the “Human Origins” set: “the number of modern individuals is greater for ‘HO’ panels which include targeted modern samples genotyped on the HO=Human Origins array” (release v66.p1 notes, Harvard Dataverse).",
+    "gencc": "“The Gene Curation Coalition brings together groups engaged in the evaluation of gene-disease validity with a willingness to share data publicly, to develop consistent terminology for gene curation activities, and to facilitate the consistent assessment of genes that have been reported in association with disease.” It adds: “The GenCC does not independently verify the submitted information” (thegencc.org, About).",
+    "clingen_actionability": "“Actionability aims to identify those human genes that, when significantly altered, confer a high risk of serious disease that could be prevented or mitigated if the risk were known” (clinicalgenome.org, Actionability Working Group)."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
-    "alphamissense": "Changes of one amino acid in your file that AlphaMissense predicts as harmful, only in genes with a proven disease (ClinGen) and only if they are not common. They are predictions, not clinical classifications.",
-    "cadd": "Changes in your file with a CADD score of 30 or more (the 0.1 % most harmful), only in genes with a proven disease (ClinGen), not common, and not already in ClinVar or AlphaMissense.",
+    "alphamissense": "Changes of one amino acid in your file that AlphaMissense predicts as harmful, only in genes with a proven disease (ClinGen, or GenCC for the genes ClinGen has not curated) and only if they are not common. They are predictions, not clinical classifications.",
+    "cadd": "Changes in your file with a CADD score of 30 or more (the 0.1 % most harmful), only in genes with a proven disease (ClinGen, or GenCC for the genes ClinGen has not curated), not common, and not already in ClinVar or AlphaMissense.",
     "clingen": "Each gene in your results, with the diseases it is proven to cause, how strong the evidence is and how it is inherited.",
     "orphanet": "Rare diseases linked to the genes in your results, with their official Orphanet name and code.",
     "thousand_genomes": "Your variants in each gene and how common they are on each continent (1000 Genomes).",
@@ -666,7 +687,9 @@
     "ybrowse_snps": "Every Y SNP of your file found in YBrowse, and how it fits the YFull tree and your line.",
     "history_hgdp": "How common those alleles are today in the 54 peoples of HGDP (it keeps only common variants).",
     "history_sgdp": "How common those alleles are today in the 130 peoples of SGDP (it keeps only common variants).",
-    "aadr_ho": "Your mixture by country and region, and the AADR populations most like you."
+    "aadr_ho": "Your mixture by country and region, and the AADR populations most like you.",
+    "gencc": "Each gene of your results with the diseases that GenCC's curation groups tie to it, each source with its classification and date. ClinGen's own curations are in the ClinGen tab.",
+    "actionability": "Each gene of your results that ClinGen has assessed for actionability: whether, once a variant that causes the disease is confirmed, there are proven measures to prevent it, detect it early or treat it. It says nothing about whether you have such a variant."
   },
   "prediction": {
     "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
@@ -948,6 +971,16 @@
       "title": "Reference by country",
       "body": "The AADR Human Origins tab of Ancestry splits your genome among countries, and within some countries among regions (Catalonia, Sicily, Orkney…) or peoples (Druze, Kalash, Moroccan Jews…). It is the same mixture as with the other references: each country is a group of present-day people sampled there, and the program looks for the mixture of countries that best explains your DNA. The regions and peoples of a country add up to its total.\n\nIt has a wide margin. Neighbouring countries differ very little, and with a chip and a few dozen people of reference per country the program cannot tell them apart well: part of your genome will go to neighbouring countries even if all your ancestors came from one. The total of an area (south-western Europe, the Balkans…) is more reliable than each country.\n\nCountries without reference: if there is nobody from your country (Portugal, Germany…), your share goes to the neighbouring countries that are there. On the map they are veiled.",
       "example": "“45 % of one country, 25 % of a neighbour and 15 % of another”: what matters is that almost everything is in the same area of the world."
+    },
+    "gene_validity": {
+      "title": "Gene-disease validity",
+      "body": "Before reading a variant, you need to know whether its gene really causes the disease. Expert groups review the published studies and grade each gene-disease pair: definitive, strong, moderate, limited, disputed or refuted. ClinGen does it with its own experts; GenCC gathers what some twenty groups say, ClinGen among them.\n\nSome sources, such as Orphanet, do not grade the evidence: GenCC calls what they contribute “supportive”. When sources disagree, the program says so and trusts that pair less.",
+      "example": "The GenCC tab: “Strong · Labcorp Genetics · 2023-01-02” under each disease, and the “Sources disagree” tag."
+    },
+    "actionability": {
+      "title": "Clinical actionability",
+      "body": "A gene-disease pair is “actionable” when knowing the risk lets you do something useful: prevent the disease, detect it early or treat it better. ClinGen's Actionability group scores, separately for adults and for children, how serious the disease is, how likely it is with the variant, how well the measures work and how burdensome they are.\n\nActionability is about the disease, not about you: it says what could be done if a clinical test confirmed a variant that causes it.",
+      "example": "The ClinGen Actionability tab: “Strong actionability · Adults”."
     }
   },
   "crash": {
@@ -3325,5 +3358,52 @@
     "southern_africa": "Southern Africa",
     "north_america": "North America",
     "central_south_america": "Mexico, Central America, the Caribbean and South America"
+  },
+  "gencc": {
+    "good_intro": "Diseases whose sources give definitive or strong evidence and agree with each other.",
+    "fair_intro": "Moderate evidence, or only “supportive” (sources such as Orphanet that do not grade the evidence), or strong evidence that other sources question.",
+    "poor_intro": "Limited evidence, disputed or refuted relationships, animal models only, or no known disease relationship.",
+    "headline_one": "{{count}} disease tied to the gene at this level.",
+    "headline_other": "{{count}} diseases tied to the gene at this level.",
+    "inheritance": "Inheritance (GenCC)",
+    "inheritance_used": "ClinGen has not curated this gene: the program reads your variants with this inheritance.",
+    "from_clingen": "ClinGen has curated this gene: its inheritance and the reading of your variants come from ClinGen.",
+    "disagree": "Sources disagree",
+    "in_clingen": "Also in ClinGen",
+    "page": "Gene on GenCC",
+    "report": "report",
+    "class": {
+      "Definitive": "Definitive",
+      "Strong": "Strong",
+      "Moderate": "Moderate",
+      "Supportive": "Supportive",
+      "Limited": "Limited",
+      "Disputed": "Disputed",
+      "Refuted": "Refuted",
+      "Animal Model Only": "Animal model only",
+      "No Known Disease Relationship": "No known relationship"
+    }
+  },
+  "actionability": {
+    "good_intro": "Definitive or strong actionability: there is good evidence that knowing the risk allows effective prevention, early detection or treatment.",
+    "fair_intro": "Moderate actionability: something can probably be done, with less evidence.",
+    "poor_intro": "Limited actionability, or not enough evidence to say.",
+    "headline_one": "{{count}} assessment at this level.",
+    "headline_other": "{{count}} assessments at this level.",
+    "yours": "A disease of your results",
+    "other": "Another disease of the gene",
+    "updated": "updated {{date}}",
+    "report": "ClinGen report",
+    "assertion": {
+      "Definitive": "Definitive actionability",
+      "Strong": "Strong actionability",
+      "Moderate": "Moderate actionability",
+      "Limited": "Limited actionability",
+      "Insufficient": "Insufficient evidence"
+    },
+    "context": {
+      "adult": "Adults",
+      "pediatric": "Children and adolescents"
+    }
   }
 }

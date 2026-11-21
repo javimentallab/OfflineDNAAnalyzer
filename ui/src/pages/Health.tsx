@@ -9,6 +9,7 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
+  Switch,
   Tabs,
   TabsContent,
   TabsList,
@@ -19,6 +20,7 @@ import { BaseCard, family } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_LEVELS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting } from "@/components/Section";
+import { ActionabilityTab, GeneBasesPrint, GenccTab, actionGenes, genccGenes } from "@/components/HealthGeneBases";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
@@ -36,6 +38,8 @@ export default function HealthPage() {
   // A gene followed across every database tab.
   const [followed, setFollowed] = React.useState<string | null>(null);
   const [topTab, setTopTab] = React.useState("clinvar");
+  // Only the ACMG SF genes of the results (in its recessive genes, only two copies).
+  const [acmgOnly, setAcmgOnly] = React.useState(false);
 
   const build = opened?.summary.build;
   const clinvarId = build === "GRCh38" ? "clinvar_grch38" : "clinvar_grch37";
@@ -58,7 +62,16 @@ export default function HealthPage() {
     f.genes.some((g) => g.toLowerCase().includes(q)) ||
     f.conditions.some((c) => c.en.toLowerCase().includes(q) || conditionLabel(c, t).text.toLowerCase().includes(q)) ||
     `rs${f.rsid}` === q;
-  const findings = (health?.findings ?? []).filter(match).filter((f) => !followed || f.genes.includes(followed));
+  // Analyses saved before the ACMG filter: the tagged ClinVar findings.
+  const acmgSet = React.useMemo(
+    () => new Set(health?.acmg_in_results ?? (health?.findings ?? []).filter((f) => f.acmg).flatMap((f) => f.genes)),
+    [health],
+  );
+  const acmgGene = (g: string) => !acmgOnly || acmgSet.has(g);
+  const findings = (health?.findings ?? [])
+    .filter(match)
+    .filter((f) => !followed || f.genes.includes(followed))
+    .filter((f) => !acmgOnly || f.acmg);
   const matchPrediction = (p: Prediction) =>
     !q ||
     p.genes.some((g) => g.toLowerCase().includes(q)) ||
@@ -72,11 +85,19 @@ export default function HealthPage() {
   const poor = byReliability("poor");
   const classic = (health?.classic ?? [])
     .filter((c) => !q || c.gene.toLowerCase().includes(q) || t(`classic.${c.id}.title`).toLowerCase().includes(q))
-    .filter((c) => !followed || c.gene.split("/").includes(followed));
+    .filter((c) => !followed || c.gene.split("/").includes(followed))
+    .filter((c) => c.gene.split("/").some(acmgGene));
   const geneList = (health?.genes ?? []).filter(
-    (g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q)),
+    (g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q)) && acmgGene(g.symbol),
   );
-  const predictionsShown = (health?.predictions ?? []).filter((p) => !followed || p.genes.includes(followed));
+  const predictionsShown = (health?.predictions ?? []).filter((p) => (!followed || p.genes.includes(followed)) && p.genes.some(acmgGene));
+  // GenCC and ClinGen Actionability: by gene, or by the name of one of its diseases.
+  const keepGene = (symbol: string, diseases: string[]) =>
+    (!followed || symbol === followed) &&
+    acmgGene(symbol) &&
+    (!q || symbol.toLowerCase().includes(q) || diseases.some((d) => d.toLowerCase().includes(q)));
+  const genccShown = genccGenes(health?.gencc, keepGene);
+  const actionShown = actionGenes(health?.actionability, keepGene);
   const GENE_TABS: { tab: GeneTab; base: string; label: string }[] = [
     { tab: "clingen", base: "clingen_validity", label: "ClinGen" },
     { tab: "orphanet", base: `orphanet_${lng.split("-")[0]}`, label: "Orphanet" },
@@ -95,13 +116,18 @@ export default function HealthPage() {
       if (tab === "clinvar") return all.findings.some((f) => f.genes.includes(g)) || all.classic.some((c) => c.gene.split("/").includes(g));
       if (tab === "alphamissense") return all.predictions.some((p) => p.source === "alpha_missense" && p.genes.includes(g));
       if (tab === "cadd") return all.predictions.some((p) => p.source === "cadd" && p.genes.includes(g));
+      if (tab === "gencc") return !!all.gencc?.genes.some((x) => x.symbol === g);
+      if (tab === "actionability") return !!all.actionability?.genes.some((x) => x.symbol === g);
       return genesFor(tab as GeneTab, all.genes).some((x) => x.symbol === g);
     };
     const tabs = [
       { tab: "clinvar", label: "ClinVar" },
       { tab: "alphamissense", label: "AlphaMissense" },
       { tab: "cadd", label: "CADD" },
-      ...GENE_TABS.map((g) => ({ tab: g.tab as string, label: g.label })),
+      ...GENE_TABS.slice(0, 1).map((g) => ({ tab: g.tab as string, label: g.label })),
+      { tab: "gencc", label: "GenCC" },
+      { tab: "actionability", label: "ClinGen Actionability" },
+      ...GENE_TABS.slice(1).map((g) => ({ tab: g.tab as string, label: g.label })),
     ];
     return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -126,7 +152,7 @@ export default function HealthPage() {
   }, [health, t]);
   const orphanetBase = health?.orphanet_available ? bases.find((b) => b.source.id === health.orphanet_available) : undefined;
   const suffix = build === "GRCh38" ? "grch38" : "grch37";
-  const optionalIds = ["thousand_genomes", "gnomad_exomes", `alphamissense_${suffix}`, `cadd_${suffix}`, `genes_${suffix}`, "imputation_panel"];
+  const optionalIds = ["gencc", "clingen_actionability", "thousand_genomes", "gnomad_exomes", `alphamissense_${suffix}`, `cadd_${suffix}`, `genes_${suffix}`, "imputation_panel"];
   // Files on another build need the position equivalences to use the GRCh37 databases.
   if (build === "GRCh36") optionalIds.push("liftover_grch36");
   if (build === "GRCh38") optionalIds.push("liftover_grch38");
@@ -162,7 +188,13 @@ export default function HealthPage() {
 
       {health && (
         <>
-          <SearchBox value={query} onChange={setQuery} placeholder={t("health.search")} />
+          <div className="no-print flex flex-wrap items-center justify-end gap-4">
+            <label className="flex items-center gap-2 text-sm" title={t("health.acmg_only_help")}>
+              <Switch checked={acmgOnly} onCheckedChange={setAcmgOnly} />
+              {t("health.acmg_only")} <Count n={acmgSet.size} />
+            </label>
+            <SearchBox value={query} onChange={setQuery} placeholder={t("health.search")} />
+          </div>
           <FollowBanner gene={followed} onStop={() => setFollowed(null)} />
           <FollowContext.Provider value={followApi}>
           <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
@@ -172,11 +204,14 @@ export default function HealthPage() {
                 ["clinvar", "ClinVar", findings.length + classic.length],
                 ["alphamissense", "AlphaMissense", predictionsShown.filter((p) => p.source === "alpha_missense").length],
                 ["cadd", "CADD", predictionsShown.filter((p) => p.source === "cadd").length],
-                ...GENE_TABS.map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
+                ...GENE_TABS.slice(0, 1).map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
+                ["gencc", "GenCC", genccShown.length],
+                ["actionability", "ClinGen Actionability", actionShown.length],
+                ...GENE_TABS.slice(1).map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
               ].map(([tab, label, n]) => (
-                <TabsTrigger key={tab} value={tab as string} className={followed && !n ? "opacity-50" : undefined}>
+                <TabsTrigger key={tab} value={tab as string} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
                   <Hl on={!!followed && Number(n) > 0}>{label}</Hl>
-                  {followed && <Count n={Number(n)} />}
+                  {(followed || acmgOnly) && <Count n={Number(n)} />}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -267,6 +302,19 @@ export default function HealthPage() {
                 </TabsContent>
               );
             })}
+            <TabsContent value="gencc" className="space-y-3">
+              <GenccTab
+                section={health.gencc}
+                genes={genccShown}
+                geneInfos={health.genes}
+                interpretations={interpretations}
+                acmg={acmgSet}
+                followed={followed}
+              />
+            </TabsContent>
+            <TabsContent value="actionability" className="space-y-3">
+              <ActionabilityTab section={health.actionability} genes={actionShown} acmg={acmgSet} followed={followed} />
+            </TabsContent>
             {GENE_TABS.map(({ tab, base: baseId }) => {
               const base = bases.find((b) => b.source.id === baseId);
               const list = genesFor(tab, geneList);
@@ -311,7 +359,7 @@ export default function HealthPage() {
             })}
           </Tabs>
           {/* The printed report: the whole analysis, database by database, whatever tab is open. */}
-          {printing && <PrintReport health={health} interpretations={interpretations} geneTabs={GENE_TABS} />}
+          {printing && <PrintReport health={health} interpretations={interpretations} geneTabs={GENE_TABS} acmg={acmgSet} />}
           </FollowContext.Provider>
           <Fold title={t("health.coverage_title")}>
             <CardHeader>
@@ -529,10 +577,12 @@ function PrintReport({
   health,
   interpretations,
   geneTabs,
+  acmg,
 }: {
   health: HealthReport;
   interpretations: Map<string, { interpretation: string; zygosity: string; label: string }>;
   geneTabs: { tab: GeneTab; base: string; label: string }[];
+  acmg: Set<string>;
 }) {
   const { t } = useTranslation();
   const order = (f: Finding) => (DISEASE.includes(f.category) ? 0 : 10) + INTERPRETATION_ORDER.indexOf(f.interpretation);
@@ -599,38 +649,49 @@ function PrintReport({
           </React.Fragment>
         );
       })}
-      {geneTabs.map(({ tab, label }) => {
-        const list = genesFor(tab, health.genes);
-        const used = health.bases_used.some((b) => family(b.id) === family(geneTabs.find((g) => g.tab === tab)!.base));
-        return (
-          <React.Fragment key={tab}>
-            {section(
-              label,
-              t(`base_tab.${tab}`),
-              !used ? (
-                <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
-              ) : tab === "clingen" ? (
-                <>
-                  {CLINGEN_LEVELS.map((lv) => {
-                    const genes = list.filter((g) => g.clingen.some((c) => c.classification === lv));
-                    return sub(
-                      t(`clingen_tab.${lv}`),
-                      genes.length,
-                      genes.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} level={lv} onFollow={() => {}} interpretations={interpretations} />),
-                    );
-                  })}
-                </>
-              ) : list.length === 0 ? (
-                <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p>
-              ) : (
-                list.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} onFollow={() => {}} interpretations={interpretations} />)
-              ),
-            )}
-          </React.Fragment>
-        );
-      })}
+      {geneTabs.slice(0, 1).map(geneSection)}
+      <GeneBasesPrint
+        gencc={health.gencc}
+        actionability={health.actionability}
+        geneInfos={health.genes}
+        interpretations={interpretations}
+        acmg={acmg}
+        section={section}
+      />
+      {geneTabs.slice(1).map(geneSection)}
     </div>
   );
+  // One database that describes genes (ClinGen, Orphanet, frequencies, positions).
+  function geneSection({ tab, label }: { tab: GeneTab; label: string }) {
+    const list = genesFor(tab, health.genes);
+    const used = health.bases_used.some((b) => family(b.id) === family(geneTabs.find((g) => g.tab === tab)!.base));
+    return (
+      <React.Fragment key={tab}>
+        {section(
+          label,
+          t(`base_tab.${tab}`),
+          !used ? (
+            <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+          ) : tab === "clingen" ? (
+            <>
+              {CLINGEN_LEVELS.map((lv) => {
+                const genes = list.filter((g) => g.clingen.some((c) => c.classification === lv));
+                return sub(
+                  t(`clingen_tab.${lv}`),
+                  genes.length,
+                  genes.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} level={lv} onFollow={() => {}} interpretations={interpretations} />),
+                );
+              })}
+            </>
+          ) : list.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p>
+          ) : (
+            list.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} onFollow={() => {}} interpretations={interpretations} />)
+          ),
+        )}
+      </React.Fragment>
+    );
+  }
 }
 
 
