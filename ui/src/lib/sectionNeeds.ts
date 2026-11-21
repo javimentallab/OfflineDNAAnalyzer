@@ -55,6 +55,9 @@ export function sectionNeeds(section: Section, bases: BaseView[], build: Build |
       return all(["phylotree"]);
     case "traits":
     case "extras":
+    // Family and partner needs other people's files rather than databases (it is not in
+    // ALL_SECTIONS: "Analyse everything" leaves it out).
+    case "family":
       return null;
   }
 }

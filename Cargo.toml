@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/dna-core", "crates/dna-db", "crates/dna-health", "crates/dna-impute", "src-tauri", "crates/dna-polygenic", "crates/dna-extras", "crates/dna-archaic", "crates/dna-traits", "crates/dna-haplo", "crates/dna-ancient", "crates/dna-ancestry", "crates/dna-history", "crates/dna-seq"]
+members = ["crates/dna-core", "crates/dna-db", "crates/dna-health", "crates/dna-impute", "src-tauri", "crates/dna-polygenic", "crates/dna-extras", "crates/dna-archaic", "crates/dna-traits", "crates/dna-haplo", "crates/dna-ancient", "crates/dna-ancestry", "crates/dna-history", "crates/dna-seq", "crates/dna-family"]
 
 [workspace.package]
 version = "0.1.0"
@@ -23,6 +23,7 @@ dna-ancient = { path = "crates/dna-ancient" }
 dna-ancestry = { path = "crates/dna-ancestry" }
 dna-history = { path = "crates/dna-history" }
 dna-seq = { path = "crates/dna-seq" }
+dna-family = { path = "crates/dna-family" }
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = "=1.0.154"
 thiserror = "=2.0.21"

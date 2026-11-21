@@ -22,9 +22,9 @@ export function visibleBases(bases: BaseView[], lang: string): BaseView[] {
 
 const KINDS = ["clinical", "genes_diseases", "pharmacogenomics", "frequencies", "predictions", "genome_reference", "imputation", "polygenic_scores", "archaic", "associations", "populations", "ancient_genomes", "haplogroups"];
 /// Every analysis of the program, in menu order.
-export const SECTIONS = ["health", "drugs", "polygenic", "traits", "ancestry", "ancient", "history", "archaic", "haplogroups", "extras"];
+export const SECTIONS = ["health", "drugs", "polygenic", "traits", "ancestry", "ancient", "history", "archaic", "haplogroups", "extras", "family"];
 /// Analyses already available: all of them.
-const READY = ["health", "drugs", "polygenic", "extras", "archaic", "traits", "haplogroups", "ancient", "ancestry", "history"];
+const READY = ["health", "drugs", "polygenic", "extras", "archaic", "traits", "haplogroups", "ancient", "ancestry", "history", "family"];
 /// Folders of the filter: every analysis plus the imputation panel.
 const FOLDERS = [...SECTIONS, "imputation"];
 

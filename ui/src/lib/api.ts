@@ -106,6 +106,8 @@ export interface SavedAnalysis {
   changes?: Partial<Record<string, import("@/lib/changes").SectionChanges>>;
   /// Reference region chosen in History and Ancient populations (missing: none chosen).
   region?: { region: string; base: string | null } | null;
+  /// Family and partner: the other people's files (where they are) and the results. Missing in older saves.
+  family?: import("@/lib/familyApi").SavedFamily;
 }
 
 export interface Settings {
