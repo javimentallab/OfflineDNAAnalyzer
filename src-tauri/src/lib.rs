@@ -12,6 +12,7 @@ use std::sync::{Arc, Mutex};
 use tauri::{AppHandle, Emitter, Manager, State};
 
 mod vault;
+mod seq;
 
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(default)]
@@ -223,31 +224,44 @@ struct Opened {
     /// Where it is, to open it again when the analysis is kept.
     path: String,
     summary: Summary,
+    /// BAM, CRAM or mitochondrial FASTA: what it covers.
+    sequencing: Option<dna_seq::SeqInfo>,
+    /// The reference FASTA given for a CRAM.
+    reference: Option<String>,
 }
 
+/// `reference`: the FASTA a CRAM was made with, when it asks for it.
 #[tauri::command]
-async fn open_dna(st: State<'_, AppState>, path: String) -> R<Opened> {
+async fn open_dna(app: AppHandle, st: State<'_, AppState>, sq: State<'_, seq::SeqState>, path: String, reference: Option<String>) -> R<Opened> {
     let p = PathBuf::from(&path);
-    let g = tauri::async_runtime::spawn_blocking(move || Genome::open(&p))
-        .await
-        .map_err(|e| UiError::new("read", e))?
-        .map_err(|e| match e {
-            dna_core::ReadError::UnknownFormat => UiError::new("unknown_format", e),
-            dna_core::ReadError::NoGenotypes => UiError::new("no_genotypes", e),
-            _ => UiError::new("read", e),
-        })?;
+    let (g, sequencing) = match seq::open(&app, &sq, st.store(), &p, reference.as_ref().map(PathBuf::from)).await? {
+        Some((g, info)) => (g, Some(info)),
+        None => {
+            seq::forget(&sq);
+            let g = tauri::async_runtime::spawn_blocking(move || Genome::open(&p))
+                .await
+                .map_err(|e| UiError::new("read", e))?
+                .map_err(|e| match e {
+                    dna_core::ReadError::UnknownFormat => UiError::new("unknown_format", e),
+                    dna_core::ReadError::NoGenotypes => UiError::new("no_genotypes", e),
+                    _ => UiError::new("read", e),
+                })?;
+            (g, None)
+        }
+    };
     let summary = g.summary();
     let file_name = Path::new(&path).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     *st.genome.lock().unwrap() = Some(Arc::new(g));
     *st.imputed.lock().unwrap() = None;
     *st.imputed_found.lock().unwrap() = None;
     *st.file_name.lock().unwrap() = Some(file_name.clone());
-    Ok(Opened { file_name, path, summary })
+    Ok(Opened { file_name, path, summary, sequencing, reference })
 }
 
 /// Forget the file: nothing about it stays in memory.
 #[tauri::command]
-fn close_dna(st: State<AppState>) {
+fn close_dna(st: State<AppState>, sq: State<seq::SeqState>) {
+    seq::forget(&sq);
     st.forget_saved();
     *st.genome.lock().unwrap() = None;
     *st.imputed.lock().unwrap() = None;
@@ -924,6 +938,7 @@ pub fn run() {
                 relative: Mutex::new(None),
             });
             app.manage(vault::Vault::default());
+            app.manage(seq::SeqState::default());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -943,6 +958,7 @@ pub fn run() {
             set_data_dir,
             open_dna,
             close_dna,
+            seq::cancel_open,
             list_bases,
             check_updates,
             install_base,

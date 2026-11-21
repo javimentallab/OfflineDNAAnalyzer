@@ -39,7 +39,7 @@
     "title": "Abre tu fichero de ADN en bruto",
     "subtitle": "El fichero que descargaste de la empresa de tu test de ADN, tal cual: no hace falta descomprimirlo.",
     "drop": "Suelta el fichero aquí",
-    "formats": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, LivingDNA o VCF; normal, .gz o .zip",
+    "formats": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, LivingDNA o VCF; normal, .gz o .zip. También genomas secuenciados (BAM, CRAM) y secuencias mitocondriales completas (FASTA).",
     "choose": "Elegir fichero",
     "reading": "Leyendo…",
     "in_memory": "Se guarda solo en memoria mientras el programa está abierto.",
@@ -112,7 +112,10 @@
     "FamilyTreeDna": "FamilyTreeDNA",
     "LivingDna": "LivingDNA",
     "Vcf": "VCF",
-    "Generic": "Tabla genérica"
+    "Generic": "Tabla genérica",
+    "Bam": "BAM (secuenciación)",
+    "Cram": "CRAM (secuenciación)",
+    "MtFasta": "Secuencia mitocondrial (FASTA)"
   },
   "sex": {
     "Female": "XX",
@@ -340,7 +343,17 @@
     "password_short": "La contraseña es demasiado corta.",
     "vault_kdf": "No se ha podido cifrar (falta memoria).",
     "vault_locked": "El análisis guardado está bloqueado: escribe antes tu contraseña.",
-    "vault_unlocked": "Ya está protegido con contraseña."
+    "vault_unlocked": "Ya está protegido con contraseña.",
+    "seq_not_sorted": "El BAM o CRAM no está ordenado por posición: ordénalo (por ejemplo, con samtools sort) y vuelve a abrirlo.",
+    "seq_unknown_build": "El genoma de referencia del fichero no es GRCh37 ni GRCh38.",
+    "seq_needs_reference": "Este CRAM necesita el FASTA de referencia con el que se hizo.",
+    "seq_reference_mismatch": "El FASTA elegido no es el genoma de referencia con el que se hizo este CRAM.",
+    "seq_reference_compressed": "El FASTA comprimido necesita su .fai y su .gzi al lado (bgzip y samtools faidx). También vale sin comprimir.",
+    "seq_no_sites": "No hay posiciones que leer: instala primero las bases de datos de los apartados.",
+    "seq_no_chromosomes": "El fichero no tiene ninguno de los cromosomas que lee el programa (1 a 22, X, Y, mitocondria).",
+    "mt_fasta_several": "El FASTA tiene varias secuencias: debe tener solo la mitocondria de una persona.",
+    "mt_fasta_not_mt": "El FASTA no es una secuencia mitocondrial completa (no tiene unas 16 569 bases).",
+    "mt_fasta_no_alignment": "La secuencia no se parece a la mitocondria de referencia (rCRS)."
   },
   "classic_generic": {
     "not_tested": "Tu fichero no incluye este marcador.",
@@ -1123,6 +1136,16 @@
       "title": "Novedades desde el último análisis",
       "body": "Las bases de datos se actualizan: ClinVar, por ejemplo, cada mes. Con cada versión, algunas variantes cambian de clasificación (una de significado incierto pasa a patógena, o una patógena a benigna), cambia lo que se sabe de ellas y, con ello, lo que el programa dice de tu fichero.\n\nCuando actualizas una base, el programa no repite nada por su cuenta: el botón «Analizar» se resalta y tú decides cuándo. Al volver a analizar un apartado, compara el resultado nuevo con el anterior y te enseña solo lo que cambia para ti: los resultados reclasificados (con su fiabilidad, tipo de resultado o nivel de antes y de ahora), los nuevos y los que ya no salen, junto con la versión antigua y la nueva de cada base. Solo se comparan análisis del mismo tipo (con o sin imputación).",
       "example": "En Salud, debajo del título, tras actualizar ClinVar y pulsar «Analizar»: «Reclasificados: BRCA2 · Con dudas · Patógena · 1 estrella → Fiable · Patógena · 2 estrellas»."
+    },
+    "sequencing_files": {
+      "title": "Ficheros de secuenciación: BAM, CRAM y FASTA",
+      "body": "Un chip lee unas cuantas posiciones fijas. La secuenciación lee el ADN entero en trocitos de unas 150 letras, llamados lecturas, y luego un programa coloca cada lectura en su sitio del genoma de referencia. El resultado es un BAM; un CRAM es lo mismo, más comprimido, y guarda solo en qué se diferencian las lecturas de la referencia, por eso necesita ese mismo genoma de referencia (un fichero FASTA) para leerse.\n\nEl programa no busca todas las variantes de esos ficheros: mira en las posiciones que usan sus apartados qué dicen las lecturas que pasan por ellas, y decide el genotipo solo cuando está claro. Un FASTA de la mitocondria es su secuencia completa, letra a letra; el programa la compara con la secuencia de referencia de la mitocondria (rCRS) y solo sirve para lo mitocondrial.",
+      "example": "«Alineamiento de secuenciación: … lee las 1 200 000 posiciones que miran sus apartados»."
+    },
+    "read_depth": {
+      "title": "Profundidad de lectura",
+      "body": "Es cuántas lecturas pasan por una posición. Un genoma «a 30x» tiene unas 30 lecturas en cada posición: si la mitad dicen A y la otra mitad G, tienes una copia de cada; si todas dicen A, tienes dos A.\n\nCon pocas lecturas no se puede distinguir: con tres lecturas que dicen A, podrías tener una G que no ha salido por azar. Por eso el programa pide al menos 8 lecturas buenas y que el genotipo esté claro; si no, deja la posición sin leer en lugar de suponer nada.",
+      "example": "«Profundidad media: 32,4×»."
     }
   },
   "crash": {
@@ -3916,5 +3939,45 @@
     "to_bases": "Ir a Bases de datos",
     "finished": "Terminado. Pulsa un apartado para ver sus resultados.",
     "stopped": "Cancelado: el apartado que se estaba analizando ha terminado (una imputación en curso se para en el acto) y los demás no se han empezado."
+  },
+  "seq": {
+    "progress": "Leyendo las lecturas: {{done}} de {{total}} posiciones",
+    "cancel": "Cancelar",
+    "needs_reference": "Este CRAM guarda las lecturas como diferencias con el genoma de referencia con el que se hizo y no lo lleva dentro. Elige ese mismo fichero FASTA (el laboratorio suele decir cuál es; por ejemplo, GRCh38_full_analysis_set_plus_decoy_hla.fa o hs37d5.fa). Sin comprimir, o comprimido con bgzip y con su .fai y su .gzi al lado.",
+    "choose_reference": "Elegir el FASTA de referencia",
+    "kind_alignment": "Alineamiento de secuenciación: las lecturas del secuenciador colocadas sobre el genoma de referencia. El programa no busca todas las variantes del genoma: lee las {{sites}} posiciones que miran sus apartados (ClinVar, CPIC, rasgos, puntuaciones poligénicas, poblaciones antiguas, cromosoma Y) y la mitocondria entera, y decide el genotipo solo donde hay lecturas suficientes y claras. Donde no, la posición queda sin leer; nunca se da por igual a la referencia.",
+    "not_covered": "Lo que todavía no hace: buscar variantes fuera de esas posiciones, leer inserciones y deleciones, y leer genes difíciles como CYP2D6 o HLA.",
+    "kind_fasta": "Secuencia mitocondrial completa, comparada con la secuencia de referencia de la mitocondria (rCRS). Solo dice algo de tu mitocondria: sirve para el haplogrupo mitocondrial (Haplogrupos) y para las variantes mitocondriales de Salud. No dice nada de los demás cromosomas, del sexo ni del cromosoma Y.",
+    "called": "Posiciones leídas",
+    "depth": "Profundidad media",
+    "reads": "Lecturas usadas",
+    "whole_genome": "Genoma completo",
+    "index": "Índice",
+    "reference": "FASTA de referencia",
+    "time": "Tiempo de lectura",
+    "seconds": "{{n}} s",
+    "yes": "Sí",
+    "no": "No",
+    "mt_length": "Longitud de la secuencia",
+    "mt_identity": "Igual al rCRS",
+    "mt_mixed": "Posiciones con dos bases",
+    "mt_unreadable": "Posiciones sin leer",
+    "mt_differences": "Diferencias con el rCRS ({{n}})",
+    "chrom_title": "{{called}} de {{sites}} posiciones leídas",
+    "build_rcrs": "rCRS (mitocondria)",
+    "warn": {
+      "low_depth": "Profundidad baja (menos de 10 lecturas de media): muchas posiciones quedan sin leer, a propósito.",
+      "partial": "El fichero no cubre el genoma entero (solo algunas regiones o cromosomas): los apartados ven solo esa parte.",
+      "no_index": "No había índice (.bai, .csi o .crai) al lado del fichero: se ha leído entero, de principio a fin, más despacio.",
+      "mt_yoruba": "La mitocondria viene numerada sobre la secuencia antigua de hg19 (chrM de 16 571 bases); Haplogrupos la vuelve a numerar.",
+      "no_autosomes": "El fichero no tiene lecturas en los cromosomas 1 a 22.",
+      "no_mt": "El fichero no trae la mitocondria.",
+      "needs_base": "Algunas posiciones están guardadas en el otro genoma de referencia: instala «{{base}}» en Bases de datos y vuelve a abrir el fichero para leerlas también."
+    },
+    "no_data_title": "Este fichero no tiene datos para este apartado",
+    "no_data_fasta": "Una secuencia mitocondrial solo sirve para el haplogrupo mitocondrial y las variantes mitocondriales de Salud.",
+    "no_data_autosomes": "Este apartado necesita los cromosomas 1 a 22, y tu fichero no tiene lecturas en ellos.",
+    "no_data_haplo": "Los haplogrupos necesitan la mitocondria o el cromosoma Y, y tu fichero no tiene ninguno de los dos.",
+    "mt_only_health": "Tu fichero solo tiene la mitocondria: aquí solo pueden salir variantes mitocondriales."
   }
 }

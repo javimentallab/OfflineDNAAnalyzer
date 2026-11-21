@@ -306,7 +306,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         if (saved?.opened && saved.version === 1) {
           let o: Opened;
           try {
-            o = await api.openDna(saved.opened.path);
+            o = await api.openDna(saved.opened.path, saved.opened.reference);
           } catch {
             o = { ...saved.opened, missing: true };
           }

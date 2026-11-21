@@ -11,7 +11,7 @@ pub mod genomes;
 pub mod reference;
 pub mod sprime;
 
-use dna_core::{Format, Genome};
+use dna_core::Genome;
 use dna_db::Store;
 use serde::Serialize;
 use sprime::{Class, Read, Sprime};
@@ -421,7 +421,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<ArchaicReport, A
     }
     Ok(ArchaicReport {
         sprime_version: store.installed("sprime").map(|i| i.version).unwrap_or_default(),
-        chip: g.format != Format::Vcf,
+        chip: g.format.is_chip(),
         lifted: calls.lifted,
         imputed_positions: g.imputed_count() as u64,
         estimates,

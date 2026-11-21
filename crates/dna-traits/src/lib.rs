@@ -14,7 +14,7 @@ mod tests;
 mod blood_tests;
 
 pub use dna_health::classic::Reliability;
-use dna_core::{Build, Format, Genome, Sex};
+use dna_core::{Build, Genome, Sex};
 use dna_db::Store;
 use dna_health::genes::{GeneInfo, GeneVariant};
 use dna_health::BaseUse;
@@ -102,7 +102,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, Tr
         }
     }
     Ok(TraitsReport {
-        chip: g.format != Format::Vcf,
+        chip: g.format.is_chip(),
         build: g.build,
         sex: g.sex,
         imputed_positions: g.imputed_count() as u64,

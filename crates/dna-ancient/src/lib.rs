@@ -18,7 +18,7 @@ pub mod periods;
 pub mod qpadm;
 
 use calls::Calls;
-use dna_core::{Format, Genome};
+use dna_core::Genome;
 use dna_db::aadr::{Aadr, Sample};
 use dna_db::aadr_pca::{Coords, K};
 use dna_db::Store;
@@ -728,7 +728,7 @@ pub fn analyse_excluding(g: &Genome, store: &Store, exclude: Option<&str>, cance
     }
     Ok(AncientReport {
         aadr_version: store.installed(AADR).map(|i| i.version).unwrap_or_default(),
-        chip: g.format != Format::Vcf,
+        chip: g.format.is_chip(),
         lifted: calls.lifted,
         imputed_positions: g.imputed_count() as u64,
         models,

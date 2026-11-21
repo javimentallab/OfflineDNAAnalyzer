@@ -13,6 +13,7 @@ pub mod kg;
 pub mod mt;
 pub mod origins;
 pub mod tree;
+pub mod seq_sites;
 pub mod y;
 
 use dna_core::{Allele, Build, Chrom, Format, Genome, Genotype, Sex};
@@ -352,7 +353,9 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HaploReport, Hap
         for (p, b) in mt_tree.rcrs() {
             mt_calls.entry(p).or_insert(b);
         }
-    } else {
+    } else if !g.format.is_sequencing() {
+        // Sequencing reads (BAM, CRAM, mitochondrial FASTA) are always on the forward
+        // strand: only chips can have it turned.
         coverage.mt_turned = mt_tree.resolve_strand(&mut mt_calls);
     }
     let mut mt = mt::analyse(&mt_tree, &mt_calls, &origins);
@@ -386,7 +389,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HaploReport, Hap
     if aadr.is_some() {
         bases_used.push(BaseUse { id: ancient::BASE.into(), version: aadr.as_ref().map(|a| a.version.clone()).unwrap_or_default() });
     }
-    Ok(HaploReport { chip: g.format != Format::Vcf, sex: g.sex, build: g.build, lifted, mt, y, y_markers, coverage, bases_used, aadr, kg })
+    Ok(HaploReport { chip: g.format.is_chip(), sex: g.sex, build: g.build, lifted, mt, y, y_markers, coverage, bases_used, aadr, kg })
 }
 
 #[cfg(test)]

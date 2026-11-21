@@ -4,7 +4,7 @@
 use crate::classic::Reliability;
 use crate::findings::{Curation, GeneDisease, Inheritance, Interpretation, Reason, Zygosity};
 use crate::names::{ConditionName, Namer};
-use dna_core::{Allele, Build, Chrom, Format, Genome, Genotype};
+use dna_core::{Allele, Build, Chrom, Genome, Genotype};
 use dna_db::postable::{code_base, Record};
 use dna_db::Store;
 use serde::Serialize;
@@ -173,7 +173,7 @@ pub fn predictions(
     clinvar_seen: &HashSet<(String, u32, String)>,
     interpret: &dyn Fn(bool, &[String], Zygosity) -> Interpretation,
 ) -> Predictions {
-    let chip = g.format != Format::Vcf;
+    let chip = g.format.is_chip();
     let dgenes = disease_genes(inh);
     let mut out = Predictions { items: vec![], alphamissense: Default::default(), cadd: Default::default() };
     let pick = |base: &str| -> Option<(String, Build)> {

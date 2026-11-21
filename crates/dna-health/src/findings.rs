@@ -2,7 +2,7 @@
 
 use crate::classic::Reliability;
 use crate::names::{ConditionName, Namer};
-use dna_core::{Allele, Build, Chrom, Format, Genome, Genotype, Variant};
+use dna_core::{Allele, Build, Chrom, Genome, Genotype, Variant};
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
 
@@ -256,7 +256,7 @@ pub fn match_rows(
     opt: &MatchOptions,
 ) -> (Vec<Finding>, Coverage) {
     let same_build = g.build == opt.db_build;
-    let chip = g.format != Format::Vcf;
+    let chip = g.format.is_chip();
     let mut cov = Coverage::default();
     let mut out = Vec::new();
     let mut indel_genes: HashSet<String> = HashSet::new();
