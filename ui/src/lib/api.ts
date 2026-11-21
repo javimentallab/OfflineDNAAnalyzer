@@ -62,6 +62,8 @@ export interface SavedAnalysis {
   ancestryMode?: "normal" | "imputed";
   /// Missing in the analyses saved before "Your traits in history".
   history?: HistoryReport | null;
+  /// Reference region chosen in History and Ancient populations (missing: none chosen).
+  region?: { region: string; base: string | null } | null;
 }
 
 export interface Settings {
@@ -1532,6 +1534,8 @@ export interface HistoryCarrier {
   /// Calendar year, negative = BC.
   year: number;
   copies: number;
+  /// Positions of the AADR set read in this person (missing in older reports).
+  snps?: number;
 }
 
 /// One region (or "world") for one variant.
@@ -1540,6 +1544,12 @@ export interface HistoryRegionSummary {
   n: number;
   epochs: number;
   first: HistoryCarrier | null;
+  /// Oldest carrier confirmed by another one (provisional criterion); missing in older reports.
+  first_confirmed?: HistoryCarrier | null;
+  /// Carriers in the window that starts at `first_confirmed`.
+  first_carriers?: number;
+  /// People of the region with the allele.
+  carriers?: number;
   common_from: string | null;
   reliability: Reliability;
   reasons: string[];

@@ -9,19 +9,20 @@ import { formatPercent } from "@/lib/utils";
 
 export type RegionChoice = (typeof WORLD_REGIONS)[number]["id"] | "world";
 
-/// The reference region: the one from your Ancestry until you choose another (the choice is
-/// forgotten when Ancestry gives a different region, e.g. with another file).
+/// The reference region: the one from your Ancestry until you choose another. The choice is
+/// kept in the app state (the same for every page, and saved with the analysis); it lapses
+/// when Ancestry gives a different region, e.g. with another file. Choosing analyses nothing.
 export function useReferenceRegion(): { region: RegionChoice; auto: ReferenceRegion | null; chosen: boolean; setRegion: (r: RegionChoice) => void } {
-  const { ancestry } = useApp();
+  const { ancestry, regionChoice: choice, setRegionChoice } = useApp();
   const auto = React.useMemo(() => regionFromAncestry(ancestry), [ancestry]);
-  const [choice, setChoice] = React.useState<{ region: RegionChoice; base: string | null } | null>(null);
   const base = auto?.region ?? null;
-  const chosen = choice !== null && choice.base === base;
+  const known = choice !== null && (choice.region === "world" || WORLD_REGIONS.some((r) => r.id === choice.region));
+  const chosen = known && choice.base === base;
   return {
-    region: chosen ? choice.region : (base ?? "world"),
+    region: chosen ? (choice.region as RegionChoice) : (base ?? "world"),
     auto,
     chosen,
-    setRegion: (r) => setChoice({ region: r, base }),
+    setRegion: (r) => setRegionChoice({ region: r, base }),
   };
 }
 

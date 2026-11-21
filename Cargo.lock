@@ -1005,10 +1005,13 @@ dependencies = [
 name = "dna-history"
 version = "0.1.0"
 dependencies = [
+ "dna-ancient",
  "dna-archaic",
  "dna-core",
  "dna-db",
  "dna-health",
+ "dna-impute",
+ "dna-polygenic",
  "dna-traits",
  "serde",
  "serde_json",

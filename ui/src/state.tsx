@@ -9,6 +9,13 @@ import type { AncestryReport, AncientReport, ArchaicReport, HaploReport, History
 
 export type Mode = "normal" | "imputed";
 
+/// A reference region chosen by the person, and the region of their Ancestry it was chosen
+/// against (a different Ancestry region makes the choice lapse).
+export interface RegionChoiceState {
+  region: string;
+  base: string | null;
+}
+
 /// Sections whose reference region comes from your Ancestry: Ancestry is analysed before them.
 export const NEEDS_ANCESTRY: readonly Section[] = ["history", "ancient"];
 /// An analysis that failed: error code and technical detail.
@@ -46,6 +53,10 @@ interface AppState {
   ancestryMode: Mode;
   history: HistoryReport | null;
   setHistory: (d: HistoryReport | null) => void;
+  /// Reference region chosen in Your traits in history and Ancient populations (null = the
+  /// one of your Ancestry); kept across pages and with the saved analysis.
+  regionChoice: RegionChoiceState | null;
+  setRegionChoice: (c: RegionChoiceState | null) => void;
   /// Kind of analysis wanted on the Health page.
   healthMode: "normal" | "imputed";
   setHealthMode: (m: "normal" | "imputed") => void;
@@ -103,6 +114,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [ancestry, setAncestry] = React.useState<AncestryReport | null>(null);
   const [ancestryMode, setAncestryMode] = React.useState<Mode>("normal");
   const [history, setHistory] = React.useState<HistoryReport | null>(null);
+  const [regionChoice, setRegionChoice] = React.useState<RegionChoiceState | null>(null);
   const [healthMode, setHealthMode] = React.useState<"normal" | "imputed">("normal");
   const [running, setRunning] = React.useState<Partial<Record<Section, Mode>>>({});
   const [waitingAncestry, setWaitingAncestry] = React.useState<Partial<Record<Section, true>>>({});
@@ -144,6 +156,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setAncestry(null);
     setAncestryMode("normal");
     setHistory(null);
+    setRegionChoice(null);
     setHealthMode("normal");
     setAnalysisErrors({});
     setExtras(null);
@@ -286,6 +299,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           setAncestry(saved.ancestry ?? null);
           setAncestryMode(saved.ancestryMode ?? "normal");
           setHistory(saved.history ?? null);
+          setRegionChoice(saved.region ?? null);
           setHealthMode(saved.healthMode ?? "normal");
           setExtras(saved.extras ?? null);
           setExtrasMode(saved.extrasMode ?? "normal");
@@ -315,10 +329,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     if (!restored.current || !settings?.keep_analysis || !opened) return;
     const id = window.setTimeout(() => {
-      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history }).catch(() => {});
+      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history, region: regionChoice }).catch(() => {});
     }, 800);
     return () => window.clearTimeout(id);
-  }, [settings?.keep_analysis, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history]);
+  }, [settings?.keep_analysis, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history, regionChoice]);
 
   const forgetAnalysis = React.useCallback(async () => {
     await api.clearAnalysis();
@@ -332,6 +346,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setAncestry(null);
     setAncestryMode("normal");
     setHistory(null);
+    setRegionChoice(null);
     setHealthMode("normal");
     setExtras(null);
   }, []);
@@ -364,6 +379,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     ancestryMode,
     history,
     setHistory,
+    regionChoice,
+    setRegionChoice,
     healthMode,
     setHealthMode,
     forgetAnalysis,

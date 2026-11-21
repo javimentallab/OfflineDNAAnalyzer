@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink, Globe2 } from "lucide-react";
-import type { HistoryArrival, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Reliability } from "@/lib/api";
+import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
@@ -402,6 +402,51 @@ function epochById(report: HistoryReport, id: string | null | undefined): Histor
   return report.epochs.find((e) => e.id === id);
 }
 
+/// "First genome with the allele", provisional criterion (`FIRST_*` in crates/dna-history
+/// ancient.rs): only people with enough positions read, and only when another one of the region
+/// carries the allele within the following years. Reports made before it have only the oldest
+/// carrier (`rule` false).
+const FIRST_MIN_SNPS = 30000;
+const FIRST_WINDOW_YEARS = 1000;
+function firstOf(s: HistoryRegionSummary | null | undefined): { carrier: HistoryCarrier | null; rule: boolean } {
+  if (s && s.first_confirmed !== undefined) return { carrier: s.first_confirmed, rule: true };
+  return { carrier: s?.first ?? null, rule: false };
+}
+
+/// The lines of the AADR card about the first genome with the allele: the confirmed one, an
+/// older one left out, the rule, and the oldest of the whole world.
+function FirstLines({ s, world, region }: { s: HistoryRegionSummary | null; world: HistoryRegionSummary | null; region: string }) {
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
+  const name = regionName(region, t);
+  const y = (c: HistoryCarrier) => yearLabel(c.year, t, lng);
+  const { carrier: first, rule } = firstOf(s);
+  const wFirst = firstOf(world).carrier;
+  const lines: string[] = [];
+  if (!rule) {
+    if (first) lines.push(t("history.first_line", { region: name, id: first.id, group: first.group, year: y(first) }));
+  } else {
+    const window = formatNumber(FIRST_WINDOW_YEARS, lng);
+    const oldest = s?.first ?? null;
+    if (first) lines.push(t("history.first_confirmed_line", { region: name, id: first.id, group: first.group, year: y(first), window, n: formatNumber(s?.first_carriers ?? 0, lng), carriers: formatNumber(s?.carriers ?? 0, lng) }));
+    else if (oldest) lines.push(t("history.first_unconfirmed_line", { count: s?.carriers ?? 1, region: name, id: oldest.id, group: oldest.group, year: y(oldest), window }));
+    if (first && oldest && oldest.id !== first.id) lines.push(t("history.first_isolated_line", { id: oldest.id, group: oldest.group, year: y(oldest), window }));
+    if (oldest) lines.push(t("history.first_rule", { snps: formatNumber(FIRST_MIN_SNPS, lng), window }));
+  }
+  if (region !== WORLD && wFirst && wFirst.id !== first?.id) {
+    lines.push(t(rule ? "history.first_any_confirmed_line" : "history.first_any_line", { id: wFirst.id, group: wFirst.group, year: y(wFirst) }));
+  }
+  return (
+    <>
+      {lines.map((l) => (
+        <p key={l} className="text-xs text-muted-foreground">
+          {l}
+        </p>
+      ))}
+    </>
+  );
+}
+
 function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: HistoryReport; region: string; onGlobe: (id: string) => void }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
@@ -410,7 +455,7 @@ function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: H
   const world = summaryOf(v, WORLD);
   const name = regionName(region, t);
   const { from, to } = regionSpan(v, region);
-  const first = s?.first ?? null;
+  const { carrier: first, rule } = firstOf(s);
   const ep = (id: string) => epochName(epochById(report, id), t, lng);
   const headline =
     from && to && from !== to
@@ -438,7 +483,7 @@ function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: H
           zygosity: t(v.copies === 2 ? "history.zyg_two" : v.copies === 1 ? "history.zyg_one" : "history.zyg_none"),
           variant: variantText(v, lng),
           scoreLabel: t("history.col_first", { region: name }),
-          score: first ? `${first.group} · ${yearLabel(first.year, t, lng)}` : t("history.no_carrier"),
+          score: first ? `${first.group} · ${yearLabel(first.year, t, lng)}` : rule && s?.first ? t("history.no_confirmed") : t("history.no_carrier"),
         },
       ]}
       details={
@@ -446,10 +491,7 @@ function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: H
           <FrequencyChart v={v} report={report} region={region} />
           <RegionTable v={v} report={report} region={region} />
           {s?.common_from && <p className="text-xs">{t("history.common_from", { region: name, epoch: ep(s.common_from) })}</p>}
-          {first && <p className="text-xs text-muted-foreground">{t("history.first_line", { region: name, id: first.id, group: first.group, year: yearLabel(first.year, t, lng) })}</p>}
-          {region !== WORLD && world?.first && world.first.id !== first?.id && (
-            <p className="text-xs text-muted-foreground">{t("history.first_any_line", { id: world.first.id, group: world.first.group, year: yearLabel(world.first.year, t, lng) })}</p>
-          )}
+          <FirstLines s={s} world={world} region={region} />
           <p className="text-xs text-muted-foreground">
             {region === WORLD ? t("history.people_line_world", { total: formatNumber(a.total_n, lng) }) : t("history.people_line", { region: name, n: formatNumber(s?.n ?? 0, lng), total: formatNumber(a.total_n, lng) })}
           </p>
@@ -666,7 +708,8 @@ function StudyCard({ v, region, onGlobe }: { v: HistoryVariant; region: string; 
   const arrivals = v.arrivals ?? [];
   const here = arrivals.filter((a) => a.region === region);
   const others = arrivals.filter((a) => a.region !== region);
-  const first = summaryOf(v, region)?.first ?? null;
+  const { carrier: first, rule } = firstOf(summaryOf(v, region));
+  const anyCarrier = !!summaryOf(v, region)?.first;
   const score =
     region === WORLD
       ? arrivals.length
@@ -714,7 +757,13 @@ function StudyCard({ v, region, onGlobe }: { v: HistoryVariant; region: string; 
           {region !== WORLD && here.length === 0 && (
             <p className="text-xs">
               {t("history.arrival_from_aadr", { region: name })}{" "}
-              {first ? t("history.arrival_first", { id: first.id, group: first.group, year: yearLabel(first.year, t, lng) }) : v.aadr?.found ? t("history.arrival_no_carrier") : t("history.arrival_not_in_aadr")}
+              {first
+                ? t(rule ? "history.arrival_first_confirmed" : "history.arrival_first", { id: first.id, group: first.group, year: yearLabel(first.year, t, lng) })
+                : rule && anyCarrier
+                  ? t("history.arrival_unconfirmed")
+                  : v.aadr?.found
+                    ? t("history.arrival_no_carrier")
+                    : t("history.arrival_not_in_aadr")}
             </p>
           )}
           {(region === WORLD ? arrivals : others).length > 0 && (

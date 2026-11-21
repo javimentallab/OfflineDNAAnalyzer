@@ -17,6 +17,7 @@ import { useApp } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
+import { PRINT_CARDS, PrintRows } from "@/components/PrintRows";
 import { family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
@@ -930,9 +931,12 @@ function Coverage({ a, models }: { a: AncientReport; models: ShownModel[] }) {
 }
 
 /// The whole analysis, level by level, for printing or saving as PDF: the model shown in its
-/// level, every other model in short, then the groups and people of the whole world.
+/// level, every other model in short, then the groups and people of the whole world (the
+/// closest ones of each level as cards, the rest in short rows).
 function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: ShownModel[]; model: ShownModel | null; scale: { near: number; far: number } }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
+  const country = useCountryName();
   const sub = (title: string, count: number, children: React.ReactNode) => (
     <div className="space-y-2">
       <h3 className="text-base font-semibold">
@@ -961,13 +965,38 @@ function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: S
                   {comp && <ModelCard m={comp} />}
                   {ps.length > 1 && <Timeline people={ps} />}
                   {gs.length > 0 && <h4 className="font-semibold">{t("ancient.groups_title")}</h4>}
-                  {gs.map((g) => (
+                  {gs.slice(0, PRINT_CARDS).map((g) => (
                     <GroupCard key={g.group_id} g={g} region={null} total={a.coverage.groups} />
                   ))}
+                  <PrintRows
+                    title={t("ancient.print_rest_groups", { count: gs.length - PRINT_CARDS })}
+                    headers={[t("ancient.col_rank"), t("ancient.col_group"), t("ancient.col_dates"), t("ancient.distance"), t("ancient.people"), t("ancient.aadr_label")]}
+                    rows={gs.slice(PRINT_CARDS).map((g) => [
+                      formatNumber(g.rank, lng),
+                      groupTitle(g, t, country),
+                      g.date_from === g.date_to ? calendar(g.date_bp, t, lng) : `${calendar(g.date_from, t, lng)} – ${calendar(g.date_to, t, lng)}`,
+                      dist(g.distance, lng),
+                      formatNumber(g.people, lng),
+                      <span className="break-all font-mono">{g.group_id}</span>,
+                    ])}
+                  />
                   {ps.length > 0 && <h4 className="font-semibold">{t("ancient.people_title")}</h4>}
-                  {ps.map((p) => (
+                  {ps.slice(0, PRINT_CARDS).map((p) => (
                     <PersonCard key={p.genetic_id} p={p} region={null} scale={scale} total={a.coverage.people} />
                   ))}
+                  <PrintRows
+                    title={t("ancient.print_rest_people", { count: ps.length - PRINT_CARDS })}
+                    headers={[t("ancient.col_rank"), t("ancient.col_place"), t("ancient.col_dates"), t("ancient.distance"), t("ancient.snps"), t("ancient.sample"), t("ancient.aadr_label")]}
+                    rows={ps.slice(PRINT_CARDS).map((p) => [
+                      formatNumber(p.rank, lng),
+                      [p.locality, country(p.country_code, p.country)].filter(Boolean).join(", ") || "—",
+                      calendar(p.date_bp, t, lng),
+                      dist(p.distance, lng),
+                      formatNumber(p.snps, lng),
+                      <span className="break-all font-mono">{p.genetic_id}</span>,
+                      <span className="break-all font-mono">{p.group_id}</span>,
+                    ])}
+                  />
                 </>,
               )}
             </React.Fragment>
