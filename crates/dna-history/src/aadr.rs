@@ -67,7 +67,7 @@ impl AadrGenomes {
             .iter()
             .map(|&i| {
                 let s = &db.samples[i];
-                AncientSample { id: s.genetic_id.clone(), date_bp: s.date_bp.map(f64::from).unwrap_or(0.0), lat: s.lat, lon: s.lon, country: s.country.clone(), group: s.group_id.clone() }
+                AncientSample { id: s.genetic_id.clone(), date_bp: s.date_bp.map(f64::from).unwrap_or(0.0), lat: s.lat, lon: s.lon, country: s.country.clone(), group: s.group_id.clone(), snps: s.snps }
             })
             .collect();
         let rows = keep.iter().map(|&i| db.samples[i].idx).collect();

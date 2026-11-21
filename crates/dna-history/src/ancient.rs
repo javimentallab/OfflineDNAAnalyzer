@@ -27,6 +27,8 @@ pub struct AncientSample {
     pub country: String,
     /// "Group ID" of the AADR (`Spain_BA`, `Portugal_Roman`…).
     pub group: String,
+    /// Positions of the AADR set read in this person (0 = unknown).
+    pub snps: u32,
 }
 
 /// What the AADR says at one position: its two alleles (plus strand) and, for each sample of
@@ -114,7 +116,20 @@ pub struct Carrier {
     /// Calendar year (negative = BC).
     pub year: i32,
     pub copies: u8,
+    /// Positions of the AADR set read in this person (missing in older reports; 0 = unknown).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub snps: Option<u32>,
 }
+
+/// "First genome with the allele" (provisional criterion): only people with at least this
+/// many positions of the AADR set read count…
+pub const FIRST_MIN_SNPS: u32 = 30_000;
+/// …and the oldest of them counts only if another one of the same region, from another AADR
+/// group (not a relative buried at the same site), carries the allele within this many years
+/// after it: a single ancient genome may be a reading error.
+pub const FIRST_WINDOW_YEARS: i32 = 1000;
+/// AADR groups with the allele needed within the window (the first one's included).
+pub const FIRST_MIN_GROUPS: usize = 2;
 
 /// One region (or the whole world) for one variant: how many people it has, its oldest
 /// carrier, from when the allele is common there and how far its curve can be trusted.
@@ -127,6 +142,15 @@ pub struct RegionSummary {
     pub epochs: u32,
     /// Oldest person of the region with the allele.
     pub first: Option<Carrier>,
+    /// Oldest person with the allele confirmed by another one ([`FIRST_MIN_SNPS`],
+    /// [`FIRST_WINDOW_YEARS`], [`FIRST_MIN_GROUPS`]); for the whole world, the oldest of the
+    /// regions' ones. Missing in older reports.
+    pub first_confirmed: Option<Carrier>,
+    /// People with the allele (and enough positions read) in the window that starts at
+    /// `first_confirmed` (0 when there is none).
+    pub first_carriers: u32,
+    /// People of the region with the allele, whatever their data.
+    pub carriers: u32,
     /// First period where at least 5 people have data and the allele reaches 10 %.
     pub common_from: Option<String>,
     pub reliability: Reliability,
@@ -290,6 +314,9 @@ pub fn frequencies(layout: &Layout, samples: &[AncientSample], calls: &SiteCalls
     let mut cells: BTreeMap<(usize, usize), (u32, f64)> = BTreeMap::new();
     let mut points: BTreeMap<u32, (u32, f64)> = BTreeMap::new();
     let mut first: Vec<Option<Carrier>> = vec![None; world + 1];
+    // Per region: people with the allele, and those of them with enough positions read.
+    let mut carriers: Vec<u32> = vec![0; world + 1];
+    let mut good: Vec<Vec<Carrier>> = vec![Vec::new(); world + 1];
     let mut seen: HashSet<&str> = HashSet::new();
     for ((s, c), slot) in samples.iter().zip(&calls.copies).zip(&layout.slots) {
         let (Some(c1), Some((ri, ei, place))) = (*c, *slot) else { continue };
@@ -310,13 +337,23 @@ pub fn frequencies(layout: &Layout, samples: &[AncientSample], calls: &SiteCalls
         }
         if copies > 0 {
             let year = (1950.0 - s.date_bp).round() as i32;
+            let carrier = Carrier { id: s.id.clone(), group: s.group.clone(), country: s.country.clone(), year, copies, snps: (s.snps > 0).then_some(s.snps) };
             for r in [ri, world] {
+                carriers[r] += 1;
+                if s.snps >= FIRST_MIN_SNPS {
+                    good[r].push(carrier.clone());
+                }
                 if first[r].as_ref().is_none_or(|f| year < f.year) {
-                    first[r] = Some(Carrier { id: s.id.clone(), group: s.group.clone(), country: s.country.clone(), year, copies });
+                    first[r] = Some(carrier.clone());
                 }
             }
         }
     }
+    let mut confirmed: Vec<(Option<Carrier>, u32)> = good.iter_mut().take(world).map(|list| confirm(list)).collect();
+    // The whole world: the oldest confirmed in a region (two carriers on different continents
+    // do not confirm each other).
+    let oldest = confirmed.iter().filter(|c| c.0.is_some()).min_by_key(|c| c.0.as_ref().map(|x| x.year)).cloned();
+    confirmed.push(oldest.unwrap_or((None, 0)));
     let mut out = empty(true, imputed);
     // Per region: people, periods with 5 or more, first period where it is common.
     let mut sums: Vec<(u32, u32, Option<usize>)> = vec![(0, 0, None); world + 1];
@@ -345,6 +382,9 @@ pub fn frequencies(layout: &Layout, samples: &[AncientSample], calls: &SiteCalls
                 n: *n,
                 epochs: *epochs,
                 first: first[ri].clone(),
+                first_confirmed: confirmed[ri].0.clone(),
+                first_carriers: confirmed[ri].1,
+                carriers: carriers[ri],
                 common_from: common.map(|e| EPOCHS[e].0.into()),
                 reliability,
                 reasons,
@@ -355,13 +395,29 @@ pub fn frequencies(layout: &Layout, samples: &[AncientSample], calls: &SiteCalls
     out
 }
 
+/// The oldest carrier confirmed by others: the first one (by date) with carriers of at least
+/// [`FIRST_MIN_GROUPS`] AADR groups, its own included, within [`FIRST_WINDOW_YEARS`] after it.
+/// `list` holds the carriers of one region with enough positions read; it is sorted here.
+/// Returns that carrier and the people with the allele in its window.
+pub fn confirm(list: &mut [Carrier]) -> (Option<Carrier>, u32) {
+    list.sort_by(|a, b| a.year.cmp(&b.year).then_with(|| a.id.cmp(&b.id)));
+    for (i, c) in list.iter().enumerate() {
+        let window: Vec<&Carrier> = list[i..].iter().take_while(|x| x.year <= c.year + FIRST_WINDOW_YEARS).collect();
+        let groups: HashSet<&str> = window.iter().map(|x| x.group.as_str()).collect();
+        if groups.len() >= FIRST_MIN_GROUPS {
+            return (Some(c.clone()), window.len() as u32);
+        }
+    }
+    (None, 0)
+}
+
 /// No people with data: every region and the world say so.
 fn empty(found: bool, imputed: bool) -> AncientResult {
     let (reliability, reasons) = judge(found, 0, 0, imputed);
     let regions = region_ids()
         .into_iter()
         .chain([WORLD])
-        .map(|r| RegionSummary { region: r.into(), n: 0, epochs: 0, first: None, common_from: None, reliability, reasons: reasons.clone() })
+        .map(|r| RegionSummary { region: r.into(), n: 0, epochs: 0, first: None, first_confirmed: None, first_carriers: 0, carriers: 0, common_from: None, reliability, reasons: reasons.clone() })
         .collect();
     AncientResult { found, cells: vec![], points: vec![], regions, total_n: 0 }
 }

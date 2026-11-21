@@ -16,7 +16,7 @@ fn v(rsid: u32, chrom: u8, pos: u32, gt: &str, imputed: bool) -> Variant {
 }
 
 fn sample(id: &str, bp: f64, country: &str, lat: f64, lon: f64) -> AncientSample {
-    AncientSample { id: id.into(), date_bp: bp, lat: Some(lat), lon: Some(lon), country: country.into(), group: format!("{country}_{bp}") }
+    AncientSample { id: id.into(), date_bp: bp, lat: Some(lat), lon: Some(lon), country: country.into(), group: format!("{country}_{bp}"), snps: 500_000 }
 }
 
 /// A small set of ancient people with fixed genotypes at the lactase SNP.
@@ -84,6 +84,13 @@ fn frequencies_by_region_and_period() {
     assert_eq!(iberia.common_from, None, "no period with 5 people");
     assert_eq!(r.region(WORLD).unwrap().first.as_ref().unwrap().id, "B1.AG");
     assert_eq!(r.region("east_asia").unwrap().first.as_ref().unwrap().id, "Z1.AG");
+    // A single oldest carrier is not confirmed: in Iberia, B1 (1850 BC) and R2 (150 AD) are
+    // too far apart; X1 (Germany) and Z1 (China) are of other regions, which do not confirm
+    // each other in the whole world either.
+    assert_eq!((iberia.carriers, iberia.first_confirmed.is_none(), iberia.first_carriers), (2, true, 0));
+    let w = r.region(WORLD).unwrap();
+    assert_eq!((w.first_confirmed.is_none(), w.first_carriers, w.carriers), (true, 0, 4));
+    assert_eq!(r.region("east_asia").unwrap().first_confirmed.as_ref().map(|c| c.id.as_str()), None);
     let oceania = r.region("oceania").unwrap();
     assert_eq!((oceania.n, oceania.reliability, oceania.reasons[0].as_str()), (0, Reliability::Poor, "region_none"));
     // Same allele asked on the other strand.
@@ -97,6 +104,34 @@ fn frequencies_by_region_and_period() {
     let pt = r.points.iter().find(|p| p.0 == china).unwrap();
     assert_eq!((pt.1, pt.2), (1, 1.0));
     assert!(layout.places.iter().all(|p| p.region != "iberia" || p.epoch != "ago_0"), "present-day people are not places");
+}
+
+#[test]
+fn first_carrier_needs_another_one_within_the_window() {
+    let c = |id: &str, group: &str, year: i32| ancient::Carrier { id: id.into(), group: group.into(), country: "c".into(), year, copies: 1, snps: Some(100_000) };
+    // Alone at -6000; two relatives of the same site at -4000; then two groups within 1000
+    // years of -2900.
+    let mut list = vec![c("late", "h", -2100), c("old", "a", -6000), c("r1", "s", -4000), c("r2", "s", -3990), c("b", "g", -2900), c("c", "h", -1500)];
+    let (first, n) = ancient::confirm(&mut list);
+    assert_eq!((first.unwrap().id.as_str(), n), ("b", 2));
+    let mut alone = vec![c("x", "g", -100)];
+    let (none, zero) = ancient::confirm(&mut alone);
+    assert!(none.is_none() && zero == 0);
+    // People with few positions read do not count.
+    let mut f = fake();
+    f.samples.push(sample("B2.AG", 3500.0, "Spain", 41.0, -3.0)); // 1550 BC
+    f.lct.push(Some(1));
+    let calls = f.calls(&[(2, 136608646)]).pop().unwrap().unwrap();
+    let r = ancient::frequencies(&Layout::new(&f.samples), &f.samples, &calls, 'A', false);
+    let ib = r.region("iberia").unwrap();
+    assert_eq!((ib.first_confirmed.as_ref().unwrap().id.as_str(), ib.first_carriers, ib.carriers), ("B1.AG", 2, 3));
+    // The whole world takes the oldest confirmed of the regions.
+    assert_eq!(r.region(WORLD).unwrap().first_confirmed.as_ref().unwrap().id, "B1.AG");
+    for s in f.samples.iter_mut().filter(|s| s.id == "B2.AG") {
+        s.snps = 5_000;
+    }
+    let r = ancient::frequencies(&Layout::new(&f.samples), &f.samples, &calls, 'A', false);
+    assert!(r.region("iberia").unwrap().first_confirmed.is_none());
 }
 
 #[test]
