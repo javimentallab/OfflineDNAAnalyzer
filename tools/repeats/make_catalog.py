@@ -32,6 +32,11 @@ PREMUTATION = {
     "DM1_DMPK": {"intermediate": None, "premutation": [35, 49], "source": "genereviews:NBK1165"},
 }
 
+# The 1q21 region of NOTCH2NLC is not right in GRCh37 (its paralogs NOTCH2NLA/B were fixed in
+# GRCh38): on GIAB HG002 the GRCh37 reads gave 10/10 copies where GRCh38 and long reads give
+# 20/20. Measured only in GRCh38.
+NOT_IN_BUILD = {("NIID_NOTCH2NLC", "hg19")}
+
 LEFT_OUT = {
     # One unit between the normal and the disease range (5 and 6 codons): a one-unit error of
     # a short-read estimate would change the reading.
@@ -128,7 +133,7 @@ def main():
         motif = None
         for genome, key in (("hg38", "grch38"), ("hg19", "grch37")):
             start, end = x[f"start_{genome}"], x[f"stop_{genome}"]
-            if start is None:
+            if start is None or (x["id"], genome) in NOT_IN_BUILD:
                 continue
             pad = FLANK + 40
             s = sequence(genome, chrom, start - pad, end + pad)

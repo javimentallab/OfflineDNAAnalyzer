@@ -13,15 +13,16 @@ fn seq_of(id: &str) -> (LocusSeq, &'static crate::catalog::LocusBuild) {
 }
 
 #[test]
-fn catalogue_loads_with_both_builds_and_usable_anchors() {
+fn catalogue_loads_with_its_builds_and_usable_anchors() {
     let c = catalog();
     assert!(c.loci.len() >= 30, "{}", c.loci.len());
     assert_eq!(c.source.licence, "CC BY 4.0");
     for l in &c.loci {
         assert!(l.pathogenic_min > l.benign_max, "{}", l.id);
         assert!(!l.range_refs.is_empty(), "{} has no source for its ranges", l.id);
+        assert!(l.builds.contains_key("grch38"), "{}", l.id);
         for key in ["grch37", "grch38"] {
-            let b = &l.builds[key];
+            let Some(b) = l.builds.get(key) else { continue };
             assert_eq!(b.left.len(), 150);
             assert_eq!(b.right.len(), 150);
             let s = LocusSeq::new(&l.motif, &b.left, &b.repeat, &b.right);
