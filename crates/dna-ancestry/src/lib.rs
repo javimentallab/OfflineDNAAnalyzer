@@ -27,6 +27,7 @@
 //! people the reference has of each country and region the file resembles.
 
 pub mod admix;
+pub mod calibrate;
 pub mod ebc;
 pub mod ho;
 pub mod refs;
@@ -538,7 +539,7 @@ pub(crate) fn analyse_with_specs(
             let low = (q - 1.96 * se).max(0.0);
             let high = (q + 1.96 * se).min(1.0);
             let from_mixed = Some(ci) == free_c;
-            let (reliability, reasons) = component_reliability(q, se, low, samples[ci], m, from_mixed);
+            let (reliability, reasons) = component_reliability(q, se, low, samples[ci], m, from_mixed, prune);
             let places: Vec<&PopMeta> = pops.iter().enumerate().filter(|(p, _)| comp_of[*p] == Some(ci) || (from_mixed && mixed_pops.contains(p))).map(|(_, x)| x).collect();
             Component {
                 code: d.code.clone(),
@@ -615,15 +616,32 @@ pub(crate) fn analyse_with_specs(
     (report, jack)
 }
 
-/// Fewer positions than this: nothing is reliable.
-const FEW_SITES: usize = 2_000;
-/// Fewer positions than this: at most doubtful.
+/// Fewer positions than this: nothing is reliable (the calibration measured from about 3,000).
+const FEW_SITES: usize = 3_000;
+/// Population rows: fewer positions than this, at most doubtful.
 const SOME_SITES: usize = 10_000;
+/// Share from which a component is Reliable, and from which it is at least doubtful.
+pub const GOOD_SHARE: f64 = 0.40;
+/// The same for the references by country (a hundred or more components, `fine`): their close
+/// neighbours share out the percentage more, and the Estonian Biocentre ones, which add many
+/// small peoples, reach 76-79 % at 40 %.
+pub const GOOD_SHARE_FINE: f64 = 0.50;
+pub const FAIR_SHARE: f64 = 0.30;
+/// Widest interval of a reliable component: half its width at most this fraction of the share.
+pub const NARROW: f64 = 0.5;
 
-/// Reliable: a clear share (10 % or more) whose 95 % interval is narrow (half-width at most
-/// half the share), from enough positions and people. Unreliable: under 2 %, or its
-/// interval reaches 0 %, or very few positions.
-fn component_reliability(q: f64, se: f64, low: f64, samples: u32, m: usize, from_mixed: bool) -> (Reliability, Vec<&'static str>) {
+/// Levels measured, not guessed (`docs/ancestry-calibration.md`, `examples/calibrate.rs`):
+/// people of known origin taken out of each reference and read as a chip file, alone and
+/// mixed two by two, found their components right ("it is in you and the share shown is not
+/// more than double the truth") in 93 % of the cases from a share of 40 % (1000 Genomes, HGDP,
+/// SGDP) or 50 % (by country: AADR Human Origins and Estonian Biocentre, `fine`) with an
+/// interval whose half-width is at most half the share, in 56-66 % from 30 % and in 3-12 %
+/// under 30 %: the width of the interval and the number of positions (3,000 or more) and of
+/// people hardly change it, the share does.
+/// Reliable: 40 % (50 %) or more with a narrow interval. Doubtful: 30 % up to that, or that or
+/// more with a wide interval. Unreliable: under 30 %, or under 3,000 positions.
+fn component_reliability(q: f64, se: f64, low: f64, samples: u32, m: usize, from_mixed: bool, fine: bool) -> (Reliability, Vec<&'static str>) {
+    let good = if fine { GOOD_SHARE_FINE } else { GOOD_SHARE };
     let mut reasons = Vec::new();
     let mut level = Reliability::Good;
     let mut cap = |r: Reliability, why: &'static str, reasons: &mut Vec<&'static str>| {
@@ -632,22 +650,21 @@ fn component_reliability(q: f64, se: f64, low: f64, samples: u32, m: usize, from
     };
     if m < FEW_SITES {
         cap(Reliability::Poor, "very_few_sites", &mut reasons);
-    } else if m < SOME_SITES {
-        cap(Reliability::Fair, "few_sites", &mut reasons);
     }
-    if q < 0.02 {
+    if q < FAIR_SHARE {
         cap(Reliability::Poor, "small_share", &mut reasons);
-    } else if low <= 0.0 {
-        cap(Reliability::Poor, "touches_zero", &mut reasons);
+        if low <= 0.0 {
+            reasons.push("touches_zero");
+        }
     } else {
-        if q < 0.10 {
+        if q < good {
             cap(Reliability::Fair, "minor_share", &mut reasons);
         }
-        if 1.96 * se > 0.5 * q {
+        if 1.96 * se > NARROW * q {
             cap(Reliability::Fair, "wide_interval", &mut reasons);
         }
     }
-    if samples < 10 {
+    if samples < 5 {
         cap(Reliability::Fair, "few_people", &mut reasons);
     }
     if from_mixed {

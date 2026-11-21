@@ -233,3 +233,58 @@ fn reliability_levels() {
     assert_eq!(judge_model(5_000, 0, &[0.01, 0.03, 0.02], 0.4, false).0, Reliability::Poor);
     assert!(judge_model(200_000, 0, &[0.01, 0.03], 0.4, true).1.contains(&"dropped_source".to_string()));
 }
+
+fn fit_of(id: &str, parts: &[(&str, f64, bool)], reliability: Reliability) -> ModelFit {
+    ModelFit {
+        id: id.into(),
+        regions: vec![],
+        paper: String::new(),
+        doi: String::new(),
+        parts: parts.iter().map(|(k, s, d)| Component { key: k.to_string(), share: *s, se: Some(0.01), dropped: *d }).collect(),
+        sources: vec![],
+        right: vec![],
+        snps: 100_000,
+        snps_imputed: 0,
+        blocks: 400,
+        chisq: Some(1.0),
+        dof: 3,
+        p_value: Some(0.5),
+        reliability,
+        reasons: vec!["fits".into()],
+        doubtful: vec![],
+        proposable: None,
+    }
+}
+
+#[test]
+fn the_americas_model_needs_an_indigenous_share() {
+    // Europeans and Africans fit it with its European and West African sources alone: it is
+    // not meant for them, whatever its p-value.
+    let mut m = fit_of("americas", &[("caribbean_ceramic", 0.0, true), ("ceu", 0.96, false), ("yri", 0.04, false)], Reliability::Good);
+    apply_rules(&mut m);
+    assert_eq!((m.proposable, m.reliability), (Some(false), Reliability::Poor));
+    assert_eq!(m.reasons[0], "no_indigenous");
+    // With an Indigenous share the model counts, but its Caribbean source is "Con dudas".
+    let mut m = fit_of("americas", &[("caribbean_ceramic", 0.17, false), ("ceu", 0.64, false), ("yri", 0.19, false)], Reliability::Good);
+    apply_rules(&mut m);
+    assert_eq!((m.proposable, m.reliability), (None, Reliability::Fair));
+    assert_eq!(m.doubtful, vec!["caribbean_ceramic".to_string()]);
+    assert_eq!(m.reasons[0], "doubtful_source");
+    // Other models are not touched.
+    let mut m = fit_of("europe", &[("whg", 0.1, false)], Reliability::Good);
+    apply_rules(&mut m);
+    assert_eq!((m.proposable, m.reliability), (None, Reliability::Good));
+    assert!(m.doubtful.is_empty());
+}
+
+#[test]
+fn the_iberian_model_adds_north_africa_to_the_european_one() {
+    let e = models::model("europe").unwrap();
+    let n = models::model("europe_north_africa").unwrap();
+    assert_eq!(n.sources.len(), e.sources.len() + 1);
+    assert_eq!(n.sources[..3].iter().map(|s| s.key).collect::<Vec<_>>(), e.sources.iter().map(|s| s.key).collect::<Vec<_>>());
+    assert_eq!(n.sources[3].labels, &["Morocco_Iberomaurusian"]);
+    assert_eq!(n.doi, "10.1126/science.aav4040");
+    assert!(n.regions.contains(&"iberia") && n.regions.contains(&"italy"));
+    assert!(!e.regions.contains(&"iberia") && !e.regions.contains(&"italy"));
+}

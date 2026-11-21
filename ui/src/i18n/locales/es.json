@@ -2588,9 +2588,9 @@
       "ebc": "Estonian Biocentre: unas 2100 personas actuales de unas 200 poblaciones, publicadas por el Estonian Biocentre (Universidad de Tartu) con los artículos de sus investigadores; muchas son de pueblos que la AADR Human Origins no tiene o tiene pocos (Portugal, Alemania, Suecia, los Balcanes, Grecia por regiones, Rusia, el Cáucaso, Asia central y del sur). Si la AADR Human Origins está instalada, esta pestaña usa las dos juntas (una persona publicada en ambas cuenta una vez), en las posiciones que leen las dos; si no, solo estas personas, que dejan sin referencia buena parte del mundo. Cada componente de la mezcla es un país o, con personas suficientes, una región o un pueblo dentro de él."
     },
     "rel_intro": {
-      "good": "Componentes con un porcentaje claro (10 % o más) y un intervalo estrecho, y poblaciones con 15 personas o más, con bastantes posiciones.",
-      "fair": "Componentes pequeños (del 2 al 10 %) o con un intervalo ancho, y poblaciones con menos de 15 personas: tómalos como orientación.",
-      "poor": "Componentes por debajo del 2 % o cuyo intervalo llega al 0 %, y poblaciones con menos de cuatro personas: pueden ser ruido."
+      "good": "Componentes del 40 % o más (50 % en las referencias por países) con un intervalo estrecho, y poblaciones con 15 personas o más, con bastantes posiciones. Medido con personas de origen conocido, acierta en torno al 93 % de las veces.",
+      "fair": "Componentes del 30 % hasta ese límite, o por encima con un intervalo ancho, y poblaciones con menos de 15 personas: acierta en torno al 60 % de las veces; tómalos como orientación.",
+      "poor": "Componentes por debajo del 30 %, que solo acertaron en menos de una de cada cinco ocasiones (los vecinos genéticos se reparten el porcentaje), y poblaciones con menos de cuatro personas: pueden ser ruido."
     },
     "kind": {
       "component": "Componente de la mezcla",
@@ -2651,13 +2651,13 @@
     "sources_note": "Referencias: Consorcio del Proyecto 1000 Genomes, Nature 2015; Bergström y otros, Science 2020 (HGDP); Mallick y otros, Nature 2016 (SGDP); Mallick y otros, Scientific Data 2024 (AADR) y el artículo de cada grupo. Mezcla con frecuencias fijas, como en ADMIXTURE (Alexander y otros, Genome Research 2009). Mapa de países: Natural Earth.",
     "all_populations": "Todas las poblaciones, de más a menos parecida",
     "reason": {
-      "very_few_sites": "Muy pocas posiciones en común con esta referencia (menos de 2000).",
+      "very_few_sites": "Muy pocas posiciones en común con esta referencia (menos de 3000).",
       "few_sites": "Pocas posiciones en común con esta referencia (menos de 10 000).",
-      "small_share": "Menos del 2 %: tan poco puede ser ruido estadístico.",
+      "small_share": "Menos del 30 %: medido con personas de origen conocido, un componente tan pequeño solo era cierto en menos de una de cada cinco ocasiones, porque los grupos vecinos se reparten el porcentaje.",
       "touches_zero": "Su intervalo del 95 % llega al 0 %: no se puede descartar que no tengas nada de este grupo.",
-      "minor_share": "Menos del 10 %: un componente pequeño es más difícil de distinguir de los grupos vecinos.",
+      "minor_share": "Entre el 30 % y el 40 % (50 % en las referencias por países): acertó en torno al 60 % de las veces; hace falta pasar de ahí para que acierte en más de nueve de cada diez.",
       "wide_interval": "Intervalo ancho: el porcentaje podría ser bastante mayor o menor.",
-      "few_people": "Pocas personas de referencia (menos de 10 en el grupo o de 15 en la población): sus frecuencias son aproximadas.",
+      "few_people": "Pocas personas de referencia (menos de 5 en el grupo o de 15 en la población): sus frecuencias son aproximadas.",
       "from_mixed": "Deducido de poblaciones mezcladas, sin una referencia nativa americana sin mezclar.",
       "very_few_people": "Menos de cuatro personas de referencia: el parecido es muy aproximado.",
       "mixed_population": "Esta población es una mezcla reciente: parecerse a ella puede indicar una mezcla parecida."
@@ -3199,6 +3199,7 @@
       "mende": "agricultores de África occidental",
       "luxmanda": "pastores del este de África",
       "caribbean_ceramic": "indígenas del Caribe",
+      "north_africa": "norteafricanos antiguos",
       "ceu": "europeos",
       "yri": "africanos occidentales",
       "first_remote_oceanian": "primeros pobladores de Oceanía Remota",
@@ -3225,7 +3226,8 @@
       "south_africa_forager": "cazadores-recolectores del sur de África de hace unos 2.000 años, emparentados con los khoe-san actuales.",
       "mende": "la ascendencia de los agricultores de África occidental que se extendió con la expansión bantú, representada por los mende actuales de Sierra Leona.",
       "luxmanda": "una persona de Luxmanda (Tanzania) de hace unos 3.100 años, de los primeros pastores del este de África, con ascendencia de la zona y de Eurasia.",
-      "caribbean_ceramic": "indígenas de la Edad Cerámica de las Antillas y las Bahamas (hace unos 1.700-400 años), llegados desde Sudamérica.",
+      "caribbean_ceramic": "indígenas de la Edad Cerámica de las Antillas y las Bahamas (hace unos 1.700-400 años), llegados desde Sudamérica. Fuente marcada «con dudas»: son pocas decenas de genomas, de unas pocas islas, y aquí representan a toda la ascendencia indígena de América.",
+      "north_africa": "los iberomaurusienses de Taforalt (Marruecos), de hace unos 14.500 años, que representan la ascendencia norteafricana más antigua; es la que, según Olalde et al. 2019, llegó a Iberia desde el norte de África.",
       "ceu": "personas actuales con antepasados del norte y el oeste de Europa (CEU, 1000 Genomes), como fuente europea de la época colonial.",
       "yri": "yorubas actuales de Nigeria (YRI, 1000 Genomes), como fuente africana de la trata de esclavos.",
       "first_remote_oceanian": "los primeros pobladores de las islas de Oceanía Remota (cultura lapita, hace unos 3.000 años), representados por los ami de Taiwán.",
@@ -3264,7 +3266,9 @@
       "model_some_snps": "Un número moderado de posiciones en común con los grupos del modelo.",
       "model_few_snps": "Pocas posiciones en común con los grupos del modelo.",
       "missing_sources": "Falta alguna de las fuentes en la versión instalada de la AADR.",
-      "too_few_snps": "Tu fichero comparte demasiado pocas posiciones con los grupos del modelo."
+      "too_few_snps": "Tu fichero comparte demasiado pocas posiciones con los grupos del modelo.",
+      "doubtful_source": "Una de sus fuentes, los indígenas del Caribe, está marcada «con dudas»: son pocas decenas de genomas de unas islas que aquí representan a todos los indígenas de América.",
+      "no_indigenous": "Este modelo solo tiene sentido con ascendencia indígena de América (al menos un 5 % de la fuente indígena): sus fuentes europea y africana explican a casi cualquiera, así que el que encaje no significa nada."
     },
     "outlier": "Atípico",
     "group_headline_one": "Puesto {{rank}} de {{total}} grupos antiguos por su parecido contigo ({{count}} persona).",
@@ -3375,6 +3379,8 @@
     "model_of_region": "El modelo publicado para tu región de referencia. Puedes ver los de otras zonas.",
     "model_best_fit": "Sin región de referencia, se muestra el modelo que mejor encaja con tu ADN. Puedes ver los demás.",
     "model_other_region": "Modelo de otra parte del mundo: si tus antepasados no son de allí, lo normal es que no encaje.",
+    "model_fallback": "El modelo de Europa, de tres fuentes, no encaja con tu ADN (p < 0,05) y este, con una cuarta fuente del norte de África, sí: se muestra en su lugar. Puedes ver el de Europa.",
+    "not_for_you": "No es para ti",
     "no_model_region": "Para la región «{{region}}» no hay un modelo publicado que explique a la gente actual como mezcla de poblaciones antiguas y que se pueda calcular con la AADR. Aquí se ven solo las personas y los grupos antiguos más parecidos a ti; en «Modelo» puedes ver los de otras zonas.",
     "place_filter": "Lugar",
     "place_world": "Todo el mundo",
@@ -3406,6 +3412,7 @@
     "qpadm_limits": "Es una aproximación: el artículo aplica el modelo a poblaciones enteras y aquí se aplica a una sola persona con las posiciones que lee tu fichero, así que el margen de error es mayor. Las fuentes son los grupos del artículo con su nombre actual en la AADR, y alguna población de referencia del artículo no está en la versión de la AADR del programa. Solo cuentan estas fuentes: lo que tengas de otras se reparte entre ellas o hace que el modelo no encaje. Si una fuente sale por debajo de cero, se quita y se vuelve a calcular, como hacen los artículos.",
     "model": {
       "europe": "Europa",
+      "europe_north_africa": "Europa meridional y norte de África",
       "south_asia": "Sur de Asia",
       "east_asia": "Asia oriental",
       "southeast_asia": "Sudeste asiático",
@@ -3418,6 +3425,7 @@
     },
     "model_title": {
       "europe": "Cazadores-recolectores, agricultores y pastores de la estepa",
+      "europe_north_africa": "Cazadores-recolectores, agricultores, pastores de la estepa y norteafricanos antiguos",
       "south_asia": "Cazadores-recolectores del sur de Asia, gente emparentada con los agricultores de Irán y pastores de la estepa",
       "east_asia": "Agricultores del río Amarillo y pobladores de la costa sur de China",
       "southeast_asia": "Neolíticos del norte de China, pobladores de la costa sur de China y cazadores-recolectores hoabinhienses",
@@ -3429,14 +3437,15 @@
       "siberia": "Neolíticos del Amur, pastores de Afanásievo y paleosiberianos"
     },
     "model_note": {
-      "europe": "Los primeros agricultores son los de Anatolia, como en Mathieson et al. 2015 (Nature 528:499). El artículo de Haak calcula las proporciones con 15 poblaciones actuales de fuera de Europa como referencia; con ellas, para una sola persona, el margen de error pasa de 10 puntos. Por eso aquí se usan las referencias antiguas habituales en los estudios de Europa con qpAdm (Mbuti, Ust'-Ishim, MA1, cazadores-recolectores del Cáucaso y del este de Europa, El Mirón, Vestonice 16, natufienses y agricultores precerámicos del Levante), con las que baja a 2-3 puntos. Mucha gente del sur de Europa tiene además ascendencia del norte de África y del Mediterráneo oriental de época histórica, que este modelo no incluye: en ella es normal que no encaje del todo.",
+      "europe_north_africa": "Es el modelo de Europa con una cuarta fuente, el norte de África. En Olalde et al. 2019 (Science 363:1230) la ascendencia que llegó a la península ibérica desde el norte de África, rara desde la Edad del Cobre y extendida desde época romana, se modela como norteafricanos del Pleistoceno tardío (los iberomaurusienses de Taforalt, Marruecos) mezclados con europeos del Neolítico antiguo, y los iberos actuales tienen entre un 0 y un 11 % según la región. El artículo ajusta individuos antiguos y no publica un modelo de cuatro fuentes para personas actuales: aquí se aplica esa lectura a cualquiera, con las mismas referencias que el modelo de Europa. Se muestra para el sur de Europa y el Mediterráneo occidental (la península ibérica e Italia) y donde el de Europa no encaja y este sí. En quien no tiene ascendencia norteafricana, la cuarta fuente sale cerca del 0 %; en quien tiene ascendencia indígena de América, africana subsahariana o de Oriente Próximo puede absorberla, así que fuera de esas regiones tómalo como una aproximación.",
+      "europe": "Los primeros agricultores son los de Anatolia, como en Mathieson et al. 2015 (Nature 528:499). El artículo de Haak calcula las proporciones con 15 poblaciones actuales de fuera de Europa como referencia; con ellas, para una sola persona, el margen de error pasa de 10 puntos. Por eso aquí se usan las referencias antiguas habituales en los estudios de Europa con qpAdm (Mbuti, Ust'-Ishim, MA1, cazadores-recolectores del Cáucaso y del este de Europa, El Mirón, Vestonice 16, natufienses y agricultores precerámicos del Levante), con las que baja a 2-3 puntos. Mucha gente del sur de Europa tiene además ascendencia del norte de África y del Mediterráneo oriental de época histórica, que este modelo no incluye: en ella es normal que no encaje del todo. Para la península ibérica y para Italia se muestra el de Europa meridional y norte de África, que añade una cuarta fuente.",
       "south_asia": "Como en el artículo, la ascendencia de los antiguos cazadores-recolectores del sur de Asia (AASI), de los que no hay ADN antiguo, se representa con la de los andamaneses: el artículo usa a los onge, que no están en la versión de la AADR del programa, y aquí se usa el genoma de un gran andamanés de hace unos 100 años (Moreno-Mayar et al. 2018). La fuente emparentada con los agricultores de Irán es la persona de Shahr-i Sokhta (Irán, hacia el 3000 a. C.) con menos AASI de la «periferia del Indo» (I8726), como en la tabla S5 del artículo.",
       "east_asia": "Los agricultores del alto río Amarillo son los del Neolítico final de Lajia y Jinchankou (Qinghai); la fuente del sur es una persona de hace unos 7.600 años de la isla de Liang, frente a la costa de Fujian (Liangdao 2). En el artículo, los han salen con un 59-84 % de la primera, y los dai y los li, con un 34-35 %.",
       "southeast_asia": "Es uno de los modelos del artículo (el que usa para los camboyanos); para otros pueblos el artículo añade a los paleosiberianos o a los jōmon. Los hoabinhienses son los cazadores-recolectores de Laos (hace unos 7.900 años) y de Malasia (hace unos 4.300).",
       "near_east": "El artículo explica así a casi toda la gente actual de Oriente Próximo; a los iraníes y a algunos palestinos, peor. La fuente de África oriental es un hombre de la cueva de Mota (Etiopía) de hace unos 4.500 años.",
       "east_africa": "Modelo de los pueblos actuales del Cuerno de África y del este de África (somalíes, amharas, masáis…): una mezcla de forrajeros de la zona (Mota, Etiopía, hace unos 4.500 años) y de ascendencia llegada de Eurasia, emparentada con la de los agricultores neolíticos del Levante.",
       "southern_africa": "Como en el artículo, la ascendencia de los agricultores de África occidental que llegó con la expansión bantú se representa con los mende actuales de Sierra Leona; las otras dos fuentes son antiguas: forrajeros del sur de África de hace unos 2.000 años y una persona de Luxmanda (Tanzania) de hace unos 3.100.",
-      "americas": "El artículo explica así a la gente actual del Caribe (Cuba, República Dominicana, Puerto Rico), con los indígenas de la Edad Cerámica del Caribe; las fuentes europea y africana son poblaciones actuales de 1000 Genomes, como en el artículo. Si tu ascendencia indígena es de otra parte de América (México, los Andes, la Amazonia…), la fuente caribeña solo se le parece y lo normal es que el modelo no encaje.",
+      "americas": "El artículo explica así a la gente actual del Caribe (Cuba, República Dominicana, Puerto Rico), con los indígenas de la Edad Cerámica del Caribe; las fuentes europea y africana son poblaciones actuales de 1000 Genomes, como en el artículo. Si tu ascendencia indígena es de otra parte de América (México, los Andes, la Amazonia…), la fuente caribeña solo se le parece y lo normal es que el modelo no encaje. Esa fuente está marcada «con dudas». Los grupos de la Edad Arcaica de los mismos artículos (Cuba_PreCeramic y DominicanRepublic_PreCeramic; Nägele et al. 2020 y Fernandes et al. 2021) se probaron como fuente aparte y no se distinguen de los de la Edad Cerámica (márgenes de ±28 puntos), por eso no se usan. Como las fuentes europea y africana explican a casi cualquiera (ajustes de p entre 0,3 y 0,9 en europeos y africanos), el modelo solo se propone, y solo cuenta como ajustado, si la fuente indígena llega al 5 %.",
       "oceania": "Como en el artículo, los primeros pobladores de Oceanía Remota se representan con los ami de Taiwán, que tienen la misma ascendencia que los genomas lapita de Vanuatu y Tonga (hace unos 3.000-2.500 años); las dos fuentes son poblaciones actuales.",
       "siberia": "El artículo prueba todas las mezclas de dos a cuatro fuentes y se queda con la que mejor encaja en cada pueblo; aquí se usan las tres que más pesan en los pueblos actuales de Siberia y Mongolia: los neolíticos de Devil's Gate (Primorie) y los pastores de Afanásievo (Altái), con los que el artículo explica a buriatos, yakutos, evenkis y altaicos, y el paleosiberiano de la Kolimá, que añade para los koriakos (junto a un norteamericano antiguo que aquí no está)."
     },
