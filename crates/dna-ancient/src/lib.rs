@@ -109,6 +109,13 @@ pub struct ModelFit {
     pub p_value: Option<f64>,
     pub reliability: Reliability,
     pub reasons: Vec<String>,
+    /// Sources of the model marked "Con dudas" (see `models::DOUBTFUL`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub doubtful: Vec<String>,
+    /// `Some(false)` when the model is not meant for you (see `models::NEEDS`): it is not
+    /// proposed as the one that fits.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub proposable: Option<bool>,
 }
 
 /// An ancient group (AADR label) and how near it is.
@@ -355,6 +362,25 @@ pub fn judge_model(snps: u32, imputed: u32, se: &[f64], p: f64, dropped: bool) -
     (r, reasons)
 }
 
+/// The rules of `models::DOUBTFUL` and `models::NEEDS` on a fitted model. A source marked
+/// "Con dudas" that has a share (above 1 %) keeps the model at most Con dudas. A model that
+/// needs some sources (the Indigenous ones in the Americas) when they sum to less than the
+/// minimum is not meant for you: Poco fiable, not proposable, with its reason.
+fn apply_rules(fit: &mut ModelFit) {
+    let share = |key: &str| fit.parts.iter().find(|p| p.key == key && !p.dropped).map(|p| p.share).unwrap_or(0.0);
+    let doubtful: Vec<String> = models::DOUBTFUL.iter().filter(|(m, k)| *m == fit.id && share(k) > 0.01).map(|(_, k)| k.to_string()).collect();
+    let unmet = models::NEEDS.iter().any(|(m, keys, min)| *m == fit.id && keys.iter().map(|k| share(k)).sum::<f64>() < *min);
+    if unmet {
+        fit.proposable = Some(false);
+        fit.reliability = Reliability::Poor;
+        fit.reasons.insert(0, "no_indigenous".into());
+    } else if !doubtful.is_empty() {
+        fit.reliability = fit.reliability.max(Reliability::Fair);
+        fit.reasons.insert(0, "doubtful_source".into());
+    }
+    fit.doubtful = doubtful;
+}
+
 /// Positions where an imputation should keep the deduced genotype even without the
 /// alternative allele (autosomal, unambiguous AADR positions), so this section sees both.
 pub fn imputation_sites(store: &Store) -> Vec<(u8, u32)> {
@@ -511,6 +537,8 @@ fn fit_models(aadr: &Aadr, calls: &Calls, exclude: Option<&str>, cancelled: &(dy
             p_value: None,
             reliability: Reliability::Poor,
             reasons: Vec::new(),
+            doubtful: Vec::new(),
+            proposable: None,
         };
         if src.iter().any(|&i| members[i].is_empty()) {
             fit.reasons.push("missing_sources".into());
@@ -560,6 +588,7 @@ fn fit_models(aadr: &Aadr, calls: &Calls, exclude: Option<&str>, cancelled: &(dy
         fit.p_value = Some(f.p);
         fit.reliability = reliability;
         fit.reasons = reasons;
+        apply_rules(&mut fit);
         out.push(fit);
     }
     Ok(out)

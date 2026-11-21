@@ -105,15 +105,25 @@ function reportModels(a: AncientReport): ShownModel[] {
   ];
 }
 
+/// The 4-source model of southern Europe and North Africa stands in for the European one where
+/// that one does not fit (p < 0.05) and it does.
+function europeFallback(models: ShownModel[], m: ShownModel | null | undefined): ShownModel | null | undefined {
+  if (!m || m.id !== "europe" || m.p_value === null || m.p_value >= 0.05) return m;
+  const alt = models.find((x) => x.id === "europe_north_africa" && x.parts.length > 0 && x.p_value !== null && x.p_value >= 0.05);
+  return alt ?? m;
+}
+
 /// The model shown: the one chosen; otherwise the one of the region; for the whole world, the
-/// one of your region from Ancestry if it has one, else the one that fits your DNA best.
+/// one of your region from Ancestry if it has one, else the one that fits your DNA best among
+/// those meant for you (a model that says it does not apply, such as the Americas for someone
+/// with no Indigenous share, is never proposed).
 function pickModel(models: ShownModel[], region: RegionChoice, chosen: string | null, yours: string | null): ShownModel | null {
   if (chosen) return models.find((m) => m.id === chosen) ?? null;
-  if (region !== "world") return models.find((m) => m.regions.includes(region)) ?? null;
+  if (region !== "world") return europeFallback(models, models.find((m) => m.regions.includes(region))) ?? null;
   const own = yours ? models.find((m) => m.regions.includes(yours) && m.parts.length > 0) : undefined;
-  if (own) return own;
-  const fitted = models.filter((m) => m.parts.length > 0);
-  return [...fitted].sort((a, b) => (b.p_value ?? -1) - (a.p_value ?? -1) || b.snps - a.snps)[0] ?? null;
+  if (own) return europeFallback(models, own) ?? null;
+  const fitted = models.filter((m) => m.parts.length > 0 && m.proposable !== false);
+  return europeFallback(models, [...fitted].sort((a, b) => (b.p_value ?? -1) - (a.p_value ?? -1) || b.snps - a.snps)[0]) ?? null;
 }
 
 /// "Haak et al. 2015, Nature 522:207–211" → "Haak et al. 2015".
@@ -430,9 +440,14 @@ function ModelSelect({
   const { t } = useTranslation();
   const id = React.useId();
   if (models.length === 0) return null;
+  // The 4-source model shown in place of the European one, which does not fit.
+  const europeRegion = region !== "world" ? region : (yours ?? "");
+  const fellBack = !!model && model.id === "europe_north_africa" && !chosen && !!models.find((m) => m.id === "europe")?.regions.includes(europeRegion);
   const note = !model
     ? null
-    : regionModel?.id === model.id
+    : fellBack
+      ? t("ancient.model_fallback")
+      : regionModel?.id === model.id
       ? t("ancient.model_of_region")
       : region === "world" && !chosen
         ? t(yours && model.regions.includes(yours) ? "ancient.model_of_yours" : "ancient.model_best_fit")
@@ -677,6 +692,7 @@ function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean })
       badges={
         <>
           {fitted && <ReliabilityBadge r={m.reliability} />}
+          {fitted && m.proposable === false && <Badge variant="outline">{t("ancient.not_for_you")}</Badge>}
           <Badge variant="secondary">{t(`ancient.model.${m.id}`)}</Badge>
           <Badge variant="outline">{t("ancient.approximate")}</Badge>
           {deduced && <Badge variant="poor">{t("health.deduced")}</Badge>}
@@ -700,6 +716,7 @@ function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean })
                       {cap(t(`ancient.component.${p.key}`))}: {p.dropped ? t("ancient.dropped") : pct(p.share)}
                       {!p.dropped && p.se !== null && p.se > 0 && ` ± ${formatPercent(p.se, lng, 1)}`}
                     </span>
+                    {m.doubtful?.includes(p.key) && !p.dropped && <ReliabilityBadge r="fair" />}
                     {!compact && (
                       <>
                         {" — "}

@@ -108,10 +108,28 @@ pub const MODELS: &[ModelDef] = &[
     // Neolithic Levant), which bring them down to 2-3 points.
     ModelDef {
         id: "europe",
-        regions: &["iberia", "british_isles", "west_central_europe", "north_europe", "italy", "balkans", "east_europe"],
+        regions: &["british_isles", "west_central_europe", "north_europe", "balkans", "east_europe"],
         paper: "Haak et al. 2015, Nature 522:207–211",
         doi: "10.1038/nature14317",
         sources: &[WHG, ANATOLIA_N, g("steppe", &["Russia_Samara_EBA_Yamnaya"])],
+        right: &[MBUTI, UST_ISHIM, CHG, EHG, g("el_miron", &["@ElMiron"]), g("vestonice16", &["@Vestonice16"]), MA1, NATUFIAN, LEVANT_N],
+    },
+    // Southern Europe and the western Mediterranean: the three sources of the European model
+    // and a fourth, North Africa. In Olalde et al. 2019 (Science 363:1230–1234) the ancestry
+    // that reached Iberia from North Africa, from the Copper Age and widely from Roman times,
+    // is modelled as Late Pleistocene North Africans (the Iberomaurusian people of Taforalt,
+    // Morocco: van de Loosdrecht et al. 2018, Science 360:548) mixed with early Neolithic
+    // Europeans, and present-day Iberians carry 0 to 11 % of it. The paper fits its individuals
+    // and sites, not a single model of present-day people with these four groups: this is that
+    // reading applied to everybody with the same outgroups as the model of Europe. It is the
+    // model of the regions whose people most often carry that ancestry (Iberia, Italy), and the
+    // page also proposes it where the model of Europe does not fit.
+    ModelDef {
+        id: "europe_north_africa",
+        regions: &["iberia", "italy"],
+        paper: "Olalde et al. 2019, Science 363:1230–1234",
+        doi: "10.1126/science.aav4040",
+        sources: &[WHG, ANATOLIA_N, g("steppe", &["Russia_Samara_EBA_Yamnaya"]), g("north_africa", &["Morocco_Iberomaurusian"])],
         right: &[MBUTI, UST_ISHIM, CHG, EHG, g("el_miron", &["@ElMiron"]), g("vestonice16", &["@Vestonice16"]), MA1, NATUFIAN, LEVANT_N],
     },
     // South Asia: Andamanese hunter-gatherers for the ancient South Asian hunter-gatherers
@@ -281,6 +299,9 @@ pub const MODELS: &[ModelDef] = &[
                     "Guadeloupe_Ceramic",
                     "SaintLucia_Ceramic",
                     "Curacao_Ceramic",
+                    "Bahamas_Moores_Ceramic",
+                    "Bahamas_RaggedIslandRange_Ceramic",
+                    "DominicanRepublic_DynastyII_LateCeramic",
                 ],
             ),
             g("ceu", &["CEU"]),
@@ -323,6 +344,23 @@ pub const MODELS: &[ModelDef] = &[
         right: &[MBUTI, YORUBA, MOTA, ANDAMANESE, PAPUAN, UST_ISHIM, KOSTENKI, SUNGHIR, IRAN_N, YANA, g("usr1", &["USA_AncientBeringian"]), KARITIANA],
     },
 ];
+
+/// Sources marked "Con dudas" (model, source): when one has a share in a fit, the model is at
+/// most Con dudas. The Indigenous Caribbean source is made of the Ceramic Age people of the
+/// Antilles and the Bahamas (Fernandes et al. 2021, Nature 590:103; Nägele et al. 2020,
+/// Science 369:456), a few dozen genomes, mostly of three islands, that stand for every
+/// Indigenous ancestry of the Americas in the model: someone whose Indigenous ancestors were
+/// from Mexico or the Andes is only approximately explained by it. The Archaic Age groups of
+/// the same papers (Cuba_PreCeramic, DominicanRepublic_PreCeramic) were tried as a separate
+/// source and cannot be told apart from the Ceramic Age ones (shares of ± 28 points), so they
+/// are not used.
+pub const DOUBTFUL: &[(&str, &str)] = &[("americas", "caribbean_ceramic")];
+
+/// Models that only make sense for someone with some of certain sources (model, sources,
+/// minimum summed share): the model of the Americas also has European and West African
+/// sources, with which anyone of those origins is explained (p of 0.3 to 0.9), so it is only
+/// proposed, and only counts as fitting, when the Indigenous share reaches 5 %.
+pub const NEEDS: &[(&str, &[&str], f64)] = &[("americas", &["caribbean_ceramic"], 0.05)];
 
 pub fn model(id: &str) -> Option<&'static ModelDef> {
     MODELS.iter().find(|m| m.id == id)

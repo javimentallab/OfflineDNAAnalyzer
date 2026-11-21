@@ -736,6 +736,10 @@ export interface AncientModel {
   p_value: number | null;
   reliability: Reliability;
   reasons: string[];
+  /** Sources of the model marked "Con dudas". */
+  doubtful?: string[];
+  /** false = the model is not meant for you (never proposed as the one that fits). */
+  proposable?: boolean;
 }
 
 export interface AncientGroup {
