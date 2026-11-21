@@ -26,6 +26,22 @@ pub enum CallNote {
     MissingPositions,
     /// Some alleles are insertions, deletions or structural changes a chip cannot see.
     UnseenAlleleTypes,
+    /// Read from the reads of a whole genome (BAM or CRAM), not from a chip.
+    FromReads,
+    /// Few reads at the gene: the reading is noisy.
+    LowReadDepth,
+    /// The number of copies of the gene is not close to a whole number.
+    FuzzyCopyNumber,
+    /// The reads show variants that no star allele explains.
+    UnexplainedVariants,
+    /// Two copies of the gene could hide a deletion next to a duplication.
+    DeletionHidden,
+    /// Alleles with different names share the exons that were typed (HLA).
+    SameTypedExons,
+    /// Reads that fit no allele of the database (a new allele, or another gene).
+    OddReads,
+    /// Parts of the typed exons have few reads.
+    PartlyCovered,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -33,6 +49,9 @@ pub struct CalledAllele {
     pub name: String,
     pub function: String,
     pub activity: Option<String>,
+    /// HLA: other two-field alleles with the same typed exons.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub also: Vec<String>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -52,6 +71,9 @@ pub struct GeneCall {
     /// What recommendations use for this gene: phenotype or activity score.
     #[serde(skip)]
     pub lookup_value: Option<String>,
+    /// More values the recommendations may ask for (HLA: `*57:01 negative`, `*15:02 negative`…).
+    #[serde(skip)]
+    pub lookup_values: Vec<String>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -177,6 +199,12 @@ fn read_location(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Lif
 }
 
 pub fn analyse(g: &Genome, store: &Store, lang: &str) -> CpicResult {
+    analyse_with(g, store, lang, &[])
+}
+
+/// The same, with genes already read from the reads of the alignment (CYP2D6, HLA): they
+/// take the place of the chip's "cannot be read".
+pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCall]) -> CpicResult {
     let trs = translations(lang);
     let Some(c) = store.open("cpic").ok().flatten() else { return CpicResult::default() };
     let defs = table(&c, "allele_definition");
@@ -232,7 +260,12 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> CpicResult {
             positions_total: 0,
             missing: vec![],
             lookup_value: None,
+            lookup_values: vec![],
         };
+        if let Some(c) = from_reads.iter().find(|c| c.gene == *gene) {
+            calls.push(GeneCall { consultation: c.consultation.as_ref().map(|x| tr(&trs, x)), ..c.clone() });
+            continue;
+        }
         if gene == "CYP2D6" || gene.starts_with("HLA-") || method == "ALLELE_STATUS" || chr == "chrX" {
             calls.push(empty(vec![CallNote::NotReadableFromChip]));
             continue;
@@ -343,7 +376,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> CpicResult {
             .iter()
             .map(|id| {
                 let (function, activity) = func_of.get(id).cloned().unwrap_or_default();
-                CalledAllele { name: name_of(*id), function, activity }
+                CalledAllele { name: name_of(*id), function, activity, also: vec![] }
             })
             .collect();
         let mut names: Vec<String> = called.iter().map(|a| a.name.clone()).collect();
@@ -384,7 +417,14 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> CpicResult {
             positions_total,
             missing: sorted(missing),
             lookup_value,
+            lookup_values: vec![],
         });
+    }
+    // Genes read from the reads that no recommendation asks for (the FDA table does).
+    for c in from_reads {
+        if !calls.iter().any(|x| x.gene == c.gene) {
+            calls.push(c.clone());
+        }
     }
 
     // Recommendations whose genes were all read.
@@ -407,11 +447,13 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> CpicResult {
                 break;
             };
             let want = want.as_str().map(str::to_string).unwrap_or_else(|| want.to_string());
-            if call.lookup_value.as_deref() != Some(want.as_str()) {
+            if call.lookup_value.as_deref() != Some(want.as_str()) && !call.lookup_values.iter().any(|v| *v == want) {
                 ok = false;
                 break;
             }
-            applies_to.insert(gene.clone(), call.phenotype.clone().unwrap_or(want));
+            // HLA: the allele asked about, not the whole list of alleles CPIC names for the gene.
+            let shown = if call.lookup_values.is_empty() { call.phenotype.clone().unwrap_or(want) } else { want };
+            applies_to.insert(gene.clone(), shown);
             worst = worse(worst, call.reliability);
         }
         if !ok {

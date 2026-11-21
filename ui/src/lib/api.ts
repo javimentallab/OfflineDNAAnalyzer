@@ -408,12 +408,27 @@ export interface HpoReport {
 export interface GeneCall {
   gene: string;
   diplotype: string | null;
-  alleles: { name: string; function: string; activity: string | null }[];
+  /** `also`: HLA, other two-field alleles with the same typed exons. */
+  alleles: { name: string; function: string; activity: string | null; also?: string[] }[];
   phenotype: string | null;
   activity_score: string | null;
   consultation: string | null;
   reliability: Reliability;
-  notes: ("not_readable_from_chip" | "no_positions_read" | "ambiguous" | "missing_positions" | "unseen_allele_types")[];
+  notes: (
+    | "not_readable_from_chip"
+    | "no_positions_read"
+    | "ambiguous"
+    | "missing_positions"
+    | "unseen_allele_types"
+    | "from_reads"
+    | "low_read_depth"
+    | "fuzzy_copy_number"
+    | "unexplained_variants"
+    | "deletion_hidden"
+    | "same_typed_exons"
+    | "odd_reads"
+    | "partly_covered"
+  )[];
   positions_read: number;
   positions_total: number;
   missing: string[];
@@ -467,6 +482,40 @@ export interface DpwgFinding {
   reliability: Reliability;
 }
 
+/** CYP2D6 as the reads of a BAM or CRAM show it. */
+export interface Cyp2d6Detail {
+  /** One entry per copy of the gene (a deletion is `*5`). */
+  copies: string[];
+  total_copies: number;
+  /** Copies of CYP2D6 along the gene: exon 1 and intron 1, the body, exon 9 (null: no data). */
+  profile: (number | null)[];
+  baseline_depth: number;
+  gene_depth: number;
+  alternatives: number;
+  unexplained: string[];
+}
+
+export interface HlaDetail {
+  gene: string;
+  alleles: { name: string; also: string[] }[];
+  reads: number;
+  depth: number;
+  covered: number;
+  margin: number;
+  mismatch_rate: number;
+  reliability: Reliability;
+}
+
+/** The genes that need the reads of a whole genome (present only for a BAM or CRAM). */
+export interface SeqPgx {
+  calls: GeneCall[];
+  cyp2d6: Cyp2d6Detail | null;
+  hla: HlaDetail[];
+  hla_base_missing: boolean;
+  cpic_missing: boolean;
+  error: string | null;
+}
+
 export interface DrugsReport {
   clinvar_version: string;
   matched_by_rsid: boolean;
@@ -482,6 +531,8 @@ export interface DrugsReport {
   dpwg: { installed: boolean; findings: DpwgFinding[]; no_change: string[]; unreadable: string[] };
   /** Missing in reports saved before the FDA table was added. */
   fda?: FdaResult;
+  /** Missing for a chip, a VCF and reports saved before CYP2D6 and HLA were read from the reads. */
+  from_reads?: SeqPgx;
 }
 
 export interface FdaReading {

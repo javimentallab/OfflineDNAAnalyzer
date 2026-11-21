@@ -313,6 +313,13 @@ impl AlignmentFile {
 
     /// Reads that overlap `start..=end` of a contig (with the index).
     pub fn for_each_in(&self, rr: &mut RegionReader, contig: &str, start: u32, end: u32, f: &mut dyn FnMut(&Read) -> bool) -> Result<(), SeqError> {
+        self.for_each_in_with(rr, contig, start, end, false, f)
+    }
+
+    /// The same, and with `keep_all` also the reads that are unmapped (placed next to their
+    /// mate), secondary or supplementary: only duplicates and reads that failed the
+    /// sequencer's checks are left out. For typing genes (HLA) whose reads align badly.
+    pub fn for_each_in_with(&self, rr: &mut RegionReader, contig: &str, start: u32, end: u32, keep_all: bool, f: &mut dyn FnMut(&Read) -> bool) -> Result<(), SeqError> {
         let region = noodles_core::Region::new(
             contig,
             noodles_core::Position::new(start.max(1) as usize).unwrap()..=noodles_core::Position::new(end.max(start).max(1) as usize).unwrap(),
@@ -322,7 +329,7 @@ impl AlignmentFile {
             (RegionReader::Bam(r, rec), Some(Index::Bam(ix))) => {
                 let mut q = r.query(&self.header, ix.as_ref(), &region)?;
                 while q.read_record(rec)? != 0 {
-                    from_bam(rec, &mut read)?;
+                    from_bam(rec, &mut read, keep_all)?;
                     if !f(&read) {
                         break;
                     }
@@ -332,7 +339,7 @@ impl AlignmentFile {
                 let q = r.query(&self.header, ix.as_ref(), &region).map_err(map_cram)?;
                 for rec in q.records() {
                     let rec = rec.map_err(map_cram)?;
-                    from_buf(&rec, &mut read);
+                    from_buf(&rec, &mut read, keep_all);
                     if !f(&read) {
                         break;
                     }
@@ -359,7 +366,7 @@ impl AlignmentFile {
                 while r.read_record(&mut rec)? != 0 {
                     n += 1;
                     let Some(id) = rec.reference_sequence_id().transpose()? else { continue };
-                    from_bam(&rec, &mut read)?;
+                    from_bam(&rec, &mut read, false)?;
                     if !f(id, &read) {
                         break;
                     }
@@ -377,7 +384,7 @@ impl AlignmentFile {
                     let rec = rec.map_err(map_cram)?;
                     n += 1;
                     let Some(id) = rec.reference_sequence_id() else { continue };
-                    from_buf(&rec, &mut read);
+                    from_buf(&rec, &mut read, false);
                     if !f(id, &read) {
                         break;
                     }
@@ -462,10 +469,14 @@ fn flags_skip(f: sam::alignment::record::Flags) -> bool {
     f.is_unmapped() || f.is_secondary() || f.is_supplementary() || f.is_qc_fail() || f.is_duplicate()
 }
 
-fn from_bam(rec: &bam::Record, out: &mut Read) -> io::Result<()> {
+fn flags_skip_kept(f: sam::alignment::record::Flags) -> bool {
+    f.is_qc_fail() || f.is_duplicate()
+}
+
+fn from_bam(rec: &bam::Record, out: &mut Read, keep_all: bool) -> io::Result<()> {
     out.clear();
     let flags = rec.flags();
-    out.skip = flags_skip(flags);
+    out.skip = if keep_all { flags_skip_kept(flags) } else { flags_skip(flags) };
     if out.skip {
         return Ok(());
     }
@@ -487,10 +498,10 @@ fn from_bam(rec: &bam::Record, out: &mut Read) -> io::Result<()> {
     Ok(())
 }
 
-fn from_buf(rec: &sam::alignment::RecordBuf, out: &mut Read) {
+fn from_buf(rec: &sam::alignment::RecordBuf, out: &mut Read, keep_all: bool) {
     out.clear();
     let flags = rec.flags();
-    out.skip = flags_skip(flags);
+    out.skip = if keep_all { flags_skip_kept(flags) } else { flags_skip(flags) };
     if out.skip {
         return;
     }

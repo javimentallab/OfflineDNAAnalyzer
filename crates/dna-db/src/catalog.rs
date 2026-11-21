@@ -112,6 +112,8 @@ pub enum Importer {
     KgHaplogroups,
     /// Estonian Biocentre PLINK sets of present-day peoples (`ebc`).
     EstonianBiocentre,
+    /// IPD-IMGT/HLA allele sequences: one alignment per HLA gene (`imgt_hla`).
+    ImgtHla,
 }
 
 impl Importer {
@@ -143,6 +145,7 @@ impl Importer {
             Importer::AadrHaplogroups => 1,
             Importer::KgHaplogroups => 1,
             Importer::EstonianBiocentre => 1,
+            Importer::ImgtHla => 1,
         }
     }
 
@@ -508,6 +511,30 @@ pub const SOURCES: &[Source] = &[
         build: None,
         language: None,
         parts: &[],
+    },
+    Source {
+        id: "imgt_hla",
+        kind: Kind::Pharmacogenomics,
+        used_in: &[Section::Drugs],
+        later_in: &[],
+        name: "IPD-IMGT/HLA",
+        publisher: "Anthony Nolan Research Institute (IPD-IMGT/HLA Database)",
+        url: IMGT_HLA_PARTS[0],
+        md5_url: None,
+        homepage: "https://www.ebi.ac.uk/ipd/imgt/hla/",
+        // https://github.com/ANHIG/IMGTHLA/blob/Latest/LICENCE.md: Creative Commons
+        // Attribution-NoDerivs, citing the database; modified versions are not to be passed on
+        // (the program only reads it on this computer).
+        licence: "CC BY-ND (Creative Commons Attribution-NoDerivs), citing the IPD-IMGT/HLA Database",
+        licence_note: None,
+        approx_download_mb: 81,
+        approx_disk_mb: 16,
+        importer: Importer::ImgtHla,
+        probe: VersionProbe::GitHubCommit("https://api.github.com/repos/ANHIG/IMGTHLA/commits?path=release_version.txt&per_page=1"),
+        required: false,
+        build: None,
+        language: None,
+        parts: IMGT_HLA_PARTS,
     },
     orphanet("orphanet_es", "es", "https://www.orphadata.com/data/xml/es_product1.xml"),
     orphanet("orphanet_fr", "fr", "https://www.orphadata.com/data/xml/fr_product1.xml"),
@@ -1172,6 +1199,17 @@ const PANEL_PARTS: &[&str] = &[
         "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr20.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
         "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr21.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
         "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+];
+
+/// IPD-IMGT/HLA alignments of the HLA genes typed for medicines, in the order of
+/// `imgt_hla::GENES`.
+const IMGT_HLA_PARTS: &[&str] = &[
+    "https://raw.githubusercontent.com/ANHIG/IMGTHLA/Latest/alignments/A_nuc.txt",
+    "https://raw.githubusercontent.com/ANHIG/IMGTHLA/Latest/alignments/B_nuc.txt",
+    "https://raw.githubusercontent.com/ANHIG/IMGTHLA/Latest/alignments/C_nuc.txt",
+    "https://raw.githubusercontent.com/ANHIG/IMGTHLA/Latest/alignments/DRB1_nuc.txt",
+    "https://raw.githubusercontent.com/ANHIG/IMGTHLA/Latest/alignments/DQA1_nuc.txt",
+    "https://raw.githubusercontent.com/ANHIG/IMGTHLA/Latest/alignments/DQB1_nuc.txt",
 ];
 
 /// CPIC tables, downloaded whole from its public API, in this order.

@@ -32,6 +32,7 @@ pub mod hpo;
 pub mod medlineplus;
 pub mod kg_haplo;
 pub mod ebc;
+pub mod imgt_hla;
 #[cfg(test)]
 mod testserver;
 

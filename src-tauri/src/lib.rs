@@ -678,14 +678,22 @@ fn print_page(window: tauri::WebviewWindow) -> R<()> {
 }
 
 #[tauri::command]
-async fn analyse_drugs(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_health::drugs::DrugsReport> {
+async fn analyse_drugs(app: AppHandle, st: State<'_, AppState>, sq: State<'_, seq::SeqState>, lang: String, imputed: bool) -> R<dna_health::drugs::DrugsReport> {
     let g = if imputed {
         imputed_found(&app, &st).await?
     } else {
         st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?
     };
     let store = st.store();
-    tauri::async_runtime::spawn_blocking(move || dna_health::drugs::analyse_drugs(&g, &store, &lang))
+    // A BAM or CRAM that is open: CYP2D6 and HLA need its reads (a chip cannot give them).
+    let alignment = sq.source.lock().unwrap().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let file = alignment.and_then(|(path, reference)| {
+            let kind = dna_seq::sniff(&path).ok().flatten().filter(|k| *k != dna_seq::SeqKind::Fasta)?;
+            dna_seq::AlignmentFile::open(&path, kind, reference.as_deref()).ok()
+        });
+        dna_health::drugs::analyse_drugs_reads(&g, &store, &lang, file.as_ref())
+    })
         .await
         .map_err(|e| UiError::new("analysis", e))?
         .map_err(|e| match e {

@@ -31,9 +31,17 @@ pub struct DrugsReport {
     pub dpwg: crate::dpwg::DpwgResult,
     /// FDA Table of Pharmacogenetic Associations: the groups of the table you are in.
     pub fda: crate::fda::FdaResult,
+    /// CYP2D6 and HLA read from the reads of a BAM or CRAM (None: the file is not an alignment).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from_reads: Option<crate::pgx_seq::SeqPgx>,
 }
 
 pub fn analyse_drugs(g: &Genome, store: &Store, lang: &str) -> Result<DrugsReport, HealthError> {
+    analyse_drugs_reads(g, store, lang, None)
+}
+
+/// The same; with the alignment the genome came from, also the genes that need its reads.
+pub fn analyse_drugs_reads(g: &Genome, store: &Store, lang: &str, alignment: Option<&dna_seq::AlignmentFile>) -> Result<DrugsReport, HealthError> {
     let (id, db_build) = pick_clinvar(store, g.build).ok_or(HealthError::MissingClinVar)?;
     let conn = store.open(id)?.ok_or(HealthError::MissingClinVar)?;
     let inh = load_inheritance(store)?;
@@ -48,12 +56,13 @@ pub fn analyse_drugs(g: &Genome, store: &Store, lang: &str) -> Result<DrugsRepor
     let suffix = if db_build == Build::GRCh38 { "grch38" } else { "grch37" };
     let genes = gene_infos(store, suffix, &findings, &[], &[], &inh, &namer);
     let mut bases_used = vec![BaseUse { id: id.to_string(), version: store.installed(id).map(|i| i.version).unwrap_or_default() }];
-    for extra in ["cpic".to_string(), "clinpgx_clinical".to_string(), "dpwg".to_string(), "fda_pgx".to_string(), "thousand_genomes".to_string(), "gnomad_exomes".to_string(), format!("genes_{suffix}"), "imputation_panel".to_string()] {
-        if store.is_current(&extra) && (extra != "imputation_panel" || g.imputed_count() > 0) {
+    for extra in ["cpic".to_string(), "clinpgx_clinical".to_string(), "dpwg".to_string(), "fda_pgx".to_string(), "imgt_hla".to_string(), "thousand_genomes".to_string(), "gnomad_exomes".to_string(), format!("genes_{suffix}"), "imputation_panel".to_string()] {
+        if store.is_current(&extra) && (extra != "imputation_panel" || g.imputed_count() > 0) && (extra != "imgt_hla" || alignment.is_some()) {
             bases_used.push(BaseUse { id: extra.clone(), version: store.installed(&extra).map(|i| i.version).unwrap_or_default() });
         }
     }
-    let cpic = crate::cpic::analyse(g, store, lang);
+    let from_reads = alignment.map(|f| crate::pgx_seq::analyse(f, store));
+    let cpic = crate::cpic::analyse_with(g, store, lang, from_reads.as_ref().map(|r| r.calls.as_slice()).unwrap_or(&[]));
     let clinpgx = crate::clinpgx::analyse(g, store, lang, &cpic.calls);
     let dpwg = crate::dpwg::analyse(g, store, lang, &cpic.calls);
     let fda = crate::fda::analyse(g, store, lang, &cpic.calls);
@@ -71,5 +80,6 @@ pub fn analyse_drugs(g: &Genome, store: &Store, lang: &str) -> Result<DrugsRepor
         dpwg,
         fda,
         cpic_installed: store.is_current("cpic"),
+        from_reads,
     })
 }

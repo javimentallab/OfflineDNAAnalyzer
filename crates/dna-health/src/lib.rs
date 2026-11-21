@@ -19,6 +19,7 @@ pub mod disease_refs;
 pub mod medline;
 pub mod phenotypes;
 pub mod fda;
+pub mod pgx_seq;
 pub mod seq_sites;
 
 use classic::ClassicResult;

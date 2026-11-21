@@ -199,7 +199,8 @@
     "fda_pgx": "La tabla de la FDA, la agencia del medicamento de Estados Unidos, con las asociaciones entre genes y medicamentos que recogen las fichas técnicas: para cada fármaco y gen, el grupo de personas afectado (metabolizadores lentos, portadores de un alelo…) y lo que supone para ellas. Es una sola página web de unos 80 kB; el programa lee sus tres secciones.",
     "aadr_haplogroups": "Solo el fichero de anotaciones de la AADR (unos 13 MB de descarga): la fecha, el lugar, el grupo, la calidad y los haplogrupos mitocondrial y del cromosoma Y de miles de personas antiguas. No necesita la AADR completa (7 GB) ni depende de ella; ocupa unos 5 MB.",
     "kg_haplogroups": "Los haplogrupos de las personas actuales de 1000 Genomes: el cromosoma Y de 1233 hombres (Poznik et al. 2016) y la secuencia mitocondrial completa de 2503 personas de 26 poblaciones de África, América, Asia oriental, Asia meridional y Europa, unas cien de cada una. Sirve para ver en qué poblaciones de hoy aparece tu haplogrupo y con qué frecuencia. Son unos 3 MB de descarga: al instalarla, el programa guarda solo las diferencias de cada secuencia con la de referencia; al analizar, clasifica las mitocondrias con PhyloTree y sitúa a cada hombre en el árbol de YFull.",
-    "estonian_biocentre": "Los conjuntos de datos de pueblos actuales que publica el Estonian Biocentre (Universidad de Tartu), uno por artículo: unas 2100 personas de unas 200 poblaciones, genotipadas con chips de Illumina y dadas en GRCh37 (formato PLINK). Muchas son de pueblos que la AADR Human Origins no tiene o tiene pocos: Portugal, Alemania, Suecia, Eslovaquia, Eslovenia, los Balcanes, Grecia por regiones, los pueblos de Rusia, el Cáucaso, Asia central, Afganistán, la India, el Sudeste Asiático y Groenlandia. Son 22 conjuntos (unos 790 MB de descarga desde un servidor lento: cuenta con hasta una hora); el programa se queda con las personas que puede identificar y con las posiciones que leen casi todas, y ocupa unos 150 MB."
+    "estonian_biocentre": "Los conjuntos de datos de pueblos actuales que publica el Estonian Biocentre (Universidad de Tartu), uno por artículo: unas 2100 personas de unas 200 poblaciones, genotipadas con chips de Illumina y dadas en GRCh37 (formato PLINK). Muchas son de pueblos que la AADR Human Origins no tiene o tiene pocos: Portugal, Alemania, Suecia, Eslovaquia, Eslovenia, los Balcanes, Grecia por regiones, los pueblos de Rusia, el Cáucaso, Asia central, Afganistán, la India, el Sudeste Asiático y Groenlandia. Son 22 conjuntos (unos 790 MB de descarga desde un servidor lento: cuenta con hasta una hora); el programa se queda con las personas que puede identificar y con las posiciones que leen casi todas, y ocupa unos 150 MB.",
+    "imgt_hla": "Las secuencias de todos los alelos con nombre de los genes HLA. El programa se queda con los exones que distinguen unos alelos de otros (el 2 y el 3 de HLA-A, -B y -C; el 2 de HLA-DRB1, -DQA1 y -DQB1) para poder tipar tu HLA con las lecturas de un genoma completo. Es un alineamiento por gen, unos 80 MB en total, y solo se lee en este ordenador."
   },
   "settings": {
     "title": "Ajustes",
@@ -570,7 +571,8 @@
     "fda_pgx": "FDA: tabla de asociaciones farmacogenéticas",
     "aadr_haplogroups": "AADR: haplogrupos de personas antiguas",
     "kg_haplogroups": "Haplogrupos de 1000 Genomes (personas actuales)",
-    "estonian_biocentre": "Estonian Biocentre (pueblos actuales)"
+    "estonian_biocentre": "Estonian Biocentre (pueblos actuales)",
+    "imgt_hla": "IPD-IMGT/HLA"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -608,7 +610,8 @@
     "fda_pgx": "Administración de Alimentos y Medicamentos de Estados Unidos (FDA)",
     "aadr_haplogroups": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse",
     "kg_haplogroups": "International Genome Sample Resource (Poznik et al. 2016; Rodriguez-Flores y Cerezo 2016)",
-    "estonian_biocentre": "Estonian Biocentre e Instituto de Genómica de la Universidad de Tartu"
+    "estonian_biocentre": "Estonian Biocentre e Instituto de Genómica de la Universidad de Tartu",
+    "imgt_hla": "Anthony Nolan Research Institute (IPD-IMGT/HLA Database)"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -646,7 +649,8 @@
     "fda_pgx": "Dominio público (obra del Gobierno de Estados Unidos)",
     "aadr_haplogroups": "CC0 1.0 (se pide citar la AADR y los artículos originales)",
     "kg_haplogroups": "uso libre, sin restricciones",
-    "estonian_biocentre": "Libre para la investigación académica, citando los artículos originales (sin licencia explícita)"
+    "estonian_biocentre": "Libre para la investigación académica, citando los artículos originales (sin licencia explícita)",
+    "imgt_hla": "Creative Commons Reconocimiento-SinObraDerivada (CC BY-ND), citando la base IPD-IMGT/HLA"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -685,7 +689,8 @@
     "fda_pgx": "las asociaciones entre genes y fármacos de la FDA en cuyo grupo estás.",
     "aadr_haplogroups": "las personas antiguas que comparten tu haplogrupo mitocondrial o del cromosoma Y, con su lugar, su fecha y su cultura.",
     "kg_haplogroups": "en qué poblaciones actuales de 1000 Genomes aparece tu haplogrupo y con qué frecuencia.",
-    "estonian_biocentre": "añade sus pueblos a la referencia por países (junto con la AADR Human Origins si está instalada) para tu mezcla por países y las poblaciones más parecidas (pestaña Estonian Biocentre)."
+    "estonian_biocentre": "añade sus pueblos a la referencia por países (junto con la AADR Human Origins si está instalada) para tu mezcla por países y las poblaciones más parecidas (pestaña Estonian Biocentre).",
+    "imgt_hla": "los alelos HLA que lleva tu genoma, a partir de sus lecturas."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -732,7 +737,8 @@
     "fda_pgx": "Fármacos (pestaña FDA).",
     "aadr_haplogroups": "Haplogrupos (personas antiguas que comparten tu línea materna o paterna; pestaña AADR).",
     "kg_haplogroups": "Haplogrupos (en qué poblaciones de hoy aparecen tu haplogrupo mitocondrial y el del Y; pestaña 1000 Genomes).",
-    "estonian_biocentre": "Ascendencia actual (tu mezcla por países y regiones en el mapa con más pueblos, y las poblaciones más parecidas; pestaña Estonian Biocentre)."
+    "estonian_biocentre": "Ascendencia actual (tu mezcla por países y regiones en el mapa con más pueblos, y las poblaciones más parecidas; pestaña Estonian Biocentre).",
+    "imgt_hla": "Fármacos (pestaña HLA)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -770,7 +776,8 @@
     "fda_pgx": "«Para las asociaciones farmacogenéticas de esta tabla, la FDA ha evaluado y considera que hay pruebas científicas suficientes para pensar que los subgrupos de pacientes con ciertas variantes genéticas, o con fenotipos deducidos de ellas […], probablemente metabolizan el fármaco de otra manera y, en ciertos casos, tienen efectos terapéuticos distintos, incluidas diferencias en el riesgo de efectos adversos.» (FDA, Table of Pharmacogenetic Associations; traducción del programa)",
     "aadr_haplogroups": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182; versión v66.p1 en Harvard Dataverse). De cada persona, su fichero de anotaciones da el «haplogrupo del Y en notación de mutación terminal, asignado automáticamente sobre YFull 12.03 con el programa descrito en Lazaridis et al., Science 2022» y el «haplogrupo mitocondrial si la cobertura supera 2× o está publicado» (cabeceras del fichero .anno de la versión v66.p1).",
     "kg_haplogroups": "Del estudio del cromosoma Y: «Presentamos las secuencias de 1244 cromosomas Y tomados al azar de 26 poblaciones de todo el mundo por el Proyecto 1000 Genomes» (Poznik et al. 2016, Nature Genetics 48:593). De las llamadas mitocondriales: «llamadas de ADNmt revisadas para la fase 3 de 1000 Genomes», hechas con «secuencias FASTA revisadas a mano» (README de la versión de 2016).",
-    "estonian_biocentre": "«Para la investigación académica, aquí están los datos de secuencias y genotipos de ADN humano de artículos recientes. […] Los datos de SNP se han obtenido con distintos chips de genotipado de Illumina desde 2008» (página de datos públicos del Estonian Biocentre, evolbio.ut.ee, que pide citar los artículos)."
+    "estonian_biocentre": "«Para la investigación académica, aquí están los datos de secuencias y genotipos de ADN humano de artículos recientes. […] Los datos de SNP se han obtenido con distintos chips de genotipado de Illumina desde 2008» (página de datos públicos del Estonian Biocentre, evolbio.ut.ee, que pide citar los artículos).",
+    "imgt_hla": "«La base IPD-IMGT/HLA es una base especializada en secuencias del complejo mayor de histocompatibilidad humano (MHC) e incluye las secuencias oficiales para el Comité de Nomenclatura de la OMS para los Factores del Sistema HLA.» (IPD-IMGT/HLA Database, EMBL-EBI)"
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -809,7 +816,8 @@
     "fda_pgx": "Las asociaciones entre un gen y un fármaco que ha evaluado la FDA a partir de las fichas técnicas: para cada una, si estás en el grupo de personas afectado según lo que tu fichero dice del gen, y lo que supone. No es una recomendación de hacerse una prueba genética ni de cambiar un tratamiento.",
     "aadr_haplogroups": "Personas antiguas de la AADR cuyo haplogrupo mitocondrial o del cromosoma Y comparte tu rama: dónde y cuándo vivieron, su época y su cultura, en el globo y en tarjetas. Cuanto más abajo en el árbol está la rama que compartís, más fiable.",
     "kg_haplogroups": "En qué poblaciones de hoy aparece tu haplogrupo: las personas de 1000 Genomes en tu misma rama, en una rama vecina o que solo comparten tu rama principal, con su frecuencia en cada población y en el globo.",
-    "estonian_biocentre": "Tu mezcla por países y regiones con los pueblos del Estonian Biocentre añadidos, y las poblaciones más parecidas."
+    "estonian_biocentre": "Tu mezcla por países y regiones con los pueblos del Estonian Biocentre añadidos, y las poblaciones más parecidas.",
+    "imgt_hla": "Los alelos HLA tipados con las lecturas de tu fichero: de cada gen, los dos alelos que mejor explican las lecturas, cuánto fiarse de ellos y qué significan para los fármacos que dependen del HLA (abacavir, carbamazepina, alopurinol…)."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -1146,6 +1154,16 @@
       "title": "Profundidad de lectura",
       "body": "Es cuántas lecturas pasan por una posición. Un genoma «a 30x» tiene unas 30 lecturas en cada posición: si la mitad dicen A y la otra mitad G, tienes una copia de cada; si todas dicen A, tienes dos A.\n\nCon pocas lecturas no se puede distinguir: con tres lecturas que dicen A, podrías tener una G que no ha salido por azar. Por eso el programa pide al menos 8 lecturas buenas y que el genotipo esté claro; si no, deja la posición sin leer en lugar de suponer nada.",
       "example": "«Profundidad media: 32,4×»."
+    },
+    "cyp2d6_copies": {
+      "title": "CYP2D6: copias del gen e híbridos",
+      "body": "CYP2D6 es un gen con un vecino muy parecido, CYP2D7, que no funciona. Se parecen tanto que un chip no los distingue y que las lecturas de uno se colocan a menudo en el otro. Además, una persona puede tener el gen entero borrado (alelo *5), dos o más copias (una duplicación: el metabolismo es más rápido) o un gen híbrido que empieza como uno y acaba como el otro (*13, *36, *68).\n\nCon las lecturas de un genoma completo, el programa cuenta cuántas pasan por los dos genes juntos, lo compara con los tramos de alrededor (dos copias cada uno) y usa las pocas posiciones en las que los dos genes se diferencian para saber cuántas de esas copias son CYP2D6 a lo largo del gen. Con eso encuentra los híbridos y después los alelos a los que suman las variantes. La actividad de cada copia se suma para obtener el fenotipo de metabolizador.",
+      "example": "«*1/*36+*10»: una copia normal, un gen híbrido (*36) y, a su lado, una copia con función disminuida (*10)."
+    },
+    "hla_typing": {
+      "title": "Tipado del HLA",
+      "body": "Los genes HLA dicen al sistema inmunitario qué es tuyo y qué es ajeno. Son los genes más variables del genoma: de cada uno se conocen miles de versiones, con nombre de dos números (HLA-B*57:01). Unas pocas versiones aumentan el riesgo de una reacción grave a ciertos fármacos: HLA-B*57:01 con el abacavir, HLA-B*15:02 y HLA-A*31:01 con la carbamazepina, HLA-B*58:01 con el alopurinol.\n\nUn chip no puede tipar el HLA. Con las lecturas de un genoma completo, el programa las compara con los exones que distinguen unas versiones de otras, en la base IPD-IMGT/HLA, y elige la pareja de alelos que mejor las explica. Algunas versiones comparten esos exones y no se distinguen por ellos: el programa lo dice, y entonces el resultado es menos seguro.",
+      "example": "«HLA-B*57:01 presente»: tus lecturas llevan la versión que hace arriesgado el abacavir."
     }
   },
   "crash": {
@@ -1356,7 +1374,27 @@
     "fda_coverage": "La tabla de la FDA tiene {{total}} asociaciones entre genes y fármacos; según tu fichero, estás en el grupo de {{found}}.",
     "fda_no_change": "Fármacos de la tabla de la FDA cuyos genes se han leído y en cuyo grupo no estás:",
     "fda_unreadable": "Genes de la tabla de la FDA que no se pueden leer con un chip: {{genes}}.",
-    "fda_not_read": "Genes de la tabla de la FDA que no se han podido leer de tu fichero (faltan posiciones o el programa aún no los interpreta): {{genes}}."
+    "fda_not_read": "Genes de la tabla de la FDA que no se han podido leer de tu fichero (faltan posiciones o el programa aún no los interpreta): {{genes}}.",
+    "hla_needs_reads": "Tipar el HLA necesita las lecturas de un genoma completo (un fichero BAM o CRAM). Un chip o un VCF solo trae unas pocas posiciones de esta región, y no bastan para distinguir los alelos.",
+    "hla_not_read": "No se ha tipado el HLA: el fichero no tiene lecturas de la región o le falta el índice.",
+    "hla_reads": "{{reads}} lecturas · profundidad {{depth}} · {{covered}} de las posiciones que distinguen los alelos tienen lecturas",
+    "hla_same_exons": "Otros alelos con los mismos exones tipados ({{count}}): {{list}}",
+    "hla_margin": "Cuánto mejor explica las lecturas esta pareja que la siguiente que da otros nombres: {{margin}} (una log-verosimilitud; menos de 6 es poco)",
+    "hla_mismatch": "Diferencias entre las lecturas y los alelos tipados: {{rate}} por cada 100 bases",
+    "hla_for_medicines": "Para los fármacos: {{list}}",
+    "hla_allele_positive": "{{allele}} presente",
+    "hla_allele_negative": "{{allele}} no encontrado",
+    "hla_allele_maybe": "{{allele}} posible (otro alelo con los mismos exones tipados)",
+    "hla_unreadable": "{{genes}}: no se ha tipado.",
+    "reads_reading": "Leído en las lecturas de tu fichero",
+    "reads_cyp2d6": "CYP2D6 con las lecturas: {{total}} copias de CYP2D6 y CYP2D7 juntos (lo habitual es 4), {{d6}} de CYP2D6 a lo largo del gen (exón 1 e intrón 1, cuerpo, exón 9). Profundidad de la región {{gene}} frente a {{base}} en los alrededores. Copias leídas: {{copies}}.",
+    "reads_cyp2d6_unexplained": "Variantes que ningún alelo explica: {{list}}.",
+    "reads_limits": "CYP2D6 (copias del gen, híbridos con CYP2D7) y el HLA se han leído en las lecturas de tu fichero. Necesitan suficiente profundidad (unas 20 lecturas o más en el gen) y la lectura puede ser errónea: confírmala con una prueba clínica antes de decidir nada. Un borrado completo de CYP2D6 (*5) junto a una duplicación puede parecer dos copias normales.",
+    "reads_needs_base": "No se ha tipado el HLA porque no está instalada la base IPD-IMGT/HLA.",
+    "positions_reads": "Leído en las lecturas del fichero.",
+    "reads_cyp2d6_alt": "El programa encontró también otros {{count}} conjuntos de alelos que explican las mismas variantes.",
+    "hla_same_exons_label": "Mismos exones tipados",
+    "reads_error": "La lectura con las lecturas se ha detenido: {{error}}."
   },
   "strength": {
     "Strong": "fuerte",
@@ -1375,7 +1413,15 @@
     "no_positions_read": "Tu fichero no lee ninguna de las posiciones que definen sus alelos.",
     "ambiguous": "Más de dos alelos encajan con tus lecturas: no se puede resolver la combinación.",
     "missing_positions": "Tu fichero no lee todas las posiciones que definen alelos con efecto: podrías llevar alguno sin saberlo.",
-    "unseen_allele_types": "Algunos alelos son inserciones, deleciones o cambios estructurales que un chip no ve."
+    "unseen_allele_types": "Algunos alelos son inserciones, deleciones o cambios estructurales que un chip no ve.",
+    "from_reads": "Leído en las lecturas de tu fichero de secuenciación, no con un chip.",
+    "low_read_depth": "Hay pocas lecturas en este gen (menos de unas 20 por posición): la lectura puede ser errónea.",
+    "fuzzy_copy_number": "La profundidad no da un número entero claro de copias del gen.",
+    "unexplained_variants": "Las lecturas muestran variantes que ningún alelo con asterisco conocido explica: el alelo puede ser nuevo o la lectura imperfecta.",
+    "deletion_hidden": "Dos copias de CYP2D6 también podrían ser un gen borrado (*5) junto a uno duplicado: el programa no puede distinguirlo.",
+    "same_typed_exons": "Varios alelos con nombres distintos tienen la misma secuencia en los exones que se han tipado: el nombre que se da es el primero de ellos.",
+    "odd_reads": "Algunas lecturas no encajan bien con ningún alelo de la base: puede ser un alelo nuevo o lecturas de otro gen.",
+    "partly_covered": "Una parte de los exones tipados tiene pocas lecturas."
   },
   "cpic_pheno": {
     "Normal Metabolizer": "Metabolizador normal",
@@ -1421,7 +1467,8 @@
     "genes": "dónde está cada gen.",
     "clinpgx_clinical": "lo que se sabe de cada variante y fármaco, con su nivel de evidencia.",
     "dpwg": "la recomendación de las guías neerlandesas para cada fármaco según tu resultado.",
-    "fda_pgx": "las asociaciones entre genes y fármacos de la FDA en cuyo grupo estás."
+    "fda_pgx": "las asociaciones entre genes y fármacos de la FDA en cuyo grupo estás.",
+    "imgt_hla": "los alelos HLA tipados con tus lecturas: dicen si llevas los que hacen arriesgados el abacavir, la carbamazepina o el alopurinol."
   },
   "population": {
     "adults": "Adultos",
