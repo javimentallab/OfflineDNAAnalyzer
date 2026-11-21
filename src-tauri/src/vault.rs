@@ -250,8 +250,9 @@ impl AppState {
 }
 
 /// Save the open file and its results, only when the person chose to keep them: encrypted
-/// when there is a key; in plain text only if they chose so, or if it already was (saved
-/// before encryption existed, until they decide). Otherwise nothing is written.
+/// when there is a key; in plain text only if they chose so. An analysis kept in plain text
+/// before encryption existed is left as it was, not updated, until they decide (encrypt it
+/// or keep it unencrypted): nothing new is written in plain text without their say.
 pub(crate) fn save(st: &AppState, vault: &Vault, data: &serde_json::Value) -> R<()> {
     let (keep, plain_chosen) = {
         let s = st.settings.lock().unwrap();
@@ -267,8 +268,12 @@ pub(crate) fn save(st: &AppState, vault: &Vault, data: &serde_json::Value) -> R<
         let _ = std::fs::remove_file(st.saved_path());
         return Ok(());
     }
-    if !st.encrypted_path().exists() && (plain_chosen || st.saved_path().exists()) {
+    if !st.encrypted_path().exists() && plain_chosen {
         return write_atomic(&st.saved_path(), &json).map_err(|e| UiError::new("disk", e));
+    }
+    if !st.encrypted_path().exists() && st.saved_path().exists() {
+        // «Not now» to encrypting an older plain-text save: keep it untouched, write nothing.
+        return Ok(());
     }
     Err(UiError::new("vault_locked", ""))
 }

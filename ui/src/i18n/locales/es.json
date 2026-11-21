@@ -98,7 +98,7 @@
     "later": "Ahora no",
     "status_encrypted": "Guardado cifrado con tu contraseña.",
     "status_plain": "Guardado sin cifrar, como elegiste.",
-    "status_legacy": "Guardado sin cifrar (por una versión anterior).",
+    "status_legacy": "Guardado sin cifrar por una versión anterior. No se actualiza hasta que elijas cifrarlo o dejarlo sin cifrar.",
     "status_needs_password": "Falta una contraseña: hasta que la crees, no se guarda nada.",
     "set_password": "Poner contraseña",
     "create_password": "Crear contraseña",

@@ -98,7 +98,7 @@
     "later": "Not now",
     "status_encrypted": "Saved encrypted with your password.",
     "status_plain": "Saved unencrypted, as you chose.",
-    "status_legacy": "Saved unencrypted (by an earlier version).",
+    "status_legacy": "Kept unencrypted by an earlier version. It is not updated until you choose to encrypt it or keep it unencrypted.",
     "status_needs_password": "A password is missing: nothing is saved until you create one.",
     "set_password": "Set a password",
     "create_password": "Create a password",
