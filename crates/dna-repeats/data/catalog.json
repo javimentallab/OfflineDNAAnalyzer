@@ -1,0 +1,2002 @@
+{
+ "source": {
+  "name": "STRchive",
+  "url": "https://strchive.org",
+  "licence": "CC BY 4.0",
+  "citation": "Hiatt L, Weisburd B, Dolzhenko E, et al. STRchive: a dynamic resource detailing population-level and locus-specific insights at tandem repeat disease loci. Genome Med (2025). doi:10.1186/s13073-025-01454-4",
+  "commit": "e964fa88df3b",
+  "date": "2026-10-08"
+ },
+ "loci": [
+  {
+   "id": "FRAXE_AFF2",
+   "gene": "AFF2",
+   "disease": "Intellectual developmental disorder, Fragile X intellectual disability",
+   "disease_id": "FRAXE",
+   "inheritance": [
+    "XR"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "5' UTR",
+   "gene_strand": "+",
+   "motif": "GCC",
+   "motif_gene": "CCG",
+   "benign_max": 39,
+   "intermediate": [
+    40,
+    200
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 201,
+   "pathogenic_max": 2000,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK535148",
+    "pmid:23914978",
+    "pmid:35245110",
+    "pmid:34111553"
+   ],
+   "omim": [
+    "309548"
+   ],
+   "orphanet": [
+    "100973"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "X",
+     "start": 148500637,
+     "end": 148500682,
+     "left": "GCAGGGGCGGGCGCGGCGAGCCCCTGCCAGATCCGGGGATGATAACGTGCCTGCTCCATGTCGCGGCTTCTAGCTGTCCAGGCTCCGCCCCCTGTGAGTGTGTAAGTGTGTGATGCTGCCGCGGCCGCCGCCGCCGCCTGTGCAGCCGCT",
+     "right": "GCTGCCGCCCCGGCTGCCGCGCCGCGCCGCTGCCTCTGCCCCGGCCGCCCCCGCCGCCGCTGCCGCCGCCGGCCCGCAGCCAGCCAGGCGGGCGGCCCAGCCCGCCTGAGCCCGCAGCGGCTGCCGCCGCAGCGTCGGGTCGCTGGGTGC",
+     "repeat": "GCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCC"
+    },
+    "grch37": {
+     "chrom": "X",
+     "start": 147582157,
+     "end": 147582202,
+     "left": "GCAGGGGCGGGCGCGGCGAGCCCCTGCCAGATCCGGGGATGATAACGTGCCTGCTCCATGTCGCGGCTTCTAGCTGTCCAGGCTCCGCCCCCTGTGAGTGTGTAAGTGTGTGATGCTGCCGCGGCCGCCGCCGCCGCCTGTGCAGCCGCT",
+     "right": "GCTGCCGCCCCGGCTGCCGCGCCGCGCCGCTGCCTCTGCCCCGGCCGCCCCCGCCGCCGCTGCCGCCGCCGGCCCGCAGCCAGCCAGGCGGGCGGCCCAGCCCGCCTGAGCCCGCAGCGGCTGCCGCCGCAGCGTCGGGTCGCTGGGTGC",
+     "repeat": "GCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCC"
+    }
+   }
+  },
+  {
+   "id": "FRA2A_AFF3",
+   "gene": "AFF3",
+   "disease": "Intellectual disability associated with fragile site FRA2A",
+   "disease_id": "FRA2A",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Intron 3",
+   "gene_strand": "-",
+   "motif": "GCC",
+   "motif_gene": "CGG",
+   "benign_max": 20,
+   "intermediate": null,
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 300,
+   "pathogenic_max": 300,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:24763282"
+   ],
+   "omim": [],
+   "orphanet": [],
+   "builds": {
+    "grch38": {
+     "chrom": "2",
+     "start": 100104798,
+     "end": 100104824,
+     "left": "CAGCGGCCGGCGCACTCACCCGCTCCCCGGCTTGCGCGCAGGCACACTCAAGAGAGAGCAGCGAGCTCGCCGCGCCGCCGCCGCCCCCCGCCCCCGGCCCTGCGCCCGCCCCTCCTCCCCTCCCTCGCGGCGGCCCGGCCCGCTGCTGCA",
+     "right": "GGTGCTCTGCGCCCGCCCGCCCGCCTCTTTCTCCTCCGGGAGGCGCGTGTGCGCGGGCGAGGCCGAGGCGCGCGCGCACCGTGAGCCCCGCGCCGCGCCCGCCCCGCGCGCCCCTGTACTCCCCGCGCCGCTCCTCGGGGTCCCGCGGCG",
+     "repeat": "GCCGCCGCCGCCGCCGCCGCCGCCGC"
+    },
+    "grch37": {
+     "chrom": "2",
+     "start": 100721260,
+     "end": 100721286,
+     "left": "CAGCGGCCGGCGCACTCACCCGCTCCCCGGCTTGCGCGCAGGCACACTCAAGAGAGAGCAGCGAGCTCGCCGCGCCGCCGCCGCCCCCCGCCCCCGGCCCTGCGCCCGCCCCTCCTCCCCTCCCTCGCGGCGGCCCGGCCCGCTGCTGCA",
+     "right": "GGTGCTCTGCGCCCGCCCGCCCGCCTCTTTCTCCTCCGGGAGGCGCGTGTGCGCGGGCGAGGCCGAGGCGCGCGCGCACCGTGAGCCCCGCGCCGCGCCCGCCCCGCGCGCCCCTGTACTCCCCGCGCCGCTCCTCGGGGTCCCGCGGCG",
+     "repeat": "GCCGCCGCCGCCGCCGCCGCCGCCGC"
+    }
+   }
+  },
+  {
+   "id": "SBMA_AR",
+   "gene": "AR",
+   "disease": "Spinal and bulbar muscular atrophy, Kennedy Disease",
+   "disease_id": "SBMA",
+   "inheritance": [
+    "XR"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 1",
+   "gene_strand": "+",
+   "motif": "GCA",
+   "motif_gene": "CAG",
+   "benign_max": 34,
+   "intermediate": [
+    36,
+    37
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 38,
+   "pathogenic_max": 68,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK1333",
+    "pmid:24041967",
+    "pmid:35245110",
+    "pmid:36797998",
+    "pmid:10398229",
+    "pmid:34922802",
+    "pmid:20184516"
+   ],
+   "omim": [
+    "313200"
+   ],
+   "orphanet": [
+    "481"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "X",
+     "start": 67545316,
+     "end": 67545385,
+     "left": "GGGAAGGGTCTACCCTCGGCCGCCGTCCAAGACCTACCGAGGAGCTTTCCAGAATCTGTTCCAGAGCGTGCGCGAAGTGATCCAGAACCCGGGCCCCAGGCACCCAGAGGCCGCGAGCGCAGCACCTCCCGGCGCCAGTTTGCTGCTGCT",
+     "right": "AGAGACTAGCCCCAGGCAGCAGCAGCAGCAGCAGGGTGAGGATGGTTCTCCCCAAGCCCATCGTAGAGGCCCCACAGGCTACCTGGTCCTGGATGAGGAACAGCAACCTTCACAGCCGCAGTCGGCCCTGGAGTGCCACCCCGAGAGAGG",
+     "repeat": "GCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCA"
+    },
+    "grch37": {
+     "chrom": "X",
+     "start": 66765158,
+     "end": 66765227,
+     "left": "GGGAAGGGTCTACCCTCGGCCGCCGTCCAAGACCTACCGAGGAGCTTTCCAGAATCTGTTCCAGAGCGTGCGCGAAGTGATCCAGAACCCGGGCCCCAGGCACCCAGAGGCCGCGAGCGCAGCACCTCCCGGCGCCAGTTTGCTGCTGCT",
+     "right": "AGAGACTAGCCCCAGGCAGCAGCAGCAGCAGCAGGGTGAGGATGGTTCTCCCCAAGCCCATCGTAGAGGCCCCACAGGCTACCTGGTCCTGGATGAGGAACAGCAACCTTCACAGCCGCAGTCGGCCCTGGAGTGCCACCCCGAGAGAGG",
+     "repeat": "GCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCA"
+    }
+   }
+  },
+  {
+   "id": "EIEE1_ARX",
+   "gene": "ARX",
+   "disease": "Early-infantile epileptic encephalopathy",
+   "disease_id": "EIEE1",
+   "inheritance": [
+    "XR"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 2, aa 110-115",
+   "gene_strand": "-",
+   "motif": "NGC",
+   "motif_gene": "GCN",
+   "benign_max": 16,
+   "intermediate": null,
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 17,
+   "pathogenic_max": 27,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK535148",
+    "pmid:26029707",
+    "pmid:20506206"
+   ],
+   "omim": [
+    "308350",
+    "300419"
+   ],
+   "orphanet": [
+    "182079",
+    "1934"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "X",
+     "start": 25013649,
+     "end": 25013697,
+     "left": "CGGCGCCTGGCTGATCTTGAGCGTGTCCCAGGCCGCGGCGGCCGCGGCCGCGGCTGCCGCGGCGGCCCCTGCGCCGTCCGGCCGTTCCCCGGGCCGCGCGGTTGGCGGTGGCGGCGGAGGGGCCTCCCCGCGTGGACCCGCCGTGGCCGT",
+     "right": "ACCCTGAAGGAGGCGGCCCCCGCCCGGGCCGTACAGGCGCCGCAGCTTGGGCGGCAGGTGCAGCTCGGCCTCGAACGGGGCGCTGCTGCTCTTAGGGGAGCCTGCGGGCAAGGGAGAGCTATCAGCCAGCCGGCCGGCCGGGGAGTCCCA",
+     "repeat": "GGCGGCCGCTGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCTGCCGC"
+    },
+    "grch37": {
+     "chrom": "X",
+     "start": 25031766,
+     "end": 25031814,
+     "left": "CGGCGCCTGGCTGATCTTGAGCGTGTCCCAGGCCGCGGCGGCCGCGGCCGCGGCTGCCGCGGCGGCCCCTGCGCCGTCCGGCCGTTCCCCGGGCCGCGCGGTTGGCGGTGGCGGCGGAGGGGCCTCCCCGCGTGGACCCGCCGTGGCCGT",
+     "right": "ACCCTGAAGGAGGCGGCCCCCGCCCGGGCCGTACAGGCGCCGCAGCTTGGGCGGCAGGTGCAGCTCGGCCTCGAACGGGGCGCTGCTGCTCTTAGGGGAGCCTGCGGGCAAGGGAGAGCTATCAGCCAGCCGGCCGGCCGGGGAGTCCCA",
+     "repeat": "GGCGGCCGCTGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCTGCCGC"
+    }
+   }
+  },
+  {
+   "id": "PRTS_ARX",
+   "gene": "ARX",
+   "disease": "Partington syndrome",
+   "disease_id": "PRTS",
+   "inheritance": [
+    "XR"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 2, aa 144-155",
+   "gene_strand": "-",
+   "motif": "NGC",
+   "motif_gene": "GCN",
+   "benign_max": 12,
+   "intermediate": null,
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 20,
+   "pathogenic_max": 20,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK535148",
+    "pmid:26029707",
+    "pmid:20506206"
+   ],
+   "omim": [
+    "309510"
+   ],
+   "orphanet": [
+    "94083"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "X",
+     "start": 25013529,
+     "end": 25013565,
+     "left": "GAGGCGCTCCTCCGGGTGCGTGACGCCCCCCGGGCCGCCCAGCTCGTCCAGCGCGGGCGGCGGCGGCACGAAGGGCGCCCCGTTCTCGCGGTACGACTTGCTGCGGCTGATGCTCACCTGCGGCGCCTGGCTGATCTTGAGCGTGTCCCA",
+     "right": "CCCTGCGCCGTCCGGCCGTTCCCCGGGCCGCGCGGTTGGCGGTGGCGGCGGAGGGGCCTCCCCGCGTGGACCCGCCGTGGCCGTGGCGGCCGCTGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCTGCCGCACCCTGAAGGAGGCGGCC",
+     "repeat": "GGCCGCGGCGGCCGCGGCCGCGGCTGCCGCGGCGGC"
+    },
+    "grch37": {
+     "chrom": "X",
+     "start": 25031646,
+     "end": 25031682,
+     "left": "GAGGCGCTCCTCCGGGTGCGTGACGCCCCCCGGGCCGCCCAGCTCGTCCAGCGCGGGCGGCGGCGGCACGAAGGGCGCCCCGTTCTCGCGGTACGACTTGCTGCGGCTGATGCTCACCTGCGGCGCCTGGCTGATCTTGAGCGTGTCCCA",
+     "right": "CCCTGCGCCGTCCGGCCGTTCCCCGGGCCGCGCGGTTGGCGGTGGCGGCGGAGGGGCCTCCCCGCGTGGACCCGCCGTGGCCGTGGCGGCCGCTGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCTGCCGCACCCTGAAGGAGGCGGCC",
+     "repeat": "GGCCGCGGCGGCCGCGGCCGCGGCTGCCGCGGCGGC"
+    }
+   }
+  },
+  {
+   "id": "DRPLA_ATN1",
+   "gene": "ATN1",
+   "disease": "Dentatorubral-Pallidoluysian Atrophy",
+   "disease_id": "DRPLA",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 5",
+   "gene_strand": "+",
+   "motif": "CAG",
+   "motif_gene": "CAG",
+   "benign_max": 35,
+   "intermediate": [
+    36,
+    47
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 48,
+   "pathogenic_max": 93,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK1491",
+    "pmid:35245110",
+    "pmid:41147955",
+    "pmid:42359808"
+   ],
+   "omim": [
+    "125370"
+   ],
+   "orphanet": [
+    "101"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "12",
+     "start": 6936716,
+     "end": 6936775,
+     "left": "TCCCAGGCTGTGTGGAGCCAGGGTCCCCCACCACCTCCTCCCTATGGCCGCCTCTTAGCCAACAGCAATGCCCATCCAGGCCCCTTCCCTCCCTCTACTGGGGCCCAGTCCACCGCCCACCCACCAGTCTCAACACATCACCATCACCAC",
+     "right": "TCACGGAAACTCTGGGCCCCCTCCTCCTGGAGCATTTCCCCACCCACTGGAGGGCGGTAGCTCCCACCACGCACACCCTTACGCCATGTCTCCCTCCCTGGGGTCTCTGAGGCCCTACCCACCAGGGCCAGCACACCTGCCCCCACCTCA",
+     "repeat": "CAGCAACAGCAACAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCA"
+    },
+    "grch37": {
+     "chrom": "12",
+     "start": 7045879,
+     "end": 7045938,
+     "left": "TCCCAGGCTGTGTGGAGCCAGGGTCCCCCACCACCTCCTCCCTATGGCCGCCTCTTAGCCAACAGCAATGCCCATCCAGGCCCCTTCCCTCCCTCTACTGGGGCCCAGTCCACCGCCCACCCACCAGTCTCAACACATCACCATCACCAC",
+     "right": "TCACGGAAACTCTGGGCCCCCTCCTCCTGGAGCATTTCCCCACCCACTGGAGGGCGGTAGCTCCCACCACGCACACCCTTACGCCATGTCTCCCTCCCTGGGGTCTCTGAGGCCCTACCCACCAGGGCCAGCACACCTGCCCCCACCTCA",
+     "repeat": "CAGCAACAGCAACAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCA"
+    }
+   }
+  },
+  {
+   "id": "SCA1_ATXN1",
+   "gene": "ATXN1",
+   "disease": "Spinocerebellar ataxia type 1",
+   "disease_id": "SCA1",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 8",
+   "gene_strand": "-",
+   "motif": "TGC",
+   "motif_gene": "CAG",
+   "benign_max": 35,
+   "intermediate": [
+    36,
+    38
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 39,
+   "pathogenic_max": 91,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:37906407",
+    "pmid:35245110",
+    "genereviews:NBK1184",
+    "pmid:23935513"
+   ],
+   "omim": [
+    "164400"
+   ],
+   "orphanet": [
+    "98755"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "6",
+     "start": 16327633,
+     "end": 16327724,
+     "left": "ATCGTCTGGTGGGGGTGGAGGTGGACGGGGATGGCCGGAGGAGAGGCGGTGCGGCCGGTGTTCTGCGGAGAACTGGAAATGTGGACGTACTGGTTCTGCTGGGCTGGTGGGGGGGACCCCGGGGTGATGAGCCCCGGAGCCCTGCTGAGG",
+     "right": "CAGCCTTGTGTCCCGGCGTCTGGCTCAGACTGCCCATGTTGGCCAGCAGAGTGGAATAGGCCTCCAGCTGGGAGCGCTGGGATGGAGTGGTGGCCCCTGCGGCCGAGGCCACTGCACTGGTGACGGGGTTGGCGGTTGGGGGGATCAGCT",
+     "repeat": "TGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGATGCTGATGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCT"
+    },
+    "grch37": {
+     "chrom": "6",
+     "start": 16327864,
+     "end": 16327955,
+     "left": "ATCGTCTGGTGGGGGTGGAGGTGGACGGGGATGGCCGGAGGAGAGGCGGTGCGGCCGGTGTTCTGCGGAGAACTGGAAATGTGGACGTACTGGTTCTGCTGGGCTGGTGGGGGGGACCCCGGGGTGATGAGCCCCGGAGCCCTGCTGAGG",
+     "right": "CAGCCTTGTGTCCCGGCGTCTGGCTCAGACTGCCCATGTTGGCCAGCAGAGTGGAATAGGCCTCCAGCTGGGAGCGCTGGGATGGAGTGGTGGCCCCTGCGGCCGAGGCCACTGCACTGGTGACGGGGTTGGCGGTTGGGGGGATCAGCT",
+     "repeat": "TGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGATGCTGATGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCT"
+    }
+   }
+  },
+  {
+   "id": "SCA10_ATXN10",
+   "gene": "ATXN10",
+   "disease": "Spinocerebellar ataxia type 10",
+   "disease_id": "SCA10",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Intron 9",
+   "gene_strand": "+",
+   "motif": "ATTCT",
+   "motif_gene": "ATTCT",
+   "benign_max": 32,
+   "intermediate": [
+    33,
+    850
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 800,
+   "pathogenic_max": 4500,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK1175",
+    "pmid:36199580",
+    "pmid:19234597",
+    "pmid:24318420",
+    "pmid:41229449",
+    "pmid:36092952"
+   ],
+   "omim": [
+    "603516"
+   ],
+   "orphanet": [
+    "98761"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "22",
+     "start": 45795354,
+     "end": 45795424,
+     "left": "AATGCTCAGTCTCAAAAGAGTCTGGAAAATAAGAACAAAGAATAGTGAAGACAAATAGAAAACAGATGGCAGAATGATAAACTCAATCATGTTGATAAATATATTAAATGTAAATGGCTTAAATATCCAACTAAAAGACTACTAGAATGG",
+     "right": "TTTTGAGATGAAGTCTCTCTATGTTGCCCAGGCTGGAGTGCAGTGGCGCGATCTCAGCTCACTGCAACCTCTGCCTACCAGGTTCAAGCAATTCTCCTGCCTCAGCCTCCCAAGTAGCTGAGATTACAGGTTCACCACCACACCCAGCTA",
+     "repeat": "ATTCTATTCTATTCTATTCTATTCTATTCTATTCTATTCTATTCTATTCTATTCTATTCTATTCTATTCT"
+    },
+    "grch37": {
+     "chrom": "22",
+     "start": 46191234,
+     "end": 46191304,
+     "left": "AATGCTCAGTCTCAAAAGAGTCTGGAAAATAAGAACAAAGAATAGTGAAGACAAATAGAAAACAGATGGCAGAATGATAAACTCAATCATGTTGATAAATATATTAAATGTAAATGGCTTAAATATCCAACTAAAAGACTACTAGAATGG",
+     "right": "TTTTGAGATGAAGTCTCTCTATGTTGCCCAGGCTGGAGTGCAGTGGCGCGATCTCAGCTCACTGCAACCTCTGCCTACCAGGTTCAAGCAATTCTCCTGCCTCAGCCTCCCAAGTAGCTGAGATTACAGGTTCACCACCACACCCAGCTA",
+     "repeat": "ATTCTATTCTATTCTATTCTATTCTATTCTATTCTATTCTATTCTATTCTATTCTATTCTATTCTATTCT"
+    }
+   }
+  },
+  {
+   "id": "SCA2_ATXN2",
+   "gene": "ATXN2",
+   "disease": "Spinocerebellar ataxia type 2",
+   "disease_id": "SCA2",
+   "inheritance": [
+    "AD",
+    "AR"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 1",
+   "gene_strand": "-",
+   "motif": "GCT",
+   "motif_gene": "CAG",
+   "benign_max": 28,
+   "intermediate": [
+    29,
+    34
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 35,
+   "pathogenic_max": 500,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK1275",
+    "pmid:37906407",
+    "pmid:12116207",
+    "pmid:30533529",
+    "pmid:25285812",
+    "pmid:32954321",
+    "pmid:39956874",
+    "pmid:42539086",
+    "pmid:24122064",
+    "pmid:42396269"
+   ],
+   "omim": [
+    "183090"
+   ],
+   "orphanet": [
+    "98756"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "12",
+     "start": 111598949,
+     "end": 111599019,
+     "left": "TCCCGCCGCCGGAGGTCGCCGCGACCACCGAGGAGGGAGCCGTGGCCGAGGACGAGGAGACCGAGGACGAGGACGGCGAAGGCGCGGCGGCGGGCGACGCTAGAAGGCCGCTGCCGCCGGGCTTGCGGACATTGGCAGCCGCGGGCGGCG",
+     "right": "GGGCTTCAGCGACATGGTGAGGGGCCCATACACCGGCTCGCACGCCGGGCGGGGACAGCCGGGAGCCGGGCGCGCCAAGGAGACGCCGGAACGCGGCGGGGACGCGCGGGCGCCGAGCGGGGAGGCGCGGGTTGGCGCGGCCGGAGGGGC",
+     "repeat": "GCTGCTGCTGCTGCTGCTGCTGCTGCTGTTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTG"
+    },
+    "grch37": {
+     "chrom": "12",
+     "start": 112036753,
+     "end": 112036823,
+     "left": "TCCCGCCGCCGGAGGTCGCCGCGACCACCGAGGAGGGAGCCGTGGCCGAGGACGAGGAGACCGAGGACGAGGACGGCGAAGGCGCGGCGGCGGGCGACGCTAGAAGGCCGCTGCCGCCGGGCTTGCGGACATTGGCAGCCGCGGGCGGCG",
+     "right": "GGGCTTCAGCGACATGGTGAGGGGCCCATACACCGGCTCGCACGCCGGGCGGGGACAGCCGGGAGCCGGGCGCGCCAAGGAGACGCCGGAACGCGGCGGGGACGCGCGGGCGCCGAGCGGGGAGGCGCGGGTTGGCGCGGCCGGAGGGGC",
+     "repeat": "GCTGCTGCTGCTGCTGCTGCTGCTGCTGTTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTG"
+    }
+   }
+  },
+  {
+   "id": "SCA3_ATXN3",
+   "gene": "ATXN3",
+   "disease": "Spinocerebellar ataxia type 3/Machado-Joseph disease",
+   "disease_id": "SCA3, MJD",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 10",
+   "gene_strand": "-",
+   "motif": "CTG",
+   "motif_gene": "CAG",
+   "benign_max": 44,
+   "intermediate": [
+    45,
+    59
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 60,
+   "pathogenic_max": 87,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:37906407",
+    "genereviews:NBK1196",
+    "pmid:35245110",
+    "pmid:39731318",
+    "pmid:39699045"
+   ],
+   "omim": [
+    "109150"
+   ],
+   "orphanet": [
+    "98757"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "14",
+     "start": 92071010,
+     "end": 92071052,
+     "left": "AAAAATCACATGGAGCTCGTATGTCAGATAAAGTGTGAAGGTAGCGAACATGATGAATGGTGAGCAGGCCTTACCTAGATCACTCCCAAGTGCTCCTGAACTGGTGGCTGGCCTTTCACATGGATGTGAACTCTGTCCTGATAGGTCCCC",
+     "right": "TCTGAAACATTCAAAAGTGAAGTATATTTAAAAAACAAAACTTAAAAGAATAAATACACCATGAGAAAAACTATTCATAAGGAAAATACATTGTTTCACGAATCAAAGTAGTCACTGGTATTAAAAGAATGCAAGAGCAGTTAGTCTGAT",
+     "repeat": "CTGCTGCTGCTGCTGCTGCTGCTGTTGCTGCTTTTGCTGCTG"
+    },
+    "grch37": {
+     "chrom": "14",
+     "start": 92537354,
+     "end": 92537396,
+     "left": "AAAAATCACATGGAGCTCGTATGTCAGATAAAGTGTGAAGGTAGCGAACATGATGAATGGTGAGCAGGCCTTACCTAGATCACTCCCAAGTGCTCCTGAACTGGTGGCTGGCCTTTCACATGGATGTGAACTCTGTCCTGATAGGTCCCC",
+     "right": "TCTGAAACATTCAAAAGTGAAGTATATTTAAAAAACAAAACTTAAAAGAATAAATACACCATGAGAAAAACTATTCATAAGGAAAATACATTGTTTCACGAATCAAAGTAGTCACTGGTATTAAAAGAATGCAAGAGCAGTTAGTCTGAT",
+     "repeat": "CTGCTGCTGCTGCTGCTGCTGCTGTTGCTGCTTTTGCTGCTG"
+    }
+   }
+  },
+  {
+   "id": "SCA7_ATXN7",
+   "gene": "ATXN7",
+   "disease": "Spinocerebellar ataxia type 7",
+   "disease_id": "SCA7",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 1, 2, or 3 (depending on isoform)",
+   "gene_strand": "+",
+   "motif": "GCA",
+   "motif_gene": "CAG",
+   "benign_max": 27,
+   "intermediate": [
+    28,
+    35
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 37,
+   "pathogenic_max": 460,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:37906407",
+    "genereviews:NBK1256",
+    "pmid:35245110",
+    "pmid:42340810"
+   ],
+   "omim": [
+    "164500"
+   ],
+   "orphanet": [
+    "94147",
+    "208508"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "3",
+     "start": 63912684,
+     "end": 63912715,
+     "left": "TTAAAAAACGGCCCCCGCGCGACTCTTTCCCCCTTTTTTTTGTTACATTGTAGGAGCGGAAAGAATGTCGGAGCGGGCCGCGGATGACGTCAGGGGGGAGCCGCGCCGCGCGGCGGCGGCGGCGGGCGGAGCAGCGGCCGCGGCCGCCCG",
+     "right": "CCGCCGCCTCCGCAGCCCCAGCGGCAGCAGCACCCGCCACCGCCGCCACGGCGCACACGGCCGGAGGACGGCGGGCCCGGCGCCGCCTCCACCTCGGCCGCCGCAATGGCGACGGTCGGGGAGCGCAGGCCTCTGCCCAGTCCTGAAGTG",
+     "repeat": "GCAGCAGCAGCAGCAGCAGCAGCAGCAGCAG"
+    },
+    "grch37": {
+     "chrom": "3",
+     "start": 63898360,
+     "end": 63898391,
+     "left": "TTAAAAAACGGCCCCCGCGCGACTCTTTCCCCCTTTTTTTTGTTACATTGTAGGAGCGGAAAGAATGTCGGAGCGGGCCGCGGATGACGTCAGGGGGGAGCCGCGCCGCGCGGCGGCGGCGGCGGGCGGAGCAGCGGCCGCGGCCGCCCG",
+     "right": "CCGCCGCCTCCGCAGCCCCAGCGGCAGCAGCACCCGCCACCGCCGCCACGGCGCACACGGCCGGAGGACGGCGGGCCCGGCGCCGCCTCCACCTCGGCCGCCGCAATGGCGACGGTCGGGGAGCGCAGGCCTCTGCCCAGTCCTGAAGTG",
+     "repeat": "GCAGCAGCAGCAGCAGCAGCAGCAGCAGCAG"
+    }
+   }
+  },
+  {
+   "id": "SCA8_ATXN8OS",
+   "gene": "ATXN8OS",
+   "disease": "Spinocerebellar ataxia type 8",
+   "disease_id": "SCA8",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 1, or 3' UTR depending on transcript",
+   "gene_strand": "+",
+   "motif": "CTG",
+   "motif_gene": "CTG",
+   "benign_max": 50,
+   "intermediate": [
+    50,
+    70
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 71,
+   "pathogenic_max": 1300,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:16804541",
+    "genereviews:NBK1268",
+    "pmid:20373340",
+    "pmid:28451643",
+    "pmid:34632710"
+   ],
+   "omim": [
+    "608768"
+   ],
+   "orphanet": [
+    "98760"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "13",
+     "start": 70139383,
+     "end": 70139429,
+     "left": "CATTCAGATTGCCTTTTCTGACTCCCAGCTTCCACGGAGAGATTAACTCTGTTGGCTGAAGCCCTATTCCCAATTCCTTGGCTAGACCCTGGGTCCTTCATGTTAGAAAACCTGGCTTTACTACTACTACTACTACTACTACTACTACTA",
+     "right": "ATTTTTTAAAAATATATTATCTTATTTTACTATTTGATGTTATAATTGTTATATATTTTTCCACACTTCCTCATACTGCTTATCTCTTACTTAAGAATTTATGAATAAAGAATTGATTTTTCAATACATCCTTCCAAAAATTATCTGATG",
+     "repeat": "CTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGC"
+    },
+    "grch37": {
+     "chrom": "13",
+     "start": 70713515,
+     "end": 70713561,
+     "left": "CATTCAGATTGCCTTTTCTGACTCCCAGCTTCCACGGAGAGATTAACTCTGTTGGCTGAAGCCCTATTCCCAATTCCTTGGCTAGACCCTGGGTCCTTCATGTTAGAAAACCTGGCTTTACTACTACTACTACTACTACTACTACTACTA",
+     "right": "ATTTTTTAAAAATATATTATCTTATTTTACTATTTGATGTTATAATTGTTATATATTTTTCCACACTTCCTCATACTGCTTATCTCTTACTTAAGAATTTATGAATAAAGAATTGATTTTTCAATACATCCTTCCAAAAATTATCTGATG",
+     "repeat": "CTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGC"
+    }
+   }
+  },
+  {
+   "id": "FTDALS1_C9orf72",
+   "gene": "C9orf72",
+   "disease": "Frontotemporal dementia (FTD) and/or amyotrophic lateral sclerosis (ALS)",
+   "disease_id": "FTDALS1",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Intron 1 or 5' UTR depending on transcript",
+   "gene_strand": "-",
+   "motif": "CCCGGC",
+   "motif_gene": "CCGGGG",
+   "benign_max": 23,
+   "intermediate": [
+    24,
+    30
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 31,
+   "pathogenic_max": 4088,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:37388914",
+    "pmid:22406228",
+    "stripy:C9ORF72",
+    "pmid:41951733",
+    "pmid:28319737",
+    "pmid:31315673",
+    "genereviews:NBK268647",
+    "pmid:38099605",
+    "pmid:31048495",
+    "pmid:39709476",
+    "pmid:41986690",
+    "pmid:28522837",
+    "pmid:42222887",
+    "pmid:39226712",
+    "pmid:42095061",
+    "pmid:42158267"
+   ],
+   "omim": [
+    "105550"
+   ],
+   "orphanet": [
+    "275872"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "9",
+     "start": 27573525,
+     "end": 27573543,
+     "left": "TCCCGGCAGCCGAACCCCAAACAGCCACCCGCCAGGATGCCGCCTCCTCACTCACCCACTCGCCACCGCCTGCGCCTCCGCCGCCGCGGGCGCAGGCACCGCAACCGCAGCCCCGCCCCGGGCCCGCCCCCGGGCCCGCCCCGACCACGC",
+     "right": "CCCTAGCGCGCGACTCCTGAGTTCCAGAGCTTGCTACAGGCTGCGGTTGTTTCCCTCCTTGTTTTCTTCTGGTTAATCTTTATCAGGTCTTTTCTTGTTCACCCTCAGCGAGTACTGTGAGAGCAAGTAGTGGGGAGAGAGGGTGGGAAA",
+     "repeat": "CCCGGCCCCGGCCCCGGC"
+    },
+    "grch37": {
+     "chrom": "9",
+     "start": 27573523,
+     "end": 27573541,
+     "left": "TCCCGGCAGCCGAACCCCAAACAGCCACCCGCCAGGATGCCGCCTCCTCACTCACCCACTCGCCACCGCCTGCGCCTCCGCCGCCGCGGGCGCAGGCACCGCAACCGCAGCCCCGCCCCGGGCCCGCCCCCGGGCCCGCCCCGACCACGC",
+     "right": "CCCTAGCGCGCGACTCCTGAGTTCCAGAGCTTGCTACAGGCTGCGGTTGTTTCCCTCCTTGTTTTCTTCTGGTTAATCTTTATCAGGTCTTTTCTTGTTCACCCTCAGCGAGTACTGTGAGAGCAAGTAGTGGGGAGAGAGGGTGGGAAA",
+     "repeat": "CCCGGCCCCGGCCCCGGC"
+    }
+   }
+  },
+  {
+   "id": "SCA6_CACNA1A",
+   "gene": "CACNA1A",
+   "disease": "Spinocerebellar ataxia type 6",
+   "disease_id": "SCA6",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding, Last Exon: 47 or 48",
+   "gene_strand": "-",
+   "motif": "CTG",
+   "motif_gene": "CAG",
+   "benign_max": 18,
+   "intermediate": [
+    19,
+    20
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 21,
+   "pathogenic_max": 33,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:39996131",
+    "genereviews:NBK1140",
+    "pmid:41951733"
+   ],
+   "omim": [
+    "183086"
+   ],
+   "orphanet": [
+    "98758"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "19",
+     "start": 13207858,
+     "end": 13207898,
+     "left": "GGCCGGGCCTGGGACCCGCCTCTCCATCCTGGGCGAGCGGCCGCTGCTGTGGCCCCCCGTGGGCGGCCGATCTCCGGCCAGAGGCTCGGCCGTGGGGCCTGGGTACCTCCGAGGGCCGCTGGTGGCCGCCCGGCCCGGCCTGGCCACCGC",
+     "right": "GGGGGCCCCGAGCCGCCGGCCTTACGGATCACAGGGGAATAGGACACGTGTGGCCGGGGGGTGGAGGGGGTCTGGGGGAGCTGGCGGCGGCCCCGCCGCGGAGTGCTGGTACCAGATGTTGAGGGGGCTGGGCTTCCACTTACGGAACTA",
+     "repeat": "CTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGC"
+    },
+    "grch37": {
+     "chrom": "19",
+     "start": 13318672,
+     "end": 13318712,
+     "left": "GGCCGGGCCTGGGACCCGCCTCTCCATCCTGGGCGAGCGGCCGCTGCTGTGGCCCCCCGTGGGCGGCCGATCTCCGGCCAGAGGCTCGGCCGTGGGGCCTGGGTACCTCCGAGGGCCGCTGGTGGCCGCCCGGCCCGGCCTGGCCACCGC",
+     "right": "GGGGGCCCCGAGCCGCCGGCCTTACGGATCACAGGGGAATAGGACACGTGTGGCCGGGGGGTGGAGGGGGTCTGGGGGAGCTGGCGGCGGCCCCGCCGCGGAGTGCTGGTACCAGATGTTGAGGGGGCTGGGCTTCCACTTACGGAACTA",
+     "repeat": "CTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGC"
+    }
+   }
+  },
+  {
+   "id": "JBS_CBL",
+   "gene": "CBL",
+   "disease": "Jacobsen syndrome (FRAX11B fragile site)",
+   "disease_id": "JBS",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "5' UTR",
+   "gene_strand": "+",
+   "motif": "CGG",
+   "motif_gene": "CGG",
+   "benign_max": 79,
+   "intermediate": [
+    80,
+    100
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 101,
+   "pathogenic_max": 300,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:7603564",
+    "pmid:10767345",
+    "pmid:19267933"
+   ],
+   "omim": [
+    "147791"
+   ],
+   "orphanet": [
+    "2308"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "11",
+     "start": 119206289,
+     "end": 119206323,
+     "left": "CCGCTTCCCCGAGCTTACCAGTAAGCCGGTCCGCCTCCGGGACGCGCCCCGCCCGCCCCGGGCTCGCGCGCTCTGAAGGGGCGCGTCCCGCGCACTCCCGGCGCCGCCCACTCCCCTCCCCACGGCCGCTCCTCCCTCCGCCCGGATAGC",
+     "right": "CGGGAGAGGCCCCTCCTTCACGCCCTGCTTCTCTCCCTCGCTCGCAGTCGAGCCGAGCCGGCGGACCCGCCTGGGCTCCGACCCTGCCCAGGCCATGGCCGGCAACGTGAAGAAGAGCTCTGGGGCCGGGGGCGGCAGCGGCTCCGGGGG",
+     "repeat": "CGGCGGCGGCGGCGGCGGCGGCGGCGGCGGCGGC"
+    },
+    "grch37": {
+     "chrom": "11",
+     "start": 119076999,
+     "end": 119077033,
+     "left": "CCGCTTCCCCGAGCTTACCAGTAAGCCGGTCCGCCTCCGGGACGCGCCCCGCCCGCCCCGGGCTCGCGCGCTCTGAAGGGGCGCGTCCCGCGCACTCCCGGCGCCGCCCACTCCCCTCCCCACGGCCGCTCCTCCCTCCGCCCGGATAGC",
+     "right": "CGGGAGAGGCCCCTCCTTCACGCCCTGCTTCTCTCCCTCGCTCGCAGTCGAGCCGAGCCGGCGGACCCGCCTGGGCTCCGACCCTGCCCAGGCCATGGCCGGCAACGTGAAGAAGAGCTCTGGGGCCGGGGGCGGCAGCGGCTCCGGGGG",
+     "repeat": "CGGCGGCGGCGGCGGCGGCGGCGGCGGCGGCGGC"
+    }
+   }
+  },
+  {
+   "id": "DM2_CNBP",
+   "gene": "CNBP",
+   "disease": "Myotonic dystrophy type 2",
+   "disease_id": "DM2",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Intron 1",
+   "gene_strand": "-",
+   "motif": "CAGG",
+   "motif_gene": "CCTG",
+   "benign_max": 26,
+   "intermediate": [
+    27,
+    74
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 75,
+   "pathogenic_max": 11000,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK1466",
+    "pmid:35245110",
+    "pmid:39703464"
+   ],
+   "omim": [
+    "602668"
+   ],
+   "orphanet": [
+    "606"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "3",
+     "start": 129172576,
+     "end": 129172656,
+     "left": "CAAAAAACAGCCGGGCATGGCGGCATGCGCCTGTAATCCCAGCTACTCAGGAGGCTGAGGCAGAAGAATCGCTTGAACCCGGGGGGTGGAGGTTGCAGTGAGCCGAGATCATACCACTGCACTCCAGCCTAGGGGACAAAGTGAGACAGA",
+     "right": "CAGACAGACAGACAGACAGACAGACAGACAGACAGACAGACACACACACACACACACACACACACACACACACACACTGGCAGTAATACTCATTCACTCATTCCAAGTCCAACTTAATGGACACATTTGCATGGTTATAAGGCCTATATA",
+     "repeat": "CAGGCAGGCAGGCAGGCAGGCAGGCAGGCAGACAGGCAGACAGGCAGCCAGGCAGGCAGGCAGGCAGGCAGGCAGGCAGG"
+    },
+    "grch37": {
+     "chrom": "3",
+     "start": 128891419,
+     "end": 128891499,
+     "left": "CAAAAAACAGCCGGGCATGGCGGCATGCGCCTGTAATCCCAGCTACTCAGGAGGCTGAGGCAGAAGAATCGCTTGAACCCGGGGGGTGGAGGTTGCAGTGAGCCGAGATCATACCACTGCACTCCAGCCTAGGGGACAAAGTGAGACAGA",
+     "right": "CAGACAGACAGACAGACAGACAGACAGACAGACAGACAGACACACACACACACACACACACACACACACACACACACTGGCAGTAATACTCATTCACTCATTCCAAGTCCAACTTAATGGACACATTTGCATGGTTATAAGGCCTATATA",
+     "repeat": "CAGGCAGGCAGGCAGGCAGGCAGGCAGGCAGACAGGCAGACAGGCAGCCAGGCAGGCAGGCAGGCAGGCAGGCAGGCAGG"
+    }
+   }
+  },
+  {
+   "id": "DM1_DMPK",
+   "gene": "DMPK",
+   "disease": "Myotonic dystrophy type 1",
+   "disease_id": "DM1",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "3' UTR",
+   "gene_strand": "-",
+   "motif": "CAG",
+   "motif_gene": "CTG",
+   "benign_max": 34,
+   "intermediate": null,
+   "premutation": [
+    35,
+    49
+   ],
+   "premutation_source": "genereviews:NBK1165",
+   "pathogenic_min": 50,
+   "pathogenic_max": 4000,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK1165",
+    "pmid:27991661",
+    "pmid:32851192",
+    "pmid:39710066",
+    "pmid:42450630",
+    "pmid:31680381",
+    "pmid:28689059",
+    "pmid:39679849"
+   ],
+   "omim": [
+    "160900"
+   ],
+   "orphanet": [
+    "273"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "19",
+     "start": 45770204,
+     "end": 45770266,
+     "left": "AGCTTTGCACTTTGCGAACCAACGATAGGTGGGGGTGCGTGGAGGATGGAACACGGACGGCCCGGCTTGCTGCCTTCCCAGGCCTGCAGTTTGCCCATCCACGTCAGGGCCTCAGCCTGGCCGAAAGAAAGAAATGGTCTGTGATCCCCC",
+     "right": "TTCCCGGCTACAAGGACCCTTCGAGCCCCGTTCGCCGGCCGCGGACCCGGCCCCTCCCTCCCCGGCCGCTAGGGGGCGGGCCCGGATCACAGGACTGGAGCTGGGCGGAGACCCACGCTCGGAGCGGTTGTGAACTGGCAGGCGGTGGGC",
+     "repeat": "CAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCA"
+    },
+    "grch37": {
+     "chrom": "19",
+     "start": 46273462,
+     "end": 46273524,
+     "left": "AGCTTTGCACTTTGCGAACCAACGATAGGTGGGGGTGCGTGGAGGATGGAACACGGACGGCCCGGCTTGCTGCCTTCCCAGGCCTGCAGTTTGCCCATCCACGTCAGGGCCTCAGCCTGGCCGAAAGAAAGAAATGGTCTGTGATCCCCC",
+     "right": "TTCCCGGCTACAAGGACCCTTCGAGCCCCGTTCGCCGGCCGCGGACCCGGCCCCTCCCTCCCCGGCCGCTAGGGGGCGGGCCCGGATCACAGGACTGGAGCTGGGCGGAGACCCACGCTCGGAGCGGTTGTGAACTGGCAGGCGGTGGGC",
+     "repeat": "CAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCA"
+    }
+   }
+  },
+  {
+   "id": "SCA27B_FGF14",
+   "gene": "FGF14",
+   "disease": "Spinocerebellar ataxia 27B",
+   "disease_id": "SCA27B",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Intron 1",
+   "gene_strand": "-",
+   "motif": "AAG",
+   "motif_gene": "CTT",
+   "benign_max": 179,
+   "intermediate": [
+    180,
+    319
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 320,
+   "pathogenic_max": 937,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:39263992",
+    "genereviews:NBK599589",
+    "pmid:37399286",
+    "pmid:39227614",
+    "pmid:40007153",
+    "pmid:40379261",
+    "pmid:38937606",
+    "pmid:39604554",
+    "pmid:41327893",
+    "pmid:41277530",
+    "pmid:42204984",
+    "pmid:42699715",
+    "pmid:42603514"
+   ],
+   "omim": [
+    "620174"
+   ],
+   "orphanet": [
+    "675216"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "13",
+     "start": 102161574,
+     "end": 102161726,
+     "left": "AGATGAGAAAACAGAAAATATTTCTTTCCAGAGAGCAAATGACAGCAATCGTCAGTCAGTGTAAGCTTGCCTTTGCAAATGAAGGAAAACTCTTATCTTAGTTGTAAAATATCAATATTCTCTATGCAACCAACTTTCTGTGAAGAAAGA",
+     "right": "TAGAAATGTGTTTAAGAATTCCTCAATAAGACTAAGCTCTATGTGGGCAGGAACTGCTTAATTCATCATTGCGTTCCCAATATAGTGCGCCTAGAAGATAATTAAAAAAAAAAAAAAACCTGGAGAATGAGTGAATGACATTGCTCACTA",
+     "repeat": "AAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAA"
+    },
+    "grch37": {
+     "chrom": "13",
+     "start": 102813924,
+     "end": 102814076,
+     "left": "AGATGAGAAAACAGAAAATATTTCTTTCCAGAGAGCAAATGACAGCAATCGTCAGTCAGTGTAAGCTTGCCTTTGCAAATGAAGGAAAACTCTTATCTTAGTTGTAAAATATCAATATTCTCTATGCAACCAACTTTCTGTGAAGAAAGA",
+     "right": "TAGAAATGTGTTTAAGAATTCCTCAATAAGACTAAGCTCTATGTGGGCAGGAACTGCTTAATTCATCATTGCGTTCCCAATATAGTGCGCCTAGAAGATAATTAAAAAAAAAAAAAAACCTGGAGAATGAGTGAATGACATTGCTCACTA",
+     "repeat": "AAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAAGAA"
+    }
+   }
+  },
+  {
+   "id": "FXS_FMR1",
+   "gene": "FMR1",
+   "disease": "Fragile X syndrome (FXS), fragile X-associated tremor/ataxia syndrome (FXTAS), and fragile X-associated primary ovarian insufficiency FXPOI/POF1",
+   "disease_id": "FXS, FXTAS, POF1",
+   "inheritance": [
+    "XD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "5' UTR",
+   "gene_strand": "+",
+   "motif": "GCG",
+   "motif_gene": "CGG",
+   "benign_max": 44,
+   "intermediate": [
+    45,
+    54
+   ],
+   "premutation": [
+    55,
+    200
+   ],
+   "premutation_source": "genereviews:NBK1384",
+   "pathogenic_min": 201,
+   "pathogenic_max": 2000,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:32463542",
+    "genereviews:NBK1384",
+    "pmid:29868108",
+    "pmid:41555826",
+    "pmid:7987398",
+    "pmid:42001465",
+    "pmid:34828275",
+    "pmid:42456893"
+   ],
+   "omim": [
+    "300624",
+    "300623",
+    "311360"
+   ],
+   "orphanet": [
+    "908",
+    "642691",
+    "93256"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "X",
+     "start": 147912049,
+     "end": 147912111,
+     "left": "AGCGGGCCGGGGGTTCGGCCTCAGTCAGGCGCTCAGCTCCGTTTCGGTTTCACTTCCGGTGGAGGGCCGCCTCTGAGCGGGCGGCGGGCCGACGGCGAGCGCGGGCGGCGGCGGTGACGGAGGCGCCGCTGCCAGGGGGCGTGCGGCAGC",
+     "right": "TGGGCCTCGAGCGCCCGCAGCCCACCTCTCGGGGGCGGGCTCCCGGCGCTAGCAGGGCTGAAGAGAAGATGGAGGAGCTGGTGGTGGAAGTGCGGGGCTCCAATGGCGCTTTCTACAAGGTACTTGGCTCTAGGGCAGGCCCCATCTTCG",
+     "repeat": "GCGGCGGCGGCGGCGGCGGCGGCGGCGGCGGAGGCGGCGGCGGCGGCGGCGGCGGCGGCGGC"
+    },
+    "grch37": {
+     "chrom": "X",
+     "start": 146993567,
+     "end": 146993629,
+     "left": "AGCGGGCCGGGGGTTCGGCCTCAGTCAGGCGCTCAGCTCCGTTTCGGTTTCACTTCCGGTGGAGGGCCGCCTCTGAGCGGGCGGCGGGCCGACGGCGAGCGCGGGCGGCGGCGGTGACGGAGGCGCCGCTGCCAGGGGGCGTGCGGCAGC",
+     "right": "TGGGCCTCGAGCGCCCGCAGCCCACCTCTCGGGGGCGGGCTCCCGGCGCTAGCAGGGCTGAAGAGAAGATGGAGGAGCTGGTGGTGGAAGTGCGGGGCTCCAATGGCGCTTTCTACAAGGTACTTGGCTCTAGGGCAGGCCCCATCTTCG",
+     "repeat": "GCGGCGGCGGCGGCGGCGGCGGCGGCGGCGGAGGCGGCGGCGGCGGCGGCGGCGGCGGCGGC"
+    }
+   }
+  },
+  {
+   "id": "BPES_FOXL2",
+   "gene": "FOXL2",
+   "disease": "Blepharophimosis, epicanthus inversus, and ptosis",
+   "disease_id": "BPES",
+   "inheritance": [
+    "AD",
+    "AR"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 1",
+   "gene_strand": "-",
+   "motif": "CNG",
+   "motif_gene": "GCN",
+   "benign_max": 14,
+   "intermediate": null,
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 15,
+   "pathogenic_max": 24,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:15591279"
+   ],
+   "omim": [
+    "110100"
+   ],
+   "orphanet": [
+    "126"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "3",
+     "start": 138946019,
+     "end": 138946062,
+     "left": "GGGGTGCGGCCGGCGGGCCTCCCAGGCCATTGTACGAGTTCACTACGCCGGGGGGCAGCGCCATGCTCTGCACGCGTGTGTACGGCCCGTACGAGGCGGCCGGGCCCGCCAGCCCCTTGACCACAGCGGCCGCGCCAGGGCTACCGGGGC",
+     "right": "CATCTGGCAGGAGGCATAGGGCATGGGTGAGGGAGGCTGCGGTAGCGGCCACGAGTTGTTGAGGAAGCCAGACTGCAGGTACTTGGGGGGCGCCAGGTAGCCGTAGCCGTCGGCCCCGGCGCCCGCCACGCCGCACCCGCCTGCGGCGCC",
+     "repeat": "CCGCGGCTGCAGCCGCAGCTGCTGCAGCCGCTGCGGCTGCCGC"
+    },
+    "grch37": {
+     "chrom": "3",
+     "start": 138664861,
+     "end": 138664904,
+     "left": "GGGGTGCGGCCGGCGGGCCTCCCAGGCCATTGTACGAGTTCACTACGCCGGGGGGCAGCGCCATGCTCTGCACGCGTGTGTACGGCCCGTACGAGGCGGCCGGGCCCGCCAGCCCCTTGACCACAGCGGCCGCGCCAGGGCTACCGGGGC",
+     "right": "CATCTGGCAGGAGGCATAGGGCATGGGTGAGGGAGGCTGCGGTAGCGGCCACGAGTTGTTGAGGAAGCCAGACTGCAGGTACTTGGGGGGCGCCAGGTAGCCGTAGCCGTCGGCCCCGGCGCCCGCCACGCCGCACCCGCCTGCGGCGCC",
+     "repeat": "CCGCGGCTGCAGCCGCAGCTGCTGCAGCCGCTGCGGCTGCCGC"
+    }
+   }
+  },
+  {
+   "id": "FRDA_FXN",
+   "gene": "FXN",
+   "disease": "Friedreich ataxia",
+   "disease_id": "FRDA",
+   "inheritance": [
+    "AR"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Intron 1",
+   "gene_strand": "+",
+   "motif": "GAA",
+   "motif_gene": "AAG",
+   "benign_max": 33,
+   "intermediate": [
+    34,
+    55
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 56,
+   "pathogenic_max": 1700,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK1281",
+    "pmid:28474131",
+    "pmid:11748752",
+    "pmid:8815938",
+    "pmid:41432640"
+   ],
+   "omim": [
+    "229300"
+   ],
+   "orphanet": [
+    "95"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "9",
+     "start": 69037286,
+     "end": 69037304,
+     "left": "TTCCTGGCAGGACGCGGTGGCTCATGCCCATAATCTCAGCACTTTGGGAGGCCTAGGAAGGTGGATCACCTGAGGTCCGGAGTTCAAGACTAACCTGGCCAACATGGTGAAACCCAGTATCTACTAAAAAATACAAAAAAAAAAAAAAAA",
+     "right": "AATAAAGAAAAGTTAGCCGGGCGTGGTGTCGCGCGCCTGTAATCCCAGCTACTCCAGAGGCTGCGGCAGGAGAATCGCTTGAGCCCGGGAGGCAGAGGTTGCATTAAGCCAAGATCGCCCAATGCACTCCGGCCTGGGCGACAGAGCAAG",
+     "repeat": "GAAGAAGAAGAAGAAGAA"
+    },
+    "grch37": {
+     "chrom": "9",
+     "start": 71652202,
+     "end": 71652220,
+     "left": "TTCCTGGCAGGACGCGGTGGCTCATGCCCATAATCTCAGCACTTTGGGAGGCCTAGGAAGGTGGATCACCTGAGGTCCGGAGTTCAAGACTAACCTGGCCAACATGGTGAAACCCAGTATCTACTAAAAAATACAAAAAAAAAAAAAAAA",
+     "right": "AATAAAGAAAAGTTAGCCGGGCGTGGTGTCGCGCGCCTGTAATCCCAGCTACTCCAGAGGCTGCGGCAGGAGAATCGCTTGAGCCCGGGAGGCAGAGGTTGCATTAAGCCAAGATCGCCCAATGCACTCCGGCCTGGGCGACAGAGCAAG",
+     "repeat": "GAAGAAGAAGAAGAAGAA"
+    }
+   }
+  },
+  {
+   "id": "OPDM2_GIPC1",
+   "gene": "GIPC1",
+   "disease": "Oculopharyngodistal myopathy type 2",
+   "disease_id": "OPDM2",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "5' UTR",
+   "gene_strand": "-",
+   "motif": "CCG",
+   "motif_gene": "CGG",
+   "benign_max": 32,
+   "intermediate": null,
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 73,
+   "pathogenic_max": 164,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK535148",
+    "pmid:38876750",
+    "pmid:41121761",
+    "pmid:32413282",
+    "pmid:35245110",
+    "pmid:38467784",
+    "pmid:41975469"
+   ],
+   "omim": [
+    "618940"
+   ],
+   "orphanet": [],
+   "builds": {
+    "grch38": {
+     "chrom": "19",
+     "start": 14496041,
+     "end": 14496075,
+     "left": "GGCCTCCGGCATCCCCGCGCGCAGCCTAGACCTCCAGTCGCGTCCACGGCGCCGGCCCCACCCTGCAGGATCGGCCGGATCCTCGCAGGCCCGCGACCCCCGAGGCCCCCGGAGCAGACACATCCTTCTCGCAGAGGCCACTCACCTGCT",
+     "right": "TGCCTCCGCCTCCCCGTGCGCACCCGGCTCGGCCCTCCGCAAACTCCAGACCGGGCCTCTCCCGCAGCGGCGCCTGGGGGGCGGGGCCGACGCCCGCGGCCGGCCAATCAGCGGCTGCCTCTCGGTGCTCGCAGCCAATCCGCGTCTTCC",
+     "repeat": "CCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGC"
+    },
+    "grch37": {
+     "chrom": "19",
+     "start": 14606853,
+     "end": 14606887,
+     "left": "GGCCTCCGGCATCCCCGCGCGCAGCCTAGACCTCCAGTCGCGTCCACGGCGCCGGCCCCACCCTGCAGGATCGGCCGGATCCTCGCAGGCCCGCGACCCCCGAGGCCCCCGGAGCAGACACATCCTTCTCGCAGAGGCCACTCACCTGCT",
+     "right": "TGCCTCCGCCTCCCCGTGCGCACCCGGCTCGGCCCTCCGCAAACTCCAGACCGGGCCTCTCCCGCAGCGGCGCCTGGGGGGCGGGGCCGACGCCCGCGGCCGGCCAATCAGCGGCTGCCTCTCGGTGCTCGCAGCCAATCCGCGTCTTCC",
+     "repeat": "CCGCCGCCGCCGCCGCCGCCGCCGCCGCCGCCGC"
+    }
+   }
+  },
+  {
+   "id": "GDPAG_GLS",
+   "gene": "GLS",
+   "disease": "Glutaminase deficiency",
+   "disease_id": "GDPAG",
+   "inheritance": [
+    "AR"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "5' UTR",
+   "gene_strand": "+",
+   "motif": "GCA",
+   "motif_gene": "CAG",
+   "benign_max": 38,
+   "intermediate": null,
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 680,
+   "pathogenic_max": 1500,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK535148"
+   ],
+   "omim": [
+    "618412"
+   ],
+   "orphanet": [
+    "557056"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "2",
+     "start": 190880872,
+     "end": 190880920,
+     "left": "AAAGAGAGGTCGAGGATTTGAGCCAATCGCAGCGGGCGAAAGGGGCGGGCCGTCGGCGAGCGCTGAAGGTCTCTAGCCCTCCCCTGCGCTTTAGCCTCAGTGCGGAGCCTTAGGCGGAGCGAAGAGAACCGGTCGCGGCAATCCTAGCGC",
+     "right": "CCCGCATCCGCTGCGGGAGTCCGAGCCGGAACCACACCCAAGTAGCTGCCCTTTCCTCTTCTGTCATCTCACCGCCCCACCACAGACCGCGTTCCCCGAGGAAACCGGCCGCCCACGCCCGGAGCATCCTCCCCTGTTGAGCGGGCGCTG",
+     "repeat": "GCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCA"
+    },
+    "grch37": {
+     "chrom": "2",
+     "start": 191745598,
+     "end": 191745646,
+     "left": "AAAGAGAGGTCGAGGATTTGAGCCAATCGCAGCGGGCGAAAGGGGCGGGCCGTCGGCGAGCGCTGAAGGTCTCTAGCCCTCCCCTGCGCTTTAGCCTCAGTGCGGAGCCTTAGGCGGAGCGAAGAGAACCGGTCGCGGCAATCCTAGCGC",
+     "right": "CCCGCATCCGCTGCGGGAGTCCGAGCCGGAACCACACCCAAGTAGCTGCCCTTTCCTCTTCTGTCATCTCACCGCCCCACCACAGACCGCGTTCCCCGAGGAAACCGGCCGCCCACGCCCGGAGCATCCTCCCCTGTTGAGCGGGCGCTG",
+     "repeat": "GCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCA"
+    }
+   }
+  },
+  {
+   "id": "SPD1_HOXD13",
+   "gene": "HOXD13",
+   "disease": "Synpolydactyly 1",
+   "disease_id": "SPD1",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 1",
+   "gene_strand": "+",
+   "motif": "GCN",
+   "motif_gene": "GCN",
+   "benign_max": 15,
+   "intermediate": null,
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 22,
+   "pathogenic_max": 23,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:8614804",
+    "pmid:22406499",
+    "genereviews:NBK535148"
+   ],
+   "omim": [
+    "186000"
+   ],
+   "orphanet": [
+    "295195"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "2",
+     "start": 176093058,
+     "end": 176093103,
+     "left": "TGGGACATGGACGGGCTGCGGGCAGACGGCGGGGGCGCCGGTGGCGCCCCGGCCTCTTCCTCCTCCTCATCGGTGGCGGCGGCGGCGGCGTCAGGCCAGTGCCGCGGCTTTCTCTCCGCGCCTGTGTTCGCCGGGACGCATTCGGGGCGG",
+     "right": "TCCGGCTTTGCGTACCCCGGGACCTCTGAGCGCACGGGCTCTTCCTCGTCGTCGTCCTCTTCTGCCGTTGTAGCGGCGCGCCCGGAGGCTCCCCCAGCCAAAGAGTGCCCAGCACCCACGCCTGCAGCGGCCGCTGCAGCGCCCCCGAGC",
+     "repeat": "GCGGCGGCGGCGGCAGCGGCGGCTGCGGCGGCGGCGGCGGCAGCC"
+    },
+    "grch37": {
+     "chrom": "2",
+     "start": 176957786,
+     "end": 176957831,
+     "left": "TGGGACATGGACGGGCTGCGGGCAGACGGCGGGGGCGCCGGTGGCGCCCCGGCCTCTTCCTCCTCCTCATCGGTGGCGGCGGCGGCGGCGTCAGGCCAGTGCCGCGGCTTTCTCTCCGCGCCTGTGTTCGCCGGGACGCATTCGGGGCGG",
+     "right": "TCCGGCTTTGCGTACCCCGGGACCTCTGAGCGCACGGGCTCTTCCTCGTCGTCGTCCTCTTCTGCCGTTGTAGCGGCGCGCCCGGAGGCTCCCCCAGCCAAAGAGTGCCCAGCACCCACGCCTGCAGCGGCCGCTGCAGCGCCCCCGAGC",
+     "repeat": "GCGGCGGCGGCGGCAGCGGCGGCTGCGGCGGCGGCGGCGGCAGCC"
+    }
+   }
+  },
+  {
+   "id": "HD_HTT",
+   "gene": "HTT",
+   "disease": "Huntington disease",
+   "disease_id": "HD",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 1",
+   "gene_strand": "+",
+   "motif": "CAG",
+   "motif_gene": "CAG",
+   "benign_max": 26,
+   "intermediate": [
+    27,
+    35
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 36,
+   "pathogenic_max": 250,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:39572770",
+    "genereviews:NBK1305",
+    "pmid:35245110",
+    "pmid:39673793",
+    "pmid:19507258",
+    "doi:https://doi.org/10.64898/2026.05.08.26352223",
+    "pmid:41926793",
+    "pmid:39824182",
+    "pmid:31398342",
+    "pmid:33579861",
+    "pmid:42651201"
+   ],
+   "omim": [
+    "143100"
+   ],
+   "orphanet": [
+    "399"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "4",
+     "start": 3074876,
+     "end": 3074933,
+     "left": "TACCTGCGGCCCAGAGCCCCATTCATTGCCCCGGTGCTGAGCGGCGCCGCGAGTCGGCCCGAGGCCTCCGGGGACTGCCGTGCCGGGCGGGAGACCGCCATGGCGACCCTGGAAAAGCTGATGAAGGCCTTCGAGTCCCTCAAGTCCTTC",
+     "right": "CAACAGCCGCCACCGCCGCCGCCGCCGCCGCCGCCTCCTCAGCTTCCTCAGCCGCCGCCGCAGGCACAGCCGCTGCTGCCTCAGCCGCAGCCGCCCCCGCCGCCGCCCCCGCCGCCACCCGGCCCGGCTGTGGCTGAGGAGCCGCTGCAC",
+     "repeat": "CAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAG"
+    },
+    "grch37": {
+     "chrom": "4",
+     "start": 3076603,
+     "end": 3076660,
+     "left": "TACCTGCGGCCCAGAGCCCCATTCATTGCCCCGGTGCTGAGCGGCGCCGCGAGTCGGCCCGAGGCCTCCGGGGACTGCCGTGCCGGGCGGGAGACCGCCATGGCGACCCTGGAAAAGCTGATGAAGGCCTTCGAGTCCCTCAAGTCCTTC",
+     "right": "CAACAGCCGCCACCGCCGCCGCCGCCGCCGCCGCCTCCTCAGCTTCCTCAGCCGCCGCCGCAGGCACAGCCGCTGCTGCCTCAGCCGCAGCCGCCCCCGCCGCCGCCCCCGCCGCCACCCGGCCCGGCTGTGGCTGAGGAGCCGCTGCAC",
+     "repeat": "CAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAG"
+    }
+   }
+  },
+  {
+   "id": "HDL2_JPH3",
+   "gene": "JPH3",
+   "disease": "Huntington disease-like 2",
+   "disease_id": "HDL2",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 2",
+   "gene_strand": "+",
+   "motif": "CTG",
+   "motif_gene": "CTG",
+   "benign_max": 28,
+   "intermediate": [
+    29,
+    39
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 40,
+   "pathogenic_max": 60,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK1529"
+   ],
+   "omim": [
+    "606438"
+   ],
+   "orphanet": [
+    "98934"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "16",
+     "start": 87604287,
+     "end": 87604329,
+     "left": "GGGAGGCCCATCTGCTCAGTGAGAGCCCAGGAATCTCGTCTTTCAGTGGCTGCATCGTTTTCACCATTAGTTGAGGGAATCGATCTGTGCCTTCATTCTAAGATGCCACCGCATTCGGGGCAGAGCCGGGGCCGGAAGCCAGGGAGCTGC",
+     "right": "TAAGATGGTTTCTGTGCAGGGAACCTTGGCCGGCTCTGCAGCTGCCCGCCTGCCTGGACTCTCCGATATCCACTCCTCAGTGCACCTGACACGCATGGAGCCGGTCCTTTCCTGGAAGCCAGACCCCAAACAAACTGGCTTCCCCGACCA",
+     "repeat": "CTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTG"
+    },
+    "grch37": {
+     "chrom": "16",
+     "start": 87637893,
+     "end": 87637935,
+     "left": "GGGAGGCCCATCTGCTCAGTGAGAGCCCAGGAATCTCGTCTTTCAGTGGCTGCATCGTTTTCACCATTAGTTGAGGGAATCGATCTGTGCCTTCATTCTAAGATGCCACCGCATTCGGGGCAGAGCCGGGGCCGGAAGCCAGGGAGCTGC",
+     "right": "TAAGATGGTTTCTGTGCAGGGAACCTTGGCCGGCTCTGCAGCTGCCCGCCTGCCTGGACTCTCCGATATCCACTCCTCAGTGCACCTGACACGCATGGAGCCGGTCCTTTCCTGGAAGCCAGACCCCAAACAAACTGGCTTCCCCGACCA",
+     "repeat": "CTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTGCTG"
+    }
+   }
+  },
+  {
+   "id": "OPDM1_LRP12",
+   "gene": "LRP12",
+   "disease": "Oculopharyngodistal myopathy type 1",
+   "disease_id": "OPDM1",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Strong",
+   "location_in_gene": "5' UTR",
+   "gene_strand": "-",
+   "motif": "CGC",
+   "motif_gene": "CGG",
+   "benign_max": 45,
+   "intermediate": null,
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 85,
+   "pathogenic_max": 289,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK535148",
+    "pmid:34047774",
+    "pmid:39013564",
+    "pmid:35245110"
+   ],
+   "omim": [
+    "164310"
+   ],
+   "orphanet": [
+    "98897"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "8",
+     "start": 104588970,
+     "end": 104588999,
+     "left": "TACACCCCAGCGAGGAAAAGCAAGAGCAACGCAGACCTCCACCGCGGAGACTCTTTTGTGCTCCAGCGACAGGCCATAACCACAGCAGATGGAGAGAGAGAGGAGGAGACGGAGGAGGAGGGAGGAGAAGCTGGAGGTAGACGACGCCGA",
+     "right": "AGCCACCGGCTGCTCCCTGCGCTCTCCGCGGCTGCGGGAGGGGGAAGGGAGGGGCCGCCGCCGCCCGCGCGCGCTCCCTCCTCCCTCCTCCCTCCGGCTCGCCTGCTCCCACCCCGGGCGGTGCGAGAGCCCCACGCGGGGCGGCCCTCC",
+     "repeat": "CGCCGCCGCCGCCGCCGCCGCCGCCGCCG"
+    },
+    "grch37": {
+     "chrom": "8",
+     "start": 105601198,
+     "end": 105601227,
+     "left": "TACACCCCAGCGAGGAAAAGCAAGAGCAACGCAGACCTCCACCGCGGAGACTCTTTTGTGCTCCAGCGACAGGCCATAACCACAGCAGATGGAGAGAGAGAGGAGGAGACGGAGGAGGAGGGAGGAGAAGCTGGAGGTAGACGACGCCGA",
+     "right": "AGCCACCGGCTGCTCCCTGCGCTCTCCGCGGCTGCGGGAGGGGGAAGGGAGGGGCCGCCGCCGCCCGCGCGCGCTCCCTCCTCCCTCCTCCCTCCGGCTCGCCTGCTCCCACCCCGGGCGGTGCGAGAGCCCCACGCGGGGCGGCCCTCC",
+     "repeat": "CGCCGCCGCCGCCGCCGCCGCCGCCGCCG"
+    }
+   }
+  },
+  {
+   "id": "SCA36_NOP56",
+   "gene": "NOP56",
+   "disease": "Spinocerebellar ataxia type 36",
+   "disease_id": "SCA36",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Intron 1",
+   "gene_strand": "+",
+   "motif": "GGGCCT",
+   "motif_gene": "CCTGGG",
+   "benign_max": 14,
+   "intermediate": [
+    15,
+    649
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 650,
+   "pathogenic_max": 2500,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:25101480",
+    "pmid:37051597"
+   ],
+   "omim": [
+    "614153"
+   ],
+   "orphanet": [
+    "276198"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "20",
+     "start": 2652732,
+     "end": 2652757,
+     "left": "GGGCGTGGCCTCTGGAGCCTGGTTCCGCGCGCCGGAGCGCGCTAGCCGCATTGCGAGCCGAACCCGGGAGCTGGCGCCATGGTGAGGAGTGGTTGCGGGGCGCGGGCGACGCGACGGTGGGGGTTTCGGCCTGCGTTCGGGCCGCAGACA",
+     "right": "CGCCTGCGCCTGCGCCTGCCCTGGGAACGGGTTCCGGCAGACGCTGAGGTTGCGTTGACGCTCGCGCCCCGGCTCCCGTTCCAGGTGCTGTTGCACGTGCTGTTTGAGCACGCGGTCGGCTACGCGCTGCTGGCGCTGAAGGAAGTGGAG",
+     "repeat": "GGGCCTGGGCCTGGGCCTGGGCCTG"
+    },
+    "grch37": {
+     "chrom": "20",
+     "start": 2633378,
+     "end": 2633403,
+     "left": "GGGCGTGGCCTCTGGAGCCTGGTTCCGCGCGCCGGAGCGCGCTAGCCGCATTGCGAGCCGAACCCGGGAGCTGGCGCCATGGTGAGGAGTGGTTGCGGGGCGCGGGCGACGCGACGGTGGGGGTTTCGGCCTGCGTTCGGGCCGCAGACA",
+     "right": "CGCCTGCGCCTGCGCCTGCCCTGGGAACGGGTTCCGGCAGACGCTGAGGTTGCGTTGACGCTCGCGCCCCGGCTCCCGTTCCAGGTGCTGTTGCACGTGCTGTTTGAGCACGCGGTCGGCTACGCGCTGCTGGCGCTGAAGGAAGTGGAG",
+     "repeat": "GGGCCTGGGCCTGGGCCTGGGCCTG"
+    }
+   }
+  },
+  {
+   "id": "NIID_NOTCH2NLC",
+   "gene": "NOTCH2NLC",
+   "disease": "Neuronal intranuclear inclusion disease, Alzheimer disease and parkinsonism phenotype, Oculopharyngodistal myopathy (OPDM) type 3, hereditary essential tremor type 6",
+   "disease_id": "NIID",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "5' UTR",
+   "gene_strand": "+",
+   "motif": "GGC",
+   "motif_gene": "CGG",
+   "benign_max": 37,
+   "intermediate": [
+    38,
+    65
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 66,
+   "pathogenic_max": 517,
+   "paralogs": true,
+   "range_refs": [
+    "genereviews:NBK535148",
+    "pmid:39055960",
+    "pmid:39496005",
+    "pmid:31178126",
+    "pmid:38377026",
+    "pmid:34718964",
+    "pmid:35245110",
+    "pmid:38467784"
+   ],
+   "omim": [
+    "603472",
+    "619473"
+   ],
+   "orphanet": [
+    "2289"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "1",
+     "start": 149390802,
+     "end": 149390842,
+     "left": "GAGGAGCGGCGGACTCGGGGCGCGGGGAGTCGAGGCATTTGCGCCTGTGCTTCGGACCGTAGCGCCAGGGCCTGAGCCTTTGAAGCAGGAGGAGGGGAGGAGAGAGTGGGGCTCCTCTATCGGGACCCCCTCCCCATGTGGATCTGCCCA",
+     "right": "ACCGAGAAGATGCCCGCCCTGCGCCGCTCTGCTGTGGGCGCTGCTGGCGCTCTGGCTGTGCTGCGCGACCCCCGCGCATGGTGAGTATCGGGCTGAGGGGCGCTGTCCGCGGCGCCCGGGGCTGCCACCTGGGGCGACCCTTCTCCCCCT",
+     "repeat": "GGCGGCGGCGGCGGCGGCGGCGGCGGCGGAGGAGGCGGCG"
+    }
+   }
+  },
+  {
+   "id": "OPMD_PABPN1",
+   "gene": "PABPN1",
+   "disease": "Oculopharyngeal muscular dystrophy",
+   "disease_id": "OPMD",
+   "inheritance": [
+    "AD",
+    "AR"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 1",
+   "gene_strand": "+",
+   "motif": "GCN",
+   "motif_gene": "GCN",
+   "benign_max": 10,
+   "intermediate": [
+    11,
+    11
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 12,
+   "pathogenic_max": 18,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK1126",
+    "pmid:28011929",
+    "pmid:9462747",
+    "pmid:39349043"
+   ],
+   "omim": [
+    "164300"
+   ],
+   "orphanet": [
+    "270"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "14",
+     "start": 23321472,
+     "end": 23321503,
+     "left": "AGAGGTGGGGCCTTATTTGATTGCCAAGTAATATTCCCCAATGGAGTACTAGCTCATGGTGACGGGCAGGCAGCTTGACTAATGAGTCCTCGGCGTGGCCGGCGCAGCTCTCCAATCGCCGGGCGGCGGGCCCCAGTCTGAGCGGCGATG",
+     "right": "GGGCTGCGGGCGGTCGGGGCTCCGGGCCGGGGCGGCGGCGCCATCTTGTGCCCGGGGCCGGTGGGGAGGCCGGGGAGGGGGCCCCGGGGGGCGCAGGGGACTACGGGAACGGCCTGGAGTCTGAGGAACTGGAGCCTGAGGAGCTGCTGC",
+     "repeat": "GCGGCGGCGGCGGCGGCGGCAGCAGCAGCGG"
+    },
+    "grch37": {
+     "chrom": "14",
+     "start": 23790681,
+     "end": 23790712,
+     "left": "AGAGGTGGGGCCTTATTTGATTGCCAAGTAATATTCCCCAATGGAGTACTAGCTCATGGTGACGGGCAGGCAGCTTGACTAATGAGTCCTCGGCGTGGCCGGCGCAGCTCTCCAATCGCCGGGCGGCGGGCCCCAGTCTGAGCGGCGATG",
+     "right": "GGGCTGCGGGCGGTCGGGGCTCCGGGCCGGGGCGGCGGCGCCATCTTGTGCCCGGGGCCGGTGGGGAGGCCGGGGAGGGGGCCCCGGGGGGCGCAGGGGACTACGGGAACGGCCTGGAGTCTGAGGAACTGGAGCCTGAGGAGCTGCTGC",
+     "repeat": "GCGGCGGCGGCGGCGGCGGCAGCAGCAGCGG"
+    }
+   }
+  },
+  {
+   "id": "CCHS_PHOX2B",
+   "gene": "PHOX2B",
+   "disease": "Congenital central hypoventilation syndrome",
+   "disease_id": "CCHS",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 3",
+   "gene_strand": "-",
+   "motif": "GCN",
+   "motif_gene": "GCN",
+   "benign_max": 20,
+   "intermediate": [
+    21,
+    25
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 26,
+   "pathogenic_max": 33,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK1427"
+   ],
+   "omim": [
+    "209880"
+   ],
+   "orphanet": [
+    "661"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "4",
+     "start": 41745972,
+     "end": 41746032,
+     "left": "TTCACTAAGGCGGCTTTGGCACCGTTGGGTCTTTGGAGCGAAGATAGGACGCTGGCGAAGGGACCCCCAAGCGAATCCGGGATGGAGGTGATGGGGCCGGGGCCGGGAGCCCAGCCTTGTCCAGGGCCCCCAGCCGCAGCCAGGCCTCCA",
+     "right": "CCGCCCTTGCCGGGTTCGCCTCCCGGGCCCCCGGGCCCCGCCGCCCCCGGAGCTCCAGCCGGGCTGGGCCCGCCGCCGCCGCCTCCATTCGCCCCGCAGCTGGGGGTGGGGTTGGGATTGGGACCTGGGCCCCCAGTGCTGTCCGGGTCA",
+     "repeat": "GCTGCCGCCGCTGCCGCTGCCGCCGCCGCCGCTGCCGCGGCCGCCGCCGCTGCTGCTGCG"
+    },
+    "grch37": {
+     "chrom": "4",
+     "start": 41747989,
+     "end": 41748049,
+     "left": "TTCACTAAGGCGGCTTTGGCACCGTTGGGTCTTTGGAGCGAAGATAGGACGCTGGCGAAGGGACCCCCAAGCGAATCCGGGATGGAGGTGATGGGGCCGGGGCCGGGAGCCCAGCCTTGTCCAGGGCCCCCAGCCGCAGCCAGGCCTCCA",
+     "right": "CCGCCCTTGCCGGGTTCGCCTCCCGGGCCCCCGGGCCCCGCCGCCCCCGGAGCTCCAGCCGGGCTGGGCCCGCCGCCGCCGCCTCCATTCGCCCCGCAGCTGGGGGTGGGGTTGGGATTGGGACCTGGGCCCCCAGTGCTGTCCGGGTCA",
+     "repeat": "GCTGCCGCCGCTGCCGCTGCCGCCGCCGCCGCTGCCGCGGCCGCCGCCGCTGCTGCTGCG"
+    }
+   }
+  },
+  {
+   "id": "CCD_RUNX2",
+   "gene": "RUNX2",
+   "disease": "Cleidocranial dysplasia",
+   "disease_id": "CCD",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 3",
+   "gene_strand": "+",
+   "motif": "GCN",
+   "motif_gene": "GCN",
+   "benign_max": 17,
+   "intermediate": null,
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 20,
+   "pathogenic_max": 27,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:26220009",
+    "pmid:20560987",
+    "pmid:9182765",
+    "pmid:40585427",
+    "pmid:25852448",
+    "pmid:12162506"
+   ],
+   "omim": [
+    "119600"
+   ],
+   "orphanet": [
+    "1452"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "6",
+     "start": 45422750,
+     "end": 45422801,
+     "left": "ACCAGCCGGCGCTTCAGCCCCCCCTCCAGCAGCCTGCAGCCCGGCAAAATGAGCGACGTGAGCCCGGTGGTGGCTGCGCAACAGCAGCAGCAACAGCAGCAGCAGCAACAGCAGCAGCAGCAGCAGCAACAGCAGCAGCAGCAGCAGGAG",
+     "right": "GTGCCCCGGTTGCGGCCGCCCCACGACAACCGCACCATGGTGGAGATCATCGCCGACCACCCGGCCGAACTCGTCCGCACCGACAGCCCCAACTTCCTGTGCTCGGTGCTGCCCTCGCACTGGCGCTGCAACAAGACCCTGCCCGTGGCC",
+     "repeat": "GCGGCGGCGGCGGCTGCGGCGGCGGCGGCGGCTGCGGCGGCGGCAGCTGCA"
+    },
+    "grch37": {
+     "chrom": "6",
+     "start": 45390487,
+     "end": 45390538,
+     "left": "ACCAGCCGGCGCTTCAGCCCCCCCTCCAGCAGCCTGCAGCCCGGCAAAATGAGCGACGTGAGCCCGGTGGTGGCTGCGCAACAGCAGCAGCAACAGCAGCAGCAGCAACAGCAGCAGCAGCAGCAGCAACAGCAGCAGCAGCAGCAGGAG",
+     "right": "GTGCCCCGGTTGCGGCCGCCCCACGACAACCGCACCATGGTGGAGATCATCGCCGACCACCCGGCCGAACTCGTCCGCACCGACAGCCCCAACTTCCTGTGCTCGGTGCTGCCCTCGCACTGGCGCTGCAACAAGACCCTGCCCGTGGCC",
+     "repeat": "GCGGCGGCGGCGGCTGCGGCGGCGGCGGCGGCTGCGGCGGCGGCAGCTGCA"
+    }
+   }
+  },
+  {
+   "id": "SCA17_TBP",
+   "gene": "TBP",
+   "disease": "Spinocerebellar ataxia type 17",
+   "disease_id": "SCA17",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 3",
+   "gene_strand": "+",
+   "motif": "GCA",
+   "motif_gene": "CAG",
+   "benign_max": 40,
+   "intermediate": [
+    41,
+    48
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 49,
+   "pathogenic_max": 66,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK1438",
+    "pmid:12805114",
+    "pmid:35245110"
+   ],
+   "omim": [
+    "607136"
+   ],
+   "orphanet": [
+    "98759"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "6",
+     "start": 170561906,
+     "end": 170562017,
+     "left": "CAGCCTAACCTGTTTTTCTCCTTGCTTTCCACAGGGTGCCATGACTCCCGGAATCCCTATCTTTAGTCCAATGATGCCTTATGGCACTGGACTGACCCCACAGCCTATTCAGAACACCAATAGTCTGTCTATTTTGGAAGAGCAACAAAG",
+     "right": "ACAGGCAGTGGCAGCTGCAGCCGTTCAGCAGTCAACGTCCCAGCAGGCAACACAGGGAACCTCAGGCCAGGCACCACAGCTCTTCCACTCACAGACTCTCACAACTGCACCCTTGCCGGGCACCACTCCACTGTATCCCTCCCCCATGAC",
+     "repeat": "GCAGCAGCAGCAACAACAACAGCAGCAGCAGCAGCAGCAGCAGCAACAGCAACAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCA"
+    },
+    "grch37": {
+     "chrom": "6",
+     "start": 170870994,
+     "end": 170871105,
+     "left": "CAGCCTAACCTGTTTTTCTCCTTGCTTTCCACAGGGTGCCATGACTCCCGGAATCCCTATCTTTAGTCCAATGATGCCTTATGGCACTGGACTGACCCCACAGCCTATTCAGAACACCAATAGTCTGTCTATTTTGGAAGAGCAACAAAG",
+     "right": "ACAGGCAGTGGCAGCTGCAGCCGTTCAGCAGTCAACGTCCCAGCAGGCAACACAGGGAACCTCAGGCCAGGCACCACAGCTCTTCCACTCACAGACTCTCACAACTGCACCCTTGCCGGGCACCACTCCACTGTATCCCTCCCCCATGAC",
+     "repeat": "GCAGCAGCAGCAACAACAACAGCAGCAGCAGCAGCAGCAGCAGCAACAGCAACAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCA"
+    }
+   }
+  },
+  {
+   "id": "FECD3_TCF4",
+   "gene": "TCF4",
+   "disease": "Fuchs endothelial corneal dystrophy 3",
+   "disease_id": "FECD3",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Intron 1",
+   "gene_strand": "-",
+   "motif": "AGC",
+   "motif_gene": "CTG",
+   "benign_max": 39,
+   "intermediate": [
+    40,
+    50
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 51,
+   "pathogenic_max": 2600,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK535148",
+    "pmid:25168903"
+   ],
+   "omim": [
+    "613267"
+   ],
+   "orphanet": [
+    "98974"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "18",
+     "start": 55586153,
+     "end": 55586229,
+     "left": "GGAACGAATGGAGAAAGTGCAACAAGCAGAAAGGGGGCTGCAAAGCTGCCTGCCTAGGGCTACGTTTCCTGGCAAAACTTCCGAAAGCCATTTCTCCAAAAGAAGGTCTAGAAGAGGAGGAGGAGGAGGAGAAGGAGGAGGAGGAGGAGG",
+     "right": "TGAAAGAGCCCCACTTGGAAGGCGGTTTGGATTTTATTTGTGTGTTTTGTGGATTCTTTTTATTTTGCTTTACAAATGCATCTTACACCAAACTCATCTGGCATTAAAAATGAATTCATTCTCCTGACATGTCTGGGACTTGGTTTAGGA",
+     "repeat": "AGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCA"
+    },
+    "grch37": {
+     "chrom": "18",
+     "start": 53253384,
+     "end": 53253460,
+     "left": "GGAACGAATGGAGAAAGTGCAACAAGCAGAAAGGGGGCTGCAAAGCTGCCTGCCTAGGGCTACGTTTCCTGGCAAAACTTCCGAAAGCCATTTCTCCAAAAGAAGGTCTAGAAGAGGAGGAGGAGGAGGAGAAGGAGGAGGAGGAGGAGG",
+     "right": "TGAAAGAGCCCCACTTGGAAGGCGGTTTGGATTTTATTTGTGTGTTTTGTGGATTCTTTTTATTTTGCTTTACAAATGCATCTTACACCAAACTCATCTGGCATTAAAAATGAATTCATTCTCCTGACATGTCTGGGACTTGGTTTAGGA",
+     "repeat": "AGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCAGCA"
+    }
+   }
+  },
+  {
+   "id": "SCA51_THAP11",
+   "gene": "THAP11",
+   "disease": "Spinocerebellar ataxia 51",
+   "disease_id": "SCA51",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 1",
+   "gene_strand": "+",
+   "motif": "GCA",
+   "motif_gene": "CAG",
+   "benign_max": 38,
+   "intermediate": null,
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 45,
+   "pathogenic_max": 100,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:37148549"
+   ],
+   "omim": [
+    "620947"
+   ],
+   "orphanet": [],
+   "builds": {
+    "grch38": {
+     "chrom": "16",
+     "start": 67842862,
+     "end": 67842950,
+     "left": "GCCCACCACAGGCCACCGTCTCTGCAGCGTTCACTTCCAGGGCGGCCGCAAGACCTACACGGTACGCGTCCCCACCATCTTCCCGCTGCGCGGCGTCAATGAGCGCAAAGTAGCGCGCAGACCCGCTGGGGCCGCGGCCGCCCGCCGCAG",
+     "right": "TCCTCACCCTCTGCCTCCACTGCCCAGACTGCCCAGCTGCAGCCGAACCTGGTATCTGCTTCCGCGGCCGTGCTTCTCACCCTTCAGGCCACTGTAGACAGCAGTCAGGCTCCGGGATCCGTACAGCCGGCGCCCATCACTCCCACTGGA",
+     "repeat": "GCAGCAGCAGCAACAGCAGCAGCAGCAGCAACAGCAGCAACAGCAGCAGCAGCAGCAACAGCAGCAGCAGCAGCAGCAGCAGCAGCAG"
+    },
+    "grch37": {
+     "chrom": "16",
+     "start": 67876765,
+     "end": 67876853,
+     "left": "GCCCACCACAGGCCACCGTCTCTGCAGCGTTCACTTCCAGGGCGGCCGCAAGACCTACACGGTACGCGTCCCCACCATCTTCCCGCTGCGCGGCGTCAATGAGCGCAAAGTAGCGCGCAGACCCGCTGGGGCCGCGGCCGCCCGCCGCAG",
+     "right": "TCCTCACCCTCTGCCTCCACTGCCCAGACTGCCCAGCTGCAGCCGAACCTGGTATCTGCTTCCGCGGCCGTGCTTCTCACCCTTCAGGCCACTGTAGACAGCAGTCAGGCTCCGGGATCCGTACAGCCGGCGCCCATCACTCCCACTGGA",
+     "repeat": "GCAGCAGCAGCAACAGCAGCAGCAGCAGCAACAGCAGCAACAGCAGCAGCAGCAGCAACAGCAGCAGCAGCAGCAGCAGCAGCAGCAG"
+    }
+   }
+  },
+  {
+   "id": "SCA4_ZFHX3",
+   "gene": "ZFHX3",
+   "disease": "Spinocerebellar ataxia 4",
+   "disease_id": "SCA4",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding, Last Exon (exon number is transcript dependent)",
+   "gene_strand": "-",
+   "motif": "GCC",
+   "motif_gene": "CGG",
+   "benign_max": 26,
+   "intermediate": [
+    27,
+    45
+   ],
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 46,
+   "pathogenic_max": 74,
+   "paralogs": false,
+   "range_refs": [
+    "pmid:38973251",
+    "pmid:38035881",
+    "pmid:38197134"
+   ],
+   "omim": [
+    "600223"
+   ],
+   "orphanet": [
+    "98765"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "16",
+     "start": 72787694,
+     "end": 72787758,
+     "left": "GCAGGCAGAGTGAGGTAATAAACTAGGGTGCTCTTTGGCGTTTCTTGCTGCTCTCGTGATTGTTCTGTGTTTGTGCAAGGCCGACTCGAGATGTTGACTCAGAGCTTCCTCCCCACAGAGCGCGCTCTCGCACGCCAGGCAGTGGTACGA",
+     "right": "GTGGGGACGTGAAGCACCATCTCTTGCAGGTTCACCACAGACTGGCCGAAGAAGCAGAGGGACTTCAGGTGGCTCCTCGCTGCCTCCTCGTCGCTGAAGCCCGCCTGGCACTTGCGGCAGACCAACTTGTACTGCACCTTTGGAACAATG",
+     "repeat": "GCCGCCGCCGCCGCCGCCGCCGCCACCGCCGCCGCCGCCGCCACTGCCACCGCCGCCGCCGCCG"
+    },
+    "grch37": {
+     "chrom": "16",
+     "start": 72821593,
+     "end": 72821657,
+     "left": "GCAGGCAGAGTGAGGTAATAAACTAGGGTGCTCTTTGGCGTTTCTTGCTGCTCTCGTGATTGTTCTGTGTTTGTGCAAGGCCGACTCGAGATGTTGACTCAGAGCTTCCTCCCCACAGAGCGCGCTCTCGCACGCCAGGCAGTGGTACGA",
+     "right": "GTGGGGACGTGAAGCACCATCTCTTGCAGGTTCACCACAGACTGGCCGAAGAAGCAGAGGGACTTCAGGTGGCTCCTCGCTGCCTCCTCGTCGCTGAAGCCCGCCTGGCACTTGCGGCAGACCAACTTGTACTGCACCTTTGGAACAATG",
+     "repeat": "GCCGCCGCCGCCGCCGCCGCCGCCACCGCCGCCGCCGCCGCCACTGCCACCGCCGCCGCCGCCG"
+    }
+   }
+  },
+  {
+   "id": "HPE5_ZIC2",
+   "gene": "ZIC2",
+   "disease": "Holoprosencephaly-5",
+   "disease_id": "HPE5",
+   "inheritance": [
+    "AD"
+   ],
+   "evidence": "Definitive",
+   "location_in_gene": "Coding Exon 3",
+   "gene_strand": "+",
+   "motif": "GCN",
+   "motif_gene": "GCN",
+   "benign_max": 15,
+   "intermediate": null,
+   "premutation": null,
+   "premutation_source": null,
+   "pathogenic_min": 25,
+   "pathogenic_max": 25,
+   "paralogs": false,
+   "range_refs": [
+    "genereviews:NBK51932",
+    "doi:10.1016/j.gimo.2024.101607"
+   ],
+   "omim": [
+    "609637"
+   ],
+   "orphanet": [
+    "2162"
+   ],
+   "builds": {
+    "grch38": {
+     "chrom": "13",
+     "start": 99985448,
+     "end": 99985494,
+     "left": "CCCCTCCCGGCTTTTGTCTTGCAGGTCCATGAGTCCTCCCCGCAGGGCTCTGAATCCTCCCCGGCCGCCAGCTCCGGCTATGAGTCGTCCACGCCCCCGGGGCTGGTGTCCCCCAGCGCCGAGCCCCAGAGCAGCTCCAACCTGTCCCCA",
+     "right": "TGTCCGCGGTGCACCGGGGCGGAGGCTCGGGCAGTGGCGGCGCGGGAGGCGGCTCAGGCGGCGGCAGCGGCAGTGGCGGGGGCGGCGGCGGGGCGGGCGGCGGGGGCGGCGGCAGCTCTGGCGGGGGCAGCGGGACAGCCGGGGGTCACA",
+     "repeat": "GCGGCGGCGGCAGCGGCGGCGGCGGCTGCGGCGGCGGCGGCCGCGG"
+    },
+    "grch37": {
+     "chrom": "13",
+     "start": 100637702,
+     "end": 100637748,
+     "left": "CCCCTCCCGGCTTTTGTCTTGCAGGTCCATGAGTCCTCCCCGCAGGGCTCTGAATCCTCCCCGGCCGCCAGCTCCGGCTATGAGTCGTCCACGCCCCCGGGGCTGGTGTCCCCCAGCGCCGAGCCCCAGAGCAGCTCCAACCTGTCCCCA",
+     "right": "TGTCCGCGGTGCACCGGGGCGGAGGCTCGGGCAGTGGCGGCGCGGGAGGCGGCTCAGGCGGCGGCAGCGGCAGTGGCGGGGGCGGCGGCGGGGCGGGCGGCGGGGGCGGCGGCAGCTCTGGCGGGGGCAGCGGGACAGCCGGGGGTCACA",
+     "repeat": "GCGGCGGCGGCAGCGGCGGCGGCGGCTGCGGCGGCGGCGGCCGCGG"
+    }
+   }
+  }
+ ]
+}

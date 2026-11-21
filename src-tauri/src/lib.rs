@@ -12,6 +12,7 @@ use std::sync::{Arc, Mutex};
 use tauri::{AppHandle, Emitter, Manager, State};
 
 mod vault;
+mod repeats;
 mod seq;
 mod family;
 
@@ -947,6 +948,8 @@ pub fn run() {
             open_dna,
             close_dna,
             seq::cancel_open,
+            repeats::analyse_repeats,
+            repeats::cancel_repeats,
             list_bases,
             check_updates,
             install_base,

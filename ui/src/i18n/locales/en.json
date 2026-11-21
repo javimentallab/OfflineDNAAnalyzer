@@ -357,7 +357,9 @@
     "mt_fasta_no_alignment": "The sequence does not look like the reference mitochondria (rCRS).",
     "no_family": "Add first the file of another person (partner, father, mother, sibling…).",
     "no_parents": "Mark a loaded file as your father's or your mother's first.",
-    "not_found": "That file is no longer loaded."
+    "not_found": "That file is no longer loaded.",
+    "repeats_needs_sequencing": "Reading the repeats needs an open BAM or CRAM.",
+    "repeats_no_index": "The BAM or CRAM needs its index (.bai, .csi or .crai) to read the repeats."
   },
   "classic_generic": {
     "not_tested": "Your file does not include this marker.",
@@ -816,7 +818,8 @@
     "fda_pgx": "The associations between a gene and a medicine that the FDA has evaluated from drug labels: for each one, whether you are in the group of people affected according to what your file says of the gene, and what it means. It is not a recommendation to take a genetic test or to change a treatment.",
     "aadr_haplogroups": "Ancient people of the AADR whose mitochondrial or Y-chromosome haplogroup shares your branch: where and when they lived, their period and their culture, on the globe and in cards. The lower in the tree the branch you share, the more reliable.",
     "kg_haplogroups": "In which populations of today your haplogroup appears: the people of 1000 Genomes in your own branch, in a neighbouring one or sharing only your main branch, with how often they appear in each population and on the globe.",
-    "estonian_biocentre": "Your mixture by country and region with the peoples of the Estonian Biocentre added, and the populations most like you."
+    "estonian_biocentre": "Your mixture by country and region with the peoples of the Estonian Biocentre added, and the populations most like you.",
+    "repeats": "Short tandem repeats (STR) that, when they grow beyond a certain number of copies, are linked to diseases. Only with a whole genome (BAM or CRAM). The loci and their ranges are those of STRchive."
   },
   "prediction": {
     "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
@@ -1168,6 +1171,21 @@
       "title": "Triangulation",
       "body": "When three people share the same stretch of the same chromosome (each one with the other two), most likely the three inherited it from the same ancestor. Genealogists use it to know through which branch of the family a match comes.\n\nShort stretches (under 12 cM) can be shared by chance by people of the same origin; and if one of the three is the parent of another, it only says the side of the family.",
       "example": "You, a cousin of your father and a second cousin share 25 cM of chromosome 5: probably from great-grandparents on your father's side."
+    },
+    "tandem_repeat": {
+      "title": "Tandem repeat (STR)",
+      "body": "A short piece of DNA, a few letters long, repeated one copy after another, like CAG CAG CAG… The number of copies varies from person to person and almost always has no consequence. Each copy of the chromosome has its own number, so you have two alleles (only one on the X chromosome of men).\n\nA chip cannot measure them. With a whole genome, the program looks for the reads that hold the whole repeat and counts the copies.",
+      "example": "“CAG repeat: 17 repeats and 19 repeats”."
+    },
+    "repeat_expansion": {
+      "title": "Repeat expansion",
+      "body": "In a few dozen genes, a repeat beyond a certain number of copies is linked to a disease (Huntington disease, fragile X syndrome, several ataxias…). The sources give ranges: normal, intermediate and the disease range. The limits are not sharp and depend on the locus.\n\nSequencing reads are about 150 letters long; a longer repeat does not fit in one read and its size can only be estimated, with a wide margin. That is why such a result is never “Reliable” and never a diagnosis: laboratories confirm it with specific tests (PCR, Southern blot or long reads).",
+      "example": "“About 120 repeats, estimated (interval 95–160; it may be larger)”."
+    },
+    "premutation": {
+      "title": "Premutation and intermediate range",
+      "body": "Between the normal range and the disease range there is sometimes an intermediate zone. In some genes it is called a premutation: the person does not usually have the disease of the full expansion, but the repeat is unstable and may grow when passed on to children; in FMR1 the premutation is also linked to other problems (FXTAS, ovarian insufficiency). What it means changes from one gene to another, which is why it has to be discussed with a clinical genetics service.",
+      "example": "“FMR1: 70 repeats · premutation”."
     }
   },
   "crash": {
@@ -4185,6 +4203,139 @@
         "parent_involved": "One of the three is the parent of another: it only tells the side of the family.",
         "approx_map": "Without the genetic map the lengths are approximate."
       }
+    }
+  },
+  "repeats": {
+    "tab": "Repeats (STRchive)",
+    "base_role": "built into the program: the repeat loci, their ranges and the sources of each range, for the Repeats tab (only with a BAM or CRAM and only if you ask).",
+    "warning_title": "This is not a diagnosis",
+    "warning": "Repeat expansions are linked to serious diseases, and some of them have no treatment. This estimate comes from short sequencing reads and can be wrong, above all for long repeats, which do not fit in one read.\n\nA result in an abnormal range (intermediate, premutation or expansion) is NOT a diagnosis. Clinical laboratories size these repeats with specific methods (PCR, repeat-primed PCR, Southern blot or long reads). Before drawing any conclusion or taking any decision, talk to a clinical genetics service and ask for genetic counselling.\n\nYou do not have to look at these results: the program neither analyses nor shows them unless you ask.",
+    "needs_sequencing": "This cannot be done with a chip or a VCF: chips do not read the length of repeats and an ordinary VCF does not carry it either. It needs a whole genome in BAM or CRAM (with its index).",
+    "needs_index": "Your BAM or CRAM has no index (.bai, .csi or .crai) next to it: without one the program cannot read just the repeat regions. Create the index (for example with samtools index) and open the file again.",
+    "before": "This analysis reads your sequencing file again at the repeats of the STRchive catalogue with a known clinical link and estimates how many copies each allele has. It is not part of “Analyse” or “Analyse everything”: it only runs if you ask for it here. When it ends, the program only tells you how many results there are; you decide whether to see them.",
+    "analyse": "Analyse the repeats",
+    "not_saved": "These results are not saved with the analysis: they are forgotten when the program closes or another file is opened.",
+    "running": "Reading the repeats…",
+    "cancel": "Cancel",
+    "hidden_one": "There is {{count}} result in this tab. Do you want to see it?",
+    "hidden_other": "There are {{count}} results in this tab. Do you want to see them?",
+    "hidden_help": "Think about it first: some of these diseases have no treatment, and knowing can affect you and your family. If you would rather not know, do not press the button; nothing will be shown.",
+    "show": "Yes, I want to see the results",
+    "hide": "Hide the results",
+    "summary_one": "{{count}} repeat measured out of {{loci}} in the catalogue ({{build}}; STRchive of {{version}}).",
+    "summary_other": "{{count}} repeats measured out of {{loci}} in the catalogue ({{build}}; STRchive of {{version}}).",
+    "level_good": "Alleles measured in reads that hold the whole repeat, with enough depth, reads that agree and away from the limits between ranges.",
+    "level_fair": "Readable, but with some reason for doubt (given on each card). Alleles longer than the reads, which are estimated rather than measured, always go here or lower.",
+    "level_poor": "Few reads or weak evidence: take it only as a hint.",
+    "not_read": "Could not be read: {{list}}.",
+    "not_read_reason": {
+      "no_reads": "no reads",
+      "no_chromosome": "the file does not have that chromosome",
+      "not_in_build": "no coordinates in this build",
+      "reads_too_short": "the reads are too short for this repeat",
+      "no_informative_reads": "no read can measure it"
+    },
+    "method": "The program's own method, inspired by ExpansionHunter (Dolzhenko et al., Genome Research 2017; Bioinformatics 2019): each read is sorted by its sequence as a read that holds the whole repeat, a read anchored on one side that runs into the repeat, or a read that is all repeat. Alleles shorter than a read are measured; longer ones are estimated from the number of reads inside the repeat and the depth, with an interval.",
+    "credit": "Loci, ranges and their sources: STRchive (Hiatt et al., Genome Medicine 2025), licence CC BY 4.0, version {{version}}; FMR1 and DMPK premutation ranges from GeneReviews.",
+    "range": {
+      "normal": "normal",
+      "unclassified": "unclassified",
+      "intermediate": "intermediate",
+      "premutation": "premutation",
+      "disease": "expansion (disease range)"
+    },
+    "range_from": "{{range}} or beyond",
+    "range_between": "between {{a}} and {{b}}",
+    "size_exact": "{{copies}} repeats",
+    "size_interval": "{{copies}} repeats (between {{low}} and {{high}})",
+    "size_at_least": "at least {{low}} repeats (longer than the reads)",
+    "size_long": "about {{copies}} repeats, estimated (interval {{low}}–{{high}}; it may be larger)",
+    "and": " and ",
+    "allele_n": "Allele {{n}}",
+    "allele_one": "Allele (a single copy of chromosome X)",
+    "source": {
+      "spanning": "measured in {{reads}} reads that hold it whole",
+      "flanking": "estimated from {{reads}} reads that run into the repeat from one side",
+      "in_repeat": "estimated from {{reads}} reads inside the repeat or running into it"
+    },
+    "ranges_title": "STRchive ranges (number of repeats)",
+    "ranges_normal": "normal: up to {{max}}",
+    "ranges_intermediate": "intermediate: {{a}}–{{b}}",
+    "ranges_premutation": "premutation: {{a}}–{{b}}",
+    "ranges_disease": "disease range: from {{min}}",
+    "ranges_sources": "Sources cited by STRchive:",
+    "reads": "Depth {{depth}}×; reads holding the whole repeat: {{spanning}}; anchored on one side: {{flanking}}; inside the repeat: {{in_repeat}}; read length {{length}}. Position {{position}}, unit {{motif}}; the reference has {{reference}} repeats.",
+    "counts": "Sizes seen (repeats×reads): {{list}}.",
+    "open_strchive": "See the locus in STRchive",
+    "estimated": "estimated",
+    "headline": "{{motif}} repeat: {{sizes}}",
+    "card_warning": "One allele is outside the normal range. This is not a diagnosis: a measure with short reads can be wrong. Talk to a clinical genetics service and ask for genetic counselling before drawing conclusions; they can confirm it with a specific test.",
+    "translated": "name translated from STRchive",
+    "inheritance": {
+      "AD": "Autosomal dominant inheritance",
+      "AR": "Autosomal recessive inheritance",
+      "XR": "X-linked recessive inheritance",
+      "XD": "X-linked dominant inheritance"
+    },
+    "reason": {
+      "very_low_depth": "Very few reads in the region (depth below 8).",
+      "low_depth": "Few reads in the region (depth below 15).",
+      "no_informative_reads": "No read can measure the repeat.",
+      "longer_than_reads": "One allele is longer than the reads: its size is estimated, not measured.",
+      "in_repeat_estimate": "The estimate comes from the reads that lie wholly inside the repeat; many of them are placed elsewhere in the genome or left unplaced, so the real size may be larger.",
+      "few_long_reads": "Very few reads support the long allele.",
+      "other_allele_unseen": "No read holds the whole repeat: the other allele was not seen (it may be long too).",
+      "single_read": "One allele rests on a single read.",
+      "few_reads": "One allele rests on fewer than 5 reads.",
+      "wide_interval": "The reads do not agree well on the size: the interval is wide.",
+      "second_allele_unsure": "Both alleles look the same size, but with few reads the other one may simply not have been read.",
+      "inconsistent_reads": "More than 20 % of the reads do not fit the alleles given.",
+      "near_boundary": "The size is one repeat away from the limit between two ranges: an error of one repeat would change the reading.",
+      "interval_crosses_ranges": "The interval of the size covers more than one range.",
+      "near_read_limit": "An allele is almost as long as the longest repeat a read can hold whole: few reads span it, and a longer second allele could go unseen.",
+      "paralogs": "STRchive notes that this gene has near copies elsewhere in the genome (paralogs): their reads can be taken for this one."
+    },
+    "print_not_run": "Not analysed: this analysis only runs if you ask for it in its tab.",
+    "print_hidden_one": "There is {{count}} result you chose not to see; it is not printed.",
+    "print_hidden_other": "There are {{count}} results you chose not to see; they are not printed.",
+    "disease": {
+      "FRAXE_AFF2": "Intellectual developmental disorder, fragile X intellectual disability (FRAXE)",
+      "FRA2A_AFF3": "Intellectual disability associated with fragile site FRA2A",
+      "SBMA_AR": "Spinal and bulbar muscular atrophy (Kennedy disease)",
+      "EIEE1_ARX": "Early-infantile epileptic encephalopathy",
+      "PRTS_ARX": "Partington syndrome",
+      "DRPLA_ATN1": "Dentatorubral-pallidoluysian atrophy",
+      "SCA1_ATXN1": "Spinocerebellar ataxia type 1",
+      "SCA10_ATXN10": "Spinocerebellar ataxia type 10",
+      "SCA2_ATXN2": "Spinocerebellar ataxia type 2",
+      "SCA3_ATXN3": "Spinocerebellar ataxia type 3 (Machado-Joseph disease)",
+      "SCA7_ATXN7": "Spinocerebellar ataxia type 7",
+      "SCA8_ATXN8OS": "Spinocerebellar ataxia type 8",
+      "FTDALS1_C9orf72": "Frontotemporal dementia and/or amyotrophic lateral sclerosis",
+      "SCA6_CACNA1A": "Spinocerebellar ataxia type 6",
+      "JBS_CBL": "Jacobsen syndrome (fragile site FRA11B)",
+      "DM2_CNBP": "Myotonic dystrophy type 2",
+      "DM1_DMPK": "Myotonic dystrophy type 1",
+      "SCA27B_FGF14": "Spinocerebellar ataxia 27B",
+      "FXS_FMR1": "Fragile X syndrome, fragile X-associated tremor/ataxia syndrome (FXTAS) and fragile X-associated primary ovarian insufficiency (FXPOI)",
+      "BPES_FOXL2": "Blepharophimosis, epicanthus inversus and ptosis",
+      "FRDA_FXN": "Friedreich ataxia",
+      "OPDM2_GIPC1": "Oculopharyngodistal myopathy type 2",
+      "GDPAG_GLS": "Glutaminase deficiency",
+      "SPD1_HOXD13": "Synpolydactyly type 1",
+      "HD_HTT": "Huntington disease",
+      "HDL2_JPH3": "Huntington disease-like 2",
+      "OPDM1_LRP12": "Oculopharyngodistal myopathy type 1",
+      "SCA36_NOP56": "Spinocerebellar ataxia type 36",
+      "NIID_NOTCH2NLC": "Neuronal intranuclear inclusion disease (also Alzheimer-like and parkinsonism phenotypes, oculopharyngodistal myopathy type 3 and hereditary essential tremor type 6)",
+      "OPMD_PABPN1": "Oculopharyngeal muscular dystrophy",
+      "CCHS_PHOX2B": "Congenital central hypoventilation syndrome",
+      "CCD_RUNX2": "Cleidocranial dysplasia",
+      "SCA17_TBP": "Spinocerebellar ataxia type 17",
+      "FECD3_TCF4": "Fuchs endothelial corneal dystrophy 3",
+      "SCA51_THAP11": "Spinocerebellar ataxia 51",
+      "SCA4_ZFHX3": "Spinocerebellar ataxia 4",
+      "HPE5_ZIC2": "Holoprosencephaly 5"
     }
   }
 }

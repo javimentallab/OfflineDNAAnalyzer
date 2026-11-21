@@ -33,6 +33,10 @@ pub struct Read {
     pub first_segment: bool,
     /// Unmapped, secondary, supplementary, failing quality checks or a duplicate.
     pub skip: bool,
+    /// Unmapped (and nothing else that would leave it out): `skip` is also set, but its bases
+    /// are kept, for the analyses that look at the reads a region's pairs left unplaced
+    /// (repeat expansions).
+    pub unmapped: bool,
 }
 
 impl Read {
@@ -42,6 +46,7 @@ impl Read {
         self.qual.clear();
         self.mate_start = None;
         self.skip = false;
+        self.unmapped = false;
         self.first_segment = false;
         self.mapq = 0;
         self.start = 0;

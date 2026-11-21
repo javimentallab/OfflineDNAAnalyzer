@@ -1207,6 +1207,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "dna-repeats"
+version = "0.1.0"
+dependencies = [
+ "dna-core",
+ "dna-seq",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "dna-seq"
 version = "0.1.0"
 dependencies = [
@@ -3200,6 +3211,7 @@ dependencies = [
  "dna-history",
  "dna-impute",
  "dna-polygenic",
+ "dna-repeats",
  "dna-seq",
  "dna-traits",
  "getrandom 0.4.3",

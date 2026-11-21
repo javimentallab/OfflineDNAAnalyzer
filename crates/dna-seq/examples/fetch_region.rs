@@ -87,6 +87,16 @@ impl Seek for HttpFile {
     }
 }
 
+/// The regions are written in order: the cut file is sorted by position even when the source
+/// header says otherwise (some aligners write `SO:unsorted`), and indexing needs it said.
+fn coordinate_sorted(mut header: sam::Header) -> sam::Header {
+    use sam::header::record::value::map::header::tag;
+    if let Some(h) = header.header_mut() {
+        h.other_fields_mut().insert(tag::SORT_ORDER, "coordinate".into());
+    }
+    header
+}
+
 fn fetch_all(url: &str) -> Vec<u8> {
     Command::new("curl").args(["-s", "-m", "300", url]).output().expect("curl").stdout
 }
@@ -118,7 +128,7 @@ fn main() {
             None => fasta::Repository::default(),
         };
         let mut r = cram::io::reader::Builder::default().set_reference_sequence_repository(repo.clone()).build_from_reader(HttpFile::open(url));
-        let header = r.read_header().expect("header");
+        let header = coordinate_sorted(r.read_header().expect("header"));
         let mut w = bam::io::Writer::new(std::fs::File::create(&bam_out).unwrap());
         w.write_header(&header).unwrap();
         let cram_out = out.with_extension("cram");
@@ -143,7 +153,7 @@ fn main() {
     } else {
         let bai = bam::bai::io::Reader::new(&fetch_all(&format!("{url}.bai"))[..]).read_index().expect("bai");
         let mut r = bam::io::Reader::new(HttpFile::open(url));
-        let header = r.read_header().expect("header");
+        let header = coordinate_sorted(r.read_header().expect("header"));
         let mut w = bam::io::Writer::new(std::fs::File::create(&bam_out).unwrap());
         w.write_header(&header).unwrap();
         let mut n = 0u64;
