@@ -1477,3 +1477,66 @@ export interface HistoryReport {
   genes_installed: boolean;
   bases_used: { id: string; version: string }[];
 }
+
+// Haplogroups, AADR tab (base aadr_haplogroups): ancient people who share your lines. The
+// field is optional: reports saved before it do not have it.
+export interface HaploAadrPerson {
+  genetic_id: string;
+  individual_id: string;
+  sex: string;
+  date_bp: number;
+  date_sd: number | null;
+  date_text: string;
+  group_id: string;
+  period: string;
+  cultures: string[];
+  locality: string;
+  country: string;
+  country_code: string | null;
+  region: string | null;
+  lat: number | null;
+  lon: number | null;
+  assessment: string;
+  snps: number;
+  /** As the AADR writes it. */
+  haplogroup: string;
+  /** Y: the call made by hand when it differs (often ISOGG notation). */
+  manual: string;
+  /** Where it lands on the installed tree. */
+  branch: string;
+  /** The deepest branch of your line they share. */
+  shared: string;
+  /** `same`, `below`, `above` or `sister`. */
+  relation: string;
+  /** Levels from your branch up to the shared one. */
+  steps: number;
+  approximate: boolean;
+  mt_coverage: number | null;
+  publication: string;
+  doi: string;
+  reliability: Reliability;
+  reasons: string[];
+}
+
+export interface HaploAadrLine {
+  /** `ok`, or the status of your own tree (`female`, `no_data`, `missing_bases`…), or `not_placed`. */
+  status: string;
+  haplogroup: string;
+  major: string;
+  people_with: number;
+  unplaced: number;
+  /** People per level (Fiable, Con dudas, Poco fiable) before the list is cut. */
+  counts: [number, number, number];
+  people: HaploAadrPerson[];
+}
+
+export interface HaploAadr {
+  version: string;
+  mt: HaploAadrLine;
+  y: HaploAadrLine;
+}
+
+export interface HaploReport {
+  /** Missing in reports saved before the AADR tab; null when the base is not installed. */
+  aadr?: HaploAadr | null;
+}

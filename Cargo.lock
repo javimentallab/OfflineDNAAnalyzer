@@ -976,6 +976,7 @@ dependencies = [
 name = "dna-haplo"
 version = "0.1.0"
 dependencies = [
+ "dna-ancient",
  "dna-core",
  "dna-db",
  "rusqlite",

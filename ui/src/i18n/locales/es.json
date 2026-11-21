@@ -148,7 +148,8 @@
     "yfull_ytree": "El árbol de los linajes del cromosoma Y, actualizado cada mes: unas 70 000 ramas con los nombres de sus SNP y una estimación de la edad de cada una. El cromosoma Y pasa solo de padre a hijo.",
     "ybrowse_snps": "Dónde está en GRCh38 cada SNP del cromosoma Y con nombre y qué letra es la antigua y cuál la nueva. Sitúa en tu fichero los SNP del árbol de YFull. Unos 3 millones de SNP; 39 MB de descarga y unos 110 MB una vez procesada.",
     "chain_grch37_38": "Dónde cae en GRCh38 cada posición de GRCh37. Solo sirve para situar en GRCh38, el genoma de YBrowse, el cromosoma Y de los ficheros GRCh36 y GRCh37.",
-    "aadr_ho": "La versión «Human Origins» de la AADR: miles de personas antiguas y actuales en 584 131 posiciones (4,1 GB de descarga, en GRCh37). El programa se queda solo con las personas actuales que se pueden usar (unas 6800 de un centenar de países, con su región cuando la anotación la da) y con las posiciones comunes entre ellas (unas 400 000); ocupa unos 690 MB."
+    "aadr_ho": "La versión «Human Origins» de la AADR: miles de personas antiguas y actuales en 584 131 posiciones (4,1 GB de descarga, en GRCh37). El programa se queda solo con las personas actuales que se pueden usar (unas 6800 de un centenar de países, con su región cuando la anotación la da) y con las posiciones comunes entre ellas (unas 400 000); ocupa unos 690 MB.",
+    "aadr_haplogroups": "Solo el fichero de anotaciones de la AADR (unos 13 MB de descarga): la fecha, el lugar, el grupo, la calidad y los haplogrupos mitocondrial y del cromosoma Y de miles de personas antiguas. No necesita la AADR completa (7 GB) ni depende de ella; ocupa unos 5 MB."
   },
   "settings": {
     "title": "Ajustes",
@@ -480,7 +481,8 @@
     "yfull_ytree": "YFull YTree (árbol del cromosoma Y)",
     "ybrowse_snps": "SNP del Y de YBrowse (GRCh38)",
     "chain_grch37_38": "Equivalencias de genoma GRCh37 → GRCh38",
-    "aadr_ho": "AADR Human Origins (personas actuales)"
+    "aadr_ho": "AADR Human Origins (personas actuales)",
+    "aadr_haplogroups": "AADR: haplogrupos de personas antiguas"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -509,7 +511,8 @@
     "yfull_ytree": "YFull",
     "ybrowse_snps": "Thomas Krahn, YSEQ (YBrowse)",
     "chain_grch37_38": "UCSC Genome Browser",
-    "aadr_ho": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse"
+    "aadr_ho": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse",
+    "aadr_haplogroups": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -538,7 +541,8 @@
     "yfull_ytree": "CC BY 4.0",
     "ybrowse_snps": "CC BY-SA",
     "chain_grch37_38": "uso libre",
-    "aadr_ho": "CC0 1.0 (se pide citar la AADR y los artículos originales)"
+    "aadr_ho": "CC0 1.0 (se pide citar la AADR y los artículos originales)",
+    "aadr_haplogroups": "CC0 1.0 (se pide citar la AADR y los artículos originales)"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -568,7 +572,8 @@
     "yfull_ytree": "tu haplogrupo del cromosoma Y y la edad de cada rama de tu línea.",
     "ybrowse_snps": "sitúa en tu fichero los SNP de YFull.",
     "chain_grch37_38": "sitúa tu cromosoma Y en GRCh38.",
-    "aadr_ho": "da las frecuencias de un centenar de países, y de regiones y pueblos dentro de ellos, para tu mezcla por países y las poblaciones más parecidas (pestaña AADR Human Origins)."
+    "aadr_ho": "da las frecuencias de un centenar de países, y de regiones y pueblos dentro de ellos, para tu mezcla por países y las poblaciones más parecidas (pestaña AADR Human Origins).",
+    "aadr_haplogroups": "las personas antiguas que comparten tu haplogrupo mitocondrial o del cromosoma Y, con su lugar, su fecha y su cultura."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -606,7 +611,8 @@
     "yfull_ytree": "Haplogrupos (tu haplogrupo del cromosoma Y, la línea paterna, solo en hombres).",
     "ybrowse_snps": "Haplogrupos (encontrar en tu fichero los SNP de YFull).",
     "chain_grch37_38": "Haplogrupos (situar en GRCh38 el cromosoma Y de los ficheros GRCh36 y GRCh37).",
-    "aadr_ho": "Ascendencia actual (tu mezcla por países y regiones en el mapa, y las poblaciones más parecidas; pestaña AADR Human Origins)."
+    "aadr_ho": "Ascendencia actual (tu mezcla por países y regiones en el mapa, y las poblaciones más parecidas; pestaña AADR Human Origins).",
+    "aadr_haplogroups": "Haplogrupos (personas antiguas que comparten tu línea materna o paterna; pestaña AADR)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -635,7 +641,8 @@
     "yfull_ytree": "«YTree es un árbol de la empresa YFull creado en 2013 a partir del árbol del ISOGG»; crece con ramas nuevas de las muestras de secuenciación completa de los clientes de YFull y de artículos científicos, se actualiza cada mes y da una estimación de edad para casi todas sus subramas (Adamov et al. 2015).",
     "ybrowse_snps": "«Human Y Chromosome Pangenome Browser»: el navegador del cromosoma Y que mantiene Thomas Krahn (YSEQ) con el ISOGG. Su lista de SNP da, para cada SNP del Y con nombre, su posición en GRCh38, sus alelos ancestral y derivado y quién lo dio a conocer.",
     "chain_grch37_38": "Los ficheros de cadenas liftOver de UCSC describen cómo se alinean dos ensamblajes del mismo genoma, para poder convertir coordenadas de uno a otro.",
-    "aadr_ho": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182). Del conjunto «Human Origins»: «el número de individuos actuales es mayor en los paneles “HO”, que incluyen muestras actuales genotipadas a propósito con el chip Human Origins» (notas de la versión v66.p1, Harvard Dataverse)."
+    "aadr_ho": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182). Del conjunto «Human Origins»: «el número de individuos actuales es mayor en los paneles “HO”, que incluyen muestras actuales genotipadas a propósito con el chip Human Origins» (notas de la versión v66.p1, Harvard Dataverse).",
+    "aadr_haplogroups": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182; versión v66.p1 en Harvard Dataverse). De cada persona, su fichero de anotaciones da el «haplogrupo del Y en notación de mutación terminal, asignado automáticamente sobre YFull 12.03 con el programa descrito en Lazaridis et al., Science 2022» y el «haplogrupo mitocondrial si la cobertura supera 2× o está publicado» (cabeceras del fichero .anno de la versión v66.p1)."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -666,7 +673,8 @@
     "ybrowse_snps": "Cada SNP del Y de tu fichero que está en YBrowse, y cómo encaja en el árbol de YFull y en tu línea.",
     "history_hgdp": "Lo comunes que son hoy esos alelos en los 54 pueblos de HGDP (solo guarda variantes comunes).",
     "history_sgdp": "Lo comunes que son hoy esos alelos en los 130 pueblos de SGDP (solo guarda variantes comunes).",
-    "aadr_ho": "Tu mezcla por países y regiones, y las poblaciones de la AADR más parecidas."
+    "aadr_ho": "Tu mezcla por países y regiones, y las poblaciones de la AADR más parecidas.",
+    "aadr_haplogroups": "Personas antiguas de la AADR cuyo haplogrupo mitocondrial o del cromosoma Y comparte tu rama: dónde y cuándo vivieron, su época y su cultura, en el globo y en tarjetas. Cuanto más abajo en el árbol está la rama que compartís, más fiable."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -948,6 +956,11 @@
       "title": "Referencia por países",
       "body": "La pestaña AADR Human Origins de Ascendencia reparte tu genoma entre países y, dentro de algunos, entre regiones (Cataluña, Sicilia, las Orcadas…) o pueblos (drusos, kalash, judíos marroquíes…). Es la misma mezcla que con las otras referencias: cada país es un grupo de personas actuales tomadas allí, y el programa busca la mezcla de países que mejor explica tu ADN. Las regiones y pueblos de un país suman su total.\n\nTiene mucho margen. Los países vecinos se diferencian muy poco, y con un chip y unas decenas de personas de referencia por país el programa no puede separarlos bien: una parte de tu genoma irá a países vecinos aunque todos tus antepasados fueran de uno. El total de una zona (suroeste de Europa, los Balcanes…) es más fiable que cada país por separado.\n\nPaíses sin referencia: si no hay nadie de tu país (Portugal, Alemania…), tu parte irá a los países vecinos que sí están. En el mapa salen velados.",
       "example": "«45 % de un país, 25 % de un vecino y 15 % de otro»: lo importante es que casi todo está en la misma zona del mundo."
+    },
+    "ancient_haplogroups": {
+      "title": "Haplogrupos de personas antiguas",
+      "body": "Del ADN antiguo también se puede leer el haplogrupo: el mitocondrial casi siempre, y el del cromosoma Y en los hombres con datos suficientes. La AADR da el de miles de personas antiguas, y el programa lo sitúa en el mismo árbol que el tuyo para ver hasta qué rama compartís.\n\nCompartir rama no es ser pariente cercano: quiere decir que tu línea materna (o la paterna) y la suya descienden de la misma persona, que vivió cuando surgió esa rama, a veces hace miles de años. Cuanto más abajo en el árbol está la rama compartida, más reciente es ese antepasado común. Y que no aparezca nadie no quiere decir que tu linaje no estuviera allí: solo están los genomas antiguos que se han publicado.",
+      "example": "En Haplogrupos, pestaña AADR: «Su rama, R-Y50718, está por debajo de la tuya», con el lugar, la fecha y la cultura de esa persona."
     }
   },
   "crash": {
@@ -3146,7 +3159,8 @@
     "ybrowse_snps": "dónde está en GRCh38 cada SNP de YFull, para encontrarlo en tu fichero.",
     "chain_grch37_38": "traslada tu cromosoma Y de GRCh37 a GRCh38, el genoma de YBrowse.",
     "liftover_grch36": "traslada tu cromosoma Y de GRCh36 a GRCh37 (y de ahí a GRCh38).",
-    "origins": "dónde y cuándo surgieron o se extendieron las ramas principales, redactado para el programa a partir de los estudios que cita."
+    "origins": "dónde y cuándo surgieron o se extendieron las ramas principales, redactado para el programa a partir de los estudios que cita.",
+    "aadr_haplogroups": "las personas antiguas que comparten tu rama materna o paterna, con su lugar, su fecha y su cultura."
   },
   "haplo": {
     "subtitle": "Tu línea materna (mitocondrias) y, en los hombres, la paterna (cromosoma Y): desde la raíz de cada árbol hasta la rama más profunda que confirma tu fichero, con los marcadores a favor y en contra y dónde y cuándo surgió cada rama principal.",
@@ -3325,5 +3339,48 @@
     "southern_africa": "África austral",
     "north_america": "Norteamérica",
     "central_south_america": "México, Centroamérica, el Caribe y Sudamérica"
+  },
+  "haplo_aadr": {
+    "old_report": "Este análisis es anterior a esta pestaña o a la instalación de la base: pulsa «Analizar» para rellenarla.",
+    "provisional": "Criterio provisional del programa, no de la AADR: Fiable, la misma rama que la tuya o una por debajo; Con dudas, la rama compartida está 3 niveles o menos por encima de la tuya en el árbol del cromosoma Y (2 en el mitocondrial); Poco fiable, solo compartís una rama más gruesa, hasta tu rama principal. Un nivel menos si la AADR marca la muestra como crítica, si su haplogrupo solo se ha podido situar de forma aproximada o si tu propio haplogrupo es poco fiable.",
+    "summary": "{{line}}: tu haplogrupo es {{hg}}. De {{with}} personas antiguas de la AADR con haplogrupo de esta línea, {{found}} comparten tu rama o una cercana, como mucho hasta {{limit}}.",
+    "unplaced_one": "{{count}} tiene un nombre de haplogrupo que el árbol instalado no tiene y no se ha podido comparar.",
+    "unplaced_other": "{{count}} tienen un nombre de haplogrupo que el árbol instalado no tiene y no se han podido comparar.",
+    "no_line": "{{line}}: tu fichero no da un haplogrupo de esta línea (mira su pestaña), así que no hay con quién comparar.",
+    "no_line_female": "{{line}}: las mujeres no tienen cromosoma Y; solo se compara la línea materna.",
+    "level_good": "Su rama es la tuya o está por debajo de ella: llevan toda tu línea hasta donde la lee tu fichero.",
+    "level_fair": "La rama que compartís está muy cerca de la tuya (3 niveles o menos en el árbol del Y, 2 en el mitocondrial), o sus datos se quedan poco por encima de tu rama.",
+    "level_poor": "Solo compartís una rama más gruesa, hasta tu rama principal: el antepasado común es mucho más antiguo.",
+    "cut": "{{line}}: se muestran las {{shown}} más cercanas de {{total}}.",
+    "globe_caption": "Cada punto, una persona antigua; cuanto más cerca está su rama de la tuya, más grande. Pulsa uno para ver su ficha.",
+    "approximate_tag": "Situado de forma aproximada",
+    "headline_same": "Su rama es la tuya: {{branch}}.",
+    "headline_below": "Su rama, {{branch}}, está por debajo de la tuya: lleva toda tu línea y algo más.",
+    "headline_above_one": "Sus datos llegan hasta {{branch}}, {{count}} nivel por encima de tu rama: puede que la compartáis, pero no se sabe.",
+    "headline_above_other": "Sus datos llegan hasta {{branch}}, {{count}} niveles por encima de tu rama: puede que la compartáis, pero no se sabe.",
+    "headline_sister_one": "Compartís {{shared}}, {{count}} nivel por encima de tu rama; luego su línea sigue por {{branch}}.",
+    "headline_sister_other": "Compartís {{shared}}, {{count}} niveles por encima de tu rama; luego su línea sigue por {{branch}}.",
+    "field_hg": "Haplogrupo en la AADR",
+    "field_manual": "Asignado a mano",
+    "field_branch": "Su rama en el árbol",
+    "field_shared": "Rama que compartís",
+    "field_mt_coverage": "Cobertura mitocondrial",
+    "col_line": "Línea",
+    "col_place": "Lugar",
+    "col_date": "Fecha",
+    "col_period": "Época y cultura",
+    "coverage": "Personas antiguas (AADR): tu haplogrupo se compara con el que la AADR da a cada persona antigua, una vez por persona, en el árbol que tienes instalado. Los haplogrupos de ADN antiguo suelen quedarse en ramas más altas que los actuales, porque se leen menos posiciones. Que no salga nadie no quiere decir que tu linaje no existiera: solo están los genomas antiguos publicados, y unas regiones del mundo tienen muchos más que otras.",
+    "reason": {
+      "same": "Su haplogrupo es exactamente tu rama.",
+      "below": "Su rama cuelga de la tuya: comparte toda tu línea.",
+      "above": "Sus datos solo llegan a una rama de tu línea por encima de la tuya: no se sabe si bajarían hasta tu rama.",
+      "sister": "Vuestras líneas se separan en {{shared}}.",
+      "shared_major": "Solo compartís una rama gruesa de tu línea.",
+      "quality_critical": "La AADR marca esta muestra con un aviso de calidad crítico: un nivel menos.",
+      "quality_questionable": "La AADR marca esta muestra como dudosa o provisional.",
+      "approximate": "Su haplogrupo solo se ha podido situar de forma aproximada en el árbol instalado (un nombre que no tiene o un SNP repetido en varias ramas): un nivel menos.",
+      "your_line_poor": "Tu propio haplogrupo de esta línea es poco fiable: un nivel menos.",
+      "manual_differs": "La AADR da también una asignación hecha a mano distinta de la automática."
+    }
   }
 }

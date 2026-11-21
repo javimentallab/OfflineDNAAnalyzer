@@ -1,6 +1,7 @@
 //! Public databases: catalogue, download from the original sources, import and storage.
 
 pub mod aadr;
+pub mod aadr_haplo;
 pub mod aadr_ho;
 pub mod aadr_pca;
 pub mod big;

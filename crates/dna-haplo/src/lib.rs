@@ -8,6 +8,7 @@
 //! moved to GRCh38, the build of YBrowse, with the UCSC chains. The program's imputation is
 //! only autosomal: it never deduces mitochondrial or Y positions, so it is not used here.
 
+pub mod ancient;
 pub mod mt;
 pub mod origins;
 pub mod tree;
@@ -247,6 +248,9 @@ pub struct HaploReport {
     pub y_markers: Vec<YMarkerItem>,
     pub coverage: Coverage,
     pub bases_used: Vec<BaseUse>,
+    /// Ancient people of the AADR who share your lines (base `aadr_haplogroups`); `None`
+    /// when it is not installed.
+    pub aadr: Option<ancient::AadrHaplo>,
 }
 
 pub(crate) fn base_letter(c: u8) -> String {
@@ -370,7 +374,11 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HaploReport, Hap
             used("chain_grch37_38");
         }
     }
-    Ok(HaploReport { chip: g.format != Format::Vcf, sex: g.sex, build: g.build, lifted, mt, y, y_markers, coverage, bases_used })
+    let aadr = ancient::analyse(store, &mt_tree, &mt, &y)?;
+    if aadr.is_some() {
+        bases_used.push(BaseUse { id: ancient::BASE.into(), version: aadr.as_ref().map(|a| a.version.clone()).unwrap_or_default() });
+    }
+    Ok(HaploReport { chip: g.format != Format::Vcf, sex: g.sex, build: g.build, lifted, mt, y, y_markers, coverage, bases_used, aadr })
 }
 
 #[cfg(test)]

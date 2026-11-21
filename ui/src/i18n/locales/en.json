@@ -148,7 +148,8 @@
     "yfull_ytree": "The tree of Y-chromosome lineages, updated every month: about 70,000 branches with the names of their SNPs and an age estimate for each one. The Y chromosome goes only from father to son.",
     "ybrowse_snps": "Where each named Y-chromosome SNP is on GRCh38 and which letter is the old one and which the new one. It places the SNPs of the YFull tree on your file. About 3 million SNPs; 39 MB to download, about 110 MB once processed.",
     "chain_grch37_38": "Where each GRCh37 position falls on GRCh38. It only places the Y chromosome of files on GRCh36 and GRCh37 on GRCh38, the build of YBrowse.",
-    "aadr_ho": "The “Human Origins” version of the AADR: thousands of ancient and present-day people at 584,131 positions (4.1 GB to download, on GRCh37). The program keeps only the present-day people that can be used (about 6,800 from some 100 countries, with their region when the annotation gives it) and the positions common among them (about 400,000); it takes about 690 MB."
+    "aadr_ho": "The “Human Origins” version of the AADR: thousands of ancient and present-day people at 584,131 positions (4.1 GB to download, on GRCh37). The program keeps only the present-day people that can be used (about 6,800 from some 100 countries, with their region when the annotation gives it) and the positions common among them (about 400,000); it takes about 690 MB.",
+    "aadr_haplogroups": "Only the annotation file of the AADR (about 13 MB to download): the date, place, group, quality and the mitochondrial and Y-chromosome haplogroups of thousands of ancient people. It does not need the whole AADR (7 GB) nor depend on it; it takes about 5 MB."
   },
   "settings": {
     "title": "Settings",
@@ -480,7 +481,8 @@
     "yfull_ytree": "YFull YTree (Y-chromosome tree)",
     "ybrowse_snps": "YBrowse Y SNPs (GRCh38)",
     "chain_grch37_38": "Genome equivalences GRCh37 → GRCh38",
-    "aadr_ho": "AADR Human Origins (present-day people)"
+    "aadr_ho": "AADR Human Origins (present-day people)",
+    "aadr_haplogroups": "AADR: haplogroups of ancient people"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -509,7 +511,8 @@
     "yfull_ytree": "YFull",
     "ybrowse_snps": "Thomas Krahn, YSEQ (YBrowse)",
     "chain_grch37_38": "UCSC Genome Browser",
-    "aadr_ho": "Swapan Mallick and David Reich (Harvard Medical School), Harvard Dataverse"
+    "aadr_ho": "Swapan Mallick and David Reich (Harvard Medical School), Harvard Dataverse",
+    "aadr_haplogroups": "Swapan Mallick and David Reich (Harvard Medical School), Harvard Dataverse"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -538,7 +541,8 @@
     "yfull_ytree": "CC BY 4.0",
     "ybrowse_snps": "CC BY-SA",
     "chain_grch37_38": "free use",
-    "aadr_ho": "CC0 1.0 (citing the AADR and the original papers is requested)"
+    "aadr_ho": "CC0 1.0 (citing the AADR and the original papers is requested)",
+    "aadr_haplogroups": "CC0 1.0 (citing the AADR and the original papers is requested)"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -568,7 +572,8 @@
     "yfull_ytree": "your Y-chromosome haplogroup and the age of each branch of your line.",
     "ybrowse_snps": "places the YFull SNPs in your file.",
     "chain_grch37_38": "places your Y chromosome on GRCh38.",
-    "aadr_ho": "gives the frequencies of some 100 countries, and of regions and peoples within them, for your mixture by country and the closest populations (AADR Human Origins tab)."
+    "aadr_ho": "gives the frequencies of some 100 countries, and of regions and peoples within them, for your mixture by country and the closest populations (AADR Human Origins tab).",
+    "aadr_haplogroups": "the ancient people who share your mitochondrial or Y-chromosome haplogroup, with their place, date and culture."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -606,7 +611,8 @@
     "yfull_ytree": "Haplogroups (your Y-chromosome haplogroup, the father's line, men only).",
     "ybrowse_snps": "Haplogroups (finding the YFull SNPs in your file).",
     "chain_grch37_38": "Haplogroups (placing the Y chromosome of files on GRCh36 and GRCh37 on GRCh38).",
-    "aadr_ho": "Present-day ancestry (your mixture by country and region on the map, and the closest populations; AADR Human Origins tab)."
+    "aadr_ho": "Present-day ancestry (your mixture by country and region on the map, and the closest populations; AADR Human Origins tab).",
+    "aadr_haplogroups": "Haplogroups (ancient people who share your mother's or father's line; AADR tab)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -635,7 +641,8 @@
     "yfull_ytree": "“YTree is a tree of the company YFull, created in 2013 from the ISOGG tree”; it grows with new branches from the full-sequencing samples of YFull's clients and from scientific papers, is updated every month and gives an age estimate for almost every subclade (Adamov et al. 2015).",
     "ybrowse_snps": "“Human Y Chromosome Pangenome Browser”: the Y-chromosome browser kept by Thomas Krahn (YSEQ) with the ISOGG. Its SNP list gives, for each named Y SNP, its GRCh38 position, its ancestral and derived alleles and who reported it.",
     "chain_grch37_38": "The UCSC liftOver chain files describe how two assemblies of the same genome line up, so coordinates can be converted from one to the other.",
-    "aadr_ho": "“The Allen Ancient DNA Resource (AADR) seeks to provide a publicly available, uniformly curated dataset that is maximally useful for scientists carrying out analyses of population history and natural selection” (Mallick et al. 2024, Scientific Data 11:182). For the “Human Origins” set: “the number of modern individuals is greater for ‘HO’ panels which include targeted modern samples genotyped on the HO=Human Origins array” (release v66.p1 notes, Harvard Dataverse)."
+    "aadr_ho": "“The Allen Ancient DNA Resource (AADR) seeks to provide a publicly available, uniformly curated dataset that is maximally useful for scientists carrying out analyses of population history and natural selection” (Mallick et al. 2024, Scientific Data 11:182). For the “Human Origins” set: “the number of modern individuals is greater for ‘HO’ panels which include targeted modern samples genotyped on the HO=Human Origins array” (release v66.p1 notes, Harvard Dataverse).",
+    "aadr_haplogroups": "“The Allen Ancient DNA Resource (AADR) seeks to provide a publicly available, uniformly curated dataset that is maximally useful for scientists carrying out analyses of population history and natural selection” (Mallick et al. 2024, Scientific Data 11:182; release v66.p1 on Harvard Dataverse). For every person, its annotation file gives the “Y haplogroup in terminal mutation notation automatically called based on Y-full 12.03 with the software described in Lazaridis et al. Science 2022” and the “mtDNA haplogroup if >2x or published” (headers of the .anno file of release v66.p1)."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -666,7 +673,8 @@
     "ybrowse_snps": "Every Y SNP of your file found in YBrowse, and how it fits the YFull tree and your line.",
     "history_hgdp": "How common those alleles are today in the 54 peoples of HGDP (it keeps only common variants).",
     "history_sgdp": "How common those alleles are today in the 130 peoples of SGDP (it keeps only common variants).",
-    "aadr_ho": "Your mixture by country and region, and the AADR populations most like you."
+    "aadr_ho": "Your mixture by country and region, and the AADR populations most like you.",
+    "aadr_haplogroups": "Ancient people of the AADR whose mitochondrial or Y-chromosome haplogroup shares your branch: where and when they lived, their period and their culture, on the globe and in cards. The lower in the tree the branch you share, the more reliable."
   },
   "prediction": {
     "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
@@ -948,6 +956,11 @@
       "title": "Reference by country",
       "body": "The AADR Human Origins tab of Ancestry splits your genome among countries, and within some countries among regions (Catalonia, Sicily, Orkney…) or peoples (Druze, Kalash, Moroccan Jews…). It is the same mixture as with the other references: each country is a group of present-day people sampled there, and the program looks for the mixture of countries that best explains your DNA. The regions and peoples of a country add up to its total.\n\nIt has a wide margin. Neighbouring countries differ very little, and with a chip and a few dozen people of reference per country the program cannot tell them apart well: part of your genome will go to neighbouring countries even if all your ancestors came from one. The total of an area (south-western Europe, the Balkans…) is more reliable than each country.\n\nCountries without reference: if there is nobody from your country (Portugal, Germany…), your share goes to the neighbouring countries that are there. On the map they are veiled.",
       "example": "“45 % of one country, 25 % of a neighbour and 15 % of another”: what matters is that almost everything is in the same area of the world."
+    },
+    "ancient_haplogroups": {
+      "title": "Haplogroups of ancient people",
+      "body": "The haplogroup can also be read from ancient DNA: the mitochondrial one almost always, and the Y-chromosome one in men with enough data. The AADR gives it for thousands of ancient people, and the program places it on the same tree as yours to see down to which branch you share.\n\nSharing a branch is not being a close relative: it means that your mother's (or father's) line and theirs come from the same person, who lived when that branch arose, sometimes thousands of years ago. The lower in the tree the shared branch, the more recent that common ancestor. And finding nobody does not mean your lineage was not there: there are only the ancient genomes that have been published.",
+      "example": "In Haplogroups, AADR tab: “Their branch, R-Y50718, lies below yours”, with the place, date and culture of that person."
     }
   },
   "crash": {
@@ -3146,7 +3159,8 @@
     "ybrowse_snps": "where each YFull SNP is on GRCh38, to find it in your file.",
     "chain_grch37_38": "moves your Y chromosome from GRCh37 to GRCh38, the build of YBrowse.",
     "liftover_grch36": "moves your Y chromosome from GRCh36 to GRCh37 (and then to GRCh38).",
-    "origins": "where and when the main branches arose or spread, written for the program from the studies it cites."
+    "origins": "where and when the main branches arose or spread, written for the program from the studies it cites.",
+    "aadr_haplogroups": "the ancient people who share your mother's or father's branch, with their place, date and culture."
   },
   "haplo": {
     "subtitle": "Your mother's line (mitochondria) and, for men, your father's line (Y chromosome): from the root of each tree to the deepest branch your file confirms, with the markers for and against and where and when each main branch arose.",
@@ -3325,5 +3339,48 @@
     "southern_africa": "Southern Africa",
     "north_america": "North America",
     "central_south_america": "Mexico, Central America, the Caribbean and South America"
+  },
+  "haplo_aadr": {
+    "old_report": "This analysis is older than this tab or than the installation of the database: press “Analyse” to fill it.",
+    "provisional": "Provisional criterion of the program, not of the AADR: Fiable (reliable), the same branch as yours or one below it; Con dudas (doubtful), the shared branch is 3 levels or fewer above yours on the Y tree (2 on the mitochondrial one); Poco fiable (unreliable), you only share a thicker branch, down to your main branch. One level lower when the AADR flags the sample as critical, when their haplogroup could only be placed approximately or when your own haplogroup is unreliable.",
+    "summary": "{{line}}: your haplogroup is {{hg}}. Of {{with}} ancient people of the AADR with a haplogroup on this line, {{found}} share your branch or a close one, up to {{limit}} at most.",
+    "unplaced_one": "{{count}} has a haplogroup name the installed tree does not have and could not be compared.",
+    "unplaced_other": "{{count}} have a haplogroup name the installed tree does not have and could not be compared.",
+    "no_line": "{{line}}: your file gives no haplogroup on this line (see its tab), so there is nobody to compare with.",
+    "no_line_female": "{{line}}: women have no Y chromosome; only the mother's line is compared.",
+    "level_good": "Their branch is yours or lies below it: they carry your whole line as far as your file reads it.",
+    "level_fair": "The branch you share is very close to yours (3 levels or fewer on the Y tree, 2 on the mitochondrial one), or their data stop a little above your branch.",
+    "level_poor": "You only share a thicker branch, down to your main branch: the common ancestor is much older.",
+    "cut": "{{line}}: the {{shown}} closest of {{total}} are shown.",
+    "globe_caption": "Each dot, an ancient person; the closer their branch to yours, the bigger. Press one to see their card.",
+    "approximate_tag": "Placed approximately",
+    "headline_same": "Their branch is yours: {{branch}}.",
+    "headline_below": "Their branch, {{branch}}, lies below yours: they carry your whole line and something more.",
+    "headline_above_one": "Their data reach {{branch}}, {{count}} level above your branch: you may share it, but it is not known.",
+    "headline_above_other": "Their data reach {{branch}}, {{count}} levels above your branch: you may share it, but it is not known.",
+    "headline_sister_one": "You share {{shared}}, {{count}} level above your branch; then their line goes on through {{branch}}.",
+    "headline_sister_other": "You share {{shared}}, {{count}} levels above your branch; then their line goes on through {{branch}}.",
+    "field_hg": "Haplogroup in the AADR",
+    "field_manual": "Called by hand",
+    "field_branch": "Their branch on the tree",
+    "field_shared": "Branch you share",
+    "field_mt_coverage": "Mitochondrial coverage",
+    "col_line": "Line",
+    "col_place": "Place",
+    "col_date": "Date",
+    "col_period": "Period and culture",
+    "coverage": "Ancient people (AADR): your haplogroup is compared with the one the AADR gives each ancient person, once per person, on the tree you have installed. Ancient haplogroups often stop at higher branches than present-day ones, because fewer positions are read. Finding nobody does not mean your lineage did not exist: there are only the published ancient genomes, and some regions of the world have many more than others.",
+    "reason": {
+      "same": "Their haplogroup is exactly your branch.",
+      "below": "Their branch hangs from yours: they share your whole line.",
+      "above": "Their data only reach a branch of your line above yours: it is not known whether they would go down to your branch.",
+      "sister": "Your lines split at {{shared}}.",
+      "shared_major": "You only share a thick branch of your line.",
+      "quality_critical": "The AADR flags this sample with a critical quality warning: one level lower.",
+      "quality_questionable": "The AADR flags this sample as questionable or provisional.",
+      "approximate": "Their haplogroup could only be placed approximately on the installed tree (a name it does not have, or a SNP repeated in several branches): one level lower.",
+      "your_line_poor": "Your own haplogroup on this line is unreliable: one level lower.",
+      "manual_differs": "The AADR also gives a call made by hand that differs from the automatic one."
+    }
   }
 }
