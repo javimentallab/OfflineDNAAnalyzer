@@ -1,0 +1,27 @@
+[package]
+name = "dna-testbench"
+description = "Banco de pruebas de OfflineDNAAnalyzer: ficheros sintéticos de personas públicas de 1000 Genomes en los formatos de chip, pasados por todos los apartados"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+dna-core.workspace = true
+dna-db.workspace = true
+dna-health.workspace = true
+dna-impute.workspace = true
+dna-polygenic.workspace = true
+dna-extras.workspace = true
+dna-archaic.workspace = true
+dna-traits.workspace = true
+dna-haplo.workspace = true
+dna-ancient.workspace = true
+dna-ancestry.workspace = true
+dna-history.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+flate2.workspace = true

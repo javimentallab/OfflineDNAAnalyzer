@@ -1211,6 +1211,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "dna-testbench"
+version = "0.1.0"
+dependencies = [
+ "dna-ancestry",
+ "dna-ancient",
+ "dna-archaic",
+ "dna-core",
+ "dna-db",
+ "dna-extras",
+ "dna-haplo",
+ "dna-health",
+ "dna-history",
+ "dna-impute",
+ "dna-polygenic",
+ "dna-traits",
+ "flate2",
+ "rusqlite",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "dna-traits"
 version = "0.1.0"
 dependencies = [
