@@ -45,6 +45,17 @@ function NeedBase() {
   );
 }
 
+/// The warning of the HLA tab and of its printed part.
+function ExperimentalNotice() {
+  const { t } = useTranslation();
+  return (
+    <div className="rounded-md border border-amber-500/60 bg-amber-500/10 p-3 text-sm">
+      <p className="font-medium">{t("drugs.hla_experimental_title")}</p>
+      <p>{t("drugs.hla_experimental_body")}</p>
+    </div>
+  );
+}
+
 function HlaCard({ h, call }: { h: HlaDetail; call: GeneCall | undefined }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
@@ -63,6 +74,7 @@ function HlaCard({ h, call }: { h: HlaDetail; call: GeneCall | undefined }) {
       badges={
         <>
           <ReliabilityBadge r={h.reliability} />
+          <Badge variant="outline">{t("drugs.hla_experimental_tag")}</Badge>
           <Badge variant="outline">{t("drugs.reads_reading")}</Badge>
         </>
       }
@@ -71,6 +83,7 @@ function HlaCard({ h, call }: { h: HlaDetail; call: GeneCall | undefined }) {
       rows={rows}
       details={
         <div className="space-y-1 text-xs text-muted-foreground">
+          <p className="rounded-md border border-amber-500/60 bg-amber-500/10 p-2 text-foreground">{t("drugs.hla_experimental_card")}</p>
           {call && call.phenotype && <p className="text-foreground">{t("drugs.hla_for_medicines", { list: hlaPhenotypeText(call, t) })}</p>}
           {withAlso.map((a) => (
             <p key={a.name}>
@@ -80,7 +93,7 @@ function HlaCard({ h, call }: { h: HlaDetail; call: GeneCall | undefined }) {
           <p>{t("drugs.hla_margin", { margin: h.margin >= 99 ? "99+" : h.margin.toFixed(1) })}</p>
           <p>{t("drugs.hla_mismatch", { rate: h.mismatch_rate.toFixed(2) })}</p>
           {call?.notes
-            .filter((n) => n !== "from_reads")
+            .filter((n) => n !== "from_reads" && n !== "experimental")
             .map((n) => (
               <p key={n}>{t(`call_note.${n}`)}</p>
             ))}
@@ -99,7 +112,7 @@ export function HlaTab({ reads, list, followed, calls }: { reads: SeqPgx | undef
     if (reads.hla_base_missing) return <NeedBase />;
     if (reads.hla.length === 0) return <p className="text-sm">{t("drugs.hla_not_read")}</p>;
     return (
-      <Tabs defaultValue="good">
+      <Tabs defaultValue="poor">
         <TabsList className="no-print">
           {RELIABILITY.map((rel) => {
             const n = list.filter((h) => h.reliability === rel).length;
@@ -121,6 +134,7 @@ export function HlaTab({ reads, list, followed, calls }: { reads: SeqPgx | undef
   return (
     <>
       <p className="text-sm text-muted-foreground">{t("base_tab.imgt_hla")}</p>
+      <ExperimentalNotice />
       {body()}
     </>
   );
@@ -133,6 +147,7 @@ export function HlaPrint({ reads, calls }: { reads: SeqPgx | undefined; calls: G
     <section className="space-y-3 pt-4">
       <h2 className="border-b pb-1 text-xl font-semibold">HLA</h2>
       <p className="text-sm">{t("base_tab.imgt_hla")}</p>
+      <ExperimentalNotice />
       {!reads ? (
         <p className="text-sm">{t("drugs.hla_needs_reads")}</p>
       ) : reads.hla_base_missing ? (

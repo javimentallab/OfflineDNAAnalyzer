@@ -428,6 +428,7 @@ export interface GeneCall {
     | "same_typed_exons"
     | "odd_reads"
     | "partly_covered"
+    | "experimental"
   )[];
   positions_read: number;
   positions_total: number;

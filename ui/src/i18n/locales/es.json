@@ -1394,7 +1394,11 @@
     "positions_reads": "Leído en las lecturas del fichero.",
     "reads_cyp2d6_alt": "El programa encontró también otros {{count}} conjuntos de alelos que explican las mismas variantes.",
     "hla_same_exons_label": "Mismos exones tipados",
-    "reads_error": "La lectura con las lecturas se ha detenido: {{error}}."
+    "reads_error": "La lectura con las lecturas se ha detenido: {{error}}.",
+    "hla_experimental_tag": "Experimental",
+    "hla_experimental_title": "Experimental: tipado del HLA con las lecturas",
+    "hla_experimental_body": "Este tipado es experimental. Comparado con el tipado HLA de referencia de las personas de 1000 Genomas, acertó solo unos 6 de cada 10 alelos (a dos campos), y puede pasar por alto un alelo que sí está. Por eso aparece siempre como poco fiable. Si indica que llevas un alelo de riesgo (por ejemplo HLA-B*57:01) o que no lo llevas, confírmalo con una prueba clínica de tipado HLA antes de tomar ninguna decisión sobre un fármaco. Las recomendaciones de fármacos que usan estos alelos también son poco fiables.",
+    "hla_experimental_card": "Experimental y poco fiable: confirma cualquier alelo HLA con una prueba clínica de tipado HLA antes de tomar ninguna decisión sobre un fármaco."
   },
   "strength": {
     "Strong": "fuerte",
@@ -1421,7 +1425,8 @@
     "deletion_hidden": "Dos copias de CYP2D6 también podrían ser un gen borrado (*5) junto a uno duplicado: el programa no puede distinguirlo.",
     "same_typed_exons": "Varios alelos con nombres distintos tienen la misma secuencia en los exones que se han tipado: el nombre que se da es el primero de ellos.",
     "odd_reads": "Algunas lecturas no encajan bien con ningún alelo de la base: puede ser un alelo nuevo o lecturas de otro gen.",
-    "partly_covered": "Una parte de los exones tipados tiene pocas lecturas."
+    "partly_covered": "Una parte de los exones tipados tiene pocas lecturas.",
+    "experimental": "El HLA tipado con las lecturas es experimental y siempre poco fiable: confirma cualquier alelo de riesgo con una prueba clínica de tipado HLA antes de decidir nada sobre un fármaco."
   },
   "cpic_pheno": {
     "Normal Metabolizer": "Metabolizador normal",

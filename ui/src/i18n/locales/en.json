@@ -1394,7 +1394,11 @@
     "positions_reads": "Read from the reads of the file.",
     "reads_cyp2d6_alt": "The program also found {{count}} other sets of alleles that explain the same variants.",
     "hla_same_exons_label": "Same typed exons",
-    "reads_error": "The reading from the reads stopped: {{error}}."
+    "reads_error": "The reading from the reads stopped: {{error}}.",
+    "hla_experimental_tag": "Experimental",
+    "hla_experimental_title": "Experimental: HLA typing from the reads",
+    "hla_experimental_body": "This typing is experimental. Compared with the reference HLA typing of the 1000 Genomes people, it got right only about 6 of every 10 alleles (two fields), and it can miss an allele that is there. That is why it always appears as unreliable. If it says you carry a risk allele (for example HLA-B*57:01) or that you do not, confirm it with a clinical HLA typing test before making any decision about a medicine. The medicine recommendations that use these alleles are unreliable too.",
+    "hla_experimental_card": "Experimental and unreliable: confirm any HLA allele with a clinical HLA typing test before making any decision about a medicine."
   },
   "strength": {
     "Strong": "Strong",
@@ -1421,7 +1425,8 @@
     "deletion_hidden": "Two copies of CYP2D6 could also be one deleted gene (*5) next to a duplicated one: the program cannot tell them apart.",
     "same_typed_exons": "Several alleles with different names have the same sequence in the exons that were typed: the name given is the first of them.",
     "odd_reads": "Some reads fit no allele of the database well: it may be a new allele, or reads of another gene.",
-    "partly_covered": "Part of the typed exons has few reads."
+    "partly_covered": "Part of the typed exons has few reads.",
+    "experimental": "HLA typed from the reads is experimental and always unreliable: confirm any risk allele with a clinical HLA typing test before deciding anything about a medicine."
   },
   "cpic_pheno": {
     "Normal Metabolizer": "Normal metabolizer",

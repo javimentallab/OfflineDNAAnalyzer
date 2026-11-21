@@ -42,6 +42,8 @@ pub enum CallNote {
     OddReads,
     /// Parts of the typed exons have few reads.
     PartlyCovered,
+    /// HLA typed from the reads: experimental, always unreliable, to confirm with a clinical test.
+    Experimental,
 }
 
 #[derive(Clone, Debug, Serialize)]

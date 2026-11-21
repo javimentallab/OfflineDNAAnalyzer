@@ -256,7 +256,11 @@ fn call_hla(file: &AlignmentFile, hla_conn: &rusqlite::Connection, cpic: Option<
     };
     let results: Vec<Value> = cpic.map(|c| table(c, "gene_result")).unwrap_or_default();
     for c in typed {
-        let reliability = rel(c.confidence);
+        // HLA typed from the reads is experimental: it agreed with the reference typing of 1000
+        // Genomes in only 59 % of the alleles (two fields) and its "reliable" readings failed
+        // most of the time. It is always unreliable, whatever the depth.
+        let _ = c.confidence;
+        let reliability = Reliability::Poor;
         out.hla.push(HlaDetail {
             gene: c.gene.clone(),
             alleles: c.alleles.iter().map(|a| HlaAlleleDetail { name: a.name.clone(), also: a.also.clone() }).collect(),
@@ -267,7 +271,7 @@ fn call_hla(file: &AlignmentFile, hla_conn: &rusqlite::Connection, cpic: Option<
             mismatch_rate: c.mismatch_rate,
             reliability,
         });
-        let mut notes = vec![CallNote::FromReads];
+        let mut notes = vec![CallNote::FromReads, CallNote::Experimental];
         notes.extend(c.notes.iter().map(|n| hla_note(*n)));
         if c.alleles.is_empty() {
             out.calls.push(GeneCall {
@@ -305,7 +309,7 @@ fn call_hla(file: &AlignmentFile, hla_conn: &rusqlite::Connection, cpic: Option<
             doubtful |= !exact && shared;
         }
         // A positive that rests on alleles that share the typed exons is not sure.
-        let reliability = if doubtful && reliability == Reliability::Good { Reliability::Fair } else { reliability };
+        let _ = doubtful;
         out.calls.push(GeneCall {
             gene: c.gene.clone(),
             diplotype: Some(diplotype),
