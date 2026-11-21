@@ -121,6 +121,22 @@ crates/dna-ancestry/data/ho_components.tsv
   regions and peoples for the Ancestry section, written for this project from the AADR
   annotation (group, country and locality of each person).
 
+crates/dna-repeats/data/catalog.json
+  The repeat loci of the Health section (repeat expansions): coordinates in GRCh38 and
+  GRCh37, repeat unit, inheritance, normal, intermediate and disease ranges and the sources
+  of each range, from STRchive (https://strchive.org; file data/STRchive-loci.json of its
+  repository, the change and date are written in the file). Hiatt L, Weisburd B,
+  Dolzhenko E, et al. STRchive: a dynamic resource detailing population-level and
+  locus-specific insights at tandem repeat disease loci. Genome Med (2025),
+  doi:10.1186/s13073-025-01454-4. Licence: CC BY 4.0.
+  The premutation ranges of FMR1 (55-200, intermediate 45-54) and DMPK (35-49) are those
+  of GeneReviews (FMR1 Disorders, NBK1384; Myotonic Dystrophy Type 1, NBK1165).
+  The 60 reference bases on each side of each repeat come from the GRCh38 and GRCh37
+  reference genomes, read through the UCSC Genome Browser API (public data).
+  Built by tools/repeats/make_catalog.py. The way reads are sorted follows the method
+  published for ExpansionHunter (Dolzhenko E et al., Genome Res 27:1895 (2017);
+  Bioinformatics 35:4754 (2019)); none of its code or catalogues is included.
+
 
 2. Public databases the program downloads
 =========================================

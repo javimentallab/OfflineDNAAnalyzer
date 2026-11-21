@@ -462,11 +462,21 @@ fn flags_skip(f: sam::alignment::record::Flags) -> bool {
     f.is_unmapped() || f.is_secondary() || f.is_supplementary() || f.is_qc_fail() || f.is_duplicate()
 }
 
+/// Unmapped, but not a secondary, supplementary, failing or duplicate record.
+fn unmapped_only(f: sam::alignment::record::Flags) -> bool {
+    f.is_unmapped() && !(f.is_secondary() || f.is_supplementary() || f.is_qc_fail() || f.is_duplicate())
+}
+
 fn from_bam(rec: &bam::Record, out: &mut Read) -> io::Result<()> {
     out.clear();
     let flags = rec.flags();
     out.skip = flags_skip(flags);
     if out.skip {
+        if unmapped_only(flags) {
+            out.unmapped = true;
+            out.seq.extend(rec.sequence().iter());
+            out.qual.extend_from_slice(rec.quality_scores().as_bytes());
+        }
         return Ok(());
     }
     out.start = rec.alignment_start().transpose()?.map(|p| p.get() as u32).unwrap_or(0);
@@ -492,6 +502,11 @@ fn from_buf(rec: &sam::alignment::RecordBuf, out: &mut Read) {
     let flags = rec.flags();
     out.skip = flags_skip(flags);
     if out.skip {
+        if unmapped_only(flags) {
+            out.unmapped = true;
+            out.seq.extend_from_slice(rec.sequence().as_ref());
+            out.qual.extend_from_slice(rec.quality_scores().as_ref());
+        }
         return;
     }
     out.start = rec.alignment_start().map(|p| p.get() as u32).unwrap_or(0);

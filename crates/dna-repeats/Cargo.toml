@@ -1,0 +1,15 @@
+[package]
+name = "dna-repeats"
+description = "Repeat expansions (STR) for OfflineDNAAnalyzer: the number of copies of each allele at the tandem repeats with a known clinical link, measured in a whole-genome BAM or CRAM"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+dna-core.workspace = true
+dna-seq.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

@@ -353,7 +353,9 @@
     "seq_no_chromosomes": "El fichero no tiene ninguno de los cromosomas que lee el programa (1 a 22, X, Y, mitocondria).",
     "mt_fasta_several": "El FASTA tiene varias secuencias: debe tener solo la mitocondria de una persona.",
     "mt_fasta_not_mt": "El FASTA no es una secuencia mitocondrial completa (no tiene unas 16 569 bases).",
-    "mt_fasta_no_alignment": "La secuencia no se parece a la mitocondria de referencia (rCRS)."
+    "mt_fasta_no_alignment": "La secuencia no se parece a la mitocondria de referencia (rCRS).",
+    "repeats_needs_sequencing": "Para leer las repeticiones hace falta un BAM o CRAM abierto.",
+    "repeats_no_index": "El BAM o CRAM necesita su índice (.bai, .csi o .crai) para leer las repeticiones."
   },
   "classic_generic": {
     "not_tested": "Tu fichero no incluye este marcador.",
@@ -809,7 +811,8 @@
     "fda_pgx": "Las asociaciones entre un gen y un fármaco que ha evaluado la FDA a partir de las fichas técnicas: para cada una, si estás en el grupo de personas afectado según lo que tu fichero dice del gen, y lo que supone. No es una recomendación de hacerse una prueba genética ni de cambiar un tratamiento.",
     "aadr_haplogroups": "Personas antiguas de la AADR cuyo haplogrupo mitocondrial o del cromosoma Y comparte tu rama: dónde y cuándo vivieron, su época y su cultura, en el globo y en tarjetas. Cuanto más abajo en el árbol está la rama que compartís, más fiable.",
     "kg_haplogroups": "En qué poblaciones de hoy aparece tu haplogrupo: las personas de 1000 Genomes en tu misma rama, en una rama vecina o que solo comparten tu rama principal, con su frecuencia en cada población y en el globo.",
-    "estonian_biocentre": "Tu mezcla por países y regiones con los pueblos del Estonian Biocentre añadidos, y las poblaciones más parecidas."
+    "estonian_biocentre": "Tu mezcla por países y regiones con los pueblos del Estonian Biocentre añadidos, y las poblaciones más parecidas.",
+    "repeats": "Repeticiones cortas en tándem (STR) que, cuando se alargan por encima de cierto número de copias, se asocian a enfermedades. Solo con un genoma completo (BAM o CRAM). Los loci y sus rangos son los de STRchive."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -1146,6 +1149,21 @@
       "title": "Profundidad de lectura",
       "body": "Es cuántas lecturas pasan por una posición. Un genoma «a 30x» tiene unas 30 lecturas en cada posición: si la mitad dicen A y la otra mitad G, tienes una copia de cada; si todas dicen A, tienes dos A.\n\nCon pocas lecturas no se puede distinguir: con tres lecturas que dicen A, podrías tener una G que no ha salido por azar. Por eso el programa pide al menos 8 lecturas buenas y que el genotipo esté claro; si no, deja la posición sin leer en lugar de suponer nada.",
       "example": "«Profundidad media: 32,4×»."
+    },
+    "tandem_repeat": {
+      "title": "Repetición en tándem (STR)",
+      "body": "Es un trocito de ADN de unas pocas letras que se repite seguido, como CAG CAG CAG… El número de copias cambia de una persona a otra y casi siempre no tiene ninguna consecuencia. Cada copia del cromosoma tiene su propio número, así que tienes dos alelos (uno solo en el cromosoma X de los hombres).\n\nUn chip no puede medirlas. Con un genoma completo, el programa busca las lecturas que contienen la repetición entera y cuenta las copias.",
+      "example": "«Repetición CAG: 17 repeticiones y 19 repeticiones»."
+    },
+    "repeat_expansion": {
+      "title": "Expansión de una repetición",
+      "body": "En unas pocas decenas de genes, una repetición que pasa de cierto número de copias se asocia a una enfermedad (la enfermedad de Huntington, el síndrome X frágil, varias ataxias…). Las fuentes dan rangos: normal, intermedio y el rango de enfermedad. Los límites no son exactos y dependen del locus.\n\nLas lecturas de secuenciación tienen unas 150 letras; una repetición más larga no cabe en una lectura y su tamaño solo se puede estimar, con un margen amplio. Por eso un resultado así nunca es «Fiable» y nunca es un diagnóstico: los laboratorios lo confirman con pruebas específicas (PCR, Southern blot o lecturas largas).",
+      "example": "«Unas 120 repeticiones, estimado (intervalo 95–160; puede ser mayor)»."
+    },
+    "premutation": {
+      "title": "Premutación y rango intermedio",
+      "body": "Entre el rango normal y el de enfermedad hay a veces una zona intermedia. En algunos genes se llama premutación: la persona no suele tener la enfermedad de la expansión completa, pero la repetición es inestable y puede alargarse al pasar a los hijos; en FMR1, además, la premutación se asocia a otros problemas (FXTAS, insuficiencia ovárica). Lo que significa cambia de un gen a otro, y por eso hay que consultarlo con un servicio de genética clínica.",
+      "example": "«FMR1: 70 repeticiones · premutación»."
     }
   },
   "crash": {
@@ -3979,5 +3997,138 @@
     "no_data_autosomes": "Este apartado necesita los cromosomas 1 a 22, y tu fichero no tiene lecturas en ellos.",
     "no_data_haplo": "Los haplogrupos necesitan la mitocondria o el cromosoma Y, y tu fichero no tiene ninguno de los dos.",
     "mt_only_health": "Tu fichero solo tiene la mitocondria: aquí solo pueden salir variantes mitocondriales."
+  },
+  "repeats": {
+    "tab": "Repeticiones (STRchive)",
+    "base_role": "incluida en el programa: los loci de repeticiones, sus rangos y las fuentes de cada rango, para la pestaña Repeticiones (solo con un BAM o CRAM y solo si lo pides).",
+    "warning_title": "Esto no es un diagnóstico",
+    "warning": "Las repeticiones expandidas se asocian a enfermedades graves, y algunas no tienen tratamiento. Esta estimación sale de lecturas cortas de secuenciación y puede equivocarse, sobre todo en las repeticiones largas, que no caben en una lectura.\n\nUn resultado en un rango anómalo (intermedio, premutación o expansión) NO es un diagnóstico. Los laboratorios clínicos miden estas repeticiones con métodos específicos (PCR, PCR con cebador en la repetición, Southern blot o lecturas largas). Antes de sacar ninguna conclusión o de tomar ninguna decisión, consulta con un servicio de genética clínica y pide consejo genético.\n\nNo tienes por qué mirar estos resultados: el programa no los analiza ni los enseña si no lo pides.",
+    "needs_sequencing": "Con un chip o un VCF no se puede: los chips no leen la longitud de las repeticiones y un VCF normal tampoco la trae. Hace falta un genoma completo en BAM o CRAM (con su índice).",
+    "needs_index": "Tu BAM o CRAM no tiene índice (.bai, .csi o .crai) a su lado: sin él no se pueden leer solo las regiones de las repeticiones. Crea el índice (por ejemplo, con samtools index) y vuelve a abrir el fichero.",
+    "before": "Este análisis vuelve a leer tu fichero de secuenciación en las repeticiones del catálogo de STRchive con relación clínica conocida y estima cuántas copias tiene cada alelo. No se hace con «Analizar» ni con «Analizar todo»: solo si lo pides aquí. Al terminar, el programa solo te dirá cuántos resultados hay; tú decides si quieres verlos.",
+    "analyse": "Analizar las repeticiones",
+    "not_saved": "Estos resultados no se guardan con el análisis: se olvidan al cerrar el programa o al abrir otro fichero.",
+    "running": "Leyendo las repeticiones…",
+    "cancel": "Cancelar",
+    "hidden_one": "Hay {{count}} resultado en esta pestaña. ¿Quieres verlo?",
+    "hidden_other": "Hay {{count}} resultados en esta pestaña. ¿Quieres verlos?",
+    "hidden_help": "Piénsalo antes: algunas de estas enfermedades no tienen tratamiento y saberlo puede afectarte a ti y a tu familia. Si prefieres no saberlo, no pulses el botón; no se mostrará nada.",
+    "show": "Sí, quiero ver los resultados",
+    "hide": "Ocultar los resultados",
+    "summary_one": "{{count}} repetición medida de las {{loci}} del catálogo ({{build}}; STRchive del {{version}}).",
+    "summary_other": "{{count}} repeticiones medidas de las {{loci}} del catálogo ({{build}}; STRchive del {{version}}).",
+    "level_good": "Alelos medidos en lecturas que abarcan la repetición entera, con profundidad suficiente, lecturas que coinciden y lejos de los límites entre rangos.",
+    "level_fair": "Se pueden leer, pero con algún motivo de duda (está en cada tarjeta). Los alelos más largos que las lecturas, que se estiman en lugar de medirse, van siempre aquí o más abajo.",
+    "level_poor": "Pocas lecturas o pruebas débiles: tómalo solo como un indicio.",
+    "not_read": "No se han podido leer: {{list}}.",
+    "not_read_reason": {
+      "no_reads": "sin lecturas",
+      "no_chromosome": "el fichero no tiene ese cromosoma",
+      "not_in_build": "sin coordenadas en este ensamblaje",
+      "reads_too_short": "las lecturas son demasiado cortas para esta repetición",
+      "no_informative_reads": "ninguna lectura sirve para medirla"
+    },
+    "method": "Método propio del programa, inspirado en ExpansionHunter (Dolzhenko et al., Genome Research 2017; Bioinformatics 2019): cada lectura se clasifica por su secuencia como lectura que abarca la repetición entera, lectura anclada por un lado que entra en la repetición o lectura que está toda dentro de la repetición. Los alelos más cortos que una lectura se miden; los más largos se estiman con el número de lecturas dentro de la repetición y la profundidad, con un intervalo.",
+    "credit": "Loci, rangos y sus fuentes: STRchive (Hiatt et al., Genome Medicine 2025), licencia CC BY 4.0, versión {{version}}; rangos de premutación de FMR1 y DMPK según GeneReviews.",
+    "range": {
+      "normal": "normal",
+      "unclassified": "sin clasificar",
+      "intermediate": "intermedio",
+      "premutation": "premutación",
+      "disease": "expansión (rango de enfermedad)"
+    },
+    "range_from": "{{range}} o más allá",
+    "range_between": "entre {{a}} y {{b}}",
+    "size_exact": "{{copies}} repeticiones",
+    "size_interval": "{{copies}} repeticiones (entre {{low}} y {{high}})",
+    "size_at_least": "al menos {{low}} repeticiones (más largo que las lecturas)",
+    "size_long": "unas {{copies}} repeticiones, estimado (intervalo {{low}}–{{high}}; puede ser mayor)",
+    "and": " y ",
+    "allele_n": "Alelo {{n}}",
+    "allele_one": "Alelo (una sola copia del cromosoma X)",
+    "source": {
+      "spanning": "medido en {{reads}} lecturas que lo abarcan entero",
+      "flanking": "estimado con {{reads}} lecturas que entran en la repetición desde un lado",
+      "in_repeat": "estimado con {{reads}} lecturas dentro de la repetición o que entran en ella"
+    },
+    "ranges_title": "Rangos de STRchive (número de repeticiones)",
+    "ranges_normal": "normal: hasta {{max}}",
+    "ranges_intermediate": "intermedio: {{a}}–{{b}}",
+    "ranges_premutation": "premutación: {{a}}–{{b}}",
+    "ranges_disease": "rango de enfermedad: desde {{min}}",
+    "ranges_sources": "Fuentes que cita STRchive:",
+    "reads": "Profundidad {{depth}}×; lecturas que abarcan la repetición: {{spanning}}; ancladas por un lado: {{flanking}}; dentro de la repetición: {{in_repeat}}; longitud de lectura {{length}}. Posición {{position}}, unidad {{motif}}; la referencia tiene {{reference}} repeticiones.",
+    "counts": "Tamaños vistos (repeticiones×lecturas): {{list}}.",
+    "open_strchive": "Ver el locus en STRchive",
+    "estimated": "estimado",
+    "headline": "Repetición {{motif}}: {{sizes}}",
+    "card_warning": "Hay un alelo fuera del rango normal. No es un diagnóstico: una medida con lecturas cortas puede equivocarse. Consulta con un servicio de genética clínica y pide consejo genético antes de sacar conclusiones; allí pueden confirmarlo con una prueba específica.",
+    "translated": "nombre traducido del de STRchive",
+    "inheritance": {
+      "AD": "Herencia autosómica dominante",
+      "AR": "Herencia autosómica recesiva",
+      "XR": "Herencia ligada al X recesiva",
+      "XD": "Herencia ligada al X dominante"
+    },
+    "reason": {
+      "very_low_depth": "Muy pocas lecturas en la zona (profundidad menor de 8).",
+      "low_depth": "Pocas lecturas en la zona (profundidad menor de 15).",
+      "no_informative_reads": "Ninguna lectura sirve para medir la repetición.",
+      "longer_than_reads": "Un alelo es más largo que las lecturas: su tamaño se estima, no se mide.",
+      "in_repeat_estimate": "La estimación sale de las lecturas que están enteras dentro de la repetición; muchas de ellas se colocan en otros sitios del genoma o quedan sin colocar, así que el tamaño real puede ser mayor.",
+      "few_long_reads": "Muy pocas lecturas apoyan el alelo largo.",
+      "other_allele_unseen": "Ninguna lectura abarca la repetición entera: el otro alelo no se ha visto (puede ser largo también).",
+      "single_read": "Un alelo se apoya en una sola lectura.",
+      "few_reads": "Un alelo se apoya en menos de 5 lecturas.",
+      "wide_interval": "Las lecturas no coinciden bien en el tamaño: el intervalo es ancho.",
+      "second_allele_unsure": "Los dos alelos parecen del mismo tamaño, pero con pocas lecturas el otro podría no haberse leído.",
+      "inconsistent_reads": "Más del 20 % de las lecturas no encajan con los alelos dados.",
+      "near_boundary": "El tamaño está a una repetición del límite entre dos rangos: un error de una repetición cambiaría la lectura.",
+      "interval_crosses_ranges": "El intervalo del tamaño abarca más de un rango.",
+      "near_read_limit": "Un alelo es casi tan largo como la repetición más larga que cabe entera en una lectura: pocas lecturas lo abarcan y un segundo alelo más largo podría no verse.",
+      "paralogs": "STRchive señala que este gen tiene copias parecidas en otros sitios del genoma (parálogos): sus lecturas pueden confundirse con las de este."
+    },
+    "print_not_run": "No se ha analizado: este análisis solo se hace si lo pides en su pestaña.",
+    "print_hidden_one": "Hay {{count}} resultado que has elegido no ver; no se imprime.",
+    "print_hidden_other": "Hay {{count}} resultados que has elegido no ver; no se imprimen.",
+    "disease": {
+      "FRAXE_AFF2": "Discapacidad intelectual ligada al sitio frágil FRAXE",
+      "FRA2A_AFF3": "Discapacidad intelectual asociada al sitio frágil FRA2A",
+      "SBMA_AR": "Atrofia muscular espinal y bulbar (enfermedad de Kennedy)",
+      "EIEE1_ARX": "Encefalopatía epiléptica infantil temprana",
+      "PRTS_ARX": "Síndrome de Partington",
+      "DRPLA_ATN1": "Atrofia dentato-rubro-pálido-luisiana",
+      "SCA1_ATXN1": "Ataxia espinocerebelosa de tipo 1",
+      "SCA10_ATXN10": "Ataxia espinocerebelosa de tipo 10",
+      "SCA2_ATXN2": "Ataxia espinocerebelosa de tipo 2",
+      "SCA3_ATXN3": "Ataxia espinocerebelosa de tipo 3 (enfermedad de Machado-Joseph)",
+      "SCA7_ATXN7": "Ataxia espinocerebelosa de tipo 7",
+      "SCA8_ATXN8OS": "Ataxia espinocerebelosa de tipo 8",
+      "FTDALS1_C9orf72": "Demencia frontotemporal y/o esclerosis lateral amiotrófica",
+      "SCA6_CACNA1A": "Ataxia espinocerebelosa de tipo 6",
+      "JBS_CBL": "Síndrome de Jacobsen (sitio frágil FRA11B)",
+      "DM2_CNBP": "Distrofia miotónica de tipo 2",
+      "DM1_DMPK": "Distrofia miotónica de tipo 1",
+      "SCA27B_FGF14": "Ataxia espinocerebelosa 27B",
+      "FXS_FMR1": "Síndrome X frágil, síndrome de temblor y ataxia asociado al X frágil (FXTAS) e insuficiencia ovárica primaria asociada al X frágil (FXPOI)",
+      "BPES_FOXL2": "Blefarofimosis, epicanto inverso y ptosis",
+      "FRDA_FXN": "Ataxia de Friedreich",
+      "OPDM2_GIPC1": "Miopatía oculofaringodistal de tipo 2",
+      "GDPAG_GLS": "Déficit de glutaminasa",
+      "SPD1_HOXD13": "Sinpolidactilia de tipo 1",
+      "HD_HTT": "Enfermedad de Huntington",
+      "HDL2_JPH3": "Enfermedad similar a la de Huntington de tipo 2",
+      "OPDM1_LRP12": "Miopatía oculofaringodistal de tipo 1",
+      "SCA36_NOP56": "Ataxia espinocerebelosa de tipo 36",
+      "NIID_NOTCH2NLC": "Enfermedad por inclusiones intranucleares neuronales (también fenotipos de tipo alzhéimer y parkinsonismo, miopatía oculofaringodistal de tipo 3 y temblor esencial hereditario de tipo 6)",
+      "OPMD_PABPN1": "Distrofia muscular oculofaríngea",
+      "CCHS_PHOX2B": "Síndrome de hipoventilación central congénita",
+      "CCD_RUNX2": "Displasia cleidocraneal",
+      "SCA17_TBP": "Ataxia espinocerebelosa de tipo 17",
+      "FECD3_TCF4": "Distrofia endotelial corneal de Fuchs de tipo 3",
+      "SCA51_THAP11": "Ataxia espinocerebelosa 51",
+      "SCA4_ZFHX3": "Ataxia espinocerebelosa 4",
+      "HPE5_ZIC2": "Holoprosencefalia de tipo 5"
+    }
   }
 }

@@ -22,6 +22,9 @@ import { CLINGEN_LEVELS, GeneCard, genesFor, type GeneTab } from "@/components/G
 import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting } from "@/components/Section";
 import { ActionabilityTab, GeneBasesPrint, GenccTab, actionGenes, genccGenes } from "@/components/HealthGeneBases";
 import { DiseaseInfoPrint, HpoTab, MedlineTab, hpoShown, medlineShown } from "@/components/DiseaseInfo";
+import { RepeatsPrint, RepeatsTab, repeatsShown } from "@/components/RepeatsTab";
+import { useRepeats } from "@/lib/repeats";
+import type { Opened } from "@/lib/api";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
@@ -41,6 +44,8 @@ export default function HealthPage() {
   const [topTab, setTopTab] = React.useState("clinvar");
   // Only the ACMG SF genes of the results (in its recessive genes, only two copies).
   const [acmgOnly, setAcmgOnly] = React.useState(false);
+  // Repeat expansions: their own analysis, asked for apart and hidden until the person chooses.
+  const repeats = useRepeats(opened?.path ?? null);
 
   const build = opened?.summary.build;
   const clinvarId = build === "GRCh38" ? "clinvar_grch38" : "clinvar_grch37";
@@ -110,6 +115,7 @@ export default function HealthPage() {
     setFollowed(g);
     if (tab) setTopTab(tab);
   }, []);
+  const repeatsList = repeatsShown(repeats.report, repeats.shown, followed, q);
   const followApi = React.useMemo(() => {
     const all = health;
     const has = (g: string, tab: string): boolean => {
@@ -121,6 +127,7 @@ export default function HealthPage() {
       if (tab === "actionability") return !!all.actionability?.genes.some((x) => x.symbol === g);
       if (tab === "medlineplus") return (all.medlineplus ?? []).some((x) => x.symbol === g);
       if (tab === "hpo") return (all.hpo?.genes ?? []).some((x) => x.symbol === g);
+      if (tab === "repeats") return repeatsShown(repeats.report, repeats.shown, g, "").length > 0;
       return genesFor(tab as GeneTab, all.genes).some((x) => x.symbol === g);
     };
     const tabs = [
@@ -133,10 +140,11 @@ export default function HealthPage() {
       ...GENE_TABS.slice(1).map((g) => ({ tab: g.tab as string, label: g.label })),
       { tab: "medlineplus", label: "MedlinePlus" },
       { tab: "hpo", label: "HPO" },
+      { tab: "repeats", label: t("repeats.tab") },
     ];
     return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [health, follow, lng, build]);
+  }, [health, follow, lng, build, repeats.report, repeats.shown]);
   // Interpretation of each of your variants (it comes from ClinGen's inheritance).
   const interpretations = React.useMemo(() => {
     const m = new Map<string, { interpretation: string; zygosity: string; label: string }>();
@@ -216,6 +224,7 @@ export default function HealthPage() {
                 ...GENE_TABS.slice(1).map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
                 ["medlineplus", "MedlinePlus", medlineShown(health, followed, q).length],
                 ["hpo", "HPO", hpoShown(health, followed, q).length],
+                ["repeats", t("repeats.tab"), repeatsList.length],
               ].map(([tab, label, n]) => (
                 <TabsTrigger key={tab} value={tab as string} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
                   <Hl on={!!followed && Number(n) > 0}>{label}</Hl>
@@ -371,9 +380,12 @@ export default function HealthPage() {
             <TabsContent value="hpo" className="space-y-3">
               <HpoTab health={health} followed={followed} q={q} />
             </TabsContent>
+            <TabsContent value="repeats" className="space-y-3">
+              <RepeatsTab opened={opened} followed={followed} q={q} />
+            </TabsContent>
           </Tabs>
           {/* The printed report: the whole analysis, database by database, whatever tab is open. */}
-          {printing && <PrintReport health={health} interpretations={interpretations} geneTabs={GENE_TABS} acmg={acmgSet} />}
+          {printing && <PrintReport health={health} interpretations={interpretations} geneTabs={GENE_TABS} acmg={acmgSet} opened={opened} />}
           </FollowContext.Provider>
           <Fold title={t("health.coverage_title")}>
             <CardHeader>
@@ -416,6 +428,11 @@ export default function HealthPage() {
                 <span className="font-medium">ACMG SF v3.3</span>
                 {": "}
                 {t("base_role.acmg")}
+              </p>
+              <p>
+                <span className="font-medium">STRchive</span>
+                {": "}
+                {t("repeats.base_role")}
               </p>
               {optionalMissing.length > 0 && (
                 <p className="no-print text-muted-foreground">
@@ -594,7 +611,9 @@ function PrintReport({
   interpretations,
   geneTabs,
   acmg,
+  opened,
 }: {
+  opened: Opened | null;
   health: HealthReport;
   interpretations: Map<string, { interpretation: string; zygosity: string; label: string }>;
   geneTabs: { tab: GeneTab; base: string; label: string }[];
@@ -676,6 +695,7 @@ function PrintReport({
       />
       {geneTabs.slice(1).map(geneSection)}
       <DiseaseInfoPrint health={health} section={section} sub={sub} />
+      <RepeatsPrint opened={opened} section={section} sub={sub} />
     </div>
   );
   // One database that describes genes (ClinGen, Orphanet, frequencies, positions).
