@@ -163,6 +163,7 @@ pub fn import(
         Importer::Cpic => unreachable!("handled with its parts"),
         Importer::ClinPgxClinical => crate::clinpgx::import_clinical(&mut conn, downloaded)?,
         Importer::Dpwg => crate::clinpgx::import_dpwg(&mut conn, downloaded)?,
+        Importer::FdaPgx => crate::fda::import(&mut conn, downloaded)?,
         Importer::PgsCatalog => crate::pgs::import(&mut conn, all_parts, on_progress, cancelled)?,
         Importer::GeneticMap => crate::genetic_map::import(&mut conn, downloaded)?,
         Importer::GwasCatalog => crate::gwas::import(&mut conn, downloaded, on_progress, cancelled)?,

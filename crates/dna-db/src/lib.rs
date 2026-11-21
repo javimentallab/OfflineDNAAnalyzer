@@ -7,6 +7,7 @@ pub mod big;
 pub mod bgzf;
 pub mod catalog;
 pub mod clinpgx;
+pub mod fda;
 pub mod genes;
 pub mod postable;
 pub mod download;

@@ -64,6 +64,9 @@ pub fn client() -> reqwest::Client {
     reqwest::Client::builder()
         .user_agent(concat!("OfflineDNAAnalyzer/", env!("CARGO_PKG_VERSION")))
         .connect_timeout(std::time::Duration::from_secs(20))
+        // A server that stops sending (fda.gov leaves some requests hanging) is a network
+        // error worth another attempt, which resumes, instead of a wait without end.
+        .read_timeout(std::time::Duration::from_secs(90))
         .build()
         .expect("HTTP client")
 }
@@ -93,7 +96,58 @@ pub async fn latest_version(c: &reqwest::Client, s: &Source) -> Result<String, D
             Ok(if v.is_empty() || v.len() > 40 { crate::import::today() } else { v.to_string() })
         }
         VersionProbe::Dataverse => Ok(dataverse_release(c, s).await?.0),
+        VersionProbe::PageDate(marker) => Ok(page_version(&page_text(c, s.url, PAGE_TIMEOUT).await?, marker)),
     }
+}
+
+/// Attempts and time limit of each one for the pages read whole to learn their version:
+/// some servers (fda.gov) leave a request hanging now and then.
+const PAGE_TRIES: usize = 3;
+const PAGE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(20);
+
+async fn page_text(c: &reqwest::Client, url: &str, timeout: std::time::Duration) -> Result<String, DownloadError> {
+    let mut last = None;
+    for _ in 0..PAGE_TRIES {
+        match async { c.get(url).timeout(timeout).send().await?.error_for_status()?.text().await }.await {
+            Ok(t) => return Ok(t),
+            Err(e) => match e.status() {
+                // The page is not there, or the server refuses: asking again does not help.
+                Some(s) if s.is_client_error() => return Err(DownloadError::Status(s.as_u16())),
+                _ => last = Some(e),
+            },
+        }
+    }
+    Err(DownloadError::Net(last.expect("at least one attempt")))
+}
+
+/// The date a page gives after `marker` (`datetime="2026-09-10…"` or `09/10/2026`, as
+/// `2026-09-10`); otherwise a fingerprint of its tables, which changes when they change.
+pub fn page_version(text: &str, marker: &str) -> String {
+    if let Some(i) = text.find(marker) {
+        // Close to the marker only: up to the end of the next few lines of HTML.
+        let near: String = text[i..].chars().take(600).collect();
+        if let Some(d) = near.split("datetime=\"").nth(1).and_then(|d| d.get(..10)) {
+            let b = d.as_bytes();
+            if b.len() == 10 && b[4] == b'-' && b[7] == b'-' && d.bytes().filter(u8::is_ascii_digit).count() == 8 {
+                return d.to_string();
+            }
+        }
+        let b = near.as_bytes();
+        for k in 0..b.len().saturating_sub(9) {
+            let w = &b[k..k + 10];
+            let digits = |r: std::ops::Range<usize>| w[r].iter().all(u8::is_ascii_digit);
+            if w[2] == b'/' && w[5] == b'/' && digits(0..2) && digits(3..5) && digits(6..10) {
+                let w = std::str::from_utf8(w).unwrap_or_default();
+                return format!("{}-{}-{}", &w[6..10], &w[0..2], &w[3..5]);
+            }
+        }
+    }
+    let start = text.find("<table").unwrap_or(0);
+    let end = text.rfind("</table>").map(|e| e + "</table>".len()).filter(|e| *e > start).unwrap_or(text.len());
+    let mut h = Md5Hasher::new();
+    h.update(&text.as_bytes()[start..end]);
+    let hex: String = h.finalize().iter().take(4).map(|b| format!("{b:02x}")).collect();
+    format!("tables-{hex}")
 }
 
 /// Harvard Dataverse API: the files of the latest published version of a dataset.
@@ -488,6 +542,34 @@ mod tests {
             Some("2026-11-08")
         );
         assert_eq!(http_date_to_iso("Mon, 09 Nov 2026 15:02:07 GMT"), "2026-11-09");
+    }
+
+    #[test]
+    fn page_versions() {
+        let m = "Content current as of";
+        let fda = "<h2 class=\"x\">Content current as of:</h2>\n<p><time datetime=\"2026-09-10T02:52:00Z\">09/10/2026</time>\n</p>";
+        assert_eq!(page_version(fda, m), "2026-09-10");
+        assert_eq!(page_version("<h2>Content current as of:</h2><p>09/10/2026</p>", m), "2026-09-10");
+        // Without the date, the tables: the same tables give the same version.
+        let a = page_version("<p>menu 1</p><table><tr><td>a</td></tr></table>", m);
+        assert!(a.starts_with("tables-"));
+        assert_eq!(a, page_version("<p>menu 2</p><table><tr><td>a</td></tr></table>", m));
+        assert_ne!(a, page_version("<table><tr><td>b</td></tr></table>", m));
+        // A date far from the marker is not the page's.
+        let far = format!("Content current as of: {} 09/10/2026", "x".repeat(700));
+        assert!(page_version(&far, m).starts_with("tables-"));
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn page_read_again_when_the_server_hangs() {
+        let page = b"<h2>Content current as of:</h2><p><time datetime=\"2026-09-10T02:52:00Z\">09/10/2026</time></p>".to_vec();
+        let srv = serve(page, vec![Act::Hang]);
+        let text = page_text(&client(), &srv.url, std::time::Duration::from_secs(1)).await.unwrap();
+        assert_eq!(page_version(&text, "Content current as of"), "2026-09-10");
+        // Every attempt hangs: a network error, not a wait without end.
+        let srv = serve(vec![], vec![Act::Hang; PAGE_TRIES]);
+        let e = page_text(&client(), &srv.url, std::time::Duration::from_secs(1)).await.unwrap_err();
+        assert!(matches!(e, DownloadError::Net(_)) && e.retryable(), "{e}");
     }
 
     use crate::testserver::{noise, serve, Act};

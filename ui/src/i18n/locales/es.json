@@ -148,7 +148,8 @@
     "yfull_ytree": "El árbol de los linajes del cromosoma Y, actualizado cada mes: unas 70 000 ramas con los nombres de sus SNP y una estimación de la edad de cada una. El cromosoma Y pasa solo de padre a hijo.",
     "ybrowse_snps": "Dónde está en GRCh38 cada SNP del cromosoma Y con nombre y qué letra es la antigua y cuál la nueva. Sitúa en tu fichero los SNP del árbol de YFull. Unos 3 millones de SNP; 39 MB de descarga y unos 110 MB una vez procesada.",
     "chain_grch37_38": "Dónde cae en GRCh38 cada posición de GRCh37. Solo sirve para situar en GRCh38, el genoma de YBrowse, el cromosoma Y de los ficheros GRCh36 y GRCh37.",
-    "aadr_ho": "La versión «Human Origins» de la AADR: miles de personas antiguas y actuales en 584 131 posiciones (4,1 GB de descarga, en GRCh37). El programa se queda solo con las personas actuales que se pueden usar (unas 6800 de un centenar de países, con su región cuando la anotación la da) y con las posiciones comunes entre ellas (unas 400 000); ocupa unos 690 MB."
+    "aadr_ho": "La versión «Human Origins» de la AADR: miles de personas antiguas y actuales en 584 131 posiciones (4,1 GB de descarga, en GRCh37). El programa se queda solo con las personas actuales que se pueden usar (unas 6800 de un centenar de países, con su región cuando la anotación la da) y con las posiciones comunes entre ellas (unas 400 000); ocupa unos 690 MB.",
+    "fda_pgx": "La tabla de la FDA, la agencia del medicamento de Estados Unidos, con las asociaciones entre genes y medicamentos que recogen las fichas técnicas: para cada fármaco y gen, el grupo de personas afectado (metabolizadores lentos, portadores de un alelo…) y lo que supone para ellas. Es una sola página web de unos 80 kB; el programa lee sus tres secciones."
   },
   "settings": {
     "title": "Ajustes",
@@ -480,7 +481,8 @@
     "yfull_ytree": "YFull YTree (árbol del cromosoma Y)",
     "ybrowse_snps": "SNP del Y de YBrowse (GRCh38)",
     "chain_grch37_38": "Equivalencias de genoma GRCh37 → GRCh38",
-    "aadr_ho": "AADR Human Origins (personas actuales)"
+    "aadr_ho": "AADR Human Origins (personas actuales)",
+    "fda_pgx": "FDA: tabla de asociaciones farmacogenéticas"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -509,7 +511,8 @@
     "yfull_ytree": "YFull",
     "ybrowse_snps": "Thomas Krahn, YSEQ (YBrowse)",
     "chain_grch37_38": "UCSC Genome Browser",
-    "aadr_ho": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse"
+    "aadr_ho": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse",
+    "fda_pgx": "Administración de Alimentos y Medicamentos de Estados Unidos (FDA)"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -538,7 +541,8 @@
     "yfull_ytree": "CC BY 4.0",
     "ybrowse_snps": "CC BY-SA",
     "chain_grch37_38": "uso libre",
-    "aadr_ho": "CC0 1.0 (se pide citar la AADR y los artículos originales)"
+    "aadr_ho": "CC0 1.0 (se pide citar la AADR y los artículos originales)",
+    "fda_pgx": "Dominio público (obra del Gobierno de Estados Unidos)"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -568,7 +572,8 @@
     "yfull_ytree": "tu haplogrupo del cromosoma Y y la edad de cada rama de tu línea.",
     "ybrowse_snps": "sitúa en tu fichero los SNP de YFull.",
     "chain_grch37_38": "sitúa tu cromosoma Y en GRCh38.",
-    "aadr_ho": "da las frecuencias de un centenar de países, y de regiones y pueblos dentro de ellos, para tu mezcla por países y las poblaciones más parecidas (pestaña AADR Human Origins)."
+    "aadr_ho": "da las frecuencias de un centenar de países, y de regiones y pueblos dentro de ellos, para tu mezcla por países y las poblaciones más parecidas (pestaña AADR Human Origins).",
+    "fda_pgx": "las asociaciones entre genes y fármacos de la FDA en cuyo grupo estás."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -606,7 +611,8 @@
     "yfull_ytree": "Haplogrupos (tu haplogrupo del cromosoma Y, la línea paterna, solo en hombres).",
     "ybrowse_snps": "Haplogrupos (encontrar en tu fichero los SNP de YFull).",
     "chain_grch37_38": "Haplogrupos (situar en GRCh38 el cromosoma Y de los ficheros GRCh36 y GRCh37).",
-    "aadr_ho": "Ascendencia actual (tu mezcla por países y regiones en el mapa, y las poblaciones más parecidas; pestaña AADR Human Origins)."
+    "aadr_ho": "Ascendencia actual (tu mezcla por países y regiones en el mapa, y las poblaciones más parecidas; pestaña AADR Human Origins).",
+    "fda_pgx": "Fármacos (pestaña FDA)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -635,7 +641,8 @@
     "yfull_ytree": "«YTree es un árbol de la empresa YFull creado en 2013 a partir del árbol del ISOGG»; crece con ramas nuevas de las muestras de secuenciación completa de los clientes de YFull y de artículos científicos, se actualiza cada mes y da una estimación de edad para casi todas sus subramas (Adamov et al. 2015).",
     "ybrowse_snps": "«Human Y Chromosome Pangenome Browser»: el navegador del cromosoma Y que mantiene Thomas Krahn (YSEQ) con el ISOGG. Su lista de SNP da, para cada SNP del Y con nombre, su posición en GRCh38, sus alelos ancestral y derivado y quién lo dio a conocer.",
     "chain_grch37_38": "Los ficheros de cadenas liftOver de UCSC describen cómo se alinean dos ensamblajes del mismo genoma, para poder convertir coordenadas de uno a otro.",
-    "aadr_ho": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182). Del conjunto «Human Origins»: «el número de individuos actuales es mayor en los paneles “HO”, que incluyen muestras actuales genotipadas a propósito con el chip Human Origins» (notas de la versión v66.p1, Harvard Dataverse)."
+    "aadr_ho": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182). Del conjunto «Human Origins»: «el número de individuos actuales es mayor en los paneles “HO”, que incluyen muestras actuales genotipadas a propósito con el chip Human Origins» (notas de la versión v66.p1, Harvard Dataverse).",
+    "fda_pgx": "«Para las asociaciones farmacogenéticas de esta tabla, la FDA ha evaluado y considera que hay pruebas científicas suficientes para pensar que los subgrupos de pacientes con ciertas variantes genéticas, o con fenotipos deducidos de ellas […], probablemente metabolizan el fármaco de otra manera y, en ciertos casos, tienen efectos terapéuticos distintos, incluidas diferencias en el riesgo de efectos adversos.» (FDA, Table of Pharmacogenetic Associations; traducción del programa)"
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -666,7 +673,8 @@
     "ybrowse_snps": "Cada SNP del Y de tu fichero que está en YBrowse, y cómo encaja en el árbol de YFull y en tu línea.",
     "history_hgdp": "Lo comunes que son hoy esos alelos en los 54 pueblos de HGDP (solo guarda variantes comunes).",
     "history_sgdp": "Lo comunes que son hoy esos alelos en los 130 pueblos de SGDP (solo guarda variantes comunes).",
-    "aadr_ho": "Tu mezcla por países y regiones, y las poblaciones de la AADR más parecidas."
+    "aadr_ho": "Tu mezcla por países y regiones, y las poblaciones de la AADR más parecidas.",
+    "fda_pgx": "Las asociaciones entre un gen y un fármaco que ha evaluado la FDA a partir de las fichas técnicas: para cada una, si estás en el grupo de personas afectado según lo que tu fichero dice del gen, y lo que supone. No es una recomendación de hacerse una prueba genética ni de cambiar un tratamiento."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -948,6 +956,11 @@
       "title": "Referencia por países",
       "body": "La pestaña AADR Human Origins de Ascendencia reparte tu genoma entre países y, dentro de algunos, entre regiones (Cataluña, Sicilia, las Orcadas…) o pueblos (drusos, kalash, judíos marroquíes…). Es la misma mezcla que con las otras referencias: cada país es un grupo de personas actuales tomadas allí, y el programa busca la mezcla de países que mejor explica tu ADN. Las regiones y pueblos de un país suman su total.\n\nTiene mucho margen. Los países vecinos se diferencian muy poco, y con un chip y unas decenas de personas de referencia por país el programa no puede separarlos bien: una parte de tu genoma irá a países vecinos aunque todos tus antepasados fueran de uno. El total de una zona (suroeste de Europa, los Balcanes…) es más fiable que cada país por separado.\n\nPaíses sin referencia: si no hay nadie de tu país (Portugal, Alemania…), tu parte irá a los países vecinos que sí están. En el mapa salen velados.",
       "example": "«45 % de un país, 25 % de un vecino y 15 % de otro»: lo importante es que casi todo está en la misma zona del mundo."
+    },
+    "drug_label": {
+      "title": "Ficha técnica y tabla de la FDA",
+      "body": "Cada medicamento tiene una ficha técnica (la información para quien lo receta), que redacta el laboratorio y aprueba la autoridad sanitaria de cada país. Algunas dicen que las personas con cierto resultado genético deben tomar otra dosis, evitar el fármaco o vigilarse más.\n\nLa FDA, la agencia del medicamento de Estados Unidos, reúne esas indicaciones en una tabla y las reparte en tres secciones según hasta dónde llegan los datos: 1, bastan para recomendar algo sobre el tratamiento; 2, un posible efecto en la seguridad o en la respuesta; 3, un efecto solo en cómo el cuerpo maneja el fármaco. Las fichas de otros países pueden decir otra cosa.",
+      "example": "La etiqueta «Sección 1 de la FDA» en las tarjetas de la pestaña FDA."
     }
   },
   "crash": {
@@ -1146,7 +1159,16 @@
     "dpwg_no_change": "DPWG no indica ningún cambio para tus genes en:",
     "dpwg_unreadable": "Genes de las guías DPWG que no se pueden leer con un chip: {{genes}}.",
     "clinpgx_coverage": "ClinPGx tiene {{total}} anotaciones clínicas; tu fichero permite leer {{found}}.",
-    "evidence_col": "Evidencia"
+    "evidence_col": "Evidencia",
+    "fda_section_tag": "Sección {{n}} de la FDA",
+    "fda_group": "Grupo afectado según la FDA: {{group}}",
+    "fda_phenotype": "Fenotipo",
+    "fda_translated": "Texto de la tabla de la FDA, traducido automáticamente por el programa.",
+    "fda_link": "Ver la tabla en fda.gov (en inglés)",
+    "fda_coverage": "La tabla de la FDA tiene {{total}} asociaciones entre genes y fármacos; según tu fichero, estás en el grupo de {{found}}.",
+    "fda_no_change": "Fármacos de la tabla de la FDA cuyos genes se han leído y en cuyo grupo no estás:",
+    "fda_unreadable": "Genes de la tabla de la FDA que no se pueden leer con un chip: {{genes}}.",
+    "fda_not_read": "Genes de la tabla de la FDA que no se han podido leer de tu fichero (faltan posiciones o el programa aún no los interpreta): {{genes}}."
   },
   "strength": {
     "Strong": "fuerte",
@@ -1210,7 +1232,8 @@
     "cpic": "los alelos de cada gen, tu fenotipo y las recomendaciones para cada fármaco.",
     "genes": "dónde está cada gen.",
     "clinpgx_clinical": "lo que se sabe de cada variante y fármaco, con su nivel de evidencia.",
-    "dpwg": "la recomendación de las guías neerlandesas para cada fármaco según tu resultado."
+    "dpwg": "la recomendación de las guías neerlandesas para cada fármaco según tu resultado.",
+    "fda_pgx": "las asociaciones entre genes y fármacos de la FDA en cuyo grupo estás."
   },
   "population": {
     "adults": "Adultos",
@@ -3325,5 +3348,15 @@
     "southern_africa": "África austral",
     "north_america": "Norteamérica",
     "central_south_america": "México, Centroamérica, el Caribe y Sudamérica"
+  },
+  "fda_section": {
+    "1": "Sección 1 de la tabla de la FDA: los datos apoyan recomendaciones sobre el tratamiento.",
+    "2": "Sección 2 de la tabla de la FDA: los datos indican un posible efecto en la seguridad o en la respuesta.",
+    "3": "Sección 3 de la tabla de la FDA: los datos muestran un posible efecto solo en la farmacocinética (cómo el cuerpo absorbe, transforma y elimina el fármaco)."
+  },
+  "fda_rel": {
+    "good": "Sección 1 de la tabla de la FDA (los datos apoyan recomendaciones sobre el tratamiento), con el gen leído sin dudas.",
+    "fair": "Sección 2 (posible efecto en la seguridad o en la respuesta), o sección 1 con una lectura dudosa del gen.",
+    "poor": "Sección 3 (efecto solo en la farmacocinética), lecturas que necesitan una prueba clínica para fiarse de ellas, y lo deducido por imputación."
   }
 }

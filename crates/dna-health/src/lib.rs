@@ -11,6 +11,7 @@ pub mod extra;
 pub mod findings;
 pub mod genes;
 pub mod names;
+pub mod fda;
 
 use classic::ClassicResult;
 use dna_core::{Build, Format, Genome};
