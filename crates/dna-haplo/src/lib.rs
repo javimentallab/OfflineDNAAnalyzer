@@ -8,6 +8,7 @@
 //! moved to GRCh38, the build of YBrowse, with the UCSC chains. The program's imputation is
 //! only autosomal: it never deduces mitochondrial or Y positions, so it is not used here.
 
+pub mod kg;
 pub mod mt;
 pub mod origins;
 pub mod tree;
@@ -247,6 +248,9 @@ pub struct HaploReport {
     pub y_markers: Vec<YMarkerItem>,
     pub coverage: Coverage,
     pub bases_used: Vec<BaseUse>,
+    /// Your haplogroups among the present-day people of 1000 Genomes (base `kg_haplogroups`);
+    /// None when it is not installed.
+    pub kg: Option<kg::KgReport>,
 }
 
 pub(crate) fn base_letter(c: u8) -> String {
@@ -352,6 +356,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HaploReport, Hap
     coverage.mt_in_tree = mt.positions_read;
 
     let (y, y_markers, lifted) = y::analyse(g, store, &origins, &mut coverage)?;
+    let kg = kg::analyse(store, &mt_tree, &mt, &y);
 
     let mut bases_used = Vec::new();
     let mut used = |id: &str| {
@@ -370,7 +375,10 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HaploReport, Hap
             used("chain_grch37_38");
         }
     }
-    Ok(HaploReport { chip: g.format != Format::Vcf, sex: g.sex, build: g.build, lifted, mt, y, y_markers, coverage, bases_used })
+    if kg.as_ref().is_some_and(|k| k.error.is_none()) {
+        used(kg::BASE);
+    }
+    Ok(HaploReport { chip: g.format != Format::Vcf, sex: g.sex, build: g.build, lifted, mt, y, y_markers, coverage, bases_used, kg })
 }
 
 #[cfg(test)]

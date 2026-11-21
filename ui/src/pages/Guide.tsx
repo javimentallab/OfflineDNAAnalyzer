@@ -59,6 +59,7 @@ export const TOPICS = [
   "three_components",
   "allele_through_time",
   "reference_region",
+  "haplogroup_frequency",
 ] as const;
 
 export default function GuidePage() {

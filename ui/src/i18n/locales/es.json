@@ -148,7 +148,8 @@
     "yfull_ytree": "El árbol de los linajes del cromosoma Y, actualizado cada mes: unas 70 000 ramas con los nombres de sus SNP y una estimación de la edad de cada una. El cromosoma Y pasa solo de padre a hijo.",
     "ybrowse_snps": "Dónde está en GRCh38 cada SNP del cromosoma Y con nombre y qué letra es la antigua y cuál la nueva. Sitúa en tu fichero los SNP del árbol de YFull. Unos 3 millones de SNP; 39 MB de descarga y unos 110 MB una vez procesada.",
     "chain_grch37_38": "Dónde cae en GRCh38 cada posición de GRCh37. Solo sirve para situar en GRCh38, el genoma de YBrowse, el cromosoma Y de los ficheros GRCh36 y GRCh37.",
-    "aadr_ho": "La versión «Human Origins» de la AADR: miles de personas antiguas y actuales en 584 131 posiciones (4,1 GB de descarga, en GRCh37). El programa se queda solo con las personas actuales que se pueden usar (unas 6800 de un centenar de países, con su región cuando la anotación la da) y con las posiciones comunes entre ellas (unas 400 000); ocupa unos 690 MB."
+    "aadr_ho": "La versión «Human Origins» de la AADR: miles de personas antiguas y actuales en 584 131 posiciones (4,1 GB de descarga, en GRCh37). El programa se queda solo con las personas actuales que se pueden usar (unas 6800 de un centenar de países, con su región cuando la anotación la da) y con las posiciones comunes entre ellas (unas 400 000); ocupa unos 690 MB.",
+    "kg_haplogroups": "Los haplogrupos de las personas actuales de 1000 Genomes: el cromosoma Y de 1233 hombres (Poznik et al. 2016) y la secuencia mitocondrial completa de 2503 personas de 26 poblaciones de África, América, Asia oriental, Asia meridional y Europa, unas cien de cada una. Sirve para ver en qué poblaciones de hoy aparece tu haplogrupo y con qué frecuencia. Son unos 3 MB de descarga: al instalarla, el programa guarda solo las diferencias de cada secuencia con la de referencia; al analizar, clasifica las mitocondrias con PhyloTree y sitúa a cada hombre en el árbol de YFull."
   },
   "settings": {
     "title": "Ajustes",
@@ -480,7 +481,8 @@
     "yfull_ytree": "YFull YTree (árbol del cromosoma Y)",
     "ybrowse_snps": "SNP del Y de YBrowse (GRCh38)",
     "chain_grch37_38": "Equivalencias de genoma GRCh37 → GRCh38",
-    "aadr_ho": "AADR Human Origins (personas actuales)"
+    "aadr_ho": "AADR Human Origins (personas actuales)",
+    "kg_haplogroups": "Haplogrupos de 1000 Genomes (personas actuales)"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -509,7 +511,8 @@
     "yfull_ytree": "YFull",
     "ybrowse_snps": "Thomas Krahn, YSEQ (YBrowse)",
     "chain_grch37_38": "UCSC Genome Browser",
-    "aadr_ho": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse"
+    "aadr_ho": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse",
+    "kg_haplogroups": "International Genome Sample Resource (Poznik et al. 2016; Rodriguez-Flores y Cerezo 2016)"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -538,7 +541,8 @@
     "yfull_ytree": "CC BY 4.0",
     "ybrowse_snps": "CC BY-SA",
     "chain_grch37_38": "uso libre",
-    "aadr_ho": "CC0 1.0 (se pide citar la AADR y los artículos originales)"
+    "aadr_ho": "CC0 1.0 (se pide citar la AADR y los artículos originales)",
+    "kg_haplogroups": "uso libre, sin restricciones"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -568,7 +572,8 @@
     "yfull_ytree": "tu haplogrupo del cromosoma Y y la edad de cada rama de tu línea.",
     "ybrowse_snps": "sitúa en tu fichero los SNP de YFull.",
     "chain_grch37_38": "sitúa tu cromosoma Y en GRCh38.",
-    "aadr_ho": "da las frecuencias de un centenar de países, y de regiones y pueblos dentro de ellos, para tu mezcla por países y las poblaciones más parecidas (pestaña AADR Human Origins)."
+    "aadr_ho": "da las frecuencias de un centenar de países, y de regiones y pueblos dentro de ellos, para tu mezcla por países y las poblaciones más parecidas (pestaña AADR Human Origins).",
+    "kg_haplogroups": "en qué poblaciones actuales de 1000 Genomes aparece tu haplogrupo y con qué frecuencia."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -606,7 +611,8 @@
     "yfull_ytree": "Haplogrupos (tu haplogrupo del cromosoma Y, la línea paterna, solo en hombres).",
     "ybrowse_snps": "Haplogrupos (encontrar en tu fichero los SNP de YFull).",
     "chain_grch37_38": "Haplogrupos (situar en GRCh38 el cromosoma Y de los ficheros GRCh36 y GRCh37).",
-    "aadr_ho": "Ascendencia actual (tu mezcla por países y regiones en el mapa, y las poblaciones más parecidas; pestaña AADR Human Origins)."
+    "aadr_ho": "Ascendencia actual (tu mezcla por países y regiones en el mapa, y las poblaciones más parecidas; pestaña AADR Human Origins).",
+    "kg_haplogroups": "Haplogrupos (en qué poblaciones de hoy aparecen tu haplogrupo mitocondrial y el del Y; pestaña 1000 Genomes)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -635,7 +641,8 @@
     "yfull_ytree": "«YTree es un árbol de la empresa YFull creado en 2013 a partir del árbol del ISOGG»; crece con ramas nuevas de las muestras de secuenciación completa de los clientes de YFull y de artículos científicos, se actualiza cada mes y da una estimación de edad para casi todas sus subramas (Adamov et al. 2015).",
     "ybrowse_snps": "«Human Y Chromosome Pangenome Browser»: el navegador del cromosoma Y que mantiene Thomas Krahn (YSEQ) con el ISOGG. Su lista de SNP da, para cada SNP del Y con nombre, su posición en GRCh38, sus alelos ancestral y derivado y quién lo dio a conocer.",
     "chain_grch37_38": "Los ficheros de cadenas liftOver de UCSC describen cómo se alinean dos ensamblajes del mismo genoma, para poder convertir coordenadas de uno a otro.",
-    "aadr_ho": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182). Del conjunto «Human Origins»: «el número de individuos actuales es mayor en los paneles “HO”, que incluyen muestras actuales genotipadas a propósito con el chip Human Origins» (notas de la versión v66.p1, Harvard Dataverse)."
+    "aadr_ho": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182). Del conjunto «Human Origins»: «el número de individuos actuales es mayor en los paneles “HO”, que incluyen muestras actuales genotipadas a propósito con el chip Human Origins» (notas de la versión v66.p1, Harvard Dataverse).",
+    "kg_haplogroups": "Del estudio del cromosoma Y: «Presentamos las secuencias de 1244 cromosomas Y tomados al azar de 26 poblaciones de todo el mundo por el Proyecto 1000 Genomes» (Poznik et al. 2016, Nature Genetics 48:593). De las llamadas mitocondriales: «llamadas de ADNmt revisadas para la fase 3 de 1000 Genomes», hechas con «secuencias FASTA revisadas a mano» (README de la versión de 2016)."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -666,7 +673,8 @@
     "ybrowse_snps": "Cada SNP del Y de tu fichero que está en YBrowse, y cómo encaja en el árbol de YFull y en tu línea.",
     "history_hgdp": "Lo comunes que son hoy esos alelos en los 54 pueblos de HGDP (solo guarda variantes comunes).",
     "history_sgdp": "Lo comunes que son hoy esos alelos en los 130 pueblos de SGDP (solo guarda variantes comunes).",
-    "aadr_ho": "Tu mezcla por países y regiones, y las poblaciones de la AADR más parecidas."
+    "aadr_ho": "Tu mezcla por países y regiones, y las poblaciones de la AADR más parecidas.",
+    "kg_haplogroups": "En qué poblaciones de hoy aparece tu haplogrupo: las personas de 1000 Genomes en tu misma rama, en una rama vecina o que solo comparten tu rama principal, con su frecuencia en cada población y en el globo."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -948,6 +956,11 @@
       "title": "Referencia por países",
       "body": "La pestaña AADR Human Origins de Ascendencia reparte tu genoma entre países y, dentro de algunos, entre regiones (Cataluña, Sicilia, las Orcadas…) o pueblos (drusos, kalash, judíos marroquíes…). Es la misma mezcla que con las otras referencias: cada país es un grupo de personas actuales tomadas allí, y el programa busca la mezcla de países que mejor explica tu ADN. Las regiones y pueblos de un país suman su total.\n\nTiene mucho margen. Los países vecinos se diferencian muy poco, y con un chip y unas decenas de personas de referencia por país el programa no puede separarlos bien: una parte de tu genoma irá a países vecinos aunque todos tus antepasados fueran de uno. El total de una zona (suroeste de Europa, los Balcanes…) es más fiable que cada país por separado.\n\nPaíses sin referencia: si no hay nadie de tu país (Portugal, Alemania…), tu parte irá a los países vecinos que sí están. En el mapa salen velados.",
       "example": "«45 % de un país, 25 % de un vecino y 15 % de otro»: lo importante es que casi todo está en la misma zona del mundo."
+    },
+    "haplogroup_frequency": {
+      "title": "Frecuencia de un haplogrupo en las poblaciones de hoy",
+      "body": "Contando cuántas personas de una población llevan tu rama se ve dónde es común hoy tu línea materna o paterna. El programa lo hace con las personas de 1000 Genomes: unas cien por población en 26 poblaciones, y para el cromosoma Y solo los hombres, unos cincuenta por población.\n\nCon tan pocas personas, una rama rara puede faltar en una población donde existe, y una sola persona ya pesa un uno o un dos por ciento. Además, que una rama sea común hoy en un sitio no quiere decir que tu familia venga de allí: las líneas se han movido mucho, y cada una es solo un antepasado en cada generación.\n\nCuanto más cerca está la rama de una persona de la tuya, más dice: «Fiable» son las personas en tu misma rama o por debajo; «Con dudas», las de una rama vecina; «Poco fiable», las que solo comparten tu rama principal.",
+      "example": "La pestaña 1000 Genomes de Haplogrupos: «12 de las 91 personas de esta población (13,2 %)» en la tarjeta de cada población, y el globo."
     }
   },
   "crash": {
@@ -3146,7 +3159,8 @@
     "ybrowse_snps": "dónde está en GRCh38 cada SNP de YFull, para encontrarlo en tu fichero.",
     "chain_grch37_38": "traslada tu cromosoma Y de GRCh37 a GRCh38, el genoma de YBrowse.",
     "liftover_grch36": "traslada tu cromosoma Y de GRCh36 a GRCh37 (y de ahí a GRCh38).",
-    "origins": "dónde y cuándo surgieron o se extendieron las ramas principales, redactado para el programa a partir de los estudios que cita."
+    "origins": "dónde y cuándo surgieron o se extendieron las ramas principales, redactado para el programa a partir de los estudios que cita.",
+    "kg_haplogroups": "en qué poblaciones actuales de 1000 Genomes aparecen tus dos líneas y con qué frecuencia (mitocondrias clasificadas con PhyloTree, hombres situados en YFull)."
   },
   "haplo": {
     "subtitle": "Tu línea materna (mitocondrias) y, en los hombres, la paterna (cromosoma Y): desde la raíz de cada árbol hasta la rama más profunda que confirma tu fichero, con los marcadores a favor y en contra y dónde y cuándo surgió cada rama principal.",
@@ -3325,5 +3339,35 @@
     "southern_africa": "África austral",
     "north_america": "Norteamérica",
     "central_south_america": "México, Centroamérica, el Caribe y Sudamérica"
+  },
+  "kg_hg": {
+    "error": "No se ha podido leer la base de 1000 Genomes: {{detail}}",
+    "press_analyse": "La base está instalada: pulsa «Analizar» para ver tu haplogrupo en las poblaciones de 1000 Genomes.",
+    "not_in_tree": "Tu rama {{hg}} no está en el árbol con el que se ha comparado la base.",
+    "y_female": "Tu fichero no tiene cromosoma Y: solo se compara tu línea materna.",
+    "mt_unknown": "Tu haplogrupo mitocondrial no se ha podido leer, así que no se compara con las mitocondrias de 1000 Genomes.",
+    "y_unknown": "Tu haplogrupo del cromosoma Y no se ha podido leer (mira la pestaña YFull), así que no se compara con los hombres de 1000 Genomes.",
+    "summary_mt": "Tu haplogrupo mitocondrial {{hg}}: de las {{people}} personas de 1000 Genomes, {{same}} están en tu rama o por debajo, {{near}} en una rama vecina (bajo {{near_branch}}) y {{major}} solo comparten tu rama principal {{major_branch}}.",
+    "summary_y": "Tu haplogrupo del Y {{hg}}: de los {{people}} hombres de 1000 Genomes, {{same}} están en tu rama o por debajo, {{near}} en una rama vecina (bajo {{near_branch}}) y {{major}} solo comparten tu rama principal {{major_branch}}.",
+    "short_mt": "mitocondria",
+    "short_y": "cromosoma Y",
+    "headline_mt": "{{n}} de las {{total}} personas de esta población ({{pct}})",
+    "headline_y": "{{n}} de los {{total}} hombres de esta población ({{pct}})",
+    "globe_caption": "Poblaciones de 1000 Genomes con personas en este nivel: en rosa, la línea materna; en azul, la paterna. Cuanto más grande el punto, más frecuente es allí. Los puntos están donde vivían los antepasados de cada población, no siempre donde se tomaron las muestras.",
+    "sub_same": "En tu misma rama {{branch}} o en una por debajo",
+    "sub_near": "En una rama vecina de la tuya: se separan de tu línea por debajo de {{branch}}",
+    "sub_major": "Solo comparten tu rama principal {{branch}}",
+    "cumulative": "Contando también las más cercanas a ti: {{n}} ({{pct}}).",
+    "their_branches": "Sus ramas",
+    "isogg_names": "Nombre en el estudio (ISOGG 2014)",
+    "source_mt": "Secuencias mitocondriales completas de 1000 Genomes (revisadas en 2016), clasificadas por el programa con PhyloTree.",
+    "source_y": "Haplogrupos del Y de Poznik et al. 2016, situados por el programa en el árbol de YFull por el SNP más derivado que vieron.",
+    "level_good": "Personas en tu misma rama o en una rama por debajo de ella.",
+    "level_fair": "Personas en una rama vecina: su línea se separa de la tuya pocas ramas por encima (o el estudio solo las situó en una rama justo por encima de la tuya).",
+    "level_poor": "Personas que solo comparten tu rama principal: su línea se separó de la tuya mucho antes.",
+    "provisional": "Reparto provisional: Fiable, la misma rama o por debajo; Con dudas, hasta dos ramas por encima de la tuya en PhyloTree y tres en YFull; Poco fiable, hasta tu rama principal.",
+    "cov": "1000 Genomes: {{mt}} personas con secuencia mitocondrial y {{y}} hombres con haplogrupo del Y.",
+    "cov_y_placed": "Del cromosoma Y, {{coarse}} hombres solo se han podido situar por la letra de su haplogrupo y {{unplaced}} no se han podido situar en el árbol de YFull.",
+    "cov_limits": "Unas cien personas por población (unos cincuenta hombres para el Y): una rama rara puede faltar en una población donde existe."
   }
 }

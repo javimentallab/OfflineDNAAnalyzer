@@ -24,6 +24,7 @@ pub mod ancref;
 pub mod ancimport;
 pub mod gwas;
 pub mod haplo;
+pub mod kg_haplo;
 #[cfg(test)]
 mod testserver;
 
