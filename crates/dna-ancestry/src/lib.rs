@@ -27,6 +27,7 @@
 //! people the reference has of each country and region the file resembles.
 
 pub mod admix;
+pub mod ebc;
 pub mod ho;
 pub mod refs;
 
@@ -155,6 +156,9 @@ pub struct RefReport {
     /// AADR Human Origins: countries and peoples left out for having too few people.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub few: Option<Vec<FewPeople>>,
+    /// Estonian Biocentre: the people of each base it is made of.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ebc: Option<ebc::Joint>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -606,6 +610,7 @@ pub(crate) fn analyse_with_specs(
         populations,
         countries: None,
         few: None,
+        ebc: None,
     };
     (report, jack)
 }
@@ -737,7 +742,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<AncestryReport, 
 /// every deduced genotype (`dna_impute::Options::keep_reference_at`): deduced positions
 /// are used only there.
 pub fn analyse_with(g: &Genome, store: &Store, _lang: &str, kept: DeducedOk) -> Result<AncestryReport, AncestryError> {
-    let any = ["imputation_panel", "hgdp", "sgdp", "aadr_ho"].iter().any(|id| store.is_current(id));
+    let any = ["imputation_panel", "hgdp", "sgdp", "aadr_ho", ebc::ID].iter().any(|id| store.is_current(id));
     if !any {
         return Err(AncestryError::NoReference);
     }
@@ -754,6 +759,9 @@ pub fn analyse_with(g: &Genome, store: &Store, _lang: &str, kept: DeducedOk) -> 
         references.push(r);
     }
     if let Some(r) = ho::analyse(store, &user, kept, threads)? {
+        references.push(r);
+    }
+    if let Some(r) = ebc::analyse(store, &user, kept, threads)? {
         references.push(r);
     }
     let version = |id: &str| store.installed(id).map(|i| i.version).unwrap_or_default();

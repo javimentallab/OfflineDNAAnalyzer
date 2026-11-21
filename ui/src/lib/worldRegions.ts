@@ -107,7 +107,7 @@ const COMPONENT_REGION: Record<string, WorldRegionId> = {
 /// References in order of preference: the ones with more peoples of the world first. The
 /// reference by country (aadr_ho) only when there is no other: its components carry their
 /// region of the world themselves (`world_region`).
-const REFERENCE_ORDER = ["sgdp", "hgdp", "imputation_panel", "aadr_ho"];
+const REFERENCE_ORDER = ["sgdp", "hgdp", "imputation_panel", "aadr_ho", "estonian_biocentre"];
 
 export interface ReferenceRegion {
   region: WorldRegionId;

@@ -49,7 +49,7 @@ pub const PEOPLE: &str = "people.tsv";
 pub const SITES: &str = "sites.bin";
 pub const GENOTYPES: &str = "genotypes.bin";
 const SITES_MAGIC: &[u8; 8] = b"HOSITES1";
-const GENO_MAGIC: &[u8; 8] = b"HOGENO01";
+pub(crate) const GENO_MAGIC: &[u8; 8] = b"HOGENO01";
 const GENO_HEADER: u64 = 16;
 const TGENO_HEADER: u64 = 48;
 /// Both alleles at least this common among the people kept.
@@ -207,7 +207,7 @@ fn clean(s: &str) -> String {
     s.replace(['\t', '\n', '\r'], " ")
 }
 
-fn write_people(path: &Path, people: &[Person]) -> std::io::Result<()> {
+pub(crate) fn write_people(path: &Path, people: &[Person]) -> std::io::Result<()> {
     let mut w = BufWriter::new(File::create(path)?);
     writeln!(w, "#individual_id\tgenetic_id\tgroup\tcountry\tlocality\tlat\tlon\tdata_type\tdiploid\tsnps\tpublication")?;
     let n = |x: Option<f64>| x.map(|v| v.to_string()).unwrap_or_default();
@@ -227,6 +227,18 @@ fn write_people(path: &Path, people: &[Person]) -> std::io::Result<()> {
             p.snps,
             clean(&p.publication)
         )?;
+    }
+    w.flush()
+}
+
+pub(crate) fn write_sites(path: &Path, sites: &[Site]) -> std::io::Result<()> {
+    let mut w = BufWriter::new(File::create(path)?);
+    w.write_all(SITES_MAGIC)?;
+    w.write_all(&(sites.len() as u32).to_le_bytes())?;
+    for s in sites {
+        w.write_all(&[s.chrom])?;
+        w.write_all(&s.pos.to_le_bytes())?;
+        w.write_all(&[s.reference, s.alt])?;
     }
     w.flush()
 }
@@ -521,17 +533,7 @@ fn build(dir: &Path, downloaded: &[PathBuf], on_progress: &mut dyn FnMut(u64), c
     f.write_all(&(n as u32).to_le_bytes())?;
     f.write_all(&(sites.len() as u32).to_le_bytes())?;
     drop(f);
-    {
-        let mut w = BufWriter::new(File::create(dir.join(SITES))?);
-        w.write_all(SITES_MAGIC)?;
-        w.write_all(&(sites.len() as u32).to_le_bytes())?;
-        for s in &sites {
-            w.write_all(&[s.chrom])?;
-            w.write_all(&s.pos.to_le_bytes())?;
-            w.write_all(&[s.reference, s.alt])?;
-        }
-        w.flush()?;
-    }
+    write_sites(&dir.join(SITES), &sites)?;
     let people: Vec<Person> = kept.into_iter().map(|(_, p)| p).collect();
     write_people(&dir.join(PEOPLE), &people)?;
     Ok((people.len(), sites.len()))

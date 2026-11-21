@@ -1,0 +1,641 @@
+# Present-day people of the Estonian Biocentre data sets (base estonian_biocentre): who each
+# person is, from the sample ids of the PLINK files and the sample lists the papers publish.
+# Tab-separated; '#' starts a comment.
+#
+# pop  <group>  <country, as the AADR names it>  <locality>  <lat>  <lon>
+#     A population: its label (AADR style), where it was sampled and where its dot goes.
+# id   <data set>  <sample id, * as wildcard>  <group, or - to leave the person out>
+#     Who is who: the sample id (or the family id) of each person of a data set. The first
+#     matching line of the data set wins; a person without one is not used (ancient people,
+#     populations the papers do not name, people the program cannot place).
+#
+# The data sets are listed in dna_db::ebc::SETS.
+
+# ---- Populations ----
+pop	Portuguese	Portugal	Portugal	39.6	-8.0
+pop	Spanish	Spain	Spain	40.2	-3.7
+pop	French_Provence	France	Provence	43.9	6.0
+pop	Corsican	France	Corsica	42.1	9.1
+pop	Italian_Piedmont	Italy	Piedmont	45.1	7.7
+pop	Italian_Tuscany	Italy	Tuscany	43.4	11.1
+pop	Italian_Abruzzo	Italy	Abruzzo	42.2	13.8
+pop	Sicilian	Italy	Sicily	37.6	14.1
+pop	Welsh	United Kingdom	Wales	52.3	-3.7
+pop	German	Germany	Germany	51.2	10.4
+pop	Swedish	Sweden	Sweden	59.3	16.0
+pop	Saami_Sweden	Sweden	Lapland	67.0	19.0
+pop	Finnish	Finland	Finland	63.0	26.0
+pop	Estonian	Estonia	Estonia	58.7	25.5
+pop	Latvian	Latvia	Latvia	56.9	24.6
+pop	Lithuanian	Lithuania	Lithuania	55.3	23.9
+pop	Polish	Poland	Poland	52.1	19.4
+pop	Slovak	Slovakia	Slovakia	48.7	19.7
+pop	Slovenian	Slovenia	Slovenia	46.1	14.8
+pop	Hungarian	Hungary	Hungary	47.1	19.4
+pop	Croatian	Croatia	Croatia	45.3	16.0
+pop	Croatian_Bosnia	Bosnia-Herzegovina	Bosnia and Herzegovina	43.4	17.6
+pop	Bosnian	Bosnia-Herzegovina	Bosnia and Herzegovina	44.2	17.8
+pop	Serbian	Serbia	Serbia	44.0	20.9
+pop	Serbian_Bosnia	Bosnia-Herzegovina	Bosnia and Herzegovina	44.6	17.2
+pop	Montenegrin	Montenegro	Montenegro	42.8	19.3
+pop	Macedonian	North Macedonia	North Macedonia	41.6	21.7
+pop	Kosovar	Kosovo	Kosovo	42.6	20.9
+pop	Bulgarian	Bulgaria	Bulgaria	42.7	25.3
+pop	Romanian	Romania	Romania	45.9	25.0
+pop	Moldovan	Moldova	Moldova	47.2	28.5
+pop	Gagauz	Moldova	Gagauzia	46.3	28.7
+pop	Ukrainian	Ukraine	Ukraine	49.0	31.4
+pop	Belarusian	Belarus	Belarus	53.7	28.0
+pop	Greek_Thessaly	Greece	Thessaly	39.6	22.4
+pop	Greek_Central	Greece	Central Greece	38.6	22.6
+pop	Greek_Peloponnese	Greece	Peloponnese	37.5	22.2
+pop	Greek_Macedonia	Greece	Greek Macedonia	40.6	22.9
+pop	Greek_Northeast	Greece	North-eastern Greece	41.0	25.0
+pop	Greek_Crete	Greece	Crete	35.2	24.9
+pop	Greek_Kos	Greece	Kos	36.85	27.2
+pop	Cypriot	Cyprus	Cyprus	35.0	33.2
+pop	Russian_Central	Russia	Central Russia	55.8	37.6
+pop	Russian_Smolensk	Russia	Smolensk	54.8	32.0
+pop	Russian_Tver	Russia	Tver	56.9	35.9
+pop	Russian_Kostroma	Russia	Kostroma	57.8	41.0
+pop	Russian_Kursk	Russia	Kursk	51.7	36.2
+pop	Russian_Orel	Russia	Orel	53.0	36.1
+pop	Russian_Voronezh	Russia	Voronezh	51.7	39.2
+pop	Russian_Pinega	Russia	Pinega (Archangelsk)	64.7	43.4
+pop	Russian_Archangelsk	Russia	Archangelsk	64.5	40.5
+pop	Karelian	Russia	Karelia	63.0	33.0
+pop	Veps	Russia	Vepsian lands	61.0	35.0
+pop	Ingrian	Russia	Ingria	59.5	29.5
+pop	Saami_Kola	Russia	Kola Peninsula	68.0	35.0
+pop	Komi	Russia	Komi	62.0	52.0
+pop	Udmurt	Russia	Udmurtia	57.0	53.0
+pop	Mari	Russia	Mari El	56.6	47.9
+pop	Mordovian	Russia	Mordovia	54.2	44.2
+pop	Chuvash	Russia	Chuvashia	55.5	47.1
+pop	Tatar	Russia	Tatarstan	55.8	49.1
+pop	Tatar_Mishar	Russia	Volga region	54.5	46.0
+pop	Tatar_Kryashen	Russia	Tatarstan	55.5	51.0
+pop	Bashkir	Russia	Bashkortostan	54.7	56.0
+pop	Kalmyk	Russia	Kalmykia	46.3	45.0
+pop	Nenets	Russia	Nenets lands	67.6	53.0
+pop	Nenets_Forest	Russia	Western Siberia	63.0	75.0
+pop	Nenets_Tundra	Russia	Yamal	67.0	72.0
+pop	Mansi	Russia	Khanty-Mansi	61.0	64.0
+pop	Khanty	Russia	Khanty-Mansi	61.0	69.0
+pop	Selkup	Russia	Western Siberia	64.0	82.0
+pop	Ket	Russia	Yenisei	63.5	87.5
+pop	Nganasan	Russia	Taymyr	72.0	95.0
+pop	Dolgan	Russia	Taymyr	70.5	100.0
+pop	Evenk	Russia	Central Siberia	60.0	100.0
+pop	Shor	Russia	Kemerovo	52.8	88.0
+pop	Khakas	Russia	Khakassia	53.7	91.4
+pop	Altaian	Russia	Altai	51.0	86.0
+pop	Tuvinian	Russia	Tuva	51.7	94.4
+pop	Buryat	Russia	Buryatia	52.0	108.0
+pop	Yakut	Russia	Yakutia	62.0	129.7
+pop	Even	Russia	Yakutia	65.0	140.0
+pop	Chukchi	Russia	Chukotka	66.0	172.0
+pop	Koryak	Russia	Kamchatka	60.0	165.0
+pop	Nivkh	Russia	Lower Amur and Sakhalin	52.0	141.0
+pop	Abkhazian	Abkhazia	Abkhazia	43.0	41.0
+pop	Georgian	Georgia	Georgia	42.2	43.5
+pop	Armenian	Armenia	Armenia	40.2	45.0
+pop	Azeri	Azerbaijan	Azerbaijan	40.3	47.7
+pop	Chechen	Russia	Chechnya	43.3	45.7
+pop	Ossetian	Russia	North Ossetia	43.0	44.7
+pop	Balkar	Russia	Kabardino-Balkaria	43.5	43.4
+pop	Kabardinian	Russia	Kabardino-Balkaria	43.5	43.6
+pop	Kumyk	Russia	Dagestan	43.0	47.0
+pop	Nogai	Russia	North Caucasus	44.5	45.0
+pop	Lezgin	Russia	Dagestan	41.6	48.0
+pop	Tabasaran	Russia	Dagestan	41.9	48.0
+pop	Lak	Russia	Dagestan	42.1	47.1
+pop	Turkish	Turkey	Turkey	39.0	35.0
+pop	Iranian	Iran	Iran	32.5	53.5
+pop	Syrian	Syria	Syria	35.0	38.5
+pop	Lebanese	Lebanon	Lebanon	33.9	35.8
+pop	Jordanian	Jordan	Jordan	31.3	36.5
+pop	Saudi	Saudi Arabia	Saudi Arabia	23.9	45.1
+pop	Yemeni	Yemen	Yemen	15.6	47.6
+pop	Egyptian	Egypt	Egypt	26.8	30.8
+pop	Moroccan	Morocco	Morocco	31.8	-7.1
+pop	Ethiopian	Ethiopia	Ethiopia	9.1	40.5
+pop	Samaritan	Israel	Nablus	32.2	35.3
+pop	Jew_Ashkenazi	Poland	Ashkenazi Jews	52.2	21.0
+pop	Jew_Sephardic	Turkey	Sephardic Jews	41.0	29.0
+pop	Jew_Moroccan	Morocco	Moroccan Jews	34.0	-6.8
+pop	Jew_Yemenite	Yemen	Yemenite Jews	15.4	44.2
+pop	Jew_Iranian	Iran	Iranian Jews	35.7	51.4
+pop	Jew_Iraqi	Iraq	Iraqi Jews	33.3	44.4
+pop	Jew_Kurdish	Iraq	Kurdish Jews	36.2	44.0
+pop	Jew_Georgian	Georgia	Georgian Jews	41.7	44.8
+pop	Jew_Mountain	Azerbaijan	Mountain Jews	41.4	48.5
+pop	Jew_Cochin	India	Cochin Jews	10.0	76.3
+pop	Jew_Ethiopian	Ethiopia	Ethiopian Jews	12.6	37.5
+pop	Jew_Libyan	Libya	Libyan Jews	32.9	13.2
+pop	Jew_Tunisian	Tunisia	Tunisian Jews	36.8	10.2
+pop	Jew_Algerian	Algeria	Algerian Jews	36.8	3.1
+pop	Jew_Italian	Italy	Italian Jews	41.9	12.5
+pop	Jew_French	France	French Jews	48.9	2.4
+pop	Kazakh	Kazakhstan	Kazakhstan	48.0	67.0
+pop	Kyrgyz	Kyrgyzstan	Kyrgyzstan	41.2	74.8
+pop	Uzbek	Uzbekistan	Uzbekistan	41.4	64.6
+pop	Tajik	Tajikistan	Tajikistan	38.9	71.3
+pop	Turkmen	Turkmenistan	Turkmenistan	39.0	59.6
+pop	Uyghur	China	Xinjiang	42.0	84.0
+pop	Uzbek_Afghanistan	Afghanistan	Northern Afghanistan	36.7	66.9
+pop	Tajik_Afghanistan	Afghanistan	Afghanistan	34.5	69.2
+pop	Pashtun	Afghanistan	Afghanistan	33.0	67.0
+pop	Hazara_Afghanistan	Afghanistan	Hazarajat	34.5	66.5
+pop	Turkmen_Afghanistan	Afghanistan	Northern Afghanistan	36.5	64.5
+pop	Parsi_India	India	Parsis of India	19.1	72.9
+pop	Parsi_Pakistan	Pakistan	Parsis of Pakistan	24.9	67.0
+pop	Ror	India	Haryana	29.1	76.1
+pop	Gujjar	India	Haryana and Punjab	30.0	76.0
+pop	Kamboj	India	Punjab	30.9	75.8
+pop	Brahmin_UttarPradesh	India	Uttar Pradesh	26.8	80.9
+pop	Brahmin_Uttarakhand	India	Uttarakhand	30.1	79.0
+pop	Kshatriya	India	Uttar Pradesh	26.5	81.5
+pop	Kurmi	India	Uttar Pradesh	26.0	82.0
+pop	Chamar	India	Uttar Pradesh	26.3	80.4
+pop	Dusadh	India	Uttar Pradesh and Bihar	25.6	84.0
+pop	Dharkar	India	Uttar Pradesh	25.4	82.6
+pop	Kanjar	India	Uttar Pradesh	27.2	78.0
+pop	Kol	India	Uttar Pradesh and Madhya Pradesh	24.8	81.5
+pop	UttarPradesh_SC	India	Uttar Pradesh	26.9	81.0
+pop	Tharu	India	Uttar Pradesh (Terai)	28.4	80.6
+pop	Meghawal	India	Rajasthan	26.9	73.0
+pop	Meena	India	Rajasthan	26.0	76.0
+pop	Lambadi	India	Andhra Pradesh	17.4	78.5
+pop	Gond	India	Madhya Pradesh	22.5	80.0
+pop	Bhunjia	India	Chhattisgarh	20.6	82.2
+pop	Dhurwa	India	Chhattisgarh	18.9	81.9
+pop	Mawasi	India	Madhya Pradesh	24.2	80.7
+pop	Nihali	India	Maharashtra	21.3	76.6
+pop	Velama	India	Andhra Pradesh	16.5	80.6
+pop	Chenchu	India	Andhra Pradesh	16.0	78.9
+pop	Hakkipikki	India	Karnataka	12.9	77.6
+pop	North_Kannadi	India	Karnataka	15.3	75.7
+pop	Kurumba	India	Tamil Nadu	11.4	76.7
+pop	Piramalai_Kallar	India	Tamil Nadu	9.9	78.1
+pop	Pulliyar	India	Tamil Nadu	10.3	77.5
+pop	TamilNadu_SC	India	Tamil Nadu	11.1	78.7
+pop	Brahmin_TamilNadu	India	Tamil Nadu	13.1	80.3
+pop	Paniya	India	Kerala	11.7	76.1
+pop	Malayan	India	Kerala	10.0	76.8
+pop	Sakilli	India	Tamil Nadu	10.8	78.2
+pop	Asur	India	Jharkhand	23.4	84.5
+pop	Ho	India	Jharkhand	22.5	85.8
+pop	Santhal	India	Jharkhand	24.3	87.2
+pop	Kharia	India	Jharkhand	22.4	84.6
+pop	Juang	India	Odisha	21.6	85.6
+pop	Bonda	India	Odisha	18.4	82.4
+pop	Gadaba	India	Odisha	18.8	82.6
+pop	Savara	India	Odisha	19.2	84.3
+pop	Khasi	India	Meghalaya	25.5	91.9
+pop	Garo	India	Meghalaya	25.6	90.3
+pop	Naga	India	Nagaland	26.2	94.5
+pop	Nyshi	India	Arunachal Pradesh	27.3	93.6
+pop	Mizo	India	Mizoram	23.4	92.8
+pop	Burmese	Myanmar	Myanmar	21.9	95.9
+pop	Lao	Laos	Laos	19.9	102.5
+pop	Vietnamese	Vietnam	Vietnam	21.0	105.8
+pop	Malay	Malaysia	Peninsular Malaysia	3.1	101.7
+pop	Dusun	Malaysia	Sabah (Borneo)	5.9	116.1
+pop	Murut	Malaysia	Sabah (Borneo)	4.8	116.0
+pop	Igorot	Philippines	Cordillera (Luzon)	17.0	121.0
+pop	Luzon	Philippines	Luzon	15.0	121.0
+pop	Visayan	Philippines	Visayas	10.5	123.5
+pop	Greenlandic_East	Greenland	East Greenland	65.6	-37.6
+pop	Greenlandic_West	Greenland	West Greenland	64.2	-51.7
+
+# ---- Who is who ----
+# ---- Ongaro et al. 2019 ----
+id	Ongaro_2019	Crete*	Greek_Crete
+id	Ongaro_2019	GreeceKos*	Greek_Kos
+id	Ongaro_2019	GreeceNE*	Greek_Northeast
+id	Ongaro_2019	GreeceSmyrna*	-
+id	Ongaro_2019	GreecePhokaia*	-
+id	Ongaro_2019	GreeceF*	-
+id	Ongaro_2019	Wales*	Welsh
+id	Ongaro_2019	UZB*	Uzbek
+id	Ongaro_2019	DAG*_lak	Lak
+id	Ongaro_2019	*ukrainian*	Ukrainian
+# ---- Tamm et al. 2019 ----
+id	Tamm_2019	Portugal*	Portuguese
+id	Tamm_2019	ItalyPiedmont*	Italian_Piedmont
+id	Tamm_2019	Piedmont*	Italian_Piedmont
+id	Tamm_2019	Tuscany*	Italian_Tuscany
+id	Tamm_2019	provance*	French_Provence
+id	Tamm_2019	CorsicaS*	Corsican
+id	Tamm_2019	Corsica*	Corsican
+id	Tamm_2019	corsica*	Corsican
+# ---- Tätte et al. 2019 ----
+id	Tatte_2019	Laos*	Lao
+id	Tatte_2019	EastIndiaNaga*	Naga
+id	Tatte_2019	EastIndiaNyshi*	Nyshi
+id	Tatte_2019	EastIndian_Miz*	Mizo
+# ---- Pathak et al. 2018 ----
+id	Pathak_v1.0	Ror_*	Ror
+id	Pathak_v1.0	GJ*	Gujjar
+id	Pathak_v1.0	KJ*	Kamboj
+# ---- Chaubey et al. 2017 ----
+id	Parsi_data	India_Parsi	Parsi_India
+id	Parsi_data	Pakistan_Parsi	Parsi_Pakistan
+# ---- Southeast Asia ----
+id	SEA_730K	Malay*	Malay
+id	SEA_730K	Dusun*	Dusun
+id	SEA_730K	Murut*	Murut
+id	SEA_730K	Igorot*	Igorot
+id	SEA_730K	Luz*	Luzon
+id	SEA_730K	Vizaya*	Visayan
+id	SEA_730K	Burm*	Burmese
+id	SEA_730K	Viet*	Vietnamese
+# ---- Kushniarevich et al. 2015 ----
+id	slavic_nomiss	Slovenian*	Slovenian
+id	slavic_nomiss	Slovakia*	Slovak
+id	slavic_nomiss	GreecePelop*	Greek_Peloponnese
+id	slavic_nomiss	GreeceMaced*	Greek_Macedonia
+id	slavic_nomiss	belarusian*	Belarusian
+id	slavic_nomiss	latvian*	Latvian
+id	slavic_nomiss	ee*	Estonian
+id	slavic_nomiss	RusPinega*	Russian_Pinega
+# ---- Yunusbayev et al. 2015 (Turkic peoples) ----
+id	turkic	German*	German
+id	turkic	bashkir*	Bashkir
+id	turkic	udmurd*	Udmurt
+id	turkic	tatarmishar*	Tatar_Mishar
+id	turkic	tatar*	Tatar
+id	turkic	komi*	Komi
+id	turkic	karelia*	Karelian
+id	turkic	kalmyk*	Kalmyk
+id	turkic	vepsa*	Veps
+id	turkic	forNenets*	Nenets_Forest
+id	turkic	tunNenets*	Nenets_Tundra
+id	turkic	nenets*	Nenets
+id	turkic	gagauz*	Gagauz
+id	turkic	Gagauz*	Gagauz
+id	turkic	azer*	Azeri
+id	turkic	UZB*	Uzbek
+id	turkic	tdj*	Tajik
+id	turkic	Russia_Smol*	Russian_Smolensk
+id	turkic	Russia_Kostr*	Russian_Kostroma
+id	turkic	Russia_Tver*	Russian_Tver
+id	turkic	RusArch*	Russian_Archangelsk
+id	turkic	RussianKursk*	Russian_Kursk
+id	turkic	russianKursk*	Russian_Kursk
+id	turkic	RussianOrjol*	Russian_Orel
+id	turkic	russianOrjol*	Russian_Orel
+id	turkic	RussianVoron*	Russian_Voronezh
+id	turkic	russianVoron*	Russian_Voronezh
+id	turkic	yakut*	Yakut
+id	turkic	tuva*	Tuvinian
+id	turkic	kryashen*	Tatar_Kryashen
+id	turkic	kumyk*	Kumyk
+id	turkic	kabardin*	Kabardinian
+id	turkic	balkar*	Balkar
+id	turkic	chuvash*	Chuvash
+id	turkic	evenkAA*	Evenk
+id	turkic	evenAA*	Even
+id	turkic	even*	Even
+id	turkic	buriat*	Buryat
+id	turkic	chukchi*	Chukchi
+id	turkic	koryak*	Koryak
+id	turkic	keto*	Ket
+id	turkic	kirghiz*	Kyrgyz
+id	turkic	altai*	Altaian
+id	turkic	uighur*	Uyghur
+id	turkic	nganassan*	Nganasan
+# ---- Raghavan et al. 2014 (Greenland) ----
+id	arctic	eastGreenland*	Greenlandic_East
+id	arctic	westGreenland*	Greenlandic_West
+# ---- Behar et al. 2013 ----
+id	new_data_in_paper	Sweden*	Swedish
+id	new_data_in_paper	tatarmishar*	Tatar_Mishar
+id	new_data_in_paper	tatar*	Tatar
+id	new_data_in_paper	Croatia_Cro*	Croatian
+id	new_data_in_paper	Croatia_B-H*	Croatian_Bosnia
+id	new_data_in_paper	croatia_B-H*	Croatian_Bosnia
+id	new_data_in_paper	croatBH*	Croatian_Bosnia
+id	new_data_in_paper	ItalyAbruzzo*	Italian_Abruzzo
+id	new_data_in_paper	ItalyJew*	Jew_Italian
+id	new_data_in_paper	GreeceThessaly*	Greek_Thessaly
+id	new_data_in_paper	GreeceCentr*	Greek_Central
+id	new_data_in_paper	GEO*	Georgian
+id	new_data_in_paper	Pole_Poland*	Polish
+id	new_data_in_paper	Poland*	Polish
+id	new_data_in_paper	pole*	Polish
+id	new_data_in_paper	KurdJew*	Jew_Kurdish
+id	new_data_in_paper	azer*	Azeri
+id	new_data_in_paper	*-Sicily*	Sicilian
+id	new_data_in_paper	UZB*	Uzbek
+id	new_data_in_paper	moldavian*	Moldovan
+id	new_data_in_paper	belarusian*	Belarusian
+id	new_data_in_paper	belorus*	Belarusian
+id	new_data_in_paper	Russia_Smol*	Russian_Smolensk
+id	new_data_in_paper	RussianKursk*	Russian_Kursk
+id	new_data_in_paper	russianKursk*	Russian_Kursk
+id	new_data_in_paper	RussianOrjol*	Russian_Orel
+id	new_data_in_paper	russianOrjol*	Russian_Orel
+id	new_data_in_paper	RussianVoron*	Russian_Voronezh
+id	new_data_in_paper	russianVoron*	Russian_Voronezh
+id	new_data_in_paper	TunisiaJew*	Jew_Tunisian
+id	new_data_in_paper	LibyaJew*	Jew_Libyan
+id	new_data_in_paper	IranJew*	Jew_Iranian
+id	new_data_in_paper	FranceJew*	Jew_French
+id	new_data_in_paper	AlgeriaJew*	Jew_Algerian
+id	new_data_in_paper	tabassaran*	Tabasaran
+id	new_data_in_paper	ossetian*	Ossetian
+id	new_data_in_paper	lezgin*	Lezgin
+id	new_data_in_paper	kumyk*	Kumyk
+id	new_data_in_paper	kabardin*	Kabardinian
+id	new_data_in_paper	balkar*	Balkar
+id	new_data_in_paper	abkhazian*	Abkhazian
+id	new_data_in_paper	kirghiz*	Kyrgyz
+id	new_data_in_paper	chuvash*	Chuvash
+id	new_data_in_paper	Lebanon*	Lebanese
+# ---- Raghavan et al. 2014 (Mal'ta) ----
+id	malta_new_data	Kazakh*	Kazakh
+id	malta_new_data	kazakh*	Kazakh
+id	malta_new_data	mari*	Mari
+id	malta_new_data	ee*	Estonian
+id	malta_new_data	kirgiz*	Kyrgyz
+id	malta_new_data	KirgizKGN*	Kyrgyz
+id	malta_new_data	Selkup*	Selkup
+id	malta_new_data	uzbek*	Uzbek
+id	malta_new_data	altai*	Altaian
+id	malta_new_data	even*	Even
+id	malta_new_data	Dolgan*	Dolgan
+# ---- Fedorova et al. 2013 (Sakha) ----
+id	sakha	Hakas*	Khakas
+id	sakha	even*	Even
+id	sakha	shor*	Shor
+id	sakha	Dolgan*	Dolgan
+id	sakha	nivh*	Nivkh
+id	sakha	nihv*	Nivkh
+id	sakha	ket*	Ket
+id	sakha	yakut*	Yakut
+id	sakha	koryak*	Koryak
+id	sakha	chukchi*	Chukchi
+# ---- Di Cristofaro et al. 2013 (Afghanistan) ----
+id	afghan	Uzbek*	Uzbek_Afghanistan
+id	afghan	Tadjik*	Tajik_Afghanistan
+id	afghan	Pashtun*	Pashtun
+id	afghan	Hazara*	Hazara_Afghanistan
+id	afghan	Turkmen*	Turkmen_Afghanistan
+# ---- From the sample lists published with the papers (Tambets 2018, Raghavan 2014, Kovacevic 2014, Yunusbayev 2012, Behar 2010, Metspalu 2011, Chaubey 2011) ----
+id	Tambets_et_al_2018_1M	karelian_V*	Karelian
+id	Tambets_et_al_2018_1M	ingerian_V*	Ingrian
+id	Tambets_et_al_2018_1M	vepsian_V*	Veps
+id	Tambets_et_al_2018_1M	khanty_V*	Khanty
+id	Tambets_et_al_2018_1M	buryat_V*	Buryat
+id	Tambets_et_al_2018_1M	swede_V*	Swedish
+id	Tambets_et_al_2018_610k	100218	Estonian
+id	Tambets_et_al_2018_610k	100228	Estonian
+id	Tambets_et_al_2018_610k	100230	Estonian
+id	Tambets_et_al_2018_610k	100232	Estonian
+id	Tambets_et_al_2018_610k	100233	Estonian
+id	Tambets_et_al_2018_610k	100235	Estonian
+id	Tambets_et_al_2018_610k	100243	Estonian
+id	Tambets_et_al_2018_610k	100248	Estonian
+id	Tambets_et_al_2018_610k	100249	Estonian
+id	Tambets_et_al_2018_610k	100252	Estonian
+id	Tambets_et_al_2018_610k	100253	Estonian
+id	Tambets_et_al_2018_610k	100254	Estonian
+id	Tambets_et_al_2018_610k	100257	Estonian
+id	Tambets_et_al_2018_610k	100258	Estonian
+id	Tambets_et_al_2018_610k	100259	Estonian
+id	Tambets_et_al_2018_610k	100261	Estonian
+id	Tambets_et_al_2018_610k	100263	Estonian
+id	Tambets_et_al_2018_610k	100520	Estonian
+id	Tambets_et_al_2018_610k	100531	Estonian
+id	Tambets_et_al_2018_610k	100550	Estonian
+id	Tambets_et_al_2018_610k	100557	Estonian
+id	Tambets_et_al_2018_610k	100558	Estonian
+id	Tambets_et_al_2018_610k	400204	Estonian
+id	Tambets_et_al_2018_610k	400206	Estonian
+id	Tambets_et_al_2018_610k	400209	Estonian
+id	Tambets_et_al_2018_610k	400210	Estonian
+id	Tambets_et_al_2018_610k	400221	Estonian
+id	Tambets_et_al_2018_610k	400235	Estonian
+id	Tambets_et_al_2018_610k	400236	Estonian
+id	Tambets_et_al_2018_610k	400237	Estonian
+id	Tambets_et_al_2018_610k	400238	Estonian
+id	Tambets_et_al_2018_610k	400240	Estonian
+id	Tambets_et_al_2018_610k	C_Russian*	Russian_Central
+id	Tambets_et_al_2018_610k	Tatar*	Tatar
+id	Tambets_et_al_2018_610k	saami*	Saami_Sweden
+id	Tambets_et_al_2018_610k	hant*	Khanty
+id	Tambets_et_al_2018_660k	SaamiKola*	Saami_Kola
+id	Tambets_et_al_2018_660k	Finland*	Finnish
+id	Tambets_et_al_2018_660k	latvian*	Latvian
+id	Tambets_et_al_2018_660k	Nenets*	Mari
+id	Tambets_et_al_2018_660k	German*	German
+id	Tambets_et_al_2018_660k	Gagauz*	Gagauz
+id	Tambets_et_al_2018_660k	Poland*	Polish
+id	Tambets_et_al_2018_660k	Mansi*	Mansi
+id	Tambets_et_al_2018_660k	vepsa*	Veps
+id	america_public_nomiss	GRC12124554	Altaian
+id	america_public_nomiss	GRC12124555	Tuvinian
+id	america_public_nomiss	GRC12124556	Tuvinian
+id	america_public_nomiss	GRC12124557	Tuvinian
+id	america_public_nomiss	selkupFar*	Selkup
+id	america_public_nomiss	selkupTK*	Selkup
+id	america_public_nomiss	Evenk-*	Evenk
+id	america_public_nomiss	Nivkh-*	Nivkh
+id	america_public_nomiss	Shor-*	Shor
+id	balkan_geno003	Serbian_Serbia*	Serbian
+id	balkan_geno003	Serbia_Serbia*	Serbian
+id	balkan_geno003	Serbian_B-H*	Serbian_Bosnia
+id	balkan_geno003	Montenegro*	Montenegrin
+id	balkan_geno003	Macedonian*	Macedonian
+id	balkan_geno003	Bosnian_*	Bosnian
+id	balkan_geno003	Kosovo*	Kosovar
+id	caucasus	NorthOssetia*	Ossetian
+id	caucasus	UkrainePol*	Ukrainian
+id	caucasus	Bulgaria*	Bulgarian
+id	caucasus	mordovia*	Mordovian
+id	caucasus	Ukraine*	Ukrainian
+id	caucasus	armenia*	Armenian
+id	caucasus	turkmBe*	Turkmen
+id	caucasus	turkmen*	Turkmen
+id	caucasus	tadjik*	Tajik
+id	caucasus	UkrBel*	Ukrainian
+id	caucasus	kumyks*	Kumyk
+id	caucasus	turkmH*	Turkmen
+id	caucasus	turkmE*	Turkmen
+id	caucasus	turkmG*	Turkmen
+id	caucasus	turkmV*	Turkmen
+id	caucasus	turkmu*	Turkmen
+id	caucasus	nogay*	Nogai
+id	caucasus	Kumyk*	Kumyk
+id	caucasus	turkm*	Turkmen
+id	caucasus	UkrLv*	Ukrainian
+id	caucasus	kurd*	-
+id	caucasus	abh*	Abkhazian
+id	caucasus	bal*	Balkar
+id	caucasus	tad*	Tajik
+id	caucasus	ch*	Chechen
+id	india	177e	Brahmin_UttarPradesh
+id	india	195	Kshatriya
+id	india	198	Kshatriya
+id	india	199e	Kshatriya
+id	india	201	Kshatriya
+id	india	204e	Kshatriya
+id	india	208e	Kshatriya
+id	india	209e	Kshatriya
+id	india	288	Kol
+id	india	290	Kol
+id	india	296e	Kol
+id	india	298	Kol
+id	india	306	Kol
+id	india	308e	Kol
+id	india	309e	Kol
+id	india	310e	Kol
+id	india	314	Kol
+id	india	319	Kol
+id	india	321e	Kol
+id	india	323	Kol
+id	india	328e	Kol
+id	india	330e	Kol
+id	india	332	Kol
+id	india	335e	Kol
+id	india	A105	Meena
+id	india	A141	Kanjar
+id	india	A143	Kanjar
+id	india	A253	Chamar
+id	india	A259	Chamar
+id	india	A260	Chamar
+id	india	A261	Chamar
+id	india	A266	Chamar
+id	india	A268	Chamar
+id	india	A311	Lambadi
+id	india	A386	Dusadh
+id	india	A387	Dusadh
+id	india	A388	Dusadh
+id	india	A392	Dusadh
+id	india	A393	Dusadh
+id	india	A394	Dusadh
+id	india	A395	Dusadh
+id	india	A396	Dusadh
+id	india	A397	Dusadh
+id	india	D201	Bhunjia
+id	india	D238	Brahmin_UttarPradesh
+id	india	D254	Tharu
+id	india	D260	Tharu
+id	india	D442	Meghawal
+id	india	D494	Dusadh
+id	india	G53	Gond
+id	india	H1	Brahmin_Uttarakhand
+id	india	Z217	UttarPradesh_SC
+id	india	Z218	UttarPradesh_SC
+id	india	Z220	UttarPradesh_SC
+id	india	Z224	UttarPradesh_SC
+id	india	Z225	UttarPradesh_SC
+id	india	evo_10	Kurmi
+id	india	evo_32	Kol
+id	india	evo_33	Kanjar
+id	india	evo_34	Kanjar
+id	india	evo_35	Kanjar
+id	india	evo_36	Kanjar
+id	india	evo_37	Kanjar
+id	india	evo_38	Kanjar
+id	india	evo_40	Chamar
+id	india	evo_41	Chamar
+id	india	evo_42	Chamar
+id	india	evo_43	Chamar
+id	india	evo_9	Brahmin_UttarPradesh
+id	india	Mawasi*	Mawasi
+id	india	CHEND*	Chenchu
+id	india	VELZ*	Velama
+id	india	GONC*	Gond
+id	india	HLKP*	Hakkipikki
+id	india	PULD*	Pulliyar
+id	india	BRG*	Brahmin_UttarPradesh
+id	india	NAG*	Naga
+id	india	DEL*	Brahmin_UttarPradesh
+id	india	ORI*	Dhurwa
+id	india	KUR*	Kurumba
+id	india	NIH*	Nihali
+id	india	MV*	-
+id	india	PK*	Piramalai_Kallar
+id	india	TN*	TamilNadu_SC
+id	india	SB*	Brahmin_TamilNadu
+id	india	BR*	Brahmin_UttarPradesh
+id	india	HA*	Dharkar
+id	india	DH*	Dharkar
+id	jew	A382	Malayan
+id	jew	D36	Paniya
+id	jew	Indian_Jew_1	Jew_Cochin
+id	jew	Indian_Jew_2	Jew_Cochin
+id	jew	Indian_Jew_3	Jew_Cochin
+id	jew	Indian_Jew_4	Jew_Cochin
+id	jew	Indian_Jew_5	-
+id	jew	Indian_Jew_6	-
+id	jew	Indian_Jew_7	-
+id	jew	Indian_Jew_8	-
+id	jew	Uzbekistan_Jew_*	-
+id	jew	Romanian_Jew_*	Jew_Ashkenazi
+id	jew	Morocco_Jew_*	Jew_Moroccan
+id	jew	GeorgJewtat*	Jew_Mountain
+id	jew	EthiopiaAm*	Ethiopian
+id	jew	EthiopiaOr*	Ethiopian
+id	jew	Samaritian*	Samaritan
+id	jew	EthiopiaTi*	Ethiopian
+id	jew	Yemen_Jew_*	Jew_Yemenite
+id	jew	lithuania*	Lithuanian
+id	jew	sephardic*	Jew_Sephardic
+id	jew	ashkenazy*	Jew_Ashkenazi
+id	jew	AzerbJew*	Jew_Mountain
+id	jew	iran_jew*	Jew_Iranian
+id	jew	moroccoA*	Moroccan
+id	jew	moroccoB*	Moroccan
+id	jew	moroccoC*	Moroccan
+id	jew	GeorgJew*	Jew_Georgian
+id	jew	iraq_jew*	Jew_Iraqi
+id	jew	moroccoE*	Moroccan
+id	jew	Lebanon*	Lebanese
+id	jew	hungary*	Hungarian
+id	jew	chuvash*	Chuvash
+id	jew	eth_jew*	Jew_Ethiopian
+id	jew	belorus*	Belarusian
+id	jew	Romania*	Romanian
+id	jew	SaudiA*	Saudi
+id	jew	Jordan*	Jordanian
+id	jew	MorJew*	Jew_Moroccan
+id	jew	Cyprus*	Cypriot
+id	jew	Spain*	Spanish
+id	jew	syria*	Syrian
+id	jew	Yemen*	Yemeni
+id	jew	saudi*	Saudi
+id	jew	Egypt*	Egyptian
+id	jew	PNYD*	Paniya
+id	jew	SAKD*	Sakilli
+id	jew	MLYA*	Malayan
+id	jew	evo_*	-
+id	jew	KNTK*	North_Kannadi
+id	jew	iran*	Iranian
+id	jew	lez*	Lezgin
+id	jew	usb*	Uzbek
+id	jew	arm*	Armenian
+id	jew	tur*	Turkish
+id	jew	mg*	Georgian
+id	munda	226	Asur
+id	munda	480	Ho
+id	munda	A41	Juang
+id	munda	G22	Santhal
+id	munda	ORI34	Bonda
+id	munda	ORI35	Bonda
+id	munda	ORI36	Bonda
+id	munda	ORI37	Bonda
+id	munda	ORI88	Gadaba
+id	munda	ORI93	Savara
+id	munda	bumaBR*	Burmese
+id	munda	SAVOR*	Savara
+id	munda	JUANA*	Juang
+id	munda	ASUR*	Asur
+id	munda	KHP*	Khasi
+id	munda	KHL*	Khasi
+id	munda	GA*	Garo
+id	munda	HO*	Ho
+id	munda	KH*	Kharia

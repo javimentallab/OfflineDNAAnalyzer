@@ -110,6 +110,8 @@ pub enum Importer {
     AadrHaplogroups,
     /// Haplogroups of the present-day people of 1000 Genomes (see `kg_haplo`).
     KgHaplogroups,
+    /// Estonian Biocentre PLINK sets of present-day peoples (`ebc`).
+    EstonianBiocentre,
 }
 
 impl Importer {
@@ -140,6 +142,7 @@ impl Importer {
             Importer::FdaPgx => 1,
             Importer::AadrHaplogroups => 1,
             Importer::KgHaplogroups => 1,
+            Importer::EstonianBiocentre => 1,
         }
     }
 
@@ -850,6 +853,7 @@ pub const SOURCES: &[Source] = &[
     hpo_translation("hpo_ja", "ja", 4, hpo_babelon!("ja"), hpo_commits!("ja")),
     hpo_translation("hpo_zh", "zh", 2, hpo_babelon!("zh"), hpo_commits!("zh")),
     crate::kg_haplo::SOURCE,
+    crate::ebc::SOURCE,
 ];
 
 /// ClinGen Actionability summaries of consensus assertions: adults, then children and

@@ -124,6 +124,9 @@ pub fn import(
     if s.importer == Importer::KgHaplogroups {
         return crate::kg_haplo::import(store, s, downloaded, version, on_progress, cancelled);
     }
+    if s.importer == Importer::EstonianBiocentre {
+        return crate::ebc::import(store, s, downloaded, version, on_progress, cancelled);
+    }
     let all_parts = downloaded;
     if matches!(s.importer, Importer::Sprime | Importer::ArchaicGenome) {
         return import_parts_sqlite(store, s, downloaded, version, on_progress, cancelled);

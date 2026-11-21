@@ -156,7 +156,8 @@
     "hpo_translation": "The official translation into your language of the names of the HPO signs and symptoms. Only the names marked as official are used; the ones not translated yet stay in English. Small (1 to 7 MB depending on the language).",
     "fda_pgx": "The table of the U.S. Food and Drug Administration (FDA) with the gene-medicine associations found in drug labels: for each medicine and gene, the group of people affected (poor metabolizers, carriers of an allele…) and what it means for them. It is a single web page of about 80 KB; the program reads its three sections.",
     "aadr_haplogroups": "Only the annotation file of the AADR (about 13 MB to download): the date, place, group, quality and the mitochondrial and Y-chromosome haplogroups of thousands of ancient people. It does not need the whole AADR (7 GB) nor depend on it; it takes about 5 MB.",
-    "kg_haplogroups": "The haplogroups of the present-day people of 1000 Genomes: the Y chromosome of 1,233 men (Poznik et al. 2016) and the full mitochondrial sequence of 2,503 people from 26 populations of Africa, the Americas, East Asia, South Asia and Europe, about a hundred each. It shows in which populations of today your haplogroup appears, and how often. About 3 MB to download: when it is installed the program keeps only the differences of each sequence from the reference one; when analysing, it classifies the mitochondria with PhyloTree and places each man on the YFull tree."
+    "kg_haplogroups": "The haplogroups of the present-day people of 1000 Genomes: the Y chromosome of 1,233 men (Poznik et al. 2016) and the full mitochondrial sequence of 2,503 people from 26 populations of Africa, the Americas, East Asia, South Asia and Europe, about a hundred each. It shows in which populations of today your haplogroup appears, and how often. About 3 MB to download: when it is installed the program keeps only the differences of each sequence from the reference one; when analysing, it classifies the mitochondria with PhyloTree and places each man on the YFull tree.",
+    "estonian_biocentre": "The data sets of present-day peoples that the Estonian Biocentre (University of Tartu) publishes, one per paper: about 2,100 people from some 200 populations, genotyped with Illumina chips and given on GRCh37 (PLINK format). Many are peoples the AADR Human Origins set lacks or has few of: Portugal, Germany, Sweden, Slovakia, Slovenia, the Balkans, Greece by region, the peoples of Russia, the Caucasus, Central Asia, Afghanistan, India, Southeast Asia and Greenland. There are 22 sets (about 790 MB to download from a slow server: allow up to an hour); the program keeps the people it can identify and the positions nearly all of them read, and takes about 150 MB."
   },
   "settings": {
     "title": "Settings",
@@ -510,7 +511,8 @@
     "hpo_zh": "HPO (official Chinese names)",
     "fda_pgx": "FDA: Table of Pharmacogenetic Associations",
     "aadr_haplogroups": "AADR: haplogroups of ancient people",
-    "kg_haplogroups": "1000 Genomes haplogroups (present-day people)"
+    "kg_haplogroups": "1000 Genomes haplogroups (present-day people)",
+    "estonian_biocentre": "Estonian Biocentre (present-day peoples)"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -547,7 +549,8 @@
     "hpo_translation": "Human Phenotype Ontology Consortium (Monarch Initiative)",
     "fda_pgx": "U.S. Food and Drug Administration (FDA)",
     "aadr_haplogroups": "Swapan Mallick and David Reich (Harvard Medical School), Harvard Dataverse",
-    "kg_haplogroups": "International Genome Sample Resource (Poznik et al. 2016; Rodriguez-Flores and Cerezo 2016)"
+    "kg_haplogroups": "International Genome Sample Resource (Poznik et al. 2016; Rodriguez-Flores and Cerezo 2016)",
+    "estonian_biocentre": "Estonian Biocentre and Institute of Genomics, University of Tartu"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -584,7 +587,8 @@
     "hpo_translation": "HPO licence: free use, citing the HPO and its version, without altering the data",
     "fda_pgx": "Public domain (U.S. Government work)",
     "aadr_haplogroups": "CC0 1.0 (citing the AADR and the original papers is requested)",
-    "kg_haplogroups": "free use, no restrictions"
+    "kg_haplogroups": "free use, no restrictions",
+    "estonian_biocentre": "Free for academic research, citing the original papers (no explicit licence)"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -622,7 +626,8 @@
     "hpo_translation": "official names in your language of the HPO signs and symptoms.",
     "fda_pgx": "the FDA gene-medicine associations whose group you are in.",
     "aadr_haplogroups": "the ancient people who share your mitochondrial or Y-chromosome haplogroup, with their place, date and culture.",
-    "kg_haplogroups": "in which present-day populations of 1000 Genomes your haplogroup appears, and how often."
+    "kg_haplogroups": "in which present-day populations of 1000 Genomes your haplogroup appears, and how often.",
+    "estonian_biocentre": "adds its peoples to the reference by country (together with the AADR Human Origins set if it is installed) for your mixture by country and the closest populations (Estonian Biocentre tab)."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -668,7 +673,8 @@
     "hpo_translation": "Health (names of the HPO signs and symptoms in your language).",
     "fda_pgx": "Medicines (FDA tab).",
     "aadr_haplogroups": "Haplogroups (ancient people who share your mother's or father's line; AADR tab).",
-    "kg_haplogroups": "Haplogroups (in which populations of today your mitochondrial and Y haplogroups appear; 1000 Genomes tab)."
+    "kg_haplogroups": "Haplogroups (in which populations of today your mitochondrial and Y haplogroups appear; 1000 Genomes tab).",
+    "estonian_biocentre": "Present-day ancestry (your mixture by country and region on the map with more peoples, and the closest populations; Estonian Biocentre tab)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -705,7 +711,8 @@
     "hpo_translation": "The HPO Consortium coordinates the translation of the ontology into other languages, so that clinicians can use it in their own language.",
     "fda_pgx": "“For the pharmacogenetic associations listed in this table, the FDA has evaluated and believes there is sufficient scientific evidence to suggest that subgroups of patients with certain genetic variants, or genetic variant-inferred phenotypes […], are likely to have altered drug metabolism, and in certain cases, differential therapeutic effects, including differences in risks of adverse events.” (FDA, Table of Pharmacogenetic Associations)",
     "aadr_haplogroups": "“The Allen Ancient DNA Resource (AADR) seeks to provide a publicly available, uniformly curated dataset that is maximally useful for scientists carrying out analyses of population history and natural selection” (Mallick et al. 2024, Scientific Data 11:182; release v66.p1 on Harvard Dataverse). For every person, its annotation file gives the “Y haplogroup in terminal mutation notation automatically called based on Y-full 12.03 with the software described in Lazaridis et al. Science 2022” and the “mtDNA haplogroup if >2x or published” (headers of the .anno file of release v66.p1).",
-    "kg_haplogroups": "From the Y-chromosome study: “We report the sequences of 1,244 Y chromosomes randomly ascertained from 26 worldwide populations by the 1000 Genomes Project” (Poznik et al. 2016, Nature Genetics 48:593). From the mitochondrial calls: “Revised MTDNA calls for 1000 Genomes Phase 3”, made from “manually curated fasta sequences” (README of the 2016 release)."
+    "kg_haplogroups": "From the Y-chromosome study: “We report the sequences of 1,244 Y chromosomes randomly ascertained from 26 worldwide populations by the 1000 Genomes Project” (Poznik et al. 2016, Nature Genetics 48:593). From the mitochondrial calls: “Revised MTDNA calls for 1000 Genomes Phase 3”, made from “manually curated fasta sequences” (README of the 2016 release).",
+    "estonian_biocentre": "“For academic research, please find here human DNA sequence and genotype data from recent papers. […] SNP data has been generated with different Illumina genotyping arrays since 2008” (public data page of the Estonian Biocentre, evolbio.ut.ee, which asks to cite the papers)."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -743,7 +750,8 @@
     "hpo": "The signs and symptoms that the Human Phenotype Ontology describes in the diseases of each gene of your results. They describe the disease as seen in the people who have it, not you: a variant does not mean having them or going to have them.",
     "fda_pgx": "The associations between a gene and a medicine that the FDA has evaluated from drug labels: for each one, whether you are in the group of people affected according to what your file says of the gene, and what it means. It is not a recommendation to take a genetic test or to change a treatment.",
     "aadr_haplogroups": "Ancient people of the AADR whose mitochondrial or Y-chromosome haplogroup shares your branch: where and when they lived, their period and their culture, on the globe and in cards. The lower in the tree the branch you share, the more reliable.",
-    "kg_haplogroups": "In which populations of today your haplogroup appears: the people of 1000 Genomes in your own branch, in a neighbouring one or sharing only your main branch, with how often they appear in each population and on the globe."
+    "kg_haplogroups": "In which populations of today your haplogroup appears: the people of 1000 Genomes in your own branch, in a neighbouring one or sharing only your main branch, with how often they appear in each population and on the globe.",
+    "estonian_biocentre": "Your mixture by country and region with the peoples of the Estonian Biocentre added, and the populations most like you."
   },
   "prediction": {
     "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
@@ -2441,7 +2449,8 @@
       "kg": "1000 Genomes: 2,504 people from 26 populations of Africa, the Americas, East Asia, South Asia and Europe, about a hundred each. Native American ancestry is deduced from the four Latin American populations, which are mixtures.",
       "hgdp": "HGDP (Human Genome Diversity Project): 929 whole genomes from 54 populations around the world, many of them indigenous and rare in other references (Basques, Sardinians, Mozabites, Kalash, peoples of Siberia and the Americas). Each has between 6 and 46 people.",
       "sgdp": "SGDP (Simons Genome Diversity Project): 279 public genomes from 130 populations, mostly two people each. Great variety and few people per population: the mixture groups join neighbouring populations, and the resemblance to each population on its own is only a guide.",
-      "ho": "AADR Human Origins: about 6,800 present-day people from some 100 countries, most genotyped with the Human Origins chip and the rest from whole genomes (among them those of 1000 Genomes, HGDP and SGDP). Each mixture component is a country or, where the annotation tells them apart and there are enough people, a region or a people within it. There is nobody from Portugal, Germany, the Netherlands, Sweden and other countries: see the list in “What your file can tell”."
+      "ho": "AADR Human Origins: about 6,800 present-day people from some 100 countries, most genotyped with the Human Origins chip and the rest from whole genomes (among them those of 1000 Genomes, HGDP and SGDP). Each mixture component is a country or, where the annotation tells them apart and there are enough people, a region or a people within it. There is nobody from Portugal, Germany, the Netherlands, Sweden and other countries: see the list in “What your file can tell”.",
+      "ebc": "Estonian Biocentre: about 2,100 present-day people from some 200 populations, published by the Estonian Biocentre (University of Tartu) with the papers of its researchers; many are from peoples the AADR Human Origins set lacks or has few of (Portugal, Germany, Sweden, the Balkans, Greece by region, Russia, the Caucasus, Central and South Asia). If the AADR Human Origins set is installed, this tab uses both together (a person published in both counts once), at the positions both read; if not, only these people, which leaves much of the world without reference. Each mixture component is a country or, with enough people, a region or a people within it."
     },
     "rel_intro": {
       "good": "Components with a clear share (10 % or more) and a narrow interval, and populations with 15 people or more, with enough positions.",
@@ -2970,11 +2979,41 @@
       "MX_pima": "Pima",
       "MX_oaxaca": "Peoples of Oaxaca",
       "MX_native_other": "Other Indigenous peoples",
-      "CO_piapoco": "Piapoco"
+      "CO_piapoco": "Piapoco",
+      "FR_corsica": "Corsica",
+      "GB_wales": "Wales",
+      "GR_crete": "Crete",
+      "SE_saami": "Saami of Sweden",
+      "RU_saami": "Kola Saami",
+      "MD_gagauz": "Gagauz",
+      "AZ_jews": "Mountain Jews",
+      "ET_jews": "Ethiopian Jews (Beta Israel)",
+      "DZ_jews": "Algerian Jews",
+      "IT_jews": "Italian Jews",
+      "FR_jews": "French Jews",
+      "IN_parsi": "Parsis of India",
+      "PK_parsi": "Parsis of Pakistan",
+      "IN_northeast": "Northeast India",
+      "IN_munda": "Munda peoples",
+      "MY_borneo": "Malaysian Borneo (Sabah)"
     },
     "by_zone": "By area (more reliable than each country):",
     "more_groups_one": "and {{count}} more group",
-    "more_groups_other": "and {{count}} more groups"
+    "more_groups_other": "and {{count}} more groups",
+    "ebc": {
+      "joint_title": "Who this reference is made of",
+      "joint_both": "{{aadr}} people of the AADR Human Origins set ({{version}}) and {{ebc}} of the Estonian Biocentre.",
+      "duplicates_one": "{{n}} person of the Estonian Biocentre was already in the AADR and counts once.",
+      "duplicates_other": "{{n}} people of the Estonian Biocentre were already in the AADR and count once.",
+      "no_duplicates": "Nobody is in both.",
+      "joint_alone": "Only the {{ebc}} people of the Estonian Biocentre: the AADR Human Origins set is not installed. Without it, nearly all of Western Europe, Africa and the Americas are missing; download it so that this tab joins both.",
+      "positions_note": "Only the positions both bases read, and where every component has someone with data, are compared: that is why there are fewer than in the AADR Human Origins tab.",
+      "country_people_one": "Of them, {{n}} is from the Estonian Biocentre.",
+      "country_people_other": "Of them, {{n}} are from the Estonian Biocentre.",
+      "country_none": "All of them from the AADR Human Origins set.",
+      "coverage_title": "Reference by country (Estonian Biocentre with the AADR Human Origins set)",
+      "precision_note": "In tests with people of known origin taken out of the reference, adding these peoples raised the share of the person's own country where they bring many people (Greece by region, Estonia, Georgia, Armenia, Bosnia, Ethiopia, India, Laos), and the own country came first a little more often (24 % to 29 % of the people). The new countries with few people of reference (Portugal, Germany, Slovakia, Slovenia, Sweden) are now on the map, but their people still came out spread among better-sampled neighbours (1 to 7 % of their own country): read those countries together with their area."
+    }
   },
   "base_role_ancestry": {
     "imputation_panel": "gives the genotypes of the 2,504 people of 26 populations for your mixture and the most similar populations (1000 Genomes tab).",

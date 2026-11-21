@@ -1461,9 +1461,9 @@ export interface AncestryPopulation {
 }
 
 export interface AncestryReference {
-  /// Database: imputation_panel (1000 Genomes), hgdp, sgdp, aadr_ho.
+  /// Database: imputation_panel (1000 Genomes), hgdp, sgdp, aadr_ho, estonian_biocentre.
   id: string;
-  tab: "kg" | "hgdp" | "sgdp" | "ho";
+  tab: "kg" | "hgdp" | "sgdp" | "ho" | "ebc";
   version: string;
   sites: number;
   deduced_sites: number;
@@ -1476,6 +1476,20 @@ export interface AncestryReference {
   /// left out for having too few people.
   countries?: AncestryCountry[];
   few?: { code: string; country: string; people: number }[];
+  /// Estonian Biocentre (optional): the people of each base it is made of.
+  ebc?: AncestryJoint;
+}
+
+/// The reference with the Estonian Biocentre people: joined with the AADR Human Origins set
+/// when it is installed (`aadr_version`), else alone.
+export interface AncestryJoint {
+  aadr_version?: string;
+  aadr_people: number;
+  ebc_people: number;
+  /// Estonian Biocentre people who are also in the AADR set (counted there).
+  duplicates: number;
+  /// People of the Estonian Biocentre in each country (ISO).
+  by_country: { code: string; people: number }[];
 }
 
 export interface AncestryReport {

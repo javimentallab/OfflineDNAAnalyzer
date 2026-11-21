@@ -31,6 +31,7 @@ pub mod actionability;
 pub mod hpo;
 pub mod medlineplus;
 pub mod kg_haplo;
+pub mod ebc;
 #[cfg(test)]
 mod testserver;
 
