@@ -133,6 +133,15 @@ fn classic_markers_by_position() {
     // A/C at a G/A site fits neither strand: not read.
     assert_eq!(get("hfe_c282y").result, "not_tested");
     assert_eq!(get("lactase").result, "none");
+    // A genotype deduced by imputation (no rsid) is not taken: these results cannot mark it.
+    let mut vs = g.variants.clone();
+    vs.retain(|v| v.pos != 46761055);
+    let mut f2 = g.variants.iter().find(|v| v.pos == 46761055).unwrap().clone();
+    f2.imputed = Some(0.9);
+    vs.push(f2);
+    let imp = Genome::from_variants(g.format, g.build, g.sex, vs);
+    let r = crate::classic::analyse(&imp);
+    assert_eq!(r.iter().find(|c| c.id == "f2_g20210a").unwrap().result, "not_tested");
 }
 
 /// Readings that know only an rsid find an unnamed line at its ClinVar position, never a

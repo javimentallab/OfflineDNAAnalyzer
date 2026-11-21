@@ -126,7 +126,7 @@ pub fn classic_rsids() -> Vec<u32> {
 /// The genotype of a marker and the copies of its allele of interest: by rsid (vendors
 /// report on the plus strand, as the table above) or, when the file does not name the
 /// marker so, at its position on the file's build with alleles that fit (on the other
-/// strand only when the pair is not A/T or C/G).
+/// strand only when the pair is not A/T or C/G) and read, not deduced.
 fn observed(g: &Genome, s: &Site) -> Option<(Genotype, u8)> {
     let alt = Allele::from_seq(s.alt);
     if let Some(v) = g.by_rsid(s.rsid).filter(|v| v.genotype.is_called()) {
@@ -139,7 +139,9 @@ fn observed(g: &Genome, s: &Site) -> Option<(Genotype, u8)> {
         _ => return None,
     };
     let chrom = Chrom::autosome(s.chrom).or((s.chrom == 23).then_some(Chrom::X))?;
-    g.at(chrom, pos).iter().filter(|v| v.genotype.is_called()).find_map(|v| match crate::findings::dosage(v, s.reference, s.alt) {
+    // Only what the file read: these results have no mark for a genotype deduced by
+    // imputation (the deduced lines have no rsid, so they never came in by rsid either).
+    g.at(chrom, pos).iter().filter(|v| v.genotype.is_called() && v.imputed.is_none()).find_map(|v| match crate::findings::dosage(v, s.reference, s.alt) {
         Some((n, _, false)) => Some((v.genotype.clone(), n)),
         _ => None,
     })
