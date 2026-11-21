@@ -570,7 +570,10 @@
     "fda_pgx": "FDA: tabla de asociaciones farmacogenéticas",
     "aadr_haplogroups": "AADR: haplogrupos de personas antiguas",
     "kg_haplogroups": "Haplogrupos de 1000 Genomes (personas actuales)",
-    "estonian_biocentre": "Estonian Biocentre (pueblos actuales)"
+    "estonian_biocentre": "Estonian Biocentre (pueblos actuales)",
+    "blood_groups": "Tabla de grupos sanguíneos",
+    "hirisplex_s": "HIrisPlex-S",
+    "traits_table": "Tabla de rasgos de un gen"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -2068,7 +2071,8 @@
     },
     "base": {
       "hirisplex_s": "HIrisPlex-S, modelos de color de ojos, pelo y piel del Erasmus MC (incluidos en el programa)",
-      "traits_table": "Tabla de rasgos de un gen (incluida en el programa)"
+      "traits_table": "Tabla de rasgos de un gen (incluida en el programa)",
+      "blood_groups": "Tabla de grupos sanguíneos (incluida en el programa)"
     },
     "role": {
       "hirisplex_s": "el color de ojos, de pelo (con su tono) y de piel, con la probabilidad de cada color (pestaña propia).",
@@ -3805,7 +3809,8 @@
       "null_unread": "Tu fichero no tiene rs2814778, la variante que apaga Duffy en los glóbulos rojos, muy frecuente en el África subsahariana: si la llevas, tu Fy(b) no se vería.",
       "phase": "No se sabe en qué cromosoma va cada cambio: se supone el reparto más frecuente.",
       "weak_unread": "Tu fichero no tiene rs1047781, la variante del secretor débil, frecuente en Asia oriental.",
-      "regulatory": "La variante no cambia la proteína, sino la cantidad de enzima: la cantidad de P1 varía mucho incluso entre personas con el mismo genotipo."
+      "regulatory": "La variante no cambia la proteína, sino la cantidad de enzima: la cantidad de P1 varía mucho incluso entre personas con el mismo genotipo.",
+      "incoherent": "Las posiciones no cuadran: tu fichero da el alelo B en más copias de las que deja libres el recuento del O (por ejemplo, dos copias de la deleción del O y además un B). Una de las lecturas está mal; se da por buena la del B, que es una base corriente, y el resto se cuenta como O."
     },
     "missing": "Posiciones que ayudarían y tu fichero no tiene: {{list}}.",
     "level_note": {

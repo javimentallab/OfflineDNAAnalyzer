@@ -1,9 +1,15 @@
 //! Classic markers, read straight from the genotype. Every allele below was checked on
-//! 16-nov-2026 against ClinVar (GRCh37 VCF) or dbSNP, plus strand of GRCh37.
+//! 16-nov-2026 against ClinVar (GRCh37 VCF) or dbSNP, plus strand of GRCh37; the positions
+//! on 21-nov-2026 against the ClinVar tables of the program (GRCh37 and GRCh38) and, for the
+//! two HLA tags that ClinVar lacks, against the GWAS Catalog (GRCh38) and a 23andMe file
+//! (GRCh37).
+//! A marker is looked up by its rsid and, when the file does not name it so, at its position
+//! with alleles that fit: 23andMe gives some clinical positions only with its own codes
+//! (`i3002432` for F2 G20210A) and a VCF may have no ids.
 //! The texts that explain each result live in the interface translations, keyed by `id`
 //! and `result`.
 
-use dna_core::{Allele, Genome, Genotype};
+use dna_core::{Allele, Build, Chrom, Genome, Genotype};
 use serde::Serialize;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
@@ -42,7 +48,7 @@ pub fn interest_allele(rsid: u32) -> Option<&'static str> {
     match rsid {
         429358 => Some("C"),
         7412 => Some("T"),
-        _ => crate::abo::marker(rsid).map(|m| m.allele).or_else(|| SIMPLE.iter().find(|s| s.rsid == rsid).map(|s| s.allele.as_str())),
+        _ => crate::abo::marker(rsid).map(|m| m.allele).or_else(|| SIMPLE.iter().find(|s| s.site.rsid == rsid).map(|s| s.site.alt)),
     }
 }
 
@@ -64,47 +70,79 @@ pub struct ClassicResult {
     pub clinvar: Vec<ClinVarRef>,
 }
 
-/// Simple one-SNP markers: id, gene, rsid, allele of interest, result for 0/1/2 copies.
+/// Where a marker is: rsid, chromosome (23 = X), GRCh37 and GRCh38 positions and the plus
+/// strand alleles; `alt` is the allele of interest.
+#[derive(Clone, Copy)]
+struct Site {
+    rsid: u32,
+    chrom: u8,
+    pos37: u32,
+    pos38: u32,
+    reference: &'static str,
+    alt: &'static str,
+}
+
+const fn site(rsid: u32, chrom: u8, pos37: u32, pos38: u32, reference: &'static str, alt: &'static str) -> Site {
+    Site { rsid, chrom, pos37, pos38, reference, alt }
+}
+
+/// Simple one-SNP markers: id, gene and where it is; the result follows the copies of `alt`.
 struct Simple {
     id: &'static str,
     gene: &'static str,
-    rsid: u32,
-    allele: Allele,
+    site: Site,
 }
 
 const SIMPLE: &[Simple] = &[
-    Simple { id: "f5_leiden", gene: "F5", rsid: 6025, allele: Allele::T },
-    Simple { id: "f2_g20210a", gene: "F2", rsid: 1799963, allele: Allele::A },
-    Simple { id: "hfe_c282y", gene: "HFE", rsid: 1800562, allele: Allele::A },
-    Simple { id: "hfe_h63d", gene: "HFE", rsid: 1799945, allele: Allele::G },
-    Simple { id: "serpina1_z", gene: "SERPINA1", rsid: 28929474, allele: Allele::T },
-    Simple { id: "serpina1_s", gene: "SERPINA1", rsid: 17580, allele: Allele::A },
-    Simple { id: "g6pd_a_minus", gene: "G6PD", rsid: 1050828, allele: Allele::T },
-    Simple { id: "g6pd_mediterranean", gene: "G6PD", rsid: 5030868, allele: Allele::A },
-    Simple { id: "bche_atypical", gene: "BCHE", rsid: 1799807, allele: Allele::C },
-    Simple { id: "bche_k", gene: "BCHE", rsid: 1803274, allele: Allele::T },
+    Simple { id: "f5_leiden", gene: "F5", site: site(6025, 1, 169519049, 169549811, "C", "T") },
+    Simple { id: "f2_g20210a", gene: "F2", site: site(1799963, 11, 46761055, 46739505, "G", "A") },
+    Simple { id: "hfe_c282y", gene: "HFE", site: site(1800562, 6, 26093141, 26092913, "G", "A") },
+    Simple { id: "hfe_h63d", gene: "HFE", site: site(1799945, 6, 26091179, 26090951, "C", "G") },
+    Simple { id: "serpina1_z", gene: "SERPINA1", site: site(28929474, 14, 94844947, 94378610, "C", "T") },
+    Simple { id: "serpina1_s", gene: "SERPINA1", site: site(17580, 14, 94847262, 94380925, "T", "A") },
+    Simple { id: "g6pd_a_minus", gene: "G6PD", site: site(1050828, 23, 153764217, 154536002, "C", "T") },
+    Simple { id: "g6pd_mediterranean", gene: "G6PD", site: site(5030868, 23, 153762634, 154534419, "G", "A") },
+    Simple { id: "bche_atypical", gene: "BCHE", site: site(1799807, 3, 165548529, 165830741, "T", "C") },
+    Simple { id: "bche_k", gene: "BCHE", site: site(1803274, 3, 165491280, 165773492, "C", "T") },
     // Lactase persistence: A = keeps digesting lactose as an adult (European variant).
-    Simple { id: "lactase", gene: "MCM6/LCT", rsid: 4988235, allele: Allele::A },
+    Simple { id: "lactase", gene: "MCM6/LCT", site: site(4988235, 2, 136608646, 135851076, "G", "A") },
     // Coeliac disease tag SNPs (Monsuur et al. 2008): T tags HLA-DQ2.5, C tags HLA-DQ8.
-    Simple { id: "hla_dq2_5", gene: "HLA-DQA1/DQB1", rsid: 2187668, allele: Allele::T },
-    Simple { id: "hla_dq8", gene: "HLA-DQB1", rsid: 7454108, allele: Allele::C },
+    Simple { id: "hla_dq2_5", gene: "HLA-DQA1/DQB1", site: site(2187668, 6, 32605884, 32638107, "C", "T") },
+    Simple { id: "hla_dq8", gene: "HLA-DQB1", site: site(7454108, 6, 32681483, 32713706, "T", "C") },
 ];
+
+/// APOE: ε4 carries C at rs429358; ε2 carries T at rs7412.
+const APOE_E4: Site = site(429358, 19, 45411941, 44908684, "T", "C");
+const APOE_E2: Site = site(7412, 19, 45412079, 44908822, "C", "T");
 
 /// Every rsid used here, so the generic ClinVar list does not repeat them.
 pub fn classic_rsids() -> Vec<u32> {
-    let mut v: Vec<u32> = SIMPLE.iter().map(|s| s.rsid).collect();
-    v.extend([429358, 7412]);
+    let mut v: Vec<u32> = SIMPLE.iter().map(|s| s.site.rsid).collect();
+    v.extend([APOE_E4.rsid, APOE_E2.rsid]);
     v.extend(crate::abo::MARKERS.iter().map(|m| m.rsid));
     v
 }
 
-fn observed(g: &Genome, rs: u32) -> Option<&Genotype> {
-    g.by_rsid(rs).map(|v| &v.genotype).filter(|gt| gt.is_called())
-}
-
-/// Copies of `allele`. Vendors report on the plus strand, as the table above.
-fn copies(gt: &Genotype, allele: &Allele) -> u8 {
-    gt.alleles().iter().filter(|a| **a == allele).count() as u8
+/// The genotype of a marker and the copies of its allele of interest: by rsid (vendors
+/// report on the plus strand, as the table above) or, when the file does not name the
+/// marker so, at its position on the file's build with alleles that fit (on the other
+/// strand only when the pair is not A/T or C/G).
+fn observed(g: &Genome, s: &Site) -> Option<(Genotype, u8)> {
+    let alt = Allele::from_seq(s.alt);
+    if let Some(v) = g.by_rsid(s.rsid).filter(|v| v.genotype.is_called()) {
+        let n = v.genotype.alleles().iter().filter(|a| ***a == alt).count() as u8;
+        return Some((v.genotype.clone(), n));
+    }
+    let pos = match g.build {
+        Build::GRCh37 => s.pos37,
+        Build::GRCh38 => s.pos38,
+        _ => return None,
+    };
+    let chrom = Chrom::autosome(s.chrom).or((s.chrom == 23).then_some(Chrom::X))?;
+    g.at(chrom, pos).iter().filter(|v| v.genotype.is_called()).find_map(|v| match crate::findings::dosage(v, s.reference, s.alt) {
+        Some((n, _, false)) => Some((v.genotype.clone(), n)),
+        _ => None,
+    })
 }
 
 pub fn analyse(g: &Genome) -> Vec<ClassicResult> {
@@ -121,11 +159,11 @@ pub fn analyse(g: &Genome) -> Vec<ClassicResult> {
             missing: vec![],
             clinvar: vec![],
         };
-        match observed(g, s.rsid) {
-            None => r.missing.push(s.rsid),
-            Some(gt) => {
-                let n = copies(gt, &s.allele);
-                r.observed.push(Observed { rsid: s.rsid, genotype: gt.display() });
+        match observed(g, &s.site) {
+            None => r.missing.push(s.site.rsid),
+            Some((gt, n)) => {
+                let gt = &gt;
+                r.observed.push(Observed { rsid: s.site.rsid, genotype: gt.display() });
                 r.copies = Some(n);
                 r.result = match (gt, n) {
                     (Genotype::Haploid(_), 1) => "hemizygous",
@@ -156,18 +194,16 @@ fn apoe(g: &Genome) -> ClassicResult {
         missing: vec![],
         clinvar: vec![],
     };
-    let a = observed(g, 429358);
-    let b = observed(g, 7412);
-    for (rs, gt) in [(429358, a), (7412, b)] {
+    let a = observed(g, &APOE_E4);
+    let b = observed(g, &APOE_E2);
+    for (rs, gt) in [(APOE_E4.rsid, &a), (APOE_E2.rsid, &b)] {
         match gt {
-            Some(gt) => r.observed.push(Observed { rsid: rs, genotype: gt.display() }),
+            Some((gt, _)) => r.observed.push(Observed { rsid: rs, genotype: gt.display() }),
             None => r.missing.push(rs),
         }
     }
-    let (Some(a), Some(b)) = (a, b) else { return r };
+    let (Some((_, n4)), Some((_, n2))) = (a, b) else { return r };
     // ε4 carries C at rs429358; ε2 carries T at rs7412; ε3 has neither.
-    let n4 = copies(a, &Allele::C);
-    let n2 = copies(b, &Allele::T);
     if n4 + n2 > 2 {
         r.result = "unreadable".into();
         r.reliability = Reliability::Poor;

@@ -26,7 +26,17 @@ pub struct Genome {
     pub variants: Vec<Variant>,
     by_rsid: HashMap<u32, usize>,
     pub report: ReadReport,
+    /// The file lists only the differences from the reference (a whole-genome or exome VCF,
+    /// or a gVCF with reference blocks): a position it does not list is the reference.
+    /// False for chips, sequencing reads and VCFs made from a chip, which list the positions
+    /// read, reference ones too (`0/0`): there a position not listed is unknown.
+    pub sparse: bool,
 }
+
+/// Above this share of called records equal to the reference (`0/0`), a VCF lists every
+/// position read (a chip converted to VCF: usually 60-75 %), not only the differences
+/// (a whole-genome VCF: almost none).
+const DENSE_VCF_REFERENCE_SHARE: f64 = 0.10;
 
 #[derive(Debug, Clone, Serialize)]
 pub struct Summary {
@@ -54,7 +64,8 @@ impl Genome {
     }
 
     /// A genome built from variants already placed (imputation output), keeping the
-    /// format and chromosomal sex of the original file.
+    /// format and chromosomal sex of the original file. A VCF is taken as listing only the
+    /// differences; whoever builds it from a file read must copy that file's `sparse`.
     pub fn from_variants(format: Format, build: Build, sex: Sex, mut variants: Vec<Variant>) -> Genome {
         variants.sort_by_key(|v| (v.chrom, v.pos));
         let mut by_rsid = HashMap::with_capacity(variants.len());
@@ -63,7 +74,7 @@ impl Genome {
                 by_rsid.entry(rs).or_insert(i);
             }
         }
-        Genome { format, build, sex, variants, by_rsid, report: ReadReport::default() }
+        Genome { format, build, sex, variants, by_rsid, report: ReadReport::default(), sparse: format == Format::Vcf }
     }
 
     /// The same genome without the genotypes deduced as the reference. The imputation keeps
@@ -73,6 +84,7 @@ impl Genome {
         let variants = self.variants.iter().filter(|v| !v.is_deduced_reference()).cloned().collect();
         let mut g = Genome::from_variants(self.format, self.build, self.sex, variants);
         g.report = self.report.clone();
+        g.sparse = self.sparse;
         g
     }
 
@@ -91,7 +103,8 @@ impl Genome {
                 by_rsid.entry(rs).or_insert(i);
             }
         }
-        let mut g = Genome { format, build: Build::Unknown, sex: Sex::Unknown, variants, by_rsid, report };
+        let sparse = format == Format::Vcf && (report.reference_blocks > 0 || !lists_reference_records(&variants));
+        let mut g = Genome { format, build: Build::Unknown, sex: Sex::Unknown, variants, by_rsid, report, sparse };
         g.build = g.detect_build();
         g.sex = g.infer_sex();
         g
@@ -213,7 +226,25 @@ impl Genome {
             imputed: self.imputed_count(),
             skipped_lines: self.report.skipped,
             multi_sample_vcf: self.report.multi_sample_vcf,
-            sparse: self.format == Format::Vcf,
+            sparse: self.sparse,
         }
     }
+}
+
+/// Whether a VCF lists the positions equal to the reference (`0/0`) as well: more than
+/// `DENSE_VCF_REFERENCE_SHARE` of its called records are.
+fn lists_reference_records(variants: &[Variant]) -> bool {
+    let (mut called, mut reference) = (0usize, 0usize);
+    for v in variants {
+        let Some(r) = v.reference.as_deref() else { continue };
+        let alleles = v.genotype.alleles();
+        if alleles.is_empty() {
+            continue;
+        }
+        called += 1;
+        if alleles.iter().all(|a| a.matches_seq(r)) {
+            reference += 1;
+        }
+    }
+    called > 0 && reference as f64 > called as f64 * DENSE_VCF_REFERENCE_SHARE
 }

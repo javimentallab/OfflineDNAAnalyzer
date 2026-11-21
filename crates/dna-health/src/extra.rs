@@ -14,12 +14,23 @@ use std::collections::{HashMap, HashSet};
 #[derive(Default)]
 pub struct Frequencies {
     pub map: HashMap<(u8, u32, u8), (f32, &'static str)>,
+    /// The reference base of each entry of `map`.
+    reference: HashMap<(u8, u32, u8), u8>,
 }
 
 impl Frequencies {
     pub fn get(&self, chrom: u8, pos: u32, alt: &str) -> Option<(f32, &'static str)> {
         let a = dna_db::postable::base_code(alt)?;
         self.map.get(&(chrom, pos, a)).copied()
+    }
+
+    /// For a single-base change written the other way round in the table (its reference is
+    /// `alt`, its alternative `reference`: GRCh38 changed the reference base there), the
+    /// frequency of `alt`.
+    fn get_swapped(&self, chrom: u8, pos: u32, reference: &str, alt: &str) -> Option<(f32, &'static str)> {
+        let (r, a) = (dna_db::postable::base_code(reference)?, dna_db::postable::base_code(alt)?);
+        let (f, src) = self.map.get(&(chrom, pos, r)).copied()?;
+        (self.reference.get(&(chrom, pos, r)) == Some(&a)).then_some((1.0 - f, src))
     }
 }
 
@@ -36,14 +47,54 @@ pub fn frequencies(store: &Store, wanted: &[(u8, u32)]) -> Frequencies {
     for r in lookup(store, "thousand_genomes", wanted) {
         if r.values[0].is_finite() {
             f.map.insert((r.chrom, r.pos, r.alt), (r.values[0], "1000 Genomes"));
+            f.reference.insert((r.chrom, r.pos, r.alt), r.reference);
         }
     }
     for r in lookup(store, "gnomad_exomes", wanted) {
         if r.values[0].is_finite() {
             f.map.insert((r.chrom, r.pos, r.alt), (r.values[0], "gnomAD"));
+            f.reference.insert((r.chrom, r.pos, r.alt), r.reference);
         }
     }
     f
+}
+
+/// Better frequencies for ClinVar rows on `build`, from gnomAD or 1000 Genomes (see
+/// `frequencies`). Both tables are on GRCh37: the rows of a GRCh38 ClinVar are looked up at
+/// their GRCh37 position, moved with the UCSC chain (`liftover_grch38`; same-strand blocks
+/// only, so the alleles do not change). Rows without a frequency there keep ClinVar's.
+pub fn set_clinvar_frequencies(store: &Store, build: Build, rows: Vec<&mut crate::findings::ClinVarRow>) {
+    let lift = match build {
+        Build::GRCh37 => None,
+        Build::GRCh38 => match store.open("liftover_grch38").ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok()) {
+            Some(l) => Some(l),
+            None => return,
+        },
+        _ => return,
+    };
+    let at37: Vec<Option<(u8, u32)>> = rows
+        .iter()
+        .map(|r| match &lift {
+            Some(l) => l.map(r.chrom, r.pos),
+            None => Some((r.chrom, r.pos)),
+        })
+        .collect();
+    let mut wanted: Vec<(u8, u32)> = at37.iter().flatten().copied().collect();
+    wanted.sort();
+    wanted.dedup();
+    let freqs = frequencies(store, &wanted);
+    if freqs.map.is_empty() {
+        return;
+    }
+    let lifted = lift.is_some();
+    for (r, p) in rows.into_iter().zip(at37) {
+        let Some((c, pos)) = p else { continue };
+        let found = freqs.get(c, pos, &r.alternate).or_else(|| if lifted { freqs.get_swapped(c, pos, &r.reference, &r.alternate) } else { None });
+        if let Some((f, src)) = found {
+            r.af = Some(f as f64);
+            r.af_source = Some(src);
+        }
+    }
 }
 
 /// Where each called single-base variant of the file sits on `build`: directly when the

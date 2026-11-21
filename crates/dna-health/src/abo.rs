@@ -32,11 +32,12 @@
 //!
 //! Reliability: good only for group O with two copies of the deletion read from the file;
 //! A, B, AB, an O through ABO*O.02, a position taken from the VCF reference or a genotype
-//! deduced by imputation give fair; the tag rs505922 gives poor.
+//! deduced by imputation give fair; the tag rs505922 gives poor, and so does a B read where
+//! the O count leaves no room for it (`incoherent`: the B read is kept).
 
 use crate::classic::{Observed, Reliability};
 use crate::findings::dosage;
-use dna_core::{Allele, Build, Chrom, Format, Genome, Variant};
+use dna_core::{Allele, Build, Chrom, Genome, Variant};
 use serde::Serialize;
 
 /// One position of ABO.
@@ -103,7 +104,8 @@ pub struct AboCall {
     pub reads: Vec<MarkerRead>,
     /// Markers that were needed and the file does not have.
     pub missing: Vec<u32>,
-    /// `tag`, `indel_unreadable`, `o2`, `b_alt`, `deduced`, `assumed_reference`.
+    /// `tag`, `indel_unreadable`, `o2`, `b_alt`, `deduced`, `assumed_reference`, `incoherent`
+    /// (the O count and the B read cannot both be right).
     pub reasons: Vec<&'static str>,
 }
 
@@ -139,11 +141,12 @@ fn lines<'a>(g: &'a Genome, m: &Marker) -> Vec<(&'a Variant, bool)> {
     out
 }
 
-/// Nothing at all at the position of a VCF of known build: the reference is assumed, as the
-/// rest of the program does with VCFs that list only differences.
+/// Nothing at all at the position of a VCF of known build that lists only the differences
+/// (`Genome::sparse`): the reference is assumed, as the rest of the program does. Not in a
+/// VCF made from a chip, which lists the reference positions too.
 fn assumed_reference(g: &Genome, m: &Marker) -> bool {
     let chrom = Chrom::autosome(CHROM).expect("chromosome 9");
-    g.format == Format::Vcf && g.by_rsid(m.rsid).is_none() && position(g, m).is_some_and(|p| g.at(chrom, p).is_empty())
+    g.sparse && g.by_rsid(m.rsid).is_none() && position(g, m).is_some_and(|p| g.at(chrom, p).is_empty())
 }
 
 /// Copies of the O deletion.
@@ -250,8 +253,20 @@ pub fn call(g: &Genome) -> AboCall {
         used.push(b.clone());
     }
     c.o = n_o;
-    c.b = b.as_ref().and_then(|b| b.copies).unwrap_or(0).min(non_o);
-    c.a = non_o - c.b;
+    let b_read = b.as_ref().and_then(|b| b.copies).unwrap_or(0).min(2);
+    if b_read > non_o {
+        // More copies of B than the O count leaves room for (two copies of the deletion and
+        // a B read, say): one of the readings is wrong. The B marker is a plain base; the O
+        // count comes from an indel call, a tag or an assumed reference, which fail more
+        // often. The B read is kept, the rest is O, and the call is poor.
+        c.reasons.push("incoherent");
+        c.b = b_read;
+        c.o = 2 - b_read;
+        c.a = 0;
+    } else {
+        c.b = b_read;
+        c.a = non_o - c.b;
+    }
     c.result = match (c.a, c.b) {
         (0, 0) => "o",
         (_, 0) => "a",
@@ -267,7 +282,7 @@ pub fn call(g: &Genome) -> AboCall {
     if used.iter().any(|r| r.imputed) {
         c.reasons.push("deduced");
     }
-    c.reliability = if c.reasons.contains(&"tag") {
+    c.reliability = if c.reasons.iter().any(|r| matches!(*r, "tag" | "incoherent")) {
         Reliability::Poor
     } else if c.result == "o" && deletion_o == 2 && !c.reasons.iter().any(|r| matches!(*r, "deduced" | "assumed_reference" | "o2")) {
         Reliability::Good

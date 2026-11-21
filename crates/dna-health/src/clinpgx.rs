@@ -8,6 +8,7 @@
 
 use crate::classic::Reliability;
 use crate::cpic::GeneCall;
+use crate::rsid_sites::RsidSites;
 use dna_core::{Allele, Genome, Genotype};
 use dna_db::Store;
 use serde::Serialize;
@@ -133,6 +134,7 @@ struct Row {
 pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> ClinPgxResult {
     let Some(c) = store.open("clinpgx_clinical").ok().flatten() else { return ClinPgxResult::default() };
     let trs = translations(lang);
+    let sites = RsidSites::new(store, g.build);
     let mut rows: HashMap<String, Vec<Row>> = HashMap::new();
     if let Ok(mut st) = c.prepare("SELECT id, genotype, text, function FROM allele") {
         let it = st.query_map([], |r| {
@@ -180,7 +182,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Cli
             if snv.is_empty() {
                 continue;
             }
-            let Some(v) = g.by_rsid(rs) else { continue };
+            let Some(v) = sites.find(g, rs) else { continue };
             let mine: String = match &v.genotype {
                 Genotype::Diploid(a, b) => match (base(a), base(b)) {
                     (Some(x), Some(y)) => [x, y].iter().collect(),

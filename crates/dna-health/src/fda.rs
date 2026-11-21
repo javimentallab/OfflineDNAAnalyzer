@@ -14,6 +14,7 @@
 
 use crate::classic::Reliability;
 use crate::cpic::{CallNote, GeneCall};
+use crate::rsid_sites::RsidSites;
 use dna_core::{Genome, Genotype};
 use dna_db::Store;
 use serde::Serialize;
@@ -208,8 +209,8 @@ fn section_reliability(section: u8) -> Reliability {
 
 /// Copies of the alternative allele, the genotype as the file gives it, and how far to
 /// trust it (imputed: poor; read on the other strand: fair).
-fn read_snp(g: &Genome, snp: Snp) -> Option<(u8, String, Reliability, bool)> {
-    let v = g.by_rsid(snp.rs).filter(|v| v.genotype.is_called())?;
+fn read_snp(g: &Genome, sites: &RsidSites, snp: Snp) -> Option<(u8, String, Reliability, bool)> {
+    let v = sites.find(g, snp.rs).filter(|v| v.genotype.is_called())?;
     let (n, flipped, _) = crate::findings::dosage(v, snp.reference, snp.alt)?;
     // A haploid call (mitochondria) with the alternative allele counts as two copies.
     let n = if matches!(v.genotype, Genotype::Haploid(_)) { n * 2 } else { n };
@@ -225,16 +226,16 @@ enum GeneOutcome {
     NotRead,
 }
 
-fn gene_outcome(g: &Genome, gene: &str, subgroup: &str, call: Option<&GeneCall>) -> GeneOutcome {
+fn gene_outcome(g: &Genome, sites: &RsidSites, gene: &str, subgroup: &str, call: Option<&GeneCall>) -> GeneOutcome {
     let w = want(gene, subgroup);
     if let Some((snp, counts)) = &w.snp {
-        return match read_snp(g, *snp) {
+        return match read_snp(g, sites, *snp) {
             Some((n, value, rel, imp)) => GeneOutcome::Read(counts.contains(&n), FdaReading { gene: gene.to_string(), phenotype: None, value }, rel, imp),
             None => GeneOutcome::NotRead,
         };
     }
     if w.apoe44 {
-        let (Some(a), Some(b)) = (read_snp(g, APOE_429358), read_snp(g, APOE_7412)) else { return GeneOutcome::NotRead };
+        let (Some(a), Some(b)) = (read_snp(g, sites, APOE_429358), read_snp(g, sites, APOE_7412)) else { return GeneOutcome::NotRead };
         // ε4 carries C at rs429358 and C (the reference) at rs7412.
         let hit = a.0 == 2 && b.0 == 0;
         return GeneOutcome::Read(hit, FdaReading { gene: gene.to_string(), phenotype: None, value: format!("{} · {}", a.1, b.1) }, worse(a.2, b.2), a.3 || b.3);
@@ -302,6 +303,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Fda
     let Some(c) = store.open("fda_pgx").ok().flatten() else { return FdaResult::default() };
     let trs = translations(lang);
     let by_gene: HashMap<&str, &GeneCall> = calls.iter().map(|c| (c.gene.as_str(), c)).collect();
+    let sites = RsidSites::new(store, g.build);
     let rows: Vec<(u8, String, String, String, String)> = c
         .prepare("SELECT section, drug, gene, subgroup, description FROM assoc")
         .and_then(|mut st| st.query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))).map(|it| it.flatten().collect()))
@@ -317,7 +319,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Fda
         let mut imputed = false;
         let mut all_read = true;
         for gene in &genes {
-            match gene_outcome(g, gene, subgroup, by_gene.get(gene.as_str()).copied()) {
+            match gene_outcome(g, &sites, gene, subgroup, by_gene.get(gene.as_str()).copied()) {
                 GeneOutcome::Read(true, reading, r, imp) => {
                     hit_readings.push(reading);
                     rel = worse(rel, r);
@@ -418,31 +420,31 @@ mod tests {
         let pm = call("CYP2C19", &["*2", "*2"], "Poor Metabolizer", vec![]);
         let nm = call("CYP2C19", &["*1", "*1"], "Normal Metabolizer", vec![]);
         let hit = |o: GeneOutcome| matches!(o, GeneOutcome::Read(true, ..));
-        assert!(hit(gene_outcome(&g, "CYP2C19", "intermediate or poor metabolizers", Some(&pm))));
-        assert!(!hit(gene_outcome(&g, "CYP2C19", "intermediate or poor metabolizers", Some(&nm))));
+        assert!(hit(gene_outcome(&g, &RsidSites::default(), "CYP2C19", "intermediate or poor metabolizers", Some(&pm))));
+        assert!(!hit(gene_outcome(&g, &RsidSites::default(), "CYP2C19", "intermediate or poor metabolizers", Some(&nm))));
         // Carriers of *3 are in the group whatever their phenotype.
         let im3 = call("CYP2C9", &["*1", "*3"], "Intermediate Metabolizer", vec![]);
-        assert!(hit(gene_outcome(&g, "CYP2C9", "poor metabolizers or *3 carriers", Some(&im3))));
-        assert!(!hit(gene_outcome(&g, "CYP2C9", "*3/*3 (poor metabolizers)", Some(&call("CYP2C9", &["*2", "*3"], "Poor Metabolizer", vec![])))));
+        assert!(hit(gene_outcome(&g, &RsidSites::default(), "CYP2C9", "poor metabolizers or *3 carriers", Some(&im3))));
+        assert!(!hit(gene_outcome(&g, &RsidSites::default(), "CYP2C9", "*3/*3 (poor metabolizers)", Some(&call("CYP2C9", &["*2", "*3"], "Poor Metabolizer", vec![])))));
         // UGT1A1*28 cannot be seen: the group alone, with doubts.
         let ugt = call("UGT1A1", &["*80", "*80"], "Poor Metabolizer", vec![CallNote::UnseenAlleleTypes]);
-        match gene_outcome(&g, "UGT1A1", "*28/*28 (poor metabolizers)", Some(&ugt)) {
+        match gene_outcome(&g, &RsidSites::default(), "UGT1A1", "*28/*28 (poor metabolizers)", Some(&ugt)) {
             GeneOutcome::Read(true, _, r, _) => assert_eq!(r, Reliability::Fair),
             _ => panic!("UGT1A1 should match"),
         }
         let ugt = call("UGT1A1", &["*80+*28", "*80+*28"], "Poor Metabolizer", vec![]);
-        assert!(hit(gene_outcome(&g, "UGT1A1", "*28/*28 (poor metabolizers)", Some(&ugt))));
+        assert!(hit(gene_outcome(&g, &RsidSites::default(), "UGT1A1", "*28/*28 (poor metabolizers)", Some(&ugt))));
         // By rsid.
-        assert!(hit(gene_outcome(&g, "SLCO1B1", "521 TC or 521 CC (intermediate or poor function transporters)", None)));
-        assert!(!hit(gene_outcome(&g, "SLCO1B1", "521 CC (poor function transporters)", None)));
-        assert!(!hit(gene_outcome(&g, "VKORC1", "-1639G>A variant carriers", None)));
-        assert!(!hit(gene_outcome(&g, "ALDH2", "*2 carriers", None)));
-        assert!(hit(gene_outcome(&g, "APOE", "ε4/ε4 (ε4 homozygotes)", None)));
-        assert!(matches!(gene_outcome(&g, "CYP4F2", "V433M variant carriers", None), GeneOutcome::NotRead));
+        assert!(hit(gene_outcome(&g, &RsidSites::default(), "SLCO1B1", "521 TC or 521 CC (intermediate or poor function transporters)", None)));
+        assert!(!hit(gene_outcome(&g, &RsidSites::default(), "SLCO1B1", "521 CC (poor function transporters)", None)));
+        assert!(!hit(gene_outcome(&g, &RsidSites::default(), "VKORC1", "-1639G>A variant carriers", None)));
+        assert!(!hit(gene_outcome(&g, &RsidSites::default(), "ALDH2", "*2 carriers", None)));
+        assert!(hit(gene_outcome(&g, &RsidSites::default(), "APOE", "ε4/ε4 (ε4 homozygotes)", None)));
+        assert!(matches!(gene_outcome(&g, &RsidSites::default(), "CYP4F2", "V433M variant carriers", None), GeneOutcome::NotRead));
         // What a chip cannot read.
-        assert!(matches!(gene_outcome(&g, "HLA-B", "*57:01 allele positive", None), GeneOutcome::Unreadable));
-        assert!(matches!(gene_outcome(&g, "CYP2D6", "poor metabolizers", None), GeneOutcome::Unreadable));
-        assert!(matches!(gene_outcome(&g, "NAT2", "poor metabolizers", None), GeneOutcome::NotRead));
+        assert!(matches!(gene_outcome(&g, &RsidSites::default(), "HLA-B", "*57:01 allele positive", None), GeneOutcome::Unreadable));
+        assert!(matches!(gene_outcome(&g, &RsidSites::default(), "CYP2D6", "poor metabolizers", None), GeneOutcome::Unreadable));
+        assert!(matches!(gene_outcome(&g, &RsidSites::default(), "NAT2", "poor metabolizers", None), GeneOutcome::NotRead));
     }
 
     #[test]

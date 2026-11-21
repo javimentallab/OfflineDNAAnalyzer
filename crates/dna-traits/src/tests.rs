@@ -298,6 +298,18 @@ fn sparse_vcf_absent_means_reference() {
     assert!(p.skin.unwrap().reasons.contains(&"assumed_reference"));
 }
 
+/// A VCF made from a chip lists its `0/0` positions too: one it lacks is unknown.
+#[test]
+fn vcf_from_a_chip_absent_is_unknown() {
+    let mut g = Genome::from_variants(Format::Vcf, Build::GRCh37, Sex::Unknown, vec![v(12913832, 15, 28365618, "GG")]);
+    g.sparse = false;
+    let (r, missing) = table::analyse(&g);
+    assert!(r.iter().all(|t| t.id != "lactase_lct"));
+    assert!(missing.contains(&"lactase_lct"));
+    let p = hirisplex::analyse(&g);
+    assert!(p.skin.is_none());
+}
+
 #[test]
 fn every_table_snp_is_consistent() {
     for t in table::TRAITS {

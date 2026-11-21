@@ -20,9 +20,10 @@ pub mod medline;
 pub mod phenotypes;
 pub mod fda;
 pub mod seq_sites;
+pub mod rsid_sites;
 
 use classic::ClassicResult;
-use dna_core::{Build, Format, Genome};
+use dna_core::{Build, Genome};
 use dna_db::{catalog::ACMG_SF_V3_3, Store};
 use findings::{ClinVarRow, Coverage, Curation, Finding, Inheritance, MatchOptions};
 use names::Namer;
@@ -46,7 +47,8 @@ pub struct HealthReport {
     pub matched_by_rsid: bool,
     /// The file is a chip (not sequencing): rare findings are often false.
     pub chip: bool,
-    /// VCF lists only differences: a position that is not there is unknown.
+    /// A VCF that lists only differences (`Genome::sparse`): a position that is not there is
+    /// probably the reference, but cannot be told from a position not read.
     pub sparse: bool,
     pub findings: Vec<Finding>,
     pub classic: Vec<ClassicResult>,
@@ -192,22 +194,10 @@ pub(crate) fn load_clinvar_rows(conn: &rusqlite::Connection, store: &Store, db_b
             })
         })?
         .collect::<Result<_, _>>()?;
-    // Better frequencies from gnomAD or 1000 Genomes (both on GRCh37).
+    // Better frequencies from gnomAD or 1000 Genomes (both on GRCh37; a GRCh38 ClinVar is
+    // looked up there through the UCSC chain).
     let mut rows: Vec<ClinVarRow> = rows;
-    if db_build == Build::GRCh37 {
-        let mut wanted: Vec<(u8, u32)> = rows.iter().map(|r| (r.chrom, r.pos)).collect();
-        wanted.sort();
-        wanted.dedup();
-        let freqs = extra::frequencies(store, &wanted);
-        if !freqs.map.is_empty() {
-            for r in &mut rows {
-                if let Some((f, src)) = freqs.get(r.chrom, r.pos, &r.alternate) {
-                    r.af = Some(f as f64);
-                    r.af_source = Some(src);
-                }
-            }
-        }
-    }
+    extra::set_clinvar_frequencies(store, db_build, rows.iter_mut().collect());
     Ok(rows)
 }
 
@@ -313,7 +303,8 @@ fn health_rest(
     }
     match g.build {
         Build::GRCh36 => extras.push("liftover_grch36".into()),
-        Build::GRCh38 if db_build == Build::GRCh37 => extras.push("liftover_grch38".into()),
+        // Also with ClinVar GRCh38: the frequencies of gnomAD and 1000 Genomes are on GRCh37.
+        Build::GRCh38 => extras.push("liftover_grch38".into()),
         _ => {}
     }
     for extra in extras.iter().map(String::as_str) {
@@ -339,7 +330,7 @@ fn health_rest(
         clingen_version: store.installed("clingen_validity").map(|i| i.version),
         matched_by_rsid: g.build != db_build,
         chip: g.format.is_chip(),
-        sparse: g.format == Format::Vcf,
+        sparse: g.sparse,
         findings,
         classic,
         coverage,

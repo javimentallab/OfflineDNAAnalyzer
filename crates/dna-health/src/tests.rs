@@ -118,6 +118,68 @@ rs8176719\t9\t136132909\tDI\nrs8176746\t9\t136131322\tGT\nrs1050828\tX\t15376421
     assert_eq!(get("hfe_c282y").missing, vec![1800562]);
 }
 
+/// 23andMe gives some clinical positions only with its own codes (`i3002432` is F2
+/// G20210A): the marker is found at its position when the alleles fit.
+#[test]
+fn classic_markers_by_position() {
+    let g = genome(&format!(
+        "{HEAD}rs429358\t19\t45411941\tTT\ni3002432\t11\t46761055\tGA\ni3000001\t6\t26093141\tAC\nrs4988235\t2\t136608646\tGG\n"
+    ));
+    let r = crate::classic::analyse(&g);
+    let get = |id: &str| r.iter().find(|c| c.id == id).unwrap();
+    let f2 = get("f2_g20210a");
+    assert_eq!(f2.result, "heterozygous");
+    assert_eq!(f2.observed[0].rsid, 1799963);
+    // A/C at a G/A site fits neither strand: not read.
+    assert_eq!(get("hfe_c282y").result, "not_tested");
+    assert_eq!(get("lactase").result, "none");
+}
+
+/// Readings that know only an rsid find an unnamed line at its ClinVar position, never a
+/// line named after another variant.
+#[test]
+fn rsid_found_at_its_position() {
+    let (_d, store) = store_with(CV, "");
+    let g = genome(&format!("{HEAD}rs429358\t19\t45411941\tTT\ni3000001\t2\t6000\tAG\nrs999\t7\t1000\tGA\n"));
+    let sites = crate::rsid_sites::RsidSites::new(&store, g.build);
+    assert_eq!(sites.find(&g, 666).map(|v| v.pos), Some(6000));
+    assert!(sites.find(&g, 111).is_none(), "the line at 7:1000 is rs999");
+    assert!(crate::rsid_sites::RsidSites::default().find(&g, 666).is_none());
+}
+
+/// Two copies of the O deletion and a B allele cannot both be right: never O/O.
+#[test]
+fn abo_incoherent_reads() {
+    let g = genome(&format!("{HEAD}rs429358\t19\t45411941\tTT\nrs8176719\t9\t136132909\tDD\nrs8176746\t9\t136131322\tGT\n"));
+    let c = crate::abo::call(&g);
+    assert_eq!(c.result, "b");
+    assert_eq!((c.o, c.a, c.b), (1, 0, 1));
+    assert_eq!(c.reliability, Reliability::Poor);
+    assert!(c.reasons.contains(&"incoherent"));
+}
+
+/// A VCF made from a chip lists its `0/0` positions: one it lacks is unknown, not the
+/// reference (the O deletion of GRCh37). A VCF of differences only assumes the reference.
+#[test]
+fn abo_vcf_from_a_chip_does_not_assume_the_reference() {
+    let mut vcf = String::from("##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS1\n");
+    vcf.push_str("1\t1000\trs1\tA\tG\t.\tPASS\t.\tGT\t0/0\n1\t1001\trs2\tA\tG\t.\tPASS\t.\tGT\t0/0\n");
+    vcf.push_str("9\t136131322\trs8176746\tG\tT\t.\tPASS\t.\tGT\t0/1\n19\t45411941\trs429358\tT\tC\t.\tPASS\t.\tGT\t0/0\n");
+    let dense = genome(&vcf);
+    assert!(!dense.sparse);
+    let c = crate::abo::call(&dense);
+    assert_eq!(c.result, "not_tested");
+    assert!(c.missing.contains(&8176719));
+    // The same with only the differences: the deletion is the reference (O), the B read
+    // leaves room for one copy only.
+    let only_diff = genome(&vcf.lines().filter(|l| !l.ends_with("0/0")).collect::<Vec<_>>().join("\n").replace("##fileformat=VCFv4.2\n", "##fileformat=VCFv4.2\n##reference=GRCh37\n"));
+    assert_eq!(only_diff.build, dna_core::Build::GRCh37);
+    assert!(only_diff.sparse);
+    let c = crate::abo::call(&only_diff);
+    assert_eq!(c.result, "b");
+    assert!(c.reasons.contains(&"incoherent") && c.reasons.contains(&"assumed_reference"));
+}
+
 #[test]
 fn alphamissense_predictions_in_disease_genes() {
     let (_d, store) = store_with(CV, CG);

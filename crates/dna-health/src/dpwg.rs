@@ -5,6 +5,7 @@
 
 use crate::classic::Reliability;
 use crate::cpic::GeneCall;
+use crate::rsid_sites::RsidSites;
 use dna_core::{Allele, Genome, Genotype};
 use dna_db::Store;
 use serde::Serialize;
@@ -186,6 +187,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
     let Some(c) = store.open("dpwg").ok().flatten() else { return DpwgResult::default() };
     let trs = translations(lang);
     let by_gene: HashMap<&str, &GeneCall> = calls.iter().map(|c| (c.gene.as_str(), c)).collect();
+    let sites = RsidSites::new(store, g.build);
     let guidelines: Vec<(String, String, String, String)> = c
         .prepare("SELECT id, url, genes, drugs FROM guideline")
         .and_then(|mut st| {
@@ -243,7 +245,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
                     let mine: f64 = c.activity_score.as_deref()?.parse().ok()?;
                     ((mine - v).abs() < 0.01).then(|| (c.diplotype.clone().unwrap_or_default(), c.reliability, false))
                 }),
-                Cond::Geno(rs, want) => g.by_rsid(*rs).and_then(|v| {
+                Cond::Geno(rs, want) => sites.find(g, *rs).and_then(|v| {
                     readable = true;
                     let mine: String = match &v.genotype {
                         Genotype::Diploid(a, b) => [base(a)?, base(b)?].iter().collect(),

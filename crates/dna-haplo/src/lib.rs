@@ -16,7 +16,7 @@ pub mod tree;
 pub mod seq_sites;
 pub mod y;
 
-use dna_core::{Allele, Build, Chrom, Format, Genome, Genotype, Sex};
+use dna_core::{Allele, Build, Chrom, Genome, Genotype, Sex};
 use dna_db::Store;
 use serde::Serialize;
 
@@ -347,15 +347,16 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HaploReport, Hap
     let mt_tree = mt::MtTree::load(&conn)?;
     let (mut mt_calls, yoruba) = mt_tree.renumber(read_calls);
     coverage.mt_yoruba = yoruba;
-    // A VCF lists only the differences from the reference: where it has mitochondrial
-    // records, an unlisted position of the tree reads as the rCRS.
-    if g.format == Format::Vcf && !mt_calls.is_empty() {
+    // A VCF that lists only the differences from the reference (whole genome): where it has
+    // mitochondrial records, an unlisted position of the tree reads as the rCRS. Not a VCF
+    // made from a chip, which lists the positions read (the rCRS ones too) and nothing else.
+    if g.sparse && !mt_calls.is_empty() {
         for (p, b) in mt_tree.rcrs() {
             mt_calls.entry(p).or_insert(b);
         }
-    } else if !g.format.is_sequencing() {
-        // Sequencing reads (BAM, CRAM, mitochondrial FASTA) are always on the forward
-        // strand: only chips can have it turned.
+    } else if g.format.is_chip() {
+        // A VCF and sequencing reads (BAM, CRAM, mitochondrial FASTA) are always on the
+        // forward strand: only chips can have it turned.
         coverage.mt_turned = mt_tree.resolve_strand(&mut mt_calls);
     }
     let mut mt = mt::analyse(&mt_tree, &mt_calls, &origins);

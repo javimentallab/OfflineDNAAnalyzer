@@ -101,6 +101,26 @@ chr2\t7000\t.\tC\tG\t50\tPASS\t.\tGT\t./.\n";
     assert!(g.summary().sparse);
 }
 
+/// A VCF made from a chip lists the positions equal to the reference too (`0/0`): a position
+/// it does not list is unknown, not the reference.
+#[test]
+fn vcf_from_a_chip_is_not_sparse() {
+    let mut t = String::from("##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS1\n");
+    for i in 0..10u32 {
+        let gt = if i < 7 { "0/0" } else { "0/1" };
+        t.push_str(&format!("1\t{}\trs{}\tA\tG\t.\tPASS\t.\tGT\t{gt}\n", 1000 + i, 100 + i));
+    }
+    let g = genome(&t);
+    assert!(!g.sparse);
+    assert!(!g.summary().sparse);
+    // Whole-genome VCF: only differences.
+    let wgs = t.replace("0/0", "1/1");
+    assert!(genome(&wgs).sparse);
+    // gVCF: reference blocks plus a few 0/0 sites.
+    let gvcf = format!("{t}1\t5000\t.\tA\t<NON_REF>\t.\t.\tEND=5100\tGT\t0/0\n");
+    assert!(genome(&gvcf).sparse);
+}
+
 #[test]
 fn reads_gzip_and_zip() {
     use flate2::{write::GzEncoder, Compression};

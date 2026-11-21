@@ -570,7 +570,10 @@
     "fda_pgx": "FDA: Table of Pharmacogenetic Associations",
     "aadr_haplogroups": "AADR: haplogroups of ancient people",
     "kg_haplogroups": "1000 Genomes haplogroups (present-day people)",
-    "estonian_biocentre": "Estonian Biocentre (present-day peoples)"
+    "estonian_biocentre": "Estonian Biocentre (present-day peoples)",
+    "blood_groups": "Blood group table",
+    "hirisplex_s": "HIrisPlex-S",
+    "traits_table": "Single-gene traits table"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -2068,7 +2071,8 @@
     },
     "base": {
       "hirisplex_s": "HIrisPlex-S eye, hair and skin colour models of Erasmus MC (included in the program)",
-      "traits_table": "Single-gene traits table (included in the program)"
+      "traits_table": "Single-gene traits table (included in the program)",
+      "blood_groups": "Blood group table (included in the program)"
     },
     "role": {
       "hirisplex_s": "eye colour, hair colour (with its shade) and skin colour, with the probability of each colour (own tab).",
@@ -3805,7 +3809,8 @@
       "null_unread": "Your file lacks rs2814778, the variant that switches Duffy off in red cells, very common in sub-Saharan Africa: if you carry it, your Fy(b) would not be seen.",
       "phase": "Which chromosome carries each change is unknown: the most common arrangement is assumed.",
       "weak_unread": "Your file lacks rs1047781, the weak secretor variant, common in East Asia.",
-      "regulatory": "The variant does not change the protein but the amount of enzyme: the amount of P1 varies a lot even between people with the same genotype."
+      "regulatory": "The variant does not change the protein but the amount of enzyme: the amount of P1 varies a lot even between people with the same genotype.",
+      "incoherent": "The positions do not fit together: your file gives the B allele in more copies than the O count leaves free (for example, two copies of the O deletion and a B as well). One of the readings is wrong; the B one, an ordinary base, is taken as right and the rest is counted as O."
     },
     "missing": "Positions that would help and your file lacks: {{list}}.",
     "level_note": {

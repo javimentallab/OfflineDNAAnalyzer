@@ -125,21 +125,10 @@ fn rows(c: &Connection, previous: bool) -> rusqlite::Result<Vec<ClinVarRow>> {
     Ok(out)
 }
 
-/// Same frequencies as Health (gnomAD, then 1000 Genomes), so the reliability matches.
-fn better_frequencies(store: &Store, a: &mut [ClinVarRow], b: &mut [ClinVarRow]) {
-    let mut wanted: Vec<(u8, u32)> = a.iter().chain(b.iter()).map(|r| (r.chrom, r.pos)).collect();
-    wanted.sort();
-    wanted.dedup();
-    let f = dna_health::extra::frequencies(store, &wanted);
-    if f.map.is_empty() {
-        return;
-    }
-    for r in a.iter_mut().chain(b.iter_mut()) {
-        if let Some((x, src)) = f.get(r.chrom, r.pos, &r.alternate) {
-            r.af = Some(x as f64);
-            r.af_source = Some(src);
-        }
-    }
+/// Same frequencies as Health (gnomAD, then 1000 Genomes, on GRCh37), so the reliability
+/// matches.
+fn better_frequencies(store: &Store, build: Build, a: &mut [ClinVarRow], b: &mut [ClinVarRow]) {
+    dna_health::extra::set_clinvar_frequencies(store, build, a.iter_mut().chain(b.iter_mut()).collect());
 }
 
 fn matched(g: &Genome, rows: Vec<ClinVarRow>, namer: &Namer, db_build: Build) -> Vec<Finding> {
@@ -203,9 +192,7 @@ pub fn changes(g: &Genome, store: &Store, lang: &str) -> rusqlite::Result<Clinva
     out.available = true;
     let mut new_rows = rows(&cur, false)?;
     let mut old_rows = rows(&prev, true)?;
-    if db_build == Build::GRCh37 {
-        better_frequencies(store, &mut new_rows, &mut old_rows);
-    }
+    better_frequencies(store, db_build, &mut new_rows, &mut old_rows);
     let gone: HashMap<i64, (String, u8)> = {
         let mut st = prev.prepare("SELECT vid, sig, stars FROM gone")?;
         st.query_map([], |r| Ok((r.get::<_, i64>(0)?, (r.get::<_, String>(1)?, r.get::<_, i64>(2)? as u8))))?.collect::<Result<_, _>>()?

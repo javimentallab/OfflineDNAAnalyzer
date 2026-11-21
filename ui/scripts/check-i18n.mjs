@@ -21,5 +21,23 @@ for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "
     else if (vars(v) !== vars(enBases.get(base(k)))) (bad++, console.log(`${f}: placeholders differ in ${k}`));
   }
 }
+// The comparison above cannot see a key missing in every language. The built-in tables
+// that the analyses report in `bases_used` (written in the Rust code, not in the catalogue
+// of downloadable bases) are shown with `base_name.<id>`: each needs that key in English.
+const crates = path.join(import.meta.dirname, "..", "..", "crates");
+const rustFiles = (d) =>
+  fs.existsSync(d)
+    ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? (e.name === "dna-testbench" ? [] : rustFiles(path.join(d, e.name))) : e.name.endsWith(".rs") ? [path.join(d, e.name)] : [],
+      )
+    : [];
+const builtIn = new Set();
+for (const f of rustFiles(crates)) {
+  const src = fs.readFileSync(f, "utf8");
+  for (const m of src.matchAll(/BaseUse \{ id: "([a-z0-9_]+)"/g)) builtIn.add(m[1]);
+  for (const m of src.matchAll(/\[((?:\s*"[a-z0-9_]+",?)+)\s*\]\s*\.iter\(\)\s*\.map\(\|id\| BaseUse/g))
+    for (const id of m[1].matchAll(/"([a-z0-9_]+)"/g)) builtIn.add(id[1]);
+}
+for (const id of [...builtIn].sort()) if (!en.has(`base_name.${id}`)) (bad++, console.log(`en.json: missing base_name.${id} (a built-in table of the analyses)`));
 console.log(bad ? `${bad} problems` : "all languages complete");
 process.exit(bad ? 1 : 0);

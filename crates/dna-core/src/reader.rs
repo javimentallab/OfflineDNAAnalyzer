@@ -29,6 +29,8 @@ pub struct ReadReport {
     pub skipped: u64,
     pub multi_sample_vcf: bool,
     pub header_build: Option<Build>,
+    /// gVCF reference blocks (`END=`), skipped: the file lists every position it covers.
+    pub reference_blocks: u64,
 }
 
 pub struct Parsed {
@@ -281,6 +283,7 @@ impl VcfColumns {
 fn handle_vcf_line(line: &str, out: &mut Vec<Variant>, rep: &mut ReadReport) {
     rep.lines += 1;
     let mut cols = line.split('\t');
+    let mut block = false;
     let parsed = (|| {
         let chrom = Chrom::parse(cols.next()?)?;
         let pos: u32 = cols.next()?.parse().ok()?;
@@ -294,6 +297,7 @@ fn handle_vcf_line(line: &str, out: &mut Vec<Variant>, rep: &mut ReadReport) {
         let sample = cols.next()?;
         // gVCF reference blocks span many positions; they say nothing site by site here.
         if (alt == "." || alt == "<NON_REF>" || alt == "<*>") && info.split(';').any(|f| f.starts_with("END=")) {
+            block = true;
             return Some(None);
         }
         let gt_idx = format.split(':').position(|f| f == "GT")?;
@@ -335,6 +339,9 @@ fn handle_vcf_line(line: &str, out: &mut Vec<Variant>, rep: &mut ReadReport) {
             imputed: None,
         }))
     })();
+    if block {
+        rep.reference_blocks += 1;
+    }
     match parsed {
         Some(Some(v)) => out.push(v),
         Some(None) => {}

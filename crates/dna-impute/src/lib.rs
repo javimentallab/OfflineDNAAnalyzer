@@ -246,7 +246,10 @@ pub fn impute(
         stats.chromosomes += 1;
         variants.extend(vars);
     }
-    Ok((Genome::from_variants(g.format, Build::GRCh37, g.sex, variants), stats))
+    let mut out = Genome::from_variants(g.format, Build::GRCh37, g.sex, variants);
+    // A VCF that listed only the differences still does for the positions it read.
+    out.sparse = g.sparse;
+    Ok((out, stats))
 }
 
 fn impute_chromosome(
