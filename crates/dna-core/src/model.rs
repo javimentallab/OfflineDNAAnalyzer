@@ -240,6 +240,30 @@ pub enum Format {
     Vcf,
     /// Four or five columns without a recognised vendor header.
     Generic,
+    /// Whole-genome (or partial) alignment, genotyped by this program at the positions
+    /// the analyses look at (crate `dna-seq`).
+    Bam,
+    Cram,
+    /// Full mitochondrial sequence (FASTA) compared with the rCRS: only mitochondrial
+    /// positions.
+    MtFasta,
+}
+
+impl Format {
+    /// A genotyping chip (a fixed list of positions read by hybridisation): rare variants
+    /// may be wrong, insertions and deletions come as `I`/`D`, a strand may be reversed.
+    pub fn is_chip(self) -> bool {
+        matches!(
+            self,
+            Format::TwentyThreeAndMe | Format::AncestryDna | Format::MyHeritage | Format::FamilyTreeDna | Format::LivingDna | Format::Generic
+        )
+    }
+
+    /// Read from sequencing reads by this program (BAM, CRAM, mitochondrial FASTA): every
+    /// position listed was read, including the ones equal to the reference.
+    pub fn is_sequencing(self) -> bool {
+        matches!(self, Format::Bam | Format::Cram | Format::MtFasta)
+    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]

@@ -4,7 +4,43 @@ import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 
 export type Build = "GRCh36" | "GRCh37" | "GRCh38" | "Unknown";
 export type Sex = "Female" | "Male" | "Unknown";
-export type Format = "TwentyThreeAndMe" | "AncestryDna" | "MyHeritage" | "FamilyTreeDna" | "LivingDna" | "Vcf" | "Generic";
+export type Format = "TwentyThreeAndMe" | "AncestryDna" | "MyHeritage" | "FamilyTreeDna" | "LivingDna" | "Vcf" | "Generic" | "Bam" | "Cram" | "MtFasta";
+
+/// Depth at the positions read, per chromosome (BAM and CRAM).
+export interface ChromDepth {
+  chrom: string;
+  sites: number;
+  covered: number;
+  called: number;
+  mean_depth: number;
+}
+
+/// A BAM, CRAM or mitochondrial FASTA: what it is and what it covers.
+export interface SeqInfo {
+  kind: "Bam" | "Cram" | "Fasta";
+  build: Build;
+  indexed: boolean;
+  reference: string | null;
+  chromosomes: string[];
+  mt_numbering: string | null;
+  sites_requested: number;
+  coverage: {
+    sites: number;
+    covered: number;
+    called: number;
+    reads_used: number;
+    mean_depth_autosomes: number;
+    whole_genome: boolean;
+    by_chromosome: ChromDepth[];
+    x_ratio: number | null;
+    y_ratio: number | null;
+  } | null;
+  mt: { name: string; length: number; read: number; unreadable: number; mixed: number; differences: string[]; identity: number } | null;
+  /// `low_depth`, `partial`, `no_index`, `mt_yoruba`, `no_autosomes`, `no_mt`, `mt_only`, `needs_base:<id>`.
+  warnings: string[];
+  seconds: number;
+  threads: number;
+}
 
 export interface Summary {
   format: Format;
@@ -28,6 +64,10 @@ export interface Opened {
   file_name: string;
   path: string;
   summary: Summary;
+  /// BAM, CRAM or mitochondrial FASTA; missing for chips and VCF (and in older saves).
+  sequencing?: SeqInfo | null;
+  /// The reference FASTA given for a CRAM.
+  reference?: string | null;
   /// Restored from a saved analysis but the file is no longer where it was.
   missing?: boolean;
 }
@@ -652,7 +692,12 @@ export const api = {
   loadAnalysis: () => invoke<SavedAnalysis | null>("load_analysis"),
   clearAnalysis: () => invoke<void>("clear_analysis"),
   setDataDir: (path: string) => invoke<string>("set_data_dir", { path }),
-  openDna: (path: string) => invoke<Opened>("open_dna", { path }),
+  openDna: (path: string, reference?: string | null) => invoke<Opened>("open_dna", { path, reference: reference ?? null }),
+  /// Stop reading a BAM or CRAM.
+  cancelOpen: () => invoke<void>("cancel_open"),
+  /// Positions of a BAM or CRAM genotyped so far.
+  onSeqProgress: (cb: (p: { done: number; total: number }) => void): Promise<UnlistenFn> =>
+    listen<{ done: number; total: number }>("seq-progress", (e) => cb(e.payload)),
   closeDna: () => invoke<void>("close_dna"),
   listBases: () => invoke<BaseView[]>("list_bases"),
   checkUpdates: () => invoke<Latest[]>("check_updates"),

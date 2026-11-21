@@ -10,6 +10,8 @@ import { useApp } from "@/state";
 import { Button, Card, CardContent, Input, Progress } from "@/components/ui";
 import { NoticeBanner, NoticeText } from "@/components/Notice";
 import { BaseCard } from "@/pages/Bases";
+import { SectionDataNotice } from "@/components/SeqFile";
+import { sectionData } from "@/lib/coverage";
 
 /// Progress of the imputation (chromosomes done), while it runs.
 export function useImputeProgress() {
@@ -47,7 +49,9 @@ export function SectionHeader({
   noImputation?: string;
 }) {
   const { t, i18n } = useTranslation();
-  const { opened } = useApp();
+  const { opened, page } = useApp();
+  // A file without data for this section (a mitochondrial FASTA, a BAM of one region…).
+  const noData = sectionData(opened, page) === "none";
   return (
     <>
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -55,7 +59,7 @@ export function SectionHeader({
           <h1 className="text-2xl font-semibold">{title}</h1>
           <p className="max-w-3xl text-muted-foreground">{subtitle}</p>
         </div>
-        {canAnalyse && (
+        {canAnalyse && !noData && (
           <div className="no-print flex flex-wrap gap-2">
             <Button variant={!hasResults || highlight ? "default" : "outline"} disabled={busy} onClick={() => onAnalyse("normal")}>
               <RefreshCw /> {t("analysis.analyse")}
@@ -74,6 +78,7 @@ export function SectionHeader({
           </div>
         )}
       </div>
+      <SectionDataNotice />
       <div className="print-only space-y-2 text-sm">
         <p>
           {t("analysis.report_for", { file: opened?.file_name ?? "" })} · {new Date().toLocaleDateString(i18n.language)}

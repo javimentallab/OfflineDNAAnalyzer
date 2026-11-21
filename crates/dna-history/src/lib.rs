@@ -17,7 +17,7 @@ mod tests;
 
 pub use dna_health::classic::Reliability;
 use ancient::{AncientGenomes, AncientResult, Layout};
-use dna_core::{Build, Format, Genome};
+use dna_core::{Build, Genome};
 use dna_db::Store;
 use dna_health::BaseUse;
 use serde::Serialize;
@@ -288,7 +288,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, aadr: &dyn AncientGen
     }
     HistoryReport {
         format: REPORT_FORMAT,
-        chip: g.format != Format::Vcf,
+        chip: g.format.is_chip(),
         build: g.build,
         imputed_positions: g.imputed_count() as u64,
         aadr_samples: samples.len() as u32,

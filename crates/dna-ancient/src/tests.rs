@@ -2,7 +2,7 @@
 //! from them, and a file drawn from one of them. The groups of the European model (its
 //! sources and outgroups) are simulated under their AADR labels, so the model can be fitted.
 use super::*;
-use dna_core::{Allele, Build, Chrom, Genotype, Sex, Variant};
+use dna_core::{Allele, Build, Chrom, Format, Genotype, Sex, Variant};
 use std::path::{Path, PathBuf};
 
 struct Lcg(u64);

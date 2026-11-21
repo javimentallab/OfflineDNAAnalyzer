@@ -777,7 +777,7 @@ pub fn analyse_with(g: &Genome, store: &Store, _lang: &str, kept: DeducedOk) -> 
         bases_used,
         build: g.build,
         sex: g.sex,
-        chip: g.format != dna_core::Format::Vcf,
+        chip: g.format.is_chip(),
         imputed_positions: g.imputed_count() as u64,
         references,
     })

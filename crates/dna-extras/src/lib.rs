@@ -10,7 +10,7 @@ pub mod place;
 pub mod roh;
 pub mod sex;
 
-use dna_core::{Build, Format, Genome};
+use dna_core::{Build, Genome};
 use dna_db::genetic_map::GeneticMap;
 use dna_db::Store;
 use serde::Serialize;
@@ -100,7 +100,7 @@ pub fn analyse(read: &Genome, imputed: Option<&Genome>, store: &Store, lang: &st
         .collect();
     Ok(ExtrasReport {
         build: read.build,
-        chip: read.format != Format::Vcf,
+        chip: read.format.is_chip(),
         on_grch37: placed.on_grch37,
         map_real: map.real,
         roh,

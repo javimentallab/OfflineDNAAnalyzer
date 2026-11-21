@@ -5,7 +5,7 @@ use crate::findings::{self, Category, Finding, MatchOptions};
 use crate::genes::{gene_infos, GeneInfo};
 use crate::names::Namer;
 use crate::{load_clinvar_rows, load_inheritance, pick_clinvar, BaseUse, HealthError};
-use dna_core::{Build, Format, Genome};
+use dna_core::{Build, Genome};
 use dna_db::Store;
 use serde::Serialize;
 use std::collections::HashSet;
@@ -60,7 +60,7 @@ pub fn analyse_drugs(g: &Genome, store: &Store, lang: &str) -> Result<DrugsRepor
     Ok(DrugsReport {
         clinvar_version: store.installed(id).map(|i| i.version).unwrap_or_default(),
         matched_by_rsid: g.build != db_build,
-        chip: g.format != Format::Vcf,
+        chip: g.format.is_chip(),
         findings,
         drug_total,
         genes,

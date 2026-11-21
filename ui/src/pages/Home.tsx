@@ -8,6 +8,7 @@ import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Switch } from "@/components/ui";
 import { OfflineNote } from "@/components/Notice";
+import { NeedsReference, SeqInfoBlock, SeqProgress } from "@/components/SeqFile";
 
 export default function HomePage() {
   const { t, i18n } = useTranslation();
@@ -17,19 +18,23 @@ export default function HomePage() {
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [dragging, setDragging] = React.useState(false);
+  /// A CRAM that asked for its reference FASTA.
+  const [needsRef, setNeedsRef] = React.useState<string | null>(null);
 
   const load = React.useCallback(
-    async (path: string) => {
+    async (path: string, reference?: string) => {
       setBusy(true);
       setError(null);
+      setNeedsRef(null);
       try {
-        const o = await api.openDna(path);
+        const o = await api.openDna(path, reference);
         // A new file replaces whatever was kept of the previous one.
         await api.clearAnalysis();
         setOpened(o);
         setForgotten(false);
       } catch (e) {
-        setError(isUiError(e) ? t(`error.${e.code}`, { defaultValue: e.detail }) : String(e));
+        if (isUiError(e) && e.code === "seq_needs_reference") setNeedsRef(path);
+        else setError(isUiError(e) ? t(`error.${e.code}`, { defaultValue: e.detail }) : String(e));
       } finally {
         setBusy(false);
       }
@@ -56,11 +61,24 @@ export default function HomePage() {
       multiple: false,
       directory: false,
       filters: [
-        { name: t("home.dna_files"), extensions: ["txt", "csv", "tsv", "vcf", "gz", "zip"] },
+        { name: t("home.dna_files"), extensions: ["txt", "csv", "tsv", "vcf", "gz", "zip", "bam", "cram", "fasta", "fa", "fas", "fna"] },
         { name: "*", extensions: ["*"] },
       ],
     });
     if (typeof path === "string") await load(path);
+  };
+
+  const pickReference = async () => {
+    if (!needsRef) return;
+    const ref = await open({
+      multiple: false,
+      directory: false,
+      filters: [
+        { name: "FASTA", extensions: ["fa", "fasta", "fna", "gz", "bgz"] },
+        { name: "*", extensions: ["*"] },
+      ],
+    });
+    if (typeof ref === "string") await load(needsRef, ref);
   };
 
   const s = opened?.summary;
@@ -84,6 +102,8 @@ export default function HomePage() {
             {busy ? <Loader2 className="animate-spin" /> : <FileUp />}
             {busy ? t("home.reading") : t("home.choose")}
           </Button>
+          <SeqProgress busy={busy} />
+          {needsRef && <NeedsReference onPick={() => void pickReference()} busy={busy} />}
           {error && <p className="text-sm text-destructive">{error}</p>}
         </CardContent>
       </Card>
@@ -138,7 +158,7 @@ export default function HomePage() {
             </div>
             <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               <Stat label={t("summary.format")} value={t(`format.${s.format}`)} />
-              <Stat label={t("summary.build")} value={s.build === "Unknown" ? t("summary.unknown") : s.build} />
+              <Stat label={t("summary.build")} value={s.format === "MtFasta" ? t("seq.build_rcrs") : s.build === "Unknown" ? t("summary.unknown") : s.build} />
               <Stat label={t("summary.sex")} value={t(`sex.${s.sex}`)} />
               <Stat label={t("summary.markers")} value={formatNumber(s.total, lng)} />
               <Stat label={t("summary.call_rate")} value={formatPercent(s.call_rate, lng)} />
@@ -146,6 +166,7 @@ export default function HomePage() {
               <Stat label={t("summary.indels")} value={formatNumber(s.chip_indels, lng)} />
               {s.skipped_lines > 0 && <Stat label={t("summary.skipped")} value={formatNumber(s.skipped_lines, lng)} />}
             </dl>
+            {opened.sequencing && <SeqInfoBlock info={opened.sequencing} />}
             <div className="space-y-2 text-sm">
               {s.build === "GRCh36" && <Badge variant="fair">{t("summary.old_build")}</Badge>}
               {s.multi_sample_vcf && <Badge variant="fair">{t("summary.multi_sample")}</Badge>}

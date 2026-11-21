@@ -19,6 +19,7 @@ pub mod disease_refs;
 pub mod medline;
 pub mod phenotypes;
 pub mod fda;
+pub mod seq_sites;
 
 use classic::ClassicResult;
 use dna_core::{Build, Format, Genome};
@@ -337,7 +338,7 @@ fn health_rest(
         clinvar_version: store.installed(id).map(|i| i.version).unwrap_or_default(),
         clingen_version: store.installed("clingen_validity").map(|i| i.version),
         matched_by_rsid: g.build != db_build,
-        chip: g.format != Format::Vcf,
+        chip: g.format.is_chip(),
         sparse: g.format == Format::Vcf,
         findings,
         classic,

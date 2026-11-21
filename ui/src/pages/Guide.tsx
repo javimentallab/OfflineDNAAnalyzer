@@ -25,6 +25,8 @@ export const TOPICS = [
   "reliability",
   "chip_limits",
   "imputation",
+  "sequencing_files",
+  "read_depth",
   "gene_validity",
   "acmg",
   "actionability",
