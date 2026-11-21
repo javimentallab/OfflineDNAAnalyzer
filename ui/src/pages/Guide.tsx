@@ -66,6 +66,7 @@ export const TOPICS = [
   "drug_label",
   "blood_group",
   "haplogroup_frequency",
+  "analysis_changes",
 ] as const;
 
 export default function GuidePage() {

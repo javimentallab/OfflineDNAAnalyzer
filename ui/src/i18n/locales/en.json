@@ -1068,6 +1068,11 @@
       "title": "How often a haplogroup appears in today's populations",
       "body": "Counting how many people of a population carry your branch shows where your mother's or father's line is common today. The program does it with the people of 1000 Genomes: about a hundred per population in 26 populations, and for the Y chromosome only the men, about fifty per population.\n\nWith so few people a rare branch may be missing from a population where it exists, and a single person already weighs one or two per cent. And a branch that is common somewhere today does not mean your family comes from there: lines have moved a great deal, and each is only one ancestor in every generation.\n\nThe closer a person's branch is to yours, the more it says: «Reliable» are the people in your own branch or below it; «Uncertain», those in a neighbouring branch; «Unreliable», those who share only your main branch.",
       "example": "The 1000 Genomes tab of Haplogroups: «12 of the 91 people of this population (13.2%)» on the card of each population, and the globe."
+    },
+    "analysis_changes": {
+      "title": "What's new since the last analysis",
+      "body": "Databases are updated: ClinVar, for instance, every month. With each version some variants change classification (one of uncertain significance becomes pathogenic, or a pathogenic one becomes benign), what is known about them changes and, with it, what the program says about your file.\n\nWhen you update a database, the program does not repeat anything by itself: the «Analyse» button stands out and you decide when. When you analyse a section again, it compares the new result with the previous one and shows only what changes for you: reclassified results (with their reliability, type of result or level before and now), new ones and those that no longer appear, together with the old and the new version of each database. Only analyses of the same kind (with or without imputation) are compared.",
+      "example": "In Health, under the title, after updating ClinVar and pressing «Analyse»: «Reclassified: BRCA2 · Some doubt · Pathogenic · 1 star → Reliable · Pathogenic · 2 stars»."
     }
   },
   "crash": {
@@ -3799,5 +3804,48 @@
     "cov": "1000 Genomes: {{mt}} people with a mitochondrial sequence and {{y}} men with a Y haplogroup.",
     "cov_y_placed": "Of the Y chromosomes, {{coarse}} men could be placed only by the letter of their haplogroup and {{unplaced}} could not be placed on the YFull tree.",
     "cov_limits": "About a hundred people per population (about fifty men for the Y): a rare branch may be missing from a population where it exists."
+  },
+  "changes": {
+    "title": "What's new since the last analysis",
+    "when": "This analysis ({{date}}) compared with the previous one. It stays here until you press «Got it» or analyse again.",
+    "dismiss": "Got it",
+    "version": "{{before}} → {{after}}",
+    "version_new": "new in this analysis (version {{version}})",
+    "version_gone": "no longer used (it was version {{version}})",
+    "same_versions": "The databases have the same versions as in the previous analysis: the differences come from a new version of the program.",
+    "nothing": "Nothing changes for you: the results are the same as in the previous analysis.",
+    "changed": "Reclassified (before → now)",
+    "added": "New results",
+    "removed": "No longer shown",
+    "removed_help": "The database no longer gives them as before: it may have reclassified them (for instance as benign or of uncertain significance) or withdrawn them, or the program no longer counts them.",
+    "trimmed_one": "And {{count}} more, not kept in the list.",
+    "trimmed_other": "And {{count}} more, not kept in the list.",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "level": "Level {{level}}",
+    "updated_bases": "Updated since the last analysis: {{list}}. Press «Analyse» to see what changes for you."
+  },
+  "analyse_all": {
+    "title": "Analyse everything",
+    "help": "Analyses the ten sections one after another, in the order of the menu (Ancestry first, because Ancient populations and Your traits in history use it). You can look at other pages meanwhile. Sections that lack a required database are skipped.",
+    "analyse": "Analyse everything",
+    "analyse_imputed": "Analyse everything with imputation",
+    "busy": "Wait until the analysis under way ends.",
+    "cancelling": "Stopping…",
+    "progress": "{{done}} of {{total}}",
+    "step": {
+      "waiting": "waiting",
+      "running": "analysing…",
+      "done": "done",
+      "error": "failed",
+      "skipped": "skipped: a database is missing",
+      "cancelled": "cancelled"
+    },
+    "skipped_title": "Skipped because a required database is missing",
+    "needs": "needs {{list}}.",
+    "needs_one_of": "needs one of these: {{list}}.",
+    "to_bases": "Go to Databases",
+    "finished": "Finished. Click a section to see its results.",
+    "stopped": "Cancelled: the section being analysed was finished (an imputation under way stops at once) and the rest were not started."
   }
 }

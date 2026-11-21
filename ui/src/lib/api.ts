@@ -62,6 +62,8 @@ export interface SavedAnalysis {
   ancestryMode?: "normal" | "imputed";
   /// Missing in the analyses saved before "Your traits in history".
   history?: HistoryReport | null;
+  /// What changed since the previous analysis of each section, until dismissed. Missing in older saves.
+  changes?: Partial<Record<string, import("@/lib/changes").SectionChanges>>;
 }
 
 export interface Settings {

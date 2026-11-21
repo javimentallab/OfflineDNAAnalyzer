@@ -2,6 +2,7 @@ import * as React from "react";
 import i18n from "i18next";
 import { api, isUiError, REPORT_VERSION, type BaseProgress, type BaseView, type DrugsReport, type ExtrasReport, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
 import type { PolygenicReport } from "@/lib/api";
+import { compareReports, type SectionChanges } from "@/lib/changes";
 
 export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history";
 export type Section = "health" | "drugs" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history";
@@ -53,7 +54,8 @@ interface AppState {
   forgetAnalysis: () => Promise<void>;
   /// Analyses run here, not in the pages: several at once, and they go on while the
   /// person looks at another page.
-  analyse: (section: Section, mode: Mode) => void;
+  /// Resolves when the analysis ends (it never rejects), with how it ended.
+  analyse: (section: Section, mode: Mode) => Promise<Outcome>;
   running: Partial<Record<Section, Mode>>;
   /// Sections waiting for the Ancestry analysis they need, before their own.
   waitingAncestry: Partial<Record<Section, true>>;
@@ -66,7 +68,13 @@ interface AppState {
   /// Name of the relative's file compared in Extras (it stays in memory only).
   relative: string | null;
   setRelative: (name: string | null) => void;
+  /// What changed in each section since its previous analysis; shown until dismissed or analysed again.
+  changes: Partial<Record<Section, SectionChanges>>;
+  dismissChanges: (section: Section) => void;
 }
+
+/// How an analysis ended.
+export type Outcome = "done" | "error" | "cancelled";
 
 // Kept on window so a hot reload of this file during development reuses the same context
 // instead of leaving the components with a provider they cannot see.
@@ -113,6 +121,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [relative, setRelative] = React.useState<string | null>(null);
   // Language each result was made in: names and texts depend on it.
   const resultLang = React.useRef<Partial<Record<Section, string>>>({});
+  const [changes, setChanges] = React.useState<Partial<Record<Section, SectionChanges>>>({});
+  // The results on screen, to compare a new analysis with the one it replaces.
+  const reportsRef = React.useRef<Partial<Record<Section, unknown>>>({});
+  reportsRef.current = { health, drugs, polygenic, archaic, traits, haplogroups, ancient, ancestry, history, extras };
+  const dismissChanges = React.useCallback((section: Section) => setChanges((c) => ({ ...c, [section]: undefined })), []);
 
   const reloadSettings = React.useCallback(async () => setSettings(await api.getSettings()), []);
   const basesJson = React.useRef("");
@@ -149,6 +162,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setExtras(null);
     setExtrasMode("normal");
     setRelative(null);
+    setChanges({});
   }, []);
 
   // Sections whose reference region comes from your Ancestry: if there is no Ancestry result,
@@ -159,10 +173,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const runningRef = React.useRef<Partial<Record<Section, Mode>>>({});
   const jobs = React.useRef<Partial<Record<Section, Promise<unknown>>>>({});
 
-  const analyse = React.useCallback(function start(section: Section, mode: Mode): void {
-    if (runningRef.current[section]) return;
+  const outcomes = React.useRef<Partial<Record<Section, Promise<Outcome>>>>({});
+  const analyse = React.useCallback(function start(section: Section, mode: Mode): Promise<Outcome> {
+    if (runningRef.current[section]) return outcomes.current[section] ?? Promise.resolve("done");
     const imputed = mode === "imputed";
     const lang = i18n.language;
+    const previous = reportsRef.current[section] ?? null;
+    setChanges((c) => ({ ...c, [section]: undefined }));
     runningRef.current = { ...runningRef.current, [section]: mode };
     setRunning(runningRef.current);
     setAnalysisErrors((e) => ({ ...e, [section]: undefined }));
@@ -220,9 +237,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
     const job = before.then(() => run[section]());
     jobs.current[section] = job;
-    void job
-      .then((res) => {
+    const outcome: Promise<Outcome> = job
+      .then((res): Outcome => {
         resultLang.current[section] = lang;
+        // Sections analysed next (History, Ancient) must see it before the next render.
+        if (section === "ancestry") ancestryRef.current = res as AncestryReport;
+        const diff = compareReports(section, previous, res);
+        setChanges((c) => ({ ...c, [section]: diff ?? undefined }));
         if (section === "health") setHealth(res as HealthReport);
         else if (section === "polygenic") setPolygenic(res as PolygenicReport);
         else if (section === "extras") setExtras(res as ExtrasReport);
@@ -233,19 +254,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         else if (section === "ancestry") setAncestry(res as AncestryReport);
         else if (section === "history") setHistory(res as HistoryReport);
         else setDrugs(res as DrugsReport);
+        return "done";
       })
-      .catch((e) => {
-        if (isUiError(e) && e.code === "cancelled") return;
+      .catch((e): Outcome => {
+        if (isUiError(e) && e.code === "cancelled") return "cancelled";
         setAnalysisErrors((x) => ({ ...x, [section]: isUiError(e) ? { code: e.code, detail: e.detail } : { code: "analysis", detail: String(e) } }));
+        return "error";
       })
       .finally(() => {
         delete jobs.current[section];
+        delete outcomes.current[section];
         const next = { ...runningRef.current };
         delete next[section];
         runningRef.current = next;
         setRunning(next);
         if (!Object.values(next).includes("imputed")) setImputing(null);
       });
+    outcomes.current[section] = outcome;
+    return outcome;
   }, []);
 
   // Progress of the imputation, shared by every analysis that waits for it.
@@ -289,6 +315,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           setHealthMode(saved.healthMode ?? "normal");
           setExtras(saved.extras ?? null);
           setExtrasMode(saved.extrasMode ?? "normal");
+          setChanges(saved.changes ?? {});
         }
       } finally {
         restored.current = true;
@@ -315,10 +342,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     if (!restored.current || !settings?.keep_analysis || !opened) return;
     const id = window.setTimeout(() => {
-      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history }).catch(() => {});
+      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history, changes }).catch(() => {});
     }, 800);
     return () => window.clearTimeout(id);
-  }, [settings?.keep_analysis, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history]);
+  }, [settings?.keep_analysis, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history, changes]);
 
   const forgetAnalysis = React.useCallback(async () => {
     await api.clearAnalysis();
@@ -334,6 +361,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setHistory(null);
     setHealthMode("normal");
     setExtras(null);
+    setChanges({});
   }, []);
 
   const value: AppState = {
@@ -377,6 +405,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     extrasMode,
     relative,
     setRelative,
+    changes,
+    dismissChanges,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

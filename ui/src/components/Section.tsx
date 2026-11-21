@@ -10,6 +10,7 @@ import { useApp } from "@/state";
 import { Button, Card, CardContent, Input, Progress } from "@/components/ui";
 import { NoticeBanner, NoticeText } from "@/components/Notice";
 import { BaseCard } from "@/pages/Bases";
+import { AnalysisChanges, UpdatedBasesNote, useUpdatedBases } from "@/components/AnalysisChanges";
 
 /// Progress of the imputation (chromosomes done), while it runs.
 export function useImputeProgress() {
@@ -48,6 +49,7 @@ export function SectionHeader({
 }) {
   const { t, i18n } = useTranslation();
   const { opened } = useApp();
+  const updated = useUpdatedBases().length > 0;
   return (
     <>
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -57,7 +59,7 @@ export function SectionHeader({
         </div>
         {canAnalyse && (
           <div className="no-print flex flex-wrap gap-2">
-            <Button variant={!hasResults || highlight ? "default" : "outline"} disabled={busy} onClick={() => onAnalyse("normal")}>
+            <Button variant={!hasResults || highlight || updated ? "default" : "outline"} disabled={busy} onClick={() => onAnalyse("normal")}>
               <RefreshCw /> {t("analysis.analyse")}
             </Button>
             {!noImputation && (
@@ -284,6 +286,8 @@ export function SectionIntro({
         </div>
       )}
       {error && <p className="text-destructive">{error}</p>}
+      {hasResults && !busy && <UpdatedBasesNote />}
+      {hasResults && !busy && <AnalysisChanges />}
     </>
   );
 }

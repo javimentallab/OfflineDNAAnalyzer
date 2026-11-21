@@ -8,6 +8,7 @@ import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Switch } from "@/components/ui";
 import { OfflineNote } from "@/components/Notice";
+import { AnalyseAllCard } from "@/components/AnalyseAll";
 
 export default function HomePage() {
   const { t, i18n } = useTranslation();
@@ -161,6 +162,7 @@ export default function HomePage() {
           </CardContent>
         </Card>
       )}
+      {opened && <AnalyseAllCard />}
     </div>
   );
 }

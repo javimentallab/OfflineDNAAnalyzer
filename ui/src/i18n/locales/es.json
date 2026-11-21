@@ -1068,6 +1068,11 @@
       "title": "Frecuencia de un haplogrupo en las poblaciones de hoy",
       "body": "Contando cuántas personas de una población llevan tu rama se ve dónde es común hoy tu línea materna o paterna. El programa lo hace con las personas de 1000 Genomes: unas cien por población en 26 poblaciones, y para el cromosoma Y solo los hombres, unos cincuenta por población.\n\nCon tan pocas personas, una rama rara puede faltar en una población donde existe, y una sola persona ya pesa un uno o un dos por ciento. Además, que una rama sea común hoy en un sitio no quiere decir que tu familia venga de allí: las líneas se han movido mucho, y cada una es solo un antepasado en cada generación.\n\nCuanto más cerca está la rama de una persona de la tuya, más dice: «Fiable» son las personas en tu misma rama o por debajo; «Con dudas», las de una rama vecina; «Poco fiable», las que solo comparten tu rama principal.",
       "example": "La pestaña 1000 Genomes de Haplogrupos: «12 de las 91 personas de esta población (13,2 %)» en la tarjeta de cada población, y el globo."
+    },
+    "analysis_changes": {
+      "title": "Novedades desde el último análisis",
+      "body": "Las bases de datos se actualizan: ClinVar, por ejemplo, cada mes. Con cada versión, algunas variantes cambian de clasificación (una de significado incierto pasa a patógena, o una patógena a benigna), cambia lo que se sabe de ellas y, con ello, lo que el programa dice de tu fichero.\n\nCuando actualizas una base, el programa no repite nada por su cuenta: el botón «Analizar» se resalta y tú decides cuándo. Al volver a analizar un apartado, compara el resultado nuevo con el anterior y te enseña solo lo que cambia para ti: los resultados reclasificados (con su fiabilidad, tipo de resultado o nivel de antes y de ahora), los nuevos y los que ya no salen, junto con la versión antigua y la nueva de cada base. Solo se comparan análisis del mismo tipo (con o sin imputación).",
+      "example": "En Salud, debajo del título, tras actualizar ClinVar y pulsar «Analizar»: «Reclasificados: BRCA2 · Con dudas · Patógena · 1 estrella → Fiable · Patógena · 2 estrellas»."
     }
   },
   "crash": {
@@ -3799,5 +3804,48 @@
     "cov": "1000 Genomes: {{mt}} personas con secuencia mitocondrial y {{y}} hombres con haplogrupo del Y.",
     "cov_y_placed": "Del cromosoma Y, {{coarse}} hombres solo se han podido situar por la letra de su haplogrupo y {{unplaced}} no se han podido situar en el árbol de YFull.",
     "cov_limits": "Unas cien personas por población (unos cincuenta hombres para el Y): una rama rara puede faltar en una población donde existe."
+  },
+  "changes": {
+    "title": "Novedades desde el último análisis",
+    "when": "Este análisis ({{date}}) comparado con el anterior. Sigue aquí hasta que pulses «Entendido» o vuelvas a analizar.",
+    "dismiss": "Entendido",
+    "version": "{{before}} → {{after}}",
+    "version_new": "nueva en este análisis (versión {{version}})",
+    "version_gone": "ya no se usa (era la versión {{version}})",
+    "same_versions": "Las bases de datos tienen la misma versión que en el análisis anterior: las diferencias vienen de una versión nueva del programa.",
+    "nothing": "Para ti no cambia nada: los resultados son los mismos que en el análisis anterior.",
+    "changed": "Reclasificados (antes → ahora)",
+    "added": "Resultados nuevos",
+    "removed": "Ya no salen",
+    "removed_help": "La base ya no los da como antes: puede haberlos reclasificado (por ejemplo, como benignos o de significado incierto) o retirado, o el programa ya no los cuenta.",
+    "trimmed_one": "Y {{count}} más, que no se guardan en la lista.",
+    "trimmed_other": "Y {{count}} más, que no se guardan en la lista.",
+    "stars_one": "{{count}} estrella",
+    "stars_other": "{{count}} estrellas",
+    "level": "Nivel {{level}}",
+    "updated_bases": "Actualizadas desde el último análisis: {{list}}. Pulsa «Analizar» para ver qué cambia para ti."
+  },
+  "analyse_all": {
+    "title": "Analizar todo",
+    "help": "Analiza los diez apartados seguidos, en el orden del menú (Ascendencia primero, porque Poblaciones antiguas y Tus rasgos en la historia la usan). Mientras tanto puedes ver otras páginas. Los apartados a los que les falte una base de datos obligatoria se saltan.",
+    "analyse": "Analizar todo",
+    "analyse_imputed": "Analizar todo con imputación",
+    "busy": "Espera a que termine el análisis en curso.",
+    "cancelling": "Parando…",
+    "progress": "{{done}} de {{total}}",
+    "step": {
+      "waiting": "en espera",
+      "running": "analizando…",
+      "done": "hecho",
+      "error": "ha fallado",
+      "skipped": "saltado: falta una base",
+      "cancelled": "cancelado"
+    },
+    "skipped_title": "Saltados por faltar una base de datos obligatoria",
+    "needs": "necesita {{list}}.",
+    "needs_one_of": "necesita una de estas: {{list}}.",
+    "to_bases": "Ir a Bases de datos",
+    "finished": "Terminado. Pulsa un apartado para ver sus resultados.",
+    "stopped": "Cancelado: el apartado que se estaba analizando ha terminado (una imputación en curso se para en el acto) y los demás no se han empezado."
   }
 }
