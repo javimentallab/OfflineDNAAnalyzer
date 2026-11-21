@@ -1,0 +1,432 @@
+//! Preparar el banco: bajar lo mínimo de 1000 Genomes y escribir los ficheros sintéticos.
+//!
+//! De dónde sale cada genotipo (todo de la fase 3 de 1000 Genomes, GRCh37):
+//! - Autosomas: el panel de imputación instalado (`imputation_panel`), que son los haplotipos
+//!   en fase de la fase 3 de las 2.504 personas, en el orden de los VCF. Solo guarda las
+//!   variantes de una base con frecuencia entre 0,5 % y 99,5 %: en las posiciones del chip que
+//!   1000 Genomes tiene pero el panel no (más raras), se escribe la referencia en las dos
+//!   copias (lo que lee un chip en casi todo el mundo; se cuentan en `prepare.json`).
+//! - X: unos tramos del VCF del cromosoma X de la fase 3, bajados por rangos con su índice
+//!   tabix (fuera de las regiones pseudoautosómicas, más el gen G6PD).
+//! - Y: el VCF del cromosoma Y de la fase 3, entero (5,6 MB).
+//! - Mitocondria: el VCF mitocondrial de la fase 3, entero (0,2 MB); donde no tiene variante,
+//!   la base de la rCRS.
+//!
+//! Posiciones del chip: las de un 23andMe real (genoma público CC0 de Manu Sporny, build 36):
+//! sus rsid se sitúan en GRCh37 con la tabla de 1000 Genomes instalada (`thousand_genomes`);
+//! las del Y (sin rsid en 1000 Genomes) se mueven de build 36 a 37 con `liftover_grch36`, y
+//! las mitocondriales ya están en la numeración rCRS.
+
+use crate::paths;
+use crate::people::{self, Person};
+use crate::tabix;
+use crate::truth::{self, Row};
+use dna_db::panel::{bit, Panel};
+use dna_db::Store;
+use serde::Serialize;
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::io::{BufRead, BufReader};
+use std::path::{Path, PathBuf};
+
+pub const KG: &str = "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502";
+pub const X_VCF: &str = "ALL.chrX.phase3_shapeit2_mvncall_integrated_v1c.20130502.genotypes.vcf.gz";
+pub const Y_VCF: &str = "ALL.chrY.phase3_integrated_v2b.20130502.genotypes.vcf.gz";
+pub const MT_VCF: &str = "ALL.chrMT.phase3_callmom-v0_4.20130502.genotypes.vcf.gz";
+
+/// Tramos del X: este número, de esta longitud, repartidos a lo largo del cromosoma (fuera de
+/// las regiones pseudoautosómicas), más el gen G6PD (Fármacos).
+const X_SEGMENTS: u32 = 12;
+const X_SEGMENT_LEN: u32 = 400_000;
+const PAR1_END: u32 = 2_699_520;
+const PAR2_START: u32 = 154_931_044;
+const G6PD: (u32, u32) = (153_755_000, 153_785_000);
+
+#[derive(Default, Serialize, serde::Deserialize, Clone, Debug)]
+pub struct PrepareStats {
+    pub chip_file: String,
+    pub chip_rsids: usize,
+    /// Posiciones del chip escritas, por cromosoma.
+    pub sites: BTreeMap<String, usize>,
+    /// Autosómicas que el panel no tiene (raras): escritas como referencia/referencia.
+    pub autosomal_rare_as_reference: usize,
+    pub autosomal_in_panel: usize,
+    pub chip_not_in_1000g: usize,
+    pub x_segments: Vec<(u32, u32)>,
+    pub x_bytes_downloaded: u64,
+    pub y_chip: usize,
+    pub y_lifted: usize,
+    pub mt_chip: usize,
+    pub mt_in_vcf: usize,
+}
+
+/// El fichero del chip: `DNA_TESTBENCH_CHIP`, o `testdata/public/sporny-23andme.txt` del
+/// repositorio o de su checkout principal (cuando esto es un worktree).
+pub fn chip_file() -> Option<PathBuf> {
+    if let Some(p) = std::env::var_os("DNA_TESTBENCH_CHIP") {
+        return Some(PathBuf::from(p));
+    }
+    let root = paths::repo_root();
+    let mut c = vec![root.join("testdata").join("public").join("sporny-23andme.txt")];
+    // .claude/worktrees/<nombre> -> el checkout principal.
+    if let Some(main) = root.ancestors().nth(3) {
+        c.push(main.join("testdata").join("public").join("sporny-23andme.txt"));
+    }
+    c.into_iter().find(|p| p.exists())
+}
+
+struct ChipSite {
+    chrom36: String,
+    pos36: u32,
+}
+
+/// Los identificadores internos de 23andMe (`i4001200`) van con este bit en los mapas.
+const INTERNAL: u32 = 1 << 31;
+
+fn rsid_of(id: u32) -> Option<u32> {
+    (id & INTERNAL == 0).then_some(id)
+}
+
+fn internal_of(id: u32) -> Option<u32> {
+    (id & INTERNAL != 0).then_some(id & !INTERNAL)
+}
+
+fn read_chip(p: &Path) -> std::io::Result<HashMap<u32, ChipSite>> {
+    let mut out = HashMap::new();
+    for line in BufReader::new(std::fs::File::open(p)?).lines() {
+        let line = line?;
+        if line.starts_with('#') {
+            continue;
+        }
+        let c: Vec<&str> = line.split('\t').collect();
+        if c.len() < 4 {
+            continue;
+        }
+        let id = c[0].trim();
+        let rs = match id.strip_prefix('i').and_then(|n| n.parse::<u32>().ok()) {
+            Some(n) if n < INTERNAL => n | INTERNAL,
+            Some(_) => continue,
+            None => match dna_core::parse_rsid(id) {
+                Some(n) if n < INTERNAL => n,
+                _ => continue,
+            },
+        };
+        let Ok(pos) = c[2].trim().parse() else { continue };
+        out.insert(rs, ChipSite { chrom36: c[1].trim().to_string(), pos36: pos });
+    }
+    Ok(out)
+}
+
+fn code_char(c: u8) -> char {
+    ['A', 'C', 'G', 'T'].get(c as usize).copied().unwrap_or('N')
+}
+
+fn need(store: &Store, id: &str) -> std::io::Result<()> {
+    if store.is_current(id) {
+        Ok(())
+    } else {
+        Err(std::io::Error::other(format!("falta la base {id} (instálala en el programa)")))
+    }
+}
+
+/// Columnas de las personas en la línea `#CHROM` de un VCF.
+fn columns(header: &str, people: &[Person]) -> Vec<Option<usize>> {
+    let cols: Vec<&str> = header.split('\t').collect();
+    people.iter().map(|p| cols.iter().position(|c| *c == p.sample)).collect()
+}
+
+/// Letras de un GT de VCF (`0|1`, `1`, `.`), solo con alelos de una base.
+fn gt_letters(gt: &str, alleles: &[&str]) -> String {
+    let gt = gt.split(':').next().unwrap_or(".");
+    let mut s = String::new();
+    for a in gt.split(['|', '/']) {
+        let Ok(i) = a.parse::<usize>() else { return String::new() };
+        match alleles.get(i) {
+            Some(x) if x.len() == 1 && "ACGT".contains(*x) => s.push_str(x),
+            _ => return String::new(),
+        }
+    }
+    s
+}
+
+fn open_vcf(p: &Path) -> std::io::Result<Box<dyn BufRead>> {
+    Ok(Box::new(BufReader::new(flate2::read::MultiGzDecoder::new(std::fs::File::open(p)?))))
+}
+
+pub fn prepare(log: &dyn Fn(&str)) -> std::io::Result<PrepareStats> {
+    let kg = paths::kg_dir();
+    std::fs::create_dir_all(&kg)?;
+    for f in [people::PANEL_FILE, Y_VCF, MT_VCF] {
+        log(&format!("descargando {f}"));
+        tabix::fetch_file(&format!("{KG}/{f}"), &kg.join(f))?;
+    }
+    let x_tbi = format!("{X_VCF}.tbi");
+    tabix::fetch_file(&format!("{KG}/{x_tbi}"), &kg.join(&x_tbi))?;
+    let people = people::load(&kg.join(people::PANEL_FILE))?;
+    std::fs::write(paths::bench_dir().join("people.json"), serde_json::to_vec_pretty(&people)?)?;
+    // El orden de la lista es el de los genotipos de la fase 3 (y del panel de imputación):
+    // lo confirma la lista de poblaciones del programa.
+    let pops: Vec<&str> = dna_ancestry::refs::kg_people();
+    for p in &people {
+        if pops.get(p.index) != Some(&p.pop.as_str()) {
+            return Err(std::io::Error::other(format!("{}: el orden de la lista de 1000 Genomes no es el del panel", p.sample)));
+        }
+    }
+
+    let store = paths::store_view().ok_or_else(|| std::io::Error::other("no hay bases instaladas"))?;
+    for id in ["imputation_panel", "thousand_genomes", "liftover_grch36", "kg_haplogroups", "chain_grch37_38"] {
+        need(&store, id)?;
+    }
+    let chip_path = chip_file().ok_or_else(|| std::io::Error::other("no encuentro el fichero del chip (DNA_TESTBENCH_CHIP)"))?;
+    let chip = read_chip(&chip_path)?;
+    let mut st = PrepareStats { chip_file: chip_path.display().to_string(), chip_rsids: chip.len(), ..Default::default() };
+    let mut rows: Vec<Vec<Row>> = vec![Vec::new(); people.len()];
+
+    // 1. Posiciones del chip (build 36) -> GRCh37 con `liftover_grch36`, y sus alelos de la
+    //    tabla de 1000 Genomes (autosomas y X). La tabla instalada no guarda los rsid, así
+    //    que se casa por posición; el rsid que se escribe es el del chip.
+    log("situando las posiciones del chip en GRCh37");
+    let lift = dna_db::liftover::Liftover::load(&store.open("liftover_grch36").map_err(std::io::Error::other)?.ok_or_else(|| std::io::Error::other("liftover_grch36"))?)
+        .map_err(std::io::Error::other)?;
+    let mut wanted: HashMap<(u8, u32), u32> = HashMap::new();
+    let mut lifted = 0usize;
+    for (rs, s) in &chip {
+        let Some(c) = dna_core::Chrom::parse(&s.chrom36).filter(|c| c.index() <= 23) else { continue };
+        if let Some((c37, p37)) = lift.map(c.index(), s.pos36) {
+            if c37 == c.index() {
+                lifted += 1;
+                wanted.entry((c37, p37)).or_insert(*rs);
+            }
+        }
+    }
+    let mut sites: BTreeMap<(u8, u32), (u32, u8, u8)> = BTreeMap::new();
+    {
+        let mut r = store.table("thousand_genomes")?.ok_or_else(|| std::io::Error::other("thousand_genomes"))?;
+        while let Some((c, p, rf, alt)) = r.next_key()? {
+            if let Some(&rs) = wanted.get(&(c, p)) {
+                sites.entry((c, p)).or_insert((rs, rf, alt));
+            }
+        }
+    }
+    st.chip_not_in_1000g = lifted - sites.len();
+
+    // 2. Autosomas, del panel de imputación.
+    let panel_dir = store.panel_dir("imputation_panel");
+    for chrom in 1..=22u8 {
+        log(&format!("cromosoma {chrom}"));
+        let mut panel = Panel::open(&panel_dir, chrom)?;
+        let mut by_pos: HashMap<u32, Vec<usize>> = HashMap::new();
+        for (i, s) in panel.sites.iter().enumerate() {
+            by_pos.entry(s.pos).or_default().push(i);
+        }
+        for (&(_, pos), &(rs, rf, alt)) in sites.range((chrom, 0)..(chrom + 1, 0)) {
+            let cands = by_pos.get(&pos).cloned().unwrap_or_default();
+            let pick = cands
+                .iter()
+                .copied()
+                .find(|&i| panel.sites[i].reference == rf && panel.sites[i].alt == alt)
+                .or_else(|| cands.iter().copied().find(|&i| panel.sites[i].reference == rf));
+            match pick {
+                Some(i) => {
+                    st.autosomal_in_panel += 1;
+                    let (prf, palt) = (panel.sites[i].reference, panel.sites[i].alt);
+                    let bits = panel.site_bits(i)?.to_vec();
+                    for (k, p) in people.iter().enumerate() {
+                        let a = if bit(&bits, 2 * p.index) { palt } else { prf };
+                        let b = if bit(&bits, 2 * p.index + 1) { palt } else { prf };
+                        rows[k].push(Row { chrom, pos, rsid: rsid_of(rs), internal: internal_of(rs), reference: code_char(prf), alt: code_char(palt), gt: format!("{}{}", code_char(a), code_char(b)) });
+                    }
+                }
+                None => {
+                    st.autosomal_rare_as_reference += 1;
+                    for r in rows.iter_mut() {
+                        r.push(Row { chrom, pos, rsid: rsid_of(rs), internal: internal_of(rs), reference: code_char(rf), alt: code_char(alt), gt: format!("{0}{0}", code_char(rf)) });
+                    }
+                }
+            }
+        }
+    }
+
+    // 3. X: tramos del VCF de la fase 3.
+    let x_sites: Vec<(u32, (u32, u8, u8))> = sites.range((23, 0)..(24, 0)).map(|(&(_, p), &v)| (p, v)).filter(|(p, _)| *p > PAR1_END && *p < PAR2_START).collect();
+    let mut segs = Vec::new();
+    if !x_sites.is_empty() {
+        for k in 0..X_SEGMENTS {
+            let i = (k as usize * x_sites.len()) / X_SEGMENTS as usize;
+            let b = x_sites[i].0;
+            segs.push((b, (b + X_SEGMENT_LEN).min(PAR2_START - 1)));
+        }
+    }
+    segs.push(G6PD);
+    st.x_segments = segs.clone();
+    let x_cache = kg.join("chrX.subset.vcf");
+    let x_lines = x_subset(&kg, &x_cache, &segs, &people, &mut st, log)?;
+    {
+        let mut by_pos: HashMap<u32, Vec<&Vec<String>>> = HashMap::new();
+        for l in &x_lines {
+            if let Ok(p) = l[1].parse::<u32>() {
+                by_pos.entry(p).or_default().push(l);
+            }
+        }
+        for (pos, (rs, rf, alt)) in &x_sites {
+            let Some(cands) = by_pos.get(pos) else { continue };
+            let rfc = code_char(*rf).to_string();
+            let Some(l) = cands.iter().find(|l| l[3] == rfc) else { continue };
+            let alleles: Vec<&str> = std::iter::once(l[3].as_str()).chain(l[4].split(',')).collect();
+            let altc = if alleles.iter().skip(1).any(|a| *a == code_char(*alt).to_string()) { code_char(*alt) } else { alleles.get(1).and_then(|a| a.chars().next()).unwrap_or('N') };
+            for (k, _) in people.iter().enumerate() {
+                let gt = gt_letters(&l[5 + k], &alleles);
+                rows[k].push(Row { chrom: 23, pos: *pos, rsid: rsid_of(*rs), internal: internal_of(*rs), reference: code_char(*rf), alt: altc, gt });
+            }
+        }
+    }
+
+    // 4. Y: posiciones del chip (build 36) -> GRCh37, y el VCF del Y.
+    log("cromosoma Y");
+    let mut y_chip: HashMap<u32, u32> = HashMap::new();
+    for (rs, s) in &chip {
+        if s.chrom36 == "Y" {
+            st.y_chip += 1;
+            if let Some((24, p)) = lift.map(24, s.pos36) {
+                y_chip.insert(p, *rs);
+            }
+        }
+    }
+    st.y_lifted = y_chip.len();
+    {
+        let mut r = open_vcf(&kg.join(Y_VCF))?;
+        let mut cols: Vec<Option<usize>> = Vec::new();
+        let mut line = String::new();
+        let mut done: HashSet<u32> = HashSet::new();
+        while r.read_line(&mut line)? > 0 {
+            let l = line.trim_end();
+            if l.starts_with("#CHROM") {
+                cols = columns(l, &people);
+            } else if !l.starts_with('#') {
+                let c: Vec<&str> = l.split('\t').collect();
+                if let (Ok(pos), true) = (c[1].parse::<u32>(), c.len() > 9) {
+                    if let Some(&rs) = y_chip.get(&pos) {
+                        let alleles: Vec<&str> = std::iter::once(c[3]).chain(c[4].split(',')).collect();
+                        if c[3].len() == 1 && alleles.len() == 2 && alleles[1].len() == 1 && done.insert(pos) {
+                            for (k, p) in people.iter().enumerate() {
+                                let gt = match (p.is_male(), cols[k]) {
+                                    (true, Some(ci)) => gt_letters(c[ci], &alleles),
+                                    _ => String::new(),
+                                };
+                                rows[k].push(Row { chrom: 24, pos, rsid: rsid_of(rs), internal: internal_of(rs), reference: c[3].chars().next().unwrap(), alt: alleles[1].chars().next().unwrap(), gt });
+                            }
+                        }
+                    }
+                }
+            }
+            line.clear();
+        }
+    }
+
+    // 5. Mitocondria: el VCF mitocondrial y, donde no tiene variante, la rCRS.
+    log("mitocondria");
+    let rcrs: String = store
+        .open("kg_haplogroups")
+        .map_err(std::io::Error::other)?
+        .ok_or_else(|| std::io::Error::other("kg_haplogroups"))?
+        .query_row("SELECT value FROM meta WHERE key = 'rcrs'", [], |r| r.get(0))
+        .map_err(std::io::Error::other)?;
+    let mt_chip: BTreeMap<u32, u32> = chip.iter().filter(|(_, s)| s.chrom36 == "MT").map(|(rs, s)| (s.pos36, *rs)).collect();
+    st.mt_chip = mt_chip.len();
+    let mut mt_lines: HashMap<u32, (Vec<String>, Vec<String>)> = HashMap::new();
+    {
+        let mut r = open_vcf(&kg.join(MT_VCF))?;
+        let mut cols: Vec<Option<usize>> = Vec::new();
+        let mut line = String::new();
+        while r.read_line(&mut line)? > 0 {
+            let l = line.trim_end();
+            if l.starts_with("#CHROM") {
+                cols = columns(l, &people);
+            } else if !l.starts_with('#') {
+                let c: Vec<&str> = l.split('\t').collect();
+                if let Ok(pos) = c[1].parse::<u32>() {
+                    if mt_chip.contains_key(&pos) && !mt_lines.contains_key(&pos) {
+                        let alleles: Vec<String> = std::iter::once(c[3]).chain(c[4].split(',')).map(str::to_string).collect();
+                        let gts = cols.iter().map(|ci| ci.and_then(|i| c.get(i)).unwrap_or(&".").to_string()).collect();
+                        mt_lines.insert(pos, (alleles, gts));
+                    }
+                }
+            }
+            line.clear();
+        }
+    }
+    st.mt_in_vcf = mt_lines.len();
+    for (&pos, &rs) in &mt_chip {
+        let Some(base) = rcrs.as_bytes().get((pos as usize).wrapping_sub(1)).map(|&b| b as char).filter(|b| "ACGT".contains(*b)) else { continue };
+        for (k, _) in people.iter().enumerate() {
+            let (gt, alt) = match mt_lines.get(&pos) {
+                Some((alleles, gts)) if alleles[0].len() == 1 => {
+                    let a: Vec<&str> = alleles.iter().map(String::as_str).collect();
+                    let alt = alleles.get(1).and_then(|x| x.chars().next()).filter(|_| alleles[1].len() == 1).unwrap_or(base);
+                    (gt_letters(&gts[k], &a), alt)
+                }
+                Some(_) => (String::new(), base),
+                None => (base.to_string(), base),
+            };
+            rows[k].push(Row { chrom: 25, pos, rsid: rsid_of(rs), internal: internal_of(rs), reference: base, alt, gt });
+        }
+    }
+
+    // 6. Escribir la verdad y los formatos.
+    for (k, p) in people.iter().enumerate() {
+        rows[k].sort_by_key(|r| (r.chrom, r.pos));
+        rows[k].dedup_by_key(|r| (r.chrom, r.pos));
+        truth::write(&truth::path(&p.sample), &rows[k])?;
+    }
+    for r in &rows[0] {
+        *st.sites.entry(r.chrom_name().to_string()).or_default() += 1;
+    }
+    let chain = dna_db::liftover::Liftover::load(&store.open("chain_grch37_38").map_err(std::io::Error::other)?.ok_or_else(|| std::io::Error::other("chain_grch37_38"))?)
+        .map_err(std::io::Error::other)?;
+    for (k, p) in people.iter().enumerate() {
+        log(&format!("escribiendo los ficheros de {}", p.sample));
+        crate::formats::write_all(p, &rows[k], &chain)?;
+    }
+    std::fs::write(paths::bench_dir().join("prepare.json"), serde_json::to_vec_pretty(&st)?)?;
+    Ok(st)
+}
+
+/// Las líneas de los tramos del X, solo con las columnas fijas y las de las personas (en su
+/// orden): `CHROM POS ID REF ALT` + un GT por persona. Se guardan en `cache` para no bajarlas
+/// otra vez.
+fn x_subset(kg: &Path, cache: &Path, segs: &[(u32, u32)], people: &[Person], st: &mut PrepareStats, log: &dyn Fn(&str)) -> std::io::Result<Vec<Vec<String>>> {
+    let key = format!("##segments={segs:?};people={}", people.iter().map(|p| p.sample.as_str()).collect::<Vec<_>>().join(","));
+    if let Ok(text) = std::fs::read_to_string(cache) {
+        if text.lines().next() == Some(key.as_str()) {
+            return Ok(text.lines().skip(1).map(|l| l.split('\t').map(str::to_string).collect()).collect());
+        }
+    }
+    let url = format!("{KG}/{X_VCF}");
+    let tbi = tabix::read_tbi(&kg.join(format!("{X_VCF}.tbi")))?;
+    let header = tabix::fetch_header(&url)?;
+    let cols = columns(&header, people);
+    if cols.iter().any(|c| c.is_none()) {
+        return Err(std::io::Error::other("alguna persona no está en el VCF del X"));
+    }
+    let mut out = Vec::new();
+    for &(b, e) in segs {
+        log(&format!("bajando X:{b}-{e}"));
+        let (from, _, to) = tbi.byte_range("X", b, e).ok_or_else(|| std::io::Error::other("tramo fuera del índice"))?;
+        st.x_bytes_downloaded += to - from;
+        for l in tabix::fetch_region(&url, &tbi, "X", b, e)? {
+            let c: Vec<&str> = l.split('\t').collect();
+            if cols.iter().any(|ci| ci.is_none_or(|i| i >= c.len())) {
+                continue;
+            }
+            let mut row: Vec<String> = c[..5].iter().map(|s| s.to_string()).collect();
+            row.extend(cols.iter().map(|ci| c[ci.unwrap()].split(':').next().unwrap_or(".").to_string()));
+            out.push(row);
+        }
+    }
+    let mut text = key + "\n";
+    for r in &out {
+        text.push_str(&r.join("\t"));
+        text.push('\n');
+    }
+    std::fs::write(cache, text)?;
+    Ok(out)
+}
