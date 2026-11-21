@@ -155,7 +155,8 @@
     "hpo": "Los signos y síntomas descritos en cada una de unas 13 000 enfermedades (OMIM, Orphanet y DECIPHER), con la frecuencia con que aparece cada uno, cuándo empieza y lo bien documentado que está: un estudio clínico publicado (PCS), una afirmación de expertos (TAS) o una deducción automática (IEA). También los genes de cada enfermedad. Unos 68 MB de descarga y 20 MB una vez procesada.",
     "hpo_translation": "La traducción oficial a tu idioma de los nombres de los signos y síntomas de la HPO. Solo se usan los nombres marcados como oficiales; los que aún no están traducidos se quedan en inglés. Pequeña (de 1 a 7 MB según el idioma).",
     "fda_pgx": "La tabla de la FDA, la agencia del medicamento de Estados Unidos, con las asociaciones entre genes y medicamentos que recogen las fichas técnicas: para cada fármaco y gen, el grupo de personas afectado (metabolizadores lentos, portadores de un alelo…) y lo que supone para ellas. Es una sola página web de unos 80 kB; el programa lee sus tres secciones.",
-    "aadr_haplogroups": "Solo el fichero de anotaciones de la AADR (unos 13 MB de descarga): la fecha, el lugar, el grupo, la calidad y los haplogrupos mitocondrial y del cromosoma Y de miles de personas antiguas. No necesita la AADR completa (7 GB) ni depende de ella; ocupa unos 5 MB."
+    "aadr_haplogroups": "Solo el fichero de anotaciones de la AADR (unos 13 MB de descarga): la fecha, el lugar, el grupo, la calidad y los haplogrupos mitocondrial y del cromosoma Y de miles de personas antiguas. No necesita la AADR completa (7 GB) ni depende de ella; ocupa unos 5 MB.",
+    "kg_haplogroups": "Los haplogrupos de las personas actuales de 1000 Genomes: el cromosoma Y de 1233 hombres (Poznik et al. 2016) y la secuencia mitocondrial completa de 2503 personas de 26 poblaciones de África, América, Asia oriental, Asia meridional y Europa, unas cien de cada una. Sirve para ver en qué poblaciones de hoy aparece tu haplogrupo y con qué frecuencia. Son unos 3 MB de descarga: al instalarla, el programa guarda solo las diferencias de cada secuencia con la de referencia; al analizar, clasifica las mitocondrias con PhyloTree y sitúa a cada hombre en el árbol de YFull."
   },
   "settings": {
     "title": "Ajustes",
@@ -508,7 +509,8 @@
     "hpo_ja": "HPO (nombres oficiales en japonés)",
     "hpo_zh": "HPO (nombres oficiales en chino)",
     "fda_pgx": "FDA: tabla de asociaciones farmacogenéticas",
-    "aadr_haplogroups": "AADR: haplogrupos de personas antiguas"
+    "aadr_haplogroups": "AADR: haplogrupos de personas antiguas",
+    "kg_haplogroups": "Haplogrupos de 1000 Genomes (personas actuales)"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -544,7 +546,8 @@
     "hpo": "Consorcio de la Human Phenotype Ontology (Monarch Initiative)",
     "hpo_translation": "Consorcio de la Human Phenotype Ontology (Monarch Initiative)",
     "fda_pgx": "Administración de Alimentos y Medicamentos de Estados Unidos (FDA)",
-    "aadr_haplogroups": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse"
+    "aadr_haplogroups": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse",
+    "kg_haplogroups": "International Genome Sample Resource (Poznik et al. 2016; Rodriguez-Flores y Cerezo 2016)"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -580,7 +583,8 @@
     "hpo": "Licencia de la HPO: uso libre citando la HPO y su versión, sin alterar los datos",
     "hpo_translation": "Licencia de la HPO: uso libre citando la HPO y su versión, sin alterar los datos",
     "fda_pgx": "Dominio público (obra del Gobierno de Estados Unidos)",
-    "aadr_haplogroups": "CC0 1.0 (se pide citar la AADR y los artículos originales)"
+    "aadr_haplogroups": "CC0 1.0 (se pide citar la AADR y los artículos originales)",
+    "kg_haplogroups": "uso libre, sin restricciones"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -617,7 +621,8 @@
     "hpo": "signos y síntomas de las enfermedades de tus resultados, con lo bien documentado que está cada uno.",
     "hpo_translation": "nombres oficiales en tu idioma de los signos y síntomas de la HPO.",
     "fda_pgx": "las asociaciones entre genes y fármacos de la FDA en cuyo grupo estás.",
-    "aadr_haplogroups": "las personas antiguas que comparten tu haplogrupo mitocondrial o del cromosoma Y, con su lugar, su fecha y su cultura."
+    "aadr_haplogroups": "las personas antiguas que comparten tu haplogrupo mitocondrial o del cromosoma Y, con su lugar, su fecha y su cultura.",
+    "kg_haplogroups": "en qué poblaciones actuales de 1000 Genomes aparece tu haplogrupo y con qué frecuencia."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -662,7 +667,8 @@
     "hpo": "Salud (signos y síntomas de las enfermedades de tus resultados).",
     "hpo_translation": "Salud (nombres de los signos y síntomas de la HPO en tu idioma).",
     "fda_pgx": "Fármacos (pestaña FDA).",
-    "aadr_haplogroups": "Haplogrupos (personas antiguas que comparten tu línea materna o paterna; pestaña AADR)."
+    "aadr_haplogroups": "Haplogrupos (personas antiguas que comparten tu línea materna o paterna; pestaña AADR).",
+    "kg_haplogroups": "Haplogrupos (en qué poblaciones de hoy aparecen tu haplogrupo mitocondrial y el del Y; pestaña 1000 Genomes)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -698,7 +704,8 @@
     "hpo": "La Human Phenotype Ontology ofrece un vocabulario normalizado de las anomalías fenotípicas que aparecen en las enfermedades humanas, usado por médicos, laboratorios e investigadores de todo el mundo.",
     "hpo_translation": "El Consorcio de la HPO coordina la traducción de la ontología a otros idiomas, para que los médicos puedan usarla en el suyo.",
     "fda_pgx": "«Para las asociaciones farmacogenéticas de esta tabla, la FDA ha evaluado y considera que hay pruebas científicas suficientes para pensar que los subgrupos de pacientes con ciertas variantes genéticas, o con fenotipos deducidos de ellas […], probablemente metabolizan el fármaco de otra manera y, en ciertos casos, tienen efectos terapéuticos distintos, incluidas diferencias en el riesgo de efectos adversos.» (FDA, Table of Pharmacogenetic Associations; traducción del programa)",
-    "aadr_haplogroups": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182; versión v66.p1 en Harvard Dataverse). De cada persona, su fichero de anotaciones da el «haplogrupo del Y en notación de mutación terminal, asignado automáticamente sobre YFull 12.03 con el programa descrito en Lazaridis et al., Science 2022» y el «haplogrupo mitocondrial si la cobertura supera 2× o está publicado» (cabeceras del fichero .anno de la versión v66.p1)."
+    "aadr_haplogroups": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182; versión v66.p1 en Harvard Dataverse). De cada persona, su fichero de anotaciones da el «haplogrupo del Y en notación de mutación terminal, asignado automáticamente sobre YFull 12.03 con el programa descrito en Lazaridis et al., Science 2022» y el «haplogrupo mitocondrial si la cobertura supera 2× o está publicado» (cabeceras del fichero .anno de la versión v66.p1).",
+    "kg_haplogroups": "Del estudio del cromosoma Y: «Presentamos las secuencias de 1244 cromosomas Y tomados al azar de 26 poblaciones de todo el mundo por el Proyecto 1000 Genomes» (Poznik et al. 2016, Nature Genetics 48:593). De las llamadas mitocondriales: «llamadas de ADNmt revisadas para la fase 3 de 1000 Genomes», hechas con «secuencias FASTA revisadas a mano» (README de la versión de 2016)."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -735,7 +742,8 @@
     "medlineplus": "Lo que MedlinePlus Genetics, de la Biblioteca Nacional de Medicina de EE. UU., explica en lenguaje sencillo sobre cada gen de tus resultados y las enfermedades ligadas a él. Solo en inglés.",
     "hpo": "Los signos y síntomas que la Human Phenotype Ontology describe en las enfermedades de cada gen de tus resultados. Describen la enfermedad tal como se ve en quienes la tienen, no a ti: tener una variante no significa tenerlos ni que vayas a tenerlos.",
     "fda_pgx": "Las asociaciones entre un gen y un fármaco que ha evaluado la FDA a partir de las fichas técnicas: para cada una, si estás en el grupo de personas afectado según lo que tu fichero dice del gen, y lo que supone. No es una recomendación de hacerse una prueba genética ni de cambiar un tratamiento.",
-    "aadr_haplogroups": "Personas antiguas de la AADR cuyo haplogrupo mitocondrial o del cromosoma Y comparte tu rama: dónde y cuándo vivieron, su época y su cultura, en el globo y en tarjetas. Cuanto más abajo en el árbol está la rama que compartís, más fiable."
+    "aadr_haplogroups": "Personas antiguas de la AADR cuyo haplogrupo mitocondrial o del cromosoma Y comparte tu rama: dónde y cuándo vivieron, su época y su cultura, en el globo y en tarjetas. Cuanto más abajo en el árbol está la rama que compartís, más fiable.",
+    "kg_haplogroups": "En qué poblaciones de hoy aparece tu haplogrupo: las personas de 1000 Genomes en tu misma rama, en una rama vecina o que solo comparten tu rama principal, con su frecuencia en cada población y en el globo."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -1047,6 +1055,11 @@
       "title": "Haplogrupos de personas antiguas",
       "body": "Del ADN antiguo también se puede leer el haplogrupo: el mitocondrial casi siempre, y el del cromosoma Y en los hombres con datos suficientes. La AADR da el de miles de personas antiguas, y el programa lo sitúa en el mismo árbol que el tuyo para ver hasta qué rama compartís.\n\nCompartir rama no es ser pariente cercano: quiere decir que tu línea materna (o la paterna) y la suya descienden de la misma persona, que vivió cuando surgió esa rama, a veces hace miles de años. Cuanto más abajo en el árbol está la rama compartida, más reciente es ese antepasado común. Y que no aparezca nadie no quiere decir que tu linaje no estuviera allí: solo están los genomas antiguos que se han publicado.",
       "example": "En Haplogrupos, pestaña AADR: «Su rama, R-Y50718, está por debajo de la tuya», con el lugar, la fecha y la cultura de esa persona."
+    },
+    "haplogroup_frequency": {
+      "title": "Frecuencia de un haplogrupo en las poblaciones de hoy",
+      "body": "Contando cuántas personas de una población llevan tu rama se ve dónde es común hoy tu línea materna o paterna. El programa lo hace con las personas de 1000 Genomes: unas cien por población en 26 poblaciones, y para el cromosoma Y solo los hombres, unos cincuenta por población.\n\nCon tan pocas personas, una rama rara puede faltar en una población donde existe, y una sola persona ya pesa un uno o un dos por ciento. Además, que una rama sea común hoy en un sitio no quiere decir que tu familia venga de allí: las líneas se han movido mucho, y cada una es solo un antepasado en cada generación.\n\nCuanto más cerca está la rama de una persona de la tuya, más dice: «Fiable» son las personas en tu misma rama o por debajo; «Con dudas», las de una rama vecina; «Poco fiable», las que solo comparten tu rama principal.",
+      "example": "La pestaña 1000 Genomes de Haplogrupos: «12 de las 91 personas de esta población (13,2 %)» en la tarjeta de cada población, y el globo."
     }
   },
   "crash": {
@@ -3257,7 +3270,8 @@
     "chain_grch37_38": "traslada tu cromosoma Y de GRCh37 a GRCh38, el genoma de YBrowse.",
     "liftover_grch36": "traslada tu cromosoma Y de GRCh36 a GRCh37 (y de ahí a GRCh38).",
     "origins": "dónde y cuándo surgieron o se extendieron las ramas principales, redactado para el programa a partir de los estudios que cita.",
-    "aadr_haplogroups": "las personas antiguas que comparten tu rama materna o paterna, con su lugar, su fecha y su cultura."
+    "aadr_haplogroups": "las personas antiguas que comparten tu rama materna o paterna, con su lugar, su fecha y su cultura.",
+    "kg_haplogroups": "en qué poblaciones actuales de 1000 Genomes aparecen tus dos líneas y con qué frecuencia (mitocondrias clasificadas con PhyloTree, hombres situados en YFull)."
   },
   "haplo": {
     "subtitle": "Tu línea materna (mitocondrias) y, en los hombres, la paterna (cromosoma Y): desde la raíz de cada árbol hasta la rama más profunda que confirma tu fichero, con los marcadores a favor y en contra y dónde y cuándo surgió cada rama principal.",
@@ -3716,5 +3730,35 @@
       "your_line_poor": "Tu propio haplogrupo de esta línea es poco fiable: un nivel menos.",
       "manual_differs": "La AADR da también una asignación hecha a mano distinta de la automática."
     }
+  },
+  "kg_hg": {
+    "error": "No se ha podido leer la base de 1000 Genomes: {{detail}}",
+    "press_analyse": "La base está instalada: pulsa «Analizar» para ver tu haplogrupo en las poblaciones de 1000 Genomes.",
+    "not_in_tree": "Tu rama {{hg}} no está en el árbol con el que se ha comparado la base.",
+    "y_female": "Tu fichero no tiene cromosoma Y: solo se compara tu línea materna.",
+    "mt_unknown": "Tu haplogrupo mitocondrial no se ha podido leer, así que no se compara con las mitocondrias de 1000 Genomes.",
+    "y_unknown": "Tu haplogrupo del cromosoma Y no se ha podido leer (mira la pestaña YFull), así que no se compara con los hombres de 1000 Genomes.",
+    "summary_mt": "Tu haplogrupo mitocondrial {{hg}}: de las {{people}} personas de 1000 Genomes, {{same}} están en tu rama o por debajo, {{near}} en una rama vecina (bajo {{near_branch}}) y {{major}} solo comparten tu rama principal {{major_branch}}.",
+    "summary_y": "Tu haplogrupo del Y {{hg}}: de los {{people}} hombres de 1000 Genomes, {{same}} están en tu rama o por debajo, {{near}} en una rama vecina (bajo {{near_branch}}) y {{major}} solo comparten tu rama principal {{major_branch}}.",
+    "short_mt": "mitocondria",
+    "short_y": "cromosoma Y",
+    "headline_mt": "{{n}} de las {{total}} personas de esta población ({{pct}})",
+    "headline_y": "{{n}} de los {{total}} hombres de esta población ({{pct}})",
+    "globe_caption": "Poblaciones de 1000 Genomes con personas en este nivel: en rosa, la línea materna; en azul, la paterna. Cuanto más grande el punto, más frecuente es allí. Los puntos están donde vivían los antepasados de cada población, no siempre donde se tomaron las muestras.",
+    "sub_same": "En tu misma rama {{branch}} o en una por debajo",
+    "sub_near": "En una rama vecina de la tuya: se separan de tu línea por debajo de {{branch}}",
+    "sub_major": "Solo comparten tu rama principal {{branch}}",
+    "cumulative": "Contando también las más cercanas a ti: {{n}} ({{pct}}).",
+    "their_branches": "Sus ramas",
+    "isogg_names": "Nombre en el estudio (ISOGG 2014)",
+    "source_mt": "Secuencias mitocondriales completas de 1000 Genomes (revisadas en 2016), clasificadas por el programa con PhyloTree.",
+    "source_y": "Haplogrupos del Y de Poznik et al. 2016, situados por el programa en el árbol de YFull por el SNP más derivado que vieron.",
+    "level_good": "Personas en tu misma rama o en una rama por debajo de ella.",
+    "level_fair": "Personas en una rama vecina: su línea se separa de la tuya pocas ramas por encima (o el estudio solo las situó en una rama justo por encima de la tuya).",
+    "level_poor": "Personas que solo comparten tu rama principal: su línea se separó de la tuya mucho antes.",
+    "provisional": "Reparto provisional: Fiable, la misma rama o por debajo; Con dudas, hasta dos ramas por encima de la tuya en PhyloTree y tres en YFull; Poco fiable, hasta tu rama principal.",
+    "cov": "1000 Genomes: {{mt}} personas con secuencia mitocondrial y {{y}} hombres con haplogrupo del Y.",
+    "cov_y_placed": "Del cromosoma Y, {{coarse}} hombres solo se han podido situar por la letra de su haplogrupo y {{unplaced}} no se han podido situar en el árbol de YFull.",
+    "cov_limits": "Unas cien personas por población (unos cincuenta hombres para el Y): una rama rara puede faltar en una población donde existe."
   }
 }

@@ -108,6 +108,8 @@ pub enum Importer {
     FdaPgx,
     /// AADR annotation file only: the haplogroups of the ancient people (`aadr_haplo`).
     AadrHaplogroups,
+    /// Haplogroups of the present-day people of 1000 Genomes (see `kg_haplo`).
+    KgHaplogroups,
 }
 
 impl Importer {
@@ -137,6 +139,7 @@ impl Importer {
             Importer::MedlinePlus | Importer::Hpo | Importer::HpoTranslation => 1,
             Importer::FdaPgx => 1,
             Importer::AadrHaplogroups => 1,
+            Importer::KgHaplogroups => 1,
         }
     }
 
@@ -846,6 +849,7 @@ pub const SOURCES: &[Source] = &[
     hpo_translation("hpo_nl", "nl", 6, hpo_babelon!("nl"), hpo_commits!("nl")),
     hpo_translation("hpo_ja", "ja", 4, hpo_babelon!("ja"), hpo_commits!("ja")),
     hpo_translation("hpo_zh", "zh", 2, hpo_babelon!("zh"), hpo_commits!("zh")),
+    crate::kg_haplo::SOURCE,
 ];
 
 /// ClinGen Actionability summaries of consensus assertions: adults, then children and

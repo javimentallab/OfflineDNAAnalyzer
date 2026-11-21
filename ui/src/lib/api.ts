@@ -1389,6 +1389,8 @@ export interface HaploReport {
     imputed_ignored: number;
   };
   bases_used: { id: string; version: string }[];
+  /** Base kg_haplogroups; absent in reports saved before it existed. */
+  kg?: KgHaploReport | null;
 }
 
 // Present-day ancestry (crate dna-ancestry). Pages must also read reports saved by older
@@ -1732,4 +1734,48 @@ export interface HaploAadr {
 export interface HaploReport {
   /** Missing in reports saved before the AADR tab; null when the base is not installed. */
   aadr?: HaploAadr | null;
+}
+
+// Haplogroups of the present-day people of 1000 Genomes (crate dna-haplo, module kg).
+export interface KgHaploCount {
+  name: string;
+  count: number;
+}
+
+export interface KgHaploItem {
+  kind: "mt" | "y";
+  pop: string;
+  super_pop: string;
+  lat: number;
+  lon: number;
+  level: "same" | "near" | "major";
+  reliability: Reliability;
+  carriers: number;
+  cumulative: number;
+  total: number;
+  branches: KgHaploCount[];
+  isogg: KgHaploCount[];
+}
+
+export interface KgHaploLine {
+  /** `ok`, `no_haplogroup`, `not_in_tree` or `error`. */
+  status: string;
+  reason: string;
+  haplogroup: string;
+  near: string;
+  major: string;
+  people: number;
+  coarse: number;
+  unplaced: number;
+  same: number;
+  near_count: number;
+  major_count: number;
+}
+
+export interface KgHaploReport {
+  version: string;
+  error?: string | null;
+  mt: KgHaploLine;
+  y: KgHaploLine;
+  items: KgHaploItem[];
 }

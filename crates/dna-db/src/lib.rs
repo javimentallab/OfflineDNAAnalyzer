@@ -30,6 +30,7 @@ pub mod gencc;
 pub mod actionability;
 pub mod hpo;
 pub mod medlineplus;
+pub mod kg_haplo;
 #[cfg(test)]
 mod testserver;
 

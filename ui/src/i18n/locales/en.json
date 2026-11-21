@@ -155,7 +155,8 @@
     "hpo": "The signs and symptoms described in each of some 13,000 diseases (OMIM, Orphanet and DECIPHER), with how often each one appears, when it begins and how well it is documented: a published clinical study (PCS), a statement by experts (TAS) or an automatic inference (IEA). Also the genes of each disease. About 68 MB to download, 20 MB once processed.",
     "hpo_translation": "The official translation into your language of the names of the HPO signs and symptoms. Only the names marked as official are used; the ones not translated yet stay in English. Small (1 to 7 MB depending on the language).",
     "fda_pgx": "The table of the U.S. Food and Drug Administration (FDA) with the gene-medicine associations found in drug labels: for each medicine and gene, the group of people affected (poor metabolizers, carriers of an allele…) and what it means for them. It is a single web page of about 80 KB; the program reads its three sections.",
-    "aadr_haplogroups": "Only the annotation file of the AADR (about 13 MB to download): the date, place, group, quality and the mitochondrial and Y-chromosome haplogroups of thousands of ancient people. It does not need the whole AADR (7 GB) nor depend on it; it takes about 5 MB."
+    "aadr_haplogroups": "Only the annotation file of the AADR (about 13 MB to download): the date, place, group, quality and the mitochondrial and Y-chromosome haplogroups of thousands of ancient people. It does not need the whole AADR (7 GB) nor depend on it; it takes about 5 MB.",
+    "kg_haplogroups": "The haplogroups of the present-day people of 1000 Genomes: the Y chromosome of 1,233 men (Poznik et al. 2016) and the full mitochondrial sequence of 2,503 people from 26 populations of Africa, the Americas, East Asia, South Asia and Europe, about a hundred each. It shows in which populations of today your haplogroup appears, and how often. About 3 MB to download: when it is installed the program keeps only the differences of each sequence from the reference one; when analysing, it classifies the mitochondria with PhyloTree and places each man on the YFull tree."
   },
   "settings": {
     "title": "Settings",
@@ -508,7 +509,8 @@
     "hpo_ja": "HPO (official Japanese names)",
     "hpo_zh": "HPO (official Chinese names)",
     "fda_pgx": "FDA: Table of Pharmacogenetic Associations",
-    "aadr_haplogroups": "AADR: haplogroups of ancient people"
+    "aadr_haplogroups": "AADR: haplogroups of ancient people",
+    "kg_haplogroups": "1000 Genomes haplogroups (present-day people)"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -544,7 +546,8 @@
     "hpo": "Human Phenotype Ontology Consortium (Monarch Initiative)",
     "hpo_translation": "Human Phenotype Ontology Consortium (Monarch Initiative)",
     "fda_pgx": "U.S. Food and Drug Administration (FDA)",
-    "aadr_haplogroups": "Swapan Mallick and David Reich (Harvard Medical School), Harvard Dataverse"
+    "aadr_haplogroups": "Swapan Mallick and David Reich (Harvard Medical School), Harvard Dataverse",
+    "kg_haplogroups": "International Genome Sample Resource (Poznik et al. 2016; Rodriguez-Flores and Cerezo 2016)"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -580,7 +583,8 @@
     "hpo": "HPO licence: free use, citing the HPO and its version, without altering the data",
     "hpo_translation": "HPO licence: free use, citing the HPO and its version, without altering the data",
     "fda_pgx": "Public domain (U.S. Government work)",
-    "aadr_haplogroups": "CC0 1.0 (citing the AADR and the original papers is requested)"
+    "aadr_haplogroups": "CC0 1.0 (citing the AADR and the original papers is requested)",
+    "kg_haplogroups": "free use, no restrictions"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -617,7 +621,8 @@
     "hpo": "signs and symptoms of the diseases of your results, with how well each one is documented.",
     "hpo_translation": "official names in your language of the HPO signs and symptoms.",
     "fda_pgx": "the FDA gene-medicine associations whose group you are in.",
-    "aadr_haplogroups": "the ancient people who share your mitochondrial or Y-chromosome haplogroup, with their place, date and culture."
+    "aadr_haplogroups": "the ancient people who share your mitochondrial or Y-chromosome haplogroup, with their place, date and culture.",
+    "kg_haplogroups": "in which present-day populations of 1000 Genomes your haplogroup appears, and how often."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -662,7 +667,8 @@
     "hpo": "Health (signs and symptoms of the diseases of your results).",
     "hpo_translation": "Health (names of the HPO signs and symptoms in your language).",
     "fda_pgx": "Medicines (FDA tab).",
-    "aadr_haplogroups": "Haplogroups (ancient people who share your mother's or father's line; AADR tab)."
+    "aadr_haplogroups": "Haplogroups (ancient people who share your mother's or father's line; AADR tab).",
+    "kg_haplogroups": "Haplogroups (in which populations of today your mitochondrial and Y haplogroups appear; 1000 Genomes tab)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -698,7 +704,8 @@
     "hpo": "The Human Phenotype Ontology provides a standardized vocabulary of the phenotypic abnormalities found in human disease, used by clinicians, laboratories and researchers around the world.",
     "hpo_translation": "The HPO Consortium coordinates the translation of the ontology into other languages, so that clinicians can use it in their own language.",
     "fda_pgx": "“For the pharmacogenetic associations listed in this table, the FDA has evaluated and believes there is sufficient scientific evidence to suggest that subgroups of patients with certain genetic variants, or genetic variant-inferred phenotypes […], are likely to have altered drug metabolism, and in certain cases, differential therapeutic effects, including differences in risks of adverse events.” (FDA, Table of Pharmacogenetic Associations)",
-    "aadr_haplogroups": "“The Allen Ancient DNA Resource (AADR) seeks to provide a publicly available, uniformly curated dataset that is maximally useful for scientists carrying out analyses of population history and natural selection” (Mallick et al. 2024, Scientific Data 11:182; release v66.p1 on Harvard Dataverse). For every person, its annotation file gives the “Y haplogroup in terminal mutation notation automatically called based on Y-full 12.03 with the software described in Lazaridis et al. Science 2022” and the “mtDNA haplogroup if >2x or published” (headers of the .anno file of release v66.p1)."
+    "aadr_haplogroups": "“The Allen Ancient DNA Resource (AADR) seeks to provide a publicly available, uniformly curated dataset that is maximally useful for scientists carrying out analyses of population history and natural selection” (Mallick et al. 2024, Scientific Data 11:182; release v66.p1 on Harvard Dataverse). For every person, its annotation file gives the “Y haplogroup in terminal mutation notation automatically called based on Y-full 12.03 with the software described in Lazaridis et al. Science 2022” and the “mtDNA haplogroup if >2x or published” (headers of the .anno file of release v66.p1).",
+    "kg_haplogroups": "From the Y-chromosome study: “We report the sequences of 1,244 Y chromosomes randomly ascertained from 26 worldwide populations by the 1000 Genomes Project” (Poznik et al. 2016, Nature Genetics 48:593). From the mitochondrial calls: “Revised MTDNA calls for 1000 Genomes Phase 3”, made from “manually curated fasta sequences” (README of the 2016 release)."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -735,7 +742,8 @@
     "medlineplus": "What MedlinePlus Genetics, of the U.S. National Library of Medicine, explains in plain language about each gene of your results and the conditions linked to it. Only in English.",
     "hpo": "The signs and symptoms that the Human Phenotype Ontology describes in the diseases of each gene of your results. They describe the disease as seen in the people who have it, not you: a variant does not mean having them or going to have them.",
     "fda_pgx": "The associations between a gene and a medicine that the FDA has evaluated from drug labels: for each one, whether you are in the group of people affected according to what your file says of the gene, and what it means. It is not a recommendation to take a genetic test or to change a treatment.",
-    "aadr_haplogroups": "Ancient people of the AADR whose mitochondrial or Y-chromosome haplogroup shares your branch: where and when they lived, their period and their culture, on the globe and in cards. The lower in the tree the branch you share, the more reliable."
+    "aadr_haplogroups": "Ancient people of the AADR whose mitochondrial or Y-chromosome haplogroup shares your branch: where and when they lived, their period and their culture, on the globe and in cards. The lower in the tree the branch you share, the more reliable.",
+    "kg_haplogroups": "In which populations of today your haplogroup appears: the people of 1000 Genomes in your own branch, in a neighbouring one or sharing only your main branch, with how often they appear in each population and on the globe."
   },
   "prediction": {
     "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
@@ -1047,6 +1055,11 @@
       "title": "Haplogroups of ancient people",
       "body": "The haplogroup can also be read from ancient DNA: the mitochondrial one almost always, and the Y-chromosome one in men with enough data. The AADR gives it for thousands of ancient people, and the program places it on the same tree as yours to see down to which branch you share.\n\nSharing a branch is not being a close relative: it means that your mother's (or father's) line and theirs come from the same person, who lived when that branch arose, sometimes thousands of years ago. The lower in the tree the shared branch, the more recent that common ancestor. And finding nobody does not mean your lineage was not there: there are only the ancient genomes that have been published.",
       "example": "In Haplogroups, AADR tab: “Their branch, R-Y50718, lies below yours”, with the place, date and culture of that person."
+    },
+    "haplogroup_frequency": {
+      "title": "How often a haplogroup appears in today's populations",
+      "body": "Counting how many people of a population carry your branch shows where your mother's or father's line is common today. The program does it with the people of 1000 Genomes: about a hundred per population in 26 populations, and for the Y chromosome only the men, about fifty per population.\n\nWith so few people a rare branch may be missing from a population where it exists, and a single person already weighs one or two per cent. And a branch that is common somewhere today does not mean your family comes from there: lines have moved a great deal, and each is only one ancestor in every generation.\n\nThe closer a person's branch is to yours, the more it says: «Reliable» are the people in your own branch or below it; «Uncertain», those in a neighbouring branch; «Unreliable», those who share only your main branch.",
+      "example": "The 1000 Genomes tab of Haplogroups: «12 of the 91 people of this population (13.2%)» on the card of each population, and the globe."
     }
   },
   "crash": {
@@ -3257,7 +3270,8 @@
     "chain_grch37_38": "moves your Y chromosome from GRCh37 to GRCh38, the build of YBrowse.",
     "liftover_grch36": "moves your Y chromosome from GRCh36 to GRCh37 (and then to GRCh38).",
     "origins": "where and when the main branches arose or spread, written for the program from the studies it cites.",
-    "aadr_haplogroups": "the ancient people who share your mother's or father's branch, with their place, date and culture."
+    "aadr_haplogroups": "the ancient people who share your mother's or father's branch, with their place, date and culture.",
+    "kg_haplogroups": "in which present-day populations of 1000 Genomes your two lines appear, and how often (mitochondria classified with PhyloTree, men placed on YFull)."
   },
   "haplo": {
     "subtitle": "Your mother's line (mitochondria) and, for men, your father's line (Y chromosome): from the root of each tree to the deepest branch your file confirms, with the markers for and against and where and when each main branch arose.",
@@ -3716,5 +3730,35 @@
       "your_line_poor": "Your own haplogroup on this line is unreliable: one level lower.",
       "manual_differs": "The AADR also gives a call made by hand that differs from the automatic one."
     }
+  },
+  "kg_hg": {
+    "error": "The 1000 Genomes base could not be read: {{detail}}",
+    "press_analyse": "The base is installed: press «Analyse» to see your haplogroup in the populations of 1000 Genomes.",
+    "not_in_tree": "Your branch {{hg}} is not in the tree the base was compared with.",
+    "y_female": "Your file has no Y chromosome: only your mother's line is compared.",
+    "mt_unknown": "Your mitochondrial haplogroup could not be read, so it is not compared with the mitochondria of 1000 Genomes.",
+    "y_unknown": "Your Y-chromosome haplogroup could not be read (see the YFull tab), so it is not compared with the men of 1000 Genomes.",
+    "summary_mt": "Your mitochondrial haplogroup {{hg}}: of the {{people}} people of 1000 Genomes, {{same}} are in your branch or below it, {{near}} in a neighbouring branch (under {{near_branch}}) and {{major}} share only your main branch {{major_branch}}.",
+    "summary_y": "Your Y haplogroup {{hg}}: of the {{people}} men of 1000 Genomes, {{same}} are in your branch or below it, {{near}} in a neighbouring branch (under {{near_branch}}) and {{major}} share only your main branch {{major_branch}}.",
+    "short_mt": "mitochondria",
+    "short_y": "Y chromosome",
+    "headline_mt": "{{n}} of the {{total}} people of this population ({{pct}})",
+    "headline_y": "{{n}} of the {{total}} men of this population ({{pct}})",
+    "globe_caption": "Populations of 1000 Genomes with people at this level: the mother's line in pink, the father's in blue. The bigger the dot, the more common it is there. Dots are where the ancestors of each population lived, not always where the samples were taken.",
+    "sub_same": "In your own branch {{branch}} or in one below it",
+    "sub_near": "In a branch next to yours: they part from your line below {{branch}}",
+    "sub_major": "They share only your main branch {{branch}}",
+    "cumulative": "Counting also the closer ones: {{n}} ({{pct}}).",
+    "their_branches": "Their branches",
+    "isogg_names": "Name in the study (ISOGG 2014)",
+    "source_mt": "Full mitochondrial sequences of 1000 Genomes (revised in 2016), classified by the program with PhyloTree.",
+    "source_y": "Y haplogroups of Poznik et al. 2016, placed by the program on the YFull tree by the most derived SNP they observed.",
+    "level_good": "People in your own branch or in a branch below it.",
+    "level_fair": "People in a neighbouring branch: their line parts from yours a few branches up (or the study placed them only on a branch just above yours).",
+    "level_poor": "People who share only your main branch: their line parted from yours much earlier.",
+    "provisional": "Provisional scale: Reliable, the same branch or below; Uncertain, up to two branches above yours in PhyloTree and three in YFull; Unreliable, up to your main branch.",
+    "cov": "1000 Genomes: {{mt}} people with a mitochondrial sequence and {{y}} men with a Y haplogroup.",
+    "cov_y_placed": "Of the Y chromosomes, {{coarse}} men could be placed only by the letter of their haplogroup and {{unplaced}} could not be placed on the YFull tree.",
+    "cov_limits": "About a hundred people per population (about fifty men for the Y): a rare branch may be missing from a population where it exists."
   }
 }

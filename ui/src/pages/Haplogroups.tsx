@@ -19,16 +19,18 @@ import { BaseCard } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
 import { AadrCoverage, AadrPrint, AadrTab, aadrHas, aadrShown } from "@/pages/HaploAadr";
+import { KG_TAB, KgCoverage, KgPrint, KgTab, kgHas, kgItems, kgNewBases } from "@/pages/HaplogroupsKg";
 
 echarts.use([TreeChart]);
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
-type Tab = "phylotree" | "yfull" | "ybrowse" | "aadr";
+type Tab = "phylotree" | "yfull" | "ybrowse" | "aadr" | "kg";
 const TABS: { tab: Tab; base: string; label: string }[] = [
   { tab: "phylotree", base: "phylotree", label: "PhyloTree" },
   { tab: "yfull", base: "yfull_ytree", label: "YFull" },
   { tab: "ybrowse", base: "ybrowse_snps", label: "YBrowse" },
   { tab: "aadr", base: "aadr_haplogroups", label: "AADR" },
+  KG_TAB,
 ];
 
 /// Name shown for a branch: YFull's root has no name, PhyloTree leaves some unnamed.
@@ -89,6 +91,7 @@ export default function HaplogroupsPage() {
   const yMarkers = (report?.y_markers ?? []).filter((m) => (!followed || followed === `y:${m.branch}`) && markerMatches(q, m.marker));
   const showMtResult = !!report && report.mt.status === "ok" && (!followed || report.mt.path.some((b) => followed === `mt:${b.name}`)) && (!q || report.mt.haplogroup.toLowerCase().includes(q));
   const showYResult = !!report && report.y.status === "ok" && (!followed || report.y.path.some((b) => followed === `y:${b.name}`)) && (!q || report.y.haplogroup.toLowerCase().includes(q));
+  const kgList = kgItems(report, followed, q, (p) => t(`ancestry.pop.${p}`, { defaultValue: p }));
 
   const label = (tab: Tab) => TABS.find((x) => x.tab === tab)!.label;
   const count = (tab: Tab): number => {
@@ -101,6 +104,8 @@ export default function HaplogroupsPage() {
         return yMarkers.length;
       case "aadr":
         return report ? aadrShown(report, q, followed).length : 0;
+      case "kg":
+        return kgList.length;
     }
   };
 
@@ -114,19 +119,20 @@ export default function HaplogroupsPage() {
       if (tab === "phylotree") return report.mt.path.some((b) => g === `mt:${b.name}`);
       if (tab === "yfull") return report.y.path.some((b) => g === `y:${b.name}`);
       if (tab === "aadr") return aadrHas(report, g);
+      if (tab === "kg") return kgHas(report, g);
       return (report.y_markers ?? []).some((m) => g === `y:${m.branch}`);
     };
     return { follow, tabsFor: (g: string) => TABS.filter((x) => has(g, x.tab)).map((x) => ({ tab: x.tab as string, label: x.label })) };
   }, [report, follow]);
 
-  const optionalIds = ["yfull_ytree", "ybrowse_snps", "chain_grch37_38", "liftover_grch36", "aadr_haplogroups"];
+  const optionalIds = ["yfull_ytree", "ybrowse_snps", "chain_grch37_38", "liftover_grch36", "aadr_haplogroups", KG_TAB.base];
   const newBases = report
-    ? bases.filter(
+    ? [...bases.filter(
         (b) =>
           b.current &&
           ((["yfull_ytree", "ybrowse_snps", "chain_grch37_38"].includes(b.source.id) && !report.bases_used.some((u) => u.id === b.source.id) && report.y.status === "missing_bases") ||
             (b.source.id === "aadr_haplogroups" && !report.aadr)),
-      )
+      ), ...kgNewBases(bases, report)]
     : [];
   const build = opened?.summary.build;
   const optionalMissing = bases.filter((b) => optionalIds.includes(b.source.id) && !b.current && (b.source.id !== "liftover_grch36" || build === "GRCh36") && (b.source.id !== "chain_grch37_38" || build !== "GRCh38"));
@@ -195,9 +201,19 @@ export default function HaplogroupsPage() {
               <TabsContent value="aadr" className="space-y-3">
                 <AadrTab report={report} query={q} followed={followed} />
               </TabsContent>
+
+              <TabsContent value="kg" className="space-y-3">
+                <p className="text-sm text-muted-foreground">{t("base_tab.kg_haplogroups")}</p>
+                <KgTab report={report} items={kgList} followed={!!followed} />
+              </TabsContent>
             </Tabs>
             {printing && <HaploPrint r={report} />}
             {printing && <AadrPrint report={report} />}
+            {printing && (
+              <div className="print-only">
+                <KgPrint report={report} />
+              </div>
+            )}
           </FollowContext.Provider>
 
           <Fold title={t("haplo.coverage_title")}>
@@ -738,6 +754,7 @@ function Coverage({ r }: { r: HaploReport }) {
       {r.lifted && <p className="text-muted-foreground">{t("haplo.cov_lifted", { build: r.build })}</p>}
       {(c.y_turned ?? 0) > 0 && <p className="text-muted-foreground">{t("haplo.cov_turned_y", { count: c.y_turned })}</p>}
       {r.chip ? <p className="text-muted-foreground">{t("haplo.cov_chip")}</p> : <p className="text-muted-foreground">{t("haplo.cov_vcf")}</p>}
+      <KgCoverage report={r} />
       <p className="text-muted-foreground">{t("haplo.cov_imputation")}</p>
       <p className="text-muted-foreground">{t("haplo.cov_not_found")}</p>
       <AadrCoverage report={r} />
