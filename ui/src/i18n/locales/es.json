@@ -438,7 +438,7 @@
     },
     "abo": {
       "title": "Grupo sanguíneo ABO",
-      "about": "Una estimación a partir de tres marcadores. Un chip no puede leer el factor Rh. No lo uses nunca para una transfusión.",
+      "about": "Una estimación a partir de varias posiciones del gen ABO, la misma que en Rasgos (Grupos sanguíneos). Un chip no puede leer el factor Rh. No lo uses nunca para una transfusión.",
       "r": {
         "o": "Probablemente grupo O.",
         "a": "Probablemente grupo A.",
@@ -1029,6 +1029,11 @@
       "title": "Ficha técnica y tabla de la FDA",
       "body": "Cada medicamento tiene una ficha técnica (la información para quien lo receta), que redacta el laboratorio y aprueba la autoridad sanitaria de cada país. Algunas dicen que las personas con cierto resultado genético deben tomar otra dosis, evitar el fármaco o vigilarse más.\n\nLa FDA, la agencia del medicamento de Estados Unidos, reúne esas indicaciones en una tabla y las reparte en tres secciones según hasta dónde llegan los datos: 1, bastan para recomendar algo sobre el tratamiento; 2, un posible efecto en la seguridad o en la respuesta; 3, un efecto solo en cómo el cuerpo maneja el fármaco. Las fichas de otros países pueden decir otra cosa.",
       "example": "La etiqueta «Sección 1 de la FDA» en las tarjetas de la pestaña FDA."
+    },
+    "blood_group": {
+      "title": "Grupo sanguíneo y antígeno",
+      "body": "Un antígeno es una marca en la superficie de una célula que el sistema inmunitario puede reconocer. Los glóbulos rojos llevan cientos, ordenados en sistemas: ABO, Rh, Kell, Duffy, Kidd… El grupo sanguíneo de una persona es la lista de antígenos que tiene.\n\nSi a alguien le llega sangre con un antígeno que no tiene, puede fabricar anticuerpos contra él; por eso las transfusiones se hacen con sangre compatible y se vigila a las embarazadas. Casi todos los antígenos dependen de un cambio en un gen, y algunos se pueden leer en un fichero de ADN. Se escriben así: Fy(a+b−) quiere decir que tienes Fy(a) y no Fy(b).",
+      "example": "La pestaña «Grupos sanguíneos» de Rasgos, con tarjetas como «Kidd (Jk)» y su fenotipo, Jk(a+b+)."
     }
   },
   "crash": {
@@ -1124,7 +1129,8 @@
     "classic": "marcador clásico",
     "hirisplex_s": "HIrisPlex-S",
     "traits_table": "rasgos de un gen",
-    "gwas_catalog": "GWAS Catalog"
+    "gwas_catalog": "GWAS Catalog",
+    "blood_groups": "grupos sanguíneos"
   },
   "pop": {
     "all": "Total",
@@ -3516,5 +3522,142 @@
     "good": "Sección 1 de la tabla de la FDA (los datos apoyan recomendaciones sobre el tratamiento), con el gen leído sin dudas.",
     "fair": "Sección 2 (posible efecto en la seguridad o en la respuesta), o sección 1 con una lectura dudosa del gen.",
     "poor": "Sección 3 (efecto solo en la farmacocinética), lecturas que necesitan una prueba clínica para fiarse de ellas, y lo deducido por imputación."
+  },
+  "blood": {
+    "tab": "Grupos sanguíneos",
+    "base": "Tabla de grupos sanguíneos (incluida en el programa)",
+    "role": "el ABO y los sistemas que se leen con una sola posición: Duffy, Kell, Kidd, S y s, Rh E y e, Lutheran, Diego, Yt, Dombrock, Colton, secretor y P1 (pestaña propia).",
+    "intro": "Los grupos sanguíneos son antígenos, marcas en la superficie de los glóbulos rojos. Aquí están los que una o dos posiciones de tu fichero pueden decidir, comprobados en las tablas de alelos de la ISBT (Sociedad Internacional de Transfusión Sanguínea), en dbSNP y en los artículos que los descubrieron. El ABO es la misma cuenta que en Salud. El factor Rh (RhD) no se puede leer con un chip: lo explica «Lo que tu fichero puede decir».",
+    "reanalyse": "Este análisis se guardó antes de que existiera esta pestaña. Pulsa «Analizar» para ver tus grupos sanguíneos.",
+    "rel": {
+      "good": "Un solo cambio de la proteína decide el antígeno, la tabla de la ISBT lo recoge así y tu fichero lo lee directamente. En el ABO, solo el grupo O con las dos copias de la deleción que lo define leídas en tu fichero.",
+      "fair": "La posición decide el antígeno en casi todo el mundo, pero el gen tiene una copia casi igual (S y s, Rh E y e), el cambio regula la cantidad de enzima (P1) o hay que suponer en qué cromosoma va cada cambio. En el ABO, los grupos A, B y AB, que dependen de más posiciones. También lo fiable que se ha deducido por imputación.",
+      "poor": "En el ABO, cuando tu fichero no tiene la deleción del grupo O y se usa otra posición que suele ir con ella. También lo que tiene dudas y se ha deducido por imputación."
+    },
+    "pair": {
+      "a_only": "Tienes el antígeno {{a}} y no el {{b}}.",
+      "both": "Tienes los dos antígenos: {{a}} y {{b}}.",
+      "b_only": "Tienes el antígeno {{b}} y no el {{a}}."
+    },
+    "fy_null": "Tus glóbulos rojos no tienen ni Fy(a) ni Fy(b) (Duffy negativo). El gen sigue funcionando en otros tejidos, y por eso estas personas casi nunca forman anticuerpos contra Fy(b).",
+    "abo_group": {
+      "o": "Grupo O",
+      "a": "Grupo A",
+      "b": "Grupo B",
+      "ab": "Grupo AB",
+      "not_o": "No es O"
+    },
+    "secretor": {
+      "secretor": "Eres secretor: tu saliva, tus mucosas y otros fluidos llevan los antígenos del ABO.",
+      "weak_secretor": "Eres probablemente secretor débil: tus fluidos llevan pocos antígenos del ABO.",
+      "non_secretor": "No eres secretor: tus fluidos no llevan los antígenos del ABO. En Europa y África le pasa a alrededor de una de cada cinco personas.",
+      "short": {
+        "secretor": "Secretor (Se)",
+        "weak_secretor": "Secretor débil (Se^w)",
+        "non_secretor": "No secretor (se/se)"
+      }
+    },
+    "p1": {
+      "p1": "Tienes el antígeno P1 (fenotipo P1).",
+      "p2": "No tienes el antígeno P1 (fenotipo P2): llevas dos copias de la variante que reduce la enzima que lo fabrica.",
+      "short": {
+        "p1": "P1",
+        "p2": "P2"
+      }
+    },
+    "sys": {
+      "abo": {
+        "title": "ABO",
+        "about": "El grupo sanguíneo más conocido. Se lee con varias posiciones del gen ABO: la deleción que define el grupo O (rs8176719), los cambios del B (rs8176746 y, si falta, rs8176747), el O sin deleción (rs41302905) y, si falta la deleción, una posición que suele ir con ella (rs505922). Es la misma cuenta que en Salud. No distingue A1 de A2 ni los A y B débiles."
+      },
+      "fy": {
+        "title": "Duffy (Fy)",
+        "about": "La proteína Duffy (ACKR1) recoge quimiocinas de la sangre y es la puerta por la que el parásito de la malaria Plasmodium vivax entra en el glóbulo rojo. Una variante de su promotor (rs2814778) la apaga solo en los glóbulos rojos: es muy frecuente en el África subsahariana y protege de esa malaria. Los anticuerpos anti-Fy(a) y anti-Fy(b) pueden causar reacciones a una transfusión y enfermedad hemolítica del recién nacido."
+      },
+      "kel_k": {
+        "title": "Kell: K y k",
+        "about": "Después del ABO y del RhD, el antígeno K (KEL1) es el que más anticuerpos provoca en transfusiones y embarazos; los anticuerpos anti-K pueden causar una anemia grave en el feto. Lo tiene menos del 10 % de la gente de ascendencia europea y es raro en el resto del mundo."
+      },
+      "kel_kp": {
+        "title": "Kell: Kp(a) y Kp(b)",
+        "about": "Kp(a) es poco común (en torno al 2 % de la gente de ascendencia europea, menos en otras poblaciones) y debilita los demás antígenos Kell. Sus anticuerpos pueden causar reacciones a una transfusión."
+      },
+      "kel_js": {
+        "title": "Kell: Js(a) y Js(b)",
+        "about": "Js(a) se encuentra casi solo en personas de ascendencia africana, en torno a una de cada cinco. Las personas Js(b−), muy raras, necesitan sangre compatible."
+      },
+      "jk": {
+        "title": "Kidd (Jk)",
+        "about": "La proteína Kidd transporta urea en los glóbulos rojos y en el riñón. Los anticuerpos anti-Jk(a) y anti-Jk(b) son difíciles de detectar y causan reacciones tardías a una transfusión."
+      },
+      "mns_s": {
+        "title": "MNS: S y s",
+        "about": "Los antígenos S y s están en la glicoforina B. Su gen tiene copias casi iguales (GYPA y GYPE) que pueden confundir la lectura del chip, y a algunas personas de ascendencia africana les falta entero (fenotipo S−s−U−), algo que el chip no ve."
+      },
+      "rh_e": {
+        "title": "Rh: E y e",
+        "about": "E y e son antígenos del sistema Rh que dependen de un solo cambio de la proteína RhCE. Su gen se parece mucho a RHD, y algunas variantes raras de RHCE dan antígenos débiles o parciales que el chip no ve. No dice nada del factor Rh (RhD)."
+      },
+      "lu": {
+        "title": "Lutheran (Lu)",
+        "about": "Lu(a) lo tiene una minoría, en torno al 6 % de la gente de ascendencia europea o africana. Sus anticuerpos suelen causar problemas leves."
+      },
+      "di": {
+        "title": "Diego (Di)",
+        "about": "Los antígenos Diego están en la banda 3, la proteína que intercambia cloruro y bicarbonato en el glóbulo rojo. Di(a) es común en los pueblos indígenas de América y en Asia oriental, y casi no existe en otras poblaciones; sus anticuerpos pueden causar enfermedad hemolítica del recién nacido."
+      },
+      "yt": {
+        "title": "Yt (Cartwright)",
+        "about": "Los antígenos Yt están en la acetilcolinesterasa del glóbulo rojo. Yt(b) lo tiene en torno a una de cada diez personas de ascendencia europea o del sur de Asia, y es raro en el resto del mundo."
+      },
+      "do": {
+        "title": "Dombrock (Do)",
+        "about": "Los antígenos Do(a) y Do(b) están en la proteína ART4. Sus anticuerpos son débiles y difíciles de detectar, pero pueden causar reacciones a una transfusión."
+      },
+      "co": {
+        "title": "Colton (Co)",
+        "about": "Los antígenos Colton están en la acuaporina 1, el canal del agua del glóbulo rojo. Co(b) lo tiene menos del 10 % de la gente de ascendencia europea y es raro en otras poblaciones."
+      },
+      "secretor": {
+        "title": "Secretor (FUT2)",
+        "about": "FUT2 decide si los antígenos del ABO y el H pasan a la saliva, las mucosas y otros fluidos. Las personas no secretoras se infectan menos con muchas cepas de norovirus. En Europa, África y el sur de Asia la causa casi siempre es rs601338; en Asia oriental hay otras variantes que tu fichero puede no leer, y rs1047781 da el secretor débil."
+      },
+      "p1": {
+        "title": "P1PK: P1",
+        "about": "El antígeno P1 está en glucolípidos del glóbulo rojo. Una variante del intrón 1 de A4GALT (rs5751348) reduce la enzima que lo fabrica: con dos copias falta el antígeno P1 (fenotipo P2). Los anticuerpos anti-P1 casi nunca importan en una transfusión."
+      }
+    },
+    "reason": {
+      "deduced": "El genotipo se ha deducido por imputación; no se ha leído.",
+      "assumed_reference": "Tu fichero (un VCF) no lista esta posición: se toma la del genoma de referencia.",
+      "tag": "Tu fichero no tiene la deleción que define el grupo O (rs8176719): se usa rs505922, que suele ir con ella, pero no siempre.",
+      "indel_unreadable": "Tu fichero da una base en la posición de la deleción del O, donde solo vale «deleción» o «inserción»: no se puede leer.",
+      "o2": "Llevas el cambio del O sin deleción (ABO*O.02, rs41302905): se cuenta como O.",
+      "b_alt": "Tu fichero no tiene rs8176746: el B se lee con rs8176747, que va con él, pero es un par C/G en el que no se puede comprobar la hebra.",
+      "homology_gypb": "GYPB tiene copias casi iguales (GYPA y GYPE): la sonda del chip puede leer también la otra copia.",
+      "homology_rhce": "RHCE se parece mucho a RHD: la sonda del chip puede leer también el otro gen.",
+      "strand": "Es un par de bases complementarias (C/G o A/T): no se puede comprobar la hebra y se supone que tu fichero usa la positiva, como casi todos.",
+      "null_on_a": "Llevas la variante que apaga Duffy, pero no tienes Fy(b): se supone que va con el Fy(a), algo poco común.",
+      "null_unread": "Tu fichero no tiene rs2814778, la variante que apaga Duffy en los glóbulos rojos, muy frecuente en el África subsahariana: si la llevas, tu Fy(b) no se vería.",
+      "phase": "No se sabe en qué cromosoma va cada cambio: se supone el reparto más frecuente.",
+      "weak_unread": "Tu fichero no tiene rs1047781, la variante del secretor débil, frecuente en Asia oriental.",
+      "regulatory": "La variante no cambia la proteína, sino la cantidad de enzima: la cantidad de P1 varía mucho incluso entre personas con el mismo genotipo."
+    },
+    "missing": "Posiciones que ayudarían y tu fichero no tiene: {{list}}.",
+    "level_note": {
+      "good": "Nivel de la tabla: fiable (un solo cambio de la proteína decide el antígeno).",
+      "fair": "Nivel de la tabla: con dudas (una copia casi igual del gen o un cambio que regula la cantidad).",
+      "poor": "Nivel de la tabla: poco fiable."
+    },
+    "marks_col": "Marca",
+    "deletion": "deleción",
+    "unreadable": "no se puede leer",
+    "not_for_transfusion": "No sustituye a una prueba de laboratorio: no lo uses nunca para una transfusión ni para un embarazo sin confirmarlo.",
+    "cov": {
+      "read": "Se leen {{read}} de los {{total}} sistemas de la tabla.",
+      "missing": "Tu fichero no tiene las posiciones de:",
+      "rhd": "El factor Rh (RhD positivo o negativo) no se puede leer. Casi todas las personas RhD negativas no tienen el gen RHD: les falta un trozo de ADN de unas 60 000 bases. Un chip lee posiciones sueltas y no ve que falta un gen entero; además, sus sondas leen también RHCE, un gen casi igual. Un VCF tampoco lo dice, porque lista diferencias en posiciones, no los genes que faltan. Hace falta un análisis de sangre.",
+      "others": "Tampoco se leen: Rh C y c (cuatro cambios que comparte con RHD), M y N (GYPA, GYPB y GYPE son casi iguales y las lecturas no coinciden con los análisis de sangre), Lewis (hacen falta varias posiciones de FUT3 en el mismo cromosoma, y sus antígenos se toman del plasma y cambian con la edad y el embarazo), Vel (una deleción de 17 bases), Knops y las variantes raras que anulan un antígeno (Kidd o Kell nulos, Fyx…). No encontrar un antígeno raro no quiere decir que no lo tengas."
+    }
   }
 }

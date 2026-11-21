@@ -4,6 +4,7 @@
 
 pub mod acmg;
 pub mod actionability;
+pub mod abo;
 pub mod classic;
 pub mod clinpgx;
 pub mod cpic;

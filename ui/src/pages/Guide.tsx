@@ -63,6 +63,7 @@ export const TOPICS = [
   "reference_region",
   "phenotype",
   "drug_label",
+  "blood_group",
 ] as const;
 
 export default function GuidePage() {

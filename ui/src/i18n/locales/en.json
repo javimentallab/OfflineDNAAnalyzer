@@ -438,7 +438,7 @@
     },
     "abo": {
       "title": "ABO blood group",
-      "about": "An estimate from three markers. A chip cannot read the Rh factor. Never use it for a transfusion.",
+      "about": "An estimate from several positions of the ABO gene, the same as in Traits (Blood groups). A chip cannot read the Rh factor. Never use it for a transfusion.",
       "r": {
         "o": "Probably group O.",
         "a": "Probably group A.",
@@ -1029,6 +1029,11 @@
       "title": "Drug label and the FDA table",
       "body": "Every medicine comes with a label (the prescribing information), written by the company and approved by the health authority of each country. Some labels say that people with a certain genetic result should take another dose, avoid the medicine or be watched more closely.\n\nThe FDA, the medicines agency of the United States, gathers those statements in a table and sorts them into three sections by how far the data go: 1, enough to recommend something about the treatment; 2, a possible effect on safety or response; 3, an effect only on how the body handles the medicine. Labels in other countries may say something different.",
       "example": "The tag “FDA section 1” on the cards of the FDA tab."
+    },
+    "blood_group": {
+      "title": "Blood group and antigen",
+      "body": "An antigen is a mark on the surface of a cell that the immune system can recognise. Red cells carry hundreds of them, grouped into systems: ABO, Rh, Kell, Duffy, Kidd… A person's blood group is the list of antigens they have.\n\nIf someone receives blood with an antigen they lack, they can make antibodies against it; that is why transfusions use compatible blood and pregnant women are monitored. Almost every antigen depends on a change in a gene, and some can be read from a DNA file. They are written like this: Fy(a+b−) means you have Fy(a) and not Fy(b).",
+      "example": "The “Blood groups” tab of Traits, with cards such as “Kidd (Jk)” and its phenotype, Jk(a+b+)."
     }
   },
   "crash": {
@@ -1124,7 +1129,8 @@
     "classic": "classic marker",
     "hirisplex_s": "HIrisPlex-S",
     "traits_table": "single-gene traits",
-    "gwas_catalog": "GWAS Catalog"
+    "gwas_catalog": "GWAS Catalog",
+    "blood_groups": "blood groups"
   },
   "pop": {
     "all": "All",
@@ -3516,5 +3522,142 @@
     "good": "Section 1 of the FDA table (the data support recommendations on the treatment), with the gene read without doubts.",
     "fair": "Section 2 (possible effect on safety or response), or section 1 with a doubtful reading of the gene.",
     "poor": "Section 3 (effect on pharmacokinetics only), readings that need a clinical test before trusting them, and what was deduced by imputation."
+  },
+  "blood": {
+    "tab": "Blood groups",
+    "base": "Blood group table (included in the program)",
+    "role": "ABO and the systems read from a single position: Duffy, Kell, Kidd, S and s, Rh E and e, Lutheran, Diego, Yt, Dombrock, Colton, secretor and P1 (tab of its own).",
+    "intro": "Blood groups are antigens, marks on the surface of red cells. Here are those that one or two positions of your file can decide, checked against the allele tables of the ISBT (International Society of Blood Transfusion), dbSNP and the articles that found them. ABO is the same calculation as in Health. The Rh factor (RhD) cannot be read from a chip: “What your file can tell” explains why.",
+    "reanalyse": "This analysis was saved before this tab existed. Press “Analyse” to see your blood groups.",
+    "rel": {
+      "good": "A single change of the protein decides the antigen, the ISBT table lists it that way and your file reads it directly. For ABO, only group O with both copies of the deletion that defines it read from your file.",
+      "fair": "The position decides the antigen almost everywhere, but the gene has a near copy (S and s, Rh E and e), the change regulates the amount of enzyme (P1) or which chromosome carries each change has to be assumed. For ABO, groups A, B and AB, which depend on more positions. Also what is reliable but deduced by imputation.",
+      "poor": "For ABO, when your file lacks the deletion of group O and another position that usually goes with it is used. Also what has doubts and was deduced by imputation."
+    },
+    "pair": {
+      "a_only": "You have the {{a}} antigen and not {{b}}.",
+      "both": "You have both antigens: {{a}} and {{b}}.",
+      "b_only": "You have the {{b}} antigen and not {{a}}."
+    },
+    "fy_null": "Your red cells have neither Fy(a) nor Fy(b) (Duffy negative). The gene still works in other tissues, which is why these people almost never make antibodies against Fy(b).",
+    "abo_group": {
+      "o": "Group O",
+      "a": "Group A",
+      "b": "Group B",
+      "ab": "Group AB",
+      "not_o": "Not O"
+    },
+    "secretor": {
+      "secretor": "You are a secretor: your saliva, mucous membranes and other fluids carry the ABO antigens.",
+      "weak_secretor": "You are probably a weak secretor: your fluids carry few ABO antigens.",
+      "non_secretor": "You are a non-secretor: your fluids do not carry the ABO antigens. In Europe and Africa about one person in five is.",
+      "short": {
+        "secretor": "Secretor (Se)",
+        "weak_secretor": "Weak secretor (Se^w)",
+        "non_secretor": "Non-secretor (se/se)"
+      }
+    },
+    "p1": {
+      "p1": "You have the P1 antigen (P1 phenotype).",
+      "p2": "You do not have the P1 antigen (P2 phenotype): you carry two copies of the variant that lowers the enzyme that makes it.",
+      "short": {
+        "p1": "P1",
+        "p2": "P2"
+      }
+    },
+    "sys": {
+      "abo": {
+        "title": "ABO",
+        "about": "The best-known blood group. It is read from several positions of the ABO gene: the deletion that defines group O (rs8176719), the changes of B (rs8176746 and, when missing, rs8176747), the O without the deletion (rs41302905) and, when the deletion is missing, a position that usually goes with it (rs505922). It is the same calculation as in Health. It cannot tell A1 from A2, nor the weak A and B."
+      },
+      "fy": {
+        "title": "Duffy (Fy)",
+        "about": "The Duffy protein (ACKR1) picks up chemokines from the blood and is the door through which the malaria parasite Plasmodium vivax enters the red cell. A variant of its promoter (rs2814778) switches it off in red cells only: it is very common in sub-Saharan Africa and protects from that malaria. Anti-Fy(a) and anti-Fy(b) antibodies can cause transfusion reactions and haemolytic disease of the newborn."
+      },
+      "kel_k": {
+        "title": "Kell: K and k",
+        "about": "After ABO and RhD, the K antigen (KEL1) is the one that triggers most antibodies in transfusions and pregnancies; anti-K antibodies can cause severe anaemia in the foetus. Fewer than 10% of people of European ancestry have it, and it is rare in the rest of the world."
+      },
+      "kel_kp": {
+        "title": "Kell: Kp(a) and Kp(b)",
+        "about": "Kp(a) is uncommon (about 2% of people of European ancestry, fewer in other populations) and weakens the other Kell antigens. Its antibodies can cause transfusion reactions."
+      },
+      "kel_js": {
+        "title": "Kell: Js(a) and Js(b)",
+        "about": "Js(a) is found almost only in people of African ancestry, about one in five. Js(b−) people, very rare, need compatible blood."
+      },
+      "jk": {
+        "title": "Kidd (Jk)",
+        "about": "The Kidd protein carries urea in red cells and in the kidney. Anti-Jk(a) and anti-Jk(b) antibodies are hard to detect and cause delayed transfusion reactions."
+      },
+      "mns_s": {
+        "title": "MNS: S and s",
+        "about": "The S and s antigens are on glycophorin B. Its gene has near copies (GYPA and GYPE) that can mislead the chip, and some people of African ancestry lack it entirely (S−s−U− phenotype), which the chip cannot see."
+      },
+      "rh_e": {
+        "title": "Rh: E and e",
+        "about": "E and e are antigens of the Rh system decided by a single change of the RhCE protein. Its gene is very similar to RHD, and some rare RHCE variants give weak or partial antigens the chip cannot see. It says nothing about the Rh factor (RhD)."
+      },
+      "lu": {
+        "title": "Lutheran (Lu)",
+        "about": "Lu(a) is carried by a minority, about 6% of people of European or African ancestry. Its antibodies usually cause mild problems."
+      },
+      "di": {
+        "title": "Diego (Di)",
+        "about": "The Diego antigens are on band 3, the protein that exchanges chloride and bicarbonate in the red cell. Di(a) is common in the Indigenous peoples of the Americas and in East Asia, and almost absent in other populations; its antibodies can cause haemolytic disease of the newborn."
+      },
+      "yt": {
+        "title": "Yt (Cartwright)",
+        "about": "The Yt antigens are on the acetylcholinesterase of the red cell. Yt(b) is carried by about one in ten people of European or South Asian ancestry and is rare in the rest of the world."
+      },
+      "do": {
+        "title": "Dombrock (Do)",
+        "about": "The Do(a) and Do(b) antigens are on the ART4 protein. Their antibodies are weak and hard to detect, but can cause transfusion reactions."
+      },
+      "co": {
+        "title": "Colton (Co)",
+        "about": "The Colton antigens are on aquaporin 1, the water channel of the red cell. Fewer than 10% of people of European ancestry have Co(b), and it is rare in other populations."
+      },
+      "secretor": {
+        "title": "Secretor (FUT2)",
+        "about": "FUT2 decides whether the ABO and H antigens reach saliva, mucous membranes and other fluids. Non-secretors are infected less by many norovirus strains. In Europe, Africa and South Asia the cause is almost always rs601338; in East Asia there are other variants your file may not read, and rs1047781 gives the weak secretor."
+      },
+      "p1": {
+        "title": "P1PK: P1",
+        "about": "The P1 antigen is on glycolipids of the red cell. A variant in intron 1 of A4GALT (rs5751348) lowers the enzyme that makes it: with two copies the P1 antigen is missing (P2 phenotype). Anti-P1 antibodies hardly ever matter in a transfusion."
+      }
+    },
+    "reason": {
+      "deduced": "The genotype was deduced by imputation, not read.",
+      "assumed_reference": "Your file (a VCF) does not list this position: the reference genome is assumed.",
+      "tag": "Your file lacks the deletion that defines group O (rs8176719): rs505922 is used instead, which usually goes with it, but not always.",
+      "indel_unreadable": "Your file gives a base at the position of the O deletion, where only “deletion” or “insertion” make sense: it cannot be read.",
+      "o2": "You carry the change of the O without the deletion (ABO*O.02, rs41302905): it counts as O.",
+      "b_alt": "Your file lacks rs8176746: B is read from rs8176747, which goes with it, but it is a C/G pair whose strand cannot be checked.",
+      "homology_gypb": "GYPB has near copies (GYPA and GYPE): the chip probe may read the other copy too.",
+      "homology_rhce": "RHCE is very similar to RHD: the chip probe may read the other gene too.",
+      "strand": "It is a pair of complementary bases (C/G or A/T): the strand cannot be checked and your file is assumed to use the plus strand, as almost all do.",
+      "null_on_a": "You carry the variant that switches Duffy off but have no Fy(b): it is assumed to go with Fy(a), which is uncommon.",
+      "null_unread": "Your file lacks rs2814778, the variant that switches Duffy off in red cells, very common in sub-Saharan Africa: if you carry it, your Fy(b) would not be seen.",
+      "phase": "Which chromosome carries each change is unknown: the most common arrangement is assumed.",
+      "weak_unread": "Your file lacks rs1047781, the weak secretor variant, common in East Asia.",
+      "regulatory": "The variant does not change the protein but the amount of enzyme: the amount of P1 varies a lot even between people with the same genotype."
+    },
+    "missing": "Positions that would help and your file lacks: {{list}}.",
+    "level_note": {
+      "good": "Level of the table: reliable (a single change of the protein decides the antigen).",
+      "fair": "Level of the table: with doubts (a near copy of the gene or a change that regulates the amount).",
+      "poor": "Level of the table: unreliable."
+    },
+    "marks_col": "Marks",
+    "deletion": "deletion",
+    "unreadable": "cannot be read",
+    "not_for_transfusion": "It does not replace a laboratory test: never use it for a transfusion or a pregnancy without confirming it.",
+    "cov": {
+      "read": "{{read}} of the {{total}} systems of the table are read.",
+      "missing": "Your file lacks the positions of:",
+      "rhd": "The Rh factor (RhD positive or negative) cannot be read. Almost all RhD-negative people lack the RHD gene: a stretch of DNA of about 60,000 bases is missing. A chip reads single positions and cannot see that a whole gene is missing; its probes also read RHCE, a near copy. A VCF does not say it either, because it lists differences at positions, not missing genes. A blood test is needed.",
+      "others": "Not read either: Rh C and c (four changes shared with RHD), M and N (GYPA, GYPB and GYPE are almost the same and the readings do not match blood tests), Lewis (several FUT3 positions are needed on the same chromosome, and its antigens are taken up from the plasma and change with age and pregnancy), Vel (a 17-base deletion), Knops and the rare variants that cancel an antigen (Kidd or Kell null, Fyx…). Not finding a rare antigen does not mean you do not have it."
+    }
   }
 }

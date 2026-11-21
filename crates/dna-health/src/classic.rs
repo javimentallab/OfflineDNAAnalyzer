@@ -42,10 +42,7 @@ pub fn interest_allele(rsid: u32) -> Option<&'static str> {
     match rsid {
         429358 => Some("C"),
         7412 => Some("T"),
-        8176719 => Some("D"),
-        505922 => Some("T"),
-        8176746 => Some("T"),
-        _ => SIMPLE.iter().find(|s| s.rsid == rsid).map(|s| s.allele.as_str()),
+        _ => crate::abo::marker(rsid).map(|m| m.allele).or_else(|| SIMPLE.iter().find(|s| s.rsid == rsid).map(|s| s.allele.as_str())),
     }
 }
 
@@ -96,7 +93,8 @@ const SIMPLE: &[Simple] = &[
 /// Every rsid used here, so the generic ClinVar list does not repeat them.
 pub fn classic_rsids() -> Vec<u32> {
     let mut v: Vec<u32> = SIMPLE.iter().map(|s| s.rsid).collect();
-    v.extend([429358, 7412, 8176719, 8176746, 505922]);
+    v.extend([429358, 7412]);
+    v.extend(crate::abo::MARKERS.iter().map(|m| m.rsid));
     v
 }
 
@@ -188,60 +186,17 @@ fn apoe(g: &Genome) -> ClassicResult {
     r
 }
 
-/// ABO estimate. The GRCh37 reference carries the O allele at rs8176719 (a one-base
-/// deletion); chips call it D (O) / I (not O). rs505922 T is a tag for O when the
-/// deletion was not genotyped. rs8176746 T marks B.
+/// ABO estimate: the same calculation as the blood groups of Traits (`crate::abo`).
 fn abo(g: &Genome) -> ClassicResult {
-    let mut r = ClassicResult {
+    let c = crate::abo::call(g);
+    ClassicResult {
         id: "abo",
         gene: "ABO",
-        result: "not_tested".into(),
+        result: c.result.into(),
         copies: None,
-        reliability: Reliability::Fair,
-        observed: vec![],
-        missing: vec![],
+        reliability: c.reliability,
+        observed: c.observed(),
+        missing: c.missing,
         clinvar: vec![],
-    };
-    let del = observed(g, 8176719);
-    let tag = observed(g, 505922);
-    let b = observed(g, 8176746);
-    for (rs, gt) in [(8176719, del), (505922, tag), (8176746, b)] {
-        match gt {
-            Some(gt) => r.observed.push(Observed { rsid: rs, genotype: gt.display() }),
-            None => r.missing.push(rs),
-        }
     }
-    let n_o = if let Some(d) = del {
-        let alle = d.alleles();
-        let vcf_ref = g.by_rsid(8176719).and_then(|v| v.reference.clone());
-        if alle.iter().all(|a| a.is_chip_indel()) {
-            alle.iter().filter(|a| ***a == Allele::Del).count() as u8
-        } else if let Some(reference) = vcf_ref {
-            // VCF: the reference sequence is the O allele.
-            alle.iter().filter(|a| a.matches_seq(&reference)).count() as u8
-        } else {
-            // A base call at an indel position cannot be read.
-            r.reliability = Reliability::Poor;
-            return r;
-        }
-    } else if let Some(t) = tag {
-        r.reliability = Reliability::Poor;
-        copies(t, &Allele::T)
-    } else {
-        return r;
-    };
-    let non_o = 2u8.saturating_sub(n_o);
-    let n_b = b.map(|b| copies(b, &Allele::T)).unwrap_or(0).min(non_o);
-    let n_a = non_o - n_b;
-    r.result = match (n_a, n_b) {
-        (0, 0) => "o",
-        (_, 0) => "a",
-        (0, _) => "b",
-        _ => "ab",
-    }
-    .into();
-    if b.is_none() && non_o > 0 {
-        r.result = "not_o".into();
-    }
-    r
 }
