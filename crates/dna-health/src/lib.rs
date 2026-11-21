@@ -22,6 +22,8 @@ pub mod phenotypes;
 pub mod fda;
 pub mod seq_sites;
 pub mod rsid_sites;
+mod bche;
+mod nat2;
 
 use classic::ClassicResult;
 use dna_core::{Build, Genome};

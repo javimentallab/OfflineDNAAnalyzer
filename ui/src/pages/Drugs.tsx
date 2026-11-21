@@ -406,6 +406,9 @@ function GeneReading({ c }: { c: GeneCall }) {
           {t(`call_note.${n}`)}
         </p>
       ))}
+      {c.alternatives && c.alternatives.length > 0 && (
+        <p className="text-muted-foreground">{t("drugs.alternatives", { list: c.alternatives.map((p) => phenotypeLabel(p, t)).join(", ") })}</p>
+      )}
       {c.missing.length > 0 && (
         <p className="text-muted-foreground">
           {t("drugs.missing", { count: c.missing.length })}{" "}

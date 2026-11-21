@@ -415,10 +415,12 @@ export interface GeneCall {
   activity_score: string | null;
   consultation: string | null;
   reliability: Reliability;
-  notes: ("not_readable_from_chip" | "no_positions_read" | "ambiguous" | "missing_positions" | "unseen_allele_types")[];
+  notes: ("not_readable_from_chip" | "no_positions_read" | "ambiguous" | "missing_positions" | "unseen_allele_types" | "phase_ambiguous" | "own_panel")[];
   positions_read: number;
   positions_total: number;
   missing: string[];
+  /// Other phenotypes that also fit when the phase is unknown (NAT2).
+  alternatives?: string[];
 }
 
 export interface DrugRecommendation {

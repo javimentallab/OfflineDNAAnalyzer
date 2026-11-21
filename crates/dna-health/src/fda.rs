@@ -72,7 +72,11 @@ fn chip_unreadable(gene: &str) -> bool {
 fn genes_of(field: &str) -> Vec<String> {
     let f = field.trim();
     if let Some(x) = f.strip_prefix("Nonspecific (").and_then(|x| x.strip_suffix(')')) {
-        return vec![x.trim().to_string()];
+        // The FDA names the family of enzymes (N-acetyltransferases); the polymorphic one
+        // behind the "poor metabolizer" (slow acetylator) group of isoniazid, procainamide,
+        // sulfonamides and hydralazine is NAT2.
+        let x = x.trim();
+        return vec![if x == "NAT" { "NAT2" } else { x }.to_string()];
     }
     f.replace(" and/or ", ";").replace(" and ", ";").replace(" or ", ";").split(';').map(|x| x.trim().to_string()).filter(|x| !x.is_empty()).collect()
 }
@@ -393,13 +397,14 @@ mod tests {
             positions_total: 1,
             missing: vec![],
             lookup_value: None,
+            alternatives: vec![],
         }
     }
 
     #[test]
     fn genes_and_groups() {
         assert_eq!(genes_of("TPMT and/or NUDT15"), vec!["TPMT", "NUDT15"]);
-        assert_eq!(genes_of("Nonspecific (NAT)"), vec!["NAT"]);
+        assert_eq!(genes_of("Nonspecific (NAT)"), vec!["NAT2"]);
         assert_eq!(want("CYP2C19", "intermediate or poor metabolizers").classes, vec!["IM", "PM"]);
         assert_eq!(want("CYP2D6", "ultrarapid, normal, intermediate, or poor metabolizers").classes, vec!["UM", "NM", "IM", "PM"]);
         assert_eq!(want("DPYD", "complete DPD deficiency").classes, vec!["PM"]);
@@ -445,6 +450,13 @@ mod tests {
         assert!(matches!(gene_outcome(&g, &RsidSites::default(), "HLA-B", "*57:01 allele positive", None), GeneOutcome::Unreadable));
         assert!(matches!(gene_outcome(&g, &RsidSites::default(), "CYP2D6", "poor metabolizers", None), GeneOutcome::Unreadable));
         assert!(matches!(gene_outcome(&g, &RsidSites::default(), "NAT2", "poor metabolizers", None), GeneOutcome::NotRead));
+        // NAT2 and BCHE read by the program's own panel.
+        let nat2 = call("NAT2", &["*5", "*6"], "Poor Metabolizer", vec![CallNote::PhaseAmbiguous]);
+        assert!(hit(gene_outcome(&g, &RsidSites::default(), "NAT2", "poor metabolizers", Some(&nat2))));
+        let bche = call("BCHE", &["A", "U"], "Intermediate Metabolizer", vec![CallNote::OwnPanel]);
+        assert!(hit(gene_outcome(&g, &RsidSites::default(), "BCHE", "intermediate or poor metabolizers", Some(&bche))));
+        let bche = call("BCHE", &["U", "UK"], "Normal Metabolizer", vec![CallNote::OwnPanel]);
+        assert!(!hit(gene_outcome(&g, &RsidSites::default(), "BCHE", "intermediate or poor metabolizers", Some(&bche))));
     }
 
     #[test]
@@ -522,7 +534,8 @@ mod tests {
         assert_eq!(f.readings[0].value, "*1/*2");
         assert_eq!(r.no_change, vec!["Diazepam"]);
         assert_eq!(r.unreadable, vec!["HLA-B"]);
-        // NUDT15 not read: azathioprine is not "no change"; NAT is not interpreted.
-        assert_eq!(r.not_read, vec!["NAT", "NUDT15"]);
+        // NUDT15 not read: azathioprine is not "no change"; NAT is read as NAT2, which the
+        // calls of this test do not include.
+        assert_eq!(r.not_read, vec!["NAT2", "NUDT15"]);
     }
 }
