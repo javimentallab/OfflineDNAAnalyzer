@@ -20,14 +20,15 @@ import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeChoropleth, type GlobePoint } from "@/components/Globe";
 import { countryShapes, hasShape } from "@/components/globe/countries";
 import { BaseCard, family } from "@/pages/Bases";
+import { EbcPeopleLine, JointNote } from "@/components/EbcJoint";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
-type Tab = "ho" | "kg" | "hgdp" | "sgdp";
-/// The reference by country first: it is the most detailed.
-const TABS: Tab[] = ["ho", "kg", "hgdp", "sgdp"];
+type Tab = "ho" | "ebc" | "kg" | "hgdp" | "sgdp";
+/// The references by country first: they are the most detailed.
+const TABS: Tab[] = ["ho", "ebc", "kg", "hgdp", "sgdp"];
 /// Database behind each tab.
-const TAB_BASE: Record<Tab, string> = { ho: "aadr_ho", kg: "imputation_panel", hgdp: "hgdp", sgdp: "sgdp" };
-const TAB_NAME: Record<Tab, string> = { ho: "AADR Human Origins", kg: "1000 Genomes", hgdp: "HGDP", sgdp: "SGDP" };
+const TAB_BASE: Record<Tab, string> = { ho: "aadr_ho", ebc: "estonian_biocentre", kg: "imputation_panel", hgdp: "hgdp", sgdp: "sgdp" };
+const TAB_NAME: Record<Tab, string> = { ho: "AADR Human Origins", ebc: "Estonian Biocentre", kg: "1000 Genomes", hgdp: "HGDP", sgdp: "SGDP" };
 /// Closest populations shown as cards (all of them are on the globe and in the table).
 const TOP_POPULATIONS = 10;
 /// The regional warning stands out for the countries you have at least this share of.
@@ -264,6 +265,7 @@ export default function AncestryPage() {
             <CardContent className="space-y-3 text-sm">
               <CoverageTable report={ancestry} />
               {refOf("ho") && <CountryCoverage r={refOf("ho")!} />}
+              {refOf("ebc") && <CountryCoverage r={refOf("ebc")!} title={t("ancestry.ebc.coverage_title")} />}
               <p>{t("ancestry.neighbours_body")}</p>
               <p>{t("ancestry.region_body")}</p>
               <p>{t("ancestry.not_origin")}</p>
@@ -518,6 +520,7 @@ function BaseTab({
     <>
       <p className="text-sm text-muted-foreground">{t(`ancestry.tab.${tab}`)}</p>
       {r.countries && <NeighboursNote />}
+      {r.ebc && <JointNote r={r} />}
       <MixtureCard r={r} />
       {/* Opens on the first level with results. */}
       <Tabs defaultValue={RELIABILITY.find((rel) => list.some((x) => itemReliability(x) === rel)) ?? "good"}>
@@ -634,6 +637,7 @@ function CountryCard({ k, r, tab, onFollow, onShow }: { k: AncestryCountry; r: A
               <dd>{formatNumber(r.sites, lng)}</dd>
             </div>
           </dl>
+          <EbcPeopleLine r={r} code={k.code} />
           {parts.length > 0 && (
             <div className="space-y-1">
               <p className="text-xs font-medium">{t("ancestry.parts_title")}</p>
@@ -921,7 +925,7 @@ function CoverageTable({ report }: { report: AncestryReport }) {
 }
 
 /// Reference by country: the countries it has, those it does not, and the peoples left out.
-function CountryCoverage({ r }: { r: AncestryReference }) {
+function CountryCoverage({ r, title }: { r: AncestryReference; title?: string }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const without = countriesWithout(r, countryShapes(), lng);
@@ -935,7 +939,7 @@ function CountryCoverage({ r }: { r: AncestryReference }) {
   const few = (r.few ?? []).map((f) => `${fewName(f)}: ${formatNumber(f.people, lng)}`);
   return (
     <div className="space-y-2">
-      <p className="font-medium">{t("ancestry.ho_coverage_title")}</p>
+      <p className="font-medium">{title ?? t("ancestry.ho_coverage_title")}</p>
       <p>{t("ancestry.ho_coverage_body", { countries: formatNumber((r.countries ?? []).length, lng), people: formatNumber(r.people, lng) })}</p>
       <p>{t("ancestry.ho_without_intro")}</p>
       <ul className="list-disc space-y-1 pl-5">
@@ -1015,6 +1019,7 @@ function AncestryPrint({ report }: { report: AncestryReport }) {
                     <Globe points={hoPoints(r, t, lng)} choropleth={countryMap(r, t, lng)} height={420} />
                     <MapLegend />
                     <NeighboursNote />
+                    {r.ebc && <JointNote r={r} />}
                   </>
                 ) : (
                   <Globe points={globePoints(r, t, lng)} height={420} />
@@ -1037,7 +1042,7 @@ function AncestryPrint({ report }: { report: AncestryReport }) {
                 })}
                 <h3 className="text-base font-semibold">{t("ancestry.all_populations")}</h3>
                 <PopulationTable r={r} />
-                {r.countries && <CountryCoverage r={r} />}
+                {r.countries && <CountryCoverage r={r} title={r.ebc ? t("ancestry.ebc.coverage_title") : undefined} />}
               </>
             )}
           </section>

@@ -1,0 +1,154 @@
+# Ancestry by country and region with the Estonian Biocentre people (base estonian_biocentre):
+# what they add to the components of ho_components.tsv, in the same format. Read after it:
+# its places, countries and regions stay; the "group" lines here apply only to the people of
+# the Estonian Biocentre (their groups are those of dna-db/data/ebc_samples.tsv), and a group
+# without a line goes to the country of its place.
+
+# ---- Places the AADR Human Origins set does not have ----
+iso	Portugal	PT
+iso	Germany	DE
+iso	Sweden	SE
+iso	Slovakia	SK
+iso	Slovenia	SI
+iso	Latvia	LV
+iso	Kosovo	XK
+iso	Afghanistan	AF
+iso	Greenland	GL
+
+country	PT	europe	39.6	-8.0
+country	DE	europe	51.2	10.4
+country	SE	europe	60.1	15.6
+country	SK	europe	48.7	19.7
+country	SI	europe	46.1	14.8
+country	LV	europe	56.9	24.6
+country	XK	europe	42.6	20.9
+country	AF	central_asia	34.0	66.0
+country	GL	america	66.0	-42.0
+
+# ---- Regions and peoples ----
+region	FR_corsica	FR	42.1	9.1	-	area
+region	GB_wales	GB	52.3	-3.7	-	area
+region	GR_crete	GR	35.2	24.9	-	area
+region	SE_saami	SE	67.0	19.0	-	people
+region	RU_saami	RU	68.0	35.0	-	people
+region	MD_gagauz	MD	46.3	28.7	-	people
+region	AZ_jews	AZ	41.4	48.5	-	people
+region	ET_jews	ET	12.6	37.5	-	people
+region	DZ_jews	DZ	36.8	3.1	-	people
+region	IT_jews	IT	41.9	12.5	-	people
+region	FR_jews	FR	48.9	2.4	-	people
+region	IN_parsi	IN	19.1	72.9	-	people
+region	PK_parsi	PK	24.9	67.0	-	people
+region	IN_northeast	IN	25.8	93.0	-	area
+region	IN_munda	IN	22.0	85.0	-	people
+region	MY_borneo	MY	5.4	116.0	-	area
+
+# ---- Where each group goes ----
+# Western Europe.
+group	Italy	Italian_Piedmont	*	IT_north
+group	Italy	Italian_Tuscany	*	IT_tuscany
+group	Italy	Italian_Abruzzo	*	IT_central
+group	Italy	Sicilian	*	IT_sicily
+group	France	Corsican	*	FR_corsica
+group	United Kingdom	Welsh	*	GB_wales
+group	Greece	Greek_Crete	*	GR_crete
+group	Sweden	Saami_Sweden	*	SE_saami
+group	Russia	Saami_Kola	*	RU_saami
+group	Moldova	Gagauz	*	MD_gagauz
+# Russia.
+group	Russia	Russian*	*	RU_west
+group	Russia	Karelian	*	RU_west
+group	Russia	Veps	*	RU_west
+group	Russia	Ingrian	*	RU_west
+group	Russia	Komi	*	RU_volga_ural
+group	Russia	Udmurt	*	RU_volga_ural
+group	Russia	Mari	*	RU_volga_ural
+group	Russia	Mordovian	*	RU_volga_ural
+group	Russia	Chuvash	*	RU_volga_ural
+group	Russia	Tatar*	*	RU_volga_ural
+group	Russia	Bashkir	*	RU_volga_ural
+group	Russia	Kalmyk	*	RU_kalmykia
+group	Russia	Chechen	*	RU_caucasus
+group	Russia	Ossetian	*	RU_caucasus
+group	Russia	Balkar	*	RU_caucasus
+group	Russia	Kabardinian	*	RU_caucasus
+group	Russia	Kumyk	*	RU_caucasus
+group	Russia	Nogai	*	RU_caucasus
+group	Russia	Lezgin	*	RU_caucasus
+group	Russia	Tabasaran	*	RU_caucasus
+group	Russia	Lak	*	RU_caucasus
+group	Russia	Yakut	*	RU_far_east
+group	Russia	Even	*	RU_far_east
+group	Russia	Chukchi	*	RU_far_east
+group	Russia	Koryak	*	RU_far_east
+group	Russia	Nivkh	*	RU_far_east
+group	Russia	*	*	RU_siberia
+# Caucasus and the Near East.
+group	Abkhazia	*	*	GE_abkhazia
+group	Israel	Samaritan	*	IL_samaritan
+# Jewish communities.
+group	*	Jew_Ashkenazi	*	PL_ashkenazi
+group	*	Jew_Sephardic	*	TR_jews
+group	*	Jew_Moroccan	*	MA_jews
+group	*	Jew_Yemenite	*	YE_jews
+group	*	Jew_Iranian	*	IR_jews
+group	*	Jew_Iraqi	*	IQ_jews
+group	*	Jew_Kurdish	*	IQ_jews
+group	*	Jew_Georgian	*	GE_jews
+group	*	Jew_Mountain	*	AZ_jews
+group	*	Jew_Cochin	*	IN_cochin_jews
+group	*	Jew_Ethiopian	*	ET_jews
+group	*	Jew_Libyan	*	LY_jews
+group	*	Jew_Tunisian	*	TN_jews
+group	*	Jew_Algerian	*	DZ_jews
+group	*	Jew_Italian	*	IT_jews
+group	*	Jew_French	*	FR_jews
+# Central and South Asia.
+group	China	Uyghur	*	CN_xinjiang
+group	India	Parsi_India	*	IN_parsi
+group	Pakistan	Parsi_Pakistan	*	PK_parsi
+group	India	Ror	*	IN_north
+group	India	Gujjar	*	IN_north
+group	India	Kamboj	*	IN_north
+group	India	Brahmin_UttarPradesh	*	IN_north
+group	India	Brahmin_Uttarakhand	*	IN_north
+group	India	Kshatriya	*	IN_north
+group	India	Kurmi	*	IN_north
+group	India	Chamar	*	IN_north
+group	India	Dusadh	*	IN_north
+group	India	Dharkar	*	IN_north
+group	India	Kanjar	*	IN_north
+group	India	Kol	*	IN_north
+group	India	UttarPradesh_SC	*	IN_north
+group	India	Tharu	*	IN_north
+group	India	Meghawal	*	IN_north
+group	India	Meena	*	IN_north
+group	India	Velama	*	IN_south
+group	India	Chenchu	*	IN_south
+group	India	Lambadi	*	IN_south
+group	India	Hakkipikki	*	IN_south
+group	India	North_Kannadi	*	IN_south
+group	India	Kurumba	*	IN_south
+group	India	Piramalai_Kallar	*	IN_south
+group	India	Pulliyar	*	IN_south
+group	India	TamilNadu_SC	*	IN_south
+group	India	Brahmin_TamilNadu	*	IN_south
+group	India	Paniya	*	IN_south
+group	India	Malayan	*	IN_south
+group	India	Sakilli	*	IN_south
+group	India	Asur	*	IN_munda
+group	India	Ho	*	IN_munda
+group	India	Santhal	*	IN_munda
+group	India	Kharia	*	IN_munda
+group	India	Juang	*	IN_munda
+group	India	Bonda	*	IN_munda
+group	India	Gadaba	*	IN_munda
+group	India	Savara	*	IN_munda
+group	India	Khasi	*	IN_northeast
+group	India	Garo	*	IN_northeast
+group	India	Naga	*	IN_northeast
+group	India	Nyshi	*	IN_northeast
+group	India	Mizo	*	IN_northeast
+# Southeast Asia.
+group	Malaysia	Dusun	*	MY_borneo
+group	Malaysia	Murut	*	MY_borneo

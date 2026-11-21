@@ -148,7 +148,8 @@
     "yfull_ytree": "The tree of Y-chromosome lineages, updated every month: about 70,000 branches with the names of their SNPs and an age estimate for each one. The Y chromosome goes only from father to son.",
     "ybrowse_snps": "Where each named Y-chromosome SNP is on GRCh38 and which letter is the old one and which the new one. It places the SNPs of the YFull tree on your file. About 3 million SNPs; 39 MB to download, about 110 MB once processed.",
     "chain_grch37_38": "Where each GRCh37 position falls on GRCh38. It only places the Y chromosome of files on GRCh36 and GRCh37 on GRCh38, the build of YBrowse.",
-    "aadr_ho": "The “Human Origins” version of the AADR: thousands of ancient and present-day people at 584,131 positions (4.1 GB to download, on GRCh37). The program keeps only the present-day people that can be used (about 6,800 from some 100 countries, with their region when the annotation gives it) and the positions common among them (about 400,000); it takes about 690 MB."
+    "aadr_ho": "The “Human Origins” version of the AADR: thousands of ancient and present-day people at 584,131 positions (4.1 GB to download, on GRCh37). The program keeps only the present-day people that can be used (about 6,800 from some 100 countries, with their region when the annotation gives it) and the positions common among them (about 400,000); it takes about 690 MB.",
+    "estonian_biocentre": "The data sets of present-day peoples that the Estonian Biocentre (University of Tartu) publishes, one per paper: about 2,100 people from some 200 populations, genotyped with Illumina chips and given on GRCh37 (PLINK format). Many are peoples the AADR Human Origins set lacks or has few of: Portugal, Germany, Sweden, Slovakia, Slovenia, the Balkans, Greece by region, the peoples of Russia, the Caucasus, Central Asia, Afghanistan, India, Southeast Asia and Greenland. There are 22 sets (about 790 MB to download from a slow server: allow up to an hour); the program keeps the people it can identify and the positions nearly all of them read, and takes about 150 MB."
   },
   "settings": {
     "title": "Settings",
@@ -480,7 +481,8 @@
     "yfull_ytree": "YFull YTree (Y-chromosome tree)",
     "ybrowse_snps": "YBrowse Y SNPs (GRCh38)",
     "chain_grch37_38": "Genome equivalences GRCh37 → GRCh38",
-    "aadr_ho": "AADR Human Origins (present-day people)"
+    "aadr_ho": "AADR Human Origins (present-day people)",
+    "estonian_biocentre": "Estonian Biocentre (present-day peoples)"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -509,7 +511,8 @@
     "yfull_ytree": "YFull",
     "ybrowse_snps": "Thomas Krahn, YSEQ (YBrowse)",
     "chain_grch37_38": "UCSC Genome Browser",
-    "aadr_ho": "Swapan Mallick and David Reich (Harvard Medical School), Harvard Dataverse"
+    "aadr_ho": "Swapan Mallick and David Reich (Harvard Medical School), Harvard Dataverse",
+    "estonian_biocentre": "Estonian Biocentre and Institute of Genomics, University of Tartu"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -538,7 +541,8 @@
     "yfull_ytree": "CC BY 4.0",
     "ybrowse_snps": "CC BY-SA",
     "chain_grch37_38": "free use",
-    "aadr_ho": "CC0 1.0 (citing the AADR and the original papers is requested)"
+    "aadr_ho": "CC0 1.0 (citing the AADR and the original papers is requested)",
+    "estonian_biocentre": "Free for academic research, citing the original papers (no explicit licence)"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -568,7 +572,8 @@
     "yfull_ytree": "your Y-chromosome haplogroup and the age of each branch of your line.",
     "ybrowse_snps": "places the YFull SNPs in your file.",
     "chain_grch37_38": "places your Y chromosome on GRCh38.",
-    "aadr_ho": "gives the frequencies of some 100 countries, and of regions and peoples within them, for your mixture by country and the closest populations (AADR Human Origins tab)."
+    "aadr_ho": "gives the frequencies of some 100 countries, and of regions and peoples within them, for your mixture by country and the closest populations (AADR Human Origins tab).",
+    "estonian_biocentre": "adds its peoples to the reference by country (together with the AADR Human Origins set if it is installed) for your mixture by country and the closest populations (Estonian Biocentre tab)."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -606,7 +611,8 @@
     "yfull_ytree": "Haplogroups (your Y-chromosome haplogroup, the father's line, men only).",
     "ybrowse_snps": "Haplogroups (finding the YFull SNPs in your file).",
     "chain_grch37_38": "Haplogroups (placing the Y chromosome of files on GRCh36 and GRCh37 on GRCh38).",
-    "aadr_ho": "Present-day ancestry (your mixture by country and region on the map, and the closest populations; AADR Human Origins tab)."
+    "aadr_ho": "Present-day ancestry (your mixture by country and region on the map, and the closest populations; AADR Human Origins tab).",
+    "estonian_biocentre": "Present-day ancestry (your mixture by country and region on the map with more peoples, and the closest populations; Estonian Biocentre tab)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -635,7 +641,8 @@
     "yfull_ytree": "“YTree is a tree of the company YFull, created in 2013 from the ISOGG tree”; it grows with new branches from the full-sequencing samples of YFull's clients and from scientific papers, is updated every month and gives an age estimate for almost every subclade (Adamov et al. 2015).",
     "ybrowse_snps": "“Human Y Chromosome Pangenome Browser”: the Y-chromosome browser kept by Thomas Krahn (YSEQ) with the ISOGG. Its SNP list gives, for each named Y SNP, its GRCh38 position, its ancestral and derived alleles and who reported it.",
     "chain_grch37_38": "The UCSC liftOver chain files describe how two assemblies of the same genome line up, so coordinates can be converted from one to the other.",
-    "aadr_ho": "“The Allen Ancient DNA Resource (AADR) seeks to provide a publicly available, uniformly curated dataset that is maximally useful for scientists carrying out analyses of population history and natural selection” (Mallick et al. 2024, Scientific Data 11:182). For the “Human Origins” set: “the number of modern individuals is greater for ‘HO’ panels which include targeted modern samples genotyped on the HO=Human Origins array” (release v66.p1 notes, Harvard Dataverse)."
+    "aadr_ho": "“The Allen Ancient DNA Resource (AADR) seeks to provide a publicly available, uniformly curated dataset that is maximally useful for scientists carrying out analyses of population history and natural selection” (Mallick et al. 2024, Scientific Data 11:182). For the “Human Origins” set: “the number of modern individuals is greater for ‘HO’ panels which include targeted modern samples genotyped on the HO=Human Origins array” (release v66.p1 notes, Harvard Dataverse).",
+    "estonian_biocentre": "“For academic research, please find here human DNA sequence and genotype data from recent papers. […] SNP data has been generated with different Illumina genotyping arrays since 2008” (public data page of the Estonian Biocentre, evolbio.ut.ee, which asks to cite the papers)."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -666,7 +673,8 @@
     "ybrowse_snps": "Every Y SNP of your file found in YBrowse, and how it fits the YFull tree and your line.",
     "history_hgdp": "How common those alleles are today in the 54 peoples of HGDP (it keeps only common variants).",
     "history_sgdp": "How common those alleles are today in the 130 peoples of SGDP (it keeps only common variants).",
-    "aadr_ho": "Your mixture by country and region, and the AADR populations most like you."
+    "aadr_ho": "Your mixture by country and region, and the AADR populations most like you.",
+    "estonian_biocentre": "Your mixture by country and region with the peoples of the Estonian Biocentre added, and the populations most like you."
   },
   "prediction": {
     "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
@@ -2318,7 +2326,8 @@
       "kg": "1000 Genomes: 2,504 people from 26 populations of Africa, the Americas, East Asia, South Asia and Europe, about a hundred each. Native American ancestry is deduced from the four Latin American populations, which are mixtures.",
       "hgdp": "HGDP (Human Genome Diversity Project): 929 whole genomes from 54 populations around the world, many of them indigenous and rare in other references (Basques, Sardinians, Mozabites, Kalash, peoples of Siberia and the Americas). Each has between 6 and 46 people.",
       "sgdp": "SGDP (Simons Genome Diversity Project): 279 public genomes from 130 populations, mostly two people each. Great variety and few people per population: the mixture groups join neighbouring populations, and the resemblance to each population on its own is only a guide.",
-      "ho": "AADR Human Origins: about 6,800 present-day people from some 100 countries, most genotyped with the Human Origins chip and the rest from whole genomes (among them those of 1000 Genomes, HGDP and SGDP). Each mixture component is a country or, where the annotation tells them apart and there are enough people, a region or a people within it. There is nobody from Portugal, Germany, the Netherlands, Sweden and other countries: see the list in “What your file can tell”."
+      "ho": "AADR Human Origins: about 6,800 present-day people from some 100 countries, most genotyped with the Human Origins chip and the rest from whole genomes (among them those of 1000 Genomes, HGDP and SGDP). Each mixture component is a country or, where the annotation tells them apart and there are enough people, a region or a people within it. There is nobody from Portugal, Germany, the Netherlands, Sweden and other countries: see the list in “What your file can tell”.",
+      "ebc": "Estonian Biocentre: about 2,100 present-day people from some 200 populations, published by the Estonian Biocentre (University of Tartu) with the papers of its researchers; many are from peoples the AADR Human Origins set lacks or has few of (Portugal, Germany, Sweden, the Balkans, Greece by region, Russia, the Caucasus, Central and South Asia). If the AADR Human Origins set is installed, this tab uses both together (a person published in both counts once), at the positions both read; if not, only these people, which leaves much of the world without reference. Each mixture component is a country or, with enough people, a region or a people within it."
     },
     "rel_intro": {
       "good": "Components with a clear share (10 % or more) and a narrow interval, and populations with 15 people or more, with enough positions.",
@@ -2847,11 +2856,41 @@
       "MX_pima": "Pima",
       "MX_oaxaca": "Peoples of Oaxaca",
       "MX_native_other": "Other Indigenous peoples",
-      "CO_piapoco": "Piapoco"
+      "CO_piapoco": "Piapoco",
+      "FR_corsica": "Corsica",
+      "GB_wales": "Wales",
+      "GR_crete": "Crete",
+      "SE_saami": "Saami of Sweden",
+      "RU_saami": "Kola Saami",
+      "MD_gagauz": "Gagauz",
+      "AZ_jews": "Mountain Jews",
+      "ET_jews": "Ethiopian Jews (Beta Israel)",
+      "DZ_jews": "Algerian Jews",
+      "IT_jews": "Italian Jews",
+      "FR_jews": "French Jews",
+      "IN_parsi": "Parsis of India",
+      "PK_parsi": "Parsis of Pakistan",
+      "IN_northeast": "Northeast India",
+      "IN_munda": "Munda peoples",
+      "MY_borneo": "Malaysian Borneo (Sabah)"
     },
     "by_zone": "By area (more reliable than each country):",
     "more_groups_one": "and {{count}} more group",
-    "more_groups_other": "and {{count}} more groups"
+    "more_groups_other": "and {{count}} more groups",
+    "ebc": {
+      "joint_title": "Who this reference is made of",
+      "joint_both": "{{aadr}} people of the AADR Human Origins set ({{version}}) and {{ebc}} of the Estonian Biocentre.",
+      "duplicates_one": "{{n}} person of the Estonian Biocentre was already in the AADR and counts once.",
+      "duplicates_other": "{{n}} people of the Estonian Biocentre were already in the AADR and count once.",
+      "no_duplicates": "Nobody is in both.",
+      "joint_alone": "Only the {{ebc}} people of the Estonian Biocentre: the AADR Human Origins set is not installed. Without it, nearly all of Western Europe, Africa and the Americas are missing; download it so that this tab joins both.",
+      "positions_note": "Only the positions both bases read, and where every component has someone with data, are compared: that is why there are fewer than in the AADR Human Origins tab.",
+      "country_people_one": "Of them, {{n}} is from the Estonian Biocentre.",
+      "country_people_other": "Of them, {{n}} are from the Estonian Biocentre.",
+      "country_none": "All of them from the AADR Human Origins set.",
+      "coverage_title": "Reference by country (Estonian Biocentre with the AADR Human Origins set)",
+      "precision_note": "In tests with people of known origin taken out of the reference, adding these peoples raised the share of the person's own country where they bring many people (Greece by region, Estonia, Georgia, Armenia, Bosnia, Ethiopia, India, Laos), and the own country came first a little more often (24 % to 29 % of the people). The new countries with few people of reference (Portugal, Germany, Slovakia, Slovenia, Sweden) are now on the map, but their people still came out spread among better-sampled neighbours (1 to 7 % of their own country): read those countries together with their area."
+    }
   },
   "base_role_ancestry": {
     "imputation_panel": "gives the genotypes of the 2,504 people of 26 populations for your mixture and the most similar populations (1000 Genomes tab).",

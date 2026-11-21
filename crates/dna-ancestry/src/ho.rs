@@ -84,7 +84,7 @@ struct Rule {
 
 pub struct Table {
     /// AADR place name -> ISO code.
-    iso: HashMap<&'static str, &'static str>,
+    pub(crate) iso: HashMap<&'static str, &'static str>,
     pub defs: Vec<Def>,
     rules: Vec<Rule>,
 }
@@ -111,12 +111,19 @@ fn glob(pat: &str, s: &str) -> bool {
 
 pub fn table() -> &'static Table {
     static T: std::sync::OnceLock<Table> = std::sync::OnceLock::new();
-    T.get_or_init(|| {
-        let mut iso = HashMap::new();
-        let mut defs: Vec<Def> = Vec::new();
+    T.get_or_init(|| parse(TABLE, None))
+}
+
+/// A table in the format of `ho_components.tsv`. With `base`, it starts with the places and
+/// components of `base` (not its rules), so that it can add countries, regions and the rules
+/// of other people (the Estonian Biocentre, `ebc`).
+pub(crate) fn parse(text: &'static str, base: Option<&Table>) -> Table {
+    {
+        let mut iso = base.map(|b| b.iso.clone()).unwrap_or_default();
+        let mut defs: Vec<Def> = base.map(|b| b.defs.clone()).unwrap_or_default();
         let mut rules = Vec::new();
         let num = |s: &str| -> f64 { s.trim().parse().unwrap_or_else(|_| panic!("ho_components.tsv: number {s}")) };
-        for line in TABLE.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()) {
+        for line in text.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()) {
             let c: Vec<&'static str> = line.split('\t').collect();
             match c.as_slice() {
                 ["iso", name, code] => {
@@ -148,7 +155,7 @@ pub fn table() -> &'static Table {
             }
         }
         Table { iso, defs, rules }
-    })
+    }
 }
 
 /// ISO code of a place named as the AADR does ("Spain").
@@ -157,12 +164,17 @@ pub fn table_iso(name: &str) -> Option<&'static str> {
 }
 
 impl Table {
+    /// ISO code of a place named as the AADR does.
+    pub fn iso_of(&self, name: &str) -> Option<&'static str> {
+        self.iso.get(name).copied()
+    }
+
     pub fn def(&self, code: &str) -> Option<&Def> {
         self.defs.iter().find(|d| d.code == code)
     }
 
     /// Component (code) of a person and where its dot goes; None = not used.
-    fn place_of(&self, p: &Person) -> Option<(&'static str, Option<(f64, f64)>)> {
+    pub(crate) fn place_of(&self, p: &Person) -> Option<(&'static str, Option<(f64, f64)>)> {
         let loc = p.locality.to_ascii_lowercase();
         for r in &self.rules {
             if (r.country == "*" || r.country == p.country) && glob(r.group, &p.group) && r.locality.is_none_or(|l| loc.contains(&l.to_ascii_lowercase())) {
@@ -207,9 +219,16 @@ pub struct Model {
 /// Group the people (leaving out `exclude`, individual ids) into components and units.
 pub fn model(people: &[Person], exclude: &HashSet<String>) -> Model {
     let t = table();
+    model_with(people, exclude, t, |_, p| t.place_of(p))
+}
+
+/// The same with the components of `t` and the place of each person (by its index) given by
+/// `place` (the reference with the Estonian Biocentre places its people with its own rules).
+pub fn model_with(people: &[Person], exclude: &HashSet<String>, t: &'static Table, place: impl Fn(usize, &Person) -> Option<(&'static str, Option<(f64, f64)>)>) -> Model {
     let mut target: Vec<Option<(&'static str, Option<(f64, f64)>)>> = people
         .iter()
-        .map(|p| if exclude.contains(&p.individual_id) { None } else { t.place_of(p).filter(|(c, _)| t.def(c).is_some()) })
+        .enumerate()
+        .map(|(i, p)| if exclude.contains(&p.individual_id) { None } else { place(i, p).filter(|(c, _)| t.def(c).is_some()) })
         .collect();
     let count = |target: &[Option<(&'static str, Option<(f64, f64)>)>]| {
         let mut n: HashMap<&'static str, u32> = HashMap::new();
@@ -357,7 +376,13 @@ pub fn analyse_dataset(ho: &Ho, version: String, user: &UserSites, ok: DeducedOk
     let diploid: Vec<bool> = ho.people.iter().map(|p| p.diploid).collect();
     let empty = Vec::new();
     let data = crate::per_chromosome(threads, |chrom| chromosome(ho, chrom, user.get(&chrom).unwrap_or(&empty), ok, &m, &diploid, opts.spacing))?;
-    let t = table();
+    Ok(finish("aadr_ho", "ho", version, &m, table(), &data, threads, opts))
+}
+
+/// The report of a reference by country from what was gathered with the model `m` and the
+/// components of `t`.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn finish(id: &'static str, tab: &'static str, version: String, m: &Model, t: &'static Table, data: &crate::Gathered, threads: usize, opts: &Options) -> RefReport {
     let iso_name: HashMap<&str, &str> = t.iso.iter().map(|(n, c)| (*c, *n)).collect();
     let specs: Vec<crate::CompSpec> = m
         .comps
@@ -378,7 +403,7 @@ pub fn analyse_dataset(ho: &Ho, version: String, user: &UserSites, ok: DeducedOk
         .iter()
         .map(|u| PopMeta { code: u.code.clone(), region: u.country_name.clone(), continent: m.comps[u.comp].continent, lat: u.lat, lon: u.lon, samples: u.samples, mixed: false })
         .collect();
-    let (mut report, jack) = crate::analyse_with_specs("aadr_ho", "ho", version, &specs, &comp_of, &pops, &data, None, threads, true);
+    let (mut report, jack) = crate::analyse_with_specs(id, tab, version, &specs, &comp_of, &pops, data, None, threads, true);
     // Each population's group label and country.
     let by_code: HashMap<&str, &Unit> = m.units.iter().map(|u| (u.code.as_str(), u)).collect();
     for p in &mut report.populations {
@@ -388,14 +413,14 @@ pub fn analyse_dataset(ho: &Ho, version: String, user: &UserSites, ok: DeducedOk
         }
     }
     report.spacing = opts.spacing;
-    report.countries = Some(countries(&report.components, &jack, data.len()));
-    report.few = Some(m.few);
-    Ok(report)
+    report.countries = Some(countries(&report.components, &jack, data.len(), t));
+    report.few = Some(m.few.clone());
+    report
 }
 
 /// The shares of each country (its components added up), with their standard error from the
 /// same jackknife over chromosomes.
-fn countries(comps: &[Component], jack: &Option<admix::Jackknife>, m: usize) -> Vec<CountryShare> {
+fn countries(comps: &[Component], jack: &Option<admix::Jackknife>, m: usize, t: &Table) -> Vec<CountryShare> {
     let mut order: Vec<String> = Vec::new();
     for c in comps {
         let iso = c.country.clone().unwrap_or_default();
@@ -403,7 +428,6 @@ fn countries(comps: &[Component], jack: &Option<admix::Jackknife>, m: usize) -> 
             order.push(iso);
         }
     }
-    let t = table();
     order
         .into_iter()
         .map(|iso| {

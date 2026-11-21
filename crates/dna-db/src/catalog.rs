@@ -94,6 +94,8 @@ pub enum Importer {
     SgdpReference,
     /// AADR "Human Origins" release: its present-day people and their genotypes (`aadr_ho`).
     AadrHo,
+    /// Estonian Biocentre PLINK sets of present-day peoples (`ebc`).
+    EstonianBiocentre,
 }
 
 impl Importer {
@@ -119,6 +121,7 @@ impl Importer {
             Importer::Aadr => 1,
             Importer::HgdpReference | Importer::SgdpReference => 1,
             Importer::AadrHo => 1,
+            Importer::EstonianBiocentre => 1,
         }
     }
 
@@ -655,6 +658,7 @@ pub const SOURCES: &[Source] = &[
     },
     archaic_genome("archaic_vindija", "Vindija 33.19 Neanderthal genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", VINDIJA_PARTS, 50505),
     archaic_genome("archaic_denisova", "Denisova 3 genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", DENISOVA_PARTS, 48494),
+    crate::ebc::SOURCE,
 ];
 
 /// HGDP: the phased genomes (GRCh38), the sample list (population, place) and the UCSC

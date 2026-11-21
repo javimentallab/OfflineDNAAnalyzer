@@ -109,7 +109,7 @@ impl Store {
         match catalog::source(id) {
             Some(s) if s.importer.is_table() => format!("{id}.pt"),
             // A folder of several files (see `aadr`).
-            Some(s) if matches!(s.importer, catalog::Importer::Aadr | catalog::Importer::AadrHo) => format!("{id}.dataset"),
+            Some(s) if matches!(s.importer, catalog::Importer::Aadr | catalog::Importer::AadrHo | catalog::Importer::EstonianBiocentre) => format!("{id}.dataset"),
             Some(s) if s.importer.is_folder() => format!("{id}.panel"),
             _ => format!("{id}.sqlite"),
         }
