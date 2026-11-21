@@ -21,6 +21,7 @@ import { Globe, type GlobeChoropleth, type GlobePoint } from "@/components/Globe
 import { countryShapes, hasShape } from "@/components/globe/countries";
 import { BaseCard, family } from "@/pages/Bases";
 import { EbcPeopleLine, JointNote } from "@/components/EbcJoint";
+import { populationName } from "@/i18n/populations";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 type Tab = "ho" | "ebc" | "kg" | "hgdp" | "sgdp";
@@ -59,8 +60,10 @@ const colour = (continent: string) => CONTINENT_COLOUR[continent] ?? CONTINENT_C
 /// Name of a population of any reference: translated if known, else the reference's code
 /// made readable (`Khomani_San` -> "Khomani San", `BergamoItalian` -> "Bergamo Italian").
 export function popName(code: string, t: TFunction): string {
-  const plain = code.replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2");
-  return t(`ancestry.pop.${code}`, { defaultValue: plain });
+  // AADR Human Origins: `<group label>@<component>`, named by its group label.
+  const label = code.split("@")[0];
+  const plain = label.replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2");
+  return t(`ancestry.pop.${label}`, { defaultValue: populationName(label, i18n.language) ?? plain });
 }
 
 /// Name of a component: a country (its ISO code, named by the browser), a region or people of
