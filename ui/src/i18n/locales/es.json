@@ -22,7 +22,8 @@
     "history": "Tus rasgos en la historia",
     "archaic": "Neandertal y denisovano",
     "haplogroups": "Haplogrupos",
-    "extras": "Extras"
+    "extras": "Extras",
+    "family": "Familia y pareja"
   },
   "notice": {
     "title": "Antes de empezar",
@@ -353,7 +354,10 @@
     "seq_no_chromosomes": "El fichero no tiene ninguno de los cromosomas que lee el programa (1 a 22, X, Y, mitocondria).",
     "mt_fasta_several": "El FASTA tiene varias secuencias: debe tener solo la mitocondria de una persona.",
     "mt_fasta_not_mt": "El FASTA no es una secuencia mitocondrial completa (no tiene unas 16 569 bases).",
-    "mt_fasta_no_alignment": "La secuencia no se parece a la mitocondria de referencia (rCRS)."
+    "mt_fasta_no_alignment": "La secuencia no se parece a la mitocondria de referencia (rCRS).",
+    "no_family": "Añade primero el fichero de otra persona (pareja, padre, madre, hermano…).",
+    "no_parents": "Marca antes un fichero cargado como el de tu padre o el de tu madre.",
+    "not_found": "Ese fichero ya no está cargado."
   },
   "classic_generic": {
     "not_tested": "Tu fichero no incluye este marcador.",
@@ -1149,6 +1153,21 @@
       "title": "Profundidad de lectura",
       "body": "Es cuántas lecturas pasan por una posición. Un genoma «a 30x» tiene unas 30 lecturas en cada posición: si la mitad dicen A y la otra mitad G, tienes una copia de cada; si todas dicen A, tienes dos A.\n\nCon pocas lecturas no se puede distinguir: con tres lecturas que dicen A, podrías tener una G que no ha salido por azar. Por eso el programa pide al menos 8 lecturas buenas y que el genotipo esté claro; si no, deja la posición sin leer en lugar de suponer nada.",
       "example": "«Profundidad media: 32,4×»."
+    },
+    "carrier_couple": {
+      "title": "Portadores en pareja",
+      "body": "La mayoría de las enfermedades recesivas solo aparecen cuando un hijo recibe una copia con la enfermedad del mismo gen de cada progenitor. Los padres no suelen tener síntomas: cada uno tiene una copia sana (son portadores).\n\nSi los dos miembros de una pareja llevan una variante de enfermedad en el mismo gen, cada hijo tiene 1 posibilidad entre 4 de estar afectado, 2 entre 4 de ser portador como ellos y 1 entre 4 de no recibir ninguna copia. En los genes del cromosoma X depende de quién la lleve: una madre la pasa a la mitad de sus hijos varones (que estarían afectados) y a la mitad de sus hijas; un padre pasa su único X a todas sus hijas y a ninguno de sus hijos varones.\n\nCon un chip, la mayoría de las variantes «patógenas» muy raras son errores de lectura. Cualquier resultado hay que confirmarlo con una prueba clínica y hablarlo en una consulta de consejo genético; no encontrar nada no descarta nada.",
+      "example": "Los dos lleváis una copia de una variante de CFTR (fibrosis quística): 1 de cada 4 (25 %) para cada hijo, haya pasado lo que haya pasado con los anteriores."
+    },
+    "phasing": {
+      "title": "Tus dos copias (fase)",
+      "body": "De cada cromosoma tienes dos copias, una de tu padre y otra de tu madre. Un fichero dice qué dos letras tienes en cada posición, no en qué copia está cada una.\n\nCon los ficheros de tus padres se pueden separar: donde tú tienes dos letras distintas y uno de tus padres dos iguales, esa letra te vino de él y la otra del otro lado. Con un solo progenitor se separan menos posiciones. Una posición en la que tus letras no pueden venir de las de tus padres es un error de lectura, una pequeña deleción o una señal de que el fichero no es de tu padre o tu madre.",
+      "example": "Tú eres A/G; tu padre A/A y tu madre G/G: la A te vino de tu padre y la G de tu madre."
+    },
+    "triangulation": {
+      "title": "Triangulación",
+      "body": "Cuando tres personas comparten el mismo tramo del mismo cromosoma (cada una con las otras dos), lo más probable es que las tres lo heredaran del mismo antepasado. Los genealogistas lo usan para saber por qué rama de la familia llega una coincidencia.\n\nLos tramos cortos (de menos de 12 cM) pueden compartirse por azar entre personas del mismo origen; y si una de las tres es madre o padre de otra, solo dice el lado de la familia.",
+      "example": "Tú, un primo de tu padre y un primo segundo compartís 25 cM del cromosoma 5: probablemente de unos bisabuelos del lado de tu padre."
     }
   },
   "crash": {
@@ -1797,7 +1816,8 @@
       "segment_half": "Compartís una copia a lo largo de {{cm}} cM ({{mb}} Mb).",
       "segment_full": "Compartís las dos copias a lo largo de {{cm}} cM ({{mb}} Mb).",
       "informative": "Marcadores informativos",
-      "none_printed": "No se ha abierto el fichero de ningún familiar."
+      "none_printed": "No se ha abierto el fichero de ningún familiar.",
+      "loaded": "O compara con un fichero ya cargado:"
     },
     "rel": {
       "same_person": "La misma persona o gemelos idénticos",
@@ -3984,5 +4004,187 @@
     "no_data_autosomes": "Este apartado necesita los cromosomas 1 a 22, y tu fichero no tiene lecturas en ellos.",
     "no_data_haplo": "Los haplogrupos necesitan la mitocondria o el cromosoma Y, y tu fichero no tiene ninguno de los dos.",
     "mt_only_health": "Tu fichero solo tiene la mitocondria: aquí solo pueden salir variantes mitocondriales."
+  },
+  "family": {
+    "subtitle": "Con los ficheros de otras personas (tu pareja, tus padres, hermanos u otros familiares): portadores de las mismas enfermedades recesivas, tus dos copias separadas y el ADN que comparte cada par. Todo se queda en este ordenador.",
+    "you": "Tú",
+    "someone": "Familiar",
+    "in": "{{n}} de cada {{d}} ({{pct}})",
+    "and": " y ",
+    "stale": "Los ficheros cargados han cambiado desde el último análisis: pulsa «Analizar» para incluirlos.",
+    "search": "Gen, cromosoma o persona",
+    "reliability": "Fiabilidad",
+    "print_people": "Ficheros comparados además del tuyo: {{list}}.",
+    "own_methods": "La comparación de portadores, la separación de tus dos copias, los lados de la familia y la triangulación son métodos propios del programa, hechos sobre ClinVar, ClinGen y GenCC (portadores) y sobre los tramos compartidos de Extras.",
+    "coverage_title": "Lo que estos ficheros pueden decir",
+    "tab": {
+      "carriers": "Portadores en pareja",
+      "phase": "Tus dos copias",
+      "shared": "ADN compartido",
+      "triangles": "Triangulación"
+    },
+    "intro": {
+      "carriers": "Genes de enfermedades recesivas (autosómicas o del cromosoma X) en los que tu pareja y tú lleváis una variante de enfermedad (patógena o probablemente patógena en ClinVar), y la probabilidad para cada hijo.",
+      "phase": "Con el fichero de tu padre o de tu madre (o de los dos): cuáles de tus letras vienen de cada lado, cromosoma a cromosoma, y de quién te vino cada una de tus variantes de enfermedad.",
+      "shared": "Los tramos de ADN que comparte cada par de personas (idénticos por descendencia) y el parentesco que encaja con ellos, como en Extras. Con los ficheros de tus padres, el lado de la familia de cada tramo que compartes.",
+      "triangles": "Tramos que comparten a la vez tres personas: lo más probable es que los tres los heredaran del mismo antepasado."
+    },
+    "sex": {
+      "Female": "mujer",
+      "Male": "hombre",
+      "Unknown": "sexo desconocido"
+    },
+    "role": {
+      "partner": "Pareja",
+      "father": "Padre",
+      "mother": "Madre",
+      "sibling": "Hermano o hermana",
+      "child": "Hijo o hija",
+      "other": "Otro familiar"
+    },
+    "files": {
+      "title": "Ficheros de otras personas",
+      "explain": "Añade el fichero de tu pareja, de tus padres, hermanos u otros familiares, y di quién es cada uno. La pestaña de parentesco de Extras usa estos mismos ficheros.",
+      "none": "Todavía no hay ningún fichero cargado.",
+      "pick": "Fichero de ADN de otra persona",
+      "name": "Nombre",
+      "role": "Quién es",
+      "missing": "ya no está donde estaba",
+      "add": "Añadir un fichero",
+      "private": "Úsalos solo con su permiso: son sus datos de salud. Se quedan en memoria; si guardas el análisis (cifrado), se guarda con él dónde están y sus nombres."
+    },
+    "cov": {
+      "files": "Ficheros comparados además del tuyo: {{n}}.",
+      "person": "{{n}} posiciones leídas, {{build}}, {{sex}}.",
+      "carriers_limits": "Portadores: solo las variantes de enfermedad de ClinVar que leen los dos ficheros, en genes con herencia recesiva comprobada por ClinGen o GenCC. Un chip lee una parte minúscula de las variantes conocidas.",
+      "nothing_found": "No encontrar nada no descarta nada: la mayoría de las variantes de enfermedad no las lee ningún chip, y algunas son nuevas en una familia.",
+      "phase_limits": "Tus dos copias: solo se pueden separar las posiciones leídas en tu fichero y en los de tus padres; donde los dos son heterocigotos queda sin saber.",
+      "consent": "Los ficheros de otras personas son sus datos genéticos: úsalos solo con su consentimiento."
+    },
+    "car": {
+      "warning_title": "Lee esto antes de los resultados",
+      "warning_chip": "Con un chip, la mayoría de las variantes «patógenas» muy raras son falsas: errores de lectura de la sonda (Weedon y otros, BMJ 2021).",
+      "warning_confirm": "Todo lo que salga aquí hay que confirmarlo con una prueba clínica (secuenciación del gen) y hablarlo en una consulta de consejo genético antes de tomar cualquier decisión.",
+      "warning_nothing": "No encontrar nada no descarta nada: un chip lee muy pocas de las variantes de enfermedad que existen.",
+      "need_clinvar": "Para comparar portadores hace falta ClinVar:",
+      "no_partner": "Añade el fichero de tu pareja, márcalo como «Pareja» y pulsa «Analizar».",
+      "summary": "Con {{partner}}: {{n}} genes de enfermedades recesivas en los que los dos lleváis una variante de enfermedad (o, en el cromosoma X, en los que importa para vuestros hijos).",
+      "tested": "Posiciones de enfermedad de ClinVar leídas: {{you}} en tu fichero y {{partner}} en el de {{name}}, de {{total}}.",
+      "only_one": "Genes recesivos en los que solo uno de los dos lleva algo: {{you}} tuyos y {{partner}} de {{name}}. Con un solo portador ningún hijo estaría afectado (hasta donde leen los ficheros).",
+      "intro_good": "Las dos lecturas son fiables. Aun así, confírmalo con una prueba clínica.",
+      "intro_fair": "Al menos una de las dos lecturas tiene dudas (un solo laboratorio, clasificaciones que no coinciden, rara en un chip…).",
+      "intro_poor": "Al menos una de las dos lecturas es poco fiable: con un chip, la mayoría de estas son errores de lectura. Manda la peor de las dos.",
+      "risk_ar": "Si los dos sois portadores, cada hijo tiene {{affected}} de estar afectado y {{carrier}} de ser portador.",
+      "risk_max": "Si las dos variantes de uno de vosotros están en copias distintas, sube a {{max}}.",
+      "risk_x": "En el cromosoma X: cada hijo varón tiene {{sons}} de estar afectado; cada hija, {{daughters}} de estar afectada y {{carriers}} de ser portadora.",
+      "risk_x_unknown": "En el cromosoma X las probabilidades dependen del sexo de cada uno ({{you}} y {{partner}}): aquí no se pueden dar.",
+      "none_in": "{{who}}: ninguna variante de enfermedad leída en este gen.",
+      "genotype_of": "Genotipo ({{who}})",
+      "reading": "Esta lectura",
+      "readings": "Tu lectura: {{you}}. La de {{name}}: {{partner}}.",
+      "inheritance": "Herencia comprobada para el gen: {{list}}.",
+      "mode": {
+        "autosomal_recessive": "Autosómica recesiva",
+        "x_linked": "Ligada al X"
+      },
+      "reason": {
+        "same_variant": "Los dos lleváis exactamente la misma variante.",
+        "phase_unknown": "Uno de vosotros tiene dos variantes distintas en este gen: con el fichero no se puede saber si están en la misma copia.",
+        "also_dominant": "El gen también tiene herencia dominante comprobada para alguna enfermedad: una sola copia podría importar por sí misma.",
+        "carrier_women": "En algunas enfermedades ligadas al X, las mujeres con una copia tienen síntomas.",
+        "sex_unknown": "No se sabe el sexo de uno de los ficheros: no se pueden dar las probabilidades en el cromosoma X.",
+        "same_sex": "No son un hombre y una mujer: las probabilidades en el cromosoma X no se aplican tal cual.",
+        "weak_reading": "Al menos una de las lecturas no es fiable: mira los motivos de cada variante.",
+        "imputed": "Una variante se ha deducido por imputación, no se ha leído: nunca cuenta como fiable.",
+        "hemizygous_man": "Un hombre con una variante de enfermedad ligada al X no tiene otro X: podría estar afectado él mismo."
+      }
+    },
+    "ph": {
+      "no_parents": "Añade el fichero de tu padre o de tu madre (o los dos), marca quién es cada uno y pulsa «Analizar».",
+      "summary": "Con los ficheros de {{parents}}: de {{het}} posiciones en las que tus dos letras son distintas, se han separado {{phased}} ({{pct}}).",
+      "inconsistent_summary": "Posiciones en las que tu genotipo no puede venir de los de tus padres: {{n}} de {{compared}} ({{pct}}). Alrededor del 0,1 % es normal (errores de lectura).",
+      "not_parent": "El fichero de {{name}} no comparte con el tuyo lo que comparten un padre o una madre y su hijo: comprueba que sea el fichero correcto. La separación no es válida.",
+      "chart": "Parte de tus posiciones heterocigotas separada, por cromosoma",
+      "het": "Posiciones heterocigotas",
+      "phased": "Separadas",
+      "unphased": "Sin separar",
+      "inconsistent": "Posiciones que no encajan",
+      "compared": "Posiciones comparadas",
+      "span": "Longitud cubierta",
+      "tag": "Cromosoma",
+      "export": "Guardar tus dos copias",
+      "export_name": "Tus dos copias",
+      "export_note": "Una tabla con, en cada posición separada, la letra de tu padre y la de tu madre.",
+      "exported": "{{n}} posiciones guardadas en {{path}}.",
+      "chrom_headline": "De {{het}} posiciones en las que tus letras son distintas, separadas {{phased}} ({{pct}}).",
+      "male_x": "Tu único X viene de tu madre: {{n}} posiciones comparadas, {{bad}} que no encajan.",
+      "genotype_of": "Genotipo ({{who}})",
+      "not_read": "no leída",
+      "in_health": "Fiabilidad en Salud",
+      "intro_good": "Separaciones y orígenes de los que uno se puede fiar.",
+      "intro_fair": "Con dudas: un solo progenitor, pocas posiciones, una variante que tiene un progenitor pero muy rara en un chip…",
+      "intro_poor": "Poco fiable: muchas posiciones que no encajan, una variante que no tienen tus padres (probablemente un error de lectura) o deducida.",
+      "origin": {
+        "father": "De tu padre",
+        "mother": "De tu madre",
+        "both": "La tienen los dos",
+        "neither": "No la tiene ninguno",
+        "unknown": "No leída en tus padres"
+      },
+      "origin_text": {
+        "father": "Esta variante te vino de {{father}}.",
+        "mother": "Esta variante te vino de {{mother}}.",
+        "both": "{{father}} y {{mother}} la llevan: pudo venirte de cualquiera de los dos (o de los dos, si tienes dos copias).",
+        "neither": "Ni {{father}} ni {{mother}} la llevan: es mucho más probable un error de lectura de tu fichero que una mutación nueva.",
+        "unknown": "Los ficheros de tus padres no leen esta posición: no se puede saber de dónde viene."
+      },
+      "reason": {
+        "one_parent": "Un solo progenitor: donde es heterocigoto queda sin saber.",
+        "many_inconsistencies": "Más del 1 % de las posiciones no encaja (un error de lectura es más o menos 1 de cada 1000).",
+        "parent_not_confirmed": "El fichero marcado como padre o madre no parece serlo.",
+        "few_shared": "Pocas posiciones leídas en los dos ficheros (chips distintos).",
+        "male_x": "Tu X viene solo de tu madre: en él no hay nada que separar."
+      },
+      "oreason": {
+        "seen_in_parent": "La tiene uno de tus padres: la leen dos ficheros, lo que hace menos probable un error de lectura, aunque una sonda defectuosa puede fallar igual en el mismo chip.",
+        "other_parent_missing": "El fichero del otro progenitor no está cargado: se da por hecho que viene de él.",
+        "not_in_parents": "No la lleva ninguno de tus padres.",
+        "not_read_in_parents": "Los ficheros de tus padres no leen esta posición.",
+        "poor_in_health": "Ya era poco fiable en Salud (muy rara en un chip, sin revisar…).",
+        "imputed": "Deducida por imputación, no leída."
+      }
+    },
+    "sh": {
+      "focus": "Visto desde:",
+      "map": "Tramos compartidos con cada persona, por cromosoma",
+      "map_intro": "Tramos de una copia que {{name}} comparte con cada una de las demás personas (una línea por persona en cada cromosoma).",
+      "pair_title": "{{a}} y {{b}}",
+      "sides": "De lo que compartís: {{paternal}} cM por el lado de tu padre, {{maternal}} cM por el de tu madre, {{both}} cM en las dos copias y {{unknown}} cM sin lado conocido.",
+      "side": {
+        "paternal": "lado de tu padre",
+        "maternal": "lado de tu madre",
+        "both": "las dos copias",
+        "unknown": "lado sin saber"
+      },
+      "error": {
+        "no_liftover": "{{a}} y {{b}}: los ficheros están en ensamblajes distintos y no están instaladas las equivalencias.",
+        "no_overlap": "{{a}} y {{b}}: muy pocas posiciones leídas en los dos ficheros."
+      },
+      "sides_title": "Lado de la familia de cada tramo que compartís (con tus copias separadas):"
+    },
+    "tr": {
+      "need_three": "La triangulación necesita al menos dos ficheros además del tuyo.",
+      "summary": "{{n}} tramos compartidos a la vez por tres personas.",
+      "tag": "Triangulado",
+      "headline": "{{a}}, {{b}} y {{c}} compartís aquí {{cm}} cM: lo más probable es que los heredarais del mismo antepasado.",
+      "intro_good": "Tramos largos (12 cM o más), bien leídos en los tres pares.",
+      "intro_fair": "Entre 7 y 12 cM, o con mapa aproximado: probable, no seguro.",
+      "intro_poor": "Un tramo de alguno de los pares es poco fiable.",
+      "reason": {
+        "short": "Menos de 12 cM: un tramo corto pueden compartirlo por azar personas del mismo origen.",
+        "parent_involved": "Una de las tres personas es madre o padre de otra: solo dice el lado de la familia.",
+        "approx_map": "Sin el mapa genético las longitudes son aproximadas."
+      }
+    }
   }
 }

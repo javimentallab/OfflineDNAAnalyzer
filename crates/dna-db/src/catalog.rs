@@ -16,6 +16,8 @@ pub enum Section {
     Archaic,
     Haplogroups,
     Extras,
+    /// Family and partner: files of other people besides yours.
+    Family,
 }
 
 /// Kind of data, independent of the analyses that use it.
@@ -233,7 +235,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "clinvar_grch37",
         kind: Kind::Clinical,
-        used_in: &[Section::Health, Section::Drugs, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Extras, Section::Family],
         later_in: &[],
         name: "ClinVar (GRCh37)",
         publisher: "NCBI, U.S. National Library of Medicine",
@@ -254,7 +256,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "clinvar_grch38",
         kind: Kind::Clinical,
-        used_in: &[Section::Health, Section::Drugs, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Extras, Section::Family],
         later_in: &[],
         name: "ClinVar (GRCh38)",
         publisher: "NCBI, U.S. National Library of Medicine",
@@ -275,7 +277,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "clingen_validity",
         kind: Kind::GenesDiseases,
-        used_in: &[Section::Health],
+        used_in: &[Section::Health, Section::Family],
         later_in: &[],
         name: "ClinGen Gene-Disease Validity",
         publisher: "Clinical Genome Resource (ClinGen)",
@@ -296,7 +298,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "gencc",
         kind: Kind::GenesDiseases,
-        used_in: &[Section::Health],
+        used_in: &[Section::Health, Section::Family],
         later_in: &[],
         name: "GenCC gene-disease validity",
         publisher: "The Gene Curation Coalition (GenCC), with the data of each submitter",
@@ -345,7 +347,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "thousand_genomes",
         kind: Kind::Frequencies,
-        used_in: &[Section::Health, Section::Drugs, Section::Traits, Section::History, Section::Archaic, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Traits, Section::History, Section::Archaic, Section::Extras, Section::Family],
         later_in: &[],
         name: "1000 Genomes",
         publisher: "International Genome Sample Resource",
@@ -403,7 +405,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "imputation_panel",
         kind: Kind::Imputation,
-        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::History, Section::Archaic, Section::Extras, Section::Family],
         // Autosomes only: the haplogroups (mitochondria and Y) never use it.
         later_in: &[],
         name: "1000 Genomes phased haplotypes",
@@ -562,7 +564,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "genetic_map",
         kind: Kind::GenomeReference,
-        used_in: &[Section::Extras],
+        used_in: &[Section::Extras, Section::Family],
         later_in: &[],
         name: "HapMap II genetic map (GRCh37)",
         publisher: "International HapMap Project, via NCBI",
@@ -1015,7 +1017,7 @@ const fn liftover(id: &'static str, build: &'static str, url: &'static str, mb: 
         kind: Kind::GenomeReference,
         // Haplogroups: the Y chromosome of GRCh36 files goes GRCh36 -> GRCh37 -> GRCh38.
         // "Your traits in history" reads each variant on the file's own build.
-        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::Archaic, Section::Haplogroups, Section::Extras],
+        used_in: &[Section::Health, Section::Drugs, Section::Polygenic, Section::Traits, Section::Ancestry, Section::Ancient, Section::Archaic, Section::Haplogroups, Section::Extras, Section::Family],
         later_in: &[],
         name: "UCSC liftOver chains",
         publisher: "UCSC Genome Browser",

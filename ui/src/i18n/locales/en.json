@@ -22,7 +22,8 @@
     "history": "Your traits in history",
     "archaic": "Neanderthal and Denisovan",
     "haplogroups": "Haplogroups",
-    "extras": "Extras"
+    "extras": "Extras",
+    "family": "Family and partner"
   },
   "notice": {
     "title": "Before you start",
@@ -353,7 +354,10 @@
     "seq_no_chromosomes": "The file has none of the chromosomes the program reads (1 to 22, X, Y, mitochondria).",
     "mt_fasta_several": "The FASTA has several sequences: it should have one person's mitochondria only.",
     "mt_fasta_not_mt": "The FASTA is not a full mitochondrial sequence (it does not have about 16,569 bases).",
-    "mt_fasta_no_alignment": "The sequence does not look like the reference mitochondria (rCRS)."
+    "mt_fasta_no_alignment": "The sequence does not look like the reference mitochondria (rCRS).",
+    "no_family": "Add first the file of another person (partner, father, mother, sibling…).",
+    "no_parents": "Mark a loaded file as your father's or your mother's first.",
+    "not_found": "That file is no longer loaded."
   },
   "classic_generic": {
     "not_tested": "Your file does not include this marker.",
@@ -1149,6 +1153,21 @@
       "title": "Read depth",
       "body": "How many reads pass over a position. A genome “at 30x” has about 30 reads at each position: if half say A and the other half G, you have one copy of each; if all say A, you have two A.\n\nWith few reads they cannot be told apart: with three reads saying A, you could have a G that did not show up by chance. That is why the program asks for at least 8 good reads and a clear genotype; otherwise it leaves the position unread instead of assuming anything.",
       "example": "“Mean depth: 32.4×”."
+    },
+    "carrier_couple": {
+      "title": "Carriers in a couple",
+      "body": "Most recessive diseases appear only when a child receives a disease copy of the same gene from each parent. The parents usually have no symptoms: each has one healthy copy (they are carriers).\n\nIf both members of a couple carry a disease variant in the same gene, each child has 1 chance in 4 of being affected, 2 in 4 of being a carrier like them and 1 in 4 of receiving no copy. In genes of the X chromosome it depends on who carries it: a mother passes it to half her sons (who would be affected) and half her daughters; a father passes his only X to all his daughters and to none of his sons.\n\nWith a chip most very rare \"pathogenic\" variants are reading errors. Any result must be confirmed with a clinical test and discussed in genetic counselling; finding nothing does not rule anything out.",
+      "example": "Both carry one copy of a variant of CFTR (cystic fibrosis): 1 in 4 (25 %) for each child, whatever happened with earlier children."
+    },
+    "phasing": {
+      "title": "Your two copies (phasing)",
+      "body": "Of each chromosome you have two copies, one from your father and one from your mother. A file says which two letters you have at each position, not which copy each one is on.\n\nWith your parents' files they can be separated: where you have two different letters and a parent has two equal ones, that letter came from that parent and the other from the other side. With only one parent fewer positions can be separated. A position where your letters cannot come from your parents' is a reading error, a small deletion, or a sign that the file is not your parent's.",
+      "example": "You are A/G; your father A/A and your mother G/G: the A came from your father and the G from your mother."
+    },
+    "triangulation": {
+      "title": "Triangulation",
+      "body": "When three people share the same stretch of the same chromosome (each one with the other two), most likely the three inherited it from the same ancestor. Genealogists use it to know through which branch of the family a match comes.\n\nShort stretches (under 12 cM) can be shared by chance by people of the same origin; and if one of the three is the parent of another, it only says the side of the family.",
+      "example": "You, a cousin of your father and a second cousin share 25 cM of chromosome 5: probably from great-grandparents on your father's side."
     }
   },
   "crash": {
@@ -1797,7 +1816,8 @@
       "segment_half": "You share one copy along {{cm}} cM ({{mb}} Mb).",
       "segment_full": "You share both copies along {{cm}} cM ({{mb}} Mb).",
       "informative": "Informative markers",
-      "none_printed": "No relative's file was opened."
+      "none_printed": "No relative's file was opened.",
+      "loaded": "Or compare with a file already loaded:"
     },
     "rel": {
       "same_person": "The same person or identical twins",
@@ -3984,5 +4004,187 @@
     "no_data_autosomes": "This section needs chromosomes 1 to 22, and your file has no reads on them.",
     "no_data_haplo": "Haplogroups need the mitochondria or the Y chromosome, and your file has neither.",
     "mt_only_health": "Your file only has the mitochondria: only mitochondrial variants can appear here."
+  },
+  "family": {
+    "subtitle": "With the files of other people (your partner, your parents, siblings or other relatives): carriers of the same recessive diseases, your two copies separated, and the DNA each pair shares. Everything stays on this computer.",
+    "you": "You",
+    "someone": "Relative",
+    "in": "{{n}} in {{d}} ({{pct}})",
+    "and": " and ",
+    "stale": "The loaded files have changed since the last analysis: press \"Analyse\" to include them.",
+    "search": "Gene, chromosome or person",
+    "reliability": "Reliability",
+    "print_people": "Files compared besides yours: {{list}}.",
+    "own_methods": "The carrier comparison, the separation of your two copies, the sides of the family and the triangulation are this program's own methods, built on ClinVar, ClinGen and GenCC (carriers) and on the shared segments of Extras.",
+    "coverage_title": "What these files can say",
+    "tab": {
+      "carriers": "Carriers in a couple",
+      "phase": "Your two copies",
+      "shared": "Shared DNA",
+      "triangles": "Triangulation"
+    },
+    "intro": {
+      "carriers": "Genes of recessive diseases (autosomal or of the X chromosome) where you and your partner both carry a disease variant (pathogenic or likely pathogenic in ClinVar), and the chance for each child.",
+      "phase": "With your father's or your mother's file (or both): which of your letters came from each side, chromosome by chromosome, and from which parent each of your disease variants came.",
+      "shared": "The stretches of DNA each pair of people shares (identical by descent) and the relationship that fits them, as in Extras. With your parents' files, the side of the family of each stretch you share.",
+      "triangles": "Stretches shared at once by three people: most likely the three inherited them from the same ancestor."
+    },
+    "sex": {
+      "Female": "woman",
+      "Male": "man",
+      "Unknown": "sex unknown"
+    },
+    "role": {
+      "partner": "Partner",
+      "father": "Father",
+      "mother": "Mother",
+      "sibling": "Brother or sister",
+      "child": "Son or daughter",
+      "other": "Other relative"
+    },
+    "files": {
+      "title": "Other people's files",
+      "explain": "Add the file of your partner, your parents, siblings or other relatives, and say who each one is. The same files are used by the kinship tab of Extras.",
+      "none": "No file loaded yet.",
+      "pick": "Another person's DNA file",
+      "name": "Name",
+      "role": "Who it is",
+      "missing": "no longer where it was",
+      "add": "Add a file",
+      "private": "Use them only with their permission: they are their health data. They stay in memory; if you keep the analysis (encrypted), where they are and their names are kept with it."
+    },
+    "cov": {
+      "files": "Files compared besides yours: {{n}}.",
+      "person": "{{n}} positions read, {{build}}, {{sex}}.",
+      "carriers_limits": "Carriers: only the disease variants of ClinVar that both files read, in genes with recessive inheritance curated by ClinGen or GenCC. A chip reads a tiny part of the known variants.",
+      "nothing_found": "Finding nothing does not rule anything out: most disease variants are never read by a chip, and some are new in a family.",
+      "phase_limits": "Your two copies: only the positions read in your file and in your parents' can be separated; where both parents are heterozygous it stays unknown.",
+      "consent": "The other people's files are their genetic data: use them only with their consent."
+    },
+    "car": {
+      "warning_title": "Read this before the results",
+      "warning_chip": "With a chip most very rare \"pathogenic\" variants are false: reading errors of the probe (Weedon et al., BMJ 2021).",
+      "warning_confirm": "Anything here must be confirmed with a clinical test (sequencing of the gene) and discussed in genetic counselling before any decision.",
+      "warning_nothing": "Finding nothing does not rule anything out: a chip reads very few of the disease variants that exist.",
+      "need_clinvar": "Comparing carriers needs ClinVar:",
+      "no_partner": "Add your partner's file and mark it as \"Partner\", then press \"Analyse\".",
+      "summary": "With {{partner}}: {{n}} genes of recessive diseases where you both carry a disease variant (or, on the X chromosome, where it matters for your children).",
+      "tested": "Disease positions of ClinVar read: {{you}} in your file and {{partner}} in that of {{name}}, of {{total}}.",
+      "only_one": "Recessive genes where only one of you carries something: {{you}} yours and {{partner}} of {{name}}. With one carrier only, no child would be affected (as far as the files read).",
+      "intro_good": "Both readings are reliable. Even so, confirm it with a clinical test.",
+      "intro_fair": "At least one of the two readings has doubts (a single laboratory, conflicting classifications, rare on a chip…).",
+      "intro_poor": "At least one of the two readings is unreliable: with a chip, most of these are reading errors. The worse reading decides.",
+      "risk_ar": "If both of you are carriers, each child has {{affected}} of being affected and {{carrier}} of being a carrier.",
+      "risk_max": "If the two variants of one of you are on different copies, it rises to {{max}}.",
+      "risk_x": "On the X chromosome: each son has {{sons}} of being affected; each daughter {{daughters}} of being affected and {{carriers}} of being a carrier.",
+      "risk_x_unknown": "On the X chromosome the chances depend on the sex of each one ({{you}} and {{partner}}): they cannot be given here.",
+      "none_in": "{{who}}: no disease variant read in this gene.",
+      "genotype_of": "Genotype ({{who}})",
+      "reading": "This reading",
+      "readings": "Your reading: {{you}}. That of {{name}}: {{partner}}.",
+      "inheritance": "Inheritance curated for the gene: {{list}}.",
+      "mode": {
+        "autosomal_recessive": "Autosomal recessive",
+        "x_linked": "X-linked"
+      },
+      "reason": {
+        "same_variant": "You both carry exactly the same variant.",
+        "phase_unknown": "Someone has two different variants in this gene: whether they are on the same copy cannot be known from the file.",
+        "also_dominant": "The gene also has dominant inheritance curated for some disease: one copy could matter by itself.",
+        "carrier_women": "In some X-linked diseases women with one copy have symptoms.",
+        "sex_unknown": "The sex of a file is not known: the chances on the X chromosome cannot be given.",
+        "same_sex": "Not one man and one woman: the chances on the X chromosome do not apply as such.",
+        "weak_reading": "At least one of the readings is not reliable: see the reasons of each variant.",
+        "imputed": "A variant was deduced by imputation, not read: it never counts as reliable.",
+        "hemizygous_man": "A man with an X-linked disease variant has no other X: he could be affected himself."
+      }
+    },
+    "ph": {
+      "no_parents": "Add your father's or your mother's file (or both), mark who each one is and press \"Analyse\".",
+      "summary": "With the files of {{parents}}: of {{het}} positions where your two letters differ, {{phased}} ({{pct}}) have been separated.",
+      "inconsistent_summary": "Positions where your genotype cannot come from your parents': {{n}} of {{compared}} ({{pct}}). Around 0.1 % is normal (reading errors).",
+      "not_parent": "The file of {{name}} does not share with yours what a parent and child share: check that it is the right file. The separation is not valid.",
+      "chart": "Share of your heterozygous positions separated, by chromosome",
+      "het": "Heterozygous positions",
+      "phased": "Separated",
+      "unphased": "Not separated",
+      "inconsistent": "Inconsistent positions",
+      "compared": "Positions compared",
+      "span": "Length covered",
+      "tag": "Chromosome",
+      "export": "Save your two copies",
+      "export_name": "Your two copies",
+      "export_note": "A table with, at each separated position, the letter from your father and the one from your mother.",
+      "exported": "{{n}} positions saved in {{path}}.",
+      "chrom_headline": "Of {{het}} positions where your letters differ, {{phased}} separated ({{pct}}).",
+      "male_x": "Your only X comes from your mother: {{n}} positions compared, {{bad}} that do not fit.",
+      "genotype_of": "Genotype ({{who}})",
+      "not_read": "not read",
+      "in_health": "Reliability in Health",
+      "intro_good": "Separations and origins that can be trusted.",
+      "intro_fair": "With doubts: one parent only, few positions, a variant seen in a parent but very rare on a chip…",
+      "intro_poor": "Unreliable: many positions that do not fit, a variant your parents do not have (probably a reading error), or deduced.",
+      "origin": {
+        "father": "From your father",
+        "mother": "From your mother",
+        "both": "Both have it",
+        "neither": "Neither has it",
+        "unknown": "Not read in your parents"
+      },
+      "origin_text": {
+        "father": "This variant came from {{father}}.",
+        "mother": "This variant came from {{mother}}.",
+        "both": "{{father}} and {{mother}} both carry it: it may have come from either (or from both, if you have two copies).",
+        "neither": "Neither {{father}} nor {{mother}} carries it: far more likely a reading error of your file than a new mutation.",
+        "unknown": "Your parents' files do not read this position: its origin cannot be known."
+      },
+      "reason": {
+        "one_parent": "Only one parent: where that parent is heterozygous it stays unknown.",
+        "many_inconsistencies": "More than 1 % of the positions do not fit (a reading error is about 1 in 1,000).",
+        "parent_not_confirmed": "The file marked as parent does not look like your parent's.",
+        "few_shared": "Few positions read in both files (different chips).",
+        "male_x": "Your X comes only from your mother: there is nothing to separate on it."
+      },
+      "oreason": {
+        "seen_in_parent": "Seen in a parent: two files read it, which makes a reading error less likely, though a faulty probe can fail alike in the same chip.",
+        "other_parent_missing": "The other parent's file is not loaded: it is taken to come from them.",
+        "not_in_parents": "Neither parent carries it.",
+        "not_read_in_parents": "Your parents' files do not read this position.",
+        "poor_in_health": "It was already unreliable in Health (very rare on a chip, without review…).",
+        "imputed": "Deduced by imputation, not read."
+      }
+    },
+    "sh": {
+      "focus": "Seen from:",
+      "map": "Stretches shared with each person, by chromosome",
+      "map_intro": "Stretches of one copy that {{name}} shares with each of the others (one line per person in each chromosome).",
+      "pair_title": "{{a}} and {{b}}",
+      "sides": "Of what you share: {{paternal}} cM on your father's side, {{maternal}} cM on your mother's, {{both}} cM on both copies and {{unknown}} cM without a known side.",
+      "side": {
+        "paternal": "your father's side",
+        "maternal": "your mother's side",
+        "both": "both copies",
+        "unknown": "side not known"
+      },
+      "error": {
+        "no_liftover": "{{a}} and {{b}}: the files are on different builds and the equivalences are not installed.",
+        "no_overlap": "{{a}} and {{b}}: too few positions read in both files."
+      },
+      "sides_title": "Side of the family of each stretch you share (with your separated copies):"
+    },
+    "tr": {
+      "need_three": "Triangulation needs at least two files besides yours.",
+      "summary": "{{n}} stretches shared at once by three people.",
+      "tag": "Triangulated",
+      "headline": "{{a}}, {{b}} and {{c}} share {{cm}} cM here: most likely inherited from the same ancestor.",
+      "intro_good": "Long stretches (12 cM or more), well read in the three pairs.",
+      "intro_fair": "Between 7 and 12 cM, or with an approximate map: probable, not certain.",
+      "intro_poor": "A stretch of one of the pairs is unreliable.",
+      "reason": {
+        "short": "Under 12 cM: a short stretch can be shared by chance by people of the same origin.",
+        "parent_involved": "One of the three is the parent of another: it only tells the side of the family.",
+        "approx_map": "Without the genetic map the lengths are approximate."
+      }
+    }
   }
 }

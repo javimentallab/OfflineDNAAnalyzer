@@ -3,9 +3,10 @@ import i18n from "i18next";
 import { api, isUiError, REPORT_VERSION, type BaseProgress, type BaseView, type DrugsReport, type ExtrasReport, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
 import type { PolygenicReport } from "@/lib/api";
 import { compareReports, type SectionChanges } from "@/lib/changes";
+import { familyApi, type FamilyFile, type FamilyReport } from "@/lib/familyApi";
 
-export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history";
-export type Section = "health" | "drugs" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history";
+export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
+export type Section = "health" | "drugs" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
 import type { AncestryReport, AncientReport, ArchaicReport, HaploReport, HistoryReport, TraitsReport } from "@/lib/api";
 
 export type Mode = "normal" | "imputed";
@@ -82,6 +83,14 @@ interface AppState {
   /// What changed in each section since its previous analysis; shown until dismissed or analysed again.
   changes: Partial<Record<Section, SectionChanges>>;
   dismissChanges: (section: Section) => void;
+  /// Files of other people loaded besides yours (Family and partner, and Extras), in memory;
+  /// kept with the saved analysis (where they are, names and roles).
+  familyFiles: FamilyFile[];
+  setFamilyFiles: (f: FamilyFile[]) => void;
+  /// The report (named like the section: pages read `app[page]`).
+  family: FamilyReport | null;
+  setFamily: (r: FamilyReport | null) => void;
+  familyMode: Mode;
 }
 
 /// How an analysis ended.
@@ -131,12 +140,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [extras, setExtras] = React.useState<ExtrasReport | null>(null);
   const [extrasMode, setExtrasMode] = React.useState<Mode>("normal");
   const [relative, setRelative] = React.useState<string | null>(null);
+  const [familyFiles, setFamilyFiles] = React.useState<FamilyFile[]>([]);
+  const [family, setFamily] = React.useState<FamilyReport | null>(null);
+  const [familyMode, setFamilyMode] = React.useState<Mode>("normal");
   // Language each result was made in: names and texts depend on it.
   const resultLang = React.useRef<Partial<Record<Section, string>>>({});
   const [changes, setChanges] = React.useState<Partial<Record<Section, SectionChanges>>>({});
   // The results on screen, to compare a new analysis with the one it replaces.
   const reportsRef = React.useRef<Partial<Record<Section, unknown>>>({});
-  reportsRef.current = { health, drugs, polygenic, archaic, traits, haplogroups, ancient, ancestry, history, extras };
+  reportsRef.current = { health, drugs, polygenic, archaic, traits, haplogroups, ancient, ancestry, history, extras, family };
   const dismissChanges = React.useCallback((section: Section) => setChanges((c) => ({ ...c, [section]: undefined })), []);
 
   const reloadSettings = React.useCallback(async () => setSettings(await api.getSettings()), []);
@@ -176,6 +188,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setExtrasMode("normal");
     setRelative(null);
     setChanges({});
+    // The other people's files stay loaded for the next file; closing it forgets them too.
+    setFamily(null);
+    setFamilyMode("normal");
+    if (!o) setFamilyFiles([]);
   }, []);
 
   // Sections whose reference region comes from your Ancestry: if there is no Ancestry result,
@@ -217,6 +233,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setAncestry(null);
     } else if (section === "history") {
       setHistory(null);
+    } else if (section === "family") {
+      setFamilyMode(mode);
+      setFamily(null);
     } else {
       setDrugs(null);
     }
@@ -233,6 +252,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       ancient: () => api.analyseAncient(imputed),
       ancestry: () => api.analyseAncestry(lang, imputed),
       history: () => api.analyseHistory(lang, imputed),
+      family: () => familyApi.analyse(lang, imputed),
     };
     let before: Promise<unknown> = Promise.resolve();
     if (NEEDS_ANCESTRY.includes(section) && !ancestryRef.current) {
@@ -266,6 +286,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         else if (section === "ancient") setAncient(res as AncientReport);
         else if (section === "ancestry") setAncestry(res as AncestryReport);
         else if (section === "history") setHistory(res as HistoryReport);
+        else if (section === "family") setFamily(res as FamilyReport);
         else setDrugs(res as DrugsReport);
         return "done";
       })
@@ -330,6 +351,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           setExtras(saved.extras ?? null);
           setExtrasMode(saved.extrasMode ?? "normal");
           setChanges(saved.changes ?? {});
+          // The other people's files are opened again from where they were, with the same ids
+          // (their results point to them); one that is no longer there stays listed as missing.
+          if (saved.family) {
+            const files: FamilyFile[] = [];
+            for (const f of saved.family.files) {
+              try {
+                files.push(await familyApi.add(f.path, f.role, f.label, f.id));
+              } catch {
+                files.push({ ...f, missing: true });
+              }
+            }
+            setFamilyFiles(files);
+            setFamily(saved.family.report ?? null);
+            setFamilyMode(saved.family.mode ?? "normal");
+          }
         }
       } finally {
         restored.current = true;
@@ -356,10 +392,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     if (!restored.current || !settings?.keep_analysis || !opened) return;
     const id = window.setTimeout(() => {
-      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history, changes, region: regionChoice }).catch(() => {});
+      const familySaved = { files: familyFiles.map(({ missing: _, ...f }) => f), report: family, mode: familyMode };
+      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history, changes, region: regionChoice, family: familySaved }).catch(() => {});
     }, 800);
     return () => window.clearTimeout(id);
-  }, [settings?.keep_analysis, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history, changes, regionChoice]);
+  }, [settings?.keep_analysis, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history, changes, regionChoice, familyFiles, family, familyMode]);
 
   const forgetAnalysis = React.useCallback(async () => {
     await api.clearAnalysis();
@@ -376,6 +413,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setRegionChoice(null);
     setHealthMode("normal");
     setExtras(null);
+    setFamily(null);
     setChanges({});
   }, []);
 
@@ -424,6 +462,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setRelative,
     changes,
     dismissChanges,
+    familyFiles,
+    setFamilyFiles,
+    family,
+    setFamily,
+    familyMode,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -1119,6 +1119,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "dna-family"
+version = "0.1.0"
+dependencies = [
+ "dna-core",
+ "dna-db",
+ "dna-extras",
+ "dna-health",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "dna-haplo"
 version = "0.1.0"
 dependencies = [
@@ -3180,6 +3194,7 @@ dependencies = [
  "dna-core",
  "dna-db",
  "dna-extras",
+ "dna-family",
  "dna-haplo",
  "dna-health",
  "dna-history",

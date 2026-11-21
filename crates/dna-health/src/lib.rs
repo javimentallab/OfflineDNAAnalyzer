@@ -16,6 +16,7 @@ pub mod gencc;
 pub mod genes;
 pub mod names;
 pub mod disease_refs;
+pub mod disease_variants;
 pub mod medline;
 pub mod phenotypes;
 pub mod fda;

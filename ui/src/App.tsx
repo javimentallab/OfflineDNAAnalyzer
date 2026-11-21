@@ -8,6 +8,7 @@ import {
   FlaskConical,
   Footprints,
   Globe2,
+  HeartHandshake,
   History,
   Home,
   Landmark,
@@ -38,6 +39,7 @@ import TraitsPage from "@/pages/Traits";
 import AncientPage from "@/pages/Ancient";
 import AncestryPage from "@/pages/Ancestry";
 import HistoryPage from "@/pages/History";
+import FamilyPage from "@/pages/Family";
 
 /// The ten sections; only the ones with `page` are available yet. Ancestry goes first: other
 /// sections take your reference region from it (and analyse it first if it is not done).
@@ -52,6 +54,7 @@ const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
   { key: "archaic", icon: Footprints, page: "archaic" },
   { key: "haplogroups", icon: Users, page: "haplogroups" },
   { key: "extras", icon: FlaskConical, page: "extras" },
+  { key: "family", icon: HeartHandshake, page: "family" },
 ];
 
 export default function App() {
@@ -140,6 +143,7 @@ export default function App() {
         {page === "ancient" && <AncientPage />}
         {page === "ancestry" && <AncestryPage />}
         {page === "history" && <HistoryPage />}
+        {page === "family" && <FamilyPage />}
       </main>
       <Dialog
         open={!settings.notice_accepted}

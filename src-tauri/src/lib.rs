@@ -13,6 +13,7 @@ use tauri::{AppHandle, Emitter, Manager, State};
 
 mod vault;
 mod seq;
+mod family;
 
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(default)]
@@ -54,8 +55,7 @@ struct AppState {
     impute_lock: tokio::sync::Mutex<()>,
     file_name: Mutex<Option<String>>,
     jobs: Mutex<HashMap<String, Arc<AtomicBool>>>,
-    /// A relative's file opened for the kinship comparison (Extras), and its name. Only in
-    /// memory, never saved.
+    /// The loaded file (see family.rs) that the kinship tab of Extras compares, and its name.
     relative: Mutex<Option<(Arc<Genome>, String)>>,
 }
 
@@ -260,8 +260,9 @@ async fn open_dna(app: AppHandle, st: State<'_, AppState>, sq: State<'_, seq::Se
 
 /// Forget the file: nothing about it stays in memory.
 #[tauri::command]
-fn close_dna(st: State<AppState>, sq: State<seq::SeqState>) {
+fn close_dna(st: State<AppState>, sq: State<seq::SeqState>, fam: State<family::FamilyState>) {
     seq::forget(&sq);
+    fam.clear();
     st.forget_saved();
     *st.genome.lock().unwrap() = None;
     *st.imputed.lock().unwrap() = None;
@@ -798,36 +799,22 @@ struct RelativeOpened {
     kinship: dna_extras::kinship::KinshipReport,
 }
 
-/// Open a relative's file and compare it with the open one. It stays in memory only.
+/// Open a relative's file and compare it with the open one. It joins the files loaded for
+/// "Family and partner" (in memory only).
 #[tauri::command]
-async fn open_relative(st: State<'_, AppState>, path: String) -> R<RelativeOpened> {
-    let you = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
-    let p = PathBuf::from(&path);
-    let other = tauri::async_runtime::spawn_blocking(move || Genome::open(&p))
-        .await
-        .map_err(|e| UiError::new("read", e))?
-        .map_err(|e| match e {
-            dna_core::ReadError::UnknownFormat => UiError::new("unknown_format", e),
-            dna_core::ReadError::NoGenotypes => UiError::new("no_genotypes", e),
-            _ => UiError::new("read", e),
-        })?;
-    let other = Arc::new(other);
-    let store = st.store();
-    let o2 = other.clone();
-    let kinship = tauri::async_runtime::spawn_blocking(move || dna_extras::compare(&you, &o2, &store))
-        .await
-        .map_err(|e| UiError::new("analysis", e))?
-        .map_err(extras_error)?;
-    let file_name = Path::new(&path).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-    let summary = other.summary();
-    *st.relative.lock().unwrap() = Some((other, file_name.clone()));
-    Ok(RelativeOpened { file_name, summary, kinship })
+async fn open_relative(st: State<'_, AppState>, fam: State<'_, family::FamilyState>, path: String) -> R<RelativeOpened> {
+    st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
+    let added = family::add(&fam, path, None, String::new(), None).await?;
+    family::compare_relative(st, fam, added.id()).await
 }
 
-/// Forget the relative's file.
+/// Forget the relative's file (also from the loaded files).
 #[tauri::command]
-fn close_relative(st: State<AppState>) {
-    *st.relative.lock().unwrap() = None;
+fn close_relative(st: State<AppState>, fam: State<family::FamilyState>) {
+    let rel = st.relative.lock().unwrap().take();
+    if let Some((g, _)) = rel {
+        fam.remove_genome(&g);
+    }
 }
 
 /// Ancient populations: the published mixture models of every region of the world (all of them
@@ -939,6 +926,7 @@ pub fn run() {
             });
             app.manage(vault::Vault::default());
             app.manage(seq::SeqState::default());
+            app.manage(family::FamilyState::default());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -981,6 +969,13 @@ pub fn run() {
             analyse_ancient,
             analyse_ancestry,
             analyse_history,
+            family::family_list,
+            family::family_add,
+            family::family_update,
+            family::family_remove,
+            family::analyse_family,
+            family::family_export_phase,
+            family::compare_relative,
         ])
         .build(tauri::generate_context!())
         .expect("error while running OfflineDNAAnalyzer")

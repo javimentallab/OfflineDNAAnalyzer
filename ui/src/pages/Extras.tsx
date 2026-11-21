@@ -21,6 +21,7 @@ import {
   type SexReport,
 } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
+import { familyApi } from "@/lib/familyApi";
 import { useApp } from "@/state";
 import { Badge, Button, Card, CardContent, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
@@ -48,7 +49,7 @@ const AVERAGE_CM: Record<string, number> = {
 };
 
 /// Label/value pairs in the same grid as the result cards.
-function Facts({ items }: { items: [string, React.ReactNode][] }) {
+export function Facts({ items }: { items: [string, React.ReactNode][] }) {
   return (
     <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs sm:grid-cols-4">
       {items.map(([k, v]) => (
@@ -61,7 +62,7 @@ function Facts({ items }: { items: [string, React.ReactNode][] }) {
   );
 }
 
-function Reasons({ list, prefix }: { list: string[]; prefix: string }) {
+export function Reasons({ list, prefix }: { list: string[]; prefix: string }) {
   const { t } = useTranslation();
   if (list.length === 0) return null;
   return (
@@ -73,16 +74,16 @@ function Reasons({ list, prefix }: { list: string[]; prefix: string }) {
   );
 }
 
-function cm(x: number, lng: string) {
+export function cm(x: number, lng: string) {
   return new Intl.NumberFormat(lng, { maximumFractionDigits: 1 }).format(x);
 }
 
-function place(chrom: string, start: number, end: number, lng: string) {
+export function place(chrom: string, start: number, end: number, lng: string) {
   return `${chrom}:${formatNumber(start, lng)}–${formatNumber(end, lng)}`;
 }
 
 /// One row of reliability sub-tabs with their counts and the cards of each level.
-function ReliabilityTabs<T>({ items, rel, render, intro }: { items: T[]; rel: (x: T) => Reliability; render: (x: T) => React.ReactNode; intro?: (r: Reliability) => string }) {
+export function ReliabilityTabs<T>({ items, rel, render, intro }: { items: T[]; rel: (x: T) => Reliability; render: (x: T) => React.ReactNode; intro?: (r: Reliability) => string }) {
   const { t } = useTranslation();
   const first = REL.find((r) => items.some((x) => rel(x) === r)) ?? "good";
   return (
@@ -105,7 +106,7 @@ function ReliabilityTabs<T>({ items, rel, render, intro }: { items: T[]; rel: (x
 }
 
 /// The base that a tab needs, when it is not installed: what it adds and its download card.
-function Offer({ id, text }: { id: string; text: string }) {
+export function Offer({ id, text }: { id: string; text: string }) {
   const { bases } = useApp();
   const b = bases.find((x) => x.source.id === id);
   if (!b || b.current) return null;
@@ -391,9 +392,38 @@ function SexCard({ f, s }: { f: SexFinding; s: SexReport }) {
 function KinshipTab({ extras, chromOk }: { extras: ExtrasReport; chromOk: (c: string) => boolean }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const { setExtras, relative, setRelative } = useApp();
+  const { setExtras, relative, setRelative, familyFiles, setFamilyFiles } = useApp();
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  // One list of other people's files, shared with Family and partner.
+  const syncFamily = async () => {
+    const now = await familyApi.list().catch(() => null);
+    if (now) setFamilyFiles([...now, ...familyFiles.filter((f) => f.missing && !now.some((x) => x.id === f.id))]);
+  };
+  const compareWith = async (id: number) => {
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await familyApi.compareRelative(id);
+      setRelative(r.file_name);
+      setExtras({ ...extras, kinship: r.kinship });
+    } catch (e) {
+      setError(isUiError(e) ? t(`error.${e.code}`, { defaultValue: e.detail }) : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const loaded = familyFiles.filter((f) => !f.missing);
+  const choices = loaded.length > 0 && (
+    <div className="no-print flex flex-wrap items-center gap-2 text-sm">
+      <span className="text-muted-foreground">{t("extras.kin.loaded")}</span>
+      {loaded.map((f) => (
+        <Button key={f.id} variant={relative === f.file_name ? "default" : "outline"} size="sm" disabled={busy} onClick={() => void compareWith(f.id)}>
+          {f.label}
+        </Button>
+      ))}
+    </div>
+  );
   const pick = async () => {
     const path = await openDialog({
       multiple: false,
@@ -411,6 +441,7 @@ function KinshipTab({ extras, chromOk }: { extras: ExtrasReport; chromOk: (c: st
       const r = await api.openRelative(path);
       setRelative(r.file_name);
       setExtras({ ...extras, kinship: r.kinship });
+      await syncFamily();
     } catch (e) {
       setError(isUiError(e) ? t(`error.${e.code}`, { defaultValue: e.detail }) : String(e));
     } finally {
@@ -421,6 +452,7 @@ function KinshipTab({ extras, chromOk }: { extras: ExtrasReport; chromOk: (c: st
     await api.closeRelative();
     setRelative(null);
     setExtras({ ...extras, kinship: null });
+    await syncFamily();
   };
   const k = extras.kinship;
   return (
@@ -435,12 +467,14 @@ function KinshipTab({ extras, chromOk }: { extras: ExtrasReport; chromOk: (c: st
             <Button disabled={busy} onClick={() => void pick()}>
               {busy ? <Loader2 className="animate-spin" /> : <FileUp />} {t("extras.kin.open")}
             </Button>
+            {choices}
             {busy && <p className="text-muted-foreground">{t("extras.kin.comparing")}</p>}
             {error && <p className="text-destructive">{error}</p>}
           </CardContent>
         </Card>
       ) : (
         <>
+          {choices}
           <div className="no-print flex flex-wrap items-center gap-2 text-sm">
             <span>{t("extras.kin.compared_with", { file: relative ?? t("extras.kin.relative") })}</span>
             <Button variant="outline" size="sm" disabled={busy} onClick={() => void pick()}>
