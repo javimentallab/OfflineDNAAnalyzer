@@ -19,6 +19,8 @@ pub mod disease_refs;
 pub mod medline;
 pub mod phenotypes;
 pub mod fda;
+mod bche;
+mod nat2;
 
 use classic::ClassicResult;
 use dna_core::{Build, Format, Genome};

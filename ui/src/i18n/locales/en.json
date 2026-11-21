@@ -1251,6 +1251,7 @@
     "cpic_genes": "CPIC genes in your file",
     "no_recommendation_for_result": "no CPIC recommendation for this result",
     "how_read": "how it was read",
+    "alternatives": "If both variants were on the same copy of the gene, the result would be: {{list}}.",
     "reference_allele": "Reference",
     "strength_tag": "{{strength}} recommendation",
     "no_rec_tag": "No recommendation",
@@ -1295,7 +1296,9 @@
     "no_positions_read": "Your file reads none of the positions that define its alleles.",
     "ambiguous": "More than two alleles fit your readings: the combination cannot be resolved.",
     "missing_positions": "Your file does not read every position that defines alleles with an effect: you could carry one without knowing.",
-    "unseen_allele_types": "Some alleles are insertions, deletions or structural changes a chip cannot see."
+    "unseen_allele_types": "Some alleles are insertions, deletions or structural changes a chip cannot see.",
+    "phase_ambiguous": "Your file does not say which variants are on the same copy of the gene, and the ways of combining them do not all give the same result. The one shown is the most usual.",
+    "own_panel": "Read with a short panel of published variants, not with a full table of alleles: rare alleles outside the panel are not seen."
   },
   "cpic_pheno": {
     "Normal Metabolizer": "Normal metabolizer",
@@ -1327,6 +1330,7 @@
   "allele_function": {
     "Normal function": "Normal function",
     "Decreased function": "Decreased function",
+    "Slightly decreased function": "Slightly decreased function",
     "No function": "No function",
     "Increased function": "Increased function",
     "Uncertain function": "Uncertain function",

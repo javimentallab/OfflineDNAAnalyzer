@@ -1251,6 +1251,7 @@
     "cpic_genes": "Genes de CPIC en tu fichero",
     "no_recommendation_for_result": "sin recomendación de CPIC para este resultado",
     "how_read": "cómo se ha leído",
+    "alternatives": "Si las dos variantes estuvieran en la misma copia del gen, el resultado sería: {{list}}.",
     "reference_allele": "Referencia",
     "strength_tag": "Recomendación {{strength}}",
     "no_rec_tag": "Sin recomendación",
@@ -1295,7 +1296,9 @@
     "no_positions_read": "Tu fichero no lee ninguna de las posiciones que definen sus alelos.",
     "ambiguous": "Más de dos alelos encajan con tus lecturas: no se puede resolver la combinación.",
     "missing_positions": "Tu fichero no lee todas las posiciones que definen alelos con efecto: podrías llevar alguno sin saberlo.",
-    "unseen_allele_types": "Algunos alelos son inserciones, deleciones o cambios estructurales que un chip no ve."
+    "unseen_allele_types": "Algunos alelos son inserciones, deleciones o cambios estructurales que un chip no ve.",
+    "phase_ambiguous": "Tu fichero no dice qué variantes están en la misma copia del gen, y las formas de combinarlas no dan todas el mismo resultado. Se muestra la más habitual.",
+    "own_panel": "Leído con un panel corto de variantes publicadas, no con una tabla completa de alelos: los alelos raros que no están en el panel no se ven."
   },
   "cpic_pheno": {
     "Normal Metabolizer": "Metabolizador normal",
@@ -1327,6 +1330,7 @@
   "allele_function": {
     "Normal function": "Función normal",
     "Decreased function": "Función disminuida",
+    "Slightly decreased function": "Función algo disminuida",
     "No function": "Sin función",
     "Increased function": "Función aumentada",
     "Uncertain function": "Función incierta",

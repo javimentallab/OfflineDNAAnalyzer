@@ -26,6 +26,12 @@ pub enum CallNote {
     MissingPositions,
     /// Some alleles are insertions, deletions or structural changes a chip cannot see.
     UnseenAlleleTypes,
+    /// The file does not say which variants sit on the same copy of the gene, and the
+    /// combinations that fit do not all give the same phenotype (NAT2).
+    PhaseAmbiguous,
+    /// Read with a short panel of published variants, not with the full allele table of CPIC
+    /// (NAT2, BCHE): alleles outside the panel are not seen.
+    OwnPanel,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -52,6 +58,10 @@ pub struct GeneCall {
     /// What recommendations use for this gene: phenotype or activity score.
     #[serde(skip)]
     pub lookup_value: Option<String>,
+    /// Other phenotypes that also fit the readings when the phase is unknown; the one in
+    /// `phenotype` is the most likely.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub alternatives: Vec<String>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -135,15 +145,21 @@ fn comp(b: u8) -> u8 {
     }
 }
 
-struct Location {
-    rsid: Option<String>,
-    chrom: Option<Chrom>,
-    pos: u32,
-    reference: Option<u8>,
+pub(crate) struct Location {
+    pub(crate) rsid: Option<String>,
+    pub(crate) chrom: Option<Chrom>,
+    /// GRCh38 position.
+    pub(crate) pos: u32,
+    pub(crate) reference: Option<u8>,
 }
 
 /// Bases read at a location (two for autosomes), on the plus strand, or None.
 fn read_location(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Liftover>, alts: &HashSet<u8>) -> Option<Vec<u8>> {
+    read_location_flag(g, loc, lift, alts).map(|x| x.0)
+}
+
+/// The same, and whether the variant was deduced by imputation instead of read.
+pub(crate) fn read_location_flag(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Liftover>, alts: &HashSet<u8>) -> Option<(Vec<u8>, bool)> {
     let v = loc
         .rsid
         .as_deref()
@@ -158,6 +174,7 @@ fn read_location(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Lif
             }?;
             g.at(pos.0, pos.1).first()
         })?;
+    let imputed = v.imputed.is_some();
     let bases: Vec<u8> = match &v.genotype {
         Genotype::Diploid(a, b) => vec![base(a)?, base(b)?],
         _ => return None,
@@ -165,13 +182,13 @@ fn read_location(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Lif
     let reference = loc.reference?;
     let fits = |x: &u8| *x == reference || alts.contains(x);
     if bases.iter().all(fits) {
-        return Some(bases);
+        return Some((bases, imputed));
     }
     // Other strand, unless the pair is ambiguous (A/T, C/G).
     let flipped: Vec<u8> = bases.iter().map(|b| comp(*b)).collect();
     let palindromic = alts.iter().any(|a| comp(*a) == reference);
     if !palindromic && flipped.iter().all(fits) {
-        return Some(flipped);
+        return Some((flipped, imputed));
     }
     None
 }
@@ -200,6 +217,11 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> CpicResult {
         .collect::<HashSet<_>>()
         .into_iter()
         .collect();
+    // NAT2 is read with its own panel even when no recommendation of this version names it
+    // (the FDA table does).
+    if gene_info.contains_key("NAT2") && !wanted.iter().any(|g| g == "NAT2") {
+        wanted.push("NAT2".to_string());
+    }
     wanted.sort();
 
     let loc_by_id: HashMap<i64, &Value> = locs.iter().filter_map(|l| Some((i(l, "id")?, l))).collect();
@@ -232,6 +254,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> CpicResult {
             positions_total: 0,
             missing: vec![],
             lookup_value: None,
+            alternatives: vec![],
         };
         if gene == "CYP2D6" || gene.starts_with("HLA-") || method == "ALLELE_STATUS" || chr == "chrX" {
             calls.push(empty(vec![CallNote::NotReadableFromChip]));
@@ -243,6 +266,16 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> CpicResult {
             calls.push(empty(vec![CallNote::NoPositionsRead]));
             continue;
         };
+        if gene == "NAT2" {
+            // Unphased chip data: its own four-SNP panel and every way of splitting it.
+            let tables = crate::nat2::Tables { defs: &gene_defs, variants_of: &variants_of, loc_by_id: &loc_by_id, function_of: &func_of, alleles: &alleles };
+            let pheno = |called: &[CalledAllele]| {
+                let r = phenotype_of(gene, false, called, &results, &lookups);
+                (r.and_then(|r| s(r, "result")), r.and_then(|r| s(r, "consultationtext")).map(|x| tr(&trs, &x)))
+            };
+            calls.push(crate::nat2::call(g, lift.as_ref(), &tables, &pheno));
+            continue;
+        }
         // Every location used by the gene's alleles, read once.
         let mut loc_ids: Vec<i64> = gene_defs.iter().filter_map(|d| i(d, "id")).flat_map(|d| variants_of.get(&d).into_iter().flatten().map(|(l, _)| *l)).collect();
         loc_ids.sort();
@@ -351,20 +384,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> CpicResult {
         let diplotype = Some(names.join("/"));
         // Phenotype through CPIC's lookup: activity values or functions, as a multiset.
         let activity = method == "ACTIVITY_SCORE";
-        let mut key: BTreeMap<String, u32> = BTreeMap::new();
-        for a in &called {
-            let k = if activity { a.activity.clone().unwrap_or_else(|| "n/a".into()) } else { a.function.clone() };
-            *key.entry(k).or_default() += 1;
-        }
-        let gene_results: Vec<&Value> = results.iter().filter(|r| s(r, "genesymbol").as_deref() == Some(gene.as_str())).collect();
-        let result_ids: HashSet<i64> = gene_results.iter().filter_map(|r| i(r, "id")).collect();
-        let found = lookups.iter().find(|lk| {
-            i(lk, "phenotypeid").is_some_and(|p| result_ids.contains(&p))
-                && lk.get("lookupkey").and_then(|o| o.as_object()).is_some_and(|o| {
-                    o.len() == key.len() && o.iter().all(|(k, v)| key.get(k).copied() == v.as_u64().map(|x| x as u32))
-                })
-        });
-        let result = found.and_then(|lk| i(lk, "phenotypeid")).and_then(|p| gene_results.iter().find(|r| i(r, "id") == Some(p)).copied());
+        let result = phenotype_of(gene, activity, &called, &results, &lookups);
         let phenotype = result.and_then(|r| s(r, "result"));
         let activity_score = result.and_then(|r| s(r, "activityscore")).filter(|x| x != "n/a");
         let lookup_value = if activity { activity_score.clone() } else { phenotype.clone() };
@@ -384,8 +404,11 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> CpicResult {
             positions_total,
             missing: sorted(missing),
             lookup_value,
+            alternatives: vec![],
         });
     }
+    // Genes CPIC does not define: read with a short published panel.
+    calls.push(crate::bche::call(g, lift.as_ref()));
 
     // Recommendations whose genes were all read.
     let by_gene: HashMap<&str, &GeneCall> = calls.iter().map(|c| (c.gene.as_str(), c)).collect();
@@ -439,6 +462,23 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> CpicResult {
     }
     out.sort_by(|a, b| (&a.drug, &a.population).cmp(&(&b.drug, &b.population)));
     CpicResult { calls, recommendations: out }
+}
+
+/// CPIC's phenotype for a pair of alleles: the gene result whose lookup key is the
+/// multiset of their activity values or functions.
+fn phenotype_of<'a>(gene: &str, activity: bool, called: &[CalledAllele], results: &'a [Value], lookups: &[Value]) -> Option<&'a Value> {
+    let mut key: BTreeMap<String, u32> = BTreeMap::new();
+    for a in called {
+        let k = if activity { a.activity.clone().unwrap_or_else(|| "n/a".into()) } else { a.function.clone() };
+        *key.entry(k).or_default() += 1;
+    }
+    let gene_results: Vec<&Value> = results.iter().filter(|r| s(r, "genesymbol").as_deref() == Some(gene)).collect();
+    let result_ids: HashSet<i64> = gene_results.iter().filter_map(|r| i(r, "id")).collect();
+    let found = lookups.iter().find(|lk| {
+        i(lk, "phenotypeid").is_some_and(|p| result_ids.contains(&p))
+            && lk.get("lookupkey").and_then(|o| o.as_object()).is_some_and(|o| o.len() == key.len() && o.iter().all(|(k, v)| key.get(k).copied() == v.as_u64().map(|x| x as u32)))
+    });
+    found.and_then(|lk| i(lk, "phenotypeid")).and_then(|p| gene_results.iter().find(|r| i(r, "id") == Some(p)).copied())
 }
 
 fn sorted(set: HashSet<String>) -> Vec<String> {
