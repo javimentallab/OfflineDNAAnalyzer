@@ -21,6 +21,7 @@ import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_LEVELS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting } from "@/components/Section";
 import { ActionabilityTab, GeneBasesPrint, GenccTab, actionGenes, genccGenes } from "@/components/HealthGeneBases";
+import { DiseaseInfoPrint, HpoTab, MedlineTab, hpoShown, medlineShown } from "@/components/DiseaseInfo";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
@@ -118,6 +119,8 @@ export default function HealthPage() {
       if (tab === "cadd") return all.predictions.some((p) => p.source === "cadd" && p.genes.includes(g));
       if (tab === "gencc") return !!all.gencc?.genes.some((x) => x.symbol === g);
       if (tab === "actionability") return !!all.actionability?.genes.some((x) => x.symbol === g);
+      if (tab === "medlineplus") return (all.medlineplus ?? []).some((x) => x.symbol === g);
+      if (tab === "hpo") return (all.hpo?.genes ?? []).some((x) => x.symbol === g);
       return genesFor(tab as GeneTab, all.genes).some((x) => x.symbol === g);
     };
     const tabs = [
@@ -128,6 +131,8 @@ export default function HealthPage() {
       { tab: "gencc", label: "GenCC" },
       { tab: "actionability", label: "ClinGen Actionability" },
       ...GENE_TABS.slice(1).map((g) => ({ tab: g.tab as string, label: g.label })),
+      { tab: "medlineplus", label: "MedlinePlus" },
+      { tab: "hpo", label: "HPO" },
     ];
     return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -153,6 +158,7 @@ export default function HealthPage() {
   const orphanetBase = health?.orphanet_available ? bases.find((b) => b.source.id === health.orphanet_available) : undefined;
   const suffix = build === "GRCh38" ? "grch38" : "grch37";
   const optionalIds = ["gencc", "clingen_actionability", "thousand_genomes", "gnomad_exomes", `alphamissense_${suffix}`, `cadd_${suffix}`, `genes_${suffix}`, "imputation_panel"];
+  optionalIds.push("medlineplus_genetics", "hpo", `hpo_${lng.split("-")[0]}`);
   // Files on another build need the position equivalences to use the GRCh37 databases.
   if (build === "GRCh36") optionalIds.push("liftover_grch36");
   if (build === "GRCh38") optionalIds.push("liftover_grch38");
@@ -208,6 +214,8 @@ export default function HealthPage() {
                 ["gencc", "GenCC", genccShown.length],
                 ["actionability", "ClinGen Actionability", actionShown.length],
                 ...GENE_TABS.slice(1).map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
+                ["medlineplus", "MedlinePlus", medlineShown(health, followed, q).length],
+                ["hpo", "HPO", hpoShown(health, followed, q).length],
               ].map(([tab, label, n]) => (
                 <TabsTrigger key={tab} value={tab as string} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
                   <Hl on={!!followed && Number(n) > 0}>{label}</Hl>
@@ -357,6 +365,12 @@ export default function HealthPage() {
                 </TabsContent>
               );
             })}
+            <TabsContent value="medlineplus" className="space-y-3">
+              <MedlineTab health={health} followed={followed} q={q} />
+            </TabsContent>
+            <TabsContent value="hpo" className="space-y-3">
+              <HpoTab health={health} followed={followed} q={q} />
+            </TabsContent>
           </Tabs>
           {/* The printed report: the whole analysis, database by database, whatever tab is open. */}
           {printing && <PrintReport health={health} interpretations={interpretations} geneTabs={GENE_TABS} acmg={acmgSet} />}
@@ -425,6 +439,8 @@ export default function HealthPage() {
             </CardContent>
           </Fold>
           <p className="text-xs text-muted-foreground">{t("health.sources_note")}</p>
+          {health.medlineplus && <p className="text-xs text-muted-foreground">{t("medlineplus.credit")}</p>}
+          {health.hpo && <p className="text-xs text-muted-foreground">{t("hpo.credit", { version: health.hpo.release ?? "" })}</p>}
         </>
       )}
     </div>
@@ -659,6 +675,7 @@ function PrintReport({
         section={section}
       />
       {geneTabs.slice(1).map(geneSection)}
+      <DiseaseInfoPrint health={health} section={section} sub={sub} />
     </div>
   );
   // One database that describes genes (ClinGen, Orphanet, frequencies, positions).

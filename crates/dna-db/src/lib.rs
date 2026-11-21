@@ -26,6 +26,8 @@ pub mod gwas;
 pub mod haplo;
 pub mod gencc;
 pub mod actionability;
+pub mod hpo;
+pub mod medlineplus;
 #[cfg(test)]
 mod testserver;
 

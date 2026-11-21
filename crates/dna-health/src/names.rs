@@ -23,6 +23,20 @@ pub struct ConditionName {
     pub origin: Option<NameOrigin>,
     /// Orphanet code, when the disease is in Orphanet.
     pub orpha_code: Option<String>,
+    /// Its codes in other databases (`OMIM:219700`, `Orphanet:586`, `MONDO:0009061`), to find
+    /// it in MedlinePlus and HPO.
+    pub ids: Vec<String>,
+}
+
+/// The OMIM, Orphanet and MONDO codes of a ClinVar or ClinGen list.
+fn codes(ids: &str) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for id in ids.split(',').map(str::trim) {
+        if ["OMIM:", "Orphanet:", "MONDO:"].iter().any(|p| id.starts_with(p)) && !out.iter().any(|x| x == id) {
+            out.push(id.to_string());
+        }
+    }
+    out
 }
 
 /// Orphanet marks some entries with an upper-case note such as `NON RARE IN EUROPE: `.
@@ -71,13 +85,14 @@ impl Namer {
         if let Some(n) = self.cache.borrow().get(&key) {
             return n.clone();
         }
-        let n = self.lookup(en, ids);
+        let mut n = self.lookup(en, ids);
+        n.ids = codes(ids);
         self.cache.borrow_mut().insert(key, n.clone());
         n
     }
 
     fn lookup(&self, en: &str, ids: &str) -> ConditionName {
-        let plain = ConditionName { en: en.to_string(), local: None, origin: None, orpha_code: None };
+        let plain = ConditionName { en: en.to_string(), local: None, origin: None, orpha_code: None, ids: Vec::new() };
         if let Some(c) = &self.orpha {
             for id in ids.split(',').map(str::trim).filter(|x| !x.is_empty()) {
                 let found: Option<(String, String)> = if let Some(code) = id.strip_prefix("Orphanet:") {
@@ -102,7 +117,7 @@ impl Namer {
                     // In English the ClinVar/ClinGen name stays; the Orphanet code is still useful.
                     let local = (self.lang != "en").then_some(local);
                     let origin = local.as_ref().map(|_| NameOrigin::Official);
-                    return ConditionName { en: en.to_string(), local, origin, orpha_code: Some(code) };
+                    return ConditionName { en: en.to_string(), local, origin, orpha_code: Some(code), ids: Vec::new() };
                 }
             }
         }
@@ -110,7 +125,7 @@ impl Namer {
             return plain;
         }
         if let Some(t) = self.auto.get(&en.to_lowercase()) {
-            return ConditionName { en: en.to_string(), local: Some(t.to_string()), origin: Some(NameOrigin::Automatic), orpha_code: None };
+            return ConditionName { en: en.to_string(), local: Some(t.to_string()), origin: Some(NameOrigin::Automatic), orpha_code: None, ids: Vec::new() };
         }
         plain
     }

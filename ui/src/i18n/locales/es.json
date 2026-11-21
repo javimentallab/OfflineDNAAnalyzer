@@ -150,7 +150,10 @@
     "chain_grch37_38": "Dónde cae en GRCh38 cada posición de GRCh37. Solo sirve para situar en GRCh38, el genoma de YBrowse, el cromosoma Y de los ficheros GRCh36 y GRCh37.",
     "aadr_ho": "La versión «Human Origins» de la AADR: miles de personas antiguas y actuales en 584 131 posiciones (4,1 GB de descarga, en GRCh37). El programa se queda solo con las personas actuales que se pueden usar (unas 6800 de un centenar de países, con su región cuando la anotación la da) y con las posiciones comunes entre ellas (unas 400 000); ocupa unos 690 MB.",
     "gencc": "Lo que dicen una veintena de grupos de curación (ClinGen, Orphanet, los PanelApp, G2P, laboratorios clínicos…) sobre qué genes causan qué enfermedades, con qué solidez de pruebas y cómo se hereda cada una. Abarca muchos genes que ClinGen aún no ha revisado.",
-    "clingen_actionability": "Para cada gen y enfermedad, si se puede hacer algo médicamente (prevención, vigilancia, tratamiento) cuando se encuentra una variante que la causa, en adultos y en niños. Pequeña."
+    "clingen_actionability": "Para cada gen y enfermedad, si se puede hacer algo médicamente (prevención, vigilancia, tratamiento) cuando se encuentra una variante que la causa, en adultos y en niños. Pequeña.",
+    "medlineplus_genetics": "Resúmenes en lenguaje sencillo, escritos para el público general, de unas 1300 enfermedades genéticas y 1500 genes: qué es cada enfermedad, cómo se hereda y qué genes intervienen, y qué hace cada gen. Solo existen en inglés: el programa los muestra tal cual, sin traducirlos. Pequeña (8 MB).",
+    "hpo": "Los signos y síntomas descritos en cada una de unas 13 000 enfermedades (OMIM, Orphanet y DECIPHER), con la frecuencia con que aparece cada uno, cuándo empieza y lo bien documentado que está: un estudio clínico publicado (PCS), una afirmación de expertos (TAS) o una deducción automática (IEA). También los genes de cada enfermedad. Unos 68 MB de descarga y 20 MB una vez procesada.",
+    "hpo_translation": "La traducción oficial a tu idioma de los nombres de los signos y síntomas de la HPO. Solo se usan los nombres marcados como oficiales; los que aún no están traducidos se quedan en inglés. Pequeña (de 1 a 7 MB según el idioma)."
   },
   "settings": {
     "title": "Ajustes",
@@ -491,7 +494,17 @@
     "chain_grch37_38": "Equivalencias de genoma GRCh37 → GRCh38",
     "aadr_ho": "AADR Human Origins (personas actuales)",
     "gencc": "GenCC: validez gen-enfermedad",
-    "clingen_actionability": "ClinGen: accionabilidad clínica"
+    "clingen_actionability": "ClinGen: accionabilidad clínica",
+    "medlineplus_genetics": "MedlinePlus Genetics",
+    "hpo": "Human Phenotype Ontology (HPO)",
+    "hpo_es": "HPO (nombres oficiales en español)",
+    "hpo_pt": "HPO (nombres oficiales en portugués)",
+    "hpo_fr": "HPO (nombres oficiales en francés)",
+    "hpo_de": "HPO (nombres oficiales en alemán)",
+    "hpo_it": "HPO (nombres oficiales en italiano)",
+    "hpo_nl": "HPO (nombres oficiales en neerlandés)",
+    "hpo_ja": "HPO (nombres oficiales en japonés)",
+    "hpo_zh": "HPO (nombres oficiales en chino)"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -522,7 +535,10 @@
     "chain_grch37_38": "UCSC Genome Browser",
     "aadr_ho": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse",
     "gencc": "Gene Curation Coalition (GenCC), con los datos de cada grupo que los envía",
-    "clingen_actionability": "Clinical Genome Resource (ClinGen), grupo de trabajo de accionabilidad"
+    "clingen_actionability": "Clinical Genome Resource (ClinGen), grupo de trabajo de accionabilidad",
+    "medlineplus_genetics": "Biblioteca Nacional de Medicina de EE. UU. (MedlinePlus)",
+    "hpo": "Consorcio de la Human Phenotype Ontology (Monarch Initiative)",
+    "hpo_translation": "Consorcio de la Human Phenotype Ontology (Monarch Initiative)"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -553,7 +569,10 @@
     "chain_grch37_38": "uso libre",
     "aadr_ho": "CC0 1.0 (se pide citar la AADR y los artículos originales)",
     "gencc": "CC0 1.0 (se pide citar a GenCC y a cada grupo que envía datos)",
-    "clingen_actionability": "CC0 1.0"
+    "clingen_actionability": "CC0 1.0",
+    "medlineplus_genetics": "Dominio público (obra del Gobierno de EE. UU.); se pide citar a MedlinePlus",
+    "hpo": "Licencia de la HPO: uso libre citando la HPO y su versión, sin alterar los datos",
+    "hpo_translation": "Licencia de la HPO: uso libre citando la HPO y su versión, sin alterar los datos"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -585,7 +604,10 @@
     "chain_grch37_38": "sitúa tu cromosoma Y en GRCh38.",
     "aadr_ho": "da las frecuencias de un centenar de países, y de regiones y pueblos dentro de ellos, para tu mezcla por países y las poblaciones más parecidas (pestaña AADR Human Origins).",
     "gencc": "lo que dice cada grupo de curación de los genes de tus resultados (pestaña propia), y la herencia de los genes que ClinGen no ha revisado.",
-    "clingen_actionability": "si se puede hacer algo médicamente ante las enfermedades de los genes de tus resultados (pestaña propia)."
+    "clingen_actionability": "si se puede hacer algo médicamente ante las enfermedades de los genes de tus resultados (pestaña propia).",
+    "medlineplus_genetics": "resúmenes en lenguaje sencillo, en inglés, de los genes y las enfermedades de tus resultados.",
+    "hpo": "signos y síntomas de las enfermedades de tus resultados, con lo bien documentado que está cada uno.",
+    "hpo_translation": "nombres oficiales en tu idioma de los signos y síntomas de la HPO."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -625,7 +647,10 @@
     "chain_grch37_38": "Haplogrupos (situar en GRCh38 el cromosoma Y de los ficheros GRCh36 y GRCh37).",
     "aadr_ho": "Ascendencia actual (tu mezcla por países y regiones en el mapa, y las poblaciones más parecidas; pestaña AADR Human Origins).",
     "gencc": "Salud (pestaña GenCC; herencia de los genes que ClinGen no ha revisado, con la que AlphaMissense y CADD también los miran).",
-    "clingen_actionability": "Salud (pestaña ClinGen Actionability)."
+    "clingen_actionability": "Salud (pestaña ClinGen Actionability).",
+    "medlineplus_genetics": "Salud (qué hace cada gen de tus resultados y las enfermedades ligadas a él).",
+    "hpo": "Salud (signos y síntomas de las enfermedades de tus resultados).",
+    "hpo_translation": "Salud (nombres de los signos y síntomas de la HPO en tu idioma)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -656,7 +681,10 @@
     "chain_grch37_38": "Los ficheros de cadenas liftOver de UCSC describen cómo se alinean dos ensamblajes del mismo genoma, para poder convertir coordenadas de uno a otro.",
     "aadr_ho": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182). Del conjunto «Human Origins»: «el número de individuos actuales es mayor en los paneles “HO”, que incluyen muestras actuales genotipadas a propósito con el chip Human Origins» (notas de la versión v66.p1, Harvard Dataverse).",
     "gencc": "«La Gene Curation Coalition reúne a grupos que evalúan la validez de las relaciones gen-enfermedad y están dispuestos a compartir sus datos públicamente, para desarrollar una terminología coherente en la curación de genes y facilitar una evaluación coherente de los genes que se han relacionado con enfermedades». Y añade: «GenCC no verifica por su cuenta la información enviada» (thegencc.org, About).",
-    "clingen_actionability": "«La accionabilidad pretende identificar los genes humanos que, cuando están alterados de forma significativa, confieren un riesgo alto de una enfermedad grave que podría prevenirse o mitigarse si se conociera el riesgo» (clinicalgenome.org, Actionability Working Group)."
+    "clingen_actionability": "«La accionabilidad pretende identificar los genes humanos que, cuando están alterados de forma significativa, confieren un riesgo alto de una enfermedad grave que podría prevenirse o mitigarse si se conociera el riesgo» (clinicalgenome.org, Actionability Working Group).",
+    "medlineplus_genetics": "MedlinePlus Genetics ofrece información sobre los efectos de la variación genética en la salud humana, en un lenguaje que entienden las personas sin formación médica.",
+    "hpo": "La Human Phenotype Ontology ofrece un vocabulario normalizado de las anomalías fenotípicas que aparecen en las enfermedades humanas, usado por médicos, laboratorios e investigadores de todo el mundo.",
+    "hpo_translation": "El Consorcio de la HPO coordina la traducción de la ontología a otros idiomas, para que los médicos puedan usarla en el suyo."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -689,7 +717,9 @@
     "history_sgdp": "Lo comunes que son hoy esos alelos en los 130 pueblos de SGDP (solo guarda variantes comunes).",
     "aadr_ho": "Tu mezcla por países y regiones, y las poblaciones de la AADR más parecidas.",
     "gencc": "Cada gen de tus resultados con las enfermedades que le atribuyen los grupos de curación de GenCC, cada fuente con su clasificación y su fecha. Las curaciones de ClinGen están en la pestaña ClinGen.",
-    "actionability": "Cada gen de tus resultados que ClinGen ha evaluado por su accionabilidad: si, confirmada una variante que causa la enfermedad, hay medidas probadas para prevenirla, detectarla pronto o tratarla. No dice nada de si tienes una variante así."
+    "actionability": "Cada gen de tus resultados que ClinGen ha evaluado por su accionabilidad: si, confirmada una variante que causa la enfermedad, hay medidas probadas para prevenirla, detectarla pronto o tratarla. No dice nada de si tienes una variante así.",
+    "medlineplus": "Lo que MedlinePlus Genetics, de la Biblioteca Nacional de Medicina de EE. UU., explica en lenguaje sencillo sobre cada gen de tus resultados y las enfermedades ligadas a él. Solo en inglés.",
+    "hpo": "Los signos y síntomas que la Human Phenotype Ontology describe en las enfermedades de cada gen de tus resultados. Describen la enfermedad tal como se ve en quienes la tienen, no a ti: tener una variante no significa tenerlos ni que vayas a tenerlos."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -981,6 +1011,11 @@
       "title": "Accionabilidad clínica",
       "body": "Un par gen-enfermedad es «accionable» cuando conocer el riesgo permite hacer algo útil: prevenir la enfermedad, detectarla pronto o tratarla mejor. El grupo de accionabilidad de ClinGen puntúa, por separado para adultos y para niños, lo grave que es la enfermedad, lo probable que es con la variante, lo bien que funcionan las medidas y lo pesadas que son.\n\nLa accionabilidad habla de la enfermedad, no de ti: dice qué se podría hacer si una prueba clínica confirmara una variante que la causa.",
       "example": "La pestaña ClinGen Actionability: «Accionabilidad sólida · Adultos»."
+    },
+    "phenotype": {
+      "title": "Fenotipo y HPO",
+      "body": "El fenotipo es lo que se puede observar en una persona: la estatura, el color de ojos o los signos y síntomas de una enfermedad. La Human Phenotype Ontology (HPO) da a cada signo o síntoma un nombre y un código (como HP:0001250, convulsión) y enumera los que se describen en cada enfermedad.\n\nEsas listas describen la enfermedad tal como se ve en quienes la tienen, no a ti: una variante en un gen no significa tenerlos ni que vayas a tenerlos, y muchos signos solo aparecen en parte de los pacientes (la frecuencia dice en cuántos). Cada uno indica lo bien documentado que está: PCS (un estudio clínico publicado), TAS (una afirmación de expertos, sin pacientes concretos) o IEA (una deducción automática).",
+      "example": "La pestaña HPO de Salud, con los signos agrupados por aparato o sistema del cuerpo."
     }
   },
   "crash": {
@@ -3405,5 +3440,48 @@
       "adult": "Adultos",
       "pediatric": "Niños y adolescentes"
     }
+  },
+  "medlineplus": {
+    "read_more": "leer más",
+    "reviewed": "Revisado por MedlinePlus: {{date}}",
+    "page": "Página de MedlinePlus",
+    "matches": "(en tus resultados: {{name}})",
+    "gene_condition": "Enfermedad del gen, no nombrada en tus resultados",
+    "inheritance": "Herencia (MedlinePlus)",
+    "english_help": "MedlinePlus Genetics solo se publica en inglés; el programa lo muestra sin traducirlo.",
+    "headline_one": "{{count}} enfermedad ligada a este gen, tal como la explica MedlinePlus.",
+    "headline_other": "{{count}} enfermedades ligadas a este gen, tal como las explica MedlinePlus.",
+    "headline_gene": "Qué hace el gen, tal como lo explica MedlinePlus.",
+    "function": "Qué hace el gen",
+    "credit": "Fuente: MedlinePlus, Biblioteca Nacional de Medicina de EE. UU."
+  },
+  "hpo": {
+    "frequency": "frecuencia",
+    "onset": "inicio",
+    "sex_male": "solo en varones",
+    "sex_female": "solo en mujeres",
+    "not_present": "no presente",
+    "evidence_PCS": "PCS: estudio clínico publicado (un artículo que describe pacientes).",
+    "evidence_TAS": "TAS: afirmación de autor con fuente (una revisión o la ficha de OMIM, sin pacientes concretos).",
+    "evidence_IEA": "IEA: deducida por anotación electrónica (tomada automáticamente de otros datos, como los de Orphanet).",
+    "headline_one": "{{count}} signo o síntoma descrito en sus enfermedades.",
+    "headline_other": "{{count}} signos y síntomas descritos en sus enfermedades.",
+    "gene_disease": "Enfermedad del gen, no nombrada en tus resultados",
+    "other_system": "Otros",
+    "more_one": "La HPO describe {{count}} enfermedad más de este gen; no se muestra porque ningún resultado tuyo la nombra.",
+    "more_other": "La HPO describe {{count}} enfermedades más de este gen; no se muestran porque ningún resultado tuyo las nombra.",
+    "english_names": "Los nombres en cursiva aún no tienen traducción oficial de la HPO a tu idioma y se muestran en inglés.",
+    "version": "Versión de la HPO: {{version}}.",
+    "translation_offer": "La HPO tiene una traducción oficial de sus nombres a tu idioma. Descárgala para verlos en tu idioma:",
+    "good_intro": "Signos y síntomas documentados en estudios clínicos publicados (PCS), de enfermedades que nombra un resultado tuyo fiable. El código junto a cada uno es su evidencia.",
+    "fair_intro": "Signos y síntomas que afirman expertos sin pacientes concretos (TAS), o los de enfermedades que nombra un resultado con dudas o que solo se ligan a ti a través del gen.",
+    "poor_intro": "Signos y síntomas deducidos automáticamente (IEA), o los de enfermedades que solo nombran resultados poco fiables o deducidos.",
+    "credit": "Human Phenotype Ontology {{version}} (Consorcio HPO, hpo.jax.org), usada sin cambios. Gargano M. A. et al., Nucleic Acids Research 2024;52(D1):D1333-D1346."
+  },
+  "disease_info": {
+    "analyse_again": "Esta base se instaló después de este análisis: vuelve a pulsar «Analizar» para ver lo que dice.",
+    "good_intro": "Lo que dice MedlinePlus de las enfermedades que nombra un resultado tuyo fiable (mismo código o mismo nombre).",
+    "fair_intro": "Sobre enfermedades que nombra un resultado con dudas, o que MedlinePlus liga al gen aunque ningún resultado tuyo las nombre: puede que no sean la enfermedad de tu variante.",
+    "poor_intro": "Sobre enfermedades que solo nombran resultados poco fiables o deducidos. No te fíes de ellas sin una prueba clínica."
   }
 }

@@ -98,6 +98,12 @@ pub enum Importer {
     Gencc,
     /// ClinGen Actionability: the adult and paediatric summaries (`actionability`).
     ClinGenActionability,
+    /// MedlinePlus Genetics summaries of genes and conditions (one XML file, see `medlineplus`).
+    MedlinePlus,
+    /// Human Phenotype Ontology: disease annotations, genes and terms (see `hpo`).
+    Hpo,
+    /// Official translations of the HPO term names into one language (see `hpo`).
+    HpoTranslation,
 }
 
 impl Importer {
@@ -124,6 +130,7 @@ impl Importer {
             Importer::HgdpReference | Importer::SgdpReference => 1,
             Importer::AadrHo => 1,
             Importer::Gencc | Importer::ClinGenActionability => 1,
+            Importer::MedlinePlus | Importer::Hpo | Importer::HpoTranslation => 1,
         }
     }
 
@@ -154,6 +161,12 @@ pub enum VersionProbe {
     /// The newest date in this column of the source's own tab-separated files, for small
     /// files served by an API without a date header (ClinGen Actionability, `lastUpdated`).
     NewestInColumn(&'static str),
+    /// The newest date in this XML element of the file itself: for sources generated again
+    /// every day, whose `Last-Modified` changes even when their content does not.
+    NewestXmlDate(&'static str),
+    /// The last commit of a file in a GitHub repository, from this GitHub API address
+    /// (`.../commits?path=...&per_page=1`): for files kept in a repository, not released.
+    GitHubCommit(&'static str),
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -185,6 +198,19 @@ pub struct Source {
     pub language: Option<&'static str>,
     /// Several files (one per chromosome); empty = just `url`.
     pub parts: &'static [&'static str],
+}
+
+/// Babelon file of the official HPO translation into one language, and the GitHub API
+/// address of its last commit (its version).
+macro_rules! hpo_babelon {
+    ($l:literal) => {
+        concat!("https://raw.githubusercontent.com/obophenotype/human-phenotype-ontology/master/src/translations/hp-", $l, ".babelon.tsv")
+    };
+}
+macro_rules! hpo_commits {
+    ($l:literal) => {
+        concat!("https://api.github.com/repos/obophenotype/human-phenotype-ontology/commits?path=src/translations/hp-", $l, ".babelon.tsv&per_page=1")
+    };
 }
 
 pub const SOURCES: &[Source] = &[
@@ -708,6 +734,63 @@ pub const SOURCES: &[Source] = &[
     },
     archaic_genome("archaic_vindija", "Vindija 33.19 Neanderthal genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", VINDIJA_PARTS, 50505),
     archaic_genome("archaic_denisova", "Denisova 3 genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", DENISOVA_PARTS, 48494),
+    Source {
+        id: "medlineplus_genetics",
+        kind: Kind::GenesDiseases,
+        used_in: &[Section::Health],
+        later_in: &[],
+        name: "MedlinePlus Genetics",
+        publisher: "U.S. National Library of Medicine (MedlinePlus)",
+        url: "https://medlineplus.gov/download/ghr-summaries.xml",
+        md5_url: None,
+        homepage: "https://medlineplus.gov/genetics/",
+        // https://medlineplus.gov/about/using/usingcontent/: works of the U.S. Government, not
+        // copyrighted; credit "Source: MedlinePlus, National Library of Medicine", no NLM logo,
+        // no suggestion that NLM endorses the program. Only in English.
+        licence: "Public domain (U.S. Government work); credit: \"Source: MedlinePlus, National Library of Medicine\"",
+        licence_note: None,
+        approx_download_mb: 8,
+        approx_disk_mb: 6,
+        importer: Importer::MedlinePlus,
+        // The file is generated again every day: its version is the date of its newest summary.
+        probe: VersionProbe::NewestXmlDate("published"),
+        required: false,
+        build: None,
+        language: None,
+        parts: &[],
+    },
+    Source {
+        id: "hpo",
+        kind: Kind::GenesDiseases,
+        used_in: &[Section::Health],
+        later_in: &[],
+        name: "Human Phenotype Ontology (HPO)",
+        publisher: "Human Phenotype Ontology Consortium (Monarch Initiative)",
+        url: HPO_PARTS[0],
+        md5_url: None,
+        homepage: "https://hpo.jax.org/",
+        // https://hpo.jax.org/license: cite the HPO Consortium, show the version next to the
+        // data, do not alter the content or the relations of the files (so no translation of
+        // our own: only the official ones, see `hpo_translation`).
+        licence: "HPO licence: free use citing the HPO Consortium, showing the version and without altering the files",
+        licence_note: None,
+        approx_download_mb: 68,
+        approx_disk_mb: 21,
+        importer: Importer::Hpo,
+        probe: VersionProbe::LastModified,
+        required: false,
+        build: None,
+        language: None,
+        parts: HPO_PARTS,
+    },
+    hpo_translation("hpo_es", "es", 2, hpo_babelon!("es"), hpo_commits!("es")),
+    hpo_translation("hpo_pt", "pt", 1, hpo_babelon!("pt"), hpo_commits!("pt")),
+    hpo_translation("hpo_fr", "fr", 7, hpo_babelon!("fr"), hpo_commits!("fr")),
+    hpo_translation("hpo_de", "de", 1, hpo_babelon!("de"), hpo_commits!("de")),
+    hpo_translation("hpo_it", "it", 1, hpo_babelon!("it"), hpo_commits!("it")),
+    hpo_translation("hpo_nl", "nl", 6, hpo_babelon!("nl"), hpo_commits!("nl")),
+    hpo_translation("hpo_ja", "ja", 4, hpo_babelon!("ja"), hpo_commits!("ja")),
+    hpo_translation("hpo_zh", "zh", 2, hpo_babelon!("zh"), hpo_commits!("zh")),
 ];
 
 /// ClinGen Actionability summaries of consensus assertions: adults, then children and
@@ -952,6 +1035,43 @@ const fn orphanet(id: &'static str, lang: &'static str, url: &'static str) -> So
         approx_disk_mb: 4,
         importer: Importer::Orphanet,
         probe: VersionProbe::LastModified,
+        required: false,
+        build: None,
+        language: Some(lang),
+        parts: &[],
+    }
+}
+
+/// HPO release files, through the OBO Foundry addresses that always point to the latest
+/// release: the disease annotations (first: its date is the version), the genes of each
+/// disease and the ontology with the term names. The importer recognises each one by its
+/// content.
+const HPO_PARTS: &[&str] = &[
+    "https://purl.obolibrary.org/obo/hp/hpoa/phenotype.hpoa",
+    "https://purl.obolibrary.org/obo/hp/hpoa/genes_to_phenotype.txt",
+    "https://purl.obolibrary.org/obo/hp.obo",
+];
+
+/// Official translation of the HPO term names into one language (Babelon file of the HPO
+/// repository). Those files have no release of their own: the version is the date and
+/// commit of their last change on GitHub (`api`). Only the rows marked OFFICIAL are used.
+const fn hpo_translation(id: &'static str, lang: &'static str, mb: u32, url: &'static str, api: &'static str) -> Source {
+    Source {
+        id,
+        kind: Kind::GenesDiseases,
+        used_in: &[Section::Health],
+        later_in: &[],
+        name: "HPO official translation",
+        publisher: "Human Phenotype Ontology Consortium (Monarch Initiative)",
+        url,
+        md5_url: None,
+        homepage: "https://github.com/obophenotype/human-phenotype-ontology/tree/master/src/translations",
+        licence: "HPO licence: free use citing the HPO Consortium, showing the version and without altering the files",
+        licence_note: None,
+        approx_download_mb: mb,
+        approx_disk_mb: 2,
+        importer: Importer::HpoTranslation,
+        probe: VersionProbe::GitHubCommit(api),
         required: false,
         build: None,
         language: Some(lang),

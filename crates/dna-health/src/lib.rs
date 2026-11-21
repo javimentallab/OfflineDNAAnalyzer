@@ -14,6 +14,9 @@ pub mod findings;
 pub mod gencc;
 pub mod genes;
 pub mod names;
+pub mod disease_refs;
+pub mod medline;
+pub mod phenotypes;
 
 use classic::ClassicResult;
 use dna_core::{Build, Format, Genome};
@@ -66,6 +69,10 @@ pub struct HealthReport {
     /// The genes of your results that count for ACMG SF (in its recessive genes, only two
     /// copies), for the page's filter.
     pub acmg_in_results: Vec<String>,
+    /// MedlinePlus Genetics about the genes of the results (None: not installed).
+    pub medlineplus: Option<Vec<medline::MedlineGene>>,
+    /// HPO signs and symptoms of the diseases of the results (None: not installed).
+    pub hpo: Option<phenotypes::HpoReport>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -297,6 +304,7 @@ fn health_rest(
         actionability::ID.to_string(),
     ];
     let mut extras = extras.to_vec();
+    extras.extend(["medlineplus_genetics".to_string(), "hpo".into(), format!("hpo_{}", lang.split('-').next().unwrap_or(lang))]);
     if g.imputed_count() > 0 {
         extras.push("imputation_panel".into());
     }
@@ -321,6 +329,7 @@ fn health_rest(
     let result_diseases = actionability::result_diseases(conn, &findings, &preds.items, &classic, &inh, &gencc);
     let actionability = actionability::section(store, &symbols, &result_diseases, &namer)?;
     let acmg_in_results = acmg::genes_in_results(&findings, &preds.items, &classic);
+    let (medlineplus, hpo) = disease_refs::annotate(store, lang, &orpha_id, &findings, &preds.items, &classic, &gene_list, &namer);
     Ok(HealthReport {
         clinvar_source: id.to_string(),
         clinvar_version: store.installed(id).map(|i| i.version).unwrap_or_default(),
@@ -342,6 +351,8 @@ fn health_rest(
         actionability,
         acmg_genes: ACMG_SF_V3_3.to_vec(),
         acmg_in_results,
+        medlineplus,
+        hpo,
     })
 }
 
