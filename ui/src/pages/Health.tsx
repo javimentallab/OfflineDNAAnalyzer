@@ -19,6 +19,7 @@ import { BaseCard, family } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_LEVELS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting } from "@/components/Section";
+import { DiseaseInfoPrint, HpoTab, MedlineTab, hpoShown, medlineShown } from "@/components/DiseaseInfo";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
@@ -95,6 +96,8 @@ export default function HealthPage() {
       if (tab === "clinvar") return all.findings.some((f) => f.genes.includes(g)) || all.classic.some((c) => c.gene.split("/").includes(g));
       if (tab === "alphamissense") return all.predictions.some((p) => p.source === "alpha_missense" && p.genes.includes(g));
       if (tab === "cadd") return all.predictions.some((p) => p.source === "cadd" && p.genes.includes(g));
+      if (tab === "medlineplus") return (all.medlineplus ?? []).some((x) => x.symbol === g);
+      if (tab === "hpo") return (all.hpo?.genes ?? []).some((x) => x.symbol === g);
       return genesFor(tab as GeneTab, all.genes).some((x) => x.symbol === g);
     };
     const tabs = [
@@ -102,6 +105,8 @@ export default function HealthPage() {
       { tab: "alphamissense", label: "AlphaMissense" },
       { tab: "cadd", label: "CADD" },
       ...GENE_TABS.map((g) => ({ tab: g.tab as string, label: g.label })),
+      { tab: "medlineplus", label: "MedlinePlus" },
+      { tab: "hpo", label: "HPO" },
     ];
     return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -127,6 +132,7 @@ export default function HealthPage() {
   const orphanetBase = health?.orphanet_available ? bases.find((b) => b.source.id === health.orphanet_available) : undefined;
   const suffix = build === "GRCh38" ? "grch38" : "grch37";
   const optionalIds = ["thousand_genomes", "gnomad_exomes", `alphamissense_${suffix}`, `cadd_${suffix}`, `genes_${suffix}`, "imputation_panel"];
+  optionalIds.push("medlineplus_genetics", "hpo", `hpo_${lng.split("-")[0]}`);
   // Files on another build need the position equivalences to use the GRCh37 databases.
   if (build === "GRCh36") optionalIds.push("liftover_grch36");
   if (build === "GRCh38") optionalIds.push("liftover_grch38");
@@ -173,6 +179,8 @@ export default function HealthPage() {
                 ["alphamissense", "AlphaMissense", predictionsShown.filter((p) => p.source === "alpha_missense").length],
                 ["cadd", "CADD", predictionsShown.filter((p) => p.source === "cadd").length],
                 ...GENE_TABS.map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
+                ["medlineplus", "MedlinePlus", medlineShown(health, followed, q).length],
+                ["hpo", "HPO", hpoShown(health, followed, q).length],
               ].map(([tab, label, n]) => (
                 <TabsTrigger key={tab} value={tab as string} className={followed && !n ? "opacity-50" : undefined}>
                   <Hl on={!!followed && Number(n) > 0}>{label}</Hl>
@@ -309,6 +317,12 @@ export default function HealthPage() {
                 </TabsContent>
               );
             })}
+            <TabsContent value="medlineplus" className="space-y-3">
+              <MedlineTab health={health} followed={followed} q={q} />
+            </TabsContent>
+            <TabsContent value="hpo" className="space-y-3">
+              <HpoTab health={health} followed={followed} q={q} />
+            </TabsContent>
           </Tabs>
           {/* The printed report: the whole analysis, database by database, whatever tab is open. */}
           {printing && <PrintReport health={health} interpretations={interpretations} geneTabs={GENE_TABS} />}
@@ -377,6 +391,8 @@ export default function HealthPage() {
             </CardContent>
           </Fold>
           <p className="text-xs text-muted-foreground">{t("health.sources_note")}</p>
+          {health.medlineplus && <p className="text-xs text-muted-foreground">{t("medlineplus.credit")}</p>}
+          {health.hpo && <p className="text-xs text-muted-foreground">{t("hpo.credit", { version: health.hpo.release ?? "" })}</p>}
         </>
       )}
     </div>
@@ -629,6 +645,7 @@ function PrintReport({
           </React.Fragment>
         );
       })}
+      <DiseaseInfoPrint health={health} section={section} sub={sub} />
     </div>
   );
 }

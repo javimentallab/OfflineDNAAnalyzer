@@ -24,6 +24,8 @@ pub mod ancref;
 pub mod ancimport;
 pub mod gwas;
 pub mod haplo;
+pub mod hpo;
+pub mod medlineplus;
 #[cfg(test)]
 mod testserver;
 

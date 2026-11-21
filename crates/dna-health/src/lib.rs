@@ -11,6 +11,9 @@ pub mod extra;
 pub mod findings;
 pub mod genes;
 pub mod names;
+pub mod disease_refs;
+pub mod medline;
+pub mod phenotypes;
 
 use classic::ClassicResult;
 use dna_core::{Build, Format, Genome};
@@ -54,6 +57,10 @@ pub struct HealthReport {
     pub imputed_positions: u64,
     /// Every gene in the results, with what each database says about it.
     pub genes: Vec<genes::GeneInfo>,
+    /// MedlinePlus Genetics about the genes of the results (None: not installed).
+    pub medlineplus: Option<Vec<medline::MedlineGene>>,
+    /// HPO signs and symptoms of the diseases of the results (None: not installed).
+    pub hpo: Option<phenotypes::HpoReport>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -274,6 +281,7 @@ fn health_rest(
         format!("genes_{suffix}"),
     ];
     let mut extras = extras.to_vec();
+    extras.extend(["medlineplus_genetics".to_string(), "hpo".into(), format!("hpo_{}", lang.split('-').next().unwrap_or(lang))]);
     if g.imputed_count() > 0 {
         extras.push("imputation_panel".into());
     }
@@ -292,6 +300,7 @@ fn health_rest(
     }
     let orphanet_available = (orpha_exists && !namer.has_official()).then(|| orpha_id.clone());
     let gene_list = genes::gene_infos(store, suffix, &findings, &preds.items, &classic, &inh, &namer);
+    let (medlineplus, hpo) = disease_refs::annotate(store, lang, &orpha_id, &findings, &preds.items, &classic, &gene_list, &namer);
     Ok(HealthReport {
         clinvar_source: id.to_string(),
         clinvar_version: store.installed(id).map(|i| i.version).unwrap_or_default(),
@@ -309,6 +318,8 @@ fn health_rest(
         cadd: preds.cadd,
         imputed_positions: g.imputed_count() as u64,
         genes: gene_list,
+        medlineplus,
+        hpo,
     })
 }
 

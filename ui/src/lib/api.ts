@@ -150,6 +150,8 @@ export interface ConditionName {
   local: string | null;
   origin: "official" | "automatic" | null;
   orpha_code: string | null;
+  /** OMIM, Orphanet and MONDO codes (missing in analyses saved before MedlinePlus and HPO). */
+  ids?: string[];
 }
 
 export interface GeneDisease {
@@ -239,6 +241,64 @@ export interface HealthReport {
   cadd: PredictionSummary;
   imputed_positions: number;
   genes: GeneInfo[];
+  /** Missing in analyses saved before MedlinePlus and HPO; null when not installed. */
+  medlineplus?: MedlineGene[] | null;
+  hpo?: HpoReport | null;
+}
+
+/// MedlinePlus Genetics (English only) about a gene of the results.
+export interface MedlineText {
+  name: string;
+  url: string;
+  text: string;
+  reviewed: string | null;
+}
+export interface MedlineCondition {
+  summary: MedlineText;
+  inheritance: string[];
+  reliability: Reliability;
+  /** The disease of your results it describes, if any. */
+  matches: ConditionName | null;
+}
+export interface MedlineGene {
+  symbol: string;
+  summary: MedlineText | null;
+  conditions: MedlineCondition[];
+  reliability: Reliability;
+}
+
+/// Human Phenotype Ontology: signs and symptoms of the diseases of each gene.
+export interface HpoTerm {
+  name: string;
+  /** The English name, when `name` is an official translation. */
+  en: string | null;
+  system: string | null;
+}
+export interface HpoAnnotation {
+  term: string;
+  evidence: string;
+  reliability: Reliability;
+  negated: boolean;
+  frequency: string | null;
+  onset: string | null;
+  sex: string | null;
+}
+export interface HpoDisease {
+  id: string;
+  name: ConditionName;
+  in_results: boolean;
+  annotations: HpoAnnotation[];
+}
+export interface HpoGene {
+  symbol: string;
+  diseases: HpoDisease[];
+  more: number;
+}
+export interface HpoReport {
+  release: string | null;
+  translation: string | null;
+  terms: Record<string, HpoTerm>;
+  genes: HpoGene[];
 }
 
 export interface GeneCall {

@@ -169,8 +169,15 @@ pub fn import(
         Importer::PhyloTree => crate::haplo::import_phylotree(&mut conn, downloaded)?,
         Importer::YFull => crate::haplo::import_yfull(&mut conn, downloaded, cancelled)?,
         Importer::YBrowse => crate::haplo::import_ybrowse(&mut conn, downloaded, on_progress, cancelled)?,
+        Importer::MedlinePlus => crate::medlineplus::import(&mut conn, downloaded, cancelled)?,
+        Importer::Hpo => crate::hpo::import(&mut conn, all_parts, on_progress, cancelled)?,
+        Importer::HpoTranslation => crate::hpo::import_translation(&mut conn, downloaded)?,
         _ => unreachable!("tables are handled above"),
     };
+    // A source whose version comes from its own content (MedlinePlus: the date of its newest
+    // summary, not of the file, which is generated again every day) says it here.
+    let own_version: Option<String> = conn.query_row("SELECT value FROM meta WHERE key='content_version'", [], |r| r.get(0)).ok();
+    let version = own_version.as_deref().filter(|v| !v.is_empty()).unwrap_or(version);
     conn.execute("INSERT INTO meta VALUES('source', ?1), ('version', ?2)", params![s.id, version])?;
     conn.execute_batch("ANALYZE; VACUUM;")?;
     drop(conn);

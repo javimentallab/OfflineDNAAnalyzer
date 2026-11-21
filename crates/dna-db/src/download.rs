@@ -93,7 +93,53 @@ pub async fn latest_version(c: &reqwest::Client, s: &Source) -> Result<String, D
             Ok(if v.is_empty() || v.len() > 40 { crate::import::today() } else { v.to_string() })
         }
         VersionProbe::Dataverse => Ok(dataverse_release(c, s).await?.0),
+        VersionProbe::NewestXmlDate(tag) => {
+            // The whole file, compressed on the way when the server can (8 MB become 1.6).
+            let r = c.get(s.url).header(header::ACCEPT_ENCODING, "gzip").send().await?.error_for_status()?;
+            let gzip = r.headers().get(header::CONTENT_ENCODING).is_some_and(|v| v.as_bytes().eq_ignore_ascii_case(b"gzip"));
+            let body = r.bytes().await?;
+            let text = if gzip {
+                let mut s = String::new();
+                std::io::Read::read_to_string(&mut flate2::read::MultiGzDecoder::new(&body[..]), &mut s)?;
+                s
+            } else {
+                String::from_utf8_lossy(&body).into_owned()
+            };
+            newest_xml_date(&text, tag).ok_or_else(|| DownloadError::Corrupt(format!("no <{tag}> date in the file")))
+        }
+        VersionProbe::GitHubCommit(api) => {
+            let text = c.get(api).header(header::ACCEPT, "application/vnd.github+json").send().await?.error_for_status()?.text().await?;
+            github_commit_version(&text).ok_or_else(|| DownloadError::Corrupt("GitHub: no commit for the file".into()))
+        }
     }
+}
+
+/// The newest date (`YYYY-MM-DD`, or `YYYY-MM`) found in the `<tag>` elements of an XML text.
+pub fn newest_xml_date(text: &str, tag: &str) -> Option<String> {
+    let (open, close) = (format!("<{tag}>"), format!("</{tag}>"));
+    let mut newest: Option<&str> = None;
+    let mut rest = text;
+    while let Some(i) = rest.find(&open) {
+        rest = &rest[i + open.len()..];
+        let Some(j) = rest.find(&close) else { break };
+        let v = rest[..j].trim();
+        let date_like = v.len() >= 7 && v.as_bytes()[..4].iter().all(u8::is_ascii_digit) && v.bytes().all(|b| b.is_ascii_digit() || b == b'-');
+        if date_like && newest.is_none_or(|n| v > n) {
+            newest = Some(v);
+        }
+        rest = &rest[j..];
+    }
+    newest.map(str::to_string)
+}
+
+/// `2026-02-16 (b8a74c1)` from the GitHub answer to `commits?path=...&per_page=1`: the day
+/// and the commit of the last change of the file.
+pub fn github_commit_version(json: &str) -> Option<String> {
+    let v: serde_json::Value = serde_json::from_str(json).ok()?;
+    let c = v.as_array()?.first()?;
+    let date = c["commit"]["committer"]["date"].as_str().or_else(|| c["commit"]["author"]["date"].as_str())?;
+    let sha = c["sha"].as_str()?;
+    (date.len() >= 10 && sha.len() >= 7).then(|| format!("{} ({})", &date[..10], &sha[..7]))
 }
 
 /// Harvard Dataverse API: the files of the latest published version of a dataset.
@@ -488,6 +534,19 @@ mod tests {
             Some("2026-11-08")
         );
         assert_eq!(http_date_to_iso("Mon, 09 Nov 2026 15:02:07 GMT"), "2026-11-09");
+    }
+
+    #[test]
+    fn versions_from_content_and_github() {
+        let xml = "<summaries><a><published>2020-09-08</published></a><b><published>2026-11-16</published></b>\
+                   <c><published>2025-01-31</published><reviewed>2027-01</reviewed></c><published>soon</published></summaries>";
+        assert_eq!(newest_xml_date(xml, "published").as_deref(), Some("2026-11-16"));
+        assert_eq!(newest_xml_date(xml, "reviewed").as_deref(), Some("2027-01"));
+        assert_eq!(newest_xml_date("<x/>", "published"), None);
+        let gh = r#"[{"sha":"b8a74c1fa917adb47ff09b323dce72f940bb7a07","commit":{"committer":{"date":"2026-02-16T17:26:46Z"}}}]"#;
+        assert_eq!(github_commit_version(gh).as_deref(), Some("2026-02-16 (b8a74c1)"));
+        assert_eq!(github_commit_version("[]"), None);
+        assert_eq!(github_commit_version(r#"{"message":"API rate limit exceeded"}"#), None);
     }
 
     use crate::testserver::{noise, serve, Act};
