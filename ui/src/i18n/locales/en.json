@@ -47,7 +47,7 @@
     "dna_files": "DNA files",
     "kept": "The analysis stays saved on this computer until you open another file, close this one or delete it.",
     "keep": "Keep the analysis on this computer",
-    "keep_help": "When you close the program, the open file and its results are kept and are still there when you open it again. They are saved unencrypted in the program's settings folder. Opening another file or closing this one deletes what was kept; so does turning this option off.",
+    "keep_help": "When you close the program, the open file and its results are kept and are still there when you open it again. They are saved encrypted with a password of yours in the program's settings folder. Opening another file or closing this one deletes what was kept; so does turning this option off.",
     "forget": "Delete the kept analysis",
     "forgotten": "Deleted. The file is still open: you can analyse it again.",
     "missing": "The file is no longer where it was. You can see the kept results; to analyse again, open it again."
@@ -65,6 +65,45 @@
     "old_build": "Old reference build (GRCh36): variants are matched by their rsID.",
     "multi_sample": "The VCF has several samples: only the first one is used.",
     "sparse": "Sequencing file: it lists only the differences from the reference."
+  },
+  "vault": {
+    "setup_title": "Protect the saved analysis with a password",
+    "setup_intro": "The results are health data: they are saved encrypted with a password you choose, which is asked for every time you open the program.",
+    "forget_warning": "If you forget the password, there is no way to recover the saved results, not even for whoever made the program: you would have to analyse the file again.",
+    "password": "Password",
+    "repeat": "Repeat the password",
+    "new": "New password",
+    "current": "Current password",
+    "min_length": "At least {{n}} characters. A phrase of several words is easy to remember and hard to guess.",
+    "too_short": "At least {{n}} characters.",
+    "mismatch": "The two passwords do not match.",
+    "save_encrypted": "Save with password",
+    "working": "Encrypting…",
+    "cancel": "Cancel",
+    "plain_show": "Save without a password…",
+    "plain_warning": "Without a password, the results stay unencrypted in the program's settings folder: anyone who uses this computer or reaches its files (or a backup of them) can read them. Only advisable if the disk is already encrypted and nobody else uses your account.",
+    "plain_confirm": "Save unencrypted",
+    "unlock_title": "Unlock the saved analysis",
+    "unlock_intro": "The saved analysis is encrypted. Type your password to see it.",
+    "unlock_forgot": "If you have forgotten it, it cannot be recovered: forget the saved analysis and analyse the file again.",
+    "unlock": "Unlock",
+    "unlocking": "Checking…",
+    "forget": "Forget the saved analysis",
+    "forget_confirm": "The saved results will be deleted and no longer kept. Your DNA file is not touched: you can open it and analyse it again. Are you sure?",
+    "forget_yes": "Yes, delete it",
+    "back": "Back",
+    "migrate_title": "Encrypt your saved analysis",
+    "migrate_intro": "Your saved analysis is unencrypted on this computer. It can now be protected with a password, without losing the results.",
+    "migrate_plain": "Keep it unencrypted…",
+    "later": "Not now",
+    "status_encrypted": "Saved encrypted with your password.",
+    "status_plain": "Saved unencrypted, as you chose.",
+    "status_legacy": "Saved unencrypted (by an earlier version).",
+    "status_needs_password": "A password is missing: nothing is saved until you create one.",
+    "set_password": "Set a password",
+    "create_password": "Create a password",
+    "change": "Change password",
+    "change_title": "Change the password"
   },
   "format": {
     "TwentyThreeAndMe": "23andMe",
@@ -295,7 +334,13 @@
     "missing_reference": "Download a population reference first: the 1000 Genomes panel, HGDP or SGDP.",
     "missing_aadr": "The AADR is not installed: download it in Databases.",
     "missing_phylotree": "PhyloTree is not installed: download it in Databases.",
-    "rate_limited": "The source allows only a few downloads a day from each internet address and the limit has been reached. Try again tomorrow."
+    "rate_limited": "The source allows only a few downloads a day from each internet address and the limit has been reached. Try again tomorrow.",
+    "wrong_password": "The password is not correct, or the saved file has been damaged or changed.",
+    "vault_damaged": "The file of the saved analysis is damaged or was not made by this program.",
+    "password_short": "The password is too short.",
+    "vault_kdf": "It could not be encrypted (not enough memory).",
+    "vault_locked": "The saved analysis is locked: type your password first.",
+    "vault_unlocked": "It is already protected with a password."
   },
   "classic_generic": {
     "not_tested": "Your file does not include this marker.",
@@ -868,6 +913,11 @@
       "title": "What to do with a result",
       "body": "Nothing in this program is a diagnosis. If something worries you, do not change treatments or habits because of it: take the report to a doctor or a genetic counsellor, who can order a clinical test to confirm it.\n\nAnd remember: most people carry some disease variant without any consequence.",
       "example": "\"Print or save as PDF\" makes the report to take to the consultation."
+    },
+    "saved_encryption": {
+      "title": "Encryption of the saved analysis",
+      "body": "If you turn on \"Save the analysis on this computer\", the results are saved encrypted: turned into a jumble that can only be read with your password. The password is not stored anywhere: it is used to work out the key, which stays only in memory while the program is open.\n\nThe key comes from the password through Argon2id, a method made on purpose to be slow and to use a lot of memory, so that trying passwords one after another costs a great deal. The results are encrypted with XChaCha20-Poly1305, which also detects any change to the file. That is why, if you forget the password, nobody can recover what was saved: the DNA file, which is never touched, has to be analysed again.",
+      "example": "\"Save the analysis on this computer\" on the Your file page, and the window that asks for the password when the program opens."
     },
     "imputation": {
       "title": "Imputation",

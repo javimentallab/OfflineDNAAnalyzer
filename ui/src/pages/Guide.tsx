@@ -42,6 +42,7 @@ export const TOPICS = [
   "country_reference",
   "score_agreement",
   "not_diagnosis",
+  "saved_encryption",
   "roh",
   "centimorgan",
   "sex_chromosomes",
