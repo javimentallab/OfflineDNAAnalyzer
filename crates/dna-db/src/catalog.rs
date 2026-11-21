@@ -106,6 +106,8 @@ pub enum Importer {
     HpoTranslation,
     /// FDA Table of Pharmacogenetic Associations: one web page with three tables (`fda`).
     FdaPgx,
+    /// AADR annotation file only: the haplogroups of the ancient people (`aadr_haplo`).
+    AadrHaplogroups,
 }
 
 impl Importer {
@@ -134,6 +136,7 @@ impl Importer {
             Importer::Gencc | Importer::ClinGenActionability => 1,
             Importer::MedlinePlus | Importer::Hpo | Importer::HpoTranslation => 1,
             Importer::FdaPgx => 1,
+            Importer::AadrHaplogroups => 1,
         }
     }
 
@@ -763,6 +766,27 @@ pub const SOURCES: &[Source] = &[
         language: None,
         parts: AADR_HO_PARTS,
     },
+    Source {
+        id: "aadr_haplogroups",
+        kind: Kind::AncientGenomes,
+        used_in: &[Section::Haplogroups],
+        later_in: &[],
+        name: "AADR haplogroups of ancient people (annotations)",
+        publisher: "Swapan Mallick and David Reich (Harvard Medical School), via Harvard Dataverse",
+        url: AADR_HAPLO_PARTS[0],
+        md5_url: None,
+        homepage: "https://doi.org/10.7910/DVN/FFIDCW",
+        licence: "CC0 1.0 (cite the AADR and the original papers)",
+        licence_note: None,
+        approx_download_mb: 14,
+        approx_disk_mb: 5,
+        importer: Importer::AadrHaplogroups,
+        probe: VersionProbe::Dataverse,
+        required: false,
+        build: None,
+        language: None,
+        parts: AADR_HAPLO_PARTS,
+    },
     archaic_genome("archaic_vindija", "Vindija 33.19 Neanderthal genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", VINDIJA_PARTS, 50505),
     archaic_genome("archaic_denisova", "Denisova 3 genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", DENISOVA_PARTS, 48494),
     Source {
@@ -898,7 +922,13 @@ pub const DATAVERSE: &[(&str, &str, &[(&str, &str)])] = &[
             ("_HO.aadr.patch.PUB.geno", "9f9f0629f803835985bc38856e989995"),
         ],
     ),
+    ("aadr_haplogroups", "doi:10.7910/DVN/FFIDCW", &[("_1240K.aadr.PUB.anno", "a2db1ac16f0f3558ed66fb251e1d5c7d")]),
 ];
+
+/// AADR v66.p1, 1240K set: only the annotation file (the first part of `AADR_PARTS`), with
+/// the haplogroups of every person. One part, so a failed Dataverse query still has its
+/// address and MD5.
+const AADR_HAPLO_PARTS: &[&str] = &["https://dataverse.harvard.edu/api/access/datafile/13994515"];
 
 /// AADR v66.p1 (Dataverse version 14.0, 8 June 2026), 1240K set: annotations, people,
 /// positions, genotypes (order used by the importer, see `aadr`).

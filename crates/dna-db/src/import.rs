@@ -175,6 +175,7 @@ pub fn import(
         Importer::MedlinePlus => crate::medlineplus::import(&mut conn, downloaded, cancelled)?,
         Importer::Hpo => crate::hpo::import(&mut conn, all_parts, on_progress, cancelled)?,
         Importer::HpoTranslation => crate::hpo::import_translation(&mut conn, downloaded)?,
+        Importer::AadrHaplogroups => crate::aadr_haplo::import(&mut conn, downloaded, cancelled)?,
         _ => unreachable!("tables are handled above"),
     };
     // A source whose version comes from its own content (MedlinePlus: the date of its newest

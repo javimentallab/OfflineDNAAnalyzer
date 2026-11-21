@@ -238,7 +238,9 @@ const TOP_GROUPS: usize = 40;
 const TOP_GROUPS_PER_PERIOD: usize = 5;
 const TOP_GROUPS_PER_REGION: usize = 5;
 
-fn assessment_rank(a: &str) -> u8 {
+/// AADR quality in three steps: 0 = pass, 1 = provisional or questionable, 2 = critical or
+/// failed (also used by the Haplogroups section).
+pub fn assessment_rank(a: &str) -> u8 {
     let a = a.to_ascii_lowercase();
     if a.contains("critical") || a.contains("fail") {
         2

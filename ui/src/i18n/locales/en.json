@@ -154,7 +154,8 @@
     "medlineplus_genetics": "Plain-language summaries, written for the general public, of about 1,300 genetic conditions and 1,500 genes: what each condition is, how it is inherited and which genes are involved, and what each gene does. They exist only in English: the program shows them as they are, without translating them. Small (8 MB).",
     "hpo": "The signs and symptoms described in each of some 13,000 diseases (OMIM, Orphanet and DECIPHER), with how often each one appears, when it begins and how well it is documented: a published clinical study (PCS), a statement by experts (TAS) or an automatic inference (IEA). Also the genes of each disease. About 68 MB to download, 20 MB once processed.",
     "hpo_translation": "The official translation into your language of the names of the HPO signs and symptoms. Only the names marked as official are used; the ones not translated yet stay in English. Small (1 to 7 MB depending on the language).",
-    "fda_pgx": "The table of the U.S. Food and Drug Administration (FDA) with the gene-medicine associations found in drug labels: for each medicine and gene, the group of people affected (poor metabolizers, carriers of an allele…) and what it means for them. It is a single web page of about 80 KB; the program reads its three sections."
+    "fda_pgx": "The table of the U.S. Food and Drug Administration (FDA) with the gene-medicine associations found in drug labels: for each medicine and gene, the group of people affected (poor metabolizers, carriers of an allele…) and what it means for them. It is a single web page of about 80 KB; the program reads its three sections.",
+    "aadr_haplogroups": "Only the annotation file of the AADR (about 13 MB to download): the date, place, group, quality and the mitochondrial and Y-chromosome haplogroups of thousands of ancient people. It does not need the whole AADR (7 GB) nor depend on it; it takes about 5 MB."
   },
   "settings": {
     "title": "Settings",
@@ -506,7 +507,8 @@
     "hpo_nl": "HPO (official Dutch names)",
     "hpo_ja": "HPO (official Japanese names)",
     "hpo_zh": "HPO (official Chinese names)",
-    "fda_pgx": "FDA: Table of Pharmacogenetic Associations"
+    "fda_pgx": "FDA: Table of Pharmacogenetic Associations",
+    "aadr_haplogroups": "AADR: haplogroups of ancient people"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -541,7 +543,8 @@
     "medlineplus_genetics": "U.S. National Library of Medicine (MedlinePlus)",
     "hpo": "Human Phenotype Ontology Consortium (Monarch Initiative)",
     "hpo_translation": "Human Phenotype Ontology Consortium (Monarch Initiative)",
-    "fda_pgx": "U.S. Food and Drug Administration (FDA)"
+    "fda_pgx": "U.S. Food and Drug Administration (FDA)",
+    "aadr_haplogroups": "Swapan Mallick and David Reich (Harvard Medical School), Harvard Dataverse"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -576,7 +579,8 @@
     "medlineplus_genetics": "Public domain (U.S. Government work); credit to MedlinePlus requested",
     "hpo": "HPO licence: free use, citing the HPO and its version, without altering the data",
     "hpo_translation": "HPO licence: free use, citing the HPO and its version, without altering the data",
-    "fda_pgx": "Public domain (U.S. Government work)"
+    "fda_pgx": "Public domain (U.S. Government work)",
+    "aadr_haplogroups": "CC0 1.0 (citing the AADR and the original papers is requested)"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -612,7 +616,8 @@
     "medlineplus_genetics": "plain-language summaries, in English, of the genes and conditions of your results.",
     "hpo": "signs and symptoms of the diseases of your results, with how well each one is documented.",
     "hpo_translation": "official names in your language of the HPO signs and symptoms.",
-    "fda_pgx": "the FDA gene-medicine associations whose group you are in."
+    "fda_pgx": "the FDA gene-medicine associations whose group you are in.",
+    "aadr_haplogroups": "the ancient people who share your mitochondrial or Y-chromosome haplogroup, with their place, date and culture."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -656,7 +661,8 @@
     "medlineplus_genetics": "Health (what each gene of your results does and the conditions linked to it).",
     "hpo": "Health (signs and symptoms of the diseases of your results).",
     "hpo_translation": "Health (names of the HPO signs and symptoms in your language).",
-    "fda_pgx": "Medicines (FDA tab)."
+    "fda_pgx": "Medicines (FDA tab).",
+    "aadr_haplogroups": "Haplogroups (ancient people who share your mother's or father's line; AADR tab)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -691,7 +697,8 @@
     "medlineplus_genetics": "MedlinePlus Genetics provides information about the effects of genetic variation on human health, in language that people without medical training can understand.",
     "hpo": "The Human Phenotype Ontology provides a standardized vocabulary of the phenotypic abnormalities found in human disease, used by clinicians, laboratories and researchers around the world.",
     "hpo_translation": "The HPO Consortium coordinates the translation of the ontology into other languages, so that clinicians can use it in their own language.",
-    "fda_pgx": "“For the pharmacogenetic associations listed in this table, the FDA has evaluated and believes there is sufficient scientific evidence to suggest that subgroups of patients with certain genetic variants, or genetic variant-inferred phenotypes […], are likely to have altered drug metabolism, and in certain cases, differential therapeutic effects, including differences in risks of adverse events.” (FDA, Table of Pharmacogenetic Associations)"
+    "fda_pgx": "“For the pharmacogenetic associations listed in this table, the FDA has evaluated and believes there is sufficient scientific evidence to suggest that subgroups of patients with certain genetic variants, or genetic variant-inferred phenotypes […], are likely to have altered drug metabolism, and in certain cases, differential therapeutic effects, including differences in risks of adverse events.” (FDA, Table of Pharmacogenetic Associations)",
+    "aadr_haplogroups": "“The Allen Ancient DNA Resource (AADR) seeks to provide a publicly available, uniformly curated dataset that is maximally useful for scientists carrying out analyses of population history and natural selection” (Mallick et al. 2024, Scientific Data 11:182; release v66.p1 on Harvard Dataverse). For every person, its annotation file gives the “Y haplogroup in terminal mutation notation automatically called based on Y-full 12.03 with the software described in Lazaridis et al. Science 2022” and the “mtDNA haplogroup if >2x or published” (headers of the .anno file of release v66.p1)."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -727,7 +734,8 @@
     "actionability": "Each gene of your results that ClinGen has assessed for actionability: whether, once a variant that causes the disease is confirmed, there are proven measures to prevent it, detect it early or treat it. It says nothing about whether you have such a variant.",
     "medlineplus": "What MedlinePlus Genetics, of the U.S. National Library of Medicine, explains in plain language about each gene of your results and the conditions linked to it. Only in English.",
     "hpo": "The signs and symptoms that the Human Phenotype Ontology describes in the diseases of each gene of your results. They describe the disease as seen in the people who have it, not you: a variant does not mean having them or going to have them.",
-    "fda_pgx": "The associations between a gene and a medicine that the FDA has evaluated from drug labels: for each one, whether you are in the group of people affected according to what your file says of the gene, and what it means. It is not a recommendation to take a genetic test or to change a treatment."
+    "fda_pgx": "The associations between a gene and a medicine that the FDA has evaluated from drug labels: for each one, whether you are in the group of people affected according to what your file says of the gene, and what it means. It is not a recommendation to take a genetic test or to change a treatment.",
+    "aadr_haplogroups": "Ancient people of the AADR whose mitochondrial or Y-chromosome haplogroup shares your branch: where and when they lived, their period and their culture, on the globe and in cards. The lower in the tree the branch you share, the more reliable."
   },
   "prediction": {
     "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
@@ -1034,6 +1042,11 @@
       "title": "Blood group and antigen",
       "body": "An antigen is a mark on the surface of a cell that the immune system can recognise. Red cells carry hundreds of them, grouped into systems: ABO, Rh, Kell, Duffy, Kidd… A person's blood group is the list of antigens they have.\n\nIf someone receives blood with an antigen they lack, they can make antibodies against it; that is why transfusions use compatible blood and pregnant women are monitored. Almost every antigen depends on a change in a gene, and some can be read from a DNA file. They are written like this: Fy(a+b−) means you have Fy(a) and not Fy(b).",
       "example": "The “Blood groups” tab of Traits, with cards such as “Kidd (Jk)” and its phenotype, Jk(a+b+)."
+    },
+    "ancient_haplogroups": {
+      "title": "Haplogroups of ancient people",
+      "body": "The haplogroup can also be read from ancient DNA: the mitochondrial one almost always, and the Y-chromosome one in men with enough data. The AADR gives it for thousands of ancient people, and the program places it on the same tree as yours to see down to which branch you share.\n\nSharing a branch is not being a close relative: it means that your mother's (or father's) line and theirs come from the same person, who lived when that branch arose, sometimes thousands of years ago. The lower in the tree the shared branch, the more recent that common ancestor. And finding nobody does not mean your lineage was not there: there are only the ancient genomes that have been published.",
+      "example": "In Haplogroups, AADR tab: “Their branch, R-Y50718, lies below yours”, with the place, date and culture of that person."
     }
   },
   "crash": {
@@ -3243,7 +3256,8 @@
     "ybrowse_snps": "where each YFull SNP is on GRCh38, to find it in your file.",
     "chain_grch37_38": "moves your Y chromosome from GRCh37 to GRCh38, the build of YBrowse.",
     "liftover_grch36": "moves your Y chromosome from GRCh36 to GRCh37 (and then to GRCh38).",
-    "origins": "where and when the main branches arose or spread, written for the program from the studies it cites."
+    "origins": "where and when the main branches arose or spread, written for the program from the studies it cites.",
+    "aadr_haplogroups": "the ancient people who share your mother's or father's branch, with their place, date and culture."
   },
   "haplo": {
     "subtitle": "Your mother's line (mitochondria) and, for men, your father's line (Y chromosome): from the root of each tree to the deepest branch your file confirms, with the markers for and against and where and when each main branch arose.",
@@ -3658,6 +3672,49 @@
       "missing": "Your file lacks the positions of:",
       "rhd": "The Rh factor (RhD positive or negative) cannot be read. Almost all RhD-negative people lack the RHD gene: a stretch of DNA of about 60,000 bases is missing. A chip reads single positions and cannot see that a whole gene is missing; its probes also read RHCE, a near copy. A VCF does not say it either, because it lists differences at positions, not missing genes. A blood test is needed.",
       "others": "Not read either: Rh C and c (four changes shared with RHD), M and N (GYPA, GYPB and GYPE are almost the same and the readings do not match blood tests), Lewis (several FUT3 positions are needed on the same chromosome, and its antigens are taken up from the plasma and change with age and pregnancy), Vel (a 17-base deletion), Knops and the rare variants that cancel an antigen (Kidd or Kell null, Fyx…). Not finding a rare antigen does not mean you do not have it."
+    }
+  },
+  "haplo_aadr": {
+    "old_report": "This analysis is older than this tab or than the installation of the database: press “Analyse” to fill it.",
+    "provisional": "Provisional criterion of the program, not of the AADR: Fiable (reliable), the same branch as yours or one below it; Con dudas (doubtful), the shared branch is 3 levels or fewer above yours on the Y tree (2 on the mitochondrial one); Poco fiable (unreliable), you only share a thicker branch, down to your main branch. One level lower when the AADR flags the sample as critical, when their haplogroup could only be placed approximately or when your own haplogroup is unreliable.",
+    "summary": "{{line}}: your haplogroup is {{hg}}. Of {{with}} ancient people of the AADR with a haplogroup on this line, {{found}} share your branch or a close one, up to {{limit}} at most.",
+    "unplaced_one": "{{count}} has a haplogroup name the installed tree does not have and could not be compared.",
+    "unplaced_other": "{{count}} have a haplogroup name the installed tree does not have and could not be compared.",
+    "no_line": "{{line}}: your file gives no haplogroup on this line (see its tab), so there is nobody to compare with.",
+    "no_line_female": "{{line}}: women have no Y chromosome; only the mother's line is compared.",
+    "level_good": "Their branch is yours or lies below it: they carry your whole line as far as your file reads it.",
+    "level_fair": "The branch you share is very close to yours (3 levels or fewer on the Y tree, 2 on the mitochondrial one), or their data stop a little above your branch.",
+    "level_poor": "You only share a thicker branch, down to your main branch: the common ancestor is much older.",
+    "cut": "{{line}}: the {{shown}} closest of {{total}} are shown.",
+    "globe_caption": "Each dot, an ancient person; the closer their branch to yours, the bigger. Press one to see their card.",
+    "approximate_tag": "Placed approximately",
+    "headline_same": "Their branch is yours: {{branch}}.",
+    "headline_below": "Their branch, {{branch}}, lies below yours: they carry your whole line and something more.",
+    "headline_above_one": "Their data reach {{branch}}, {{count}} level above your branch: you may share it, but it is not known.",
+    "headline_above_other": "Their data reach {{branch}}, {{count}} levels above your branch: you may share it, but it is not known.",
+    "headline_sister_one": "You share {{shared}}, {{count}} level above your branch; then their line goes on through {{branch}}.",
+    "headline_sister_other": "You share {{shared}}, {{count}} levels above your branch; then their line goes on through {{branch}}.",
+    "field_hg": "Haplogroup in the AADR",
+    "field_manual": "Called by hand",
+    "field_branch": "Their branch on the tree",
+    "field_shared": "Branch you share",
+    "field_mt_coverage": "Mitochondrial coverage",
+    "col_line": "Line",
+    "col_place": "Place",
+    "col_date": "Date",
+    "col_period": "Period and culture",
+    "coverage": "Ancient people (AADR): your haplogroup is compared with the one the AADR gives each ancient person, once per person, on the tree you have installed. Ancient haplogroups often stop at higher branches than present-day ones, because fewer positions are read. Finding nobody does not mean your lineage did not exist: there are only the published ancient genomes, and some regions of the world have many more than others.",
+    "reason": {
+      "same": "Their haplogroup is exactly your branch.",
+      "below": "Their branch hangs from yours: they share your whole line.",
+      "above": "Their data only reach a branch of your line above yours: it is not known whether they would go down to your branch.",
+      "sister": "Your lines split at {{shared}}.",
+      "shared_major": "You only share a thick branch of your line.",
+      "quality_critical": "The AADR flags this sample with a critical quality warning: one level lower.",
+      "quality_questionable": "The AADR flags this sample as questionable or provisional.",
+      "approximate": "Their haplogroup could only be placed approximately on the installed tree (a name it does not have, or a SNP repeated in several branches): one level lower.",
+      "your_line_poor": "Your own haplogroup on this line is unreliable: one level lower.",
+      "manual_differs": "The AADR also gives a call made by hand that differs from the automatic one."
     }
   }
 }

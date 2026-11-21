@@ -985,3 +985,6 @@ function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: S
     </div>
   );
 }
+
+// Shared with the AADR tab of Haplogroups (same dates, countries, cultures and colours).
+export { calendar, useCountryName, cultureLabel, PERIOD_COLOURS };
