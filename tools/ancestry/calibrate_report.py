@@ -76,10 +76,11 @@ def new_class(r):
     level = 0
     if m < 3000:
         level = 2
+    good = 0.50 if r["scale"] == "countries" else 0.40
     if q < 0.30:
         level = 2
     else:
-        if q < 0.40:
+        if q < good:
             level = max(level, 1)
         if r["relw"] > 0.5:
             level = max(level, 1)

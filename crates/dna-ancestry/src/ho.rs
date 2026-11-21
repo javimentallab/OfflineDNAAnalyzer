@@ -440,7 +440,7 @@ fn countries(comps: &[Component], jack: &Option<admix::Jackknife>, m: usize, t: 
             let low = (share - 1.96 * se).max(0.0);
             let high = (share + 1.96 * se).min(1.0);
             let samples: u32 = members.iter().map(|&i| comps[i].samples).sum();
-            let (reliability, reasons) = crate::component_reliability(share, se, low, samples, m, false);
+            let (reliability, reasons) = crate::component_reliability(share, se, low, samples, m, false, true);
             let d = t.def(&iso);
             Country {
                 code: iso.clone(),

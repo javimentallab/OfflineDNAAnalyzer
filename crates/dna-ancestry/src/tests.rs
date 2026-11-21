@@ -109,14 +109,17 @@ fn deduced_positions_only_fill_gaps() {
 #[test]
 fn reliability_of_a_component() {
     // Measured levels: 40 % with a narrow interval, 30 %, and under 30 %.
-    assert_eq!(component_reliability(0.6, 0.02, 0.56, 100, 50_000, false).0, Reliability::Good);
-    assert_eq!(component_reliability(0.4, 0.05, 0.30, 100, 50_000, false).0, Reliability::Good);
-    assert_eq!(component_reliability(0.35, 0.03, 0.29, 100, 50_000, false), (Reliability::Fair, vec!["minor_share"]));
-    assert_eq!(component_reliability(0.06, 0.01, 0.04, 100, 50_000, false).1, vec!["small_share"]);
-    assert_eq!(component_reliability(0.5, 0.15, 0.2, 100, 50_000, false), (Reliability::Fair, vec!["wide_interval"]));
-    assert_eq!(component_reliability(0.3, 0.1, 0.1, 100, 50_000, false).1, vec!["minor_share", "wide_interval"]);
-    assert_eq!(component_reliability(0.05, 0.03, 0.0, 100, 50_000, false).1, vec!["small_share", "touches_zero"]);
-    assert_eq!(component_reliability(0.01, 0.001, 0.008, 100, 50_000, false).0, Reliability::Poor);
-    assert_eq!(component_reliability(0.6, 0.02, 0.56, 100, 1_000, false).0, Reliability::Poor);
-    assert_eq!(component_reliability(0.6, 0.02, 0.56, 3, 50_000, false).0, Reliability::Fair);
+    assert_eq!(component_reliability(0.6, 0.02, 0.56, 100, 50_000, false, false).0, Reliability::Good);
+    assert_eq!(component_reliability(0.4, 0.05, 0.30, 100, 50_000, false, false).0, Reliability::Good);
+    assert_eq!(component_reliability(0.35, 0.03, 0.29, 100, 50_000, false, false), (Reliability::Fair, vec!["minor_share"]));
+    assert_eq!(component_reliability(0.06, 0.01, 0.04, 100, 50_000, false, false).1, vec!["small_share"]);
+    assert_eq!(component_reliability(0.5, 0.15, 0.2, 100, 50_000, false, false), (Reliability::Fair, vec!["wide_interval"]));
+    assert_eq!(component_reliability(0.3, 0.1, 0.1, 100, 50_000, false, false).1, vec!["minor_share", "wide_interval"]);
+    assert_eq!(component_reliability(0.05, 0.03, 0.0, 100, 50_000, false, false).1, vec!["small_share", "touches_zero"]);
+    assert_eq!(component_reliability(0.01, 0.001, 0.008, 100, 50_000, false, false).0, Reliability::Poor);
+    assert_eq!(component_reliability(0.6, 0.02, 0.56, 100, 1_000, false, false).0, Reliability::Poor);
+    assert_eq!(component_reliability(0.6, 0.02, 0.56, 3, 50_000, false, false).0, Reliability::Fair);
+    // By country (`fine`) a reliable component needs 50 %.
+    assert_eq!(component_reliability(0.45, 0.04, 0.37, 100, 50_000, false, true), (Reliability::Fair, vec!["minor_share"]));
+    assert_eq!(component_reliability(0.5, 0.05, 0.4, 100, 50_000, false, true).0, Reliability::Good);
 }
