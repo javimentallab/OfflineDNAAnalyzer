@@ -39,6 +39,10 @@ pub struct CrossStats {
     pub no_chain: u64,
     /// Left out: the reference does not fit this build.
     pub reference_mismatch: u64,
+    /// Left out: the reference changed and ClinVar's classification is conflicting. The
+    /// variant allele is this build's reference, so almost everyone carries it (F5
+    /// VariationID 226007 on GRCh38): a disputed entry would show up for nearly every file.
+    pub reference_changed_conflicting: u64,
 }
 
 impl CrossStats {
@@ -181,6 +185,10 @@ impl Other {
             } else if same_start(own, &e.reference) {
                 st.added_checked += 1;
             } else if snv && same_start(own, &e.alt) {
+                if e.sig.to_ascii_lowercase().starts_with("conflicting") {
+                    st.reference_changed_conflicting += 1;
+                    continue;
+                }
                 st.added_reference_changed += 1;
             } else {
                 st.reference_mismatch += 1;
@@ -223,7 +231,8 @@ mod tests {
         );
         // Other file (GRCh38, +100 inside the block): 11 again; 12 fits the reference at
         // 1050; 13 has the GRCh37 reference as its variant allele (1060: G); 14 does not fit
-        // (1070 is T); 15 has no entry of its own there; 16 falls outside the chain; MT as is.
+        // (1070 is T); 15 has no entry of its own there; 16 falls outside the chain; MT as is;
+        // 19 has the GRCh37 reference as its variant allele (1070: T) but is conflicting: out.
         let other = format!(
             "{}1\t1100\t11\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter;GENEINFO=AAA:1;RS=111\n\
 1\t1150\t12\tC\tG\t.\t.\tCLNSIG=Likely_pathogenic;CLNREVSTAT=criteria_provided,_single_submitter;GENEINFO=BBB:2;RS=222\n\
@@ -232,6 +241,7 @@ mod tests {
 1\t1180\t15\tCA\tC\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter\n\
 1\t5000\t16\tC\tT\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter\n\
 1\t1190\t17\tC\tT\t.\t.\tCLNSIG=Benign;CLNREVSTAT=criteria_provided,_single_submitter\n\
+1\t1170\t19\tC\tT\t.\t.\tCLNSIG=Conflicting_classifications_of_pathogenicity;CLNSIGCONF=Pathogenic(2)|Benign(3);CLNREVSTAT=criteria_provided,_conflicting_classifications;GENEINFO=F5:2153\n\
 MT\t1555\t18\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter;GENEINFO=MT-RNR1:1;RS=267606617\n",
             head("GRCh38")
         );
@@ -267,7 +277,7 @@ MT\t1555\t18\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single
         let stats: String = c.query_row("SELECT value FROM meta WHERE key='lifted_stats'", [], |r| r.get(0)).unwrap();
         assert_eq!(
             stats,
-            "CrossStats { other_entries: 7, in_own: 1, added_checked: 1, added_reference_changed: 1, added_by_chain: 2, no_chain: 1, reference_mismatch: 1 }"
+            "CrossStats { other_entries: 8, in_own: 1, added_checked: 1, added_reference_changed: 1, added_by_chain: 2, no_chain: 1, reference_mismatch: 1, reference_changed_conflicting: 1 }"
         );
     }
 
