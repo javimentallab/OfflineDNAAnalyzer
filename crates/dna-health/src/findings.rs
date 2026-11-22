@@ -122,6 +122,10 @@ pub struct Finding {
     pub interpretation: Interpretation,
     pub reliability: Reliability,
     pub reasons: Vec<Reason>,
+    /// Taken from the ClinVar file of the other build (`GRCh38` or `GRCh37`), moved to
+    /// this one: ClinVar's file for this build does not have it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lifted_from: Option<String>,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -180,6 +184,8 @@ pub struct ClinVarRow {
     pub consequence: String,
     pub af: Option<f64>,
     pub af_source: Option<&'static str>,
+    /// See `Finding::lifted_from`.
+    pub lifted_from: Option<String>,
 }
 
 pub struct Inheritance {
@@ -440,6 +446,7 @@ pub fn match_rows(
             interpretation,
             reliability,
             reasons,
+            lifted_from: row.lifted_from,
         });
     }
     cov.chip_indel_genes = indel_genes.into_iter().collect();

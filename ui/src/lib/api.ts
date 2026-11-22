@@ -246,6 +246,8 @@ export interface Finding {
   interpretation: Interpretation;
   reliability: Reliability;
   reasons: Reason[];
+  /** Taken from the ClinVar file of the other build ("GRCh38" or "GRCh37"). */
+  lifted_from?: string;
 }
 
 export interface ClassicResult {

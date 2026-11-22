@@ -19,6 +19,7 @@ pub mod liftover;
 pub mod panel;
 pub mod pgs;
 pub mod store;
+pub mod clinvar_cross;
 pub mod clinvar_history;
 pub mod genetic_map;
 pub mod archaic;

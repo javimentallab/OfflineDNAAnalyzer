@@ -29,24 +29,31 @@ pub fn snapshot(old_db: &Path, old_version: &str, new_db: &Path, new_version: &s
     c.execute_batch("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;")?;
     c.execute("ATTACH DATABASE ?1 AS o", params![old_db.display().to_string()])?;
     c.execute("ATTACH DATABASE ?1 AS n", params![new_db.display().to_string()])?;
-    c.execute_batch(
+    // Only ClinVar's own entries for the build: not the ones taken from the other build's
+    // file (`lifted_from`, `clinvar_cross`), which older databases do not have.
+    let own = |schema: &str| -> rusqlite::Result<&'static str> {
+        let lifted = c.prepare(&format!("PRAGMA {schema}.table_info(variant)"))?.query_map([], |r| r.get::<_, String>(1))?.flatten().any(|n| n == "lifted_from");
+        Ok(if lifted { " AND lifted_from IS NULL" } else { "" })
+    };
+    let (own_o, own_n) = (own("o")?, own("n")?);
+    c.execute_batch(&format!(
         "CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
          CREATE TABLE cond(id INTEGER PRIMARY KEY, conditions TEXT, condition_ids TEXT);
-         INSERT INTO cond(conditions, condition_ids) SELECT DISTINCT conditions, condition_ids FROM o.variant;
+         INSERT INTO cond(conditions, condition_ids) SELECT DISTINCT conditions, condition_ids FROM o.variant WHERE 1{own_o};
          CREATE INDEX cond_text ON cond(conditions, condition_ids);
          CREATE TABLE variant(chrom INTEGER NOT NULL, pos INTEGER NOT NULL, ref TEXT NOT NULL, alt TEXT NOT NULL,
              rsid INTEGER, vid INTEGER, sig TEXT NOT NULL, stars INTEGER NOT NULL, genes TEXT, cond INTEGER, af REAL);
          INSERT INTO variant SELECT v.chrom, v.pos, v.ref, v.alt, v.rsid, v.vid, v.sig, v.stars, v.genes, c.id, v.af
-             FROM o.variant v JOIN cond c ON c.conditions IS v.conditions AND c.condition_ids IS v.condition_ids;
+             FROM o.variant v JOIN cond c ON c.conditions IS v.conditions AND c.condition_ids IS v.condition_ids WHERE 1{own_o};
          DROP INDEX cond_text;
          CREATE INDEX variant_pos ON variant(chrom, pos);
          CREATE INDEX variant_rs ON variant(rsid);
-         CREATE TABLE gone(vid INTEGER PRIMARY KEY, sig TEXT NOT NULL, stars INTEGER NOT NULL);",
-    )?;
+         CREATE TABLE gone(vid INTEGER PRIMARY KEY, sig TEXT NOT NULL, stars INTEGER NOT NULL);"
+    ))?;
     c.execute("INSERT INTO meta VALUES('version', ?1), ('next_version', ?2)", params![old_version, new_version])?;
     // Entries of the old version that the new database no longer has.
     let missing: HashSet<i64> = {
-        let mut st = c.prepare("SELECT vid FROM variant WHERE vid IS NOT NULL AND vid NOT IN (SELECT vid FROM n.variant WHERE vid IS NOT NULL)")?;
+        let mut st = c.prepare(&format!("SELECT vid FROM variant WHERE vid IS NOT NULL AND vid NOT IN (SELECT vid FROM n.variant WHERE vid IS NOT NULL{own_n})"))?;
         st.query_map([], |r| r.get::<_, i64>(0))?.collect::<Result<_, _>>()?
     };
     let mut gone: HashMap<i64, (String, i64)> = HashMap::new();

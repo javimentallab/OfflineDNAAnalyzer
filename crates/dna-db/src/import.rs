@@ -161,7 +161,7 @@ pub fn import(
     conn.execute_batch("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA page_size=8192;")?;
     conn.execute_batch("CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);")?;
     let rows = match s.importer {
-        Importer::ClinVar => clinvar(&mut conn, downloaded, on_progress, cancelled)?,
+        Importer::ClinVar => clinvar(&mut conn, all_parts, s.build, on_progress, cancelled)?,
         Importer::ClinGenValidity => clingen_validity(&mut conn, downloaded)?,
         Importer::Orphanet => orphanet(&mut conn, downloaded, cancelled)?,
         Importer::Genes => crate::genes::import_refgene(&mut conn, downloaded)?,
@@ -298,9 +298,142 @@ fn clean(s: &str) -> String {
     s.replace('_', " ")
 }
 
+/// One ClinVar entry as the `variant` table keeps it.
+pub(crate) struct ClinVarEntry {
+    pub chrom: u8,
+    pub pos: u32,
+    pub reference: String,
+    pub alt: String,
+    pub rsid: Option<i64>,
+    pub vid: Option<i64>,
+    pub sig: String,
+    pub sigconf: Option<String>,
+    pub stars: i64,
+    pub revstat: String,
+    pub conditions: String,
+    pub condition_ids: String,
+    pub genes: String,
+    pub consequence: String,
+    pub af: Option<f64>,
+    pub vtype: String,
+    pub hgvs: String,
+}
+
+/// One data line of a ClinVar VCF: chromosome, position, reference, VariationID and, when
+/// its classification is one the database keeps, the whole entry. `None` for lines with no
+/// alternative allele or an unknown chromosome.
+pub(crate) fn clinvar_line(t: &str) -> Option<(u8, u32, &str, Option<i64>, Option<ClinVarEntry>)> {
+    let c: Vec<&str> = t.splitn(8, '\t').collect();
+    if c.len() < 8 || c[4] == "." {
+        return None;
+    }
+    let chrom = Chrom::parse(c[0])?.index();
+    let pos = c[1].parse::<u32>().ok()?;
+    let vid = c[2].parse::<i64>().ok();
+    let mut sig = "";
+    let mut sigconf = "";
+    let mut revstat = "";
+    let mut dn = "";
+    let mut disdb = "";
+    let mut gene = "";
+    let mut mc = "";
+    let mut rs = None;
+    let mut af: Option<f64> = None;
+    let mut vtype = "";
+    let mut hgvs = "";
+    for f in c[7].split(';') {
+        let Some((k, v)) = f.split_once('=') else { continue };
+        match k {
+            "CLNSIG" => sig = v,
+            "CLNSIGCONF" => sigconf = v,
+            "CLNREVSTAT" => revstat = v,
+            "CLNDN" => dn = v,
+            "CLNDISDB" => disdb = v,
+            "GENEINFO" => gene = v,
+            "MC" => mc = v,
+            "RS" => rs = v.split('|').next().and_then(|x| x.parse::<i64>().ok()),
+            "AF_EXAC" | "AF_TGP" | "AF_ESP" => {
+                if let Ok(x) = v.parse::<f64>() {
+                    af = Some(af.map_or(x, |a: f64| a.max(x)));
+                }
+            }
+            "CLNVC" => vtype = v,
+            "CLNHGVS" => hgvs = v,
+            _ => {}
+        }
+    }
+    if !clinvar_keep(sig, sigconf) {
+        return Some((chrom, pos, c[3], vid, None));
+    }
+    // Names and their identifiers (Orphanet, OMIM, MONDO...) go in the same order.
+    let ids: Vec<&str> = disdb.split('|').collect();
+    let mut conditions: Vec<String> = Vec::new();
+    let mut condition_ids: Vec<String> = Vec::new();
+    for (i, d) in dn.split('|').map(clean).enumerate() {
+        if d.is_empty() || d == "not provided" || d == "not specified" {
+            continue;
+        }
+        conditions.push(d);
+        condition_ids.push(ids.get(i).map(|x| x.replace("MONDO:MONDO:", "MONDO:")).unwrap_or_default());
+    }
+    let genes: Vec<&str> = gene.split('|').filter_map(|g| g.split(':').next()).filter(|g| !g.is_empty()).collect();
+    let cons: Vec<&str> = mc.split(',').filter_map(|m| m.split('|').nth(1)).collect();
+    let entry = ClinVarEntry {
+        chrom,
+        pos,
+        reference: c[3].to_string(),
+        alt: c[4].to_string(),
+        rsid: rs,
+        vid,
+        sig: clean(sig),
+        sigconf: (!sigconf.is_empty()).then(|| clean(sigconf)),
+        stars: review_stars(revstat),
+        revstat: clean(revstat),
+        conditions: conditions.join("|"),
+        condition_ids: condition_ids.join("|"),
+        genes: genes.join("|"),
+        consequence: cons.join("|"),
+        af,
+        vtype: clean(vtype),
+        hgvs: hgvs.to_string(),
+    };
+    Some((chrom, pos, c[3], vid, Some(entry)))
+}
+
+pub(crate) const CLINVAR_INSERT: &str = "INSERT INTO variant VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18)";
+
+/// `lifted_from`: the build of the ClinVar file the entry was taken from, when it is not
+/// the database's own (see `clinvar_cross`).
+pub(crate) fn insert_clinvar(ins: &mut rusqlite::Statement, e: &ClinVarEntry, lifted_from: Option<&str>) -> rusqlite::Result<usize> {
+    ins.execute(params![
+        e.chrom,
+        e.pos,
+        e.reference,
+        e.alt,
+        e.rsid,
+        e.vid,
+        e.sig,
+        e.sigconf,
+        e.stars,
+        e.revstat,
+        e.conditions,
+        e.condition_ids,
+        e.genes,
+        e.consequence,
+        e.af,
+        e.vtype,
+        e.hgvs,
+        lifted_from,
+    ])
+}
+
+/// `parts`: the ClinVar VCF of the database's build and, to complete it, the one of the
+/// other build and the UCSC chain from that build to this one (`clinvar_cross`). With the
+/// first part only, just that file.
 fn clinvar(
     conn: &mut Connection,
-    path: &Path,
+    parts: &[std::path::PathBuf],
+    build: Option<&str>,
     on_progress: &mut dyn FnMut(u64),
     cancelled: &dyn Fn() -> bool,
 ) -> Result<u64, ImportError> {
@@ -309,18 +442,20 @@ fn clinvar(
             chrom INTEGER NOT NULL, pos INTEGER NOT NULL, ref TEXT NOT NULL, alt TEXT NOT NULL,
             rsid INTEGER, vid INTEGER, sig TEXT NOT NULL, sigconf TEXT, stars INTEGER NOT NULL,
             revstat TEXT, conditions TEXT, condition_ids TEXT, genes TEXT, consequence TEXT, af REAL,
-            vtype TEXT, hgvs TEXT);",
+            vtype TEXT, hgvs TEXT, lifted_from TEXT);",
     )?;
-    let mut r = BufReader::with_capacity(1 << 20, MultiGzDecoder::new(File::open(path)?));
+    let mut other = match (parts.get(1), parts.get(2)) {
+        (Some(vcf), Some(chain)) => Some(crate::clinvar_cross::Other::load(vcf, chain, build, cancelled)?),
+        _ => None,
+    };
+    let mut r = BufReader::with_capacity(1 << 20, MultiGzDecoder::new(File::open(&parts[0])?));
     let mut line = String::new();
     let mut seen_header = false;
     let mut n = 0u64;
     let mut lines = 0u64;
     let tx = conn.transaction()?;
     {
-        let mut ins = tx.prepare(
-            "INSERT INTO variant VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17)",
-        )?;
+        let mut ins = tx.prepare(CLINVAR_INSERT)?;
         loop {
             line.clear();
             if r.read_line(&mut line)? == 0 {
@@ -343,86 +478,29 @@ fn clinvar(
                     return Err(ImportError::Cancelled);
                 }
             }
-            let c: Vec<&str> = t.splitn(8, '\t').collect();
-            if c.len() < 8 || c[4] == "." {
-                continue;
+            let Some((chrom, pos, reference, vid, entry)) = clinvar_line(t) else { continue };
+            if let Some(o) = other.as_mut() {
+                o.saw_own(chrom, pos, reference, vid);
             }
-            let Some(chrom) = Chrom::parse(c[0]) else { continue };
-            let Ok(pos) = c[1].parse::<u32>() else { continue };
-            let mut sig = "";
-            let mut sigconf = "";
-            let mut revstat = "";
-            let mut dn = "";
-            let mut disdb = "";
-            let mut gene = "";
-            let mut mc = "";
-            let mut rs = None;
-            let mut af: Option<f64> = None;
-            let mut vtype = "";
-            let mut hgvs = "";
-            for f in c[7].split(';') {
-                let Some((k, v)) = f.split_once('=') else { continue };
-                match k {
-                    "CLNSIG" => sig = v,
-                    "CLNSIGCONF" => sigconf = v,
-                    "CLNREVSTAT" => revstat = v,
-                    "CLNDN" => dn = v,
-                    "CLNDISDB" => disdb = v,
-                    "GENEINFO" => gene = v,
-                    "MC" => mc = v,
-                    "RS" => rs = v.split('|').next().and_then(|x| x.parse::<i64>().ok()),
-                    "AF_EXAC" | "AF_TGP" | "AF_ESP" => {
-                        if let Ok(x) = v.parse::<f64>() {
-                            af = Some(af.map_or(x, |a: f64| a.max(x)));
-                        }
-                    }
-                    "CLNVC" => vtype = v,
-                    "CLNHGVS" => hgvs = v,
-                    _ => {}
-                }
+            if let Some(e) = entry {
+                insert_clinvar(&mut ins, &e, None)?;
+                n += 1;
             }
-            if !clinvar_keep(sig, sigconf) {
-                continue;
-            }
-            // Names and their identifiers (Orphanet, OMIM, MONDO...) go in the same order.
-            let ids: Vec<&str> = disdb.split('|').collect();
-            let mut conditions: Vec<String> = Vec::new();
-            let mut condition_ids: Vec<String> = Vec::new();
-            for (i, d) in dn.split('|').map(clean).enumerate() {
-                if d.is_empty() || d == "not provided" || d == "not specified" {
-                    continue;
-                }
-                conditions.push(d);
-                condition_ids.push(ids.get(i).map(|x| x.replace("MONDO:MONDO:", "MONDO:")).unwrap_or_default());
-            }
-            let genes: Vec<&str> = gene.split('|').filter_map(|g| g.split(':').next()).filter(|g| !g.is_empty()).collect();
-            let cons: Vec<&str> = mc.split(',').filter_map(|m| m.split('|').nth(1)).collect();
-            ins.execute(params![
-                chrom.index(),
-                pos,
-                c[3],
-                c[4],
-                rs,
-                c[2].parse::<i64>().ok(),
-                clean(sig),
-                (!sigconf.is_empty()).then(|| clean(sigconf)),
-                review_stars(revstat),
-                clean(revstat),
-                conditions.join("|"),
-                condition_ids.join("|"),
-                genes.join("|"),
-                cons.join("|"),
-                af,
-                clean(vtype),
-                hgvs,
-            ])?;
-            n += 1;
+        }
+        if !seen_header {
+            return Err(ImportError::Format("ClinVar"));
+        }
+        if let Some(o) = other {
+            let from = o.from;
+            let st = o.insert_missing(&mut ins)?;
+            n += st.added();
+            tx.execute(
+                "INSERT INTO meta VALUES('lifted_from', ?1), ('lifted_stats', ?2)",
+                params![from, format!("{st:?}")],
+            )?;
         }
     }
     tx.commit()?;
-    if !seen_header {
-        return Err(ImportError::Format("ClinVar"));
-    }
     conn.execute_batch("CREATE INDEX variant_pos ON variant(chrom, pos); CREATE INDEX variant_rs ON variant(rsid);")?;
     Ok(n)
 }

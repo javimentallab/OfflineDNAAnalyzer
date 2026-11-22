@@ -98,7 +98,9 @@ fn rows(c: &Connection, previous: bool) -> rusqlite::Result<Vec<ClinVarRow>> {
         "SELECT v.chrom, v.pos, v.ref, v.alt, v.rsid, v.vid, v.sig, v.stars, c.conditions, c.condition_ids, v.genes, v.af
          FROM variant v LEFT JOIN cond c ON c.id = v.cond"
     } else {
-        "SELECT chrom, pos, ref, alt, rsid, vid, sig, stars, conditions, condition_ids, genes, af FROM variant"
+        // Only ClinVar's own entries for this build, as in the kept previous version: the ones
+        // taken from the other build's file (`lifted_from`) are not news of this file.
+        "SELECT chrom, pos, ref, alt, rsid, vid, sig, stars, conditions, condition_ids, genes, af FROM variant WHERE lifted_from IS NULL"
     };
     let mut st = c.prepare(sql)?;
     let out = st
@@ -119,6 +121,7 @@ fn rows(c: &Connection, previous: bool) -> rusqlite::Result<Vec<ClinVarRow>> {
                 consequence: String::new(),
                 af: r.get(11)?,
                 af_source: None,
+                lifted_from: None,
             })
         })?
         .collect::<Result<_, _>>()?;

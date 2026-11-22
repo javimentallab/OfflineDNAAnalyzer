@@ -421,6 +421,7 @@ mod tests {
             interpretation: Interpretation::Carrier,
             reliability: rel,
             reasons: vec![],
+            lifted_from: None,
         }
     }
 

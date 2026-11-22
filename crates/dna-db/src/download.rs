@@ -334,7 +334,13 @@ pub async fn files(c: &reqwest::Client, s: &'static Source) -> (Vec<(String, Md5
         }
         Err(e) => (Default::default(), Some(format!("1000 Genomes index: {e}"))),
     };
-    let out = urls.into_iter().map(|u| (u.to_string(), known.get(u).map(|e| Md5::Known(e.md5.clone())).unwrap_or(Md5::None))).collect();
+    // A part that is the main file of a source with a published MD5 (the two ClinVar VCFs
+    // in each ClinVar database) is checked against it.
+    let published = |u: &str| crate::catalog::SOURCES.iter().find(|x| x.url == u).and_then(|x| x.md5_url).map(Md5::Url);
+    let out = urls
+        .into_iter()
+        .map(|u| (u.to_string(), known.get(u).map(|e| Md5::Known(e.md5.clone())).or_else(|| published(u)).unwrap_or(Md5::None)))
+        .collect();
     (out, why)
 }
 

@@ -172,7 +172,7 @@ fn findings_take(f: &mut Vec<Finding>) -> Vec<Finding> {
 /// they are installed (GRCh37).
 pub(crate) fn load_clinvar_rows(conn: &rusqlite::Connection, store: &Store, db_build: Build) -> rusqlite::Result<Vec<ClinVarRow>> {
     let mut st = conn.prepare(
-        "SELECT chrom, pos, ref, alt, rsid, vid, sig, stars, revstat, conditions, condition_ids, genes, consequence, af FROM variant",
+        "SELECT chrom, pos, ref, alt, rsid, vid, sig, stars, revstat, conditions, condition_ids, genes, consequence, af, lifted_from FROM variant",
     )?;
     let rows: Vec<ClinVarRow> = st
         .query_map([], |r| {
@@ -192,6 +192,7 @@ pub(crate) fn load_clinvar_rows(conn: &rusqlite::Connection, store: &Store, db_b
                 consequence: r.get::<_, Option<String>>(12)?.unwrap_or_default(),
                 af: r.get(13)?,
                 af_source: None,
+                lifted_from: r.get(14)?,
             })
         })?
         .collect::<Result<_, _>>()?;
