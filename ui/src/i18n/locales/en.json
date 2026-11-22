@@ -1354,7 +1354,7 @@
     "need_panel": "To analyse with imputation, download the imputation panel in Databases.",
     "imputing": "Deducing positions: chromosome {{done}} of {{total}}…",
     "choose_title": "Choose how to analyse your file.",
-    "choose_normal": "only what your file reads; a few seconds.",
+    "choose_normal": "only what your file reads; from a few seconds to a few minutes, depending on the installed databases and the disk.",
     "choose_imputed_why": "Why use it: your chip reads under a million of the more than ten million positions that vary between people. Nearby variants are inherited in blocks, and in the population those blocks form a few combinations that repeat again and again. Imputation compares your readings with the most common combinations in thousands of reference genomes (1000 Genomes) and, where one fits, predicts what you have at the positions the chip did not read. That brings results the normal analysis cannot see. It is very accurate for common variants and poor for rare ones, so everything deduced is tagged “Deduced” and goes to “Unreliable”.",
     "new_bases": "Installed since the last analysis: {{list}}. Press “Analyse” to include them.",
     "need_file": "Open your DNA file first.",
@@ -3935,7 +3935,7 @@
   },
   "haplo_aadr": {
     "old_report": "This analysis is older than this tab or than the installation of the database: press “Analyse” to fill it.",
-    "provisional": "Provisional criterion of the program, not of the AADR: Fiable (reliable), the same branch as yours or one below it; Con dudas (doubtful), the shared branch is 3 levels or fewer above yours on the Y tree (2 on the mitochondrial one); Poco fiable (unreliable), you only share a thicker branch, down to your main branch. One level lower when the AADR flags the sample as critical, when their haplogroup could only be placed approximately or when your own haplogroup is unreliable.",
+    "provisional": "Criterion of the program, not of the AADR: Fiable (reliable), the same branch as yours or one below it; Con dudas (doubtful), the shared branch is 3 levels or fewer above yours on the Y tree (2 on the mitochondrial one); Poco fiable (unreliable), you only share a thicker branch, down to your main branch. One level lower when the AADR flags the sample as critical, when their haplogroup could only be placed approximately or when your own haplogroup is unreliable.",
     "summary": "{{line}}: your haplogroup is {{hg}}. Of {{with}} ancient people of the AADR with a haplogroup on this line, {{found}} share your branch or a close one, up to {{limit}} at most.",
     "unplaced_one": "{{count}} has a haplogroup name the installed tree does not have and could not be compared.",
     "unplaced_other": "{{count}} have a haplogroup name the installed tree does not have and could not be compared.",
@@ -4001,7 +4001,7 @@
     "level_good": "People in your own branch or in a branch below it.",
     "level_fair": "People in a neighbouring branch: their line parts from yours a few branches up (or the study placed them only on a branch just above yours).",
     "level_poor": "People who share only your main branch: their line parted from yours much earlier.",
-    "provisional": "Provisional scale: Reliable, the same branch or below; Uncertain, up to two branches above yours in PhyloTree and three in YFull; Unreliable, up to your main branch.",
+    "provisional": "Reliability scale: Reliable, the same branch or below; Uncertain, up to two branches above yours in PhyloTree and three in YFull; Unreliable, up to your main branch.",
     "cov": "1000 Genomes: {{mt}} people with a mitochondrial sequence and {{y}} men with a Y haplogroup.",
     "cov_y_placed": "Of the Y chromosomes, {{coarse}} men could be placed only by the letter of their haplogroup and {{unplaced}} could not be placed on the YFull tree.",
     "cov_limits": "About a hundred people per population (about fifty men for the Y): a rare branch may be missing from a population where it exists."

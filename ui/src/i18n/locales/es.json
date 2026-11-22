@@ -1354,7 +1354,7 @@
     "need_panel": "Para analizar con imputación, descarga el panel de imputación en Bases de datos.",
     "imputing": "Deduciendo posiciones: cromosoma {{done}} de {{total}}…",
     "choose_title": "Elige cómo analizar tu fichero.",
-    "choose_normal": "solo lo que lee tu fichero; unos segundos.",
+    "choose_normal": "solo lo que lee tu fichero; de unos segundos a unos minutos, según las bases instaladas y el disco.",
     "choose_imputed_why": "Por qué usarlo: tu chip lee menos de un millón de posiciones de las más de diez millones que varían entre personas. Las variantes cercanas se heredan en bloques, y en la población esos bloques forman unas pocas combinaciones muy repetidas. La imputación compara tus lecturas con las combinaciones más comunes de miles de genomas de referencia (1000 Genomes) y, donde encaja una, predice qué tienes en las posiciones que el chip no leyó. Así salen resultados que el análisis normal no puede ver. Acierta mucho con las variantes comunes y poco con las raras: por eso todo lo deducido va marcado «Deducido» y en «Poco fiable».",
     "new_bases": "Instaladas desde el último análisis: {{list}}. Pulsa «Analizar» para incluirlas.",
     "need_file": "Abre primero tu fichero de ADN.",
@@ -3935,7 +3935,7 @@
   },
   "haplo_aadr": {
     "old_report": "Este análisis es anterior a esta pestaña o a la instalación de la base: pulsa «Analizar» para rellenarla.",
-    "provisional": "Criterio provisional del programa, no de la AADR: Fiable, la misma rama que la tuya o una por debajo; Con dudas, la rama compartida está 3 niveles o menos por encima de la tuya en el árbol del cromosoma Y (2 en el mitocondrial); Poco fiable, solo compartís una rama más gruesa, hasta tu rama principal. Un nivel menos si la AADR marca la muestra como crítica, si su haplogrupo solo se ha podido situar de forma aproximada o si tu propio haplogrupo es poco fiable.",
+    "provisional": "Criterio del programa, no de la AADR: Fiable, la misma rama que la tuya o una por debajo; Con dudas, la rama compartida está 3 niveles o menos por encima de la tuya en el árbol del cromosoma Y (2 en el mitocondrial); Poco fiable, solo compartís una rama más gruesa, hasta tu rama principal. Un nivel menos si la AADR marca la muestra como crítica, si su haplogrupo solo se ha podido situar de forma aproximada o si tu propio haplogrupo es poco fiable.",
     "summary": "{{line}}: tu haplogrupo es {{hg}}. De {{with}} personas antiguas de la AADR con haplogrupo de esta línea, {{found}} comparten tu rama o una cercana, como mucho hasta {{limit}}.",
     "unplaced_one": "{{count}} tiene un nombre de haplogrupo que el árbol instalado no tiene y no se ha podido comparar.",
     "unplaced_other": "{{count}} tienen un nombre de haplogrupo que el árbol instalado no tiene y no se han podido comparar.",
@@ -4001,7 +4001,7 @@
     "level_good": "Personas en tu misma rama o en una rama por debajo de ella.",
     "level_fair": "Personas en una rama vecina: su línea se separa de la tuya pocas ramas por encima (o el estudio solo las situó en una rama justo por encima de la tuya).",
     "level_poor": "Personas que solo comparten tu rama principal: su línea se separó de la tuya mucho antes.",
-    "provisional": "Reparto provisional: Fiable, la misma rama o por debajo; Con dudas, hasta dos ramas por encima de la tuya en PhyloTree y tres en YFull; Poco fiable, hasta tu rama principal.",
+    "provisional": "Reparto de la fiabilidad: Fiable, la misma rama o por debajo; Con dudas, hasta dos ramas por encima de la tuya en PhyloTree y tres en YFull; Poco fiable, hasta tu rama principal.",
     "cov": "1000 Genomes: {{mt}} personas con secuencia mitocondrial y {{y}} hombres con haplogrupo del Y.",
     "cov_y_placed": "Del cromosoma Y, {{coarse}} hombres solo se han podido situar por la letra de su haplogrupo y {{unplaced}} no se han podido situar en el árbol de YFull.",
     "cov_limits": "Unas cien personas por población (unos cincuenta hombres para el Y): una rama rara puede faltar en una población donde existe."
