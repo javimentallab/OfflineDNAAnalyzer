@@ -99,8 +99,7 @@ pub async fn latest_version(c: &reqwest::Client, s: &Source) -> Result<String, D
         }
         VersionProbe::TextFile(url) => {
             let text = c.get(url).send().await?.error_for_status()?.text().await?;
-            let v = text.trim();
-            Ok(if v.is_empty() || v.len() > 40 { crate::import::today() } else { v.to_string() })
+            Ok(text_file_version(&text))
         }
         VersionProbe::Dataverse => Ok(dataverse_release(c, s).await?.0),
         VersionProbe::NewestInColumn(column) => {
@@ -169,6 +168,17 @@ pub fn newest_xml_date(text: &str, tag: &str) -> Option<String> {
         rest = &rest[j..];
     }
     newest.map(str::to_string)
+}
+
+/// The version in a small text file: the whole text (`14.06.0`), or the `# version:` line of
+/// a header (IPD-IMGT/HLA's `release_version.txt`: `3.66.0`, the same the import keeps from
+/// its files, so an installed release is not offered again as new).
+pub fn text_file_version(text: &str) -> String {
+    if let Some(v) = crate::imgt_hla::release(text).filter(|v| !v.is_empty()) {
+        return v;
+    }
+    let v = text.trim();
+    if v.is_empty() || v.len() > 40 { crate::import::today() } else { v.to_string() }
 }
 
 /// `2026-02-16 (b8a74c1)` from the GitHub answer to `commits?path=...&per_page=1`: the day
@@ -696,6 +706,11 @@ mod tests {
     use super::*;
     #[test]
     fn version_texts() {
+        assert_eq!(text_file_version("14.06.0\n"), "14.06.0");
+        assert_eq!(
+            text_file_version("# file: release_version.txt\n# date: 2026-10-14\n# version: IPD-IMGT/HLA 3.66.0\n# author: IPD Team\n"),
+            "3.66.0"
+        );
         assert_eq!(
             date_in_md5_line("a4971520f2c31e7b15cdffa06ec6c2ac  /x/vcf_GRCh37/clinvar_20261108.vcf.gz").as_deref(),
             Some("2026-11-08")

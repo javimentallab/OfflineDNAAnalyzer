@@ -535,7 +535,9 @@ pub const SOURCES: &[Source] = &[
         approx_download_mb: 81,
         approx_disk_mb: 16,
         importer: Importer::ImgtHla,
-        probe: VersionProbe::GitHubCommit("https://api.github.com/repos/ANHIG/IMGTHLA/commits?path=release_version.txt&per_page=1"),
+        // The release (`3.66.0`) as the import keeps it from the files' headers; the date of
+        // the last commit never matched it, so the installed release always looked old.
+        probe: VersionProbe::TextFile("https://raw.githubusercontent.com/ANHIG/IMGTHLA/Latest/release_version.txt"),
         required: false,
         build: None,
         language: None,
