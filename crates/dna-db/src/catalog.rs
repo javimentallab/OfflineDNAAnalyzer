@@ -123,7 +123,9 @@ impl Importer {
     pub fn schema(self) -> u32 {
         match self {
             // 3: completed with the entries only the other build's file has (`lifted_from`).
-            Importer::ClinVar => 3,
+            // 4: also those its own file has without an alternative allele (seven of CYP2D6
+            // on GRCh38).
+            Importer::ClinVar => 4,
             Importer::ClinGenValidity => 1,
             Importer::Orphanet => 1,
             Importer::Genes => 1,
@@ -894,6 +896,20 @@ const CLINVAR38_VCF: &str = "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38
 const CLINVAR37_PARTS: &[&str] = &[CLINVAR37_VCF, CLINVAR38_VCF, "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/hg38ToHg19.over.chain.gz"];
 const CLINVAR38_PARTS: &[&str] = &[CLINVAR38_VCF, CLINVAR37_VCF, "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz"];
 
+/// Big files that several databases download: one download serves them all (see
+/// `Store::download_dest`). Each ClinVar VCF is needed by both ClinVar databases.
+const SHARED_DOWNLOADS: &[&str] = &[CLINVAR37_VCF, CLINVAR38_VCF];
+
+/// `url` is downloaded once for every database that needs it.
+pub fn shared_download(url: &str) -> bool {
+    SHARED_DOWNLOADS.contains(&url)
+}
+
+/// The files of a source in download order: its parts, or its only file.
+pub fn files_of(s: &Source) -> Vec<&'static str> {
+    if s.parts.is_empty() { vec![s.url] } else { s.parts.to_vec() }
+}
+
 /// ClinGen Actionability summaries of consensus assertions: adults, then children and
 /// adolescents (order used by the importer, see `actionability`).
 const ACTIONABILITY_PARTS: &[&str] = &[
@@ -1378,5 +1394,16 @@ mod tests {
         v.sort();
         v.dedup();
         assert_eq!(v.len(), 84);
+    }
+
+    #[test]
+    fn shared_downloads_are_needed_twice() {
+        // Each one is a file of at least two databases, all of them with the ClinVar
+        // importer: the only one that leaves shared files to `Store::release_shared`.
+        for u in super::SHARED_DOWNLOADS {
+            let users: Vec<_> = super::SOURCES.iter().filter(|s| super::files_of(s).contains(u)).collect();
+            assert!(users.len() >= 2, "{u}");
+            assert!(users.iter().all(|s| s.importer == super::Importer::ClinVar), "{u}");
+        }
     }
 }

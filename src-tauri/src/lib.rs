@@ -371,17 +371,12 @@ async fn run_install(app: &AppHandle, store: &Store, src: &'static dna_db::Sourc
     // when it is known (published next to it, or in the 1000 Genomes index).
     let (urls, _no_index) = download::files(&c, src).await;
     let total_estimate = src.approx_download_mb as u64 * 1_000_000;
-    let dests: Vec<PathBuf> = (0..urls.len())
-        .map(|n| if src.parts.is_empty() { store.download_path(src.id) } else { store.download_part_path(src.id, n) })
-        .collect();
     // A finished download (renamed only after it completed and passed its checks) is not
     // fetched again, only the processing is repeated. One left by an earlier run is checked
-    // again first, and downloaded again if it is damaged.
+    // again first, and downloaded again if it is damaged. A file another database also
+    // needs (the ClinVar VCFs) is downloaded once for both (`Store::download_dest`).
     let _ = app.emit("base-progress", BaseProgress { id: id.clone(), phase: "download", done: 0, total: None, error: None });
-    let earlier: Vec<_> = dests.iter().zip(&urls).map(|(d, (u, m))| (d.clone(), u.as_str(), m.clone())).collect();
-    for (n, _why) in download::damaged(&earlier).await {
-        let _ = std::fs::remove_file(&dests[n]);
-    }
+    let (dests, _deleted) = download::prepare(&c, store, src, &urls).await.map_err(|e| UiError::new("disk", e))?;
     let mut finished = 0u64;
     let several = !src.parts.is_empty();
     for (n, (url, md5)) in urls.iter().enumerate() {

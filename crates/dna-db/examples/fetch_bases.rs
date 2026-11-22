@@ -61,16 +61,22 @@ async fn run(store: Store, id: String) {
         log(&store, &format!("{id}: MD5 of {with_md5} of {} files known (1000 Genomes index or Dataverse)", urls.len()));
     }
     let total = src.approx_download_mb as u64 * 1_000_000;
-    let dests: Vec<_> = (0..urls.len())
-        .map(|n| if src.parts.is_empty() { store.download_path(&id) } else { store.download_part_path(&id, n) })
-        .collect();
-    // Parts finished in an earlier run: a damaged one is downloaded again.
+    // Parts finished in an earlier run: a damaged one is downloaded again. A file another
+    // database also needs (the ClinVar VCFs) is downloaded once for both.
     phase(&store, &id, "download", None);
-    let earlier: Vec<_> = dests.iter().zip(&urls).map(|(d, (u, m))| (d.clone(), u.as_str(), m.clone())).collect();
-    for (n, why) in download::damaged(&earlier).await {
-        log(&store, &format!("{id}: part {} of {} was damaged ({why}), downloading it again", n + 1, urls.len()));
-        let _ = std::fs::remove_file(&dests[n]);
-    }
+    let dests = match download::prepare(&c, &store, src, &urls).await {
+        Ok((dests, deleted)) => {
+            for (n, why) in deleted {
+                log(&store, &format!("{id}: part {} of {} was not usable ({why}), downloading it again", n + 1, urls.len()));
+            }
+            dests
+        }
+        Err(e) => {
+            log(&store, &format!("{id}: {e}"));
+            phase(&store, &id, "error", Some(e.to_string()));
+            return;
+        }
+    };
     let mut finished = 0u64;
     for (n, (url, md5)) in urls.iter().enumerate() {
         let dest = dests[n].clone();

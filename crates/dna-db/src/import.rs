@@ -210,9 +210,11 @@ pub fn import(
         schema: s.importer.schema(),
     };
     store.mark_installed(s.id, info.clone())?;
-    for f in all_parts {
+    // A file shared with other databases (the ClinVar VCFs) stays while another one needs it.
+    for f in all_parts.iter().filter(|f| !store.is_shared_dest(s, f)) {
         let _ = std::fs::remove_file(f);
     }
+    store.release_shared(s);
     Ok(info)
 }
 
@@ -401,6 +403,16 @@ pub(crate) fn clinvar_line(t: &str) -> Option<(u8, u32, &str, Option<i64>, Optio
     Some((chrom, pos, c[3], vid, Some(entry)))
 }
 
+/// A ClinVar line without an alternative allele (`ALT` is `.`): its variant allele is the
+/// reference of the file's build. Chromosome, position, reference and VariationID.
+fn clinvar_reference_line(t: &str) -> Option<(u8, u32, &str, Option<i64>)> {
+    let c: Vec<&str> = t.splitn(6, '\t').collect();
+    if c.len() < 6 || c[4] != "." {
+        return None;
+    }
+    Some((Chrom::parse(c[0])?.index(), c[1].parse().ok()?, c[3], c[2].parse().ok()))
+}
+
 pub(crate) const CLINVAR_INSERT: &str = "INSERT INTO variant VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18)";
 
 /// `lifted_from`: the build of the ClinVar file the entry was taken from, when it is not
@@ -479,7 +491,12 @@ fn clinvar(
                     return Err(ImportError::Cancelled);
                 }
             }
-            let Some((chrom, pos, reference, vid, entry)) = clinvar_line(t) else { continue };
+            let Some((chrom, pos, reference, vid, entry)) = clinvar_line(t) else {
+                if let (Some(o), Some((chrom, pos, reference, vid))) = (other.as_mut(), clinvar_reference_line(t)) {
+                    o.saw_own_reference(chrom, pos, reference, vid);
+                }
+                continue;
+            };
             if let Some(o) = other.as_mut() {
                 o.saw_own(chrom, pos, reference, vid);
             }

@@ -141,11 +141,52 @@ impl Store {
 
     /// Where the download is written: in the database's own folder when it has one.
     pub fn download_path(&self, id: &str) -> PathBuf {
+        self.download_dir(id).join(format!("{id}.download"))
+    }
+
+    /// Folder of the downloads of a database: its own folder when it has one.
+    fn download_dir(&self, id: &str) -> PathBuf {
         if self.has_own_folder(id) {
-            self.base_dir(id).join(format!("{id}.download"))
+            self.base_dir(id)
         } else {
-            self.root.join("downloads").join(format!("{id}.download"))
+            self.root.join("downloads")
         }
+    }
+
+    /// Where file `n` of the download of `s` is written (see `catalog::files_of`). A file
+    /// that several databases need (`catalog::shared_download`: each ClinVar VCF, needed by
+    /// both ClinVar databases) has the same name for all of them, so the databases whose
+    /// downloads go to the same folder download it once. A database in a folder of its own
+    /// on another disk gets its own copy there. While a database needs it, a note of its own
+    /// next to it (`claim_shared`) keeps it from being deleted when another one finishes.
+    pub fn download_dest(&self, s: &Source, n: usize) -> PathBuf {
+        match catalog::files_of(s).get(n) {
+            Some(url) if catalog::shared_download(url) => self.download_dir(s.id).join(format!("{}.download", shared_name(url))),
+            _ if s.parts.is_empty() => self.download_path(s.id),
+            _ => self.download_part_path(s.id, n),
+        }
+    }
+
+    /// `path` is a download that `s` may share with other databases.
+    pub fn is_shared_dest(&self, s: &Source, path: &Path) -> bool {
+        catalog::files_of(s).iter().enumerate().any(|(n, u)| catalog::shared_download(u) && self.download_dest(s, n) == path)
+    }
+
+    /// Note that `s` needs its shared downloads (see `download_dest`) until it is installed
+    /// or removed (`release_shared`). Call it before looking at what is already downloaded.
+    pub fn claim_shared(&self, s: &Source) -> std::io::Result<()> {
+        let dir = self.download_dir(s.id);
+        for url in catalog::files_of(s).into_iter().filter(|u| catalog::shared_download(u)) {
+            std::fs::create_dir_all(&dir)?;
+            std::fs::write(dir.join(format!("{}.{}.want", shared_name(url), s.id)), b"")?;
+        }
+        Ok(())
+    }
+
+    /// `s` no longer needs its shared downloads: each one is deleted (with its unfinished
+    /// part) when no other database has noted that it needs it.
+    pub fn release_shared(&self, s: &Source) {
+        release_shared_in(&self.download_dir(s.id), s);
     }
 
     fn manifest_path(&self) -> PathBuf {
@@ -189,6 +230,7 @@ impl Store {
             }
         }
         if let Some(s) = catalog::source(id) {
+            self.release_shared(s);
             for n in 0..s.parts.len() {
                 let dl = self.download_part_path(id, n);
                 for p in [dl.clone(), dl.with_extension("part"), dl.with_extension("partinfo")] {
@@ -232,6 +274,11 @@ impl Store {
         self.save(&m)?;
         let new_dl = self.download_path(id);
         if old_dl != new_dl {
+            // Shared downloads stay where they are, for the other databases of that folder;
+            // this one no longer counts on them there.
+            if let (Some(s), Some(old_dir)) = (catalog::source(id), old_dl.parent()) {
+                release_shared_in(old_dir, s);
+            }
             // The unfinished download, with the note of which file it comes from.
             for ext in ["part", "partinfo"] {
                 let (a, b) = (old_dl.with_extension(ext), new_dl.with_extension(ext));
@@ -312,6 +359,41 @@ impl Store {
     }
 }
 
+/// Name of a shared download (without extension): the end of its address, and a short hash
+/// of the whole address so that two files with the same name (both ClinVar VCFs are
+/// `clinvar.vcf.gz`) do not mix.
+fn shared_name(url: &str) -> String {
+    use md5::{Digest, Md5};
+    let hash: String = Md5::digest(url.as_bytes()).iter().take(4).map(|b| format!("{b:02x}")).collect();
+    let last: String = url
+        .rsplit('/')
+        .next()
+        .unwrap_or("")
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() || c == '.' || c == '_' || c == '-' { c } else { '_' })
+        .collect();
+    format!("shared-{hash}-{last}")
+}
+
+/// See `Store::release_shared`; `dir` is the folder of the database's downloads.
+fn release_shared_in(dir: &Path, s: &Source) {
+    for url in catalog::files_of(s).into_iter().filter(|u| catalog::shared_download(u)) {
+        let name = shared_name(url);
+        let _ = std::fs::remove_file(dir.join(format!("{name}.{}.want", s.id)));
+        let others = std::fs::read_dir(dir).into_iter().flatten().flatten().any(|e| {
+            let f = e.file_name();
+            let f = f.to_string_lossy();
+            f.starts_with(&format!("{name}.")) && f.ends_with(".want")
+        });
+        if !others {
+            let dl = dir.join(format!("{name}.download"));
+            for p in [dl.with_extension("part"), dl.with_extension("partinfo"), dl] {
+                let _ = std::fs::remove_file(p);
+            }
+        }
+    }
+}
+
 /// Rename, or copy and delete when the folders are on different disks. Works for
 /// folders too (the imputation panel).
 fn move_file(from: &Path, to: &Path) -> std::io::Result<()> {
@@ -358,5 +440,35 @@ mod tests {
         // Back to the default folder.
         store.set_folder(id, None).unwrap();
         assert!(store.data_path(id).exists());
+    }
+
+    #[test]
+    fn shared_downloads_by_folder() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path().join("data")).unwrap();
+        let (a, b) = (catalog::source("clinvar_grch37").unwrap(), catalog::source("clinvar_grch38").unwrap());
+        // Same folder: each VCF has one name for both; the chains are their own.
+        assert_eq!(store.download_dest(a, 0), store.download_dest(b, 1));
+        assert_eq!(store.download_dest(a, 1), store.download_dest(b, 0));
+        assert_ne!(store.download_dest(a, 0), store.download_dest(a, 1));
+        assert_eq!(store.download_dest(a, 2), store.download_part_path(a.id, 2));
+        assert!(store.is_shared_dest(a, &store.download_dest(a, 1)) && !store.is_shared_dest(a, &store.download_dest(a, 2)));
+        let other = catalog::source("clingen_validity").unwrap();
+        assert_eq!(store.download_dest(other, 0), store.download_path(other.id));
+        // Both need the GRCh37 VCF; it goes when neither does.
+        let vcf37 = store.download_dest(a, 0);
+        store.claim_shared(a).unwrap();
+        store.claim_shared(b).unwrap();
+        std::fs::write(&vcf37, b"x").unwrap();
+        std::fs::write(vcf37.with_extension("part"), b"x").unwrap();
+        store.remove(a.id).unwrap();
+        assert!(vcf37.exists());
+        // GRCh38 to a folder of its own (another disk): it no longer counts on the files of
+        // the default folder, and gets its own copy there.
+        let own = dir.path().join("other disk");
+        store.set_folder(b.id, Some(&own)).unwrap();
+        assert!(!vcf37.exists() && !vcf37.with_extension("part").exists());
+        assert!(store.download_dest(b, 1).starts_with(&own));
+        assert_ne!(store.download_dest(a, 0), store.download_dest(b, 1));
     }
 }

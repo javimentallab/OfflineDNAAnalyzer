@@ -363,6 +363,11 @@ pub async fn fetch(
 
 /// Download one URL into `dest`, resuming a previous partial file. `dest` appears only
 /// when the download is complete and has passed its checks; a damaged one is deleted.
+///
+/// Two downloads into the same `dest` in this program (two databases that share a file,
+/// see `Store::download_dest`) go one after the other: the second one waits, and finds
+/// the file finished, or resumes it if the first one stopped. Between two programs (the
+/// app and `fetch_bases`) the second one fails instead, when it opens the `.part`.
 pub async fn fetch_url(
     c: &reqwest::Client,
     url: &str,
@@ -371,6 +376,19 @@ pub async fn fetch_url(
     mut on_progress: impl FnMut(Progress),
     cancelled: impl Fn() -> bool,
 ) -> Result<(), DownloadError> {
+    let lock = dest_lock(dest);
+    let _one_at_a_time = loop {
+        if let Ok(g) = lock.clone().try_lock_owned() {
+            break g;
+        }
+        if cancelled() {
+            return Err(DownloadError::Cancelled);
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(250)).await;
+    };
+    if dest.exists() {
+        return Ok(());
+    }
     let part = dest.with_extension("part");
     let info = dest.with_extension("partinfo");
     receive(c, url, &part, &info, &mut on_progress, &cancelled).await?;
@@ -401,6 +419,60 @@ pub async fn fetch_url(
     tokio::fs::rename(&part, dest).await?;
     let _ = tokio::fs::remove_file(&info).await;
     Ok(())
+}
+
+/// Before downloading `s` (its files as `files` gives them): where each one goes
+/// (`Store::download_dest`), after noting that `s` needs the files it shares with other
+/// databases (`Store::claim_shared`) and deleting those finished earlier that cannot be
+/// used: damaged ones (`damaged`) and shared ones that are no longer the published edition
+/// (`outdated`). Returns the destinations and, for each file deleted, its index and why.
+pub async fn prepare(
+    c: &reqwest::Client,
+    store: &crate::Store,
+    s: &Source,
+    files: &[(String, Md5)],
+) -> std::io::Result<(Vec<PathBuf>, Vec<(usize, String)>)> {
+    store.claim_shared(s)?;
+    let dests: Vec<PathBuf> = (0..files.len()).map(|n| store.download_dest(s, n)).collect();
+    let earlier: Vec<_> = dests.iter().zip(files).map(|(d, (u, m))| (d.clone(), u.as_str(), m.clone())).collect();
+    let mut deleted = damaged(&earlier).await;
+    for (n, (d, (_, md5))) in dests.iter().zip(files).enumerate() {
+        if store.is_shared_dest(s, d) && d.exists() && !deleted.iter().any(|(k, _)| *k == n) && outdated(c, d, md5).await {
+            deleted.push((n, "an earlier edition".into()));
+        }
+    }
+    for (n, _) in &deleted {
+        let _ = std::fs::remove_file(&dests[*n]);
+    }
+    Ok((dests, deleted))
+}
+
+/// One lock per destination file, for the downloads of this program.
+fn dest_lock(dest: &Path) -> std::sync::Arc<tokio::sync::Mutex<()>> {
+    static LOCKS: std::sync::LazyLock<std::sync::Mutex<std::collections::HashMap<PathBuf, std::sync::Arc<tokio::sync::Mutex<()>>>>> =
+        std::sync::LazyLock::new(Default::default);
+    LOCKS.lock().unwrap_or_else(|e| e.into_inner()).entry(dest.to_path_buf()).or_default().clone()
+}
+
+/// A finished download that is no longer the file the source publishes: its published or
+/// listed MD5 has changed. For the downloads shared by several databases (see
+/// `Store::download_dest`), which may wait for days until the last of them is installed
+/// while ClinVar publishes a new edition every week. Without an MD5, or when the server
+/// does not answer, it counts as current.
+pub async fn outdated(c: &reqwest::Client, path: &Path, md5: &Md5) -> bool {
+    let expected = match md5 {
+        Md5::Url(u) => match async { c.get(*u).send().await?.error_for_status()?.text().await }.await {
+            Ok(t) => t.split_whitespace().next().unwrap_or("").to_ascii_lowercase(),
+            Err(_) => return false,
+        },
+        Md5::Known(m) => m.to_ascii_lowercase(),
+        Md5::None => return false,
+    };
+    let p = path.to_path_buf();
+    match tokio::task::spawn_blocking(move || md5_of(&p)).await {
+        Ok(Ok(got)) => !expected.is_empty() && got != expected,
+        _ => false,
+    }
 }
 
 /// Check downloads finished in an earlier run before they are used: those without a
@@ -836,6 +908,70 @@ mod tests {
         ];
         let bad: Vec<usize> = damaged(&files).await.into_iter().map(|(n, _)| n).collect();
         assert_eq!(bad, vec![1, 4]);
+    }
+
+    /// Both ClinVar databases installed at once: the GRCh38 VCF (second file of one, first of
+    /// the other) is asked for once, and stays until the second database is installed.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn shared_file_downloaded_once() {
+        let data = gz(&noise(2_000_000, 9));
+        let srv = serve(data.clone(), vec![]);
+        let dir = tempfile::tempdir().unwrap();
+        let store = crate::Store::new(dir.path()).unwrap();
+        let (a, b) = (crate::catalog::source("clinvar_grch37").unwrap(), crate::catalog::source("clinvar_grch38").unwrap());
+        let files = |s: &crate::Source| crate::catalog::files_of(s).iter().map(|_| (srv.url.clone(), Md5::None)).collect::<Vec<_>>();
+        let c = client();
+        let (da, _) = prepare(&c, &store, a, &files(a)).await.unwrap();
+        let (db, _) = prepare(&c, &store, b, &files(b)).await.unwrap();
+        assert_eq!(da[1], db[0]);
+        assert_ne!(da[2], db[2], "each chain is its own file");
+        let (ra, rb) = tokio::join!(
+            fetch_url(&c, &srv.url, &Md5::None, &da[1], |_| {}, || false),
+            fetch_url(&c, &srv.url, &Md5::None, &db[0], |_| {}, || false)
+        );
+        ra.unwrap();
+        rb.unwrap();
+        assert_eq!(*srv.asked.lock().unwrap(), vec![None]);
+        assert_eq!(std::fs::read(&db[0]).unwrap(), data);
+        // A later run finds it finished and keeps it (no MD5 to compare with).
+        let (again, deleted) = prepare(&c, &store, b, &files(b)).await.unwrap();
+        assert!(again[0].exists() && deleted.is_empty());
+        // The first database installed leaves it for the other; the second one deletes it.
+        store.release_shared(a);
+        assert!(db[0].exists());
+        store.release_shared(b);
+        assert!(!db[0].exists());
+    }
+
+    /// The first download of a shared file is cut: the one waiting resumes it.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn shared_file_resumed_by_the_other() {
+        let data = gz(&noise(2_000_000, 10));
+        let srv = serve(data.clone(), vec![Act::Cut(700_000)]);
+        let dir = tempfile::tempdir().unwrap();
+        let dest = dir.path().join("shared-x.download");
+        let c = client();
+        let (first, second) = tokio::join!(
+            fetch_url(&c, &srv.url, &Md5::None, &dest, |_| {}, || false),
+            fetch_url(&c, &srv.url, &Md5::None, &dest, |_| {}, || false)
+        );
+        assert!(first.is_err() && first.unwrap_err().retryable());
+        second.unwrap();
+        assert_eq!(std::fs::read(&dest).unwrap(), data);
+        assert_eq!(*srv.asked.lock().unwrap(), vec![None, Some(700_000)]);
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn shared_file_of_an_earlier_edition() {
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join("x.download");
+        std::fs::write(&p, b"old edition").unwrap();
+        let md5 = md5_of(&p).unwrap();
+        let c = client();
+        let published = |text: String| Md5::Url(Box::leak(serve(text.into_bytes(), vec![]).url.into_boxed_str()));
+        assert!(!outdated(&c, &p, &published(format!("{md5}  /pub/clinvar/clinvar_20261108.vcf.gz\n"))).await);
+        assert!(outdated(&c, &p, &published("0123456789abcdef0123456789abcdef  /pub/clinvar/clinvar_20261115.vcf.gz\n".into())).await);
+        assert!(!outdated(&c, &p, &Md5::None).await);
     }
 
     #[cfg(windows)]

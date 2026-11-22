@@ -16,6 +16,11 @@
 //! no entry of its own are kept when the chain places the whole reference inside one
 //! aligned block: the UCSC chains are alignments of the two assemblies, and the entry is
 //! marked so the card says where it comes from (`lifted_from`).
+//!
+//! An entry "only in the other file" may also be in the own file without an alternative
+//! allele (`ALT` is `.`): ClinVar gives its position on this build, where its variant allele
+//! is the reference. Those are taken as a changed reference at that position, whether the
+//! chain places them or not.
 
 use crate::import::{clinvar_line, insert_clinvar, ClinVarEntry, ImportError};
 use crate::liftover::Liftover;
@@ -31,11 +36,14 @@ pub struct CrossStats {
     pub in_own: u64,
     /// Added: the reference agrees with an entry of the own file at that position.
     pub added_checked: u64,
-    /// Added: the variant allele is this build's reference (the reference changed).
+    /// Added: the variant allele is this build's reference (the reference changed). Where
+    /// the own file has the VariationID without an alternative allele, at its position there.
     pub added_reference_changed: u64,
     /// Added: no entry of the own file there; placed by the chain alone.
     pub added_by_chain: u64,
-    /// Left out: not in the own file and no aligned block of the chain for the whole reference.
+    /// Left out: not in the own file (with an alternative allele, or without one and this
+    /// entry's variant allele as its reference) and no aligned block of the chain for the
+    /// whole reference.
     pub no_chain: u64,
     /// Left out: the reference does not fit this build.
     pub reference_mismatch: u64,
@@ -56,12 +64,17 @@ pub(crate) struct Other {
     /// Build of the other file (`GRCh38` when completing GRCh37, and the other way round).
     pub from: &'static str,
     entries: Vec<ClinVarEntry>,
-    /// VariationIDs of the entries the chain does not place (counted as left out only when
-    /// the own file does not have them either).
-    unplaced: Vec<Option<i64>>,
+    /// The entries the chain does not place (left out unless the own file says where they
+    /// are, see `at_reference`).
+    unplaced: Vec<ClinVarEntry>,
     /// VariationIDs of `entries` and `unplaced`, and those also found in the own file.
     wanted: HashSet<i64>,
     in_own: HashSet<i64>,
+    /// VariationIDs that the own file has without an alternative allele (`ALT` is `.`):
+    /// there the variant allele is the reference of this build, at the position, with the
+    /// reference, that ClinVar gives. Seven CYP2D6 entries of GRCh37 fall where the chain
+    /// to GRCh38 has no block on chromosome 22, and the GRCh38 file has them this way.
+    at_reference: HashMap<i64, (u8, u32, String)>,
     /// The longest reference the own file gives at each position of `entries`.
     own_ref: HashMap<(u8, u32), String>,
     pub stats: CrossStats,
@@ -134,7 +147,7 @@ impl Other {
                         e.pos = p;
                         entries.push(e);
                     }
-                    None => unplaced.push(e.vid),
+                    None => unplaced.push(e),
                 }
             }
             true
@@ -145,9 +158,9 @@ impl Other {
         if !seen_header || !right_build {
             return Err(ImportError::Format("ClinVar"));
         }
-        let wanted = entries.iter().map(|e| e.vid).chain(unplaced.iter().copied()).flatten().collect();
+        let wanted = entries.iter().chain(&unplaced).filter_map(|e| e.vid).collect();
         let own_ref = entries.iter().map(|e| ((e.chrom, e.pos), String::new())).collect();
-        Ok(Other { from, entries, unplaced, wanted, in_own: HashSet::new(), own_ref, stats })
+        Ok(Other { from, entries, unplaced, wanted, in_own: HashSet::new(), at_reference: HashMap::new(), own_ref, stats })
     }
 
     /// One line of the database's own file (any classification).
@@ -155,6 +168,18 @@ impl Other {
         if let Some(v) = vid.filter(|v| self.wanted.contains(v)) {
             self.in_own.insert(v);
         }
+        self.saw_reference(chrom, pos, reference);
+    }
+
+    /// One line of the database's own file without an alternative allele (`ALT` is `.`).
+    pub fn saw_own_reference(&mut self, chrom: u8, pos: u32, reference: &str, vid: Option<i64>) {
+        if let Some(v) = vid.filter(|v| self.wanted.contains(v)) {
+            self.at_reference.insert(v, (chrom, pos, reference.to_string()));
+        }
+        self.saw_reference(chrom, pos, reference);
+    }
+
+    fn saw_reference(&mut self, chrom: u8, pos: u32, reference: &str) {
         if let Some(r) = self.own_ref.get_mut(&(chrom, pos)) {
             if r.len() < reference.len() {
                 *r = reference.to_string();
@@ -164,28 +189,42 @@ impl Other {
 
     /// Add the entries the own file does not have; how many.
     pub fn insert_missing(mut self, ins: &mut rusqlite::Statement) -> Result<CrossStats, ImportError> {
-        let entries = std::mem::take(&mut self.entries);
+        let placed = std::mem::take(&mut self.entries).into_iter().map(|e| (e, true));
+        let unplaced = std::mem::take(&mut self.unplaced).into_iter().map(|e| (e, false));
         let mut st = std::mem::take(&mut self.stats);
-        for v in &self.unplaced {
-            if v.is_none_or(|v| self.in_own.contains(&v)) {
-                st.in_own += 1;
-            } else {
-                st.no_chain += 1;
-            }
-        }
-        for e in &entries {
+        for (mut e, by_chain) in placed.chain(unplaced) {
             if e.vid.is_none_or(|v| self.in_own.contains(&v)) {
                 st.in_own += 1;
                 continue;
             }
-            let own = self.own_ref.get(&(e.chrom, e.pos)).map(String::as_str).unwrap_or("");
             let snv = e.reference.len() == 1 && e.alt.len() == 1;
+            let conflicting = e.sig.to_ascii_lowercase().starts_with("conflicting");
+            // The own file has it without an alternative allele, and its reference there is
+            // this entry's variant allele: the reference changed, where ClinVar says.
+            if let Some((c, p, r)) = e.vid.and_then(|v| self.at_reference.get(&v))
+                && snv
+                && r.eq_ignore_ascii_case(&e.alt)
+            {
+                if conflicting {
+                    st.reference_changed_conflicting += 1;
+                    continue;
+                }
+                (e.chrom, e.pos) = (*c, *p);
+                st.added_reference_changed += 1;
+                insert_clinvar(ins, &e, Some(self.from))?;
+                continue;
+            }
+            if !by_chain {
+                st.no_chain += 1;
+                continue;
+            }
+            let own = self.own_ref.get(&(e.chrom, e.pos)).map(String::as_str).unwrap_or("");
             if own.is_empty() {
                 st.added_by_chain += 1;
             } else if same_start(own, &e.reference) {
                 st.added_checked += 1;
             } else if snv && same_start(own, &e.alt) {
-                if e.sig.to_ascii_lowercase().starts_with("conflicting") {
+                if conflicting {
                     st.reference_changed_conflicting += 1;
                     continue;
                 }
@@ -194,7 +233,7 @@ impl Other {
                 st.reference_mismatch += 1;
                 continue;
             }
-            insert_clinvar(ins, e, Some(self.from))?;
+            insert_clinvar(ins, &e, Some(self.from))?;
         }
         Ok(st)
     }
@@ -226,13 +265,18 @@ mod tests {
             "{}1\t1000\t11\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter;GENEINFO=AAA:1;RS=111\n\
 1\t1050\t20\tC\tT\t.\t.\tCLNSIG=Benign;CLNREVSTAT=criteria_provided,_single_submitter\n\
 1\t1060\t21\tG\tA\t.\t.\tCLNSIG=Benign;CLNREVSTAT=criteria_provided,_single_submitter\n\
-1\t1070\t22\tT\tC\t.\t.\tCLNSIG=Benign;CLNREVSTAT=criteria_provided,_single_submitter\n",
+1\t1070\t22\tT\tC\t.\t.\tCLNSIG=Benign;CLNREVSTAT=criteria_provided,_single_submitter\n\
+1\t2000\t30\tG\t.\t.\t.\tCLNSIG=drug_response;CLNREVSTAT=no_assertion_criteria_provided;GENEINFO=CYP2D6:1565\n\
+1\t2100\t31\tT\t.\t.\t.\tCLNSIG=Conflicting_classifications_of_pathogenicity;CLNREVSTAT=criteria_provided,_conflicting_classifications\n",
             head("GRCh37")
         );
         // Other file (GRCh38, +100 inside the block): 11 again; 12 fits the reference at
         // 1050; 13 has the GRCh37 reference as its variant allele (1060: G); 14 does not fit
         // (1070 is T); 15 has no entry of its own there; 16 falls outside the chain; MT as is;
         // 19 has the GRCh37 reference as its variant allele (1070: T) but is conflicting: out.
+        // 30 falls outside the chain, but the own file has it without an alternative allele
+        // and its variant allele as the reference (2000: G): in, there; 31 the same but
+        // conflicting: out.
         let other = format!(
             "{}1\t1100\t11\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter;GENEINFO=AAA:1;RS=111\n\
 1\t1150\t12\tC\tG\t.\t.\tCLNSIG=Likely_pathogenic;CLNREVSTAT=criteria_provided,_single_submitter;GENEINFO=BBB:2;RS=222\n\
@@ -242,7 +286,9 @@ mod tests {
 1\t5000\t16\tC\tT\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter\n\
 1\t1190\t17\tC\tT\t.\t.\tCLNSIG=Benign;CLNREVSTAT=criteria_provided,_single_submitter\n\
 1\t1170\t19\tC\tT\t.\t.\tCLNSIG=Conflicting_classifications_of_pathogenicity;CLNSIGCONF=Pathogenic(2)|Benign(3);CLNREVSTAT=criteria_provided,_conflicting_classifications;GENEINFO=F5:2153\n\
-MT\t1555\t18\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter;GENEINFO=MT-RNR1:1;RS=267606617\n",
+MT\t1555\t18\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter;GENEINFO=MT-RNR1:1;RS=267606617\n\
+1\t6000\t30\tC\tG\t.\t.\tCLNSIG=drug_response;CLNREVSTAT=no_assertion_criteria_provided;GENEINFO=CYP2D6:1565\n\
+1\t6100\t31\tC\tT\t.\t.\tCLNSIG=Conflicting_classifications_of_pathogenicity;CLNSIGCONF=Pathogenic(1)|Benign(2);CLNREVSTAT=criteria_provided,_conflicting_classifications\n",
             head("GRCh38")
         );
         let (p_own, p_other, p_chain) = (dir.path().join("own.gz"), dir.path().join("other.gz"), dir.path().join("c.chain.gz"));
@@ -269,15 +315,16 @@ MT\t1555\t18\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single
                 (13, 1060, "A".into(), "G".into(), g38.clone()),
                 (15, 1080, "CA".into(), "C".into(), g38.clone()),
                 (18, 1555, "A".into(), "G".into(), g38.clone()),
+                (30, 2000, "C".into(), "G".into(), g38.clone()),
             ]
         );
-        assert_eq!(info.rows, 5);
+        assert_eq!(info.rows, 6);
         let meta: String = c.query_row("SELECT value FROM meta WHERE key='lifted_from'", [], |r| r.get(0)).unwrap();
         assert_eq!(meta, "GRCh38");
         let stats: String = c.query_row("SELECT value FROM meta WHERE key='lifted_stats'", [], |r| r.get(0)).unwrap();
         assert_eq!(
             stats,
-            "CrossStats { other_entries: 8, in_own: 1, added_checked: 1, added_reference_changed: 1, added_by_chain: 2, no_chain: 1, reference_mismatch: 1, reference_changed_conflicting: 1 }"
+            "CrossStats { other_entries: 10, in_own: 1, added_checked: 1, added_reference_changed: 2, added_by_chain: 2, no_chain: 1, reference_mismatch: 1, reference_changed_conflicting: 2 }"
         );
     }
 
