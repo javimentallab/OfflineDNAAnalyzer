@@ -784,7 +784,7 @@
     "hpo_translation": "El Consorcio de la HPO coordina la traducción de la ontología a otros idiomas, para que los médicos puedan usarla en el suyo.",
     "fda_pgx": "«Para las asociaciones farmacogenéticas de esta tabla, la FDA ha evaluado y considera que hay pruebas científicas suficientes para pensar que los subgrupos de pacientes con ciertas variantes genéticas, o con fenotipos deducidos de ellas […], probablemente metabolizan el fármaco de otra manera y, en ciertos casos, tienen efectos terapéuticos distintos, incluidas diferencias en el riesgo de efectos adversos.» (FDA, Table of Pharmacogenetic Associations; traducción del programa)",
     "aadr_haplogroups": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182; versión v66.p1 en Harvard Dataverse). De cada persona, su fichero de anotaciones da el «haplogrupo del Y en notación de mutación terminal, asignado automáticamente sobre YFull 12.03 con el programa descrito en Lazaridis et al., Science 2022» y el «haplogrupo mitocondrial si la cobertura supera 2× o está publicado» (cabeceras del fichero .anno de la versión v66.p1).",
-    "kg_haplogroups": "Del estudio del cromosoma Y: «Presentamos las secuencias de 1244 cromosomas Y tomados al azar de 26 poblaciones de todo el mundo por el Proyecto 1000 Genomes» (Poznik et al. 2016, Nature Genetics 48:593). De las llamadas mitocondriales: «llamadas de ADNmt revisadas para la fase 3 de 1000 Genomes», hechas con «secuencias FASTA revisadas a mano» (README de la versión de 2016).",
+    "kg_haplogroups": "Del estudio del cromosoma Y: «Presentamos las secuencias de 1244 cromosomas Y humanos, seleccionados al azar en 26 poblaciones de todo el mundo por el Proyecto 1000 Genomes» (Poznik et al. 2016, Nature Genetics 48:593). De las llamadas mitocondriales: «llamadas de ADNmt revisadas para la fase 3 de 1000 Genomes», hechas con «secuencias FASTA revisadas a mano» (README de la versión de 2016).",
     "estonian_biocentre": "«Para la investigación académica, aquí están los datos de secuencias y genotipos de ADN humano de artículos recientes. […] Los datos de SNP se han obtenido con distintos chips de genotipado de Illumina desde 2008» (página de datos públicos del Estonian Biocentre, evolbio.ut.ee, que pide citar los artículos).",
     "imgt_hla": "«La base IPD-IMGT/HLA es una base especializada en secuencias del complejo mayor de histocompatibilidad humano (MHC) e incluye las secuencias oficiales para el Comité de Nomenclatura de la OMS para los Factores del Sistema HLA.» (IPD-IMGT/HLA Database, EMBL-EBI)"
   },
@@ -2529,6 +2529,7 @@
     "gene_variant": "{{title}} (rs{{rsid}})",
     "globe_point": "{{pct}} con el alelo · {{n}} personas · {{region}}",
     "globe_arc": "{{people}} → {{region}}, hacia {{year}}",
+    "globe_arc_undated": "{{people}} → {{region}}, sin fecha segura",
     "globe_intro": "Elige una variante y una época: cada círculo es un lugar del mundo con genomas antiguos de la AADR, de color según lo común que era el alelo y de tamaño según las personas. Las flechas son la llegada del pueblo que lo trajo a la región de referencia, cuando un artículo la fecha. Pulsa un círculo para ver los grupos.",
     "globe_variant": "Variante del globo",
     "globe_epoch": "Época del globo",
@@ -2549,6 +2550,7 @@
     "people": {
       "hunter_gatherers": "cazadores-recolectores",
       "farmers": "primeros agricultores venidos de Anatolia",
+      "iberian_farmers": "agricultores venidos de la península ibérica",
       "steppe": "pueblos con ascendencia de la estepa póntica",
       "west_eurasians": "pueblos venidos de Eurasia occidental",
       "east_african_herders": "pastores venidos del este de África",
@@ -2599,7 +2601,7 @@
     "already_there": "ya estaba antes de la agricultura",
     "arrival_none_world": "ninguna",
     "arrival_line": "{{region}}: llegó con los {{people}} hacia {{year}} ({{refs}}).",
-    "arrival_line_undated": "{{region}}: llegó con los {{people}}; los artículos no dicen cuándo ({{refs}}).",
+    "arrival_line_undated": "{{region}}: llegó con los {{people}}; no se sabe con seguridad cuándo ({{refs}}).",
     "arrival_before_farming": "{{region}}: ya estaba antes de la agricultura; lo llevaban los {{people}} ({{refs}}).",
     "arrival_from_aadr": "{{region}}: ningún artículo de los que cita el programa dice cuándo ni con quién llegó.",
     "arrival_first": "El genoma antiguo más antiguo con el alelo en la AADR es {{id}} ({{group}}, hacia {{year}}).",

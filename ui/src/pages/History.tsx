@@ -38,6 +38,7 @@ const FORMAT = 2;
 const InPrint = React.createContext(false);
 const PEOPLE_COLOURS: Record<string, string> = {
   farmers: "#16a34a",
+  iberian_farmers: "#65a30d",
   steppe: "#dc2626",
   hunter_gatherers: "#0891b2",
   west_eurasians: "#9333ea",
@@ -996,7 +997,9 @@ function HistoryGlobe({ report, region, variantId, onVariant }: { report: Histor
           from,
           to: [to.lon, to.lat],
           color: PEOPLE_COLOURS[a.people] ?? "#f97316",
-          label: t("history.globe_arc", { people: cap(t(`history.people.${a.people}`)), region: regionName(a.region, t), year: a.year !== null ? yearLabel(a.year, t, lng) : "?" }),
+          label: a.year !== null
+            ? t("history.globe_arc", { people: cap(t(`history.people.${a.people}`)), region: regionName(a.region, t), year: yearLabel(a.year, t, lng) })
+            : t("history.globe_arc_undated", { people: cap(t(`history.people.${a.people}`)), region: regionName(a.region, t) }),
         };
       })
       .filter((a): a is GlobeArc => a !== null);
