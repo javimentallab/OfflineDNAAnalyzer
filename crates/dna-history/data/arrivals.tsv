@@ -5,7 +5,8 @@
 # Columns:
 #   variant id (variants.tsv), region (crates/dna-core/data/world_regions.tsv),
 #   people (hunter_gatherers: already there before farming; farmers: the first farmers, who
-#     came from Anatolia, and their descendants; steppe: the herders with ancestry from the
+#     came from Anatolia, and their descendants; iberian_farmers: farmers with Early Neolithic
+#     ancestry from Iberia who crossed to Morocco; steppe: the herders with ancestry from the
 #     Pontic-Caspian steppe; west_eurasians: people who came to East Africa from western
 #     Eurasia; east_african_herders: the herders who took livestock from eastern to southern
 #     Africa; north_africans: the North African people who mixed with the ancestors of the
@@ -25,11 +26,22 @@
 # with the Beaker complex, which spread from around 2750-2500 BC); Mathieson et al. 2018
 # (southeastern Europe: farming from the mid-7th millennium BC; Hofmanova et al. 2016 date
 # the early farmer of Revenia, Greece, to 6438-6264 BC); Allentoft et al. 2024 (Denmark:
-# Single Grave culture, with steppe ancestry, from around 4,800 years ago); Simoes et al.
-# 2023 (Morocco: farmers from Iberia around 7,350 years ago); Crawford et al. 2017 (East
-# Africa: the allele came in at least about 5,000 years ago); Lin et al. 2018 and Skoglund
-# et al. 2017 (southern Africa: herders from eastern Africa about 2,000 years ago); Vicente
-# et al. 2019 (Fulani of Burkina Faso: admixture dated to 1,828 years ago, 1,517-2,138).
+# Single Grave culture, with steppe ancestry, from around 4,800 years ago); Fregel et al.
+# 2018 (Morocco: the Early Neolithic people of Ifri n'Amr ou Moussa, about 5000 BC, had the
+# ancestral allele; those of Kelif el Boroud, about 3000 BC, with an Iberian component, carry
+# the derived one: "By 3,000 BCE, a continuity in the Neolithic spread brought
+# Mediterranean-like ancestry to the Maghreb, most likely from Iberia". Simoes et al. 2023
+# find farmers with Iberian ancestry at Kaf Taht el-Ghar about 7,350 years ago, but did not
+# type the allele, so the line keeps the 3000 BC of Fregel et al.; reviewed 22-nov-2026);
+# Crawford et al. 2017 (East Africa: "a lower bound (~5 kya) for introduction of this allele
+# into East Africa", taken from the date of the first migration from Ethiopia into Tanzania,
+# and "gene flow from western Eurasia over at least the past 3-9 ky": only a lower bound,
+# so the line has no year since 22-nov-2026; it was 3000 BC); Lin et al. 2018 (southern
+# Africa: the allele came "only 2,000 y ago" with eastern African pastoralists) and Skoglund
+# et al. 2017 (the ancestry of those herders in a southern African herder of about 1,200
+# years ago); Vicente et al. 2019 (Fulani of Ziniare, Burkina Faso: admixture with a North
+# African group that carried European ancestry, dated to 1,828 years ago, 1,517-2,138; "The
+# European LP variant was likely introduced through this admixture event").
 # Scandinavian hunter-gatherers: Guenther et al. 2018 (genomes of 9,500-6,000 years ago with
 # the light-pigmentation alleles of SLC24A5, SLC45A2 and HERC2 at high frequency, unlike the
 # hunter-gatherers of western and eastern Europe).
@@ -49,8 +61,8 @@ hla_drb1_1501	iberia	steppe	-2500	Barrie et al. 2024, Nature|10.1038/s41586-023-
 herc2_eyes	north_europe	hunter_gatherers		Guenther et al. 2018, PLoS Biology|10.1371/journal.pbio.2003703
 slc24a5_skin	north_europe	hunter_gatherers		Guenther et al. 2018, PLoS Biology|10.1371/journal.pbio.2003703;Mathieson et al. 2015, Nature|10.1038/nature16152
 slc24a5_skin	balkans	farmers	-6500	Hofmanova et al. 2016, PNAS|10.1073/pnas.1523951113;Mathieson et al. 2018, Nature|10.1038/nature25778
-slc24a5_skin	north_africa	farmers	-5400	Fregel et al. 2018, PNAS|10.1073/pnas.1800851115;Simoes et al. 2023, Nature|10.1038/s41586-023-06166-6
-slc24a5_skin	east_africa	west_eurasians	-3000	Crawford et al. 2017, Science|10.1126/science.aan8433
+slc24a5_skin	north_africa	iberian_farmers	-3000	Fregel et al. 2018, PNAS|10.1073/pnas.1800851115
+slc24a5_skin	east_africa	west_eurasians		Crawford et al. 2017, Science|10.1126/science.aan8433
 slc24a5_skin	southern_africa	east_african_herders	-50	Lin et al. 2018, PNAS|10.1073/pnas.1801948115;Skoglund et al. 2017, Cell|10.1016/j.cell.2017.08.049
 slc45a2_skin	north_europe	hunter_gatherers		Guenther et al. 2018, PLoS Biology|10.1371/journal.pbio.2003703;Mathieson et al. 2015, Nature|10.1038/nature16152
 slc45a2_skin	balkans	farmers	-6500	Hofmanova et al. 2016, PNAS|10.1073/pnas.1523951113;Mathieson et al. 2018, Nature|10.1038/nature25778

@@ -126,8 +126,12 @@ fn parse() -> Vec<VariantDef> {
 pub const PEOPLES: &[(&str, [f64; 2])] = &[
     ("hunter_gatherers", [-4.5, 42.9]),
     ("farmers", [32.9, 39.0]),
+    // Farmers with Early Neolithic ancestry from Iberia who reached Morocco (Fregel et al. 2018;
+    // Simoes et al. 2023 find Iberian Early Neolithic the best source): southern Iberia.
+    ("iberian_farmers", [-4.0, 37.5]),
     ("steppe", [45.0, 47.5]),
-    // People from western Eurasia who reached East Africa (Crawford et al. 2017): the Levant.
+    // People from western Eurasia who reached East Africa (Crawford et al. 2017 only say
+    // "western Eurasia"): a point in the Levant, to draw the arrow.
     ("west_eurasians", [36.0, 31.0]),
     // Herders of eastern Africa who reached southern Africa (Lin et al. 2018): Kenya, Tanzania.
     ("east_african_herders", [36.0, -2.0]),
