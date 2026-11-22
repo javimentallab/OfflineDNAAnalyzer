@@ -1323,7 +1323,8 @@
     "probability": "Probabilidad"
   },
   "clinvar_card": {
-    "headline": "ClinVar la clasifica como «{{category}}». La llevas en {{zygosity}}."
+    "headline": "ClinVar la clasifica como «{{category}}». La llevas en {{zygosity}}.",
+    "lifted_from": "Tomado de ClinVar {{build}}: el fichero de ClinVar del ensamblaje de tu fichero no trae este registro, así que su posición se ha pasado a tu ensamblaje con la cadena de UCSC (el alineamiento de los dos ensamblajes)."
   },
   "clingen_tab": {
     "Definitive": "Definitivas",

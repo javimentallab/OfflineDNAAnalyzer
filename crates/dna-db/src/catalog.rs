@@ -122,7 +122,8 @@ impl Importer {
     /// Bumped whenever the imported tables change, so older copies are processed again.
     pub fn schema(self) -> u32 {
         match self {
-            Importer::ClinVar => 2,
+            // 3: completed with the entries only the other build's file has (`lifted_from`).
+            Importer::ClinVar => 3,
             Importer::ClinGenValidity => 1,
             Importer::Orphanet => 1,
             Importer::Genes => 1,
@@ -242,19 +243,19 @@ pub const SOURCES: &[Source] = &[
         later_in: &[],
         name: "ClinVar (GRCh37)",
         publisher: "NCBI, U.S. National Library of Medicine",
-        url: "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh37/clinvar.vcf.gz",
+        url: CLINVAR37_VCF,
         md5_url: Some("https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh37/clinvar.vcf.gz.md5"),
         homepage: "https://www.ncbi.nlm.nih.gov/clinvar/",
         licence: "Public domain (NCBI data policy)",
         licence_note: None,
-        approx_download_mb: 200,
+        approx_download_mb: 400,
         approx_disk_mb: 160,
         importer: Importer::ClinVar,
         probe: VersionProbe::Md5FileDate,
         required: true,
         build: Some("GRCh37"),
         language: None,
-        parts: &[],
+        parts: CLINVAR37_PARTS,
     },
     Source {
         id: "clinvar_grch38",
@@ -263,19 +264,19 @@ pub const SOURCES: &[Source] = &[
         later_in: &[],
         name: "ClinVar (GRCh38)",
         publisher: "NCBI, U.S. National Library of Medicine",
-        url: "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz",
+        url: CLINVAR38_VCF,
         md5_url: Some("https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz.md5"),
         homepage: "https://www.ncbi.nlm.nih.gov/clinvar/",
         licence: "Public domain (NCBI data policy)",
         licence_note: None,
-        approx_download_mb: 200,
+        approx_download_mb: 400,
         approx_disk_mb: 160,
         importer: Importer::ClinVar,
         probe: VersionProbe::Md5FileDate,
         required: true,
         build: Some("GRCh38"),
         language: None,
-        parts: &[],
+        parts: CLINVAR38_PARTS,
     },
     Source {
         id: "clingen_validity",
@@ -884,6 +885,14 @@ pub const SOURCES: &[Source] = &[
     crate::kg_haplo::SOURCE,
     crate::ebc::SOURCE,
 ];
+
+/// ClinVar: each build's database is made from its own VCF, the other build's VCF and the
+/// UCSC chain from that build to its own, to add the entries only the other file has
+/// (`clinvar_cross`). In this order.
+const CLINVAR37_VCF: &str = "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh37/clinvar.vcf.gz";
+const CLINVAR38_VCF: &str = "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz";
+const CLINVAR37_PARTS: &[&str] = &[CLINVAR37_VCF, CLINVAR38_VCF, "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/hg38ToHg19.over.chain.gz"];
+const CLINVAR38_PARTS: &[&str] = &[CLINVAR38_VCF, CLINVAR37_VCF, "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz"];
 
 /// ClinGen Actionability summaries of consensus assertions: adults, then children and
 /// adolescents (order used by the importer, see `actionability`).

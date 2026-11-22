@@ -89,7 +89,10 @@ pub fn set_clinvar_frequencies(store: &Store, build: Build, rows: Vec<&mut crate
     let lifted = lift.is_some();
     for (r, p) in rows.into_iter().zip(at37) {
         let Some((c, pos)) = p else { continue };
-        let found = freqs.get(c, pos, &r.alternate).or_else(|| if lifted { freqs.get_swapped(c, pos, &r.reference, &r.alternate) } else { None });
+        // Written the other way round: GRCh38 positions, and entries taken from the GRCh38
+        // file into the GRCh37 ClinVar where the reference base changed (`lifted_from`).
+        let swapped = lifted || r.lifted_from.is_some();
+        let found = freqs.get(c, pos, &r.alternate).or_else(|| if swapped { freqs.get_swapped(c, pos, &r.reference, &r.alternate) } else { None });
         if let Some((f, src)) = found {
             r.af = Some(f as f64);
             r.af_source = Some(src);

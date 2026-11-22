@@ -1323,7 +1323,8 @@
     "probability": "Probability"
   },
   "clinvar_card": {
-    "headline": "ClinVar classifies it as “{{category}}”. You carry {{zygosity}}."
+    "headline": "ClinVar classifies it as “{{category}}”. You carry {{zygosity}}.",
+    "lifted_from": "Taken from ClinVar {{build}}: ClinVar's file for the build of your file does not have this entry, so its position was moved to your build with the UCSC chain (the alignment of the two builds)."
   },
   "clingen_tab": {
     "Definitive": "Definitive",

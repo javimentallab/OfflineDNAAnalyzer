@@ -504,6 +504,7 @@ export function FindingCard({ f }: { f: Finding }) {
               ))}
             </ul>
           )}
+          {f.lifted_from && <p className="text-xs text-muted-foreground">{t("clinvar_card.lifted_from", { build: f.lifted_from })}</p>}
           <AlsoIn genes={f.genes} current="clinvar" />
         </>
       }

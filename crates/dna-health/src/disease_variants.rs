@@ -36,6 +36,7 @@ fn copy_row(r: &ClinVarRow) -> ClinVarRow {
         consequence: r.consequence.clone(),
         af: r.af,
         af_source: r.af_source,
+        lifted_from: r.lifted_from.clone(),
     }
 }
 
