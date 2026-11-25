@@ -139,6 +139,7 @@
     "download_all": "Descargar todas ({{n}})",
     "download_all_title": "¿Descargar todas las bases que faltan?",
     "download_all_body": "Son {{n}} bases: unos {{download}} GB de descarga y {{disk}} GB en disco. Se descargan una detrás de otra y puedes detenerlo cuando quieras.",
+    "download_all_space": "Cada base se descarga entera antes de procesarla, y la descarga se borra después: mientras se instala la mayor ({{name}}) hacen falta unos {{peak}} GB libres en su disco.",
     "download_all_confirm": "Descargar todas",
     "bulk_progress": "Descargando {{n}} de {{total}}: {{name}}…",
     "bulk_stop": "Detener",

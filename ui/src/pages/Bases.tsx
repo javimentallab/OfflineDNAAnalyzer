@@ -69,6 +69,9 @@ export default function BasesPage() {
   const gb = (mb: number) => formatNumber(Math.max(0.1, Math.round((mb / 1024) * 10) / 10), lng);
   const downloadMb = missing.reduce((s, b) => s + b.source.approx_download_mb, 0);
   const diskMb = missing.reduce((s, b) => s + b.source.approx_disk_mb, 0);
+  // Each database is downloaded whole before it is processed: the biggest one needs its download
+  // and its result on disk at the same time for a while.
+  const biggest = missing.reduce<BaseView | null>((a, b) => (!a || b.source.approx_download_mb > a.source.approx_download_mb ? b : a), null);
   // Folders selected; none means "All".
   const [selected, setSelected] = React.useState<string[]>([]);
   const toggle = (f: string) => setSelected((s) => (s.includes(f) ? s.filter((x) => x !== f) : FOLDERS.filter((x) => x === f || s.includes(x))));
@@ -129,6 +132,14 @@ export default function BasesPage() {
           }
         >
           <p>{t("bases.download_all_body", { n: missing.length, download: gb(downloadMb), disk: gb(diskMb) })}</p>
+          {biggest && (
+            <p className="mt-2 rounded-md border border-amber-500/60 bg-amber-500/10 p-2 text-sm">
+              {t("bases.download_all_space", {
+                name: t(`base_name.${biggest.source.id}`),
+                peak: gb(biggest.source.approx_download_mb + biggest.source.approx_disk_mb),
+              })}
+            </p>
+          )}
         </Dialog>
       )}
       {Object.keys(latest).length > 0 && !checkingUpdates && <p className="text-sm text-muted-foreground">{t("bases.checked")}</p>}

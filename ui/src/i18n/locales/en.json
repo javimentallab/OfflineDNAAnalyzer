@@ -139,6 +139,7 @@
     "download_all": "Download all ({{n}})",
     "download_all_title": "Download all the missing databases?",
     "download_all_body": "{{n}} databases: about {{download}} GB to download and {{disk}} GB on disk. They are downloaded one after another and you can stop whenever you want.",
+    "download_all_space": "Each database is downloaded whole before it is processed, and the download is deleted afterwards: while the largest one ({{name}}) is installed, about {{peak}} GB must be free on its disk.",
     "download_all_confirm": "Download all",
     "bulk_progress": "Downloading {{n}} of {{total}}: {{name}}…",
     "bulk_stop": "Stop",
