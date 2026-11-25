@@ -512,7 +512,7 @@ function RegionCard({ r }: { r: ArchaicRegion }) {
           ? [
               {
                 genotype: top.genotype,
-                zygosity: t(top.copies === 2 ? "archaic.copies_two" : top.copies === 1 ? "archaic.copies_one" : "archaic.copies_none"),
+                zygosity: t(top.copies === 2 ? "archaic.copies_two" : top.copies === 1 ? "archaic.copies_one" : "archaic.copies_none").toLowerCase(),
                 variant: `${top.rsid ? `rs${top.rsid} · ` : ""}${r.chrom}:${formatNumber(top.pos, lng)}`,
                 scoreLabel: t("archaic.col_archaic"),
                 score: top.archaic_allele,
@@ -616,7 +616,7 @@ function EffectCard({ e }: { e: ArchaicEffect }) {
         .filter((s) => s.genotype)
         .map((s) => ({
           genotype: s.genotype!,
-          zygosity: t(s.copies === 2 ? "archaic.copies_two" : s.copies === 1 ? "archaic.copies_one" : "archaic.copies_none"),
+          zygosity: t(s.copies === 2 ? "archaic.copies_two" : s.copies === 1 ? "archaic.copies_one" : "archaic.copies_none").toLowerCase(),
           variant: `${s.rsid} · ${s.chrom}:${formatNumber(s.pos, lng)} ${s.reference}>${s.alt}`,
           scoreLabel: t("archaic.col_archaic"),
           score: s.archaic_allele,
@@ -764,7 +764,7 @@ function GeneItemCard({ g, regions }: { g: ArchaicGene; regions: Map<string, Arc
             const r = regions.get(id);
             return (
               <p key={id} className="text-xs">
-                {t("archaic.gene_region", { cls: t(`archaic.class_m.${cls}`), copies: t(copies === 2 ? "archaic.copies_two" : "archaic.copies_one").toLowerCase(), span: r ? span(r.chrom, r.your_start, r.your_end, lng) : id })}
+                {t("archaic.gene_region", { cls: t(`archaic.class_m.${cls}`), copies: t(copies === 2 ? "archaic.copies_two" : "archaic.copies_one").toLowerCase().toLowerCase(), span: r ? span(r.chrom, r.your_start, r.your_end, lng) : id })}
               </p>
             );
           })}

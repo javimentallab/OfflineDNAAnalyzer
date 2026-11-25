@@ -2350,8 +2350,8 @@
       "poor": "Un solo estudio o un efecto muy pequeño."
     },
     "gwas": {
-      "headline_one": "Llevas {{count}} copia del alelo {{allele}}. Estudios que lo asocian a este rasgo: {{studies}}.",
-      "headline_other": "Llevas {{count}} copias del alelo {{allele}}. Estudios que lo asocian a este rasgo: {{studies}}.",
+      "headline_one": "Llevas {{count}} copia del alelo {{allele}}. Estudios que asocian esta variante al rasgo: {{studies}}.",
+      "headline_other": "Llevas {{count}} copias del alelo {{allele}}. Estudios que asocian esta variante al rasgo: {{studies}}.",
       "p_col": "Mejor p-valor",
       "p": "p = {{p}}",
       "or": "OR {{value}}",

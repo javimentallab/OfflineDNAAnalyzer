@@ -2350,8 +2350,8 @@
       "poor": "A single study or a very small effect."
     },
     "gwas": {
-      "headline_one": "You carry {{count}} copy of the {{allele}} allele. Studies linking it to this trait: {{studies}}.",
-      "headline_other": "You carry {{count}} copies of the {{allele}} allele. Studies linking it to this trait: {{studies}}.",
+      "headline_one": "You carry {{count}} copy of the {{allele}} allele. Studies linking this variant to the trait: {{studies}}.",
+      "headline_other": "You carry {{count}} copies of the {{allele}} allele. Studies linking this variant to the trait: {{studies}}.",
       "p_col": "Best p-value",
       "p": "p = {{p}}",
       "or": "OR {{value}}",
