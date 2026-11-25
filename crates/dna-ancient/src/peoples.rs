@@ -516,6 +516,10 @@ pub struct PeopleFit {
     /// Candidate peoples with enough people in the installed AADR, and those without.
     pub candidates: Vec<String>,
     pub missing: Vec<String>,
+    /// Only in the world fit (see `world_model`): every people with enough people in the
+    /// installed AADR, of which `candidates` are the preselected ones that were rotated.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub pool: Vec<String>,
     /// The fixed outgroups, one per group: its AADR labels joined with " + ".
     pub right: Vec<String>,
     /// The model kept, largest share first; empty when nothing could be fitted.
@@ -558,6 +562,10 @@ pub struct PeoplesReport {
     pub fits: Vec<PeopleFit>,
     pub peoples: Vec<PeopleInfo>,
     pub min_people: u32,
+    /// The mixture of the peoples of the whole world at once (see `world_model`); absent in
+    /// reports saved before it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub world: Option<PeopleFit>,
 }
 
 /// A people of `PEOPLES` with its usable people and those chosen for the fits (empty when
@@ -673,21 +681,26 @@ fn convex_hull(mut pts: Vec<(f64, f64)>) -> Vec<(f64, f64)> {
 /// Products of allele frequencies added up per jackknife block, for you (index 0) and every
 /// group of an area (index 1…), at the positions read in all of them: the f4 statistics of any
 /// model of the area come out of them by sums (`stats`).
-struct Gram {
+pub(crate) struct Gram {
     /// Groups + 1.
-    n: usize,
+    pub(crate) n: usize,
     /// Per block: positions and the symmetric `n × n` sums of `f_a · f_b`.
-    blocks: Vec<(f64, Vec<f64>)>,
-    snps: usize,
-    imputed: usize,
+    pub(crate) blocks: Vec<(f64, Vec<f64>)>,
+    pub(crate) snps: usize,
+    pub(crate) imputed: usize,
+    /// Per group, the sum over positions of the sampling variance of its frequency estimate,
+    /// `f (1 − f) / (alleles − 1)` (0 where it has one allele): what makes `f²` biased upwards,
+    /// so the world models can correct the diagonal when they preselect candidates.
+    pub(crate) bias: Vec<f64>,
 }
 
 impl Gram {
-    fn new(calls: &Calls, block: &[u32], groups: &[&Pop]) -> Gram {
+    pub(crate) fn new(calls: &Calls, block: &[u32], groups: &[&Pop]) -> Gram {
         let n = groups.len() + 1;
         let mut blocks: Vec<(f64, Vec<f64>)> = Vec::new();
         let mut current = u32::MAX;
         let mut f = vec![0f64; n];
+        let mut bias = vec![0f64; n];
         let (mut snps, mut imputed) = (0, 0);
         'site: for (s, c) in calls.list.iter().enumerate() {
             f[0] = c.copies as f64 / 2.0;
@@ -697,6 +710,14 @@ impl Gram {
                     continue 'site;
                 }
                 f[i + 1] = g.copies[s] as f64 / a as f64;
+            }
+            // Passed all the groups: this position counts.
+            bias[0] += f[0] * (1.0 - f[0]);
+            for (i, g) in groups.iter().enumerate() {
+                let a = g.alleles[s];
+                if a > 1 {
+                    bias[i + 1] += f[i + 1] * (1.0 - f[i + 1]) / (a - 1) as f64;
+                }
             }
             if block[s] != current || blocks.is_empty() {
                 current = block[s];
@@ -733,12 +754,21 @@ impl Gram {
                 }
             }
         }
-        Gram { n, blocks: merged, snps, imputed }
+        Gram { n, blocks: merged, snps, imputed, bias }
+    }
+
+    /// The `n × n` sums of products over all positions.
+    pub(crate) fn totals(&self) -> Vec<f64> {
+        let mut t = vec![0f64; self.n * self.n];
+        for (_, g) in &self.blocks {
+            t.iter_mut().zip(g).for_each(|(a, b)| *a += b);
+        }
+        t
     }
 
     /// Block sums of `f4(You, S_j; R_0, R_i)` for sources `src` and outgroups `right` (indices
     /// of the groups, `right[0]` the base one): `m × k` per block, row `i`, column `j`.
-    fn stats(&self, src: &[usize], right: &[usize]) -> Vec<(f64, Vec<f64>)> {
+    pub(crate) fn stats(&self, src: &[usize], right: &[usize]) -> Vec<(f64, Vec<f64>)> {
         let n = self.n;
         let (m, k) = (right.len() - 1, src.len());
         let r0 = right[0] + 1;
@@ -762,7 +792,7 @@ impl Gram {
 }
 
 /// Every combination of `k` of `0..n`, in order.
-fn combinations(n: usize, k: usize) -> Vec<Vec<usize>> {
+pub(crate) fn combinations(n: usize, k: usize) -> Vec<Vec<usize>> {
     let mut out = Vec::new();
     if k == 0 || k > n {
         return out;
@@ -785,23 +815,23 @@ fn combinations(n: usize, k: usize) -> Vec<Vec<usize>> {
 }
 
 /// One model tried: its sources (indices of the candidates) and its fit.
-struct Tried {
-    src: Vec<usize>,
-    fit: qpadm::Fit,
+pub(crate) struct Tried {
+    pub(crate) src: Vec<usize>,
+    pub(crate) fit: qpadm::Fit,
 }
 
 impl Tried {
-    fn feasible(&self) -> bool {
+    pub(crate) fn feasible(&self) -> bool {
         self.fit.weights.iter().all(|w| (-1e-9..=1.0 + 1e-9).contains(w))
     }
-    fn fits(&self) -> bool {
+    pub(crate) fn fits(&self) -> bool {
         self.feasible() && self.fit.p >= FITS
     }
     /// Fits, and is a mixture of two or more peoples with a real share each.
-    fn mix(&self) -> bool {
+    pub(crate) fn mix(&self) -> bool {
         self.fits() && self.src.len() >= 2 && self.fit.weights.iter().all(|&w| w >= MIN_SHARE)
     }
-    fn parts(&self, keys: &[&str]) -> Vec<PeopleShare> {
+    pub(crate) fn parts(&self, keys: &[&str]) -> Vec<PeopleShare> {
         let mut v: Vec<PeopleShare> = self
             .src
             .iter()
@@ -810,6 +840,114 @@ impl Tried {
             .collect();
         v.sort_by(|a, b| b.share.total_cmp(&a.share).then(a.key.cmp(&b.key)));
         v
+    }
+}
+
+/// Run `f` on every item, on up to `threads` threads, and give the results in the order of the
+/// items (`None` for those not reached because `cancelled` said so).
+fn par_map<T: Sync, R: Send>(items: &[T], threads: usize, cancelled: &(dyn Fn() -> bool + Sync), f: &(dyn Fn(&T) -> R + Sync)) -> Vec<Option<R>> {
+    let out: Vec<std::sync::Mutex<Option<R>>> = items.iter().map(|_| std::sync::Mutex::new(None)).collect();
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let work = || loop {
+        let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        if i >= items.len() || cancelled() {
+            break;
+        }
+        *out[i].lock().unwrap() = Some(f(&items[i]));
+    };
+    if threads <= 1 {
+        work();
+    } else {
+        std::thread::scope(|s| {
+            for _ in 0..threads {
+                s.spawn(work);
+            }
+        });
+    }
+    out.into_iter().map(|m| m.into_inner().unwrap()).collect()
+}
+
+/// Every model of a rotation over some candidates, as far as it went, and the size of the
+/// mixtures kept (the rule is the section's: see the module comment).
+pub(crate) struct Search {
+    pub(crate) all: Vec<Tried>,
+    /// Models tried (some could not be fitted and are not in `all`).
+    pub(crate) tried: u32,
+    /// Size of the mixtures kept: the fewest peoples (two or more) with a mixture that fits.
+    pub(crate) kept: Option<usize>,
+}
+
+/// What the rule picks out of a search.
+pub(crate) enum Kind {
+    /// The simplest mixture that fits.
+    Mixture,
+    /// No mixture fits: the simplest model that fits (one source, as a rule).
+    Simple,
+    /// Nothing fits: the one that comes closest.
+    Nearest,
+}
+
+pub(crate) struct Pick<'a> {
+    pub(crate) kind: Kind,
+    pub(crate) chosen: Option<&'a Tried>,
+    /// Models of the chosen size that fit, and the best of the others (highest p first).
+    pub(crate) fitting: u32,
+    pub(crate) others: Vec<&'a Tried>,
+}
+
+impl Search {
+    /// Rotate: every combination of one to `MAX_SOURCES` of the `c` candidates (groups `0..c`
+    /// of the Gram) is fitted as your sources, the candidates left out joining the outgroups
+    /// `base` (indices of groups after the candidates, the base one first). Four sources only
+    /// when no model of up to three fits. `None` when cancelled.
+    pub(crate) fn run(gram: &Gram, c: usize, base: &[usize], threads: usize, cancelled: &(dyn Fn() -> bool + Sync)) -> Option<Search> {
+        let mut all: Vec<Tried> = Vec::new();
+        let mut kept: Option<usize> = None;
+        let mut tried = 0u32;
+        for k in 1..=MAX_SOURCES.min(c) {
+            if k > USUAL_SOURCES && all.iter().any(Tried::fits) {
+                break;
+            }
+            let from = all.len();
+            let combos = combinations(c, k);
+            let fits = par_map(&combos, threads, cancelled, &|src: &Vec<usize>| {
+                // Rotation: the candidates left out join the outgroups.
+                let right: Vec<usize> = base.iter().copied().chain((0..c).filter(|j| !src.contains(j))).collect();
+                qpadm::fit_blocks(right.len() - 1, k, gram.stats(src, &right))
+            });
+            if cancelled() {
+                return None;
+            }
+            tried += combos.len() as u32;
+            for (src, fit) in combos.into_iter().zip(fits) {
+                if let Some(fit) = fit.flatten() {
+                    all.push(Tried { src, fit });
+                }
+            }
+            if all[from..].iter().any(Tried::mix) {
+                kept = Some(k);
+                break;
+            }
+        }
+        Some(Search { all, tried, kept })
+    }
+
+    pub(crate) fn pick(&self) -> Pick<'_> {
+        let by_p = |a: &&Tried, b: &&Tried| b.fit.p.total_cmp(&a.fit.p);
+        // Without a mixture that fits, the simplest model that fits (one people, as a rule).
+        let single = self.kept.is_none().then(|| self.all.iter().filter(|t| t.fits()).map(|t| t.src.len()).min()).flatten();
+        match self.kept.or(single) {
+            Some(k) => {
+                let mut ok: Vec<&Tried> = self.all.iter().filter(|t| t.src.len() == k && if self.kept.is_some() { t.mix() } else { t.fits() }).collect();
+                ok.sort_by(by_p);
+                Pick { kind: if self.kept.is_some() { Kind::Mixture } else { Kind::Simple }, chosen: ok.first().copied(), fitting: ok.len() as u32, others: ok.into_iter().skip(1).collect() }
+            }
+            None => {
+                let mut near: Vec<&Tried> = self.all.iter().filter(|t| t.feasible()).collect();
+                near.sort_by(by_p);
+                Pick { kind: Kind::Nearest, chosen: near.first().copied(), fitting: 0, others: Vec::new() }
+            }
+        }
     }
 }
 
@@ -834,6 +972,7 @@ pub fn fit_area(input: &AreaInput, calls: &Calls, block: &[u32], cancelled: &(dy
         doi: model.doi.into(),
         candidates: keys.iter().map(|k| k.to_string()).collect(),
         missing: input.missing.clone(),
+        pool: Vec::new(),
         right: input.right.iter().map(|r| r.0.clone()).collect(),
         parts: Vec::new(),
         alternatives: Vec::new(),
@@ -859,58 +998,22 @@ pub fn fit_area(input: &AreaInput, calls: &Calls, block: &[u32], cancelled: &(dy
     out.snps_imputed = gram.imputed as u32;
     let base: Vec<usize> = (c..groups.len()).collect();
 
-    let mut all: Vec<Tried> = Vec::new();
-    // Size of the mixtures kept: the fewest peoples (two or more) with a mixture that fits.
-    let mut kept: Option<usize> = None;
-    for k in 1..=MAX_SOURCES.min(c) {
-        if k > USUAL_SOURCES && all.iter().any(Tried::fits) {
-            break;
-        }
-        let from = all.len();
-        for src in combinations(c, k) {
-            if cancelled() {
-                return out;
-            }
-            // Rotation: the candidates left out join the outgroups.
-            let right: Vec<usize> = base.iter().copied().chain((0..c).filter(|j| !src.contains(j))).collect();
-            out.tried += 1;
-            if let Some(fit) = qpadm::fit_blocks(right.len() - 1, k, gram.stats(&src, &right)) {
-                all.push(Tried { src, fit });
-            }
-        }
-        if all[from..].iter().any(Tried::mix) {
-            kept = Some(k);
-            break;
-        }
-    }
-    let by_p = |a: &&Tried, b: &&Tried| b.fit.p.total_cmp(&a.fit.p);
-    // Without a mixture that fits, the simplest model that fits (one people, as a rule).
-    let single = kept.is_none().then(|| all.iter().filter(|t| t.fits()).map(|t| t.src.len()).min()).flatten();
-    let chosen: Option<&Tried> = match kept.or(single) {
-        Some(k) => {
-            let mut ok: Vec<&Tried> = all.iter().filter(|t| t.src.len() == k && if kept.is_some() { t.mix() } else { t.fits() }).collect();
-            ok.sort_by(by_p);
-            out.fitting = ok.len() as u32;
-            out.alternatives = ok.iter().skip(1).take(ALTERNATIVES).map(|t| PeopleAlt { parts: t.parts(&keys), p_value: t.fit.p }).collect();
-            ok.first().copied()
-        }
-        None => {
-            let mut near: Vec<&Tried> = all.iter().filter(|t| t.feasible()).collect();
-            near.sort_by(by_p);
-            near.first().copied()
-        }
-    };
-    let Some(t) = chosen else {
-        out.reasons.push(if all.is_empty() { "too_few_snps" } else { "no_model_fits" }.into());
+    let Some(search) = Search::run(&gram, c, &base, 1, cancelled) else { return out };
+    out.tried = search.tried;
+    let pick = search.pick();
+    out.fitting = pick.fitting;
+    out.alternatives = pick.others.iter().take(ALTERNATIVES).map(|t| PeopleAlt { parts: t.parts(&keys), p_value: t.fit.p }).collect();
+    let Some(t) = pick.chosen else {
+        out.reasons.push(if search.all.is_empty() { "too_few_snps" } else { "no_model_fits" }.into());
         return out;
     };
     let (reliability, mut reasons) = judge_model(gram.snps as u32, gram.imputed as u32, &t.fit.se, t.fit.p, false);
-    if kept.is_none() && single.is_none() {
-        reasons.insert(0, "no_model_fits".into());
-    } else if kept.is_none() {
-        reasons.insert(0, "no_mixture_fits".into());
+    match pick.kind {
+        Kind::Nearest => reasons.insert(0, "no_model_fits".into()),
+        Kind::Simple => reasons.insert(0, "no_mixture_fits".into()),
+        Kind::Mixture => {}
     }
-    if (kept.is_some() || single.is_some()) && !out.alternatives.is_empty() {
+    if !matches!(pick.kind, Kind::Nearest) && !out.alternatives.is_empty() {
         reasons.push("other_models_fit".into());
     }
     out.parts = t.parts(&keys);
@@ -926,6 +1029,13 @@ pub fn fit_area(input: &AreaInput, calls: &Calls, block: &[u32], cancelled: &(dy
 /// The counts and the people of a group of the models, by its labels.
 pub type ModelGroup<'a> = dyn Fn(&[&str]) -> Option<(&'a Pop, &'a [u32])> + 'a;
 
+/// The counts of every people of `found` (`None` for those without people), given those of
+/// the peoples with members in order.
+pub fn pops_of<'a>(found: &[Found], pops: &'a [Pop]) -> Vec<Option<&'a Pop>> {
+    let mut it = pops.iter();
+    found.iter().map(|f| if f.members.is_empty() { None } else { it.next() }).collect()
+}
+
 /// Fit every area, on several threads. `found` are the peoples (`find`) with their counts in
 /// `pops` (one per people with members, in the same order); `model_group` gives the counts of
 /// a group of the models.
@@ -937,11 +1047,7 @@ pub fn fit_all<'a>(
     model_group: &ModelGroup<'a>,
     cancelled: &(dyn Fn() -> bool + Sync),
 ) -> PeoplesReport {
-    let mut of: Vec<Option<&Pop>> = Vec::new();
-    let mut it = pops.iter();
-    for f in found {
-        of.push(if f.members.is_empty() { None } else { it.next() });
-    }
+    let of = pops_of(found, pops);
     let inputs: Vec<AreaInput> = AREAS
         .iter()
         .map(|def| {
@@ -986,6 +1092,7 @@ pub fn fit_all<'a>(
         fits: results.into_iter().filter_map(|r| r.into_inner().unwrap()).collect(),
         peoples: found.iter().map(|f| f.info.clone()).collect(),
         min_people: MIN_PEOPLE as u32,
+        world: None,
     }
 }
 

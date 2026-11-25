@@ -19,6 +19,7 @@ pub mod models;
 pub mod peoples;
 pub mod periods;
 pub mod qpadm;
+pub mod world_model;
 
 use calls::Calls;
 use dna_core::Genome;
@@ -232,6 +233,10 @@ pub struct AncientReport {
     /// The peoples of history (see `peoples`); absent in reports saved before them.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub peoples: Option<peoples::PeoplesReport>,
+    /// The program's world model of ancient sources: the sources of all the published models
+    /// rotated at once (see `world_model`); absent in reports saved before it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub world: Option<world_model::WorldModel>,
 }
 
 /// Positions read in an ancient genome needed for each level.
@@ -629,6 +634,14 @@ fn fit_peoples(aadr: &Aadr, calls: &Calls, counted: &Counted, cancelled: &(dyn F
     peoples::fit_all(aadr, calls, &counted.peoples, &counted.people_pops, &model_group, cancelled)
 }
 
+/// The world models (ancient sources and peoples of history): `None` when cancelled.
+fn fit_world(aadr: &Aadr, calls: &Calls, counted: &Counted, cancelled: &(dyn Fn() -> bool + Sync)) -> Option<(world_model::WorldModel, peoples::PeopleFit)> {
+    let model_group = |labels: &[&str]| counted.groups.iter().position(|g| *g == labels).map(|i| (&counted.pops[i], counted.members[i].as_slice()));
+    let sources = world_model::fit_sources(aadr, calls, &model_group, cancelled)?;
+    let peoples = world_model::fit_peoples(aadr, calls, &counted.peoples, &counted.people_pops, &model_group, cancelled)?;
+    Some((sources, peoples))
+}
+
 pub fn analyse(g: &Genome, store: &Store, cancelled: &(dyn Fn() -> bool + Sync)) -> Result<AncientReport, AncientError> {
     analyse_excluding(g, store, None, cancelled)
 }
@@ -640,8 +653,17 @@ pub fn analyse_excluding(g: &Genome, store: &Store, exclude: Option<&str>, cance
     let calls = Calls::new(g, &aadr, store).ok_or(AncientError::NoLiftover)?;
     let counted = count(&aadr, &calls, exclude, cancelled)?;
     let models = fit_models(&aadr, &calls, &counted);
-    let peoples = fit_peoples(&aadr, &calls, &counted, cancelled);
+    let mut peoples = fit_peoples(&aadr, &calls, &counted, cancelled);
+    let world = fit_world(&aadr, &calls, &counted, cancelled);
     drop(counted);
+    if cancelled() {
+        return Err(AncientError::Cancelled);
+    }
+    let (world, world_peoples) = match world {
+        Some((w, p)) => (Some(w), Some(p)),
+        None => (None, None),
+    };
+    peoples.world = world_peoples;
     if cancelled() {
         return Err(AncientError::Cancelled);
     }
@@ -809,6 +831,7 @@ pub fn analyse_excluding(g: &Genome, store: &Store, exclude: Option<&str>, cance
         coverage,
         bases_used,
         peoples: Some(peoples),
+        world,
     })
 }
 
@@ -835,3 +858,5 @@ fn shortlist<T>(list: Vec<T>, key: impl Fn(&T) -> (Reliability, &str, Option<&st
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_world;
