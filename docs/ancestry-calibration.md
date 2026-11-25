@@ -5,6 +5,9 @@ razonamiento (10 % de peso, intervalo estrecho, 10 personas de referencia, 10.00
 recoge la medida con la que se han sustituido por umbrales calibrados, y cómo repetirla. Las tablas completas
 están en [`ancestry-calibration-tables.md`](ancestry-calibration-tables.md).
 
+La medida se hizo el 21-nov-2026 y se repitió el 25-nov-2026, cuando los ajustes de la mezcla pasaron del EM al
+método de Newton (más abajo, «Repetición del 25-nov»). Las cifras de este documento y las tablas son las del 25-nov.
+
 ## Método
 
 Para cada base que usa Ascendencia se apartan personas de origen conocido, se leen solo en las posiciones de un
@@ -42,27 +45,32 @@ fichero de tablas):
 
 | Peso | Poblaciones (1000G, HGDP, SGDP) | Países (AADR HO y Estonian Biocentre) |
 |---|---|---|
-| menos del 2 % | 3 % | 1 % |
-| 2 - 5 % | 8 % | 2 % |
-| 5 - 10 % | 12 % | 7 % |
-| 10 - 20 % | 12 % | 11 % |
-| 20 - 40 % | 41 % | 38 % |
-| 40 - 70 % | 89 % | 79 % |
-| 70 - 100 % | 100 % | 98 % |
+| menos del 2 % | 2 % | 1 % |
+| 2 - 5 % | 7 % | 2 % |
+| 5 - 10 % | 11 % | 6 % |
+| 10 - 20 % | 13 % | 11 % |
+| 20 - 40 % | 38 % | 38 % |
+| 40 - 70 % | 89 % | 81 % |
+| 70 - 100 % | 100 % | 94 % |
 
 - **El peso lo es casi todo.** A igual peso, la anchura del intervalo, el número de posiciones (de 3.000 a 100.000)
   y el número de personas de referencia casi no cambian los aciertos. Dentro de los componentes con peso suficiente y
-  intervalo estrecho (más abajo) acierta el 93 % en cada base por poblaciones y el 88-97 % en las de países,
-  con 3.000 o 100.000 posiciones y con 5 o 50 personas de referencia.
-- **Los intervalos del 95 % están muy por debajo de su nombre**: solo contienen el porcentaje real en el 5-20 % de
-  los componentes grandes de una persona apartada. Es el método del jackknife, que mide la incertidumbre por las
+  intervalo estrecho (más abajo) acierta el 93 % en cada base por poblaciones y el 87-99 % en las de países (el
+  77 % en los componentes del Estonian Biocentre, más abajo), con 3.000 o 100.000 posiciones y con 5 o 50 personas de
+  referencia.
+- **Los intervalos del 95 % están muy por debajo de su nombre**: solo contienen el porcentaje real en el 2-14 % de
+  los componentes grandes (20 % o más) de una persona apartada. Es el método del jackknife, que mide la incertidumbre por las
   posiciones leídas, no por qué personas de la referencia se parecen a ti. No se tocan aquí; el intervalo se usa
   solo como criterio de anchura relativa.
 - La regla anterior (10 %, 10 personas, 10.000 posiciones) clasificaba como Fiable componentes que acertaban el
-  41 % de las veces en las bases por poblaciones y el 52 % en las de países, y como Con dudas, el 20 y el 10 %.
+  41 % de las veces en las bases por poblaciones y el 52 % en las de países, y como Con dudas, el 20 y el 10 %
+  (medida del 21-nov).
 - Las bases por países (más de cien componentes, vecinos que se reparten el porcentaje) son menos precisas, sobre todo
-  la del Estonian Biocentre, que añade muchos pueblos pequeños: a partir del 40 % acierta el 76-79 % y a partir del
-  50 %, el 88 %. Por eso llevan un umbral más alto.
+  la del Estonian Biocentre, que añade muchos pueblos pequeños: a partir del 40 % acierta el 76 % y a partir del
+  50 %, el 83 % (77 % en componentes, 87 % en países). Por eso llevan un umbral más alto. Subirlo más no arregla
+  el Estonian Biocentre: con el 70 %, los componentes aciertan el 81 % (los países, el 94 %). Sus fallos son de
+  personas cuya etiqueta no es su ascendencia (una muestra de Estados Unidos que sale gujarati) o de pueblos
+  vecinos dentro de un país (pimas frente a otros pueblos de México, san frente a bantúes en Sudáfrica).
 
 ## Umbrales
 
@@ -72,20 +80,58 @@ al menos el 60 %.
 
 | Nivel | Regla | Aciertos medidos |
 |---|---|---|
-| Fiable | peso del 40 % o más (50 % en las bases por países) y mitad de la anchura del intervalo no mayor que la mitad del peso | 93 % en 1000 Genomes, HGDP y SGDP (cada una); 94 % en AADR HO y 88 % en Estonian Biocentre (componentes), 97 % y 88 % (países) |
-| Con dudas | peso del 30 % hasta el límite anterior, o por encima con intervalo ancho | 56-66 % en las bases por poblaciones; 69 / 48 % (AADR HO / Estonian Biocentre, componentes), 61 / 51 % (países) |
-| Poco fiable | peso menor del 30 %, o menos de 3.000 posiciones | 3-12 % |
+| Fiable | peso del 40 % o más (50 % en las bases por países) y mitad de la anchura del intervalo no mayor que la mitad del peso | 93 % en 1000 Genomes, HGDP y SGDP (cada una); 96 % en AADR HO y 77 % en Estonian Biocentre (componentes), 99 % y 87 % (países) |
+| Con dudas | peso del 30 % hasta el límite anterior, o por encima con intervalo ancho | 57-66 % en las bases por poblaciones; 64 / 53 % (AADR HO / Estonian Biocentre, componentes), 62 / 57 % (países) |
+| Poco fiable | peso menor del 30 %, o menos de 3.000 posiciones | 4-10 % |
 
-Agrupadas, las bases por poblaciones dan 93 % (Fiable) y 61 % (Con dudas), y las de países, 93 % y 58 %.
+Agrupadas, las bases por poblaciones dan 93 % (Fiable) y 62 % (Con dudas), y las de países, 91 % y 60 %.
 
 Además, menos de 5 personas de referencia limita a Con dudas (en la medida no hay efecto apreciable; es una
 precaución, y las bases por países ya dejan fuera los grupos de menos de 5). Menos de 3.000 posiciones es Poco fiable
 porque es lo más bajo que se midió: por debajo, no hay medida. Los topes se eligieron porque en los datos
-son los saltos: el 20-40 % acierta el 38-41 % de las veces y el 40-70 %, el 79-89 %; entre el 30 y el 40 %
-(Con dudas) el 55-61 %. La búsqueda en rejilla da 40 % para las bases por poblaciones y 50 % para las de países.
+son los saltos: el 20-40 % acierta el 38 % de las veces y el 40-70 %, el 81-89 %; entre el 30 y el 40 %
+(Con dudas) el 53-61 %, y entre el 40 y el 50 % de las bases por países, el 73 %. La búsqueda en rejilla da 40 % para
+las bases por poblaciones, 50 % para las de países y 30 % para Con dudas. Para la anchura prefiere el 75 % al 50 %:
+con uno u otro cambia menos de un punto (93,0 / 92,7 % en las de poblaciones, 91,3 / 90,6 % en las de países), y se
+deja el 50 %.
 
 Los textos (`ancestry.rel_intro`, `ancestry.reason.*`) y el código (`component_reliability` en
 `crates/dna-ancestry/src/lib.rs`, con sus constantes `GOOD_SHARE`, `GOOD_SHARE_FINE`, `FAIR_SHARE`, `NARROW`) usan estos números.
+
+## Repetición del 25-nov (método de Newton)
+
+Desde el 25-nov-2026 el ajuste exacto y el jackknife de Ascendencia van por el método de Newton en vez del EM, que no
+llegaba al máximo de la verosimilitud: los porcentajes cambiaron hasta 1,3 puntos y los errores típicos hasta 2,4
+(más anchos o más estrechos según el caso). Como el criterio de intervalo ancho depende de ellos, se repitió la medida
+con los mismos parámetros (3 personas por componente, 60 mezclas, semilla 1, el mismo chip) y, sobre los mismos casos,
+con el EM de antes (el ajuste antiguo reproducido exactamente).
+
+En 1000 Genomes y HGDP son los mismos casos del 21-nov: el EM da las mismas 539 y 879 lecturas. En SGDP, AADR HO y
+Estonian Biocentre la medida del 21-nov se hizo con otros casos (942, 6.827 y 7.193 lecturas; hoy, con cualquiera de
+los dos métodos, unas 1.200, 8.900 y 10.400), así que se comparan los dos métodos sobre los casos de hoy. AADR HO no se
+repitió con el EM (llevaba unas 4 horas); en esa base el EM sí convergía, en pocas decenas de pasos.
+
+| Base | Nivel | Fiable: EM / Newton | Con dudas: EM / Newton |
+|---|---|---|---|
+| 1000 Genomes | componentes | 93,2 % (88) / 93,0 % (86) | 65,6 % (32) / 65,7 % (35) |
+| HGDP | componentes | 93,2 % (88) / 93,2 % (88) | 63,0 % (46) / 63,0 % (46) |
+| SGDP | componentes | 92,7 % (41) / 92,7 % (41) | 57,4 % (47) / 57,4 % (47) |
+| Estonian Biocentre | componentes | 77,0 % (74) / 77,0 % (74) | 53,1 % (96) / 53,1 % (96) |
+| Estonian Biocentre | países | 87,0 % (100) / 87,0 % (100) | 57,9 % (126) / 57,1 % (126) |
+| AADR HO | componentes | 94 % (21-nov) / 96,2 % (80) | 69 % (21-nov) / 63,9 % (119) |
+| AADR HO | países | 97 % (21-nov) / 98,6 % (147) | 61 % (21-nov) / 62,3 % (138) |
+
+Entre paréntesis, las lecturas. Con el método nuevo los aciertos de cada nivel son los mismos: solo cambian de nivel
+unas pocas lecturas de 1000 Genomes (de Fiable a Con dudas por intervalo ancho). Los umbrales (`GOOD_SHARE` 40 %,
+`GOOD_SHARE_FINE` 50 %, `FAIR_SHARE` 30 %, `NARROW` 50 %) siguen valiendo y no se cambian. Lo único por debajo del
+objetivo es el Estonian Biocentre (77 % en componentes con estos casos, 88 % con los del 21-nov), y le pasa igual con
+el EM: no viene del método, y subir el umbral no lo arregla (arriba).
+
+Tiempo de la medida con el método nuevo: HGDP 50 s, SGDP 1,5 min, Estonian Biocentre 28 min, AADR HO 34 min y 1000
+Genomes 39 min (1 h 44 min en total, con otras medidas en marcha a la vez en el mismo equipo). En AADR HO y Estonian
+Biocentre el tiempo se va en leer los genotipos de todas las personas y en el ajuste aproximado de cada caso; en 1000
+Genomes, en deducir el componente nativo americano. Con el EM, y también compartiendo el equipo, HGDP tardó unas 2 horas y
+SGDP, 1 hora.
 
 ## Lo que no dice
 
@@ -106,4 +152,4 @@ python tools/ancestry/calibrate_report.py kg.csv hgdp.csv sgdp.csv ho.csv ebc.cs
 ```
 
 La carpeta de datos solo se lee (puede ser una carpeta con un `manifest.json` cuyo apartado `folders` apunte a las
-carpetas de las bases). Una ejecución completa de las cinco bases tarda unas horas.
+carpetas de las bases). Una ejecución completa de las cinco bases tarda menos de 2 horas.
