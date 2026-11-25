@@ -107,7 +107,8 @@ export function AnalyseAllCard() {
 
   const names = (n: Needs) => n.missing.map((id) => t(`base_name.${id}`, { defaultValue: id })).join(", ");
   const skipped = run?.items.filter((x) => x.step === "skipped") ?? [];
-  const done = run?.items.filter((x) => x.step === "done" || x.step === "error" || x.step === "skipped" || x.step === "cancelled").length ?? 0;
+  // The sections that were gone through; the cancelled ones were not, so the bar is not full.
+  const done = run?.items.filter((x) => x.step === "done" || x.step === "error" || x.step === "skipped").length ?? 0;
 
   return (
     <Card className="no-print">

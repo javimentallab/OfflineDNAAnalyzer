@@ -605,6 +605,23 @@ fn cancel_imputation(st: State<AppState>) {
     st.impute_cancel.store(true, Ordering::Relaxed);
 }
 
+/// Width and height in inches of the paper the user's region uses (Windows regional
+/// settings): US Letter or Legal where that is the norm, A4 everywhere else.
+#[cfg(windows)]
+fn paper_inches() -> (f64, f64) {
+    use windows::Win32::Globalization::{GetLocaleInfoEx, LOCALE_IPAPERSIZE, LOCALE_RETURN_NUMBER};
+    let mut buf = [0u16; 2];
+    // A null locale name is the user's default locale; with LOCALE_RETURN_NUMBER the value
+    // comes back as a 32-bit number in the buffer.
+    let n = unsafe { GetLocaleInfoEx(windows::core::PCWSTR::null(), LOCALE_IPAPERSIZE | LOCALE_RETURN_NUMBER, Some(&mut buf)) };
+    let size = if n > 0 { u32::from(buf[0]) | (u32::from(buf[1]) << 16) } else { 9 };
+    match size {
+        1 => (8.5, 11.0),  // US Letter
+        5 => (8.5, 14.0),  // US Legal
+        _ => (8.27, 11.69), // A4 (9) and anything else
+    }
+}
+
 /// Save the page as printed (the full report) to a PDF file, without the print preview.
 #[tauri::command]
 async fn save_pdf(window: tauri::WebviewWindow, path: String) -> R<()> {
@@ -622,6 +639,12 @@ async fn save_pdf(window: tauri::WebviewWindow, path: String) -> R<()> {
                     let env6: ICoreWebView2Environment6 = wv.environment().cast()?;
                     let settings = unsafe { env6.CreatePrintSettings()? };
                     unsafe { settings.SetShouldPrintBackgrounds(true)? };
+                    // WebView2 defaults to US Letter: use the paper of the user's region instead.
+                    let (width, height) = paper_inches();
+                    unsafe {
+                        settings.SetPageWidth(width)?;
+                        settings.SetPageHeight(height)?;
+                    }
                     let done = webview2_com::PrintToPdfCompletedHandler::create(Box::new(move |hr, ok| {
                         let _ = tx.send(hr.map(|_| ok).map_err(|e| e.to_string()));
                         Ok(())

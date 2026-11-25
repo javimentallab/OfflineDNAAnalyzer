@@ -9,6 +9,9 @@ import { formatPercent } from "@/lib/utils";
 
 export type RegionChoice = (typeof WORLD_REGIONS)[number]["id"] | "world";
 
+/// Names of the Ancestry references, as its tabs show them (proper names, the same in every language).
+const REFERENCE_NAMES: Record<string, string> = { sgdp: "SGDP", hgdp: "HGDP", imputation_panel: "1000 Genomes", aadr_ho: "AADR Human Origins" };
+
 /// The reference region: the one from your Ancestry until you choose another. The choice is
 /// kept in the app state (the same for every page, and saved with the analysis); it lapses
 /// when Ancestry gives a different region, e.g. with another file. Choosing analyses nothing.
@@ -47,7 +50,12 @@ export function RegionSelect({ region, auto, onChange }: { region: RegionChoice;
       </div>
       <p className="text-xs text-muted-foreground">
         {auto
-          ? t("world_region.from_ancestry", { region: t(`world_region.${auto.region}`), share: formatPercent(auto.share, i18n.language, 0) })
+          ? t("world_region.from_ancestry", {
+              region: t(`world_region.${auto.region}`),
+              share: formatPercent(auto.share, i18n.language, 0),
+              // Each reference gives its own share (they differ by a few points): say which one.
+              reference: REFERENCE_NAMES[auto.reference] ?? auto.reference,
+            })
           : t("world_region.no_ancestry")}
       </p>
     </div>

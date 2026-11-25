@@ -15,7 +15,8 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui";
-import { ConditionList, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
+import { ConditionLabel, ConditionList, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
+import { PrintRows } from "@/components/PrintRows";
 import { BaseCard, family } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_LEVELS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
@@ -171,10 +172,14 @@ export default function HealthPage() {
   if (build === "GRCh36") optionalIds.push("liftover_grch36");
   if (build === "GRCh38") optionalIds.push("liftover_grch38");
   const optionalMissing = bases.filter((b) => optionalIds.includes(b.source.id) && !b.current);
-  // Databases installed after the last analysis that it would use.
-  const newBases = health ? bases.filter((b) => b.current && optionalIds.includes(b.source.id) && !health.bases_used.some((u) => u.id === b.source.id)) : [];
+  // Databases installed after the last analysis that it would use. Not the imputation panel:
+  // only "Analyse with imputation" uses it (crates/dna-health), and then it is in `bases_used`.
+  const newBases = health
+    ? bases.filter((b) => b.current && optionalIds.includes(b.source.id) && b.source.id !== "imputation_panel" && !health.bases_used.some((u) => u.id === b.source.id))
+    : [];
+  // Not the imputation panel: "Analyse with imputation", Ancestry and Polygenic need it.
   const unusedInstalled = bases.filter(
-    (b) => b.installed && b.source.used_in.includes("health") && !health?.bases_used.some((u) => u.id === b.source.id) && !b.source.language,
+    (b) => b.installed && b.source.used_in.includes("health") && b.source.id !== "imputation_panel" && !health?.bases_used.some((u) => u.id === b.source.id) && !b.source.language,
   );
 
   return (
@@ -649,7 +654,25 @@ function PrintReport({
             sub(
               t(`reliability.${r}`),
               level(r).length,
-              level(r).map((f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />),
+              r === "poor" ? (
+                // Unreliable: one line each (chosen by the user, 25-nov), the full card is on screen.
+                <>
+                  <p className="text-xs text-muted-foreground">{t("print.poor_rows")}</p>
+                  <PrintRows
+                    all
+                    headers={[t("print.col_gene"), t("print.col_variant"), t("print.col_genotype"), t("print.col_disease"), t("print.col_classification")]}
+                    rows={level(r).map((f) => [
+                      f.genes.join(", ") || "—",
+                      `${f.rsid ? `rs${f.rsid} · ` : ""}${f.chrom}:${f.pos} ${f.reference}>${f.alternate}`,
+                      `${f.genotype} · ${t(`zygosity.${f.zygosity}`)}`,
+                      f.conditions.length > 0 ? <ConditionLabel c={f.conditions[0]} /> : "—",
+                      `${t(`category.${f.category}`)} · ${"★".repeat(f.stars)}${"☆".repeat(Math.max(0, 4 - f.stars))} (${f.stars}/4)`,
+                    ])}
+                  />
+                </>
+              ) : (
+                level(r).map((f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />)
+              ),
             ),
           )}
           {sub(

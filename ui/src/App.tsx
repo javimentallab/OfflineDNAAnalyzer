@@ -60,6 +60,12 @@ const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
 export default function App() {
   const { t } = useTranslation();
   const { settings, reloadSettings, page, setPage, bases, latest, opened } = useApp();
+  const mainRef = React.useRef<HTMLElement>(null);
+
+  // Every page opens at its top: the scroll of the page left behind is not the new one's.
+  React.useLayoutEffect(() => {
+    mainRef.current?.scrollTo(0, 0);
+  }, [page]);
 
   React.useEffect(() => {
     if (!settings) return;
@@ -84,7 +90,8 @@ export default function App() {
       )}
     >
       <Icon className="size-4 shrink-0" />
-      <span className="min-w-0 flex-1 truncate">{label}</span>
+      {/* Long names (other languages) go on two lines instead of being cut with "…". */}
+      <span className="min-w-0 flex-1 leading-snug">{label}</span>
       {extra}
     </button>
   );
@@ -128,7 +135,7 @@ export default function App() {
           {opened ? opened.file_name : t("nav.no_file")}
         </div>
       </aside>
-      <main className="min-w-0 flex-1 overflow-y-auto">
+      <main ref={mainRef} className="min-w-0 flex-1 overflow-y-auto">
         {page === "home" && <HomePage />}
         {page === "health" && <HealthPage />}
         {page === "drugs" && <DrugsPage />}

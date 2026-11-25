@@ -263,6 +263,7 @@ export default function HistoryPage() {
 
               <TabsContent value="aadr" className="space-y-3">
                 <p className="text-sm text-muted-foreground">{t("base_tab.aadr_history")}</p>
+                <FirstRule variants={withAadr} region={region} />
                 <ReliabilityTabs
                   followed={!!followed}
                   count={(r) => withAadr.filter((v) => aadrReliability(v, region) === r).length}
@@ -403,7 +404,7 @@ function epochById(report: HistoryReport, id: string | null | undefined): Histor
   return report.epochs.find((e) => e.id === id);
 }
 
-/// "First genome with the allele", provisional criterion (`FIRST_*` in crates/dna-history
+/// "First genome with the allele", the program's criterion (`FIRST_*` in crates/dna-history
 /// ancient.rs): only people with enough positions read, and only when another one of the region
 /// carries the allele within the following years. Reports made before it have only the oldest
 /// carrier (`rule` false).
@@ -432,7 +433,7 @@ function FirstLines({ s, world, region }: { s: HistoryRegionSummary | null; worl
     if (first) lines.push(t("history.first_confirmed_line", { region: name, id: first.id, group: first.group, year: y(first), window, n: formatNumber(s?.first_carriers ?? 0, lng), carriers: formatNumber(s?.carriers ?? 0, lng) }));
     else if (oldest) lines.push(t("history.first_unconfirmed_line", { count: s?.carriers ?? 1, region: name, id: oldest.id, group: oldest.group, year: y(oldest), window }));
     if (first && oldest && oldest.id !== first.id) lines.push(t("history.first_isolated_line", { id: oldest.id, group: oldest.group, year: y(oldest), window }));
-    if (oldest) lines.push(t("history.first_rule", { snps: formatNumber(FIRST_MIN_SNPS, lng), window }));
+    // The criterion itself is said once, above the cards (`FirstRule`).
   }
   if (region !== WORLD && wFirst && wFirst.id !== first?.id) {
     lines.push(t(rule ? "history.first_any_confirmed_line" : "history.first_any_line", { id: wFirst.id, group: wFirst.group, year: y(wFirst) }));
@@ -446,6 +447,15 @@ function FirstLines({ s, world, region }: { s: HistoryRegionSummary | null; worl
       ))}
     </>
   );
+}
+
+/// The criterion of "first genome with the allele", once above the AADR cards (it was repeated
+/// in every card). Only for reports that apply it.
+function FirstRule({ variants, region }: { variants: HistoryVariant[]; region: string }) {
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
+  if (!variants.some((v) => firstOf(summaryOf(v, region)).rule)) return null;
+  return <p className="text-sm text-muted-foreground">{t("history.first_rule", { snps: formatNumber(FIRST_MIN_SNPS, lng), window: formatNumber(FIRST_WINDOW_YEARS, lng) })}</p>;
 }
 
 function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: HistoryReport; region: string; onGlobe: (id: string) => void }) {
@@ -478,6 +488,7 @@ function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: H
       }
       subtitle={t("history.allele_of", { allele: v.allele, rsid: v.rsid })}
       headline={headline}
+      printLoose
       rows={[
         {
           genotype: v.genotype,
@@ -636,7 +647,7 @@ function FrequencyChart({ v, report, region }: { v: HistoryVariant; report: Hist
     [v, epochs, report.regions, region, inPrint, lng, t],
   );
   return (
-    <figure className="space-y-1">
+    <figure className="print-whole space-y-1">
       <figcaption className="text-xs font-medium">{t("history.chart_title", { allele: v.allele })}</figcaption>
       <EChart build={build} height={320} label={t("history.chart_title", { allele: v.allele })} className="max-w-3xl" />
       <p className="text-xs text-muted-foreground">
@@ -1131,10 +1142,13 @@ function HistoryPrint({ r, region, label }: { r: HistoryReport; region: string; 
         {section(
           label("aadr"),
           `${t("base_tab.aadr_history")} ${t("history.print_region", { region: regionName(region, t) })}`,
-          RELIABILITY.map((rel) => {
-            const l = withAadr.filter((v) => aadrReliability(v, region) === rel);
-            return <React.Fragment key={rel}>{sub(t(`reliability.${rel}`), l.length, l.map((v) => <AadrCard key={v.id} v={v} report={r} region={region} onGlobe={() => {}} />))}</React.Fragment>;
-          }),
+          <>
+            <FirstRule variants={withAadr} region={region} />
+            {RELIABILITY.map((rel) => {
+              const l = withAadr.filter((v) => aadrReliability(v, region) === rel);
+              return <React.Fragment key={rel}>{sub(t(`reliability.${rel}`), l.length, l.map((v) => <AadrCard key={v.id} v={v} report={r} region={region} onGlobe={() => {}} />))}</React.Fragment>;
+            })}
+          </>,
         )}
         {section(
           label("studies"),

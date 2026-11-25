@@ -21,6 +21,7 @@ import { Globe, type GlobeChoropleth, type GlobePoint } from "@/components/Globe
 import { countryShapes, hasShape } from "@/components/globe/countries";
 import { BaseCard, family } from "@/pages/Bases";
 import { EbcPeopleLine, JointNote } from "@/components/EbcJoint";
+import { PRINT_ROWS } from "@/components/PrintRows";
 import { populationName } from "@/i18n/populations";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
@@ -971,11 +972,17 @@ function CountryCoverage({ r, title }: { r: AncestryReference; title?: string })
 }
 
 /// Every population of a reference, the most alike first (printed report).
-function PopulationTable({ r }: { r: AncestryReference }) {
+/// `limit`: rows printed (the printed report keeps the closest ones and counts the rest, as in
+/// Ancient populations); on screen, all of them.
+function PopulationTable({ r, limit }: { r: AncestryReference; limit?: number }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const dec = (x: number) => new Intl.NumberFormat(lng, { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(x);
+  const all = r.populations ?? [];
+  const shown = limit === undefined ? all : all.slice(0, limit);
+  const more = all.length - shown.length;
   return (
+    <>
     <table className="w-full text-xs">
       <thead>
         <tr className="text-left text-muted-foreground">
@@ -987,7 +994,7 @@ function PopulationTable({ r }: { r: AncestryReference }) {
         </tr>
       </thead>
       <tbody>
-        {(r.populations ?? []).map((p) => (
+        {shown.map((p) => (
           <tr key={p.code} className="border-t">
             <td className="py-0.5 pr-3">{p.rank}</td>
             <td className="py-0.5 pr-3">{popTitle(p, t)}</td>
@@ -998,6 +1005,8 @@ function PopulationTable({ r }: { r: AncestryReference }) {
         ))}
       </tbody>
     </table>
+    {more > 0 && <p className="text-xs text-muted-foreground">{t("analysis.print_more", { count: more, n: formatNumber(more, lng) })}</p>}
+    </>
   );
 }
 
@@ -1044,7 +1053,7 @@ function AncestryPrint({ report }: { report: AncestryReport }) {
                   );
                 })}
                 <h3 className="text-base font-semibold">{t("ancestry.all_populations")}</h3>
-                <PopulationTable r={r} />
+                <PopulationTable r={r} limit={PRINT_ROWS} />
                 {r.countries && <CountryCoverage r={r} title={r.ebc ? t("ancestry.ebc.coverage_title") : undefined} />}
               </>
             )}

@@ -10,14 +10,15 @@ export const PRINT_CARDS = 5;
 /// Short rows printed after the cards; the rest are only counted.
 export const PRINT_ROWS = 50;
 
-export function PrintRows({ title, headers, rows }: { title: string; headers: string[]; rows: React.ReactNode[][] }) {
+/// `all`: every row, none only counted (the unreliable results of Health: one line each, but all).
+export function PrintRows({ title, headers, rows, all = false }: { title?: string; headers: string[]; rows: React.ReactNode[][]; all?: boolean }) {
   const { t, i18n } = useTranslation();
   if (rows.length === 0) return null;
-  const shown = rows.slice(0, PRINT_ROWS);
+  const shown = all ? rows : rows.slice(0, PRINT_ROWS);
   const more = rows.length - shown.length;
   return (
     <div className="space-y-1">
-      <h4 className="text-sm font-semibold">{title}</h4>
+      {title && <h4 className="text-sm font-semibold">{title}</h4>}
       <table className="w-full border-collapse text-[11px] leading-tight">
         <thead>
           <tr className="border-b text-left">

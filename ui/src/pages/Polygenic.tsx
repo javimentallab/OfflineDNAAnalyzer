@@ -4,6 +4,7 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
+import i18n from "@/i18n";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { Crosshair, ExternalLink } from "lucide-react";
 import type { PgsEvaluation, PgsMetric, PgsName, PgsScore, PolygenicReport, Reliability } from "@/lib/api";
@@ -23,7 +24,8 @@ const TAB_BASE: Record<Tab, string> = { pgs: "pgs_catalog", kg: "imputation_pane
 
 /// Name in the interface language, and whether it is an automatic translation.
 export function traitLabel(n: PgsName): { text: string; automatic: boolean } {
-  if (n.local) return { text: n.local, automatic: n.origin === "automatic" && n.local.toLowerCase() !== n.en.toLowerCase() };
+  // `local` is in the language of the analysis: in English the original name is the right one.
+  if (n.local && !i18n.language.startsWith("en")) return { text: n.local, automatic: n.origin === "automatic" && n.local.toLowerCase() !== n.en.toLowerCase() };
   return { text: n.en, automatic: false };
 }
 

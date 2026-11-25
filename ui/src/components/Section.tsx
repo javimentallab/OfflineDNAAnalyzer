@@ -91,10 +91,21 @@ export function SectionHeader({
   );
 }
 
+/// Whether a print is under way right now. Components that only appear once printing has
+/// started (the printed report and its charts) start from it: listening to "beforeprint"
+/// after it has fired, they would think they are on screen and draw charts with no size.
+let printingNow = false;
+window.addEventListener("beforeprint", () => {
+  printingNow = true;
+});
+window.addEventListener("afterprint", () => {
+  printingNow = false;
+});
+
 /// True while printing or saving as PDF. The full reports are drawn only then: with
 /// thousands of results they would make every page slow if they were always there, hidden.
 export function usePrinting(): boolean {
-  const [printing, setPrinting] = React.useState(false);
+  const [printing, setPrinting] = React.useState(printingNow);
   React.useEffect(() => {
     const on = () => setPrinting(true);
     const off = () => setPrinting(false);
@@ -187,6 +198,9 @@ function ReportButtons({ title }: { title: string }) {
   );
 }
 
+/// Pages about ancestry and the past: their banner is about resemblance, not diagnosis.
+const ORIGIN_PAGES: string[] = ["ancestry", "ancient", "history", "archaic", "haplogroups"];
+
 /// Everything shown before the results: notice, missing file or databases, the choice
 /// between the two analyses, progress and errors.
 export function SectionIntro({
@@ -215,11 +229,11 @@ export function SectionIntro({
   waitingAncestry?: boolean;
 }) {
   const { t } = useTranslation();
-  const { opened, setPage } = useApp();
+  const { opened, setPage, page } = useApp();
   return (
     <>
       {/* Once analysed, the results take the space; the full notice stays in the printed report. */}
-      {!hasResults && <NoticeBanner className="no-print" />}
+      {!hasResults && <NoticeBanner className="no-print" origins={ORIGIN_PAGES.includes(page)} />}
       {hasResults && newBases.length > 0 && (
         <p className="no-print rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm">
           {t("analysis.new_bases", { list: newBases.map((b) => t(`base_name.${b.source.id}`)).join(", ") })}
@@ -286,15 +300,33 @@ export function SectionIntro({
         </Card>
       )}
       {busy && !imputing && (
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" /> {t("analysis.analysing")}
+        <div className="no-print flex items-center gap-2 text-muted-foreground">
+          <Loader2 className="size-4 animate-spin" /> {t("analysis.analysing")} <Elapsed />
+          {hasResults && <span>· {t("analysis.previous_meanwhile")}</span>}
         </div>
       )}
       {error && <p className="text-destructive">{error}</p>}
       {hasResults && !busy && <UpdatedBasesNote />}
-      {hasResults && !busy && <AnalysisChanges />}
+      {/* What changed since the last analysis is a notice for the screen, not part of the report. */}
+      {hasResults && !busy && (
+        <div className="no-print">
+          <AnalysisChanges />
+        </div>
+      )}
     </>
   );
+}
+
+/// Time since it appeared ("45 s", "3 min 05 s"), so a long analysis does not look stuck.
+function Elapsed() {
+  const [start] = React.useState(() => Date.now());
+  const [, tick] = React.useState(0);
+  React.useEffect(() => {
+    const id = window.setInterval(() => tick((n) => n + 1), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  const s = Math.floor((Date.now() - start) / 1000);
+  return <span className="tabular-nums">{s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`}</span>;
 }
 
 export function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {

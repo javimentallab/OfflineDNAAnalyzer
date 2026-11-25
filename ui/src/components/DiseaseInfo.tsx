@@ -9,11 +9,25 @@ import { ExternalLink } from "lucide-react";
 import type { HealthReport, HpoAnnotation, HpoGene, HpoReport, MedlineCondition, MedlineGene, MedlineText, Reliability } from "@/lib/api";
 import { useApp } from "@/state";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
-import { AlsoIn, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
+import { AlsoIn, ConditionLabel, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
+import { PrintRows } from "@/components/PrintRows";
 import { Count, Hl, PagedList, usePrinting } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
 
 export const LEVELS: Reliability[] = ["good", "fair", "poor"];
+
+/// A MedlinePlus inheritance pattern ("Autosomal dominant", "Autosomal dominant+New variant")
+/// in the interface language; one it does not know stays as MedlinePlus writes it.
+function inheritanceText(h: string, t: (k: string, o?: Record<string, unknown>) => string): string {
+  return h
+    .split("+")
+    .map((part) => {
+      const p = part.trim();
+      const key = p.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+      return t(`medlineplus.inh_${key}`, { defaultValue: p });
+    })
+    .join(" + ");
+}
 
 /// Genes with something at this level: a condition (MedlinePlus), or the gene itself when
 /// MedlinePlus links no condition to it.
@@ -21,8 +35,29 @@ export function medlineAt(list: MedlineGene[], r: Reliability): MedlineGene[] {
   return list.filter((g) => (g.conditions.length > 0 ? g.conditions.some((c) => c.reliability === r) : g.reliability === r));
 }
 
-export function hpoAt(list: HpoGene[], r: Reliability): HpoGene[] {
-  return list.filter((g) => g.diseases.some((d) => d.annotations.some((a) => a.reliability === r)));
+/// A gene of the HPO tab; `also`: other genes with exactly the same diseases and signs at this
+/// level, shown in the same card (UGT1A6, UGT1A7, UGT1A8 and UGT1A9 share Gilbert syndrome).
+export type HpoEntry = HpoGene & { also?: string[] };
+
+export function hpoAt(list: HpoGene[], r: Reliability): HpoEntry[] {
+  const out: HpoEntry[] = [];
+  const bySignature = new Map<string, HpoEntry>();
+  for (const g of list) {
+    const at = g.diseases
+      .map((d) => ({ id: d.id, mine: d.in_results, terms: d.annotations.filter((a) => a.reliability === r).map((a) => a.term) }))
+      .filter((x) => x.terms.length > 0);
+    if (at.length === 0) continue;
+    const signature = JSON.stringify(at);
+    const same = bySignature.get(signature);
+    if (same) {
+      same.also = [...(same.also ?? []), g.symbol];
+      continue;
+    }
+    const entry: HpoEntry = { ...g };
+    bySignature.set(signature, entry);
+    out.push(entry);
+  }
+  return out;
 }
 
 function Link({ url, label }: { url: string; label: string }) {
@@ -85,7 +120,7 @@ function ConditionBlock({ c }: { c: MedlineCondition }) {
       </p>
       {c.inheritance.length > 0 && (
         <p className="text-xs">
-          <span className="text-muted-foreground">{t("medlineplus.inheritance")}:</span> <span lang="en">{c.inheritance.join(", ")}</span>
+          <span className="text-muted-foreground">{t("medlineplus.inheritance")}:</span> {c.inheritance.map((h) => inheritanceText(h, t)).join(", ")}
         </p>
       )}
       <Paragraphs text={c.summary.text} />
@@ -198,17 +233,18 @@ function AnnotationLine({ a, r }: { a: HpoAnnotation; r: HpoReport }) {
   );
 }
 
-export function HpoCard({ g, level, r }: { g: HpoGene; level: Reliability; r: HpoReport }) {
+export function HpoCard({ g, level, r }: { g: HpoEntry; level: Reliability; r: HpoReport }) {
   const { t, i18n } = useTranslation();
   // Only what HPO says, only at this level.
   const diseases = g.diseases.map((d) => ({ d, list: d.annotations.filter((a) => a.reliability === level) })).filter((x) => x.list.length > 0);
   const total = diseases.reduce((n, x) => n + x.list.length, 0);
   const lang = i18n.language.split("-")[0];
   const untranslated = lang !== "en" && diseases.some((x) => x.list.some((a) => !r.terms[a.term]?.en));
+  const genes = [g.symbol, ...(g.also ?? [])];
   return (
     <ResultCard
-      title={g.symbol}
-      genes={[g.symbol]}
+      title={genes.join(" · ")}
+      genes={genes}
       mono
       badges={<ReliabilityBadge r={level} />}
       subtitle={diseases.map((x) => conditionLabel(x.d.name, t).text).join(" · ")}
@@ -399,7 +435,22 @@ export function DiseaseInfoPrint({
               {sub(
                 t(`reliability.${r}`),
                 medlineAt(med, r).length,
-                medlineAt(med, r).map((g) => <MedlineCard key={g.symbol} g={g} level={r} />),
+                r === "poor" ? (
+                  // Unreliable: one line each (chosen by the user, 25-nov); the full card is on screen.
+                  <>
+                    <p className="text-xs text-muted-foreground">{t("print.poor_rows")}</p>
+                    <PrintRows
+                      all
+                      headers={[t("print.col_gene"), t("print.col_disease")]}
+                      rows={medlineAt(med, r).map((g) => {
+                        const cs = g.conditions.filter((c) => c.reliability === r);
+                        return [g.symbol, cs.length > 0 ? cs.map((c) => c.summary.name).join(" · ") : g.summary?.name ?? "—"];
+                      })}
+                    />
+                  </>
+                ) : (
+                  medlineAt(med, r).map((g) => <MedlineCard key={g.symbol} g={g} level={r} />)
+                ),
               )}
             </React.Fragment>
           ))
@@ -416,7 +467,34 @@ export function DiseaseInfoPrint({
               {sub(
                 t(`reliability.${r}`),
                 hpoAt(hpo.genes, r).length,
-                hpoAt(hpo.genes, r).map((g) => <HpoCard key={g.symbol} g={g} level={r} r={hpo} />),
+                r === "poor" ? (
+                  // Unreliable: one line each (chosen by the user, 25-nov); the full card is on screen.
+                  <>
+                    <p className="text-xs text-muted-foreground">{t("print.poor_rows")}</p>
+                    <PrintRows
+                      all
+                      headers={[t("print.col_gene"), t("print.col_disease"), t("print.col_signs")]}
+                      rows={hpoAt(hpo.genes, r).map((g) => {
+                        const ds = g.diseases.filter((d) => d.annotations.some((a) => a.reliability === r));
+                        const signs = ds.reduce((n, d) => n + d.annotations.filter((a) => a.reliability === r).length, 0);
+                        return [
+                          [g.symbol, ...(g.also ?? [])].join(", "),
+                          <>
+                            {ds.map((d, i) => (
+                              <React.Fragment key={d.id}>
+                                {i > 0 && " · "}
+                                <ConditionLabel c={d.name} />
+                              </React.Fragment>
+                            ))}
+                          </>,
+                          String(signs),
+                        ];
+                      })}
+                    />
+                  </>
+                ) : (
+                  hpoAt(hpo.genes, r).map((g) => <HpoCard key={g.symbol} g={g} level={r} r={hpo} />)
+                ),
               )}
             </React.Fragment>
           ))

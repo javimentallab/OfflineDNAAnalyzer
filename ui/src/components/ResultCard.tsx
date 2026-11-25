@@ -2,6 +2,7 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
+import i18n from "@/i18n";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink, Star } from "lucide-react";
 import type { ConditionName, Reliability } from "@/lib/api";
@@ -23,7 +24,9 @@ export interface VariantRow {
 
 /// Disease name in the interface language; `kind` says where it came from.
 export function conditionLabel(c: ConditionName, t: TFunction): { text: string; kind: "official" | "automatic" | "rule" | "english" } {
-  if (c.local) {
+  // `local` is in the language of the analysis: in English the original name is the right one,
+  // also when the result was analysed in another language.
+  if (c.local && !i18n.language.startsWith("en")) {
     const same = c.local.toLowerCase() === c.en.toLowerCase();
     return { text: c.local, kind: c.origin === "official" || same ? "official" : "automatic" };
   }
@@ -31,6 +34,20 @@ export function conditionLabel(c: ConditionName, t: TFunction): { text: string; 
   if (m) return { text: t("condition.related_disorder", { gene: m[1] }), kind: "rule" };
   if (/^see cases$/i.test(c.en.replace(/"/g, ""))) return { text: t("condition.see_cases"), kind: "rule" };
   return { text: c.en, kind: "english" };
+}
+
+/// One disease name with its mark when it is not an official name in the interface language:
+/// "(automatic translation)" or "(in English)".
+export function ConditionLabel({ c, className }: { c: ConditionName; className?: string }) {
+  const { t, i18n } = useTranslation();
+  const l = conditionLabel(c, t);
+  const mark = l.kind === "automatic" ? "condition.automatic" : l.kind === "english" && !i18n.language.startsWith("en") ? "condition.english" : null;
+  return (
+    <span className={className}>
+      {l.text}
+      {mark && <span className="ml-1 text-xs font-normal text-muted-foreground">({t(mark)})</span>}
+    </span>
+  );
 }
 
 export function ConditionList({ conditions }: { conditions: ConditionName[] }) {
@@ -117,7 +134,11 @@ export function ResultCard({
   rows,
   details,
   clinvarIds = [],
+  printLoose = false,
 }: {
+  /** Long card (chart, tables): on paper it may continue on the next page instead of leaving
+   *  half a page blank; its header and its chart stay whole. */
+  printLoose?: boolean;
   title: React.ReactNode;
   /** Gene symbols in the title, each one can be followed across the databases. */
   genes?: string[];
@@ -134,8 +155,8 @@ export function ResultCard({
   const followApi = React.useContext(FollowContext);
   const follow = followApi ? (g: string) => followApi.follow(g) : null;
   return (
-    <Card className="print-break">
-      <CardHeader className="pb-2">
+    <Card className={printLoose ? "print-break-loose" : "print-break"}>
+      <CardHeader className="print-keep-next pb-2">
         <div className="flex flex-wrap items-center gap-2">
           <CardTitle className={mono ? "font-mono" : undefined}>
             {genes && genes.length > 0 && follow ? (
@@ -166,7 +187,8 @@ export function ResultCard({
             </div>
             <div>
               <dt className="text-muted-foreground">{t("health.variant")}</dt>
-              <dd className="break-all font-mono">{r.variant}</dd>
+              {/* Wrap at the spaces ("rs… · chr:position ref>alt"), not in the middle of a number. */}
+              <dd className="break-words font-mono">{r.variant}</dd>
             </div>
             <div>
               <dt className="text-muted-foreground">{r.scoreLabel ?? "ClinVar"}</dt>

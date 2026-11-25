@@ -212,33 +212,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     runningRef.current = { ...runningRef.current, [section]: mode };
     setRunning(runningRef.current);
     setAnalysisErrors((e) => ({ ...e, [section]: undefined }));
-    if (section === "health") {
-      setHealthMode(mode);
-      setHealth(null);
-    } else if (section === "polygenic") {
-      setPolygenic(null);
-    } else if (section === "extras") {
-      setExtrasMode(mode);
-      setExtras(null);
-    } else if (section === "archaic") {
-      setArchaic(null);
-    } else if (section === "traits") {
-      setTraits(null);
-    } else if (section === "haplogroups") {
-      setHaplogroups(null);
-    } else if (section === "ancient") {
-      setAncient(null);
-    } else if (section === "ancestry") {
-      setAncestryMode(mode);
-      setAncestry(null);
-    } else if (section === "history") {
-      setHistory(null);
-    } else if (section === "family") {
-      setFamilyMode(mode);
-      setFamily(null);
-    } else {
-      setDrugs(null);
-    }
+    // The previous result stays on screen while the section is analysed again, and stays if the
+    // new analysis fails or is cancelled: it is replaced only by the new one (with its mode).
     if (imputed && section !== "haplogroups") setImputing((p) => p ?? { done: 0, total: 22 });
     const run: Record<Section, () => Promise<unknown>> = {
       health: () => api.analyseHealth(lang, imputed),
@@ -277,6 +252,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         if (section === "ancestry") ancestryRef.current = res as AncestryReport;
         const diff = compareReports(section, previous, res);
         setChanges((c) => ({ ...c, [section]: diff ?? undefined }));
+        if (section === "health") setHealthMode(mode);
+        else if (section === "extras") setExtrasMode(mode);
+        else if (section === "ancestry") setAncestryMode(mode);
+        else if (section === "family") setFamilyMode(mode);
         if (section === "health") setHealth(res as HealthReport);
         else if (section === "polygenic") setPolygenic(res as PolygenicReport);
         else if (section === "extras") setExtras(res as ExtrasReport);

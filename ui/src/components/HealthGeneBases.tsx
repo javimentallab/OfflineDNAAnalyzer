@@ -8,7 +8,7 @@ import { ExternalLink } from "lucide-react";
 import type { ActionabilitySection, ActionItem, GenccDisease, GenccGene, GenccSection, GeneInfo, Reliability } from "@/lib/api";
 import { useApp } from "@/state";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
-import { AlsoIn, ConditionList, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
+import { AlsoIn, ConditionLabel, ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { YourVariants } from "@/components/GeneTabs";
 import { Count, Hl, PagedList } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
@@ -50,8 +50,8 @@ function GenccDiseaseBlock({ d }: { d: GenccDisease }) {
   return (
     <li className="space-y-0.5">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-medium">{conditionLabel(d.disease, t).text}</span>
-        {d.mondo && <span className="font-mono text-xs text-muted-foreground">{d.mondo}</span>}
+        <ConditionLabel c={d.disease} className="font-medium" />
+        {d.mondo &&<span className="font-mono text-xs text-muted-foreground">{d.mondo}</span>}
         <Badge variant="secondary">{t(`gencc.class.${d.best}`, { defaultValue: d.best })}</Badge>
         {d.disagree && <Badge variant="fair">{t("gencc.disagree")}</Badge>}
         {d.in_clingen && <Badge variant="outline">{t("gencc.in_clingen")}</Badge>}
@@ -138,7 +138,7 @@ function ActionItemBlock({ a }: { a: ActionItem }) {
   return (
     <li className="space-y-0.5">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-medium">{conditionLabel(a.disease, t).text}</span>
+        <ConditionLabel c={a.disease} className="font-medium" />
         <Badge variant="secondary">{t(`actionability.assertion.${a.assertion}`, { defaultValue: a.assertion })}</Badge>
         <Badge variant="outline">{t(`actionability.context.${a.context}`)}</Badge>
         <span className={a.matches_results ? "text-xs font-medium" : "text-xs text-muted-foreground"}>

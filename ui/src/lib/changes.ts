@@ -3,6 +3,7 @@
 // classification (reliability, type of result, stars, level…). Same key with another
 // classification = reclassified; only in the new one = new; only in the old one = gone.
 // Old saved reports may lack fields: everything here reads them defensively.
+import i18n from "@/i18n";
 import type {
   ConditionName,
   DrugsReport,
@@ -61,7 +62,16 @@ export const MAX_ITEMS = 300;
 type Entry = Omit<ChangeItem, "before" | "after"> & { cls: ChangeClass };
 
 const arr = <T>(x: T[] | null | undefined): T[] => (Array.isArray(x) ? x : []);
-const cond = (c: ConditionName | undefined) => (c ? c.local ?? c.en : null);
+/// The disease name as the analysis gave it, marked when it is not an official name in the
+/// interface language (same marks as `ConditionLabel`).
+const cond = (c: ConditionName | undefined) => {
+  if (!c) return null;
+  if (c.local && !i18n.language.startsWith("en")) {
+    const auto = c.origin === "automatic" && c.local.toLowerCase() !== c.en.toLowerCase();
+    return auto ? `${c.local} (${i18n.t("condition.automatic")})` : c.local;
+  }
+  return i18n.language.startsWith("en") ? c.en : `${c.en} (${i18n.t("condition.english")})`;
+};
 const where = (x: { rsid: number | null; chrom: string; pos: number; reference: string; alternate: string }) =>
   `${x.rsid ? `rs${x.rsid}` : `${x.chrom}:${x.pos}`} ${x.reference}>${x.alternate}`;
 const join = (...parts: (string | null | undefined)[]) => parts.filter((p) => p).join(" · ") || null;

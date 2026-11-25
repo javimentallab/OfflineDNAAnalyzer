@@ -125,6 +125,31 @@
   .print-break {
     break-inside: avoid;
   }
+  /* Shadows and blurs are drawn as page-sized images in the PDF (tens of MB): flat on paper. */
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  /* A heading never alone at the foot of a page, away from what it introduces. */
+  h1,
+  h2,
+  h3,
+  h4,
+  .print-keep-next {
+    break-after: avoid;
+  }
+  /* Long cards may continue on the next page instead of leaving half a page blank; their
+     smaller blocks (rows, a gene's header) stay whole. */
+  .print-break-loose {
+    break-inside: auto;
+  }
+  tr,
+  .print-whole {
+    break-inside: avoid;
+  }
 }
 .print-only {
   display: none;

@@ -16,13 +16,14 @@ export function NoticeText() {
   );
 }
 
-/// A short banner for the top of result pages.
-export function NoticeBanner({ className }: { className?: string }) {
+/// A short banner for the top of result pages. `origins`: the pages about ancestry and the past,
+/// where "it is not a diagnosis" says nothing; they get their own warning.
+export function NoticeBanner({ className, origins = false }: { className?: string; origins?: boolean }) {
   const { t } = useTranslation();
   return (
     <div className={cn("flex items-start gap-3 rounded-lg border border-fair/50 bg-fair/10 p-3 text-sm", className)}>
       <AlertTriangle className="mt-0.5 size-4 shrink-0 text-fair" />
-      <p>{t("notice.banner")}</p>
+      <p>{t(origins ? "notice.banner_origins" : "notice.banner")}</p>
     </div>
   );
 }

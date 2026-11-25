@@ -50,4 +50,5 @@ tempfile.workspace = true
 # the browser's print preview is a separate window and closing it could close the program.
 [target.'cfg(windows)'.dependencies]
 webview2-com = "=0.39.1"
-windows = "=0.62.2"
+# Win32_Globalization: the paper size of the user's region (A4 or US Letter) for the PDF.
+windows = { version = "=0.62.2", features = ["Win32_Globalization"] }
