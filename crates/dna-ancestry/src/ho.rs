@@ -17,8 +17,8 @@
 //! kept from 5 people. Components under 10 people are at most "doubtful" (as elsewhere).
 //!
 //! With a hundred and fifty components the fit runs in two steps (`admix::estimate_jackknife`
-//! with `prune`): a rough fit on all of them, then the exact fit and the jackknife on those
-//! of 0.2 % or more (2 to 10 seconds).
+//! with `prune`): a rough fit on all of them (EM), then the exact fit and the jackknife (Newton)
+//! on those of 0.2 % or more (a few seconds).
 //!
 //! How precise it is (checked with people of the AADR taken out of the reference and read only
 //! at the positions of a 23andMe chip, `examples/ho_check.rs`): the person's own country comes
@@ -354,19 +354,21 @@ fn chromosome(ho: &Ho, chrom: u8, user: &[(u32, u8, u8, bool)], ok: DeducedOk, m
 pub struct Options {
     /// Minimum distance between two positions used.
     pub spacing: u32,
+    /// Asked to stop (what comes out then means nothing: the caller gives up).
+    pub cancel: crate::Cancel,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { spacing: crate::SPACING }
+        Options { spacing: crate::SPACING, cancel: crate::Cancel::default() }
     }
 }
 
 /// Against the installed AADR Human Origins people.
-pub(crate) fn analyse(store: &dna_db::Store, user: &UserSites, ok: DeducedOk, threads: usize) -> Result<Option<RefReport>, AncestryError> {
+pub(crate) fn analyse(store: &dna_db::Store, user: &UserSites, ok: DeducedOk, threads: usize, opts: &Options) -> Result<Option<RefReport>, AncestryError> {
     let Some(ho) = Ho::open(store, "aadr_ho").map_err(|e| AncestryError::Io(std::io::Error::other(e.to_string())))? else { return Ok(None) };
     let version = store.installed("aadr_ho").map(|i| i.version).unwrap_or_default();
-    Ok(Some(analyse_dataset(&ho, version, user, ok, &HashSet::new(), threads, &Options::default())?))
+    Ok(Some(analyse_dataset(&ho, version, user, ok, &HashSet::new(), threads, opts)?))
 }
 
 /// The analysis against an open dataset, leaving out the people `exclude` (individual ids):
@@ -375,7 +377,7 @@ pub fn analyse_dataset(ho: &Ho, version: String, user: &UserSites, ok: DeducedOk
     let m = model(&ho.people, exclude);
     let diploid: Vec<bool> = ho.people.iter().map(|p| p.diploid).collect();
     let empty = Vec::new();
-    let data = crate::per_chromosome(threads, |chrom| chromosome(ho, chrom, user.get(&chrom).unwrap_or(&empty), ok, &m, &diploid, opts.spacing))?;
+    let data = crate::per_chromosome(threads, &opts.cancel, |chrom| chromosome(ho, chrom, user.get(&chrom).unwrap_or(&empty), ok, &m, &diploid, opts.spacing))?;
     Ok(finish("aadr_ho", "ho", version, &m, table(), &data, threads, opts))
 }
 
@@ -403,7 +405,7 @@ pub(crate) fn finish(id: &'static str, tab: &'static str, version: String, m: &M
         .iter()
         .map(|u| PopMeta { code: u.code.clone(), region: u.country_name.clone(), continent: m.comps[u.comp].continent, lat: u.lat, lon: u.lon, samples: u.samples, mixed: false })
         .collect();
-    let (mut report, jack) = crate::analyse_with_specs(id, tab, version, &specs, &comp_of, &pops, data, None, threads, true);
+    let (mut report, jack) = crate::analyse_with_specs(id, tab, version, &specs, &comp_of, &pops, data, None, threads, true, &opts.cancel);
     // Each population's group label and country.
     let by_code: HashMap<&str, &Unit> = m.units.iter().map(|u| (u.code.as_str(), u)).collect();
     for p in &mut report.populations {

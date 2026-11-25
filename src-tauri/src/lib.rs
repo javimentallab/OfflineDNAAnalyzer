@@ -52,6 +52,8 @@ struct AppState {
     /// the imputation it comes from.
     imputed_found: Mutex<Option<(Arc<Genome>, Arc<Genome>)>>,
     impute_cancel: Arc<AtomicBool>,
+    /// Set by "Cancel" while Ancestry is being analysed (`cancel_ancestry`).
+    ancestry_cancel: Arc<AtomicBool>,
     /// Held while imputing, so analyses started together share one imputation.
     impute_lock: tokio::sync::Mutex<()>,
     file_name: Mutex<Option<String>>,
@@ -880,9 +882,12 @@ async fn analyse_traits(app: AppHandle, st: State<'_, AppState>, lang: String, i
 }
 
 /// Present-day ancestry against 1000 Genomes, HGDP and SGDP. With imputation, the deduced
-/// positions are used only where the shared imputation keeps every genotype.
+/// positions are used only where the shared imputation keeps every genotype. Stops with
+/// `cancelled` soon after `cancel_ancestry`.
 #[tauri::command]
 async fn analyse_ancestry(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_ancestry::AncestryReport> {
+    let cancel = st.ancestry_cancel.clone();
+    cancel.store(false, Ordering::Relaxed);
     let g = if imputed {
         imputed_genome(&app, &st).await?
     } else {
@@ -891,15 +896,22 @@ async fn analyse_ancestry(app: AppHandle, st: State<'_, AppState>, lang: String,
     let store = st.store();
     tauri::async_runtime::spawn_blocking(move || {
         let kept = imputed.then(|| imputation_sites(&store));
-        dna_ancestry::analyse_with(&g, &store, &lang, kept.as_ref())
+        dna_ancestry::analyse_cancellable(&g, &store, &lang, kept.as_ref(), &dna_ancestry::Cancel::new(cancel))
     })
     .await
     .map_err(|e| UiError::new("analysis", e))?
     .map_err(|e| match e {
         dna_ancestry::AncestryError::NoReference => UiError::new("missing_reference", e),
         dna_ancestry::AncestryError::NoLiftover => UiError::new("no_liftover", e),
+        dna_ancestry::AncestryError::Cancelled => UiError::new("cancelled", e),
         _ => UiError::new("analysis", e),
     })
+}
+
+/// Stop the Ancestry analysis under way (if any).
+#[tauri::command]
+fn cancel_ancestry(st: State<AppState>) {
+    st.ancestry_cancel.store(true, Ordering::Relaxed);
 }
 
 /// Your traits in history: the variants of the table and their frequency through time in the
@@ -946,6 +958,7 @@ pub fn run() {
                 imputed: Mutex::new(None),
                 imputed_found: Mutex::new(None),
                 impute_cancel: Arc::new(AtomicBool::new(false)),
+                ancestry_cancel: Arc::new(AtomicBool::new(false)),
                 impute_lock: tokio::sync::Mutex::new(()),
                 file_name: Mutex::new(None),
                 jobs: Mutex::new(HashMap::new()),
@@ -997,6 +1010,7 @@ pub fn run() {
             analyse_traits,
             analyse_ancient,
             analyse_ancestry,
+            cancel_ancestry,
             analyse_history,
             family::family_list,
             family::family_add,

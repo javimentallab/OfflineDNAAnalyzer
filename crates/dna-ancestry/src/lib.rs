@@ -41,7 +41,8 @@ pub use ho::{CountryShare, FewPeople};
 use serde::Serialize;
 use std::collections::HashMap;
 use std::path::Path;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::sync::Arc;
 
 /// Minimum distance between two positions used.
 pub const SPACING: u32 = 20_000;
@@ -60,6 +61,24 @@ pub enum AncestryError {
     UnknownBuild,
     #[error("disk error: {0}")]
     Io(#[from] std::io::Error),
+    #[error("cancelled")]
+    Cancelled,
+}
+
+/// Asked to stop from another thread (the interface's "Cancel"): the analysis looks at it
+/// between references, between chromosomes and inside its long loops, and then ends with
+/// `AncestryError::Cancelled`. The default one is never set.
+#[derive(Clone, Debug, Default)]
+pub struct Cancel(Option<Arc<AtomicBool>>);
+
+impl Cancel {
+    pub fn new(flag: Arc<AtomicBool>) -> Cancel {
+        Cancel(Some(flag))
+    }
+
+    pub fn is_set(&self) -> bool {
+        self.0.as_ref().is_some_and(|f| f.load(Ordering::Relaxed))
+    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Serialize)]
@@ -390,7 +409,7 @@ fn ref_chromosome(dir: &Path, chrom: u8, user: &[(u32, u8, u8, bool)], ok: Deduc
 }
 
 /// Run `job` on every autosome on several threads; results in chromosome order.
-fn per_chromosome(threads: usize, job: impl Fn(u8) -> std::io::Result<Gathered> + Sync) -> std::io::Result<Gathered> {
+fn per_chromosome(threads: usize, cancel: &Cancel, job: impl Fn(u8) -> std::io::Result<Gathered> + Sync) -> std::io::Result<Gathered> {
     let next = AtomicUsize::new(0);
     let mut parts: Vec<(u8, std::io::Result<Gathered>)> = std::thread::scope(|s| {
         let hs: Vec<_> = (0..threads)
@@ -399,7 +418,7 @@ fn per_chromosome(threads: usize, job: impl Fn(u8) -> std::io::Result<Gathered> 
                     let mut mine = Vec::new();
                     loop {
                         let i = next.fetch_add(1, Ordering::SeqCst);
-                        if i >= 22 {
+                        if i >= 22 || cancel.is_set() {
                             break;
                         }
                         let chrom = i as u8 + 1;
@@ -463,13 +482,14 @@ fn analyse_reference(
     data: &Gathered,
     free: Option<(&'static str, &[&str])>,
     threads: usize,
+    cancel: &Cancel,
 ) -> RefReport {
     let specs: Vec<CompSpec> = defs
         .iter()
         .map(|d| CompSpec { code: d.code.to_string(), continent: d.continent, pops: d.pops.iter().map(|s| s.to_string()).collect(), country: None, kind: None, world_region: None, place: None })
         .collect();
     let comp_of: Vec<Option<usize>> = pops.iter().map(|p| defs.iter().position(|d| d.pops.contains(&p.code.as_str()))).collect();
-    analyse_with_specs(id, tab, version, &specs, &comp_of, pops, data, free, threads, false).0
+    analyse_with_specs(id, tab, version, &specs, &comp_of, pops, data, free, threads, false, cancel).0
 }
 
 /// The mixture and the closest populations from what was gathered: `comp_of` gives the
@@ -487,6 +507,7 @@ pub(crate) fn analyse_with_specs(
     free: Option<(&'static str, &[&str])>,
     threads: usize,
     prune: bool,
+    cancel: &Cancel,
 ) -> (RefReport, Option<admix::Jackknife>) {
     let m = data.len();
     let np = pops.len();
@@ -521,13 +542,13 @@ pub(crate) fn analyse_with_specs(
     }
     let mut samples: Vec<u32> = (0..k).map(|ci| (0..np).filter(|&p| comp_of[p] == Some(ci)).map(|p| pops[p].samples).sum()).collect();
     if let (Some(fc), true) = (free_c, n_mixed > 0 && data.mixed.len() == m * n_mixed) {
-        f = admix::reference(f, k, fc, &data.mixed, n_mixed, threads).f;
+        f = admix::reference_cancel(f, k, fc, &data.mixed, n_mixed, threads, cancel).f;
         samples[fc] = n_mixed as u32;
     }
     let present: Vec<bool> = samples.iter().map(|&s| s > 0).collect();
     let blocks = admix::blocks(&data.chrom);
     let (est, jack) = if m > 0 {
-        let (e, j) = admix::estimate_jackknife(&f, k, &present, &data.you, &blocks, threads, prune);
+        let (e, j) = admix::estimate_jackknife(&f, k, &present, &data.you, &blocks, threads, prune, cancel);
         (e, Some(j))
     } else {
         (admix::Estimate { q: vec![0.0; k], se: vec![0.0; k] }, None)
@@ -693,7 +714,7 @@ fn population_reliability(samples: u32, m: usize, mixed: bool) -> (Reliability, 
 }
 
 /// Against 1000 Genomes, with the phased genotypes of the imputation panel.
-fn analyse_kg(store: &Store, user: &UserSites, ok: DeducedOk, threads: usize) -> Result<Option<RefReport>, AncestryError> {
+fn analyse_kg(store: &Store, user: &UserSites, ok: DeducedOk, threads: usize, cancel: &Cancel) -> Result<Option<RefReport>, AncestryError> {
     if !store.is_current("imputation_panel") {
         return Ok(None);
     }
@@ -705,7 +726,7 @@ fn analyse_kg(store: &Store, user: &UserSites, ok: DeducedOk, threads: usize) ->
         mixed: list.iter().map(|c| refs::KG_MIXED.contains(c)).collect(),
     };
     let empty = Vec::new();
-    let data = per_chromosome(threads, |chrom| kg_chromosome(&dir, chrom, user.get(&chrom).unwrap_or(&empty), ok, &people, codes.len()))?;
+    let data = per_chromosome(threads, cancel, |chrom| kg_chromosome(&dir, chrom, user.get(&chrom).unwrap_or(&empty), ok, &people, codes.len()))?;
     let pops: Vec<PopMeta> = refs::KG_PLACES
         .iter()
         .enumerate()
@@ -720,11 +741,12 @@ fn analyse_kg(store: &Store, user: &UserSites, ok: DeducedOk, threads: usize) ->
         })
         .collect();
     let version = store.installed("imputation_panel").map(|i| i.version).unwrap_or_default();
-    Ok(Some(analyse_reference("imputation_panel", "kg", version, refs::KG, &pops, &data, Some((refs::KG_FREE, refs::KG_MIXED)), threads)))
+    Ok(Some(analyse_reference("imputation_panel", "kg", version, refs::KG, &pops, &data, Some((refs::KG_FREE, refs::KG_MIXED)), threads, cancel)))
 }
 
 /// Against HGDP or SGDP.
-fn analyse_ref(store: &Store, id: &'static str, tab: &'static str, defs: &'static [CompDef], user: &UserSites, ok: DeducedOk, threads: usize) -> Result<Option<RefReport>, AncestryError> {
+#[allow(clippy::too_many_arguments)]
+fn analyse_ref(store: &Store, id: &'static str, tab: &'static str, defs: &'static [CompDef], user: &UserSites, ok: DeducedOk, threads: usize, cancel: &Cancel) -> Result<Option<RefReport>, AncestryError> {
     if !store.is_current(id) {
         return Ok(None);
     }
@@ -732,7 +754,7 @@ fn analyse_ref(store: &Store, id: &'static str, tab: &'static str, defs: &'stati
     let meta = ancref::read_meta(&dir)?;
     let samples: Vec<u32> = meta.pops.iter().map(|p| p.samples).collect();
     let empty = Vec::new();
-    let data = per_chromosome(threads, |chrom| ref_chromosome(&dir, chrom, user.get(&chrom).unwrap_or(&empty), ok, &samples))?;
+    let data = per_chromosome(threads, cancel, |chrom| ref_chromosome(&dir, chrom, user.get(&chrom).unwrap_or(&empty), ok, &samples))?;
     let pops: Vec<PopMeta> = meta
         .pops
         .iter()
@@ -747,7 +769,7 @@ fn analyse_ref(store: &Store, id: &'static str, tab: &'static str, defs: &'stati
         })
         .collect();
     let version = store.installed(id).map(|i| i.version).unwrap_or_default();
-    Ok(Some(analyse_reference(id, tab, version, defs, &pops, &data, None, threads)))
+    Ok(Some(analyse_reference(id, tab, version, defs, &pops, &data, None, threads, cancel)))
 }
 
 /// Analyse `g` (only what it read) against every installed reference.
@@ -758,28 +780,40 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<AncestryReport, 
 /// Analyse `g`, already imputed with `kept` as the positions where the imputation keeps
 /// every deduced genotype (`dna_impute::Options::keep_reference_at`): deduced positions
 /// are used only there.
-pub fn analyse_with(g: &Genome, store: &Store, _lang: &str, kept: DeducedOk) -> Result<AncestryReport, AncestryError> {
+pub fn analyse_with(g: &Genome, store: &Store, lang: &str, kept: DeducedOk) -> Result<AncestryReport, AncestryError> {
+    analyse_cancellable(g, store, lang, kept, &Cancel::default())
+}
+
+/// As `analyse_with`, ending with `AncestryError::Cancelled` soon after `cancel` is set.
+pub fn analyse_cancellable(g: &Genome, store: &Store, _lang: &str, kept: DeducedOk, cancel: &Cancel) -> Result<AncestryReport, AncestryError> {
     let any = ["imputation_panel", "hgdp", "sgdp", "aadr_ho", ebc::ID].iter().any(|id| store.is_current(id));
     if !any {
         return Err(AncestryError::NoReference);
     }
     let user = user_sites(g, store)?;
     let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4).clamp(1, 8);
+    let opts = ho::Options { cancel: cancel.clone(), ..Default::default() };
+    type Job<'a> = &'a dyn Fn() -> Result<Option<RefReport>, AncestryError>;
+    let jobs: [Job; 5] = [
+        &|| analyse_kg(store, &user, kept, threads, cancel),
+        &|| analyse_ref(store, "hgdp", "hgdp", refs::HGDP, &user, kept, threads, cancel),
+        &|| analyse_ref(store, "sgdp", "sgdp", refs::SGDP, &user, kept, threads, cancel),
+        &|| ho::analyse(store, &user, kept, threads, &opts),
+        &|| ebc::analyse(store, &user, kept, threads, &opts),
+    ];
     let mut references = Vec::new();
-    if let Some(r) = analyse_kg(store, &user, kept, threads)? {
-        references.push(r);
-    }
-    if let Some(r) = analyse_ref(store, "hgdp", "hgdp", refs::HGDP, &user, kept, threads)? {
-        references.push(r);
-    }
-    if let Some(r) = analyse_ref(store, "sgdp", "sgdp", refs::SGDP, &user, kept, threads)? {
-        references.push(r);
-    }
-    if let Some(r) = ho::analyse(store, &user, kept, threads)? {
-        references.push(r);
-    }
-    if let Some(r) = ebc::analyse(store, &user, kept, threads)? {
-        references.push(r);
+    for job in jobs {
+        if cancel.is_set() {
+            return Err(AncestryError::Cancelled);
+        }
+        let r = job();
+        // What a reference gives once asked to stop (even an error) is the stop.
+        if cancel.is_set() {
+            return Err(AncestryError::Cancelled);
+        }
+        if let Some(r) = r? {
+            references.push(r);
+        }
     }
     let version = |id: &str| store.installed(id).map(|i| i.version).unwrap_or_default();
     let mut bases_used: Vec<BaseUse> = references.iter().map(|r| BaseUse { id: r.id.into(), version: r.version.clone() }).collect();

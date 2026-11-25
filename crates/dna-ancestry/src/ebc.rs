@@ -176,13 +176,13 @@ pub fn duplicate_pairs(ebc: &Ho, aadr: &Ho, threads: usize) -> std::io::Result<H
 
 /// Against the installed Estonian Biocentre people (with the AADR Human Origins set if it is
 /// installed too).
-pub(crate) fn analyse(store: &dna_db::Store, user: &UserSites, ok: DeducedOk, threads: usize) -> Result<Option<RefReport>, AncestryError> {
+pub(crate) fn analyse(store: &dna_db::Store, user: &UserSites, ok: DeducedOk, threads: usize, opts: &ho::Options) -> Result<Option<RefReport>, AncestryError> {
     let io = |e: dna_db::aadr_ho::HoError| AncestryError::Io(std::io::Error::other(e.to_string()));
     let Some(ebc) = Ho::open(store, ID).map_err(io)? else { return Ok(None) };
     let aadr = Ho::open(store, "aadr_ho").map_err(io)?;
     let version = store.installed(ID).map(|i| i.version).unwrap_or_default();
     let aadr_version = aadr.as_ref().map(|_| store.installed("aadr_ho").map(|i| i.version).unwrap_or_default());
-    Ok(Some(analyse_dataset(&ebc, aadr.as_ref().map(|a| (a, aadr_version.unwrap_or_default())), version, user, ok, &HashSet::new(), threads, &ho::Options::default())?))
+    Ok(Some(analyse_dataset(&ebc, aadr.as_ref().map(|a| (a, aadr_version.unwrap_or_default())), version, user, ok, &HashSet::new(), threads, opts)?))
 }
 
 /// The analysis against open datasets (the AADR one optional, with its version), leaving out
@@ -227,7 +227,7 @@ pub fn analyse_dataset(
     let m = ho::model_with(&people, &exclude, t, |i, p| if i < n_aadr { ho::table().place_of(p) } else { t.place_of(p) });
     let diploid: Vec<bool> = people.iter().map(|p| p.diploid).collect();
     let empty = Vec::new();
-    let data = crate::per_chromosome(threads, |chrom| chromosome(ebc, a, &sites[chrom as usize - 1], chrom, user.get(&chrom).unwrap_or(&empty), ok, &m, &diploid, &ebc_index, opts.spacing))?;
+    let data = crate::per_chromosome(threads, &opts.cancel, |chrom| chromosome(ebc, a, &sites[chrom as usize - 1], chrom, user.get(&chrom).unwrap_or(&empty), ok, &m, &diploid, &ebc_index, opts.spacing))?;
     let mut report = ho::finish(ID, "ebc", version, &m, t, &data, threads, opts);
     // What it is made of.
     let used = |range: std::ops::Range<usize>| range.filter(|&i| m.unit_of[i].is_some()).count() as u32;

@@ -13,6 +13,12 @@
 //!   2008), and their uncertainty by a jackknife over chromosomes (weighted delete-one-block
 //!   jackknife, Busing, Meijer & van der Leeden 1999, as in ADMIXTOOLS), which accounts for
 //!   neighbouring positions inherited together.
+//! - Ancestry (`estimate_jackknife`) finds them instead by Newton's method on the components in
+//!   use (`proportions_exact`): the same maximum, which the EM approaches very slowly when
+//!   shares head for zero or two components can stand in for each other (with 15-25
+//!   components and 100,000 positions it ran out of its 2,000 steps, a minute or more per
+//!   reference); Newton's method reaches it in a few dozen steps. Polygenic risk (`estimate`,
+//!   five well separated components) keeps the EM.
 //!
 //! Frequencies are row-major: `f[j * k + c]` is the frequency of the counted allele in
 //! component `c` at site `j`.
@@ -161,7 +167,12 @@ fn project(s: &mut State, k: usize) {
 ///    likelihood, the plain second step is kept.
 /// 2. With those proportions fixed, the free frequency at every site, the one that makes
 ///    the mixed people's copies most likely (Newton's method; one unknown per site, concave).
-pub fn reference(mut f: Vec<f64>, k: usize, free: usize, g: &[u8], n: usize, threads: usize) -> Reference {
+pub fn reference(f: Vec<f64>, k: usize, free: usize, g: &[u8], n: usize, threads: usize) -> Reference {
+    reference_cancel(f, k, free, g, n, threads, &crate::Cancel::default())
+}
+
+/// As `reference`, stopping early (frequencies that mean nothing) if `cancel` is set.
+pub(crate) fn reference_cancel(mut f: Vec<f64>, k: usize, free: usize, g: &[u8], n: usize, threads: usize, cancel: &crate::Cancel) -> Reference {
     let m = if k == 0 { 0 } else { f.len() / k };
     if m == 0 || n == 0 {
         return Reference { f, mixed_q: vec![], iterations: 0 };
@@ -170,7 +181,7 @@ pub fn reference(mut f: Vec<f64>, k: usize, free: usize, g: &[u8], n: usize, thr
     let take: Vec<usize> = if m > SUBSET { (0..SUBSET).map(|i| i * m / SUBSET).collect() } else { (0..m).collect() };
     let f_sub: Vec<f64> = take.iter().flat_map(|&j| f[j * k..(j + 1) * k].iter().copied()).collect();
     let g_sub: Vec<u8> = take.iter().flat_map(|&j| g[j * n..(j + 1) * n].iter().copied()).collect();
-    let (q, iterations) = fit_people(&f_sub, k, free, &g_sub, n, threads);
+    let (q, iterations) = fit_people(&f_sub, k, free, &g_sub, n, threads, cancel);
     let fa = free_frequencies(&f, k, free, g, &q, n, threads);
     for (j, a) in fa.into_iter().enumerate() {
         f[j * k + free] = a;
@@ -222,13 +233,16 @@ fn free_frequencies(f: &[f64], k: usize, free: usize, g: &[u8], q: &[f64], n: us
 
 /// Stage 1 of `reference`: the mixed people's proportions (and the free frequencies on
 /// these sites, discarded), with the EM steps it took.
-fn fit_people(f: &[f64], k: usize, free: usize, g: &[u8], n: usize, threads: usize) -> (Vec<f64>, usize) {
+fn fit_people(f: &[f64], k: usize, free: usize, g: &[u8], n: usize, threads: usize, cancel: &crate::Cancel) -> (Vec<f64>, usize) {
     let m = f.len() / k;
     // Start: the free column as given, and equal proportions.
     let mut s = State { q: vec![1.0 / k as f64; n * k], fa: (0..m).map(|j| f[j * k + free]).collect() };
     let mut steps = 0;
     let mut last_ll = f64::NEG_INFINITY;
     for _ in 0..MAX_CYCLES {
+        if cancel.is_set() {
+            break;
+        }
         let (s1, ll0) = em_step(f, k, free, g, &s, n, threads);
         let (s2, ll1) = em_step(f, k, free, g, &s1, n, threads);
         steps += 2;
@@ -323,6 +337,12 @@ fn step_sums(f: &[f64], k: usize, g: &[u8], ranges: &[Range<usize>], q: &[f64]) 
 /// The EM of `proportions` with its sites split among `threads`, and its own tolerances.
 #[allow(clippy::too_many_arguments)]
 fn proportions_with(f: &[f64], k: usize, present: &[bool], g: &[u8], ranges: &[Range<usize>], start: Option<&[f64]>, threads: usize, tol: f64, ll_tol: f64) -> Vec<f64> {
+    proportions_cancel(f, k, present, g, ranges, start, threads, tol, ll_tol, &crate::Cancel::default())
+}
+
+/// As `proportions_with`, stopping early (shares that mean nothing) if `cancel` is set.
+#[allow(clippy::too_many_arguments)]
+fn proportions_cancel(f: &[f64], k: usize, present: &[bool], g: &[u8], ranges: &[Range<usize>], start: Option<&[f64]>, threads: usize, tol: f64, ll_tol: f64, cancel: &crate::Cancel) -> Vec<f64> {
     let m: usize = ranges.iter().map(|r| r.len()).sum();
     let parts = if threads > 1 { split(ranges, threads) } else { Vec::new() };
     let np = present.iter().filter(|&&p| p).count().max(1) as f64;
@@ -361,6 +381,9 @@ fn proportions_with(f: &[f64], k: usize, present: &[bool], g: &[u8], ranges: &[R
     // Accelerated as `reference` (SQUAREM); absent components stay at exactly 0.
     let mut last_ll = f64::NEG_INFINITY;
     for _ in 0..MAX_ITER / 3 {
+        if cancel.is_set() {
+            break;
+        }
         let (q1, _) = step(&q);
         let (q2, ll1) = step(&q1);
         let rr: f64 = (0..k).map(|c| (q1[c] - q[c]).powi(2)).sum();
@@ -402,14 +425,279 @@ fn proportions_with(f: &[f64], k: usize, present: &[bool], g: &[u8], ranges: &[R
     q
 }
 
+/// A Newton step that would raise the log-likelihood by less than this ends the fit
+/// (`proportions_exact`); a component left out comes back only if it would raise it more.
+const NEWTON_GAIN: f64 = 1e-8;
+const NEWTON_ITER: usize = 200;
+
+/// Run `job` on each part of the sites (on its own thread when there are several).
+fn over_parts<T: Send>(parts: &[Vec<Range<usize>>], job: impl Fn(&[Range<usize>]) -> T + Sync) -> Vec<T> {
+    if parts.len() <= 1 {
+        return parts.iter().map(|p| job(p)).collect();
+    }
+    std::thread::scope(|sc| {
+        let job = &job;
+        let hs: Vec<_> = parts.iter().map(|p| sc.spawn(move || job(p))).collect();
+        hs.into_iter().map(|h| h.join().expect("admixture thread")).collect()
+    })
+}
+
+/// Log-likelihood of the shares `q` on some ranges of sites (as `step_sums`).
+fn log_likelihood(f: &[f64], k: usize, g: &[u8], ranges: &[Range<usize>], q: &[f64]) -> f64 {
+    let mut ll = 0.0;
+    for r in ranges {
+        for j in r.clone() {
+            let fj = &f[j * k..(j + 1) * k];
+            let p: f64 = (0..k).map(|c| q[c] * fj[c]).sum::<f64>().clamp(1e-9, 1.0 - 1e-9);
+            let (x, y) = (g[j] as f64, (2 - g[j]) as f64);
+            ll += x * p.ln() + y * (1.0 - p).ln();
+        }
+    }
+    ll
+}
+
+/// What one Newton step needs at the shares `q`, over some ranges of sites.
+struct Sums {
+    ll: f64,
+    /// Derivative of the log-likelihood by each share.
+    grad: Vec<f64>,
+    /// Minus the second derivative by each share.
+    diag: Vec<f64>,
+    /// Minus the second derivatives among the components in use, lower triangle, row-major.
+    hess: Vec<f64>,
+}
+
+fn newton_sums(f: &[f64], k: usize, g: &[u8], ranges: &[Range<usize>], q: &[f64], free: &[usize]) -> Sums {
+    let nf = free.len();
+    let mut s = Sums { ll: 0.0, grad: vec![0.0; k], diag: vec![0.0; k], hess: vec![0.0; nf * nf] };
+    let mut ff = vec![0.0; nf];
+    for r in ranges {
+        for j in r.clone() {
+            let fj = &f[j * k..(j + 1) * k];
+            let p: f64 = (0..k).map(|c| q[c] * fj[c]).sum::<f64>().clamp(1e-9, 1.0 - 1e-9);
+            let (x, y) = (g[j] as f64, (2 - g[j]) as f64);
+            s.ll += x * p.ln() + y * (1.0 - p).ln();
+            let a = x / p - y / (1.0 - p);
+            let b = x / (p * p) + y / ((1.0 - p) * (1.0 - p));
+            for c in 0..k {
+                s.grad[c] += a * fj[c];
+                s.diag[c] += b * fj[c] * fj[c];
+            }
+            for (i, &c) in free.iter().enumerate() {
+                ff[i] = fj[c];
+            }
+            for i in 0..nf {
+                let bi = b * ff[i];
+                for (h, &fl) in s.hess[i * nf..i * nf + i + 1].iter_mut().zip(&ff) {
+                    *h += bi * fl;
+                }
+            }
+        }
+    }
+    s
+}
+
+/// Cholesky factor (lower triangle, in place) of a symmetric positive definite matrix given by
+/// its lower triangle; false if it is not positive definite.
+fn cholesky(a: &mut [f64], n: usize) -> bool {
+    for i in 0..n {
+        for j in 0..=i {
+            let mut s = a[i * n + j];
+            for l in 0..j {
+                s -= a[i * n + l] * a[j * n + l];
+            }
+            if i == j {
+                if s <= 0.0 || !s.is_finite() {
+                    return false;
+                }
+                a[i * n + i] = s.sqrt();
+            } else {
+                a[i * n + j] = s / a[j * n + j];
+            }
+        }
+    }
+    true
+}
+
+/// Solve L Lᵀ x = b in place.
+fn cholesky_solve(l: &[f64], n: usize, b: &mut [f64]) {
+    for i in 0..n {
+        let mut s = b[i];
+        for j in 0..i {
+            s -= l[i * n + j] * b[j];
+        }
+        b[i] = s / l[i * n + i];
+    }
+    for i in (0..n).rev() {
+        let mut s = b[i];
+        for j in i + 1..n {
+            s -= l[j * n + i] * b[j];
+        }
+        b[i] = s / l[i * n + i];
+    }
+}
+
+/// The proportions of `proportions` by Newton's method on the components in use (an active
+/// set) instead of the EM. The log-likelihood is concave in the shares, so both head for the
+/// same maximum, but where the EM creeps (shares heading for zero, neighbouring populations
+/// that can stand in for each other) it takes thousands of steps, and Newton's method a few
+/// dozen. Each step solves the quadratic model of the log-likelihood with the shares in use
+/// adding up to 1, and is shortened if it would take a share below zero (that component
+/// leaves) or if it does not raise the likelihood enough. At the maximum on the components in
+/// use, one left out comes back if the gradient says it would raise the likelihood. Shares
+/// below `Q_ZERO` are zero, as in the EM.
+#[allow(clippy::too_many_arguments)]
+fn proportions_exact(f: &[f64], k: usize, present: &[bool], g: &[u8], ranges: &[Range<usize>], start: Option<&[f64]>, threads: usize, cancel: &crate::Cancel) -> Vec<f64> {
+    let m: usize = ranges.iter().map(|r| r.len()).sum();
+    let np = present.iter().filter(|&&p| p).count().max(1) as f64;
+    let mut q: Vec<f64> = (0..k)
+        .map(|c| match (present[c], start) {
+            (false, _) => 0.0,
+            (true, Some(s)) => s[c].max(0.0),
+            (true, None) => 1.0 / np,
+        })
+        .collect();
+    if q.iter().sum::<f64>() <= 0.0 {
+        q = (0..k).map(|c| if present[c] { 1.0 / np } else { 0.0 }).collect();
+    }
+    let t: f64 = q.iter().sum();
+    q.iter_mut().for_each(|x| *x /= t);
+    if m == 0 {
+        return q;
+    }
+    let parts = if threads > 1 { split(ranges, threads) } else { vec![ranges.to_vec()] };
+    let mut free: Vec<usize> = (0..k).filter(|&c| present[c] && q[c] > 0.0).collect();
+    // Components just brought back that the next step pushed out again: not tried again until
+    // a step moves the shares.
+    let mut refused = vec![false; k];
+    for _ in 0..NEWTON_ITER {
+        if cancel.is_set() {
+            break;
+        }
+        let nf = free.len();
+        if nf == 0 {
+            break;
+        }
+        let parts_sums = over_parts(&parts, |p| newton_sums(f, k, g, p, &q, &free));
+        let mut s = Sums { ll: 0.0, grad: vec![0.0; k], diag: vec![0.0; k], hess: vec![0.0; nf * nf] };
+        for p in parts_sums {
+            s.ll += p.ll;
+            s.grad.iter_mut().zip(&p.grad).for_each(|(a, b)| *a += b);
+            s.diag.iter_mut().zip(&p.diag).for_each(|(a, b)| *a += b);
+            s.hess.iter_mut().zip(&p.hess).for_each(|(a, b)| *a += b);
+        }
+        // Newton step on the components in use, their shares still adding up to 1: with A minus
+        // the second derivatives, A d = grad - mu, sum(d) = 0. A tiny ridge where two
+        // components cannot be told apart.
+        let max_diag = (0..nf).map(|i| s.hess[i * nf + i]).fold(0.0, f64::max).max(1e-300);
+        let mut ridge = 1e-12 * max_diag;
+        let l = loop {
+            let mut a = s.hess.clone();
+            for i in 0..nf {
+                a[i * nf + i] += ridge;
+            }
+            if cholesky(&mut a, nf) {
+                break Some(a);
+            }
+            ridge *= 100.0;
+            if ridge > max_diag {
+                break None;
+            }
+        };
+        let Some(l) = l else { break };
+        let gf: Vec<f64> = free.iter().map(|&c| s.grad[c]).collect();
+        let mut u = gf.clone();
+        cholesky_solve(&l, nf, &mut u);
+        let mut v = vec![1.0; nf];
+        cholesky_solve(&l, nf, &mut v);
+        let mu = u.iter().sum::<f64>() / v.iter().sum::<f64>();
+        let d: Vec<f64> = (0..nf).map(|i| u[i] - mu * v[i]).collect();
+        // Rise the quadratic model expects from the whole step (half of dᵀ A d).
+        let gain = 0.5 * (0..nf).map(|i| d[i] * (gf[i] - mu)).sum::<f64>();
+        if !(gain >= NEWTON_GAIN) {
+            // The maximum with these components: does one left out raise the likelihood?
+            let back = (0..k)
+                .filter(|&c| present[c] && !refused[c] && !free.contains(&c) && s.grad[c] > mu && s.diag[c] > 0.0)
+                .map(|c| (c, (s.grad[c] - mu).powi(2) / (2.0 * s.diag[c])))
+                .filter(|x| x.1 > NEWTON_GAIN)
+                .max_by(|a, b| a.1.total_cmp(&b.1));
+            match back {
+                Some((c, _)) => {
+                    free.push(c);
+                    free.sort_unstable();
+                    continue;
+                }
+                None => break,
+            }
+        }
+        // Longest step keeping every share at 0 or more.
+        let mut longest = 1.0;
+        let mut blocking = None;
+        for (i, &c) in free.iter().enumerate() {
+            if d[i] < 0.0 {
+                let a = q[c] / -d[i];
+                if a < longest {
+                    longest = a;
+                    blocking = Some(i);
+                }
+            }
+        }
+        if longest <= 0.0 {
+            // A component just brought back that the step would take below zero.
+            let i = blocking.expect("a blocking component");
+            refused[free[i]] = true;
+            free.remove(i);
+            continue;
+        }
+        // Shortened until the likelihood rises enough (Armijo; the slope is dᵀ A d).
+        let slope = 2.0 * gain;
+        let mut alpha = longest;
+        let mut next = None;
+        for _ in 0..40 {
+            let mut trial = q.clone();
+            for (i, &c) in free.iter().enumerate() {
+                trial[c] = (q[c] + alpha * d[i]).max(0.0);
+            }
+            let ll: f64 = over_parts(&parts, |p| log_likelihood(f, k, g, p, &trial)).into_iter().sum();
+            if ll >= s.ll + 1e-4 * alpha * slope {
+                next = Some(trial);
+                break;
+            }
+            alpha *= 0.5;
+        }
+        let Some(mut next) = next else { break };
+        if alpha == longest
+            && let Some(i) = blocking
+        {
+            next[free[i]] = 0.0;
+        }
+        let t: f64 = next.iter().sum();
+        next.iter_mut().for_each(|x| *x /= t);
+        q = next;
+        free.retain(|&c| q[c] > 0.0);
+        refused.iter_mut().for_each(|r| *r = false);
+    }
+    // Shares too small to tell from zero are zero.
+    q.iter_mut().for_each(|x| {
+        if *x < Q_ZERO {
+            *x = 0.0
+        }
+    });
+    let t: f64 = q.iter().sum();
+    q.iter_mut().for_each(|x| *x /= t);
+    q
+}
+
 /// Proportions with their standard error (weighted block jackknife, one block per chromosome).
 pub struct Estimate {
     pub q: Vec<f64>,
     pub se: Vec<f64>,
 }
 
+/// By the EM (the shares of Polygenic risk, `dna_polygenic::admix`).
 pub fn estimate(f: &[f64], k: usize, present: &[bool], g: &[u8], blocks: &[Range<usize>], threads: usize) -> Estimate {
-    estimate_jackknife(f, k, present, g, blocks, threads, false).0
+    let fit = |ranges: &[Range<usize>], start: Option<&[f64]>, _threads: usize| proportions_with(f, k, present, g, ranges, start, 1, TOL, LL_TOL);
+    fit_jackknife(k, blocks, threads, 1, &fit, &crate::Cancel::default()).0
 }
 
 /// The estimates without each chromosome, to give the standard error of a sum of shares
@@ -452,23 +740,26 @@ impl Jackknife {
 /// `prune`).
 const SCREEN: f64 = 2e-3;
 
-/// As `estimate`, also giving the jackknife estimates. With `prune` (a hundred components,
-/// such as countries, of which a person has a few): a first rough fit on all of them, with the
-/// sites split among threads, keeps those of 0.2 % or more; the exact fit (also split among
-/// threads) and the jackknife only use those (the others are 0): a few seconds instead of a
-/// minute.
+/// As `estimate`, also giving the jackknife estimates, with the fits by Newton's method
+/// (`proportions_exact`). With `prune` (a hundred components, such as countries, of which a
+/// person has a few): a first rough fit on all of them by the EM, with the sites split among
+/// threads, keeps those of 0.2 % or more; the exact fit and the jackknife only use those (the
+/// others are 0). With `cancel` set it stops early, with shares that mean nothing (the caller
+/// gives up).
 #[allow(clippy::too_many_arguments)]
-pub fn estimate_jackknife(f: &[f64], k: usize, present: &[bool], g: &[u8], blocks: &[Range<usize>], threads: usize, prune: bool) -> (Estimate, Jackknife) {
+pub fn estimate_jackknife(f: &[f64], k: usize, present: &[bool], g: &[u8], blocks: &[Range<usize>], threads: usize, prune: bool, cancel: &crate::Cancel) -> (Estimate, Jackknife) {
     if prune {
         let m = if k == 0 { 0 } else { f.len() / k };
-        let rough = proportions_with(f, k, present, g, blocks, None, threads, 1e-5, 1e-3);
+        let rough = proportions_cancel(f, k, present, g, blocks, None, threads, 1e-5, 1e-3, cancel);
         let mut active: Vec<usize> = (0..k).filter(|&c| present[c] && rough[c] >= SCREEN).collect();
         if active.is_empty() {
             active = (0..k).filter(|&c| present[c]).collect();
         }
         let ka = active.len();
         let fa: Vec<f64> = (0..m).flat_map(|j| active.iter().map(move |&c| f[j * k + c])).collect();
-        let (e, j) = fit_jackknife(&fa, ka, &vec![true; ka], g, blocks, threads, threads, TOL, LL_TOL);
+        let pa = vec![true; ka];
+        let fit = |ranges: &[Range<usize>], start: Option<&[f64]>, t: usize| proportions_exact(&fa, ka, &pa, g, ranges, start, t, cancel);
+        let (e, j) = fit_jackknife(ka, blocks, threads, threads, &fit, cancel);
         let expand = |x: &[f64]| {
             let mut out = vec![0.0; k];
             for (i, &c) in active.iter().enumerate() {
@@ -479,13 +770,17 @@ pub fn estimate_jackknife(f: &[f64], k: usize, present: &[bool], g: &[u8], block
         let jack = Jackknife { q: expand(&j.q), without: j.without.iter().map(|w| expand(w)).collect(), sizes: j.sizes };
         return (Estimate { q: expand(&e.q), se: expand(&e.se) }, jack);
     }
-    fit_jackknife(f, k, present, g, blocks, threads, 1, TOL, LL_TOL)
+    let fit = |ranges: &[Range<usize>], start: Option<&[f64]>, t: usize| proportions_exact(f, k, present, g, ranges, start, t, cancel);
+    fit_jackknife(k, blocks, threads, threads, &fit, cancel)
 }
 
-/// The fit with all the chromosomes and without each one.
-#[allow(clippy::too_many_arguments)]
-fn fit_jackknife(f: &[f64], k: usize, present: &[bool], g: &[u8], blocks: &[Range<usize>], threads: usize, fit_threads: usize, tol: f64, ll_tol: f64) -> (Estimate, Jackknife) {
-    let q = proportions_with(f, k, present, g, blocks, None, fit_threads, tol, ll_tol);
+/// A fit of the shares on some ranges of sites, from a start or not, on so many threads.
+type Fit<'a> = dyn Fn(&[Range<usize>], Option<&[f64]>, usize) -> Vec<f64> + Sync + 'a;
+
+/// The fit with all the chromosomes (on `fit_threads`) and without each one (one per thread,
+/// starting from the whole one).
+fn fit_jackknife(k: usize, blocks: &[Range<usize>], threads: usize, fit_threads: usize, fit: &Fit, cancel: &crate::Cancel) -> (Estimate, Jackknife) {
+    let q = fit(blocks, None, fit_threads);
     let n: f64 = blocks.iter().map(|b| b.len() as f64).sum();
     let nb = blocks.len();
     let sizes: Vec<usize> = blocks.iter().map(|b| b.len()).collect();
@@ -494,10 +789,8 @@ fn fit_jackknife(f: &[f64], k: usize, present: &[bool], g: &[u8], blocks: &[Rang
         let jack = Jackknife { q: q.clone(), without: Vec::new(), sizes: Vec::new() };
         return (Estimate { q, se }, jack);
     }
-    let present_jack = present;
-    // Each estimate without one chromosome, in parallel, starting from the whole one.
     let next = std::sync::atomic::AtomicUsize::new(0);
-    let mut without = vec![vec![0.0; k]; nb];
+    let mut without = vec![q.clone(); nb];
     let found: Vec<(usize, Vec<f64>)> = std::thread::scope(|s| {
         let hs: Vec<_> = (0..threads.clamp(1, nb))
             .map(|_| {
@@ -505,11 +798,11 @@ fn fit_jackknife(f: &[f64], k: usize, present: &[bool], g: &[u8], blocks: &[Rang
                     let mut out = Vec::new();
                     loop {
                         let b = next.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
-                        if b >= nb {
+                        if b >= nb || cancel.is_set() {
                             break;
                         }
                         let rest: Vec<Range<usize>> = blocks.iter().enumerate().filter(|(i, _)| *i != b).map(|(_, r)| r.clone()).collect();
-                        out.push((b, proportions_with(f, k, present_jack, g, &rest, Some(&q), 1, tol, ll_tol)));
+                        out.push((b, fit(&rest, Some(&q), 1)));
                     }
                     out
                 })
@@ -574,7 +867,7 @@ mod tests {
             })
             .collect();
         let chrom: Vec<u8> = (0..m).map(|j| (j * 22 / m) as u8 + 1).collect();
-        let (e, jack) = estimate_jackknife(&f, k, &[true; 4], &g, &blocks(&chrom), 4, true);
+        let (e, jack) = estimate_jackknife(&f, k, &[true; 4], &g, &blocks(&chrom), 4, true, &crate::Cancel::default());
         let plain = estimate(&f, k, &[true; 4], &g, &blocks(&chrom), 4);
         for c in 0..k {
             // The pruned fit stops a little later (tighter tolerance).
@@ -585,6 +878,52 @@ mod tests {
         assert!(jack.se(&[0, 1, 2, 3]) < 1e-9);
         let pair = jack.se(&[0, 1]);
         assert!(pair > 0.0 && pair < e.se[0] + e.se[1] + 1e-12);
+    }
+
+    #[test]
+    fn newton_reaches_the_maximum_of_the_em() {
+        // Eight components, two of them near copies of others and three absent from the
+        // person: where the EM creeps.
+        let (k, m) = (8, 20_000);
+        let mut r = Lcg(13);
+        let mut f: Vec<f64> = (0..m * k).map(|_| clip(0.05 + 0.9 * r.next())).collect();
+        for j in 0..m {
+            f[j * k + 6] = clip(f[j * k] + 0.05 * (r.next() - 0.5));
+            f[j * k + 7] = clip(f[j * k + 1] + 0.05 * (r.next() - 0.5));
+        }
+        let truth = [0.45, 0.25, 0.2, 0.1, 0.0, 0.0, 0.0, 0.0];
+        let g: Vec<u8> = (0..m)
+            .map(|j| {
+                let p: f64 = (0..k).map(|c| truth[c] * f[j * k + c]).sum();
+                (r.next() < p) as u8 + (r.next() < p) as u8
+            })
+            .collect();
+        let chrom: Vec<u8> = (0..m).map(|j| (j * 22 / m) as u8 + 1).collect();
+        let bl = blocks(&chrom);
+        let mut present = [true; 8];
+        present[5] = false;
+        let em = proportions_with(&f, k, &present, &g, &bl, None, 1, 1e-12, 1e-12);
+        let cancel = crate::Cancel::default();
+        let exact = proportions_exact(&f, k, &present, &g, &bl, None, 4, &cancel);
+        let ll = |q: &[f64]| log_likelihood(&f, k, &g, &bl, q);
+        assert!(ll(&exact) >= ll(&em) - 1e-6, "{} < {}", ll(&exact), ll(&em));
+        // Between near copies the likelihood hardly changes and the EM, even with this
+        // tolerance, stops before the maximum: their sums agree, and the rest.
+        for (a, b) in [(0, 6), (1, 7)] {
+            assert!((exact[a] + exact[b] - em[a] - em[b]).abs() < 5e-3, "{a}+{b}: {} vs {}", exact[a] + exact[b], em[a] + em[b]);
+        }
+        for c in 2..6 {
+            assert!((exact[c] - em[c]).abs() < 5e-3, "{c}: {} vs {}", exact[c], em[c]);
+        }
+        assert!((exact[0] + exact[6] - 0.45).abs() < 0.03 && (exact[2] - 0.2).abs() < 0.03, "{exact:?}");
+        assert_eq!(exact[5], 0.0);
+        assert!((exact.iter().sum::<f64>() - 1.0).abs() < 1e-12);
+        // From a start with a needed component at zero, it comes back.
+        let start = [0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+        let again = proportions_exact(&f, k, &present, &g, &bl, Some(&start), 1, &cancel);
+        for c in 0..k {
+            assert!((again[c] - exact[c]).abs() < 1e-6, "{c}: {} vs {}", again[c], exact[c]);
+        }
     }
 
     #[test]

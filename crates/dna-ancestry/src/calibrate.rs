@@ -259,7 +259,7 @@ fn run_case(bank: &Bank, c: &Case, threads: usize, rng: &mut Rng, out: &mut dyn 
         samples[p.pop] = samples[p.pop].saturating_sub(1);
     }
     let pops: Vec<PopMeta> = bank.pops.iter().zip(&samples).map(|(p, &s)| pop_clone(p, s)).collect();
-    let (report, _) = analyse_with_specs(bank.id, bank.tab, String::new(), &bank.specs, &bank.comp_of, &pops, &g, bank.free, threads, false);
+    let (report, _) = analyse_with_specs(bank.id, bank.tab, String::new(), &bank.specs, &bank.comp_of, &pops, &g, bank.free, threads, false, &crate::Cancel::default());
     // The share each component truly has, over the positions kept.
     let mut truth = vec![0.0; bank.specs.len()];
     for &j in &keep {
