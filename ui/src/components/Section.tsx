@@ -332,7 +332,7 @@ function Elapsed() {
 export function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
   return (
     <div className="no-print flex justify-end">
-      <div className="relative w-64">
+      <div className="relative w-80 max-w-full">
         <Search className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
         <Input className="pl-8" placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
       </div>

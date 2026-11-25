@@ -177,9 +177,9 @@
     "thousand_genomes": "Con qué frecuencia aparece cada variante en 2504 personas de 26 poblaciones de los cinco continentes. Solo se guardan las variantes vistas al menos unas pocas veces.",
     "gnomad_exomes": "Con qué frecuencia aparece cada variante en la parte del genoma que codifica proteínas de 125 748 personas. Descarga muy grande (63 GB) que tarda horas en procesarse; solo se guardan las frecuencias (unos 600 MB).",
     "alphamissense": "Una predicción, hecha con inteligencia artificial, de si cada cambio posible de un aminoácido en una proteína es dañino. Solo se guardan los cambios que predice como dañinos.",
-    "cadd": "Una puntuación de lo dañino que puede ser cada cambio posible de una letra del ADN. Descarga muy grande (85 GB) que tarda horas en procesarse; solo se guarda el 1 % más dañino (PHRED 20 o más).",
+    "cadd": "Una puntuación de lo dañino que puede ser cada cambio posible de una letra del ADN. Descarga muy grande (85 GB) que tarda horas en procesarse; solo se guarda el 1 % más dañino (PHRED 20 o más).",
     "liftover": "Dónde cae en GRCh37 cada posición de un genoma de referencia más antiguo o más nuevo. Es pequeña; solo hace falta si tu fichero no está en GRCh37.",
-    "imputation_panel": "Los genomas fasados de 2504 personas (5008 haplotipos) de 1000 Genomes, un fichero por cromosoma (unos 15 GB de descarga). Solo se guardan las variantes con una frecuencia de al menos el 0,5 % (unos 3 GB): las más raras no se pueden deducir bien.",
+    "imputation_panel": "Los genomas fasados de 2504 personas (5008 haplotipos) de 1000 Genomes, un fichero por cromosoma (unos 15 GB de descarga). Solo se guardan las variantes con una frecuencia de al menos el 0,5 % (unos 3 GB): las más raras no se pueden deducir bien.",
     "cpic": "Los alelos de cada gen que interviene en los medicamentos, qué función tienen, qué fenotipo da cada combinación y la recomendación de dosis o de alternativa para cada fármaco.",
     "clinpgx_clinical": "Asociaciones entre variantes y fármacos sacadas de la literatura científica, con un nivel de evidencia de 1A (en una guía clínica) a 4 (un caso aislado) y un texto para cada genotipo.",
     "dpwg": "Las recomendaciones del grupo neerlandés de farmacogenética: para cada gen y fármaco, qué hacer según el fenotipo o el genotipo. Se descargan de ClinPGx, que las recoge y anota.",
@@ -799,7 +799,7 @@
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
     "alphamissense": "Cambios de un aminoácido de tu fichero que AlphaMissense predice como dañinos, solo en genes con una enfermedad probada (ClinGen, o GenCC en los genes que ClinGen no ha revisado) y solo si no son comunes. Son predicciones, no clasificaciones clínicas.",
-    "cadd": "Cambios de tu fichero con una puntuación CADD de 30 o más (el 0,1 % más dañino), solo en genes con una enfermedad probada (ClinGen, o GenCC en los genes que ClinGen no ha revisado), y que no son comunes. Si el cambio también está en ClinVar o en AlphaMissense, la tarjeta lo dice.",
+    "cadd": "Cambios de tu fichero con una puntuación CADD de 30 o más (el 0,1 % más dañino), solo en genes con una enfermedad probada (ClinGen, o GenCC en los genes que ClinGen no ha revisado), y que no son comunes. Si el cambio también está en ClinVar o en AlphaMissense, la tarjeta lo dice.",
     "clingen": "Cada gen de tus resultados, con las enfermedades que causa de forma probada, la solidez de las pruebas y cómo se hereda.",
     "orphanet": "Enfermedades raras ligadas a los genes de tus resultados, con su nombre y código oficiales de Orphanet.",
     "thousand_genomes": "Tus variantes de cada gen y lo comunes que son en cada continente (1000 Genomes).",
@@ -926,12 +926,12 @@
     },
     "frequency": {
       "title": "Frecuencia en la población",
-      "body": "Lo común que es un alelo: la proporción de copias que lo llevan en grandes grupos de personas (gnomAD, 1000 Genomes). Un 1 % es una copia de cada cien.\n\nUna variante muy común rara vez causa una enfermedad rara grave. Una muy rara leída por un chip de consumo es a menudo un error de lectura.",
-      "example": "«Frecuencia en la población (1000 Genomes): 0,24 %»."
+      "body": "Lo común que es un alelo: la proporción de copias que lo llevan en grandes grupos de personas (gnomAD, 1000 Genomes). Un 1 % es una copia de cada cien.\n\nUna variante muy común rara vez causa una enfermedad rara grave. Una muy rara leída por un chip de consumo es a menudo un error de lectura.",
+      "example": "«Frecuencia en la población (1000 Genomes): 0,24 %»."
     },
     "prediction": {
       "title": "Predicciones (AlphaMissense, CADD)",
-      "body": "Algunas bases no clasifican variantes con pruebas clínicas, sino que predicen con modelos informáticos si un cambio puede ser dañino. AlphaMissense da una puntuación de 0 a 1 para los cambios de un aminoácido; CADD da una puntuación PHRED en la que 20 es el 1 % más dañino y 30 el 0,1 %.\n\nUna predicción es una pista, nunca un diagnóstico: muchas variantes que se predicen dañinas son inofensivas.",
+      "body": "Algunas bases no clasifican variantes con pruebas clínicas, sino que predicen con modelos informáticos si un cambio puede ser dañino. AlphaMissense da una puntuación de 0 a 1 para los cambios de un aminoácido; CADD da una puntuación PHRED en la que 20 es el 1 % más dañino y 30 el 0,1 %.\n\nUna predicción es una pista, nunca un diagnóstico: muchas variantes que se predicen dañinas son inofensivas.",
       "example": "«AlphaMissense: 0,896 de 1» o «CADD: 25 PHRED»."
     },
     "reliability": {
@@ -942,7 +942,7 @@
     "chip_limits": {
       "title": "Lo que un chip de ADN no ve",
       "body": "Los tests de consumo leen entre 600 000 y un millón de posiciones de 3000 millones, elegidas porque son comunes. La mayoría de las variantes de enfermedad no están entre ellas.\n\nAdemás, los chips se equivocan con las variantes muy raras, dan las inserciones y deleciones solo como I o D y a veces leen la otra hebra del ADN. Por eso no encontrar nada no significa no tener nada.",
-      "example": "«Tu fichero tiene lectura en 3563 de las 367 560 posiciones… (0,97 %)»."
+      "example": "«Tu fichero tiene lectura en 3563 de las 367 560 posiciones… (0,97 %)»."
     },
     "acmg": {
       "title": "Genes ACMG",
@@ -961,7 +961,7 @@
     },
     "imputation": {
       "title": "Imputación",
-      "body": "Un chip lee menos de un millón de posiciones de las más de diez millones que varían entre personas. La imputación predice muchas más.\n\nFunciona porque las variantes cercanas se heredan juntas, en bloques, y en la población esos bloques forman unas pocas combinaciones muy repetidas (haplotipos). El programa compara tus lecturas, tramo a tramo, con las combinaciones más comunes de miles de genomas de referencia (1000 Genomes) y, donde encaja una, predice qué tienes en las posiciones que tu chip no leyó, con una probabilidad. Solo se queda con lo que predice con al menos un 90 % de seguridad.\n\nVa bien con las variantes comunes (en nuestras pruebas acertó el 98 %) y mal con las raras, que casi nunca forman parte de esas combinaciones. Por eso nunca sustituye a una lectura real: los resultados deducidos van marcados y, en Salud, salen siempre como poco fiables. Tarda más que el análisis normal y necesita el panel de imputación.",
+      "body": "Un chip lee menos de un millón de posiciones de las más de diez millones que varían entre personas. La imputación predice muchas más.\n\nFunciona porque las variantes cercanas se heredan juntas, en bloques, y en la población esos bloques forman unas pocas combinaciones muy repetidas (haplotipos). El programa compara tus lecturas, tramo a tramo, con las combinaciones más comunes de miles de genomas de referencia (1000 Genomes) y, donde encaja una, predice qué tienes en las posiciones que tu chip no leyó, con una probabilidad. Solo se queda con lo que predice con al menos un 90 % de seguridad.\n\nVa bien con las variantes comunes (en nuestras pruebas acertó el 98 %) y mal con las raras, que casi nunca forman parte de esas combinaciones. Por eso nunca sustituye a una lectura real: los resultados deducidos van marcados y, en Salud, salen siempre como poco fiables. Tarda más que el análisis normal y necesita el panel de imputación.",
       "example": "El botón «Analizar con imputación», al lado de «Analizar», y la etiqueta «deducido»."
     },
     "pharmacogenomics": {
@@ -996,17 +996,17 @@
     },
     "percentile": {
       "title": "Percentil",
-      "body": "Una puntuación poligénica sola no significa nada: hay que compararla. El programa calcula la misma puntuación para las 2504 personas de 1000 Genomes y te sitúa entre ellas.\n\nEl percentil dice cuántas de cada 100 personas tienen una puntuación más baja que la tuya: percentil 90 quiere decir que estás por encima de 90 de cada 100. Las desviaciones estándar dicen lo mismo en otra escala: 0 es la media, +1 queda por encima del 84 % de las personas y +2, por encima del 98 %.",
+      "body": "Una puntuación poligénica sola no significa nada: hay que compararla. El programa calcula la misma puntuación para las 2504 personas de 1000 Genomes y te sitúa entre ellas.\n\nEl percentil dice cuántas de cada 100 personas tienen una puntuación más baja que la tuya: percentil 90 quiere decir que estás por encima de 90 de cada 100. Las desviaciones estándar dicen lo mismo en otra escala: 0 es la media, +1 queda por encima del 84 % de las personas y +2, por encima del 98 %.",
       "example": "La curva de cada tarjeta, con sombreada la parte de la población que queda por debajo de ti."
     },
     "reference_population": {
       "title": "Población de comparación",
-      "body": "Las frecuencias de las variantes cambian entre poblaciones, así que una misma puntuación tiene medias distintas en Europa, África o Asia. Por eso tu percentil se calcula frente a las personas de 1000 Genomes con tu ascendencia: si te pareces a las europeas, frente a ellas; si eres una mezcla, frente a una referencia combinada en tus proporciones (ver «Ascendencia mezclada»).\n\nAdemás, la mayoría de las puntuaciones se desarrollaron con personas de ascendencia europea y predicen peor en otras poblaciones. Cuanto mayor es la parte de tu ascendencia que apenas estaba entre las personas con que se desarrolló una puntuación, menos fiable es: desde el 20 % sale «Con dudas» y, desde el 80 %, «Poco fiable» si tampoco se evaluó en esas poblaciones.",
+      "body": "Las frecuencias de las variantes cambian entre poblaciones, así que una misma puntuación tiene medias distintas en Europa, África o Asia. Por eso tu percentil se calcula frente a las personas de 1000 Genomes con tu ascendencia: si te pareces a las europeas, frente a ellas; si eres una mezcla, frente a una referencia combinada en tus proporciones (ver «Ascendencia mezclada»).\n\nAdemás, la mayoría de las puntuaciones se desarrollaron con personas de ascendencia europea y predicen peor en otras poblaciones. Cuanto mayor es la parte de tu ascendencia que apenas estaba entre las personas con que se desarrolló una puntuación, menos fiable es: desde el 20 % sale «Con dudas» y, desde el 80 %, «Poco fiable» si tampoco se evaluó en esas poblaciones.",
       "example": "La tarjeta «Tu ascendencia según 1000 Genomes» de la pestaña 1000 Genomes."
     },
     "admixed_ancestry": {
       "title": "Ascendencia mezclada",
-      "body": "Muchas personas descienden de más de una gran población: una persona afroamericana es, de media, unas cuatro quintas partes africana y una quinta parte europea; una mexicana, mezcla de ascendencia nativa americana y europea. Su genoma es un mosaico de trozos de cada una.\n\nEl programa estima qué parte de tu genoma se parece a cada una de las cinco grandes poblaciones de 1000 Genomes (Europa, África, América, Asia oriental y Asia meridional). Compara decenas de miles de posiciones de tu fichero, separadas para no contar dos veces las que se heredan juntas, con las frecuencias de cada población y busca la mezcla que mejor las explica. El intervalo dice cuánta seguridad hay.\n\nSi ninguna población llega al 90 %, el resultado lleva la etiqueta «Mezcla». Entonces una puntuación poligénica se compara con una referencia combinada en tus proporciones: mitad europea y mitad de Asia meridional, frente a la media de las dos. Asignarte a una sola población movería tu percentil, y juzgar una puntuación desarrollada en europeos como si no tuvieras nada europeo la infravaloraría.",
+      "body": "Muchas personas descienden de más de una gran población: una persona afroamericana es, de media, unas cuatro quintas partes africana y una quinta parte europea; una mexicana, mezcla de ascendencia nativa americana y europea. Su genoma es un mosaico de trozos de cada una.\n\nEl programa estima qué parte de tu genoma se parece a cada una de las cinco grandes poblaciones de 1000 Genomes (Europa, África, América, Asia oriental y Asia meridional). Compara decenas de miles de posiciones de tu fichero, separadas para no contar dos veces las que se heredan juntas, con las frecuencias de cada población y busca la mezcla que mejor las explica. El intervalo dice cuánta seguridad hay.\n\nSi ninguna población llega al 90 %, el resultado lleva la etiqueta «Mezcla». Entonces una puntuación poligénica se compara con una referencia combinada en tus proporciones: mitad europea y mitad de Asia meridional, frente a la media de las dos. Asignarte a una sola población movería tu percentil, y juzgar una puntuación desarrollada en europeos como si no tuvieras nada europeo la infravaloraría.",
       "example": "La gráfica de ascendencia de la pestaña 1000 Genomes de Riesgo poligénico, con la etiqueta «Mezcla»."
     },
     "score_agreement": {
@@ -1021,7 +1021,7 @@
     },
     "centimorgan": {
       "title": "Centimorgan (cM)",
-      "body": "La unidad con la que se mide la longitud de un tramo de ADN en herencia: un centimorgan es la distancia en la que, de media, hay un 1 % de probabilidad de que el cromosoma se corte y se recombine al pasar a un hijo.\n\nNo equivale exactamente a una cantidad de bases: en unas zonas hay más recombinación que en otras. Por eso el programa usa un mapa genético que dice cuántos centimorgans hay hasta cada posición. Todos los autosomas juntos suman unos 3.600 cM.",
+      "body": "La unidad con la que se mide la longitud de un tramo de ADN en herencia: un centimorgan es la distancia en la que, de media, hay un 1 % de probabilidad de que el cromosoma se corte y se recombine al pasar a un hijo.\n\nNo equivale exactamente a una cantidad de bases: en unas zonas hay más recombinación que en otras. Por eso el programa usa un mapa genético que dice cuántos centimorgans hay hasta cada posición. Todos los autosomas juntos suman unos 3.600 cM.",
       "example": "«Compartís 866 cM en 30 segmentos», o un tramo de homocigosis de 8 cM."
     },
     "sex_chromosomes": {
@@ -1046,8 +1046,8 @@
     },
     "archaic_ancestry": {
       "title": "Ascendencia neandertal y denisovana",
-      "body": "Hace entre unos 60.000 y 45.000 años, los humanos modernos que salieron de África se encontraron con los neandertales, y más tarde en Asia con los denisovanos, y tuvieron hijos con ellos. Por eso todas las personas de fuera de África tienen aproximadamente entre un 1 y un 3 % de ADN neandertal, los asiáticos orientales algo más que los europeos, y los papúes y algunos pueblos de Asia también algo de ADN denisovano. Los africanos tienen muy poco, llegado después con las migraciones.\n\nEl porcentaje que da el programa es una aproximación. Mira las posiciones en las que Sprime encontró alelos arcaicos, cuenta cuántos de esos alelos llevas, multiplica por la parte del genoma que cubren las regiones arcaicas y corrige por las posiciones que tu fichero lee por casualidad (un chip lee sobre todo variantes comunes). Lo mismo se hace con las personas de 1000 Genomes, así que lo que más cuenta es la comparación: dónde quedas entre las poblaciones. Dos personas con un 1,8 % y un 2,1 % no son realmente distintas.\n\nTus tramos arcaicos concretos son una lotería: cada uno lleva trozos distintos, y entre todas las personas actuales se conserva todavía alrededor del 40 % del genoma neandertal.",
-      "example": "La tarjeta del neandertal en la pestaña Sprime: «Neandertal: 1,9 %», con el gráfico de las poblaciones de 1000 Genomes."
+      "body": "Hace entre unos 60.000 y 45.000 años, los humanos modernos que salieron de África se encontraron con los neandertales, y más tarde en Asia con los denisovanos, y tuvieron hijos con ellos. Por eso todas las personas de fuera de África tienen aproximadamente entre un 1 y un 3 % de ADN neandertal, los asiáticos orientales algo más que los europeos, y los papúes y algunos pueblos de Asia también algo de ADN denisovano. Los africanos tienen muy poco, llegado después con las migraciones.\n\nEl porcentaje que da el programa es una aproximación. Mira las posiciones en las que Sprime encontró alelos arcaicos, cuenta cuántos de esos alelos llevas, multiplica por la parte del genoma que cubren las regiones arcaicas y corrige por las posiciones que tu fichero lee por casualidad (un chip lee sobre todo variantes comunes). Lo mismo se hace con las personas de 1000 Genomes, así que lo que más cuenta es la comparación: dónde quedas entre las poblaciones. Dos personas con un 1,8 % y un 2,1 % no son realmente distintas.\n\nTus tramos arcaicos concretos son una lotería: cada uno lleva trozos distintos, y entre todas las personas actuales se conserva todavía alrededor del 40 % del genoma neandertal.",
+      "example": "La tarjeta del neandertal en la pestaña Sprime: «Neandertal: 1,9 %», con el gráfico de las poblaciones de 1000 Genomes."
     },
     "introgression": {
       "title": "Tramos arcaicos (introgresión)",
@@ -1061,7 +1061,7 @@
     },
     "trait_models": {
       "title": "Modelos de predicción: probabilidades y AUC",
-      "body": "Para rasgos como el color de ojos, los investigadores ajustan un modelo con miles de personas de las que conocen el ADN y el color. El modelo da, para cada genotipo, una probabilidad de cada color (por ejemplo, 80 % marrón, 15 % intermedio y 5 % azul); el color previsto es el más probable. En el pelo y la piel, los autores dan además una guía de lectura que mira el tono o la segunda categoría: «castaño o castaño oscuro», «pálida, tirando a más oscura».\n\nLa exactitud se mide con el AUC: 1 es acertar siempre y 0,5 es lo mismo que echarlo a cara o cruz. HIrisPlex-S distingue muy bien los ojos azules y los marrones (0,94 y 0,95), el pelo pelirrojo (0,92) y las pieles oscuras (0,87 y 0,97), y peor los ojos intermedios y las pieles claras (de 0,72 a 0,74).\n\nEn el programa, una predicción es fiable si el color previsto pasa del 70 %, el modelo acierta bien esa categoría (AUC de 0,85 o más) y todas sus variantes se han leído en tu fichero, sin deducir ninguna.",
+      "body": "Para rasgos como el color de ojos, los investigadores ajustan un modelo con miles de personas de las que conocen el ADN y el color. El modelo da, para cada genotipo, una probabilidad de cada color (por ejemplo, 80 % marrón, 15 % intermedio y 5 % azul); el color previsto es el más probable. En el pelo y la piel, los autores dan además una guía de lectura que mira el tono o la segunda categoría: «castaño o castaño oscuro», «pálida, tirando a más oscura».\n\nLa exactitud se mide con el AUC: 1 es acertar siempre y 0,5 es lo mismo que echarlo a cara o cruz. HIrisPlex-S distingue muy bien los ojos azules y los marrones (0,94 y 0,95), el pelo pelirrojo (0,92) y las pieles oscuras (0,87 y 0,97), y peor los ojos intermedios y las pieles claras (de 0,72 a 0,74).\n\nEn el programa, una predicción es fiable si el color previsto pasa del 70 %, el modelo acierta bien esa categoría (AUC de 0,85 o más) y todas sus variantes se han leído en tu fichero, sin deducir ninguna.",
       "example": "La tarjeta «Color de ojos» de la pestaña HIrisPlex-S, con una barra por color."
     },
     "gwas": {
@@ -1071,7 +1071,7 @@
     },
     "effect_size": {
       "title": "Tamaño del efecto: OR y beta",
-      "body": "El OR (razón de odds) compara a quien lleva el alelo con quien no: un OR de 1,3 quiere decir que las probabilidades a favor del rasgo son un 30 % mayores por cada copia; un OR de 1 es no tener efecto.\n\nLa beta (β) se usa con medidas continuas, como las horas de sueño o las tazas de café: es cuánto cambia la medida, en las unidades del estudio, por cada copia del alelo. Su signo dice si sube o baja.\n\nUn efecto pequeño puede ser muy seguro (medido en millones de personas) y aun así decir poco de una persona concreta.",
+      "body": "El OR (razón de odds) compara a quien lleva el alelo con quien no: un OR de 1,3 quiere decir que las probabilidades a favor del rasgo son un 30 % mayores por cada copia; un OR de 1 es no tener efecto.\n\nLa beta (β) se usa con medidas continuas, como las horas de sueño o las tazas de café: es cuánto cambia la medida, en las unidades del estudio, por cada copia del alelo. Su signo dice si sube o baja.\n\nUn efecto pequeño puede ser muy seguro (medido en millones de personas) y aun así decir poco de una persona concreta.",
       "example": "«OR 1,35» o «β +0,05» en los estudios de cada tarjeta."
     },
     "reference_populations": {
@@ -1122,7 +1122,7 @@
     "country_reference": {
       "title": "Referencia por países",
       "body": "La pestaña AADR Human Origins de Ascendencia reparte tu genoma entre países y, dentro de algunos, entre regiones (Cataluña, Sicilia, las Orcadas…) o pueblos (drusos, kalash, judíos marroquíes…). Es la misma mezcla que con las otras referencias: cada país es un grupo de personas actuales tomadas allí, y el programa busca la mezcla de países que mejor explica tu ADN. Las regiones y pueblos de un país suman su total.\n\nTiene mucho margen. Los países vecinos se diferencian muy poco, y con un chip y unas decenas de personas de referencia por país el programa no puede separarlos bien: una parte de tu genoma irá a países vecinos aunque todos tus antepasados fueran de uno. El total de una zona (suroeste de Europa, los Balcanes…) es más fiable que cada país por separado.\n\nPaíses sin referencia: si no hay nadie de tu país (Portugal, Alemania…), tu parte irá a los países vecinos que sí están. En el mapa salen velados.",
-      "example": "«45 % de un país, 25 % de un vecino y 15 % de otro»: lo importante es que casi todo está en la misma zona del mundo."
+      "example": "«45 % de un país, 25 % de un vecino y 15 % de otro»: lo importante es que casi todo está en la misma zona del mundo."
     },
     "gene_validity": {
       "title": "Solidez de la relación gen-enfermedad",
@@ -1157,7 +1157,7 @@
     "haplogroup_frequency": {
       "title": "Frecuencia de un haplogrupo en las poblaciones de hoy",
       "body": "Contando cuántas personas de una población llevan tu rama se ve dónde es común hoy tu línea materna o paterna. El programa lo hace con las personas de 1000 Genomes: unas cien por población en 26 poblaciones, y para el cromosoma Y solo los hombres, unos cincuenta por población.\n\nCon tan pocas personas, una rama rara puede faltar en una población donde existe, y una sola persona ya pesa un uno o un dos por ciento. Además, que una rama sea común hoy en un sitio no quiere decir que tu familia venga de allí: las líneas se han movido mucho, y cada una es solo un antepasado en cada generación.\n\nCuanto más cerca está la rama de una persona de la tuya, más dice: «Fiable» son las personas en tu misma rama o por debajo; «Con dudas», las de una rama vecina; «Poco fiable», las que solo comparten tu rama principal.",
-      "example": "La pestaña 1000 Genomes de Haplogrupos: «12 de las 91 personas de esta población (13,2 %)» en la tarjeta de cada población, y el globo."
+      "example": "La pestaña 1000 Genomes de Haplogrupos: «12 de las 91 personas de esta población (13,2 %)» en la tarjeta de cada población, y el globo."
     },
     "analysis_changes": {
       "title": "Novedades desde el último análisis",
@@ -1177,7 +1177,7 @@
     "carrier_couple": {
       "title": "Portadores en pareja",
       "body": "La mayoría de las enfermedades recesivas solo aparecen cuando un hijo recibe una copia con la enfermedad del mismo gen de cada progenitor. Los padres no suelen tener síntomas: cada uno tiene una copia sana (son portadores).\n\nSi los dos miembros de una pareja llevan una variante de enfermedad en el mismo gen, cada hijo tiene 1 posibilidad entre 4 de estar afectado, 2 entre 4 de ser portador como ellos y 1 entre 4 de no recibir ninguna copia. En los genes del cromosoma X depende de quién la lleve: una madre la pasa a la mitad de sus hijos varones (que estarían afectados) y a la mitad de sus hijas; un padre pasa su único X a todas sus hijas y a ninguno de sus hijos varones.\n\nCon un chip, la mayoría de las variantes «patógenas» muy raras son errores de lectura. Cualquier resultado hay que confirmarlo con una prueba clínica y hablarlo en una consulta de consejo genético; no encontrar nada no descarta nada.",
-      "example": "Los dos lleváis una copia de una variante de CFTR (fibrosis quística): 1 de cada 4 (25 %) para cada hijo, haya pasado lo que haya pasado con los anteriores."
+      "example": "Los dos lleváis una copia de una variante de CFTR (fibrosis quística): 1 de cada 4 (25 %) para cada hijo, haya pasado lo que haya pasado con los anteriores."
     },
     "phasing": {
       "title": "Tus dos copias (fase)",
@@ -1327,7 +1327,7 @@
     "people": "Personas",
     "median": "Mediana",
     "middle_half": "Mitad central",
-    "p10_p90": "Del 10 % al 90 %",
+    "p10_p90": "Del 10 % al 90 %",
     "you": "Tú",
     "probability": "Probabilidad"
   },
@@ -1690,13 +1690,13 @@
       "nothing_read": "Tu fichero no lee ninguna variante de esta puntuación.",
       "agreement_very_low": "Lo que lee tu fichero concuerda solo {{r}} con la puntuación completa (menos de 0,75).",
       "agreement_low": "Lo que lee tu fichero concuerda {{r}} con la puntuación completa (menos de 0,9).",
-      "panel_low": "Solo el {{pct}} de sus variantes están en el panel de referencia (menos del 50 %); el resto no se puede comparar.",
-      "panel_partial": "El {{pct}} de sus variantes están en el panel de referencia (menos del 80 %).",
+      "panel_low": "Solo el {{pct}} de sus variantes están en el panel de referencia (menos del 50 %); el resto no se puede comparar.",
+      "panel_partial": "El {{pct}} de sus variantes están en el panel de referencia (menos del 80 %).",
       "ancestry_dev": "El {{pct}} de tu ascendencia es de poblaciones que apenas estaban entre las personas con que se desarrolló; eso sí, se ha evaluado en ellas.",
       "ancestry_none": "El {{pct}} de tu ascendencia es de poblaciones que apenas estaban entre las personas con que se desarrolló, y no se ha evaluado en ellas.",
       "no_evaluation": "Sin evaluación publicada.",
       "sex_mismatch": "Esta puntuación es para el otro sexo: no se aplica a tu fichero.",
-      "ancestry_partial": "El {{pct}} de tu ascendencia es de poblaciones que fueron menos del 10 % de las personas con que se desarrolló: en esa parte predice peor."
+      "ancestry_partial": "El {{pct}} de tu ascendencia es de poblaciones que fueron menos del 10 % de las personas con que se desarrolló: en esa parte predice peor."
     },
     "licence_custom": "Sus autores le pusieron una licencia propia: consúltala en el PGS Catalog antes de darle otro uso.",
     "open_pgs": "Abrir en el PGS Catalog",
@@ -1732,13 +1732,13 @@
     "mixed_tag": "Mezcla",
     "mostly_tag": "Sobre todo {{pop}}",
     "ancestry_desc": "Proporciones de las cinco grandes poblaciones de 1000 Genomes que mejor explican tus genotipos, calculadas con {{n}} posiciones de tu fichero separadas al menos {{kb}} kb (para no contar dos veces las vecinas, que se heredan juntas).",
-    "ancestry_interval": "Las barras finas son el intervalo del 95 %: el cálculo se repite {{chromosomes}} veces, quitando cada vez un cromosoma, y lo que se mueve da la incertidumbre.",
+    "ancestry_interval": "Las barras finas son el intervalo del 95 %: el cálculo se repite {{chromosomes}} veces, quitando cada vez un cromosoma, y lo que se mueve da la incertidumbre.",
     "ancestry_mixed": "Ninguna llega al {{threshold}}: tu fichero es una mezcla. Cada percentil se calcula contra una referencia combinada en tus mismas proporciones, no contra una sola población.",
     "ancestry_single": "Con {{pop}} al {{pct}}, la referencia combinada en tus proporciones es casi la de {{pop}}.",
     "ancestry_none": "Tu fichero no tiene posiciones con que comparar: se usa Europa, la población en la que se desarrollaron la mayoría de las puntuaciones.",
     "ancestry_notes": "«América» es la ascendencia nativa americana: 1000 Genomes no tiene nativos americanos sin mezcla, así que sus frecuencias se deducen de sus 347 personas latinoamericanas, que son mezcla de ascendencia nativa americana, europea y africana. «África» son las cinco poblaciones muestreadas en África; las afroamericanas (ASW) y afrocaribeñas (ACB), que son mezcla, no se usan como referencia.",
     "chart_share": "Proporción",
-    "chart_interval": "Intervalo del 95 %",
+    "chart_interval": "Intervalo del 95 %",
     "chart_people": "Personas de referencia",
     "chart_label": "Proporciones de ascendencia",
     "component": {
@@ -1756,7 +1756,7 @@
   },
   "extras": {
     "subtitle": "Consanguinidad, cromosomas sexuales, parentesco con el fichero de un familiar, lo que aporta la imputación y lo que ha cambiado para ti en ClinVar. Todo se calcula en tu equipo.",
-    "search": "Buscar por cromosoma, gen o enfermedad",
+    "search": "Buscar cromosoma, gen o enfermedad",
     "ideogram": "Cromosomas con los tramos marcados",
     "chrom": "Cromosoma {{chrom}}",
     "tab": {
@@ -1799,7 +1799,7 @@
       "orphanet": "los nombres oficiales de las enfermedades en las novedades de ClinVar."
     },
     "roh": {
-      "summary": "Tramos de homocigosis: {{n}}, {{cm}} cM en total; el más largo, {{longest}} cM. F_ROH (tramos de 1,5 Mb o más): {{froh}}.",
+      "summary": "Tramos de homocigosis: {{n}} ({{cm}} cM en total; el más largo, {{longest}} cM). F_ROH (tramos de 1,5 Mb o más): {{froh}}.",
       "estimate_title": "Parentesco entre tus padres (estimación)",
       "estimate_tag": "Estimación",
       "estimate": {
@@ -1842,7 +1842,7 @@
       "auto_het": "Heterocigosis en los autosomas",
       "male": {
         "title": "Sexo cromosómico: XY",
-        "text": "Un solo X (solo un {{xhet}} de heterocigotos, lo esperable por errores de lectura) y cromosoma Y ({{yrate}} de sus posiciones con lectura)."
+        "text": "Un solo X ({{xhet}} de heterocigotos, lo esperable por errores de lectura) y cromosoma Y ({{yrate}} de sus posiciones con lectura)."
       },
       "female": {
         "title": "Sexo cromosómico: XX",
@@ -1854,7 +1854,7 @@
       },
       "x_heterozygosity": {
         "title": "Heterocigosis del cromosoma X",
-        "text": "Un {{xhet}} de las {{xcalled}} posiciones leídas del X (fuera de las regiones pseudoautosómicas) son heterocigotas. Con un solo X sale casi 0; con dos, mucho más."
+        "text": "De las {{xcalled}} posiciones leídas del X (fuera de las regiones pseudoautosómicas), son heterocigotas el {{xhet}}. Con un solo X sale casi 0; con dos, mucho más."
       },
       "y_presence": {
         "title": "Presencia del cromosoma Y",
@@ -1963,9 +1963,9 @@
       "summary": "Tu fichero leyó {{read}} posiciones de los autosomas; la imputación ha deducido {{deduced}} más.",
       "where_used": "Lo deducido se usa en las novedades de ClinVar (siempre «Poco fiable · deducido», como en Salud); la consanguinidad y el parentesco usan solo lo leído.",
       "chrom_headline": "{{n}} posiciones deducidas en este nivel; {{read}} leídas en el cromosoma.",
-      "intro_good": "Posiciones deducidas con al menos un 99 % de probabilidad.",
-      "intro_fair": "Posiciones deducidas con entre un 95 y un 99 % de probabilidad.",
-      "intro_poor": "Posiciones deducidas con entre un 90 y un 95 % de probabilidad (por debajo del 90 % no se guarda nada)."
+      "intro_good": "Posiciones deducidas con al menos un 99 % de probabilidad.",
+      "intro_fair": "Posiciones deducidas con entre un 95 y un 99 % de probabilidad.",
+      "intro_poor": "Posiciones deducidas con entre un 90 y un 95 % de probabilidad (por debajo del 90 % no se guarda nada)."
     },
     "cv": {
       "no_previous": "Todavía no hay una versión anterior de ClinVar con la que comparar (tienes la del {{version}}). Las novedades aparecerán la próxima vez que actualices ClinVar en Bases de datos.",
@@ -2032,8 +2032,8 @@
       "denisovan": "Denisovano: {{pct}}"
     },
     "estimate_headline": {
-      "neanderthal": "Alrededor del {{pct}} de tu genoma procedería de los neandertales. Todas las personas de fuera de África tienen aproximadamente entre un 1 y un 3 %.",
-      "denisovan": "Alrededor del {{pct}} de tu genoma procedería de los denisovanos. Fuera de Oceanía y de algunas zonas de Asia suele quedar por debajo del 0,5 %."
+      "neanderthal": "Alrededor del {{pct}} de tu genoma procedería de los neandertales. Todas las personas de fuera de África tienen aproximadamente entre un 1 y un 3 %.",
+      "denisovan": "Alrededor del {{pct}} de tu genoma procedería de los denisovanos. Fuera de Oceanía y de algunas zonas de Asia suele quedar por debajo del 0,5 %."
     },
     "estimate_sub": "± {{se}} · {{sites}} de {{total}} posiciones de Sprime leídas",
     "estimate_method": "Cómo: llevas {{copies}} alelos arcaicos en {{sites}} posiciones; las regiones de Sprime cubren el {{covered}} del genoma; valor sin corregir {{raw}}.",
@@ -2046,7 +2046,7 @@
     "chart_panel": "Tú frente a las poblaciones de 1000 Genomes, medidas en las mismas {{sites}} posiciones",
     "chart_builtin": "Poblaciones de 1000 Genomes en {{sites}} posiciones (tabla incluida en el programa; instala el panel de imputación para compararte en tus posiciones)",
     "chart_label": "Tu valor frente a cada población",
-    "chart_legend": "Línea: del 10 % al 90 % de las personas; caja: la mitad central; marca: la mediana. En amarillo: tú.",
+    "chart_legend": "Línea: del 10 % al 90 % de las personas; caja: la mitad central; marca: la mediana. En amarillo: tú.",
     "chart_you": "Tú: {{pct}}",
     "class": {
       "neanderthal": "Neandertal",
@@ -2210,9 +2210,9 @@
     },
     "rel": {
       "hirisplex_s": {
-        "good": "El modelo da al color previsto una probabilidad del 70 % o más.",
-        "fair": "El modelo da al color previsto una probabilidad de entre el 50 y el 70 %.",
-        "poor": "El modelo da al color previsto una probabilidad de menos del 50 %."
+        "good": "El modelo da al color previsto una probabilidad del 70 % o más.",
+        "fair": "El modelo da al color previsto una probabilidad de entre el 50 y el 70 %.",
+        "poor": "El modelo da al color previsto una probabilidad de menos del 50 %."
       },
       "traits_table": {
         "good": "La variante cambia la proteína o su cantidad, y su efecto, grande, se ha repetido en estudios independientes.",
@@ -2275,7 +2275,7 @@
         "dark_black_dark": "Según tu ADN, lo más probable es una piel entre oscura y oscura a negra.",
         "dark_black": "Según tu ADN, lo más probable es una piel oscura a negra."
       },
-      "guide": "Lectura según la guía de los autores, que mira también la segunda categoría más probable: si pasa del 15 %, la piel tira hacia ella (Chaitanya L. y otros, 2018, tabla 2).",
+      "guide": "Lectura según la guía de los autores, que mira también la segunda categoría más probable: si pasa del 15 %, la piel tira hacia ella (Chaitanya L. y otros, 2018, tabla 2).",
       "model": "Modelo de color de piel de HIrisPlex-S: 36 variantes de 16 genes, entrenado con 1423 personas de 31 poblaciones de todo el mundo (Walsh S. y otros, Hum Genet 2017; Chaitanya L. y otros, 2018). Exactitud (AUC media de 1000 validaciones cruzadas): muy pálida 0,74, pálida 0,72, intermedia 0,73, oscura 0,87 y oscura a negra 0,97 (Walsh S. y otros, 2017). El sol también cambia el color de la piel."
     },
     "cat": {
@@ -2307,12 +2307,12 @@
     "auc_tag": "AUC {{auc}}",
     "provisional_badge": "Coeficiente provisional",
     "reason": {
-      "very_low_probability": "La probabilidad del color previsto no llega al 50 %: el modelo no se decide entre varias categorías.",
-      "low_probability": "La probabilidad del color previsto no llega al 70 %.",
+      "very_low_probability": "La probabilidad del color previsto no llega al 50 %: el modelo no se decide entre varias categorías.",
+      "low_probability": "La probabilidad del color previsto no llega al 70 %.",
       "low_auc": "El modelo distingue peor esta categoría (AUC por debajo de 0,85).",
       "deduced": "Se han deducido por imputación {{deduced}} de las {{total}} variantes.",
       "many_deduced": "Se han deducido por imputación {{deduced}} de las {{total}} variantes: más de un tercio.",
-      "rare_assumed": "Tu fichero no lee alguna variante muy rara de MC1R (menos del 1 % en todas las poblaciones; los chips no suelen leerlas). Se ha tomado como ausente, que es lo que tiene casi todo el mundo.",
+      "rare_assumed": "Tu fichero no lee alguna variante muy rara de MC1R (menos del 1 % en todas las poblaciones; los chips no suelen leerlas). Se ha tomado como ausente, que es lo que tiene casi todo el mundo.",
       "assumed_reference": "Alguna variante no está en tu VCF y se ha tomado la del genoma de referencia.",
       "provisional": "Llevas la variante Y152OCH (rs201326893) de MC1R, muy rara. Su coeficiente en el color de pelo no se ha podido sacar de la web y es el de la hoja de cálculo publicada en 2014, así que esta predicción puede no coincidir con la de la web."
     },
@@ -2334,7 +2334,7 @@
     "effect_col": "Efecto publicado",
     "size": {
       "or": "OR {{value}}",
-      "variance": "{{value}} % de las diferencias",
+      "variance": "{{value}} % de las diferencias",
       "recessive": "Hacen falta dos copias",
       "dominant": "Basta una copia"
     },
@@ -2463,7 +2463,7 @@
         "c0": "Sin la variante T: en este gen, nada que empuje hacia el pelo liso.",
         "c1": "Una copia de T: algo más de tendencia al pelo liso.",
         "c2": "Dos copias de T: más tendencia al pelo liso.",
-        "about": "La tricohialina (TCHH) da rigidez a la raíz del pelo. La variante T es la que más pesa en Europa en el pelo liso, sobre todo en el norte, pero explica solo un 6 % de las diferencias: la forma del pelo depende de muchos genes."
+        "about": "La tricohialina (TCHH) da rigidez a la raíz del pelo. La variante T es la que más pesa en Europa en el pelo liso, sobre todo en el norte, pero explica solo un 6 % de las diferencias: la forma del pelo depende de muchos genes."
       },
       "hair_edar": {
         "name": "Pelo grueso y liso (EDAR)",
@@ -2524,8 +2524,8 @@
     "aadr_headline": "{{copies}} {{region}}: del {{from}} ({{from_epoch}}) al {{to}} ({{to_epoch}}).",
     "col_first": "Primer genoma con el alelo ({{region}})",
     "no_carrier": "ninguno",
-    "common_from": "{{region}}: supera el 10 % desde {{epoch}}.",
-    "first_line": "{{region}}: el genoma antiguo más antiguo con el alelo es {{id}} ({{group}}, hacia {{year}}). Uno solo puede ser un error de lectura del ADN antiguo: fíjate también en cuándo pasa del 10 %.",
+    "common_from": "{{region}}: supera el 10 % desde {{epoch}}.",
+    "first_line": "{{region}}: el genoma antiguo más antiguo con el alelo es {{id}} ({{group}}, hacia {{year}}). Uno solo puede ser un error de lectura del ADN antiguo: fíjate también en cuándo pasa del 10 %.",
     "first_any_line": "El más antiguo de todo el mundo: {{id}} ({{group}}, hacia {{year}}).",
     "first_any_confirmed_line": "El más antiguo de todo el mundo con otro que lo confirma: {{id}} ({{group}}, hacia {{year}}).",
     "first_confirmed_line": "{{region}}: el genoma antiguo más antiguo con el alelo que otro confirma es {{id}} ({{group}}, hacia {{year}}). En los {{window}} años siguientes, {{n}} personas de la región llevan el alelo; en total, {{carriers}}.",
@@ -2537,9 +2537,9 @@
     "people_line": "{{region}}: {{n}} personas antiguas con datos en esta posición; en todo el mundo, {{total}}.",
     "see_globe": "Ver en el globo",
     "chart_freq": "Frecuencia",
-    "chart_interval": "Intervalo del 95 %",
+    "chart_interval": "Intervalo del 95 %",
     "chart_title": "Frecuencia del alelo {{allele}} por épocas",
-    "chart_legend": "La línea gruesa amarilla es la región de referencia ({{region}}) y la gris, todo el mundo. Las demás regiones están en la leyenda: púlsalas para verlas. Solo épocas con 3 personas o más. Pasa el ratón por un punto para ver cuántas personas hay y el intervalo del 95 %. La línea discontinua es la frecuencia de hoy.",
+    "chart_legend": "La línea gruesa amarilla es la región de referencia ({{region}}) y la gris, todo el mundo. Las demás regiones están en la leyenda: púlsalas para verlas. Solo épocas con 3 personas o más. Pasa el ratón por un punto para ver cuántas personas hay y el intervalo del 95 %. La línea discontinua es la frecuencia de hoy.",
     "table_title": "{{region}}, época a época",
     "col_epoch": "Época",
     "col_freq": "Frecuencia",
@@ -2612,9 +2612,9 @@
     "aadr_headline_single": "{{copies}} {{region}}: {{pct}} ({{epoch}}); solo esa época tiene 5 personas o más con datos.",
     "aadr_headline_none": "{{copies}} {{region}}: ninguna época tiene 5 personas o más con datos en esta posición.",
     "people_line_world": "Personas antiguas con datos en esta posición en todo el mundo: {{total}}.",
-    "chart_legend_world": "La línea gris es todo el mundo; cada región está en la leyenda: púlsala para verla. Solo épocas con 3 personas o más. Pasa el ratón por un punto para ver cuántas personas hay y el intervalo del 95 %. La línea discontinua es la frecuencia de hoy en todas las poblaciones de 1000 Genomes.",
-    "chart_legend_print": "La línea gruesa amarilla es la región de referencia ({{region}}) y la gris, todo el mundo. Solo épocas con 3 personas o más. La línea discontinua es la frecuencia de hoy. La tabla de debajo da cada época con su intervalo del 95 %.",
-    "chart_legend_world_print": "La línea gris es todo el mundo. Solo épocas con 3 personas o más. La línea discontinua es la frecuencia de hoy en todas las poblaciones de 1000 Genomes. La tabla de debajo da cada época con su intervalo del 95 %.",
+    "chart_legend_world": "La línea gris es todo el mundo; cada región está en la leyenda: púlsala para verla. Solo épocas con 3 personas o más. Pasa el ratón por un punto para ver cuántas personas hay y el intervalo del 95 %. La línea discontinua es la frecuencia de hoy en todas las poblaciones de 1000 Genomes.",
+    "chart_legend_print": "La línea gruesa amarilla es la región de referencia ({{region}}) y la gris, todo el mundo. Solo épocas con 3 personas o más. La línea discontinua es la frecuencia de hoy. La tabla de debajo da cada época con su intervalo del 95 %.",
+    "chart_legend_world_print": "La línea gris es todo el mundo. Solo épocas con 3 personas o más. La línea discontinua es la frecuencia de hoy en todas las poblaciones de 1000 Genomes. La tabla de debajo da cada época con su intervalo del 95 %.",
     "today_series": "Hoy ({{region}})",
     "today_short": "hoy: {{pct}}",
     "today_short_continent": "hoy, {{continent}}: {{pct}}",
@@ -2653,7 +2653,7 @@
     "band_short_last": "menos de {{n}}"
   },
   "ancestry": {
-    "subtitle": "Qué parte de tu genoma se parece a cada grupo de pueblos actuales del mundo (por países, con la AADR) y a qué pueblos te pareces más, frente a cuatro referencias públicas: la AADR, 1000 Genomes, HGDP y SGDP.",
+    "subtitle": "Qué parte de tu genoma se parece a cada grupo de pueblos actuales del mundo (por países, con la AADR y el Estonian Biocentre) y a qué pueblos te pareces más, frente a cinco referencias públicas: la AADR, el Estonian Biocentre, 1000 Genomes, HGDP y SGDP.",
     "search": "Buscar un pueblo o una región",
     "following": "Siguiendo {{name}} en todas las referencias",
     "follow_this": "Seguir {{name}} en todas las referencias",
@@ -2666,9 +2666,9 @@
       "ebc": "Estonian Biocentre: unas 2100 personas actuales de unas 200 poblaciones, publicadas por el Estonian Biocentre (Universidad de Tartu) con los artículos de sus investigadores; muchas son de pueblos que la AADR Human Origins no tiene o tiene pocos (Portugal, Alemania, Suecia, los Balcanes, Grecia por regiones, Rusia, el Cáucaso, Asia central y del sur). Si la AADR Human Origins está instalada, esta pestaña usa las dos juntas (una persona publicada en ambas cuenta una vez), en las posiciones que leen las dos; si no, solo estas personas, que dejan sin referencia buena parte del mundo. Cada componente de la mezcla es un país o, con personas suficientes, una región o un pueblo dentro de él."
     },
     "rel_intro": {
-      "good": "Componentes del 40 % o más (50 % en las referencias por países) con un intervalo estrecho, y poblaciones con 15 personas o más, con bastantes posiciones. Medido con personas de origen conocido, acierta en torno al 93 % de las veces.",
-      "fair": "Componentes del 30 % hasta ese límite, o por encima con un intervalo ancho, y poblaciones con menos de 15 personas: acierta en torno al 60 % de las veces; tómalos como orientación.",
-      "poor": "Componentes por debajo del 30 %, que solo acertaron en menos de una de cada cinco ocasiones (los vecinos genéticos se reparten el porcentaje), y poblaciones con menos de cuatro personas: pueden ser ruido."
+      "good": "Componentes del 40 % o más (50 % en las referencias por países) con un intervalo estrecho, y poblaciones con 15 personas o más, con bastantes posiciones. Medido con personas de origen conocido, acierta en torno al 93 % de las veces.",
+      "fair": "Componentes del 30 % hasta ese límite, o por encima con un intervalo ancho, y poblaciones con menos de 15 personas: acierta en torno al 60 % de las veces; tómalos como orientación.",
+      "poor": "Componentes por debajo del 30 %, que solo acertaron en menos de una de cada cinco ocasiones (los vecinos genéticos se reparten el porcentaje), y poblaciones con menos de cuatro personas: pueden ser ruido."
     },
     "kind": {
       "component": "Componente de la mezcla",
@@ -2678,7 +2678,7 @@
     "from_mixed_tag": "Deducido de poblaciones mezcladas",
     "from_mixed_note": "1000 Genomes no tiene ninguna población nativa americana sin mezclar: este componente se deduce de las cuatro latinoamericanas (mexicanos, puertorriqueños, colombianos y peruanos), que mezclan ascendencia nativa americana, europea y africana. Persona a persona cuadra bien con los estudios del propio proyecto, pero es menos preciso que los demás.",
     "mixed_tag": "Población mezclada",
-    "component_headline": "El {{pct}} de tu genoma se parece a este grupo (intervalo del 95 %: {{low}} – {{high}}).",
+    "component_headline": "El {{pct}} de tu genoma se parece a este grupo (intervalo del 95 %: {{low}} – {{high}}).",
     "population_first": "Es la más parecida a ti de las {{total}} poblaciones de esta referencia.",
     "population_headline": "Es la n.º {{rank}} en parecido de {{total}} poblaciones, a {{d}} puntos de la más parecida.",
     "distance_help": "Los puntos miden cuánto peor explican tus genotipos las frecuencias de esta población que las de la más parecida, por cada mil posiciones (diferencia de log-verosimilitud). Parecerse no es descender: una población intermedia o mezclada puede parecerse más a ti que la de tus antepasados.",
@@ -2686,7 +2686,7 @@
     "people_other": "{{n}} personas",
     "col": {
       "share": "Porcentaje",
-      "interval": "Intervalo del 95 %",
+      "interval": "Intervalo del 95 %",
       "people": "Personas de referencia",
       "positions": "Posiciones comparadas",
       "base": "Referencia",
@@ -2699,7 +2699,7 @@
     },
     "mixture_title": "Tu mezcla según {{base}}",
     "mostly": "Sobre todo: {{name}} ({{pct}})",
-    "mixture_desc": "Comparadas {{n}} posiciones de tu fichero (separadas al menos {{kb}} kb, {{on_chromosomes}}) con {{people}} personas de {{pops}} poblaciones. Cada barra es la parte de tu genoma que se parece a un grupo; la raya, su intervalo del 95 %.",
+    "mixture_desc": "Comparadas {{n}} posiciones de tu fichero (separadas al menos {{kb}} kb, {{on_chromosomes}}) con {{people}} personas de {{pops}} poblaciones. Cada barra es la parte de tu genoma que se parece a un grupo; la raya, su intervalo del 95 %.",
     "on_chromosomes_one": "en {{count}} cromosoma",
     "on_chromosomes_other": "en {{count}} cromosomas",
     "interval_note": "El intervalo sale de repetir el cálculo quitando cada vez un cromosoma: incluye la incertidumbre de que las posiciones vecinas se hereden juntas.",
@@ -2731,9 +2731,9 @@
     "reason": {
       "very_few_sites": "Muy pocas posiciones en común con esta referencia (menos de 3000).",
       "few_sites": "Pocas posiciones en común con esta referencia (menos de 10 000).",
-      "small_share": "Menos del 30 %: medido con personas de origen conocido, un componente tan pequeño solo era cierto en menos de una de cada cinco ocasiones, porque los grupos vecinos se reparten el porcentaje.",
-      "touches_zero": "Su intervalo del 95 % llega al 0 %: no se puede descartar que no tengas nada de este grupo.",
-      "minor_share": "Entre el 30 % y el 40 % (50 % en las referencias por países): acertó en torno al 60 % de las veces; hace falta pasar de ahí para que acierte en más de nueve de cada diez.",
+      "small_share": "Menos del 30 %: medido con personas de origen conocido, un componente tan pequeño solo era cierto en menos de una de cada cinco ocasiones, porque los grupos vecinos se reparten el porcentaje.",
+      "touches_zero": "Su intervalo del 95 % llega al 0 %: no se puede descartar que no tengas nada de este grupo.",
+      "minor_share": "Entre el 30 % y el 40 % (50 % en las referencias por países): acertó en torno al 60 % de las veces; hace falta pasar de ahí para que acierte en más de nueve de cada diez.",
       "wide_interval": "Intervalo ancho: el porcentaje podría ser bastante mayor o menor.",
       "few_people": "Pocas personas de referencia (menos de 5 en el grupo o de 15 en la población): sus frecuencias son aproximadas.",
       "from_mixed": "Deducido de poblaciones mezcladas, sin una referencia nativa americana sin mezclar.",
@@ -3064,7 +3064,7 @@
       "europe": "Europa",
       "middle_east": "Oriente Próximo y norte de África",
       "africa": "África subsahariana",
-      "south_asia": "Sur de Asia",
+      "south_asia": "Asia meridional",
       "central_asia": "Asia central",
       "east_asia": "Asia oriental",
       "siberia": "Siberia y Beringia",
@@ -3077,11 +3077,11 @@
     "kind_area": "Región",
     "kind_people": "Pueblo o comunidad",
     "kind_rest": "Resto del país",
-    "country_headline": "El {{pct}} de tu genoma se parece más a la gente de {{country}} (intervalo del 95 %: {{low}} – {{high}}).",
+    "country_headline": "El {{pct}} de tu genoma se parece más a la gente de {{country}} (intervalo del 95 %: {{low}} – {{high}}).",
     "parts_title": "Por regiones y pueblos",
     "parts_note": "Las regiones de un país se parecen todavía más entre sí que los países vecinos: estos porcentajes son solo orientativos. Sumados dan el total del país.",
     "map_legend": "Tu parte de cada país:",
-    "map_nothing": "menos del 0,5 %",
+    "map_nothing": "menos del 0,5 %",
     "map_no_reference_short": "sin referencia",
     "map_no_reference": "Nadie de este país en la referencia: el mapa no puede decir nada de él.",
     "map_share": "Tu parte: {{pct}}",
@@ -3097,12 +3097,12 @@
     "neighbours_title": "Los países vecinos se parecen mucho",
     "neighbours_body": "Entre países vecinos, sobre todo en Europa, las diferencias genéticas son mínimas: una persona de un país lo comparte casi todo con las de los países de al lado. Por eso los porcentajes por país tienen mucho margen, y es normal que una parte de tu genoma vaya a países vecinos aunque todos tus antepasados fueran de uno. Fíjate más en el total de la zona que en cada país, y en el intervalo de cada porcentaje.",
     "rel_intro_ho": {
-      "good": "Países con un porcentaje claro (10 % o más) y un intervalo estrecho, y poblaciones con 15 personas o más, con bastantes posiciones.",
-      "fair": "Porcentajes pequeños (del 2 al 10 %) o con un intervalo ancho, países con menos de 10 personas y poblaciones con menos de 15: tómalos como orientación.",
-      "poor": "Porcentajes por debajo del 2 % o cuyo intervalo llega al 0 %, y poblaciones con menos de cuatro personas: pueden ser ruido."
+      "good": "Países con un porcentaje claro (10 % o más) y un intervalo estrecho, y poblaciones con 15 personas o más, con bastantes posiciones.",
+      "fair": "Porcentajes pequeños (del 2 al 10 %) o con un intervalo ancho, países con menos de 10 personas y poblaciones con menos de 15: tómalos como orientación.",
+      "poor": "Porcentajes por debajo del 2 % o cuyo intervalo llega al 0 %, y poblaciones con menos de cuatro personas: pueden ser ruido."
     },
     "mixture_title_ho": "Tu mezcla por países según {{base}}",
-    "mixture_desc_ho": "Comparadas {{n}} posiciones de tu fichero (separadas al menos {{kb}} kb, {{on_chromosomes}}) con {{people}} personas actuales de {{countries}} países. Cada barra es la parte de tu genoma que se parece más a la gente de un país (sumadas sus regiones y pueblos); la raya, su intervalo del 95 %.",
+    "mixture_desc_ho": "Comparadas {{n}} posiciones de tu fichero (separadas al menos {{kb}} kb, {{on_chromosomes}}) con {{people}} personas actuales de {{countries}} países. Cada barra es la parte de tu genoma que se parece más a la gente de un país (sumadas sus regiones y pueblos); la raya, su intervalo del 95 %.",
     "ho_coverage_title": "Referencia por países (AADR Human Origins)",
     "ho_coverage_body": "Tiene {{people}} personas actuales de {{countries}} países, casi siempre de unos pocos lugares de cada uno.",
     "ho_without_intro": "No tiene a nadie de estos países, así que el programa no puede darte un porcentaje de ellos (en el mapa salen «sin referencia»). Si tus antepasados eran de uno, esa parte irá a sus vecinos que sí están:",
@@ -3225,7 +3225,7 @@
       "country_people_other": "De ellas, {{n}} son del Estonian Biocentre.",
       "country_none": "Todas de la AADR Human Origins.",
       "coverage_title": "Referencia por países (Estonian Biocentre con la AADR Human Origins)",
-      "precision_note": "En pruebas con personas de origen conocido apartadas de la referencia, añadir estos pueblos subió la parte de su propio país donde aportan muchas personas (Grecia por regiones, Estonia, Georgia, Armenia, Bosnia, Etiopía, la India, Laos), y el propio país salió primero algo más a menudo (del 24 % al 29 % de las personas). Los países nuevos con pocas personas de referencia (Portugal, Alemania, Eslovaquia, Eslovenia, Suecia) ya están en el mapa, pero sus personas siguieron saliendo repartidas entre vecinos con más muestras (del 1 al 7 % de su propio país): lee esos países junto con su zona."
+      "precision_note": "En pruebas con personas de origen conocido apartadas de la referencia, añadir estos pueblos subió la parte de su propio país donde aportan muchas personas (Grecia por regiones, Estonia, Georgia, Armenia, Bosnia, Etiopía, la India, Laos), y el propio país salió primero algo más a menudo (del 24 % al 29 % de las personas). Los países nuevos con pocas personas de referencia (Portugal, Alemania, Eslovaquia, Eslovenia, Suecia) ya están en el mapa, pero sus personas siguieron saliendo repartidas entre vecinos con más muestras (del 1 al 7 % de su propio país): lee esos países junto con su zona."
     }
   },
   "base_role_ancestry": {
@@ -3346,7 +3346,7 @@
       "missing_sources": "Falta alguna de las fuentes en la versión instalada de la AADR.",
       "too_few_snps": "Tu fichero comparte demasiado pocas posiciones con los grupos del modelo.",
       "doubtful_source": "Una de sus fuentes, los indígenas del Caribe, está marcada «con dudas»: son pocas decenas de genomas de unas islas que aquí representan a todos los indígenas de América.",
-      "no_indigenous": "Este modelo solo tiene sentido con ascendencia indígena de América (al menos un 5 % de la fuente indígena): sus fuentes europea y africana explican a casi cualquiera, así que el que encaje no significa nada."
+      "no_indigenous": "Este modelo solo tiene sentido con ascendencia indígena de América (al menos un 5 % de la fuente indígena): sus fuentes europea y africana explican a casi cualquiera, así que el que encaje no significa nada."
     },
     "outlier": "Atípico",
     "group_headline_one": "Puesto {{rank}} de {{total}} grupos antiguos por su parecido contigo ({{count}} persona).",
@@ -3484,14 +3484,14 @@
     "fit_good": "El modelo encaja con tu ADN ({{p}}): lo que deja sin explicar es lo que cabe esperar por azar.",
     "fit_barely": "El modelo encaja solo a medias con tu ADN ({{p}}): puede faltarle alguna fuente.",
     "fit_bad": "El modelo no encaja con tu ADN ({{p}}): deja sin explicar más de lo que cabe esperar por azar, seguramente porque parte de tus antepasados viene de poblaciones que no están en el modelo. Toma las proporciones solo como orientación.",
-    "dropped": "0 % (se quita del modelo)",
+    "dropped": "0 % (se quita del modelo)",
     "open_model_paper": "Abrir el artículo del modelo",
     "qpadm_method": "Cálculo: qpAdm, el método de los artículos. Se mide cuánto se parecen tu ADN y el de cada fuente a {{count}} poblaciones de referencia ajenas a la mezcla ({{right}}) y se buscan las proporciones de las fuentes que mejor reproducen lo tuyo. El margen de error («±») sale de repetir el cálculo dejando fuera cada vez uno de los {{blocks}} trozos del genoma; el encaje, de comparar lo que queda sin explicar con lo que cabría esperar por azar (prueba χ²).",
     "qpadm_limits": "Es una aproximación: el artículo aplica el modelo a poblaciones enteras y aquí se aplica a una sola persona con las posiciones que lee tu fichero, así que el margen de error es mayor. Las fuentes son los grupos del artículo con su nombre actual en la AADR, y alguna población de referencia del artículo no está en la versión de la AADR del programa. Solo cuentan estas fuentes: lo que tengas de otras se reparte entre ellas o hace que el modelo no encaje. Si una fuente sale por debajo de cero, se quita y se vuelve a calcular, como hacen los artículos.",
     "model": {
       "europe": "Europa",
       "europe_north_africa": "Europa meridional y norte de África",
-      "south_asia": "Sur de Asia",
+      "south_asia": "Asia meridional",
       "east_asia": "Asia oriental",
       "southeast_asia": "Sudeste asiático",
       "near_east": "Oriente Próximo",
@@ -3515,15 +3515,15 @@
       "siberia": "Neolíticos del Amur, pastores de Afanásievo y paleosiberianos"
     },
     "model_note": {
-      "europe_north_africa": "Es el modelo de Europa con una cuarta fuente, el norte de África. En Olalde et al. 2019 (Science 363:1230) la ascendencia que llegó a la península ibérica desde el norte de África, rara desde la Edad del Cobre y extendida desde época romana, se modela como norteafricanos del Pleistoceno tardío (los iberomaurusienses de Taforalt, Marruecos) mezclados con europeos del Neolítico antiguo, y los iberos actuales tienen entre un 0 y un 11 % según la región. El artículo ajusta individuos antiguos y no publica un modelo de cuatro fuentes para personas actuales: aquí se aplica esa lectura a cualquiera, con las mismas referencias que el modelo de Europa. Se muestra para el sur de Europa y el Mediterráneo occidental (la península ibérica e Italia) y donde el de Europa no encaja y este sí. En quien no tiene ascendencia norteafricana, la cuarta fuente sale cerca del 0 %; en quien tiene ascendencia indígena de América, africana subsahariana o de Oriente Próximo puede absorberla, así que fuera de esas regiones tómalo como una aproximación.",
+      "europe_north_africa": "Es el modelo de Europa con una cuarta fuente, el norte de África. En Olalde et al. 2019 (Science 363:1230) la ascendencia que llegó a la península ibérica desde el norte de África, rara desde la Edad del Cobre y extendida desde época romana, se modela como norteafricanos del Pleistoceno tardío (los iberomaurusienses de Taforalt, Marruecos) mezclados con europeos del Neolítico antiguo, y los iberos actuales tienen entre un 0 y un 11 % según la región. El artículo ajusta individuos antiguos y no publica un modelo de cuatro fuentes para personas actuales: aquí se aplica esa lectura a cualquiera, con las mismas referencias que el modelo de Europa. Se muestra para el sur de Europa y el Mediterráneo occidental (la península ibérica e Italia) y donde el de Europa no encaja y este sí. En quien no tiene ascendencia norteafricana, la cuarta fuente sale cerca del 0 %; en quien tiene ascendencia indígena de América, africana subsahariana o de Oriente Próximo puede absorberla, así que fuera de esas regiones tómalo como una aproximación.",
       "europe": "Los primeros agricultores son los de Anatolia, como en Mathieson et al. 2015 (Nature 528:499). El artículo de Haak calcula las proporciones con 15 poblaciones actuales de fuera de Europa como referencia; con ellas, para una sola persona, el margen de error pasa de 10 puntos. Por eso aquí se usan las referencias antiguas habituales en los estudios de Europa con qpAdm (Mbuti, Ust'-Ishim, MA1, cazadores-recolectores del Cáucaso y del este de Europa, El Mirón, Vestonice 16, natufienses y agricultores precerámicos del Levante), con las que baja a 2-3 puntos. Mucha gente del sur de Europa tiene además ascendencia del norte de África y del Mediterráneo oriental de época histórica, que este modelo no incluye: en ella es normal que no encaje del todo. Para la península ibérica y para Italia se muestra el de Europa meridional y norte de África, que añade una cuarta fuente.",
       "south_asia": "Como en el artículo, la ascendencia de los antiguos cazadores-recolectores del sur de Asia (AASI), de los que no hay ADN antiguo, se representa con la de los andamaneses: el artículo usa a los onge, que no están en la versión de la AADR del programa, y aquí se usa el genoma de un gran andamanés de hace unos 100 años (Moreno-Mayar et al. 2018). La fuente emparentada con los agricultores de Irán es la persona de Shahr-i Sokhta (Irán, hacia el 3000 a. C.) con menos AASI de la «periferia del Indo» (I8726), como en la tabla S5 del artículo.",
-      "east_asia": "Los agricultores del alto río Amarillo son los del Neolítico final de Lajia y Jinchankou (Qinghai); la fuente del sur es una persona de hace unos 7.600 años de la isla de Liang, frente a la costa de Fujian (Liangdao 2). En el artículo, los han salen con un 59-84 % de la primera, y los dai y los li, con un 34-35 %.",
+      "east_asia": "Los agricultores del alto río Amarillo son los del Neolítico final de Lajia y Jinchankou (Qinghai); la fuente del sur es una persona de hace unos 7.600 años de la isla de Liang, frente a la costa de Fujian (Liangdao 2). En el artículo, los han salen con un 59-84 % de la primera, y los dai y los li, con un 34-35 %.",
       "southeast_asia": "Es uno de los modelos del artículo (el que usa para los camboyanos); para otros pueblos el artículo añade a los paleosiberianos o a los jōmon. Los hoabinhienses son los cazadores-recolectores de Laos (hace unos 7.900 años) y de Malasia (hace unos 4.300).",
       "near_east": "El artículo explica así a casi toda la gente actual de Oriente Próximo; a los iraníes y a algunos palestinos, peor. La fuente de África oriental es un hombre de la cueva de Mota (Etiopía) de hace unos 4.500 años.",
       "east_africa": "Modelo de los pueblos actuales del Cuerno de África y del este de África (somalíes, amharas, masáis…): una mezcla de forrajeros de la zona (Mota, Etiopía, hace unos 4.500 años) y de ascendencia llegada de Eurasia, emparentada con la de los agricultores neolíticos del Levante.",
       "southern_africa": "Como en el artículo, la ascendencia de los agricultores de África occidental que llegó con la expansión bantú se representa con los mende actuales de Sierra Leona; las otras dos fuentes son antiguas: forrajeros del sur de África de hace unos 2.000 años y una persona de Luxmanda (Tanzania) de hace unos 3.100.",
-      "americas": "El artículo explica así a la gente actual del Caribe (Cuba, República Dominicana, Puerto Rico), con los indígenas de la Edad Cerámica del Caribe; las fuentes europea y africana son poblaciones actuales de 1000 Genomes, como en el artículo. Si tu ascendencia indígena es de otra parte de América (México, los Andes, la Amazonia…), la fuente caribeña solo se le parece y lo normal es que el modelo no encaje. Esa fuente está marcada «con dudas». Los grupos de la Edad Arcaica de los mismos artículos (Cuba_PreCeramic y DominicanRepublic_PreCeramic; Nägele et al. 2020 y Fernandes et al. 2021) se probaron como fuente aparte y no se distinguen de los de la Edad Cerámica (márgenes de ±28 puntos), por eso no se usan. Como las fuentes europea y africana explican a casi cualquiera (ajustes de p entre 0,3 y 0,9 en europeos y africanos), el modelo solo se propone, y solo cuenta como ajustado, si la fuente indígena llega al 5 %.",
+      "americas": "El artículo explica así a la gente actual del Caribe (Cuba, República Dominicana, Puerto Rico), con los indígenas de la Edad Cerámica del Caribe; las fuentes europea y africana son poblaciones actuales de 1000 Genomes, como en el artículo. Si tu ascendencia indígena es de otra parte de América (México, los Andes, la Amazonia…), la fuente caribeña solo se le parece y lo normal es que el modelo no encaje. Esa fuente está marcada «con dudas». Los grupos de la Edad Arcaica de los mismos artículos (Cuba_PreCeramic y DominicanRepublic_PreCeramic; Nägele et al. 2020 y Fernandes et al. 2021) se probaron como fuente aparte y no se distinguen de los de la Edad Cerámica (márgenes de ±28 puntos), por eso no se usan. Como las fuentes europea y africana explican a casi cualquiera (ajustes de p entre 0,3 y 0,9 en europeos y africanos), el modelo solo se propone, y solo cuenta como ajustado, si la fuente indígena llega al 5 %.",
       "oceania": "Como en el artículo, los primeros pobladores de Oceanía Remota se representan con los ami de Taiwán, que tienen la misma ascendencia que los genomas lapita de Vanuatu y Tonga (hace unos 3.000-2.500 años); las dos fuentes son poblaciones actuales.",
       "siberia": "El artículo prueba todas las mezclas de dos a cuatro fuentes y se queda con la que mejor encaja en cada pueblo; aquí se usan las tres que más pesan en los pueblos actuales de Siberia y Mongolia: los neolíticos de Devil's Gate (Primorie) y los pastores de Afanásievo (Altái), con los que el artículo explica a buriatos, yakutos, evenkis y altaicos, y el paleosiberiano de la Kolimá, que añade para los koriakos (junto a un norteamericano antiguo que aquí no está)."
     },
@@ -3545,7 +3545,7 @@
   "haplo": {
     "subtitle": "Tu línea materna (mitocondrias) y, en los hombres, la paterna (cromosoma Y): desde la raíz de cada árbol hasta la rama más profunda que confirma tu fichero, con los marcadores a favor y en contra y dónde y cuándo surgió cada rama principal.",
     "no_imputation": "Este apartado tiene un solo tipo de análisis: la imputación del programa solo deduce posiciones autosómicas (cromosomas 1 a 22), nunca mitocondriales ni del Y, así que aquí no aportaría nada.",
-    "search": "Busca una rama, un marcador o un rsID",
+    "search": "Buscar rama, marcador o rsID",
     "following": "Siguiendo la rama {{branch}} en todas las bases",
     "root_mt": "Raíz (Eva mitocondrial)",
     "root_y": "Raíz (Adán cromosómico)",
@@ -3574,7 +3574,7 @@
     "chart_caption": "De la raíz (arriba) a tu rama (en amarillo). Color = fiabilidad de cada rama; en gris, las ramas que hay justo debajo de la tuya.",
     "reason": {
       "consistent": "Los marcadores de tu línea coinciden: casi ninguno en contra.",
-      "some_against": "Algunos marcadores de tu línea van en contra (entre el 10 % y el 25 %).",
+      "some_against": "Algunos marcadores de tu línea van en contra (entre el 10 % y el 25 %).",
       "many_against": "Muchos marcadores de tu línea van en contra: el haplogrupo es dudoso.",
       "last_inferred": "Tu fichero no lee ningún marcador propio de la última rama: se deduce de las de arriba y de las descartadas debajo.",
       "few_markers": "Menos de tres marcadores a favor en toda la línea.",
@@ -3708,7 +3708,7 @@
     "caucasus": "Cáucaso",
     "near_east": "Anatolia, Levante y Arabia",
     "iran_central_asia": "Irán y Asia central",
-    "south_asia": "Sur de Asia",
+    "south_asia": "Asia meridional",
     "siberia_mongolia": "Siberia y Mongolia",
     "east_asia": "Asia oriental",
     "southeast_asia": "Sudeste asiático",
@@ -3887,11 +3887,11 @@
       },
       "kel_k": {
         "title": "Kell: K y k",
-        "about": "Después del ABO y del RhD, el antígeno K (KEL1) es el que más anticuerpos provoca en transfusiones y embarazos; los anticuerpos anti-K pueden causar una anemia grave en el feto. Lo tiene menos del 10 % de la gente de ascendencia europea y es raro en el resto del mundo."
+        "about": "Después del ABO y del RhD, el antígeno K (KEL1) es el que más anticuerpos provoca en transfusiones y embarazos; los anticuerpos anti-K pueden causar una anemia grave en el feto. Lo tiene menos del 10 % de la gente de ascendencia europea y es raro en el resto del mundo."
       },
       "kel_kp": {
         "title": "Kell: Kp(a) y Kp(b)",
-        "about": "Kp(a) es poco común (en torno al 2 % de la gente de ascendencia europea, menos en otras poblaciones) y debilita los demás antígenos Kell. Sus anticuerpos pueden causar reacciones a una transfusión."
+        "about": "Kp(a) es poco común (en torno al 2 % de la gente de ascendencia europea, menos en otras poblaciones) y debilita los demás antígenos Kell. Sus anticuerpos pueden causar reacciones a una transfusión."
       },
       "kel_js": {
         "title": "Kell: Js(a) y Js(b)",
@@ -3911,7 +3911,7 @@
       },
       "lu": {
         "title": "Lutheran (Lu)",
-        "about": "Lu(a) lo tiene una minoría, en torno al 6 % de la gente de ascendencia europea o africana. Sus anticuerpos suelen causar problemas leves."
+        "about": "Lu(a) lo tiene una minoría, en torno al 6 % de la gente de ascendencia europea o africana. Sus anticuerpos suelen causar problemas leves."
       },
       "di": {
         "title": "Diego (Di)",
@@ -3927,7 +3927,7 @@
       },
       "co": {
         "title": "Colton (Co)",
-        "about": "Los antígenos Colton están en la acuaporina 1, el canal del agua del glóbulo rojo. Co(b) lo tiene menos del 10 % de la gente de ascendencia europea y es raro en otras poblaciones."
+        "about": "Los antígenos Colton están en la acuaporina 1, el canal del agua del glóbulo rojo. Co(b) lo tiene menos del 10 % de la gente de ascendencia europea y es raro en otras poblaciones."
       },
       "secretor": {
         "title": "Secretor (FUT2)",
@@ -4225,7 +4225,7 @@
     "ph": {
       "no_parents": "Añade el fichero de tu padre o de tu madre (o los dos), marca quién es cada uno y pulsa «Analizar».",
       "summary": "Con los ficheros de {{parents}}: de {{het}} posiciones en las que tus dos letras son distintas, se han separado {{phased}} ({{pct}}).",
-      "inconsistent_summary": "Posiciones en las que tu genotipo no puede venir de los de tus padres: {{n}} de {{compared}} ({{pct}}). Alrededor del 0,1 % es normal (errores de lectura).",
+      "inconsistent_summary": "Posiciones en las que tu genotipo no puede venir de los de tus padres: {{n}} de {{compared}} ({{pct}}). Alrededor del 0,1 % es normal (errores de lectura).",
       "not_parent": "El fichero de {{name}} no comparte con el tuyo lo que comparten un padre o una madre y su hijo: comprueba que sea el fichero correcto. La separación no es válida.",
       "chart": "Parte de tus posiciones heterocigotas separada, por cromosoma",
       "het": "Posiciones heterocigotas",
@@ -4263,7 +4263,7 @@
       },
       "reason": {
         "one_parent": "Un solo progenitor: donde es heterocigoto queda sin saber.",
-        "many_inconsistencies": "Más del 1 % de las posiciones no encaja (un error de lectura es más o menos 1 de cada 1000).",
+        "many_inconsistencies": "Más del 1 % de las posiciones no encaja (un error de lectura es más o menos 1 de cada 1000).",
         "parent_not_confirmed": "El fichero marcado como padre o madre no parece serlo.",
         "few_shared": "Pocas posiciones leídas en los dos ficheros (chips distintos).",
         "male_x": "Tu X viene solo de tu madre: en él no hay nada que separar."
@@ -4394,7 +4394,7 @@
       "few_reads": "Un alelo se apoya en menos de 5 lecturas.",
       "wide_interval": "Las lecturas no coinciden bien en el tamaño: el intervalo es ancho.",
       "second_allele_unsure": "Los dos alelos parecen del mismo tamaño, pero con pocas lecturas el otro podría no haberse leído.",
-      "inconsistent_reads": "Más del 20 % de las lecturas no encajan con los alelos dados.",
+      "inconsistent_reads": "Más del 20 % de las lecturas no encajan con los alelos dados.",
       "near_boundary": "El tamaño está a una repetición del límite entre dos rangos: un error de una repetición cambiaría la lectura.",
       "interval_crosses_ranges": "El intervalo del tamaño abarca más de un rango.",
       "near_read_limit": "Un alelo es casi tan largo como la repetición más larga que cabe entera en una lectura: pocas lecturas lo abarcan y un segundo alelo más largo podría no verse.",

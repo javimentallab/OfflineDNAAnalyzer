@@ -1756,7 +1756,7 @@
   },
   "extras": {
     "subtitle": "Consanguinity, sex chromosomes, kinship with a relative's file, what imputation adds and what changed for you in ClinVar. Everything is computed on your computer.",
-    "search": "Search by chromosome, gene or disease",
+    "search": "Search chromosome, gene or disease",
     "ideogram": "Chromosomes with the stretches marked",
     "chrom": "Chromosome {{chrom}}",
     "tab": {
@@ -1799,7 +1799,7 @@
       "orphanet": "official disease names in the ClinVar changes."
     },
     "roh": {
-      "summary": "Runs of homozygosity: {{n}}, {{cm}} cM in total; the longest, {{longest}} cM. F_ROH (runs of 1.5 Mb or more): {{froh}}.",
+      "summary": "Runs of homozygosity: {{n}} ({{cm}} cM in total; the longest, {{longest}} cM). F_ROH (runs of 1.5 Mb or more): {{froh}}.",
       "estimate_title": "Relationship between your parents (estimate)",
       "estimate_tag": "Estimate",
       "estimate": {
@@ -1842,7 +1842,7 @@
       "auto_het": "Autosomal heterozygosity",
       "male": {
         "title": "Chromosomal sex: XY",
-        "text": "A single X (only {{xhet}} heterozygous, what reading errors give) and a Y chromosome ({{yrate}} of its positions called)."
+        "text": "A single X ({{xhet}} heterozygous, what reading errors give) and a Y chromosome ({{yrate}} of its positions called)."
       },
       "female": {
         "title": "Chromosomal sex: XX",
@@ -2653,7 +2653,7 @@
     "band_short_last": "under {{n}}"
   },
   "ancestry": {
-    "subtitle": "What part of your genome resembles each group of present-day peoples of the world (by country, with the AADR), and which peoples you resemble most, against four public references: the AADR, 1000 Genomes, HGDP and SGDP.",
+    "subtitle": "What part of your genome resembles each group of present-day peoples of the world (by country, with the AADR and the Estonian Biocentre), and which peoples you resemble most, against five public references: the AADR, the Estonian Biocentre, 1000 Genomes, HGDP and SGDP.",
     "search": "Search a people or region",
     "following": "Following {{name}} in every reference",
     "follow_this": "Follow {{name}} in every reference",
@@ -3545,7 +3545,7 @@
   "haplo": {
     "subtitle": "Your mother's line (mitochondria) and, for men, your father's line (Y chromosome): from the root of each tree to the deepest branch your file confirms, with the markers for and against and where and when each main branch arose.",
     "no_imputation": "This section has only one kind of analysis: the program's imputation deduces only autosomal positions (chromosomes 1 to 22), never mitochondrial or Y ones, so it would add nothing here.",
-    "search": "Search a branch, a marker or an rsID",
+    "search": "Search branch, marker or rsID",
     "following": "Following the branch {{branch}} in every database",
     "root_mt": "Root (mitochondrial Eve)",
     "root_y": "Root (Y-chromosomal Adam)",
