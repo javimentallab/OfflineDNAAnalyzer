@@ -467,16 +467,39 @@ function countryLine(r: AncestryReference, k: AncestryCountry, t: TFunction, lng
     .join(" ");
 }
 
-/// Little precision inside a country: shown for the countries you have most of.
+/// Little precision inside a country, for the countries you have most of. One line on screen
+/// (asked by the author, 25-nov: the box took half the screen); the why and the figures of each
+/// country on hover, and in full on paper, where there is no mouse.
 function RegionNote({ r, countries }: { r: AncestryReference; countries: AncestryCountry[] }) {
   const { t, i18n } = useTranslation();
+  const lines = countries.map((k) => countryLine(r, k, t, i18n.language));
   return (
-    <div className="space-y-1 rounded-lg border border-fair/50 bg-fair/10 p-3 text-sm">
-      <p className="font-medium">{t("ancestry.region_title")}</p>
-      <p>{t("ancestry.region_body")}</p>
-      {countries.map((k) => (
-        <p key={k.code}>{countryLine(r, k, t, i18n.language)}</p>
-      ))}
+    <div className="rounded-lg border border-fair/50 bg-fair/10 p-3 text-sm">
+      <p>
+        <span className="font-medium">{t("ancestry.region_title")}:</span> {t("ancestry.region_short")}{" "}
+        <span className="no-print group relative inline-block">
+          <span tabIndex={0} className="cursor-help text-muted-foreground underline decoration-dotted underline-offset-2">
+            {t("ancestry.region_detail")}
+          </span>
+          <span
+            role="tooltip"
+            className="invisible absolute top-full left-0 z-30 mt-1 w-[min(40rem,80vw)] space-y-1 rounded-md border bg-popover p-3 text-xs text-popover-foreground shadow-lg group-focus-within:visible group-hover:visible"
+          >
+            <span className="block">{t("ancestry.region_body")}</span>
+            {lines.map((l) => (
+              <span key={l} className="block">
+                {l}
+              </span>
+            ))}
+          </span>
+        </span>
+      </p>
+      <div className="print-only space-y-1 pt-1 text-xs">
+        <p>{t("ancestry.region_body")}</p>
+        {lines.map((l) => (
+          <p key={l}>{l}</p>
+        ))}
+      </div>
     </div>
   );
 }

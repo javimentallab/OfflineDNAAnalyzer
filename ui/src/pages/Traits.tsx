@@ -527,7 +527,8 @@ function GwasCard({ f }: { f: GwasFinding }) {
           )}
         </>
       }
-      headline={t("traits.gwas.headline", { count: f.copies, allele: f.allele, studies: f.studies.length })}
+      // A study can report both alleles of the variant: it counts once.
+      headline={t("traits.gwas.headline", { count: f.copies, allele: f.allele, studies: new Set(f.studies.map((s) => s.pubmed ?? s.accession)).size })}
       rows={[
         {
           genotype: f.genotype,
@@ -541,7 +542,7 @@ function GwasCard({ f }: { f: GwasFinding }) {
         <>
           <ul className="space-y-1 text-xs">
             {f.studies.map((s) => (
-              <li key={`${s.pubmed}-${s.accession}`}>
+              <li key={`${s.pubmed}-${s.accession}-${s.allele ?? ""}`}>
                 <span className="font-medium">
                   {s.author}
                   {s.year ? ` (${s.year})` : ""}

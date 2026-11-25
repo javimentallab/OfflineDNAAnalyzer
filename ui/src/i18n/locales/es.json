@@ -2714,6 +2714,8 @@
     "globe_rank": "Parecido: n.º {{rank}} de {{total}}",
     "globe_legend": "Cada punto es una población de la referencia abierta; su tamaño, tu porcentaje de su grupo.",
     "region_title": "Poca precisión regional dentro de cada país",
+    "region_short": "el reparto por regiones es solo una pista, no tu región de origen.",
+    "region_detail": "Por qué y detalle por país",
     "region_body": "Las diferencias genéticas entre las regiones de un mismo país suelen ser pequeñas, y para verlas bien hacen falta cientos de personas de origen conocido de cada región. Las referencias tienen de cada país unas decenas de personas, muchas veces sin región conocida. La AADR (pestaña AADR Human Origins) separa regiones en algunos países, pero con unas decenas de personas de cada una: su reparto por regiones es una pista, no tu región de origen. Un porcentaje alto de un país dice que te pareces a su población en general.",
     "region_country": "{{country}}: {{people}} en la referencia por países.",
     "region_parts": "Con región o pueblo propios: {{list}}.",

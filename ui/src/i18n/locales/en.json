@@ -2714,6 +2714,8 @@
     "globe_rank": "Similarity: number {{rank}} of {{total}}",
     "globe_legend": "Each dot is a population of the open reference; its size, your share of its group.",
     "region_title": "Little regional precision inside each country",
+    "region_short": "the split by region is only a hint, not your region of origin.",
+    "region_detail": "Why, and detail by country",
     "region_body": "The genetic differences between the regions of one country are usually small, and seeing them well needs hundreds of people of known origin from each region. The references have a few dozen people from each country, often with no region given. The AADR (AADR Human Origins tab) tells regions apart in some countries, but with a few dozen people from each: its split by region is a hint, not your region of origin. A high share of a country says you resemble its population in general.",
     "region_country": "{{country}}: {{people}} in the reference by country.",
     "region_parts": "With a region or people of their own: {{list}}.",
