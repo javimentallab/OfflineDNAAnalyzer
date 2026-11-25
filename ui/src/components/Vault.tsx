@@ -204,8 +204,14 @@ function ChangeDialog({ open, onClose, min }: { open: boolean; onClose: () => vo
 export function KeepAnalysisControl({ keep, onChanged }: { keep: boolean; onChanged: () => Promise<void> | void }) {
   const { t } = useTranslation();
   const [status, refresh] = useVaultStatus();
-  const [dialog, setDialog] = React.useState<"setup" | "change" | null>(null);
+  const [dialog, setDialog] = React.useState<"setup" | "change" | "off" | null>(null);
   const mode = status ? vaultMode(status) : "off";
+  const turnOff = async () => {
+    setDialog(null);
+    await api.setKeepAnalysis(false);
+    vaultChanged();
+    await onChanged();
+  };
   const min = status?.min_password ?? 8;
   const done = async () => {
     setDialog(null);
@@ -214,21 +220,34 @@ export function KeepAnalysisControl({ keep, onChanged }: { keep: boolean; onChan
   };
   return (
     <>
-      <label className="flex items-center gap-3 text-sm font-medium">
+      {/* Only the switch and its name toggle it (a label as wide as the card turned it off with
+          stray clicks), and turning it off asks first: it deletes what is kept. */}
+      <label className="inline-flex w-fit items-center gap-3 text-sm font-medium">
         <Switch
           checked={keep}
-          onCheckedChange={async (v) => {
-            if (v) {
-              setDialog("setup");
-              return;
-            }
-            await api.setKeepAnalysis(false);
-            vaultChanged();
-            await onChanged();
-          }}
+          onCheckedChange={(v) => setDialog(v ? "setup" : "off")}
         />
         {t("home.keep")}
       </label>
+      {dialog === "off" && (
+        <Dialog
+          open
+          onOpenChange={(o) => !o && setDialog(null)}
+          title={t("home.keep_off_title")}
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setDialog(null)}>
+                {t("vault.cancel")}
+              </Button>
+              <Button variant="destructive" onClick={() => void turnOff()}>
+                {t("home.keep_off_confirm")}
+              </Button>
+            </>
+          }
+        >
+          <p>{t("home.keep_off_body")}</p>
+        </Dialog>
+      )}
       <p className="text-xs text-muted-foreground">{t("home.keep_help")}</p>
       {keep && mode !== "off" && (
         <div className="flex flex-wrap items-center gap-3 text-xs">
