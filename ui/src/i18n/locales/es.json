@@ -1241,8 +1241,8 @@
     },
     "world_model": {
       "title": "Modelo mundial",
-      "body": "Cada modelo publicado sirve para una parte del mundo: el de Europa, para quien tiene antepasados europeos; el de América, para quien los tiene indígenas… y a quien es de varias partes, ninguno le encaja bien. El modelo mundial del programa junta en una bolsa las fuentes de los 11 modelos (cazadores-recolectores y agricultores de Europa, pastores de la estepa, asiáticos orientales, africanos, indígenas de América…) y busca, con el mismo método (qpAdm por rotación, Harney et al. 2021), la mezcla más sencilla de dos a cuatro de ellas que explica tu ADN. Primero se quedan las 16 que más se parecen a ti; en cada prueba, las que no entran sirven de referencia para rechazar las mezclas equivocadas.\n\nNo es un modelo publicado: lo hace el programa. El método sí lo es, y cada fuente cita el artículo del modelo del que viene. El nivel sale solo de si el modelo encaja (p), como en los demás.",
-      "example": "En Poblaciones antiguas, pestaña AADR, la tarjeta «Modelo mundial del programa»: «Tu ADN se explica como un 68 % de indígenas del Caribe, un 25 % de europeos y un 7 % de agricultores de Anatolia»."
+      "body": "Cada modelo publicado sirve para una parte del mundo: el de Europa, para quien tiene antepasados europeos; el de América, para quien los tiene indígenas… y a quien es de varias partes, ninguno le encaja bien. El modelo mundial del programa junta en una bolsa las fuentes de los 11 modelos (cazadores-recolectores y agricultores de Europa, pastores de la estepa, asiáticos orientales, africanos, indígenas del Caribe…), les suma indígenas antiguos de Mesoamérica y los Andes, y busca, con el mismo método (qpAdm por rotación, Harney et al. 2021), la mezcla más sencilla de dos a cuatro de ellas que explica tu ADN. Primero se quedan las 16 que más se parecen a ti; en cada prueba, las que no entran sirven de referencia para rechazar las mezclas equivocadas.\n\nNo es un modelo publicado: lo hace el programa. El método sí lo es, y cada fuente cita el artículo de su modelo (o, las que añade el programa, los suyos). El nivel sale solo de si el modelo encaja (p), como en los demás.",
+      "example": "En Poblaciones antiguas, pestaña AADR, la tarjeta «Modelo mundial del programa»: «Tu ADN se explica como un 45 % de pastores de Afanásievo, un 35 % de agricultores de Anatolia y un 20 % de cazadores-recolectores occidentales»."
     }
   },
   "crash": {
@@ -3752,7 +3752,11 @@
       "papuan_src": "papúes",
       "devils_gate": "neolíticos del Amur",
       "afanasievo": "pastores de Afanásievo",
-      "kolyma": "paleosiberianos"
+      "kolyma": "paleosiberianos",
+      "mesoamerica_maya": "mayas de Chichén Itzá",
+      "mesoamerica_central": "indígenas del centro de México",
+      "mesoamerica_archaic": "cazadores-recolectores arcaicos de Belice",
+      "andes": "indígenas de los Andes"
     },
     "component_desc": {
       "whg": "los habitantes de Europa desde el final de la última glaciación (hace unos 14.000 años) hasta la llegada de la agricultura.",
@@ -3780,7 +3784,11 @@
       "papuan_src": "papúes actuales de Nueva Guinea, descendientes de los primeros pobladores de Sahul.",
       "devils_gate": "cazadores-recolectores y pescadores neolíticos de Devil's Gate (Primorie, Rusia), de hace unos 7.600 años.",
       "afanasievo": "pastores de la cultura de Afanásievo (Altái), de hace unos 4.900 años, emparentados con los Yamnaya.",
-      "kolyma": "un cazador-recolector de la Kolimá (Siberia nororiental) de hace unos 9.800 años, de los antiguos paleosiberianos."
+      "kolyma": "un cazador-recolector de la Kolimá (Siberia nororiental) de hace unos 9.800 años, de los antiguos paleosiberianos.",
+      "mesoamerica_maya": "gente de Chichén Itzá (Yucatán) de hace unos 850-1.330 años (Barquera et al. 2024), como fuente indígena de Mesoamérica. La añade el programa: no es fuente de ninguno de los 11 modelos.",
+      "mesoamerica_central": "gente del centro de México anterior a la conquista (Querétaro, Guanajuato y Michoacán, y una cueva de Chihuahua; hace unos 600-1.350 años; Villa-Islas et al. 2023). La añade el programa: no es fuente de ninguno de los 11 modelos.",
+      "mesoamerica_archaic": "cazadores-recolectores de Belice de hace unos 4.000-5.600 años (Kennett et al. 2022), un linaje profundo de Mesoamérica. La añade el programa: no es fuente de ninguno de los 11 modelos.",
+      "andes": "gente de Perú y Bolivia de los últimos 1.700 años, de Tiahuanaco a la época inca (Nakatsuka et al. 2020 y otros artículos), como fuente indígena de los Andes. La añade el programa: no es fuente de ninguno de los 11 modelos."
     },
     "component_people_one": "(fuente: {{count}} persona de {{groups}})",
     "component_people_other": "(fuente: {{count}} personas de {{groups}})",
@@ -3990,7 +3998,7 @@
       "americas": "El artículo explica así a la gente actual del Caribe (Cuba, República Dominicana, Puerto Rico), con los indígenas de la Edad Cerámica del Caribe; las fuentes europea y africana son poblaciones actuales de 1000 Genomes, como en el artículo. Si tu ascendencia indígena es de otra parte de América (México, los Andes, la Amazonia…), la fuente caribeña solo se le parece y lo normal es que el modelo no encaje. Esa fuente está marcada «con dudas». Los grupos de la Edad Arcaica de los mismos artículos (Cuba_PreCeramic y DominicanRepublic_PreCeramic; Nägele et al. 2020 y Fernandes et al. 2021) se probaron como fuente aparte y no se distinguen de los de la Edad Cerámica (márgenes de ±28 puntos), por eso no se usan. Como las fuentes europea y africana explican a casi cualquiera (ajustes de p entre 0,3 y 0,9 en europeos y africanos), el modelo solo se propone, y solo cuenta como ajustado, si la fuente indígena llega al 5 %.",
       "oceania": "Como en el artículo, los primeros pobladores de Oceanía Remota se representan con los ami de Taiwán, que tienen la misma ascendencia que los genomas lapita de Vanuatu y Tonga (hace unos 3.000-2.500 años); las dos fuentes son poblaciones actuales.",
       "siberia": "El artículo prueba todas las mezclas de dos a cuatro fuentes y se queda con la que mejor encaja en cada pueblo; aquí se usan las tres que más pesan en los pueblos actuales de Siberia y Mongolia: los neolíticos de Devil's Gate (Primorie) y los pastores de Afanásievo (Altái), con los que el artículo explica a buriatos, yakutos, evenkis y altaicos, y el paleosiberiano de la Kolimá, que añade para los koriakos (junto a un norteamericano antiguo que aquí no está).",
-      "world": "Junta en una bolsa las fuentes distintas de los 11 modelos publicados (cazadores-recolectores, primeros agricultores y pastores de la estepa de Europa; los de Asia, África, América y Oceanía; y los grupos actuales que usan los modelos de América, África austral y Oceanía) y prueba por rotación (Harney et al. 2021) las combinaciones de dos a cuatro de las 16 que más se parecen a ti. Las demás candidatas y diez poblaciones profundas fijas (Mbuti, Ust’-Ishim, Kostenki 14, MA1, Tianyuan, Yana, el beringiano antiguo USR1, los cazadores-recolectores del Cáucaso, los natufienses y el denisovano) sirven de referencia para rechazar las mezclas equivocadas. No sale de un artículo: cada fuente cita el suyo. Como en los modelos publicados, el nivel sale solo del encaje (p)."
+      "world": "Junta en una bolsa las fuentes distintas de los 11 modelos publicados (cazadores-recolectores, primeros agricultores y pastores de la estepa de Europa; los de Asia, África, América y Oceanía; y los grupos actuales de los modelos de África austral y Oceanía, y los yorubas), sin los europeos actuales del modelo de América (Europa ya tiene fuentes antiguas), y les suma cuatro fuentes indígenas antiguas de Mesoamérica y los Andes que añade el programa con sus propios artículos. Prueba por rotación (Harney et al. 2021) las combinaciones de dos a cuatro de las 16 que más se parecen a ti. Las demás candidatas y diez poblaciones profundas fijas (Mbuti, Ust’-Ishim, Kostenki 14, MA1, Tianyuan, Yana, el beringiano antiguo USR1, los cazadores-recolectores del Cáucaso, los natufienses y el denisovano) sirven de referencia para rechazar las mezclas equivocadas. No sale de un artículo: cada fuente cita el suyo. Como en los modelos publicados, el nivel sale solo del encaje (p)."
     },
     "coverage_models": "Los modelos de mezcla dependen de que haya ADN antiguo de sus fuentes y de un artículo que los haya puesto a prueba: los hay para Europa, Oriente Próximo, el este y el sur de África, el sur, el este y el sudeste de Asia, Siberia, América y Oceanía, pero no para el norte de África, África occidental y central, el Cáucaso ni Irán y Asia central.",
     "coverage_model_missing": "El modelo de {{model}} no se ha podido calcular: falta alguna de sus fuentes en la versión instalada de la AADR.",
@@ -4223,7 +4231,7 @@
     "world_note_short": "No es un modelo publicado: el programa junta los de los artículos.",
     "world_sub": "Método: {{paper}} · {{snps}} posiciones",
     "world_source_paper": "Artículo de la fuente: {{papers}}.",
-    "world_limits": "Es una aproximación: se aplica a una sola persona con las posiciones que lee tu fichero, así que el margen de error es mayor, y hay grupos tan parecidos entre sí que varias mezclas encajan casi igual de bien. Las fuentes actuales (europeos, yoruba, mende, ami, papúes) absorben a quien es de su misma población. Los indígenas del Caribe son la única fuente indígena de América y van «con dudas»: con ascendencia de México o de los Andes, solo queda aproximada.",
+    "world_limits": "Es una aproximación: se aplica a una sola persona con las posiciones que lee tu fichero, así que el margen de error es mayor, y hay grupos tan parecidos entre sí que varias mezclas encajan casi igual de bien. Las fuentes actuales (yorubas, mende, ami, papúes) absorben a quien es de su misma población. Los indígenas del Caribe van «con dudas»: son pocas decenas de genomas de unas islas; los de Mesoamérica y los Andes los acompañan, pero cada uno cubre solo una parte de la ascendencia indígena de América.",
     "world_alternatives_one": "{{count}} mezcla más con el mismo número de fuentes también encaja:",
     "world_alternatives_other": "{{count}} mezclas más con el mismo número de fuentes también encajan (las mejores):",
     "world_candidates": "Fuentes preseleccionadas por parecerse a ti, de las {{pool}} de los modelos publicados que hay en la AADR: {{list}}.",

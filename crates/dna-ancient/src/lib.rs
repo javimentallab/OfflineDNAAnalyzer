@@ -527,6 +527,11 @@ fn count(aadr: &Aadr, calls: &Calls, exclude: Option<&str>, cancelled: &(dyn Fn(
             }
         }
     }
+    for g in world_model::extra_groups() {
+        if !groups.contains(&g.labels) {
+            groups.push(g.labels);
+        }
+    }
     let members: Vec<Vec<u32>> = groups.iter().map(|labels| group_members(aadr, labels, exclude)).collect();
     let found = peoples::find(aadr, exclude);
     let all: Vec<Vec<u32>> = members.iter().cloned().chain(found.iter().filter(|f| !f.members.is_empty()).map(|f| f.members.clone())).collect();

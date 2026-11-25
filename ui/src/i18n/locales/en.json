@@ -1241,8 +1241,8 @@
     },
     "world_model": {
       "title": "World model",
-      "body": "Each published model is for one part of the world: the one of Europe for people with European ancestors, the one of the Americas for people with Indigenous ones… and for someone from several parts, none fits well. The program’s world model puts in one bag the sources of the 11 models (hunter-gatherers and farmers of Europe, steppe herders, East Asians, Africans, Indigenous peoples of the Americas…) and looks, with the same method (rotating qpAdm, Harney et al. 2021), for the simplest mixture of two to four of them that explains your DNA. First the 16 that look most like you are kept; in each trial, those that are left out serve as references to reject the wrong mixtures.\n\nIt is not a published model: the program makes it. The method is published, and each source cites the paper of the model it comes from. The level comes only from whether the model fits (p), as in the others.",
-      "example": "In Ancient populations, AADR tab, the card “The program’s world model”: “Your DNA is explained as 68 % Indigenous Caribbeans, 25 % Europeans and 7 % Anatolian farmers”."
+      "body": "Each published model is for one part of the world: the one of Europe for people with European ancestors, the one of the Americas for people with Indigenous ones… and for someone from several parts, none fits well. The program’s world model puts in one bag the sources of the 11 models (hunter-gatherers and farmers of Europe, steppe herders, East Asians, Africans, Indigenous Caribbeans…), adds ancient Indigenous people of Mesoamerica and the Andes, and looks, with the same method (rotating qpAdm, Harney et al. 2021), for the simplest mixture of two to four of them that explains your DNA. First the 16 that look most like you are kept; in each trial, those that are left out serve as references to reject the wrong mixtures.\n\nIt is not a published model: the program makes it. The method is published, and each source cites the paper of the model it comes from (or, for those the program adds, its own). The level comes only from whether the model fits (p), as in the others.",
+      "example": "In Ancient populations, AADR tab, the card “The program’s world model”: “Your DNA is explained as 45 % Afanasievo herders, 35 % Anatolian farmers and 20 % western hunter-gatherers”."
     }
   },
   "crash": {
@@ -3752,7 +3752,11 @@
       "papuan_src": "Papuans",
       "devils_gate": "Amur Neolithic people",
       "afanasievo": "Afanasievo herders",
-      "kolyma": "Palaeo-Siberians"
+      "kolyma": "Palaeo-Siberians",
+      "mesoamerica_maya": "Maya of Chichén Itzá",
+      "mesoamerica_central": "Indigenous people of central Mexico",
+      "mesoamerica_archaic": "Archaic hunter-gatherers of Belize",
+      "andes": "Indigenous people of the Andes"
     },
     "component_desc": {
       "whg": "the people of Europe from the end of the last Ice Age (about 14,000 years ago) until farming arrived.",
@@ -3780,7 +3784,11 @@
       "papuan_src": "present-day Papuans of New Guinea, descendants of the first people of Sahul.",
       "devils_gate": "Neolithic hunter-gatherers and fishers of Devil's Gate (Primorye, Russia), of about 7,600 years ago.",
       "afanasievo": "herders of the Afanasievo culture (Altai), of about 4,900 years ago, related to the Yamnaya.",
-      "kolyma": "a hunter-gatherer of the Kolyma (north-eastern Siberia) of about 9,800 years ago, one of the ancient Palaeo-Siberians."
+      "kolyma": "a hunter-gatherer of the Kolyma (north-eastern Siberia) of about 9,800 years ago, one of the ancient Palaeo-Siberians.",
+      "mesoamerica_maya": "people of Chichén Itzá (Yucatán) of about 850-1,330 years ago (Barquera et al. 2024), as an Indigenous source of Mesoamerica. Added by the program: it is not a source of any of the 11 models.",
+      "mesoamerica_central": "people of pre-conquest central Mexico (Querétaro, Guanajuato and Michoacán, and a cave in Chihuahua; about 600-1,350 years ago; Villa-Islas et al. 2023). Added by the program: it is not a source of any of the 11 models.",
+      "mesoamerica_archaic": "hunter-gatherers of Belize of about 4,000-5,600 years ago (Kennett et al. 2022), a deep Mesoamerican lineage. Added by the program: it is not a source of any of the 11 models.",
+      "andes": "people of Peru and Bolivia of the last 1,700 years, from Tiwanaku to Inca times (Nakatsuka et al. 2020 and other papers), as an Indigenous source of the Andes. Added by the program: it is not a source of any of the 11 models."
     },
     "component_people_one": "(source: {{count}} person of {{groups}})",
     "component_people_other": "(source: {{count}} people of {{groups}})",
@@ -3990,7 +3998,7 @@
       "americas": "The paper explains present-day Caribbean people this way (Cuba, Dominican Republic, Puerto Rico), with the Ceramic Age Indigenous people of the Caribbean; the European and African sources are present-day populations of 1000 Genomes, as in the paper. If your Indigenous ancestry is from another part of the Americas (Mexico, the Andes, Amazonia…), the Caribbean source only resembles it and the model will most likely not fit. That source is marked \"doubtful\". The Archaic Age groups of the same papers (Cuba_PreCeramic and DominicanRepublic_PreCeramic; Nägele et al. 2020 and Fernandes et al. 2021) were tried as a separate source and cannot be told apart from the Ceramic Age ones (margins of ±28 points), so they are not used. Since the European and African sources explain almost anyone (fits of p between 0.3 and 0.9 in Europeans and Africans), the model is only proposed, and only counts as fitting, if the Indigenous source reaches 5 %.",
       "oceania": "As in the paper, the first Remote Oceanians are represented by the Ami of Taiwan, who share the ancestry of the Lapita genomes of Vanuatu and Tonga (about 3,000-2,500 years ago); both sources are present-day populations.",
       "siberia": "The paper tries every mixture of two to four sources and keeps the one that fits each people best; here the three that weigh most in present-day peoples of Siberia and Mongolia are used: the Neolithic people of Devil's Gate (Primorye) and the Afanasievo herders (Altai), with which the paper explains Buryat, Yakut, Evenki and Altaians, and the Palaeo-Siberian of the Kolyma, which it adds for the Koryak (together with an ancient North American who is not here).",
-      "world": "It puts in one bag the distinct sources of the 11 published models (hunter-gatherers, first farmers and steppe herders of Europe; those of Asia, Africa, the Americas and Oceania; and the present-day groups that the models of the Americas, southern Africa and Oceania use) and tries by rotation (Harney et al. 2021) the combinations of two to four of the 16 that look most like you. The other candidates and ten fixed deep populations (Mbuti, Ust’-Ishim, Kostenki 14, MA1, Tianyuan, Yana, the Ancient Beringian USR1, the Caucasus hunter-gatherers, the Natufians and the Denisovan) serve as references to reject the wrong mixtures. It does not come from one paper: each source cites its own. As in the published models, the level comes only from the fit (p)."
+      "world": "It puts in one bag the distinct sources of the 11 published models (hunter-gatherers, first farmers and steppe herders of Europe; those of Asia, Africa, the Americas and Oceania; the present-day groups of the models of southern Africa and Oceania, and the Yoruba), without the present-day Europeans of the model of the Americas (Europe already has ancient sources), and adds four ancient Indigenous sources of Mesoamerica and the Andes that the program brings with their own papers. It tries by rotation (Harney et al. 2021) the combinations of two to four of the 16 that look most like you. The other candidates and ten fixed deep populations (Mbuti, Ust’-Ishim, Kostenki 14, MA1, Tianyuan, Yana, the Ancient Beringian USR1, the Caucasus hunter-gatherers, the Natufians and the Denisovan) serve as references to reject the wrong mixtures. It does not come from one paper: each source cites its own. As in the published models, the level comes only from the fit (p)."
     },
     "coverage_models": "The mixture models depend on ancient DNA of their sources and on a paper that has tested them: there are models for Europe, the Middle East, eastern and southern Africa, South, East and Southeast Asia, Siberia, the Americas and Oceania, but not for North Africa, West and Central Africa, the Caucasus or Iran and Central Asia.",
     "coverage_model_missing": "The model of {{model}} could not be computed: one of its sources is missing from the installed version of the AADR.",
@@ -4223,7 +4231,7 @@
     "world_note_short": "Not a published model: the program puts together those of the papers.",
     "world_sub": "Method: {{paper}} · {{snps}} positions",
     "world_source_paper": "Paper of the source: {{papers}}.",
-    "world_limits": "It is an approximation: it is applied to a single person with the positions your file reads, so the margin of error is larger, and some groups are so alike that several mixtures fit almost equally well. The present-day sources (Europeans, Yoruba, Mende, Ami, Papuans) absorb people of their own population. The Indigenous Caribbeans are the only Indigenous source from the Americas and are marked “with doubts”: with ancestry from Mexico or the Andes, it is only approximate.",
+    "world_limits": "It is an approximation: it is applied to a single person with the positions your file reads, so the margin of error is larger, and some groups are so alike that several mixtures fit almost equally well. The present-day sources (Yoruba, Mende, Ami, Papuans) absorb people of their own population. The Indigenous Caribbeans are marked “with doubts”: a few dozen genomes from a few islands; those of Mesoamerica and the Andes go with them, but each covers only part of the Indigenous ancestry of the Americas.",
     "world_alternatives_one": "{{count}} more mixture with the same number of sources also fits:",
     "world_alternatives_other": "{{count}} more mixtures with the same number of sources also fit (the best ones):",
     "world_candidates": "Sources preselected for looking like you, out of the {{pool}} of the published models that are in the AADR: {{list}}.",

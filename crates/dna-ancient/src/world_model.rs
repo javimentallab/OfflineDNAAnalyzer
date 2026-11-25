@@ -13,11 +13,26 @@
 //! individual, Middle-Late Bronze Age steppe herders, Yellow River farmers, Liangdao,
 //! Boshan, Hòabìnhian, Levantine Neolithic farmers, Iranian Neolithic farmers, Eastern
 //! hunter-gatherers (EHG), Mota, southern African foragers, Mende, Luxmanda, the Indigenous
-//! Caribbean of the Ceramic Age, CEU, YRI, the Ami, Papuans, the Devil's Gate people, the
-//! Afanasievo herders and the Kolyma Palaeo-Siberian: 26 groups. Some are deep (hunter-gatherers,
-//! early farmers, steppe) and some near (the present-day groups of the models of the
-//! Americas, Southern Africa and Oceania): with the rotation someone of mixed ancestry can
-//! come out with sources from several continents.
+//! Caribbean of the Ceramic Age, YRI, the Ami, Papuans, the Devil's Gate people, the
+//! Afanasievo herders and the Kolyma Palaeo-Siberian: 25 groups. Some are deep
+//! (hunter-gatherers, early farmers, steppe) and some near (the present-day groups of the
+//! models of Southern Africa and Oceania, and YRI): with the rotation someone of mixed
+//! ancestry can come out with sources from several continents.
+//!
+//! Two changes to that bag, decided by the author (25-nov):
+//!
+//! * CEU, the present-day European source of the model of the Americas, is left out of the
+//!   world model altogether (not even on the right; `EXCLUDED`): Europe already has ancient
+//!   sources in the bag and a present-day group would absorb every European. The model of the
+//!   Americas keeps it, as published.
+//! * Ancient Indigenous sources of Mesoamerica and the Andes, which none of the 11 models has
+//!   (`EXTRA`), added by the program with their own papers: the Caribbean of the Ceramic Age
+//!   was the only Indigenous source of the Americas and stood in for all of them. They are
+//!   groups of the installed AADR with enough people and good coverage, from papers that
+//!   study them. They need no new outgroups: the deep Native American lineage (Ancient
+//!   Beringian USR1, MA1 and Yana) is already among the fixed ones, and the rotation puts the
+//!   Indigenous sources that are not in a model on the right, which is what tells the
+//!   Caribbean, Mesoamerican and Andean ones apart.
 //!
 //! # Fixed outgroups
 //!
@@ -43,7 +58,7 @@
 //!
 //! # Preselection (so it does not take long)
 //!
-//! Trying every combination of two to four of 26 sources (and of 77 peoples) with every other
+//! Trying every combination of two to four of 29 sources (and of 77 peoples) with every other
 //! one on the right would take minutes. First, once, the products of allele frequencies of
 //! you, every group of the pool and Mbuti are added up at the positions all of them share (the
 //! `Gram` of `peoples`), and from them come two scores of every candidate without fitting
@@ -86,24 +101,106 @@ const SUM_WEIGHT: f64 = 2.0;
 /// Share from which a source of the regression is a candidate.
 const SUPPORT: f64 = 0.01;
 
-/// A source of the bag: its group and the models it is a source of.
+/// Sources of the models that the world model leaves out altogether (keys).
+pub const EXCLUDED: &[&str] = &["ceu"];
+
+/// A source added by the program: not a source of any of the 11 models, with the papers that
+/// study its people (short reference and DOI).
+pub struct ExtraSource {
+    pub group: Group,
+    pub papers: &'static [(&'static str, &'static str)],
+}
+
+const BARQUERA: (&str, &str) = ("Barquera et al. 2024, Nature 630:912–919", "10.1038/s41586-024-07509-7");
+const VILLA_ISLAS: (&str, &str) = ("Villa-Islas et al. 2023, Science 380:eadd6142", "10.1126/science.add6142");
+const KENNETT: (&str, &str) = ("Kennett et al. 2022, Nature Communications 13:1530", "10.1038/s41467-022-29158-y");
+const NAKATSUKA: (&str, &str) = ("Nakatsuka et al. 2020, Cell 181:1131–1145", "10.1016/j.cell.2020.04.015");
+const POSTH: (&str, &str) = ("Posth et al. 2018, Cell 175:1185–1197", "10.1016/j.cell.2018.10.027");
+const BONGERS: (&str, &str) = ("Bongers et al. 2020, PNAS 117:18359–18368", "10.1073/pnas.2005965117");
+const LINDO: (&str, &str) = ("Lindo et al. 2018, Science Advances 4:eaau4921", "10.1126/sciadv.aau4921");
+const POPOVIC: (&str, &str) = ("Popović et al. 2021, Science Advances 7:eabg7261", "10.1126/sciadv.abg7261");
+
+/// Ancient Indigenous sources of Mesoamerica and the Andes (AADR v66 labels):
+///
+/// * the Maya of Chichén Itzá (Yucatán), 53 people of 850-1330 years ago (Barquera et al. 2024);
+/// * pre-Hispanic Central Mexico: Querétaro, Guanajuato, Michoacán and one cave of Chihuahua,
+///   600-1350 years ago (Villa-Islas et al. 2023), 11 people, the only group of the area with
+///   several people from the centre of the country;
+/// * the Archaic hunter-gatherers of Belize, 4,000-5,600 years ago (Kennett et al. 2022; the
+///   older ones of Posth et al. 2018 have two people each and are not used), 17 people: a deep
+///   Mesoamerican lineage;
+/// * the Andes of the last 1,700 years (Peru and Bolivia: Late Intermediate Period, Middle
+///   Horizon, Tiwanaku, Chincha and Titicaca Basin), 14 groups of the papers of Nakatsuka et al.
+///   2020, Bongers et al. 2020, Posth et al. 2018, Lindo et al. 2018 and Popović et al. 2021,
+///   pooled (the 40 with most positions read are used).
+pub const EXTRA: &[ExtraSource] = &[
+    ExtraSource { group: Group { key: "mesoamerica_maya", labels: &["Mexico_LateClassic"] }, papers: &[BARQUERA] },
+    ExtraSource { group: Group { key: "mesoamerica_central", labels: &["Mexico_Medieval"] }, papers: &[VILLA_ISLAS] },
+    ExtraSource {
+        group: Group {
+            key: "mesoamerica_archaic",
+            labels: &[
+                "Belize_Archaic_4000BP_Maya",
+                "Belize_Archaic_4400BP_Maya",
+                "Belize_Archaic_4600BP_Maya",
+                "Belize_Archaic_5000BP_Maya",
+                "Belize_Archaic_5300BP_Maya",
+                "Belize_5600BP_Archaic_Maya",
+            ],
+        },
+        papers: &[KENNETT],
+    },
+    ExtraSource {
+        group: Group {
+            key: "andes",
+            labels: &[
+                "Peru_LIP",
+                "Peru_LIP_550BP",
+                "Peru_LIP_600BP",
+                "Peru_LIP_600BP_LaGalgada",
+                "Peru_LIP_650BP",
+                "Peru_LIP_Chimu",
+                "Peru_LIP_Ychsma",
+                "Peru_900BP",
+                "Peru_ChinchaValley_LateHorizon",
+                "Peru_1600BP",
+                "Peru_MHorizon_LIP_Lambayeque",
+                "Bolivia_MirafloresTiticacaBasin_MHorizon_1100BP",
+                "Bolivia_MHorizon",
+                "Bolivia_Akapana_1000BP_Tiwanaku",
+            ],
+        },
+        papers: &[NAKATSUKA, BONGERS, POSTH, LINDO, POPOVIC],
+    },
+];
+
+/// A source of the bag: its group, the models it is a source of and, for those added by the
+/// program, its own papers.
 pub struct BagSource {
     pub group: &'static Group,
     pub models: Vec<&'static ModelDef>,
+    pub extra: Option<&'static ExtraSource>,
 }
 
-/// The distinct sources of the eleven models, in the order of the models.
+/// The sources of the bag: the distinct ones of the eleven models (in their order) without
+/// `EXCLUDED`, then those of `EXTRA`.
 pub fn bag() -> Vec<BagSource> {
     let mut out: Vec<BagSource> = Vec::new();
     for m in models::MODELS {
-        for s in m.sources {
+        for s in m.sources.iter().filter(|s| !EXCLUDED.contains(&s.key)) {
             match out.iter_mut().find(|b| b.group.labels == s.labels) {
                 Some(b) => b.models.push(m),
-                None => out.push(BagSource { group: s, models: vec![m] }),
+                None => out.push(BagSource { group: s, models: vec![m], extra: None }),
             }
         }
     }
+    out.extend(EXTRA.iter().map(|e| BagSource { group: &e.group, models: Vec::new(), extra: Some(e) }));
     out
+}
+
+/// The groups of the extras, which `count` reads along with those of the models.
+pub fn extra_groups() -> impl Iterator<Item = &'static Group> {
+    EXTRA.iter().map(|e| &e.group)
 }
 
 /// The fixed outgroups, in the order of `FIXED`.
@@ -139,7 +236,8 @@ pub struct WorldModel {
     pub tried: u32,
     pub fitting: u32,
     pub alternatives: Vec<PeopleAlt>,
-    /// Paper of every source of the bag, one entry per model it is a source of.
+    /// Paper of every source of the bag: one entry per model it is a source of, or per paper
+    /// for the sources added by the program (`model` is then `world`).
     pub papers: Vec<SourcePaper>,
 }
 
@@ -257,6 +355,11 @@ pub fn fit_sources(aadr: &Aadr, calls: &Calls, model_group: &ModelGroup<'_>, can
     for b in &bag {
         for m in &b.models {
             papers.push(SourcePaper { key: b.group.key.into(), model: m.id.into(), paper: m.paper.into(), doi: m.doi.into() });
+        }
+        if let Some(e) = b.extra {
+            for (paper, doi) in e.papers {
+                papers.push(SourcePaper { key: b.group.key.into(), model: WORLD_ID.into(), paper: paper.to_string(), doi: doi.to_string() });
+            }
         }
     }
     let mut out = WorldModel {
@@ -505,8 +608,18 @@ mod tests {
     #[test]
     fn the_bag_and_the_outgroups_are_well_formed() {
         let bag = bag();
-        // The distinct sources of the eleven models.
-        assert_eq!(bag.len(), 26, "{:?}", bag.iter().map(|b| b.group.key).collect::<Vec<_>>());
+        // The distinct sources of the eleven models without CEU, and the extras.
+        assert_eq!(bag.len(), 25 + EXTRA.len(), "{:?}", bag.iter().map(|b| b.group.key).collect::<Vec<_>>());
+        assert!(bag.iter().all(|b| !EXCLUDED.contains(&b.group.key)));
+        // An extra is no source or outgroup of any model, and no other extra has its labels.
+        for e in EXTRA {
+            assert!(!e.papers.is_empty());
+            for m in models::MODELS {
+                for g in m.sources.iter().chain(m.right) {
+                    assert!(e.group.labels.iter().all(|l| !g.labels.contains(l)), "{} is also in {}", e.group.key, m.id);
+                }
+            }
+        }
         let mut labels = std::collections::HashSet::new();
         for b in &bag {
             assert!(labels.insert(b.group.labels), "{} twice", b.group.key);

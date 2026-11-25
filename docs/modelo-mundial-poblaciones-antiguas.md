@@ -2,7 +2,8 @@
 
 En Poblaciones antiguas hay dos modelos hechos por el programa, no publicados, que juntan lo que la sección ya tenía:
 
-- **Modelo mundial de fuentes antiguas** (pestaña AADR): las fuentes de los 11 modelos publicados, todas a la vez.
+- **Modelo mundial de fuentes antiguas** (pestaña AADR): las fuentes de los 11 modelos publicados (sin los europeos actuales, CEU) y cuatro
+  fuentes indígenas antiguas de Mesoamérica y los Andes que añade el programa, todas a la vez.
 - **Pueblos de la historia, mundial** (pestaña «Pueblos de la historia»): los 81 pueblos de la Edad del Hierro a la Edad Media, todos a la vez
   (los que tienen al menos 5 personas útiles en la AADR instalada: 77 en la v66).
 
@@ -20,9 +21,9 @@ selector. El código está en `crates/dna-ancient/src/world_model.rs`; la rotaci
 4. Una sola fuente solo si no encaja ninguna mezcla, y se dice. Si no encaja nada, se enseña la que más se acerca, como Poco fiable.
 5. El nivel (Fiable / Con dudas / Poco fiable) sale solo del p: ≥ 0,05, de 0,01 a 0,05 y < 0,01. La imprecisión va como motivo.
 
-## Bolsa de fuentes (26)
+## Bolsa de fuentes (29)
 
-Las fuentes distintas (por etiquetas AADR) de los 11 modelos de `models.rs`:
+Las 25 fuentes distintas (por etiquetas AADR) de los 11 modelos de `models.rs`, sin CEU, y las 4 que añade el programa (más abajo):
 
 | Fuente | Modelos de los que viene |
 |---|---|
@@ -45,7 +46,6 @@ Las fuentes distintas (por etiquetas AADR) de los 11 modelos de `models.rs`:
 | Mende | África meridional |
 | Luxmanda | África meridional |
 | Indígenas del Caribe (Edad Cerámica) | América |
-| CEU | América |
 | YRI | América |
 | Ami | Oceanía |
 | Papúes | Oceanía |
@@ -53,8 +53,28 @@ Las fuentes distintas (por etiquetas AADR) de los 11 modelos de `models.rs`:
 | Afanasievo | Siberia |
 | Kolyma | Siberia |
 
-Hay fuentes profundas (cazadores-recolectores, primeros agricultores, estepa) y próximas (CEU, YRI, Mende, Ami, papúes, el Caribe): con la
+Hay fuentes profundas (cazadores-recolectores, primeros agricultores, estepa) y próximas (YRI, Mende, Ami, papúes, el Caribe): con la
 rotación, una persona de población mezclada puede salir con fuentes de varios continentes.
+
+**CEU queda fuera del todo** (ni de candidata ni a la derecha): Europa ya tiene fuentes antiguas, y un grupo actual europeo se llevaba a todos los
+europeos («CEU 100 %»). El modelo publicado de América sigue con CEU, tal como es en el artículo. YRI, Mende, Ami y papúes se quedan.
+
+### Fuentes que añade el programa
+
+No son fuente de ninguno de los 11 modelos. El Caribe de la Edad Cerámica era la única fuente indígena de América y representaba a toda la
+ascendencia indígena; se añaden grupos de la AADR instalada (v66.p1) con gente suficiente y buena cobertura, de artículos que los estudian
+(`EXTRA` en `world_model.rs`):
+
+| Fuente | Etiquetas AADR | Personas | Artículo |
+|---|---|---|---|
+| Mayas de Chichén Itzá (Mesoamérica) | `Mexico_LateClassic` | 53 (se usan 40) | Barquera et al. 2024, *Nature* 630:912–919, doi:10.1038/s41586-024-07509-7 |
+| Indígenas del centro de México | `Mexico_Medieval` (Querétaro, Guanajuato, Michoacán y una cueva de Chihuahua) | 11 | Villa-Islas et al. 2023, *Science* 380:eadd6142, doi:10.1126/science.add6142 |
+| Cazadores-recolectores arcaicos de Belice (linaje profundo de Mesoamérica) | `Belize_Archaic_4000BP_Maya` … `Belize_5600BP_Archaic_Maya` (6 etiquetas) | 17 | Kennett et al. 2022, *Nature Communications* 13:1530, doi:10.1038/s41467-022-29158-y |
+| Indígenas de los Andes (últimos 1.700 años, de Tiahuanaco a la época inca) | 14 etiquetas de Perú y Bolivia (`Peru_LIP*`, `Peru_900BP`, `Peru_ChinchaValley_LateHorizon`, `Peru_1600BP`, `Peru_MHorizon_LIP_Lambayeque`, `Bolivia_*`) | unas 50 (se usan 40) | Nakatsuka et al. 2020, *Cell* 181:1131–1145, doi:10.1016/j.cell.2020.04.015; Bongers et al. 2020, *PNAS* 117:18359–18368, doi:10.1073/pnas.2005965117; Posth et al. 2018, *Cell* 175:1185–1197, doi:10.1016/j.cell.2018.10.027; Lindo et al. 2018, *Science Advances* 4:eaau4921, doi:10.1126/sciadv.aau4921; Popović et al. 2021, *Science Advances* 7:eabg7261, doi:10.1126/sciadv.abg7261 |
+
+No hace falta ningún outgroup nuevo: el linaje profundo de los nativos americanos (USR1, MA1 y Yana) ya está entre los fijos, y la rotación
+manda a la derecha las fuentes indígenas que no entran en el modelo, que es lo que separa al Caribe de Mesoamérica y de los Andes. Los grupos
+de Posth et al. 2018 con muy poca gente (`Peru_8600BP`, 3 personas; Belice de 7.400 y 9.400 años, 2 cada uno) se dejaron fuera.
 
 ## Outgroups profundos fijos (10)
 
@@ -86,7 +106,7 @@ Se han dejado fuera a propósito:
 
 ## Preselección (para que no tarde)
 
-Probar de 2 a 4 de 26 fuentes (o de 77 pueblos) con todo lo demás a la derecha tardaría minutos. Se hace así:
+Probar de 2 a 4 de 29 fuentes (o de 77 pueblos) con todo lo demás a la derecha tardaría minutos. Se hace así:
 
 1. **Una sola vez** se suman, por bloque del jackknife, los productos de frecuencias alélicas de ti, de todos los grupos de la bolsa (o de los
    pueblos) y de Mbuti, en las posiciones que comparten (el `Gram` de `peoples.rs`).
@@ -94,7 +114,7 @@ Probar de 2 a 4 de 26 fuentes (o de 77 pueblos) con todo lo demás a la derecha 
    ella; no depende de cuánta gente tenga el grupo) y unos mínimos cuadrados no negativos de tus frecuencias sobre toda la bolsa, con la
    diagonal corregida por la varianza de muestreo de cada grupo. El f3 por sí solo pondría por debajo de todos los europeos a una
    ascendencia menor (un 10 % africano en alguien casi europeo); la regresión la encuentra.
-3. Se quedan las que tienen parte en la regresión (≥ 1 %) y, hasta 16, las de mayor f3. Las otras 10 (de la bolsa) o 61 (de los pueblos) quedan
+3. Se quedan las que tienen parte en la regresión (≥ 1 %) y, hasta 16, las de mayor f3. Las otras 13 (de la bolsa) o 61 (de los pueblos) quedan
    fuera de la rotación (ni a la derecha): son las menos parecidas a ti.
 4. La rotación corre sobre esas 16 (hasta 16 + 120 + 560 combinaciones, y 1.820 de cuatro solo si ninguna de 1 a 3 encaja), en todos los núcleos,
    con las estadísticas f4 de cada modelo sumadas por bloque desde los mismos productos.
@@ -102,23 +122,26 @@ Probar de 2 a 4 de 26 fuentes (o de 77 pueblos) con todo lo demás a la derecha 
 Los dos modelos usan las posiciones que comparten las 16 candidatas y los 10 outgroups (de 160.000 a 415.000 con una persona de
 1000 Genomas; unas 190.000 con la muestra pública, de chip).
 
-## Medidas (25-nov-2026, AADR v66.p1)
+## Medidas (25-nov-2026, AADR v66.p1, con CEU fuera y las fuentes indígenas añadidas)
 
 Tiempo del análisis completo de Poblaciones antiguas con la muestra pública (chip de 600.000 posiciones, cadena 36 → 37; PC del autor): 7,5 s
-antes y 9,2 s después (medido dos veces; los modelos mundiales suman de 1 a 6 s según cuántas combinaciones hay que probar: con personas de 1000 Genomas,
-de 2 a 6,5 s).
+antes de los modelos mundiales y 12,5 s después (dos medidas); los modelos mundiales suman de 1 a 10 s según cuántas combinaciones hay que
+probar (las de cuatro fuentes, 1.820, solo cuando ninguna de una a tres encaja).
 
 Diez personas de 1000 Genomas (GBR, IBS, MXL, PUR, PEL, ASW, ACB, CHB, JPT y GIH; cada una se deja fuera de todos los grupos): el modelo
-mundial de fuentes encaja (p ≥ 0,05) en 9 de 10; el modelo publicado de su región, en 5 de 10 (y en dos de ellos, ASW y ACB, el de América
-dice que no es para ellos). La excepción del mundial es MXL (p = 0,004, Poco fiable). Las personas de poblaciones europeas salen con CEU (un
-grupo actual) como fuente principal.
+mundial de fuentes encaja (p ≥ 0,05) en 5 de 10 y el publicado de su región en 5 de 10. Antes de quitar CEU encajaba en 9 de 10: sin un
+grupo actual europeo, los españoles (IBS, p = 0,001) y los puertorriqueños (PUR, p = 0,001) se quedan sin fuentes antiguas que los expliquen,
+porque en la bolsa no hay ninguna de la Edad del Hierro ni de época romana de la península ibérica. Las fuentes indígenas nuevas sí se usan donde
+tocan: el mexicano sale con indígenas del centro de México, el peruano con indígenas de los Andes, y el Caribe sigue en el puertorriqueño (11 %).
 
 ## Límites
 
 - Parecerse a un grupo no es descender de él. Con grupos tan parecidos entre sí la rotación suele aceptar varios modelos: se muestran los
   mejores en «Otros modelos que también encajan».
-- Las fuentes actuales (CEU, YRI, Mende, Ami, papúes) absorben a la gente de su misma población: es lo esperable de pedir que compitan con
-  las antiguas, pero hace que el resultado de un europeo sea «CEU» más poco.
-- El Caribe de la Edad Cerámica es la única fuente indígena americana de la bolsa (el modelo de América lo marca «Con dudas»): una persona
-  con ascendencia de México o de los Andes solo queda aproximada. El modelo mundial lo repite como aviso en esa fuente, sin tocar el nivel
-  (que sale solo del p).
+- Las fuentes actuales que quedan (YRI, Mende, Ami, papúes) absorben a la gente de su misma población: es lo esperable de pedir que compitan
+  con las antiguas.
+- Con CEU fuera, la gente del sur de Europa no tiene fuente que la explique del todo (falta ascendencia de épocas históricas de la península
+  ibérica y de Italia: romanos, íberos, norteafricanos): sale el modelo más cercano con p baja y el nivel «Poco fiable».
+- El Caribe de la Edad Cerámica sigue marcado «con dudas» (el modelo de América lo marca así): el modelo mundial lo repite como aviso en esa
+  fuente, sin tocar el nivel (que sale solo del p). Las fuentes indígenas de Mesoamérica y los Andes lo acompañan, pero cada una cubre solo una
+  parte de la ascendencia indígena de América (no hay, por ejemplo, ninguna de Norteamérica ni de la Amazonia).

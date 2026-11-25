@@ -220,7 +220,7 @@ fn closest_people_and_models() {
     let w = rep.world.as_ref().expect("the world model");
     assert_eq!(w.model.id, "world");
     assert_eq!(w.pool[..3], ["whg", "anatolia_n", "steppe"]);
-    assert_eq!(w.missing.len() + w.pool.len(), 26);
+    assert_eq!(w.missing.len() + w.pool.len(), 25 + world_model::EXTRA.len());
     assert!(w.papers.iter().any(|p| p.key == "whg" && p.model == "europe") && w.papers.iter().any(|p| p.key == "whg" && p.model == "europe_north_africa"));
     assert!(!w.model.parts.is_empty() && w.model.p_value.unwrap() >= peoples::FITS, "{w:?}");
     assert!(w.model.snps > 20_000 && w.tried > 0, "{w:?}");
