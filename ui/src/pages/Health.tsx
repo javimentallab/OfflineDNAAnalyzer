@@ -20,7 +20,7 @@ import { PrintRows } from "@/components/PrintRows";
 import { BaseCard, family } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_LEVELS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting } from "@/components/Section";
+import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel } from "@/components/Section";
 import { ActionabilityTab, GeneBasesPrint, GenccTab, actionGenes, genccGenes } from "@/components/HealthGeneBases";
 import { DiseaseInfoPrint, HpoTab, MedlineTab, hpoShown, medlineShown } from "@/components/DiseaseInfo";
 import { RepeatsPrint, RepeatsTab, repeatsShown } from "@/components/RepeatsTab";
@@ -239,7 +239,7 @@ export default function HealthPage() {
             </TabsList>
             <TabsContent value="clinvar">
               <p className="mb-3 text-sm text-muted-foreground">{t("base_tab.clinvar")}</p>
-              <Tabs defaultValue="good">
+              <Tabs defaultValue={firstLevel((r) => ({ good, fair, poor })[r].length)}>
                 <TabsList className="no-print">
                   <TabsTrigger value="good">
                     <Hl on={!!followed && good.length > 0}>{t("reliability.good")}</Hl> <Count n={Number(good.length)} />

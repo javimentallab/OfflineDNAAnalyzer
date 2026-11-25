@@ -356,6 +356,12 @@ export function FollowBanner({ gene, onStop, text }: { gene: string | null; onSt
   );
 }
 
+/// The reliability tab to open first: the first one with results (an empty "Reliable" tab
+/// showing "Nothing here" while the results are in "Some doubt" looks like there are none).
+export function firstLevel(count: (r: "good" | "fair" | "poor") => number): "good" | "fair" | "poor" {
+  return (["good", "fair", "poor"] as const).find((r) => count(r) > 0) ?? "good";
+}
+
 /// Tab name in yellow when the followed gene has results there.
 export function Hl({ on, children }: { on: boolean; children: React.ReactNode }) {
   return <span className={on ? "text-yellow-600 dark:text-yellow-300" : undefined}>{children}</span>;

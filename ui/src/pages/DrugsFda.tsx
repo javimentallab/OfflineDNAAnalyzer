@@ -7,7 +7,7 @@ import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard, type VariantRow } from "@/components/ResultCard";
-import { Count, Hl, PagedList } from "@/components/Section";
+import { Count, Hl, PagedList, firstLevel } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
 
 const RELIABILITY = ["good", "fair", "poor"] as const;
@@ -47,7 +47,7 @@ export function FdaTab({ fda, list, followed }: { fda: FdaResult | undefined; li
       {!fda?.installed ? (
         <NeedFda />
       ) : (
-        <Tabs defaultValue="good">
+        <Tabs defaultValue={firstLevel((rel) => list.filter((f) => f.reliability === rel).length)}>
           <TabsList className="no-print">
             {RELIABILITY.map((rel) => {
               const n = list.filter((f) => f.reliability === rel).length;

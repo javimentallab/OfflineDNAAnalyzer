@@ -8,7 +8,7 @@ import { ExternalLink } from "lucide-react";
 import type { BloodRead, BloodReport, BloodResult, Reliability } from "@/lib/api";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Hl } from "@/components/Section";
+import { Count, Empty, Hl, firstLevel } from "@/components/Section";
 
 export const BLOOD_TAB = "blood_groups";
 const RELIABILITY = ["good", "fair", "poor"] as const;
@@ -37,7 +37,7 @@ export function BloodTab({ blood, list, followed }: { blood: BloodReport | null 
       {!blood ? (
         <p className="text-sm">{t("blood.reanalyse")}</p>
       ) : (
-        <Tabs defaultValue="good">
+        <Tabs defaultValue={firstLevel((rel) => bloodCount(list, rel))}>
           <TabsList className="no-print">
             {RELIABILITY.map((rel) => {
               const n = bloodCount(list, rel);

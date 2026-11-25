@@ -16,7 +16,7 @@ import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
@@ -344,7 +344,7 @@ export default function HistoryPage() {
 function ReliabilityTabs({ followed, count, render }: { followed: boolean; count: (r: Reliability) => number; render: (r: Reliability) => React.ReactNode }) {
   const { t } = useTranslation();
   return (
-    <Tabs defaultValue="good">
+    <Tabs defaultValue={firstLevel(count)}>
       <TabsList className="no-print">
         {RELIABILITY.map((r) => {
           const n = count(r);

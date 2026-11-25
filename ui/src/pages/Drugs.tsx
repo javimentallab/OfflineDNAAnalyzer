@@ -8,7 +8,7 @@ import { useApp } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
 import { FindingCard } from "@/pages/Health";
 import { FdaCoverage, FdaPrint, FdaTab, fdaFilter } from "@/pages/DrugsFda";
@@ -179,7 +179,7 @@ export default function DrugsPage() {
                 {!drugs.cpic_installed ? (
                   <NeedBase id="cpic" />
                 ) : (
-                  <Tabs defaultValue="good">
+                  <Tabs defaultValue={firstLevel((rel) => recs.filter((r) => r.reliability === rel).length)}>
                     <TabsList className="no-print">
                       {RELIABILITY.map((rel) => {
                         const n = recs.filter((r) => r.reliability === rel).length;
@@ -201,7 +201,7 @@ export default function DrugsPage() {
 
               <TabsContent value="clinvar" className="space-y-3">
                 <p className="text-sm text-muted-foreground">{t("drugs.clinvar_intro")}</p>
-                <Tabs defaultValue="good">
+                <Tabs defaultValue={firstLevel((r) => findings.filter((f) => f.reliability === r).length)}>
                   <TabsList className="no-print">
                     {RELIABILITY.map((r) => {
                       const n = findings.filter((f) => f.reliability === r).length;
@@ -230,7 +230,7 @@ export default function DrugsPage() {
                 {!drugs.dpwg.installed ? (
                   <NeedBase id="dpwg" />
                 ) : (
-                  <Tabs defaultValue="good">
+                  <Tabs defaultValue={firstLevel((rel) => dpwg.filter((f) => f.reliability === rel).length)}>
                     <TabsList className="no-print">
                       {RELIABILITY.map((rel) => {
                         const n = dpwg.filter((f) => f.reliability === rel).length;
@@ -263,7 +263,7 @@ export default function DrugsPage() {
                 {!drugs.clinpgx.installed ? (
                   <NeedBase id="clinpgx_clinical" />
                 ) : (
-                  <Tabs defaultValue="good">
+                  <Tabs defaultValue={firstLevel((rel) => pgx.filter((f) => f.reliability === rel).length)}>
                     <TabsList className="no-print">
                       {RELIABILITY.map((rel) => {
                         const n = pgx.filter((f) => f.reliability === rel).length;
