@@ -33,7 +33,7 @@ pub struct DpwgFinding {
     pub action: bool,
     pub url: String,
     /// DPWG's own level of evidence (older tables), see `evidence_level`; `None` when the
-    /// row has none. Lowered to Poco fiable when your reading is (deduced).
+    /// row has none. Lowered to the reading of the gene (doubtful or deduced).
     pub reliability: Option<Reliability>,
     /// The database's own level, only when the reading of your file lowered it (the card
     /// warns that the result is less reliable because the file cannot be read well).
@@ -285,7 +285,8 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
         }
         for (row, yours, read, _) in matched {
             let evidence = evidence_level(&row.evidence);
-            let reliability = evidence.map(|e| if read == Reliability::Poor { Reliability::Poor } else { e });
+            // Lowered to the reading of the gene, as CPIC, FDA and ClinPGx (decided by the author, 25-nov).
+            let reliability = evidence.map(|e| crate::disease_refs::worse(e, read));
             let source_level = evidence.filter(|e| Some(*e) != reliability);
             let rec = row.recommendation.trim_start().to_lowercase();
             let action = !(rec.starts_with("no action") || rec.starts_with("none") || rec.is_empty());
