@@ -160,7 +160,7 @@ export default function HealthPage() {
       m.set(`${p.pos}-${p.alternate}-${p.source === "cadd" ? "cadd" : "alphamissense"}`, {
         interpretation: p.interpretation,
         zygosity: p.zygosity,
-        label: `${t("category.prediction")}, ${t(`reliability.${p.reliability}`).toLowerCase()}`,
+        label: `${t("category.prediction")}, ${t(`reliability.${p.reliability ?? "none"}`).toLowerCase()}`,
       });
     return m;
   }, [health, t]);

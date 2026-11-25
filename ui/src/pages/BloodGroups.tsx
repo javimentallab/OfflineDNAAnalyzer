@@ -121,7 +121,8 @@ function BloodCard({ x }: { x: BloodResult }) {
           {x.missing.length > 0 && (
             <p className="text-xs text-muted-foreground">{t("blood.missing", { list: x.missing.map((rs) => `rs${rs}`).join(", ") })}</p>
           )}
-          <p className="text-xs text-muted-foreground">{t(`blood.level_note.${x.level}`)}</p>
+          {/* Analyses before 25-nov carry the table's level; now none (no database classifies it). */}
+          {x.level && <p className="text-xs text-muted-foreground">{t(`blood.level_note.${x.level}`)}</p>}
           <div className="space-y-0.5 text-xs">
             <span className="font-medium">{t("traits.sources")}:</span>
             <ul className="list-disc pl-5">

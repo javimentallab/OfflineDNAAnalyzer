@@ -794,7 +794,7 @@
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
     "alphamissense": "Cambios de un aminoácido de tu fichero que AlphaMissense predice como dañinos, solo en genes con una enfermedad probada (ClinGen, o GenCC en los genes que ClinGen no ha revisado) y solo si no son comunes. Son predicciones, no clasificaciones clínicas.",
-    "cadd": "Cambios de tu fichero con una puntuación CADD de 30 o más (el 0,1 % más dañino), solo en genes con una enfermedad probada (ClinGen, o GenCC en los genes que ClinGen no ha revisado), que no son comunes y que no están ya en ClinVar ni en AlphaMissense.",
+    "cadd": "Cambios de tu fichero con una puntuación CADD de 30 o más (el 0,1 % más dañino), solo en genes con una enfermedad probada (ClinGen, o GenCC en los genes que ClinGen no ha revisado), y que no son comunes. Si el cambio también está en ClinVar o en AlphaMissense, la tarjeta lo dice.",
     "clingen": "Cada gen de tus resultados, con las enfermedades que causa de forma probada, la solidez de las pruebas y cómo se hereda.",
     "orphanet": "Enfermedades raras ligadas a los genes de tus resultados, con su nombre y código oficiales de Orphanet.",
     "thousand_genomes": "Tus variantes de cada gen y lo comunes que son en cada continente (1000 Genomes).",

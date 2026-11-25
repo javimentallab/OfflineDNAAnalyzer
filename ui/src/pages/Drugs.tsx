@@ -132,7 +132,15 @@ export default function DrugsPage() {
   const optionalIds = ["thousand_genomes", "gnomad_exomes", `genes_${suffix}`, "imputation_panel", "fda_pgx", "imgt_hla"];
   // Not the imputation panel: only "Analyse with imputation" uses it (crates/dna-health drugs.rs).
   const newBases = drugs
-    ? bases.filter((b) => b.current && optionalIds.includes(b.source.id) && b.source.id !== "imputation_panel" && !drugs.bases_used.some((u) => u.id === b.source.id))
+    ? bases.filter(
+        (b) =>
+          b.current &&
+          optionalIds.includes(b.source.id) &&
+          b.source.id !== "imputation_panel" &&
+          // IPD-IMGT/HLA only types the HLA from the reads of a BAM or CRAM: a chip never uses it.
+          !(b.source.id === "imgt_hla" && !opened?.sequencing) &&
+          !drugs.bases_used.some((u) => u.id === b.source.id),
+      )
     : [];
 
   const tabsTop: [string, string, number][] = [

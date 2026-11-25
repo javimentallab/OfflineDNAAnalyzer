@@ -794,7 +794,7 @@
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
     "alphamissense": "Changes of one amino acid in your file that AlphaMissense predicts as harmful, only in genes with a proven disease (ClinGen, or GenCC for the genes ClinGen has not curated) and only if they are not common. They are predictions, not clinical classifications.",
-    "cadd": "Changes in your file with a CADD score of 30 or more (the 0.1 % most harmful), only in genes with a proven disease (ClinGen, or GenCC for the genes ClinGen has not curated), not common, and not already in ClinVar or AlphaMissense.",
+    "cadd": "Changes in your file with a CADD score of 30 or more (the 0.1 % most harmful), only in genes with a proven disease (ClinGen, or GenCC for the genes ClinGen has not curated), and not common. When the change is also in ClinVar or AlphaMissense, the card says so.",
     "clingen": "Each gene in your results, with the diseases it is proven to cause, how strong the evidence is and how it is inherited.",
     "orphanet": "Rare diseases linked to the genes in your results, with their official Orphanet name and code.",
     "thousand_genomes": "Your variants in each gene and how common they are on each continent (1000 Genomes).",

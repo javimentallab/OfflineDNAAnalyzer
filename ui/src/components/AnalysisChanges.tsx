@@ -23,7 +23,9 @@ export function classText(c: ChangeClass | null, t: TFunction): string {
   if (c.level)
     parts.push(
       c.levelKind === "strength"
-        ? t("drugs.strength_tag", { strength: t(`strength.${c.level}`, { defaultValue: c.level }) })
+        ? c.level === "No Recommendation"
+          ? t("drugs.no_rec_tag")
+          : t("drugs.strength_tag", { strength: t(`strength.${c.level}`, { defaultValue: c.level }) })
         : t("changes.level", { level: c.level }),
     );
   if (c.value) parts.push(c.valueKey ? t(c.valueKey, { defaultValue: c.value }) : c.value);
