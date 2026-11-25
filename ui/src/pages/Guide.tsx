@@ -100,7 +100,7 @@ export default function GuidePage() {
   const present = new Set(sorted.map(letterOf));
   const [active, setActive] = React.useState<string>(sorted[0]);
   const refs = React.useRef<Record<string, HTMLElement | null>>({});
-  const go = (key: string) => refs.current[key]?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const go = (key: string) => refs.current[key]?.scrollIntoView({ block: "start" });
   return (
     <div className="mx-auto flex max-w-6xl gap-6 p-8">
       <nav className="no-print sticky top-8 hidden h-fit max-h-[calc(100vh-4rem)] w-56 shrink-0 flex-col gap-0.5 overflow-y-auto lg:flex">
@@ -153,14 +153,14 @@ export default function GuidePage() {
           );
         })}
       </div>
-      <nav aria-label={t("guide.alphabet")} className="no-print sticky top-8 flex h-fit shrink-0 flex-col items-center gap-0.5">
+      <nav aria-label={t("guide.alphabet")} className="no-print sticky top-8 flex h-[calc(100vh-4rem)] shrink-0 flex-col items-center">
         {alphabet.map((l) =>
           present.has(l) ? (
-            <button key={l} onClick={() => go(`letter-${l}`)} className="grid size-7 place-items-center rounded text-sm font-semibold text-primary hover:bg-accent">
+            <button key={l} onClick={() => go(`letter-${l}`)} className="grid max-h-7 min-h-0 w-7 flex-1 place-items-center rounded text-sm leading-none font-semibold text-primary hover:bg-accent">
               {l}
             </button>
           ) : (
-            <span key={l} className="grid size-7 place-items-center text-sm text-muted-foreground/40">
+            <span key={l} className="grid max-h-7 min-h-0 w-7 flex-1 place-items-center text-sm leading-none text-muted-foreground/40">
               {l}
             </span>
           ),
