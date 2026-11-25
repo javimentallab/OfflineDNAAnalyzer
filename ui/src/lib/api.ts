@@ -789,6 +789,7 @@ export const api = {
   analyseTraits: (lang: string, imputed: boolean) => invoke<TraitsReport>("analyse_traits", { lang, imputed }),
   analyseAncient: (imputed: boolean) => invoke<AncientReport>("analyse_ancient", { imputed }),
   analyseAncestry: (lang: string, imputed: boolean) => invoke<AncestryReport>("analyse_ancestry", { lang, imputed }),
+  cancelAncestry: () => invoke<void>("cancel_ancestry"),
   analyseHistory: (lang: string, imputed: boolean) => invoke<HistoryReport>("analyse_history", { lang, imputed }),
 };
 

@@ -55,3 +55,7 @@ opt-level = 3
 # Adds up millions of weights for 2504 people: needs the optimiser also in development.
 [profile.dev.package.dna-polygenic]
 opt-level = 3
+
+# Fits mixtures of 15-30 components on 100,000 positions, dozens of times (jackknife).
+[profile.dev.package.dna-ancestry]
+opt-level = 3

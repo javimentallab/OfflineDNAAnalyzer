@@ -87,6 +87,17 @@ fn mixture_and_closest_population() {
 }
 
 #[test]
+fn a_cancelled_analysis_stops() {
+    let dir = tempfile::tempdir().unwrap();
+    let (store, freqs) = store(dir.path());
+    let g = person(&freqs, [0.7, 0.0, 0.3, 0.0], 5);
+    let flag = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(true));
+    assert!(matches!(analyse_cancellable(&g, &store, "es", None, &Cancel::new(flag.clone())), Err(AncestryError::Cancelled)));
+    flag.store(false, Ordering::Relaxed);
+    assert_eq!(analyse_cancellable(&g, &store, "es", None, &Cancel::new(flag)).unwrap().references.len(), 1);
+}
+
+#[test]
 fn nothing_installed_is_an_error() {
     let dir = tempfile::tempdir().unwrap();
     let store = Store::new(dir.path().join("data")).unwrap();
