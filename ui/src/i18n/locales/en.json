@@ -1803,6 +1803,7 @@
     "choose_imputed_short": "Why use it: it deduces positions your chip did not read by comparing it with thousands of genomes; very accurate for common variants, poor for rare ones.",
     "analyse": "Analyse",
     "analyse_imputed": "Analyse with imputation",
+    "choose_imputed": "also deduces the positions your file did not read. It takes longer; everything deduced is marked and, where the database gives a level, goes down to “Unreliable”.",
     "analyse_imputed_help": "Also deduces the positions your file did not read. It takes longer; everything deduced is marked and, where the database gives a level, goes down to “Unreliable”.",
     "need_panel": "To analyse with imputation, download the imputation panel in Databases.",
     "imputing": "Deducing positions: chromosome {{done}} of {{total}}…",
@@ -4579,7 +4580,7 @@
     "mt_only_health": "Your file only has the mitochondria: only mitochondrial variants can appear here."
   },
   "family": {
-    "subtitle": "With the files of other people (your partner, your parents, siblings or other relatives): carriers of the same recessive diseases, your two copies separated, and the DNA each pair shares. Everything stays on this computer.",
+    "subtitle": "With the files of other people (your partner, your parents, siblings or other relatives): carriers of the same recessive diseases, your two copies separated, and the kinship and DNA each pair shares. Everything stays on this computer.",
     "you": "You",
     "someone": "Relative",
     "in": "{{n}} in {{d}} ({{pct}})",

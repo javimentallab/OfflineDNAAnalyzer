@@ -36,36 +36,14 @@ function inFolder(b: BaseView, folder: string): boolean {
 
 export default function BasesPage() {
   const { t, i18n } = useTranslation();
-  const { bases, checkUpdates, checkingUpdates, latest, reloadBases } = useApp();
+  const { bases, checkUpdates, checkingUpdates, latest, bulk, bulkErrors, runAll, stopAll } = useApp();
   const lng = i18n.language;
   // «Update all» and «Download all», one database after another (decided by the author, 25-nov).
   const all = visibleBases(bases, lng);
   const updates = all.filter((b) => hasUpdate(b, latest) && !b.busy && !b.background);
   const missing = all.filter((b) => !b.installed && !b.busy && !b.background);
-  const [bulk, setBulk] = React.useState<{ ids: string[]; i: number } | null>(null);
-  const [bulkErrors, setBulkErrors] = React.useState<string[]>([]);
   const [confirmAll, setConfirmAll] = React.useState(false);
-  const stop = React.useRef(false);
-  const runAll = async (ids: string[]) => {
-    stop.current = false;
-    setBulkErrors([]);
-    const errors: string[] = [];
-    for (let i = 0; i < ids.length && !stop.current; i++) {
-      setBulk({ ids, i });
-      try {
-        await api.installBase(ids[i]);
-      } catch (e) {
-        if (!(isUiError(e) && e.code === "cancelled")) errors.push(ids[i]);
-      }
-      await reloadBases();
-    }
-    setBulk(null);
-    setBulkErrors(errors);
-  };
-  const stopAll = async () => {
-    stop.current = true;
-    if (bulk) await api.cancelBase(bulk.ids[bulk.i]).catch(() => {});
-  };
+  const items = (list: BaseView[]) => list.map((b) => ({ id: b.source.id, from: b.installed?.version ?? null }));
   const gb = (mb: number) => formatNumber(Math.max(0.1, Math.round((mb / 1024) * 10) / 10), lng);
   const downloadMb = missing.reduce((s, b) => s + b.source.approx_download_mb, 0);
   const diskMb = missing.reduce((s, b) => s + b.source.approx_disk_mb, 0);
@@ -89,7 +67,7 @@ export default function BasesPage() {
             {checkingUpdates ? <Loader2 className="animate-spin" /> : <RefreshCw />} {t("bases.check")}
           </Button>
           {updates.length > 0 && (
-            <Button disabled={!!bulk} onClick={() => void runAll(updates.map((b) => b.source.id))}>
+            <Button disabled={!!bulk} onClick={() => void runAll(items(updates))}>
               <RefreshCw /> {t("bases.update_all", { n: updates.length })}
             </Button>
           )}
@@ -123,7 +101,7 @@ export default function BasesPage() {
               <Button
                 onClick={() => {
                   setConfirmAll(false);
-                  void runAll(missing.map((b) => b.source.id));
+                  void runAll(items(missing));
                 }}
               >
                 <Download /> {t("bases.download_all_confirm")}

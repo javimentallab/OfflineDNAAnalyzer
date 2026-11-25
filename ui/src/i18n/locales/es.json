@@ -1803,6 +1803,7 @@
     "choose_imputed_short": "Por qué usarlo: deduce posiciones que tu chip no leyó comparándolo con miles de genomas; acierta mucho con las variantes comunes y poco con las raras.",
     "analyse": "Analizar",
     "analyse_imputed": "Analizar con imputación",
+    "choose_imputed": "deduce además las posiciones que tu fichero no leyó. Tarda más; lo deducido va marcado y, donde la base da un nivel, baja a «Poco fiable».",
     "analyse_imputed_help": "Deduce además las posiciones que tu fichero no leyó. Tarda más; lo deducido va marcado y, donde la base da un nivel, baja a «Poco fiable».",
     "need_panel": "Para analizar con imputación, descarga el panel de imputación en Bases de datos.",
     "imputing": "Deduciendo posiciones: cromosoma {{done}} de {{total}}…",
@@ -4579,7 +4580,7 @@
     "mt_only_health": "Tu fichero solo tiene la mitocondria: aquí solo pueden salir variantes mitocondriales."
   },
   "family": {
-    "subtitle": "Con los ficheros de otras personas (tu pareja, tus padres, hermanos u otros familiares): portadores de las mismas enfermedades recesivas, tus dos copias separadas y el ADN que comparte cada par. Todo se queda en este ordenador.",
+    "subtitle": "Con los ficheros de otras personas (tu pareja, tus padres, hermanos u otros familiares): portadores de las mismas enfermedades recesivas, tus dos copias separadas, y el parentesco y el ADN que comparte cada par. Todo se queda en este ordenador.",
     "you": "Tú",
     "someone": "Familiar",
     "in": "{{n}} de cada {{d}} ({{pct}})",

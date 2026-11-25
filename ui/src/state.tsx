@@ -37,6 +37,12 @@ interface AppState {
   latest: Record<string, Latest>;
   checkingUpdates: boolean;
   checkUpdates: () => Promise<void>;
+  /// «Download all» / «Update all» running: the list and which one is going now.
+  bulk: { ids: string[]; i: number } | null;
+  bulkErrors: string[];
+  /// Each item with the version installed when it was asked for (null: not installed).
+  runAll: (items: { id: string; from: string | null }[]) => Promise<void>;
+  stopAll: () => Promise<void>;
   page: Page;
   setPage: (p: Page) => void;
   health: HealthReport | null;
@@ -158,7 +164,53 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const json = JSON.stringify(b);
     if (json === basesJson.current) return;
     basesJson.current = json;
+    basesRef.current = b;
     setBases(b);
+  }, []);
+  // «Download all» / «Update all»: kept here so that it survives leaving the Databases page and
+  // only one runs at a time (decided by the author, 25-nov).
+  const basesRef = React.useRef<BaseView[]>([]);
+  const [bulk, setBulk] = React.useState<{ ids: string[]; i: number } | null>(null);
+  const [bulkErrors, setBulkErrors] = React.useState<string[]>([]);
+  const bulkStop = React.useRef(false);
+  const bulkRunning = React.useRef(false);
+  const bulkCurrent = React.useRef<string | null>(null);
+  const runAll = React.useCallback(
+    async (items: { id: string; from: string | null }[]) => {
+      if (bulkRunning.current) return;
+      bulkRunning.current = true;
+      bulkStop.current = false;
+      setBulkErrors([]);
+      const ids = items.map((x) => x.id);
+      const errors: string[] = [];
+      try {
+        for (let i = 0; i < items.length && !bulkStop.current; i++) {
+          const { id, from } = items[i];
+          // Installed or updated meanwhile from its own card, or being fetched: leave it.
+          const now = basesRef.current.find((b) => b.source.id === id);
+          if (now && ((now.installed?.version ?? null) !== from || now.busy || now.background)) continue;
+          setBulk({ ids, i });
+          bulkCurrent.current = id;
+          try {
+            await api.installBase(id);
+          } catch (e) {
+            if (!(isUiError(e) && (e.code === "cancelled" || e.code === "busy"))) errors.push(id);
+          }
+          await reloadBases().catch(() => {});
+        }
+      } finally {
+        bulkRunning.current = false;
+        bulkCurrent.current = null;
+        setBulk(null);
+        setBulkErrors(errors);
+      }
+    },
+    [reloadBases],
+  );
+  const stopAll = React.useCallback(async () => {
+    bulkStop.current = true;
+    const id = bulkCurrent.current;
+    if (id) await api.cancelBase(id).catch(() => {});
   }, []);
   const checkUpdates = React.useCallback(async () => {
     setChecking(true);
@@ -407,6 +459,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     latest,
     checkingUpdates,
     checkUpdates,
+    bulk,
+    bulkErrors,
+    runAll,
+    stopAll,
     page,
     setPage,
     health,

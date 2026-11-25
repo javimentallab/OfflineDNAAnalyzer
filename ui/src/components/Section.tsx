@@ -270,7 +270,7 @@ export function SectionIntro({
             ) : (
               <>
                 <p>
-                  <span className="font-medium">{t("analysis.analyse_imputed")}:</span> {t("analysis.analyse_imputed_help")}{" "}
+                  <span className="font-medium">{t("analysis.analyse_imputed")}:</span> {t("analysis.choose_imputed")}{" "}
                   {!panelReady && <span className="text-muted-foreground">{t("analysis.need_panel")}</span>}
                 </p>
                 <ShortNote plain short={t("analysis.choose_imputed_short")} more={t("note.how")} detail={t("analysis.choose_imputed_why")} />
