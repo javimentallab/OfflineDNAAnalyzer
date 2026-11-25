@@ -3812,6 +3812,7 @@
       "doubtful_source": "One of its sources, the Indigenous Caribbeans, is marked \"doubtful\": a few dozen genomes from some islands that stand here for all the Indigenous people of the Americas.",
       "no_indigenous": "This model only makes sense with Indigenous American ancestry (at least 5 % from the Indigenous source): its European and African sources explain almost anyone, so its fitting means nothing.",
       "no_model_fits": "No mixture of these peoples fits your DNA (p < 0.01): the closest one is shown, only as a guide. Part of your ancestors probably comes from peoples not on the list or from later times.",
+      "no_mixture_fits": "No mixture of several peoples fits your DNA; only this people fits, so it is what is shown.",
       "other_models_fit": "Other mixtures with the same number of peoples also fit: the most alike peoples can stand in for each other."
     },
     "outlier": "Outlier",

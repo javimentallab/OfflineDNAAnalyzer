@@ -8,10 +8,12 @@
 //! qpAdm performs with it): for each part of the world (`AREAS`) a list of candidate peoples; every combination of one to
 //! three of them is fitted as your sources, and the candidates left out of a combination join
 //! the outgroups, so a model with the wrong peoples is rejected by the right ones. The model
-//! kept is the simplest one that is not rejected (p ≥ 0.01 and every share between 0 and 1);
-//! among those with the same number of peoples, the one with the highest p. Four peoples are
-//! only tried when no model of up to three fits. When none fits, the one that comes closest
-//! (highest p with shares between 0 and 1) is shown as Poco fiable, saying so.
+//! kept is always a mixture when one fits (decided by the author, 25-nov: people expect a mix,
+//! as in other services): the mixture of the fewest peoples, two or else three, that is not
+//! rejected (p ≥ 0.01) and gives each people at least `MIN_SHARE`; among those, the one with
+//! the highest p. Only when no mixture fits is a single people shown (saying so), and four
+//! peoples are only tried when no model of up to three fits. When none fits, the one that comes
+//! closest (highest p with shares between 0 and 1) is shown as Poco fiable, saying so.
 //!
 //! The fixed outgroups of each part of the world are those of this section's published model
 //! for it (`models`, where each list is explained with its paper): in Europe the ancient
@@ -62,6 +64,8 @@ pub const MAX_SOURCES: usize = 4;
 pub const USUAL_SOURCES: usize = 3;
 /// A model fits from this p-value up (as in Harney et al. 2021 and the papers that use it).
 pub const FITS: f64 = 0.01;
+/// Least share of each people for a model to count as a mixture.
+pub const MIN_SHARE: f64 = 0.05;
 /// Other models listed with the one kept.
 const ALTERNATIVES: usize = 5;
 /// Widening of the zone of a people around its sites, in degrees.
@@ -793,6 +797,10 @@ impl Tried {
     fn fits(&self) -> bool {
         self.feasible() && self.fit.p >= FITS
     }
+    /// Fits, and is a mixture of two or more peoples with a real share each.
+    fn mix(&self) -> bool {
+        self.fits() && self.src.len() >= 2 && self.fit.weights.iter().all(|&w| w >= MIN_SHARE)
+    }
     fn parts(&self, keys: &[&str]) -> Vec<PeopleShare> {
         let mut v: Vec<PeopleShare> = self
             .src
@@ -852,9 +860,10 @@ pub fn fit_area(input: &AreaInput, calls: &Calls, block: &[u32], cancelled: &(dy
     let base: Vec<usize> = (c..groups.len()).collect();
 
     let mut all: Vec<Tried> = Vec::new();
-    let mut kept: Option<(usize, usize)> = None; // (first index in `all` of its size, size)
+    // Size of the mixtures kept: the fewest peoples (two or more) with a mixture that fits.
+    let mut kept: Option<usize> = None;
     for k in 1..=MAX_SOURCES.min(c) {
-        if k > USUAL_SOURCES && kept.is_some() {
+        if k > USUAL_SOURCES && all.iter().any(Tried::fits) {
             break;
         }
         let from = all.len();
@@ -869,15 +878,17 @@ pub fn fit_area(input: &AreaInput, calls: &Calls, block: &[u32], cancelled: &(dy
                 all.push(Tried { src, fit });
             }
         }
-        if all[from..].iter().any(Tried::fits) {
-            kept = Some((from, k));
+        if all[from..].iter().any(Tried::mix) {
+            kept = Some(k);
             break;
         }
     }
     let by_p = |a: &&Tried, b: &&Tried| b.fit.p.total_cmp(&a.fit.p);
-    let chosen: Option<&Tried> = match kept {
-        Some((from, _)) => {
-            let mut ok: Vec<&Tried> = all[from..].iter().filter(|t| t.fits()).collect();
+    // Without a mixture that fits, the simplest model that fits (one people, as a rule).
+    let single = kept.is_none().then(|| all.iter().filter(|t| t.fits()).map(|t| t.src.len()).min()).flatten();
+    let chosen: Option<&Tried> = match kept.or(single) {
+        Some(k) => {
+            let mut ok: Vec<&Tried> = all.iter().filter(|t| t.src.len() == k && if kept.is_some() { t.mix() } else { t.fits() }).collect();
             ok.sort_by(by_p);
             out.fitting = ok.len() as u32;
             out.alternatives = ok.iter().skip(1).take(ALTERNATIVES).map(|t| PeopleAlt { parts: t.parts(&keys), p_value: t.fit.p }).collect();
@@ -894,9 +905,12 @@ pub fn fit_area(input: &AreaInput, calls: &Calls, block: &[u32], cancelled: &(dy
         return out;
     };
     let (reliability, mut reasons) = judge_model(gram.snps as u32, gram.imputed as u32, &t.fit.se, t.fit.p, false);
-    if kept.is_none() {
+    if kept.is_none() && single.is_none() {
         reasons.insert(0, "no_model_fits".into());
-    } else if !out.alternatives.is_empty() {
+    } else if kept.is_none() {
+        reasons.insert(0, "no_mixture_fits".into());
+    }
+    if (kept.is_some() || single.is_some()) && !out.alternatives.is_empty() {
         reasons.push("other_models_fit".into());
     }
     out.parts = t.parts(&keys);
@@ -1074,9 +1088,14 @@ mod tests {
             right: right.iter().enumerate().map(|(i, p)| (format!("R{i}"), p)).collect(),
         };
         let f = fit_area(&input, &calls, &block, &|| false);
-        assert_eq!(f.parts.iter().map(|p| p.key.as_str()).collect::<Vec<_>>(), vec!["b"], "{f:?}");
+        assert_eq!(f.parts[0].key, "b", "{f:?}");
         assert!(f.p_value.unwrap() >= FITS, "{f:?}");
-        assert_eq!(f.tried, 4, "one people fits: no pairs are tried");
+        if f.parts.len() == 1 {
+            assert_eq!(f.reasons[0], "no_mixture_fits", "{f:?}");
+        } else {
+            assert!(f.parts.iter().all(|p| p.share >= MIN_SHARE), "{f:?}");
+        }
+        assert!(f.tried > 4, "pairs are always tried");
         assert_eq!(f.missing, vec!["e".to_string()]);
         assert!(f.snps as usize == n && f.blocks >= 10);
         // Without its people, nothing of one people fits and pairs are tried.

@@ -3812,6 +3812,7 @@
       "doubtful_source": "Una de sus fuentes, los indígenas del Caribe, está marcada «con dudas»: son pocas decenas de genomas de unas islas que aquí representan a todos los indígenas de América.",
       "no_indigenous": "Este modelo solo tiene sentido con ascendencia indígena de América (al menos un 5 % de la fuente indígena): sus fuentes europea y africana explican a casi cualquiera, así que el que encaje no significa nada.",
       "no_model_fits": "Ninguna mezcla de estos pueblos encaja con tu ADN (p < 0,01): se muestra la que más se acerca, solo como orientación. Seguramente parte de tus antepasados viene de pueblos que no están en la lista o de épocas posteriores.",
+      "no_mixture_fits": "Ninguna mezcla de varios pueblos encaja con tu ADN; solo encaja este pueblo, que es lo que se muestra.",
       "other_models_fit": "Otras mezclas con el mismo número de pueblos también encajan: los pueblos más parecidos entre sí pueden intercambiarse."
     },
     "outlier": "Atípico",
