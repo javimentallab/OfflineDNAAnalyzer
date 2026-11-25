@@ -6,7 +6,7 @@ import { Download, ExternalLink, FolderInput, FolderOpen, Link2, Loader2, Refres
 import { api, isUiError, type BaseView } from "@/lib/api";
 import { cn, formatBytes, formatNumber } from "@/lib/utils";
 import { hasUpdate, useApp } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Progress, Tip } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Dialog, Progress, Tip } from "@/components/ui";
 
 /// Translation keys shared by the sources of the same family (clinvar_grch37 -> clinvar).
 export function family(id: string): string {
@@ -36,7 +36,39 @@ function inFolder(b: BaseView, folder: string): boolean {
 
 export default function BasesPage() {
   const { t, i18n } = useTranslation();
-  const { bases, checkUpdates, checkingUpdates, latest } = useApp();
+  const { bases, checkUpdates, checkingUpdates, latest, reloadBases } = useApp();
+  const lng = i18n.language;
+  // «Update all» and «Download all», one database after another (decided by the author, 25-nov).
+  const all = visibleBases(bases, lng);
+  const updates = all.filter((b) => hasUpdate(b, latest) && !b.busy && !b.background);
+  const missing = all.filter((b) => !b.installed && !b.busy && !b.background);
+  const [bulk, setBulk] = React.useState<{ ids: string[]; i: number } | null>(null);
+  const [bulkErrors, setBulkErrors] = React.useState<string[]>([]);
+  const [confirmAll, setConfirmAll] = React.useState(false);
+  const stop = React.useRef(false);
+  const runAll = async (ids: string[]) => {
+    stop.current = false;
+    setBulkErrors([]);
+    const errors: string[] = [];
+    for (let i = 0; i < ids.length && !stop.current; i++) {
+      setBulk({ ids, i });
+      try {
+        await api.installBase(ids[i]);
+      } catch (e) {
+        if (!(isUiError(e) && e.code === "cancelled")) errors.push(ids[i]);
+      }
+      await reloadBases();
+    }
+    setBulk(null);
+    setBulkErrors(errors);
+  };
+  const stopAll = async () => {
+    stop.current = true;
+    if (bulk) await api.cancelBase(bulk.ids[bulk.i]).catch(() => {});
+  };
+  const gb = (mb: number) => formatNumber(Math.max(0.1, Math.round((mb / 1024) * 10) / 10), lng);
+  const downloadMb = missing.reduce((s, b) => s + b.source.approx_download_mb, 0);
+  const diskMb = missing.reduce((s, b) => s + b.source.approx_disk_mb, 0);
   // Folders selected; none means "All".
   const [selected, setSelected] = React.useState<string[]>([]);
   const toggle = (f: string) => setSelected((s) => (s.includes(f) ? s.filter((x) => x !== f) : FOLDERS.filter((x) => x === f || s.includes(x))));
@@ -49,10 +81,56 @@ export default function BasesPage() {
           <h1 className="text-2xl font-semibold">{t("bases.title")}</h1>
           <p className="max-w-3xl text-muted-foreground">{t("bases.subtitle")}</p>
         </div>
-        <Button variant="outline" onClick={() => void checkUpdates().catch(() => {})} disabled={checkingUpdates}>
-          {checkingUpdates ? <Loader2 className="animate-spin" /> : <RefreshCw />} {t("bases.check")}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" onClick={() => void checkUpdates().catch(() => {})} disabled={checkingUpdates}>
+            {checkingUpdates ? <Loader2 className="animate-spin" /> : <RefreshCw />} {t("bases.check")}
+          </Button>
+          {updates.length > 0 && (
+            <Button disabled={!!bulk} onClick={() => void runAll(updates.map((b) => b.source.id))}>
+              <RefreshCw /> {t("bases.update_all", { n: updates.length })}
+            </Button>
+          )}
+          {missing.length > 0 && (
+            <Button variant="outline" disabled={!!bulk} onClick={() => setConfirmAll(true)}>
+              <Download /> {t("bases.download_all", { n: missing.length })}
+            </Button>
+          )}
+        </div>
       </div>
+      {bulk && (
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border p-3 text-sm">
+          <Loader2 className="size-4 animate-spin" />
+          <span>{t("bases.bulk_progress", { n: bulk.i + 1, total: bulk.ids.length, name: t(`base_name.${bulk.ids[bulk.i]}`) })}</span>
+          <Button variant="ghost" size="sm" onClick={() => void stopAll()}>
+            <X /> {t("bases.bulk_stop")}
+          </Button>
+        </div>
+      )}
+      {bulkErrors.length > 0 && <p className="text-sm text-destructive">{t("bases.bulk_errors", { list: bulkErrors.map((id) => t(`base_name.${id}`)).join(", ") })}</p>}
+      {confirmAll && (
+        <Dialog
+          open
+          onOpenChange={(o) => !o && setConfirmAll(false)}
+          title={t("bases.download_all_title")}
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setConfirmAll(false)}>
+                {t("vault.cancel")}
+              </Button>
+              <Button
+                onClick={() => {
+                  setConfirmAll(false);
+                  void runAll(missing.map((b) => b.source.id));
+                }}
+              >
+                <Download /> {t("bases.download_all_confirm")}
+              </Button>
+            </>
+          }
+        >
+          <p>{t("bases.download_all_body", { n: missing.length, download: gb(downloadMb), disk: gb(diskMb) })}</p>
+        </Dialog>
+      )}
       {Object.keys(latest).length > 0 && !checkingUpdates && <p className="text-sm text-muted-foreground">{t("bases.checked")}</p>}
       <div className="flex flex-wrap gap-1 border-b">
         {["all", ...FOLDERS].map((s) => {

@@ -135,6 +135,14 @@
     "Unknown": "Unknown"
   },
   "bases": {
+    "update_all": "Update all ({{n}})",
+    "download_all": "Download all ({{n}})",
+    "download_all_title": "Download all the missing databases?",
+    "download_all_body": "{{n}} databases: about {{download}} GB to download and {{disk}} GB on disk. They are downloaded one after another and you can stop whenever you want.",
+    "download_all_confirm": "Download all",
+    "bulk_progress": "Downloading {{n}} of {{total}}: {{name}}…",
+    "bulk_stop": "Stop",
+    "bulk_errors": "Could not download: {{list}}. You can try again from its card.",
     "title": "Databases",
     "subtitle": "Each analysis uses public databases. They are downloaded from their original sources only when you want them, and processed on this computer.",
     "check": "Check for new versions",
@@ -215,6 +223,7 @@
     "imgt_hla": "The sequences of every named allele of the HLA genes. The program keeps the exons that tell the alleles apart (2 and 3 of HLA-A, -B and -C; 2 of HLA-DRB1, -DQA1 and -DQB1) so that it can type your HLA from the reads of a whole genome. It is one alignment per gene, about 80 MB in all, and it is only read on this computer."
   },
   "settings": {
+    "check_manual": "New versions are only looked for when you click “Check for new versions” in Databases, and only downloaded when you ask.",
     "title": "Settings",
     "language": "Language",
     "system_language": "Same as the system",

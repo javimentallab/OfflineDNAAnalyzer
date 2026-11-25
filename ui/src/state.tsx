@@ -350,7 +350,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         restored.current = true;
       }
       await reloadBases();
-      if (s.check_updates_on_start && s.notice_accepted) void checkUpdates().catch(() => {});
+      // New versions are looked for only when the person asks (decided by the author, 25-nov).
     })();
     const un = api.onBaseProgress((p) => {
       setProgress((old) => ({ ...old, [p.id]: p }));

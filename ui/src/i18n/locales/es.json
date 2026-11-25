@@ -135,6 +135,14 @@
     "Unknown": "Desconocido"
   },
   "bases": {
+    "update_all": "Actualizar todas ({{n}})",
+    "download_all": "Descargar todas ({{n}})",
+    "download_all_title": "¿Descargar todas las bases que faltan?",
+    "download_all_body": "Son {{n}} bases: unos {{download}} GB de descarga y {{disk}} GB en disco. Se descargan una detrás de otra y puedes detenerlo cuando quieras.",
+    "download_all_confirm": "Descargar todas",
+    "bulk_progress": "Descargando {{n}} de {{total}}: {{name}}…",
+    "bulk_stop": "Detener",
+    "bulk_errors": "No se pudieron descargar: {{list}}. Puedes intentarlo otra vez desde su tarjeta.",
     "title": "Bases de datos",
     "subtitle": "Cada análisis usa bases de datos públicas. Se descargan de sus fuentes originales solo cuando las quieres y se procesan en este ordenador.",
     "check": "Buscar versiones nuevas",
@@ -215,6 +223,7 @@
     "imgt_hla": "Las secuencias de todos los alelos con nombre de los genes HLA. El programa se queda con los exones que distinguen unos alelos de otros (el 2 y el 3 de HLA-A, -B y -C; el 2 de HLA-DRB1, -DQA1 y -DQB1) para poder tipar tu HLA con las lecturas de un genoma completo. Es un alineamiento por gen, unos 80 MB en total, y solo se lee en este ordenador."
   },
   "settings": {
+    "check_manual": "Las versiones nuevas solo se buscan cuando pulsas «Buscar versiones nuevas» en Bases de datos, y solo se descargan cuando tú lo pides.",
     "title": "Ajustes",
     "language": "Idioma",
     "system_language": "El del sistema",

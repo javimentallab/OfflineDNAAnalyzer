@@ -6,7 +6,7 @@ import { FolderOpen, Loader2 } from "lucide-react";
 import i18n, { available } from "@/i18n";
 import { api, isUiError } from "@/lib/api";
 import { useApp } from "@/state";
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Select, Switch } from "@/components/ui";
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Select } from "@/components/ui";
 import { NoticeText } from "@/components/Notice";
 
 export default function SettingsPage() {
@@ -92,16 +92,8 @@ export default function SettingsPage() {
           <CardDescription>{t("settings.network_desc")}</CardDescription>
         </CardHeader>
         <CardContent>
-          <label className="flex items-center gap-3 text-sm">
-            <Switch
-              checked={settings.check_updates_on_start}
-              onCheckedChange={async (v) => {
-                await api.setCheckUpdates(v);
-                await reloadSettings();
-              }}
-            />
-            {t("settings.check_on_start")}
-          </label>
+          {/* Nothing is looked for or downloaded on its own (decided by the author, 25-nov). */}
+          <p className="text-sm text-muted-foreground">{t("settings.check_manual")}</p>
         </CardContent>
       </Card>
       <Card>
