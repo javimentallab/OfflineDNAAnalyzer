@@ -2183,7 +2183,7 @@
     "liftover": "places your file on GRCh37, the build of the scores and of the panel."
   },
   "extras": {
-    "subtitle": "Consanguinity, sex chromosomes, kinship with a relative's file, what imputation adds and what changed for you in ClinVar. Everything is computed on your computer.",
+    "subtitle": "Consanguinity, sex chromosomes, what imputation adds and what changed for you in ClinVar. Everything is computed on your computer.",
     "search": "Search chromosome, gene or disease",
     "ideogram": "Chromosomes with the stretches marked",
     "chrom": "Chromosome {{chrom}}",
@@ -4582,7 +4582,7 @@
     "tab": {
       "carriers": "Carriers in a couple",
       "phase": "Your two copies",
-      "shared": "Shared DNA",
+      "shared": "Kinship and shared DNA",
       "triangles": "Triangulation"
     },
     "intro": {
@@ -4606,7 +4606,7 @@
     },
     "files": {
       "title": "Other people's files",
-      "explain": "Add the file of your partner, your parents, siblings or other relatives, and say who each one is. The same files are used by the kinship tab of Extras.",
+      "explain": "Add the file of your partner, your parents, siblings or other relatives, and say who each one is.",
       "none": "No file loaded yet.",
       "pick": "Another person's DNA file",
       "name": "Name",

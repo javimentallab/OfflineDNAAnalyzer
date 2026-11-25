@@ -53,8 +53,9 @@ const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
   { key: "history", icon: History, page: "history" },
   { key: "archaic", icon: Footprints, page: "archaic" },
   { key: "haplogroups", icon: Users, page: "haplogroups" },
-  { key: "extras", icon: FlaskConical, page: "extras" },
+  // «Extras» last (decided by the author, 25-nov).
   { key: "family", icon: HeartHandshake, page: "family" },
+  { key: "extras", icon: FlaskConical, page: "extras" },
 ];
 
 export default function App() {

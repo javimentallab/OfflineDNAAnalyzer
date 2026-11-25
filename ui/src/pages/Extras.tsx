@@ -1,19 +1,13 @@
-// Extras: consanguinity (runs of homozygosity), sex chromosomes, kinship with a relative's
-// file, what the imputation adds and what changed with the last ClinVar update. Same
+// Extras: consanguinity (runs of homozygosity), sex chromosomes, what the imputation adds and what changed with the last ClinVar update. Same
 // skeleton as Health: one tab per analysis, inside it the reliability sub-tabs.
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { open as openDialog } from "@tauri-apps/plugin-dialog";
-import { FileUp, Loader2, Sparkles, X } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import {
-  api,
-  isUiError,
   type ClinvarChange,
   type ClinvarClass,
   type ExtrasReport,
-  type IbdSegment,
   type ImputationChrom,
-  type KinshipReport,
   type Reliability,
   type RohReport,
   type RohTract,
@@ -21,7 +15,6 @@ import {
   type SexReport,
 } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
-import { familyApi } from "@/lib/familyApi";
 import { useApp } from "@/state";
 import { Badge, Button, Card, CardContent, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
@@ -31,23 +24,9 @@ import { Ideogram, type IdeogramMark } from "@/components/Ideogram";
 import { BaseCard, family } from "@/pages/Bases";
 
 const REL = ["good", "fair", "poor"] as const;
-const TABS = ["roh", "sex", "kinship", "imputation", "clinvar"] as const;
+// Kinship lives in «Familia y pareja» only (its «ADN compartido» tab), decided by the author on 25-nov.
+const TABS = ["roh", "sex", "imputation", "clinvar"] as const;
 type Tab = (typeof TABS)[number];
-
-/// Average shared cM for each relationship (Shared cM Project, Bettinger 2020), to give a
-/// sense of scale next to the estimate.
-const AVERAGE_CM: Record<string, number> = {
-  parent_child: 3485,
-  full_siblings: 2613,
-  second_degree: 1750,
-  third_degree: 866,
-  meioses5: 433,
-  meioses6: 229,
-  meioses7: 122,
-  meioses8: 73,
-  meioses9: 48,
-  meioses10: 35,
-};
 
 /// Label/value pairs in the same grid as the result cards.
 export function Facts({ items }: { items: [string, React.ReactNode][] }) {
@@ -177,9 +156,6 @@ export default function ExtrasPage() {
             <TabsContent value="sex" className="space-y-3">
               <SexTab s={extras.sex} textOk={textOk} />
             </TabsContent>
-            <TabsContent value="kinship" className="space-y-3">
-              <KinshipTab extras={extras} chromOk={chromOk} />
-            </TabsContent>
             <TabsContent value="imputation" className="space-y-3">
               <ImputationTab extras={extras} chromOk={chromOk} onImpute={() => analyse("imputed")} panelReady={panelReady} busy={busy} />
             </TabsContent>
@@ -197,7 +173,6 @@ export default function ExtrasPage() {
               {!extras.roh.lod_available && <p>{t("extras.cov.no_lod")}</p>}
               <p>{t("extras.cov.read_only")}</p>
               <p>{t("extras.cov.sex_limits")}</p>
-              <p>{t("extras.cov.kinship_limits")}</p>
               <p>{t("extras.cov.clinvar_limits")}</p>
               <p className="font-medium">{t("extras.cov.not_diagnosis")}</p>
             </CardContent>
@@ -389,213 +364,6 @@ function SexCard({ f, s }: { f: SexFinding; s: SexReport }) {
   );
 }
 
-// ---------- Kinship ----------
-
-function KinshipTab({ extras, chromOk }: { extras: ExtrasReport; chromOk: (c: string) => boolean }) {
-  const { t, i18n } = useTranslation();
-  const lng = i18n.language;
-  const { setExtras, relative, setRelative, familyFiles, setFamilyFiles } = useApp();
-  const [busy, setBusy] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
-  // One list of other people's files, shared with Family and partner.
-  const syncFamily = async () => {
-    const now = await familyApi.list().catch(() => null);
-    if (now) setFamilyFiles([...now, ...familyFiles.filter((f) => f.missing && !now.some((x) => x.id === f.id))]);
-  };
-  const compareWith = async (id: number) => {
-    setBusy(true);
-    setError(null);
-    try {
-      const r = await familyApi.compareRelative(id);
-      setRelative(r.file_name);
-      setExtras({ ...extras, kinship: r.kinship });
-    } catch (e) {
-      setError(isUiError(e) ? t(`error.${e.code}`, { defaultValue: e.detail }) : String(e));
-    } finally {
-      setBusy(false);
-    }
-  };
-  const loaded = familyFiles.filter((f) => !f.missing);
-  const choices = loaded.length > 0 && (
-    <div className="no-print flex flex-wrap items-center gap-2 text-sm">
-      <span className="text-muted-foreground">{t("extras.kin.loaded")}</span>
-      {loaded.map((f) => (
-        <Button key={f.id} variant={relative === f.file_name ? "default" : "outline"} size="sm" disabled={busy} onClick={() => void compareWith(f.id)}>
-          {f.label}
-        </Button>
-      ))}
-    </div>
-  );
-  const pick = async () => {
-    const path = await openDialog({
-      multiple: false,
-      directory: false,
-      title: t("extras.kin.pick"),
-      filters: [
-        { name: t("home.dna_files"), extensions: ["txt", "csv", "tsv", "vcf", "gz", "zip"] },
-        { name: "*", extensions: ["*"] },
-      ],
-    });
-    if (typeof path !== "string") return;
-    setBusy(true);
-    setError(null);
-    try {
-      const r = await api.openRelative(path);
-      setRelative(r.file_name);
-      setExtras({ ...extras, kinship: r.kinship });
-      await syncFamily();
-    } catch (e) {
-      setError(isUiError(e) ? t(`error.${e.code}`, { defaultValue: e.detail }) : String(e));
-    } finally {
-      setBusy(false);
-    }
-  };
-  const forget = async () => {
-    await api.closeRelative();
-    setRelative(null);
-    setExtras({ ...extras, kinship: null });
-    await syncFamily();
-  };
-  const k = extras.kinship;
-  return (
-    <>
-      <Offer id="genetic_map" text={t("extras.need_map")} />
-      {!k ? (
-        <Card className="no-print">
-          <CardContent className="flex flex-col items-start gap-3 p-6 text-sm">
-            <p>{t("extras.kin.explain")}</p>
-            <p className="text-muted-foreground">{t("extras.kin.private")}</p>
-            <Button disabled={busy} onClick={() => void pick()}>
-              {busy ? <Loader2 className="animate-spin" /> : <FileUp />} {t("extras.kin.open")}
-            </Button>
-            {choices}
-            {busy && <p className="text-muted-foreground">{t("extras.kin.comparing")}</p>}
-            {error && <p className="text-destructive">{error}</p>}
-          </CardContent>
-        </Card>
-      ) : (
-        <>
-          {choices}
-          <div className="no-print flex flex-wrap items-center gap-2 text-sm">
-            <span>{t("extras.kin.compared_with", { file: relative ?? t("extras.kin.relative") })}</span>
-            <Button variant="outline" size="sm" disabled={busy} onClick={() => void pick()}>
-              {busy ? <Loader2 className="animate-spin" /> : <FileUp />} {t("extras.kin.other")}
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => void forget()}>
-              <X /> {t("extras.kin.forget")}
-            </Button>
-            {error && <span className="text-destructive">{error}</span>}
-          </div>
-          <KinshipResults k={k} chromOk={chromOk} lng={lng} />
-        </>
-      )}
-    </>
-  );
-}
-
-function KinshipResults({ k, chromOk, lng }: { k: KinshipReport; chromOk: (c: string) => boolean; lng: string }) {
-  const { t } = useTranslation();
-  const segments = k.segments.filter((s) => chromOk(s.chrom));
-  type Item = { relationship: true } | IbdSegment;
-  const items: Item[] = [{ relationship: true as const }, ...segments];
-  const marks: IdeogramMark[] = segments.map((s) => ({
-    chrom: s.chrom_index,
-    start: s.start,
-    end: s.end,
-    reliability: s.reliability,
-    inner: s.kind === "full",
-    title: `${t("extras.chrom", { chrom: s.chrom })} · ${cm(s.length_cm, lng)} cM · ${t(`extras.kin.kind.${s.kind}`)} · ${t(`reliability.${s.reliability}`)}`,
-  }));
-  return (
-    <>
-      <Card>
-        <CardContent className="space-y-2 p-5 text-sm">
-          <p>{t("extras.kin.summary", { total: cm(k.total_cm, lng), n: k.count, longest: cm(k.longest_cm, lng) })}</p>
-          <Ideogram marks={marks} />
-          <p className="text-xs text-muted-foreground">{t("extras.kin.ideogram_note")}</p>
-        </CardContent>
-      </Card>
-      <ReliabilityTabs
-        items={items}
-        rel={(x) => ("relationship" in x ? k.reliability : x.reliability)}
-        render={(x) => ("relationship" in x ? <RelationshipCard key="rel" k={k} /> : <SegmentCard key={`${x.kind}-${x.chrom}-${x.start}`} s={x} />)}
-        intro={(rel) => t(`tip.rel.kin.${rel}`)}
-      />
-    </>
-  );
-}
-
-function RelationshipCard({ k }: { k: KinshipReport }) {
-  const { t, i18n } = useTranslation();
-  const lng = i18n.language;
-  const avg = AVERAGE_CM[k.relationship];
-  return (
-    <ResultCard
-      title={t(`extras.rel.${k.relationship}`)}
-      badges={
-        <>
-          <ReliabilityBadge r={k.reliability} />
-          <Badge variant="secondary">{t("extras.kin.estimate_tag")}</Badge>
-        </>
-      }
-      headline={t(`extras.rel_text.${k.relationship}`)}
-      rows={[]}
-      details={
-        <>
-          <Facts
-            items={[
-              [t("extras.kin.total"), t("extras.kin.total_value", { cm: cm(k.total_cm, lng), n: k.count })],
-              [t("extras.kin.longest"), `${cm(k.longest_cm, lng)} cM`],
-              [t("extras.kin.full"), `${cm(k.full_cm, lng)} cM`],
-              [t("extras.kin.coefficient"), new Intl.NumberFormat(lng, { maximumFractionDigits: 3 }).format(k.kinship)],
-              [t("extras.kin.ibs0"), formatPercent(k.ibs0, lng, 2)],
-              [t("extras.kin.markers"), formatNumber(k.markers, lng)],
-              [t("extras.kin.average"), avg ? `${formatNumber(avg, lng)} cM` : "—"],
-            ]}
-          />
-          {k.alternatives.length > 0 && (
-            <p className="text-xs">
-              <span className="font-medium">{t("extras.kin.alternatives")}:</span> {k.alternatives.map((a) => t(`extras.rel.${a}`)).join(" · ")}
-            </p>
-          )}
-          <Reasons list={k.reasons} prefix="extras.kin_reason" />
-          <p className="text-xs text-muted-foreground">{t("extras.kin.methods")}</p>
-        </>
-      }
-    />
-  );
-}
-
-function SegmentCard({ s }: { s: IbdSegment }) {
-  const { t, i18n } = useTranslation();
-  const lng = i18n.language;
-  return (
-    <ResultCard
-      title={t("extras.chrom", { chrom: s.chrom })}
-      badges={
-        <>
-          <ReliabilityBadge r={s.reliability} />
-          <Badge variant="secondary">{t(`extras.kin.kind.${s.kind}`)}</Badge>
-        </>
-      }
-      subtitle={<span className="font-mono text-xs">{place(s.chrom, s.start, s.end, lng)}</span>}
-      headline={t(`extras.kin.segment_${s.kind}`, { cm: cm(s.length_cm, lng), mb: cm(s.length_mb, lng) })}
-      rows={[]}
-      details={
-        <>
-          <Facts
-            items={[
-              [t("extras.kin.markers"), formatNumber(s.markers, lng)],
-              [t("extras.kin.informative"), s.informative === null ? "—" : formatNumber(s.informative, lng)],
-            ]}
-          />
-          <Reasons list={s.reasons} prefix="extras.seg_reason" />
-        </>
-      }
-    />
-  );
-}
-
 // ---------- Imputation ----------
 
 function ImputationTab({ extras, chromOk, onImpute, panelReady, busy }: { extras: ExtrasReport; chromOk: (c: string) => boolean; onImpute: () => void; panelReady: boolean; busy: boolean }) {
@@ -769,7 +537,6 @@ function ExtrasPrint({ extras }: { extras: ExtrasReport }) {
       );
     });
   const r = extras.roh;
-  const k = extras.kinship;
   const im = extras.imputation;
   const cv = extras.clinvar;
   return (
@@ -786,20 +553,6 @@ function ExtrasPrint({ extras }: { extras: ExtrasReport }) {
         </>,
       )}
       {section(t("extras.tab.sex"), t("extras.intro.sex"), levels(extras.sex.findings, (f) => f.reliability, (f) => <SexCard key={f.kind} f={f} s={extras.sex} />))}
-      {section(
-        t("extras.tab.kinship"),
-        t("extras.intro.kinship"),
-        k ? (
-          <>
-            <Ideogram marks={k.segments.map((s) => ({ chrom: s.chrom_index, start: s.start, end: s.end, reliability: s.reliability, inner: s.kind === "full", title: "" }))} />
-            {levels<{ relationship: true } | IbdSegment>([{ relationship: true }, ...k.segments], (x) => ("relationship" in x ? k.reliability : x.reliability), (x) =>
-              "relationship" in x ? <RelationshipCard key="r" k={k} /> : <SegmentCard key={`${x.kind}-${x.chrom}-${x.start}`} s={x} />,
-            )}
-          </>
-        ) : (
-          <p className="text-sm text-muted-foreground">{t("extras.kin.none_printed")}</p>
-        ),
-      )}
       {section(
         t("extras.tab.imputation"),
         t("extras.intro.imputation"),

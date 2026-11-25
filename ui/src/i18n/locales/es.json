@@ -2183,7 +2183,7 @@
     "liftover": "sitúa tu fichero en GRCh37, el genoma de referencia de las puntuaciones y del panel."
   },
   "extras": {
-    "subtitle": "Consanguinidad, cromosomas sexuales, parentesco con el fichero de un familiar, lo que aporta la imputación y lo que ha cambiado para ti en ClinVar. Todo se calcula en tu equipo.",
+    "subtitle": "Consanguinidad, cromosomas sexuales, lo que aporta la imputación y lo que ha cambiado para ti en ClinVar. Todo se calcula en tu equipo.",
     "search": "Buscar cromosoma, gen o enfermedad",
     "ideogram": "Cromosomas con los tramos marcados",
     "chrom": "Cromosoma {{chrom}}",
@@ -4582,7 +4582,7 @@
     "tab": {
       "carriers": "Portadores en pareja",
       "phase": "Tus dos copias",
-      "shared": "ADN compartido",
+      "shared": "Parentesco y ADN compartido",
       "triangles": "Triangulación"
     },
     "intro": {
@@ -4606,7 +4606,7 @@
     },
     "files": {
       "title": "Ficheros de otras personas",
-      "explain": "Añade el fichero de tu pareja, de tus padres, hermanos u otros familiares, y di quién es cada uno. La pestaña de parentesco de Extras usa estos mismos ficheros.",
+      "explain": "Añade el fichero de tu pareja, de tus padres, hermanos u otros familiares, y di quién es cada uno.",
       "none": "Todavía no hay ningún fichero cargado.",
       "pick": "Fichero de ADN de otra persona",
       "name": "Nombre",
