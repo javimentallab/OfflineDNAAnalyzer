@@ -4,6 +4,8 @@
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
 :root {
+  /* Native scrollbars and form controls follow the theme (they were light on the dark one). */
+  color-scheme: light dark;
   --radius: 0.65rem;
   --background: oklch(0.985 0.004 200);
   --foreground: oklch(0.21 0.03 220);
