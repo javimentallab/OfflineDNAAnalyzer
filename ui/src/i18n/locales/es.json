@@ -1136,8 +1136,8 @@
     },
     "reference_region": {
       "title": "Región de referencia",
-      "body": "Algunos apartados te comparan con lugares del mundo. Para no enseñarlo todo a la vez, destacan una región de referencia: una de las 21 en que el programa divide el mundo (sur de Asia, África oriental, islas británicas…).\n\nSale de tu Ascendencia actual: el programa suma la parte de tu genoma que se parece a las poblaciones de cada región y elige la que más suma. Es solo un punto de partida: con el selector puedes elegir otra región o «Todo el mundo», y los resultados cambian sin volver a analizar.\n\nLa región de referencia no dice de dónde eres ni de dónde eran tus antepasados: es la región que más se parece a tu ADN entre las poblaciones de referencia que hay.",
-      "example": "«Región de referencia», arriba de los resultados de Tus rasgos en la historia."
+      "body": "Algunos apartados te comparan con lugares del mundo. Por defecto se ve todo el mundo por igual; con el selector que hay debajo del globo puedes destacar una región de referencia: una de las 21 en que el programa divide el mundo (sur de Asia, África oriental, islas británicas…). Los resultados cambian sin volver a analizar.\n\nEn la lista sale marcada la región de tu Ascendencia actual: el programa suma la parte de tu genoma que se parece a las poblaciones de cada región y marca la que más suma. Pasa el ratón por cada región para ver qué significa.\n\nLa región marcada no dice de dónde eres ni de dónde eran tus antepasados: es la que más se parece a tu ADN entre las poblaciones de referencia que hay.",
+      "example": "«Región de referencia», debajo del globo de Tus rasgos en la historia."
     },
     "country_reference": {
       "title": "Referencia por países",
@@ -3008,7 +3008,7 @@
     "globe_point": "{{pct}} con el alelo · {{n}} personas · {{region}}",
     "globe_arc": "{{people}} → {{region}}, hacia {{year}}",
     "globe_arc_undated": "{{people}} → {{region}}, sin fecha segura",
-    "globe_intro": "Elige una variante y una época: cada círculo es un lugar del mundo con genomas antiguos de la AADR, de color según lo común que era el alelo y de tamaño según las personas. Las flechas son la llegada del pueblo que lo trajo a la región de referencia, cuando un artículo la fecha. Pulsa un círculo para ver los grupos.",
+    "globe_intro": "Elige una variante y una época: cada círculo es un lugar del mundo con genomas antiguos de la AADR, de color según lo común que era el alelo y de tamaño según las personas.",
     "globe_variant": "Variante del globo",
     "globe_epoch": "Época del globo",
     "globe_scale": "Frecuencia del alelo:",
@@ -4378,8 +4378,8 @@
     "label": "Región de referencia",
     "world": "Todo el mundo",
     "yours": "la tuya",
-    "from_ancestry": "Elegida según tu Ascendencia: {{region}} ({{share}} de tu genoma según {{reference}}; cada referencia da un porcentaje algo distinto). Puedes elegir otra.",
-    "no_ancestry": "Sin resultado de Ascendencia no hay una región tuya: se muestra todo el mundo. Analiza Ascendencia para que se destaque la tuya.",
+    "from_ancestry": "La región de tu Ascendencia: {{region}} ({{share}} de tu genoma según {{reference}}; cada referencia da un porcentaje algo distinto).",
+    "no_ancestry": "Sin región destacada: todo el mundo por igual. Analiza Ascendencia para que tu región salga marcada en la lista.",
     "iberia": "Península ibérica",
     "british_isles": "Islas británicas",
     "west_central_europe": "Europa occidental y central",
@@ -4400,7 +4400,9 @@
     "west_central_africa": "África occidental y central",
     "southern_africa": "África austral",
     "north_america": "Norteamérica",
-    "central_south_america": "México, Centroamérica, el Caribe y Sudamérica"
+    "central_south_america": "México, Centroamérica, el Caribe y Sudamérica",
+    "tip_world": "Sin región destacada: todo el mundo por igual.",
+    "tip_other": "Destaca {{region}} en la gráfica y en el globo."
   },
   "gencc": {
     "good_intro": "Enfermedades cuyas fuentes dan pruebas definitivas o sólidas y coinciden entre sí.",
