@@ -7,7 +7,8 @@
 // uses, so both always match. Nothing is drawn unless something changes (a drag, the wheel, a
 // flight to what is selected) and nothing turns by itself.
 //
-// Drag with the mouse or a finger to turn it, wheel or the buttons to zoom, click a point or a
+// Drag with the mouse or a finger to turn it, Ctrl + wheel or the buttons to zoom (the plain
+// wheel scrolls the page; a line says so while the mouse is over the globe), click a point or a
 // line to open its card. Without WebGL 2 the picture is replaced by a plain map (land and sea).
 // With `choropleth`, countries are filled by their value under the borders (and can be clicked).
 import * as React from "react";
@@ -493,16 +494,30 @@ export default function GlobeLive(props: GlobeProps) {
     },
     [schedule],
   );
-  // The wheel zooms (a listener of its own: React's is passive and cannot stop the page scrolling).
+  // The plain wheel scrolls the page (the globe is half the screen high and trapped it); Ctrl +
+  // wheel zooms, and so does a touchpad pinch, which arrives with ctrlKey (decided by the
+  // author, 25-nov). A listener of its own: React's is passive and cannot stop the page zoom.
+  const [wheelHint, setWheelHint] = React.useState(false);
+  const [inside, setInside] = React.useState(false);
+  const hintTimer = React.useRef<number | undefined>(undefined);
   React.useEffect(() => {
     const c = overlay.current;
     if (!c) return;
     const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey) {
+        setWheelHint(true);
+        window.clearTimeout(hintTimer.current);
+        hintTimer.current = window.setTimeout(() => setWheelHint(false), 1500);
+        return;
+      }
       e.preventDefault();
       zoomBy(Math.exp(-e.deltaY * 0.0015));
     };
     c.addEventListener("wheel", onWheel, { passive: false });
-    return () => c.removeEventListener("wheel", onWheel);
+    return () => {
+      c.removeEventListener("wheel", onWheel);
+      window.clearTimeout(hintTimer.current);
+    };
   }, [zoomBy]);
 
   return (
@@ -521,7 +536,11 @@ export default function GlobeLive(props: GlobeProps) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={() => (drag.current = null)}
-        onPointerLeave={() => !drag.current && setHover(null)}
+        onPointerEnter={() => setInside(true)}
+        onPointerLeave={() => {
+          setInside(false);
+          if (!drag.current) setHover(null);
+        }}
         onDoubleClick={() => zoomBy(1.8)}
       />
       <div className="absolute top-2 right-2 flex flex-col overflow-hidden rounded-md border bg-background/90 shadow-sm">
@@ -532,6 +551,16 @@ export default function GlobeLive(props: GlobeProps) {
           <Minus className="size-4" />
         </button>
       </div>
+      {wheelHint && (
+        <div className="no-print pointer-events-none absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-md bg-black/75 px-3 py-1.5 text-sm text-white">
+          {t("globe.wheel_hint")}
+        </div>
+      )}
+      {inside && !wheelHint && (
+        <div className="no-print pointer-events-none absolute top-2 left-2 z-10 max-w-[70%] rounded bg-background/85 px-2 py-0.5 text-xs text-muted-foreground">
+          {t("globe.help")}
+        </div>
+      )}
       <div className="pointer-events-none absolute right-2 bottom-1 text-[10px] text-muted-foreground">
         {plain ? "Natural Earth" : "NASA Blue Marble · Natural Earth"}
       </div>

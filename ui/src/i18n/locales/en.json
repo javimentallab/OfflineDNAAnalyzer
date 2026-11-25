@@ -3690,6 +3690,8 @@
     "follow_this": "Follow {{branch}} in every database"
   },
   "globe": {
+    "help": "Drag to turn it · Ctrl + wheel to zoom in or out · Click a point to open its card",
+    "wheel_hint": "Ctrl + mouse wheel to zoom the globe in or out",
     "zoom_in": "Zoom in",
     "zoom_out": "Zoom out",
     "close": "Close"

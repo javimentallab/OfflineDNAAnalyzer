@@ -3690,6 +3690,8 @@
     "follow_this": "Seguir {{branch}} en todas las bases"
   },
   "globe": {
+    "help": "Arrastra para girar · Ctrl + rueda para acercar o alejar · Pulsa un punto para ver su ficha",
+    "wheel_hint": "Ctrl + rueda del ratón para acercar o alejar el globo",
     "zoom_in": "Acercar",
     "zoom_out": "Alejar",
     "close": "Cerrar"
