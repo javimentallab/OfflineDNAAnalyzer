@@ -84,6 +84,22 @@ export default function HomePage() {
   };
 
   const s = opened?.summary;
+  // The ABO group under «Marcadores» (asked by the author, 25-nov); undefined while it is read
+  // or when the file is not loaded.
+  const [abo, setAbo] = React.useState<string | null | undefined>(undefined);
+  const openedPath = opened && !opened.missing ? opened.path : null;
+  React.useEffect(() => {
+    setAbo(undefined);
+    if (!openedPath) return;
+    let live = true;
+    api
+      .bloodAbo()
+      .then((r) => live && setAbo(r))
+      .catch(() => live && setAbo(undefined));
+    return () => {
+      live = false;
+    };
+  }, [openedPath]);
   const lng = i18n.language;
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-8">
@@ -165,6 +181,13 @@ export default function HomePage() {
               <Stat label={t("summary.call_rate")} tip={t("tip.file.call_rate")} value={formatPercent(s.call_rate, lng)} />
               <Stat label={t("summary.heterozygosity")} tip={t("tip.file.heterozygosity")} value={formatPercent(s.autosomal_heterozygosity, lng)} />
               <Stat label={t("summary.indels")} value={formatNumber(s.chip_indels, lng)} />
+              {abo !== undefined && s.format !== "MtFasta" && (
+                <Stat
+                  label={t("summary.blood")}
+                  tip={t("tip.file.blood")}
+                  value={abo === null ? t("summary.blood_unreadable") : abo === "not_o" ? t("blood.abo_group.not_o") : abo.toUpperCase()}
+                />
+              )}
               {s.skipped_lines > 0 && <Stat label={t("summary.skipped")} value={formatNumber(s.skipped_lines, lng)} />}
             </dl>
             {opened.sequencing && <SeqInfoBlock info={opened.sequencing} />}

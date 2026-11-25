@@ -65,6 +65,8 @@
     "missing": "The file is no longer where it was. You can see the kept results; to analyse again, open it again."
   },
   "summary": {
+    "blood": "Blood group",
+    "blood_unreadable": "Cannot be read",
     "format": "Format",
     "build": "Reference build",
     "sex": "Chromosomal sex",
@@ -1424,6 +1426,7 @@
       "triangles": "Stretches shared by three people at once, probably from one ancestor."
     },
     "file": {
+      "blood": "Approximate: deduced from a few positions of the ABO gene. Rh (positive or negative) cannot be read with a chip; confirm it with a blood test.",
       "build": "Version of the reference genome your file uses to number positions.",
       "call_rate": "Share of the file's markers that carry a genotype read.",
       "heterozygosity": "Share of the non-sex positions read where your two copies differ."

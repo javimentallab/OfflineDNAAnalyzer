@@ -867,6 +867,14 @@ async fn analyse_ancient(app: AppHandle, st: State<'_, AppState>, imputed: bool)
         })
 }
 
+/// The ABO group of the open file for the summary of «Tu fichero» (asked by the author, 25-nov):
+/// `o`, `a`, `b`, `ab` or `not_o`; `None` when the file cannot read it. Rh cannot be read.
+#[tauri::command]
+fn blood_abo(st: State<AppState>) -> R<Option<&'static str>> {
+    let g = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
+    Ok(dna_traits::blood::analyse(&g).results.into_iter().find(|r| r.id == "abo").map(|r| r.result))
+}
+
 #[tauri::command]
 async fn analyse_traits(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_traits::TraitsReport> {
     let g = if imputed {
@@ -1008,6 +1016,7 @@ pub fn run() {
             analyse_archaic,
             analyse_haplogroups,
             analyse_traits,
+            blood_abo,
             analyse_ancient,
             analyse_ancestry,
             cancel_ancestry,

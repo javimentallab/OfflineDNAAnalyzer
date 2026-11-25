@@ -65,6 +65,8 @@
     "missing": "El fichero ya no está donde estaba. Puedes ver los resultados guardados; para analizar de nuevo, vuelve a abrirlo."
   },
   "summary": {
+    "blood": "Grupo sanguíneo",
+    "blood_unreadable": "No se puede leer",
     "format": "Formato",
     "build": "Genoma de referencia",
     "sex": "Sexo cromosómico",
@@ -1424,6 +1426,7 @@
       "triangles": "Tramos que comparten tres personas a la vez, probablemente de un mismo antepasado."
     },
     "file": {
+      "blood": "Aproximado: se deduce de unas pocas posiciones del gen ABO. El Rh (positivo o negativo) no se puede leer con un chip; confírmalo con un análisis de sangre.",
       "build": "Versión del genoma de referencia con la que tu fichero numera las posiciones.",
       "call_rate": "Parte de los marcadores del fichero que traen un genotipo leído.",
       "heterozygosity": "Parte de las posiciones no sexuales leídas con tus dos copias distintas."

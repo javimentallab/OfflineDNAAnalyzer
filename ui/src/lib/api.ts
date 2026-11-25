@@ -804,6 +804,8 @@ export const api = {
   /// Always on the file as read: the imputation only deduces autosomal positions.
   analyseHaplogroups: (lang: string) => invoke<HaploReport>("analyse_haplogroups", { lang }),
   analyseTraits: (lang: string, imputed: boolean) => invoke<TraitsReport>("analyse_traits", { lang, imputed }),
+  /// `o`, `a`, `b`, `ab` or `not_o`; null when the file cannot read it.
+  bloodAbo: () => invoke<string | null>("blood_abo"),
   analyseAncient: (imputed: boolean) => invoke<AncientReport>("analyse_ancient", { imputed }),
   analyseAncestry: (lang: string, imputed: boolean) => invoke<AncestryReport>("analyse_ancestry", { lang, imputed }),
   cancelAncestry: () => invoke<void>("cancel_ancestry"),
