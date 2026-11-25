@@ -953,9 +953,9 @@
       "example": "«AlphaMissense: 0,896 de 1» o «CADD: 25 PHRED»."
     },
     "reliability": {
-      "title": "Fiable, con dudas, poco fiable",
-      "body": "Cada resultado dice hasta qué punto puedes fiarte de él, combinando lo revisado que está, lo común que es la variante y lo bien que la lee el fichero.\n\nFiable: bien revisado y bien leído. Con dudas: un solo laboratorio, desacuerdo o una variante poco común. Poco fiable: probablemente una falsa alarma o imposible de leer con seguridad; se muestra para no ocultar nada.",
-      "example": "Las etiquetas verde, ámbar y roja, y las pestañas con esos nombres."
+      "title": "Fiable, con dudas, poco fiable, sin clasificar",
+      "body": "Cada resultado lleva el grado que le da su propia base de datos, traducido a Fiable, Con dudas o Poco fiable: por ejemplo, las estrellas de ClinVar o las clases de ClinGen. Si la base no clasifica sus resultados, salen como «Sin clasificar». En algunos apartados (Ascendencia, Riesgo poligénico…) el baremo es el del apartado, y se explica al pasar el ratón por cada nivel.\n\nSi tu fichero no lee bien una variante (una variante rara leída por un chip, un dato deducido…), el nivel baja y la tarjeta lo avisa. Poco fiable se enseña para no ocultar nada: no te fíes de ello sin una prueba clínica.",
+      "example": "Las etiquetas verde, ámbar, roja y gris, las pestañas con esos nombres y el aviso ámbar de las tarjetas cuyo nivel baja."
     },
     "chip_limits": {
       "title": "Lo que un chip de ADN no ve",

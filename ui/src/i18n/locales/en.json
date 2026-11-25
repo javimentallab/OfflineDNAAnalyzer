@@ -953,9 +953,9 @@
       "example": "\"AlphaMissense: 0.896 of 1\" or \"CADD: 25 PHRED\"."
     },
     "reliability": {
-      "title": "Reliable, some doubt, unreliable",
-      "body": "Each result says how far it can be trusted, combining how well reviewed it is, how common the variant is, and how well the file reads it.\n\nReliable: well reviewed and read well. Some doubt: one laboratory only, disagreement, or an uncommon variant. Unreliable: probably a false alarm or impossible to read with confidence; shown so nothing is hidden.",
-      "example": "The green, amber and red tags, and the tabs with those names."
+      "title": "Reliable, some doubt, unreliable, unrated",
+      "body": "Each result carries the grade its own database gives it, turned into Reliable, Some doubt or Unreliable: for example, ClinVar's stars or ClinGen's classes. When the database does not rate its results, they appear as “Unrated”. In some sections (Ancestry, Polygenic risk…) the scale is the section's own, and hovering over each level explains it.\n\nWhen your file does not read a variant well (a rare variant read by a chip, a deduced value…), the level goes down and the card warns about it. Unreliable is shown so that nothing is hidden: do not rely on it without a clinical test.",
+      "example": "The green, amber, red and grey tags, the tabs with those names and the amber notice on cards whose level goes down."
     },
     "chip_limits": {
       "title": "What a DNA chip cannot see",
