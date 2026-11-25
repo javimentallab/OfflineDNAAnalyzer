@@ -14,11 +14,11 @@ export function TipProvider({ children }: { children: React.ReactNode }) {
 }
 
 /// The box of a tip: theme colours, readable on a 4K television at 225 %, never printed.
-function TipContent({ children }: { children: React.ReactNode }) {
+export function TipContent({ children, side = "top" }: { children: React.ReactNode; side?: "top" | "right" | "bottom" | "left" }) {
   return (
     <Tt.Portal>
       <Tt.Content
-        side="top"
+        side={side}
         sideOffset={6}
         collisionPadding={8}
         className="no-print z-50 max-w-xs rounded-md border bg-popover px-3 py-2 text-left text-sm font-normal leading-snug text-popover-foreground shadow-md data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0"

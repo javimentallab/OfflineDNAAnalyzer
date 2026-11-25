@@ -2,10 +2,11 @@
 // immunity), what you carry, where and when each allele appeared and spread according to the
 // articles, how common it was in each world region and period in the ancient genomes of the
 // AADR, and how common it is today (1000 Genomes, HGDP, SGDP).
-// Everything is shown for a reference region (from your Ancestry result, changeable with the
-// selector) or for the whole world: the report holds every region, so changing it does not
-// analyse again. The page follows the common skeleton (one tab per database, inside it
-// Fiable / Con dudas / Poco fiable) and adds a globe above the tabs.
+// Everything is shown for the whole world, or for a reference region the user picks with the
+// selector just below the globe (your Ancestry region is marked there, never chosen on its
+// own): the report holds every region, so changing it does not analyse again. The page
+// follows the common skeleton (one tab per database, inside it Fiable / Con dudas / Poco
+// fiable) and adds a globe above the tabs.
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
@@ -246,9 +247,6 @@ export default function HistoryPage() {
 
       {history && (
         <>
-          <div className="no-print">
-            <RegionSelect region={region} auto={auto} onChange={setRegion} />
-          </div>
           <p className="print-only text-sm font-medium">{t("history.print_region", { region: regionName(region, t) })}</p>
           <SearchBox value={query} onChange={setQuery} placeholder={t("history.search")} />
           <FollowBanner gene={followed} onStop={() => setFollowed(null)} />
@@ -257,6 +255,10 @@ export default function HistoryPage() {
               <HistoryGlobe report={history} region={region} variantId={globeVariant ?? withAadr[0]?.id ?? all.find((v) => v.aadr?.found)?.id ?? null} onVariant={setGlobeVariant} />
             </div>
           )}
+          {/* The reference region, chosen just below the globe: the whole world unless you pick one. */}
+          <div className="no-print">
+            <RegionSelect region={region} auto={auto} onChange={setRegion} />
+          </div>
           <FollowContext.Provider value={followApi}>
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
               <TabsList className="no-print">

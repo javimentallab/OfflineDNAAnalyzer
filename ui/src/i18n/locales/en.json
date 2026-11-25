@@ -1136,8 +1136,8 @@
     },
     "reference_region": {
       "title": "Reference region",
-      "body": "Some sections compare you with places of the world. Not to show everything at once, they highlight a reference region: one of the 21 the program divides the world into (South Asia, East Africa, British Isles…).\n\nIt comes from your Present-day ancestry: the program adds up the part of your genome that resembles the populations of each region and picks the largest. It is only a starting point: with the selector you can choose another region or “Whole world”, and the results change without analysing again.\n\nThe reference region does not say where you are from or where your ancestors were from: it is the region most like your DNA among the reference populations available.",
-      "example": "“Reference region”, above the results of Your traits in history."
+      "body": "Some sections compare you with places of the world. By default the whole world is shown alike; with the selector below the globe you can highlight a reference region: one of the 21 the program divides the world into (South Asia, East Africa, British Isles…). The results change without analysing again.\n\nThe region of your Present-day ancestry is marked in the list: the program adds up the part of your genome that resembles the populations of each region and marks the largest. Rest the pointer on each region to see what it means.\n\nThe marked region does not say where you are from or where your ancestors were from: it is the one most like your DNA among the reference populations available.",
+      "example": "“Reference region”, below the globe of Your traits in history."
     },
     "country_reference": {
       "title": "Reference by country",
@@ -3008,7 +3008,7 @@
     "globe_point": "{{pct}} with the allele · {{n}} people · {{region}}",
     "globe_arc": "{{people}} → {{region}}, around {{year}}",
     "globe_arc_undated": "{{people}} → {{region}}, date not known for sure",
-    "globe_intro": "Choose a variant and a period: each circle is a place in the world with ancient genomes of the AADR, coloured by how common the allele was and sized by the number of people. The arrows are the arrival in the reference region of the people who brought it, when an article dates it. Click a circle to see the groups.",
+    "globe_intro": "Choose a variant and a period: each circle is a place in the world with ancient genomes of the AADR, coloured by how common the allele was and sized by the number of people.",
     "globe_variant": "Variant on the globe",
     "globe_epoch": "Period on the globe",
     "globe_scale": "Allele frequency:",
@@ -4378,8 +4378,8 @@
     "label": "Reference region",
     "world": "Whole world",
     "yours": "yours",
-    "from_ancestry": "Chosen from your Ancestry: {{region}} ({{share}} of your genome according to {{reference}}; each reference gives a slightly different share). You can choose another.",
-    "no_ancestry": "Without an Ancestry result there is no region of yours: the whole world is shown. Analyse Ancestry to have yours stand out.",
+    "from_ancestry": "The region of your Ancestry: {{region}} ({{share}} of your genome according to {{reference}}; each reference gives a slightly different share).",
+    "no_ancestry": "No region stands out: the whole world alike. Analyse Ancestry to have your region marked in the list.",
     "iberia": "Iberian Peninsula",
     "british_isles": "British Isles",
     "west_central_europe": "Western and Central Europe",
@@ -4400,7 +4400,9 @@
     "west_central_africa": "West and Central Africa",
     "southern_africa": "Southern Africa",
     "north_america": "North America",
-    "central_south_america": "Mexico, Central America, the Caribbean and South America"
+    "central_south_america": "Mexico, Central America, the Caribbean and South America",
+    "tip_world": "No region stands out: the whole world alike.",
+    "tip_other": "Makes {{region}} stand out in the chart and on the globe."
   },
   "gencc": {
     "good_intro": "Diseases whose sources give definitive or strong evidence and agree with each other.",
