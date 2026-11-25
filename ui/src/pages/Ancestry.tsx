@@ -13,7 +13,7 @@ import type { AncestryComponent, AncestryCountry, AncestryPopulation, AncestryRe
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { countriesWithout, countryName, countryValues, isCountryCode, NO_REFERENCE, NO_REFERENCE_PRINT, presentCountries, SHARE_CLASSES, shareColor } from "@/lib/countryShares";
 import { useApp } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
@@ -24,7 +24,7 @@ import { BaseCard, family } from "@/pages/Bases";
 import { EbcPeopleLine, JointNote } from "@/components/EbcJoint";
 import { PRINT_ROWS } from "@/components/PrintRows";
 import { populationName } from "@/i18n/populations";
-import { ShortNote } from "@/components/ShortNote";
+import { Paragraphs, ShortNote } from "@/components/ShortNote";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 type Tab = "ho" | "ebc" | "kg" | "hgdp" | "sgdp";
@@ -228,7 +228,18 @@ export default function AncestryPage() {
 
       {ancestry && (
         <>
-          {byCountry && noted.length > 0 && <RegionNote r={byCountry} countries={noted} />}
+          {/* The one notice of the page: resemblance is not origin, neighbouring countries are
+              alike, and the regions of one country even more (with the figures of the countries
+              you have most of). The why on hover, in full on paper. */}
+          <ShortNote
+            short={t("ancestry.notice_short")}
+            more={t("note.why")}
+            detail={
+              <Paragraphs
+                text={[t("ancestry.not_origin"), t("ancestry.neighbours_body"), t("ancestry.region_body"), ...(byCountry ? noted.map((k) => countryLine(byCountry, k, t, lng)) : [])].join("\n\n")}
+              />
+            }
+          />
           <div ref={globeRef} className="no-print space-y-2">
             <Globe
               points={active ? (active.countries ? hoPoints(active, t, lng) : globePoints(active, t, lng)) : []}
@@ -272,9 +283,6 @@ export default function AncestryPage() {
               <CoverageTable report={ancestry} />
               {refOf("ho") && <CountryCoverage r={refOf("ho")!} />}
               {refOf("ebc") && <CountryCoverage r={refOf("ebc")!} title={t("ancestry.ebc.coverage_title")} />}
-              <p>{t("ancestry.neighbours_body")}</p>
-              <p>{t("ancestry.region_body")}</p>
-              <p>{t("ancestry.not_origin")}</p>
               <p>{t("ancestry.chip_note")}</p>
               {ancestry.imputed_positions === 0 && panelReady && <p>{t("ancestry.imputation_hint")}</p>}
               {ancestry.imputed_positions > 0 && <p>{t("ancestry.imputed_note")}</p>}
@@ -436,8 +444,9 @@ function MapLegend() {
           <span className="inline-block h-2.5 w-4 rounded-sm" style={{ background: NO_REFERENCE_PRINT }} />
           {t("ancestry.map_no_reference_short")}
         </span>
+        <InfoTip text={t("ancestry.map_dots")} />
       </div>
-      <p>{t("ancestry.map_dots")}</p>
+      <p className="print-only">{t("ancestry.map_dots")}</p>
     </div>
   );
 }
@@ -472,61 +481,6 @@ function countryLine(r: AncestryReference, k: AncestryCountry, t: TFunction, lng
     .join(" ");
 }
 
-/// Little precision inside a country, for the countries you have most of. One line on screen
-/// (asked by the author, 25-nov: the box took half the screen); the why and the figures of each
-/// country on hover, and in full on paper, where there is no mouse.
-function RegionNote({ r, countries }: { r: AncestryReference; countries: AncestryCountry[] }) {
-  const { t, i18n } = useTranslation();
-  const lines = countries.map((k) => countryLine(r, k, t, i18n.language));
-  return (
-    // The detail opens under the whole box and as wide as it: anchored to the link, it went off the screen.
-    <div className="relative rounded-lg border border-fair/50 bg-fair/10 p-3 text-sm">
-      <p>
-        <span className="font-medium">{t("ancestry.region_title")}:</span> {t("ancestry.region_short")}{" "}
-        <span className="no-print group inline-block">
-          <span tabIndex={0} className="cursor-help text-muted-foreground underline decoration-dotted underline-offset-2">
-            {t("ancestry.region_detail")}
-          </span>
-          <span
-            role="tooltip"
-            className="invisible absolute top-full right-0 left-0 z-30 mt-1 space-y-1 rounded-md border bg-popover p-3 text-xs text-popover-foreground shadow-lg group-focus-within:visible group-hover:visible"
-          >
-            <span className="block">{t("ancestry.region_body")}</span>
-            {lines.map((l) => (
-              <span key={l} className="block">
-                {l}
-              </span>
-            ))}
-          </span>
-        </span>
-      </p>
-      <div className="print-only space-y-1 pt-1 text-xs">
-        <p>{t("ancestry.region_body")}</p>
-        {lines.map((l) => (
-          <p key={l}>{l}</p>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/// Reference by country: neighbouring countries differ very little.
-function NeighboursNote() {
-  const { t } = useTranslation();
-  return (
-    <ShortNote
-      className="bg-muted/40"
-      short={
-        <>
-          <span className="font-medium">{t("ancestry.neighbours_title")}:</span> {t("ancestry.neighbours_short")}
-        </>
-      }
-      more={t("note.why")}
-      detail={t("ancestry.neighbours_body")}
-    />
-  );
-}
-
 /// One reference: what it is, your mixture and the cards by reliability.
 function BaseTab({
   tab,
@@ -556,7 +510,6 @@ function BaseTab({
   }
   return (
     <>
-      {r.countries && <NeighboursNote />}
       {r.ebc && <JointNote r={r} />}
       <MixtureCard r={r} />
       {/* Opens on the first level with results. */}
@@ -573,7 +526,6 @@ function BaseTab({
         </TabsList>
         {RELIABILITY.map((rel) => (
           <TabsContent key={rel} value={rel} className="space-y-3">
-            {list.some((x) => itemReliability(x) === rel && x.kind === "population") && <p className="text-xs text-muted-foreground">{t("ancestry.distance_help")}</p>}
             <PagedList items={list.filter((x) => itemReliability(x) === rel)} render={(x) => <ItemCard key={key(x)} x={x} r={r} tab={tab} onFollow={onFollow} onShow={onShow} />} />
           </TabsContent>
         ))}
@@ -659,7 +611,9 @@ function CountryCard({ k, r, tab, onFollow, onShow }: { k: AncestryCountry; r: A
               <dd>{pct(k.share, lng)}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">{t("ancestry.col.interval")}</dt>
+              <dt className="text-muted-foreground">
+                <Tip text={t("ancestry.interval_note")}>{t("ancestry.col.interval")}</Tip>
+              </dt>
               <dd>
                 {pct(k.low, lng)} – {pct(k.high, lng)}
               </dd>
@@ -669,14 +623,18 @@ function CountryCard({ k, r, tab, onFollow, onShow }: { k: AncestryCountry; r: A
               <dd>{formatNumber(k.samples, lng)}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">{t("ancestry.col.positions")}</dt>
+              <dt className="text-muted-foreground">
+                <Tip text={r.ebc ? t("ancestry.ebc.positions_note") : undefined}>{t("ancestry.col.positions")}</Tip>
+              </dt>
               <dd>{formatNumber(r.sites, lng)}</dd>
             </div>
           </dl>
           <EbcPeopleLine r={r} code={k.code} />
           {parts.length > 0 && (
             <div className="space-y-1">
-              <p className="text-xs font-medium">{t("ancestry.parts_title")}</p>
+              <p className="text-xs font-medium">
+                <Tip text={t("ancestry.parts_note")}>{t("ancestry.parts_title")}</Tip>
+              </p>
               <ul className="space-y-1 text-xs">
                 {parts.map((c) => (
                   <li key={c.code} className="flex flex-wrap items-center gap-2">
@@ -689,7 +647,7 @@ function CountryCard({ k, r, tab, onFollow, onShow }: { k: AncestryCountry; r: A
                   </li>
                 ))}
               </ul>
-              <p className="text-xs text-muted-foreground">{t("ancestry.parts_note")}</p>
+              <p className="print-only text-xs text-muted-foreground">{t("ancestry.parts_note")}</p>
             </div>
           )}
           <Reasons list={k.reasons} />
@@ -728,7 +686,9 @@ function ComponentCard({ c, r, tab, onFollow, onShow }: { c: AncestryComponent; 
               <dd>{pct(c.share, lng)}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">{t("ancestry.col.interval")}</dt>
+              <dt className="text-muted-foreground">
+                <Tip text={t("ancestry.interval_note")}>{t("ancestry.col.interval")}</Tip>
+              </dt>
               <dd>
                 {pct(c.low, lng)} – {pct(c.high, lng)}
               </dd>
@@ -738,7 +698,9 @@ function ComponentCard({ c, r, tab, onFollow, onShow }: { c: AncestryComponent; 
               <dd>{formatNumber(c.samples, lng)}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">{t("ancestry.col.positions")}</dt>
+              <dt className="text-muted-foreground">
+                <Tip text={r.ebc ? t("ancestry.ebc.positions_note") : undefined}>{t("ancestry.col.positions")}</Tip>
+              </dt>
               <dd>{formatNumber(r.sites, lng)}</dd>
             </div>
           </dl>
@@ -777,7 +739,13 @@ function PopulationCard({ p, r, tab, onFollow, onShow }: { p: AncestryPopulation
           {where ?? (p.component ? compName(p.component, t) : t(`ancestry.continent.${p.continent}`))} · {t("ancestry.people", { count: p.samples, n: formatNumber(p.samples, lng) })}
         </span>
       }
-      headline={p.rank === 1 ? t("ancestry.population_first", { total }) : t("ancestry.population_headline", { rank: p.rank, total, d: dec(p.distance) })}
+      headline={
+        p.rank === 1 ? (
+          t("ancestry.population_first", { total })
+        ) : (
+          <Tip text={t("ancestry.distance_tip")}>{t("ancestry.population_headline", { rank: p.rank, total, d: dec(p.distance) })}</Tip>
+        )
+      }
       rows={[]}
       details={
         <>
@@ -885,6 +853,7 @@ function MixtureCard({ r }: { r: AncestryReference }) {
       <CardHeader className="pb-2">
         <CardTitle className="flex flex-wrap items-center gap-2">
           {t(byCountry ? "ancestry.mixture_title_ho" : "ancestry.mixture_title", { base: TAB_NAME[r.tab] ?? r.tab })}
+          {r.sites > 0 && <InfoTip text={t("ancestry.interval_note")} />}
           {top && <Badge variant="secondary">{t("ancestry.mostly", { name: top.name, pct: pct(top.share, lng) })}</Badge>}
         </CardTitle>
       </CardHeader>
@@ -915,13 +884,12 @@ function MixtureCard({ r }: { r: AncestryReference }) {
               </p>
             )}
             {rows.length > 0 && <EChart build={build} height={rows.length * 28 + 32} label={t("ancestry.chart_label")} className="max-w-3xl" />}
-            <p className="text-xs text-muted-foreground">{t("ancestry.interval_note")}</p>
+            <p className="print-only text-xs text-muted-foreground">{t("ancestry.interval_note")}</p>
             {r.deduced_sites > 0 && <p className="text-xs text-muted-foreground">{t("ancestry.deduced_sites", { n: formatNumber(r.deduced_sites, lng) })}</p>}
           </>
         ) : (
           <p>{t("ancestry.no_sites")}</p>
         )}
-        <p className="text-xs text-muted-foreground">{t("ancestry.not_origin")}</p>
       </CardContent>
     </Card>
   );
@@ -1062,13 +1030,13 @@ function AncestryPrint({ report }: { report: AncestryReport }) {
                   <>
                     <Globe points={hoPoints(r, t, lng)} choropleth={countryMap(r, t, lng)} height={420} />
                     <MapLegend />
-                    <NeighboursNote />
                     {r.ebc && <JointNote r={r} />}
                   </>
                 ) : (
                   <Globe points={globePoints(r, t, lng)} height={420} />
                 )}
                 <MixtureCard r={r} />
+                {items(r).some((x) => x.kind === "population") && <p className="text-xs text-muted-foreground">{t("ancestry.distance_help")}</p>}
                 {RELIABILITY.map((rel) => {
                   const list = items(r).filter((x) => itemReliability(x) === rel);
                   return (
@@ -1092,14 +1060,6 @@ function AncestryPrint({ report }: { report: AncestryReport }) {
           </section>
         );
       })}
-      <div className="print-break space-y-2 text-sm">
-        <p>{t("ancestry.neighbours_body")}</p>
-        <p>{t("ancestry.region_body")}</p>
-        {(report.references ?? [])
-          .filter((r) => r.tab === "ho")
-          .flatMap((r) => notedCountries(r).map((k) => <p key={k.code}>{countryLine(r, k, t, lng)}</p>))}
-        <p>{t("ancestry.not_origin")}</p>
-      </div>
     </div>
   );
 }

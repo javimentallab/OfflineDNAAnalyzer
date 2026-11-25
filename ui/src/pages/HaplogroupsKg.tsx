@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import type { BaseView, HaploReport, KgHaploItem, KgHaploLine, KgHaploReport, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Hl, PagedList } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
@@ -148,7 +148,19 @@ function KgGlobe({ items }: { items: KgHaploItem[] }) {
   return (
     <figure className="space-y-1">
       <Globe points={points} selectedId={selected} onSelect={setSelected} height={380} center={[20, 25]} />
-      <figcaption className="text-xs text-muted-foreground">{t("kg_hg.globe_caption")}</figcaption>
+      {/* The colours as a legend; what the dots are, on the «i» (in full on paper). */}
+      <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+        {(["mt", "y"] as const)
+          .filter((k) => items.some((i) => i.kind === k))
+          .map((k) => (
+            <span key={k} className="inline-flex items-center gap-1">
+              <span className="inline-block size-2.5 rounded-full" style={{ background: COLOR[k] }} />
+              {t(k === "mt" ? "haplo.kind_mt" : "haplo.kind_y")}
+            </span>
+          ))}
+        <InfoTip text={t("kg_hg.globe_tip")} />
+        <span className="print-only">{t("kg_hg.globe_caption")}</span>
+      </figcaption>
     </figure>
   );
 }
@@ -160,6 +172,7 @@ function KgCard({ i, kg }: { i: KgHaploItem; kg: KgHaploReport }) {
   const line = lineOf(kg, i.kind);
   const branch = levelBranch(line, i);
   const list = (xs: { name: string; count: number }[]) => xs.map((x) => `${x.name} (${formatNumber(x.count, lng)})`).join(" · ");
+  const source = t(i.kind === "mt" ? "kg_hg.source_mt" : "kg_hg.source_y");
   return (
     <ResultCard
       title={`${popName(i.pop)} (${i.pop})`}
@@ -171,7 +184,7 @@ function KgCard({ i, kg }: { i: KgHaploItem; kg: KgHaploReport }) {
         </>
       }
       subtitle={t(`kg_hg.sub_${i.level}`, { branch, hg: line.haplogroup })}
-      headline={t(i.kind === "mt" ? "kg_hg.headline_mt" : "kg_hg.headline_y", { n: formatNumber(i.carriers, lng), total: formatNumber(i.total, lng), pct: pct(i, lng) })}
+      headline={<Tip text={source}>{t(i.kind === "mt" ? "kg_hg.headline_mt" : "kg_hg.headline_y", { n: formatNumber(i.carriers, lng), total: formatNumber(i.total, lng), pct: pct(i, lng) })}</Tip>}
       rows={[]}
       details={
         <>
@@ -186,7 +199,8 @@ function KgCard({ i, kg }: { i: KgHaploItem; kg: KgHaploReport }) {
               <span className="text-muted-foreground">{t("kg_hg.isogg_names")}:</span> <span className="font-mono">{list(i.isogg)}</span>
             </p>
           )}
-          <p className="text-xs text-muted-foreground">{t(i.kind === "mt" ? "kg_hg.source_mt" : "kg_hg.source_y")}</p>
+          {/* On screen, on hover over the headline. */}
+          <p className="print-only text-xs text-muted-foreground">{source}</p>
           {branch && <AlsoIn genes={[`${i.kind}:${branch}`]} current={KG_TAB.tab} />}
         </>
       }
@@ -222,7 +236,6 @@ export function KgTab({ report, items, followed }: { report: HaploReport; items:
           </TabsContent>
         ))}
       </Tabs>
-      <p className="text-xs text-muted-foreground">{t("kg_hg.provisional")}</p>
     </div>
   );
 }

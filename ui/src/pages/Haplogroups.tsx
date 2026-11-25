@@ -12,7 +12,7 @@ import { Crosshair, MapPin } from "lucide-react";
 import type { HaploBranch, HaploMarker, HaploReport, HaploTree, HaploYMarker, Reliability } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, CardContent, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { Badge, Button, CardContent, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
@@ -375,8 +375,8 @@ function LineGlobe({ tree, kind, selected, onSelect }: { tree: HaploTree; kind: 
     <div className="space-y-2">
       <div className="grid gap-3 lg:grid-cols-[3fr_2fr]">
         <figure className="space-y-1">
+          <FigureTitle title={t("haplo.globe_title")} tip={t("haplo.globe_tip")} />
           <Globe points={points} arcs={arcs} selectedId={selected} onSelect={onSelect} height={440} center={[last.origin!.lon, Math.max(-50, Math.min(50, last.origin!.lat))]} />
-          <figcaption className="text-xs text-muted-foreground">{t("haplo.globe_caption")}</figcaption>
         </figure>
         <LineChart tree={tree} kind={kind} />
       </div>
@@ -461,9 +461,20 @@ function LineChart({ tree, kind }: { tree: HaploTree; kind: "mt" | "y" }) {
   void lng;
   return (
     <figure className="space-y-1">
+      <FigureTitle title={t("haplo.chart_title")} tip={t("haplo.chart_caption")} />
       <EChart build={build} height={height} label={t("haplo.chart_label")} />
-      <figcaption className="text-xs text-muted-foreground">{t("haplo.chart_caption")}</figcaption>
+      <p className="print-only text-xs text-muted-foreground">{t("haplo.chart_caption")}</p>
     </figure>
+  );
+}
+
+/// The title of a figure, with what it shows on an «i» (on paper the page prints it in full).
+function FigureTitle({ title, tip }: { title: string; tip: string }) {
+  return (
+    <figcaption className="flex items-center gap-1.5 text-sm font-medium">
+      {title}
+      <InfoTip text={tip} />
+    </figcaption>
   );
 }
 
@@ -614,14 +625,20 @@ function ResultCardFor({ tree, kind, report }: { tree: HaploTree; kind: "mt" | "
   const lastBranch = tree.path[tree.path.length - 1];
   const major = tree.path.find((b) => b.name === tree.major && b.origin);
   const hidden = tree.next_total - tree.next.length;
+  const lineNote = t(kind === "mt" ? "haplo.mother_line" : "haplo.father_line");
+  const chipNote = t(kind === "mt" ? "haplo.chip_note_mt" : "haplo.chip_note_y");
   return (
     <ResultCard
-      title={t(kind === "mt" ? "haplo.result_title_mt" : "haplo.result_title_y", { hg: tree.haplogroup || branchLabel(lastBranch, t, kind) })}
+      title={<Tip text={lineNote}>{t(kind === "mt" ? "haplo.result_title_mt" : "haplo.result_title_y", { hg: tree.haplogroup || branchLabel(lastBranch, t, kind) })}</Tip>}
       badges={
         <>
           <ReliabilityBadge r={tree.reliability} />
           <Badge variant="secondary">{t(kind === "mt" ? "haplo.kind_mt" : "haplo.kind_y")}</Badge>
-          {report.chip && <Badge variant="outline">{t("haplo.chip_badge")}</Badge>}
+          {report.chip && (
+            <Badge variant="outline" tip={chipNote}>
+              {t("haplo.chip_badge")}
+            </Badge>
+          )}
         </>
       }
       subtitle={major ? t("haplo.result_major", { branch: branchLabel(major, t, kind), place: major.origin!.place }) : undefined}
@@ -658,7 +675,8 @@ function ResultCardFor({ tree, kind, report }: { tree: HaploTree; kind: "mt" | "
               {hidden > 0 && <p className="text-xs text-muted-foreground">{t("haplo.next_more", { count: hidden })}</p>}
             </div>
           )}
-          {report.chip && <p className="text-xs text-muted-foreground">{t(kind === "mt" ? "haplo.chip_note_mt" : "haplo.chip_note_y")}</p>}
+          {/* On screen, on hover over the chip tag. */}
+          {report.chip && <p className="print-only text-xs text-muted-foreground">{chipNote}</p>}
           {tree.alternatives.length > 0 && (
             <p className="text-xs text-muted-foreground">
               {t("haplo.alternatives", {
@@ -676,7 +694,8 @@ function ResultCardFor({ tree, kind, report }: { tree: HaploTree; kind: "mt" | "
             </div>
           )}
           <Reasons reasons={tree.reasons} />
-          <p className="text-xs text-muted-foreground">{t(kind === "mt" ? "haplo.mother_line" : "haplo.father_line")}</p>
+          {/* On screen, on hover over the title. */}
+          <p className="print-only text-xs text-muted-foreground">{lineNote}</p>
         </>
       }
     />

@@ -188,7 +188,8 @@ export function ResultCard({
   mono?: boolean;
   badges?: React.ReactNode;
   subtitle?: React.ReactNode;
-  headline: string;
+  /** A sentence; a node when part of it carries a tip. */
+  headline: React.ReactNode;
   rows: VariantRow[];
   details?: React.ReactNode;
   clinvarIds?: number[];

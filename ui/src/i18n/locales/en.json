@@ -1623,13 +1623,13 @@
         "poor": "Markers against your line: chip error, recurrent SNP or a signal to check."
       },
       "haplo_aadr": {
-        "good": "Their branch is yours or below it: they carry your whole line.",
-        "fair": "Shared branch very close to yours, or data stopping just above it.",
-        "poor": "You share only a major branch: the common ancestor is much older."
+        "good": "Their branch is yours or below it: they carry your whole line. The program's criterion, not the AADR's.",
+        "fair": "The shared branch is 3 levels or fewer above yours on the Y tree (2 on the mitochondrial one), or it was Reliable and drops a level: a sample the AADR flags as critical, a haplogroup placed only approximately or your own haplogroup unreliable.",
+        "poor": "You share only a thicker branch, down to your main branch, or it was Some doubt and drops a level for those same reasons."
       },
       "kg_hg": {
         "good": "People on your same branch or on a branch below it.",
-        "fair": "People on a neighbouring branch, which splits from yours a few branches up.",
+        "fair": "People on a neighbouring branch, which splits from yours up to two branches above it in PhyloTree and three in YFull.",
         "poor": "People who share only your major branch: their line split much earlier."
       },
       "roh": {
@@ -3114,7 +3114,6 @@
     "band_short_last": "under {{n}}"
   },
   "ancestry": {
-    "neighbours_short": "look at the total of the area more than at each country, and at the interval of each percentage.",
     "sources_short": "Data from 1000 Genomes, HGDP, SGDP and the AADR; the mixture is computed as in ADMIXTURE.",
     "from_mixed_short": "This component is deduced from mixed Latin American populations: it is less precise than the others.",
     "subtitle": "What part of your genome resembles each group of present-day peoples of the world (by country, with the AADR and the Estonian Biocentre), and which peoples you resemble most, against five public references: the AADR, the Estonian Biocentre, 1000 Genomes, HGDP and SGDP.",
@@ -3146,6 +3145,7 @@
     "population_first": "The most similar to you of the {{total}} populations of this reference.",
     "population_headline": "Number {{rank}} in similarity of {{total}} populations, {{d}} points from the most similar.",
     "distance_help": "The points measure how much worse this population's frequencies explain your genotypes than those of the most similar one, per thousand positions (difference in log-likelihood). Resembling is not descending: an intermediate or mixed population can resemble you more than your ancestors' one.",
+    "distance_tip": "The points measure how much worse this population explains your DNA than the most similar one, per thousand positions. Resembling is not descending.",
     "people_one": "{{n}} person",
     "people_other": "{{n}} people",
     "col": {
@@ -3170,14 +3170,12 @@
     "deduced_sites": "{{n}} of the positions were deduced by the imputation.",
     "no_sites": "Your file has no positions in common with this reference.",
     "not_origin": "Resemblance is not origin: the result says which present-day reference populations your DNA resembles, not where your ancestors came from. The references take a few people from a few places, and peoples have mixed and moved for thousands of years.",
+    "notice_short": "Resemblance is not origin, and neighbouring countries, and even more the regions of one country, are very much alike: look at the total of the area more than at each country or region, and at the interval of each share.",
     "chart_label": "Your mixture by groups of populations",
     "globe_component": "{{name}}: {{pct}} of your genome",
     "globe_no_component": "Outside the mixture groups",
     "globe_rank": "Similarity: number {{rank}} of {{total}}",
     "globe_legend": "Each dot is a population of the open reference; its size, your share of its group.",
-    "region_title": "Little regional precision inside each country",
-    "region_short": "the split by region is only a hint, not your region of origin.",
-    "region_detail": "Why, and detail by country",
     "region_body": "The genetic differences between the regions of one country are usually small, and seeing them well needs hundreds of people of known origin from each region. The references have a few dozen people from each country, often with no region given. The AADR (AADR Human Origins tab) tells regions apart in some countries, but with a few dozen people from each: its split by region is a hint, not your region of origin. A high share of a country says you resemble its population in general.",
     "region_country": "{{country}}: {{people}} in the reference by country.",
     "region_parts": "With a region or people of their own: {{list}}.",
@@ -3560,7 +3558,6 @@
       "sa": "South America",
       "oc": "Oceania"
     },
-    "neighbours_title": "Neighbouring countries are very much alike",
     "neighbours_body": "Between neighbouring countries, especially in Europe, the genetic differences are tiny: someone from one country shares almost everything with people from the countries next to it. So the shares by country have a wide margin, and it is normal for part of your genome to go to neighbouring countries even if all your ancestors came from one. Look at the total of the area more than at each country, and at the interval of each share.",
     "rel_intro_ho": {
       "good": "Countries with a clear share (10 % or more) and a narrow interval, and populations with 15 people or more, with enough positions.",
@@ -4281,12 +4278,14 @@
     "y_missing": "To read the father's line the program needs these databases.",
     "mt_no_data": "Your file reads only {{n}} positions of the mitochondrial tree: too few for a haplogroup.",
     "source": "Source",
-    "globe_caption": "Where the main branches of your line arose or spread, in order from the root (the last one, in yellow, is the closest to you). Press a point or a stop for its card. Places and dates are approximate.",
+    "globe_title": "Where the branches of your line arose",
+    "globe_tip": "The main branches of your line, in order from the root; in yellow, the closest to you. Places and dates are approximate.",
     "chart_next": "{{read}} of {{total}} read · {{derived}} for, {{ancestral}} against",
     "chart_branch": "{{derived}} for, {{ancestral}} against, of {{total}}",
     "chart_markers": "Markers",
     "chart_label": "Tree from the root to your branch",
     "chart_caption": "From the root (top) to your branch (yellow). Colour = reliability of each branch; in grey, the branches just below yours.",
+    "chart_title": "Your branch on the tree",
     "reason": {
       "consistent": "The markers of your line agree: almost none against.",
       "some_against": "Some markers of your line go against it (between 10 % and 25 %).",
@@ -4748,6 +4747,7 @@
     "headline_mt": "{{n}} of the {{total}} people of this population ({{pct}})",
     "headline_y": "{{n}} of the {{total}} men of this population ({{pct}})",
     "globe_caption": "Populations of 1000 Genomes with people at this level: the mother's line in pink, the father's in blue. The bigger the dot, the more common it is there. Dots are where the ancestors of each population lived, not always where the samples were taken.",
+    "globe_tip": "The bigger the dot, the more common it is there. Dots are where the ancestors of each population lived, not always where the samples were taken.",
     "sub_same": "In your own branch {{branch}} or in one below it",
     "sub_near": "In a branch next to yours: they part from your line below {{branch}}",
     "sub_major": "They share only your main branch {{branch}}",
