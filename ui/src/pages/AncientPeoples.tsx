@@ -1,9 +1,10 @@
 // Peoples of history (tab of Ancient populations): your DNA as a mixture of the peoples of the
 // Iron Age to the Middle Ages of your part of the world (Celtiberians, Romans, Visigoths…; the
 // Maya, the Xiongnu, the Swahili… elsewhere), fitted with qpAdm by rotation (see
-// crates/dna-ancient/src/peoples.rs). The part of the world is the one of your reference
-// region, as for the models of the section. On the globe, the zone of each people you get a
-// share of (where its ancient people were found) is filled, stronger the larger the share.
+// crates/dna-ancient/src/peoples.rs). The part of the world is picked by the program, as the
+// model of the section: the one of your region from Ancestry, else the one that fits best.
+// On the globe, shown above the card, the zone of each people you get a share of (where its
+// ancient people were found) is filled, stronger the larger the share.
 // Inside the tab, the usual row Fiable / Con dudas / Poco fiable: the level of the fit.
 // Reports saved before this tab have no `peoples`: the tab says to analyse again.
 import * as React from "react";
@@ -19,7 +20,6 @@ import { Count, Empty } from "@/components/Section";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArea } from "@/components/Globe";
 import { ShortNote } from "@/components/ShortNote";
-import type { RegionChoice } from "@/components/RegionSelect";
 import { worldRegion } from "@/lib/worldRegions";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
@@ -32,12 +32,11 @@ const NO_AREA = ["caucasus", "north_africa", "west_central_africa"];
 
 type T = (k: string, o?: Record<string, unknown>) => string;
 
-/// The part of the world shown: the one of the region chosen; for the whole world, the one of
-/// your region from Ancestry if it has a result, else the one that fits your DNA best.
-export function pickPeoples(p: AncientPeoples | undefined, region: RegionChoice, yours: string | null): AncientPeopleFit | null {
+/// The part of the world shown, picked by the program: the one of your region from Ancestry if
+/// it has a result, else the one that fits your DNA best.
+export function pickPeoples(p: AncientPeoples | undefined, yours: string | null): AncientPeopleFit | null {
   if (!p) return null;
   const of = (r: string) => p.fits.find((f) => f.regions.includes(r)) ?? null;
-  if (region !== "world") return of(region);
   const own = yours ? of(yours) : null;
   if (own && own.parts.length > 0) return own;
   const fitted = p.fits.filter((f) => f.parts.length > 0);
@@ -85,22 +84,21 @@ function zone(info: AncientPeopleInfo): GeoJSON.Feature<GeoJSON.Polygon> | null 
   return f;
 }
 
-/// The tab: the usual row Fiable / Con dudas / Poco fiable, and in the level of the fit its
-/// card and the globe.
-export function PeoplesTab({ a, fit, region }: { a: AncientReport; fit: AncientPeopleFit | null; region: RegionChoice }) {
+/// The tab: the usual row Fiable / Con dudas / Poco fiable, and in the level of the fit the
+/// globe and then its card.
+export function PeoplesTab({ a, fit }: { a: AncientReport; fit: AncientPeopleFit | null }) {
   const { t } = useTranslation();
   const [level, setLevel] = React.useState<Reliability>(fit?.parts.length ? fit.reliability : "good");
   React.useEffect(() => {
     if (fit?.parts.length) setLevel(fit.reliability);
   }, [fit]);
   const shown = fit && fit.parts.length > 0 ? fit : null;
-  const regionName = region === "world" ? t("world_region.world") : t(`world_region.${region}`);
   return (
     <div className="space-y-3">
       <ShortNote short={t("ancient.peoples.note_short")} more={t("note.why")} detail={t("ancient.peoples.note")} />
       {!a.peoples && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.old_report")}</p>}
-      {a.peoples && !fit && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.no_area", { region: regionName })}</p>}
-      {fit && region === "world" && <p className="text-xs text-muted-foreground">{t("ancient.peoples.area_shown", { area: t(`ancient.peoples.area.${fit.id}`) })}</p>}
+      {a.peoples && !fit && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.no_area")}</p>}
+      {fit && <p className="text-xs text-muted-foreground">{t("ancient.peoples.area_shown", { area: t(`ancient.peoples.area.${fit.id}`) })}</p>}
       {a.peoples && (
         <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
           <TabsList>
@@ -114,8 +112,8 @@ export function PeoplesTab({ a, fit, region }: { a: AncientReport; fit: AncientP
             <TabsContent key={r} value={r} className="space-y-3">
               {shown?.reliability === r ? (
                 <>
-                  <PeopleCard f={shown} infos={a.peoples!.peoples} />
                   <PeoplesGlobe f={shown} infos={a.peoples!.peoples} />
+                  <PeopleCard f={shown} infos={a.peoples!.peoples} />
                 </>
               ) : (
                 <>
@@ -359,8 +357,8 @@ export function PeoplesPrint({ a, fit }: { a: AncientReport; fit: AncientPeopleF
             </h3>
             {shown?.reliability === r ? (
               <>
-                <PeopleCard f={shown} infos={p.peoples} />
                 <PeoplesGlobe f={shown} infos={p.peoples} />
+                <PeopleCard f={shown} infos={p.peoples} />
               </>
             ) : (
               <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p>

@@ -3,9 +3,10 @@
 // the whole world most like you, on a globe with their date and place. The page follows the
 // common skeleton: one tab per database (here only the AADR gives results), inside it
 // Fiable / Con dudas / Poco fiable; the AADR quality, the period and the region are tags.
-// The model shown is the one of your reference region (from your Ancestry), and the others
-// can be chosen; all of them come in the same report, so nothing is analysed again.
-// A second tab, «Pueblos de la historia», shows your DNA as a mixture of the peoples of the
+// Nothing is chosen by the user: the reference region is always
+// the whole world, and the model shown is picked by the program (the one of your region from
+// Ancestry, else the one that fits best); all of them come in the same report.
+// The first tab, «Pueblos de la historia», shows your DNA as a mixture of the peoples of the
 // Iron Age to the Middle Ages of your part of the world (see AncientPeoples.tsx).
 // Reports saved by older versions must keep working: the first version had only the
 // European model (`components`) and no region per person; new fields are optional.
@@ -24,7 +25,7 @@ import { PRINT_CARDS, PrintRows } from "@/components/PrintRows";
 import { family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
-import { RegionSelect, useReferenceRegion, type RegionChoice } from "@/components/RegionSelect";
+import { useReferenceRegion } from "@/components/RegionSelect";
 import { worldRegion } from "@/lib/worldRegions";
 import { ShortNote } from "@/components/ShortNote";
 import { PeoplesCoverage, PeoplesPrint, PeoplesTab, peoplesCount, pickPeoples } from "@/pages/AncientPeoples";
@@ -118,13 +119,11 @@ function europeFallback(models: ShownModel[], m: ShownModel | null | undefined):
   return alt ?? m;
 }
 
-/// The model shown: the one chosen; otherwise the one of the region; for the whole world, the
-/// one of your region from Ancestry if it has one, else the one that fits your DNA best among
-/// those meant for you (a model that says it does not apply, such as the Americas for someone
-/// with no Indigenous share, is never proposed).
-function pickModel(models: ShownModel[], region: RegionChoice, chosen: string | null, yours: string | null): ShownModel | null {
-  if (chosen) return models.find((m) => m.id === chosen) ?? null;
-  if (region !== "world") return europeFallback(models, models.find((m) => m.regions.includes(region))) ?? null;
+/// The model shown, chosen by the program (the user does not choose it, and the reference
+/// region is always the whole world): the one of your region from Ancestry if it has one, else
+/// the one that fits your DNA best among those meant for you (a model that says it does not
+/// apply, such as the Americas for someone with no Indigenous share, is never proposed).
+function pickModel(models: ShownModel[], yours: string | null): ShownModel | null {
   const own = yours ? models.find((m) => m.regions.includes(yours) && m.parts.length > 0) : undefined;
   if (own) return europeFallback(models, own) ?? null;
   const fitted = models.filter((m) => m.parts.length > 0 && m.proposable !== false);
@@ -192,15 +191,15 @@ export default function AncientPage() {
   const imputing = running.ancient === "imputed" ? imputingAll : null;
   const err = analysisErrors.ancient;
   const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
-  const { region, auto, setRegion } = useReferenceRegion();
+  // The reference region here is always the whole world; your region from Ancestry only
+  // picks the model and the part of the world of the peoples of history.
+  const { auto } = useReferenceRegion();
   const [query, setQuery] = React.useState("");
   const [period, setPeriod] = React.useState("all");
-  const [onlyRegion, setOnlyRegion] = React.useState(false);
   const [followed, setFollowed] = React.useState<string | null>(null);
   const [selected, setSelected] = React.useState<string | null>(null);
   const [level, setLevel] = React.useState<Reliability>("good");
-  const [chosenModel, setChosenModel] = React.useState<string | null>(null);
-  const [tab, setTab] = React.useState<"aadr" | "peoples">("aadr");
+  const [tab, setTab] = React.useState<"aadr" | "peoples">("peoples");
 
   const build = opened?.summary.build;
   const liftId = build === "GRCh36" ? "liftover_grch36" : build === "GRCh38" ? "liftover_grch38" : null;
@@ -214,17 +213,13 @@ export default function AncientPage() {
 
   const models = React.useMemo(() => (ancient ? reportModels(ancient) : []), [ancient]);
   const legacy = !!ancient && !ancient.models;
-  const model = pickModel(models, region, chosenModel, auto?.region ?? null);
-  const regionModel = region === "world" ? null : (models.find((m) => m.regions.includes(region)) ?? null);
-  // A new region shows its own model again; and the level of the model shown is opened.
-  React.useEffect(() => setChosenModel(null), [region]);
+  const model = pickModel(models, auto?.region ?? null);
+  // The level of the model shown is opened.
   const shownId = model?.id ?? null;
   React.useEffect(() => {
     if (model && model.parts.length > 0) setLevel(model.reliability);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shownId, ancient]);
-  const hasRegions = !legacy && region !== "world";
-  const filterRegion = hasRegions && onlyRegion;
 
   const q = query.trim().toLowerCase();
   const describe = React.useCallback(
@@ -243,7 +238,7 @@ export default function AncientPage() {
     [country, t],
   );
   const keep = (x: AncientGroup | AncientPerson) =>
-    (period === "all" || x.period === period) && (!followed || x.group_id === followed) && (!filterRegion || x.region === region) && (!q || describe(x).includes(q));
+    (period === "all" || x.period === period) && (!followed || x.group_id === followed) && (!q || describe(x).includes(q));
   const people = (ancient?.individuals ?? []).filter(keep);
   const groups = (ancient?.groups ?? []).filter(keep);
   const card = !q && period === "all" && !followed && model && model.parts.length > 0 ? model : null;
@@ -261,8 +256,7 @@ export default function AncientPage() {
     const g = ancient?.groups.find((x) => x.group_id === gid);
     return g ? groupTitle(g, t, country) : gid;
   };
-  const regionName = region === "world" ? t("world_region.world") : t(`world_region.${region}`);
-  const peoplesFit = pickPeoples(ancient?.peoples, region, auto?.region ?? null);
+  const peoplesFit = pickPeoples(ancient?.peoples, auto?.region ?? null);
 
   // Only the AADR gives results (the imputation panel is used only when asked for).
   const newBases: typeof bases = [];
@@ -286,29 +280,11 @@ export default function AncientPage() {
         <>
           <ShortNote short={t("ancient.not_descent_short")} more={t("ancient.not_descent_why")} detail={t("ancient.not_descent")} />
           {legacy && <p className="no-print rounded-lg border border-amber-500/50 bg-amber-500/10 p-3 text-sm">{t("ancient.legacy_report")}</p>}
-          <div className="no-print flex flex-wrap items-start justify-between gap-4">
-            <RegionSelect region={region} auto={auto} onChange={setRegion} />
-            <ModelSelect models={models} model={model} regionModel={regionModel} region={region} yours={auto?.region ?? null} chosen={chosenModel !== null} onChange={setChosenModel} />
-          </div>
+          <ModelNote models={models} model={model} yours={auto?.region ?? null} />
           <p className="print-only text-sm">
-            {t("ancient.print_region", { region: regionName })} {model ? t("ancient.print_model", { model: `${t(`ancient.model.${model.id}`)} (${shortPaper(model.paper)})` }) : ""}
+            {t("ancient.print_region", { region: t("world_region.world") })} {model ? t("ancient.print_model", { model: `${t(`ancient.model.${model.id}`)} (${shortPaper(model.paper)})` }) : ""}
           </p>
-          {region !== "world" && !regionModel && !legacy && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.no_model_region", { region: regionName })}</p>}
           <div className="no-print flex flex-wrap items-center justify-end gap-2">
-            {hasRegions && (
-              <select
-                className="h-9 rounded-md border bg-background px-2 text-sm"
-                value={onlyRegion ? "region" : "world"}
-                aria-label={t("ancient.place_filter")}
-                onChange={(e) => {
-                  setOnlyRegion(e.target.value === "region");
-                  setSelected(null);
-                }}
-              >
-                <option value="world">{t("ancient.place_world")}</option>
-                <option value="region">{t("ancient.place_region", { region: regionName })}</option>
-              </select>
-            )}
             <select
               className="h-9 rounded-md border bg-background px-2 text-sm"
               value={period}
@@ -331,15 +307,15 @@ export default function AncientPage() {
 
           <Tabs value={tab} onValueChange={(v) => setTab(v as "aadr" | "peoples")} className="no-print">
             <TabsList>
-              <TabsTrigger value="aadr" tip={t("tip.tab.aadr_ancient")}>
-                AADR <Count n={RELIABILITY.reduce((n, r) => n + count(r), 0)} />
-              </TabsTrigger>
               <TabsTrigger value="peoples" tip={t("tip.tab.ancient_peoples")}>
                 {t("ancient.peoples.tab")} <Count n={peoplesCount(peoplesFit)} />
               </TabsTrigger>
+              <TabsTrigger value="aadr" tip={t("tip.tab.aadr_ancient")}>
+                AADR <Count n={RELIABILITY.reduce((n, r) => n + count(r), 0)} />
+              </TabsTrigger>
             </TabsList>
             <TabsContent value="peoples">
-              <PeoplesTab a={ancient} fit={peoplesFit} region={region} />
+              <PeoplesTab a={ancient} fit={peoplesFit} />
             </TabsContent>
             <TabsContent value="aadr" className="space-y-3">
               <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
@@ -358,7 +334,7 @@ export default function AncientPage() {
                     <TabsContent key={r} value={r} className="space-y-3">
                       {count(r) === 0 && <Empty />}
                       {comp && <ModelCard m={comp} />}
-                      {(ps.length > 0 || comp) && <AncientGlobe people={ps} groups={gs} model={comp} region={hasRegions ? region : null} selected={selected} onSelect={setSelected} />}
+                      {(ps.length > 0 || comp) && <AncientGlobe people={ps} groups={gs} model={comp} region={null} selected={selected} onSelect={setSelected} />}
                       {ps.length > 1 && <Timeline people={ps} />}
                       {(ps.length > 0 || gs.length > 0) && <p className="text-xs text-muted-foreground">{t("ancient.method")}</p>}
                       {gs.length > 0 && (
@@ -366,7 +342,7 @@ export default function AncientPage() {
                           {t("ancient.groups_title")} <Count n={gs.length} />
                         </h3>
                       )}
-                      <PagedList items={gs} render={(g) => <GroupCard key={g.group_id} g={g} region={hasRegions ? region : null} total={ancient.coverage.groups} onFollow={follow} />} />
+                      <PagedList items={gs} render={(g) => <GroupCard key={g.group_id} g={g} region={null} total={ancient.coverage.groups} onFollow={follow} />} />
                       {ps.length > 0 && (
                         <h3 className="pt-2 text-base font-semibold">
                           {t("ancient.people_title")} <Count n={ps.length} />
@@ -378,7 +354,7 @@ export default function AncientPage() {
                           <PersonCard
                             key={p.genetic_id}
                             p={p}
-                            region={hasRegions ? region : null}
+                            region={null}
                             scale={scale}
                             total={ancient.coverage.people}
                             onFollow={follow}
@@ -435,55 +411,25 @@ export default function AncientPage() {
   );
 }
 
-/// The model shown, and the others to choose from.
-function ModelSelect({
-  models,
-  model,
-  regionModel,
-  region,
-  yours,
-  chosen,
-  onChange,
-}: {
-  models: ShownModel[];
-  model: ShownModel | null;
-  regionModel: ShownModel | null;
-  region: RegionChoice;
-  yours: string | null;
-  chosen: boolean;
-  onChange: (id: string) => void;
-}) {
+/// The model shown, chosen by the program, and why it was chosen (no selector: the user does
+/// not choose it).
+function ModelNote({ models, model, yours }: { models: ShownModel[]; model: ShownModel | null; yours: string | null }) {
   const { t } = useTranslation();
-  const id = React.useId();
   if (models.length === 0) return null;
   // The 4-source model shown in place of the European one, which does not fit.
-  const europeRegion = region !== "world" ? region : (yours ?? "");
-  const fellBack = !!model && model.id === "europe_north_africa" && !chosen && !!models.find((m) => m.id === "europe")?.regions.includes(europeRegion);
+  const fellBack = !!model && model.id === "europe_north_africa" && !!yours && !!models.find((m) => m.id === "europe")?.regions.includes(yours);
   const note = !model
     ? null
     : fellBack
       ? t("ancient.model_fallback")
-      : regionModel?.id === model.id
-      ? t("ancient.model_of_region")
-      : region === "world" && !chosen
-        ? t(yours && model.regions.includes(yours) ? "ancient.model_of_yours" : "ancient.model_best_fit")
-        : t("ancient.model_other_region");
+      : yours && model.regions.includes(yours)
+        ? t("ancient.model_of_yours", { region: t(`world_region.${yours}`) })
+        : t("ancient.model_best_fit");
   return (
-    <div className="space-y-1">
-      <div className="flex flex-wrap items-center gap-2">
-        <label htmlFor={id} className="text-sm font-medium">
-          {t("ancient.model_label")}
-        </label>
-        <select id={id} className="h-9 max-w-[22rem] rounded-md border bg-background px-2 text-sm" value={model?.id ?? ""} onChange={(e) => onChange(e.target.value)}>
-          {!model && <option value="">{t("ancient.model_none")}</option>}
-          {models.map((m) => (
-            <option key={m.id} value={m.id}>
-              {t(`ancient.model.${m.id}`)} · {shortPaper(m.paper)}
-              {regionModel?.id === m.id ? ` · ${t("world_region.yours")}` : ""}
-            </option>
-          ))}
-        </select>
-      </div>
+    <div className="no-print space-y-1">
+      <p className="text-sm">
+        <span className="font-medium">{t("ancient.model_label")}:</span> {model ? `${t(`ancient.model.${model.id}`)} · ${shortPaper(model.paper)}` : t("ancient.model_none")}
+      </p>
       {note && <p className="text-xs text-muted-foreground">{note}</p>}
     </div>
   );
