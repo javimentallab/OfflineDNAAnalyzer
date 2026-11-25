@@ -219,6 +219,9 @@ fn closest_people_and_models() {
     assert_eq!(peoples.world.as_ref().unwrap().reasons, ["missing_sources"]);
     let w = rep.world.as_ref().expect("the world model");
     assert_eq!(w.model.id, "world");
+    // None of the Iron Age and Roman sources is in this AADR: the first round decides.
+    assert_eq!(w.stage, 1);
+    assert!(w.late.is_empty());
     assert_eq!(w.pool[..3], ["whg", "anatolia_n", "steppe"]);
     assert_eq!(w.missing.len() + w.pool.len(), 25 + world_model::EXTRA.len());
     assert!(w.papers.iter().any(|p| p.key == "whg" && p.model == "europe") && w.papers.iter().any(|p| p.key == "whg" && p.model == "europe_north_africa"));

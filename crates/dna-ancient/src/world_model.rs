@@ -33,6 +33,24 @@
 //!   Beringian USR1, MA1 and Yana) is already among the fixed ones, and the rotation puts the
 //!   Indigenous sources that are not in a model on the right, which is what tells the
 //!   Caribbean, Mesoamerican and Andean ones apart.
+//! * Ancient sources of southern Europe of the Iron Age and Roman times (`EXTRA` too, with
+//!   `late`), added once CEU was out: without them a person of Iberia or Italy had no source
+//!   that fitted. Iberians, Roman Iberia, Imperial Rome and its eastern Mediterranean people
+//!   (Olalde et al. 2019; Antonio et al. 2019).
+//!
+//! # Two rounds: deep sources first
+//!
+//! These Iron Age and Roman groups are good proxies of much of western Europe (they carry
+//! steppe, farmer and hunter-gatherer ancestry), and with them among the candidates a
+//! Briton came out as "Iron Age Iberians and steppe" instead of the deep sources that explain
+//! him. So (decided by the author, 25-nov: "deep ones first") the rotation runs in two
+//! rounds. Round 1: the bag without those four groups (the Indigenous sources of Mesoamerica
+//! and the Andes are in it). If a model is not rejected there (the same "fits" as the rule of
+//! choice: p >= 0.01 and shares between 0 and 100 %: a mixture, or else the simplest model
+//! that fits), that is the result, chosen with the usual rule. Only when nothing fits,
+//! round 2 runs again on the whole bag, preselection included, and its result is the one
+//! shown, with `stage` 2 so that the card says the Iron Age and Roman sources were needed.
+//! The time of both rounds adds up.
 //!
 //! # Fixed outgroups
 //!
@@ -109,6 +127,9 @@ pub const EXCLUDED: &[&str] = &["ceu"];
 pub struct ExtraSource {
     pub group: Group,
     pub papers: &'static [(&'static str, &'static str)],
+    /// Only for the second round of the rotation (see the module comment): the Iron Age and
+    /// Roman sources of southern Europe.
+    pub late: bool,
 }
 
 const BARQUERA: (&str, &str) = ("Barquera et al. 2024, Nature 630:912–919", "10.1038/s41586-024-07509-7");
@@ -151,8 +172,8 @@ const ROCA_RADA: (&str, &str) = ("Roca-Rada et al. 2025, Genome Biology 26:248",
 ///     Caucasus ancestry (`-oLevant`, `-oAnatoliaCaucasus`, 7 people of good coverage): the
 ///     eastern Mediterranean component of Roman times that Antonio et al. 2019 use.
 pub const EXTRA: &[ExtraSource] = &[
-    ExtraSource { group: Group { key: "mesoamerica_maya", labels: &["Mexico_LateClassic"] }, papers: &[BARQUERA] },
-    ExtraSource { group: Group { key: "mesoamerica_central", labels: &["Mexico_Medieval"] }, papers: &[VILLA_ISLAS] },
+    ExtraSource { group: Group { key: "mesoamerica_maya", labels: &["Mexico_LateClassic"] }, papers: &[BARQUERA], late: false },
+    ExtraSource { group: Group { key: "mesoamerica_central", labels: &["Mexico_Medieval"] }, papers: &[VILLA_ISLAS], late: false },
     ExtraSource {
         group: Group {
             key: "mesoamerica_archaic",
@@ -166,6 +187,7 @@ pub const EXTRA: &[ExtraSource] = &[
             ],
         },
         papers: &[KENNETT],
+        late: false,
     },
     ExtraSource {
         group: Group {
@@ -188,16 +210,19 @@ pub const EXTRA: &[ExtraSource] = &[
             ],
         },
         papers: &[NAKATSUKA, BONGERS, POSTH, LINDO, POPOVIC],
+        late: false,
     },
-    ExtraSource { group: Group { key: "iberia_iron_age", labels: &["Spain_IA"] }, papers: &[OLALDE] },
-    ExtraSource { group: Group { key: "iberia_roman", labels: &["Spain_LateAntiquity_ImperialRoman", "Portugal_Roman"] }, papers: &[OLALDE, ROCA_RADA] },
+    ExtraSource { group: Group { key: "iberia_iron_age", labels: &["Spain_IA"] }, papers: &[OLALDE], late: true },
+    ExtraSource { group: Group { key: "iberia_roman", labels: &["Spain_LateAntiquity_ImperialRoman", "Portugal_Roman"] }, papers: &[OLALDE, ROCA_RADA], late: true },
     ExtraSource {
         group: Group { key: "rome_imperial", labels: &["Italy_Lazio_ImperialRoman_Roman", "Italy_Lazio_LateAntiquity_ImperialRoman_Roman"] },
         papers: &[ANTONIO, ANTONIO_2024],
+        late: true,
     },
     ExtraSource {
         group: Group { key: "rome_east_mediterranean", labels: &["Italy_Lazio_ImperialRoman_Roman-oLevant", "Italy_Lazio_ImperialRoman_Roman-oAnatoliaCaucasus"] },
         papers: &[ANTONIO],
+        late: true,
     },
 ];
 
@@ -223,6 +248,11 @@ pub fn bag() -> Vec<BagSource> {
     }
     out.extend(EXTRA.iter().map(|e| BagSource { group: &e.group, models: Vec::new(), extra: Some(e) }));
     out
+}
+
+/// Whether a source is for the second round only.
+pub fn is_late(key: &str) -> bool {
+    EXTRA.iter().any(|e| e.late && e.group.key == key)
 }
 
 /// The groups of the extras, which `count` reads along with those of the models.
@@ -259,7 +289,11 @@ pub struct WorldModel {
     pub missing: Vec<String>,
     /// The fixed outgroups (AADR labels, one per group), on the right of every model.
     pub fixed: Vec<String>,
-    /// Models tried, and of them those of the size kept that fit.
+    /// Round of the rotation that gave the result: 1 = the deep sources, 2 = the whole bag
+    /// (the Iron Age and Roman sources of `late` were needed).
+    pub stage: u8,
+    pub late: Vec<String>,
+    /// Models tried (in both rounds), and of them those of the size kept that fit.
     pub tried: u32,
     pub fitting: u32,
     pub alternatives: Vec<PeopleAlt>,
@@ -371,6 +405,25 @@ fn blocks_of(calls: &Calls) -> Vec<u32> {
     calls.list.iter().map(|c| c.snp / crate::QP_BLOCK).collect()
 }
 
+/// One round of the world model: the candidates preselected (indices into the pool) and their
+/// rotation.
+struct Stage {
+    cands: Vec<usize>,
+    rot: Rotation,
+}
+
+/// Preselect among the sources `idx` of the pool and rotate the candidates against the fixed
+/// outgroups. `None` when cancelled.
+fn run_stage(calls: &Calls, block: &[u32], pool: &[Item], idx: &[usize], fixed: &[Item], cancelled: &(dyn Fn() -> bool + Sync)) -> Option<Stage> {
+    let pops: Vec<&Pop> = idx.iter().map(|&i| pool[i].pop).collect();
+    let sel = select(calls, block, &pops, fixed[0].pop, CANDIDATES);
+    let cands: Vec<usize> = sel.chosen.iter().map(|&k| idx[k]).collect();
+    let cand_pops: Vec<&Pop> = cands.iter().map(|&i| pool[i].pop).collect();
+    let fixed_pops: Vec<&Pop> = fixed.iter().map(|i| i.pop).collect();
+    let rot = rotate(calls, block, &cand_pops, &fixed_pops, cancelled)?;
+    Some(Stage { cands, rot })
+}
+
 /// Fit the world model of ancient sources. `model_group` gives the counts of the groups of the
 /// models. `None` when cancelled.
 pub fn fit_sources(aadr: &Aadr, calls: &Calls, model_group: &ModelGroup<'_>, cancelled: &(dyn Fn() -> bool + Sync)) -> Option<WorldModel> {
@@ -413,6 +466,8 @@ pub fn fit_sources(aadr: &Aadr, calls: &Calls, model_group: &ModelGroup<'_>, can
         candidates: Vec::new(),
         missing: all_keys.iter().filter(|k| !pool.iter().any(|i| i.key == k.as_str())).cloned().collect(),
         fixed: fixed.iter().map(|i| source_group(aadr, i.key, i.labels, i.who).groups.join(" + ")).collect(),
+        stage: 1,
+        late: Vec::new(),
         tried: 0,
         fitting: 0,
         alternatives: Vec::new(),
@@ -424,15 +479,28 @@ pub fn fit_sources(aadr: &Aadr, calls: &Calls, model_group: &ModelGroup<'_>, can
         return Some(out);
     }
     let block = blocks_of(calls);
-    let pops: Vec<&Pop> = pool.iter().map(|i| i.pop).collect();
-    let sel = select(calls, &block, &pops, fixed[0].pop, CANDIDATES);
-    let cands: Vec<&Item> = sel.chosen.iter().map(|&i| &pool[i]).collect();
+    let all: Vec<usize> = (0..pool.len()).collect();
+    let early: Vec<usize> = all.iter().copied().filter(|&i| !is_late(pool[i].key)).collect();
+    // Round 1: the bag without the Iron Age and Roman sources; round 2 only if nothing fits.
+    let mut stage = 1u8;
+    let mut st = run_stage(calls, &block, &pool, if early.len() >= 3 { &early } else { &all }, &fixed, cancelled)?;
+    let mut tried = st.rot.search.tried;
+    let fits = |st: &Stage| {
+        let p = st.rot.search.pick();
+        p.chosen.is_some() && !matches!(p.kind, Kind::Nearest)
+    };
+    if early.len() >= 3 && early.len() < all.len() && !fits(&st) {
+        stage = 2;
+        st = run_stage(calls, &block, &pool, &all, &fixed, cancelled)?;
+        tried += st.rot.search.tried;
+    }
+    out.stage = stage;
+    out.late = pool.iter().filter(|i| is_late(i.key)).map(|i| i.key.to_string()).collect();
+    let cands: Vec<&Item> = st.cands.iter().map(|&i| &pool[i]).collect();
     out.candidates = cands.iter().map(|i| i.key.to_string()).collect();
-    let fixed_pops: Vec<&Pop> = fixed.iter().map(|i| i.pop).collect();
-    let cand_pops: Vec<&Pop> = cands.iter().map(|i| i.pop).collect();
-    let rot = rotate(calls, &block, &cand_pops, &fixed_pops, cancelled)?;
+    let rot = st.rot;
     let keys: Vec<&str> = cands.iter().map(|i| i.key).collect();
-    out.tried = rot.search.tried;
+    out.tried = tried;
     let pick = rot.search.pick();
     out.fitting = pick.fitting;
     out.alternatives = pick.others.iter().take(5).map(|t| PeopleAlt { parts: t.parts(&keys), p_value: t.fit.p }).collect();
@@ -638,6 +706,9 @@ mod tests {
         // The distinct sources of the eleven models without CEU, and the extras.
         assert_eq!(bag.len(), 25 + EXTRA.len(), "{:?}", bag.iter().map(|b| b.group.key).collect::<Vec<_>>());
         assert!(bag.iter().all(|b| !EXCLUDED.contains(&b.group.key)));
+        // The Iron Age and Roman sources of southern Europe are for the second round only.
+        let late: Vec<&str> = bag.iter().filter(|b| is_late(b.group.key)).map(|b| b.group.key).collect();
+        assert_eq!(late, ["iberia_iron_age", "iberia_roman", "rome_imperial", "rome_east_mediterranean"]);
         // An extra is no source or outgroup of any model, and no other extra has its labels.
         for e in EXTRA {
             assert!(!e.papers.is_empty());

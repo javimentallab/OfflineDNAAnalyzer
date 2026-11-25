@@ -24,8 +24,13 @@ type T = (k: string, o?: Record<string, unknown>) => string;
 /// combines the 11 published models (or all the peoples); a regional one is the published model
 /// (or the peoples) of its part of the world and, if that is not your region from Ancestry,
 /// it is normal that it does not fit you.
-export function choiceTip(t: T, lng: string, o: { kind: "model" | "zone"; world: boolean; paper: string; regions: string[]; auto: ReferenceRegion | null }): string {
-  if (o.world) return t(`ancient.tip_${o.kind}_world`);
+export function choiceTip(
+  t: T,
+  lng: string,
+  o: { kind: "model" | "zone"; world: boolean; paper: string; regions: string[]; auto: ReferenceRegion | null; late?: boolean },
+): string {
+  // The world model says when the Iron Age and Roman sources were needed (second round).
+  if (o.world) return o.late && o.kind === "model" ? `${t("ancient.tip_model_world")} ${t("ancient.tip_world_late")}` : t(`ancient.tip_${o.kind}_world`);
   const base = t(`ancient.tip_${o.kind}_regional`, { paper: o.paper });
   if (o.auto && o.regions.includes(o.auto.region)) {
     const yours = t("world_region.from_ancestry", {
@@ -39,13 +44,17 @@ export function choiceTip(t: T, lng: string, o: { kind: "model" | "zone"; world:
 }
 
 /// One option of the list: its name, marked when it is the one of your region.
-export function choiceOption(t: T, lng: string, o: { kind: "model" | "zone"; value: string; name: string; paper: string; regions: string[]; auto: ReferenceRegion | null }): TipOption {
+export function choiceOption(
+  t: T,
+  lng: string,
+  o: { kind: "model" | "zone"; value: string; name: string; paper: string; regions: string[]; auto: ReferenceRegion | null; late?: boolean },
+): TipOption {
   const world = o.value === WORLD;
   const yours = !world && !!o.auto && o.regions.includes(o.auto.region);
   return {
     value: o.value,
     label: `${o.name}${yours ? ` · ${t("ancient.choice_yours")}` : ""}`,
-    tip: choiceTip(t, lng, { kind: o.kind, world, paper: o.paper, regions: o.regions, auto: o.auto }),
+    tip: choiceTip(t, lng, { kind: o.kind, world, paper: o.paper, regions: o.regions, auto: o.auto, late: o.late }),
   };
 }
 
@@ -113,9 +122,10 @@ export function WorldExtras({ w }: { w: AncientWorldModel }) {
         </div>
       )}
       <p className="text-xs text-muted-foreground">
-        {t("ancient.world_candidates", { pool: w.pool.length, list: list(w.candidates.map(name), lng) })}
+        {t("ancient.world_candidates", { pool: w.pool.length - (w.stage === 2 ? 0 : (w.late?.length ?? 0)), list: list(w.candidates.map(name), lng) })}
         {w.missing.length > 0 && ` ${t("ancient.world_missing", { list: list(w.missing.map(name), lng) })}`}
       </p>
+      {(w.late?.length ?? 0) > 0 && <p className="text-xs font-medium">{t(w.stage === 2 ? "ancient.world_stage_2" : "ancient.world_stage_1")}</p>}
       <p className="text-xs text-muted-foreground">
         {t("ancient.world_method", {
           tried: new Intl.NumberFormat(lng).format(w.tried),

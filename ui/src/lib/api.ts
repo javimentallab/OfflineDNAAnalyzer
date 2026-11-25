@@ -853,6 +853,10 @@ export interface AncientWorldModel extends AncientModel {
   missing: string[];
   /** The fixed outgroups on the right of every model (AADR labels). */
   fixed: string[];
+  /** Round of the rotation that gave the result: 1 = the deep sources, 2 = the whole bag. */
+  stage?: number;
+  /** Sources of the Iron Age and Roman times, only for round 2 (keys). */
+  late?: string[];
   tried: number;
   fitting: number;
   alternatives: { parts: AncientPeopleShare[]; p_value: number }[];

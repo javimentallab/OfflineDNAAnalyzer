@@ -207,10 +207,10 @@ export default function AncientPage() {
   const model: ShownModel | null = modelId === WORLD ? (ancient?.world ?? null) : (models.find((m) => m.id === modelId) ?? null);
   const options = React.useMemo(
     () => [
-      choiceOption(t, lng, { kind: "model", value: WORLD, name: t("ancient.model.world"), paper: "", regions: [], auto }),
+      choiceOption(t, lng, { kind: "model", value: WORLD, name: t("ancient.model.world"), paper: "", regions: [], auto, late: ancient?.world?.stage === 2 }),
       ...models.map((m) => choiceOption(t, lng, { kind: "model", value: m.id, name: `${t(`ancient.model.${m.id}`)} · ${shortPaper(m.paper)}`, paper: m.paper, regions: m.regions, auto })),
     ],
-    [models, auto, t, lng],
+    [models, auto, t, lng, ancient?.world?.stage],
   );
   // The level of the model shown is opened (also when another model is chosen).
   const shownId = model?.id ?? null;
@@ -607,7 +607,7 @@ function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean })
   // The world model is the program's own, not a published one: its card says so, and each
   // source cites the paper of the model it comes from.
   const world = isWorld(m) ? m : null;
-  const tip = choiceTip(t, lng, { kind: "model", world: !!world, paper: m.paper, regions: m.regions, auto });
+  const tip = choiceTip(t, lng, { kind: "model", world: !!world, paper: m.paper, regions: m.regions, auto, late: world?.stage === 2 });
   const pct = (x: number) => formatPercent(x, lng, 0);
   const deduced = m.snps_imputed * 2 > m.snps;
   const fitted = m.parts.length > 0;

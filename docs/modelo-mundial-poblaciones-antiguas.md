@@ -12,6 +12,22 @@ El método sí es publicado: qpAdm por rotación (Harney et al. 2021, *Genetics*
 cita el artículo del modelo del que viene. Los modelos regionales (11 y 17 zonas) siguen calculándose igual y se pueden elegir en el
 selector. El código está en `crates/dna-ancient/src/world_model.rs`; la rotación y la regla de elección, en `peoples.rs` (`Search`).
 
+## Dos tandas: primero las fuentes profundas
+
+Los grupos de la Edad del Hierro y de época romana del sur de Europa (íberos, Iberia romana, Roma imperial y su componente del Mediterráneo
+oriental) son buenos sustitutos de buena parte de Europa occidental: llevan ascendencia de estepa, de agricultores y de cazadores-recolectores.
+Con ellos entre las candidatas, un británico salía como «íberos de la Edad del Hierro y estepa» en vez de con las fuentes profundas que lo
+explican. Por eso la rotación va en dos tandas (decidido por el autor el 25-nov: «profundas primero»):
+
+1. **Tanda 1:** la bolsa sin esos cuatro grupos (las fuentes indígenas de Mesoamérica y los Andes sí están). Si alguna combinación no se rechaza
+   (el mismo «encaja» de la regla de elección: p ≥ 0,01 y porcentajes entre 0 y 100; una mezcla o, si no hay, el modelo más sencillo que encaja), es el
+   resultado, elegido con la regla de siempre.
+2. **Tanda 2:** solo si nada encaja, otra vez con la bolsa entera (preselección incluida). Su resultado es el que se enseña, y la tarjeta dice que
+   hicieron falta las fuentes de la Edad del Hierro y de época romana (campo `stage` = 2 del informe; hay un tooltip corto en el selector y en el nombre
+   del modelo).
+
+Los tiempos de las dos tandas se suman.
+
 ## Regla de elección (la misma que «Pueblos de la historia»)
 
 1. Se prueban todas las combinaciones de 1 a 3 fuentes (4 solo si no encaja ninguna de 1 a 3). Las candidatas que no entran en la
@@ -92,11 +108,8 @@ bolsa, quien tenía ascendencia de Iberia o de Italia se quedaba sin ninguna fue
 Las etiquetas con `-o` son las que la AADR marca como atípicas de su grupo: aquí se usan a propósito porque el artículo las separa precisamente por
 su ascendencia del Mediterráneo oriental. No hace falta ningún outgroup nuevo.
 
-Efecto en los demás (medido con las diez personas): los latinoamericanos conservan sus fuentes indígenas (el puertorriqueño, el Caribe, 13 %; el
-mexicano, el centro de México, 47 %; el peruano, los Andes, 68 %) y la parte europea de los tres sale de Iberia romana o de Roma. El británico,
-en cambio, sale con íberos de la Edad del Hierro (73 %) y estepa (26 %): los íberos de la Edad del Hierro tienen ascendencia de estepa y de agricultores
-y son una buena fuente para Europa occidental; con ellos entre las candidatas, el modelo profundo de antes (Afanásievo, agricultores de Anatolia y WHG)
-queda rechazado.
+Efecto de tenerlos todos juntos (antes de separar las tandas): el británico salía con íberos de la Edad del Hierro (73 %) y estepa (26 %),
+porque con ellos entre las candidatas el modelo profundo (Afanásievo, agricultores de Anatolia y WHG) quedaba rechazado. De ahí las dos tandas.
 
 ## Outgroups profundos fijos (10)
 
@@ -144,18 +157,22 @@ Probar de 2 a 4 de 33 fuentes (o de 77 pueblos) con todo lo demás a la derecha 
 Los dos modelos usan las posiciones que comparten las 16 candidatas y los 10 outgroups (de 160.000 a 415.000 con una persona de
 1000 Genomas; unas 190.000 con la muestra pública, de chip).
 
-## Medidas (25-nov-2026, AADR v66.p1, con CEU fuera y las ocho fuentes añadidas)
+## Medidas (25-nov-2026, AADR v66.p1, con CEU fuera, las ocho fuentes añadidas y las dos tandas)
 
 Tiempo del análisis completo de Poblaciones antiguas con la muestra pública (chip de 600.000 posiciones, cadena 36 → 37; PC del autor): 7,5 s
-antes de los modelos mundiales y 12,5 s después; los modelos mundiales suman de 1 a 6 s según cuántas combinaciones hay que probar (las de
-cuatro fuentes, 1.820, solo cuando ninguna de una a tres encaja). Con 20 candidatas en vez de 16 el peor caso subía a 18 s y los resultados no
-mejoraban, así que se quedan 16.
+antes de los modelos mundiales y 13,1-13,6 s después (dos medidas). Los modelos mundiales suman de 1 a 10 s según la persona: 1-3 s si encaja una
+combinación de pocas fuentes, unos 6 s cuando hace falta la tanda de cuatro fuentes (1.820 combinaciones) o la segunda tanda. Con 20 candidatas en
+vez de 16 el peor caso subía a 18 s y los resultados no mejoraban, así que se quedan 16.
 
-Diez personas de 1000 Genomas (GBR, IBS, MXL, PUR, PEL, ASW, ACB, CHB, JPT y GIH; cada una se deja fuera de todos los grupos): el modelo mundial de
-fuentes encaja (p ≥ 0,05) en 7 de 10 (GBR, IBS, ASW, ACB, CHB, JPT y GIH) y en los otros tres (MXL, PUR y PEL, p = 0,015-0,026) queda «Con dudas»; ninguna sale «Poco
-fiable». El modelo publicado de su región encaja en 5 de 10 (y en dos de ellos, ASW y ACB, el de América dice que no es para ellos). Sin las
-fuentes del sur de Europa, con CEU fuera, el mundial encajaba en 5 de 10 (IBS, PUR y MXL, p = 0,001-0,003, quedaban «Poco fiables»); con CEU
-encajaba en 9 de 10.
+Diez personas de 1000 Genomas (GBR, IBS, MXL, PUR, PEL, ASW, ACB, CHB, JPT y GIH; cada una se deja fuera de todos los grupos), con las dos tandas:
+
+- **Tanda 1** (fuentes profundas e indígenas de América): GBR, PEL, ASW, ACB, CHB, JPT y GIH, así como la muestra pública. El británico sale con
+  pastores de Afanásievo, agricultores de Anatolia y WHG (p = 0,064).
+- **Tanda 2** (hicieron falta las fuentes de la Edad del Hierro y de época romana): IBS (íberos 70 % y Roma imperial 30 %, p = 0,41), MXL (Iberia romana
+  53 % y centro de México 47 %, p = 0,026) y PUR (Iberia romana 87 % y Caribe 13 %, p = 0,025).
+- Encajan (p ≥ 0,05) GBR, IBS, ASW, CHB, JPT y GIH, más la muestra; quedan «Con dudas» MXL, PUR, PEL y ACB (p = 0,010-0,037). Ninguna sale «Poco fiable».
+  El modelo publicado de su región encaja en 5 de 10 (y en dos de ellos, ASW y ACB, el de América dice que no es para ellos).
+- Los latinoamericanos conservan las fuentes indígenas: el Caribe (PUR), el centro de México (MXL) y los Andes (PEL).
 
 ## Límites
 
@@ -163,10 +180,9 @@ encajaba en 9 de 10.
   mejores en «Otros modelos que también encajan».
 - Las fuentes actuales que quedan (YRI, Mende, Ami, papúes) absorben a la gente de su misma población: es lo esperable de pedir que compitan
   con las antiguas.
-- Los íberos de la Edad del Hierro y los romanos, que son buenas fuentes para casi toda Europa occidental, se llevan también a quien tiene
-  ascendencia de otras partes de Europa (el británico sale como íberos más estepa), y a la parte europea de los latinoamericanos y de los
-  africanos de América. Es la elección del autor al preferir fuentes antiguas a un grupo actual europeo; lo que cuenta es el encaje, no que el
-  nombre de la fuente sea el del sitio de la persona.
+- Los íberos de la Edad del Hierro y los romanos, que son buenas fuentes para casi toda Europa occidental, solo entran si con las fuentes
+  profundas no encaja nada (segunda tanda); entonces se llevan también la parte europea de los latinoamericanos. Lo que cuenta es el encaje, no que
+  el nombre de la fuente sea el del sitio de la persona.
 - El Caribe de la Edad Cerámica sigue marcado «con dudas» (el modelo de América lo marca así): el modelo mundial lo repite como aviso en esa
   fuente, sin tocar el nivel (que sale solo del p). Las fuentes indígenas de Mesoamérica y los Andes lo acompañan, pero cada una cubre solo una
   parte de la ascendencia indígena de América (no hay, por ejemplo, ninguna de Norteamérica ni de la Amazonia).

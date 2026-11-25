@@ -32,7 +32,8 @@ fn show(title: &str, aadr: &Aadr, calls: &Calls, exclude: Option<&str>, region: 
     );
     let w = &world.model;
     eprintln!(
-        "  WORLD MODEL  p={:.3e} {:?} tried {} fitting {} snps {} blocks {}\n    {}\n    candidates {:?}\n    reasons {:?}",
+        "  WORLD MODEL  STAGE {} p={:.3e} {:?} tried {} fitting {} snps {} blocks {}\n    {}\n    candidates {:?}\n    reasons {:?}",
+        world.stage,
         w.p_value.unwrap_or(f64::NAN),
         w.reliability,
         world.tried,
