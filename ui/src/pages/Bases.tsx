@@ -6,7 +6,7 @@ import { Download, ExternalLink, FolderInput, FolderOpen, Link2, Loader2, Refres
 import { api, isUiError, type BaseView } from "@/lib/api";
 import { cn, formatBytes, formatNumber } from "@/lib/utils";
 import { hasUpdate, useApp } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Progress } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Progress, Tip } from "@/components/ui";
 
 /// Translation keys shared by the sources of the same family (clinvar_grch37 -> clinvar).
 export function family(id: string): string {
@@ -197,7 +197,9 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
       <CardHeader className="flex-row flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <CardTitle className="flex flex-wrap items-center gap-2">
-            {t(`base_name.${b.source.id}`)}
+            <Tip text={t(`tip.base.${fam}`, { defaultValue: "" })}>
+              <span>{t(`base_name.${b.source.id}`)}</span>
+            </Tip>
             {b.installed ? (
               <Badge variant="good">{t("bases.installed", { version: b.installed.version })}</Badge>
             ) : (

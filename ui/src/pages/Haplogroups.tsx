@@ -12,7 +12,8 @@ import { Crosshair, MapPin } from "lucide-react";
 import type { HaploBranch, HaploMarker, HaploReport, HaploTree, HaploYMarker, Reliability } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, CardContent, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, CardContent, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
@@ -159,10 +160,10 @@ export default function HaplogroupsPage() {
           <FollowContext.Provider value={followApi}>
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
               <TabsList className="no-print">
-                {TABS.map(({ tab }) => {
+                {TABS.map(({ tab, base }) => {
                   const n = count(tab);
                   return (
-                    <TabsTrigger key={tab} value={tab} className={followed && !n ? "opacity-50" : undefined}>
+                    <TabsTrigger key={tab} value={tab} tip={baseTip(t, base)} className={followed && !n ? "opacity-50" : undefined}>
                       <Hl on={!!followed && n > 0}>{label(tab)}</Hl>
                       {followed && <Count n={n} />}
                     </TabsTrigger>
@@ -223,7 +224,10 @@ export default function HaplogroupsPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {report.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
+                  </Tip>{" "}
+                  <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {t(`base_role_haplo.${u.id}`, { defaultValue: t(`base_role.${u.id}`, { defaultValue: "" }) })}
                 </p>
@@ -268,7 +272,7 @@ function ReliabilityTabs({
         {RELIABILITY.map((r) => {
           const n = count(r);
           return (
-            <TabsTrigger key={r} value={r}>
+            <TabsTrigger key={r} value={r} tip={t(`tip.level_tab.${r}`)}>
               <Hl on={followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
             </TabsTrigger>
           );

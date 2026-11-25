@@ -1,8 +1,47 @@
 // Basic components in the shadcn/ui style (Radix primitives + Tailwind).
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { Dialog as D, Progress as P, Switch as S, Tabs as T } from "radix-ui";
+import { Dialog as D, Progress as P, Switch as S, Tabs as T, Tooltip as Tt } from "radix-ui";
 import { cn } from "@/lib/utils";
+
+/// Once at the root of the app: how long the pointer rests before a tip opens.
+export function TipProvider({ children }: { children: React.ReactNode }) {
+  return (
+    <Tt.Provider delayDuration={300} skipDelayDuration={300}>
+      {children}
+    </Tt.Provider>
+  );
+}
+
+/// The box of a tip: theme colours, readable on a 4K television at 225 %, never printed.
+function TipContent({ children }: { children: React.ReactNode }) {
+  return (
+    <Tt.Portal>
+      <Tt.Content
+        side="top"
+        sideOffset={6}
+        collisionPadding={8}
+        className="no-print z-50 max-w-xs rounded-md border bg-popover px-3 py-2 text-left text-sm font-normal leading-snug text-popover-foreground shadow-md data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0"
+      >
+        {children}
+      </Tt.Content>
+    </Tt.Portal>
+  );
+}
+
+/// A short explanation shown when the pointer rests on `children` (or when it gets the focus).
+/// Without `text` the children are drawn as they are. `cursor` marks text that is not a button.
+export function Tip({ text, children, cursor = true }: { text?: React.ReactNode; children: React.ReactNode; cursor?: boolean }) {
+  if (!text) return <>{children}</>;
+  return (
+    <Tt.Root>
+      <Tt.Trigger asChild className={cursor ? "cursor-help" : undefined}>
+        {React.isValidElement(children) ? children : <span>{children}</span>}
+      </Tt.Trigger>
+      <TipContent>{text}</TipContent>
+    </Tt.Root>
+  );
+}
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
@@ -68,8 +107,9 @@ const badgeVariants = cva("inline-flex items-center gap-1 rounded-md border px-2
   defaultVariants: { variant: "default" },
 });
 
-export function Badge({ className, variant, ...props }: React.ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
-  return <span className={cn(badgeVariants({ variant }), className)} {...props} />;
+export function Badge({ className, variant, tip, ...props }: React.ComponentProps<"span"> & VariantProps<typeof badgeVariants> & { tip?: React.ReactNode }) {
+  const badge = <span className={cn(badgeVariants({ variant }), className)} {...props} />;
+  return tip ? <Tip text={tip}>{badge}</Tip> : badge;
 }
 
 export function Progress({ value, className }: { value: number | null; className?: string }) {
@@ -101,15 +141,26 @@ export const Tabs = T.Root;
 export function TabsList({ className, ...props }: React.ComponentProps<typeof T.List>) {
   return <T.List className={cn("inline-flex flex-wrap gap-1 rounded-lg bg-muted p-1", className)} {...props} />;
 }
-export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof T.Trigger>) {
+export function TabsTrigger({ className, tip, children, ...props }: React.ComponentProps<typeof T.Trigger> & { tip?: React.ReactNode }) {
+  const cls = cn(
+    "inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm",
+    className,
+  );
+  if (!tip)
+    return (
+      <T.Trigger className={cls} {...props}>
+        {children}
+      </T.Trigger>
+    );
+  // The tab is the tip's trigger: one button, so the arrow keys and the tab's own `data-state`
+  // (active or not, which its colours use) keep working; the tip's `data-state` is overridden.
   return (
-    <T.Trigger
-      className={cn(
-        "inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm",
-        className,
-      )}
-      {...props}
-    />
+    <Tt.Root>
+      <T.Trigger asChild className={cls} {...props}>
+        <Tt.Trigger>{children}</Tt.Trigger>
+      </T.Trigger>
+      <TipContent>{tip}</TipContent>
+    </Tt.Root>
   );
 }
 export function TabsContent({ className, ...props }: React.ComponentProps<typeof T.Content>) {

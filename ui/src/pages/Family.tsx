@@ -25,7 +25,8 @@ import {
 } from "@/lib/familyApi";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, Card, CardContent, Input, Select, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, Card, CardContent, Input, Select, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Fold, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
@@ -122,7 +123,7 @@ export default function FamilyPage() {
           <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)} className="no-print">
             <TabsList className="no-print">
               {TABS.map((x) => (
-                <TabsTrigger key={x} value={x}>
+                <TabsTrigger key={x} value={x} tip={t(`tip.family_tab.${x}`)}>
                   {t(`family.tab.${x}`)} <Count n={tabCount(report, x)} />
                 </TabsTrigger>
               ))}
@@ -164,7 +165,10 @@ export default function FamilyPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {report.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
+                  </Tip>{" "}
+                  <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {t(`family.base_role.${baseFamily(u.id)}`, { defaultValue: t(`base_role.${baseFamily(u.id)}`) })}
                 </p>
@@ -424,7 +428,7 @@ function CarrierCard({ g, c, report }: { g: CarrierGene; c: CoupleReport; report
         <>
           <ReliabilityBadge r={g.reliability} />
           <Badge variant="secondary">{t(`family.car.mode.${g.mode}`)}</Badge>
-          {deduced && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          {deduced && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
         </>
       }
       subtitle={<ConditionList conditions={g.conditions} />}
@@ -596,7 +600,9 @@ function OriginCard({ o, ph, name }: { o: VariantOrigin; ph: PhaseReport; name: 
         <>
           <ReliabilityBadge r={o.reliability} />
           <Badge variant="secondary">{t(`family.ph.origin.${o.origin}`)}</Badge>
-          <Badge variant="secondary">{t(`category.${o.category}`)}</Badge>
+          <Badge variant="secondary" tip={t(`tip.category.${o.category}`, { defaultValue: "" })}>
+            {t(`category.${o.category}`)}
+          </Badge>
         </>
       }
       subtitle={<ConditionList conditions={o.conditions} />}

@@ -23,7 +23,8 @@ import {
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { familyApi } from "@/lib/familyApi";
 import { useApp } from "@/state";
-import { Badge, Button, Card, CardContent, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, Card, CardContent, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Fold, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { Ideogram, type IdeogramMark } from "@/components/Ideogram";
@@ -90,7 +91,7 @@ export function ReliabilityTabs<T>({ items, rel, render, intro }: { items: T[]; 
     <Tabs defaultValue={first}>
       <TabsList className="no-print">
         {REL.map((r) => (
-          <TabsTrigger key={r} value={r}>
+          <TabsTrigger key={r} value={r} tip={t(`tip.level_tab.${r}`)}>
             {t(`reliability.${r}`)} <Count n={items.filter((x) => rel(x) === r).length} />
           </TabsTrigger>
         ))}
@@ -165,7 +166,7 @@ export default function ExtrasPage() {
           <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)} className="no-print">
             <TabsList className="no-print">
               {TABS.map((x) => (
-                <TabsTrigger key={x} value={x}>
+                <TabsTrigger key={x} value={x} tip={t(`tip.extras_tab.${x}`)}>
                   {t(`extras.tab.${x}`)}
                 </TabsTrigger>
               ))}
@@ -205,7 +206,10 @@ export default function ExtrasPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {extras.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
+                  </Tip>{" "}
+                  <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {t(`extras.base_role.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
                 </p>
@@ -656,7 +660,7 @@ function ImputationCard({ c, rel }: { c: ImputationChrom; rel: Reliability }) {
       badges={
         <>
           <ReliabilityBadge r={rel} />
-          <Badge variant="poor">{t("health.deduced")}</Badge>
+          <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>
         </>
       }
       headline={t("extras.imp.chrom_headline", { n: formatNumber(c[rel], lng), read: formatNumber(c.read, lng) })}
@@ -714,7 +718,7 @@ function ChangeCard({ x }: { x: ClinvarChange }) {
         <>
           <ReliabilityBadge r={x.reliability} />
           <Badge variant="secondary">{t(`extras.cv.kind.${x.kind}`)}</Badge>
-          {x.imputed !== null && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          {x.imputed !== null && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
         </>
       }
       subtitle={<ConditionList conditions={x.conditions} />}
@@ -726,6 +730,7 @@ function ChangeCard({ x }: { x: ClinvarChange }) {
           variant: `${x.rsid ? `rs${x.rsid} · ` : ""}${x.chrom}:${formatNumber(x.pos, lng)} ${x.reference}>${x.alternate}`,
           scoreLabel: t("extras.cv.stars_col"),
           score: `${stars(x.before?.stars)} → ${stars(x.outside ? x.outside_stars : x.after?.stars)}`,
+          scoreTip: t("tip.stars_col"),
         },
       ]}
       details={

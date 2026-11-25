@@ -22,7 +22,8 @@ import {
 } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
@@ -163,10 +164,10 @@ export default function ArchaicPage() {
           <FollowContext.Provider value={followApi}>
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
               <TabsList className="no-print">
-                {TABS.map(({ tab }) => {
+                {TABS.map(({ tab, base }) => {
                   const n = count(tab);
                   return (
-                    <TabsTrigger key={tab} value={tab} className={followed && !n ? "opacity-50" : undefined}>
+                    <TabsTrigger key={tab} value={tab} tip={baseTip(t, base ?? "studies")} className={followed && !n ? "opacity-50" : undefined}>
                       <Hl on={!!followed && n > 0}>{label(tab)}</Hl>
                       {followed && <Count n={n} />}
                     </TabsTrigger>
@@ -265,13 +266,18 @@ export default function ArchaicPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {archaic.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
+                  </Tip>{" "}
+                  <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {t(`base_role_archaic.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
                 </p>
               ))}
               <p>
-                <span className="font-medium">{t("archaic.tab_studies")}</span>
+                <Tip text={baseTip(t, "studies")}>
+                  <span className="font-medium">{t("archaic.tab_studies")}</span>
+                </Tip>
                 {": "}
                 {t("base_role_archaic.studies")}
               </p>
@@ -310,7 +316,7 @@ function ReliabilityTabs({
         {RELIABILITY.map((r) => {
           const n = count(r);
           return (
-            <TabsTrigger key={r} value={r}>
+            <TabsTrigger key={r} value={r} tip={t(`tip.level_tab.${r}`)}>
               <Hl on={followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
             </TabsTrigger>
           );
@@ -367,8 +373,10 @@ function EstimateCard({ e, reference }: { e: ArchaicEstimate; reference: Archaic
         <>
           <ReliabilityBadge r={e.reliability} />
           <ClassBadge c={e.class} />
-          <Badge variant="outline">{t("archaic.approximate")}</Badge>
-          {deduced && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          <Badge variant="outline" tip={t("tip.archaic_approximate")}>
+            {t("archaic.approximate")}
+          </Badge>
+          {deduced && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
         </>
       }
       subtitle={t("archaic.estimate_sub", { se: pct(e.se, lng), sites: formatNumber(e.sites_read, lng), total: formatNumber(e.sites_total, lng) })}
@@ -502,7 +510,7 @@ function RegionCard({ r }: { r: ArchaicRegion }) {
           <ReliabilityBadge r={r.reliability} />
           <ClassBadge c={r.class} />
           <Badge variant="outline">{t(r.copies === 2 ? "archaic.copies_two" : "archaic.copies_one")}</Badge>
-          {r.imputed && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          {r.imputed && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
         </>
       }
       subtitle={t("archaic.region_where", { span: span(r.chrom, r.your_start, r.your_end, lng), region: span(r.chrom, r.start, r.end, lng) })}
@@ -606,7 +614,7 @@ function EffectCard({ e }: { e: ArchaicEffect }) {
               {t(`archaic.category.${c}`)}
             </Badge>
           ))}
-          {e.imputed && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          {e.imputed && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
           {e.untranslated && <Badge variant="outline">{t("condition.english")}</Badge>}
         </>
       }
@@ -655,7 +663,7 @@ function GenomeRegionCard({ g, region, name, tab }: { g: ArchaicGenomeRegion; re
         <>
           <ReliabilityBadge r={g.reliability} />
           {region && <ClassBadge c={region.class} />}
-          {g.imputed && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          {g.imputed && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
         </>
       }
       subtitle={region ? span(region.chrom, region.your_start, region.your_end, lng) : undefined}

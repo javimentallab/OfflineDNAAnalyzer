@@ -14,7 +14,8 @@ import { ExternalLink, Globe2 } from "lucide-react";
 import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
@@ -253,7 +254,7 @@ export default function HistoryPage() {
                 {TABS.map((tab) => {
                   const n = count(tab);
                   return (
-                    <TabsTrigger key={tab} value={tab} className={followed && !n ? "opacity-50" : undefined}>
+                    <TabsTrigger key={tab} value={tab} tip={baseTip(t, tab)} className={followed && !n ? "opacity-50" : undefined}>
                       <Hl on={!!followed && n > 0}>{label(tab)}</Hl>
                       {followed && <Count n={n} />}
                     </TabsTrigger>
@@ -319,7 +320,10 @@ export default function HistoryPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {history.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`history.base.${u.id}`, { defaultValue: t(`base_name.${u.id}`) })}</span> <span className="text-muted-foreground">({u.version})</span>
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{t(`history.base.${u.id}`, { defaultValue: t(`base_name.${u.id}`) })}</span>
+                  </Tip>{" "}
+                  <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {t(`history.role.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
                 </p>
@@ -349,7 +353,7 @@ function ReliabilityTabs({ followed, count, render }: { followed: boolean; count
         {RELIABILITY.map((r) => {
           const n = count(r);
           return (
-            <TabsTrigger key={r} value={r}>
+            <TabsTrigger key={r} value={r} tip={t(`tip.level_tab.${r}`)}>
               <Hl on={followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
             </TabsTrigger>
           );
@@ -482,7 +486,7 @@ function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: H
         <>
           <ReliabilityBadge r={s?.reliability ?? "poor"} />
           <Badge variant="outline">{t(`history.category.${v.category}`)}</Badge>
-          {v.imputed && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          {v.imputed && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
           {v.untranslated && <Badge variant="outline">{t("condition.english")}</Badge>}
         </>
       }
@@ -743,7 +747,7 @@ function StudyCard({ v, region, onGlobe }: { v: HistoryVariant; region: string; 
               {t(`history.people.${a.people}`)}
             </Badge>
           ))}
-          {v.imputed && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          {v.imputed && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
           {v.untranslated && <Badge variant="outline">{t("condition.english")}</Badge>}
         </>
       }

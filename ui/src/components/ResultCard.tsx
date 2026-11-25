@@ -7,8 +7,9 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink, Star, TriangleAlert } from "lucide-react";
 import type { ConditionName, Level, Reliability } from "@/lib/api";
 import { formatPercent } from "@/lib/utils";
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Tip } from "@/components/ui";
 import { GeneTitle } from "@/components/GeneTabs";
+import { baseTip } from "@/lib/tips";
 
 export interface VariantRow {
   genotype: string;
@@ -22,6 +23,8 @@ export interface VariantRow {
   /** Replaces the ClinVar stars column (for predictions). */
   scoreLabel?: string;
   score?: string;
+  /** What that column means, on hover. */
+  scoreTip?: string;
 }
 
 /// Disease name in the interface language; `kind` says where it came from.
@@ -81,8 +84,12 @@ export function ConditionList({ conditions }: { conditions: ConditionName[] }) {
 /// The level of a result; `null` (no database classifies it) shows "Unrated".
 export function ReliabilityBadge({ r }: { r: Level }) {
   const { t } = useTranslation();
-  if (r === null) return <Badge variant="outline" title={t("reliability.none_help")}>{t("reliability.none")}</Badge>;
-  return <Badge variant={r}>{t(`reliability.${r}`)}</Badge>;
+  if (r === null) return <Badge variant="outline" tip={t("tip.level.none")}>{t("reliability.none")}</Badge>;
+  return (
+    <Badge variant={r} tip={t(`tip.level.${r}`)}>
+      {t(`reliability.${r}`)}
+    </Badge>
+  );
 }
 
 /// Reliability tabs that may include "Unrated": the key of a level (`none` for `null`).
@@ -100,11 +107,13 @@ export function levelTabs(levels: Level[]): LevelKey[] {
 function Stars({ n }: { n: number }) {
   const { t } = useTranslation();
   return (
-    <span className="inline-flex items-center gap-0.5" title={t("health.stars", { count: n })}>
-      {[0, 1, 2, 3].map((i) => (
-        <Star key={i} className={i < n ? "size-3.5 fill-amber-400 text-amber-400" : "size-3.5 text-muted-foreground/40"} />
-      ))}
-    </span>
+    <Tip text={t(`tip.stars_${Math.max(0, Math.min(4, n))}`)}>
+      <span className="inline-flex items-center gap-0.5" role="img" aria-label={t("health.stars", { count: n })}>
+        {[0, 1, 2, 3].map((i) => (
+          <Star key={i} className={i < n ? "size-3.5 fill-amber-400 text-amber-400" : "size-3.5 text-muted-foreground/40"} />
+        ))}
+      </span>
+    </Tip>
   );
 }
 
@@ -127,14 +136,12 @@ export function AlsoIn({ genes, current }: { genes: string[]; current: string })
     <div className="no-print flex flex-wrap items-center gap-1.5 text-xs">
       <span className="text-muted-foreground">{t("follow.also_in")}:</span>
       {items.map((x) => (
-        <button
-          key={`${x.gene}-${x.tab}`}
-          className="rounded border px-1.5 py-0.5 hover:border-primary hover:text-primary"
-          onClick={() => api.follow(x.gene, x.tab)}
-        >
-          {x.label}
-          {genes.length > 1 ? ` (${x.gene})` : ""}
-        </button>
+        <Tip key={`${x.gene}-${x.tab}`} text={baseTip(t, x.tab)} cursor={false}>
+          <button className="rounded border px-1.5 py-0.5 hover:border-primary hover:text-primary" onClick={() => api.follow(x.gene, x.tab)}>
+            {x.label}
+            {genes.length > 1 ? ` (${x.gene})` : ""}
+          </button>
+        </Tip>
       ))}
     </div>
   );
@@ -224,7 +231,9 @@ export function ResultCard({
               <dd className="break-words font-mono">{r.variant}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">{r.scoreLabel ?? "ClinVar"}</dt>
+              <dt className="text-muted-foreground">
+                <Tip text={r.scoreLabel ? r.scoreTip : baseTip(t, "clinvar")}>{r.scoreLabel ?? "ClinVar"}</Tip>
+              </dt>
               <dd>{r.scoreLabel ? r.score : r.stars === undefined || r.stars === null ? "—" : <Stars n={r.stars} />}</dd>
             </div>
             {r.frequency !== undefined && (

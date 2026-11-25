@@ -14,7 +14,8 @@ import { Crosshair, ExternalLink, MapPin } from "lucide-react";
 import type { AncientComponent, AncientGroup, AncientModel, AncientPerson, AncientReport, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { PRINT_CARDS, PrintRows } from "@/components/PrintRows";
@@ -324,7 +325,7 @@ export default function AncientPage() {
 
           <Tabs value="aadr" className="no-print">
             <TabsList>
-              <TabsTrigger value="aadr">
+              <TabsTrigger value="aadr" tip={baseTip(t, "aadr")}>
                 AADR <Count n={RELIABILITY.reduce((n, r) => n + count(r), 0)} />
               </TabsTrigger>
             </TabsList>
@@ -333,7 +334,7 @@ export default function AncientPage() {
               <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
                 <TabsList>
                   {RELIABILITY.map((r) => (
-                    <TabsTrigger key={r} value={r}>
+                    <TabsTrigger key={r} value={r} tip={t(`tip.level_tab.${r}`)}>
                       {t(`reliability.${r}`)} <Count n={count(r)} />
                     </TabsTrigger>
                   ))}
@@ -390,7 +391,10 @@ export default function AncientPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {ancient.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
+                  </Tip>{" "}
+                  <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {t(`base_role_ancient.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
                 </p>
@@ -694,8 +698,14 @@ function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean })
           {fitted && <ReliabilityBadge r={m.reliability} />}
           {fitted && m.proposable === false && <Badge variant="outline">{t("ancient.not_for_you")}</Badge>}
           <Badge variant="secondary">{t(`ancient.model.${m.id}`)}</Badge>
-          <Badge variant="outline">{t("ancient.approximate")}</Badge>
-          {deduced && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          <Badge variant="outline" tip={t("tip.ancient_approximate")}>
+            {t("ancient.approximate")}
+          </Badge>
+          {deduced && (
+            <Badge variant="poor" tip={t("tip.deduced")}>
+              {t("health.deduced")}
+            </Badge>
+          )}
         </>
       }
       subtitle={t("ancient.model_sub", { paper: m.paper, snps: formatNumber(m.snps, lng) })}
@@ -771,10 +781,12 @@ function NearnessBar({ value, scale }: { value: number; scale: { near: number; f
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({ label, tip, children }: { label: string; tip?: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-muted-foreground">{label}</dt>
+      <dt className="text-muted-foreground">
+        <Tip text={tip}>{label}</Tip>
+      </dt>
       <dd>{children}</dd>
     </div>
   );
@@ -800,7 +812,11 @@ function GroupCard({ g, region, total, onFollow }: { g: AncientGroup; region: st
           <ReliabilityBadge r={g.reliability} />
           <Badge variant="secondary">{periodLabel(g.period, t)}</Badge>
           <RegionBadge id={g.region} reference={region} />
-          {g.outlier && <Badge variant="outline">{t("ancient.outlier")}</Badge>}
+          {g.outlier && (
+            <Badge variant="outline" tip={t("ancient.reason.outlier")}>
+              {t("ancient.outlier")}
+            </Badge>
+          )}
         </>
       }
       subtitle={[g.locality, dates].filter(Boolean).join(" · ")}
@@ -862,7 +878,11 @@ function PersonCard({
               {cultureLabel(c, p.country_code, t)}
             </Badge>
           ))}
-          {p.outlier && <Badge variant="outline">{t("ancient.outlier")}</Badge>}
+          {p.outlier && (
+            <Badge variant="outline" tip={t("ancient.reason.outlier")}>
+              {t("ancient.outlier")}
+            </Badge>
+          )}
         </>
       }
       subtitle={`${calendar(p.date_bp, t, lng)}${p.date_text ? ` (${p.date_text})` : ""}`}
@@ -876,7 +896,9 @@ function PersonCard({
               <NearnessBar value={p.distance} scale={scale} />
             </Field>
             <Field label={t("ancient.snps")}>{formatNumber(p.snps, lng)}</Field>
-            <Field label={t("ancient.quality")}>{p.assessment || "—"}</Field>
+            <Field label={t("ancient.quality")} tip={t("tip.aadr_quality")}>
+              {p.assessment || "—"}
+            </Field>
             <Field label={t("ancient.aadr_label")}>
               <span className="break-all font-mono">{p.group_id}</span>
             </Field>

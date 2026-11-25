@@ -75,7 +75,9 @@ function HlaCard({ h, call }: { h: HlaDetail; call: GeneCall | undefined }) {
       badges={
         <>
           <ReliabilityBadge r={h.reliability} />
-          <Badge variant="outline">{t("drugs.hla_experimental_tag")}</Badge>
+          <Badge variant="outline" tip={t("tip.hla_experimental")}>
+            {t("drugs.hla_experimental_tag")}
+          </Badge>
           <Badge variant="outline">{t("drugs.reads_reading")}</Badge>
         </>
       }
@@ -118,7 +120,7 @@ export function HlaTab({ reads, list, followed, calls }: { reads: SeqPgx | undef
           {RELIABILITY.map((rel) => {
             const n = list.filter((h) => h.reliability === rel).length;
             return (
-              <TabsTrigger key={rel} value={rel}>
+              <TabsTrigger key={rel} value={rel} tip={t(`tip.level_tab.${rel}`)}>
                 <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
               </TabsTrigger>
             );

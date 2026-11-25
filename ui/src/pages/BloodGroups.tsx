@@ -44,7 +44,7 @@ export function BloodTab({ blood, list, followed }: { blood: BloodReport | null 
             {levelTabs(list.map((x) => x.reliability)).map((rel) => {
               const n = bloodCount(list, rel);
               return (
-                <TabsTrigger key={rel} value={rel}>
+                <TabsTrigger key={rel} value={rel} tip={t(`tip.level_tab.${rel}`)}>
                   <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                 </TabsTrigger>
               );
@@ -101,8 +101,14 @@ function BloodCard({ x }: { x: BloodResult }) {
       badges={
         <>
           <ReliabilityBadge r={x.reliability} />
-          <Badge variant="outline">ISBT {x.isbt}</Badge>
-          {x.imputed && <Badge variant="outline">{t("health.deduced")}</Badge>}
+          <Badge variant="outline" tip={t("tip.isbt")}>
+            ISBT {x.isbt}
+          </Badge>
+          {x.imputed && (
+            <Badge variant="outline" tip={t("tip.deduced")}>
+              {t("health.deduced")}
+            </Badge>
+          )}
         </>
       }
       subtitle={<span className="font-mono">{subtitle(x, t)}</span>}

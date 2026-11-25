@@ -210,7 +210,7 @@ export function KgTab({ report, items, followed }: { report: HaploReport; items:
           {LEVELS.map((r) => {
             const n = of(r).length;
             return (
-              <TabsTrigger key={r} value={r}>
+              <TabsTrigger key={r} value={r} tip={t(`tip.level_tab.${r}`)}>
                 <Hl on={followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
               </TabsTrigger>
             );

@@ -10,7 +10,8 @@ import { Crosshair, ExternalLink } from "lucide-react";
 import type { PgsEvaluation, PgsMetric, PgsName, PgsScore, PolygenicReport, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { PercentileChart } from "@/components/PercentileChart";
@@ -157,7 +158,7 @@ export default function PolygenicPage() {
             <Tabs value={topTab} onValueChange={(v) => setTopTab(v as Tab)} className="no-print">
               <TabsList className="no-print">
                 {(["pgs", "kg"] as Tab[]).map((tab) => (
-                  <TabsTrigger key={tab} value={tab} className={followed && scores.length === 0 ? "opacity-50" : undefined}>
+                  <TabsTrigger key={tab} value={tab} tip={baseTip(t, TAB_BASE[tab])} className={followed && scores.length === 0 ? "opacity-50" : undefined}>
                     <Hl on={!!followed && scores.length > 0}>{tab === "pgs" ? "PGS Catalog" : "1000 Genomes"}</Hl>
                     {followed && <Count n={scores.length} />}
                   </TabsTrigger>
@@ -182,7 +183,7 @@ export default function PolygenicPage() {
                             {RELIABILITY.map((rel) => {
                               const n = scores.filter((s) => s.reliability === rel).length;
                               return (
-                                <TabsTrigger key={rel} value={rel}>
+                                <TabsTrigger key={rel} value={rel} tip={t(`tip.level_tab.${rel}`)}>
                                   <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                                 </TabsTrigger>
                               );
@@ -225,7 +226,10 @@ export default function PolygenicPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {polygenic.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
+                  </Tip>{" "}
+                  <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {t(`base_role_polygenic.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
                 </p>
@@ -265,7 +269,7 @@ function Tags({ s }: { s: PgsScore }) {
       <Badge variant="outline">{t(s.measure ? "polygenic.kind.measure" : "polygenic.kind.disease")}</Badge>
       {s.sex && <Badge variant="outline">{t(`polygenic.sex.${s.sex}`)}</Badge>}
       {s.deduced > 0 && (
-        <Badge variant="outline" title={t("polygenic.deduced_help")}>
+        <Badge variant="outline" tip={t("polygenic.deduced_help")}>
           {t("polygenic.deduced_tag", { pct: formatPercent(s.deduced / Math.max(1, used), lng, 0) })}
         </Badge>
       )}
@@ -376,7 +380,13 @@ function ScoreCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; onFoll
               <ul className="list-disc space-y-0.5 pl-5">
                 {evals.slice(0, 3).map((e, i) => (
                   <li key={i}>
-                    {e.metrics.map((m) => metricText(m, t, lng)).join(" · ")} —{" "}
+                    {e.metrics.map((m, j) => (
+                      <React.Fragment key={j}>
+                        {j > 0 && " · "}
+                        <Tip text={t(`tip.metric.${m.kind}`, { defaultValue: "" })}>{metricText(m, t, lng)}</Tip>
+                      </React.Fragment>
+                    ))}{" "}
+                    —{" "}
                     {e.individuals && e.individuals >= 10
                       ? t("polygenic.eval_in", { ancestry: t(`polygenic.ancestry.${e.ancestry}`), n: formatNumber(e.individuals, lng) })
                       : t("polygenic.eval_anc", { ancestry: t(`polygenic.ancestry.${e.ancestry}`) })}

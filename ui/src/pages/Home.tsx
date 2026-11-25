@@ -6,7 +6,7 @@ import { FileUp, Loader2, Trash2, X } from "lucide-react";
 import { api, isUiError } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tip } from "@/components/ui";
 import { OfflineNote } from "@/components/Notice";
 import { AnalyseAllCard } from "@/components/AnalyseAll";
 import { KeepAnalysisControl } from "@/components/Vault";
@@ -155,11 +155,15 @@ export default function HomePage() {
             </div>
             <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               <Stat label={t("summary.format")} value={t(`format.${s.format}`)} />
-              <Stat label={t("summary.build")} value={s.format === "MtFasta" ? t("seq.build_rcrs") : s.build === "Unknown" ? t("summary.unknown") : s.build} />
+              <Stat
+                label={t("summary.build")}
+                tip={t("tip.file.build")}
+                value={s.format === "MtFasta" ? t("seq.build_rcrs") : s.build === "Unknown" ? t("summary.unknown") : s.build}
+              />
               <Stat label={t("summary.sex")} value={t(`sex.${s.sex}`)} />
               <Stat label={t("summary.markers")} value={formatNumber(s.total, lng)} />
-              <Stat label={t("summary.call_rate")} value={formatPercent(s.call_rate, lng)} />
-              <Stat label={t("summary.heterozygosity")} value={formatPercent(s.autosomal_heterozygosity, lng)} />
+              <Stat label={t("summary.call_rate")} tip={t("tip.file.call_rate")} value={formatPercent(s.call_rate, lng)} />
+              <Stat label={t("summary.heterozygosity")} tip={t("tip.file.heterozygosity")} value={formatPercent(s.autosomal_heterozygosity, lng)} />
               <Stat label={t("summary.indels")} value={formatNumber(s.chip_indels, lng)} />
               {s.skipped_lines > 0 && <Stat label={t("summary.skipped")} value={formatNumber(s.skipped_lines, lng)} />}
             </dl>
@@ -184,10 +188,12 @@ export default function HomePage() {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, tip }: { label: string; value: string; tip?: string }) {
   return (
     <div>
-      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dt className="text-xs text-muted-foreground">
+        <Tip text={tip}>{label}</Tip>
+      </dt>
       <dd className="font-medium">{value}</dd>
     </div>
   );

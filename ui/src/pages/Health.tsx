@@ -14,7 +14,9 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  Tip,
 } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { ConditionLabel, ConditionList, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
 import { PrintRows } from "@/components/PrintRows";
 import { BaseCard, family } from "@/pages/Bases";
@@ -231,7 +233,7 @@ export default function HealthPage() {
                 ["hpo", "HPO", hpoShown(health, followed, q).length],
                 ["repeats", t("repeats.tab"), repeatsList.length],
               ].map(([tab, label, n]) => (
-                <TabsTrigger key={tab} value={tab as string} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
+                <TabsTrigger key={tab} value={tab as string} tip={baseTip(t, tab as string)} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
                   <Hl on={!!followed && Number(n) > 0}>{label}</Hl>
                   {(followed || acmgOnly) && <Count n={Number(n)} />}
                 </TabsTrigger>
@@ -241,16 +243,16 @@ export default function HealthPage() {
               <p className="mb-3 text-sm text-muted-foreground">{t("base_tab.clinvar")}</p>
               <Tabs defaultValue={firstLevel((r) => ({ good, fair, poor })[r].length)}>
                 <TabsList className="no-print">
-                  <TabsTrigger value="good">
+                  <TabsTrigger value="good" tip={t("tip.level_tab.good")}>
                     <Hl on={!!followed && good.length > 0}>{t("reliability.good")}</Hl> <Count n={Number(good.length)} />
                   </TabsTrigger>
-                  <TabsTrigger value="fair">
+                  <TabsTrigger value="fair" tip={t("tip.level_tab.fair")}>
                     <Hl on={!!followed && fair.length > 0}>{t("reliability.fair")}</Hl> <Count n={Number(fair.length)} />
                   </TabsTrigger>
-                  <TabsTrigger value="poor">
+                  <TabsTrigger value="poor" tip={t("tip.level_tab.poor")}>
                     <Hl on={!!followed && poor.length > 0}>{t("reliability.poor")}</Hl> <Count n={Number(poor.length)} />
                   </TabsTrigger>
-                  <TabsTrigger value="classic">
+                  <TabsTrigger value="classic" tip={t("health.classic_intro")}>
                     <Hl on={!!followed && classic.length > 0}>{t("health.tab_classic")}</Hl> <Count n={Number(classic.length)} />
                   </TabsTrigger>
                 </TabsList>
@@ -312,10 +314,10 @@ export default function HealthPage() {
                   ) : (
                   <Tabs defaultValue="fair">
                     <TabsList className="no-print">
-                      <TabsTrigger value="fair">
+                      <TabsTrigger value="fair" tip={t("tip.level_tab.fair")}>
                         <Hl on={!!followed && fairP.length > 0}>{t("reliability.fair")}</Hl> <Count n={Number(fairP.length)} />
                       </TabsTrigger>
-                      <TabsTrigger value="poor">
+                      <TabsTrigger value="poor" tip={t("tip.level_tab.poor")}>
                         <Hl on={!!followed && poorP.length > 0}>{t("reliability.poor")}</Hl> <Count n={Number(poorP.length)} />
                       </TabsTrigger>
                     </TabsList>
@@ -362,7 +364,7 @@ export default function HealthPage() {
                       <Tabs defaultValue={CLINGEN_LEVELS.find((lv) => list.some((g) => g.clingen.some((c) => c.classification === lv))) ?? "Definitive"}>
                         <TabsList className="no-print">
                           {CLINGEN_LEVELS.map((lv) => (
-                            <TabsTrigger key={lv} value={lv}>
+                            <TabsTrigger key={lv} value={lv} tip={t(`tip.clingen.${lv}`, { defaultValue: "" })}>
                               <Hl on={!!followed && list.some((g) => g.clingen.some((c) => c.classification === lv))}>{t(`clingen_tab.${lv}`)}</Hl>{" "}
                               <Count n={Number(list.filter((g) => g.clingen.some((c) => c.classification === lv)).length)} />
                             </TabsTrigger>
@@ -432,18 +434,25 @@ export default function HealthPage() {
             <CardContent className="space-y-2 text-sm">
               {health.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
+                  </Tip>{" "}
+                  <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {t(`base_role.${family(u.id)}`)}
                 </p>
               ))}
               <p>
-                <span className="font-medium">ACMG SF v3.3</span>
+                <Tip text={baseTip(t, "acmg")}>
+                  <span className="font-medium">ACMG SF v3.3</span>
+                </Tip>
                 {": "}
                 {t("base_role.acmg")}
               </p>
               <p>
-                <span className="font-medium">STRchive</span>
+                <Tip text={baseTip(t, "strchive")}>
+                  <span className="font-medium">STRchive</span>
+                </Tip>
                 {": "}
                 {t("repeats.base_role")}
               </p>
@@ -490,13 +499,19 @@ export function FindingCard({ f }: { f: Finding }) {
       badges={
         <>
           {f.acmg && (
-            <Badge variant="outline" title={t("health.acmg_help")}>
+            <Badge variant="outline" tip={t("tip.acmg_badge")}>
               ACMG SF
             </Badge>
           )}
           <ReliabilityBadge r={f.reliability} />
-          <Badge variant="secondary">{t(`category.${f.category}`)}</Badge>
-          {f.imputed !== null && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          <Badge variant="secondary" tip={t(`tip.category.${f.category}`, { defaultValue: "" })}>
+            {t(`category.${f.category}`)}
+          </Badge>
+          {f.imputed !== null && (
+            <Badge variant="poor" tip={t("tip.deduced")}>
+              {t("health.deduced")}
+            </Badge>
+          )}
         </>
       }
       subtitle={<ConditionList conditions={f.conditions} />}
@@ -552,7 +567,9 @@ function ClassicCard({ c }: { c: ClassicResult }) {
         <>
           <span className="font-mono text-xs text-muted-foreground">{c.gene}</span>
           {c.result !== "not_tested" && <ReliabilityBadge r={c.reliability} />}
-          <Badge variant="secondary">{t("category.classic")}</Badge>
+          <Badge variant="secondary" tip={t("tip.category.classic")}>
+            {t("category.classic")}
+          </Badge>
         </>
       }
       subtitle={t(`classic.${c.id}.about`)}
@@ -585,9 +602,19 @@ function PredictionCard({ p }: { p: Prediction }) {
       badges={
         <>
           <ReliabilityBadge r={p.reliability} />
-          <Badge variant="secondary">{t("category.prediction")}</Badge>
-          {p.in_clinvar && <Badge variant="outline">{t("prediction.in_clinvar")}</Badge>}
-          {p.imputed !== null && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          <Badge variant="secondary" tip={t("tip.category.prediction")}>
+            {t("category.prediction")}
+          </Badge>
+          {p.in_clinvar && (
+            <Badge variant="outline" tip={t("tip.in_clinvar")}>
+              {t("prediction.in_clinvar")}
+            </Badge>
+          )}
+          {p.imputed !== null && (
+            <Badge variant="poor" tip={t("tip.deduced")}>
+              {t("health.deduced")}
+            </Badge>
+          )}
         </>
       }
       subtitle={am && p.protein_change ? t("prediction.protein_change", { change: p.protein_change.replace(":", " · ") }) : undefined}
@@ -603,6 +630,7 @@ function PredictionCard({ p }: { p: Prediction }) {
           variant: `${p.rsid ? `rs${p.rsid} · ` : ""}${p.chrom}:${p.pos} ${p.reference}>${p.alternate}`,
           scoreLabel: am ? "AlphaMissense" : "CADD PHRED",
           score: am ? `${formatNumber(p.alphamissense ?? 0, lng)} / 1` : formatNumber(p.cadd ?? 0, lng),
+          scoreTip: t(am ? "tip.score.alphamissense" : "tip.score.cadd"),
         },
       ]}
       details={

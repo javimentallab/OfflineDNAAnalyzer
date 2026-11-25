@@ -52,7 +52,7 @@ export function FdaTab({ fda, list, followed }: { fda: FdaResult | undefined; li
             {RELIABILITY.map((rel) => {
               const n = list.filter((f) => f.reliability === rel).length;
               return (
-                <TabsTrigger key={rel} value={rel}>
+                <TabsTrigger key={rel} value={rel} tip={t(`tip.level_tab.${rel}`)}>
                   <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                 </TabsTrigger>
               );
@@ -95,10 +95,14 @@ export function FdaCard({ f, url }: { f: FdaFinding; url?: string }) {
       badges={
         <>
           <ReliabilityBadge r={f.reliability} />
-          <Badge variant="outline" title={t(`fda_section.${f.section}`, { defaultValue: "" })}>
+          <Badge variant="outline" tip={t(`tip.fda.${f.section}`, { defaultValue: "" })}>
             {t("drugs.fda_section_tag", { n: f.section })}
           </Badge>
-          {f.imputed && <Badge variant="outline">{t("health.deduced")}</Badge>}
+          {f.imputed && (
+            <Badge variant="outline" tip={t("tip.deduced")}>
+              {t("health.deduced")}
+            </Badge>
+          )}
         </>
       }
       subtitle={t("drugs.fda_group", { group: f.subgroup })}

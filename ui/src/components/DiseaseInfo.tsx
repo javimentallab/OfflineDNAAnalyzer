@@ -8,7 +8,8 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import type { HealthReport, HpoAnnotation, HpoGene, HpoReport, MedlineCondition, MedlineGene, MedlineText, Reliability } from "@/lib/api";
 import { useApp } from "@/state";
-import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { AlsoIn, ConditionLabel, ReliabilityBadge, ResultCard, conditionLabel, levelKey, type LevelKey } from "@/components/ResultCard";
 import { PrintRows } from "@/components/PrintRows";
 import { Count, Hl, PagedList, usePrinting } from "@/components/Section";
@@ -141,7 +142,7 @@ export function MedlineCard({ g, level }: { g: MedlineGene; level: LevelKey }) {
       badges={
         <>
           <ReliabilityBadge r={level === "none" ? null : level} />
-          <Badge variant="outline" title={t("medlineplus.english_help")}>
+          <Badge variant="outline" tip={t("medlineplus.english_help")}>
             {t("condition.english")}
           </Badge>
         </>
@@ -214,7 +215,7 @@ function AnnotationLine({ a, r }: { a: HpoAnnotation; r: HpoReport }) {
           {t("hpo.not_present")}
         </Badge>
       )}
-      <Badge variant="secondary" className="ml-1.5 font-mono" title={t(`hpo.evidence_${a.evidence}`, { defaultValue: a.evidence })}>
+      <Badge variant="secondary" className="ml-1.5 font-mono" tip={t(`hpo.evidence_${a.evidence}`, { defaultValue: a.evidence })}>
         {a.evidence}
       </Badge>
       {extra.length > 0 && (
@@ -269,7 +270,11 @@ export function HpoCard({ g, level, r }: { g: HpoEntry; level: Reliability; r: H
                   {name.kind === "automatic" && <span className="text-xs text-muted-foreground">({t("condition.automatic")})</span>}
                   <span className="font-mono text-xs text-muted-foreground">{d.id}</span>
                   {!d.in_results && <Badge variant="outline">{t("hpo.gene_disease")}</Badge>}
-                  <Link url={diseaseUrl(d.id)} label={d.id.split(":")[0]} />
+                  <Tip text={baseTip(t, d.id.split(":")[0])} cursor={false}>
+                    <span>
+                      <Link url={diseaseUrl(d.id)} label={d.id.split(":")[0]} />
+                    </span>
+                  </Tip>
                 </div>
                 {systems.map((s) => (
                   <div key={s}>
@@ -313,7 +318,7 @@ function LevelTabs<T>({
     <Tabs defaultValue={first}>
       <TabsList className="no-print">
         {levels.map((r) => (
-          <TabsTrigger key={r} value={r}>
+          <TabsTrigger key={r} value={r} tip={t(`tip.level_tab.${r}`)}>
             <Hl on={!!followed && items(r).length > 0}>{t(`reliability.${r}`)}</Hl> <Count n={items(r).length} />
           </TabsTrigger>
         ))}
