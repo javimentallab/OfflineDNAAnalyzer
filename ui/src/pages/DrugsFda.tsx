@@ -43,7 +43,6 @@ export function FdaTab({ fda, list, followed }: { fda: FdaResult | undefined; li
   const { t } = useTranslation();
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("base_tab.fda_pgx")}</p>
       {!fda?.installed ? (
         <NeedFda />
       ) : (
@@ -52,7 +51,7 @@ export function FdaTab({ fda, list, followed }: { fda: FdaResult | undefined; li
             {RELIABILITY.map((rel) => {
               const n = list.filter((f) => f.reliability === rel).length;
               return (
-                <TabsTrigger key={rel} value={rel} tip={t(`tip.level_tab.${rel}`)}>
+                <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.fda.${rel}`)}>
                   <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                 </TabsTrigger>
               );
@@ -60,7 +59,6 @@ export function FdaTab({ fda, list, followed }: { fda: FdaResult | undefined; li
           </TabsList>
           {RELIABILITY.map((rel) => (
             <TabsContent key={rel} value={rel} className="space-y-3">
-              <p className="text-sm text-muted-foreground">{t(`fda_rel.${rel}`)}</p>
               <PagedList items={list.filter((f) => f.reliability === rel)} render={(f) => <FdaCard key={`${f.section}-${f.drug}-${f.genes.join()}`} f={f} url={fda.url} />} />
             </TabsContent>
           ))}

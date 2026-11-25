@@ -233,23 +233,22 @@ export default function HealthPage() {
                 ["hpo", "HPO", hpoShown(health, followed, q).length],
                 ["repeats", t("repeats.tab"), repeatsList.length],
               ].map(([tab, label, n]) => (
-                <TabsTrigger key={tab} value={tab as string} tip={baseTip(t, tab as string)} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
+                <TabsTrigger key={tab} value={tab as string} tip={t(`tip.tab.${tab}`)} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
                   <Hl on={!!followed && Number(n) > 0}>{label}</Hl>
                   {(followed || acmgOnly) && <Count n={Number(n)} />}
                 </TabsTrigger>
               ))}
             </TabsList>
             <TabsContent value="clinvar">
-              <p className="mb-3 text-sm text-muted-foreground">{t("base_tab.clinvar")}</p>
               <Tabs defaultValue={firstLevel((r) => ({ good, fair, poor })[r].length)}>
                 <TabsList className="no-print">
-                  <TabsTrigger value="good" tip={t("tip.level_tab.good")}>
+                  <TabsTrigger value="good" tip={t("tip.rel.health.good")}>
                     <Hl on={!!followed && good.length > 0}>{t("reliability.good")}</Hl> <Count n={Number(good.length)} />
                   </TabsTrigger>
-                  <TabsTrigger value="fair" tip={t("tip.level_tab.fair")}>
+                  <TabsTrigger value="fair" tip={t("tip.rel.health.fair")}>
                     <Hl on={!!followed && fair.length > 0}>{t("reliability.fair")}</Hl> <Count n={Number(fair.length)} />
                   </TabsTrigger>
-                  <TabsTrigger value="poor" tip={t("tip.level_tab.poor")}>
+                  <TabsTrigger value="poor" tip={t("tip.rel.health.poor")}>
                     <Hl on={!!followed && poor.length > 0}>{t("reliability.poor")}</Hl> <Count n={Number(poor.length)} />
                   </TabsTrigger>
                   <TabsTrigger value="classic" tip={t("health.classic_intro")}>
@@ -257,21 +256,17 @@ export default function HealthPage() {
                   </TabsTrigger>
                 </TabsList>
                 <TabsContent value="classic" className="space-y-3">
-                  <p className="text-sm text-muted-foreground">{t("health.classic_intro")}</p>
                   {classic.map((c) => (
                     <ClassicCard key={c.id} c={c} />
                   ))}
                 </TabsContent>
                 <TabsContent value="good" className="space-y-3">
-                  <p className="text-sm text-muted-foreground">{t("health.good_intro")}</p>
                   <PagedList items={good} render={(f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />} />
                 </TabsContent>
                 <TabsContent value="fair" className="space-y-3">
-                  <p className="text-sm text-muted-foreground">{t("health.fair_intro")}</p>
                   <PagedList items={fair} render={(f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />} />
                 </TabsContent>
                 <TabsContent value="poor" className="space-y-3">
-                  <p className="text-sm text-muted-foreground">{t("health.poor_intro")}</p>
                   <PagedList items={poor} render={(f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />} />
                 </TabsContent>
               </Tabs>
@@ -283,7 +278,6 @@ export default function HealthPage() {
                 const base = bases.find((b) => b.source.id === `${src}_${suffix}`);
                 return (
                   <TabsContent key={src} value={src} className="space-y-3">
-                    <p className="text-sm text-muted-foreground">{t(`base_tab.${src}`)}</p>
                     <p className="text-sm">{t("health.tab_needs_base")}</p>
                     {base && <BaseCard b={base} compact />}
                   </TabsContent>
@@ -296,7 +290,6 @@ export default function HealthPage() {
               const poorP = items.filter((p) => p.reliability === "poor");
               return (
                 <TabsContent key={src} value={src} className="space-y-3">
-                  <p className="text-sm text-muted-foreground">{t(`base_tab.${src}`)}</p>
                   <p className="text-sm">
                     {t("prediction.summary", {
                       sites: formatNumber(summary.sites, lng),
@@ -314,19 +307,17 @@ export default function HealthPage() {
                   ) : (
                   <Tabs defaultValue="fair">
                     <TabsList className="no-print">
-                      <TabsTrigger value="fair" tip={t("tip.level_tab.fair")}>
+                      <TabsTrigger value="fair" tip={t("tip.rel.alphamissense.fair")}>
                         <Hl on={!!followed && fairP.length > 0}>{t("reliability.fair")}</Hl> <Count n={Number(fairP.length)} />
                       </TabsTrigger>
-                      <TabsTrigger value="poor" tip={t("tip.level_tab.poor")}>
+                      <TabsTrigger value="poor" tip={t("tip.rel.health.poor")}>
                         <Hl on={!!followed && poorP.length > 0}>{t("reliability.poor")}</Hl> <Count n={Number(poorP.length)} />
                       </TabsTrigger>
                     </TabsList>
                     <TabsContent value="fair" className="space-y-3">
-                      <p className="text-sm text-muted-foreground">{t("prediction.fair_intro")}</p>
                       <PagedList items={fairP} render={(p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />} />
                     </TabsContent>
                     <TabsContent value="poor" className="space-y-3">
-                      <p className="text-sm text-muted-foreground">{t("health.poor_intro")}</p>
                       <PagedList items={poorP} render={(p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />} />
                     </TabsContent>
                   </Tabs>
@@ -352,7 +343,6 @@ export default function HealthPage() {
               const list = genesFor(tab, geneList);
               return (
                 <TabsContent key={tab} value={tab} className="space-y-3">
-                  <p className="text-sm text-muted-foreground">{t(`base_tab.${tab}`)}</p>
                   {base && !base.current ? (
                     <>
                       <p className="text-sm">{t("health.tab_needs_base")}</p>
@@ -374,7 +364,6 @@ export default function HealthPage() {
                           const genes = list.filter((g) => g.clingen.some((c) => c.classification === lv));
                           return (
                             <TabsContent key={lv} value={lv} className="space-y-3">
-                              <p className="text-sm text-muted-foreground">{t(`clingen_level.${lv}`)}</p>
                               <PagedList items={genes} render={(g) => <GeneCard key={g.symbol} g={g} tab={tab} level={lv} onFollow={(x) => follow(x)} interpretations={interpretations} />} />
                             </TabsContent>
                           );

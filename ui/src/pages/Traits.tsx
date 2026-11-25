@@ -155,7 +155,7 @@ export default function TraitsPage() {
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
               <TabsList className="no-print">
                 {tabsTop.map(([tab, label, n]) => (
-                  <TabsTrigger key={tab} value={tab} tip={baseTip(t, tab)} className={followed && !n ? "opacity-50" : undefined}>
+                  <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab}`)} className={followed && !n ? "opacity-50" : undefined}>
                     <Hl on={!!followed && n > 0}>{label}</Hl>
                     {followed && <Count n={n} />}
                   </TabsTrigger>
@@ -163,7 +163,6 @@ export default function TraitsPage() {
               </TabsList>
               {MODEL_TABS.map((tab) => (
                 <TabsContent key={tab} value={tab} className="space-y-3">
-                  <p className="text-sm text-muted-foreground">{t(`traits.intro.${tab}`)}</p>
                   {tab === "hirisplex_s" && <Blocked traits={traits} />}
                   {tab === "gwas_catalog" && !traits.gwas.installed ? (
                     <NeedBase id="gwas_catalog" />
@@ -173,7 +172,7 @@ export default function TraitsPage() {
                         {RELIABILITY.map((rel) => {
                           const n = count(tab, rel);
                           return (
-                            <TabsTrigger key={rel} value={rel} tip={t(`tip.level_tab.${rel}`)}>
+                            <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.${tab}.${rel}`)}>
                               <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                             </TabsTrigger>
                           );
@@ -181,7 +180,6 @@ export default function TraitsPage() {
                       </TabsList>
                       {RELIABILITY.map((rel) => (
                         <TabsContent key={rel} value={rel} className="space-y-3">
-                          <p className="text-sm text-muted-foreground">{t(`traits.rel.${tab}.${rel}`)}</p>
                           <TabResults tab={tab} rel={rel} pigments={pigments} table={table} gwas={gwas} sex={traits.sex} />
                         </TabsContent>
                       ))}
@@ -197,7 +195,6 @@ export default function TraitsPage() {
                 const list = genesFor(tab, geneList);
                 return (
                   <TabsContent key={tab} value={tab} className="space-y-3">
-                    <p className="text-sm text-muted-foreground">{t(`traits.intro.${tab}`)}</p>
                     {base && !base.current ? (
                       <NeedBase id={baseId} />
                     ) : (

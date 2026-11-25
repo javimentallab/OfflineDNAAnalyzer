@@ -164,10 +164,10 @@ export default function ArchaicPage() {
           <FollowContext.Provider value={followApi}>
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
               <TabsList className="no-print">
-                {TABS.map(({ tab, base }) => {
+                {TABS.map(({ tab }) => {
                   const n = count(tab);
                   return (
-                    <TabsTrigger key={tab} value={tab} tip={baseTip(t, base ?? "studies")} className={followed && !n ? "opacity-50" : undefined}>
+                    <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab === "sprime" ? tab : `archaic_${tab}`}`)} className={followed && !n ? "opacity-50" : undefined}>
                       <Hl on={!!followed && n > 0}>{label(tab)}</Hl>
                       {followed && <Count n={n} />}
                     </TabsTrigger>
@@ -176,14 +176,13 @@ export default function ArchaicPage() {
               </TabsList>
 
               <TabsContent value="sprime" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.sprime")}</p>
                 <ReliabilityTabs
                   defaultValue={sprimeDefault}
                   followed={!!followed}
                   count={(r) => estimates.filter((e) => e.reliability === r).length + regions.filter((x) => x.reliability === r).length}
+                  tip={(r) => t(`tip.rel.sprime.${r}`)}
                   render={(r) => (
                     <>
-                      <p className="text-sm text-muted-foreground">{t(`archaic.sprime_${r}`)}</p>
                       {estimates
                         .filter((e) => e.reliability === r)
                         .map((e) => (
@@ -196,13 +195,12 @@ export default function ArchaicPage() {
               </TabsContent>
 
               <TabsContent value="studies" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.archaic_studies")}</p>
                 <ReliabilityTabs
                   followed={!!followed}
                   count={(r) => effects.filter((e) => e.reliability === r).length}
+                  tip={(r) => t(`tip.rel.archaic_studies.${r}`)}
                   render={(r) => (
                     <>
-                      <p className="text-sm text-muted-foreground">{t(`archaic.studies_${r}`)}</p>
                       <PagedList items={effects.filter((e) => e.reliability === r)} render={(e) => <EffectCard key={e.id} e={e} />} />
                     </>
                   )}
@@ -216,7 +214,6 @@ export default function ArchaicPage() {
                 const es = genomeEffects(g);
                 return (
                   <TabsContent key={tab} value={tab} className="space-y-3">
-                    <p className="text-sm text-muted-foreground">{t(`base_tab.${id}`)}</p>
                     {!g.installed ? (
                       <NeedBase id={id} />
                     ) : (
@@ -228,9 +225,9 @@ export default function ArchaicPage() {
                         <ReliabilityTabs
                           followed={!!followed}
                           count={(r) => rs.filter((x) => x.reliability === r).length + es.filter((x) => x.reliability === r).length}
+                          tip={(r) => t(`tip.rel.archaic_genome.${r}`)}
                           render={(r) => (
                             <>
-                              <p className="text-sm text-muted-foreground">{t(`archaic.genome_${r}`)}</p>
                               {es
                                 .filter((x) => x.reliability === r)
                                 .map((x) => (
@@ -247,12 +244,10 @@ export default function ArchaicPage() {
               })}
 
               <TabsContent value="thousand_genomes" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.archaic_thousand_genomes")}</p>
                 {!archaic.thousand_genomes_installed ? <NeedBase id="thousand_genomes" /> : <PagedList items={freqs} render={(f) => <FrequencyCard key={`${f.kind}-${f.id}`} f={f} region={regionsById.get(f.id)} />} />}
               </TabsContent>
 
               <TabsContent value="genes" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.archaic_genes")}</p>
                 {!archaic.genes_installed ? <NeedBase id="genes_grch37" /> : <PagedList items={genes} render={(g) => <GeneItemCard key={g.symbol} g={g} regions={regionsById} />} />}
               </TabsContent>
             </Tabs>
@@ -303,11 +298,14 @@ function ReliabilityTabs({
   followed,
   count,
   render,
+  tip,
 }: {
   defaultValue?: Reliability;
   followed: boolean;
   count: (r: Reliability) => number;
   render: (r: Reliability) => React.ReactNode;
+  /** What each level means here, on hover. */
+  tip?: (r: Reliability) => string;
 }) {
   const { t } = useTranslation();
   return (
@@ -316,7 +314,7 @@ function ReliabilityTabs({
         {RELIABILITY.map((r) => {
           const n = count(r);
           return (
-            <TabsTrigger key={r} value={r} tip={t(`tip.level_tab.${r}`)}>
+            <TabsTrigger key={r} value={r} tip={tip ? tip(r) : t(`tip.level_tab.${r}`)}>
               <Hl on={followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
             </TabsTrigger>
           );

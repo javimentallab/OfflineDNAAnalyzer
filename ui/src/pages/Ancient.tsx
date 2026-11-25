@@ -325,16 +325,15 @@ export default function AncientPage() {
 
           <Tabs value="aadr" className="no-print">
             <TabsList>
-              <TabsTrigger value="aadr" tip={baseTip(t, "aadr")}>
+              <TabsTrigger value="aadr" tip={t("tip.tab.aadr_ancient")}>
                 AADR <Count n={RELIABILITY.reduce((n, r) => n + count(r), 0)} />
               </TabsTrigger>
             </TabsList>
             <TabsContent value="aadr" className="space-y-3">
-              <p className="text-sm text-muted-foreground">{t("base_tab.aadr")}</p>
               <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
                 <TabsList>
                   {RELIABILITY.map((r) => (
-                    <TabsTrigger key={r} value={r} tip={t(`tip.level_tab.${r}`)}>
+                    <TabsTrigger key={r} value={r} tip={t(`tip.rel.ancient.${r}`)}>
                       {t(`reliability.${r}`)} <Count n={count(r)} />
                     </TabsTrigger>
                   ))}
@@ -345,7 +344,6 @@ export default function AncientPage() {
                   const comp = card?.reliability === r ? card : null;
                   return (
                     <TabsContent key={r} value={r} className="space-y-3">
-                      <p className="text-sm text-muted-foreground">{t(`ancient.level_${r}`)}</p>
                       {count(r) === 0 && <Empty />}
                       {comp && <ModelCard m={comp} />}
                       {(ps.length > 0 || comp) && <AncientGlobe people={ps} groups={gs} model={comp} region={hasRegions ? region : null} selected={selected} onSelect={setSelected} />}

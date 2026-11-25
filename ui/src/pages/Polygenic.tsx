@@ -158,7 +158,7 @@ export default function PolygenicPage() {
             <Tabs value={topTab} onValueChange={(v) => setTopTab(v as Tab)} className="no-print">
               <TabsList className="no-print">
                 {(["pgs", "kg"] as Tab[]).map((tab) => (
-                  <TabsTrigger key={tab} value={tab} tip={baseTip(t, TAB_BASE[tab])} className={followed && scores.length === 0 ? "opacity-50" : undefined}>
+                  <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab === "kg" ? "polygenic_kg" : "pgs"}`)} className={followed && scores.length === 0 ? "opacity-50" : undefined}>
                     <Hl on={!!followed && scores.length > 0}>{tab === "pgs" ? "PGS Catalog" : "1000 Genomes"}</Hl>
                     {followed && <Count n={scores.length} />}
                   </TabsTrigger>
@@ -168,7 +168,6 @@ export default function PolygenicPage() {
                 const base = bases.find((b) => b.source.id === TAB_BASE[tab]);
                 return (
                   <TabsContent key={tab} value={tab} className="space-y-3">
-                    <p className="text-sm text-muted-foreground">{t(`polygenic.tab.${tab}`)}</p>
                     {base && !base.current ? (
                       <>
                         <p className="text-sm">{t("health.tab_needs_base")}</p>
@@ -183,7 +182,7 @@ export default function PolygenicPage() {
                             {RELIABILITY.map((rel) => {
                               const n = scores.filter((s) => s.reliability === rel).length;
                               return (
-                                <TabsTrigger key={rel} value={rel} tip={t(`tip.level_tab.${rel}`)}>
+                                <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.polygenic.${rel}`)}>
                                   <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                                 </TabsTrigger>
                               );
@@ -191,7 +190,6 @@ export default function PolygenicPage() {
                           </TabsList>
                           {RELIABILITY.map((rel) => (
                             <TabsContent key={rel} value={rel} className="space-y-3">
-                              <p className="text-sm text-muted-foreground">{t(`polygenic.rel_intro.${rel}`)}</p>
                               <PagedList
                                 items={scores.filter((s) => s.reliability === rel)}
                                 render={(s) =>

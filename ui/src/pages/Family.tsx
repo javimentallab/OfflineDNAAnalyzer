@@ -316,7 +316,6 @@ function CarriersTab({ report, textOk, chromOk }: { report: FamilyReport; textOk
   const partners = report.people.filter((p) => p.role === "partner");
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("family.intro.carriers")}</p>
       <Warning />
       {report.clinvar_missing && <Offer id={opened?.summary.build === "GRCh38" ? "clinvar_grch38" : "clinvar_grch37"} text={t("family.car.need_clinvar")} />}
       {partners.length === 0 && (
@@ -344,7 +343,7 @@ function CarriersTab({ report, textOk, chromOk }: { report: FamilyReport; textOk
                 )}
               </CardContent>
             </Card>
-            <ReliabilityTabs items={genes} rel={(g) => g.reliability} render={(g) => <CarrierCard key={g.gene} g={g} c={c} report={report} />} intro={(r) => t(`family.car.intro_${r}`)} />
+            <ReliabilityTabs items={genes} rel={(g) => g.reliability} render={(g) => <CarrierCard key={g.gene} g={g} c={c} report={report} />} intro={(r) => t(`tip.rel.car.${r}`)} />
           </div>
         );
       })}
@@ -504,7 +503,6 @@ function PhaseTab({ report, textOk, chromOk }: { report: FamilyReport; textOk: (
   if (!ph) {
     return (
       <>
-        <p className="text-sm text-muted-foreground">{t("family.intro.phase")}</p>
         <Card>
           <CardContent className="p-6 text-sm">{t("family.ph.no_parents")}</CardContent>
         </Card>
@@ -528,7 +526,6 @@ function PhaseTab({ report, textOk, chromOk }: { report: FamilyReport; textOk: (
   ];
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("family.intro.phase")}</p>
       <PhaseSummary ph={ph} name={name} />
       <Card>
         <CardContent className="space-y-2 p-5 text-sm">
@@ -545,7 +542,7 @@ function PhaseTab({ report, textOk, chromOk }: { report: FamilyReport; textOk: (
         items={items}
         rel={(x) => ("o" in x ? x.o.reliability : x.c.reliability)}
         render={(x) => ("o" in x ? <OriginCard key={`o-${x.o.chrom}-${x.o.pos}-${x.o.alternate}`} o={x.o} ph={ph} name={name} /> : <PhaseChromCard key={`c-${x.c.chrom}`} c={x.c} />)}
-        intro={(r) => t(`family.ph.intro_${r}`)}
+        intro={(r) => t(`tip.rel.ph.${r}`)}
       />
     </>
   );
@@ -764,7 +761,6 @@ function SharedTab({ report, chromOk, textOk }: { report: FamilyReport; chromOk:
   const failed = pairs.filter((p) => !p.kinship);
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("family.intro.shared")}</p>
       <Offer id="genetic_map" text={t("extras.need_map")} />
       <div className="no-print flex flex-wrap items-center gap-2 text-sm">
         <span>{t("family.sh.focus")}</span>
@@ -785,7 +781,7 @@ function SharedTab({ report, chromOk, textOk }: { report: FamilyReport; chromOk:
           {t(`family.sh.error.${p.error}`, { a: name(p.a), b: name(p.b) })}
         </p>
       ))}
-      <ReliabilityTabs items={ok} rel={(p) => p.kinship!.reliability} render={(p) => <PairCard key={`${p.a}-${p.b}`} p={p} report={report} chromOk={chromOk} />} intro={(r) => t(`extras.kin.intro_${r}`)} />
+      <ReliabilityTabs items={ok} rel={(p) => p.kinship!.reliability} render={(p) => <PairCard key={`${p.a}-${p.b}`} p={p} report={report} chromOk={chromOk} />} intro={(r) => t(`tip.rel.kin.${r}`)} />
     </>
   );
 }
@@ -889,7 +885,6 @@ function TrianglesTab({ report, chromOk, textOk }: { report: FamilyReport; chrom
   if (report.people.length < 3) {
     return (
       <>
-        <p className="text-sm text-muted-foreground">{t("family.intro.triangles")}</p>
         <Card>
           <CardContent className="p-6 text-sm">{t("family.tr.need_three")}</CardContent>
         </Card>
@@ -898,14 +893,13 @@ function TrianglesTab({ report, chromOk, textOk }: { report: FamilyReport; chrom
   }
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("family.intro.triangles")}</p>
       <Card>
         <CardContent className="space-y-2 p-5 text-sm">
           <p>{t("family.tr.summary", { n: report.triangles.length })}</p>
           <Ideogram marks={triangleMarks(list, name, lng)} />
         </CardContent>
       </Card>
-      <ReliabilityTabs items={list} rel={(x) => x.reliability} render={(x) => <TriangleCard key={`${x.people.join("-")}-${x.chrom}-${x.start}`} x={x} report={report} />} intro={(r) => t(`family.tr.intro_${r}`)} />
+      <ReliabilityTabs items={list} rel={(x) => x.reliability} render={(x) => <TriangleCard key={`${x.people.join("-")}-${x.chrom}-${x.start}`} x={x} report={report} />} intro={(r) => t(`tip.rel.tr.${r}`)} />
     </>
   );
 }

@@ -318,14 +318,13 @@ function LevelTabs<T>({
     <Tabs defaultValue={first}>
       <TabsList className="no-print">
         {levels.map((r) => (
-          <TabsTrigger key={r} value={r} tip={t(`tip.level_tab.${r}`)}>
+          <TabsTrigger key={r} value={r} tip={intro(r)}>
             <Hl on={!!followed && items(r).length > 0}>{t(`reliability.${r}`)}</Hl> <Count n={items(r).length} />
           </TabsTrigger>
         ))}
       </TabsList>
       {levels.map((r) => (
         <TabsContent key={r} value={r} className="space-y-3">
-          <p className="text-sm text-muted-foreground">{intro(r)}</p>
           <PagedList items={items(r)} render={(x) => render(x, r)} />
         </TabsContent>
       ))}
@@ -366,14 +365,13 @@ export function MedlineTab({ health, followed, q }: { health: HealthReport; foll
   const list = medlineShown(health, followed, q);
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("base_tab.medlineplus")}</p>
       {!health.medlineplus ? (
         <Missing id="medlineplus_genetics" />
       ) : (
         <LevelTabs
           items={(r) => medlineAt(list, r)}
           followed={followed}
-          intro={(r) => t(`disease_info.${r}_intro`)}
+          intro={(r) => t(`tip.rel.medlineplus.${r}`)}
           render={(g, r) => <MedlineCard key={g.symbol} g={g} level={r} />}
         />
       )}
@@ -391,9 +389,7 @@ export function HpoTab({ health, followed, q }: { health: HealthReport; followed
   const version = r?.release ?? health.bases_used.find((b) => b.id === "hpo")?.version;
   return (
     <>
-      <p className="text-sm text-muted-foreground">
-        {t("base_tab.hpo")} {version && t("hpo.version", { version })}
-      </p>
+      {version && <p className="text-sm text-muted-foreground">{t("hpo.version", { version })}</p>}
       {!r ? (
         <Missing id="hpo" />
       ) : (
@@ -408,7 +404,7 @@ export function HpoTab({ health, followed, q }: { health: HealthReport; followed
             // Every HPO sign has its evidence code, so nothing here is unrated.
             items={(lv) => (lv === "none" ? [] : hpoAt(list, lv))}
             followed={followed}
-            intro={(lv) => t(`hpo.${lv}_intro`)}
+            intro={(lv) => t(`tip.rel.hpo.${lv}`, { defaultValue: "" })}
             render={(g, lv) => (lv === "none" ? null : <HpoCard key={g.symbol} g={g} level={lv} r={r} />)}
           />
         </>

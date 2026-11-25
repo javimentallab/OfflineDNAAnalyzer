@@ -247,7 +247,7 @@ export default function AncestryPage() {
                 {TABS.map((tab) => {
                   const n = shown(tab).length;
                   return (
-                    <TabsTrigger key={tab} value={tab} tip={baseTip(t, TAB_BASE[tab])} className={followed && n === 0 ? "opacity-50" : undefined}>
+                    <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab === "kg" ? "ancestry_kg" : tab}`)} className={followed && n === 0 ? "opacity-50" : undefined}>
                       <Hl on={!!followed && n > 0}>{TAB_NAME[tab]}</Hl>
                       {refOf(tab) && <Count n={n} />}
                     </TabsTrigger>
@@ -518,7 +518,6 @@ function BaseTab({
   if (!r) {
     return (
       <>
-        <p className="text-sm text-muted-foreground">{t(`ancestry.tab.${tab}`)}</p>
         <p className="text-sm">{t("health.tab_needs_base")}</p>
         {base && <BaseCard b={base} compact />}
       </>
@@ -526,7 +525,6 @@ function BaseTab({
   }
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t(`ancestry.tab.${tab}`)}</p>
       {r.countries && <NeighboursNote />}
       {r.ebc && <JointNote r={r} />}
       <MixtureCard r={r} />
@@ -536,7 +534,7 @@ function BaseTab({
           {RELIABILITY.map((rel) => {
             const n = list.filter((x) => itemReliability(x) === rel).length;
             return (
-              <TabsTrigger key={rel} value={rel} tip={t(`tip.level_tab.${rel}`)}>
+              <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.${r.countries ? "ancestry_ho" : "ancestry"}.${rel}`)}>
                 <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
               </TabsTrigger>
             );
@@ -544,7 +542,6 @@ function BaseTab({
         </TabsList>
         {RELIABILITY.map((rel) => (
           <TabsContent key={rel} value={rel} className="space-y-3">
-            <p className="text-sm text-muted-foreground">{t(r.countries ? `ancestry.rel_intro_ho.${rel}` : `ancestry.rel_intro.${rel}`)}</p>
             {list.some((x) => itemReliability(x) === rel && x.kind === "population") && <p className="text-xs text-muted-foreground">{t("ancestry.distance_help")}</p>}
             <PagedList items={list.filter((x) => itemReliability(x) === rel)} render={(x) => <ItemCard key={key(x)} x={x} r={r} tab={tab} onFollow={onFollow} onShow={onShow} />} />
           </TabsContent>

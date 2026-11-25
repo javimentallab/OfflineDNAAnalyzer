@@ -67,7 +67,6 @@ export function AadrTab({ report, query, followed }: { report: HaploReport; quer
   if (!a) {
     return (
       <div className="space-y-3">
-        <p className="text-sm text-muted-foreground">{t("base_tab.aadr_haplogroups")}</p>
         {base?.current ? <p className="text-sm">{t("haplo_aadr.old_report")}</p> : <p className="text-sm">{t("health.tab_needs_base")}</p>}
         {base && !base.current && <BaseCard b={base} compact />}
       </div>
@@ -76,7 +75,6 @@ export function AadrTab({ report, query, followed }: { report: HaploReport; quer
   const first = RELIABILITY.find((r) => shown.some((p) => p.reliability === r)) ?? "good";
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">{t("base_tab.aadr_haplogroups")}</p>
       <LineSummary line={a.mt} kind="mt" />
       <LineSummary line={a.y} kind="y" />
       <p className="text-xs text-muted-foreground">{t("haplo_aadr.provisional")}</p>
@@ -85,7 +83,7 @@ export function AadrTab({ report, query, followed }: { report: HaploReport; quer
           {RELIABILITY.map((r) => {
             const n = shown.filter((p) => p.reliability === r).length;
             return (
-              <TabsTrigger key={r} value={r} tip={t(`tip.level_tab.${r}`)}>
+              <TabsTrigger key={r} value={r} tip={t(`tip.rel.haplo_aadr.${r}`)}>
                 <Hl on={!!followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
               </TabsTrigger>
             );
@@ -109,7 +107,6 @@ function Level({ people, level, report }: { people: Item[]; level: Reliability; 
   const cut = (["mt", "y"] as Line[]).filter((l) => a[l].counts[i] > a[l].people.filter((p) => p.reliability === level).length);
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t(`haplo_aadr.level_${level}`)}</p>
       {cut.map((l) => (
         <p key={l} className="text-xs text-muted-foreground">
           {t("haplo_aadr.cut", {

@@ -163,7 +163,7 @@ export default function HaplogroupsPage() {
                 {TABS.map(({ tab, base }) => {
                   const n = count(tab);
                   return (
-                    <TabsTrigger key={tab} value={tab} tip={baseTip(t, base)} className={followed && !n ? "opacity-50" : undefined}>
+                    <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${base}`)} className={followed && !n ? "opacity-50" : undefined}>
                       <Hl on={!!followed && n > 0}>{label(tab)}</Hl>
                       {followed && <Count n={n} />}
                     </TabsTrigger>
@@ -172,26 +172,23 @@ export default function HaplogroupsPage() {
               </TabsList>
 
               <TabsContent value="phylotree" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.phylotree")}</p>
                 <TreeTab tree={report.mt} kind="mt" report={report} path={mtPath} showResult={showMtResult} />
               </TabsContent>
 
               <TabsContent value="yfull" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.yfull_ytree")}</p>
                 <TreeTab tree={report.y} kind="y" report={report} path={yPath} showResult={showYResult} />
               </TabsContent>
 
               <TabsContent value="ybrowse" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.ybrowse_snps")}</p>
                 {report.y.status !== "ok" && report.y.status !== "no_data" ? (
                   <YStatus tree={report.y} />
                 ) : (
                   <ReliabilityTabs
                     followed={!!followed}
                     count={(r) => yMarkers.filter((m) => m.reliability === r).length}
+                    tip={(r) => t(`tip.rel.ybrowse.${r}`)}
                     render={(r) => (
                       <>
-                        <p className="text-sm text-muted-foreground">{t(`haplo.ybrowse_${r}`)}</p>
                         <PagedList items={yMarkers.filter((m) => m.reliability === r)} render={(m) => <YMarkerCard key={`${m.marker.pos}-${m.marker.name}-${m.marker.derived}`} m={m} />} />
                       </>
                     )}
@@ -204,7 +201,6 @@ export default function HaplogroupsPage() {
               </TabsContent>
 
               <TabsContent value="kg" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.kg_haplogroups")}</p>
                 <KgTab report={report} items={kgList} followed={!!followed} />
               </TabsContent>
             </Tabs>
@@ -259,11 +255,14 @@ function ReliabilityTabs({
   followed,
   count,
   render,
+  tip,
 }: {
   defaultValue?: Reliability;
   followed: boolean;
   count: (r: Reliability) => number;
   render: (r: Reliability) => React.ReactNode;
+  /** What each level means here, on hover. */
+  tip?: (r: Reliability) => string;
 }) {
   const { t } = useTranslation();
   return (
@@ -272,7 +271,7 @@ function ReliabilityTabs({
         {RELIABILITY.map((r) => {
           const n = count(r);
           return (
-            <TabsTrigger key={r} value={r} tip={t(`tip.level_tab.${r}`)}>
+            <TabsTrigger key={r} value={r} tip={tip ? tip(r) : t(`tip.level_tab.${r}`)}>
               <Hl on={followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
             </TabsTrigger>
           );
@@ -322,9 +321,9 @@ function TreeTab({ tree, kind, report, path, showResult }: { tree: HaploTree; ki
         defaultValue={tree.reliability}
         followed={false}
         count={(r) => path.filter((b) => b.reliability === r).length + (showResult && tree.reliability === r ? 1 : 0)}
+        tip={(r) => t(`tip.rel.branches.${r}`)}
         render={(r) => (
           <>
-            <p className="text-sm text-muted-foreground">{t(`haplo.branches_${r}`)}</p>
             {showResult && tree.reliability === r && <ResultCardFor tree={tree} kind={kind} report={report} />}
             <PagedList
               items={path.filter((b) => b.reliability === r)}

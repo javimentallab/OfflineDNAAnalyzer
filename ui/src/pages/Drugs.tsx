@@ -176,7 +176,7 @@ export default function DrugsPage() {
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
               <TabsList className="no-print">
                 {tabsTop.map(([tab, label, n]) => (
-                  <TabsTrigger key={tab} value={tab} tip={baseTip(t, tab)} className={followed && !n ? "opacity-50" : undefined}>
+                  <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab === "clinvar" ? "drugs_clinvar" : tab}`)} className={followed && !n ? "opacity-50" : undefined}>
                     <Hl on={!!followed && n > 0}>{label}</Hl>
                     {followed && <Count n={n} />}
                   </TabsTrigger>
@@ -184,7 +184,6 @@ export default function DrugsPage() {
               </TabsList>
 
               <TabsContent value="cpic" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("drugs.cpic_intro")}</p>
                 {!drugs.cpic_installed ? (
                   <NeedBase id="cpic" />
                 ) : (
@@ -193,7 +192,7 @@ export default function DrugsPage() {
                       {(levelTabs(recs.map((r) => r.reliability)).length ? levelTabs(recs.map((r) => r.reliability)) : RELIABILITY).map((rel) => {
                         const n = recs.filter((r) => levelKey(r.reliability) === rel).length;
                         return (
-                          <TabsTrigger key={rel} value={rel} tip={t(`tip.level_tab.${rel}`)}>
+                          <TabsTrigger key={rel} value={rel} tip={t(rel === "none" ? "tip.rel.cpic.none" : `tip.level_tab.${rel}`)}>
                             <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                           </TabsTrigger>
                         );
@@ -201,7 +200,6 @@ export default function DrugsPage() {
                     </TabsList>
                     {(levelTabs(recs.map((r) => r.reliability)).length ? levelTabs(recs.map((r) => r.reliability)) : RELIABILITY).map((rel) => (
                       <TabsContent key={rel} value={rel} className="space-y-3">
-                        {rel === "none" && <p className="text-sm text-muted-foreground">{t("drugs.cpic_none")}</p>}
                         <CpicList recs={recs} reliability={rel} calls={drugs.cpic.calls} />
                       </TabsContent>
                     ))}
@@ -210,7 +208,6 @@ export default function DrugsPage() {
               </TabsContent>
 
               <TabsContent value="clinvar" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("drugs.clinvar_intro")}</p>
                 <Tabs defaultValue={firstLevel((r) => findings.filter((f) => f.reliability === r).length)}>
                   <TabsList className="no-print">
                     {RELIABILITY.map((r) => {
@@ -236,7 +233,6 @@ export default function DrugsPage() {
               </TabsContent>
 
               <TabsContent value="dpwg" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("drugs.dpwg_intro")}</p>
                 {!drugs.dpwg.installed ? (
                   <NeedBase id="dpwg" />
                 ) : (
@@ -245,7 +241,7 @@ export default function DrugsPage() {
                       {(levelTabs(dpwg.map((f) => f.reliability)).length ? levelTabs(dpwg.map((f) => f.reliability)) : RELIABILITY).map((rel) => {
                         const n = dpwg.filter((f) => levelKey(f.reliability) === rel).length;
                         return (
-                          <TabsTrigger key={rel} value={rel} tip={t(`tip.level_tab.${rel}`)}>
+                          <TabsTrigger key={rel} value={rel} tip={t(rel === "none" ? "tip.rel.dpwg.none" : `tip.level_tab.${rel}`)}>
                             <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                           </TabsTrigger>
                         );
@@ -253,7 +249,6 @@ export default function DrugsPage() {
                     </TabsList>
                     {(levelTabs(dpwg.map((f) => f.reliability)).length ? levelTabs(dpwg.map((f) => f.reliability)) : RELIABILITY).map((rel) => (
                       <TabsContent key={rel} value={rel} className="space-y-3">
-                        {rel === "none" && <p className="text-sm text-muted-foreground">{t("drugs.dpwg_none")}</p>}
                         <PagedList items={dpwg.filter((f) => levelKey(f.reliability) === rel)} render={(f) => <DpwgCard key={`${f.guideline}-${f.label}-${f.recommendation.slice(0, 20)}`} f={f} />} />
                       </TabsContent>
                     ))}
@@ -270,7 +265,6 @@ export default function DrugsPage() {
               </TabsContent>
 
               <TabsContent value="clinpgx" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("drugs.clinpgx_intro")}</p>
                 {!drugs.clinpgx.installed ? (
                   <NeedBase id="clinpgx_clinical" />
                 ) : (
@@ -279,7 +273,7 @@ export default function DrugsPage() {
                       {RELIABILITY.map((rel) => {
                         const n = pgx.filter((f) => f.reliability === rel).length;
                         return (
-                          <TabsTrigger key={rel} value={rel} tip={t(`tip.level_tab.${rel}`)}>
+                          <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.clinpgx.${rel}`)}>
                             <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                           </TabsTrigger>
                         );
@@ -287,7 +281,6 @@ export default function DrugsPage() {
                     </TabsList>
                     {RELIABILITY.map((rel) => (
                       <TabsContent key={rel} value={rel} className="space-y-3">
-                        <p className="text-sm text-muted-foreground">{t(`clinpgx_rel.${rel}`)}</p>
                         <PagedList items={pgx.filter((f) => f.reliability === rel)} render={(f) => <ClinPgxCard key={f.id} f={f} />} />
                       </TabsContent>
                     ))}
@@ -300,7 +293,6 @@ export default function DrugsPage() {
                 const list = genesFor(tab, geneList);
                 return (
                   <TabsContent key={tab} value={tab} className="space-y-3">
-                    <p className="text-sm text-muted-foreground">{t(`base_tab.${tab}`)}</p>
                     {base && !base.current ? (
                       <NeedBase id={baseId} />
                     ) : (

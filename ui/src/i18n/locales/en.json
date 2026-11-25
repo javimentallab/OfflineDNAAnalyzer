@@ -1409,6 +1409,227 @@
       "build": "Version of the reference genome your file uses to number positions.",
       "call_rate": "Share of the file's markers that carry a genotype read.",
       "heterozygosity": "Share of the non-sex positions read where your two copies differ."
+    },
+    "tab": {
+      "clinvar": "Variants classified by laboratories and experts, compared one by one with your file.",
+      "alphamissense": "Protein changes AlphaMissense predicts to be harmful, in disease genes. They are predictions.",
+      "cadd": "Changes with a CADD score of 30 or more, in disease genes and not common.",
+      "clingen": "Diseases each gene is proven to cause, strength of the evidence and inheritance.",
+      "gencc": "Diseases GenCC's groups attribute to each gene, with each source's classification.",
+      "actionability": "Whether proven measures exist for each gene's disease. It does not say whether you carry the variant.",
+      "orphanet": "Rare diseases linked to your genes, with their official name and code.",
+      "thousand_genomes": "Your variants in each gene and how common they are on each continent.",
+      "gnomad": "Your variants in each gene and how common they are in each population.",
+      "genes": "Where each gene of your results lies in the genome.",
+      "medlineplus": "What MedlinePlus explains in plain language about each gene and its diseases. English only.",
+      "hpo": "Signs and symptoms of each gene's diseases. They describe the disease, not you.",
+      "repeats": "DNA repeats that cause disease when they grow. Only with a BAM or CRAM.",
+      "cpic": "Your diplotype and phenotype in each gene, and CPIC's recommendation for each medicine.",
+      "drugs_clinvar": "Variants ClinVar classifies as medicine response that you carry.",
+      "dpwg": "Dutch guidelines: whether your result calls for changing the dose or the medicine.",
+      "fda": "FDA gene–medicine associations and whether, by your file, you are in the affected group.",
+      "hla": "Your HLA alleles typed from the reads and what they mean for some medicines.",
+      "clinpgx": "ClinPGx (formerly PharmGKB) variant–medicine associations, with what it says of your genotype.",
+      "pgs": "Each PGS Catalog score applied to your file: how it was built and where you fall.",
+      "polygenic_kg": "The same scores in the 2,504 people of 1000 Genomes, against your ancestry.",
+      "hirisplex_s": "Probability of each eye, hair and skin colour, as forensic laboratories compute it.",
+      "traits_table": "Traits that depend mostly on one well-studied variant, with their papers.",
+      "gwas_catalog": "Other traits where a published study found an association with one of your alleles.",
+      "blood_groups": "Blood groups decided by one or two positions, checked against the ISBT tables.",
+      "ho": "Some 6,800 present-day people from about a hundred countries; each component is a country or region.",
+      "ebc": "Some 2,100 people from 200 populations, added to the AADR Human Origins if installed.",
+      "ancestry_kg": "2,504 people from 26 populations on five continents, about a hundred each.",
+      "hgdp": "929 genomes from 54 populations worldwide, many indigenous and rare in other references.",
+      "sgdp": "279 genomes from 130 populations, usually two each: only a rough guide.",
+      "aadr_ancient": "How you resemble thousands of ancient people in the AADR, and the published mixture models.",
+      "aadr_history": "How common your alleles were in the AADR's ancient genomes, era by era.",
+      "history_studies": "Where and when each allele appeared and spread, according to the papers cited.",
+      "history_thousand_genomes": "How common those alleles are today on each continent and population of 1000 Genomes.",
+      "history_hgdp": "How common those alleles are today in the 54 HGDP peoples.",
+      "history_sgdp": "How common those alleles are today in the 130 SGDP peoples.",
+      "sprime": "Archaic stretches you carry, per Sprime, and your approximate Neanderthal and Denisovan share.",
+      "archaic_studies": "Archaic variants with a studied effect (COVID-19, diabetes, skin…) and what your file reads.",
+      "archaic_vindija": "What the Vindija 33.19 Neanderthal genome carries at your archaic alleles.",
+      "archaic_denisova": "What the Denisova 3 genome carries at your archaic alleles.",
+      "archaic_thousand_genomes": "Frequency of the archaic alleles on each continent, according to 1000 Genomes.",
+      "archaic_genes": "The genes in your archaic stretches and in the studied variants.",
+      "phylotree": "Your maternal line, branch by branch, with the markers for and against.",
+      "yfull_ytree": "Your paternal line, branch by branch, with its markers and YFull's ages.",
+      "ybrowse_snps": "Each Y SNP of your file found in YBrowse and how it fits your line.",
+      "aadr_haplogroups": "Ancient AADR people who share your branch, with their place and era.",
+      "kg_haplogroups": "In which present-day 1000 Genomes populations your haplogroup appears, and how often."
+    },
+    "rel": {
+      "health": {
+        "good": "Well-reviewed ClinVar classification and a variant your file reads well.",
+        "fair": "One laboratory only, disagreeing laboratories or a variant uncommon for a chip.",
+        "poor": "Likely false alarms or unsafe readings: do not trust them without a clinical test."
+      },
+      "alphamissense": {
+        "fair": "Changes AlphaMissense classifies as “likely pathogenic”."
+      },
+      "gencc": {
+        "good": "Sources with definitive or strong evidence that agree with each other.",
+        "fair": "Moderate or “supportive” evidence, or strong evidence other sources question.",
+        "poor": "Limited evidence, disputed or refuted links, or animals only."
+      },
+      "actionability": {
+        "good": "Definitive or strong actionability: knowing the risk allows effective action.",
+        "fair": "Moderate actionability: something can probably be done, on less evidence.",
+        "poor": "Limited actionability, or not enough evidence to say."
+      },
+      "medlineplus": {
+        "good": "Diseases named by one of your ClinVar results with 2 stars or more.",
+        "fair": "Diseases named by one of your ClinVar results with one star.",
+        "poor": "Diseases named by one of your ClinVar results with no stars.",
+        "none": "Diseases none of your ClinVar results names: they may not be yours."
+      },
+      "hpo": {
+        "good": "Signs from published clinical studies (PCS), of diseases well classified in ClinVar.",
+        "fair": "Signs stated by experts (TAS), or of diseases with one ClinVar star.",
+        "poor": "Signs deduced automatically (IEA), or of diseases with no ClinVar stars."
+      },
+      "repeats": {
+        "good": "Alleles measured in reads spanning the whole repeat, with good depth.",
+        "fair": "Read with some doubt; estimated alleles always go here or lower.",
+        "poor": "Few reads or weak evidence: take it only as a hint."
+      },
+      "cpic": {
+        "none": "Recommendations without strength or “No Recommendation”: CPIC does not rate them."
+      },
+      "dpwg": {
+        "none": "Rows without a level of evidence: DPWG does not rate them."
+      },
+      "fda": {
+        "good": "FDA section 1, with the gene read without doubt.",
+        "fair": "Section 2, or section 1 with a doubtful reading of the gene.",
+        "poor": "Section 3, readings that need a clinical test, or what imputation deduced."
+      },
+      "clinpgx": {
+        "good": "Levels 1A and 1B: in clinical guidelines or well studied.",
+        "fair": "Levels 2A and 2B, or 1A and 1B with a doubtful reading of the gene.",
+        "poor": "Levels 3 and 4, readings that need a clinical test, or what was deduced."
+      },
+      "polygenic": {
+        "good": "Your file reads the score well and it was built with people of your ancestry.",
+        "fair": "Something limits it: your file reads only part, or your ancestry was scarce.",
+        "poor": "Only a curiosity: it reads very little, lacks your ancestry or is not for your sex."
+      },
+      "hirisplex_s": {
+        "good": "The predicted colour has a probability of 70% or more.",
+        "fair": "The predicted colour has a probability between 50 and 70%.",
+        "poor": "The predicted colour has a probability below 50%."
+      },
+      "traits_table": {
+        "good": "The variant changes the protein or its amount, with a large, repeated effect.",
+        "fair": "Repeated association with a small or moderate effect, or deduced by imputation.",
+        "poor": "A single study or an effect too small, or deduced from the above."
+      },
+      "gwas_catalog": {
+        "good": "Genome-wide significance (p ≤ 5 × 10⁻⁸) in two or more publications.",
+        "fair": "Genome-wide significance in a single publication, or deduced by imputation.",
+        "poor": "Only hints (p between 5 × 10⁻⁸ and 10⁻⁵), or deduced by imputation."
+      },
+      "blood": {
+        "good": "A single change decides the antigen and your file reads it directly.",
+        "fair": "The position almost always decides, but a similar gene exists or the phase is assumed.",
+        "poor": "ABO without the group O deletion, read from another position that usually goes with it."
+      },
+      "ancestry": {
+        "good": "Components of 40% or more with a narrow interval, and populations of 15 people or more.",
+        "fair": "Components from 30% up to that limit or with a wide interval, and small populations.",
+        "poor": "Components below 30% and populations of fewer than four people: they may be noise."
+      },
+      "ancestry_ho": {
+        "good": "Countries of 10% or more with a narrow interval, and populations of 15 people or more.",
+        "fair": "Shares of 2 to 10% or with a wide interval, and countries or populations with few people.",
+        "poor": "Shares below 2% and populations of fewer than four people: they may be noise."
+      },
+      "ancient": {
+        "good": "Genomes of good quality per the AADR (PASS) and models that fit (p ≥ 0.05).",
+        "fair": "Genomes of doubtful quality per the AADR and models that barely fit.",
+        "poor": "Genomes with serious AADR warnings and models that do not fit (p < 0.01)."
+      },
+      "history_aadr": {
+        "good": "Curve built on 100 people or more and 4 eras or more, with your genotype read.",
+        "fair": "Curve built on 30 people or more, or your genotype was deduced by imputation.",
+        "poor": "Few or no people with data: the curve may change a lot."
+      },
+      "history_studies": {
+        "good": "Several studies agree on where and when the allele appeared and how it spread.",
+        "fair": "One study says it, or only in part, or your genotype was deduced.",
+        "poor": "No paper cited dates it: there is only its frequency in the AADR."
+      },
+      "sprime": {
+        "good": "Many positions read that agree with each other.",
+        "fair": "Few positions read, or ones that agree only in part.",
+        "poor": "A single position, readings that disagree or deduced ones: only a hint."
+      },
+      "archaic_studies": {
+        "good": "Effects confirmed in independent studies, read in your file.",
+        "fair": "Effects from a single study or confirmed in part, or read with less confidence.",
+        "poor": "Effects only suggested, or deduced positions with a weak effect."
+      },
+      "archaic_genome": {
+        "good": "Positions this genome reads well and regions with almost all your archaic alleles.",
+        "fair": "Regions with few archaic alleles to compare, or with half in common.",
+        "poor": "Regions with a single archaic allele to compare or few matches."
+      },
+      "branches": {
+        "good": "Branches with two or more markers read in favour and none against.",
+        "fair": "Branches with a single marker in favour, or more in favour than against.",
+        "poor": "Branches your file does not read, or with as many markers against as in favour."
+      },
+      "ybrowse": {
+        "good": "Markers that fit the tree and your line.",
+        "fair": "Markers YFull does not place, or read with an unexpected letter.",
+        "poor": "Markers against your line: chip error, recurrent SNP or a signal to check."
+      },
+      "haplo_aadr": {
+        "good": "Their branch is yours or below it: they carry your whole line.",
+        "fair": "Shared branch very close to yours, or data stopping just above it.",
+        "poor": "You share only a major branch: the common ancestor is much older."
+      },
+      "kg_hg": {
+        "good": "People on your same branch or on a branch below it.",
+        "fair": "People on a neighbouring branch, which splits from yours a few branches up.",
+        "poor": "People who share only your major branch: their line split much earlier."
+      },
+      "roh": {
+        "good": "Stretches of 5 cM or more with many markers: almost surely from a recent common ancestor.",
+        "fair": "Stretches of 2 to 5 cM, or long ones with few markers: common without close inbreeding.",
+        "poor": "Short stretches or few markers: almost everyone has them."
+      },
+      "kin": {
+        "good": "Segments of 12 cM or more with many markers: almost surely from a common ancestor.",
+        "fair": "Segments of 7 to 12 cM: almost always real, sometimes from distant ancestors.",
+        "poor": "Segments of 5 to 7 cM or with few markers: many are coincidences."
+      },
+      "imp": {
+        "good": "Positions deduced with at least 99% probability.",
+        "fair": "Positions deduced with between 95 and 99% probability.",
+        "poor": "Positions deduced with between 90 and 95% probability."
+      },
+      "cv": {
+        "good": "Well-reviewed new classification and a position your file reads well.",
+        "fair": "One laboratory's review, conflicting classifications or a reading with some doubt.",
+        "poor": "No review criteria, a rare variant read by a chip, or deduced."
+      },
+      "car": {
+        "good": "Both readings are reliable; even so, confirm it with a clinical test.",
+        "fair": "At least one of the two readings has some doubt.",
+        "poor": "At least one reading is unreliable: with a chip, almost always an error."
+      },
+      "ph": {
+        "good": "Splits and origins that can be trusted.",
+        "fair": "A single parent, few positions or a variant very rare on a chip.",
+        "poor": "Many positions that do not fit, or a variant your parents do not have."
+      },
+      "tr": {
+        "good": "Long stretches (12 cM or more), read well in all three pairs.",
+        "fair": "Between 7 and 12 cM, or with an approximate map: likely, not certain.",
+        "poor": "A stretch of one of the pairs is unreliable."
+      }
     }
   },
   "base_kind": {

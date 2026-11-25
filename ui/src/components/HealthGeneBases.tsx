@@ -233,7 +233,6 @@ function BaseTab<G>({
   const first = LEVELS.find((lv) => atLevel(wrapped, lv).length > 0) ?? "good";
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t(`base_tab.${tabId}`)}</p>
       {!installed ? (
         <>
           <p className="text-sm">{t("health.tab_needs_base")}</p>
@@ -245,7 +244,7 @@ function BaseTab<G>({
             {LEVELS.map((lv) => {
               const n = atLevel(wrapped, lv).length;
               return (
-                <TabsTrigger key={lv} value={lv} tip={t(`tip.level_tab.${lv}`)}>
+                <TabsTrigger key={lv} value={lv} tip={t(`tip.rel.${tabId}.${lv}`)}>
                   <Hl on={!!followed && n > 0}>{t(`reliability.${lv}`)}</Hl> <Count n={n} />
                 </TabsTrigger>
               );
@@ -253,7 +252,6 @@ function BaseTab<G>({
           </TabsList>
           {LEVELS.map((lv) => (
             <TabsContent key={lv} value={lv} className="space-y-3">
-              <p className="text-sm text-muted-foreground">{t(`${tabId}.${lv}_intro`)}</p>
               <PagedList items={atLevel(wrapped, lv)} render={(x) => card(x.g, lv)} />
             </TabsContent>
           ))}

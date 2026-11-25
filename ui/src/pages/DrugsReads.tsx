@@ -136,7 +136,6 @@ export function HlaTab({ reads, list, followed, calls }: { reads: SeqPgx | undef
   };
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("base_tab.imgt_hla")}</p>
       {/* Only typing from reads is experimental: a chip or a VCF types nothing. */}
       {reads && <ExperimentalNotice />}
       {body()}
