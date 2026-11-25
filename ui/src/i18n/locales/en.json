@@ -2024,7 +2024,7 @@
   },
   "polygenic": {
     "ancestry_notes_short": "“America” is deduced from Latin American people of mixed ancestry, and “Africa” is only the populations sampled in Africa.",
-    "subtitle": "How your variants add up for 32 common diseases and traits, compared with the 2504 people of 1000 Genomes.",
+    "subtitle": "Common diseases and traits such as heart disease, type 2 diabetes, some cancers or height depend on thousands of variants, each with a very small effect. For 32 of them, the program adds up yours and tells you where you would rank among 100 people of your ancestry in the 1000 Genomes project: a tendency, not a diagnosis.",
     "search": "Search disease or trait",
     "following": "Following “{{name}}” in every database",
     "follow_this": "Follow {{name}} in every database",

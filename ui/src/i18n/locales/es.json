@@ -2024,7 +2024,7 @@
   },
   "polygenic": {
     "ancestry_notes_short": "«América» se deduce de personas latinoamericanas de ascendencia mezclada, y «África» son solo las poblaciones muestreadas en África.",
-    "subtitle": "Cómo suman tus variantes en 32 enfermedades y rasgos comunes, comparadas con las de las 2504 personas de 1000 Genomes.",
+    "subtitle": "Enfermedades y rasgos comunes como las del corazón, la diabetes de tipo 2, algunos cánceres o la altura dependen de miles de variantes con un efecto muy pequeño cada una. En 32 de ellos, el programa suma las tuyas y te dice en qué puesto quedarías entre 100 personas de tu ascendencia del proyecto 1000 Genomes: es una tendencia, no un diagnóstico.",
     "search": "Buscar enfermedad o rasgo",
     "following": "Siguiendo «{{name}}» en todas las bases",
     "follow_this": "Seguir {{name}} en todas las bases",
