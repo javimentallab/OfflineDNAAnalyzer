@@ -13,7 +13,8 @@ import type { AncestryComponent, AncestryCountry, AncestryPopulation, AncestryRe
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { countriesWithout, countryName, countryValues, isCountryCode, NO_REFERENCE, NO_REFERENCE_PRINT, presentCountries, SHARE_CLASSES, shareColor } from "@/lib/countryShares";
 import { useApp } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
@@ -247,7 +248,7 @@ export default function AncestryPage() {
                 {TABS.map((tab) => {
                   const n = shown(tab).length;
                   return (
-                    <TabsTrigger key={tab} value={tab} className={followed && n === 0 ? "opacity-50" : undefined}>
+                    <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab === "kg" ? "ancestry_kg" : tab}`)} className={followed && n === 0 ? "opacity-50" : undefined}>
                       <Hl on={!!followed && n > 0}>{TAB_NAME[tab]}</Hl>
                       {refOf(tab) && <Count n={n} />}
                     </TabsTrigger>
@@ -283,7 +284,10 @@ export default function AncestryPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {(ancestry.bases_used ?? []).map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
+                  </Tip>{" "}
+                  <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {t(`base_role_ancestry.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
                 </p>
@@ -545,7 +549,6 @@ function BaseTab({
   if (!r) {
     return (
       <>
-        <p className="text-sm text-muted-foreground">{t(`ancestry.tab.${tab}`)}</p>
         <p className="text-sm">{t("health.tab_needs_base")}</p>
         {base && <BaseCard b={base} compact />}
       </>
@@ -553,7 +556,6 @@ function BaseTab({
   }
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t(`ancestry.tab.${tab}`)}</p>
       {r.countries && <NeighboursNote />}
       {r.ebc && <JointNote r={r} />}
       <MixtureCard r={r} />
@@ -563,7 +565,7 @@ function BaseTab({
           {RELIABILITY.map((rel) => {
             const n = list.filter((x) => itemReliability(x) === rel).length;
             return (
-              <TabsTrigger key={rel} value={rel}>
+              <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.${r.countries ? "ancestry_ho" : "ancestry"}.${rel}`)}>
                 <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
               </TabsTrigger>
             );
@@ -571,7 +573,6 @@ function BaseTab({
         </TabsList>
         {RELIABILITY.map((rel) => (
           <TabsContent key={rel} value={rel} className="space-y-3">
-            <p className="text-sm text-muted-foreground">{t(r.countries ? `ancestry.rel_intro_ho.${rel}` : `ancestry.rel_intro.${rel}`)}</p>
             {list.some((x) => itemReliability(x) === rel && x.kind === "population") && <p className="text-xs text-muted-foreground">{t("ancestry.distance_help")}</p>}
             <PagedList items={list.filter((x) => itemReliability(x) === rel)} render={(x) => <ItemCard key={key(x)} x={x} r={r} tab={tab} onFollow={onFollow} onShow={onShow} />} />
           </TabsContent>

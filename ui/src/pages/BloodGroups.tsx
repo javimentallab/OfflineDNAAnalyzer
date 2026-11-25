@@ -32,7 +32,6 @@ export function BloodTab({ blood, list, followed }: { blood: BloodReport | null 
   const { t } = useTranslation();
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("blood.intro")}</p>
       {!blood ? (
         <p className="text-sm">{t("blood.reanalyse")}</p>
       ) : levelTabs(list.map((x) => x.reliability)).length === 0 ? (
@@ -44,7 +43,7 @@ export function BloodTab({ blood, list, followed }: { blood: BloodReport | null 
             {levelTabs(list.map((x) => x.reliability)).map((rel) => {
               const n = bloodCount(list, rel);
               return (
-                <TabsTrigger key={rel} value={rel}>
+                <TabsTrigger key={rel} value={rel} tip={t(rel === "none" ? "tip.level_tab.none" : `tip.rel.blood.${rel}`)}>
                   <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                 </TabsTrigger>
               );
@@ -52,7 +51,6 @@ export function BloodTab({ blood, list, followed }: { blood: BloodReport | null 
           </TabsList>
           {levelTabs(list.map((x) => x.reliability)).map((rel) => (
             <TabsContent key={rel} value={rel} className="space-y-3">
-              <p className="text-sm text-muted-foreground">{rel === "none" ? t("reliability.none_help") : t(`blood.rel.${rel}`)}</p>
               <BloodList list={list} rel={rel} />
             </TabsContent>
           ))}
@@ -101,8 +99,14 @@ function BloodCard({ x }: { x: BloodResult }) {
       badges={
         <>
           <ReliabilityBadge r={x.reliability} />
-          <Badge variant="outline">ISBT {x.isbt}</Badge>
-          {x.imputed && <Badge variant="outline">{t("health.deduced")}</Badge>}
+          <Badge variant="outline" tip={t("tip.isbt")}>
+            ISBT {x.isbt}
+          </Badge>
+          {x.imputed && (
+            <Badge variant="outline" tip={t("tip.deduced")}>
+              {t("health.deduced")}
+            </Badge>
+          )}
         </>
       }
       subtitle={<span className="font-mono">{subtitle(x, t)}</span>}

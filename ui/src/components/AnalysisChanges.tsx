@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { ArrowRight, Check, History } from "lucide-react";
 import { useApp, type Section } from "@/state";
-import { Badge, Button, Card, CardContent } from "@/components/ui";
+import { Badge, Button, Card, CardContent, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { PagedList } from "@/components/Section";
 import type { ChangeClass, ChangeItem, SectionChanges } from "@/lib/changes";
 
@@ -37,7 +38,9 @@ function Row({ x, kind }: { x: ChangeItem; kind: "changed" | "added" | "removed"
   const exists = (k: string) => i18n.exists(k);
   return (
     <li className="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t py-1.5 text-sm first:border-t-0">
-      <Badge variant="outline">{baseLabel(x.base, t, exists)}</Badge>
+      <Badge variant="outline" tip={baseTip(t, x.base)}>
+        {baseLabel(x.base, t, exists)}
+      </Badge>
       <span className="font-medium">{x.titleKey && exists(x.titleKey) ? t(x.titleKey) : x.title}</span>
       {x.detail && <span className="text-muted-foreground">{x.detail}</span>}
       <span className="flex flex-wrap items-center gap-1.5">
@@ -91,7 +94,10 @@ export function ChangesCard({ changes, onDismiss }: { changes: SectionChanges; o
           <ul className="space-y-0.5">
             {changes.versions.map((v) => (
               <li key={v.id}>
-                <span className="font-medium">{t(`base_name.${v.id}`, { defaultValue: v.id })}</span>:{" "}
+                <Tip text={baseTip(t, v.id)}>
+                  <span className="font-medium">{t(`base_name.${v.id}`, { defaultValue: v.id })}</span>
+                </Tip>
+                :{" "}
                 {v.before === null
                   ? t("changes.version_new", { version: v.after })
                   : v.after === null

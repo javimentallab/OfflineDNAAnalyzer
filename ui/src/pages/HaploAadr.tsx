@@ -10,7 +10,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import type { HaploAadrLine, HaploAadrPerson, HaploReport, Reliability } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Hl, PagedList } from "@/components/Section";
 import { Globe, type GlobePoint } from "@/components/Globe";
@@ -67,7 +67,6 @@ export function AadrTab({ report, query, followed }: { report: HaploReport; quer
   if (!a) {
     return (
       <div className="space-y-3">
-        <p className="text-sm text-muted-foreground">{t("base_tab.aadr_haplogroups")}</p>
         {base?.current ? <p className="text-sm">{t("haplo_aadr.old_report")}</p> : <p className="text-sm">{t("health.tab_needs_base")}</p>}
         {base && !base.current && <BaseCard b={base} compact />}
       </div>
@@ -76,7 +75,6 @@ export function AadrTab({ report, query, followed }: { report: HaploReport; quer
   const first = RELIABILITY.find((r) => shown.some((p) => p.reliability === r)) ?? "good";
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">{t("base_tab.aadr_haplogroups")}</p>
       <LineSummary line={a.mt} kind="mt" />
       <LineSummary line={a.y} kind="y" />
       <p className="text-xs text-muted-foreground">{t("haplo_aadr.provisional")}</p>
@@ -85,7 +83,7 @@ export function AadrTab({ report, query, followed }: { report: HaploReport; quer
           {RELIABILITY.map((r) => {
             const n = shown.filter((p) => p.reliability === r).length;
             return (
-              <TabsTrigger key={r} value={r}>
+              <TabsTrigger key={r} value={r} tip={t(`tip.rel.haplo_aadr.${r}`)}>
                 <Hl on={!!followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
               </TabsTrigger>
             );
@@ -109,7 +107,6 @@ function Level({ people, level, report }: { people: Item[]; level: Reliability; 
   const cut = (["mt", "y"] as Line[]).filter((l) => a[l].counts[i] > a[l].people.filter((p) => p.reliability === level).length);
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t(`haplo_aadr.level_${level}`)}</p>
       {cut.map((l) => (
         <p key={l} className="text-xs text-muted-foreground">
           {t("haplo_aadr.cut", {
@@ -190,10 +187,12 @@ function PeopleGlobe({ people, selected, onSelect }: { people: Item[]; selected:
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({ label, tip, children }: { label: string; tip?: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-muted-foreground">{label}</dt>
+      <dt className="text-muted-foreground">
+        <Tip text={tip}>{label}</Tip>
+      </dt>
       <dd>{children}</dd>
     </div>
   );
@@ -235,7 +234,11 @@ function PersonCard({ p, onShow }: { p: Item; onShow?: () => void }) {
               {cultureLabel(c, p.country_code, t)}
             </Badge>
           ))}
-          {p.approximate && <Badge variant="outline">{t("haplo_aadr.approximate_tag")}</Badge>}
+          {p.approximate && (
+            <Badge variant="outline" tip={t("tip.haplo_approximate")}>
+              {t("haplo_aadr.approximate_tag")}
+            </Badge>
+          )}
         </>
       }
       subtitle={`${calendar(p.date_bp, t, lng)}${p.date_text ? ` (${p.date_text})` : ""}`}
@@ -261,7 +264,9 @@ function PersonCard({ p, onShow }: { p: Item; onShow?: () => void }) {
             <Field label={t("ancient.aadr_label")}>
               <span className="break-all font-mono">{p.group_id}</span>
             </Field>
-            <Field label={t("ancient.quality")}>{p.assessment || "—"}</Field>
+            <Field label={t("ancient.quality")} tip={t("tip.aadr_quality")}>
+              {p.assessment || "—"}
+            </Field>
             <Field label={t("ancient.snps")}>{formatNumber(p.snps, lng)}</Field>
             {p.mt_coverage != null && <Field label={t("haplo_aadr.field_mt_coverage")}>{`${formatNumber(Math.round(p.mt_coverage * 10) / 10, lng)}×`}</Field>}
             {sex && <Field label={t("ancient.sex")}>{sex}</Field>}

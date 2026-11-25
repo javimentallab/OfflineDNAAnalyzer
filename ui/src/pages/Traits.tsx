@@ -6,7 +6,8 @@ import { ExternalLink } from "lucide-react";
 import type { GwasFinding, PigmentPrediction, Reliability, TraitResult, TraitsReport } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel } from "@/components/Section";
@@ -154,7 +155,7 @@ export default function TraitsPage() {
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
               <TabsList className="no-print">
                 {tabsTop.map(([tab, label, n]) => (
-                  <TabsTrigger key={tab} value={tab} className={followed && !n ? "opacity-50" : undefined}>
+                  <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab}`)} className={followed && !n ? "opacity-50" : undefined}>
                     <Hl on={!!followed && n > 0}>{label}</Hl>
                     {followed && <Count n={n} />}
                   </TabsTrigger>
@@ -162,7 +163,6 @@ export default function TraitsPage() {
               </TabsList>
               {MODEL_TABS.map((tab) => (
                 <TabsContent key={tab} value={tab} className="space-y-3">
-                  <p className="text-sm text-muted-foreground">{t(`traits.intro.${tab}`)}</p>
                   {tab === "hirisplex_s" && <Blocked traits={traits} />}
                   {tab === "gwas_catalog" && !traits.gwas.installed ? (
                     <NeedBase id="gwas_catalog" />
@@ -172,7 +172,7 @@ export default function TraitsPage() {
                         {RELIABILITY.map((rel) => {
                           const n = count(tab, rel);
                           return (
-                            <TabsTrigger key={rel} value={rel}>
+                            <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.${tab}.${rel}`)}>
                               <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                             </TabsTrigger>
                           );
@@ -180,7 +180,6 @@ export default function TraitsPage() {
                       </TabsList>
                       {RELIABILITY.map((rel) => (
                         <TabsContent key={rel} value={rel} className="space-y-3">
-                          <p className="text-sm text-muted-foreground">{t(`traits.rel.${tab}.${rel}`)}</p>
                           <TabResults tab={tab} rel={rel} pigments={pigments} table={table} gwas={gwas} sex={traits.sex} />
                         </TabsContent>
                       ))}
@@ -196,7 +195,6 @@ export default function TraitsPage() {
                 const list = genesFor(tab, geneList);
                 return (
                   <TabsContent key={tab} value={tab} className="space-y-3">
-                    <p className="text-sm text-muted-foreground">{t(`traits.intro.${tab}`)}</p>
                     {base && !base.current ? (
                       <NeedBase id={baseId} />
                     ) : (
@@ -221,7 +219,9 @@ export default function TraitsPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {traits.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{u.id === BLOOD_TAB ? t("blood.base") : t(`traits.base.${u.id}`, { defaultValue: t(`base_name.${u.id}`) })}</span>{" "}
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{u.id === BLOOD_TAB ? t("blood.base") : t(`traits.base.${u.id}`, { defaultValue: t(`base_name.${u.id}`) })}</span>
+                  </Tip>{" "}
                   <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {u.id === BLOOD_TAB ? t("blood.role") : t(`traits.role.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
@@ -367,9 +367,19 @@ function PigmentCard({ p }: { p: PigmentPrediction }) {
         <>
           <ReliabilityBadge r={p.reliability} />
           <Badge variant="outline">{t("traits.category.pigmentation")}</Badge>
-          <Badge variant="outline">{t("traits.auc_tag", { auc: formatNumber(p.auc, lng) })}</Badge>
-          {p.deduced > 0 && <Badge variant="outline">{t("health.deduced")}</Badge>}
-          {p.reasons.includes("provisional") && <Badge variant="outline">{t("traits.provisional_badge")}</Badge>}
+          <Badge variant="outline" tip={t("tip.hirisplex_auc")}>
+            {t("traits.auc_tag", { auc: formatNumber(p.auc, lng) })}
+          </Badge>
+          {p.deduced > 0 && (
+            <Badge variant="outline" tip={t("tip.deduced")}>
+              {t("health.deduced")}
+            </Badge>
+          )}
+          {p.reasons.includes("provisional") && (
+            <Badge variant="outline" tip={t("tip.provisional_coef")}>
+              {t("traits.provisional_badge")}
+            </Badge>
+          )}
         </>
       }
       subtitle={t("traits.predicted", { category: t(`traits.cat.${p.model}.${p.predicted}`), pct: formatPercent(p.probability, lng) })}
@@ -482,7 +492,11 @@ function TraitCard({ x, sex }: { x: TraitResult; sex: string }) {
         <>
           <ReliabilityBadge r={x.reliability} />
           <Badge variant="outline">{t(`traits.category.${x.category}`)}</Badge>
-          {x.imputed && <Badge variant="outline">{t("health.deduced")}</Badge>}
+          {x.imputed && (
+            <Badge variant="outline" tip={t("tip.deduced")}>
+              {t("health.deduced")}
+            </Badge>
+          )}
         </>
       }
       headline={t(`traits.trait.${x.id}.c${Math.min(2, x.copies)}`)}
@@ -521,7 +535,11 @@ function GwasCard({ f }: { f: GwasFinding }) {
         <>
           <ReliabilityBadge r={f.reliability} />
           <Badge variant="outline">{t(`traits.category.${f.category}`)}</Badge>
-          {f.imputed && <Badge variant="outline">{t("health.deduced")}</Badge>}
+          {f.imputed && (
+            <Badge variant="outline" tip={t("tip.deduced")}>
+              {t("health.deduced")}
+            </Badge>
+          )}
           {f.name_origin !== "official" && (
             <span className="text-xs text-muted-foreground">({f.name_origin === "automatic" ? t("condition.automatic") : t("condition.english")})</span>
           )}

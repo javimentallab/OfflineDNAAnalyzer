@@ -12,7 +12,8 @@ import { Crosshair, MapPin } from "lucide-react";
 import type { HaploBranch, HaploMarker, HaploReport, HaploTree, HaploYMarker, Reliability } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, CardContent, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, CardContent, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
@@ -159,10 +160,10 @@ export default function HaplogroupsPage() {
           <FollowContext.Provider value={followApi}>
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
               <TabsList className="no-print">
-                {TABS.map(({ tab }) => {
+                {TABS.map(({ tab, base }) => {
                   const n = count(tab);
                   return (
-                    <TabsTrigger key={tab} value={tab} className={followed && !n ? "opacity-50" : undefined}>
+                    <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${base}`)} className={followed && !n ? "opacity-50" : undefined}>
                       <Hl on={!!followed && n > 0}>{label(tab)}</Hl>
                       {followed && <Count n={n} />}
                     </TabsTrigger>
@@ -171,26 +172,23 @@ export default function HaplogroupsPage() {
               </TabsList>
 
               <TabsContent value="phylotree" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.phylotree")}</p>
                 <TreeTab tree={report.mt} kind="mt" report={report} path={mtPath} showResult={showMtResult} />
               </TabsContent>
 
               <TabsContent value="yfull" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.yfull_ytree")}</p>
                 <TreeTab tree={report.y} kind="y" report={report} path={yPath} showResult={showYResult} />
               </TabsContent>
 
               <TabsContent value="ybrowse" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.ybrowse_snps")}</p>
                 {report.y.status !== "ok" && report.y.status !== "no_data" ? (
                   <YStatus tree={report.y} />
                 ) : (
                   <ReliabilityTabs
                     followed={!!followed}
                     count={(r) => yMarkers.filter((m) => m.reliability === r).length}
+                    tip={(r) => t(`tip.rel.ybrowse.${r}`)}
                     render={(r) => (
                       <>
-                        <p className="text-sm text-muted-foreground">{t(`haplo.ybrowse_${r}`)}</p>
                         <PagedList items={yMarkers.filter((m) => m.reliability === r)} render={(m) => <YMarkerCard key={`${m.marker.pos}-${m.marker.name}-${m.marker.derived}`} m={m} />} />
                       </>
                     )}
@@ -203,7 +201,6 @@ export default function HaplogroupsPage() {
               </TabsContent>
 
               <TabsContent value="kg" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.kg_haplogroups")}</p>
                 <KgTab report={report} items={kgList} followed={!!followed} />
               </TabsContent>
             </Tabs>
@@ -223,7 +220,10 @@ export default function HaplogroupsPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {report.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
+                  </Tip>{" "}
+                  <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {t(`base_role_haplo.${u.id}`, { defaultValue: t(`base_role.${u.id}`, { defaultValue: "" }) })}
                 </p>
@@ -255,11 +255,14 @@ function ReliabilityTabs({
   followed,
   count,
   render,
+  tip,
 }: {
   defaultValue?: Reliability;
   followed: boolean;
   count: (r: Reliability) => number;
   render: (r: Reliability) => React.ReactNode;
+  /** What each level means here, on hover. */
+  tip?: (r: Reliability) => string;
 }) {
   const { t } = useTranslation();
   return (
@@ -268,7 +271,7 @@ function ReliabilityTabs({
         {RELIABILITY.map((r) => {
           const n = count(r);
           return (
-            <TabsTrigger key={r} value={r}>
+            <TabsTrigger key={r} value={r} tip={tip ? tip(r) : t(`tip.level_tab.${r}`)}>
               <Hl on={followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
             </TabsTrigger>
           );
@@ -318,9 +321,9 @@ function TreeTab({ tree, kind, report, path, showResult }: { tree: HaploTree; ki
         defaultValue={tree.reliability}
         followed={false}
         count={(r) => path.filter((b) => b.reliability === r).length + (showResult && tree.reliability === r ? 1 : 0)}
+        tip={(r) => t(`tip.rel.branches.${r}`)}
         render={(r) => (
           <>
-            <p className="text-sm text-muted-foreground">{t(`haplo.branches_${r}`)}</p>
             {showResult && tree.reliability === r && <ResultCardFor tree={tree} kind={kind} report={report} />}
             <PagedList
               items={path.filter((b) => b.reliability === r)}

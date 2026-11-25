@@ -210,7 +210,7 @@ export function KgTab({ report, items, followed }: { report: HaploReport; items:
           {LEVELS.map((r) => {
             const n = of(r).length;
             return (
-              <TabsTrigger key={r} value={r}>
+              <TabsTrigger key={r} value={r} tip={t(`tip.rel.kg_hg.${r}`)}>
                 <Hl on={followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
               </TabsTrigger>
             );
@@ -218,7 +218,6 @@ export function KgTab({ report, items, followed }: { report: HaploReport; items:
         </TabsList>
         {LEVELS.map((r) => (
           <TabsContent key={r} value={r} className="space-y-3">
-            <p className="text-sm text-muted-foreground">{t(`kg_hg.level_${r}`)}</p>
             {of(r).length === 0 ? <Empty /> : <PagedList items={of(r)} render={(i) => <KgCard key={`${i.kind}-${i.pop}-${i.level}`} i={i} kg={kg} />} />}
           </TabsContent>
         ))}

@@ -7,7 +7,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import type { ActionabilitySection, ActionItem, GenccDisease, GenccGene, GenccSection, GeneInfo, Reliability } from "@/lib/api";
 import { useApp } from "@/state";
-import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, ConditionLabel, ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { YourVariants } from "@/components/GeneTabs";
 import { Count, Hl, PagedList } from "@/components/Section";
@@ -31,7 +31,7 @@ export function actionGenes(s: ActionabilitySection | undefined, keep: GeneFilte
 function AcmgBadge() {
   const { t } = useTranslation();
   return (
-    <Badge variant="outline" title={t("health.acmg_help")}>
+    <Badge variant="outline" tip={t("tip.acmg_badge")}>
       ACMG SF
     </Badge>
   );
@@ -52,15 +52,26 @@ function GenccDiseaseBlock({ d }: { d: GenccDisease }) {
       <div className="flex flex-wrap items-center gap-2">
         <ConditionLabel c={d.disease} className="font-medium" />
         {d.mondo &&<span className="font-mono text-xs text-muted-foreground">{d.mondo}</span>}
-        <Badge variant="secondary">{t(`gencc.class.${d.best}`, { defaultValue: d.best })}</Badge>
-        {d.disagree && <Badge variant="fair">{t("gencc.disagree")}</Badge>}
-        {d.in_clingen && <Badge variant="outline">{t("gencc.in_clingen")}</Badge>}
+        <Badge variant="secondary" tip={t(`tip.gencc.${d.best}`, { defaultValue: "" })}>
+          {t(`gencc.class.${d.best}`, { defaultValue: d.best })}
+        </Badge>
+        {d.disagree && (
+          <Badge variant="fair" tip={t("tip.gencc.disagree")}>
+            {t("gencc.disagree")}
+          </Badge>
+        )}
+        {d.in_clingen && (
+          <Badge variant="outline" tip={t("tip.gencc.in_clingen")}>
+            {t("gencc.in_clingen")}
+          </Badge>
+        )}
         {d.moi.length > 0 && <span className="text-xs text-muted-foreground">{d.moi.map((m) => t(`moi.${m}`, { defaultValue: m })).join(", ")}</span>}
       </div>
       <ul className="space-y-0.5 pl-4 text-xs text-muted-foreground">
         {d.sources.map((s, i) => (
           <li key={i}>
-            {s.submitter} · {t(`gencc.class.${s.classification}`, { defaultValue: s.classification })}
+            {s.submitter} ·{" "}
+            <Tip text={t(`tip.gencc.${s.classification}`, { defaultValue: "" })}>{t(`gencc.class.${s.classification}`, { defaultValue: s.classification })}</Tip>
             {s.moi && s.moi !== "UD" ? ` · ${t(`moi.${s.moi}`, { defaultValue: s.moi })}` : ""}
             {s.date ? ` · ${s.date}` : ""}
             {s.url && (
@@ -139,8 +150,12 @@ function ActionItemBlock({ a }: { a: ActionItem }) {
     <li className="space-y-0.5">
       <div className="flex flex-wrap items-center gap-2">
         <ConditionLabel c={a.disease} className="font-medium" />
-        <Badge variant="secondary">{t(`actionability.assertion.${a.assertion}`, { defaultValue: a.assertion })}</Badge>
-        <Badge variant="outline">{t(`actionability.context.${a.context}`)}</Badge>
+        <Badge variant="secondary" tip={t(`tip.actionability.${a.assertion}`, { defaultValue: "" })}>
+          {t(`actionability.assertion.${a.assertion}`, { defaultValue: a.assertion })}
+        </Badge>
+        <Badge variant="outline" tip={t("tip.actionability.context")}>
+          {t(`actionability.context.${a.context}`)}
+        </Badge>
         <span className={a.matches_results ? "text-xs font-medium" : "text-xs text-muted-foreground"}>
           {t(a.matches_results ? "actionability.yours" : "actionability.other")}
         </span>
@@ -218,7 +233,6 @@ function BaseTab<G>({
   const first = LEVELS.find((lv) => atLevel(wrapped, lv).length > 0) ?? "good";
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t(`base_tab.${tabId}`)}</p>
       {!installed ? (
         <>
           <p className="text-sm">{t("health.tab_needs_base")}</p>
@@ -230,7 +244,7 @@ function BaseTab<G>({
             {LEVELS.map((lv) => {
               const n = atLevel(wrapped, lv).length;
               return (
-                <TabsTrigger key={lv} value={lv}>
+                <TabsTrigger key={lv} value={lv} tip={t(`tip.rel.${tabId}.${lv}`)}>
                   <Hl on={!!followed && n > 0}>{t(`reliability.${lv}`)}</Hl> <Count n={n} />
                 </TabsTrigger>
               );
@@ -238,7 +252,6 @@ function BaseTab<G>({
           </TabsList>
           {LEVELS.map((lv) => (
             <TabsContent key={lv} value={lv} className="space-y-3">
-              <p className="text-sm text-muted-foreground">{t(`${tabId}.${lv}_intro`)}</p>
               <PagedList items={atLevel(wrapped, lv)} render={(x) => card(x.g, lv)} />
             </TabsContent>
           ))}

@@ -59,7 +59,6 @@ export function RepeatsTab({ opened, followed, q }: { opened: Opened | null; fol
   const first = LEVELS.find((l) => level(l).length > 0) ?? "good";
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted-foreground">{t("base_tab.repeats")}</p>
       {fileState === "chip" ? (
         <p className="rounded-lg border border-dashed p-4 text-sm">{t("repeats.needs_sequencing")}</p>
       ) : fileState === "no_index" ? (
@@ -109,14 +108,13 @@ export function RepeatsTab({ opened, followed, q }: { opened: Opened | null; fol
               <Tabs key={first} defaultValue={first}>
                 <TabsList className="no-print">
                   {LEVELS.map((l) => (
-                    <TabsTrigger key={l} value={l}>
+                    <TabsTrigger key={l} value={l} tip={t(`tip.rel.repeats.${l}`)}>
                       <Hl on={!!followed && level(l).length > 0}>{t(`reliability.${l}`)}</Hl> <Count n={level(l).length} />
                     </TabsTrigger>
                   ))}
                 </TabsList>
                 {LEVELS.map((l) => (
                   <TabsContent key={l} value={l} className="space-y-3">
-                    <p className="text-sm text-muted-foreground">{t(`repeats.level_${l}`)}</p>
                     <PagedList items={level(l)} render={(x) => <RepeatCard key={x.id} r={x} />} />
                   </TabsContent>
                 ))}
@@ -179,13 +177,19 @@ export function RepeatCard({ r }: { r: RepeatResult }) {
       badges={
         <>
           <ReliabilityBadge r={r.reliability} />
-          <Badge variant="secondary">{t(`repeats.range.${r.status}`)}</Badge>
+          <Badge variant="secondary" tip={t(`tip.repeats_range.${r.status}`, { defaultValue: "" })}>
+            {t(`repeats.range.${r.status}`)}
+          </Badge>
           {r.inheritance.map((h) => (
             <Badge key={h} variant="outline" title={t(`repeats.inheritance.${h}`, { defaultValue: h })}>
               {h}
             </Badge>
           ))}
-          {r.alleles.some((a) => a.source !== "spanning") && <Badge variant="poor">{t("repeats.estimated")}</Badge>}
+          {r.alleles.some((a) => a.source !== "spanning") && (
+            <Badge variant="poor" tip={t("tip.repeats_estimated")}>
+              {t("repeats.estimated")}
+            </Badge>
+          )}
         </>
       }
       subtitle={

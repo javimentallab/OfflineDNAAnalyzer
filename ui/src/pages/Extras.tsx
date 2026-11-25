@@ -23,7 +23,8 @@ import {
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { familyApi } from "@/lib/familyApi";
 import { useApp } from "@/state";
-import { Badge, Button, Card, CardContent, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, Card, CardContent, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Fold, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { Ideogram, type IdeogramMark } from "@/components/Ideogram";
@@ -82,7 +83,8 @@ export function place(chrom: string, start: number, end: number, lng: string) {
   return `${chrom}:${formatNumber(start, lng)}–${formatNumber(end, lng)}`;
 }
 
-/// One row of reliability sub-tabs with their counts and the cards of each level.
+/// One row of reliability sub-tabs with their counts and the cards of each level; `intro`
+/// says what each level means here, on hover.
 export function ReliabilityTabs<T>({ items, rel, render, intro }: { items: T[]; rel: (x: T) => Reliability; render: (x: T) => React.ReactNode; intro?: (r: Reliability) => string }) {
   const { t } = useTranslation();
   const first = REL.find((r) => items.some((x) => rel(x) === r)) ?? "good";
@@ -90,14 +92,13 @@ export function ReliabilityTabs<T>({ items, rel, render, intro }: { items: T[]; 
     <Tabs defaultValue={first}>
       <TabsList className="no-print">
         {REL.map((r) => (
-          <TabsTrigger key={r} value={r}>
+          <TabsTrigger key={r} value={r} tip={intro ? intro(r) : t(`tip.level_tab.${r}`)}>
             {t(`reliability.${r}`)} <Count n={items.filter((x) => rel(x) === r).length} />
           </TabsTrigger>
         ))}
       </TabsList>
       {REL.map((r) => (
         <TabsContent key={r} value={r} className="space-y-3">
-          {intro && <p className="text-sm text-muted-foreground">{intro(r)}</p>}
           <PagedList items={items.filter((x) => rel(x) === r)} render={render} />
         </TabsContent>
       ))}
@@ -165,7 +166,7 @@ export default function ExtrasPage() {
           <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)} className="no-print">
             <TabsList className="no-print">
               {TABS.map((x) => (
-                <TabsTrigger key={x} value={x}>
+                <TabsTrigger key={x} value={x} tip={t(`tip.extras_tab.${x}`)}>
                   {t(`extras.tab.${x}`)}
                 </TabsTrigger>
               ))}
@@ -205,7 +206,10 @@ export default function ExtrasPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {extras.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
+                  </Tip>{" "}
+                  <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {t(`extras.base_role.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
                 </p>
@@ -248,7 +252,6 @@ function RohTab({ r, extras, chromOk }: { r: RohReport; extras: ExtrasReport; ch
   const items: Item[] = [{ estimate: true as const }, ...tracts];
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("extras.intro.roh")}</p>
       <Offer id="genetic_map" text={t("extras.need_map")} />
       <Offer id="thousand_genomes" text={t("extras.need_kg_roh")} />
       <Card>
@@ -269,7 +272,7 @@ function RohTab({ r, extras, chromOk }: { r: RohReport; extras: ExtrasReport; ch
         items={items}
         rel={(x) => ("estimate" in x ? r.estimate_reliability : x.reliability)}
         render={(x) => ("estimate" in x ? <RohEstimateCard key="estimate" r={r} /> : <RohCard key={`${x.chrom}-${x.start}`} x={x} />)}
-        intro={(rel) => t(`extras.roh.intro_${rel}`)}
+        intro={(rel) => t(`tip.rel.roh.${rel}`)}
       />
     </>
   );
@@ -345,7 +348,6 @@ function SexTab({ s, textOk }: { s: SexReport; textOk: (x: string) => boolean })
   const items = s.findings.filter((f) => textOk(t(`extras.sex.${f.kind}.title`)));
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("extras.intro.sex")}</p>
       <ReliabilityTabs items={items} rel={(f) => f.reliability} render={(f) => <SexCard key={f.kind} f={f} s={s} />} />
     </>
   );
@@ -457,7 +459,6 @@ function KinshipTab({ extras, chromOk }: { extras: ExtrasReport; chromOk: (c: st
   const k = extras.kinship;
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("extras.intro.kinship")}</p>
       <Offer id="genetic_map" text={t("extras.need_map")} />
       {!k ? (
         <Card className="no-print">
@@ -518,7 +519,7 @@ function KinshipResults({ k, chromOk, lng }: { k: KinshipReport; chromOk: (c: st
         items={items}
         rel={(x) => ("relationship" in x ? k.reliability : x.reliability)}
         render={(x) => ("relationship" in x ? <RelationshipCard key="rel" k={k} /> : <SegmentCard key={`${x.kind}-${x.chrom}-${x.start}`} s={x} />)}
-        intro={(rel) => t(`extras.kin.intro_${rel}`)}
+        intro={(rel) => t(`tip.rel.kin.${rel}`)}
       />
     </>
   );
@@ -604,7 +605,6 @@ function ImputationTab({ extras, chromOk, onImpute, panelReady, busy }: { extras
   if (!im.done) {
     return (
       <>
-        <p className="text-sm text-muted-foreground">{t("extras.intro.imputation")}</p>
         <Card className="no-print">
           <CardContent className="flex flex-col items-start gap-3 p-6 text-sm">
             <p>{t("extras.imp.not_done")}</p>
@@ -623,7 +623,6 @@ function ImputationTab({ extras, chromOk, onImpute, panelReady, busy }: { extras
   const items: Item[] = REL.flatMap((rel) => chroms.filter((c) => c[rel] > 0).map((c) => ({ c, rel })));
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("extras.intro.imputation")}</p>
       <Card>
         <CardContent className="space-y-1 p-5 text-sm">
           <p>{t("extras.imp.summary", { read: formatNumber(im.read, lng), deduced: formatNumber(im.deduced, lng) })}</p>
@@ -641,7 +640,7 @@ function ImputationTab({ extras, chromOk, onImpute, panelReady, busy }: { extras
         items={items}
         rel={(x) => x.rel}
         render={(x) => <ImputationCard key={`${x.c.chrom}-${x.rel}`} c={x.c} rel={x.rel} />}
-        intro={(rel) => t(`extras.imp.intro_${rel}`)}
+        intro={(rel) => t(`tip.rel.imp.${rel}`)}
       />
     </>
   );
@@ -656,7 +655,7 @@ function ImputationCard({ c, rel }: { c: ImputationChrom; rel: Reliability }) {
       badges={
         <>
           <ReliabilityBadge r={rel} />
-          <Badge variant="poor">{t("health.deduced")}</Badge>
+          <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>
         </>
       }
       headline={t("extras.imp.chrom_headline", { n: formatNumber(c[rel], lng), read: formatNumber(c.read, lng) })}
@@ -673,7 +672,6 @@ function ClinvarTab({ extras, textOk }: { extras: ExtrasReport; textOk: (x: stri
   if (!c.available) {
     return (
       <>
-        <p className="text-sm text-muted-foreground">{t("extras.intro.clinvar")}</p>
         <Card>
           <CardContent className="space-y-2 p-6 text-sm">
             <p>{c.source ? t("extras.cv.no_previous", { version: c.current_version }) : t("extras.cv.no_clinvar")}</p>
@@ -688,9 +686,8 @@ function ClinvarTab({ extras, textOk }: { extras: ExtrasReport; textOk: (x: stri
   );
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("extras.intro.clinvar")}</p>
       <p className="text-sm">{t("extras.cv.summary", { before: c.previous_version, after: c.current_version, n: c.changes.length })}</p>
-      <ReliabilityTabs items={items} rel={(x) => x.reliability} render={(x) => <ChangeCard key={`${x.variation_id}-${x.pos}-${x.alternate}-${x.kind}`} x={x} />} intro={(rel) => t(`extras.cv.intro_${rel}`)} />
+      <ReliabilityTabs items={items} rel={(x) => x.reliability} render={(x) => <ChangeCard key={`${x.variation_id}-${x.pos}-${x.alternate}-${x.kind}`} x={x} />} intro={(rel) => t(`tip.rel.cv.${rel}`)} />
     </>
   );
 }
@@ -714,7 +711,7 @@ function ChangeCard({ x }: { x: ClinvarChange }) {
         <>
           <ReliabilityBadge r={x.reliability} />
           <Badge variant="secondary">{t(`extras.cv.kind.${x.kind}`)}</Badge>
-          {x.imputed !== null && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          {x.imputed !== null && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
         </>
       }
       subtitle={<ConditionList conditions={x.conditions} />}
@@ -726,6 +723,7 @@ function ChangeCard({ x }: { x: ClinvarChange }) {
           variant: `${x.rsid ? `rs${x.rsid} · ` : ""}${x.chrom}:${formatNumber(x.pos, lng)} ${x.reference}>${x.alternate}`,
           scoreLabel: t("extras.cv.stars_col"),
           score: `${stars(x.before?.stars)} → ${stars(x.outside ? x.outside_stars : x.after?.stars)}`,
+          scoreTip: t("tip.stars_col"),
         },
       ]}
       details={

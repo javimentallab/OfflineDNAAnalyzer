@@ -1227,6 +1227,418 @@
     "body": "No se ha podido dibujar la ventana. Tu fichero y las bases de datos están a salvo; recargar la ventana suele arreglarlo.",
     "reload": "Recargar la ventana"
   },
+  "tip": {
+    "base": {
+      "clinvar": "Base del NCBI donde laboratorios y expertos clasifican variantes por su relación con enfermedades.",
+      "clingen_validity": "Expertos de ClinGen valoran con qué solidez causa cada gen cada enfermedad.",
+      "clingen_actionability": "ClinGen valora si se puede prevenir, detectar pronto o tratar la enfermedad de un gen.",
+      "gencc": "Una veintena de grupos de curación que dicen qué genes causan qué enfermedades.",
+      "orphanet": "Portal europeo de enfermedades raras: nombres y códigos oficiales en varios idiomas.",
+      "genes": "Secuencias de referencia del NCBI: dónde está cada gen en el genoma.",
+      "thousand_genomes": "2504 personas de 26 poblaciones de cinco continentes: lo común que es cada variante.",
+      "gnomad_exomes": "Lo común que es cada variante que cambia proteínas, en 125 748 personas.",
+      "alphamissense": "Inteligencia artificial de Google DeepMind que predice si un cambio de proteína es dañino.",
+      "cadd": "Puntuación de lo dañino que puede ser cada cambio de una letra del ADN.",
+      "liftover": "Equivalencias de UCSC para pasar posiciones de un genoma de referencia a otro.",
+      "chain_grch37_38": "Equivalencias de UCSC para pasar posiciones de GRCh37 a GRCh38.",
+      "imputation_panel": "Genomas de 1000 Genomes para deducir las posiciones que tu fichero no lee.",
+      "cpic": "Consorcio internacional con guías de dosis y de fármaco según tus genes.",
+      "clinpgx_clinical": "Base de Stanford (antes PharmGKB) sobre cómo influyen las variantes en los fármacos.",
+      "dpwg": "Guías de los farmacéuticos neerlandeses: si cambiar dosis o fármaco según tus genes.",
+      "fda_pgx": "Tabla de la FDA de EE. UU. con genes y fármacos de las fichas técnicas.",
+      "imgt_hla": "Base oficial de los alelos HLA, con la que se tipa tu HLA.",
+      "pgs_catalog": "Catálogo de puntuaciones poligénicas publicadas: cómo se hizo cada una y cuánto predice.",
+      "gwas_catalog": "Asociaciones publicadas entre variantes y rasgos en estudios de genoma completo.",
+      "genetic_map": "Mapa de la recombinación de cada cromosoma: pasa posiciones a centimorgans.",
+      "sprime": "Tramos de ADN arcaico hallados con Sprime en personas actuales.",
+      "archaic_vindija": "Genoma de una mujer neandertal de Vindija (Croacia) de hace unos 50 000 años.",
+      "archaic_denisova": "Genoma de una niña denisovana de la cueva de Denísova (Siberia).",
+      "hgdp": "Genomas completos de 929 personas de 54 poblaciones del mundo, muchas indígenas.",
+      "sgdp": "Genomas de 142 poblaciones elegidas para abarcar la mayor diversidad humana.",
+      "aadr": "Miles de genomas antiguos y actuales, con la fecha y el lugar de cada persona.",
+      "aadr_ho": "Versión «Human Origins» de la AADR: personas actuales de un centenar de países.",
+      "aadr_haplogroups": "Fecha, lugar y haplogrupos de miles de personas antiguas de la AADR.",
+      "estonian_biocentre": "Unas 2100 personas de 200 poblaciones actuales, de la Universidad de Tartu.",
+      "kg_haplogroups": "Haplogrupos de las personas de 1000 Genomes: en qué poblaciones actuales aparece cada linaje.",
+      "phylotree": "Árbol de los linajes mitocondriales, que vienen de la madre.",
+      "yfull_ytree": "Árbol de los linajes del cromosoma Y, de padre a hijo, con su edad.",
+      "ybrowse_snps": "Dónde está cada SNP del cromosoma Y con nombre y qué letras tiene.",
+      "medlineplus_genetics": "Resúmenes sencillos, en inglés, de la Biblioteca Nacional de Medicina de EE. UU.",
+      "hpo": "Vocabulario normalizado de los signos y síntomas de cada enfermedad.",
+      "hpo_translation": "Nombres oficiales de la HPO traducidos a tu idioma.",
+      "acmg": "84 genes en los que la ACMG aconseja informar de un hallazgo confirmado.",
+      "strchive": "Repeticiones de ADN ligadas a enfermedades, con sus rangos normal y de enfermedad.",
+      "hirisplex_s": "Sistema forense que predice el color de ojos, pelo y piel.",
+      "traits_table": "Tabla del programa con rasgos que dependen de una variante muy estudiada.",
+      "blood_groups": "Tabla del programa con los grupos sanguíneos que se leen en una o dos posiciones.",
+      "studies": "Tabla del programa hecha con artículos científicos sobre estas variantes.",
+      "omim": "Catálogo de genes y enfermedades hereditarias de la Universidad Johns Hopkins.",
+      "decipher": "Base de pacientes con cambios genómicos raros y sus signos."
+    },
+    "level": {
+      "good": "El grado más sólido del baremo de este apartado.",
+      "fair": "Grado intermedio del baremo de este apartado, o bajado por la lectura de tu fichero.",
+      "poor": "El grado más débil del baremo de este apartado, o bajado por la lectura de tu fichero.",
+      "none": "La base de datos no lo clasifica en ningún grado."
+    },
+    "level_tab": {
+      "good": "Resultados en el grado más sólido del baremo de este apartado.",
+      "fair": "Grado intermedio del baremo de este apartado, o bajado por la lectura de tu fichero.",
+      "poor": "El grado más débil del baremo de este apartado, o bajado por la lectura de tu fichero.",
+      "none": "Resultados que la base de datos no clasifica en ningún grado."
+    },
+    "stars_0": "0 de 4 estrellas: quien la clasificó no dio sus criterios.",
+    "stars_1": "1 de 4 estrellas: un solo laboratorio, o varios en desacuerdo.",
+    "stars_2": "2 de 4 estrellas: varios laboratorios de acuerdo.",
+    "stars_3": "3 de 4 estrellas: revisada por un comité de expertos.",
+    "stars_4": "4 de 4 estrellas: sale de una guía de práctica clínica.",
+    "stars_col": "Revisión en ClinVar, de 0 a 4 estrellas, antes y ahora.",
+    "category": {
+      "pathogenic": "ClinVar la da como causa de enfermedad.",
+      "likely_pathogenic": "ClinVar la da como causa probable de enfermedad.",
+      "conflicting": "Los laboratorios de ClinVar no se ponen de acuerdo sobre si es patógena.",
+      "risk_factor": "Aumenta el riesgo de una enfermedad, pero no la causa por sí sola.",
+      "drug_response": "Cambia la respuesta a un fármaco, según ClinVar.",
+      "protective": "Reduce el riesgo de una enfermedad, según ClinVar.",
+      "other": "ClinVar la relaciona con un rasgo o una enfermedad, sin decir que la cause.",
+      "classic": "Marcador muy conocido, leído directamente de tu genotipo.",
+      "prediction": "Predicción por ordenador de si el cambio es dañino, no una clasificación clínica."
+    },
+    "deduced": "Tu fichero no lo lee: se ha deducido con la imputación.",
+    "in_clinvar": "ClinVar también clasifica esta variante: mira su pestaña.",
+    "score": {
+      "alphamissense": "De 0 a 1: cuanto más alta, más probable que dañe; desde 0,564, probablemente patógeno.",
+      "cadd": "PHRED 20: entre el 1 % más dañino de los cambios; 30: entre el 0,1 %."
+    },
+    "metric": {
+      "or": "OR: cuánto se multiplica el riesgo por cada desviación estándar de la puntuación.",
+      "hr": "HR: cuánto se multiplica el riesgo con el tiempo, por desviación estándar.",
+      "beta": "Beta: cuánto cambia el valor medido por cada desviación estándar de la puntuación.",
+      "auc": "AUC: lo bien que distingue a enfermos de sanos; 0,5 es el azar y 1, perfecto.",
+      "cindex": "Índice C: como el AUC, teniendo en cuenta cuándo aparece la enfermedad.",
+      "r2": "R²: qué parte de las diferencias en el rasgo explica la puntuación.",
+      "partial_r": "r parcial: correlación con el rasgo descontando otros factores, como la edad.",
+      "pseudo_r2": "Pseudo-R²: el R² de una enfermedad, qué parte del riesgo explica.",
+      "correlation": "r: correlación entre la puntuación y el valor medido, de −1 a 1."
+    },
+    "clingen": {
+      "Definitive": "Demostrado repetidas veces y mantenido con el tiempo.",
+      "Strong": "Pruebas sólidas de que el gen causa la enfermedad.",
+      "Moderate": "Pruebas moderadas: probable, pero aún no bien establecido.",
+      "Limited": "Hay indicios, pero no bastan para fiarse.",
+      "Disputed": "Los expertos no se ponen de acuerdo: pesan las pruebas en contra.",
+      "Refuted": "Se ha demostrado que la relación no se sostiene.",
+      "No Known Disease Relationship": "No se conoce relación del gen con ninguna enfermedad."
+    },
+    "gencc": {
+      "Definitive": "Papel del gen demostrado repetidas veces y mantenido con el tiempo.",
+      "Strong": "Papel del gen demostrado en al menos dos estudios independientes.",
+      "Moderate": "Pruebas moderadas de que el gen causa la enfermedad.",
+      "Supportive": "La fuente recoge la relación sin graduar sus pruebas, como hace Orphanet.",
+      "Limited": "Hay indicios, pero no bastan para fiarse.",
+      "Disputed": "Han aparecido pruebas en contra y no hay acuerdo.",
+      "Refuted": "Las pruebas en contra pesan claramente más que las de a favor.",
+      "Animal Model Only": "Solo se ha visto en animales de laboratorio, no en personas.",
+      "No Known Disease Relationship": "No se ha descrito que el gen cause ninguna enfermedad.",
+      "disagree": "Las fuentes de GenCC no le dan la misma clasificación.",
+      "in_clingen": "ClinGen también la ha evaluado: mira su pestaña."
+    },
+    "actionability": {
+      "Definitive": "Las pruebas más sólidas de que conocer el riesgo permite actuar a tiempo.",
+      "Strong": "Pruebas sólidas de que conocer el riesgo permite actuar a tiempo.",
+      "Moderate": "Probablemente se puede actuar a tiempo, con pruebas menos sólidas.",
+      "Limited": "Pocas pruebas de que conocer el riesgo permita actuar a tiempo.",
+      "Insufficient": "No hay pruebas suficientes para decidir si se puede actuar.",
+      "context": "ClinGen evalúa por separado a los adultos y a los niños."
+    },
+    "cpic": {
+      "Strong": "Pruebas sólidas: el beneficio de seguirla supera claramente los riesgos.",
+      "Moderate": "El beneficio probablemente supera los riesgos; pruebas menos sólidas.",
+      "Optional": "Pruebas débiles o dudas razonables: queda a criterio del médico.",
+      "No Recommendation": "No hay pruebas suficientes para recomendar ningún cambio."
+    },
+    "clinpgx": {
+      "1A": "Variante y fármaco aparecen juntos en una guía clínica o una ficha técnica.",
+      "1B": "Muchas pruebas, de varios estudios, aún sin guía clínica.",
+      "2A": "Pruebas moderadas, en un gen conocido por su papel con los fármacos.",
+      "2B": "Pruebas moderadas y repetidas, pero con algún estudio en contra.",
+      "3": "Un solo estudio, o estudios que se contradicen.",
+      "4": "Solo un caso clínico o estudios no concluyentes."
+    },
+    "fda": {
+      "1": "Los datos apoyan recomendaciones sobre el tratamiento.",
+      "2": "Los datos indican un posible efecto en la seguridad o en la respuesta.",
+      "3": "Posible efecto solo en cómo el cuerpo absorbe, transforma o elimina el fármaco."
+    },
+    "dpwg_evidence": "Escala de DPWG del 0 al 4: cuanto más alto, mejores los estudios.",
+    "dpwg_relevance": "Escala de DPWG de AA a F: de efecto sin importancia clínica a mortal.",
+    "dpwg_action": "DPWG aconseja cambiar la dosis o el fármaco con tu resultado.",
+    "dpwg_no_action": "DPWG no ve necesario cambiar nada con tu resultado.",
+    "pgx_category": {
+      "Efficacy": "Influye en si el fármaco funciona.",
+      "Toxicity": "Influye en el riesgo de efectos adversos.",
+      "Dosage": "Influye en la dosis que hace falta.",
+      "Metabolism/PK": "Influye en cómo el cuerpo absorbe, transforma y elimina el fármaco.",
+      "PD": "Influye en lo que el fármaco hace en el cuerpo.",
+      "Other": "Otro tipo de relación con el fármaco."
+    },
+    "aadr_quality": "Calidad del genoma según la AADR: «PASS», buena; «Questionable», dudosa; «CRITICAL», grave.",
+    "ancient_approximate": "Modelo simplificado con pocas fuentes: las proporciones son aproximadas.",
+    "archaic_approximate": "Estimación con los tramos de Sprime: sirve sobre todo para comparar poblaciones.",
+    "haplo_approximate": "Su haplogrupo solo se ha podido situar aproximadamente en el árbol.",
+    "repeats_range": {
+      "normal": "Número de repeticiones normal, según STRchive.",
+      "unclassified": "Entre lo normal y la enfermedad, en una zona sin rango en STRchive.",
+      "intermediate": "Por encima de lo normal y por debajo del rango de enfermedad.",
+      "premutation": "No suele causar la enfermedad, pero puede alargarse al pasar a los hijos.",
+      "disease": "En el rango que STRchive asocia a la enfermedad."
+    },
+    "repeats_estimated": "Alelo más largo que las lecturas: su tamaño se estima, no se cuenta.",
+    "hirisplex_auc": "Exactitud del modelo en este color: 1 es acertar siempre, y 0,5, el azar.",
+    "provisional_coef": "Una variante rara usa el coeficiente de 2014: puede no coincidir con la web.",
+    "isbt": "Número del sistema en la tabla de la Sociedad Internacional de Transfusión Sanguínea.",
+    "acmg_badge": "Gen de la lista ACMG SF: conviene informar de un hallazgo confirmado.",
+    "hla_experimental": "Tipado experimental: confirma cualquier alelo HLA con una prueba clínica.",
+    "extras_tab": {
+      "roh": "Tramos con tus dos copias iguales; muchos largos indican padres emparentados.",
+      "sex": "Qué cromosomas X e Y muestra tu fichero.",
+      "kinship": "El ADN que compartes con un familiar y el parentesco que encaja.",
+      "imputation": "Cuántas posiciones dedujo la imputación y con qué seguridad.",
+      "clinvar": "Tus variantes cuya clasificación ha cambiado en la última versión de ClinVar."
+    },
+    "family_tab": {
+      "carriers": "Genes recesivos en los que tu pareja y tú lleváis una variante de enfermedad.",
+      "phase": "Con el fichero de tu padre o de tu madre: de qué lado viene cada letra.",
+      "shared": "El ADN que comparte cada par de personas y su parentesco.",
+      "triangles": "Tramos que comparten tres personas a la vez, probablemente de un mismo antepasado."
+    },
+    "file": {
+      "build": "Versión del genoma de referencia con la que tu fichero numera las posiciones.",
+      "call_rate": "Parte de los marcadores del fichero que traen un genotipo leído.",
+      "heterozygosity": "Parte de las posiciones no sexuales leídas con tus dos copias distintas."
+    },
+    "tab": {
+      "clinvar": "Variantes clasificadas por laboratorios y expertos, comparadas una a una con tu fichero.",
+      "alphamissense": "Cambios de proteína que AlphaMissense predice dañinos, en genes de enfermedad. Son predicciones.",
+      "cadd": "Cambios con CADD de 30 o más, en genes de enfermedad y no comunes.",
+      "clingen": "Enfermedades que causa cada gen de forma probada, solidez de las pruebas y herencia.",
+      "gencc": "Enfermedades que los grupos de GenCC atribuyen a cada gen, con la clasificación de cada fuente.",
+      "actionability": "Si hay medidas probadas ante la enfermedad de cada gen. No dice si tienes la variante.",
+      "orphanet": "Enfermedades raras ligadas a tus genes, con su nombre y código oficiales.",
+      "thousand_genomes": "Tus variantes de cada gen y lo comunes que son en cada continente.",
+      "gnomad": "Tus variantes de cada gen y lo comunes que son en cada población.",
+      "genes": "Dónde está en el genoma cada gen de tus resultados.",
+      "medlineplus": "Lo que MedlinePlus explica en lenguaje sencillo de cada gen y sus enfermedades. Solo en inglés.",
+      "hpo": "Signos y síntomas de las enfermedades de cada gen. Describen la enfermedad, no a ti.",
+      "repeats": "Repeticiones de ADN que, si se alargan, causan enfermedades. Solo con un BAM o CRAM.",
+      "cpic": "Tu diplotipo y tu fenotipo en cada gen, y la recomendación de CPIC para cada fármaco.",
+      "drugs_clinvar": "Variantes que ClinVar clasifica como de respuesta a fármacos y que llevas.",
+      "dpwg": "Guías neerlandesas: si con tu resultado hay que cambiar la dosis o el fármaco.",
+      "fda": "Asociaciones gen-fármaco de la FDA y si, según tu fichero, estás en el grupo afectado.",
+      "hla": "Tus alelos HLA tipados con las lecturas y lo que suponen para algunos fármacos.",
+      "clinpgx": "Asociaciones variante-fármaco de ClinPGx (antes PharmGKB), con lo que dice de tu genotipo.",
+      "pgs": "Cada puntuación del PGS Catalog aplicada a tu fichero: cómo se hizo y dónde quedas.",
+      "polygenic_kg": "Las mismas puntuaciones en las 2504 personas de 1000 Genomes, frente a tu ascendencia.",
+      "hirisplex_s": "Probabilidad de cada color de ojos, pelo y piel, como en los laboratorios forenses.",
+      "traits_table": "Rasgos que dependen sobre todo de una variante muy estudiada, con sus artículos.",
+      "gwas_catalog": "Otros rasgos en los que un estudio publicado halló una asociación con un alelo tuyo.",
+      "blood_groups": "Grupos sanguíneos que deciden una o dos posiciones, comprobados con las tablas de la ISBT.",
+      "ho": "Unas 6800 personas actuales de un centenar de países; cada componente, un país o una región.",
+      "ebc": "Unas 2100 personas de 200 poblaciones, sumadas a la AADR Human Origins si la tienes.",
+      "ancestry_kg": "2504 personas de 26 poblaciones de cinco continentes, unas cien de cada una.",
+      "hgdp": "929 genomas de 54 poblaciones del mundo, muchas indígenas y raras en otras referencias.",
+      "sgdp": "279 genomas de 130 poblaciones, casi siempre dos por población: solo orientativo.",
+      "aadr_ancient": "Tu parecido con miles de personas antiguas de la AADR y los modelos de mezcla publicados.",
+      "aadr_history": "Lo comunes que eran tus alelos en los genomas antiguos de la AADR, época a época.",
+      "history_studies": "Dónde y cuándo apareció y se extendió cada alelo, según los artículos citados.",
+      "history_thousand_genomes": "Lo comunes que son hoy esos alelos en cada continente y población de 1000 Genomes.",
+      "history_hgdp": "Lo comunes que son hoy esos alelos en los 54 pueblos de HGDP.",
+      "history_sgdp": "Lo comunes que son hoy esos alelos en los 130 pueblos de SGDP.",
+      "sprime": "Tramos arcaicos que llevas, según Sprime, y tu porcentaje aproximado de neandertal y denisovano.",
+      "archaic_studies": "Variantes arcaicas con efecto estudiado (COVID-19, diabetes, piel…) y lo que lee tu fichero.",
+      "archaic_vindija": "Qué lleva el genoma neandertal Vindija 33.19 en tus alelos arcaicos.",
+      "archaic_denisova": "Qué lleva el genoma Denisova 3 en tus alelos arcaicos.",
+      "archaic_thousand_genomes": "Frecuencia de los alelos arcaicos en cada continente, según 1000 Genomes.",
+      "archaic_genes": "Los genes que hay en tus tramos arcaicos y en las variantes estudiadas.",
+      "phylotree": "Tu línea materna, rama a rama, con los marcadores a favor y en contra.",
+      "yfull_ytree": "Tu línea paterna, rama a rama, con sus marcadores y las edades de YFull.",
+      "ybrowse_snps": "Cada SNP del Y de tu fichero que está en YBrowse y cómo encaja en tu línea.",
+      "aadr_haplogroups": "Personas antiguas de la AADR que comparten tu rama, con su lugar y su época.",
+      "kg_haplogroups": "En qué poblaciones actuales de 1000 Genomes aparece tu haplogrupo y con qué frecuencia."
+    },
+    "rel": {
+      "health": {
+        "good": "Clasificación bien revisada en ClinVar y variante que tu fichero lee bien.",
+        "fair": "Un solo laboratorio, laboratorios en desacuerdo o variante poco común para un chip.",
+        "poor": "Probables falsas alarmas o lecturas inseguras: no te fíes sin una prueba clínica."
+      },
+      "alphamissense": {
+        "fair": "Cambios que AlphaMissense clasifica como «likely pathogenic» (probablemente patógenos)."
+      },
+      "gencc": {
+        "good": "Fuentes con pruebas definitivas o sólidas que coinciden entre sí.",
+        "fair": "Pruebas moderadas o «de apoyo», o sólidas pero puestas en duda por otras fuentes.",
+        "poor": "Pruebas limitadas, relaciones en disputa o refutadas, o solo en animales."
+      },
+      "actionability": {
+        "good": "Accionabilidad definitiva o sólida: conocer el riesgo permite actuar con eficacia.",
+        "fair": "Accionabilidad moderada: probablemente se puede hacer algo, con menos pruebas.",
+        "poor": "Accionabilidad limitada, o pruebas insuficientes para afirmarlo."
+      },
+      "medlineplus": {
+        "good": "Enfermedades que nombra un resultado tuyo de ClinVar con 2 estrellas o más.",
+        "fair": "Enfermedades que nombra un resultado tuyo de ClinVar con una estrella.",
+        "poor": "Enfermedades que nombra un resultado tuyo de ClinVar sin estrellas.",
+        "none": "Enfermedades que ningún resultado tuyo de ClinVar nombra: puede que no sean la tuya."
+      },
+      "hpo": {
+        "good": "Signos de estudios clínicos publicados (PCS), de enfermedades bien clasificadas en ClinVar.",
+        "fair": "Signos que afirman expertos (TAS), o de enfermedades con una estrella en ClinVar.",
+        "poor": "Signos deducidos automáticamente (IEA), o de enfermedades sin estrellas en ClinVar."
+      },
+      "repeats": {
+        "good": "Alelos medidos en lecturas que abarcan toda la repetición, con buena profundidad.",
+        "fair": "Se leen con algún motivo de duda; los alelos estimados van siempre aquí o más abajo.",
+        "poor": "Pocas lecturas o pruebas débiles: tómalo solo como un indicio."
+      },
+      "cpic": {
+        "none": "Recomendaciones sin fuerza o «No Recommendation»: CPIC no las clasifica."
+      },
+      "dpwg": {
+        "none": "Filas sin nivel de evidencia: DPWG no las clasifica."
+      },
+      "fda": {
+        "good": "Sección 1 de la FDA, con el gen leído sin dudas.",
+        "fair": "Sección 2, o sección 1 con una lectura dudosa del gen.",
+        "poor": "Sección 3, lecturas que piden una prueba clínica o lo deducido por imputación."
+      },
+      "clinpgx": {
+        "good": "Niveles 1A y 1B: lo que recogen las guías o está muy estudiado.",
+        "fair": "Niveles 2A y 2B, o 1A y 1B con una lectura dudosa del gen.",
+        "poor": "Niveles 3 y 4, lecturas que piden una prueba clínica o lo deducido."
+      },
+      "polygenic": {
+        "good": "Tu fichero lee bien la puntuación y se desarrolló con personas de tu ascendencia.",
+        "fair": "Algo la limita: lee solo una parte o tu ascendencia apenas estaba al desarrollarla.",
+        "poor": "Solo como curiosidad: lee muy poco, falta tu ascendencia o no es para tu sexo."
+      },
+      "hirisplex_s": {
+        "good": "El color previsto tiene una probabilidad del 70 % o más.",
+        "fair": "El color previsto tiene una probabilidad de entre el 50 y el 70 %.",
+        "poor": "El color previsto tiene una probabilidad de menos del 50 %."
+      },
+      "traits_table": {
+        "good": "La variante cambia la proteína o su cantidad, con un efecto grande y repetido.",
+        "fair": "Asociación repetida pero de efecto pequeño o moderado, o deducida por imputación.",
+        "poor": "Un solo estudio o un efecto demasiado pequeño, o deducido de lo anterior."
+      },
+      "gwas_catalog": {
+        "good": "Significación de genoma completo (p ≤ 5 × 10⁻⁸) en dos o más publicaciones.",
+        "fair": "Significación de genoma completo en una sola publicación, o deducida por imputación.",
+        "poor": "Solo indicios (p entre 5 × 10⁻⁸ y 10⁻⁵), o deducido por imputación."
+      },
+      "blood": {
+        "good": "Un solo cambio decide el antígeno y tu fichero lo lee directamente.",
+        "fair": "La posición decide casi siempre, pero hay un gen parecido o hay que suponer la fase.",
+        "poor": "ABO sin la deleción del grupo O, leído con otra posición que suele acompañarla."
+      },
+      "ancestry": {
+        "good": "Componentes del 40 % o más con intervalo estrecho, y poblaciones de 15 personas o más.",
+        "fair": "Componentes del 30 % hasta ese límite o con intervalo ancho, y poblaciones pequeñas.",
+        "poor": "Componentes de menos del 30 % y poblaciones de menos de cuatro personas: pueden ser ruido."
+      },
+      "ancestry_ho": {
+        "good": "Países del 10 % o más con intervalo estrecho, y poblaciones de 15 personas o más.",
+        "fair": "Porcentajes del 2 al 10 % o con intervalo ancho, y países o poblaciones con pocas personas.",
+        "poor": "Porcentajes de menos del 2 % y poblaciones de menos de cuatro personas: pueden ser ruido."
+      },
+      "ancient": {
+        "good": "Genomas de buena calidad según la AADR (PASS) y modelos que se ajustan (p ≥ 0,05).",
+        "fair": "Genomas de calidad dudosa según la AADR y modelos que se ajustan por poco.",
+        "poor": "Genomas con avisos graves de la AADR y modelos que no se ajustan (p < 0,01)."
+      },
+      "history_aadr": {
+        "good": "Curva con 100 personas o más y 4 épocas o más, con tu genotipo leído.",
+        "fair": "Curva con 30 personas o más, o tu genotipo se ha deducido por imputación.",
+        "poor": "Pocas personas con datos, o ninguna: la curva puede cambiar mucho."
+      },
+      "history_studies": {
+        "good": "Varios estudios coinciden en dónde y cuándo apareció el alelo y cómo se extendió.",
+        "fair": "Lo dice un estudio o solo en parte, o tu genotipo se ha deducido.",
+        "poor": "Ningún artículo citado lo fecha: solo hay su frecuencia en la AADR."
+      },
+      "sprime": {
+        "good": "Muchas posiciones leídas que coinciden entre sí.",
+        "fair": "Pocas posiciones leídas o que coinciden solo en parte.",
+        "poor": "Una sola posición, lecturas que no coinciden o deducidas: solo una pista."
+      },
+      "archaic_studies": {
+        "good": "Efectos confirmados en estudios independientes, leídos en tu fichero.",
+        "fair": "Efectos de un solo estudio o confirmados en parte, o leídos con menos confianza.",
+        "poor": "Efectos solo sugeridos, o posiciones deducidas con un efecto poco firme."
+      },
+      "archaic_genome": {
+        "good": "Posiciones que este genoma lee con calidad y regiones con casi todos tus alelos arcaicos.",
+        "fair": "Regiones con pocos alelos arcaicos que comparar, o con la mitad en común.",
+        "poor": "Regiones con un solo alelo arcaico que comparar o con pocas coincidencias."
+      },
+      "branches": {
+        "good": "Ramas con dos o más marcadores leídos a favor y ninguno en contra.",
+        "fair": "Ramas con un solo marcador a favor, o con más a favor que en contra.",
+        "poor": "Ramas que tu fichero no lee, o con tantos marcadores en contra como a favor."
+      },
+      "ybrowse": {
+        "good": "Marcadores que encajan en el árbol y en tu línea.",
+        "fair": "Marcadores que YFull no sitúa, o leídos con una letra inesperada.",
+        "poor": "Marcadores en contra de tu línea: error del chip, SNP recurrente o señal que comprobar."
+      },
+      "haplo_aadr": {
+        "good": "Su rama es la tuya o está por debajo: llevan toda tu línea.",
+        "fair": "Rama compartida muy cerca de la tuya, o datos que se quedan poco por encima.",
+        "poor": "Solo compartís una rama gruesa: el antepasado común es mucho más antiguo."
+      },
+      "kg_hg": {
+        "good": "Personas en tu misma rama o en una rama por debajo de ella.",
+        "fair": "Personas en una rama vecina, que se separa de la tuya pocas ramas arriba.",
+        "poor": "Personas que solo comparten tu rama principal: su línea se separó mucho antes."
+      },
+      "roh": {
+        "good": "Tramos de 5 cM o más con muchos marcadores: casi seguro de un antepasado común reciente.",
+        "fair": "Tramos de 2 a 5 cM, o largos con pocos marcadores: frecuentes sin consanguinidad.",
+        "poor": "Tramos cortos o con pocos marcadores: los tiene casi todo el mundo."
+      },
+      "kin": {
+        "good": "Segmentos de 12 cM o más con muchos marcadores: casi seguro de un antepasado común.",
+        "fair": "Segmentos de 7 a 12 cM: casi siempre reales, a veces de antepasados lejanos.",
+        "poor": "Segmentos de 5 a 7 cM o con pocos marcadores: muchos son coincidencias."
+      },
+      "imp": {
+        "good": "Posiciones deducidas con al menos un 99 % de probabilidad.",
+        "fair": "Posiciones deducidas con entre un 95 y un 99 % de probabilidad.",
+        "poor": "Posiciones deducidas con entre un 90 y un 95 % de probabilidad."
+      },
+      "cv": {
+        "good": "Clasificación nueva bien revisada y posición que tu fichero lee bien.",
+        "fair": "Revisión de un solo laboratorio, clasificaciones en conflicto o lectura con alguna duda.",
+        "poor": "Sin criterios de revisión, variante rara leída por un chip o deducida."
+      },
+      "car": {
+        "good": "Las dos lecturas son fiables; aun así, confírmalo con una prueba clínica.",
+        "fair": "Al menos una de las dos lecturas tiene dudas.",
+        "poor": "Al menos una lectura es poco fiable: con un chip, casi siempre un error."
+      },
+      "ph": {
+        "good": "Separaciones y orígenes de los que uno se puede fiar.",
+        "fair": "Un solo progenitor, pocas posiciones o una variante muy rara en un chip.",
+        "poor": "Muchas posiciones que no encajan, o una variante que no tienen tus padres."
+      },
+      "tr": {
+        "good": "Tramos largos (12 cM o más), bien leídos en los tres pares.",
+        "fair": "Entre 7 y 12 cM, o con mapa aproximado: probable, no seguro.",
+        "poor": "Un tramo de alguno de los pares es poco fiable."
+      }
+    }
+  },
   "base_kind": {
     "clinical": {
       "title": "Variantes clínicas",

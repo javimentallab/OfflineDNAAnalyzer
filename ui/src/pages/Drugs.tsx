@@ -5,7 +5,8 @@ import { ExternalLink } from "lucide-react";
 import { type ClinPgxFinding, type DpwgFinding, type DrugRecommendation, type DrugsReport, type GeneCall } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard, levelKey, levelTabs } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel } from "@/components/Section";
@@ -176,7 +177,7 @@ export default function DrugsPage() {
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
               <TabsList className="no-print">
                 {tabsTop.map(([tab, label, n]) => (
-                  <TabsTrigger key={tab} value={tab} className={followed && !n ? "opacity-50" : undefined}>
+                  <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab === "clinvar" ? "drugs_clinvar" : tab}`)} className={followed && !n ? "opacity-50" : undefined}>
                     <Hl on={!!followed && n > 0}>{label}</Hl>
                     {followed && <Count n={n} />}
                   </TabsTrigger>
@@ -184,7 +185,6 @@ export default function DrugsPage() {
               </TabsList>
 
               <TabsContent value="cpic" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("drugs.cpic_intro")}</p>
                 {!drugs.cpic_installed ? (
                   <NeedBase id="cpic" />
                 ) : (
@@ -193,7 +193,7 @@ export default function DrugsPage() {
                       {(levelTabs(recs.map((r) => r.reliability)).length ? levelTabs(recs.map((r) => r.reliability)) : RELIABILITY).map((rel) => {
                         const n = recs.filter((r) => levelKey(r.reliability) === rel).length;
                         return (
-                          <TabsTrigger key={rel} value={rel}>
+                          <TabsTrigger key={rel} value={rel} tip={t(rel === "none" ? "tip.rel.cpic.none" : `tip.level_tab.${rel}`)}>
                             <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                           </TabsTrigger>
                         );
@@ -201,7 +201,6 @@ export default function DrugsPage() {
                     </TabsList>
                     {(levelTabs(recs.map((r) => r.reliability)).length ? levelTabs(recs.map((r) => r.reliability)) : RELIABILITY).map((rel) => (
                       <TabsContent key={rel} value={rel} className="space-y-3">
-                        {rel === "none" && <p className="text-sm text-muted-foreground">{t("drugs.cpic_none")}</p>}
                         <CpicList recs={recs} reliability={rel} calls={drugs.cpic.calls} />
                       </TabsContent>
                     ))}
@@ -210,13 +209,12 @@ export default function DrugsPage() {
               </TabsContent>
 
               <TabsContent value="clinvar" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("drugs.clinvar_intro")}</p>
                 <Tabs defaultValue={firstLevel((r) => findings.filter((f) => f.reliability === r).length)}>
                   <TabsList className="no-print">
                     {RELIABILITY.map((r) => {
                       const n = findings.filter((f) => f.reliability === r).length;
                       return (
-                        <TabsTrigger key={r} value={r}>
+                        <TabsTrigger key={r} value={r} tip={t(`tip.level_tab.${r}`)}>
                           <Hl on={!!followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
                         </TabsTrigger>
                       );
@@ -236,7 +234,6 @@ export default function DrugsPage() {
               </TabsContent>
 
               <TabsContent value="dpwg" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("drugs.dpwg_intro")}</p>
                 {!drugs.dpwg.installed ? (
                   <NeedBase id="dpwg" />
                 ) : (
@@ -245,7 +242,7 @@ export default function DrugsPage() {
                       {(levelTabs(dpwg.map((f) => f.reliability)).length ? levelTabs(dpwg.map((f) => f.reliability)) : RELIABILITY).map((rel) => {
                         const n = dpwg.filter((f) => levelKey(f.reliability) === rel).length;
                         return (
-                          <TabsTrigger key={rel} value={rel}>
+                          <TabsTrigger key={rel} value={rel} tip={t(rel === "none" ? "tip.rel.dpwg.none" : `tip.level_tab.${rel}`)}>
                             <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                           </TabsTrigger>
                         );
@@ -253,7 +250,6 @@ export default function DrugsPage() {
                     </TabsList>
                     {(levelTabs(dpwg.map((f) => f.reliability)).length ? levelTabs(dpwg.map((f) => f.reliability)) : RELIABILITY).map((rel) => (
                       <TabsContent key={rel} value={rel} className="space-y-3">
-                        {rel === "none" && <p className="text-sm text-muted-foreground">{t("drugs.dpwg_none")}</p>}
                         <PagedList items={dpwg.filter((f) => levelKey(f.reliability) === rel)} render={(f) => <DpwgCard key={`${f.guideline}-${f.label}-${f.recommendation.slice(0, 20)}`} f={f} />} />
                       </TabsContent>
                     ))}
@@ -270,7 +266,6 @@ export default function DrugsPage() {
               </TabsContent>
 
               <TabsContent value="clinpgx" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("drugs.clinpgx_intro")}</p>
                 {!drugs.clinpgx.installed ? (
                   <NeedBase id="clinpgx_clinical" />
                 ) : (
@@ -279,7 +274,7 @@ export default function DrugsPage() {
                       {RELIABILITY.map((rel) => {
                         const n = pgx.filter((f) => f.reliability === rel).length;
                         return (
-                          <TabsTrigger key={rel} value={rel}>
+                          <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.clinpgx.${rel}`)}>
                             <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
                           </TabsTrigger>
                         );
@@ -287,7 +282,6 @@ export default function DrugsPage() {
                     </TabsList>
                     {RELIABILITY.map((rel) => (
                       <TabsContent key={rel} value={rel} className="space-y-3">
-                        <p className="text-sm text-muted-foreground">{t(`clinpgx_rel.${rel}`)}</p>
                         <PagedList items={pgx.filter((f) => f.reliability === rel)} render={(f) => <ClinPgxCard key={f.id} f={f} />} />
                       </TabsContent>
                     ))}
@@ -300,7 +294,6 @@ export default function DrugsPage() {
                 const list = genesFor(tab, geneList);
                 return (
                   <TabsContent key={tab} value={tab} className="space-y-3">
-                    <p className="text-sm text-muted-foreground">{t(`base_tab.${tab}`)}</p>
                     {base && !base.current ? (
                       <NeedBase id={baseId} />
                     ) : (
@@ -338,7 +331,10 @@ export default function DrugsPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {drugs.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
+                  </Tip>{" "}
+                  <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {t(`base_role_drugs.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
                 </p>
@@ -606,7 +602,9 @@ function DpwgCard({ f }: { f: DpwgFinding }) {
       badges={
         <>
           <ReliabilityBadge r={f.reliability} />
-          <Badge variant="outline">{f.action ? t("drugs.dpwg_action") : t("drugs.dpwg_no_action")}</Badge>
+          <Badge variant="outline" tip={t(f.action ? "tip.dpwg_action" : "tip.dpwg_no_action")}>
+            {f.action ? t("drugs.dpwg_action") : t("drugs.dpwg_no_action")}
+          </Badge>
         </>
       }
       subtitle={t("drugs.dpwg_yours", { yours: f.phenotype ? `${phenotypeLabel(f.phenotype, t)} (${alleleLabel(f.yours, t)})` : f.yours })}
@@ -625,12 +623,18 @@ function DpwgCard({ f }: { f: DpwgFinding }) {
           )}
           {f.evidence && (
             <p className="text-xs text-muted-foreground">
-              <span className="font-medium">{t("drugs.dpwg_evidence")}:</span> {f.evidence.replace(/\*/g, "")}
+              <Tip text={t("tip.dpwg_evidence")}>
+                <span className="font-medium">{t("drugs.dpwg_evidence")}:</span>
+              </Tip>{" "}
+              {f.evidence.replace(/\*/g, "")}
             </p>
           )}
           {f.relevance && (
             <p className="text-xs text-muted-foreground">
-              <span className="font-medium">{t("drugs.dpwg_relevance")}:</span> {dpwgRelevance(f.relevance, t)}
+              <Tip text={t("tip.dpwg_relevance")}>
+                <span className="font-medium">{t("drugs.dpwg_relevance")}:</span>
+              </Tip>{" "}
+              {dpwgRelevance(f.relevance, t)}
             </p>
           )}
           <Button variant="link" size="sm" className="no-print h-auto" onClick={() => void openUrl(f.url)}>
@@ -655,21 +659,34 @@ function ClinPgxCard({ f }: { f: ClinPgxFinding }) {
       badges={
         <>
           <ReliabilityBadge r={f.reliability} />
-          <Badge variant="outline" title={t(`clinpgx_level.${f.level}`, { defaultValue: "" })}>
+          <Badge variant="outline" tip={t(`tip.clinpgx.${f.level}`, { defaultValue: "" })}>
             {t("drugs.level_tag", { level: f.level })}
           </Badge>
           {f.categories.map((c) => (
-            <Badge key={c} variant="outline">
+            <Badge key={c} variant="outline" tip={t(`tip.pgx_category.${c}`, { defaultValue: "" })}>
               {t(`pgx_category.${c}`, { defaultValue: c })}
             </Badge>
           ))}
-          {f.imputed && <Badge variant="outline">{t("health.deduced")}</Badge>}
+          {f.imputed && (
+            <Badge variant="outline" tip={t("tip.deduced")}>
+              {t("health.deduced")}
+            </Badge>
+          )}
           {f.population && <Badge variant="outline">{t(`pgx_population.${f.population}`, { defaultValue: f.population })}</Badge>}
         </>
       }
       subtitle={f.phenotypes.length > 0 ? f.phenotypes.join(" · ") : undefined}
       headline={f.texts[0]?.text ?? ""}
-      rows={[{ genotype: f.genotype, variant: star ? f.gene : f.variant, variantLabel: star ? t("drugs.gene_col") : undefined, scoreLabel: t("drugs.evidence_col"), score: f.level }]}
+      rows={[
+        {
+          genotype: f.genotype,
+          variant: star ? f.gene : f.variant,
+          variantLabel: star ? t("drugs.gene_col") : undefined,
+          scoreLabel: t("drugs.evidence_col"),
+          score: f.level,
+          scoreTip: t(`tip.clinpgx.${f.level}`, { defaultValue: "" }),
+        },
+      ]}
       details={
         <>
           {f.texts.slice(1).map((x) => (
@@ -700,7 +717,7 @@ function RecommendationCard({ r, calls }: { r: DrugRecommendation; calls: GeneCa
         <>
           <ReliabilityBadge r={r.reliability} />
           {r.classification && r.classification !== "n/a" && (
-            <Badge variant="outline" title={t(`strength_intro.${r.classification}`, { defaultValue: "" })}>
+            <Badge variant="outline" tip={t(`tip.cpic.${r.classification}`, { defaultValue: "" })}>
               {r.classification === "No Recommendation"
                 ? t("drugs.no_rec_tag")
                 : t("drugs.strength_tag", { strength: t(`strength.${r.classification}`, { defaultValue: r.classification }) })}

@@ -14,7 +14,8 @@ import { ExternalLink, Globe2 } from "lucide-react";
 import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
@@ -26,6 +27,15 @@ import { WORLD_REGIONS, worldRegion } from "@/lib/worldRegions";
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 type Tab = "aadr" | "studies" | "thousand_genomes" | "hgdp" | "sgdp" | "genes";
 const TABS: Tab[] = ["aadr", "studies", "thousand_genomes", "hgdp", "sgdp", "genes"];
+/// What each tab shows, on hover (texts `tip.tab.*`).
+const HISTORY_TIP: Record<Tab, string> = {
+  aadr: "aadr_history",
+  studies: "history_studies",
+  thousand_genomes: "history_thousand_genomes",
+  hgdp: "history_hgdp",
+  sgdp: "history_sgdp",
+  genes: "genes",
+};
 /// The present-day tabs and the source of their populations.
 const TODAY_SOURCE: Partial<Record<Tab, string>> = { thousand_genomes: "imputation_panel", hgdp: "hgdp", sgdp: "sgdp" };
 const WORLD = "world";
@@ -253,7 +263,7 @@ export default function HistoryPage() {
                 {TABS.map((tab) => {
                   const n = count(tab);
                   return (
-                    <TabsTrigger key={tab} value={tab} className={followed && !n ? "opacity-50" : undefined}>
+                    <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${HISTORY_TIP[tab]}`)} className={followed && !n ? "opacity-50" : undefined}>
                       <Hl on={!!followed && n > 0}>{label(tab)}</Hl>
                       {followed && <Count n={n} />}
                     </TabsTrigger>
@@ -262,14 +272,13 @@ export default function HistoryPage() {
               </TabsList>
 
               <TabsContent value="aadr" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.aadr_history")}</p>
                 <FirstRule variants={withAadr} region={region} />
                 <ReliabilityTabs
                   followed={!!followed}
                   count={(r) => withAadr.filter((v) => aadrReliability(v, region) === r).length}
+                  tip={(r) => t(`tip.rel.history_aadr.${r}`)}
                   render={(r) => (
                     <>
-                      <p className="text-sm text-muted-foreground">{t(`history.aadr_${r}`, { region: regionName(region, t) })}</p>
                       <PagedList items={withAadr.filter((v) => aadrReliability(v, region) === r)} render={(v) => <AadrCard key={v.id} v={v} report={history} region={region} onGlobe={showOnGlobe} />} />
                     </>
                   )}
@@ -277,13 +286,12 @@ export default function HistoryPage() {
               </TabsContent>
 
               <TabsContent value="studies" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.history_studies")}</p>
                 <ReliabilityTabs
                   followed={!!followed}
                   count={(r) => list.filter((v) => v.study_reliability === r).length}
+                  tip={(r) => t(`tip.rel.history_studies.${r}`)}
                   render={(r) => (
                     <>
-                      <p className="text-sm text-muted-foreground">{t(`history.studies_${r}`)}</p>
                       <PagedList items={list.filter((v) => v.study_reliability === r)} render={(v) => <StudyCard key={v.id} v={v} region={region} onGlobe={v.aadr?.found ? showOnGlobe : undefined} />} />
                     </>
                   )}
@@ -292,7 +300,6 @@ export default function HistoryPage() {
 
               {(["thousand_genomes", "hgdp", "sgdp"] as const).map((tab) => (
                 <TabsContent key={tab} value={tab} className="space-y-3">
-                  <p className="text-sm text-muted-foreground">{t(`base_tab.history_${tab}`)}</p>
                   {!installed[tab] ? (
                     <NeedBase id={baseOf[tab]} />
                   ) : (
@@ -305,7 +312,6 @@ export default function HistoryPage() {
               ))}
 
               <TabsContent value="genes" className="space-y-3">
-                <p className="text-sm text-muted-foreground">{t("base_tab.history_genes")}</p>
                 {!history.genes_installed ? <NeedBase id="genes_grch37" /> : <PagedList items={genes} render={(g) => <GeneLocCard key={g.symbol} g={g} report={history} />} />}
               </TabsContent>
             </Tabs>
@@ -319,7 +325,10 @@ export default function HistoryPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {history.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`history.base.${u.id}`, { defaultValue: t(`base_name.${u.id}`) })}</span> <span className="text-muted-foreground">({u.version})</span>
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{t(`history.base.${u.id}`, { defaultValue: t(`base_name.${u.id}`) })}</span>
+                  </Tip>{" "}
+                  <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {t(`history.role.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
                 </p>
@@ -341,7 +350,18 @@ export default function HistoryPage() {
 }
 
 /// One row of sub-tabs: Fiable / Con dudas / Poco fiable, with their counts.
-function ReliabilityTabs({ followed, count, render }: { followed: boolean; count: (r: Reliability) => number; render: (r: Reliability) => React.ReactNode }) {
+function ReliabilityTabs({
+  followed,
+  count,
+  render,
+  tip,
+}: {
+  followed: boolean;
+  count: (r: Reliability) => number;
+  render: (r: Reliability) => React.ReactNode;
+  /** What each level means here, on hover. */
+  tip?: (r: Reliability) => string;
+}) {
   const { t } = useTranslation();
   return (
     <Tabs defaultValue={firstLevel(count)}>
@@ -349,7 +369,7 @@ function ReliabilityTabs({ followed, count, render }: { followed: boolean; count
         {RELIABILITY.map((r) => {
           const n = count(r);
           return (
-            <TabsTrigger key={r} value={r}>
+            <TabsTrigger key={r} value={r} tip={tip ? tip(r) : t(`tip.level_tab.${r}`)}>
               <Hl on={followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
             </TabsTrigger>
           );
@@ -482,7 +502,7 @@ function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: H
         <>
           <ReliabilityBadge r={s?.reliability ?? "poor"} />
           <Badge variant="outline">{t(`history.category.${v.category}`)}</Badge>
-          {v.imputed && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          {v.imputed && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
           {v.untranslated && <Badge variant="outline">{t("condition.english")}</Badge>}
         </>
       }
@@ -743,7 +763,7 @@ function StudyCard({ v, region, onGlobe }: { v: HistoryVariant; region: string; 
               {t(`history.people.${a.people}`)}
             </Badge>
           ))}
-          {v.imputed && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          {v.imputed && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
           {v.untranslated && <Badge variant="outline">{t("condition.english")}</Badge>}
         </>
       }

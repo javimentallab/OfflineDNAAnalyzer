@@ -25,7 +25,8 @@ import {
 } from "@/lib/familyApi";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, Card, CardContent, Input, Select, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, Card, CardContent, Input, Select, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Fold, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
@@ -122,7 +123,7 @@ export default function FamilyPage() {
           <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)} className="no-print">
             <TabsList className="no-print">
               {TABS.map((x) => (
-                <TabsTrigger key={x} value={x}>
+                <TabsTrigger key={x} value={x} tip={t(`tip.family_tab.${x}`)}>
                   {t(`family.tab.${x}`)} <Count n={tabCount(report, x)} />
                 </TabsTrigger>
               ))}
@@ -164,7 +165,10 @@ export default function FamilyPage() {
             <CardContent className="space-y-2 pt-6 text-sm">
               {report.bases_used.map((u) => (
                 <p key={u.id}>
-                  <span className="font-medium">{t(`base_name.${u.id}`)}</span> <span className="text-muted-foreground">({u.version})</span>
+                  <Tip text={baseTip(t, u.id)}>
+                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
+                  </Tip>{" "}
+                  <span className="text-muted-foreground">({u.version})</span>
                   {": "}
                   {t(`family.base_role.${baseFamily(u.id)}`, { defaultValue: t(`base_role.${baseFamily(u.id)}`) })}
                 </p>
@@ -312,7 +316,6 @@ function CarriersTab({ report, textOk, chromOk }: { report: FamilyReport; textOk
   const partners = report.people.filter((p) => p.role === "partner");
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("family.intro.carriers")}</p>
       <Warning />
       {report.clinvar_missing && <Offer id={opened?.summary.build === "GRCh38" ? "clinvar_grch38" : "clinvar_grch37"} text={t("family.car.need_clinvar")} />}
       {partners.length === 0 && (
@@ -340,7 +343,7 @@ function CarriersTab({ report, textOk, chromOk }: { report: FamilyReport; textOk
                 )}
               </CardContent>
             </Card>
-            <ReliabilityTabs items={genes} rel={(g) => g.reliability} render={(g) => <CarrierCard key={g.gene} g={g} c={c} report={report} />} intro={(r) => t(`family.car.intro_${r}`)} />
+            <ReliabilityTabs items={genes} rel={(g) => g.reliability} render={(g) => <CarrierCard key={g.gene} g={g} c={c} report={report} />} intro={(r) => t(`tip.rel.car.${r}`)} />
           </div>
         );
       })}
@@ -424,7 +427,7 @@ function CarrierCard({ g, c, report }: { g: CarrierGene; c: CoupleReport; report
         <>
           <ReliabilityBadge r={g.reliability} />
           <Badge variant="secondary">{t(`family.car.mode.${g.mode}`)}</Badge>
-          {deduced && <Badge variant="poor">{t("health.deduced")}</Badge>}
+          {deduced && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
         </>
       }
       subtitle={<ConditionList conditions={g.conditions} />}
@@ -500,7 +503,6 @@ function PhaseTab({ report, textOk, chromOk }: { report: FamilyReport; textOk: (
   if (!ph) {
     return (
       <>
-        <p className="text-sm text-muted-foreground">{t("family.intro.phase")}</p>
         <Card>
           <CardContent className="p-6 text-sm">{t("family.ph.no_parents")}</CardContent>
         </Card>
@@ -524,7 +526,6 @@ function PhaseTab({ report, textOk, chromOk }: { report: FamilyReport; textOk: (
   ];
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("family.intro.phase")}</p>
       <PhaseSummary ph={ph} name={name} />
       <Card>
         <CardContent className="space-y-2 p-5 text-sm">
@@ -541,7 +542,7 @@ function PhaseTab({ report, textOk, chromOk }: { report: FamilyReport; textOk: (
         items={items}
         rel={(x) => ("o" in x ? x.o.reliability : x.c.reliability)}
         render={(x) => ("o" in x ? <OriginCard key={`o-${x.o.chrom}-${x.o.pos}-${x.o.alternate}`} o={x.o} ph={ph} name={name} /> : <PhaseChromCard key={`c-${x.c.chrom}`} c={x.c} />)}
-        intro={(r) => t(`family.ph.intro_${r}`)}
+        intro={(r) => t(`tip.rel.ph.${r}`)}
       />
     </>
   );
@@ -596,7 +597,9 @@ function OriginCard({ o, ph, name }: { o: VariantOrigin; ph: PhaseReport; name: 
         <>
           <ReliabilityBadge r={o.reliability} />
           <Badge variant="secondary">{t(`family.ph.origin.${o.origin}`)}</Badge>
-          <Badge variant="secondary">{t(`category.${o.category}`)}</Badge>
+          <Badge variant="secondary" tip={t(`tip.category.${o.category}`, { defaultValue: "" })}>
+            {t(`category.${o.category}`)}
+          </Badge>
         </>
       }
       subtitle={<ConditionList conditions={o.conditions} />}
@@ -758,7 +761,6 @@ function SharedTab({ report, chromOk, textOk }: { report: FamilyReport; chromOk:
   const failed = pairs.filter((p) => !p.kinship);
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("family.intro.shared")}</p>
       <Offer id="genetic_map" text={t("extras.need_map")} />
       <div className="no-print flex flex-wrap items-center gap-2 text-sm">
         <span>{t("family.sh.focus")}</span>
@@ -779,7 +781,7 @@ function SharedTab({ report, chromOk, textOk }: { report: FamilyReport; chromOk:
           {t(`family.sh.error.${p.error}`, { a: name(p.a), b: name(p.b) })}
         </p>
       ))}
-      <ReliabilityTabs items={ok} rel={(p) => p.kinship!.reliability} render={(p) => <PairCard key={`${p.a}-${p.b}`} p={p} report={report} chromOk={chromOk} />} intro={(r) => t(`extras.kin.intro_${r}`)} />
+      <ReliabilityTabs items={ok} rel={(p) => p.kinship!.reliability} render={(p) => <PairCard key={`${p.a}-${p.b}`} p={p} report={report} chromOk={chromOk} />} intro={(r) => t(`tip.rel.kin.${r}`)} />
     </>
   );
 }
@@ -883,7 +885,6 @@ function TrianglesTab({ report, chromOk, textOk }: { report: FamilyReport; chrom
   if (report.people.length < 3) {
     return (
       <>
-        <p className="text-sm text-muted-foreground">{t("family.intro.triangles")}</p>
         <Card>
           <CardContent className="p-6 text-sm">{t("family.tr.need_three")}</CardContent>
         </Card>
@@ -892,14 +893,13 @@ function TrianglesTab({ report, chromOk, textOk }: { report: FamilyReport; chrom
   }
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t("family.intro.triangles")}</p>
       <Card>
         <CardContent className="space-y-2 p-5 text-sm">
           <p>{t("family.tr.summary", { n: report.triangles.length })}</p>
           <Ideogram marks={triangleMarks(list, name, lng)} />
         </CardContent>
       </Card>
-      <ReliabilityTabs items={list} rel={(x) => x.reliability} render={(x) => <TriangleCard key={`${x.people.join("-")}-${x.chrom}-${x.start}`} x={x} report={report} />} intro={(r) => t(`family.tr.intro_${r}`)} />
+      <ReliabilityTabs items={list} rel={(x) => x.reliability} render={(x) => <TriangleCard key={`${x.people.join("-")}-${x.chrom}-${x.start}`} x={x} report={report} />} intro={(r) => t(`tip.rel.tr.${r}`)} />
     </>
   );
 }
