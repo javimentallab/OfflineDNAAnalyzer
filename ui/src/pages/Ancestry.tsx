@@ -474,16 +474,17 @@ function RegionNote({ r, countries }: { r: AncestryReference; countries: Ancestr
   const { t, i18n } = useTranslation();
   const lines = countries.map((k) => countryLine(r, k, t, i18n.language));
   return (
-    <div className="rounded-lg border border-fair/50 bg-fair/10 p-3 text-sm">
+    // The detail opens under the whole box and as wide as it: anchored to the link, it went off the screen.
+    <div className="relative rounded-lg border border-fair/50 bg-fair/10 p-3 text-sm">
       <p>
         <span className="font-medium">{t("ancestry.region_title")}:</span> {t("ancestry.region_short")}{" "}
-        <span className="no-print group relative inline-block">
+        <span className="no-print group inline-block">
           <span tabIndex={0} className="cursor-help text-muted-foreground underline decoration-dotted underline-offset-2">
             {t("ancestry.region_detail")}
           </span>
           <span
             role="tooltip"
-            className="invisible absolute top-full left-0 z-30 mt-1 w-[min(40rem,80vw)] space-y-1 rounded-md border bg-popover p-3 text-xs text-popover-foreground shadow-lg group-focus-within:visible group-hover:visible"
+            className="invisible absolute top-full right-0 left-0 z-30 mt-1 space-y-1 rounded-md border bg-popover p-3 text-xs text-popover-foreground shadow-lg group-focus-within:visible group-hover:visible"
           >
             <span className="block">{t("ancestry.region_body")}</span>
             {lines.map((l) => (
