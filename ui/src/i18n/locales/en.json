@@ -862,7 +862,7 @@
     },
     "chromosome": {
       "title": "Chromosome",
-      "body": "DNA is not one single thread: it is split into 23 pairs of chromosomes. Of each pair, one comes from the mother and one from the father.\n\nPairs 1 to 22 are the same in everyone. The 23rd pair decides chromosomal sex: XX or XY. There is also a small DNA outside the chromosomes, in the mitochondria (MT), inherited only from the mother.",
+      "body": "DNA is not one single thread: it is split into 23 pairs of chromosomes. Of each pair, one comes from the mother and one from the father.\n\nPairs 1 to 22 (the autosomes) are the same in men and women. The 23rd pair decides chromosomal sex: XX or XY. There is also a small DNA outside the chromosomes, in the mitochondria (MT), inherited only from the mother.",
       "example": "\"Chromosomal sex: XY\" on the file page, and positions such as 19:45411941 (chromosome 19)."
     },
     "gene": {

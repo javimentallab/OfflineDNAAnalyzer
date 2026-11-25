@@ -862,7 +862,7 @@
     },
     "chromosome": {
       "title": "Cromosoma",
-      "body": "El ADN no es un solo hilo: está repartido en 23 pares de cromosomas. De cada par, uno viene de la madre y otro del padre.\n\nLos pares 1 a 22 son iguales en todo el mundo. El par 23 decide el sexo cromosómico: XX o XY. Además hay un ADN pequeño fuera de los cromosomas, en las mitocondrias (MT), que solo se hereda de la madre.",
+      "body": "El ADN no es un solo hilo: está repartido en 23 pares de cromosomas. De cada par, uno viene de la madre y otro del padre.\n\nLos pares 1 a 22 (los autosomas) son los mismos en hombres y en mujeres. El par 23 decide el sexo cromosómico: XX o XY. Además hay un ADN pequeño fuera de los cromosomas, en las mitocondrias (MT), que solo se hereda de la madre.",
       "example": "«Sexo cromosómico: XY» en la página del fichero, y posiciones como 19:45411941 (cromosoma 19)."
     },
     "gene": {
