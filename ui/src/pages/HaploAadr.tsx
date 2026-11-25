@@ -10,7 +10,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import type { HaploAadrLine, HaploAadrPerson, HaploReport, Reliability } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { Badge, Button, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Hl, PagedList } from "@/components/Section";
 import { Globe, type GlobePoint } from "@/components/Globe";
@@ -77,7 +77,7 @@ export function AadrTab({ report, query, followed }: { report: HaploReport; quer
     <div className="space-y-3">
       <LineSummary line={a.mt} kind="mt" />
       <LineSummary line={a.y} kind="y" />
-      <p className="text-xs text-muted-foreground">{t("haplo_aadr.provisional")}</p>
+      {/* The criterion of each level is on its tab, on hover; in full on paper. */}
       <Tabs defaultValue={first} key={first}>
         <TabsList className="no-print">
           {RELIABILITY.map((r) => {
@@ -172,7 +172,7 @@ function PeopleGlobe({ people, selected, onSelect }: { people: Item[]; selected:
   return (
     <figure className="space-y-1">
       <Globe points={points} selectedId={selected} onSelect={onSelect} height={420} center={centre} />
-      <figcaption className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+      <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
         {(["mt", "y"] as Line[])
           .filter((l) => people.some((p) => p.line === l))
           .map((l) => (
@@ -181,7 +181,8 @@ function PeopleGlobe({ people, selected, onSelect }: { people: Item[]; selected:
               {t(l === "mt" ? "haplo.kind_mt" : "haplo.kind_y")}
             </span>
           ))}
-        <span>{t("haplo_aadr.globe_caption")}</span>
+        <InfoTip text={t("haplo_aadr.globe_caption")} />
+        <span className="print-only">{t("haplo_aadr.globe_caption")}</span>
       </figcaption>
     </figure>
   );

@@ -30,7 +30,8 @@ export function JointNote({ r }: { r: AncestryReference }) {
         <p>{t("ancestry.ebc.joint_alone", { ebc: n(j.ebc_people) })}</p>
       )}
       <ShortNote plain short={t("ancestry.ebc.precision_short")} more={t("note.detail")} detail={t("ancestry.ebc.precision_note")} />
-      <p className="text-xs text-muted-foreground">{t("ancestry.ebc.positions_note")}</p>
+      {/* On screen, on hover over «Positions» in each card. */}
+      <p className="print-only text-xs text-muted-foreground">{t("ancestry.ebc.positions_note")}</p>
     </div>
   );
 }

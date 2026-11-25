@@ -1618,13 +1618,13 @@
         "poor": "Marcadores en contra de tu línea: error del chip, SNP recurrente o señal que comprobar."
       },
       "haplo_aadr": {
-        "good": "Su rama es la tuya o está por debajo: llevan toda tu línea.",
-        "fair": "Rama compartida muy cerca de la tuya, o datos que se quedan poco por encima.",
-        "poor": "Solo compartís una rama gruesa: el antepasado común es mucho más antiguo."
+        "good": "Su rama es la tuya o está por debajo: llevan toda tu línea. Criterio del programa, no de la AADR.",
+        "fair": "La rama compartida está 3 niveles o menos por encima de la tuya en el árbol del Y (2 en el mitocondrial), o era Fiable y baja un nivel: muestra crítica en la AADR, haplogrupo situado de forma aproximada o tu haplogrupo poco fiable.",
+        "poor": "Solo compartís una rama más gruesa, hasta tu rama principal, o era Con dudas y baja un nivel por esas mismas causas."
       },
       "kg_hg": {
         "good": "Personas en tu misma rama o en una rama por debajo de ella.",
-        "fair": "Personas en una rama vecina, que se separa de la tuya pocas ramas arriba.",
+        "fair": "Personas en una rama vecina, que se separa de la tuya hasta dos ramas por encima en PhyloTree y tres en YFull.",
         "poor": "Personas que solo comparten tu rama principal: su línea se separó mucho antes."
       },
       "roh": {
@@ -3108,7 +3108,6 @@
     "band_short_last": "menos de {{n}}"
   },
   "ancestry": {
-    "neighbours_short": "fíjate más en el total de la zona que en cada país, y en el intervalo de cada porcentaje.",
     "sources_short": "Datos de 1000 Genomes, HGDP, SGDP y la AADR; la mezcla se calcula como en ADMIXTURE.",
     "from_mixed_short": "Este componente se deduce de poblaciones latinoamericanas mezcladas: es menos preciso que los demás.",
     "subtitle": "Qué parte de tu genoma se parece a cada grupo de pueblos actuales del mundo (por países, con la AADR y el Estonian Biocentre) y a qué pueblos te pareces más, frente a cinco referencias públicas: la AADR, el Estonian Biocentre, 1000 Genomes, HGDP y SGDP.",
@@ -3140,6 +3139,7 @@
     "population_first": "Es la más parecida a ti de las {{total}} poblaciones de esta referencia.",
     "population_headline": "Es la n.º {{rank}} en parecido de {{total}} poblaciones, a {{d}} puntos de la más parecida.",
     "distance_help": "Los puntos miden cuánto peor explican tus genotipos las frecuencias de esta población que las de la más parecida, por cada mil posiciones (diferencia de log-verosimilitud). Parecerse no es descender: una población intermedia o mezclada puede parecerse más a ti que la de tus antepasados.",
+    "distance_tip": "Los puntos miden cuánto peor explica tu ADN esta población que la más parecida, por cada mil posiciones. Parecerse no es descender.",
     "people_one": "{{n}} persona",
     "people_other": "{{n}} personas",
     "col": {
@@ -3164,6 +3164,7 @@
     "deduced_sites": "{{n}} de las posiciones las ha deducido la imputación.",
     "no_sites": "Tu fichero no tiene posiciones en común con esta referencia.",
     "not_origin": "Parecido no es origen: el resultado dice a qué poblaciones de referencia actuales se parece tu ADN, no de dónde venían tus antepasados. Las referencias toman unas pocas personas de unos pocos lugares, y los pueblos se han mezclado y desplazado durante miles de años.",
+    "notice_short": "Parecido no es origen, y los países vecinos se parecen mucho: fíjate más en el total de la zona que en cada país, y en el intervalo de cada porcentaje.",
     "chart_label": "Tu mezcla por grupos de poblaciones",
     "globe_component": "{{name}}: {{pct}} de tu genoma",
     "globe_no_component": "Fuera de los grupos de la mezcla",
@@ -3554,7 +3555,6 @@
       "sa": "América del Sur",
       "oc": "Oceanía"
     },
-    "neighbours_title": "Los países vecinos se parecen mucho",
     "neighbours_body": "Entre países vecinos, sobre todo en Europa, las diferencias genéticas son mínimas: una persona de un país lo comparte casi todo con las de los países de al lado. Por eso los porcentajes por país tienen mucho margen, y es normal que una parte de tu genoma vaya a países vecinos aunque todos tus antepasados fueran de uno. Fíjate más en el total de la zona que en cada país, y en el intervalo de cada porcentaje.",
     "rel_intro_ho": {
       "good": "Países con un porcentaje claro (10 % o más) y un intervalo estrecho, y poblaciones con 15 personas o más, con bastantes posiciones.",
@@ -4246,12 +4246,14 @@
     "y_missing": "Para leer la línea paterna el programa necesita estas bases.",
     "mt_no_data": "Tu fichero solo lee {{n}} posiciones del árbol mitocondrial: son muy pocas para un haplogrupo.",
     "source": "Fuente",
-    "globe_caption": "Dónde surgieron o se extendieron las ramas principales de tu línea, en orden desde la raíz (la última, en amarillo, es la más cercana a ti). Pulsa un punto o una parada para ver su ficha. Lugares y fechas son aproximados.",
+    "globe_title": "Dónde surgieron las ramas de tu línea",
+    "globe_tip": "Las ramas principales de tu línea, en orden desde la raíz; en amarillo, la más cercana a ti. Lugares y fechas son aproximados.",
     "chart_next": "{{read}} de {{total}} leídos · {{derived}} a favor, {{ancestral}} en contra",
     "chart_branch": "{{derived}} a favor, {{ancestral}} en contra, de {{total}}",
     "chart_markers": "Marcadores",
     "chart_label": "Árbol desde la raíz hasta tu rama",
     "chart_caption": "De la raíz (arriba) a tu rama (en amarillo). Color = fiabilidad de cada rama; en gris, las ramas que hay justo debajo de la tuya.",
+    "chart_title": "Tu rama en el árbol",
     "reason": {
       "consistent": "Los marcadores de tu línea coinciden: casi ninguno en contra.",
       "some_against": "Algunos marcadores de tu línea van en contra (entre el 10 % y el 25 %).",
@@ -4713,6 +4715,7 @@
     "headline_mt": "{{n}} de las {{total}} personas de esta población ({{pct}})",
     "headline_y": "{{n}} de los {{total}} hombres de esta población ({{pct}})",
     "globe_caption": "Poblaciones de 1000 Genomes con personas en este nivel: en rosa, la línea materna; en azul, la paterna. Cuanto más grande el punto, más frecuente es allí. Los puntos están donde vivían los antepasados de cada población, no siempre donde se tomaron las muestras.",
+    "globe_tip": "Cuanto más grande el punto, más frecuente es allí. Los puntos están donde vivían los antepasados de cada población, no siempre donde se tomaron las muestras.",
     "sub_same": "En tu misma rama {{branch}} o en una por debajo",
     "sub_near": "En una rama vecina de la tuya: se separan de tu línea por debajo de {{branch}}",
     "sub_major": "Solo comparten tu rama principal {{branch}}",

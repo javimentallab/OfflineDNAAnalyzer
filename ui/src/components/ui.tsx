@@ -1,6 +1,7 @@
 // Basic components in the shadcn/ui style (Radix primitives + Tailwind).
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import { Info } from "lucide-react";
 import { Dialog as D, Progress as P, Switch as S, Tabs as T, Tooltip as Tt } from "radix-ui";
 import { cn } from "@/lib/utils";
 
@@ -40,6 +41,18 @@ export function Tip({ text, children, cursor = true }: { text?: React.ReactNode;
       </Tt.Trigger>
       <TipContent>{text}</TipContent>
     </Tt.Root>
+  );
+}
+
+/// A small «i» that explains what it stands next to (a figure, a legend) on hover. Never printed:
+/// the page prints the full text itself.
+export function InfoTip({ text }: { text: React.ReactNode }) {
+  return (
+    <Tip text={text}>
+      <span tabIndex={0} role="img" aria-label={typeof text === "string" ? text : undefined} className="no-print inline-flex shrink-0 text-muted-foreground hover:text-foreground">
+        <Info className="size-4" />
+      </span>
+    </Tip>
   );
 }
 
