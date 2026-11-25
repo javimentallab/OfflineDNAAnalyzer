@@ -1,8 +1,9 @@
 // Peoples of history (tab of Ancient populations): your DNA as a mixture of the peoples of the
-// Iron Age to the Middle Ages of your part of the world (Celtiberians, Romans, Visigoths…; the
-// Maya, the Xiongnu, the Swahili… elsewhere), fitted with qpAdm by rotation (see
-// crates/dna-ancient/src/peoples.rs). The part of the world is picked by the program, as the
-// model of the section: the one of your region from Ancestry, else the one that fits best.
+// Iron Age to the Middle Ages (Celtiberians, Romans, Visigoths…; the Maya, the Xiongnu, the
+// Swahili… elsewhere), fitted with qpAdm by rotation (see crates/dna-ancient/src/peoples.rs and
+// world_model.rs). The mixture of the whole world (all the peoples at once, the program's own) is
+// shown until the user chooses one part of the world with the selector under the globe (see
+// AncientWorld.tsx); your region from Ancestry only marks its option.
 // On the globe, shown above the card, the zone of each people you get a share of (where its
 // ancient people were found) is filled, stronger the larger the share.
 // Inside the tab, the usual row Fiable / Con dudas / Poco fiable: the level of the fit.
@@ -13,14 +14,16 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { geoArea } from "d3-geo";
 import { ExternalLink } from "lucide-react";
 import type { AncientPeopleFit, AncientPeopleInfo, AncientPeoples, AncientReport, Reliability } from "@/lib/api";
+import type { ReferenceRegion } from "@/lib/worldRegions";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty } from "@/components/Section";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArea } from "@/components/Globe";
-import { ShortNote } from "@/components/ShortNote";
 import { worldRegion } from "@/lib/worldRegions";
+import { ChoiceSelect, ChoiceTitle, WORLD, choiceOption, choiceTip } from "@/pages/AncientWorld";
+import { useReferenceRegion } from "@/components/RegionSelect";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 /// Colours of the peoples of a model, largest share first.
@@ -32,15 +35,10 @@ const NO_AREA = ["caucasus", "north_africa", "west_central_africa"];
 
 type T = (k: string, o?: Record<string, unknown>) => string;
 
-/// The part of the world shown, picked by the program: the one of your region from Ancestry if
-/// it has a result, else the one that fits your DNA best.
-export function pickPeoples(p: AncientPeoples | undefined, yours: string | null): AncientPeopleFit | null {
+/// The part of the world chosen: the whole world (the default) or one of the areas.
+export function chosenPeoples(p: AncientPeoples | undefined, zone: string): AncientPeopleFit | null {
   if (!p) return null;
-  const of = (r: string) => p.fits.find((f) => f.regions.includes(r)) ?? null;
-  const own = yours ? of(yours) : null;
-  if (own && own.parts.length > 0) return own;
-  const fitted = p.fits.filter((f) => f.parts.length > 0);
-  return [...fitted].sort((a, b) => (b.p_value ?? -1) - (a.p_value ?? -1) || b.snps - a.snps)[0] ?? null;
+  return zone === WORLD ? (p.world ?? null) : (p.fits.find((f) => f.id === zone) ?? null);
 }
 
 /// Results of the tab for its count: the model shown, if any.
@@ -85,20 +83,30 @@ function zone(info: AncientPeopleInfo): GeoJSON.Feature<GeoJSON.Polygon> | null 
 }
 
 /// The tab: the usual row Fiable / Con dudas / Poco fiable, and in the level of the fit the
-/// globe and then its card.
-export function PeoplesTab({ a, fit }: { a: AncientReport; fit: AncientPeopleFit | null }) {
-  const { t } = useTranslation();
-  const [level, setLevel] = React.useState<Reliability>(fit?.parts.length ? fit.reliability : "good");
+/// globe, then the selector of the part of the world and then its card. Where the fit is not,
+/// the selector goes first.
+export function PeoplesTab({ a, zone, onZone, yours }: { a: AncientReport; zone: string; onZone: (z: string) => void; yours: ReferenceRegion | null }) {
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
+  const fit = chosenPeoples(a.peoples, zone);
+  const shown = fit && fit.parts.length > 0 ? fit : null;
+  const [level, setLevel] = React.useState<Reliability>(shown ? shown.reliability : "good");
+  // The level of what is shown opens, also when another part of the world is chosen.
   React.useEffect(() => {
     if (fit?.parts.length) setLevel(fit.reliability);
   }, [fit]);
-  const shown = fit && fit.parts.length > 0 ? fit : null;
+  const options = React.useMemo(
+    () => [
+      choiceOption(t, lng, { kind: "zone", value: WORLD, name: t("ancient.peoples.area.world"), paper: "", regions: [], auto: yours }),
+      ...(a.peoples?.fits ?? []).map((f) => choiceOption(t, lng, { kind: "zone", value: f.id, name: t(`ancient.peoples.area.${f.id}`), paper: f.paper, regions: f.regions, auto: yours })),
+    ],
+    [a.peoples, yours, t, lng],
+  );
+  const picker = <ChoiceSelect label={t("ancient.peoples.zone_label")} value={zone} options={options} onChange={onZone} />;
   return (
     <div className="space-y-3">
-      <ShortNote short={t("ancient.peoples.note_short")} more={t("note.why")} detail={t("ancient.peoples.note")} />
       {!a.peoples && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.old_report")}</p>}
-      {a.peoples && !fit && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.no_area")}</p>}
-      {fit && <p className="text-xs text-muted-foreground">{t("ancient.peoples.area_shown", { area: t(`ancient.peoples.area.${fit.id}`) })}</p>}
+      {a.peoples && !fit && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.world_old_report")}</p>}
       {a.peoples && (
         <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
           <TabsList>
@@ -113,10 +121,12 @@ export function PeoplesTab({ a, fit }: { a: AncientReport; fit: AncientPeopleFit
               {shown?.reliability === r ? (
                 <>
                   <PeoplesGlobe f={shown} infos={a.peoples!.peoples} />
+                  {picker}
                   <PeopleCard f={shown} infos={a.peoples!.peoples} />
                 </>
               ) : (
                 <>
+                  {picker}
                   <Empty />
                   {fit && fit.parts.length === 0 && <p className="text-sm text-muted-foreground">{t(`ancient.peoples.unfitted`, { area: t(`ancient.peoples.area.${fit.id}`) })}</p>}
                 </>
@@ -168,9 +178,12 @@ export function PeopleCard({ f, infos, compact = false }: { f: AncientPeopleFit;
     [f, t, lng],
   );
   const fitKey = f.p_value === null ? null : f.p_value >= 0.05 ? "fit_good" : f.p_value >= 0.01 ? "fit_barely" : "fit_bad";
+  const { auto } = useReferenceRegion();
+  const world = f.id === WORLD;
+  const tip = choiceTip(t, lng, { kind: "zone", world, paper: f.paper, regions: f.regions, auto });
   return (
     <ResultCard
-      title={t("ancient.peoples.card_title", { area: t(`ancient.peoples.area.${f.id}`) })}
+      title={<ChoiceTitle tip={tip}>{t("ancient.peoples.card_title", { area: t(`ancient.peoples.area.${f.id}`) })}</ChoiceTitle>}
       badges={
         <>
           <ReliabilityBadge r={f.reliability} />
@@ -184,7 +197,7 @@ export function PeopleCard({ f, infos, compact = false }: { f: AncientPeopleFit;
           )}
         </>
       }
-      subtitle={t("ancient.peoples.card_sub", { paper: f.paper, snps: formatNumber(f.snps, lng) })}
+      subtitle={t(world ? "ancient.peoples.card_sub_world" : "ancient.peoples.card_sub", { paper: f.paper, snps: formatNumber(f.snps, lng) })}
       headline={headline(f, t, lng)}
       rows={[]}
       details={
@@ -227,16 +240,18 @@ export function PeopleCard({ f, infos, compact = false }: { f: AncientPeopleFit;
           {!compact && (
             <>
               <p className="text-xs text-muted-foreground">
-                {t("ancient.peoples.candidates", { list: list(f.candidates.map((k) => peopleName(k, t)), lng) })}
+                {t(world ? "ancient.peoples.candidates_world" : "ancient.peoples.candidates", { list: list(f.candidates.map((k) => peopleName(k, t)), lng), pool: f.pool?.length ?? 0 })}
                 {f.missing.length > 0 && ` ${t("ancient.peoples.missing", { list: list(f.missing.map((k) => peopleName(k, t)), lng) })}`}
               </p>
               <p className="text-xs text-muted-foreground">
-                {t("ancient.peoples.method", {
+                {t(world ? "ancient.peoples.method_world" : "ancient.peoples.method", {
                   tried: formatNumber(f.tried, lng),
                   blocks: formatNumber(f.blocks, lng),
                   count: f.right.length,
                   right: f.right.join("; "),
                   paper: f.paper,
+                  pool: f.pool?.length ?? 0,
+                  cand: f.candidates.length,
                 })}
               </p>
               <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
@@ -248,12 +263,15 @@ export function PeopleCard({ f, infos, compact = false }: { f: AncientPeopleFit;
                 <Button variant="link" size="sm" className="h-auto px-0" onClick={() => void openUrl(`https://doi.org/${HARNEY}`)}>
                   <ExternalLink /> {t("ancient.peoples.open_method")}
                 </Button>
-                <Button variant="link" size="sm" className="h-auto px-0" onClick={() => void openUrl(`https://doi.org/${f.doi}`)}>
-                  <ExternalLink /> {t("ancient.peoples.open_paper")}
-                </Button>
+                {!world && (
+                  <Button variant="link" size="sm" className="h-auto px-0" onClick={() => void openUrl(`https://doi.org/${f.doi}`)}>
+                    <ExternalLink /> {t("ancient.peoples.open_paper")}
+                  </Button>
+                )}
               </div>
               <p className="print-only text-xs">
-                https://doi.org/{HARNEY} · https://doi.org/{f.doi}
+                https://doi.org/{HARNEY}
+                {!world && ` · https://doi.org/${f.doi}`}
               </p>
             </>
           )}
@@ -327,6 +345,7 @@ export function PeoplesCoverage({ p }: { p: AncientPeoples | undefined }) {
           })}
         </li>
       )}
+      {p.world && p.world.pool && <li>{t("ancient.peoples.coverage_world", { pool: p.world.pool.length, cand: p.world.candidates.length })}</li>}
       <li>{t("ancient.peoples.coverage_no_area", { list: list(NO_AREA.map((r) => t(`world_region.${r}`)), lng) })}</li>
       {p.fits
         .filter((f) => f.parts.length === 0)
@@ -337,8 +356,8 @@ export function PeoplesCoverage({ p }: { p: AncientPeoples | undefined }) {
   );
 }
 
-/// The tab on paper: the part of the world shown in its level, with its map, and every other
-/// part of the world in one line.
+/// The tab on paper: the part of the world chosen in its level, with its map, and every other
+/// one (the world mixture included) in one line.
 export function PeoplesPrint({ a, fit }: { a: AncientReport; fit: AncientPeopleFit | null }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
@@ -347,7 +366,6 @@ export function PeoplesPrint({ a, fit }: { a: AncientReport; fit: AncientPeopleF
   return (
     <section className="print-only space-y-3 pt-4">
       <h2 className="border-b pb-1 text-xl font-semibold">{t("ancient.peoples.tab")}</h2>
-      <ShortNote short={t("ancient.peoples.note_short")} more={t("note.why")} detail={t("ancient.peoples.note")} />
       {!p && <p className="text-sm text-muted-foreground">{t("ancient.peoples.old_report")}</p>}
       {p &&
         RELIABILITY.map((r) => (
@@ -369,7 +387,7 @@ export function PeoplesPrint({ a, fit }: { a: AncientReport; fit: AncientPeopleF
         <div className="space-y-1">
           <h3 className="text-base font-semibold">{t("ancient.peoples.other_areas")}</h3>
           <ul className="list-disc space-y-0.5 pl-5 text-xs">
-            {p.fits
+            {[...(p.world ? [p.world] : []), ...p.fits]
               .filter((f) => f.id !== shown?.id)
               .map((f) => (
                 <li key={f.id}>

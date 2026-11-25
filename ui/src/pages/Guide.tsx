@@ -72,6 +72,7 @@ export const TOPICS = [
   "ancient_affinity",
   "three_components",
   "historic_peoples",
+  "world_model",
   "allele_through_time",
   "reference_region",
   "phenotype",

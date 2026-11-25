@@ -832,6 +832,33 @@ export interface AncientSourceGroup {
   date_bp: number;
 }
 
+/** The paper of a source of the world model: one entry per model it is a source of. */
+export interface AncientSourcePaper {
+  key: string;
+  /** Published model it comes from (texts `ancient.model.<id>`). */
+  model: string;
+  paper: string;
+  doi: string;
+}
+
+/**
+ * The program's world model: the sources of all the published models rotated at once
+ * (`id` is "world"; `paper` and `doi` are those of the method, Harney et al. 2021). Missing
+ * in reports saved before it.
+ */
+export interface AncientWorldModel extends AncientModel {
+  /** Sources of the bag present in the installed AADR, and the ones that were rotated. */
+  pool: string[];
+  candidates: string[];
+  missing: string[];
+  /** The fixed outgroups on the right of every model (AADR labels). */
+  fixed: string[];
+  tried: number;
+  fitting: number;
+  alternatives: { parts: AncientPeopleShare[]; p_value: number }[];
+  papers: AncientSourcePaper[];
+}
+
 /** First version of the section: the European three-component model only. */
 export interface AncientComponents {
   parts: AncientComponent[];
@@ -956,6 +983,8 @@ export interface AncientReport {
   bases_used: { id: string; version: string }[];
   /** Peoples of history (missing in reports saved before them). */
   peoples?: AncientPeoples;
+  /** The world model of ancient sources (missing in reports saved before it). */
+  world?: AncientWorldModel;
 }
 
 /** A people of history and its share (texts `ancient.peoples.name.<key>`). */
@@ -977,6 +1006,8 @@ export interface AncientPeopleFit {
   candidates: string[];
   /** Peoples of the area with too few people in the installed AADR. */
   missing: string[];
+  /** World fit only: every people with enough people, of which `candidates` were rotated. */
+  pool?: string[];
   right: string[];
   /** The model kept, largest share first; empty when nothing could be fitted. */
   parts: AncientPeopleShare[];
@@ -1011,6 +1042,8 @@ export interface AncientPeoples {
   fits: AncientPeopleFit[];
   peoples: AncientPeopleInfo[];
   min_people: number;
+  /** The mixture of the peoples of the whole world at once (missing in older reports). */
+  world?: AncientPeopleFit;
 }
 
 // Extras: consanguinity, sex chromosomes, kinship, imputation, ClinVar changes.

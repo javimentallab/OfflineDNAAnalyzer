@@ -3,18 +3,18 @@
 // the whole world most like you, on a globe with their date and place. The page follows the
 // common skeleton: one tab per database (here only the AADR gives results), inside it
 // Fiable / Con dudas / Poco fiable; the AADR quality, the period and the region are tags.
-// Nothing is chosen by the user: the reference region is always
-// the whole world, and the model shown is picked by the program (the one of your region from
-// Ancestry, else the one that fits best); all of them come in the same report.
+// The reference region is always the whole world. The model shown is chosen with a selector
+// under the globe (see AncientWorld.tsx): the world model of the program, the default, or one of
+// the published ones, each with its explanation as a tip; all of them come in the same report.
 // The first tab, «Pueblos de la historia», shows your DNA as a mixture of the peoples of the
-// Iron Age to the Middle Ages of your part of the world (see AncientPeoples.tsx).
+// Iron Age to the Middle Ages, of the whole world or of one part of it (see AncientPeoples.tsx).
 // Reports saved by older versions must keep working: the first version had only the
 // European model (`components`) and no region per person; new fields are optional.
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { Crosshair, ExternalLink, MapPin } from "lucide-react";
-import type { AncientComponent, AncientGroup, AncientModel, AncientPerson, AncientReport, Reliability } from "@/lib/api";
+import type { AncientComponent, AncientGroup, AncientModel, AncientPerson, AncientReport, AncientWorldModel, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
@@ -27,8 +27,9 @@ import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
 import { useReferenceRegion } from "@/components/RegionSelect";
 import { worldRegion } from "@/lib/worldRegions";
-import { ShortNote } from "@/components/ShortNote";
-import { PeoplesCoverage, PeoplesPrint, PeoplesTab, peoplesCount, pickPeoples } from "@/pages/AncientPeoples";
+import { Paragraphs, ShortNote } from "@/components/ShortNote";
+import { PeoplesCoverage, PeoplesPrint, PeoplesTab, chosenPeoples, peoplesCount } from "@/pages/AncientPeoples";
+import { ChoiceSelect, ChoiceTitle, WORLD, WorldExtras, choiceOption, choiceTip, sourcePapers } from "@/pages/AncientWorld";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 /// Periods oldest first: the European chronology, Antiquity for the rest of Asia and the
@@ -111,23 +112,9 @@ function reportModels(a: AncientReport): ShownModel[] {
   ];
 }
 
-/// The 4-source model of southern Europe and North Africa stands in for the European one where
-/// that one does not fit (p < 0.05) and it does.
-function europeFallback(models: ShownModel[], m: ShownModel | null | undefined): ShownModel | null | undefined {
-  if (!m || m.id !== "europe" || m.p_value === null || m.p_value >= 0.05) return m;
-  const alt = models.find((x) => x.id === "europe_north_africa" && x.parts.length > 0 && x.p_value !== null && x.p_value >= 0.05);
-  return alt ?? m;
-}
-
-/// The model shown, chosen by the program (the user does not choose it, and the reference
-/// region is always the whole world): the one of your region from Ancestry if it has one, else
-/// the one that fits your DNA best among those meant for you (a model that says it does not
-/// apply, such as the Americas for someone with no Indigenous share, is never proposed).
-function pickModel(models: ShownModel[], yours: string | null): ShownModel | null {
-  const own = yours ? models.find((m) => m.regions.includes(yours) && m.parts.length > 0) : undefined;
-  if (own) return europeFallback(models, own) ?? null;
-  const fitted = models.filter((m) => m.parts.length > 0 && m.proposable !== false);
-  return europeFallback(models, [...fitted].sort((a, b) => (b.p_value ?? -1) - (a.p_value ?? -1) || b.snps - a.snps)[0]) ?? null;
+/// Whether a model is the world model of the program (the report of an older version has none).
+function isWorld(m: ShownModel): m is AncientWorldModel {
+  return m.id === WORLD && "pool" in m;
 }
 
 /// "Haak et al. 2015, Nature 522:207–211" → "Haak et al. 2015".
@@ -183,7 +170,8 @@ function cap(s: string): string {
 }
 
 export default function AncientPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
   const country = useCountryName();
   const { opened, setPage, bases, ancient, analyse: run, running, waitingAncestry, analysisErrors, imputing: imputingAll } = useApp();
   const busy = !!running.ancient;
@@ -191,8 +179,8 @@ export default function AncientPage() {
   const imputing = running.ancient === "imputed" ? imputingAll : null;
   const err = analysisErrors.ancient;
   const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
-  // The reference region here is always the whole world; your region from Ancestry only
-  // picks the model and the part of the world of the peoples of history.
+  // The reference region here is always the whole world; your region from Ancestry only marks
+  // its option in the lists of models and of parts of the world.
   const { auto } = useReferenceRegion();
   const [query, setQuery] = React.useState("");
   const [period, setPeriod] = React.useState("all");
@@ -200,6 +188,9 @@ export default function AncientPage() {
   const [selected, setSelected] = React.useState<string | null>(null);
   const [level, setLevel] = React.useState<Reliability>("good");
   const [tab, setTab] = React.useState<"aadr" | "peoples">("peoples");
+  // What is shown: the whole world (the program's own models) until the user chooses another.
+  const [modelId, setModelId] = React.useState<string>(WORLD);
+  const [zone, setZone] = React.useState<string>(WORLD);
 
   const build = opened?.summary.build;
   const liftId = build === "GRCh36" ? "liftover_grch36" : build === "GRCh38" ? "liftover_grch38" : null;
@@ -213,8 +204,15 @@ export default function AncientPage() {
 
   const models = React.useMemo(() => (ancient ? reportModels(ancient) : []), [ancient]);
   const legacy = !!ancient && !ancient.models;
-  const model = pickModel(models, auto?.region ?? null);
-  // The level of the model shown is opened.
+  const model: ShownModel | null = modelId === WORLD ? (ancient?.world ?? null) : (models.find((m) => m.id === modelId) ?? null);
+  const options = React.useMemo(
+    () => [
+      choiceOption(t, lng, { kind: "model", value: WORLD, name: t("ancient.model.world"), paper: "", regions: [], auto }),
+      ...models.map((m) => choiceOption(t, lng, { kind: "model", value: m.id, name: `${t(`ancient.model.${m.id}`)} · ${shortPaper(m.paper)}`, paper: m.paper, regions: m.regions, auto })),
+    ],
+    [models, auto, t, lng],
+  );
+  // The level of the model shown is opened (also when another model is chosen).
   const shownId = model?.id ?? null;
   React.useEffect(() => {
     if (model && model.parts.length > 0) setLevel(model.reliability);
@@ -256,7 +254,7 @@ export default function AncientPage() {
     const g = ancient?.groups.find((x) => x.group_id === gid);
     return g ? groupTitle(g, t, country) : gid;
   };
-  const peoplesFit = pickPeoples(ancient?.peoples, auto?.region ?? null);
+  const peoplesFit = chosenPeoples(ancient?.peoples, zone);
 
   // Only the AADR gives results (the imputation panel is used only when asked for).
   const newBases: typeof bases = [];
@@ -278,9 +276,8 @@ export default function AncientPage() {
 
       {ancient && (
         <>
-          <ShortNote short={t("ancient.not_descent_short")} more={t("ancient.not_descent_why")} detail={t("ancient.not_descent")} />
+          <ShortNote short={t("ancient.note_short")} more={t("ancient.not_descent_why")} detail={<Paragraphs text={t("ancient.note")} />} />
           {legacy && <p className="no-print rounded-lg border border-amber-500/50 bg-amber-500/10 p-3 text-sm">{t("ancient.legacy_report")}</p>}
-          <ModelNote models={models} model={model} yours={auto?.region ?? null} />
           <p className="print-only text-sm">
             {t("ancient.print_region", { region: t("world_region.world") })} {model ? t("ancient.print_model", { model: `${t(`ancient.model.${model.id}`)} (${shortPaper(model.paper)})` }) : ""}
           </p>
@@ -315,7 +312,7 @@ export default function AncientPage() {
               </TabsTrigger>
             </TabsList>
             <TabsContent value="peoples">
-              <PeoplesTab a={ancient} fit={peoplesFit} />
+              <PeoplesTab a={ancient} zone={zone} onZone={setZone} yours={auto} />
             </TabsContent>
             <TabsContent value="aadr" className="space-y-3">
               <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
@@ -332,9 +329,17 @@ export default function AncientPage() {
                   const comp = card?.reliability === r ? card : null;
                   return (
                     <TabsContent key={r} value={r} className="space-y-3">
-                      {count(r) === 0 && <Empty />}
-                      {comp && <ModelCard m={comp} />}
                       {(ps.length > 0 || comp) && <AncientGlobe people={ps} groups={gs} model={comp} region={null} selected={selected} onSelect={setSelected} />}
+                      <ChoiceSelect label={t("ancient.model_label")} value={modelId} options={options} onChange={setModelId} />
+                      {comp && <ModelCard m={comp} />}
+                      {modelId === WORLD && !ancient.world && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.world_old_report")}</p>}
+                      {model && model.parts.length === 0 && (
+                        <div className="space-y-1">
+                          <p className="text-sm text-muted-foreground">{t("ancient.model_unfitted")}</p>
+                          <Reasons reasons={model.reasons} />
+                        </div>
+                      )}
+                      {count(r) === 0 && <Empty />}
                       {ps.length > 1 && <Timeline people={ps} />}
                       {(ps.length > 0 || gs.length > 0) && <p className="text-xs text-muted-foreground">{t("ancient.method")}</p>}
                       {gs.length > 0 && (
@@ -388,6 +393,7 @@ export default function AncientPage() {
               ))}
               <p className="text-muted-foreground">{t("ancient.models_papers")}</p>
               <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+                {ancient.world && <li>{t("ancient.world_papers", { paper: ancient.world.paper, doi: ancient.world.doi })}</li>}
                 {models.map((m) => (
                   <li key={m.id}>
                     {t(`ancient.model.${m.id}`)}: {m.paper} (doi:{m.doi})
@@ -407,30 +413,6 @@ export default function AncientPage() {
           </Fold>
         </>
       )}
-    </div>
-  );
-}
-
-/// The model shown, chosen by the program, and why it was chosen (no selector: the user does
-/// not choose it).
-function ModelNote({ models, model, yours }: { models: ShownModel[]; model: ShownModel | null; yours: string | null }) {
-  const { t } = useTranslation();
-  if (models.length === 0) return null;
-  // The 4-source model shown in place of the European one, which does not fit.
-  const fellBack = !!model && model.id === "europe_north_africa" && !!yours && !!models.find((m) => m.id === "europe")?.regions.includes(yours);
-  const note = !model
-    ? null
-    : fellBack
-      ? t("ancient.model_fallback")
-      : yours && model.regions.includes(yours)
-        ? t("ancient.model_of_yours", { region: t(`world_region.${yours}`) })
-        : t("ancient.model_best_fit");
-  return (
-    <div className="no-print space-y-1">
-      <p className="text-sm">
-        <span className="font-medium">{t("ancient.model_label")}:</span> {model ? `${t(`ancient.model.${model.id}`)} · ${shortPaper(model.paper)}` : t("ancient.model_none")}
-      </p>
-      {note && <p className="text-xs text-muted-foreground">{note}</p>}
     </div>
   );
 }
@@ -621,6 +603,11 @@ function fitText(m: ShownModel, t: (k: string, o?: Record<string, unknown>) => s
 function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
+  const { auto } = useReferenceRegion();
+  // The world model is the program's own, not a published one: its card says so, and each
+  // source cites the paper of the model it comes from.
+  const world = isWorld(m) ? m : null;
+  const tip = choiceTip(t, lng, { kind: "model", world: !!world, paper: m.paper, regions: m.regions, auto });
   const pct = (x: number) => formatPercent(x, lng, 0);
   const deduced = m.snps_imputed * 2 > m.snps;
   const fitted = m.parts.length > 0;
@@ -650,12 +637,18 @@ function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean })
   const doi = `https://doi.org/${m.doi}`;
   return (
     <ResultCard
-      title={t(`ancient.model_title.${m.id}`)}
+      title={<ChoiceTitle tip={tip}>{t(`ancient.model_title.${m.id}`)}</ChoiceTitle>}
       badges={
         <>
           {fitted && <ReliabilityBadge r={m.reliability} />}
           {fitted && m.proposable === false && <Badge variant="outline">{t("ancient.not_for_you")}</Badge>}
-          <Badge variant="secondary">{t(`ancient.model.${m.id}`)}</Badge>
+          {world ? (
+            <Badge variant="secondary" tip={t("tip.ancient_world")}>
+              {t("ancient.world_badge")}
+            </Badge>
+          ) : (
+            <Badge variant="secondary">{t(`ancient.model.${m.id}`)}</Badge>
+          )}
           <Badge variant="outline" tip={t("tip.ancient_approximate")}>
             {t("ancient.approximate")}
           </Badge>
@@ -666,7 +659,7 @@ function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean })
           )}
         </>
       }
-      subtitle={t("ancient.model_sub", { paper: m.paper, snps: formatNumber(m.snps, lng) })}
+      subtitle={t(world ? "ancient.world_sub" : "ancient.model_sub", { paper: m.paper, snps: formatNumber(m.snps, lng) })}
       headline={fitted ? modelHeadline(m, t, lng) : t("ancient.model_unfitted")}
       rows={[]}
       details={
@@ -690,6 +683,12 @@ function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean })
                         {" — "}
                         {t(`ancient.component_desc.${p.key}`)}
                         {s && <span className="text-muted-foreground"> {t("ancient.component_people", { count: s.people, groups: s.groups.join(", ") })}</span>}
+                        {world && (
+                          <span className="text-muted-foreground">
+                            {" "}
+                            {t("ancient.world_source_paper", { papers: sourcePapers(world, p.key).map((x) => `${x.paper} (doi:${x.doi})`).join("; ") })}
+                          </span>
+                        )}
                       </>
                     )}
                   </span>
@@ -709,18 +708,26 @@ function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean })
           </ul>
           {!compact && (
             <>
-              {!m.legacy && <ShortNote plain short={t("ancient.model_note_short")} more={t("note.how")} detail={t(`ancient.model_note.${m.id}`)} />}
-              <p className="text-xs text-muted-foreground">
-                {m.legacy
-                  ? t("ancient.components_method", { blocks: m.blocks })
-                  : t("ancient.qpadm_method", { blocks: formatNumber(m.blocks, lng), count: m.right.length, right: m.right.join("; ") })}
-              </p>
-              <p className="text-xs text-muted-foreground">{t(m.legacy ? "ancient.components_limits" : "ancient.qpadm_limits")}</p>
+              {!m.legacy && <ShortNote plain short={t(world ? "ancient.world_note_short" : "ancient.model_note_short")} more={t("note.how")} detail={t(`ancient.model_note.${m.id}`)} />}
+              {world ? (
+                <WorldExtras w={world} />
+              ) : (
+                <p className="text-xs text-muted-foreground">
+                  {m.legacy
+                    ? t("ancient.components_method", { blocks: m.blocks })
+                    : t("ancient.qpadm_method", { blocks: formatNumber(m.blocks, lng), count: m.right.length, right: m.right.join("; ") })}
+                </p>
+              )}
+              <p className="text-xs text-muted-foreground">{t(m.legacy ? "ancient.components_limits" : world ? "ancient.world_limits" : "ancient.qpadm_limits")}</p>
               <Reasons reasons={m.reasons} />
-              <Button variant="link" size="sm" className="no-print h-auto px-0" onClick={() => void openUrl(doi)}>
-                <ExternalLink /> {t("ancient.open_model_paper")}
-              </Button>
-              <p className="print-only text-xs">{doi}</p>
+              {!world && (
+                <>
+                  <Button variant="link" size="sm" className="no-print h-auto px-0" onClick={() => void openUrl(doi)}>
+                    <ExternalLink /> {t("ancient.open_model_paper")}
+                  </Button>
+                  <p className="print-only text-xs">{doi}</p>
+                </>
+              )}
             </>
           )}
         </>
@@ -915,6 +922,12 @@ function Coverage({ a, models }: { a: AncientReport; models: ShownModel[] }) {
           {unfitted.map((m) => (
             <li key={m.id}>{t(m.reasons.includes("missing_sources") ? "ancient.coverage_model_missing" : "ancient.coverage_model_unfitted", { model: t(`ancient.model.${m.id}`) })}</li>
           ))}
+          {a.world && (
+            <li>
+              {t("ancient.coverage_world", { pool: a.world.pool.length, total: a.world.pool.length + a.world.missing.length, cand: a.world.candidates.length })}
+              {a.world.missing.length > 0 && ` ${t("ancient.world_missing", { list: a.world.missing.map((k) => t(`ancient.component.${k}`)).join(", ") })}`}
+            </li>
+          )}
           <PeoplesCoverage p={a.peoples} />
         </ul>
         <p className="font-medium">{t("ancient.coverage_absence")}</p>
@@ -944,7 +957,18 @@ function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: S
     </div>
   );
   const shown = model && model.parts.length > 0 ? model : null;
-  const others = models.filter((m) => m.id !== shown?.id);
+  const others: ShownModel[] = [...(a.world ? [a.world] : []), ...models].filter((m) => m.id !== shown?.id);
+  const line = (m: ShownModel) => {
+    if (m.parts.length === 0) return t("ancient.peoples.unfitted_short");
+    const items = m.parts.filter((x) => !x.dropped).map((x) => `${formatPercent(x.share, lng, 0)} ${t(`ancient.component.${x.key}`)}`);
+    let text = items.join(", ");
+    try {
+      text = new Intl.ListFormat(lng, { type: "conjunction" }).format(items);
+    } catch {
+      // Older engines: the plain list.
+    }
+    return `${text} (${m.p_value === null ? "" : `${pValue(m.p_value, lng)}, `}${t(`reliability.${m.reliability}`)})`;
+  };
   return (
     <div className="print-only space-y-4">
       <section className="space-y-3 pt-4">
@@ -1003,9 +1027,13 @@ function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: S
         {others.length > 0 && (
           <div className="space-y-2">
             <h3 className="text-base font-semibold">{t("ancient.other_models")}</h3>
-            {others.map((m) => (
-              <ModelCard key={m.id} m={m} compact />
-            ))}
+            <ul className="list-disc space-y-0.5 pl-5 text-xs">
+              {others.map((m) => (
+                <li key={m.id}>
+                  <span className="font-medium">{t(`ancient.model.${m.id}`)}</span>: {line(m)}
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </section>

@@ -759,7 +759,7 @@
     "gwas_catalog": "Traits (“GWAS Catalog” tab: other traits linked to your variants).",
     "hgdp": "Present-day ancestry (your mixture and the most similar populations, HGDP tab) and Your traits in history (today's frequency of each allele in its peoples).",
     "sgdp": "Present-day ancestry (your mixture and the most similar populations, SGDP tab) and Your traits in history (today's frequency of each allele in its peoples).",
-    "aadr": "Ancient populations (mixture models of each region of the world and the ancient people most like you) and Your traits in history (frequency of each allele by world region and period).",
+    "aadr": "Ancient populations (the world model, the mixture models of each region, the peoples of history and the ancient people most like you) and Your traits in history (frequency of each allele by world region and period).",
     "phylotree": "Haplogroups (your mitochondrial haplogroup, the mother's line).",
     "yfull_ytree": "Haplogroups (your Y-chromosome haplogroup, the father's line, men only).",
     "ybrowse_snps": "Haplogroups (finding the YFull SNPs in your file).",
@@ -838,7 +838,7 @@
     "history_genes": "Where each gene of your results is in the genome (NCBI RefSeq).",
     "hgdp": "Your mixture and the most similar HGDP populations.",
     "sgdp": "Your mixture and the most similar SGDP populations.",
-    "aadr": "How alike your DNA is to thousands of ancient people of the AADR: the mixture models published for each region of the world and the ancient groups and people most like you, with their period and place.",
+    "aadr": "How alike your DNA is to thousands of ancient people of the AADR: the program’s world model, the mixture models published for each region of the world and the ancient groups and people most like you, with their period and place.",
     "phylotree": "Your mother's line: from the common ancestor of every mitochondrial lineage to your branch of PhyloTree, with the markers your file reads for and against each branch.",
     "yfull_ytree": "Your father's line: from the common ancestor of every Y chromosome to your branch of YFull, with the markers your file reads for and against each branch and YFull's age estimates.",
     "ybrowse_snps": "Every Y SNP of your file found in YBrowse, and how it fits the YFull tree and your line.",
@@ -1236,8 +1236,13 @@
     },
     "historic_peoples": {
       "title": "Peoples of history",
-      "body": "The program compares your DNA with that of peoples of the last 3,000 years of your part of the world (Iberians, Romans, Visigoths, Vikings…; the Maya, the Xiongnu or the Swahili elsewhere) and looks for the mixture of a few of them that explains it best. It uses qpAdm, the method of ancient DNA papers: it tries every combination of one to three peoples and, in each one, the peoples left out serve as references to reject the mixtures that do not fit (the «rotation» of Harney et al. 2021). It keeps the simplest mixture that is not rejected.\n\nThe peoples of one region are very alike, so the percentages are approximate and carry their margin of error. And looking like is not descending: 20 % Visigoths means your DNA is better explained with them than without them, not that a fifth of your ancestors were Visigoths.",
+      "body": "The program compares your DNA with that of peoples of the last 3,000 years (Iberians, Romans, Visigoths, Vikings…; the Maya, the Xiongnu or the Swahili in other parts of the world) and looks for the mixture of a few of them that explains it best, with all of them at once (what is shown first) or with those of one part of the world. It uses qpAdm, the method of ancient DNA papers: it tries every combination of one to three peoples and, in each one, the peoples left out serve as references to reject the mixtures that do not fit (the «rotation» of Harney et al. 2021). It keeps the simplest mixture that is not rejected.\n\nThe peoples of one region are very alike, so the percentages are approximate and carry their margin of error. And looking like is not descending: 20 % Visigoths means your DNA is better explained with them than without them, not that a fifth of your ancestors were Visigoths.",
       "example": "«Your DNA looks like a mixture of 45 % Celtiberians, 35 % Romans and 20 % Visigoths», with the zone of each people coloured on the globe."
+    },
+    "world_model": {
+      "title": "World model",
+      "body": "Each published model is for one part of the world: the one of Europe for people with European ancestors, the one of the Americas for people with Indigenous ones… and for someone from several parts, none fits well. The program’s world model puts in one bag the sources of the 11 models (hunter-gatherers and farmers of Europe, steppe herders, East Asians, Africans, Indigenous peoples of the Americas…) and looks, with the same method (rotating qpAdm, Harney et al. 2021), for the simplest mixture of two to four of them that explains your DNA. First the 16 that look most like you are kept; in each trial, those that are left out serve as references to reject the wrong mixtures.\n\nIt is not a published model: the program makes it. The method is published, and each source cites the paper of the model it comes from. The level comes only from whether the model fits (p), as in the others.",
+      "example": "In Ancient populations, AADR tab, the card “The program’s world model”: “Your DNA is explained as 68 % Indigenous Caribbeans, 25 % Europeans and 7 % Anatolian farmers”."
     }
   },
   "crash": {
@@ -1467,7 +1472,7 @@
       "ancestry_kg": "2,504 people from 26 populations on five continents, about a hundred each.",
       "hgdp": "929 genomes from 54 populations worldwide, many indigenous and rare in other references.",
       "sgdp": "279 genomes from 130 populations, usually two each: only a rough guide.",
-      "aadr_ancient": "How you resemble thousands of ancient people in the AADR, and the published mixture models.",
+      "aadr_ancient": "The program’s world model, the published mixture models and how you resemble thousands of ancient people in the AADR.",
       "aadr_history": "How common your alleles were in the AADR's ancient genomes, era by era.",
       "history_studies": "Where and when each allele appeared and spread, according to the papers cited.",
       "history_thousand_genomes": "How common those alleles are today on each continent and population of 1000 Genomes.",
@@ -1484,7 +1489,7 @@
       "ybrowse_snps": "Each Y SNP of your file found in YBrowse and how it fits your line.",
       "aadr_haplogroups": "Ancient AADR people who share your branch, with their place and era.",
       "kg_haplogroups": "In which present-day 1000 Genomes populations your haplogroup appears, and how often.",
-      "ancient_peoples": "Your DNA as a mixture of peoples of the last 3,000 years of your part of the world (Iron Age to Middle Ages), computed with rotating qpAdm."
+      "ancient_peoples": "Your DNA as a mixture of peoples of the last 3,000 years (Iron Age to Middle Ages), of the whole world or of a part of it of your choice, computed with rotating qpAdm."
     },
     "rel": {
       "clingen": {
@@ -1668,7 +1673,8 @@
         "poor": "No mixture fits (p < 0.01): the closest one is shown."
       }
     },
-    "ancient_peoples_approximate": "Very alike peoples and a single person: the percentages are approximate."
+    "ancient_peoples_approximate": "Very alike peoples and a single person: the percentages are approximate.",
+    "ancient_world": "The program makes it with the sources of the 11 published models; the method (rotating qpAdm) is published."
   },
   "base_kind": {
     "clinical": {
@@ -3694,16 +3700,14 @@
     "liftover": "places your file on GRCh37, the build of 1000 Genomes and of the reference populations."
   },
   "base_role_ancient": {
-    "aadr": "the mixture models of each region and the comparison with every ancient person.",
+    "aadr": "the world model and the mixture models of each region, the peoples of history and the comparison with every ancient person.",
     "imputation_panel": "deduces the positions your file does not read (analysis with imputation), to compare you on more positions.",
     "liftover": "moves your file to GRCh37, the build of the AADR."
   },
   "ancient": {
     "model_note_short": "The article's model, adapted to a single person with the AADR's sources.",
-    "subtitle": "How much your DNA resembles that of the ancient populations of your part of the world, with the models published for each region (in Europe, for example, hunter-gatherers, farmers and steppe herders), and which ancient people of the AADR, from anywhere in the world, are most like you, with their period and their place on the globe.",
+    "subtitle": "How much your DNA resembles that of ancient populations, with a world model that puts together the sources of the published models and with the published model of each region (in Europe, for example, hunter-gatherers, farmers and steppe herders), and which ancient people in the AADR, from anywhere in the world, resemble you most, with their date and place on the globe.",
     "slow": "The analysis reads from the AADR the genotypes of the groups of every model and of the peoples of history, tries hundreds of mixtures of peoples and places your DNA among the ancient people: depending on the disk, it can take from a few seconds to a few minutes.",
-    "not_descent": "Resembling is not descending. An ancient person who resembles you shares ancestors with you; that does not make them your ancestor: almost nobody from thousands of years ago has known descendants, and the person who resembles you may be a distant relative of your real ancestors. Besides, the AADR only holds the people who have been studied, not everyone who lived.",
-    "not_descent_short": "Resembling is not descending: you share ancestors, but that person need not be your ancestor.",
     "not_descent_why": "Why",
     "period_filter": "Period",
     "all_periods": "All periods",
@@ -3811,9 +3815,9 @@
       "too_few_snps": "Your file has too few positions in common with the groups of the model.",
       "doubtful_source": "One of its sources, the Indigenous Caribbeans, is marked \"doubtful\": a few dozen genomes from some islands that stand here for all the Indigenous people of the Americas.",
       "no_indigenous": "This model only makes sense with Indigenous American ancestry (at least 5 % from the Indigenous source): its European and African sources explain almost anyone, so its fitting means nothing.",
-      "no_model_fits": "No mixture of these peoples fits your DNA (p < 0.01): the closest one is shown, only as a guide. Part of your ancestors probably comes from peoples not on the list or from later times.",
-      "no_mixture_fits": "No mixture of several peoples fits your DNA; only this people fits, so it is what is shown.",
-      "other_models_fit": "Other mixtures with the same number of peoples also fit: the most alike peoples can stand in for each other."
+      "no_model_fits": "No mixture among those tried fits your DNA (p < 0.01): the closest one is shown, only as a guide. Part of your ancestors probably comes from groups that are not among those tried or from later times.",
+      "no_mixture_fits": "No mixture of several groups, with at least 5 % of each, fits your DNA: the simplest model that does fit is shown.",
+      "other_models_fit": "Other mixtures with the same number of groups also fit: the most alike ones can stand in for each other."
     },
     "outlier": "Outlier",
     "group_headline_one": "Rank {{rank}} of {{total}} ancient groups by how alike they are to you ({{count}} person).",
@@ -3920,9 +3924,6 @@
     "method": "How the likeness is measured: the program places you and every ancient person in the same map of genetic variation (the 20 main principal components of the present-day people of the AADR, computed when the database is processed) and measures the distance between you. The lower the distance, the more alike. Each person is placed with the positions read in their genome, so those with few positions are placed less precisely.",
     "legacy_report": "This analysis was made with an earlier version of the program: it only has the European model and does not know the world region of each ancient person. Press “Analyse again” to see the models of every region.",
     "model_label": "Model",
-    "model_none": "none could be computed with your file",
-    "model_best_fit": "Chosen by the program: the one that best fits your DNA, as there is no published model that can be computed for your region according to your Ancestry.",
-    "model_fallback": "Chosen by the program: the three-source model of Europe does not fit your DNA (p < 0.05) and this one, with a fourth source from North Africa, does.",
     "not_for_you": "Not meant for you",
     "print_region": "Reference region: {{region}}.",
     "print_model": "Model shown: {{model}}.",
@@ -3960,7 +3961,8 @@
       "southern_africa": "Southern Africa",
       "americas": "The Americas",
       "oceania": "Oceania",
-      "siberia": "Siberia and Mongolia"
+      "siberia": "Siberia and Mongolia",
+      "world": "World (the program’s)"
     },
     "model_title": {
       "europe": "Hunter-gatherers, farmers and steppe herders",
@@ -3973,7 +3975,8 @@
       "southern_africa": "Southern African foragers, West African farmers and eastern African herders",
       "americas": "Indigenous Caribbeans, Europeans and West Africans",
       "oceania": "First Remote Oceanians and Papuans",
-      "siberia": "Amur Neolithic people, Afanasievo herders and Palaeo-Siberians"
+      "siberia": "Amur Neolithic people, Afanasievo herders and Palaeo-Siberians",
+      "world": "The program’s world model"
     },
     "model_note": {
       "europe_north_africa": "This is the model of Europe with a fourth source, North Africa. In Olalde et al. 2019 (Science 363:1230) the ancestry that reached the Iberian Peninsula from North Africa, rare from the Copper Age and widespread from Roman times, is modelled as Late Pleistocene North Africans (the Iberomaurusian people of Taforalt, Morocco) mixed with early Neolithic Europeans, and present-day Iberians carry 0 to 11 % of it depending on the region. The paper fits ancient individuals and does not publish a four-source model of present-day people: here that reading is applied to anyone, with the same references as the model of Europe. It is shown for southern Europe and the western Mediterranean (the Iberian Peninsula and Italy) and where the model of Europe does not fit and this one does. For someone with no North African ancestry the fourth source comes out near 0 %; in someone with Indigenous American, sub-Saharan African or Middle Eastern ancestry it can absorb it, so outside those regions take it as an approximation.",
@@ -3986,19 +3989,15 @@
       "southern_africa": "As in the paper, the ancestry of the West African farmers that came with the Bantu expansion is represented by the present-day Mende of Sierra Leone; the other two sources are ancient: southern African foragers of about 2,000 years ago and a person from Luxmanda (Tanzania) of about 3,100.",
       "americas": "The paper explains present-day Caribbean people this way (Cuba, Dominican Republic, Puerto Rico), with the Ceramic Age Indigenous people of the Caribbean; the European and African sources are present-day populations of 1000 Genomes, as in the paper. If your Indigenous ancestry is from another part of the Americas (Mexico, the Andes, Amazonia…), the Caribbean source only resembles it and the model will most likely not fit. That source is marked \"doubtful\". The Archaic Age groups of the same papers (Cuba_PreCeramic and DominicanRepublic_PreCeramic; Nägele et al. 2020 and Fernandes et al. 2021) were tried as a separate source and cannot be told apart from the Ceramic Age ones (margins of ±28 points), so they are not used. Since the European and African sources explain almost anyone (fits of p between 0.3 and 0.9 in Europeans and Africans), the model is only proposed, and only counts as fitting, if the Indigenous source reaches 5 %.",
       "oceania": "As in the paper, the first Remote Oceanians are represented by the Ami of Taiwan, who share the ancestry of the Lapita genomes of Vanuatu and Tonga (about 3,000-2,500 years ago); both sources are present-day populations.",
-      "siberia": "The paper tries every mixture of two to four sources and keeps the one that fits each people best; here the three that weigh most in present-day peoples of Siberia and Mongolia are used: the Neolithic people of Devil's Gate (Primorye) and the Afanasievo herders (Altai), with which the paper explains Buryat, Yakut, Evenki and Altaians, and the Palaeo-Siberian of the Kolyma, which it adds for the Koryak (together with an ancient North American who is not here)."
+      "siberia": "The paper tries every mixture of two to four sources and keeps the one that fits each people best; here the three that weigh most in present-day peoples of Siberia and Mongolia are used: the Neolithic people of Devil's Gate (Primorye) and the Afanasievo herders (Altai), with which the paper explains Buryat, Yakut, Evenki and Altaians, and the Palaeo-Siberian of the Kolyma, which it adds for the Koryak (together with an ancient North American who is not here).",
+      "world": "It puts in one bag the distinct sources of the 11 published models (hunter-gatherers, first farmers and steppe herders of Europe; those of Asia, Africa, the Americas and Oceania; and the present-day groups that the models of the Americas, southern Africa and Oceania use) and tries by rotation (Harney et al. 2021) the combinations of two to four of the 16 that look most like you. The other candidates and ten fixed deep populations (Mbuti, Ust’-Ishim, Kostenki 14, MA1, Tianyuan, Yana, the Ancient Beringian USR1, the Caucasus hunter-gatherers, the Natufians and the Denisovan) serve as references to reject the wrong mixtures. It does not come from one paper: each source cites its own. As in the published models, the level comes only from the fit (p)."
     },
     "coverage_models": "The mixture models depend on ancient DNA of their sources and on a paper that has tested them: there are models for Europe, the Middle East, eastern and southern Africa, South, East and Southeast Asia, Siberia, the Americas and Oceania, but not for North Africa, West and Central Africa, the Caucasus or Iran and Central Asia.",
     "coverage_model_missing": "The model of {{model}} could not be computed: one of its sources is missing from the installed version of the AADR.",
     "coverage_model_unfitted": "The model of {{model}} could not be computed: your file has too few positions in common with its groups.",
-    "model_of_yours": "Chosen by the program: the model published for your region according to your Ancestry ({{region}}).",
     "peoples": {
       "tab": "Peoples of history",
-      "note_short": "These peoples are very alike: the percentages are approximate, and looking like a people is not descending from it.",
-      "note": "The peoples of one part of the world share almost all their ancestry (the Iberians, the Gauls and the Britons came from the same Bronze Age farmers and herders), so telling them apart with the DNA of a single person is hard: each percentage has its margin of error («±») and other mixtures may fit almost as well. And getting 20 % of a people does not mean that a fifth of your ancestors belonged to it: it means your DNA is better explained with that people than without it.",
       "old_report": "This analysis was saved before this tab existed. Press «Analyse» to see your peoples of history.",
-      "no_area": "No mixture of peoples of history could be computed with your file (see the coverage section).",
-      "area_shown": "Showing the peoples of {{area}}, the part of the world of your ancestry (or the one that fits your DNA best).",
       "unfitted": "The mixture of peoples of {{area}} could not be computed with your file (see the coverage section).",
       "unfitted_short": "no result",
       "card_title": "Peoples of history: {{area}}",
@@ -4208,9 +4207,37 @@
         "east_africa": "Eastern Africa",
         "southern_africa": "Southern Africa",
         "americas": "The Americas",
-        "oceania": "Oceania"
-      }
-    }
+        "oceania": "Oceania",
+        "world": "World (all the peoples)"
+      },
+      "zone_label": "Area",
+      "world_old_report": "This analysis was saved before the world mixture of peoples existed. Press “Analyse again” to get it, or choose an area in the list.",
+      "card_sub_world": "Method: {{paper}} · {{snps}} positions",
+      "candidates_world": "Peoples preselected for looking like you, out of the {{pool}} with enough people in the AADR: {{list}}.",
+      "method_world": "Calculation: rotating qpAdm (Harney et al. 2021). Of the {{pool}} peoples with enough people in the AADR, the {{cand}} that look most like you are chosen; {{tried}} mixtures of one to three peoples are tried (four only if none fits) and, in each one, the peoples left out join the {{count}} fixed deep populations ({{right}}) and serve to reject the wrong mixtures. The simplest mixture that is not rejected is kept (p ≥ 0.01, all the percentages between 0 and 100 and each people at least 5 %) and, among those of the same size, the one with the highest p. The margin of error comes from repeating the calculation leaving out one of the {{blocks}} pieces of the genome at a time.",
+      "coverage_world": "World mixture of peoples: the {{cand}} that look most like you are tried, out of the {{pool}} with enough people."
+    },
+    "note_short": "Looking alike is not descending, and the percentages are approximate.",
+    "note": "Looking alike is not descending. An ancient person or people who looks like you shares ancestors with you; that does not make them your ancestor: almost nobody from thousands of years ago has known descendants, and the one who looks like you may be a distant relative of your real ancestors. And the AADR only has the people who have been studied, not everyone who lived.\n\nThe percentages are approximate. The models are simplifications, and the peoples of one part of the world share almost all their ancestry (the Iberians, the Gauls and the Britons came from the same Bronze Age farmers and herders), so telling them apart with the DNA of one person is hard: every percentage carries its margin of error (“±”) and other mixtures may fit almost as well. 20 % of a people means that your DNA is better explained with that people than without it.",
+    "world_badge": "Made by the program",
+    "world_note_short": "Not a published model: the program puts together those of the papers.",
+    "world_sub": "Method: {{paper}} · {{snps}} positions",
+    "world_source_paper": "Paper of the source: {{papers}}.",
+    "world_limits": "It is an approximation: it is applied to a single person with the positions your file reads, so the margin of error is larger, and some groups are so alike that several mixtures fit almost equally well. The present-day sources (Europeans, Yoruba, Mende, Ami, Papuans) absorb people of their own population. The Indigenous Caribbeans are the only Indigenous source from the Americas and are marked “with doubts”: with ancestry from Mexico or the Andes, it is only approximate.",
+    "world_alternatives_one": "{{count}} more mixture with the same number of sources also fits:",
+    "world_alternatives_other": "{{count}} more mixtures with the same number of sources also fit (the best ones):",
+    "world_candidates": "Sources preselected for looking like you, out of the {{pool}} of the published models that are in the AADR: {{list}}.",
+    "world_missing": "Left out because they are not in the installed version of the AADR: {{list}}.",
+    "world_method": "Calculation: rotating qpAdm (Harney et al. 2021). {{tried}} combinations of one to three sources are tried (four only if none fits); in each one, the candidates that are left out join the {{count}} fixed deep populations ({{fixed}}) and serve to reject the wrong mixtures. The simplest mixture that is not rejected is kept (p ≥ 0.01, all the percentages between 0 and 100 and each part at least 5 %) and, among those of the same size, the one with the highest p. The margin of error comes from repeating the calculation leaving out one of the {{blocks}} pieces of the genome at a time.",
+    "world_old_report": "This analysis was saved before the world model existed. Press “Analyse again” to get it, or choose a published model in the list.",
+    "world_papers": "The program’s world model: rotating qpAdm ({{paper}}, doi:{{doi}}), with the sources of the models below.",
+    "coverage_world": "World model: {{pool}} of the {{total}} sources of the published models are in the installed AADR; the {{cand}} that look most like you are tried.",
+    "tip_model_world": "It puts together the sources of the 11 published models and tries them by rotation (Harney et al. 2021). The program makes it: it is not a published model.",
+    "tip_model_regional": "The published model for this part of the world ({{paper}}).",
+    "tip_zone_world": "It tries the peoples of history of the whole world at once and keeps those that look most like you, by rotation (Harney et al. 2021).",
+    "tip_zone_regional": "The peoples of this part of the world, with the reference populations of the published model of the region ({{paper}}).",
+    "tip_not_yours": "If it is not your region according to your Ancestry, it is normal that it does not fit your DNA.",
+    "choice_yours": "your region"
   },
   "base_role_haplo": {
     "phylotree": "the mitochondrial tree: your branch and the markers for and against each one.",

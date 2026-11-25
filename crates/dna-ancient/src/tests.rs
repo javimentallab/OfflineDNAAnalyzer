@@ -213,6 +213,18 @@ fn closest_people_and_models() {
     assert!(peoples.fits.iter().all(|f| f.parts.is_empty() && f.reasons == ["missing_sources"]));
     assert!(peoples.peoples.iter().all(|p| p.used == 0 && p.area.is_empty()));
 
+    // The world models: no people of history here, so no world mixture of them. The world
+    // model of ancient sources has the sources of the bag this small AADR has (those of the
+    // European model, and two more groups that it uses as outgroups and CEU), and fits.
+    assert_eq!(peoples.world.as_ref().unwrap().reasons, ["missing_sources"]);
+    let w = rep.world.as_ref().expect("the world model");
+    assert_eq!(w.model.id, "world");
+    assert_eq!(w.pool[..3], ["whg", "anatolia_n", "steppe"]);
+    assert_eq!(w.missing.len() + w.pool.len(), 26);
+    assert!(w.papers.iter().any(|p| p.key == "whg" && p.model == "europe") && w.papers.iter().any(|p| p.key == "whg" && p.model == "europe_north_africa"));
+    assert!(!w.model.parts.is_empty() && w.model.p_value.unwrap() >= peoples::FITS, "{w:?}");
+    assert!(w.model.snps > 20_000 && w.tried > 0, "{w:?}");
+
     // An imputation keeps both alleles at the AADR positions.
     assert_eq!(imputation_sites(&store).len(), SNPS);
 }

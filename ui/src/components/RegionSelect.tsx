@@ -11,7 +11,7 @@ import { TipSelect, type TipOption } from "@/components/TipSelect";
 export type RegionChoice = (typeof WORLD_REGIONS)[number]["id"] | "world";
 
 /// Names of the Ancestry references, as its tabs show them (proper names, the same in every language).
-const REFERENCE_NAMES: Record<string, string> = { sgdp: "SGDP", hgdp: "HGDP", imputation_panel: "1000 Genomes", aadr_ho: "AADR Human Origins" };
+export const REFERENCE_NAMES: Record<string, string> = { sgdp: "SGDP", hgdp: "HGDP", imputation_panel: "1000 Genomes", aadr_ho: "AADR Human Origins" };
 
 /// The reference region: the whole world until you choose one (never your Ancestry region on
 /// its own). The choice is kept in the app state (the same for every page, and saved with the

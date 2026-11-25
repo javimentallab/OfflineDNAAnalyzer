@@ -1,0 +1,133 @@
+// The world models of Ancient populations (see crates/dna-ancient/src/world_model.rs) and the
+// selector that chooses what is shown: the model of the whole world (the program's own
+// combination of the 11 published models, rotating them with qpAdm) or one of the published
+// ones; in the peoples of history, the whole world or one part of it. The world one is the
+// default, always; the region from Ancestry only marks its option «· tu región».
+// Every option explains itself in a tip (the explanation is not a grey line on the page).
+import * as React from "react";
+import { useTranslation } from "react-i18next";
+import { openUrl } from "@tauri-apps/plugin-opener";
+import { ExternalLink } from "lucide-react";
+import type { AncientPeopleShare, AncientWorldModel } from "@/lib/api";
+import type { ReferenceRegion } from "@/lib/worldRegions";
+import { formatPercent } from "@/lib/utils";
+import { Button, Tip } from "@/components/ui";
+import { TipSelect, type TipOption } from "@/components/TipSelect";
+import { REFERENCE_NAMES } from "@/components/RegionSelect";
+
+/// The choice that is the whole world (also the id of the world model).
+export const WORLD = "world";
+
+type T = (k: string, o?: Record<string, unknown>) => string;
+
+/// What a choice means, for its tip in the list and on the name in the card: the world one
+/// combines the 11 published models (or all the peoples); a regional one is the published model
+/// (or the peoples) of its part of the world and, if that is not your region from Ancestry,
+/// it is normal that it does not fit you.
+export function choiceTip(t: T, lng: string, o: { kind: "model" | "zone"; world: boolean; paper: string; regions: string[]; auto: ReferenceRegion | null }): string {
+  if (o.world) return t(`ancient.tip_${o.kind}_world`);
+  const base = t(`ancient.tip_${o.kind}_regional`, { paper: o.paper });
+  if (o.auto && o.regions.includes(o.auto.region)) {
+    const yours = t("world_region.from_ancestry", {
+      region: t(`world_region.${o.auto.region}`),
+      share: formatPercent(o.auto.share, lng, 0),
+      reference: REFERENCE_NAMES[o.auto.reference] ?? o.auto.reference,
+    });
+    return `${yours} ${base}`;
+  }
+  return `${base} ${t("ancient.tip_not_yours")}`;
+}
+
+/// One option of the list: its name, marked when it is the one of your region.
+export function choiceOption(t: T, lng: string, o: { kind: "model" | "zone"; value: string; name: string; paper: string; regions: string[]; auto: ReferenceRegion | null }): TipOption {
+  const world = o.value === WORLD;
+  const yours = !world && !!o.auto && o.regions.includes(o.auto.region);
+  return {
+    value: o.value,
+    label: `${o.name}${yours ? ` · ${t("ancient.choice_yours")}` : ""}`,
+    tip: choiceTip(t, lng, { kind: o.kind, world, paper: o.paper, regions: o.regions, auto: o.auto }),
+  };
+}
+
+/// «Modelo»: a drop-down list with the explanation of each option as a tip.
+export function ChoiceSelect({ label, value, options, onChange }: { label: string; value: string; options: TipOption[]; onChange: (v: string) => void }) {
+  const id = React.useId();
+  return (
+    <div className="no-print flex flex-wrap items-center gap-2">
+      <label htmlFor={id} className="text-sm font-medium">
+        {label}
+      </label>
+      <TipSelect id={id} value={value} options={options} onChange={onChange} />
+    </div>
+  );
+}
+
+/// The name of the model or the zone in its card, with the same explanation on hover.
+export function ChoiceTitle({ tip, children }: { tip: string; children: React.ReactNode }) {
+  return (
+    <Tip text={tip}>
+      <span className="underline decoration-dotted underline-offset-4">{children}</span>
+    </Tip>
+  );
+}
+
+/// The paper of each source of the world model, as text: «Haak et al. 2015, Nature 522:207–211
+/// (doi:10.1038/nature14317)».
+export function sourcePapers(w: AncientWorldModel, key: string): { paper: string; doi: string }[] {
+  const seen = new Set<string>();
+  return w.papers
+    .filter((p) => p.key === key)
+    .filter((p) => (seen.has(p.doi) ? false : (seen.add(p.doi), true)))
+    .map((p) => ({ paper: p.paper, doi: p.doi }));
+}
+
+function list(items: string[], lng: string): string {
+  try {
+    return new Intl.ListFormat(lng, { type: "conjunction" }).format(items);
+  } catch {
+    return items.join(", ");
+  }
+}
+
+/// What only the world model has: the other mixtures that also fit, how the candidates were
+/// chosen, how it was calculated, and the paper of the method.
+export function WorldExtras({ w }: { w: AncientWorldModel }) {
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
+  const name = (k: string) => t(`ancient.component.${k}`);
+  const mix = (parts: AncientPeopleShare[]) => list(parts.map((p) => `${formatPercent(p.share, lng, 0)} ${name(p.key)}`), lng);
+  const pValue = (p: number) =>
+    p < 1e-4 ? `p < ${new Intl.NumberFormat(lng, { maximumFractionDigits: 4 }).format(0.0001)}` : `p = ${new Intl.NumberFormat(lng, { maximumSignificantDigits: 2 }).format(p)}`;
+  return (
+    <>
+      {w.alternatives.length > 0 && (
+        <div className="space-y-0.5 text-xs">
+          <p className="font-medium">{t("ancient.world_alternatives", { count: w.fitting - 1 })}</p>
+          <ul className="list-disc pl-5 text-muted-foreground">
+            {w.alternatives.map((a, i) => (
+              <li key={i}>
+                {mix(a.parts)} ({pValue(a.p_value)})
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <p className="text-xs text-muted-foreground">
+        {t("ancient.world_candidates", { pool: w.pool.length, list: list(w.candidates.map(name), lng) })}
+        {w.missing.length > 0 && ` ${t("ancient.world_missing", { list: list(w.missing.map(name), lng) })}`}
+      </p>
+      <p className="text-xs text-muted-foreground">
+        {t("ancient.world_method", {
+          tried: new Intl.NumberFormat(lng).format(w.tried),
+          blocks: new Intl.NumberFormat(lng).format(w.blocks),
+          count: w.fixed.length,
+          fixed: w.fixed.join("; "),
+        })}
+      </p>
+      <Button variant="link" size="sm" className="no-print h-auto px-0" onClick={() => void openUrl(`https://doi.org/${w.doi}`)}>
+        <ExternalLink /> {t("ancient.peoples.open_method")}
+      </Button>
+      <p className="print-only text-xs">https://doi.org/{w.doi}</p>
+    </>
+  );
+}

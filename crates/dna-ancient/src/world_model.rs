@@ -133,6 +133,8 @@ pub struct WorldModel {
     pub candidates: Vec<String>,
     /// Sources of the bag missing from the installed AADR.
     pub missing: Vec<String>,
+    /// The fixed outgroups (AADR labels, one per group), on the right of every model.
+    pub fixed: Vec<String>,
     /// Models tried, and of them those of the size kept that fit.
     pub tried: u32,
     pub fitting: u32,
@@ -280,6 +282,7 @@ pub fn fit_sources(aadr: &Aadr, calls: &Calls, model_group: &ModelGroup<'_>, can
         pool: pool.iter().map(|i| i.key.to_string()).collect(),
         candidates: Vec::new(),
         missing: all_keys.iter().filter(|k| !pool.iter().any(|i| i.key == k.as_str())).cloned().collect(),
+        fixed: fixed.iter().map(|i| source_group(aadr, i.key, i.labels, i.who).groups.join(" + ")).collect(),
         tried: 0,
         fitting: 0,
         alternatives: Vec::new(),
