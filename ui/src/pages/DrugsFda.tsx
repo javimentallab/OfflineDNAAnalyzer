@@ -90,6 +90,7 @@ export function FdaCard({ f, url }: { f: FdaFinding; url?: string }) {
     <ResultCard
       title={cap(f.drug)}
       genes={f.genes}
+      lowered={{ from: f.source_level, to: f.reliability }}
       badges={
         <>
           <ReliabilityBadge r={f.reliability} />

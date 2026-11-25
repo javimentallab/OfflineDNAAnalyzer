@@ -40,6 +40,10 @@ pub struct ClinPgxFinding {
     pub url: String,
     pub population: Option<String>,
     pub reliability: Reliability,
+    /// The database's own level, only when the reading of your file lowered it (the card
+    /// warns that the result is less reliable because the file cannot be read well).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<Reliability>,
     pub imputed: bool,
 }
 
@@ -238,6 +242,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Cli
             reliability = Reliability::Poor;
         }
         let split = |s: &str| s.split(';').map(|x| x.trim()).filter(|x| !x.is_empty()).map(|x| tr_word(&trs, x)).collect::<Vec<_>>();
+        let source_level = Some(level_reliability(&level)).filter(|s| *s != reliability);
         out.push(ClinPgxFinding {
             id,
             gene,
@@ -252,6 +257,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Cli
             url,
             population: Some(population).filter(|p| !p.is_empty()),
             reliability,
+            source_level,
             imputed,
         });
     }

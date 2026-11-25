@@ -420,6 +420,7 @@ mod tests {
             inheritance: vec![if moi == "male" { "XL".into() } else { moi.into() }],
             interpretation: Interpretation::Carrier,
             reliability: rel,
+            source_level: None,
             reasons: vec![],
             lifted_from: None,
         }

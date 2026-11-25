@@ -121,6 +121,10 @@ pub struct Finding {
     pub inheritance: Vec<String>,
     pub interpretation: Interpretation,
     pub reliability: Reliability,
+    /// The database's own level, only when the reading of your file lowered it (the card
+    /// warns that the result is less reliable because the file cannot be read well).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<Reliability>,
     pub reasons: Vec<Reason>,
     /// Taken from the ClinVar file of the other build (`GRCh38` or `GRCh37`), moved to
     /// this one: ClinVar's file for this build does not have it.
@@ -377,19 +381,26 @@ pub fn match_rows(
         if v.imputed.is_some() {
             reasons.push(Reason::Imputed);
         }
-        let reliability = if reasons
-            .iter()
-            .any(|r| matches!(r, Reason::ChipRare | Reason::ChipIndel | Reason::NoReviewCriteria | Reason::Imputed))
-        {
+        // ClinVar's own level (its review) and what the reading of your file is worth: the
+        // result keeps the worse, and the card warns when the reading lowered it.
+        let source = if reasons.iter().any(|r| matches!(r, Reason::NoReviewCriteria)) {
             Reliability::Poor
-        } else if reasons.iter().any(|r| {
-            matches!(r, Reason::SingleSubmitter | Reason::ConflictingClassifications | Reason::StrandFlipped)
-        }) || (chip && category.is_disease() && row.af.is_none_or(|f| f < 0.001))
+        } else if reasons.iter().any(|r| matches!(r, Reason::SingleSubmitter | Reason::ConflictingClassifications)) {
+            Reliability::Fair
+        } else {
+            Reliability::Good
+        };
+        let read = if reasons.iter().any(|r| matches!(r, Reason::ChipRare | Reason::ChipIndel | Reason::Imputed)) {
+            Reliability::Poor
+        } else if reasons.iter().any(|r| matches!(r, Reason::StrandFlipped))
+            || (chip && category.is_disease() && row.af.is_none_or(|f| f < 0.001))
         {
             Reliability::Fair
         } else {
             Reliability::Good
         };
+        let reliability = if rank(read) > rank(source) { read } else { source };
+        let source_level = (reliability != source).then_some(source);
         let inheritance: Vec<String> = {
             let mut m: Vec<String> = genes.iter().flat_map(|x| inh.by_gene.get(x).cloned().unwrap_or_default()).collect();
             m.sort();
@@ -445,6 +456,7 @@ pub fn match_rows(
             inheritance,
             interpretation,
             reliability,
+            source_level,
             reasons,
             lifted_from: row.lifted_from,
         });

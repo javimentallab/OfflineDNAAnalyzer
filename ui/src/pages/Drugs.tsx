@@ -579,6 +579,7 @@ function DpwgCard({ f }: { f: DpwgFinding }) {
     <ResultCard
       title={cap(f.drug)}
       genes={[f.gene]}
+      lowered={{ from: f.source_level, to: f.reliability }}
       badges={
         <>
           <ReliabilityBadge r={f.reliability} />
@@ -624,6 +625,7 @@ function ClinPgxCard({ f }: { f: ClinPgxFinding }) {
     <ResultCard
       title={f.drugs.map(cap).join(", ")}
       genes={genesOf(f.gene)}
+      lowered={{ from: f.source_level, to: f.reliability }}
       badges={
         <>
           <ReliabilityBadge r={f.reliability} />
@@ -667,6 +669,7 @@ function RecommendationCard({ r, calls }: { r: DrugRecommendation; calls: GeneCa
     <ResultCard
       title={r.drug.charAt(0).toUpperCase() + r.drug.slice(1)}
       genes={r.genes}
+      lowered={{ from: r.source_level, to: r.reliability }}
       badges={
         <>
           <ReliabilityBadge r={r.reliability} />

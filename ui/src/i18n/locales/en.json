@@ -271,7 +271,8 @@
     "fair": "Some doubt",
     "poor": "Unreliable",
     "none": "Unrated",
-    "none_help": "No database classifies this result, so it is not marked Reliable, Some doubt or Unreliable."
+    "none_help": "No database classifies this result, so it is not marked Reliable, Some doubt or Unreliable.",
+    "lowered": "Your file cannot be read well here, because of the file itself or for another reason, so the result becomes less reliable: the database rates it “{{from}}” and here it goes down to “{{to}}”."
   },
   "category": {
     "pathogenic": "Pathogenic",

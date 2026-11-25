@@ -248,6 +248,8 @@ export interface Finding {
   inheritance: string[];
   interpretation: Interpretation;
   reliability: Reliability;
+  /** The database's level, only when the reading of your file lowered it (the card warns). */
+  source_level?: Reliability;
   reasons: Reason[];
   /** Taken from the ClinVar file of the other build ("GRCh38" or "GRCh37"). */
   lifted_from?: string;
@@ -259,6 +261,8 @@ export interface ClassicResult {
   result: string;
   copies: number | null;
   reliability: Level;
+  /** The database's level, only when the reading of your file lowered it (the card warns). */
+  source_level?: Reliability;
   observed: { rsid: number; genotype: string }[];
   missing: number[];
   clinvar: ClinVarRef[];
@@ -458,6 +462,8 @@ export interface DrugRecommendation {
   guideline: string | null;
   guideline_url: string | null;
   reliability: Level;
+  /** The database's level, only when the reading of your file lowered it (the card warns). */
+  source_level?: Reliability;
 }
 
 export interface ClinPgxFinding {
@@ -474,6 +480,8 @@ export interface ClinPgxFinding {
   url: string;
   population: string | null;
   reliability: Reliability;
+  /** The database's level, only when the reading of your file lowered it (the card warns). */
+  source_level?: Reliability;
   imputed: boolean;
 }
 
@@ -492,6 +500,8 @@ export interface DpwgFinding {
   action: boolean;
   url: string;
   reliability: Level;
+  /** The database's level, only when the reading of your file lowered it (the card warns). */
+  source_level?: Reliability;
 }
 
 /** CYP2D6 as the reads of a BAM or CRAM show it. */
@@ -563,6 +573,8 @@ export interface FdaFinding {
   description: string;
   readings: FdaReading[];
   reliability: Reliability;
+  /** The database's level, only when the reading of your file lowered it (the card warns). */
+  source_level?: Reliability;
   imputed: boolean;
   translated?: boolean;
 }
@@ -622,6 +634,8 @@ export interface Prediction {
   inheritance: string[];
   interpretation: Interpretation;
   reliability: Level;
+  /** The database's level, only when the reading of your file lowered it (the card warns). */
+  source_level?: Reliability;
   reasons: Reason[];
   allele_frequency: number | null;
   frequency_source: string | null;

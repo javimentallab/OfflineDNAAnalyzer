@@ -486,6 +486,7 @@ export function FindingCard({ f }: { f: Finding }) {
       title={f.genes.join(", ") || "—"}
       genes={f.genes}
       mono
+      lowered={{ from: f.source_level, to: f.reliability }}
       badges={
         <>
           {f.acmg && (
@@ -546,6 +547,7 @@ function ClassicCard({ c }: { c: ClassicResult }) {
     <ResultCard
       title={t(`classic.${c.id}.title`)}
       genes={c.gene.split("/")}
+      lowered={{ from: c.source_level, to: c.reliability }}
       badges={
         <>
           <span className="font-mono text-xs text-muted-foreground">{c.gene}</span>
@@ -579,6 +581,7 @@ function PredictionCard({ p }: { p: Prediction }) {
       title={p.genes.join(", ")}
       genes={p.genes}
       mono
+      lowered={{ from: p.source_level, to: p.reliability }}
       badges={
         <>
           <ReliabilityBadge r={p.reliability} />

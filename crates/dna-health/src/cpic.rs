@@ -106,6 +106,10 @@ pub struct DrugRecommendation {
     /// fiable), lowered to the least reliable of the gene readings it rests on (decided by the
     /// author, 25-nov); `None` for "No Recommendation" or none given.
     pub reliability: Option<Reliability>,
+    /// The database's own level, only when the reading of your file lowered it (the card
+    /// warns that the result is less reliable because the file cannot be read well).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<Reliability>,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -492,6 +496,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             .map(|o| o.iter().filter(|(_, v)| v.as_str().is_some_and(|x| !x.is_empty() && x != "n/a")).map(|(k, v)| (k.clone(), tr(&trs, v.as_str().unwrap_or_default()))).collect())
             .unwrap_or_default();
         let gid = i(r, "guidelineid");
+        let strength = strength_level(&s(r, "classification").unwrap_or_default());
         out.push(DrugRecommendation {
             drug: s(r, "drugid").and_then(|d| drug_name.get(&d).cloned()).map(|d| tr(&trs, &d)).unwrap_or_default(),
             genes: key.keys().cloned().collect(),
@@ -503,7 +508,8 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             comments: s(r, "comments").filter(|c| c != "n/a").map(|c| tr(&trs, &c)),
             guideline: gid.and_then(|g| guideline.get(&g).map(|x| x.0.clone())),
             guideline_url: gid.and_then(|g| guideline.get(&g).map(|x| x.1.clone())).filter(|u| !u.is_empty()),
-            reliability: strength_level(&s(r, "classification").unwrap_or_default()).map(|st| worse(st, worst)),
+            reliability: strength.map(|st| worse(st, worst)),
+            source_level: strength.filter(|st| worse(*st, worst) != *st),
         });
     }
     out.sort_by(|a, b| (&a.drug, &a.population).cmp(&(&b.drug, &b.population)));

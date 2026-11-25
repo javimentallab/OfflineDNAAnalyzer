@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import i18n from "@/i18n";
 import { openUrl } from "@tauri-apps/plugin-opener";
-import { ExternalLink, Star } from "lucide-react";
+import { ExternalLink, Star, TriangleAlert } from "lucide-react";
 import type { ConditionName, Level, Reliability } from "@/lib/api";
 import { formatPercent } from "@/lib/utils";
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
@@ -138,6 +138,19 @@ export function AlsoIn({ genes, current }: { genes: string[]; current: string })
   );
 }
 
+/** Warning of a card whose level the reading of the file lowered (decided by the author,
+ *  25-nov: the level is the database's, lowered when the file cannot be read well, and said). */
+export function LoweredNotice({ from, to }: { from?: Reliability | null; to: Level }) {
+  const { t } = useTranslation();
+  if (!from || !to || from === to) return null;
+  return (
+    <p className="flex items-start gap-1.5 rounded-md border border-amber-500/50 bg-amber-500/10 px-2 py-1.5 text-xs">
+      <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-amber-600" />
+      <span>{t("reliability.lowered", { from: t(`reliability.${from}`), to: t(`reliability.${to}`) })}</span>
+    </p>
+  );
+}
+
 export function ResultCard({
   title,
   genes,
@@ -149,7 +162,10 @@ export function ResultCard({
   details,
   clinvarIds = [],
   printLoose = false,
+  lowered,
 }: {
+  /** The database's level and the result's: when the reading of the file lowered it, the card warns. */
+  lowered?: { from?: Reliability | null; to: Level };
   /** Long card (chart, tables): on paper it may continue on the next page instead of leaving
    *  half a page blank; its header and its chart stay whole. */
   printLoose?: boolean;
@@ -190,6 +206,7 @@ export function ResultCard({
       </CardHeader>
       <CardContent className="space-y-2 text-sm">
         <p className="font-medium">{headline}</p>
+        {lowered && <LoweredNotice from={lowered.from} to={lowered.to} />}
         {rows.map((r, i) => (
           <dl key={i} className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs sm:grid-cols-4">
             <div>

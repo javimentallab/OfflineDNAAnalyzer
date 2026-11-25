@@ -41,6 +41,10 @@ pub struct FdaFinding {
     pub description: String,
     pub readings: Vec<FdaReading>,
     pub reliability: Reliability,
+    /// The database's own level, only when the reading of your file lowered it (the card
+    /// warns that the result is less reliable because the file cannot be read well).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<Reliability>,
     pub imputed: bool,
     /// The texts come from the program's automatic translation, not from the FDA.
     pub translated: bool,
@@ -376,6 +380,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Fda
             description: text,
             readings: hit_readings,
             reliability: rel,
+            source_level: Some(section_reliability(*section)).filter(|s| *s != rel),
             imputed,
         });
     }

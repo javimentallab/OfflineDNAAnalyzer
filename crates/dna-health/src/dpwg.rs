@@ -35,6 +35,10 @@ pub struct DpwgFinding {
     /// DPWG's own level of evidence (older tables), see `evidence_level`; `None` when the
     /// row has none. Lowered to Poco fiable when your reading is (deduced).
     pub reliability: Option<Reliability>,
+    /// The database's own level, only when the reading of your file lowered it (the card
+    /// warns that the result is less reliable because the file cannot be read well).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<Reliability>,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -280,7 +284,9 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
             continue;
         }
         for (row, yours, read, _) in matched {
-            let reliability = evidence_level(&row.evidence).map(|e| if read == Reliability::Poor { Reliability::Poor } else { e });
+            let evidence = evidence_level(&row.evidence);
+            let reliability = evidence.map(|e| if read == Reliability::Poor { Reliability::Poor } else { e });
+            let source_level = evidence.filter(|e| Some(*e) != reliability);
             let rec = row.recommendation.trim_start().to_lowercase();
             let action = !(rec.starts_with("no action") || rec.starts_with("none") || rec.is_empty());
             let phenotype = if specific_geno(&row.label, &gene) { None } else { call.and_then(|c| c.phenotype.clone()) };
@@ -300,6 +306,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
                 action,
                 url: url.clone(),
                 reliability,
+                source_level,
             });
         }
     }

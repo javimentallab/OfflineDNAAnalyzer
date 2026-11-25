@@ -65,6 +65,10 @@ pub struct ClassicResult {
     /// `reading` (decided by the author, 25-nov); `None` when ClinVar has none of them. Set by
     /// `crate::analyse` once the ClinVar entries are known.
     pub reliability: Option<Reliability>,
+    /// The database's own level, only when the reading of your file lowered it (the card
+    /// warns that the result is less reliable because the file cannot be read well).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<Reliability>,
     /// What the reading of the file is worth (unreadable or ambiguous APOE, HLA tag SNPs, ABO).
     #[serde(skip)]
     pub reading: Reliability,
@@ -163,6 +167,7 @@ pub fn analyse(g: &Genome) -> Vec<ClassicResult> {
             result: "not_tested".into(),
             copies: None,
             reliability: None,
+            source_level: None,
             reading: Reliability::Good,
             observed: vec![],
             missing: vec![],
@@ -199,6 +204,7 @@ fn apoe(g: &Genome) -> ClassicResult {
         result: "not_tested".into(),
         copies: None,
         reliability: None,
+        source_level: None,
         reading: Reliability::Good,
         observed: vec![],
         missing: vec![],
@@ -241,6 +247,7 @@ fn abo(g: &Genome) -> ClassicResult {
         result: c.result.into(),
         copies: None,
         reliability: None,
+        source_level: None,
         reading: c.reliability,
         observed: c.observed(),
         missing: c.missing,

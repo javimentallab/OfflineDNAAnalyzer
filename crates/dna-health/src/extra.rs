@@ -161,6 +161,10 @@ pub struct Prediction {
     pub interpretation: Interpretation,
     /// AlphaMissense: Con dudas (or Poco fiable by the reading). CADD: `None`, it has no classes.
     pub reliability: Option<Reliability>,
+    /// The database's own level, only when the reading of your file lowered it (the card
+    /// warns that the result is less reliable because the file cannot be read well).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<Reliability>,
     pub reasons: Vec<Reason>,
     pub allele_frequency: Option<f32>,
     pub frequency_source: Option<String>,
@@ -331,6 +335,7 @@ pub fn predictions(
                 Predictor::AlphaMissense => Some(Reliability::Fair),
                 Predictor::Cadd => None,
             };
+            let source_level = (matches!(source, Predictor::AlphaMissense) && reliability == Some(Reliability::Poor)).then_some(Reliability::Fair);
             let curations: Vec<(&String, &Curation)> =
                 gene_list.iter().flat_map(|gn| inh.curations.get(gn).into_iter().flatten().map(move |c| (gn, c))).collect();
             let gene_validity: Vec<GeneDisease> = curations
@@ -371,6 +376,7 @@ pub fn predictions(
                 inheritance,
                 interpretation,
                 reliability,
+                source_level,
                 reasons,
                 allele_frequency: freq.map(|f| f.0),
                 frequency_source: freq.map(|f| f.1.to_string()),
