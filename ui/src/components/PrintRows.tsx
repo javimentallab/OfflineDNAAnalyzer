@@ -23,7 +23,7 @@ export function PrintRows({ title, headers, rows, all = false }: { title?: strin
         <thead>
           <tr className="border-b text-left">
             {headers.map((h, j) => (
-              // The first column (a gene, a name) as narrow as its text: it took half the page.
+              // The first column (genes, a name) as narrow as its longest word: it took half the page.
               <th key={h} className={j === 0 ? "w-px whitespace-nowrap py-0.5 pr-2 font-semibold" : "py-0.5 pr-2 font-semibold"}>
                 {h}
               </th>
@@ -34,7 +34,7 @@ export function PrintRows({ title, headers, rows, all = false }: { title?: strin
           {shown.map((r, i) => (
             <tr key={i} className="border-b border-border/50 align-top" style={{ breakInside: "avoid" }}>
               {r.map((c, j) => (
-                <td key={j} className={j === 0 ? "whitespace-nowrap py-0.5 pr-2" : "py-0.5 pr-2"}>
+                <td key={j} className="py-0.5 pr-2">
                   {c}
                 </td>
               ))}

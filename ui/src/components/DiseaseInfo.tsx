@@ -442,7 +442,7 @@ export function DiseaseInfoPrint({
                 r === "poor" ? (
                   // Unreliable: one line each (chosen by the user, 25-nov); the full card is on screen.
                   <>
-                    <p className="text-xs text-muted-foreground">{t("print.poor_rows")}</p>
+                    <p className="print-keep-next text-xs text-muted-foreground">{t("print.poor_rows")}</p>
                     <PrintRows
                       all
                       headers={[t("print.col_gene"), t("print.col_disease")]}
@@ -474,7 +474,7 @@ export function DiseaseInfoPrint({
                 r === "poor" ? (
                   // Unreliable: one line each (chosen by the user, 25-nov); the full card is on screen.
                   <>
-                    <p className="text-xs text-muted-foreground">{t("print.poor_rows")}</p>
+                    <p className="print-keep-next text-xs text-muted-foreground">{t("print.poor_rows")}</p>
                     <PrintRows
                       all
                       headers={[t("print.col_gene"), t("print.col_disease"), t("print.col_signs")]}

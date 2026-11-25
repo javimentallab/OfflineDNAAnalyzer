@@ -534,11 +534,12 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
                   // its unreliable results (a full card each made a PDF of 940 pages).
                   rel === "poor" && list.length > 0 ? (
                     <>
-                      <p className="text-xs text-muted-foreground">{t("print.poor_rows")}</p>
+                      <p className="print-keep-next text-xs text-muted-foreground">{t("print.poor_rows")}</p>
                       <PrintRows
                         all
                         headers={[t("print.col_gene"), t("print.col_variant"), t("print.col_genotype"), t("print.col_drugs"), t("drugs.evidence_col")]}
-                        rows={list.map((f) => [f.gene, f.variant, f.genotype || "—", f.drugs.join(", ") || "—", f.level])}
+                        // Genes come as «UGT1A1;UGT1A10;…»: with spaces they can wrap.
+                        rows={list.map((f) => [genesOf(f.gene).join(", "), f.variant, f.genotype || "—", f.drugs.join(", ") || "—", f.level])}
                       />
                     </>
                   ) : (
