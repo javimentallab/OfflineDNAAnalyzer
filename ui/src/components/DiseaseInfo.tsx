@@ -247,7 +247,8 @@ export function HpoCard({ g, level, r }: { g: HpoEntry; level: Reliability; r: H
       genes={genes}
       mono
       badges={<ReliabilityBadge r={level} />}
-      subtitle={diseases.map((x) => conditionLabel(x.d.name, t).text).join(" · ")}
+      // OMIM and Orphanet often name the same disease: once each in the subtitle.
+      subtitle={[...new Set(diseases.map((x) => conditionLabel(x.d.name, t).text))].join(" · ")}
       headline={t("hpo.headline", { count: total })}
       rows={[]}
       details={

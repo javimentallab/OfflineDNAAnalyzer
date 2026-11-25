@@ -835,7 +835,7 @@
     "aadr_haplogroups": "Personas antiguas de la AADR cuyo haplogrupo mitocondrial o del cromosoma Y comparte tu rama: dónde y cuándo vivieron, su época y su cultura, en el globo y en tarjetas. Cuanto más abajo en el árbol está la rama que compartís, más fiable.",
     "kg_haplogroups": "En qué poblaciones de hoy aparece tu haplogrupo: las personas de 1000 Genomes en tu misma rama, en una rama vecina o que solo comparten tu rama principal, con su frecuencia en cada población y en el globo.",
     "estonian_biocentre": "Tu mezcla por países y regiones con los pueblos del Estonian Biocentre añadidos, y las poblaciones más parecidas.",
-    "repeats": "Repeticiones cortas en tándem (STR) que, cuando se alargan por encima de cierto número de copias, se asocian a enfermedades. Solo con un genoma completo (BAM o CRAM). Los loci y sus rangos son los de STRchive.",
+    "repeats": "Repeticiones cortas en tándem (STR) que, cuando se alargan por encima de cierto número de copias, se asocian a enfermedades. Solo con un genoma completo (BAM o CRAM). Las repeticiones y sus rangos son los de STRchive.",
     "imgt_hla": "Los alelos HLA tipados con las lecturas de tu fichero: de cada gen, los dos alelos que mejor explican las lecturas, cuánto fiarse de ellos y qué significan para los fármacos que dependen del HLA (abacavir, carbamazepina, alopurinol…)."
   },
   "prediction": {
@@ -1197,7 +1197,7 @@
     },
     "repeat_expansion": {
       "title": "Expansión de una repetición",
-      "body": "En unas pocas decenas de genes, una repetición que pasa de cierto número de copias se asocia a una enfermedad (la enfermedad de Huntington, el síndrome X frágil, varias ataxias…). Las fuentes dan rangos: normal, intermedio y el rango de enfermedad. Los límites no son exactos y dependen del locus.\n\nLas lecturas de secuenciación tienen unas 150 letras; una repetición más larga no cabe en una lectura y su tamaño solo se puede estimar, con un margen amplio. Por eso un resultado así nunca es «Fiable» y nunca es un diagnóstico: los laboratorios lo confirman con pruebas específicas (PCR, Southern blot o lecturas largas).",
+      "body": "En unas pocas decenas de genes, una repetición que pasa de cierto número de copias se asocia a una enfermedad (la enfermedad de Huntington, el síndrome X frágil, varias ataxias…). Las fuentes dan rangos: normal, intermedio y el rango de enfermedad. Los límites no son exactos y cambian de una repetición a otra.\n\nLas lecturas de secuenciación tienen unas 150 letras; una repetición más larga no cabe en una lectura y su tamaño solo se puede estimar, con un margen amplio. Por eso un resultado así nunca es «Fiable» y nunca es un diagnóstico: los laboratorios lo confirman con pruebas específicas (PCR, Southern blot o lecturas largas).",
       "example": "«Unas 120 repeticiones, estimado (intervalo 95–160; puede ser mayor)»."
     },
     "premutation": {
@@ -4313,7 +4313,7 @@
   },
   "repeats": {
     "tab": "Repeticiones (STRchive)",
-    "base_role": "incluida en el programa: los loci de repeticiones, sus rangos y las fuentes de cada rango, para la pestaña Repeticiones (solo con un BAM o CRAM y solo si lo pides).",
+    "base_role": "incluida en el programa: las repeticiones, sus rangos y las fuentes de cada rango, para la pestaña Repeticiones (solo con un BAM o CRAM y solo si lo pides).",
     "warning_title": "Esto no es un diagnóstico",
     "warning": "Las repeticiones expandidas se asocian a enfermedades graves, y algunas no tienen tratamiento. Esta estimación sale de lecturas cortas de secuenciación y puede equivocarse, sobre todo en las repeticiones largas, que no caben en una lectura.\n\nUn resultado en un rango anómalo (intermedio, premutación o expansión) NO es un diagnóstico. Los laboratorios clínicos miden estas repeticiones con métodos específicos (PCR, PCR con cebador en la repetición, Southern blot o lecturas largas). Antes de sacar ninguna conclusión o de tomar ninguna decisión, consulta con un servicio de genética clínica y pide consejo genético.\n\nNo tienes por qué mirar estos resultados: el programa no los analiza ni los enseña si no lo pides.",
     "needs_sequencing": "Con un chip o un VCF no se puede: los chips no leen la longitud de las repeticiones y un VCF normal tampoco la trae. Hace falta un genoma completo en BAM o CRAM (con su índice).",
@@ -4372,7 +4372,7 @@
     "ranges_sources": "Fuentes que cita STRchive:",
     "reads": "Profundidad {{depth}}×; lecturas que abarcan la repetición: {{spanning}}; ancladas por un lado: {{flanking}}; dentro de la repetición: {{in_repeat}}; longitud de lectura {{length}}. Posición {{position}}, unidad {{motif}}; la referencia tiene {{reference}} repeticiones.",
     "counts": "Tamaños vistos (repeticiones×lecturas): {{list}}.",
-    "open_strchive": "Ver el locus en STRchive",
+    "open_strchive": "Ver la repetición en STRchive",
     "estimated": "estimado",
     "headline": "Repetición {{motif}}: {{sizes}}",
     "card_warning": "Hay un alelo fuera del rango normal. No es un diagnóstico: una medida con lecturas cortas puede equivocarse. Consulta con un servicio de genética clínica y pide consejo genético antes de sacar conclusiones; allí pueden confirmarlo con una prueba específica.",
