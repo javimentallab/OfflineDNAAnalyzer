@@ -66,6 +66,16 @@ pub fn fit(target: &[u8], block: &[u32], sources: &[&Pop], right: &[&Pop]) -> Op
     stats.solve()
 }
 
+/// The same fit from statistics already added up per jackknife block (positions in the block
+/// and the `m × k` sums of `(x - s_j)(r_0 - r_i)`, row `i`, column `j`): for the rotation of
+/// `peoples`, which computes them once for many models.
+pub fn fit_blocks(m: usize, k: usize, blocks: Vec<(f64, Vec<f64>)>) -> Option<Fit> {
+    if k == 0 || m < k || blocks.iter().any(|b| b.1.len() != m * k) {
+        return None;
+    }
+    F4::from_blocks(m, k, blocks)?.solve()
+}
+
 /// Positions that every group of the model has read: how many a model would use.
 pub fn usable(target: &[u8], groups: &[&Pop]) -> usize {
     (0..target.len()).filter(|&s| groups.iter().all(|p| p.alleles[s] > 0)).count()
@@ -114,6 +124,10 @@ impl F4 {
                 }
             }
         }
+        F4::from_blocks(m, k, blocks)
+    }
+
+    fn from_blocks(m: usize, k: usize, blocks: Vec<(f64, Vec<f64>)>) -> Option<F4> {
         // Blocks with very few positions add noise to the jackknife: merge them into the
         // previous one.
         let mut merged: Vec<(f64, Vec<f64>)> = Vec::with_capacity(blocks.len());
