@@ -10,6 +10,7 @@ import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard, levelKey, levelTab
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
+import { PrintRows } from "@/components/PrintRows";
 import { FindingCard } from "@/pages/Health";
 import { FdaCoverage, FdaPrint, FdaTab, fdaFilter } from "@/pages/DrugsFda";
 import { HlaPrint, HlaTab, ReadsCoverage, hlaFilter, hlaPhenotypeText } from "@/pages/DrugsReads";
@@ -529,7 +530,20 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
                 {sub(
                   t(`reliability.${rel}`),
                   list.length,
-                  list.map((f) => <ClinPgxCard key={f.id} f={f} />),
+                  // Thousands of level 3 and 4 annotations: one line each, as Health does with
+                  // its unreliable results (a full card each made a PDF of 940 pages).
+                  rel === "poor" && list.length > 0 ? (
+                    <>
+                      <p className="text-xs text-muted-foreground">{t("print.poor_rows")}</p>
+                      <PrintRows
+                        all
+                        headers={[t("print.col_gene"), t("print.col_variant"), t("print.col_genotype"), t("print.col_drugs"), t("drugs.evidence_col")]}
+                        rows={list.map((f) => [f.gene, f.variant, f.genotype || "—", f.drugs.join(", ") || "—", f.level])}
+                      />
+                    </>
+                  ) : (
+                    list.map((f) => <ClinPgxCard key={f.id} f={f} />)
+                  ),
                 )}
               </React.Fragment>
             );

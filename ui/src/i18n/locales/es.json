@@ -1362,6 +1362,7 @@
     "col_genotype": "Genotipo",
     "col_disease": "Enfermedad",
     "col_classification": "Clasificación",
+    "col_drugs": "Fármacos",
     "col_signs": "Signos y síntomas"
   },
   "analysis": {
