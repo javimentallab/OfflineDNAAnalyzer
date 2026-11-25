@@ -2,8 +2,9 @@
 
 En Poblaciones antiguas hay dos modelos hechos por el programa, no publicados, que juntan lo que la sección ya tenía:
 
-- **Modelo mundial de fuentes antiguas** (pestaña AADR): las fuentes de los 11 modelos publicados (sin los europeos actuales, CEU) y cuatro
-  fuentes indígenas antiguas de Mesoamérica y los Andes que añade el programa, todas a la vez.
+- **Modelo mundial de fuentes antiguas** (pestaña AADR): las fuentes de los 11 modelos publicados (sin los europeos actuales, CEU) y ocho
+  fuentes antiguas que añade el programa (cuatro indígenas de Mesoamérica y los Andes y cuatro del sur de Europa de la Edad del Hierro y de época
+  romana), todas a la vez.
 - **Pueblos de la historia, mundial** (pestaña «Pueblos de la historia»): los 81 pueblos de la Edad del Hierro a la Edad Media, todos a la vez
   (los que tienen al menos 5 personas útiles en la AADR instalada: 77 en la v66).
 
@@ -21,9 +22,9 @@ selector. El código está en `crates/dna-ancient/src/world_model.rs`; la rotaci
 4. Una sola fuente solo si no encaja ninguna mezcla, y se dice. Si no encaja nada, se enseña la que más se acerca, como Poco fiable.
 5. El nivel (Fiable / Con dudas / Poco fiable) sale solo del p: ≥ 0,05, de 0,01 a 0,05 y < 0,01. La imprecisión va como motivo.
 
-## Bolsa de fuentes (29)
+## Bolsa de fuentes (33)
 
-Las 25 fuentes distintas (por etiquetas AADR) de los 11 modelos de `models.rs`, sin CEU, y las 4 que añade el programa (más abajo):
+Las 25 fuentes distintas (por etiquetas AADR) de los 11 modelos de `models.rs`, sin CEU, y las 8 que añade el programa (más abajo):
 
 | Fuente | Modelos de los que viene |
 |---|---|
@@ -61,6 +62,8 @@ europeos («CEU 100 %»). El modelo publicado de América sigue con CEU, tal com
 
 ### Fuentes que añade el programa
 
+Cuatro indígenas de América (decididas el 25-nov) y cuatro del sur de Europa (añadidas después, al quitar CEU).
+
 No son fuente de ninguno de los 11 modelos. El Caribe de la Edad Cerámica era la única fuente indígena de América y representaba a toda la
 ascendencia indígena; se añaden grupos de la AADR instalada (v66.p1) con gente suficiente y buena cobertura, de artículos que los estudian
 (`EXTRA` en `world_model.rs`):
@@ -75,6 +78,25 @@ ascendencia indígena; se añaden grupos de la AADR instalada (v66.p1) con gente
 No hace falta ningún outgroup nuevo: el linaje profundo de los nativos americanos (USR1, MA1 y Yana) ya está entre los fijos, y la rotación
 manda a la derecha las fuentes indígenas que no entran en el modelo, que es lo que separa al Caribe de Mesoamérica y de los Andes. Los grupos
 de Posth et al. 2018 con muy poca gente (`Peru_8600BP`, 3 personas; Belice de 7.400 y 9.400 años, 2 cada uno) se dejaron fuera.
+
+Sur de Europa, de la Edad del Hierro y de época romana (como en Olalde et al. 2019 y Antonio et al. 2019). Sin un grupo actual europeo en la
+bolsa, quien tenía ascendencia de Iberia o de Italia se quedaba sin ninguna fuente que lo explicara (p = 0,001):
+
+| Fuente | Etiquetas AADR | Personas | Artículo |
+|---|---|---|---|
+| Íberos de la Edad del Hierro (costa levantina y Cataluña) | `Spain_IA` (los dos celtíberos de La Hoya, `Spain_IA_CeltIberian`, se dejan fuera para que la fuente sea ibera) | 16 | Olalde et al. 2019, *Science* 363:1230–1234, doi:10.1126/science.aav4040 |
+| Iberia romana | `Spain_LateAntiquity_ImperialRoman` (Granada y Tarragona), `Portugal_Roman` (Idanha-a-Velha) | 5 + 6 | Olalde et al. 2019 (doi:10.1126/science.aav4040); Roca-Rada et al. 2025, *Genome Biology* 26:248, doi:10.1186/s13059-025-03707-2 |
+| Romanos de la Roma imperial (Lacio) | `Italy_Lazio_ImperialRoman_Roman`, `Italy_Lazio_LateAntiquity_ImperialRoman_Roman` | 25 + 22 | Antonio et al. 2019, *Science* 366:708–714, doi:10.1126/science.aay6826; Antonio et al. 2024, *eLife* 12:RP79714, doi:10.7554/eLife.79714 |
+| Gente de Roma del Mediterráneo oriental | `Italy_Lazio_ImperialRoman_Roman-oLevant`, `…-oAnatoliaCaucasus` (los atípicos que el artículo marca de ascendencia del Levante o de Anatolia y el Cáucaso) | 7 | Antonio et al. 2019 (doi:10.1126/science.aay6826) |
+
+Las etiquetas con `-o` son las que la AADR marca como atípicas de su grupo: aquí se usan a propósito porque el artículo las separa precisamente por
+su ascendencia del Mediterráneo oriental. No hace falta ningún outgroup nuevo.
+
+Efecto en los demás (medido con las diez personas): los latinoamericanos conservan sus fuentes indígenas (el puertorriqueño, el Caribe, 13 %; el
+mexicano, el centro de México, 47 %; el peruano, los Andes, 68 %) y la parte europea de los tres sale de Iberia romana o de Roma. El británico,
+en cambio, sale con íberos de la Edad del Hierro (73 %) y estepa (26 %): los íberos de la Edad del Hierro tienen ascendencia de estepa y de agricultores
+y son una buena fuente para Europa occidental; con ellos entre las candidatas, el modelo profundo de antes (Afanásievo, agricultores de Anatolia y WHG)
+queda rechazado.
 
 ## Outgroups profundos fijos (10)
 
@@ -106,7 +128,7 @@ Se han dejado fuera a propósito:
 
 ## Preselección (para que no tarde)
 
-Probar de 2 a 4 de 29 fuentes (o de 77 pueblos) con todo lo demás a la derecha tardaría minutos. Se hace así:
+Probar de 2 a 4 de 33 fuentes (o de 77 pueblos) con todo lo demás a la derecha tardaría minutos. Se hace así:
 
 1. **Una sola vez** se suman, por bloque del jackknife, los productos de frecuencias alélicas de ti, de todos los grupos de la bolsa (o de los
    pueblos) y de Mbuti, en las posiciones que comparten (el `Gram` de `peoples.rs`).
@@ -114,7 +136,7 @@ Probar de 2 a 4 de 29 fuentes (o de 77 pueblos) con todo lo demás a la derecha 
    ella; no depende de cuánta gente tenga el grupo) y unos mínimos cuadrados no negativos de tus frecuencias sobre toda la bolsa, con la
    diagonal corregida por la varianza de muestreo de cada grupo. El f3 por sí solo pondría por debajo de todos los europeos a una
    ascendencia menor (un 10 % africano en alguien casi europeo); la regresión la encuentra.
-3. Se quedan las que tienen parte en la regresión (≥ 1 %) y, hasta 16, las de mayor f3. Las otras 13 (de la bolsa) o 61 (de los pueblos) quedan
+3. Se quedan las que tienen parte en la regresión (≥ 1 %) y, hasta 16, las de mayor f3. Las otras 17 (de la bolsa) o 61 (de los pueblos) quedan
    fuera de la rotación (ni a la derecha): son las menos parecidas a ti.
 4. La rotación corre sobre esas 16 (hasta 16 + 120 + 560 combinaciones, y 1.820 de cuatro solo si ninguna de 1 a 3 encaja), en todos los núcleos,
    con las estadísticas f4 de cada modelo sumadas por bloque desde los mismos productos.
@@ -122,17 +144,18 @@ Probar de 2 a 4 de 29 fuentes (o de 77 pueblos) con todo lo demás a la derecha 
 Los dos modelos usan las posiciones que comparten las 16 candidatas y los 10 outgroups (de 160.000 a 415.000 con una persona de
 1000 Genomas; unas 190.000 con la muestra pública, de chip).
 
-## Medidas (25-nov-2026, AADR v66.p1, con CEU fuera y las fuentes indígenas añadidas)
+## Medidas (25-nov-2026, AADR v66.p1, con CEU fuera y las ocho fuentes añadidas)
 
 Tiempo del análisis completo de Poblaciones antiguas con la muestra pública (chip de 600.000 posiciones, cadena 36 → 37; PC del autor): 7,5 s
-antes de los modelos mundiales y 12,5 s después (dos medidas); los modelos mundiales suman de 1 a 10 s según cuántas combinaciones hay que
-probar (las de cuatro fuentes, 1.820, solo cuando ninguna de una a tres encaja).
+antes de los modelos mundiales y 12,5 s después; los modelos mundiales suman de 1 a 6 s según cuántas combinaciones hay que probar (las de
+cuatro fuentes, 1.820, solo cuando ninguna de una a tres encaja). Con 20 candidatas en vez de 16 el peor caso subía a 18 s y los resultados no
+mejoraban, así que se quedan 16.
 
-Diez personas de 1000 Genomas (GBR, IBS, MXL, PUR, PEL, ASW, ACB, CHB, JPT y GIH; cada una se deja fuera de todos los grupos): el modelo
-mundial de fuentes encaja (p ≥ 0,05) en 5 de 10 y el publicado de su región en 5 de 10. Antes de quitar CEU encajaba en 9 de 10: sin un
-grupo actual europeo, los españoles (IBS, p = 0,001) y los puertorriqueños (PUR, p = 0,001) se quedan sin fuentes antiguas que los expliquen,
-porque en la bolsa no hay ninguna de la Edad del Hierro ni de época romana de la península ibérica. Las fuentes indígenas nuevas sí se usan donde
-tocan: el mexicano sale con indígenas del centro de México, el peruano con indígenas de los Andes, y el Caribe sigue en el puertorriqueño (11 %).
+Diez personas de 1000 Genomas (GBR, IBS, MXL, PUR, PEL, ASW, ACB, CHB, JPT y GIH; cada una se deja fuera de todos los grupos): el modelo mundial de
+fuentes encaja (p ≥ 0,05) en 7 de 10 (GBR, IBS, ASW, ACB, CHB, JPT y GIH) y en los otros tres (MXL, PUR y PEL, p = 0,015-0,026) queda «Con dudas»; ninguna sale «Poco
+fiable». El modelo publicado de su región encaja en 5 de 10 (y en dos de ellos, ASW y ACB, el de América dice que no es para ellos). Sin las
+fuentes del sur de Europa, con CEU fuera, el mundial encajaba en 5 de 10 (IBS, PUR y MXL, p = 0,001-0,003, quedaban «Poco fiables»); con CEU
+encajaba en 9 de 10.
 
 ## Límites
 
@@ -140,8 +163,10 @@ tocan: el mexicano sale con indígenas del centro de México, el peruano con ind
   mejores en «Otros modelos que también encajan».
 - Las fuentes actuales que quedan (YRI, Mende, Ami, papúes) absorben a la gente de su misma población: es lo esperable de pedir que compitan
   con las antiguas.
-- Con CEU fuera, la gente del sur de Europa no tiene fuente que la explique del todo (falta ascendencia de épocas históricas de la península
-  ibérica y de Italia: romanos, íberos, norteafricanos): sale el modelo más cercano con p baja y el nivel «Poco fiable».
+- Los íberos de la Edad del Hierro y los romanos, que son buenas fuentes para casi toda Europa occidental, se llevan también a quien tiene
+  ascendencia de otras partes de Europa (el británico sale como íberos más estepa), y a la parte europea de los latinoamericanos y de los
+  africanos de América. Es la elección del autor al preferir fuentes antiguas a un grupo actual europeo; lo que cuenta es el encaje, no que el
+  nombre de la fuente sea el del sitio de la persona.
 - El Caribe de la Edad Cerámica sigue marcado «con dudas» (el modelo de América lo marca así): el modelo mundial lo repite como aviso en esa
   fuente, sin tocar el nivel (que sale solo del p). Las fuentes indígenas de Mesoamérica y los Andes lo acompañan, pero cada una cubre solo una
   parte de la ascendencia indígena de América (no hay, por ejemplo, ninguna de Norteamérica ni de la Amazonia).

@@ -58,7 +58,7 @@
 //!
 //! # Preselection (so it does not take long)
 //!
-//! Trying every combination of two to four of 29 sources (and of 77 peoples) with every other
+//! Trying every combination of two to four of 33 sources (and of 77 peoples) with every other
 //! one on the right would take minutes. First, once, the products of allele frequencies of
 //! you, every group of the pool and Mbuti are added up at the positions all of them share (the
 //! `Gram` of `peoples`), and from them come two scores of every candidate without fitting
@@ -119,6 +119,10 @@ const POSTH: (&str, &str) = ("Posth et al. 2018, Cell 175:1185–1197", "10.1016
 const BONGERS: (&str, &str) = ("Bongers et al. 2020, PNAS 117:18359–18368", "10.1073/pnas.2005965117");
 const LINDO: (&str, &str) = ("Lindo et al. 2018, Science Advances 4:eaau4921", "10.1126/sciadv.aau4921");
 const POPOVIC: (&str, &str) = ("Popović et al. 2021, Science Advances 7:eabg7261", "10.1126/sciadv.abg7261");
+const OLALDE: (&str, &str) = ("Olalde et al. 2019, Science 363:1230–1234", "10.1126/science.aav4040");
+const ANTONIO: (&str, &str) = ("Antonio et al. 2019, Science 366:708–714", "10.1126/science.aay6826");
+const ANTONIO_2024: (&str, &str) = ("Antonio et al. 2024, eLife 12:RP79714", "10.7554/eLife.79714");
+const ROCA_RADA: (&str, &str) = ("Roca-Rada et al. 2025, Genome Biology 26:248", "10.1186/s13059-025-03707-2");
 
 /// Ancient Indigenous sources of Mesoamerica and the Andes (AADR v66 labels):
 ///
@@ -132,7 +136,20 @@ const POPOVIC: (&str, &str) = ("Popović et al. 2021, Science Advances 7:eabg726
 /// * the Andes of the last 1,700 years (Peru and Bolivia: Late Intermediate Period, Middle
 ///   Horizon, Tiwanaku, Chincha and Titicaca Basin), 14 groups of the papers of Nakatsuka et al.
 ///   2020, Bongers et al. 2020, Posth et al. 2018, Lindo et al. 2018 and Popović et al. 2021,
-///   pooled (the 40 with most positions read are used).
+///   pooled (the 40 with most positions read are used);
+/// * southern Europe of the Iron Age and Roman times, so that the people of Iberia and Italy
+///   have sources of their own periods (without a present-day European group in the bag, they
+///   had none that fitted; decided by the author, 25-nov), as in Olalde et al. 2019 and
+///   Antonio et al. 2019:
+///   - the Iron Age of Iberia: the Iberians of the east coast and Catalonia, 16 people (Olalde
+///     et al. 2019). The two Celtiberians of La Hoya are left out, to keep the source Iberian;
+///   - Roman Iberia: the Imperial Roman graves of Granada and Tarragona (Olalde et al. 2019)
+///     and Roman Idanha-a-Velha, Portugal (Roca-Rada et al. 2025), 5 + 6 people;
+///   - Imperial Rome and its Late Antiquity, Lazio, 25 + 22 people (Antonio et al. 2019, 2024):
+///     the people of Rome, whose ancestry shifted towards the eastern Mediterranean;
+///   - the people of Imperial Rome that the paper marks as of Levantine or Anatolian and
+///     Caucasus ancestry (`-oLevant`, `-oAnatoliaCaucasus`, 7 people of good coverage): the
+///     eastern Mediterranean component of Roman times that Antonio et al. 2019 use.
 pub const EXTRA: &[ExtraSource] = &[
     ExtraSource { group: Group { key: "mesoamerica_maya", labels: &["Mexico_LateClassic"] }, papers: &[BARQUERA] },
     ExtraSource { group: Group { key: "mesoamerica_central", labels: &["Mexico_Medieval"] }, papers: &[VILLA_ISLAS] },
@@ -171,6 +188,16 @@ pub const EXTRA: &[ExtraSource] = &[
             ],
         },
         papers: &[NAKATSUKA, BONGERS, POSTH, LINDO, POPOVIC],
+    },
+    ExtraSource { group: Group { key: "iberia_iron_age", labels: &["Spain_IA"] }, papers: &[OLALDE] },
+    ExtraSource { group: Group { key: "iberia_roman", labels: &["Spain_LateAntiquity_ImperialRoman", "Portugal_Roman"] }, papers: &[OLALDE, ROCA_RADA] },
+    ExtraSource {
+        group: Group { key: "rome_imperial", labels: &["Italy_Lazio_ImperialRoman_Roman", "Italy_Lazio_LateAntiquity_ImperialRoman_Roman"] },
+        papers: &[ANTONIO, ANTONIO_2024],
+    },
+    ExtraSource {
+        group: Group { key: "rome_east_mediterranean", labels: &["Italy_Lazio_ImperialRoman_Roman-oLevant", "Italy_Lazio_ImperialRoman_Roman-oAnatoliaCaucasus"] },
+        papers: &[ANTONIO],
     },
 ];
 
