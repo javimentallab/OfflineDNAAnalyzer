@@ -266,7 +266,9 @@
   "reliability": {
     "good": "Reliable",
     "fair": "Some doubt",
-    "poor": "Unreliable"
+    "poor": "Unreliable",
+    "none": "Unrated",
+    "none_help": "No database classifies this result, so it is not marked Reliable, Some doubt or Unreliable."
   },
   "category": {
     "pathogenic": "Pathogenic",
@@ -832,7 +834,8 @@
   },
   "prediction": {
     "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
-    "fair_intro": "Predictions on variants that are not rare, or read from sequencing. A prediction is never as reliable as a clinical classification.",
+    "fair_intro": "Changes AlphaMissense classes as «likely pathogenic». A prediction is never as reliable as a clinical classification.",
+    "cadd_none": "CADD only gives a score and does not classify the changes, so they have no level. The highest scores are shown (PHRED 30 or more).",
     "am_score": "AlphaMissense: {{score}} of 1",
     "cadd_score": "CADD: {{score}} PHRED",
     "am_headline": "AlphaMissense predicts this protein change is harmful ({{score}} of 1).",
@@ -1384,8 +1387,10 @@
     "subtitle": "How your variants may change the response to medicines: efficacy, dose and side effects.",
     "search": "Search medicine or gene",
     "cpic_intro": "CPIC guidelines work out from your file the alleles of each gene involved in medicines (your diplotype), and from that your phenotype (for example, poor metabolizer). For each medicine that depends on those genes they give a dose or alternative recommendation, meant for the prescribing doctor.",
+    "cpic_none": "Recommendations CPIC marks «No Recommendation» or gives no strength: CPIC does not classify them, so they have no level.",
     "clinvar_intro": "Variants ClinVar classifies as drug response that your file carries.",
     "dpwg_intro": "The guidelines of the Dutch Pharmacogenetics Working Group (DPWG), of the Royal Dutch Pharmacists Association (KNMP): for each medicine and gene result, whether the dose or the medicine should change. They are compared with what your file says of each gene.",
+    "dpwg_none": "DPWG rows without a level of evidence (its newer tables do not give one): DPWG does not classify them, so they have no level.",
     "clinpgx_intro": "ClinPGx (formerly PharmGKB) clinical annotations: associations between a variant and a medicine, compared with your file. For each, what ClinPGx says of your genotype and its level of evidence.",
     "coverage_title": "Coverage",
     "coverage": "ClinVar has {{total}} drug-response entries; your file carries {{found}}.",
@@ -2196,9 +2201,9 @@
     },
     "rel": {
       "hirisplex_s": {
-        "good": "The predicted colour is above 70%, it is a category the model tells apart well (AUC of 0.85 or more: blue or brown eyes, red hair, dark or dark to black skin) and every variant was read from your file, none deduced.",
-        "fair": "The predicted colour is between 50 and 70%, it is a category the model tells apart less well (intermediate eyes; blond, brown or black hair; very pale, pale or intermediate skin) or some variant was deduced by imputation.",
-        "poor": "The predicted colour is below 50%, more than a third of the variants were deduced by imputation or, for the hair, you carry the MC1R variant Y152OCH, whose coefficient is provisional."
+        "good": "The model gives the predicted colour a probability of 70% or more.",
+        "fair": "The model gives the predicted colour a probability between 50 and 70%.",
+        "poor": "The model gives the predicted colour a probability below 50%."
       },
       "traits_table": {
         "good": "The variant changes the protein or its amount, and its large effect was repeated in independent studies.",
@@ -3231,9 +3236,9 @@
     "all_periods": "All periods",
     "search": "Search place, country, period or culture",
     "following": "Following the group {{group}}",
-    "level_good": "Ancient genomes read on many positions, of good quality, and your file read on enough positions.",
-    "level_fair": "Ancient genomes read on fewer positions, with a provisional or questionable quality according to the AADR, or your file read on few positions.",
-    "level_poor": "Very few positions in common or serious quality warnings: take them as a hint, not as a result.",
+    "level_good": "Ancient genomes the AADR rates as good quality (PASS; a group, the rating most of its people have), and models that fit your data (p of 0.05 or more). The positions read are on each card.",
+    "level_fair": "Ancient genomes with a provisional or questionable quality according to the AADR, and models that only just fit (p between 0.01 and 0.05).",
+    "level_poor": "Ancient genomes with serious AADR quality warnings, and models that do not fit your data (p under 0.01): take them as a hint, not as a result.",
     "groups_title": "Ancient groups most like you",
     "people_title": "Ancient people most like you",
     "globe_arcs": "The arrows go from the place of each source of the model to the ancient group most like you.",
@@ -3798,16 +3803,17 @@
     "english_names": "The names in italics have no official HPO translation into your language yet and are shown in English.",
     "version": "HPO version {{version}}.",
     "translation_offer": "HPO has an official translation of its names into your language. Download it to see them in your language:",
-    "good_intro": "Signs and symptoms documented in published clinical studies (PCS), in diseases that a reliable result of yours names. The code next to each one is its evidence.",
-    "fair_intro": "Signs and symptoms stated by experts without individual patients (TAS), or those of diseases named by a result with doubts or linked to you only through the gene.",
-    "poor_intro": "Signs and symptoms inferred automatically (IEA), or those of diseases named only by unreliable or deduced results.",
+    "good_intro": "Signs and symptoms documented in published clinical studies (PCS), in diseases named by a ClinVar result with 2 stars or more, or named by no ClinVar result. The code next to each one is its evidence.",
+    "fair_intro": "Signs and symptoms stated by experts without individual patients (TAS), or those of diseases whose ClinVar result has one star.",
+    "poor_intro": "Signs and symptoms inferred automatically (IEA), or those of diseases whose ClinVar result has no stars.",
     "credit": "Human Phenotype Ontology {{version}} (HPO Consortium, hpo.jax.org), used without changes. Gargano M. A. et al., Nucleic Acids Research 2024;52(D1):D1333-D1346."
   },
   "disease_info": {
     "analyse_again": "This database was installed after this analysis: press “Analyse” again to see what it says.",
-    "good_intro": "What MedlinePlus says about the diseases that a reliable result of yours names (same code or same name).",
-    "fair_intro": "About diseases named by a result with doubts, or that MedlinePlus links to the gene although no result of yours names them: they may not be the disease of your variant.",
-    "poor_intro": "About diseases named only by unreliable or deduced results. Do not rely on them without a clinical test."
+    "good_intro": "What MedlinePlus says about the diseases named by a ClinVar result of yours with 2 stars or more (same code or same name).",
+    "fair_intro": "About diseases named by a ClinVar result of yours with one star.",
+    "none_intro": "About diseases no ClinVar result of yours names (MedlinePlus links them to the gene, or only a prediction names them): no database classifies them and they may not be the disease of your variant.",
+    "poor_intro": "About diseases named by a ClinVar result of yours without stars. Do not rely on them without a clinical test."
   },
   "fda_section": {
     "1": "Section 1 of the FDA table: the data support therapeutic management recommendations.",

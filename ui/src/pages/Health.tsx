@@ -303,6 +303,13 @@ export default function HealthPage() {
                       shown: formatNumber(items.length, lng),
                     })}
                   </p>
+                  {src === "cadd" ? (
+                    // CADD has no classes of its own: no level (decided by the author, 25-nov).
+                    <>
+                      <p className="text-sm text-muted-foreground">{t("prediction.cadd_none")}</p>
+                      <PagedList items={items} render={(p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />} />
+                    </>
+                  ) : (
                   <Tabs defaultValue="fair">
                     <TabsList className="no-print">
                       <TabsTrigger value="fair">
@@ -321,6 +328,7 @@ export default function HealthPage() {
                       <PagedList items={poorP} render={(p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />} />
                     </TabsContent>
                   </Tabs>
+                  )}
                 </TabsContent>
               );
             })}
@@ -694,6 +702,13 @@ function PrintReport({
               !summary.installed ? (
                 <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
               ) : (
+                src === "cadd" ? (
+                  // CADD: no level (no classes of its own), one list.
+                  <>
+                    <p className="text-sm">{t("prediction.cadd_none")}</p>
+                    {items.length === 0 ? <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p> : items.map((p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />)}
+                  </>
+                ) : (
                 <>
                   {(["fair", "poor"] as const).map((r) =>
                     sub(
@@ -703,6 +718,7 @@ function PrintReport({
                     ),
                   )}
                 </>
+                )
               ),
             )}
           </React.Fragment>

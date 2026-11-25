@@ -266,7 +266,9 @@
   "reliability": {
     "good": "Fiable",
     "fair": "Con dudas",
-    "poor": "Poco fiable"
+    "poor": "Poco fiable",
+    "none": "Sin clasificar",
+    "none_help": "Ninguna base de datos clasifica este resultado, así que no lleva Fiable, Con dudas ni Poco fiable."
   },
   "category": {
     "pathogenic": "Patógena",
@@ -832,7 +834,8 @@
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
-    "fair_intro": "Predicciones sobre variantes que no son raras o que vienen de secuenciación. Una predicción nunca es tan fiable como una clasificación clínica.",
+    "fair_intro": "Cambios que AlphaMissense clasifica como «likely pathogenic» (probablemente patógenos). Una predicción nunca es tan fiable como una clasificación clínica.",
+    "cadd_none": "CADD solo da una puntuación, sin clasificar los cambios, así que van sin nivel. Se muestran los de puntuación más alta (PHRED 30 o más).",
     "am_score": "AlphaMissense: {{score}} de 1",
     "cadd_score": "CADD: {{score}} PHRED",
     "am_headline": "AlphaMissense predice que este cambio de proteína es dañino ({{score}} de 1).",
@@ -1384,8 +1387,10 @@
     "subtitle": "Cómo pueden cambiar tus variantes la respuesta a los medicamentos: eficacia, dosis y efectos adversos.",
     "search": "Buscar fármaco o gen",
     "cpic_intro": "Las guías de CPIC deducen de tu fichero los alelos de cada gen que interviene en los medicamentos (tu diplotipo), y de ahí tu fenotipo (por ejemplo, metabolizador lento). Para cada fármaco que depende de esos genes dan una recomendación de dosis o de alternativa, pensada para el médico que prescribe.",
+    "cpic_none": "Recomendaciones que CPIC marca como «No Recommendation» o sin fuerza: CPIC no las clasifica, así que no llevan nivel.",
     "clinvar_intro": "Variantes que ClinVar clasifica como de respuesta a fármacos y que tu fichero lleva.",
     "dpwg_intro": "Las guías del grupo neerlandés de farmacogenética (DPWG), de la asociación de farmacéuticos de los Países Bajos (KNMP): para cada fármaco y resultado del gen, si hay que cambiar la dosis o el fármaco. Se comparan con lo que tu fichero dice de cada gen.",
+    "dpwg_none": "Filas de DPWG sin nivel de evidencia (sus tablas nuevas no lo traen): DPWG no las clasifica, así que no llevan nivel.",
     "clinpgx_intro": "Las anotaciones clínicas de ClinPGx (antes PharmGKB): asociaciones entre una variante y un fármaco, comparadas con tu fichero. Para cada una, lo que ClinPGx dice de tu genotipo y su nivel de evidencia.",
     "coverage_title": "Cobertura",
     "coverage": "ClinVar tiene {{total}} entradas de respuesta a fármacos; tu fichero lleva {{found}}.",
@@ -2196,9 +2201,9 @@
     },
     "rel": {
       "hirisplex_s": {
-        "good": "El color previsto pasa del 70 %, es una categoría que el modelo distingue bien (AUC de 0,85 o más: ojos azules o marrones, pelo pelirrojo, piel oscura u oscura a negra) y todas las variantes se han leído en tu fichero, sin deducir ninguna.",
-        "fair": "El color previsto está entre el 50 y el 70 %, es una categoría que el modelo distingue peor (ojos intermedios; pelo rubio, castaño o negro; piel muy pálida, pálida o intermedia) o alguna variante se ha deducido por imputación.",
-        "poor": "El color previsto no llega al 50 %, más de un tercio de las variantes se han deducido por imputación o, en el pelo, llevas la variante Y152OCH de MC1R, cuyo coeficiente es provisional."
+        "good": "El modelo da al color previsto una probabilidad del 70 % o más.",
+        "fair": "El modelo da al color previsto una probabilidad de entre el 50 y el 70 %.",
+        "poor": "El modelo da al color previsto una probabilidad de menos del 50 %."
       },
       "traits_table": {
         "good": "La variante cambia la proteína o su cantidad, y su efecto, grande, se ha repetido en estudios independientes.",
@@ -3231,9 +3236,9 @@
     "all_periods": "Todas las épocas",
     "search": "Buscar lugar, país, época o cultura",
     "following": "Siguiendo el grupo {{group}}",
-    "level_good": "Genomas antiguos leídos en muchas posiciones y de buena calidad, y tu fichero leído en suficientes posiciones.",
-    "level_fair": "Genomas antiguos leídos en menos posiciones, con una calidad provisional o dudosa según la AADR, o tu fichero leído en pocas posiciones.",
-    "level_poor": "Muy pocas posiciones en común o avisos graves de calidad: tómalas como una pista, no como un resultado.",
+    "level_good": "Genomas antiguos que la AADR califica de buena calidad (PASS; un grupo, la nota de la mayoría de sus personas), y modelos que se ajustan a tus datos (p de 0,05 o más). Las posiciones leídas se indican en cada tarjeta.",
+    "level_fair": "Genomas antiguos con una calidad provisional o dudosa según la AADR, y modelos que se ajustan solo por poco (p entre 0,01 y 0,05).",
+    "level_poor": "Genomas antiguos con avisos graves de calidad de la AADR, y modelos que no se ajustan a tus datos (p menor de 0,01): tómalos como una pista, no como un resultado.",
     "groups_title": "Grupos antiguos más parecidos a ti",
     "people_title": "Personas antiguas más parecidas a ti",
     "globe_arcs": "Las flechas van desde el lugar de cada fuente del modelo hasta el grupo antiguo más parecido a ti.",
@@ -3798,16 +3803,17 @@
     "english_names": "Los nombres en cursiva aún no tienen traducción oficial de la HPO a tu idioma y se muestran en inglés.",
     "version": "Versión de la HPO: {{version}}.",
     "translation_offer": "La HPO tiene una traducción oficial de sus nombres a tu idioma. Descárgala para verlos en tu idioma:",
-    "good_intro": "Signos y síntomas documentados en estudios clínicos publicados (PCS), de enfermedades que nombra un resultado tuyo fiable. El código junto a cada uno es su evidencia.",
-    "fair_intro": "Signos y síntomas que afirman expertos sin pacientes concretos (TAS), o los de enfermedades que nombra un resultado con dudas o que solo se ligan a ti a través del gen.",
-    "poor_intro": "Signos y síntomas deducidos automáticamente (IEA), o los de enfermedades que solo nombran resultados poco fiables o deducidos.",
+    "good_intro": "Signos y síntomas documentados en estudios clínicos publicados (PCS), de enfermedades que nombra un resultado de ClinVar con 2 estrellas o más, o que ningún resultado de ClinVar nombra. El código junto a cada uno es su evidencia.",
+    "fair_intro": "Signos y síntomas que afirman expertos sin pacientes concretos (TAS), o los de enfermedades cuyo resultado de ClinVar tiene una estrella.",
+    "poor_intro": "Signos y síntomas deducidos automáticamente (IEA), o los de enfermedades cuyo resultado de ClinVar no tiene estrellas.",
     "credit": "Human Phenotype Ontology {{version}} (Consorcio HPO, hpo.jax.org), usada sin cambios. Gargano M. A. et al., Nucleic Acids Research 2024;52(D1):D1333-D1346."
   },
   "disease_info": {
     "analyse_again": "Esta base se instaló después de este análisis: vuelve a pulsar «Analizar» para ver lo que dice.",
-    "good_intro": "Lo que dice MedlinePlus de las enfermedades que nombra un resultado tuyo fiable (mismo código o mismo nombre).",
-    "fair_intro": "Sobre enfermedades que nombra un resultado con dudas, o que MedlinePlus liga al gen aunque ningún resultado tuyo las nombre: puede que no sean la enfermedad de tu variante.",
-    "poor_intro": "Sobre enfermedades que solo nombran resultados poco fiables o deducidos. No te fíes de ellas sin una prueba clínica."
+    "good_intro": "Lo que dice MedlinePlus de las enfermedades que nombra un resultado tuyo de ClinVar con 2 estrellas o más (mismo código o mismo nombre).",
+    "fair_intro": "Sobre enfermedades que nombra un resultado tuyo de ClinVar con una estrella.",
+    "none_intro": "Sobre enfermedades que ningún resultado tuyo de ClinVar nombra (MedlinePlus las liga al gen, o solo las nombra una predicción): ninguna base las clasifica y puede que no sean la enfermedad de tu variante.",
+    "poor_intro": "Sobre enfermedades que nombra un resultado tuyo de ClinVar sin estrellas. No te fíes de ellas sin una prueba clínica."
   },
   "fda_section": {
     "1": "Sección 1 de la tabla de la FDA: los datos apoyan recomendaciones sobre el tratamiento.",

@@ -5,7 +5,7 @@ import type { TFunction } from "i18next";
 import i18n from "@/i18n";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink, Star } from "lucide-react";
-import type { ConditionName, Reliability } from "@/lib/api";
+import type { ConditionName, Level, Reliability } from "@/lib/api";
 import { formatPercent } from "@/lib/utils";
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
 import { GeneTitle } from "@/components/GeneTabs";
@@ -76,9 +76,23 @@ export function ConditionList({ conditions }: { conditions: ConditionName[] }) {
   );
 }
 
-export function ReliabilityBadge({ r }: { r: Reliability }) {
+/// The level of a result; `null` (no database classifies it) shows "Unrated".
+export function ReliabilityBadge({ r }: { r: Level }) {
   const { t } = useTranslation();
+  if (r === null) return <Badge variant="outline" title={t("reliability.none_help")}>{t("reliability.none")}</Badge>;
   return <Badge variant={r}>{t(`reliability.${r}`)}</Badge>;
+}
+
+/// Reliability tabs that may include "Unrated": the key of a level (`none` for `null`).
+export type LevelKey = Reliability | "none";
+export const levelKey = (l: Level): LevelKey => l ?? "none";
+/// The tabs to show for some items: the three levels, and "Unrated" only when some item has
+/// no level; `[]` when none has a level (then the items go in one list, without tabs).
+export function levelTabs(levels: Level[]): LevelKey[] {
+  const none = levels.some((l) => l === null);
+  const some = levels.some((l) => l !== null);
+  if (!some) return [];
+  return none ? ["good", "fair", "poor", "none"] : ["good", "fair", "poor"];
 }
 
 function Stars({ n }: { n: number }) {

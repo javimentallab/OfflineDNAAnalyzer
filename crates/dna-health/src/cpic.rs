@@ -102,8 +102,10 @@ pub struct DrugRecommendation {
     pub comments: Option<String>,
     pub guideline: Option<String>,
     pub guideline_url: Option<String>,
-    /// The least reliable of the gene readings it rests on.
-    pub reliability: Reliability,
+    /// CPIC's strength of the recommendation (Strong Fiable, Moderate Con dudas, Optional Poco
+    /// fiable), lowered to the least reliable of the gene readings it rests on (decided by the
+    /// author, 25-nov); `None` for "No Recommendation" or none given.
+    pub reliability: Option<Reliability>,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -501,7 +503,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             comments: s(r, "comments").filter(|c| c != "n/a").map(|c| tr(&trs, &c)),
             guideline: gid.and_then(|g| guideline.get(&g).map(|x| x.0.clone())),
             guideline_url: gid.and_then(|g| guideline.get(&g).map(|x| x.1.clone())).filter(|u| !u.is_empty()),
-            reliability: worst,
+            reliability: strength_level(&s(r, "classification").unwrap_or_default()).map(|st| worse(st, worst)),
         });
     }
     out.sort_by(|a, b| (&a.drug, &a.population).cmp(&(&b.drug, &b.population)));
@@ -529,6 +531,17 @@ fn sorted(set: HashSet<String>) -> Vec<String> {
     let mut v: Vec<String> = set.into_iter().collect();
     v.sort();
     v
+}
+
+/// CPIC's classification of a recommendation as a level: Strong Fiable, Moderate Con dudas,
+/// Optional Poco fiable; "No Recommendation" (or none) has no level.
+pub fn strength_level(classification: &str) -> Option<Reliability> {
+    match classification.trim().to_lowercase().as_str() {
+        "strong" => Some(Reliability::Good),
+        "moderate" => Some(Reliability::Fair),
+        "optional" => Some(Reliability::Poor),
+        _ => None,
+    }
 }
 
 fn worse(a: Reliability, b: Reliability) -> Reliability {

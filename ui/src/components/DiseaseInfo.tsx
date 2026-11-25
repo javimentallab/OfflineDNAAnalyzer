@@ -9,7 +9,7 @@ import { ExternalLink } from "lucide-react";
 import type { HealthReport, HpoAnnotation, HpoGene, HpoReport, MedlineCondition, MedlineGene, MedlineText, Reliability } from "@/lib/api";
 import { useApp } from "@/state";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
-import { AlsoIn, ConditionLabel, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
+import { AlsoIn, ConditionLabel, ReliabilityBadge, ResultCard, conditionLabel, levelKey, type LevelKey } from "@/components/ResultCard";
 import { PrintRows } from "@/components/PrintRows";
 import { Count, Hl, PagedList, usePrinting } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
@@ -31,8 +31,8 @@ function inheritanceText(h: string, t: (k: string, o?: Record<string, unknown>) 
 
 /// Genes with something at this level: a condition (MedlinePlus), or the gene itself when
 /// MedlinePlus links no condition to it.
-export function medlineAt(list: MedlineGene[], r: Reliability): MedlineGene[] {
-  return list.filter((g) => (g.conditions.length > 0 ? g.conditions.some((c) => c.reliability === r) : g.reliability === r));
+export function medlineAt(list: MedlineGene[], r: LevelKey): MedlineGene[] {
+  return list.filter((g) => (g.conditions.length > 0 ? g.conditions.some((c) => levelKey(c.reliability) === r) : levelKey(g.reliability) === r));
 }
 
 /// A gene of the HPO tab; `also`: other genes with exactly the same diseases and signs at this
@@ -129,10 +129,10 @@ function ConditionBlock({ c }: { c: MedlineCondition }) {
   );
 }
 
-export function MedlineCard({ g, level }: { g: MedlineGene; level: Reliability }) {
+export function MedlineCard({ g, level }: { g: MedlineGene; level: LevelKey }) {
   const { t } = useTranslation();
   // Only what MedlinePlus says.
-  const conditions = g.conditions.filter((c) => c.reliability === level);
+  const conditions = g.conditions.filter((c) => levelKey(c.reliability) === level);
   return (
     <ResultCard
       title={g.symbol}
@@ -140,7 +140,7 @@ export function MedlineCard({ g, level }: { g: MedlineGene; level: Reliability }
       mono
       badges={
         <>
-          <ReliabilityBadge r={level} />
+          <ReliabilityBadge r={level === "none" ? null : level} />
           <Badge variant="outline" title={t("medlineplus.english_help")}>
             {t("condition.english")}
           </Badge>
@@ -300,23 +300,25 @@ function LevelTabs<T>({
   intro,
   render,
 }: {
-  items: (r: Reliability) => T[];
+  items: (r: LevelKey) => T[];
   followed: string | null;
-  intro: (r: Reliability) => string;
-  render: (x: T, r: Reliability) => React.ReactNode;
+  intro: (r: LevelKey) => string;
+  render: (x: T, r: LevelKey) => React.ReactNode;
 }) {
   const { t } = useTranslation();
-  const first = LEVELS.find((r) => items(r).length > 0) ?? "good";
+  // "Unrated" only when something has no level (no database classifies it).
+  const levels: LevelKey[] = items("none").length > 0 ? [...LEVELS, "none"] : LEVELS;
+  const first = levels.find((r) => items(r).length > 0) ?? "good";
   return (
     <Tabs defaultValue={first}>
       <TabsList className="no-print">
-        {LEVELS.map((r) => (
+        {levels.map((r) => (
           <TabsTrigger key={r} value={r}>
             <Hl on={!!followed && items(r).length > 0}>{t(`reliability.${r}`)}</Hl> <Count n={items(r).length} />
           </TabsTrigger>
         ))}
       </TabsList>
-      {LEVELS.map((r) => (
+      {levels.map((r) => (
         <TabsContent key={r} value={r} className="space-y-3">
           <p className="text-sm text-muted-foreground">{intro(r)}</p>
           <PagedList items={items(r)} render={(x) => render(x, r)} />
@@ -398,10 +400,11 @@ export function HpoTab({ health, followed, q }: { health: HealthReport; followed
             </div>
           )}
           <LevelTabs
-            items={(lv) => hpoAt(list, lv)}
+            // Every HPO sign has its evidence code, so nothing here is unrated.
+            items={(lv) => (lv === "none" ? [] : hpoAt(list, lv))}
             followed={followed}
             intro={(lv) => t(`hpo.${lv}_intro`)}
-            render={(g, lv) => <HpoCard key={g.symbol} g={g} level={lv} r={r} />}
+            render={(g, lv) => (lv === "none" ? null : <HpoCard key={g.symbol} g={g} level={lv} r={r} />)}
           />
         </>
       )}
@@ -430,7 +433,7 @@ export function DiseaseInfoPrint({
         !med ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
         ) : (
-          LEVELS.map((r) => (
+          (medlineAt(med, "none").length > 0 ? ([...LEVELS, "none"] as LevelKey[]) : (LEVELS as LevelKey[])).map((r) => (
             <React.Fragment key={r}>
               {sub(
                 t(`reliability.${r}`),

@@ -35,7 +35,7 @@
 //! A genotype deduced by imputation lowers the level by one step.
 
 use crate::snp::{read, Called, Snp};
-use crate::table::{lower, Ref, RefView};
+use crate::table::{Ref, RefView};
 use crate::Reliability;
 use dna_core::Genome;
 use dna_health::abo;
@@ -299,9 +299,11 @@ pub struct BloodResult {
     pub result: &'static str,
     /// The two antigens of a pair (empty otherwise).
     pub antigens: [&'static str; 2],
-    pub reliability: Reliability,
-    /// Level of the table, before the file.
-    pub level: Reliability,
+    /// No level (decided by the author, 25-nov): no database (ISBT included) classifies these
+    /// readings, so they are neither Fiable nor Con dudas nor Poco fiable. Always `None`.
+    pub reliability: Option<Reliability>,
+    /// The evidence of the table, kept for the program but not shown as a level. Always `None`.
+    pub level: Option<Reliability>,
     pub imputed: bool,
     pub reads: Vec<BloodRead>,
     /// Positions that would help and the file lacks.
@@ -326,10 +328,6 @@ fn refs(list: &[Ref]) -> Vec<RefView> {
 
 fn sign(on: bool) -> &'static str {
     if on { "+" } else { "−" }
-}
-
-fn level(base: Reliability, imputed: bool) -> Reliability {
-    if imputed { lower(base) } else { base }
 }
 
 fn reads_of(s: &Snp, c: &Called, counted: char, marks: &'static str, change: &'static str) -> BloodRead {
@@ -388,8 +386,8 @@ fn pair(g: &Genome, p: &Pair) -> Option<BloodResult> {
         phenotype: p.notation.replace("{a}", sign(na > 0)).replace("{b}", sign(nb > 0)),
         result,
         antigens: [p.a.1, p.b.1],
-        reliability: level(p.level, c.imputed),
-        level: p.level,
+        reliability: None,
+        level: None,
         imputed: c.imputed,
         reads: vec![reads_of(&p.snp, &c, p.a.0, p.a.1, p.change)],
         missing: vec![],
@@ -404,7 +402,6 @@ fn duffy(g: &Genome) -> Option<BloodResult> {
     let (mut fya, mut fyb) = (ab.copies('G'), ab.copies('A'));
     let mut reasons = Vec::new();
     let mut missing = Vec::new();
-    let mut base = Reliability::Good;
     let mut reads = vec![reads_of(&FY_AB, &ab, 'G', "Fy(a)", "c.125G>A p.Gly42Asp")];
     match &null {
         Some(n) => {
@@ -417,7 +414,6 @@ fn duffy(g: &Genome) -> Option<BloodResult> {
             fya -= on_a;
             if on_a > 0 {
                 reasons.push("null_on_a");
-                base = Reliability::Fair;
             }
             if on_b > 0 && fya > 0 {
                 reasons.push("phase");
@@ -427,7 +423,6 @@ fn duffy(g: &Genome) -> Option<BloodResult> {
             missing.push(FY_NULL.rsid);
             if fyb > 0 {
                 reasons.push("null_unread");
-                base = Reliability::Fair;
             }
         }
     }
@@ -448,8 +443,8 @@ fn duffy(g: &Genome) -> Option<BloodResult> {
         phenotype: format!("Fy(a{}b{})", sign(fya > 0), sign(fyb > 0)),
         result,
         antigens: ["Fy(a)", "Fy(b)"],
-        reliability: level(base, imputed),
-        level: Reliability::Good,
+        reliability: None,
+        level: None,
         imputed,
         reads,
         missing,
@@ -486,9 +481,7 @@ fn secretor(g: &Genome) -> Option<BloodResult> {
     } else {
         "secretor"
     };
-    let mut base = Reliability::Good;
     if result == "weak_secretor" {
-        base = Reliability::Fair;
         reasons.push("strand");
         if null > 0 {
             reasons.push("phase");
@@ -508,8 +501,8 @@ fn secretor(g: &Genome) -> Option<BloodResult> {
         phenotype: String::new(),
         result,
         antigens: ["", ""],
-        reliability: level(base, imputed),
-        level: Reliability::Good,
+        reliability: None,
+        level: None,
         imputed,
         reads,
         missing,
@@ -531,8 +524,8 @@ fn p1(g: &Genome) -> Option<BloodResult> {
         phenotype: String::new(),
         result,
         antigens: ["", ""],
-        reliability: level(Reliability::Fair, c.imputed),
-        level: Reliability::Fair,
+        reliability: None,
+        level: None,
         imputed: c.imputed,
         reads: vec![reads_of(&P1, &c, 'A', "P2", "rs5751348:G>T (intron 1)")],
         missing: vec![],
@@ -577,8 +570,8 @@ fn abo_result(g: &Genome) -> Option<BloodResult> {
         phenotype: String::new(),
         result: c.result,
         antigens: ["", ""],
-        reliability: c.reliability,
-        level: Reliability::Good,
+        reliability: None,
+        level: None,
         imputed: c.imputed(),
         reads,
         missing: c.missing.clone(),

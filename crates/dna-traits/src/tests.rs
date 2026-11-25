@@ -217,31 +217,42 @@ fn rare_mc1r_variants_missing_are_taken_as_absent() {
     assert!(r.skin.is_some());
 }
 
-#[test]
-fn the_provisional_coefficient_lowers_the_hair_colour() {
-    let mut vs = european_variants();
-    vs.push(v(201326893, 16, 89986122, "CA"));
-    let hair = hirisplex::analyse(&genome(vs)).hair.unwrap();
-    assert_eq!(hair.reliability, Reliability::Poor);
-    assert!(hair.reasons.contains(&"provisional"));
+/// The level is only the model's probability (decided by the author, 25-nov).
+fn by_probability(p: f64) -> Reliability {
+    if p >= 0.7 {
+        Reliability::Good
+    } else if p >= 0.5 {
+        Reliability::Fair
+    } else {
+        Reliability::Poor
+    }
 }
 
 #[test]
-fn deduced_snps_lower_the_reliability() {
+fn the_provisional_coefficient_is_a_reason_not_a_level() {
+    let mut vs = european_variants();
+    vs.push(v(201326893, 16, 89986122, "CA"));
+    let hair = hirisplex::analyse(&genome(vs)).hair.unwrap();
+    assert!(hair.reasons.contains(&"provisional"));
+    assert_eq!(hair.reliability, by_probability(hair.probability));
+}
+
+#[test]
+fn deduced_snps_are_reasons_not_levels() {
     let mut vs = eye_variants("GG");
     vs[1].imputed = Some(0.97);
     vs[1].rsid = None;
     let eye = hirisplex::analyse(&genome(vs)).eye.unwrap();
     assert_eq!(eye.deduced, 1);
     assert!(eye.reasons.contains(&"deduced"));
-    assert_eq!(eye.reliability, Reliability::Fair);
+    assert_eq!(eye.reliability, by_probability(eye.probability));
     let mut vs = eye_variants("GG");
     for x in vs.iter_mut().skip(3) {
         x.imputed = Some(0.97);
     }
     let eye = hirisplex::analyse(&genome(vs)).eye.unwrap();
     assert!(eye.reasons.contains(&"many_deduced"));
-    assert_eq!(eye.reliability, Reliability::Poor);
+    assert_eq!(eye.reliability, by_probability(eye.probability));
 }
 
 #[test]

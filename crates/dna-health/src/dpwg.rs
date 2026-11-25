@@ -32,7 +32,9 @@ pub struct DpwgFinding {
     /// False when DPWG says no action is needed.
     pub action: bool,
     pub url: String,
-    pub reliability: Reliability,
+    /// DPWG's own level of evidence (older tables), see `evidence_level`; `None` when the
+    /// row has none. Lowered to Poco fiable when your reading is (deduced).
+    pub reliability: Option<Reliability>,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -277,7 +279,8 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
             }
             continue;
         }
-        for (row, yours, reliability, _) in matched {
+        for (row, yours, read, _) in matched {
+            let reliability = evidence_level(&row.evidence).map(|e| if read == Reliability::Poor { Reliability::Poor } else { e });
             let rec = row.recommendation.trim_start().to_lowercase();
             let action = !(rec.starts_with("no action") || rec.starts_with("none") || rec.is_empty());
             let phenotype = if specific_geno(&row.label, &gene) { None } else { call.and_then(|c| c.phenotype.clone()) };
@@ -302,4 +305,29 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
     }
     findings.sort_by(|a, b| b.action.cmp(&a.action).then(a.drug.cmp(&b.drug)));
     DpwgResult { installed: true, findings, no_change: no_change.into_iter().collect(), unreadable: unreadable.into_iter().collect() }
+}
+
+/// DPWG's scale of the level of evidence (0-4), as its older tables write it (decided by the
+/// author, 25-nov): 4 and 3 (controlled studies of good or moderate quality) Fiable, 2 (case
+/// series) Con dudas, 1 and 0 (case reports, product information, data on file, no evidence)
+/// Poco fiable. A row without it has no level.
+pub fn evidence_level(e: &str) -> Option<Reliability> {
+    let l = e.trim().to_lowercase();
+    let digit = l.chars().next().and_then(|c| c.to_digit(10));
+    if matches!(digit, Some(3 | 4)) || l.contains("good quality") || l.contains("moderate quality") {
+        Some(Reliability::Good)
+    } else if digit == Some(2) || l.contains("case series") {
+        Some(Reliability::Fair)
+    } else if matches!(digit, Some(0 | 1))
+        || l.contains("case report")
+        || l.contains("product information")
+        || l.contains("data on file")
+        || l.contains("no evidence")
+        || l.contains("no data")
+        || l.trim_end_matches('.') == "none"
+    {
+        Some(Reliability::Poor)
+    } else {
+        None
+    }
 }

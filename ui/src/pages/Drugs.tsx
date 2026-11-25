@@ -6,7 +6,7 @@ import { type ClinPgxFinding, type DpwgFinding, type DrugRecommendation, type Dr
 import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
-import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
+import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard, levelKey, levelTabs } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
@@ -181,8 +181,8 @@ export default function DrugsPage() {
                 ) : (
                   <Tabs defaultValue={firstLevel((rel) => recs.filter((r) => r.reliability === rel).length)}>
                     <TabsList className="no-print">
-                      {RELIABILITY.map((rel) => {
-                        const n = recs.filter((r) => r.reliability === rel).length;
+                      {(levelTabs(recs.map((r) => r.reliability)).length ? levelTabs(recs.map((r) => r.reliability)) : RELIABILITY).map((rel) => {
+                        const n = recs.filter((r) => levelKey(r.reliability) === rel).length;
                         return (
                           <TabsTrigger key={rel} value={rel}>
                             <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
@@ -190,8 +190,9 @@ export default function DrugsPage() {
                         );
                       })}
                     </TabsList>
-                    {RELIABILITY.map((rel) => (
+                    {(levelTabs(recs.map((r) => r.reliability)).length ? levelTabs(recs.map((r) => r.reliability)) : RELIABILITY).map((rel) => (
                       <TabsContent key={rel} value={rel} className="space-y-3">
+                        {rel === "none" && <p className="text-sm text-muted-foreground">{t("drugs.cpic_none")}</p>}
                         <CpicList recs={recs} reliability={rel} calls={drugs.cpic.calls} />
                       </TabsContent>
                     ))}
@@ -232,8 +233,8 @@ export default function DrugsPage() {
                 ) : (
                   <Tabs defaultValue={firstLevel((rel) => dpwg.filter((f) => f.reliability === rel).length)}>
                     <TabsList className="no-print">
-                      {RELIABILITY.map((rel) => {
-                        const n = dpwg.filter((f) => f.reliability === rel).length;
+                      {(levelTabs(dpwg.map((f) => f.reliability)).length ? levelTabs(dpwg.map((f) => f.reliability)) : RELIABILITY).map((rel) => {
+                        const n = dpwg.filter((f) => levelKey(f.reliability) === rel).length;
                         return (
                           <TabsTrigger key={rel} value={rel}>
                             <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
@@ -241,9 +242,10 @@ export default function DrugsPage() {
                         );
                       })}
                     </TabsList>
-                    {RELIABILITY.map((rel) => (
+                    {(levelTabs(dpwg.map((f) => f.reliability)).length ? levelTabs(dpwg.map((f) => f.reliability)) : RELIABILITY).map((rel) => (
                       <TabsContent key={rel} value={rel} className="space-y-3">
-                        <PagedList items={dpwg.filter((f) => f.reliability === rel)} render={(f) => <DpwgCard key={`${f.guideline}-${f.label}-${f.recommendation.slice(0, 20)}`} f={f} />} />
+                        {rel === "none" && <p className="text-sm text-muted-foreground">{t("drugs.dpwg_none")}</p>}
+                        <PagedList items={dpwg.filter((f) => levelKey(f.reliability) === rel)} render={(f) => <DpwgCard key={`${f.guideline}-${f.label}-${f.recommendation.slice(0, 20)}`} f={f} />} />
                       </TabsContent>
                     ))}
                   </Tabs>
@@ -358,7 +360,7 @@ function NeedBase({ id }: { id: string }) {
 /// Recommendations at one reliability level, strongest first.
 function CpicList({ recs, reliability, calls }: { recs: DrugRecommendation[]; reliability: string; calls: GeneCall[] }) {
   const rank = (c: string) => (STRENGTHS.indexOf(c) < 0 ? 99 : STRENGTHS.indexOf(c));
-  const list = recs.filter((r) => r.reliability === reliability).sort((a, b) => rank(a.classification) - rank(b.classification) || a.drug.localeCompare(b.drug));
+  const list = recs.filter((r) => levelKey(r.reliability) === reliability).sort((a, b) => rank(a.classification) - rank(b.classification) || a.drug.localeCompare(b.drug));
   return (
     <>
       {list.length === 0 && <Empty />}
@@ -473,11 +475,11 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
         !drugs.cpic_installed ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
         ) : (
-          RELIABILITY.map((rel) => (
+          (levelTabs(recs.map((r) => r.reliability)).length ? levelTabs(recs.map((r) => r.reliability)) : RELIABILITY).map((rel) => (
             <React.Fragment key={rel}>
               {sub(
                 t(`reliability.${rel}`),
-                recs.filter((r) => r.reliability === rel).length,
+                recs.filter((r) => levelKey(r.reliability) === rel).length,
                 <CpicList recs={recs} reliability={rel} calls={drugs.cpic.calls} />,
               )}
             </React.Fragment>
@@ -490,8 +492,8 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
         !drugs.dpwg.installed ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
         ) : (
-          RELIABILITY.map((rel) => {
-            const list = drugs.dpwg.findings.filter((f) => f.reliability === rel);
+          (levelTabs(drugs.dpwg.findings.map((f) => f.reliability)).length ? levelTabs(drugs.dpwg.findings.map((f) => f.reliability)) : RELIABILITY).map((rel) => {
+            const list = drugs.dpwg.findings.filter((f) => levelKey(f.reliability) === rel);
             return (
               <React.Fragment key={rel}>
                 {sub(

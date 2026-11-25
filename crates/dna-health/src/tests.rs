@@ -225,5 +225,5 @@ fn alphamissense_predictions_in_disease_genes() {
     assert_eq!(p.genes, vec!["CFTR".to_string()]);
     assert_eq!(p.protein_change.as_deref(), Some("P13569:R117C"));
     assert_eq!(p.interpretation, Interpretation::Carrier);
-    assert_eq!(p.reliability, Reliability::Poor, "rare on a chip, frequency unknown");
+    assert_eq!(p.reliability, Some(Reliability::Poor), "rare on a chip, frequency unknown");
 }

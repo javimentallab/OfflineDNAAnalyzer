@@ -288,6 +288,13 @@ fn health_rest(
                 c.clinvar.push(r);
             }
         }
+        // The level: ClinVar's stars of its variants (the fewest), lowered by the reading.
+        c.reliability = c
+            .clinvar
+            .iter()
+            .map(|r| disease_refs::stars_level(r.stars))
+            .reduce(disease_refs::worse)
+            .map(|s| disease_refs::worse(s, c.reading));
     }
     let mut bases_used = vec![BaseUse { id: id.to_string(), version: store.installed(id).map(|i| i.version).unwrap_or_default() }];
     let extras = [

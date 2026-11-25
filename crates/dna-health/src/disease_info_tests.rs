@@ -86,15 +86,16 @@ fn medlineplus_and_hpo_tabs() {
     assert_eq!(cftr.reliability, Reliability::Good);
     assert!(r.bases_used.iter().any(|b| b.id == "hpo_es"));
 
-    // MedlinePlus: the disease of the finding is reliable, the other one of the gene has doubts.
+    // MedlinePlus: the disease of the finding takes the level of its ClinVar stars; the other one
+    // of the gene, which no ClinVar result names, has no level.
     let m = r.medlineplus.as_ref().unwrap();
     assert_eq!(m.len(), 1, "BRCA1 is not in this MedlinePlus");
     assert_eq!(m[0].summary.as_ref().unwrap().text, "Makes a channel.");
     let c = &m[0].conditions;
     assert_eq!(c.len(), 2);
-    assert_eq!((c[0].summary.name.as_str(), c[0].reliability), ("Cystic fibrosis", Reliability::Good));
+    assert_eq!((c[0].summary.name.as_str(), c[0].reliability), ("Cystic fibrosis", Some(Reliability::Good)));
     assert!(c[0].matches.is_some() && c[0].inheritance == vec!["Autosomal recessive".to_string()]);
-    assert_eq!((c[1].reliability, c[1].matches.is_none()), (Reliability::Fair, true));
+    assert_eq!((c[1].reliability, c[1].matches.is_none()), (None, true));
 
     // HPO: evidence PCS / TAS / IEA, for both codes of the disease.
     let h = r.hpo.as_ref().unwrap();
@@ -112,10 +113,11 @@ fn medlineplus_and_hpo_tabs() {
     assert_eq!((t.name.as_str(), t.en.as_deref(), t.system.as_deref()), ("Enfermedad pulmonar crónica", Some("Chronic lung disease"), Some("HP:0002086")));
     assert_eq!(h.terms["HP:0002110"].en, None);
     assert!(h.terms.contains_key("HP:0002086") && h.terms.contains_key("HP:0040281"));
-    // BRCA1: its finding names no HPO disease, so the gene's diseases are shown, never
-    // better than the finding (poor: single submitter, rare on a chip).
+    // BRCA1: its finding names no HPO disease, so the gene's diseases are shown. No ClinVar
+    // result names them: each sign keeps only the level of its HPO evidence code.
     let b = h.genes.iter().find(|g| g.symbol == "BRCA1").unwrap();
     assert_eq!((b.diseases[0].id.as_str(), b.diseases[0].in_results), ("OMIM:604370", false));
-    assert_eq!(b.diseases[0].annotations[0].reliability, Reliability::Poor);
+    let a0 = &b.diseases[0].annotations[0];
+    assert_eq!(a0.reliability, match a0.evidence.as_str() { "PCS" => Reliability::Good, "TAS" => Reliability::Fair, _ => Reliability::Poor });
     assert_eq!(b.diseases[0].annotations[0].sex.as_deref(), Some("female"));
 }

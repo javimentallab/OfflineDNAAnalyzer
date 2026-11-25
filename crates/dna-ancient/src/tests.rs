@@ -217,20 +217,20 @@ fn reliability_levels() {
     assert_eq!(judge_person(400_000, "PROVISIONAL_PASS", you).0, Reliability::Fair);
     assert_eq!(judge_person(400_000, "Questionable", you).0, Reliability::Fair);
     assert_eq!(judge_person(400_000, "CRITICAL", you).0, Reliability::Poor);
-    assert_eq!(judge_person(60_000, "Pass", you).0, Reliability::Fair);
-    assert_eq!(judge_person(10_000, "Pass", you).0, Reliability::Poor);
-    // Your file read on few positions lowers everything.
-    assert_eq!(judge_person(400_000, "Pass", 50_000).0, Reliability::Fair);
-    assert_eq!(judge_person(400_000, "Pass", 5_000).0, Reliability::Poor);
+    // Only the AADR's assessment sets the level: positions read are reasons, not levels.
+    assert_eq!(judge_person(60_000, "Pass", you).0, Reliability::Good);
+    assert_eq!(judge_person(10_000, "Pass", you).0, Reliability::Good);
+    assert!(judge_person(10_000, "Pass", you).1.contains(&"few_snps".to_string()));
+    assert_eq!(judge_person(400_000, "Pass", 5_000).0, Reliability::Good);
+    assert!(judge_person(400_000, "Pass", 5_000).1.contains(&"you_few_snps".to_string()));
     // Models: the fit, the precision of the shares, the positions and the imputation.
     assert_eq!(judge_model(200_000, 0, &[0.01, 0.03, 0.02], 0.4, false).0, Reliability::Good);
     assert_eq!(judge_model(200_000, 0, &[0.01, 0.03, 0.02], 0.02, false).0, Reliability::Fair);
     assert_eq!(judge_model(200_000, 0, &[0.01, 0.03, 0.02], 0.001, false).0, Reliability::Poor);
-    assert_eq!(judge_model(200_000, 0, &[0.01, 0.08, 0.02], 0.4, false).0, Reliability::Fair);
-    assert_eq!(judge_model(200_000, 0, &[0.01, 0.15, 0.02], 0.4, false).0, Reliability::Poor);
-    assert_eq!(judge_model(200_000, 150_000, &[0.01, 0.03, 0.02], 0.4, false).0, Reliability::Fair);
-    assert_eq!(judge_model(20_000, 0, &[0.01, 0.03, 0.02], 0.4, false).0, Reliability::Fair);
-    assert_eq!(judge_model(5_000, 0, &[0.01, 0.03, 0.02], 0.4, false).0, Reliability::Poor);
+    // Only the fit sets the level: precision, positions and imputation are reasons.
+    assert_eq!(judge_model(200_000, 0, &[0.01, 0.15, 0.02], 0.4, false).0, Reliability::Good);
+    assert!(judge_model(200_000, 0, &[0.01, 0.15, 0.02], 0.4, false).1.contains(&"very_imprecise".to_string()));
+    assert_eq!(judge_model(5_000, 150_000, &[0.01, 0.03, 0.02], 0.4, false).0, Reliability::Good);
     assert!(judge_model(200_000, 0, &[0.01, 0.03], 0.4, true).1.contains(&"dropped_source".to_string()));
 }
 

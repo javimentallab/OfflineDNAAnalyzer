@@ -159,7 +159,8 @@ pub struct Prediction {
     pub zygosity: Zygosity,
     pub inheritance: Vec<String>,
     pub interpretation: Interpretation,
-    pub reliability: Reliability,
+    /// AlphaMissense: Con dudas (or Poco fiable by the reading). CADD: `None`, it has no classes.
+    pub reliability: Option<Reliability>,
     pub reasons: Vec<Reason>,
     pub allele_frequency: Option<f32>,
     pub frequency_source: Option<String>,
@@ -322,7 +323,14 @@ pub fn predictions(
             if v.imputed.is_some() {
                 reasons.push(Reason::Imputed);
             }
-            let reliability = if (chip && rare) || v.imputed.is_some() { Reliability::Poor } else { Reliability::Fair };
+            // Decided by the author (25-nov): AlphaMissense keeps only what it classes as "likely
+            // pathogenic", taken as Con dudas, and lowered by the reading as ClinVar is; CADD has
+            // no classes of its own, so no level.
+            let reliability = match source {
+                Predictor::AlphaMissense if (chip && rare) || v.imputed.is_some() => Some(Reliability::Poor),
+                Predictor::AlphaMissense => Some(Reliability::Fair),
+                Predictor::Cadd => None,
+            };
             let curations: Vec<(&String, &Curation)> =
                 gene_list.iter().flat_map(|gn| inh.curations.get(gn).into_iter().flatten().map(move |c| (gn, c))).collect();
             let gene_validity: Vec<GeneDisease> = curations
@@ -381,8 +389,8 @@ pub fn predictions(
         }
     }
     out.items.sort_by(|a, b| {
-        let ra = matches!(a.reliability, Reliability::Poor);
-        let rb = matches!(b.reliability, Reliability::Poor);
+        let ra = matches!(a.reliability, Some(Reliability::Poor));
+        let rb = matches!(b.reliability, Some(Reliability::Poor));
         (ra, &a.genes, a.pos).cmp(&(rb, &b.genes, b.pos))
     });
     out

@@ -61,7 +61,13 @@ pub struct ClassicResult {
     pub result: String,
     /// Copies of the variant of interest, when that makes sense.
     pub copies: Option<u8>,
-    pub reliability: Reliability,
+    /// ClinVar's review stars of its variants as a level (the fewest stars), lowered by
+    /// `reading` (decided by the author, 25-nov); `None` when ClinVar has none of them. Set by
+    /// `crate::analyse` once the ClinVar entries are known.
+    pub reliability: Option<Reliability>,
+    /// What the reading of the file is worth (unreadable or ambiguous APOE, HLA tag SNPs, ABO).
+    #[serde(skip)]
+    pub reading: Reliability,
     /// What was read in the file, to show it.
     pub observed: Vec<Observed>,
     /// rsids of the markers that were not in the file.
@@ -156,7 +162,8 @@ pub fn analyse(g: &Genome) -> Vec<ClassicResult> {
             gene: s.gene,
             result: "not_tested".into(),
             copies: None,
-            reliability: Reliability::Good,
+            reliability: None,
+            reading: Reliability::Good,
             observed: vec![],
             missing: vec![],
             clinvar: vec![],
@@ -175,7 +182,7 @@ pub fn analyse(g: &Genome) -> Vec<ClassicResult> {
                 }
                 .into();
                 if s.id.starts_with("hla_") {
-                    r.reliability = Reliability::Fair;
+                    r.reading = Reliability::Fair;
                 }
             }
         }
@@ -191,7 +198,8 @@ fn apoe(g: &Genome) -> ClassicResult {
         gene: "APOE",
         result: "not_tested".into(),
         copies: None,
-        reliability: Reliability::Good,
+        reliability: None,
+        reading: Reliability::Good,
         observed: vec![],
         missing: vec![],
         clinvar: vec![],
@@ -208,7 +216,7 @@ fn apoe(g: &Genome) -> ClassicResult {
     // ε4 carries C at rs429358; ε2 carries T at rs7412; ε3 has neither.
     if n4 + n2 > 2 {
         r.result = "unreadable".into();
-        r.reliability = Reliability::Poor;
+        r.reading = Reliability::Poor;
         return r;
     }
     let mut alleles = vec![];
@@ -219,7 +227,7 @@ fn apoe(g: &Genome) -> ClassicResult {
     r.copies = Some(n4);
     if n2 == 1 && n4 == 1 {
         // ε2/ε4 and the very rare ε1/ε3 look the same without phase.
-        r.reliability = Reliability::Fair;
+        r.reading = Reliability::Fair;
     }
     r
 }
@@ -232,7 +240,8 @@ fn abo(g: &Genome) -> ClassicResult {
         gene: "ABO",
         result: c.result.into(),
         copies: None,
-        reliability: c.reliability,
+        reliability: None,
+        reading: c.reliability,
         observed: c.observed(),
         missing: c.missing,
         clinvar: vec![],

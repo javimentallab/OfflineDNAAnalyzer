@@ -89,14 +89,14 @@ function clinvar(findings: Finding[], base: string): Entry[] {
 function health(r: HealthReport): Entry[] {
   const out = clinvar(r.findings, "ClinVar");
   for (const c of arr(r.classic))
-    out.push({ base: "ClinVar", key: `classic:${c.id}`, title: c.gene, detail: null, cls: { reliability: c.reliability, value: c.result } });
+    out.push({ base: "ClinVar", key: `classic:${c.id}`, title: c.gene, detail: null, cls: { reliability: c.reliability ?? undefined, value: c.result } });
   for (const p of arr(r.predictions))
     out.push({
       base: p.source === "cadd" ? "CADD" : "AlphaMissense",
       key: `${p.source}:${p.chrom}:${p.pos}:${p.reference}:${p.alternate}`,
       title: arr(p.genes).join(", ") || `${p.chrom}:${p.pos}`,
       detail: join(where(p), cond(arr(p.conditions)[0])),
-      cls: { reliability: p.reliability },
+      cls: { reliability: p.reliability ?? undefined },
     });
   for (const g of arr(r.gencc?.genes))
     for (const d of arr(g.diseases))
@@ -129,12 +129,12 @@ function drugs(r: DrugsReport): Entry[] {
       key: `cpic:${d.drug}:${arr(d.genes).join("+")}:${d.population}`,
       title: d.drug,
       detail: arr(d.genes).join(", "),
-      cls: { reliability: d.reliability, level: d.classification, levelKind: "strength" },
+      cls: { reliability: d.reliability ?? undefined, level: d.classification, levelKind: "strength" },
     });
   for (const f of arr(r.clinpgx?.findings))
     out.push({ base: "ClinPGx", key: `clinpgx:${f.id}`, title: `${f.gene} · ${f.variant}`, detail: arr(f.drugs).join(", ") || null, cls: { reliability: f.reliability, level: f.level, levelKind: "evidence" } });
   for (const f of arr(r.dpwg?.findings))
-    out.push({ base: "DPWG", key: `dpwg:${f.guideline}:${f.gene}:${f.drug}`, title: f.drug, detail: f.gene, cls: { reliability: f.reliability, value: f.phenotype ?? f.yours } });
+    out.push({ base: "DPWG", key: `dpwg:${f.guideline}:${f.gene}:${f.drug}`, title: f.drug, detail: f.gene, cls: { reliability: f.reliability ?? undefined, value: f.phenotype ?? f.yours } });
   for (const f of arr(r.fda?.findings))
     out.push({
       base: "FDA",

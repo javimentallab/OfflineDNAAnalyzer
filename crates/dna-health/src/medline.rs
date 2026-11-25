@@ -3,11 +3,10 @@
 //! in English, as MedlinePlus publishes them.
 
 use crate::classic::Reliability;
-use crate::disease_refs::{best, level_for, ResultDisease};
+use crate::disease_refs::{best_known, level_for, ResultDisease};
 use crate::names::ConditionName;
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Serialize;
-use std::collections::HashMap;
 
 #[derive(Clone, Debug, Serialize)]
 pub struct MedlineText {
@@ -24,8 +23,8 @@ pub struct MedlineCondition {
     pub summary: MedlineText,
     /// As MedlinePlus writes it (`Autosomal recessive`).
     pub inheritance: Vec<String>,
-    /// See `disease_refs::level_for`.
-    pub reliability: Reliability,
+    /// See `disease_refs::level_for`: `None` when no ClinVar result names it.
+    pub reliability: Option<Reliability>,
     /// The disease of your results it describes (same OMIM code or same name), if any.
     pub matches: Option<ConditionName>,
 }
@@ -35,8 +34,8 @@ pub struct MedlineGene {
     pub symbol: String,
     pub summary: Option<MedlineText>,
     pub conditions: Vec<MedlineCondition>,
-    /// The best of its conditions; for a gene without any, what the gene's results are worth.
-    pub reliability: Reliability,
+    /// The best of its conditions; `None` when none has a level.
+    pub reliability: Option<Reliability>,
 }
 
 fn opt(s: Option<String>) -> Option<String> {
@@ -44,7 +43,7 @@ fn opt(s: Option<String>) -> Option<String> {
 }
 
 /// `genes`: every gene of the results, in order.
-pub fn annotate(conn: &Connection, genes: &[String], diseases: &[ResultDisease], levels: &HashMap<String, Reliability>) -> rusqlite::Result<Vec<MedlineGene>> {
+pub fn annotate(conn: &Connection, genes: &[String], diseases: &[ResultDisease]) -> rusqlite::Result<Vec<MedlineGene>> {
     let mut out = Vec::new();
     let mut st_gene = conn.prepare("SELECT name, url, function, reviewed FROM gene WHERE symbol=?1")?;
     let mut st_linked = conn.prepare("SELECT condition FROM condition_gene WHERE gene=?1")?;
@@ -82,7 +81,7 @@ pub fn annotate(conn: &Connection, genes: &[String], diseases: &[ResultDisease],
             conditions.push(MedlineCondition {
                 summary: MedlineText { name, url, text, reviewed: opt(reviewed) },
                 inheritance: inheritance.split('|').filter(|x| !x.is_empty()).map(str::to_string).collect(),
-                reliability: level_for(matched, g, levels),
+                reliability: level_for(matched),
                 matches: matched.map(|d| d.name.clone()),
             });
         }
@@ -91,7 +90,7 @@ pub fn annotate(conn: &Connection, genes: &[String], diseases: &[ResultDisease],
         }
         // Your diseases first, then the others by name.
         conditions.sort_by(|a, b| (a.matches.is_none(), a.summary.name.to_lowercase()).cmp(&(b.matches.is_none(), b.summary.name.to_lowercase())));
-        let reliability = conditions.iter().map(|c| c.reliability).reduce(best).unwrap_or_else(|| level_for(None, g, levels));
+        let reliability = conditions.iter().map(|c| c.reliability).fold(None, best_known);
         out.push(MedlineGene { symbol: g.clone(), summary, conditions, reliability });
     }
     Ok(out)

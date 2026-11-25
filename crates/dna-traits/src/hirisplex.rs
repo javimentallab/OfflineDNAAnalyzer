@@ -531,12 +531,15 @@ fn reliability(probability: f64, auc: f64, snps: &[SnpUse], provisional: bool) -
     if snps.iter().any(|u| u.assumed_reference) {
         reasons.push("assumed_reference");
     }
-    let r = if probability < 0.5 || many || provisional {
-        Reliability::Poor
-    } else if probability >= 0.7 && auc >= 0.85 && deduced == 0 {
+    // The level is the model's own likelihood, the probability of the colour (decided by the
+    // author, 25-nov): the rest (AUC, deduced, provisional coefficient) stays as reasons only.
+    let _ = (auc, many, provisional);
+    let r = if probability >= 0.7 {
         Reliability::Good
-    } else {
+    } else if probability >= 0.5 {
         Reliability::Fair
+    } else {
+        Reliability::Poor
     };
     (r, reasons, deduced)
 }

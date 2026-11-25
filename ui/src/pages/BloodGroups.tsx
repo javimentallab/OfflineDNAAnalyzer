@@ -5,13 +5,12 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
-import type { BloodRead, BloodReport, BloodResult, Reliability } from "@/lib/api";
+import type { BloodRead, BloodReport, BloodResult } from "@/lib/api";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
-import { AlsoIn, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
+import { AlsoIn, ReliabilityBadge, ResultCard, levelKey, levelTabs, type LevelKey } from "@/components/ResultCard";
 import { Count, Empty, Hl, firstLevel } from "@/components/Section";
 
 export const BLOOD_TAB = "blood_groups";
-const RELIABILITY = ["good", "fair", "poor"] as const;
 
 /// The results that pass the search and the followed gene.
 export function bloodResults(blood: BloodReport | null | undefined, followed: string | null, matches: (texts: string[]) => boolean, t: TFunction): BloodResult[] {
@@ -20,8 +19,8 @@ export function bloodResults(blood: BloodReport | null | undefined, followed: st
   );
 }
 
-export function bloodCount(list: BloodResult[], rel?: Reliability): number {
-  return list.filter((x) => !rel || x.reliability === rel).length;
+export function bloodCount(list: BloodResult[], rel?: LevelKey): number {
+  return list.filter((x) => !rel || levelKey(x.reliability) === rel).length;
 }
 
 export function bloodGenes(blood: BloodReport | null | undefined): string[] {
@@ -36,10 +35,13 @@ export function BloodTab({ blood, list, followed }: { blood: BloodReport | null 
       <p className="text-sm text-muted-foreground">{t("blood.intro")}</p>
       {!blood ? (
         <p className="text-sm">{t("blood.reanalyse")}</p>
+      ) : levelTabs(list.map((x) => x.reliability)).length === 0 ? (
+        // No database classifies these readings (decided by the author, 25-nov): one list.
+        list.length === 0 ? <Empty /> : <>{list.map((x) => <BloodCard key={x.id} x={x} />)}</>
       ) : (
         <Tabs defaultValue={firstLevel((rel) => bloodCount(list, rel))}>
           <TabsList className="no-print">
-            {RELIABILITY.map((rel) => {
+            {levelTabs(list.map((x) => x.reliability)).map((rel) => {
               const n = bloodCount(list, rel);
               return (
                 <TabsTrigger key={rel} value={rel}>
@@ -48,9 +50,9 @@ export function BloodTab({ blood, list, followed }: { blood: BloodReport | null 
               );
             })}
           </TabsList>
-          {RELIABILITY.map((rel) => (
+          {levelTabs(list.map((x) => x.reliability)).map((rel) => (
             <TabsContent key={rel} value={rel} className="space-y-3">
-              <p className="text-sm text-muted-foreground">{t(`blood.rel.${rel}`)}</p>
+              <p className="text-sm text-muted-foreground">{rel === "none" ? t("reliability.none_help") : t(`blood.rel.${rel}`)}</p>
               <BloodList list={list} rel={rel} />
             </TabsContent>
           ))}
@@ -60,8 +62,8 @@ export function BloodTab({ blood, list, followed }: { blood: BloodReport | null 
   );
 }
 
-function BloodList({ list, rel }: { list: BloodResult[]; rel: Reliability }) {
-  const shown = list.filter((x) => x.reliability === rel);
+function BloodList({ list, rel }: { list: BloodResult[]; rel: LevelKey }) {
+  const shown = list.filter((x) => levelKey(x.reliability) === rel);
   return shown.length === 0 ? <Empty /> : <>{shown.map((x) => <BloodCard key={x.id} x={x} />)}</>;
 }
 
@@ -185,8 +187,10 @@ export function BloodPrint({ blood }: { blood: BloodReport | null | undefined })
       <p className="text-sm">{t("blood.intro")}</p>
       {!blood ? (
         <p className="text-sm text-muted-foreground">{t("blood.reanalyse")}</p>
+      ) : levelTabs(blood.results.map((x) => x.reliability)).length === 0 ? (
+        <BloodList list={blood.results.map((x) => ({ ...x, reliability: null }))} rel="none" />
       ) : (
-        RELIABILITY.map((rel) => {
+        levelTabs(blood.results.map((x) => x.reliability)).map((rel) => {
           const n = bloodCount(blood.results, rel);
           return (
             <div key={rel} className="space-y-2">

@@ -172,6 +172,9 @@ export interface BaseProgress {
 }
 
 export type Reliability = "good" | "fair" | "poor";
+/** A level that may be missing: `null` when no database classifies the result (decided by
+ *  the author, 25-nov: Fiable / Con dudas / Poco fiable only when the database says so). */
+export type Level = Reliability | null;
 export type Category = "pathogenic" | "likely_pathogenic" | "conflicting" | "risk_factor" | "drug_response" | "protective" | "other";
 export type Interpretation =
   | "carrier"
@@ -255,7 +258,7 @@ export interface ClassicResult {
   gene: string;
   result: string;
   copies: number | null;
-  reliability: Reliability;
+  reliability: Level;
   observed: { rsid: number; genotype: string }[];
   missing: number[];
   clinvar: ClinVarRef[];
@@ -364,7 +367,7 @@ export interface MedlineText {
 export interface MedlineCondition {
   summary: MedlineText;
   inheritance: string[];
-  reliability: Reliability;
+  reliability: Level;
   /** The disease of your results it describes, if any. */
   matches: ConditionName | null;
 }
@@ -372,7 +375,7 @@ export interface MedlineGene {
   symbol: string;
   summary: MedlineText | null;
   conditions: MedlineCondition[];
-  reliability: Reliability;
+  reliability: Level;
 }
 
 /// Human Phenotype Ontology: signs and symptoms of the diseases of each gene.
@@ -454,7 +457,7 @@ export interface DrugRecommendation {
   comments: string | null;
   guideline: string | null;
   guideline_url: string | null;
-  reliability: Reliability;
+  reliability: Level;
 }
 
 export interface ClinPgxFinding {
@@ -488,7 +491,7 @@ export interface DpwgFinding {
   relevance: string | null;
   action: boolean;
   url: string;
-  reliability: Reliability;
+  reliability: Level;
 }
 
 /** CYP2D6 as the reads of a BAM or CRAM show it. */
@@ -618,7 +621,7 @@ export interface Prediction {
   zygosity: "heterozygous" | "homozygous" | "hemizygous";
   inheritance: string[];
   interpretation: Interpretation;
-  reliability: Reliability;
+  reliability: Level;
   reasons: Reason[];
   allele_frequency: number | null;
   frequency_source: string | null;
@@ -1795,8 +1798,8 @@ export interface BloodResult {
   phenotype: string;
   result: string;
   antigens: [string, string];
-  reliability: Reliability;
-  level: Reliability;
+  reliability: Level;
+  level: Level;
   imputed: boolean;
   reads: BloodRead[];
   missing: number[];

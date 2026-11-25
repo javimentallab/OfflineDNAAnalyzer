@@ -258,54 +258,61 @@ pub fn assessment_rank(a: &str) -> u8 {
     }
 }
 
-/// Fiable: many positions read in the ancient genome and AADR's quality "Pass". Con dudas:
-/// fewer positions, or a provisional or questionable quality. Poco fiable: few positions or
-/// a critical quality warning. Your file placed on few positions: one level lower.
+/// The AADR's quality assessment of the ancient genome: "Pass" Fiable, provisional or
+/// questionable Con dudas, critical or failed Poco fiable. Positions read (the genome's and
+/// yours) are only shown as reasons.
 pub fn judge_person(snps: u32, assessment: &str, you: u32) -> (Reliability, Vec<String>) {
-    let mut reasons = Vec::new();
-    let mut r = if snps >= GOOD_SNPS {
-        reasons.push("many_snps".to_string());
-        Reliability::Good
-    } else if snps >= FAIR_SNPS {
-        reasons.push("some_snps".to_string());
-        Reliability::Fair
-    } else {
-        reasons.push("few_snps".to_string());
-        Reliability::Poor
-    };
-    match assessment_rank(assessment) {
-        0 => reasons.push("quality_pass".into()),
+    // The level is the AADR's own quality assessment (decided by the author, 25-nov: the
+    // level comes from what the database says). Positions read stay as reasons only.
+    let mut reasons = vec![if snps >= GOOD_SNPS { "many_snps" } else if snps >= FAIR_SNPS { "some_snps" } else { "few_snps" }.to_string()];
+    let r = match assessment_rank(assessment) {
+        0 => {
+            reasons.push("quality_pass".into());
+            Reliability::Good
+        }
         1 => {
             reasons.push("quality_questionable".into());
-            r = r.max(Reliability::Fair);
+            Reliability::Fair
         }
         _ => {
             reasons.push("quality_critical".into());
-            r = Reliability::Poor;
+            Reliability::Poor
         }
-    }
+    };
     if you < YOU_GOOD {
         reasons.push(if you < YOU_FAIR { "you_few_snps" } else { "you_some_snps" }.into());
-        r = r.max(if you < YOU_FAIR { Reliability::Poor } else { Reliability::Fair });
     }
     (r, reasons)
 }
 
-pub fn judge_group(snps: u32, people: u32, you: u32) -> (Reliability, Vec<String>) {
+/// A group: the AADR assesses people, not groups, so the group takes the assessment most of
+/// its people have (decided by the author, 25-nov); a tie takes the lower one. Positions and
+/// number of people stay as reasons.
+pub fn judge_group(snps: u32, people: u32, you: u32, assessments: &[&str]) -> (Reliability, Vec<String>) {
     let mut reasons = vec![if people >= 2 { "several_people" } else { "one_person" }.to_string()];
-    let mut r = if snps >= GOOD_SNPS && people >= 2 {
-        reasons.push("many_snps".into());
-        Reliability::Good
-    } else if snps >= FAIR_SNPS {
-        reasons.push(if snps >= GOOD_SNPS { "many_snps" } else { "some_snps" }.into());
-        Reliability::Fair
-    } else {
-        reasons.push("few_snps".into());
-        Reliability::Poor
+    reasons.push(if snps >= GOOD_SNPS { "many_snps" } else if snps >= FAIR_SNPS { "some_snps" } else { "few_snps" }.into());
+    let mut counts = [0usize; 3];
+    for a in assessments {
+        counts[assessment_rank(a).min(2) as usize] += 1;
+    }
+    // The most common rank; on a tie, the higher rank (the worse quality).
+    let rank = (0..3).rev().max_by_key(|&k| counts[k]).unwrap_or(0);
+    let r = match rank {
+        0 => {
+            reasons.push("quality_pass".into());
+            Reliability::Good
+        }
+        1 => {
+            reasons.push("quality_questionable".into());
+            Reliability::Fair
+        }
+        _ => {
+            reasons.push("quality_critical".into());
+            Reliability::Poor
+        }
     };
     if you < YOU_GOOD {
         reasons.push(if you < YOU_FAIR { "you_few_snps" } else { "you_some_snps" }.into());
-        r = r.max(if you < YOU_FAIR { Reliability::Poor } else { Reliability::Fair });
     }
     (r, reasons)
 }
@@ -321,39 +328,36 @@ const FITS_BARELY: f64 = 0.01;
 /// chance), the shares are imprecise or few positions. Mostly deduced by imputation: one level
 /// lower.
 pub fn judge_model(snps: u32, imputed: u32, se: &[f64], p: f64, dropped: bool) -> (Reliability, Vec<String>) {
+    // The level is only the fit of the model, as the papers read it (decided by the author,
+    // 25-nov); precision, positions and imputation stay as reasons.
     let worst = se.iter().copied().filter(|x| x.is_finite()).fold(0.0, f64::max);
     let mut reasons = Vec::new();
-    let mut r = Reliability::Good;
-    if p >= FITS {
+    let r = if p >= FITS {
         reasons.push("fits".to_string());
+        Reliability::Good
     } else if p >= FITS_BARELY {
         reasons.push("fits_barely".to_string());
-        r = Reliability::Fair;
+        Reliability::Fair
     } else {
         reasons.push("does_not_fit".to_string());
-        r = Reliability::Poor;
-    }
+        Reliability::Poor
+    };
     if se.iter().any(|x| !x.is_finite()) || worst > 0.10 {
         reasons.push("very_imprecise".into());
-        r = Reliability::Poor;
     } else if worst > 0.05 {
         reasons.push("imprecise".into());
-        r = r.max(Reliability::Fair);
     } else {
         reasons.push("precise".into());
     }
     if snps < 10_000 {
         reasons.push("model_few_snps".into());
-        r = Reliability::Poor;
     } else if snps < 50_000 {
         reasons.push("model_some_snps".into());
-        r = r.max(Reliability::Fair);
     } else {
         reasons.push("model_many_snps".into());
     }
     if imputed * 2 > snps {
         reasons.push("mostly_imputed".into());
-        r = r.lower();
     }
     if dropped {
         reasons.push("dropped_source".into());
@@ -682,7 +686,8 @@ pub fn analyse_excluding(g: &Genome, store: &Store, exclude: Option<&str>, cance
         }
         let centre: [f32; K] = std::array::from_fn(|k| (centre[k] / weight) as f32);
         let snps: u32 = ss.iter().map(|s| coords[s.idx as usize].positions).sum();
-        let (reliability, mut reasons) = judge_group(snps, ss.len() as u32, you.positions);
+        let assessments: Vec<&str> = ss.iter().map(|s| s.assessment.as_str()).collect();
+        let (reliability, mut reasons) = judge_group(snps, ss.len() as u32, you.positions, &assessments);
         let outlier = periods::is_outlier(gid);
         if outlier {
             reasons.push("outlier".into());
