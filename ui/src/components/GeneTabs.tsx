@@ -101,7 +101,7 @@ export function YourVariants({
   interpretations: Map<string, { interpretation: string; zygosity: string; label: string }>;
 }) {
   const { t } = useTranslation();
-  const grouped = new Map<string, { v: GeneVariant; i: { interpretation: string; label: string }; sources: string[] }>();
+  const grouped = new Map<string, { v: GeneVariant; i: { interpretation: string; zygosity: string; label: string }; sources: string[] }>();
   for (const v of g.variants) {
     const i = interpretations.get(`${v.pos}-${v.alternate}-${v.from}`);
     if (!i) continue;
@@ -127,7 +127,8 @@ export function YourVariants({
             </span>{" "}
             <span className="text-xs text-muted-foreground">({sources.join("; ")})</span>
             <br />
-            {t(`interpretation.${i.interpretation}`)}
+            {/* «One copy can be enough» does not fit when you carry two. */}
+            {t(i.interpretation === "at_risk" && i.zygosity === "homozygous" ? "interpretation.at_risk_two" : `interpretation.${i.interpretation}`)}
           </li>
         ))}
       </ul>

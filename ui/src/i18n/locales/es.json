@@ -291,6 +291,7 @@
     "both_copies": "Dos copias, en un gen en el que la enfermedad necesita dos. Habla con un médico o un asesor genético y confírmalo con una prueba clínica.",
     "possible_compound_heterozygous": "Dos variantes distintas en el mismo gen. Si están en copias distintas, sería como tener las dos copias afectadas; con este fichero no se puede saber. Confírmalo con una prueba clínica.",
     "at_risk": "Una copia puede bastar para aumentar el riesgo de esta enfermedad. Confírmalo con una prueba clínica antes de sacar ninguna conclusión.",
+    "at_risk_two": "Dos copias, en un gen en el que una sola puede bastar para aumentar el riesgo de esta enfermedad. Confírmalo con una prueba clínica antes de sacar ninguna conclusión.",
     "unknown_inheritance": "ClinGen no tiene un patrón de herencia revisado para este gen.",
     "informational": "Información, no una variante de enfermedad."
   },

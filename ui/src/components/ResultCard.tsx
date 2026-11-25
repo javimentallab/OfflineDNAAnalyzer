@@ -59,20 +59,24 @@ export function ConditionList({ conditions }: { conditions: ConditionName[] }) {
   const labels = conditions.map((c) => conditionLabel(c, t));
   const unique = labels.filter((l, i) => labels.findIndex((x) => x.text === l.text) === i);
   const shown = all ? unique : unique.slice(0, 3);
-  const auto = shown.some((l) => l.kind === "automatic");
-  const english = shown.some((l) => l.kind === "english");
+  // Each name carries its own mark: one at the end looked as if it were about the last name.
+  const mark = (k: string) => (k === "automatic" ? "condition.automatic" : k === "english" && !i18n.language.startsWith("en") ? "condition.english" : null);
   return (
     <span>
-      {shown.map((l) => l.text).join(" · ")}
+      {shown.map((l, i) => {
+        const m = mark(l.kind);
+        return (
+          <React.Fragment key={l.text}>
+            {i > 0 && " · "}
+            {l.text}
+            {m && <span className="ml-1 text-xs font-normal text-muted-foreground">({t(m)})</span>}
+          </React.Fragment>
+        );
+      })}
       {unique.length > 3 && (
         <button className="no-print ml-1 text-primary hover:underline" onClick={() => setAll(!all)}>
           {all ? t("health.less") : t("health.more", { count: unique.length - 3 })}
         </button>
-      )}
-      {(auto || english) && (
-        <span className="ml-1 text-xs text-muted-foreground">
-          ({[auto && t("condition.automatic"), english && t("condition.english")].filter(Boolean).join(", ")})
-        </span>
       )}
     </span>
   );

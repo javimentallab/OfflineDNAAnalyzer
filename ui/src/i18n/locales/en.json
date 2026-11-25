@@ -291,6 +291,7 @@
     "both_copies": "Two copies, in a gene where the disease needs two. Talk to a doctor or genetic counsellor and confirm it with a clinical test.",
     "possible_compound_heterozygous": "Two different variants in the same gene. If they sit on different copies it would be like having both copies affected; this file cannot tell. Confirm it with a clinical test.",
     "at_risk": "One copy can be enough to raise the risk of this condition. Confirm it with a clinical test before drawing any conclusion.",
+    "at_risk_two": "Two copies, in a gene where one alone can be enough to raise the risk of this condition. Confirm it with a clinical test before drawing any conclusion.",
     "unknown_inheritance": "ClinGen has no reviewed inheritance pattern for this gene.",
     "informational": "Information, not a disease variant."
   },
