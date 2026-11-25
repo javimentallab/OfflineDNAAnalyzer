@@ -127,19 +127,19 @@ function drugs(r: DrugsReport): Entry[] {
     out.push({
       base: "CPIC",
       key: `cpic:${d.drug}:${arr(d.genes).join("+")}:${d.population}`,
-      title: d.drug,
+      title: cap(d.drug),
       detail: arr(d.genes).join(", "),
       cls: { reliability: d.reliability ?? undefined, level: d.classification, levelKind: "strength" },
     });
   for (const f of arr(r.clinpgx?.findings))
     out.push({ base: "ClinPGx", key: `clinpgx:${f.id}`, title: `${f.gene} · ${f.variant}`, detail: arr(f.drugs).join(", ") || null, cls: { reliability: f.reliability, level: f.level, levelKind: "evidence" } });
   for (const f of arr(r.dpwg?.findings))
-    out.push({ base: "DPWG", key: `dpwg:${f.guideline}:${f.gene}:${f.drug}`, title: f.drug, detail: f.gene, cls: { reliability: f.reliability ?? undefined, value: f.phenotype ?? f.yours } });
+    out.push({ base: "DPWG", key: `dpwg:${f.guideline}:${f.gene}:${f.drug}`, title: cap(f.drug), detail: f.gene, cls: { reliability: f.reliability ?? undefined, value: f.phenotype ?? f.yours, valueKey: f.phenotype ? `cpic_pheno.${f.phenotype}` : undefined } });
   for (const f of arr(r.fda?.findings))
     out.push({
       base: "FDA",
       key: `fda:${f.section}:${f.drug}:${arr(f.genes).join("+")}:${f.subgroup}`,
-      title: f.drug,
+      title: cap(f.drug),
       detail: arr(f.genes).join(", "),
       cls: { reliability: f.reliability },
     });
@@ -198,6 +198,11 @@ const basesOf = (r: unknown) => arr((r as { bases_used?: { id: string; version: 
 /// Compare the new report of a section with the one it replaces. Null when there is nothing
 /// to say: no previous analysis, another kind of analysis (with and without imputation give
 /// different results by design), a section without results by variant, or no change at all.
+/** A medicine name as the cards write it, with a capital letter. */
+function cap(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 export function compareReports(section: string, before: unknown, after: unknown, now: Date = new Date()): SectionChanges | null {
   const extract = EXTRACT[section];
   if (!extract || !before || !after) return null;
