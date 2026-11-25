@@ -5,10 +5,12 @@ import { Info } from "lucide-react";
 import { Dialog as D, Progress as P, Switch as S, Tabs as T, Tooltip as Tt } from "radix-ui";
 import { cn } from "@/lib/utils";
 
-/// Once at the root of the app: how long the pointer rests before a tip opens.
+/// Once at the root of the app: how long the pointer rests before a tip opens. A tip closes as
+/// soon as the pointer leaves what opens it, even onto the tip itself: an open tip over a tab or
+/// a button must not catch the click meant for them (asked by the author, 25-nov).
 export function TipProvider({ children }: { children: React.ReactNode }) {
   return (
-    <Tt.Provider delayDuration={300} skipDelayDuration={300}>
+    <Tt.Provider delayDuration={300} skipDelayDuration={300} disableHoverableContent>
       {children}
     </Tt.Provider>
   );

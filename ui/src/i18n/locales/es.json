@@ -3114,7 +3114,7 @@
     "band_short_last": "menos de {{n}}"
   },
   "ancestry": {
-    "sources_short": "Datos de 1000 Genomes, HGDP, SGDP y la AADR; la mezcla se calcula como en ADMIXTURE.",
+    "sources_short": "Datos de 1000 Genomes, HGDP, SGDP, la AADR y el Estonian Biocentre; la mezcla se calcula como en ADMIXTURE.",
     "from_mixed_short": "Este componente se deduce de poblaciones latinoamericanas mezcladas: es menos preciso que los demás.",
     "subtitle": "Qué parte de tu genoma se parece a cada grupo de pueblos actuales del mundo (por países, con la AADR y el Estonian Biocentre) y a qué pueblos te pareces más, frente a cinco referencias públicas: la AADR, el Estonian Biocentre, 1000 Genomes, HGDP y SGDP.",
     "search": "Buscar un pueblo o una región",
@@ -3169,14 +3169,14 @@
     "interval_note": "El intervalo sale de repetir el cálculo quitando cada vez un cromosoma: incluye la incertidumbre de que las posiciones vecinas se hereden juntas.",
     "deduced_sites": "{{n}} de las posiciones las ha deducido la imputación.",
     "no_sites": "Tu fichero no tiene posiciones en común con esta referencia.",
-    "not_origin": "Parecido no es origen: el resultado dice a qué poblaciones de referencia actuales se parece tu ADN, no de dónde venían tus antepasados. Las referencias toman unas pocas personas de unos pocos lugares, y los pueblos se han mezclado y desplazado durante miles de años.",
+    "not_origin": "Parecido no es origen: el resultado dice a qué poblaciones actuales se parece tu ADN, no de dónde venían tus antepasados. Las referencias toman unas pocas personas de unos pocos lugares, y los pueblos llevan miles de años mezclándose y desplazándose.",
     "notice_short": "Parecido no es origen, y los países vecinos, y más aún las regiones de un mismo país, se parecen mucho: fíjate más en el total de la zona que en cada país o región, y en el intervalo de cada porcentaje.",
     "chart_label": "Tu mezcla por grupos de poblaciones",
     "globe_component": "{{name}}: {{pct}} de tu genoma",
     "globe_no_component": "Fuera de los grupos de la mezcla",
     "globe_rank": "Parecido: n.º {{rank}} de {{total}}",
     "globe_legend": "Cada punto es una población de la referencia abierta; su tamaño, tu porcentaje de su grupo.",
-    "region_body": "Las diferencias genéticas entre las regiones de un mismo país suelen ser pequeñas, y para verlas bien hacen falta cientos de personas de origen conocido de cada región. Las referencias tienen de cada país unas decenas de personas, muchas veces sin región conocida. La AADR (pestaña AADR Human Origins) separa regiones en algunos países, pero con unas decenas de personas de cada una: su reparto por regiones es una pista, no tu región de origen. Un porcentaje alto de un país dice que te pareces a su población en general.",
+    "region_body": "Entre las regiones de un mismo país son aún menores, y las referencias tienen unas decenas de personas por país, muchas sin región conocida: las regiones de la pestaña AADR Human Origins son una pista, no tu región de origen; un porcentaje alto de un país dice que te pareces a su población en general.",
     "region_country": "{{country}}: {{people}} en la referencia por países.",
     "region_parts": "Con región o pueblo propios: {{list}}.",
     "region_no_parts": "Ninguna de sus regiones tiene personas suficientes para separarla.",
@@ -3190,7 +3190,7 @@
     "imputation_hint": "«Analizar con imputación» puede rellenar los huecos entre posiciones leídas con posiciones deducidas; aquí aporta poco, porque las posiciones leídas ya bastan.",
     "imputed_note": "Análisis con imputación: las posiciones deducidas solo rellenan los huecos entre las leídas, y solo donde la imputación guarda todos los genotipos (también «igual que la referencia»), para no inclinar la mezcla.",
     "missing_base": "{{name}}: sin descargar; su pestaña se rellena al descargarla y pulsar «Analizar».",
-    "sources_note": "Referencias: Consorcio del Proyecto 1000 Genomes, Nature 2015; Bergström y otros, Science 2020 (HGDP); Mallick y otros, Nature 2016 (SGDP); Mallick y otros, Scientific Data 2024 (AADR) y el artículo de cada grupo. Mezcla con frecuencias fijas, como en ADMIXTURE (Alexander y otros, Genome Research 2009). Mapa de países: Natural Earth.",
+    "sources_note": "Referencias: Consorcio del Proyecto 1000 Genomes, Nature 2015; Bergström y otros, Science 2020 (HGDP); Mallick y otros, Nature 2016 (SGDP); Mallick y otros, Scientific Data 2024 (AADR) y el artículo de cada grupo; datos públicos del Estonian Biocentre (Universidad de Tartu, evolbio.ut.ee) y el artículo de cada conjunto. Mezcla con frecuencias fijas, como en ADMIXTURE (Alexander y otros, Genome Research 2009). Mapa de países: Natural Earth.",
     "all_populations": "Todas las poblaciones, de más a menos parecida",
     "reason": {
       "very_few_sites": "Muy pocas posiciones en común con esta referencia (menos de 3000).",
@@ -3357,7 +3357,7 @@
       "Punjabi": "Panyabíes",
       "Quechua": "Quechuas",
       "Relli": "Relli",
-      "Saami": "Sami",
+      "Saami": "Samis",
       "Saharawi": "Saharauis",
       "Samaritan": "Samaritanos",
       "Somali": "Somalíes",
@@ -3558,7 +3558,7 @@
       "sa": "América del Sur",
       "oc": "Oceanía"
     },
-    "neighbours_body": "Entre países vecinos, sobre todo en Europa, las diferencias genéticas son mínimas: una persona de un país lo comparte casi todo con las de los países de al lado. Por eso los porcentajes por país tienen mucho margen, y es normal que una parte de tu genoma vaya a países vecinos aunque todos tus antepasados fueran de uno. Fíjate más en el total de la zona que en cada país, y en el intervalo de cada porcentaje.",
+    "neighbours_body": "Entre países vecinos, sobre todo en Europa, las diferencias genéticas son mínimas: es normal que una parte de tu genoma vaya a países vecinos aunque todos tus antepasados fueran de uno.",
     "rel_intro_ho": {
       "good": "Países con un porcentaje claro (10 % o más) y un intervalo estrecho, y poblaciones con 15 personas o más, con bastantes posiciones.",
       "fair": "Porcentajes pequeños (del 2 al 10 %) o con un intervalo ancho, países con menos de 10 personas y poblaciones con menos de 15: tómalos como orientación.",
@@ -3621,8 +3621,8 @@
       "KE_somali": "Somalíes de Kenia",
       "TZ_hadza": "Hadza",
       "NA_san": "San ju|'hoan",
-      "ZA_san": "San ≠khomani",
-      "PK_punjab": "Punyab",
+      "ZA_san": "San ǂkhomani",
+      "PK_punjab": "Panyab",
       "PK_sindh": "Sindh",
       "PK_balochistan": "Baluchistán",
       "PK_kpk": "Khyber Pakhtunkhwa (pastunes)",
@@ -3659,8 +3659,8 @@
       "FR_corsica": "Córcega",
       "GB_wales": "Gales",
       "GR_crete": "Creta",
-      "SE_saami": "Sami de Suecia",
-      "RU_saami": "Sami de Kola",
+      "SE_saami": "Samis de Suecia",
+      "RU_saami": "Samis de Kola",
       "MD_gagauz": "Gagaúzos",
       "AZ_jews": "Judíos de la montaña",
       "ET_jews": "Judíos etíopes (Beta Israel)",
@@ -3677,7 +3677,6 @@
     "more_groups_one": "y {{count}} grupo más",
     "more_groups_other": "y {{count}} grupos más",
     "ebc": {
-      "precision_short": "Los países nuevos con pocas personas de referencia salen repartidos entre sus vecinos: léelos junto con su zona.",
       "joint_title": "Con qué personas está hecha esta referencia",
       "joint_both": "{{aadr}} personas de la AADR Human Origins ({{version}}) y {{ebc}} del Estonian Biocentre.",
       "duplicates_one": "{{n}} persona del Estonian Biocentre ya estaba en la AADR y cuenta una sola vez.",
@@ -3689,7 +3688,9 @@
       "country_people_other": "De ellas, {{n}} son del Estonian Biocentre.",
       "country_none": "Todas de la AADR Human Origins.",
       "coverage_title": "Referencia por países (Estonian Biocentre con la AADR Human Origins)",
-      "precision_note": "En pruebas con personas de origen conocido apartadas de la referencia, añadir estos pueblos subió la parte de su propio país donde aportan muchas personas (Grecia por regiones, Estonia, Georgia, Armenia, Bosnia, Etiopía, la India, Laos), y el propio país salió primero algo más a menudo (del 24 % al 29 % de las personas). Los países nuevos con pocas personas de referencia (Portugal, Alemania, Eslovaquia, Eslovenia, Suecia) ya están en el mapa, pero sus personas siguieron saliendo repartidas entre vecinos con más muestras (del 1 al 7 % de su propio país): lee esos países junto con su zona."
+      "precision_note": "En pruebas con personas de origen conocido apartadas de la referencia, añadir estos pueblos subió la parte de su propio país donde aportan muchas personas (Grecia por regiones, Estonia, Georgia, Armenia, Bosnia, Etiopía, la India, Laos), y el propio país salió primero algo más a menudo (del 24 % al 29 % de las personas). Los países nuevos con pocas personas de referencia (Portugal, Alemania, Eslovaquia, Eslovenia, Suecia) ya están en el mapa, pero sus personas siguieron saliendo repartidas entre vecinos con más muestras (del 1 al 7 % de su propio país): lee esos países junto con su zona.",
+      "more_aadr_one": "{{n}} persona de la AADR es de un país con menos de 5 en ella: queda fuera de la pestaña AADR Human Origins, pero aquí, con las del Estonian Biocentre, su país llega al mínimo.",
+      "more_aadr_other": "{{n}} personas de la AADR son de países con menos de 5 en ella: quedan fuera de la pestaña AADR Human Origins, pero aquí, con las del Estonian Biocentre, su país llega al mínimo."
     }
   },
   "base_role_ancestry": {

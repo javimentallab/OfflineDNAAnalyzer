@@ -229,16 +229,13 @@ export default function AncestryPage() {
       {ancestry && (
         <>
           {/* The one notice of the page: resemblance is not origin, neighbouring countries are
-              alike, and the regions of one country even more (with the figures of the countries
-              you have most of). The why on hover, in full on paper. */}
+              alike, and the regions of one country even more. The why on hover, short; on paper,
+              also the figures of the countries you have most of. */}
           <ShortNote
             short={t("ancestry.notice_short")}
             more={t("note.why")}
-            detail={
-              <Paragraphs
-                text={[t("ancestry.not_origin"), t("ancestry.neighbours_body"), t("ancestry.region_body"), ...(byCountry ? noted.map((k) => countryLine(byCountry, k, t, lng)) : [])].join("\n\n")}
-              />
-            }
+            detail={<Paragraphs text={[t("ancestry.not_origin"), t("ancestry.neighbours_body"), t("ancestry.region_body")].join("\n\n")} />}
+            printOnly={byCountry && noted.length > 0 ? <Paragraphs text={noted.map((k) => countryLine(byCountry, k, t, lng)).join("\n\n")} /> : undefined}
           />
           <div ref={globeRef} className="no-print space-y-2">
             <Globe
@@ -268,7 +265,7 @@ export default function AncestryPage() {
               </TabsList>
               {TABS.map((tab) => (
                 <TabsContent key={tab} value={tab} className="space-y-3">
-                  <BaseTab tab={tab} r={refOf(tab)} list={shown(tab)} followed={followed} onFollow={follow} onShow={showOnGlobe} />
+                  <BaseTab tab={tab} r={refOf(tab)} aadrAlone={refOf("ho")?.people} list={shown(tab)} followed={followed} onFollow={follow} onShow={showOnGlobe} />
                 </TabsContent>
               ))}
             </Tabs>
@@ -409,13 +406,13 @@ function GlobeLegend({ r }: { r: AncestryReference | null }) {
   const areas = continents(r);
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-      <span>{t("ancestry.globe_legend")}</span>
       {areas.map((a) => (
         <span key={a.code} className="inline-flex items-center gap-1">
           <span className="inline-block size-2.5 rounded-full" style={{ background: colour(a.code) }} />
           {t(`ancestry.continent.${a.code}`)} {pct(a.share, i18n.language)}
         </span>
       ))}
+      <InfoTip text={t("ancestry.globe_legend")} />
     </div>
   );
 }
@@ -485,6 +482,7 @@ function countryLine(r: AncestryReference, k: AncestryCountry, t: TFunction, lng
 function BaseTab({
   tab,
   r,
+  aadrAlone,
   list,
   followed,
   onFollow,
@@ -492,6 +490,8 @@ function BaseTab({
 }: {
   tab: Tab;
   r: AncestryReference | null;
+  /** People of the AADR Human Origins tab, when it has a result. */
+  aadrAlone?: number;
   list: Item[];
   followed: string | null;
   onFollow: (code: string) => void;
@@ -510,7 +510,7 @@ function BaseTab({
   }
   return (
     <>
-      {r.ebc && <JointNote r={r} />}
+      {r.ebc && <JointNote r={r} aadrAlone={aadrAlone} />}
       <MixtureCard r={r} />
       {/* Opens on the first level with results. */}
       <Tabs defaultValue={RELIABILITY.find((rel) => list.some((x) => itemReliability(x) === rel)) ?? "good"}>
@@ -1030,7 +1030,7 @@ function AncestryPrint({ report }: { report: AncestryReport }) {
                   <>
                     <Globe points={hoPoints(r, t, lng)} choropleth={countryMap(r, t, lng)} height={420} />
                     <MapLegend />
-                    {r.ebc && <JointNote r={r} />}
+                    {r.ebc && <JointNote r={r} aadrAlone={(report.references ?? []).find((x) => x.tab === "ho")?.people} />}
                   </>
                 ) : (
                   <Globe points={globePoints(r, t, lng)} height={420} />

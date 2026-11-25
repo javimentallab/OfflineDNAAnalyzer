@@ -8,6 +8,7 @@ export function ShortNote({
   detail,
   className = "border-primary/40 bg-primary/10",
   plain = false,
+  printOnly,
 }: {
   /** The one line that is always shown. */
   short: React.ReactNode;
@@ -19,6 +20,8 @@ export function ShortNote({
   className?: string;
   /** A small grey note instead of a box. */
   plain?: boolean;
+  /** Printed after the explanation but left out of the hover, to keep it short. */
+  printOnly?: React.ReactNode;
 }) {
   return (
     // The explanation opens under the whole note and as wide as it, so it never leaves the screen.
@@ -37,7 +40,10 @@ export function ShortNote({
           </span>
         </span>
       </p>
-      <div className="print-only space-y-1 pt-1 text-xs">{detail}</div>
+      <div className="print-only space-y-1 pt-1 text-xs">
+        {detail}
+        {printOnly}
+      </div>
     </div>
   );
 }
