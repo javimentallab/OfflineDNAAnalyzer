@@ -3245,6 +3245,8 @@
     "subtitle": "How much your DNA resembles that of the ancient populations of your part of the world, with the models published for each region (in Europe, for example, hunter-gatherers, farmers and steppe herders), and which ancient people of the AADR, from anywhere in the world, are most like you, with their period and their place on the globe.",
     "slow": "The analysis reads from the AADR the genotypes of the groups of every model and places your DNA among the ancient people: depending on the disk, it can take from a few seconds to a few minutes.",
     "not_descent": "Resembling is not descending. An ancient person who resembles you shares ancestors with you; that does not make them your ancestor: almost nobody from thousands of years ago has known descendants, and the person who resembles you may be a distant relative of your real ancestors. Besides, the AADR only holds the people who have been studied, not everyone who lived.",
+    "not_descent_short": "Resembling is not descending: you share ancestors, but that person need not be your ancestor.",
+    "not_descent_why": "Why",
     "period_filter": "Period",
     "all_periods": "All periods",
     "search": "Search place, country, period or culture",

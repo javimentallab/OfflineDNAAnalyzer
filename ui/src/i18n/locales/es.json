@@ -3245,6 +3245,8 @@
     "subtitle": "Cuánto se parece tu ADN al de las poblaciones antiguas de tu parte del mundo, con los modelos publicados para cada región (en Europa, por ejemplo, cazadores-recolectores, agricultores y pastores de la estepa), y qué personas antiguas de la AADR, de cualquier lugar del mundo, se parecen más a ti, con su época y su lugar en el globo.",
     "slow": "El análisis lee de la AADR los genotipos de los grupos de todos los modelos y sitúa tu ADN entre las personas antiguas: según el disco, puede tardar desde unos segundos hasta unos minutos.",
     "not_descent": "Parecerse no es descender. Que una persona antigua se parezca a ti quiere decir que compartís antepasados, no que sea tu antepasada: casi nadie de hace miles de años tiene descendientes conocidos, y quien se te parece puede ser un pariente lejano de tus verdaderos antepasados. Además, la AADR solo tiene a las personas que se han estudiado, no a todas las que vivieron.",
+    "not_descent_short": "Parecerse no es descender: compartís antepasados, pero esa persona no tiene por qué ser tu antepasada.",
+    "not_descent_why": "Por qué",
     "period_filter": "Época",
     "all_periods": "Todas las épocas",
     "search": "Buscar lugar, país, época o cultura",

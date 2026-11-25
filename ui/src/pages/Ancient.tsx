@@ -23,6 +23,7 @@ import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
 import { RegionSelect, useReferenceRegion, type RegionChoice } from "@/components/RegionSelect";
 import { worldRegion } from "@/lib/worldRegions";
+import { ShortNote } from "@/components/ShortNote";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 /// Periods oldest first: the European chronology, Antiquity for the rest of Asia and the
@@ -277,7 +278,7 @@ export default function AncientPage() {
 
       {ancient && (
         <>
-          <p className="rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm">{t("ancient.not_descent")}</p>
+          <ShortNote short={t("ancient.not_descent_short")} more={t("ancient.not_descent_why")} detail={t("ancient.not_descent")} />
           {legacy && <p className="no-print rounded-lg border border-amber-500/50 bg-amber-500/10 p-3 text-sm">{t("ancient.legacy_report")}</p>}
           <div className="no-print flex flex-wrap items-start justify-between gap-4">
             <RegionSelect region={region} auto={auto} onChange={setRegion} />
