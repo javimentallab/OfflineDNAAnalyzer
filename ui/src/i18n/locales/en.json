@@ -1467,6 +1467,11 @@
       "kg_haplogroups": "In which present-day 1000 Genomes populations your haplogroup appears, and how often."
     },
     "rel": {
+      "clingen": {
+        "good": "ClinGen rates the gene-disease link as definitive or strong.",
+        "fair": "ClinGen rates the gene-disease link as moderate.",
+        "poor": "Limited, disputed or refuted evidence, or no known link, according to ClinGen."
+      },
       "health": {
         "good": "Well-reviewed ClinVar classification and a variant your file reads well.",
         "fair": "One laboratory only, disagreeing laboratories or a variant uncommon for a chip.",

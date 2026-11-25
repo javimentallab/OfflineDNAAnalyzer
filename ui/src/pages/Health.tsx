@@ -21,7 +21,7 @@ import { ConditionLabel, ConditionList, ReliabilityBadge, ResultCard, conditionL
 import { PrintRows } from "@/components/PrintRows";
 import { BaseCard, family } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
-import { CLINGEN_LEVELS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
+import { CLINGEN_GROUPS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel } from "@/components/Section";
 import { ActionabilityTab, GeneBasesPrint, GenccTab, actionGenes, genccGenes } from "@/components/HealthGeneBases";
 import { DiseaseInfoPrint, HpoTab, MedlineTab, hpoShown, medlineShown } from "@/components/DiseaseInfo";
@@ -350,21 +350,23 @@ export default function HealthPage() {
                     </>
                   ) : (
                     tab === "clingen" ? (
-                      // One sub-tab per evidence level.
-                      <Tabs defaultValue={CLINGEN_LEVELS.find((lv) => list.some((g) => g.clingen.some((c) => c.classification === lv))) ?? "Definitive"}>
+                      // Fiable / Con dudas / Poco fiable from ClinGen's classes, as GenCC.
+                      <Tabs defaultValue={CLINGEN_GROUPS.find((x) => list.some((g) => g.clingen.some((c) => x.classes.includes(c.classification))))?.rel ?? "good"}>
                         <TabsList className="no-print">
-                          {CLINGEN_LEVELS.map((lv) => (
-                            <TabsTrigger key={lv} value={lv} tip={t(`tip.clingen.${lv}`, { defaultValue: "" })}>
-                              <Hl on={!!followed && list.some((g) => g.clingen.some((c) => c.classification === lv))}>{t(`clingen_tab.${lv}`)}</Hl>{" "}
-                              <Count n={Number(list.filter((g) => g.clingen.some((c) => c.classification === lv)).length)} />
-                            </TabsTrigger>
-                          ))}
+                          {CLINGEN_GROUPS.map((x) => {
+                            const n = list.filter((g) => g.clingen.some((c) => x.classes.includes(c.classification))).length;
+                            return (
+                              <TabsTrigger key={x.rel} value={x.rel} tip={t(`tip.rel.clingen.${x.rel}`)}>
+                                <Hl on={!!followed && n > 0}>{t(`reliability.${x.rel}`)}</Hl> <Count n={n} />
+                              </TabsTrigger>
+                            );
+                          })}
                         </TabsList>
-                        {CLINGEN_LEVELS.map((lv) => {
-                          const genes = list.filter((g) => g.clingen.some((c) => c.classification === lv));
+                        {CLINGEN_GROUPS.map((x) => {
+                          const genes = list.filter((g) => g.clingen.some((c) => x.classes.includes(c.classification)));
                           return (
-                            <TabsContent key={lv} value={lv} className="space-y-3">
-                              <PagedList items={genes} render={(g) => <GeneCard key={g.symbol} g={g} tab={tab} level={lv} onFollow={(x) => follow(x)} interpretations={interpretations} />} />
+                            <TabsContent key={x.rel} value={x.rel} className="space-y-3">
+                              <PagedList items={genes} render={(g) => <GeneCard key={g.symbol} g={g} tab={tab} level={x.classes} onFollow={(y) => follow(y)} interpretations={interpretations} />} />
                             </TabsContent>
                           );
                         })}
@@ -771,12 +773,12 @@ function PrintReport({
             <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
           ) : tab === "clingen" ? (
             <>
-              {CLINGEN_LEVELS.map((lv) => {
-                const genes = list.filter((g) => g.clingen.some((c) => c.classification === lv));
+              {CLINGEN_GROUPS.map((x) => {
+                const genes = list.filter((g) => g.clingen.some((c) => x.classes.includes(c.classification)));
                 return sub(
-                  t(`clingen_tab.${lv}`),
+                  t(`reliability.${x.rel}`),
                   genes.length,
-                  genes.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} level={lv} onFollow={() => {}} interpretations={interpretations} />),
+                  genes.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} level={x.classes} onFollow={() => {}} interpretations={interpretations} />),
                 );
               })}
             </>

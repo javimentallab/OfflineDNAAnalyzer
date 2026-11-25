@@ -13,6 +13,14 @@ export type GeneTab = "clingen" | "orphanet" | "thousand_genomes" | "gnomad" | "
 /// ClinGen evidence levels, each one a sub-tab.
 export const CLINGEN_LEVELS = ["Definitive", "Strong", "Moderate", "Limited", "Disputed", "Refuted", "No Known Disease Relationship"];
 
+/// ClinGen's classes as Fiable / Con dudas / Poco fiable, with the same synonyms as GenCC
+/// (decided by the author, 25-nov: every tab speaks of the same three levels).
+export const CLINGEN_GROUPS: { rel: "good" | "fair" | "poor"; classes: string[] }[] = [
+  { rel: "good", classes: ["Definitive", "Strong"] },
+  { rel: "fair", classes: ["Moderate"] },
+  { rel: "poor", classes: ["Limited", "Disputed", "Refuted", "No Known Disease Relationship"] },
+];
+
 /// Genes that this database has something to say about.
 export function genesFor(tab: GeneTab, genes: GeneInfo[]): GeneInfo[] {
   switch (tab) {
@@ -147,8 +155,8 @@ export function GeneCard({
   tab: GeneTab;
   onFollow: (g: string) => void;
   interpretations: Map<string, { interpretation: string; zygosity: string; label: string }>;
-  /// ClinGen: only the diseases with this evidence level.
-  level?: string;
+  /// ClinGen: only the diseases with this evidence level (or these levels).
+  level?: string | string[];
 }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
@@ -185,10 +193,13 @@ export function GeneCard({
         {tab === "clingen" && (
           <ul className="space-y-1.5">
             {g.clingen
-              .filter((c) => !level || c.classification === level)
+              .filter((c) => !level || (Array.isArray(level) ? level.includes(c.classification) : c.classification === level))
               .map((c, i) => (
               <li key={i} className="flex flex-wrap items-center gap-2">
                 <span>{conditionLabel(c.disease, t).text}</span>
+                <Badge variant="outline" tip={t(`tip.clingen.${c.classification}`, { defaultValue: "" })}>
+                  {t(`gencc.class.${c.classification}`, { defaultValue: c.classification })}
+                </Badge>
                 {c.moi && <span className="text-xs text-muted-foreground">{t(`moi.${c.moi}`, { defaultValue: c.moi })}</span>}
                 {c.report && (
                   <Button variant="link" size="sm" className="no-print h-auto" onClick={() => void openUrl(c.report)}>

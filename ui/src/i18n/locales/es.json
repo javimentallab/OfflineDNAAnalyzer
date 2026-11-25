@@ -1467,6 +1467,11 @@
       "kg_haplogroups": "En qué poblaciones actuales de 1000 Genomes aparece tu haplogrupo y con qué frecuencia."
     },
     "rel": {
+      "clingen": {
+        "good": "ClinGen da la relación gen-enfermedad como definitiva o sólida.",
+        "fair": "ClinGen da la relación gen-enfermedad como moderada.",
+        "poor": "Pruebas limitadas, en disputa o refutadas, o sin relación conocida, según ClinGen."
+      },
       "health": {
         "good": "Clasificación bien revisada en ClinVar y variante que tu fichero lee bien.",
         "fair": "Un solo laboratorio, laboratorios en desacuerdo o variante poco común para un chip.",
