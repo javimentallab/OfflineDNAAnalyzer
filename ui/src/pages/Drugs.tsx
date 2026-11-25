@@ -572,6 +572,14 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
   );
 }
 
+/** DPWG's relevance with its codes in words: «(NS)» not significant, «(S)» significant, and
+ *  the clinical and the kinetic effect as two sentences. */
+function dpwgRelevance(s: string, t: (k: string) => string): string {
+  return s
+    .replace(/\((N?S)\)/g, (_, c: string) => `(${t(c === "NS" ? "drugs.dpwg_ns" : "drugs.dpwg_s")})`)
+    .replace(/\) (?=\p{Lu})/gu, "). ");
+}
+
 function DpwgCard({ f }: { f: DpwgFinding }) {
   const { t } = useTranslation();
   const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -587,10 +595,13 @@ function DpwgCard({ f }: { f: DpwgFinding }) {
         </>
       }
       subtitle={t("drugs.dpwg_yours", { yours: f.phenotype ? `${phenotypeLabel(f.phenotype, t)} (${alleleLabel(f.yours, t)})` : f.yours })}
-      headline={tidy(f.recommendation)}
+      // With no change, DPWG's text is often just «None»: say it in words, and keep its
+      // text below only when it says more.
+      headline={f.action ? tidy(f.recommendation) : t("drugs.dpwg_no_action_headline")}
       rows={[]}
       details={
         <>
+          {!f.action && tidy(f.recommendation).length > 40 && <p className="text-xs">{tidy(f.recommendation)}</p>}
           {f.description && <p className="text-xs">{tidy(f.description)}</p>}
           {f.alt && (
             <p className="text-xs">
@@ -599,12 +610,12 @@ function DpwgCard({ f }: { f: DpwgFinding }) {
           )}
           {f.evidence && (
             <p className="text-xs text-muted-foreground">
-              <span className="font-medium">{t("drugs.dpwg_evidence")}:</span> {f.evidence}
+              <span className="font-medium">{t("drugs.dpwg_evidence")}:</span> {f.evidence.replace(/\*/g, "")}
             </p>
           )}
           {f.relevance && (
             <p className="text-xs text-muted-foreground">
-              <span className="font-medium">{t("drugs.dpwg_relevance")}:</span> {f.relevance}
+              <span className="font-medium">{t("drugs.dpwg_relevance")}:</span> {dpwgRelevance(f.relevance, t)}
             </p>
           )}
           <Button variant="link" size="sm" className="no-print h-auto" onClick={() => void openUrl(f.url)}>
@@ -643,7 +654,7 @@ function ClinPgxCard({ f }: { f: ClinPgxFinding }) {
       }
       subtitle={f.phenotypes.length > 0 ? f.phenotypes.join(" · ") : undefined}
       headline={f.texts[0]?.text ?? ""}
-      rows={[{ genotype: f.genotype, variant: star ? f.gene : f.variant, scoreLabel: t("drugs.evidence_col"), score: f.level }]}
+      rows={[{ genotype: f.genotype, variant: star ? f.gene : f.variant, variantLabel: star ? t("drugs.gene_col") : undefined, scoreLabel: t("drugs.evidence_col"), score: f.level }]}
       details={
         <>
           {f.texts.slice(1).map((x) => (

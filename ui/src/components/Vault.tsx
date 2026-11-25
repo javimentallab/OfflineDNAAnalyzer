@@ -248,7 +248,8 @@ export function KeepAnalysisControl({ keep, onChanged }: { keep: boolean; onChan
           <p>{t("home.keep_off_body")}</p>
         </Dialog>
       )}
-      <p className="text-xs text-muted-foreground">{t("home.keep_help")}</p>
+      {/* Kept without a password, the help must not say «encrypted». */}
+      <p className="text-xs text-muted-foreground">{t(keep && (mode === "plain" || mode === "legacy") ? "home.keep_help_plain" : "home.keep_help")}</p>
       {keep && mode !== "off" && (
         <div className="flex flex-wrap items-center gap-3 text-xs">
           <span className="flex items-center gap-1.5">

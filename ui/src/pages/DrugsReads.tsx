@@ -62,6 +62,7 @@ function HlaCard({ h, call }: { h: HlaDetail; call: GeneCall | undefined }) {
   const rows: VariantRow[] = h.alleles.map((a) => ({
     genotype: a.name,
     variant: h.gene,
+    variantLabel: t("drugs.gene_col"),
     scoreLabel: t("drugs.hla_same_exons_label"),
     score: a.also.length > 0 ? String(a.also.length) : "—",
   }));
@@ -134,7 +135,8 @@ export function HlaTab({ reads, list, followed, calls }: { reads: SeqPgx | undef
   return (
     <>
       <p className="text-sm text-muted-foreground">{t("base_tab.imgt_hla")}</p>
-      <ExperimentalNotice />
+      {/* Only typing from reads is experimental: a chip or a VCF types nothing. */}
+      {reads && <ExperimentalNotice />}
       {body()}
     </>
   );
@@ -147,7 +149,7 @@ export function HlaPrint({ reads, calls }: { reads: SeqPgx | undefined; calls: G
     <section className="space-y-3 pt-4">
       <h2 className="border-b pb-1 text-xl font-semibold">HLA</h2>
       <p className="text-sm">{t("base_tab.imgt_hla")}</p>
-      <ExperimentalNotice />
+      {reads && <ExperimentalNotice />}
       {!reads ? (
         <p className="text-sm">{t("drugs.hla_needs_reads")}</p>
       ) : reads.hla_base_missing ? (

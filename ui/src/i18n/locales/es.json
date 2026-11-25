@@ -53,6 +53,7 @@
     "keep_off_body": "Se borra el análisis guardado en este ordenador. Los resultados siguen en pantalla hasta que cierres el programa.",
     "keep_off_confirm": "Dejar de guardar y borrarlo",
     "keep_help": "Al cerrar el programa se conservan el fichero abierto y los resultados, y al volver a abrirlo siguen ahí. Se guardan cifrados con una contraseña tuya en la carpeta de ajustes del programa. Abrir otro fichero o cerrar este borra lo guardado; apagar esta opción, también.",
+    "keep_help_plain": "Al cerrar el programa se conservan el fichero abierto y los resultados, y al volver a abrirlo siguen ahí. Ahora se guardan sin cifrar en la carpeta de ajustes del programa; con «Poner contraseña» se cifran. Abrir otro fichero o cerrar este borra lo guardado; apagar esta opción, también.",
     "forget": "Borrar el análisis guardado",
     "forgotten": "Borrado. El fichero sigue abierto: puedes analizarlo de nuevo.",
     "missing": "El fichero ya no está donde estaba. Puedes ver los resultados guardados; para analizar de nuevo, vuelve a abrirlo."
@@ -1418,6 +1419,10 @@
     "clinpgx_link": "Ver en ClinPGx (en inglés)",
     "dpwg_action": "Cambiar dosis o fármaco",
     "dpwg_no_action": "Sin cambios",
+    "dpwg_no_action_headline": "DPWG no ve necesario cambiar la dosis ni el fármaco con tu resultado.",
+    "dpwg_ns": "no significativo",
+    "dpwg_s": "significativo",
+    "gene_col": "Gen",
     "dpwg_yours": "Tu resultado: {{yours}}",
     "dpwg_evidence": "Nivel de evidencia",
     "dpwg_relevance": "Relevancia clínica",
@@ -1457,7 +1462,7 @@
     "reads_error": "La lectura con las lecturas se ha detenido: {{error}}.",
     "hla_experimental_tag": "Experimental",
     "hla_experimental_title": "Experimental: tipado del HLA con las lecturas",
-    "hla_experimental_body": "Este tipado es experimental. Comparado con el tipado HLA de referencia de las personas de 1000 Genomas, acertó solo unos 6 de cada 10 alelos (a dos campos), y puede pasar por alto un alelo que sí está. Por eso aparece siempre como poco fiable. Si indica que llevas un alelo de riesgo (por ejemplo HLA-B*57:01) o que no lo llevas, confírmalo con una prueba clínica de tipado HLA antes de tomar ninguna decisión sobre un fármaco. Las recomendaciones de fármacos que usan estos alelos también son poco fiables.",
+    "hla_experimental_body": "Este tipado es experimental. Comparado con el tipado HLA de referencia de las personas de 1000 Genomes, acertó solo unos 6 de cada 10 alelos (a dos campos), y puede pasar por alto un alelo que sí está. Por eso aparece siempre como poco fiable. Si indica que llevas un alelo de riesgo (por ejemplo HLA-B*57:01) o que no lo llevas, confírmalo con una prueba clínica de tipado HLA antes de tomar ninguna decisión sobre un fármaco. Las recomendaciones de fármacos que usan estos alelos también son poco fiables.",
     "hla_experimental_card": "Experimental y poco fiable: confirma cualquier alelo HLA con una prueba clínica de tipado HLA antes de tomar ninguna decisión sobre un fármaco."
   },
   "strength": {
@@ -1572,8 +1577,8 @@
   },
   "clinpgx_rel": {
     "good": "Niveles de evidencia 1A y 1B: lo que recogen las guías clínicas o está muy estudiado.",
-    "fair": "Niveles de evidencia 2A y 2B: pruebas moderadas.",
-    "poor": "Niveles de evidencia 3 y 4 (un solo estudio, resultados contradictorios o casos aislados), y lo deducido por imputación."
+    "fair": "Niveles de evidencia 2A y 2B (pruebas moderadas), y los de 1A y 1B con una lectura dudosa del gen.",
+    "poor": "Niveles de evidencia 3 y 4 (un solo estudio, resultados contradictorios o casos aislados), lecturas del gen que necesitan una prueba clínica para fiarse de ellas, y lo deducido por imputación."
   },
   "pgx_population": {
     "Pediatric": "Niños"

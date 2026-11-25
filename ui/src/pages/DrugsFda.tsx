@@ -78,6 +78,7 @@ function readingRows(f: FdaFinding, t: (k: string, o?: Record<string, unknown>) 
     return {
       genotype: byRsid ? parts.map((x) => x.split(" ")[1]).join(" · ") : r.value.split("Reference").join(t("drugs.reference_allele")),
       variant: byRsid ? parts.map((x) => x.split(" ")[0]).join(" · ") : r.gene,
+      variantLabel: byRsid ? undefined : t("drugs.gene_col"),
       scoreLabel: t("drugs.fda_phenotype"),
       score: r.phenotype ? t(`cpic_pheno.${r.phenotype}`, { defaultValue: r.phenotype }) : "—",
     };

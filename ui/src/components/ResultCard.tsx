@@ -14,6 +14,8 @@ export interface VariantRow {
   genotype: string;
   zygosity?: string;
   variant: string;
+  /** Replaces the «Variant» label: rows that name a gene (diplotypes, HLA alleles). */
+  variantLabel?: string;
   stars?: number | null;
   frequency?: number | null;
   frequencySource?: string | null;
@@ -217,7 +219,7 @@ export function ResultCard({
               </dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">{t("health.variant")}</dt>
+              <dt className="text-muted-foreground">{r.variantLabel ?? t("health.variant")}</dt>
               {/* Wrap at the spaces ("rs… · chr:position ref>alt"), not in the middle of a number. */}
               <dd className="break-words font-mono">{r.variant}</dd>
             </div>

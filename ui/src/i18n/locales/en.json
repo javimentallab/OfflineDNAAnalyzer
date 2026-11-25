@@ -53,6 +53,7 @@
     "keep_off_body": "The analysis kept on this computer is deleted. The results stay on screen until you close the program.",
     "keep_off_confirm": "Stop keeping it and delete it",
     "keep_help": "When you close the program, the open file and its results are kept and are still there when you open it again. They are saved encrypted with a password of yours in the program's settings folder. Opening another file or closing this one deletes what was kept; so does turning this option off.",
+    "keep_help_plain": "When you close the program, the open file and its results are kept and are still there when you open it again. They are now saved unencrypted in the program's settings folder; «Set a password» encrypts them. Opening another file or closing this one deletes what was kept; so does turning this option off.",
     "forget": "Delete the kept analysis",
     "forgotten": "Deleted. The file is still open: you can analyse it again.",
     "missing": "The file is no longer where it was. You can see the kept results; to analyse again, open it again."
@@ -1418,6 +1419,10 @@
     "clinpgx_link": "See on ClinPGx",
     "dpwg_action": "Change dose or medicine",
     "dpwg_no_action": "No change",
+    "dpwg_no_action_headline": "DPWG sees no need to change the dose or the medicine with your result.",
+    "dpwg_ns": "not significant",
+    "dpwg_s": "significant",
+    "gene_col": "Gene",
     "dpwg_yours": "Your result: {{yours}}",
     "dpwg_evidence": "Level of evidence",
     "dpwg_relevance": "Clinical relevance",
@@ -1572,8 +1577,8 @@
   },
   "clinpgx_rel": {
     "good": "Evidence levels 1A and 1B: what clinical guidelines include or is well studied.",
-    "fair": "Evidence levels 2A and 2B: moderate evidence.",
-    "poor": "Evidence levels 3 and 4 (a single study, conflicting results or isolated cases), and what imputation deduced."
+    "fair": "Evidence levels 2A and 2B (moderate evidence), and those of 1A and 1B with a doubtful reading of the gene.",
+    "poor": "Evidence levels 3 and 4 (a single study, conflicting results or isolated cases), readings of the gene that need a clinical test to be trusted, and what imputation deduced."
   },
   "pgx_population": {
     "Pediatric": "Children"
