@@ -952,6 +952,63 @@ export interface AncientReport {
   individuals: AncientPerson[];
   coverage: AncientCoverage;
   bases_used: { id: string; version: string }[];
+  /** Peoples of history (missing in reports saved before them). */
+  peoples?: AncientPeoples;
+}
+
+/** A people of history and its share (texts `ancient.peoples.name.<key>`). */
+export interface AncientPeopleShare {
+  key: string;
+  share: number;
+  se: number | null;
+}
+
+/** The peoples of history of one part of the world fitted with qpAdm by rotation. */
+export interface AncientPeopleFit {
+  /** Area: iberia, italy, americas… */
+  id: string;
+  regions: string[];
+  /** Model of the section whose outgroups are used, and its paper. */
+  model: string;
+  paper: string;
+  doi: string;
+  candidates: string[];
+  /** Peoples of the area with too few people in the installed AADR. */
+  missing: string[];
+  right: string[];
+  /** The model kept, largest share first; empty when nothing could be fitted. */
+  parts: AncientPeopleShare[];
+  /** Other models that also fit with the same number of peoples. */
+  alternatives: { parts: AncientPeopleShare[]; p_value: number }[];
+  tried: number;
+  fitting: number;
+  snps: number;
+  snps_imputed: number;
+  blocks: number;
+  chisq: number | null;
+  dof: number;
+  p_value: number | null;
+  reliability: Reliability;
+  reasons: string[];
+}
+
+export interface AncientPeopleInfo {
+  key: string;
+  groups: string[];
+  people: number;
+  used: number;
+  lat: number | null;
+  lon: number | null;
+  date_from: number;
+  date_to: number;
+  /** Zone on the map: a closed clockwise ring of [lon, lat]; empty with too few people. */
+  area: [number, number][];
+}
+
+export interface AncientPeoples {
+  fits: AncientPeopleFit[];
+  peoples: AncientPeopleInfo[];
+  min_people: number;
 }
 
 // Extras: consanguinity, sex chromosomes, kinship, imputation, ClinVar changes.

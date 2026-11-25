@@ -7,13 +7,16 @@
 //! * the ancient groups and people of the whole world whose DNA is most like yours, with their
 //!   date, place and world region: the nearest to you among the principal components of the
 //!   AADR (computed when it is imported, see `dna_db::aadr_pca`). Being alike is not
-//!   descending from them.
+//!   descending from them;
+//! * the peoples of history (Iron Age to Middle Ages and their equivalents elsewhere) of your
+//!   part of the world as a mixture, with qpAdm by rotation (see `peoples`).
 //!
 //! Everything on GRCh37; files on other builds are moved with the UCSC chains.
 
 pub mod calls;
 pub mod countries;
 pub mod models;
+pub mod peoples;
 pub mod periods;
 pub mod qpadm;
 
@@ -226,6 +229,9 @@ pub struct AncientReport {
     pub individuals: Vec<IndividualMatch>,
     pub coverage: Coverage,
     pub bases_used: Vec<BaseUse>,
+    /// The peoples of history (see `peoples`); absent in reports saved before them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub peoples: Option<peoples::PeoplesReport>,
 }
 
 /// Positions read in an ancient genome needed for each level.
@@ -495,11 +501,19 @@ fn source_group(aadr: &Aadr, key: &str, labels: &[&str], who: &[u32]) -> SourceG
     }
 }
 
-/// Fit every published model to your calls. The groups of all the models are read from the
-/// AADR in one pass. A model whose sources are missing from the installed AADR, or that has
-/// too few positions in common with your file, is listed without shares.
-fn fit_models(aadr: &Aadr, calls: &Calls, exclude: Option<&str>, cancelled: &(dyn Fn() -> bool + Sync)) -> Result<Vec<ModelFit>, AncientError> {
-    // Every distinct group of every model, once.
+/// The groups of every model and every people of history, counted at your positions reading
+/// each AADR record once.
+struct Counted {
+    /// Every distinct group of the models (its labels), its people and counts.
+    groups: Vec<&'static [&'static str]>,
+    members: Vec<Vec<u32>>,
+    pops: Vec<qpadm::Pop>,
+    /// The peoples, and the counts of those with enough people (in their order).
+    peoples: Vec<peoples::Found>,
+    people_pops: Vec<qpadm::Pop>,
+}
+
+fn count(aadr: &Aadr, calls: &Calls, exclude: Option<&str>, cancelled: &(dyn Fn() -> bool + Sync)) -> Result<Counted, AncientError> {
     let mut groups: Vec<&'static [&'static str]> = Vec::new();
     for m in models::MODELS {
         for gr in m.sources.iter().chain(m.right) {
@@ -509,8 +523,19 @@ fn fit_models(aadr: &Aadr, calls: &Calls, exclude: Option<&str>, cancelled: &(dy
         }
     }
     let members: Vec<Vec<u32>> = groups.iter().map(|labels| group_members(aadr, labels, exclude)).collect();
+    let found = peoples::find(aadr, exclude);
+    let all: Vec<Vec<u32>> = members.iter().cloned().chain(found.iter().filter(|f| !f.members.is_empty()).map(|f| f.members.clone())).collect();
     let snps: Vec<u32> = calls.list.iter().map(|c| c.snp).collect();
-    let pops = group_counts(aadr, &snps, &members, cancelled)?;
+    let mut pops = group_counts(aadr, &snps, &all, cancelled)?;
+    let people_pops = pops.split_off(groups.len());
+    Ok(Counted { groups, members, pops, peoples: found, people_pops })
+}
+
+/// Fit every published model to your calls. A model whose sources are missing from the
+/// installed AADR, or that has too few positions in common with your file, is listed without
+/// shares.
+fn fit_models(aadr: &Aadr, calls: &Calls, counted: &Counted) -> Vec<ModelFit> {
+    let (groups, members, pops) = (&counted.groups, &counted.members, &counted.pops);
     let target: Vec<u8> = calls.list.iter().map(|c| c.copies).collect();
     let block: Vec<u32> = calls.list.iter().map(|c| c.snp / QP_BLOCK).collect();
     let at = |labels: &[&str]| groups.iter().position(|g| *g == labels).expect("group of a model");
@@ -595,7 +620,13 @@ fn fit_models(aadr: &Aadr, calls: &Calls, exclude: Option<&str>, cancelled: &(dy
         apply_rules(&mut fit);
         out.push(fit);
     }
-    Ok(out)
+    out
+}
+
+/// The peoples of history of every part of the world fitted to you.
+fn fit_peoples(aadr: &Aadr, calls: &Calls, counted: &Counted, cancelled: &(dyn Fn() -> bool + Sync)) -> peoples::PeoplesReport {
+    let model_group = |labels: &[&str]| counted.groups.iter().position(|g| *g == labels).map(|i| (&counted.pops[i], counted.members[i].as_slice()));
+    peoples::fit_all(aadr, calls, &counted.peoples, &counted.people_pops, &model_group, cancelled)
 }
 
 pub fn analyse(g: &Genome, store: &Store, cancelled: &(dyn Fn() -> bool + Sync)) -> Result<AncientReport, AncientError> {
@@ -607,7 +638,13 @@ pub fn analyse(g: &Genome, store: &Store, cancelled: &(dyn Fn() -> bool + Sync))
 pub fn analyse_excluding(g: &Genome, store: &Store, exclude: Option<&str>, cancelled: &(dyn Fn() -> bool + Sync)) -> Result<AncientReport, AncientError> {
     let aadr = Aadr::open(store, AADR)?.ok_or(AncientError::MissingAadr)?;
     let calls = Calls::new(g, &aadr, store).ok_or(AncientError::NoLiftover)?;
-    let models = fit_models(&aadr, &calls, exclude, cancelled)?;
+    let counted = count(&aadr, &calls, exclude, cancelled)?;
+    let models = fit_models(&aadr, &calls, &counted);
+    let peoples = fit_peoples(&aadr, &calls, &counted, cancelled);
+    drop(counted);
+    if cancelled() {
+        return Err(AncientError::Cancelled);
+    }
 
     // Where you fall among the components, and every ancient person's distance to you.
     let (pca, coords) = aadr.pca()?;
@@ -771,6 +808,7 @@ pub fn analyse_excluding(g: &Genome, store: &Store, exclude: Option<&str>, cance
         individuals,
         coverage,
         bases_used,
+        peoples: Some(peoples),
     })
 }
 

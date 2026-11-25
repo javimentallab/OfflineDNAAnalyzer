@@ -5,6 +5,8 @@
 // Fiable / Con dudas / Poco fiable; the AADR quality, the period and the region are tags.
 // The model shown is the one of your reference region (from your Ancestry), and the others
 // can be chosen; all of them come in the same report, so nothing is analysed again.
+// A second tab, «Pueblos de la historia», shows your DNA as a mixture of the peoples of the
+// Iron Age to the Middle Ages of your part of the world (see AncientPeoples.tsx).
 // Reports saved by older versions must keep working: the first version had only the
 // European model (`components`) and no region per person; new fields are optional.
 import * as React from "react";
@@ -25,6 +27,7 @@ import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
 import { RegionSelect, useReferenceRegion, type RegionChoice } from "@/components/RegionSelect";
 import { worldRegion } from "@/lib/worldRegions";
 import { ShortNote } from "@/components/ShortNote";
+import { PeoplesCoverage, PeoplesPrint, PeoplesTab, peoplesCount, pickPeoples } from "@/pages/AncientPeoples";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 /// Periods oldest first: the European chronology, Antiquity for the rest of Asia and the
@@ -197,6 +200,7 @@ export default function AncientPage() {
   const [selected, setSelected] = React.useState<string | null>(null);
   const [level, setLevel] = React.useState<Reliability>("good");
   const [chosenModel, setChosenModel] = React.useState<string | null>(null);
+  const [tab, setTab] = React.useState<"aadr" | "peoples">("aadr");
 
   const build = opened?.summary.build;
   const liftId = build === "GRCh36" ? "liftover_grch36" : build === "GRCh38" ? "liftover_grch38" : null;
@@ -258,6 +262,7 @@ export default function AncientPage() {
     return g ? groupTitle(g, t, country) : gid;
   };
   const regionName = region === "world" ? t("world_region.world") : t(`world_region.${region}`);
+  const peoplesFit = pickPeoples(ancient?.peoples, region, auto?.region ?? null);
 
   // Only the AADR gives results (the imputation panel is used only when asked for).
   const newBases: typeof bases = [];
@@ -324,12 +329,18 @@ export default function AncientPage() {
           </div>
           <FollowBanner gene={followed} text={followed ? t("ancient.following", { group: groupName(followed) }) : undefined} onStop={() => setFollowed(null)} />
 
-          <Tabs value="aadr" className="no-print">
+          <Tabs value={tab} onValueChange={(v) => setTab(v as "aadr" | "peoples")} className="no-print">
             <TabsList>
               <TabsTrigger value="aadr" tip={t("tip.tab.aadr_ancient")}>
                 AADR <Count n={RELIABILITY.reduce((n, r) => n + count(r), 0)} />
               </TabsTrigger>
+              <TabsTrigger value="peoples" tip={t("tip.tab.ancient_peoples")}>
+                {t("ancient.peoples.tab")} <Count n={peoplesCount(peoplesFit)} />
+              </TabsTrigger>
             </TabsList>
+            <TabsContent value="peoples">
+              <PeoplesTab a={ancient} fit={peoplesFit} region={region} />
+            </TabsContent>
             <TabsContent value="aadr" className="space-y-3">
               <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
                 <TabsList>
@@ -382,6 +393,7 @@ export default function AncientPage() {
             </TabsContent>
           </Tabs>
           {printing && <AncientPrint a={ancient} models={models} model={model} scale={scale} />}
+          {printing && <PeoplesPrint a={ancient} fit={peoplesFit} />}
 
           <Fold title={t("ancient.coverage_title")}>
             <Coverage a={ancient} models={models} />
@@ -405,6 +417,7 @@ export default function AncientPage() {
                     {t(`ancient.model.${m.id}`)}: {m.paper} (doi:{m.doi})
                   </li>
                 ))}
+                {ancient.peoples && <li>{t("ancient.peoples.papers")}</li>}
               </ul>
               {!panelReady && (
                 <p className="no-print text-muted-foreground">
@@ -956,6 +969,7 @@ function Coverage({ a, models }: { a: AncientReport; models: ShownModel[] }) {
           {unfitted.map((m) => (
             <li key={m.id}>{t(m.reasons.includes("missing_sources") ? "ancient.coverage_model_missing" : "ancient.coverage_model_unfitted", { model: t(`ancient.model.${m.id}`) })}</li>
           ))}
+          <PeoplesCoverage p={a.peoples} />
         </ul>
         <p className="font-medium">{t("ancient.coverage_absence")}</p>
         <p>{t("ancient.coverage_sampling")}</p>

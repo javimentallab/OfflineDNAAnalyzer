@@ -206,6 +206,13 @@ fn closest_people_and_models() {
     assert!(rep.individuals[0].snps > 10_000 && rep.coverage.snps_compared > 10_000);
     assert_eq!(rep.bases_used[0].id, "aadr");
 
+    // The peoples of history: every part of the world is listed; this small AADR has none of
+    // their groups.
+    let peoples = rep.peoples.as_ref().unwrap();
+    assert_eq!(peoples.fits.len(), peoples::AREAS.len());
+    assert!(peoples.fits.iter().all(|f| f.parts.is_empty() && f.reasons == ["missing_sources"]));
+    assert!(peoples.peoples.iter().all(|p| p.used == 0 && p.area.is_empty()));
+
     // An imputation keeps both alleles at the AADR positions.
     assert_eq!(imputation_sites(&store).len(), SNPS);
 }
@@ -287,4 +294,104 @@ fn the_iberian_model_adds_north_africa_to_the_european_one() {
     assert_eq!(n.doi, "10.1126/science.aav4040");
     assert!(n.regions.contains(&"iberia") && n.regions.contains(&"italy"));
     assert!(!e.regions.contains(&"iberia") && !e.regions.contains(&"italy"));
+}
+
+/// The peoples of history on the real AADR (opened read-only) and a public genome: run with
+/// `DNA_AADR_DIR=<folder aadr.dataset> DNA_SAMPLE=<file> cargo test -p dna-ancient --release
+/// -- --ignored --nocapture peoples_on_the_real_aadr`.
+#[test]
+#[ignore]
+fn peoples_on_the_real_aadr() {
+    let dir = std::env::var("DNA_AADR_DIR").expect("DNA_AADR_DIR");
+    let file = std::env::var("DNA_SAMPLE").expect("DNA_SAMPLE");
+    let aadr = Aadr::open_dir(Path::new(&dir)).unwrap();
+    let g = Genome::open(Path::new(&file)).unwrap();
+    let tmp = tempfile::tempdir().unwrap();
+    let store = Store::new(tmp.path().join("data")).unwrap();
+    // A file on build 36 needs the chain to 37 (DNA_CHAIN36: UCSC hg18ToHg19.over.chain.gz),
+    // imported into a temporary folder.
+    if let Ok(chain) = std::env::var("DNA_CHAIN36") {
+        let src = dna_db::catalog::source("liftover_grch36").unwrap();
+        // The import deletes what it imports: a copy.
+        let copy = tmp.path().join("chain.gz");
+        std::fs::copy(chain, &copy).unwrap();
+        dna_db::import::import(&store, src, &[copy], "test", &mut |_| {}, &|| false).unwrap();
+    }
+    let calls = Calls::new(&g, &aadr, &store).unwrap();
+    let t0 = std::time::Instant::now();
+    let counted = count(&aadr, &calls, None, &|| false).unwrap();
+    let t1 = t0.elapsed();
+    let models = fit_models(&aadr, &calls, &counted);
+    let t2 = t0.elapsed();
+    let rep = fit_peoples(&aadr, &calls, &counted, &|| false);
+    let t3 = t0.elapsed();
+    eprintln!("positions {}; reading {:.1} s, models {:.1} s, peoples {:.1} s", calls.list.len(), t1.as_secs_f64(), (t2 - t1).as_secs_f64(), (t3 - t2).as_secs_f64());
+    for m in models.iter().filter(|m| !m.parts.is_empty()) {
+        eprintln!("model {}: p {:?} {:?}", m.id, m.p_value, m.parts.iter().map(|p| format!("{} {:.2}", p.key, p.share)).collect::<Vec<_>>());
+    }
+    for p in &rep.peoples {
+        eprintln!("people {:<18} {:>4} people, {:>2} used, {} groups, zone {} points", p.key, p.people, p.used, p.groups.len(), p.area.len());
+    }
+    for f in &rep.fits {
+        let parts: Vec<String> = f.parts.iter().map(|p| format!("{} {:.0}±{:.0}", p.key, p.share * 100.0, p.se.unwrap_or(f64::NAN) * 100.0)).collect();
+        eprintln!(
+            "{:<20} p={:<10.4} {:?} tried {} fitting {} snps {} level {:?} {:?} missing {:?}",
+            f.id,
+            f.p_value.unwrap_or(f64::NAN),
+            parts,
+            f.tried,
+            f.fitting,
+            f.snps,
+            f.reliability,
+            f.reasons,
+            f.missing
+        );
+        for a in &f.alternatives {
+            eprintln!("      also p={:.3} {:?}", a.p_value, a.parts.iter().map(|p| format!("{} {:.0}", p.key, p.share * 100.0)).collect::<Vec<_>>());
+        }
+    }
+    assert_eq!(rep.fits.len(), peoples::AREAS.len());
+}
+
+/// The peoples of history of AADR people (present-day people of 1000 Genomes, or ancient),
+/// each left out of every group: `DNA_AADR_DIR=… DNA_PEOPLE=HG01785,HG00124 cargo test -p
+/// dna-ancient --release -- --ignored --nocapture peoples_of_aadr_people`. With `DNA_SAMPLE`,
+/// only the positions that file reads (as a chip would).
+#[test]
+#[ignore]
+fn peoples_of_aadr_people() {
+    let aadr = Aadr::open_dir(Path::new(&std::env::var("DNA_AADR_DIR").expect("DNA_AADR_DIR"))).unwrap();
+    let mask: Option<std::collections::HashSet<u32>> = std::env::var("DNA_SAMPLE").ok().map(|f| {
+        let g = Genome::open(Path::new(&f)).unwrap();
+        let tmp = tempfile::tempdir().unwrap();
+        let store = Store::new(tmp.path().join("data")).unwrap();
+        if let Ok(chain) = std::env::var("DNA_CHAIN36") {
+            let copy = tmp.path().join("chain.gz");
+            std::fs::copy(chain, &copy).unwrap();
+            dna_db::import::import(&store, dna_db::catalog::source("liftover_grch36").unwrap(), &[copy], "test", &mut |_| {}, &|| false).unwrap();
+        }
+        Calls::new(&g, &aadr, &store).unwrap().list.iter().map(|c| c.snp).collect()
+    });
+    let only = std::env::var("DNA_AREAS").ok();
+    for id in std::env::var("DNA_PEOPLE").expect("DNA_PEOPLE").split(',') {
+        let s = aadr.samples.iter().find(|s| s.best && s.individual_id == id).unwrap_or_else(|| panic!("{id}"));
+        let rec = std::sync::Mutex::new(Vec::new());
+        aadr.scan(&[s.idx], 1, &|_, r| *rec.lock().unwrap() = r.to_vec(), &|| false).unwrap();
+        let rec = rec.into_inner().unwrap();
+        let mut calls = Calls::default();
+        for (j, snp) in aadr.snps.iter().enumerate() {
+            let v = dna_db::aadr::genotype(&rec, j);
+            if v == 3 || !(1..=22).contains(&snp.chrom) || calls::ambiguous(snp.a1, snp.a2) || mask.as_ref().is_some_and(|m| !m.contains(&(j as u32))) {
+                continue;
+            }
+            calls.list.push(calls::Call { snp: j as u32, copies: v, imputed: false });
+        }
+        let counted = count(&aadr, &calls, Some(id), &|| false).unwrap();
+        let rep = fit_peoples(&aadr, &calls, &counted, &|| false);
+        eprintln!("== {id} ({}) {} positions", s.group_id, calls.list.len());
+        for f in rep.fits.iter().filter(|f| only.as_deref().is_none_or(|o| o.split(',').any(|a| a == f.id))) {
+            let parts: Vec<String> = f.parts.iter().map(|p| format!("{} {:.0}±{:.0}", p.key, p.share * 100.0, p.se.unwrap_or(f64::NAN) * 100.0)).collect();
+            eprintln!("  {:<20} p={:<10.3e} {:?} fitting {} {:?}", f.id, f.p_value.unwrap_or(f64::NAN), parts, f.fitting, f.reliability);
+        }
+    }
 }
