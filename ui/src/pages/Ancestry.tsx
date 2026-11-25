@@ -23,6 +23,7 @@ import { BaseCard, family } from "@/pages/Bases";
 import { EbcPeopleLine, JointNote } from "@/components/EbcJoint";
 import { PRINT_ROWS } from "@/components/PrintRows";
 import { populationName } from "@/i18n/populations";
+import { ShortNote } from "@/components/ShortNote";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 type Tab = "ho" | "ebc" | "kg" | "hgdp" | "sgdp";
@@ -297,7 +298,7 @@ export default function AncestryPage() {
               </Button>
             </CardContent>
           </Fold>
-          <p className="text-xs text-muted-foreground">{t("ancestry.sources_note")}</p>
+          <ShortNote plain short={t("ancestry.sources_short")} more={t("note.references")} detail={t("ancestry.sources_note")} />
         </>
       )}
     </div>
@@ -509,10 +510,16 @@ function RegionNote({ r, countries }: { r: AncestryReference; countries: Ancestr
 function NeighboursNote() {
   const { t } = useTranslation();
   return (
-    <div className="rounded-lg border bg-muted/40 p-3 text-sm">
-      <p className="font-medium">{t("ancestry.neighbours_title")}</p>
-      <p>{t("ancestry.neighbours_body")}</p>
-    </div>
+    <ShortNote
+      className="bg-muted/40"
+      short={
+        <>
+          <span className="font-medium">{t("ancestry.neighbours_title")}:</span> {t("ancestry.neighbours_short")}
+        </>
+      }
+      more={t("note.why")}
+      detail={t("ancestry.neighbours_body")}
+    />
   );
 }
 
@@ -734,7 +741,7 @@ function ComponentCard({ c, r, tab, onFollow, onShow }: { c: AncestryComponent; 
               <dd>{formatNumber(r.sites, lng)}</dd>
             </div>
           </dl>
-          {c.from_mixed && <p className="text-xs text-muted-foreground">{t("ancestry.from_mixed_note")}</p>}
+          {c.from_mixed && <ShortNote plain short={t("ancestry.from_mixed_short")} more={t("note.why")} detail={t("ancestry.from_mixed_note")} />}
           <Reasons list={c.reasons} />
           {best && <ShowButton id={best.code} onShow={onShow} />}
           <AlsoIn genes={[c.continent]} current={tab} />

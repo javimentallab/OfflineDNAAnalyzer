@@ -12,6 +12,7 @@ import { Badge, Button, Progress, Tabs, TabsContent, TabsList, TabsTrigger } fro
 import { AlsoIn, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Hl, PagedList } from "@/components/Section";
 import { RANGE_ORDER, refLabel, refUrl, strchiveUrl, useRepeats, type RepeatAllele, type RepeatResult, type RepeatsReport } from "@/lib/repeats";
+import { Paragraphs, ShortNote } from "@/components/ShortNote";
 
 const LEVELS: Reliability[] = ["good", "fair", "poor"];
 
@@ -35,17 +36,17 @@ export function repeatsShown(report: RepeatsReport | null, shown: boolean, follo
 function Warning() {
   const { t } = useTranslation();
   return (
-    <div className="space-y-2 rounded-lg border-2 border-amber-500/60 bg-amber-500/10 p-4 text-sm">
-      <p className="flex items-center gap-2 font-semibold">
-        <TriangleAlert className="size-5 shrink-0 text-amber-600 dark:text-amber-400" />
-        {t("repeats.warning_title")}
-      </p>
-      {t("repeats.warning")
-        .split("\n\n")
-        .map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
-    </div>
+    <ShortNote
+      className="border-2 border-amber-500/60 bg-amber-500/10"
+      short={
+        <>
+          <TriangleAlert className="mr-1 inline size-4 align-text-bottom text-amber-600 dark:text-amber-400" />
+          <span className="font-semibold">{t("repeats.warning_title")}:</span> {t("repeats.warning_short")}
+        </>
+      }
+      more={t("note.detail")}
+      detail={<Paragraphs text={t("repeats.warning")} />}
+    />
   );
 }
 

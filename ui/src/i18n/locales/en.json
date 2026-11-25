@@ -1,4 +1,10 @@
 {
+  "note": {
+    "why": "Why",
+    "how": "How",
+    "detail": "Details",
+    "references": "References"
+  },
   "app": {
     "offline": "Works offline"
   },
@@ -1366,6 +1372,7 @@
     "col_signs": "Signs and symptoms"
   },
   "analysis": {
+    "choose_imputed_short": "Why use it: it deduces positions your chip did not read by comparing it with thousands of genomes; very accurate for common variants, poor for rare ones.",
     "analyse": "Analyse",
     "analyse_imputed": "Analyse with imputation",
     "analyse_imputed_help": "Also deduces the positions your file did not read. It takes longer; everything deduced is marked and, where the database gives a level, goes down to “Unreliable”.",
@@ -1391,6 +1398,7 @@
     "ancestry_first": "Step 1 of 2: your Ancestry is analysed first, because your reference region comes from it. Then this section."
   },
   "drugs": {
+    "hla_experimental_short": "it gets about 6 in 10 alleles right and is always unreliable; confirm any risk allele with a clinical test.",
     "subtitle": "How your variants may change the response to medicines: efficacy, dose and side effects.",
     "search": "Search medicine or gene",
     "cpic_intro": "CPIC guidelines work out from your file the alleles of each gene involved in medicines (your diplotype), and from that your phenotype (for example, poor metabolizer). For each medicine that depends on those genes they give a dose or alternative recommendation, meant for the prescribing doctor.",
@@ -1586,6 +1594,7 @@
     "Pediatric": "Children"
   },
   "polygenic": {
+    "ancestry_notes_short": "“America” is deduced from Latin American people of mixed ancestry, and “Africa” is only the populations sampled in Africa.",
     "subtitle": "How your variants add up for 32 common diseases and traits, compared with the 2504 people of 1000 Genomes.",
     "search": "Search disease or trait",
     "following": "Following “{{name}}” in every database",
@@ -2655,6 +2664,9 @@
     "band_short_last": "under {{n}}"
   },
   "ancestry": {
+    "neighbours_short": "look at the total of the area more than at each country, and at the interval of each percentage.",
+    "sources_short": "Data from 1000 Genomes, HGDP, SGDP and the AADR; the mixture is computed as in ADMIXTURE.",
+    "from_mixed_short": "This component is deduced from mixed Latin American populations: it is less precise than the others.",
     "subtitle": "What part of your genome resembles each group of present-day peoples of the world (by country, with the AADR and the Estonian Biocentre), and which peoples you resemble most, against five public references: the AADR, the Estonian Biocentre, 1000 Genomes, HGDP and SGDP.",
     "search": "Search a people or region",
     "following": "Following {{name}} in every reference",
@@ -3218,6 +3230,7 @@
     "more_groups_one": "and {{count}} more group",
     "more_groups_other": "and {{count}} more groups",
     "ebc": {
+      "precision_short": "New countries with few reference people come out spread among their neighbours: read them together with their area.",
       "joint_title": "Who this reference is made of",
       "joint_both": "{{aadr}} people of the AADR Human Origins set ({{version}}) and {{ebc}} of the Estonian Biocentre.",
       "duplicates_one": "{{n}} person of the Estonian Biocentre was already in the AADR and counts once.",
@@ -3242,6 +3255,7 @@
     "liftover": "moves your file to GRCh37, the build of the AADR."
   },
   "ancient": {
+    "model_note_short": "The article's model, adapted to a single person with the AADR's sources.",
     "subtitle": "How much your DNA resembles that of the ancient populations of your part of the world, with the models published for each region (in Europe, for example, hunter-gatherers, farmers and steppe herders), and which ancient people of the AADR, from anywhere in the world, are most like you, with their period and their place on the globe.",
     "slow": "The analysis reads from the AADR the genotypes of the groups of every model and places your DNA among the ancient people: depending on the disk, it can take from a few seconds to a few minutes.",
     "not_descent": "Resembling is not descending. An ancient person who resembles you shares ancestors with you; that does not make them your ancestor: almost nobody from thousands of years ago has known descendants, and the person who resembles you may be a distant relative of your real ancestors. Besides, the AADR only holds the people who have been studied, not everyone who lived.",
@@ -4319,6 +4333,7 @@
     }
   },
   "repeats": {
+    "warning_short": "it is an estimate that can be wrong; an abnormal result must be confirmed by a clinical genetics service.",
     "tab": "Repeats (STRchive)",
     "base_role": "built into the program: the repeat loci, their ranges and the sources of each range, for the Repeats tab (only with a BAM or CRAM and only if you ask).",
     "warning_title": "This is not a diagnosis",

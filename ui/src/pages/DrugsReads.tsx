@@ -8,6 +8,7 @@ import { Badge, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui
 import { AlsoIn, ReliabilityBadge, ResultCard, type VariantRow } from "@/components/ResultCard";
 import { Count, Hl, PagedList } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
+import { ShortNote } from "@/components/ShortNote";
 
 const RELIABILITY = ["good", "fair", "poor"] as const;
 
@@ -49,10 +50,16 @@ function NeedBase() {
 function ExperimentalNotice() {
   const { t } = useTranslation();
   return (
-    <div className="rounded-md border border-amber-500/60 bg-amber-500/10 p-3 text-sm">
-      <p className="font-medium">{t("drugs.hla_experimental_title")}</p>
-      <p>{t("drugs.hla_experimental_body")}</p>
-    </div>
+    <ShortNote
+      className="border-amber-500/60 bg-amber-500/10"
+      short={
+        <>
+          <span className="font-medium">{t("drugs.hla_experimental_title")}:</span> {t("drugs.hla_experimental_short")}
+        </>
+      }
+      more={t("note.detail")}
+      detail={t("drugs.hla_experimental_body")}
+    />
   );
 }
 

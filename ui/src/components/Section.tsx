@@ -13,6 +13,7 @@ import { BaseCard } from "@/pages/Bases";
 import { AnalysisChanges, UpdatedBasesNote, useUpdatedBases } from "@/components/AnalysisChanges";
 import { SectionDataNotice } from "@/components/SeqFile";
 import { sectionData } from "@/lib/coverage";
+import { ShortNote } from "@/components/ShortNote";
 
 /// Progress of the imputation (chromosomes done), while it runs.
 export function useImputeProgress() {
@@ -272,7 +273,7 @@ export function SectionIntro({
                   <span className="font-medium">{t("analysis.analyse_imputed")}:</span> {t("analysis.analyse_imputed_help")}{" "}
                   {!panelReady && <span className="text-muted-foreground">{t("analysis.need_panel")}</span>}
                 </p>
-                <p className="text-muted-foreground">{t("analysis.choose_imputed_why")}</p>
+                <ShortNote plain short={t("analysis.choose_imputed_short")} more={t("note.how")} detail={t("analysis.choose_imputed_why")} />
               </>
             )}
           </CardContent>

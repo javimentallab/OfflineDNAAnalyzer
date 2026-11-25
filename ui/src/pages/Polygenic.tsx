@@ -17,6 +17,7 @@ import { PercentileChart } from "@/components/PercentileChart";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { family } from "@/pages/Bases";
 import { BaseCard } from "@/pages/Bases";
+import { ShortNote } from "@/components/ShortNote";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 type Tab = "pgs" | "kg";
@@ -607,7 +608,7 @@ function AncestryCard({ r }: { r: PolygenicReport }) {
         ) : (
           <p>{t("polygenic.ancestry_none")}</p>
         )}
-        <p className="text-xs text-muted-foreground">{t("polygenic.ancestry_notes")}</p>
+        <ShortNote plain short={t("polygenic.ancestry_notes_short")} more={t("note.detail")} detail={t("polygenic.ancestry_notes")} />
         <p className="text-xs text-muted-foreground">{t("polygenic.not_ancestry")}</p>
       </CardContent>
     </Card>

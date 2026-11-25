@@ -4,6 +4,7 @@
 import { useTranslation } from "react-i18next";
 import type { AncestryReference } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
+import { ShortNote } from "@/components/ShortNote";
 
 /// People of the Estonian Biocentre in one country of the reference (0 if none).
 export function ebcPeopleIn(r: AncestryReference, iso: string): number {
@@ -28,7 +29,7 @@ export function JointNote({ r }: { r: AncestryReference }) {
       ) : (
         <p>{t("ancestry.ebc.joint_alone", { ebc: n(j.ebc_people) })}</p>
       )}
-      <p className="text-xs text-muted-foreground">{t("ancestry.ebc.precision_note")}</p>
+      <ShortNote plain short={t("ancestry.ebc.precision_short")} more={t("note.detail")} detail={t("ancestry.ebc.precision_note")} />
       <p className="text-xs text-muted-foreground">{t("ancestry.ebc.positions_note")}</p>
     </div>
   );

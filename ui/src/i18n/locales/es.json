@@ -1,4 +1,10 @@
 {
+  "note": {
+    "why": "Por qué",
+    "how": "Cómo",
+    "detail": "Detalle",
+    "references": "Referencias"
+  },
   "app": {
     "offline": "Funciona sin conexión"
   },
@@ -1366,6 +1372,7 @@
     "col_signs": "Signos y síntomas"
   },
   "analysis": {
+    "choose_imputed_short": "Por qué usarlo: deduce posiciones que tu chip no leyó comparándolo con miles de genomas; acierta mucho con las variantes comunes y poco con las raras.",
     "analyse": "Analizar",
     "analyse_imputed": "Analizar con imputación",
     "analyse_imputed_help": "Deduce además las posiciones que tu fichero no leyó. Tarda más; lo deducido va marcado y, donde la base da un nivel, baja a «Poco fiable».",
@@ -1391,6 +1398,7 @@
     "ancestry_first": "Paso 1 de 2: primero se analiza tu Ascendencia, porque de ella sale tu región de referencia. Después, este apartado."
   },
   "drugs": {
+    "hla_experimental_short": "acierta unos 6 de cada 10 alelos y sale siempre como poco fiable; confirma cualquier alelo de riesgo con una prueba clínica.",
     "subtitle": "Cómo pueden cambiar tus variantes la respuesta a los medicamentos: eficacia, dosis y efectos adversos.",
     "search": "Buscar fármaco o gen",
     "cpic_intro": "Las guías de CPIC deducen de tu fichero los alelos de cada gen que interviene en los medicamentos (tu diplotipo), y de ahí tu fenotipo (por ejemplo, metabolizador lento). Para cada fármaco que depende de esos genes dan una recomendación de dosis o de alternativa, pensada para el médico que prescribe.",
@@ -1586,6 +1594,7 @@
     "Pediatric": "Niños"
   },
   "polygenic": {
+    "ancestry_notes_short": "«América» se deduce de personas latinoamericanas de ascendencia mezclada, y «África» son solo las poblaciones muestreadas en África.",
     "subtitle": "Cómo suman tus variantes en 32 enfermedades y rasgos comunes, comparadas con las de las 2504 personas de 1000 Genomes.",
     "search": "Buscar enfermedad o rasgo",
     "following": "Siguiendo «{{name}}» en todas las bases",
@@ -2655,6 +2664,9 @@
     "band_short_last": "menos de {{n}}"
   },
   "ancestry": {
+    "neighbours_short": "fíjate más en el total de la zona que en cada país, y en el intervalo de cada porcentaje.",
+    "sources_short": "Datos de 1000 Genomes, HGDP, SGDP y la AADR; la mezcla se calcula como en ADMIXTURE.",
+    "from_mixed_short": "Este componente se deduce de poblaciones latinoamericanas mezcladas: es menos preciso que los demás.",
     "subtitle": "Qué parte de tu genoma se parece a cada grupo de pueblos actuales del mundo (por países, con la AADR y el Estonian Biocentre) y a qué pueblos te pareces más, frente a cinco referencias públicas: la AADR, el Estonian Biocentre, 1000 Genomes, HGDP y SGDP.",
     "search": "Buscar un pueblo o una región",
     "following": "Siguiendo {{name}} en todas las referencias",
@@ -3218,6 +3230,7 @@
     "more_groups_one": "y {{count}} grupo más",
     "more_groups_other": "y {{count}} grupos más",
     "ebc": {
+      "precision_short": "Los países nuevos con pocas personas de referencia salen repartidos entre sus vecinos: léelos junto con su zona.",
       "joint_title": "Con qué personas está hecha esta referencia",
       "joint_both": "{{aadr}} personas de la AADR Human Origins ({{version}}) y {{ebc}} del Estonian Biocentre.",
       "duplicates_one": "{{n}} persona del Estonian Biocentre ya estaba en la AADR y cuenta una sola vez.",
@@ -3242,6 +3255,7 @@
     "liftover": "traslada tu fichero a GRCh37, la versión de la AADR."
   },
   "ancient": {
+    "model_note_short": "El modelo del artículo, adaptado a una sola persona con las fuentes de la AADR.",
     "subtitle": "Cuánto se parece tu ADN al de las poblaciones antiguas de tu parte del mundo, con los modelos publicados para cada región (en Europa, por ejemplo, cazadores-recolectores, agricultores y pastores de la estepa), y qué personas antiguas de la AADR, de cualquier lugar del mundo, se parecen más a ti, con su época y su lugar en el globo.",
     "slow": "El análisis lee de la AADR los genotipos de los grupos de todos los modelos y sitúa tu ADN entre las personas antiguas: según el disco, puede tardar desde unos segundos hasta unos minutos.",
     "not_descent": "Parecerse no es descender. Que una persona antigua se parezca a ti quiere decir que compartís antepasados, no que sea tu antepasada: casi nadie de hace miles de años tiene descendientes conocidos, y quien se te parece puede ser un pariente lejano de tus verdaderos antepasados. Además, la AADR solo tiene a las personas que se han estudiado, no a todas las que vivieron.",
@@ -4319,6 +4333,7 @@
     }
   },
   "repeats": {
+    "warning_short": "es una estimación que puede equivocarse; un resultado anómalo hay que confirmarlo en un servicio de genética clínica.",
     "tab": "Repeticiones (STRchive)",
     "base_role": "incluida en el programa: las repeticiones, sus rangos y las fuentes de cada rango, para la pestaña Repeticiones (solo con un BAM o CRAM y solo si lo pides).",
     "warning_title": "Esto no es un diagnóstico",

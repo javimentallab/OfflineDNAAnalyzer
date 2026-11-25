@@ -7,6 +7,7 @@ export function ShortNote({
   more,
   detail,
   className = "border-primary/40 bg-primary/10",
+  plain = false,
 }: {
   /** The one line that is always shown. */
   short: React.ReactNode;
@@ -16,10 +17,12 @@ export function ShortNote({
   detail: React.ReactNode;
   /** Border and background of the box. */
   className?: string;
+  /** A small grey note instead of a box. */
+  plain?: boolean;
 }) {
   return (
-    // The explanation opens under the whole box and as wide as it, so it never leaves the screen.
-    <div className={`relative rounded-lg border p-3 text-sm ${className}`}>
+    // The explanation opens under the whole note and as wide as it, so it never leaves the screen.
+    <div className={plain ? "relative text-xs text-muted-foreground" : `relative rounded-lg border p-3 text-sm ${className}`}>
       <p>
         {short}{" "}
         <span className="no-print group inline-block">
@@ -28,7 +31,7 @@ export function ShortNote({
           </span>
           <span
             role="tooltip"
-            className="invisible absolute top-full right-0 left-0 z-30 mt-1 space-y-1 rounded-md border bg-popover p-3 text-xs text-popover-foreground shadow-lg group-focus-within:visible group-hover:visible"
+            className="invisible absolute top-full right-0 left-0 z-30 mt-1 min-w-[16rem] space-y-1 rounded-md border bg-popover p-3 text-xs text-popover-foreground shadow-lg group-focus-within:visible group-hover:visible"
           >
             {detail}
           </span>
@@ -36,5 +39,18 @@ export function ShortNote({
       </p>
       <div className="print-only space-y-1 pt-1 text-xs">{detail}</div>
     </div>
+  );
+}
+
+/// A long text with paragraphs separated by blank lines, as blocks.
+export function Paragraphs({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("\n\n").map((p, i) => (
+        <span key={i} className="block">
+          {p}
+        </span>
+      ))}
+    </>
   );
 }

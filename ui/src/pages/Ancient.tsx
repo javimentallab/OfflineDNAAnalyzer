@@ -742,7 +742,7 @@ function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean })
           </ul>
           {!compact && (
             <>
-              {!m.legacy && <p className="text-xs text-muted-foreground">{t(`ancient.model_note.${m.id}`)}</p>}
+              {!m.legacy && <ShortNote plain short={t("ancient.model_note_short")} more={t("note.how")} detail={t(`ancient.model_note.${m.id}`)} />}
               <p className="text-xs text-muted-foreground">
                 {m.legacy
                   ? t("ancient.components_method", { blocks: m.blocks })
