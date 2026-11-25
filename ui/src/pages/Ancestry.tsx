@@ -228,10 +228,18 @@ export default function AncestryPage() {
 
       {ancestry && (
         <>
-          {/* The one notice of the page: resemblance is not origin, and neighbouring countries
-              are alike. The why on hover, in full on paper. */}
-          <ShortNote short={t("ancestry.notice_short")} more={t("note.why")} detail={<Paragraphs text={`${t("ancestry.not_origin")}\n\n${t("ancestry.neighbours_body")}`} />} />
-          {byCountry && noted.length > 0 && <RegionNote r={byCountry} countries={noted} />}
+          {/* The one notice of the page: resemblance is not origin, neighbouring countries are
+              alike, and the regions of one country even more (with the figures of the countries
+              you have most of). The why on hover, in full on paper. */}
+          <ShortNote
+            short={t("ancestry.notice_short")}
+            more={t("note.why")}
+            detail={
+              <Paragraphs
+                text={[t("ancestry.not_origin"), t("ancestry.neighbours_body"), t("ancestry.region_body"), ...(byCountry ? noted.map((k) => countryLine(byCountry, k, t, lng)) : [])].join("\n\n")}
+              />
+            }
+          />
           <div ref={globeRef} className="no-print space-y-2">
             <Globe
               points={active ? (active.countries ? hoPoints(active, t, lng) : globePoints(active, t, lng)) : []}
@@ -275,7 +283,6 @@ export default function AncestryPage() {
               <CoverageTable report={ancestry} />
               {refOf("ho") && <CountryCoverage r={refOf("ho")!} />}
               {refOf("ebc") && <CountryCoverage r={refOf("ebc")!} title={t("ancestry.ebc.coverage_title")} />}
-              <p>{t("ancestry.region_body")}</p>
               <p>{t("ancestry.chip_note")}</p>
               {ancestry.imputed_positions === 0 && panelReady && <p>{t("ancestry.imputation_hint")}</p>}
               {ancestry.imputed_positions > 0 && <p>{t("ancestry.imputed_note")}</p>}
@@ -472,44 +479,6 @@ function countryLine(r: AncestryReference, k: AncestryCountry, t: TFunction, lng
   ]
     .filter(Boolean)
     .join(" ");
-}
-
-/// Little precision inside a country, for the countries you have most of. One line on screen
-/// (asked by the author, 25-nov: the box took half the screen); the why and the figures of each
-/// country on hover, and in full on paper, where there is no mouse.
-function RegionNote({ r, countries }: { r: AncestryReference; countries: AncestryCountry[] }) {
-  const { t, i18n } = useTranslation();
-  const lines = countries.map((k) => countryLine(r, k, t, i18n.language));
-  return (
-    // The detail opens under the whole box and as wide as it: anchored to the link, it went off the screen.
-    <div className="relative rounded-lg border border-fair/50 bg-fair/10 p-3 text-sm">
-      <p>
-        <span className="font-medium">{t("ancestry.region_title")}:</span> {t("ancestry.region_short")}{" "}
-        <span className="no-print group inline-block">
-          <span tabIndex={0} className="cursor-help text-muted-foreground underline decoration-dotted underline-offset-2">
-            {t("ancestry.region_detail")}
-          </span>
-          <span
-            role="tooltip"
-            className="invisible absolute top-full right-0 left-0 z-30 mt-1 space-y-1 rounded-md border bg-popover p-3 text-xs text-popover-foreground shadow-lg group-focus-within:visible group-hover:visible"
-          >
-            <span className="block">{t("ancestry.region_body")}</span>
-            {lines.map((l) => (
-              <span key={l} className="block">
-                {l}
-              </span>
-            ))}
-          </span>
-        </span>
-      </p>
-      <div className="print-only space-y-1 pt-1 text-xs">
-        <p>{t("ancestry.region_body")}</p>
-        {lines.map((l) => (
-          <p key={l}>{l}</p>
-        ))}
-      </div>
-    </div>
-  );
 }
 
 /// One reference: what it is, your mixture and the cards by reliability.
@@ -1091,12 +1060,6 @@ function AncestryPrint({ report }: { report: AncestryReport }) {
           </section>
         );
       })}
-      <div className="print-break space-y-2 text-sm">
-        <p>{t("ancestry.region_body")}</p>
-        {(report.references ?? [])
-          .filter((r) => r.tab === "ho")
-          .flatMap((r) => notedCountries(r).map((k) => <p key={k.code}>{countryLine(r, k, t, lng)}</p>))}
-      </div>
     </div>
   );
 }
