@@ -858,6 +858,7 @@
     "protein_change": "Cambio de proteína: {{change}}"
   },
   "guide": {
+    "alphabet": "Abecedario",
     "page_title": "Nociones básicas",
     "page_intro": "Qué significan las palabras de los resultados, en lenguaje sencillo, con un ejemplo de dónde verás cada una.",
     "example": "En el programa",

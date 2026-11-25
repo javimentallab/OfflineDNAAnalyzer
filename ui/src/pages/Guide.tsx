@@ -80,24 +80,38 @@ export const TOPICS = [
   "analysis_changes",
 ] as const;
 
+/// The letter a title is filed under: its first letter, without accents (Ñ stays Ñ).
+function initial(title: string): string {
+  const c = (title.match(/\p{L}/u)?.[0] ?? "#").toUpperCase();
+  return c === "Ñ" ? c : c.normalize("NFD").replace(/\p{Diacritic}/gu, "");
+}
+
 export default function GuidePage() {
-  const { t } = useTranslation();
-  const [active, setActive] = React.useState<string>(TOPICS[0]);
-  const refs = React.useRef<Record<string, HTMLDivElement | null>>({});
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
+  // In alphabetical order of their title in the interface language, with an A–Z bar on the
+  // right to jump to a letter (asked by the author, 25-nov: there are many notions).
+  const sorted = React.useMemo(
+    () => [...TOPICS].sort((a, b) => t(`guide.${a}.title`).localeCompare(t(`guide.${b}.title`), lng, { sensitivity: "base" })),
+    [t, lng],
+  );
+  const alphabet = (lng.startsWith("es") ? "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ").split("");
+  const letterOf = (k: string) => initial(t(`guide.${k}.title`));
+  const present = new Set(sorted.map(letterOf));
+  const [active, setActive] = React.useState<string>(sorted[0]);
+  const refs = React.useRef<Record<string, HTMLElement | null>>({});
+  const go = (key: string) => refs.current[key]?.scrollIntoView({ behavior: "smooth", block: "start" });
   return (
-    <div className="mx-auto flex max-w-5xl gap-8 p-8">
-      <nav className="no-print sticky top-8 hidden h-fit w-56 shrink-0 flex-col gap-0.5 lg:flex">
-        {TOPICS.map((k) => (
+    <div className="mx-auto flex max-w-6xl gap-6 p-8">
+      <nav className="no-print sticky top-8 hidden h-fit max-h-[calc(100vh-4rem)] w-56 shrink-0 flex-col gap-0.5 overflow-y-auto lg:flex">
+        {sorted.map((k) => (
           <button
             key={k}
             onClick={() => {
               setActive(k);
-              refs.current[k]?.scrollIntoView({ behavior: "smooth", block: "start" });
+              go(k);
             }}
-            className={cn(
-              "rounded-md px-3 py-1.5 text-left text-sm transition-colors hover:bg-accent",
-              active === k && "bg-accent font-medium",
-            )}
+            className={cn("rounded-md px-3 py-1.5 text-left text-sm transition-colors hover:bg-accent", active === k && "bg-accent font-medium")}
           >
             {t(`guide.${k}.title`)}
           </button>
@@ -108,26 +122,50 @@ export default function GuidePage() {
           <h1 className="text-2xl font-semibold">{t("guide.page_title")}</h1>
           <p className="text-muted-foreground">{t("guide.page_intro")}</p>
         </div>
-        {TOPICS.map((k) => (
-          <div key={k} ref={(el) => void (refs.current[k] = el)} className="scroll-mt-6">
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle>{t(`guide.${k}.title`)}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2 text-sm leading-relaxed">
-                {t(`guide.${k}.body`)
-                  .split("\n\n")
-                  .map((p, i) => (
-                    <p key={i}>{p}</p>
-                  ))}
-                <p className="rounded-md bg-muted/60 px-3 py-2 text-xs">
-                  <span className="font-medium">{t("guide.example")}:</span> {t(`guide.${k}.example`)}
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        ))}
+        {sorted.map((k, i) => {
+          const letter = letterOf(k);
+          const first = i === 0 || letterOf(sorted[i - 1]) !== letter;
+          return (
+            <React.Fragment key={k}>
+              {first && (
+                <h2 ref={(el) => void (refs.current[`letter-${letter}`] = el)} className="scroll-mt-6 border-b pt-2 pb-1 text-xl font-semibold text-primary">
+                  {letter}
+                </h2>
+              )}
+              <div ref={(el) => void (refs.current[k] = el)} className="scroll-mt-6">
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle>{t(`guide.${k}.title`)}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2 text-sm leading-relaxed">
+                    {t(`guide.${k}.body`)
+                      .split("\n\n")
+                      .map((para, j) => (
+                        <p key={j}>{para}</p>
+                      ))}
+                    <p className="rounded-md bg-muted/60 px-3 py-2 text-xs">
+                      <span className="font-medium">{t("guide.example")}:</span> {t(`guide.${k}.example`)}
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+            </React.Fragment>
+          );
+        })}
       </div>
+      <nav aria-label={t("guide.alphabet")} className="no-print sticky top-8 flex h-fit shrink-0 flex-col items-center gap-0.5">
+        {alphabet.map((l) =>
+          present.has(l) ? (
+            <button key={l} onClick={() => go(`letter-${l}`)} className="grid size-7 place-items-center rounded text-sm font-semibold text-primary hover:bg-accent">
+              {l}
+            </button>
+          ) : (
+            <span key={l} className="grid size-7 place-items-center text-sm text-muted-foreground/40">
+              {l}
+            </span>
+          ),
+        )}
+      </nav>
     </div>
   );
 }
