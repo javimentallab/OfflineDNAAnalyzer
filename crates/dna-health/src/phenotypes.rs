@@ -4,7 +4,7 @@
 //! an official translation (`hpo_<language>`); otherwise in English.
 
 use crate::classic::Reliability;
-use crate::disease_refs::{level_for, worse, ResultDisease};
+use crate::disease_refs::{level_for, source_level_for, worse, ResultDisease};
 use crate::names::{ConditionName, Namer};
 use dna_db::Store;
 use rusqlite::{params, Connection};
@@ -33,6 +33,10 @@ pub struct HpoAnnotation {
     /// The evidence (PCS good, TAS fair, IEA poor), no better than the ClinVar level of the
     /// disease when it has one (see `disease_refs::level_for`).
     pub reliability: Reliability,
+    /// The level without the reading of your file (HPO's evidence and ClinVar's level of the
+    /// disease), only when the reading lowered it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<Reliability>,
     /// HPO says the disease does NOT have it.
     pub negated: bool,
     /// An HPO term (`HP:0040281`), a count (`12/13`) or a percentage (`45%`).
@@ -118,6 +122,7 @@ pub fn annotate(
         let mut list = Vec::new();
         for (id, hpo_name, d) in chosen {
             let level = level_for(d);
+            let source = source_level_for(d).or(level);
             let mut annotations: Vec<HpoAnnotation> = Vec::new();
             let rows = st_ann.query_map(params![id], |r| {
                 Ok((
@@ -131,7 +136,9 @@ pub fn annotate(
             })?;
             for row in rows {
                 let (term, negated, evidence, onset, frequency, sex) = row?;
-                let a = HpoAnnotation { reliability: level.map_or(evidence_level(&evidence), |l| worse(evidence_level(&evidence), l)), term, evidence, negated, frequency, onset, sex };
+                let reliability = level.map_or(evidence_level(&evidence), |l| worse(evidence_level(&evidence), l));
+                let base = source.map_or(evidence_level(&evidence), |l| worse(evidence_level(&evidence), l));
+                let a = HpoAnnotation { reliability, source_level: (base != reliability).then_some(base), term, evidence, negated, frequency, onset, sex };
                 let same = |b: &HpoAnnotation| {
                     (&b.term, &b.evidence, b.negated, &b.frequency, &b.onset, &b.sex) == (&a.term, &a.evidence, a.negated, &a.frequency, &a.onset, &a.sex)
                 };

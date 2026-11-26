@@ -3,7 +3,7 @@
 //! in English, as MedlinePlus publishes them.
 
 use crate::classic::Reliability;
-use crate::disease_refs::{best_known, level_for, ResultDisease};
+use crate::disease_refs::{best_known, level_for, source_level_for, ResultDisease};
 use crate::names::ConditionName;
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Serialize;
@@ -25,6 +25,9 @@ pub struct MedlineCondition {
     pub inheritance: Vec<String>,
     /// See `disease_refs::level_for`: `None` when no ClinVar result names it.
     pub reliability: Option<Reliability>,
+    /// ClinVar's level, only when the reading of your file lowered it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<Reliability>,
     /// The disease of your results it describes (same OMIM code or same name), if any.
     pub matches: Option<ConditionName>,
 }
@@ -82,6 +85,7 @@ pub fn annotate(conn: &Connection, genes: &[String], diseases: &[ResultDisease])
                 summary: MedlineText { name, url, text, reviewed: opt(reviewed) },
                 inheritance: inheritance.split('|').filter(|x| !x.is_empty()).map(str::to_string).collect(),
                 reliability: level_for(matched),
+                source_level: source_level_for(matched),
                 matches: matched.map(|d| d.name.clone()),
             });
         }

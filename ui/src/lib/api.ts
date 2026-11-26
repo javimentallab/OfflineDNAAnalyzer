@@ -380,6 +380,8 @@ export interface MedlineCondition {
   summary: MedlineText;
   inheritance: string[];
   reliability: Level;
+  /** ClinVar's level, only when the reading of your file lowered it. */
+  source_level?: Reliability;
   /** The disease of your results it describes, if any. */
   matches: ConditionName | null;
 }
@@ -401,6 +403,8 @@ export interface HpoAnnotation {
   term: string;
   evidence: string;
   reliability: Reliability;
+  /** The level without the reading of your file, only when it lowered it. */
+  source_level?: Reliability;
   negated: boolean;
   frequency: string | null;
   onset: string | null;

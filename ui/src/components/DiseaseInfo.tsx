@@ -124,11 +124,13 @@ export function MedlineCard({ g, level }: { g: MedlineGene; level: LevelKey }) {
   const { t } = useTranslation();
   // Only what MedlinePlus says.
   const conditions = g.conditions.filter((c) => levelKey(c.reliability) === level);
+  const lowered = conditions.find((c) => c.source_level)?.source_level;
   return (
     <ResultCard
       title={g.symbol}
       genes={[g.symbol]}
       mono
+      lowered={{ from: lowered, to: level === "none" ? null : level }}
       badges={
         <>
           <ReliabilityBadge r={level === "none" ? null : level} />
@@ -232,11 +234,13 @@ export function HpoCard({ g, level, r }: { g: HpoEntry; level: Reliability; r: H
   const lang = i18n.language.split("-")[0];
   const untranslated = lang !== "en" && diseases.some((x) => x.list.some((a) => !r.terms[a.term]?.en));
   const genes = [g.symbol, ...(g.also ?? [])];
+  const lowered = diseases.flatMap((x) => x.list).find((a) => a.source_level)?.source_level;
   return (
     <ResultCard
       title={genes.join(" · ")}
       genes={genes}
       mono
+      lowered={{ from: lowered, to: level }}
       badges={<ReliabilityBadge r={level} />}
       // OMIM and Orphanet often name the same disease: once each in the subtitle.
       subtitle={[...new Set(diseases.map((x) => conditionLabel(x.d.name, t).text))].join(" · ")}

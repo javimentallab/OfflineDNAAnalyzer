@@ -7,9 +7,10 @@
 //! of the results that name it) and of each gene (the best of its results), which their tabs
 //! use for their Reliable / Doubtful / Unreliable sub-tabs. Decided by the author (25-nov): a
 //! disease takes the level of ClinVar's review stars of the results that name it (the best of
-//! them); a disease that no ClinVar result names (only a prediction, or ClinGen through the
-//! gene) has no level, since no database classifies it. HPO also lowers each sign to its own
-//! evidence code (PCS good, TAS fair, IEA poor).
+//! them), lowered as those results are by the reading of your file (`source_level` keeps
+//! ClinVar's); a disease that no ClinVar result names (only a prediction, or ClinGen through
+//! the gene) has no level, since no database classifies it. HPO also lowers each sign to its
+//! own evidence code (PCS good, TAS fair, IEA poor).
 
 use crate::classic::Reliability;
 use crate::extra::Prediction;
@@ -29,9 +30,11 @@ pub struct ResultDisease {
     pub genes: Vec<String>,
     /// Every result that brings it was deduced by imputation, none was read.
     pub deduced: bool,
-    /// The level of the best ClinVar review stars among the results that name it; `None`
-    /// when no ClinVar result names it.
+    /// The best level among the ClinVar results that name it (their review stars, lowered by
+    /// the reading of your file); `None` when no ClinVar result names it.
     pub reliability: Option<Reliability>,
+    /// The same from the review stars alone, when the reading lowered it.
+    pub source_level: Option<Reliability>,
 }
 
 /// ClinGen levels that prove a gene causes a disease (the ones that give the inheritance).
@@ -73,7 +76,7 @@ pub fn collect(findings: &[Finding], predictions: &[Prediction], genes: &[GeneIn
     read.extend(predictions.iter().filter(|p| p.imputed.is_none()).flat_map(|p| p.genes.iter().map(String::as_str)));
     read.extend(genes.iter().filter(|g| g.variants.iter().any(|v| v.from == "classic")).map(|g| g.symbol.as_str()));
     let mut by_name: BTreeMap<String, ResultDisease> = BTreeMap::new();
-    let mut add = |name: &ConditionName, genes: &[String], deduced: bool, reliability: Option<Reliability>| {
+    let mut add = |name: &ConditionName, genes: &[String], deduced: bool, reliability: Option<Reliability>, source: Option<Reliability>| {
         let d = by_name.entry(name.en.to_lowercase()).or_insert_with(|| ResultDisease {
             name: name.clone(),
             codes: Vec::new(),
@@ -81,6 +84,7 @@ pub fn collect(findings: &[Finding], predictions: &[Prediction], genes: &[GeneIn
             genes: Vec::new(),
             deduced: true,
             reliability: None,
+            source_level: None,
         });
         for id in &name.ids {
             if !d.name.ids.contains(id) {
@@ -97,26 +101,31 @@ pub fn collect(findings: &[Finding], predictions: &[Prediction], genes: &[GeneIn
         }
         d.deduced &= deduced;
         d.reliability = best_known(d.reliability, reliability);
+        // Kept as the stars' level for now; only said below when the reading lowered it.
+        d.source_level = best_known(d.source_level, source);
     };
-    // ClinVar results: the level of their review stars.
+    // ClinVar results: the level of their review stars, as the result has it after the reading.
     for f in findings {
         for c in &f.conditions {
-            add(c, &f.genes, f.imputed.is_some(), Some(stars_level(f.stars)));
+            add(c, &f.genes, f.imputed.is_some(), Some(f.reliability), Some(f.source_level.unwrap_or(f.reliability)));
         }
     }
     // Predictions and ClinGen's diseases of the genes: no database classifies them, no level.
     for p in predictions {
         for c in &p.conditions {
-            add(c, &p.genes, p.imputed.is_some(), None);
+            add(c, &p.genes, p.imputed.is_some(), None, None);
         }
     }
     for g in genes {
         for c in g.clingen.iter().filter(|c| PROVEN.contains(&c.classification.as_str())) {
-            add(&c.disease, std::slice::from_ref(&g.symbol), !read.contains(g.symbol.as_str()), None);
+            add(&c.disease, std::slice::from_ref(&g.symbol), !read.contains(g.symbol.as_str()), None, None);
         }
     }
     let mut out: Vec<ResultDisease> = by_name.into_values().collect();
     for d in &mut out {
+        if d.source_level == d.reliability {
+            d.source_level = None;
+        }
         let (codes, mondo_only) = codes_of(&d.name, orpha);
         d.codes = codes;
         d.mondo_only = mondo_only;
@@ -129,6 +138,11 @@ pub fn collect(findings: &[Finding], predictions: &[Prediction], genes: &[GeneIn
 /// name it (`d`); `None` for a disease no ClinVar result names.
 pub fn level_for(d: Option<&ResultDisease>) -> Option<Reliability> {
     d.and_then(|d| d.reliability)
+}
+
+/// ClinVar's own level for that disease, only when the reading of your file lowered it.
+pub fn source_level_for(d: Option<&ResultDisease>) -> Option<Reliability> {
+    d.and_then(|d| d.source_level)
 }
 
 /// What MedlinePlus Genetics and HPO say about the genes and diseases of the results, each
@@ -155,6 +169,55 @@ pub fn annotate(
     let m = medline.map(|c| crate::medline::annotate(&c, &symbols, &diseases).unwrap_or_default());
     let h = hpo.and_then(|c| crate::phenotypes::annotate(&c, store, lang, &symbols, &diseases, namer).ok());
     (m, h)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::findings::{Category, Interpretation, Zygosity};
+
+    fn finding(stars: u8, reliability: Reliability, source_level: Option<Reliability>) -> Finding {
+        Finding {
+            variation_id: Some(1),
+            rsid: None,
+            chrom: "7".into(),
+            pos: 1,
+            reference: "A".into(),
+            alternate: "G".into(),
+            genes: vec!["CFTR".into()],
+            conditions: vec![ConditionName { en: "Cystic fibrosis".into(), local: None, origin: None, orpha_code: None, ids: vec!["OMIM:219700".into()] }],
+            gene_validity: vec![],
+            significance: "Pathogenic".into(),
+            category: Category::Pathogenic,
+            stars,
+            review: String::new(),
+            consequence: vec![],
+            allele_frequency: None,
+            frequency_source: None,
+            alphamissense: None,
+            cadd: None,
+            genotype: "AG".into(),
+            imputed: None,
+            copies: 1,
+            zygosity: Zygosity::Heterozygous,
+            acmg: false,
+            inheritance: vec![],
+            interpretation: Interpretation::Carrier,
+            reliability,
+            source_level,
+            reasons: vec![],
+            lifted_from: None,
+        }
+    }
+
+    /// A disease takes its result's level after the reading, and says ClinVar's when lowered.
+    #[test]
+    fn the_reading_of_the_result_lowers_its_disease() {
+        let lowered = collect(&[finding(3, Reliability::Poor, Some(Reliability::Good))], &[], &[], None);
+        assert_eq!((lowered[0].reliability, lowered[0].source_level), (Some(Reliability::Poor), Some(Reliability::Good)));
+        let read = collect(&[finding(3, Reliability::Good, None)], &[], &[], None);
+        assert_eq!((read[0].reliability, read[0].source_level), (Some(Reliability::Good), None));
+    }
 }
 
 fn codes_of(name: &ConditionName, orpha: Option<&Connection>) -> (Vec<String>, bool) {
