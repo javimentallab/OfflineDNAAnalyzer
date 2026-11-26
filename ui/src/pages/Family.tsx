@@ -740,7 +740,11 @@ function ShareMap({ report, focus, chromOk }: { report: FamilyReport; focus: num
 function SharedTab({ report, chromOk, textOk }: { report: FamilyReport; chromOk: (c: string) => boolean; textOk: (s: string) => boolean }) {
   const { t } = useTranslation();
   const name = useNames(report);
-  const [focus, setFocus] = React.useState(0);
+  // The person chosen holds for one report: a new one opens on you again (its people may differ).
+  const [choice, setChoice] = React.useState({ report, focus: 0 });
+  const chosen = choice.report === report ? choice.focus : 0;
+  const focus = report.people.some((p) => p.id === chosen) ? chosen : (report.people[0]?.id ?? 0);
+  const setFocus = (id: number) => setChoice({ report, focus: id });
   const pairs = report.pairs.filter((p) => (p.a === focus || p.b === focus) && (textOk(name(p.a)) || textOk(name(p.b)) || !!p.kinship?.segments.some((s) => chromOk(s.chrom))));
   const ok = pairs.filter((p) => p.kinship);
   const failed = pairs.filter((p) => !p.kinship);
