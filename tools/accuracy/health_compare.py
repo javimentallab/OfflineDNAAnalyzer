@@ -8,7 +8,8 @@ Dos clases de parejas:
   se mira en los alelos del genoma (`pgp/wgs_at_chip/<huid>.raw.tsv`):
   - real: el genoma lleva el alelo (exacto: con el mismo número de copias);
   - falso: el genoma leyó la posición y no lo lleva;
-  - sin cubrir: el genoma no leyó la posición (o cae dentro de una inserción o una deleción).
+  - sin cubrir: el genoma no leyó la posición, la leyó con calidad baja (VQLOW) o cae dentro de
+    una inserción o una deleción.
 - `giab`: un fichero como de chip escrito desde un genoma de referencia de GIAB (sin errores de
   chip) frente al VCF del propio genoma pasado por el apartado: lo que cambia viene del programa
   o de lo que un chip no puede ver.
@@ -102,7 +103,8 @@ def compare_health(case, chip, truth, raw, chip_gt, out_f, out_c, kind):
         k = key(f)
         t = tf.get(k)
         g = raw.get(k[:2]) if raw is not None else None
-        n = genome_copies(g[0], f["alternate"]) if g else None
+        # Una llamada VQLOW del genoma no es verdad: como si no la hubiera leído.
+        n = genome_copies(g[0], f["alternate"]) if g and not g[1] else None
         if kind == "pgp":
             if n is None:
                 verdict = "sin_cubrir"

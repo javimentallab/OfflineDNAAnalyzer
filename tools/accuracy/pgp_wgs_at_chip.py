@@ -7,14 +7,15 @@ escribe:
 
 - `pgp/wgs_at_chip/<huid>.txt`: un fichero de 23andMe con las mismas líneas que el chip (mismas
   posiciones, misma versión del genoma, mismos rsid) pero con los genotipos del genoma completo
-  (`--` donde el genoma no leyó la posición, tiene allí una inserción o una deleción, o no se
-  conoce la base de referencia). Pasado por los apartados, las diferencias con el chip son solo
-  los errores del chip.
+  (`--` donde el genoma no leyó la posición, la leyó con calidad baja (VQLOW), tiene allí una
+  inserción o una deleción, o no se conoce la base de referencia). Pasado por los apartados, las
+  diferencias con el chip son solo los errores del chip.
 - `accuracy/pgp_concordance.jsonl`: chip frente a genoma en cada posición que leen los dos.
 
 Uso: python -I tools/accuracy/pgp_wgs_at_chip.py <banco> [--jobs 4]
 """
 import json
+import os
 import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -51,7 +52,10 @@ def one(args):
             # el propio genoma en el alelo cambiado.
             rf = rf or refbase
             al = [a1] if ploidy == 1 else [a1, a2]
-            if all(a in "ACGT" or a == "=" for a in al) and (rf or "=" not in al):
+            # Una llamada VQLOW (calidad baja según Complete Genomics) no es verdad: sin lectura.
+            if low:
+                conc["genoma_vqlow"] += 1
+            elif all(a in "ACGT" or a == "=" for a in al) and (rf or "=" not in al):
                 letters = "".join(rf if a == "=" else a for a in al)
                 if len(gt) == 2 and len(letters) == 1:
                     letters = letters * 2

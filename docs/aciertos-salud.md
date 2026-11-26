@@ -37,7 +37,8 @@ encontrados», 5 y 6). Rasgos con chip, Salud con chip y los formatos no cambian
   - lo que el chip **no ve**: de los 16 hallazgos de enfermedad del genoma en las posiciones del chip, el chip da 5; los otros 11 son
     posiciones que el chip no leyó (8) o leyó como referencia (3), y varios de ellos son, con probabilidad, errores del propio genoma
     (pseudogenes). Con un genoma GIAB, el chip del banco ve **1 de los 4** hallazgos de enfermedad (los otros 3 no están en el chip);
-  - genotipos chip frente a genoma: distintos en el **0,064 %** de 14 millones de posiciones leídas por los dos;
+  - genotipos chip frente a genoma: distintos en el **0,059 %** de 14 millones de posiciones leídas por los dos (sin las llamadas de
+    calidad baja del genoma, VQLOW; con ellas, 0,064 %);
   - pruebas clásicas (APOE, F5 Leiden, HFE, SERPINA1, G6PD, BCHE, lactasa, HLA-DQ, ABO): **iguales en el chip y en el genoma siempre**;
   - con el VCF entero de GIAB (solo trae variantes): ahora se leen 13 de 15 pruebas (antes 3) y salen como con el chip; las dos de G6PD no,
     porque ese VCF no trae el X.
@@ -196,8 +197,12 @@ de 15 en HG002); ahora el programa sabe que es un genoma entero y da por referen
 
 ### 1.4 Genotipos del chip frente al genoma
 
-En las 15 parejas, 13.977.976 posiciones leídas por los dos: **8.885 distintas (0,064 %)**; de ellas, 2.235 son el chip dando un alelo
-donde el genoma es referencia/referencia (de 7.056.778 posiciones así, el 0,03 %). El chip no leyó 112.783 posiciones y el genoma 463.346.
+En las 15 parejas, 13.956.249 posiciones leídas por los dos: **8.281 distintas (0,059 %)**; de ellas, 2.235 son el chip dando un alelo
+donde el genoma es referencia/referencia (de 7.056.775 posiciones así, el 0,03 %). El chip no leyó 112.783 posiciones y el genoma 485.073
+(de ellas, 24.336 leídas por el genoma con calidad baja, VQLOW, que no cuentan como verdad desde el 26-nov por la noche; contándolas,
+como antes, 13.977.976 posiciones y 8.885 distintas, el 0,064 %: 604 de esas diferencias estaban en llamadas VQLOW). Recalculado con lo que ya
+había escrito `pgp_wgs_at_chip.py` (`wgs_at_chip/*.raw.tsv`); los ficheros `wgs_at_chip/*.txt` y lo que sale de pasarlos por el programa
+siguen con las llamadas VQLOW hasta que se vuelvan a escribir.
 
 ## 2. Fármacos
 
