@@ -85,7 +85,8 @@ seis poblaciones mezcladas (ASW, ACB, MXL, PUR, CLM, PEL) solo cuentan para la p
 - **Población más parecida**: la primera de la lista es la suya (1000 Genomes) o una etiqueta de la AADR de su propia gente (AADR HO,
   Estonian Biocentre: «GBR», «Spanish»…). Nivel: el de esa tarjeta.
 - **Región o continente**: la región del mundo (AADR HO, Estonian Biocentre) o el continente (1000 Genomes, HGDP, SGDP) que suma más
-  parte. La página no da nivel a esta suma; aquí se pone Fiable desde el 50 % y Con dudas del 30 al 50 %.
+  parte. La página no da nivel a esta suma, y aquí tampoco se le pone: se cuenta con cualquier suma (en `resumen.md`, también por
+  tramos de la suma: desde el 50 %, del 30 al 50 % y menos del 30 %).
 
 ### Lo más grande de la mezcla
 
