@@ -196,7 +196,8 @@ export type Reason =
   | "strand_flipped"
   | "common_allele"
   | "low_penetrance"
-  | "imputed";
+  | "imputed"
+  | "pseudogene";
 
 export interface ConditionName {
   en: string;

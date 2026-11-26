@@ -87,6 +87,44 @@ pub enum Reason {
     LowPenetrance,
     /// Deduced by imputation, not read.
     Imputed,
+    /// Read by sequencing in a gene with a nearly identical pseudogene or copy
+    /// (`PSEUDOGENE_GENES`): short reads of the other copy may be taken for this one.
+    Pseudogene,
+}
+
+/// Genes with a pseudogene or a copy so alike that short sequencing reads cannot always tell
+/// them apart, so that a variant of the other copy shows up as this gene's: gene and the
+/// copy. Only genes where the whole gene, or the part with its usual variants, is affected,
+/// and the problem is published:
+/// * GBA1 (GBAP1, 96 % alike; p.L483P, alias L444P, comes from the pseudogene by gene
+///   conversion): Toffoli M et al., Commun Biol 2022;5:670. In the PGP genomes of Complete
+///   Genomics, 6 of 15 healthy people came out with two copies of L444P
+///   (`docs/aciertos-salud.md`).
+/// * SMN1 and SMN2, NCF1 (NCF1B, NCF1C): Wagner J et al., Nat Biotechnol 2022;40:672-680
+///   (genes in large segmental duplications where short reads miss variants).
+/// * CYP21A2 (CYP21A1P), PMS2 (PMS2CL), HBA1 and HBA2 (each other), STRC (STRCP1), CYP2D6
+///   (CYP2D7): the best known cases in clinical sequencing (Mandelker D et al., Genet Med
+///   2016;18:1282-1289; for PMS2, Vaughn CP et al., Hum Mutat 2010;31:588-593; for STRC,
+///   Mandelker D et al., J Mol Diagn 2014;16:639-647).
+/// Genes where only a few exons are alike (PKD1, VWF, CHEK2…) are left out: the warning
+/// would fall on many variants that are read well.
+pub const PSEUDOGENE_GENES: &[(&str, &str)] = &[
+    ("GBA1", "GBAP1"),
+    ("GBA", "GBAP1"),
+    ("SMN1", "SMN2"),
+    ("SMN2", "SMN1"),
+    ("NCF1", "NCF1B, NCF1C"),
+    ("CYP21A2", "CYP21A1P"),
+    ("PMS2", "PMS2CL"),
+    ("HBA1", "HBA2"),
+    ("HBA2", "HBA1"),
+    ("STRC", "STRCP1"),
+    ("CYP2D6", "CYP2D7"),
+];
+
+/// Whether any of these genes has a nearly identical pseudogene or copy.
+pub fn has_pseudogene(genes: &[String]) -> bool {
+    genes.iter().any(|g| PSEUDOGENE_GENES.iter().any(|(p, _)| p == g))
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -381,6 +419,11 @@ pub fn match_rows(
         if v.imputed.is_some() {
             reasons.push(Reason::Imputed);
         }
+        // Sequencing in a gene with a pseudogene: the variant may belong to the other copy.
+        // A chip reads with probes, not short reads; its own problems are `ChipRare`.
+        if !chip && has_pseudogene(&genes) {
+            reasons.push(Reason::Pseudogene);
+        }
         // ClinVar's own level (its review) and what the reading of your file is worth: the
         // result keeps the worse, and the card warns when the reading lowered it.
         let source = if reasons.iter().any(|r| matches!(r, Reason::NoReviewCriteria)) {
@@ -390,7 +433,7 @@ pub fn match_rows(
         } else {
             Reliability::Good
         };
-        let read = if reasons.iter().any(|r| matches!(r, Reason::ChipRare | Reason::ChipIndel | Reason::Imputed)) {
+        let read = if reasons.iter().any(|r| matches!(r, Reason::ChipRare | Reason::ChipIndel | Reason::Imputed | Reason::Pseudogene)) {
             Reliability::Poor
         } else if reasons.iter().any(|r| matches!(r, Reason::StrandFlipped))
             || (chip && category.is_disease() && row.af.is_none_or(|f| f < 0.001))

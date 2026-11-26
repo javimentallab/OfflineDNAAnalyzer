@@ -344,7 +344,8 @@
     "strand_flipped": "The file reports the other DNA strand; the reading was adjusted.",
     "common_allele": "Common in the population: unlikely to cause a serious disease on its own.",
     "low_penetrance": "Low penetrance: many people with it never develop the condition.",
-    "imputed": "Deduced by imputation, not read by the test: confirm it before giving it any weight."
+    "imputed": "Deduced by imputation, not read by the test: confirm it before giving it any weight.",
+    "pseudogene": "This gene has a pseudogene or a copy almost identical to it (GBA1 and GBAP1, SMN1 and SMN2, CYP21A2 and CYP21A1P, PMS2 and PMS2CL…). With the short reads of a sequencing, a variant of the other copy can show up as this gene's: the result may be false. Confirm it with a test made for this gene (long-range PCR or long reads)."
   },
   "error": {
     "read": "The file could not be read.",

@@ -344,7 +344,8 @@
     "strand_flipped": "El fichero da la otra hebra del ADN; la lectura se ha corregido.",
     "common_allele": "Frecuente en la población: es poco probable que cause por sí sola una enfermedad grave.",
     "low_penetrance": "Penetrancia baja: muchas personas que la tienen nunca desarrollan la enfermedad.",
-    "imputed": "Deducido por imputación, no leído por el test: confírmalo antes de darle ningún peso."
+    "imputed": "Deducido por imputación, no leído por el test: confírmalo antes de darle ningún peso.",
+    "pseudogene": "Este gen tiene un pseudogén o una copia casi idéntica (GBA1 y GBAP1, SMN1 y SMN2, CYP21A2 y CYP21A1P, PMS2 y PMS2CL…). Con las lecturas cortas de una secuenciación, una variante de la otra copia puede aparecer como de este gen: el resultado puede ser falso. Confírmalo con una prueba hecha para este gen (PCR larga o lecturas largas)."
   },
   "error": {
     "read": "No se ha podido leer el fichero.",

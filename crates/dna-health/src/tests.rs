@@ -76,6 +76,22 @@ fn end_to_end_findings() {
     assert_eq!(r.coverage.pathogenic_tested, 3);
 }
 
+/// A sequencing file in a gene with a pseudogene (GBA1 L444P): ClinVar's level goes down to
+/// Poco fiable, saying why, and the card shows the level of the base. Not with a chip.
+#[test]
+fn pseudogene_lowers_sequencing() {
+    let cv = "1\t155205043\t4288\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=reviewed_by_expert_panel;CLNDN=Gaucher_disease;GENEINFO=GBA1:2629;RS=421016;AF_EXAC=0.002\n";
+    let (_d, store) = store_with(cv, CG);
+    let vcf = "##fileformat=VCFv4.2\n##reference=GRCh37\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS1\n1\t155205043\trs421016\tA\tG\t50\tPASS\t.\tGT\t1/1\n";
+    let r = crate::analyse(&genome(vcf), &store, "en").unwrap();
+    let f = r.findings.iter().find(|f| f.pos == 155205043).unwrap();
+    assert!(f.reasons.contains(&Reason::Pseudogene));
+    assert_eq!((f.reliability, f.source_level), (Reliability::Poor, Some(Reliability::Good)));
+    let chip = crate::analyse(&genome(&format!("{HEAD}rs421016\t1\t155205043\tAG\n")), &store, "en").unwrap();
+    let f = chip.findings.iter().find(|f| f.pos == 155205043).unwrap();
+    assert!(!f.reasons.contains(&Reason::Pseudogene));
+}
+
 #[test]
 fn other_build_matches_by_rsid() {
     let (_d, store) = store_with(CV, CG);
