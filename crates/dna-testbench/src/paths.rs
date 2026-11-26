@@ -40,15 +40,34 @@ pub fn report_path() -> PathBuf {
     repo_root().join("testdata").join("testbench").join("INFORME.md")
 }
 
-/// La carpeta de datos del programa instalado: `DNA_DATA_DIR`, o la de la configuración de
-/// la aplicación, o la de siempre (`%LOCALAPPDATA%\com.javimentallab.offlinednaanalyzer\data`).
+/// Las carpetas de configuración y de datos locales del sistema, las que usa Tauri para la
+/// aplicación (`app_config_dir` y `app_local_data_dir` sin el identificador): Windows
+/// `%APPDATA%` y `%LOCALAPPDATA%`; macOS `~/Library/Application Support` las dos; Linux y
+/// demás `$XDG_CONFIG_HOME` (o `~/.config`) y `$XDG_DATA_HOME` (o `~/.local/share`).
+fn system_dirs(os: &str, var: &dyn Fn(&str) -> Option<std::ffi::OsString>) -> (Option<PathBuf>, Option<PathBuf>) {
+    let home = var("HOME").map(PathBuf::from);
+    let xdg = |name: &str, fallback: &[&str]| var(name).filter(|v| !v.is_empty()).map(PathBuf::from).or_else(|| home.as_ref().map(|h| fallback.iter().fold(h.clone(), |p, x| p.join(x))));
+    match os {
+        "windows" => (var("APPDATA").map(PathBuf::from), var("LOCALAPPDATA").map(PathBuf::from)),
+        "macos" => {
+            let d = home.as_ref().map(|h| h.join("Library").join("Application Support"));
+            (d.clone(), d)
+        }
+        _ => (xdg("XDG_CONFIG_HOME", &[".config"]), xdg("XDG_DATA_HOME", &[".local", "share"])),
+    }
+}
+
+/// La carpeta de datos del programa instalado: `DNA_DATA_DIR`, o la elegida en los ajustes de
+/// la aplicación, o la de siempre (en Windows
+/// `%LOCALAPPDATA%\com.javimentallab.offlinednaanalyzer\data`).
 pub fn real_data_root() -> Option<PathBuf> {
     if let Some(d) = std::env::var_os("DNA_DATA_DIR") {
         return Some(PathBuf::from(d));
     }
     let id = "com.javimentallab.offlinednaanalyzer";
-    if let Some(cfg) = std::env::var_os("APPDATA") {
-        let settings = Path::new(&cfg).join(id).join("settings.json");
+    let (config, local) = system_dirs(std::env::consts::OS, &|k| std::env::var_os(k));
+    if let Some(cfg) = config {
+        let settings = cfg.join(id).join("settings.json");
         if let Some(dir) = std::fs::read(&settings)
             .ok()
             .and_then(|b| serde_json::from_slice::<serde_json::Value>(&b).ok())
@@ -58,8 +77,26 @@ pub fn real_data_root() -> Option<PathBuf> {
             return Some(PathBuf::from(dir));
         }
     }
-    let local = std::env::var_os("LOCALAPPDATA").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| Path::new(&h).join(".local").join("share")))?;
-    Some(local.join(id).join("data"))
+    Some(local?.join(id).join("data"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn folders_of_each_system() {
+        let env = |pairs: &'static [(&'static str, &'static str)]| move |k: &str| pairs.iter().find(|(n, _)| *n == k).map(|(_, v)| std::ffi::OsString::from(*v));
+        let linux = env(&[("HOME", "/home/a")]);
+        assert_eq!(system_dirs("linux", &linux), (Some(PathBuf::from("/home/a/.config")), Some(PathBuf::from("/home/a/.local/share"))));
+        let xdg = env(&[("HOME", "/home/a"), ("XDG_CONFIG_HOME", "/cfg"), ("XDG_DATA_HOME", "/data")]);
+        assert_eq!(system_dirs("linux", &xdg), (Some(PathBuf::from("/cfg")), Some(PathBuf::from("/data"))));
+        let mac = env(&[("HOME", "/Users/a")]);
+        let sup = PathBuf::from("/Users/a/Library/Application Support");
+        assert_eq!(system_dirs("macos", &mac), (Some(sup.clone()), Some(sup)));
+        let win = env(&[("APPDATA", r"C:\R"), ("LOCALAPPDATA", r"C:\L")]);
+        assert_eq!(system_dirs("windows", &win), (Some(PathBuf::from(r"C:\R")), Some(PathBuf::from(r"C:\L"))));
+    }
 }
 
 /// Las bases instaladas, en SOLO LECTURA: una carpeta propia del banco con una copia del
