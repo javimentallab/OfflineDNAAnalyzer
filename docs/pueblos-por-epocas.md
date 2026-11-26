@@ -26,11 +26,11 @@ entonces» en todas partes (los kushanos y los xiongnu en época romana, los may
 Las personas sin fecha no cuentan en ninguna. Un mismo pueblo sale en cada época en la que la AADR instalada tiene al menos 5 personas
 útiles suyas (las reglas de siempre: fuera las etiquetas de atípicos «-o…» y la calidad crítica o fallida; como mucho 20 por pueblo, por
 turnos de cada etiqueta). Así, los britanos salen en la Edad del Hierro y en época romana; los galos, en las cuatro (en época romana y después
-se llaman galorromanos); los ávaros, en la Antigüedad tardía y la Edad Media.
+se llaman galorromanos); los ávaros, en época romana, en la Antigüedad tardía y en la Edad Media.
 
-**Una excepción:** cinco personas de la etiqueta `Austria_Avar` (MLE001 a MLE005) están fechadas en 350-400 d. C., y los ávaros llegaron a
-la cuenca de los Cárpatos en 568. Por fecha harían de los ávaros un pueblo de época romana (a HG00124 le salía un 9 % de ávaros en época
-romana), así que esa etiqueta no cuenta en época romana (`eras::NOT_IN_ERA`). Si se prefiere la regla pura por fecha, basta con vaciar esa lista.
+**Sin excepciones** (decidido por el autor el 26-nov): manda solo la fecha. Por eso los ávaros también salen en época romana: cinco
+personas de la etiqueta `Austria_Avar` (MLE001 a MLE005) están fechadas en 350-400 d. C., aunque los ávaros llegaron a la cuenca de los
+Cárpatos en 568 (a HG00124 le sale un 9 % de ávaros en época romana).
 
 ## Etiquetas solo para las épocas
 
@@ -98,8 +98,8 @@ Personas útiles en cada época; con asterisco, los pueblos nuevos:
   bálticos 8, ilirios 22, tracios 17, escitas 47, sármatas 21, sakas 35, tumbas de losas 14, Sagly 14, Tagar 8, fenicios 25, anatolios 25,
   urarteos 34, iraníes 18, persas 6, Swat 110, Himalaya 21, Shang y Zhou 46, Yunnan 15, Tíbet 19, pastores del este de África 20,
   cazadores-recolectores del sur de África 7, arcaicos de Cuba* 5, lapita 10.
-- **Época romana (32):** hispanorromanos* 12, galos 20, celtas de Europa central 13, britanos 149, romanos 74, romanos de los Balcanes* 97,
-  otros germanos 94, frisones* 32, nórdicos antes de los vikingos* 98, fineses y bálticos 8, Riazán-Oka* 8, sármatas 21, hunos 12, sakas 17,
+- **Época romana (33):** hispanorromanos* 12, galos 20, celtas de Europa central 13, britanos 149, romanos 74, romanos de los Balcanes* 97,
+  otros germanos 94, frisones* 32, nórdicos antes de los vikingos* 98, fineses y bálticos 8, Riazán-Oka* 8, sármatas 21, ávaros 5, hunos 12, sakas 17,
   kangju* 8, xiongnu 37, Sargat 11, levantinos 7, anatolios 19, armenios* 14, persas 6, bactrianos 22, kushanos 5, Swat 7, Yunnan 39, Tíbet 27,
   Taiwán 8, Tailandia 35, pastores del este de África 6, arcaicos de Cuba* 21, periodo Herrera* 9, centro de Argentina 7.
 - **Antigüedad tardía (24):** hispanorromanos* 32, galos 5, romanos 26, romanos de los Balcanes* 34, francos 16, otros germanos 81,
@@ -120,7 +120,8 @@ zona pasa de 11 candidatos en una época (como mucho, 11 en América en la Edad 
 HG00124 (británico, GBR), mundial / islas británicas:
 
 - Edad del Hierro: galos 88 % + sármatas 12 % (p = 0,85, Fiable) / britanos 100 % (p = 0,49, Fiable).
-- Época romana: galos 52 % + britanos 48 % (p = 0,33, Fiable) / britanos 76 % + galos 24 % (p = 0,40, Fiable).
+- Época romana: galorromanos 91 % + ávaros 9 % (p = 0,18, Fiable) / britanos 76 % + galorromanos 24 % (p = 0,40, Fiable). Sin los ávaros
+  de 350-400 d. C. (antes de quitar la excepción) salía galorromanos 52 % + britanos 48 % (p = 0,33).
 - Antigüedad tardía: nórdicos antes de los vikingos 59 % + galorromanos 41 % (p = 0,33, Fiable) / sajones del continente 59 % + frisones 41 %
   (p = 0,53, Fiable).
 - Edad Media: francos 86 % + hispanorromanos 14 % (p = 0,13, Fiable) / vikingos 93 % + galorromanos 7 % (p = 0,08, Fiable).
@@ -128,7 +129,7 @@ HG00124 (británico, GBR), mundial / islas británicas:
 HG01631 (español, IBS), mundial / Iberia:
 
 - Edad del Hierro: íberos 81 % + persas 19 % (p = 0,036, Con dudas) / griegos 69 % + íberos 31 % (p = 0,074, Fiable).
-- Época romana: galorromanos 62 % + romanos 38 % (p = 0,25, Fiable) / hispanorromanos 65 % + galorromanos 35 % (p = 0,084, Fiable).
+- Época romana: galorromanos 65 % + romanos 35 % (p = 0,24, Fiable) / hispanorromanos 65 % + galorromanos 35 % (p = 0,084, Fiable).
 - Antigüedad tardía: hispanorromanos 61 % + francos 39 % (p = 0,31, Fiable) / galorromanos 61 % + romanos 39 % (p = 0,039, Con dudas).
 - Edad Media: hispanorromanos 65 % + romanos de los Balcanes 35 % (p = 0,66, Fiable) / hispanorromanos 81 % + romanos 19 % (p = 0,45, Fiable).
 

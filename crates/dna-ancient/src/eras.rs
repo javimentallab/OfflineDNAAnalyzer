@@ -11,8 +11,10 @@
 //! the Iron Age have very few peoples of history and count as the Iron Age; the Modern Age
 //! (the Colonial Maya, the Ming…) counts as the Middle Ages. So there are four (`ERAS`): the
 //! Iron Age (before 200 BC), Roman times (200 BC to AD 400), Late Antiquity (400 to 700) and
-//! the Middle Ages (from 700). A person without a date is in none, and one label is left
-//! out of an era where its people did not exist yet (`NOT_IN_ERA`).
+//! the Middle Ages (from 700). A person without a date is in none. The rule is the date alone,
+//! with no exceptions (decided by the author, 26-nov), even where a label puts a people in an
+//! era before its time (five `Austria_Avar` people are dated AD 350-400, so the Avars are also
+//! a people of Roman times).
 //!
 //! # Peoples
 //!
@@ -47,19 +49,11 @@ pub fn era(bp: u32) -> &'static str {
     }
 }
 
-/// Labels left out of one era although some of their people are dated in it, because the
-/// people they name did not exist yet: five people of `Austria_Avar` (MLE001 to MLE005) are
-/// dated AD 350-400, and the Avars reached the Carpathian Basin in 568; by date they would make
-/// "Avars" a people of Roman times.
-pub const NOT_IN_ERA: &[(&str, &str)] = &[("Austria_Avar", "roman")];
-
 /// Every people of `PEOPLES` as found among the people of one era (its `labels` and `later`
 /// ones); `exclude` leaves one person out.
 pub fn find(aadr: &Aadr, exclude: Option<&str>, at: &str) -> Vec<Found> {
     let by_group = usable_by_group(aadr);
-    let keep = |s: &Sample| {
-        exclude != Some(s.individual_id.as_str()) && s.date_bp.is_some_and(|b| era(b) == at) && !NOT_IN_ERA.contains(&(s.group_id.as_str(), at))
-    };
+    let keep = |s: &Sample| exclude != Some(s.individual_id.as_str()) && s.date_bp.is_some_and(|b| era(b) == at);
     PEOPLES.iter().map(|def| gather(&by_group, def, def.labels.iter().chain(def.later), &keep)).collect()
 }
 
@@ -80,9 +74,6 @@ mod tests {
         assert_eq!(era(300), "medieval");
         for e in ERAS {
             assert!(crate::periods::PERIODS.contains(e));
-        }
-        for (l, e) in NOT_IN_ERA {
-            assert!(ERAS.contains(e) && crate::peoples::PEOPLES.iter().any(|p| p.labels.iter().chain(p.later).any(|x| x == l)), "{l}");
         }
     }
 }
