@@ -373,6 +373,16 @@ pub fn analyse(t: &MtTree, calls: &HashMap<u32, u8>, origins: &crate::origins::O
         .tree
         .alternatives(&score, best, 3)
         .into_iter()
+        // A branch without a name is shown by the nearest named one above it, which may be on
+        // your own line: then it is not an alternative.
+        .filter(|&a| !t.tree.is_ancestor(t.named(a), best))
+        .fold(Vec::new(), |mut v: Vec<u32>, a| {
+            if !v.iter().any(|&x| t.named(x) == t.named(a)) {
+                v.push(a);
+            }
+            v
+        })
+        .into_iter()
         .map(|a| {
             let named = t.named(a);
             let under: Vec<String> = t.tree.path(named).iter().rev().skip(1).take(3).map(|&x| t.names[x as usize].clone()).filter(|n| !n.is_empty()).collect();

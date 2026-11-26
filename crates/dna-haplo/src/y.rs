@@ -133,8 +133,9 @@ fn place(g: &Genome, store: &Store, coverage: &mut Coverage) -> Result<(Vec<Plac
     Ok((out, !lifts.is_empty()))
 }
 
-/// Look the placed calls up in YBrowse and YFull.
-fn lookup(placed: &[Placed], yb: &Connection, yf: &Connection, turned: &mut u32) -> rusqlite::Result<Vec<YCall>> {
+/// Look the placed calls up in YBrowse and YFull. Only a chip (`chip`) can give a base on
+/// the other strand: a VCF and sequencing reads are on the forward one.
+fn lookup(placed: &[Placed], yb: &Connection, yf: &Connection, turned: &mut u32, chip: bool) -> rusqlite::Result<Vec<YCall>> {
     let mut q = yb.prepare_cached("SELECT anc, der, names FROM ysnp WHERE pos = ?1")?;
     let mut n = yf.prepare_cached("SELECT node FROM snp WHERE name = ?1")?;
     let mut out = Vec::new();
@@ -171,7 +172,7 @@ fn lookup(placed: &[Placed], yb: &Connection, yf: &Connection, turned: &mut u32)
             // Read on the other strand: turned over when it cannot be confused.
             let mut you = you;
             let paired = anc == 3 - der;
-            if !paired && you != anc && you != der && (3 - you == anc || 3 - you == der) {
+            if chip && !paired && you != anc && you != der && (3 - you == anc || 3 - you == der) {
                 you = 3 - you;
                 *turned += 1;
             }
@@ -205,7 +206,7 @@ pub fn analyse(g: &Genome, store: &Store, origins: &crate::origins::Origins, cov
         r.missing = vec!["yfull_ytree".into(), "ybrowse_snps".into()];
         return Ok((r, Vec::new(), false));
     };
-    let calls = lookup(&placed, &yb, &yf, &mut coverage.y_turned)?;
+    let calls = lookup(&placed, &yb, &yf, &mut coverage.y_turned, g.format.is_chip())?;
     let t = YTree::load(&yf)?;
     coverage.y_in_ybrowse = calls.iter().map(|c| c.pos38).collect::<HashSet<_>>().len() as u32;
     coverage.y_in_yfull = calls.iter().filter(|c| !c.nodes.is_empty()).map(|c| c.pos38).collect::<HashSet<_>>().len() as u32;
@@ -313,6 +314,17 @@ pub fn judge(t: &YTree, calls: &[YCall], lifted: bool, origins: &crate::origins:
         .alternatives(&score, best, 3)
         .into_iter()
         .map(|a| if t.names[a as usize].ends_with('*') { t.tree.parent[a as usize].unwrap_or(a) } else { a })
+        // A paragroup (`R1b*`) named by its parent may be a branch of your own line.
+        .filter(|&a| !t.tree.is_ancestor(a, best))
+        .collect::<Vec<u32>>()
+        .into_iter()
+        .fold(Vec::new(), |mut v: Vec<u32>, a| {
+            if !v.contains(&a) {
+                v.push(a);
+            }
+            v
+        })
+        .into_iter()
         .map(|a| {
             let under: Vec<String> = t.tree.path(a).iter().rev().skip(1).take(3).map(|&x| t.names[x as usize].clone()).collect();
             Alternative { name: t.names[a as usize].clone(), under: under.into_iter().rev().collect::<Vec<_>>().join(" › "), behind: max - score[a as usize] }

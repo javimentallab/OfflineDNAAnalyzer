@@ -166,6 +166,24 @@ fn y_a_lone_derived_marker_elsewhere_is_unexplained() {
     assert_eq!(r.alternatives.first().map(|a| a.name.as_str()), Some("A00"));
 }
 
+/// A paragroup next to your branch (`R1b*`) is shown by its parent, which is on your own
+/// line: not an alternative.
+#[test]
+fn y_alternatives_are_not_your_own_line() {
+    let mut t = y_tree();
+    t.names.push("R1b*".into());
+    t.snps.push(10);
+    t.formed.push(None);
+    t.tmrca.push(None);
+    let mut parent: Vec<Option<u32>> = (0..9).map(|i| t.tree.parent[i]).collect();
+    parent.push(Some(5));
+    t.tree = Tree::new(parent);
+    let calls = vec![yc(2, 2, C, T, T), yc(3, 3, C, T, T), yc(4, 4, G, A, A), yc(5, 5, A, C, C), yc(6, 6, T, C, C), yc(7, 6, G, T, T), yc(10, 9, C, T, T)];
+    let r = y::judge(&t, &calls, false, &Origins::load("en"));
+    assert_eq!(r.haplogroup, "R-M269");
+    assert!(r.alternatives.iter().all(|a| a.name != "R1b"), "{:?}", r.alternatives.iter().map(|a| &a.name).collect::<Vec<_>>());
+}
+
 #[test]
 fn judging_branches() {
     assert_eq!(crate::judge_branch(2, 0, 5).0, Reliability::Good);
