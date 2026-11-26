@@ -459,6 +459,12 @@ fn flags_skip_kept(f: sam::alignment::record::Flags) -> bool {
     f.is_qc_fail() || f.is_duplicate()
 }
 
+/// The mapping quality; 255, "not available" (STAR gives it to the reads that map to one
+/// place only), counts as good: the reads that map to several places have their own low one.
+fn mapq(m: Option<sam::alignment::record::MappingQuality>) -> u8 {
+    m.map(|m| m.get()).unwrap_or(u8::MAX)
+}
+
 fn from_bam(rec: &bam::Record, out: &mut Read, keep_all: bool) -> io::Result<()> {
     out.clear();
     let flags = rec.flags();
@@ -472,7 +478,7 @@ fn from_bam(rec: &bam::Record, out: &mut Read, keep_all: bool) -> io::Result<()>
         return Ok(());
     }
     out.start = rec.alignment_start().transpose()?.map(|p| p.get() as u32).unwrap_or(0);
-    out.mapq = rec.mapping_quality().map(|m| m.get()).unwrap_or(0);
+    out.mapq = mapq(rec.mapping_quality());
     out.first_segment = flags.is_first_segment();
     if flags.is_segmented() && !flags.is_mate_unmapped() {
         let same = rec.mate_reference_sequence_id().transpose()? == rec.reference_sequence_id().transpose()?;
@@ -502,7 +508,7 @@ fn from_buf(rec: &sam::alignment::RecordBuf, out: &mut Read, keep_all: bool) {
         return;
     }
     out.start = rec.alignment_start().map(|p| p.get() as u32).unwrap_or(0);
-    out.mapq = rec.mapping_quality().map(|m| m.get()).unwrap_or(0);
+    out.mapq = mapq(rec.mapping_quality());
     out.first_segment = flags.is_first_segment();
     if flags.is_segmented() && !flags.is_mate_unmapped() && rec.mate_reference_sequence_id() == rec.reference_sequence_id() {
         out.mate_start = rec.mate_alignment_start().map(|p| p.get() as u32);

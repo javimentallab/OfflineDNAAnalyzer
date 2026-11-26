@@ -108,9 +108,10 @@ impl<'s> Pileup<'s> {
                     while i < self.sites.len() && self.sites[i].pos < block_end {
                         let off = (self.sites[i].pos - rpos) as usize;
                         if let Some(&b) = r.seq.get(qpos + off) {
-                            let q = r.qual.get(qpos + off).copied().unwrap_or(30);
+                            // 255: the file has no qualities (as missing ones, 30, the same as
+                            // CYP2D6 and HLA).
+                            let q = r.qual.get(qpos + off).copied().filter(|q| *q != 255).unwrap_or(30);
                             if q >= o.min_base_quality
-                                && q != 255
                                 && let Some(code) = base_code(b)
                             {
                                 self.evidence[i].add(code, q);
@@ -185,6 +186,18 @@ mod tests {
         d.first_segment = false;
         p.add(&c, &o);
         p.add(&d, &o);
+        assert_eq!(p.evidence[0].depth(), 1);
+    }
+
+    #[test]
+    fn missing_qualities_are_read() {
+        let o = CallOptions::default();
+        let sites = [site(105)];
+        let mut p = Pileup::new(&sites);
+        let mut r = read(100, vec![Op::Match(10)], "AAAAAAAAAA");
+        r.qual = vec![255; 10];
+        r.mapq = u8::MAX;
+        p.add(&r, &o);
         assert_eq!(p.evidence[0].depth(), 1);
     }
 
