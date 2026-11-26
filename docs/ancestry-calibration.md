@@ -78,6 +78,11 @@ Buscados en una rejilla sobre las lecturas (`tools/ancestry/calibrate_report.py`
 como Fiable lecturas con al menos el 90 % de aciertos, y después la más amplia para Con dudas entre las demás con
 al menos el 60 %.
 
+Los umbrales se buscaron y se midieron con las mismas lecturas: los «aciertos medidos» de esta tabla son, por eso,
+algo optimistas. Desde el 26-nov el script separa las lecturas por persona en dos mitades (una para buscar, otra
+para medir) y lo dice si no hay bastantes para separarlas; con otra tanda de personas habría que volver a medir
+estas cifras. Los umbrales del programa no cambian.
+
 | Nivel | Regla | Aciertos medidos |
 |---|---|---|
 | Fiable | peso del 40 % o más (50 % en las bases por países) y mitad de la anchura del intervalo no mayor que la mitad del peso | 93 % en 1000 Genomes, HGDP y SGDP (cada una); 96 % en AADR HO y 77 % en Estonian Biocentre (componentes), 99 % y 87 % (países) |
