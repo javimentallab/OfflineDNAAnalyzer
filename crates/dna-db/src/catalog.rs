@@ -135,7 +135,8 @@ impl Importer {
             Importer::Cpic => 1,
             Importer::ClinPgxClinical => 1,
             Importer::Dpwg => 1,
-            Importer::PgsCatalog => 1,
+            // 2: an evaluation's sample set keeps every row (size and ancestry of all its samples).
+            Importer::PgsCatalog => 2,
             Importer::GeneticMap => 1,
             Importer::Sprime => 1,
             Importer::ArchaicGenome => 1,
