@@ -7,7 +7,7 @@ use dna_health::HealthReport;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use tauri::{AppHandle, Emitter, Manager, State};
 
@@ -51,7 +51,10 @@ struct AppState {
     /// That one without the genotypes deduced as the reference (see `imputed_found`), and
     /// the imputation it comes from.
     imputed_found: Mutex<Option<(Arc<Genome>, Arc<Genome>)>>,
-    impute_cancel: Arc<AtomicBool>,
+    /// Goes up with each "Cancel" of the imputation (`cancel_imputation`). Every analysis notes
+    /// it before it waits for the imputation; if it changed, that analysis is cancelled too,
+    /// instead of starting the imputation again from scratch once the one cancelled stops.
+    impute_epoch: Arc<AtomicU64>,
     /// Set by "Cancel" while Ancestry is being analysed (`cancel_ancestry`).
     ancestry_cancel: Arc<AtomicBool>,
     /// Held while imputing, so analyses started together share one imputation.
@@ -537,6 +540,8 @@ fn imputation_sites(store: &Store) -> dna_impute::Sites {
 /// The open file with imputed positions, computed once per file and shared by every
 /// section.
 async fn imputed_genome(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Genome>> {
+    let epoch = st.impute_epoch.clone();
+    let mine = epoch.load(Ordering::SeqCst);
     let key = imputation_key(&st.store());
     let cached = || st.imputed.lock().unwrap().as_ref().filter(|(k, _)| *k == key).map(|(_, g)| g.clone());
     if let Some(g) = cached() {
@@ -547,11 +552,13 @@ async fn imputed_genome(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Geno
     if let Some(g) = cached() {
         return Ok(g);
     }
+    // Cancelled while it waited.
+    if epoch.load(Ordering::SeqCst) != mine {
+        return Err(UiError::new("cancelled", ""));
+    }
     let g = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
     let source = g.clone();
     let store = st.store();
-    let cancel = st.impute_cancel.clone();
-    cancel.store(false, Ordering::Relaxed);
     let app2 = app.clone();
     let (imp, _stats) = tauri::async_runtime::spawn_blocking(move || {
         let opt = dna_impute::Options { keep_reference_at: Arc::new(imputation_sites(&store)), ..Default::default() };
@@ -562,7 +569,7 @@ async fn imputed_genome(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Geno
             &|done, total| {
                 let _ = app2.emit("impute-progress", ImputeProgress { done, total });
             },
-            &|| cancel.load(Ordering::Relaxed),
+            &|| epoch.load(Ordering::Relaxed) != mine,
         )
     })
     .await
@@ -601,7 +608,7 @@ async fn imputed_found(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Genom
 
 #[tauri::command]
 fn cancel_imputation(st: State<AppState>) {
-    st.impute_cancel.store(true, Ordering::Relaxed);
+    st.impute_epoch.fetch_add(1, Ordering::SeqCst);
 }
 
 /// Width and height in inches of the paper the user's region uses (Windows regional
@@ -930,7 +937,7 @@ pub fn run() {
                 genome: Mutex::new(None),
                 imputed: Mutex::new(None),
                 imputed_found: Mutex::new(None),
-                impute_cancel: Arc::new(AtomicBool::new(false)),
+                impute_epoch: Arc::new(AtomicU64::new(0)),
                 ancestry_cancel: Arc::new(AtomicBool::new(false)),
                 impute_lock: tokio::sync::Mutex::new(()),
                 file_name: Mutex::new(None),
