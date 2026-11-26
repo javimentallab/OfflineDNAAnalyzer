@@ -32,8 +32,8 @@
 //! every group), so the usual reading is the one with them on different copies.
 
 use crate::classic::Reliability;
+use crate::cpic::{natural, read_location_flag, CallNote, CalledAllele, GeneCall, Location};
 use crate::disease_refs::worse;
-use crate::cpic::{read_location_flag, CallNote, CalledAllele, GeneCall, Location};
 use dna_core::{Chrom, Genome};
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
@@ -284,12 +284,6 @@ pub(crate) fn call(
         lookup_values: vec![],
         alternatives,
     }
-}
-
-/// "*5" before "*16".
-fn natural(n: &str) -> (u32, String) {
-    let num: String = n.trim_start_matches('*').chars().take_while(|c| c.is_ascii_digit()).collect();
-    (num.parse().unwrap_or(u32::MAX), n.to_string())
 }
 
 #[cfg(test)]

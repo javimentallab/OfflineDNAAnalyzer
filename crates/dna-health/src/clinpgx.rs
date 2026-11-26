@@ -7,8 +7,8 @@
 //! repeats are not interpreted on chips.
 
 use crate::classic::Reliability;
-use crate::disease_refs::worse;
 use crate::cpic::GeneCall;
+use crate::disease_refs::worse;
 use crate::rsid_sites::RsidSites;
 use dna_core::code::complement_letter as comp;
 use dna_core::{Allele, Genome, Genotype};
@@ -90,7 +90,7 @@ fn tr_word(map: &HashMap<String, &'static str>, s: &str) -> String {
     map.get(&s).map(|x| x.to_string()).unwrap_or(s)
 }
 
-fn base(a: &Allele) -> Option<char> {
+pub(crate) fn base(a: &Allele) -> Option<char> {
     match a {
         Allele::A => Some('A'),
         Allele::C => Some('C'),
@@ -100,7 +100,8 @@ fn base(a: &Allele) -> Option<char> {
     }
 }
 
-fn sorted(s: &str) -> String {
+/// The letters of `s` in order (to compare genotypes whatever the order of the copies).
+pub(crate) fn sorted(s: &str) -> String {
     let mut v: Vec<char> = s.chars().collect();
     v.sort();
     v.into_iter().collect()

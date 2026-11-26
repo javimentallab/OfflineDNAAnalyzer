@@ -835,7 +835,7 @@ fn rate_call(c: &mut GeneCall, strength_of: &HashMap<(String, String), String>) 
 }
 
 /// "*2" before "*10": compare the number after the star when there is one.
-fn natural(n: &str) -> (u32, String) {
+pub(crate) fn natural(n: &str) -> (u32, String) {
     let num: String = n.trim_start_matches('*').chars().take_while(|c| c.is_ascii_digit()).collect();
     (num.parse().unwrap_or(u32::MAX), n.to_string())
 }

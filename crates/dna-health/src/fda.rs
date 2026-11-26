@@ -13,8 +13,8 @@
 //! properties only) Poor — and a doubtful reading of the gene lowers it further.
 
 use crate::classic::Reliability;
-use crate::disease_refs::worse;
 use crate::cpic::{CallNote, GeneCall};
+use crate::disease_refs::worse;
 use crate::rsid_sites::RsidSites;
 use dna_core::{Genome, Genotype};
 use dna_db::Store;
@@ -87,7 +87,7 @@ fn genes_of(field: &str) -> Vec<String> {
 }
 
 /// UM, NM, IM, PM in the CPIC phenotype; `None` for rapid metabolizers, functions…
-fn class_of(phenotype: &str) -> Option<&'static str> {
+pub(crate) fn class_of(phenotype: &str) -> Option<&'static str> {
     let p = phenotype.to_lowercase();
     if p.contains("ultrarapid") {
         Some("UM")

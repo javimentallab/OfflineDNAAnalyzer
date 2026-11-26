@@ -4,9 +4,11 @@
 //! the few genotype rows (SLCO1B1 521, VKORC1 -1639, ABCG2 Q141K) are read by rsid.
 
 use crate::classic::Reliability;
+use crate::clinpgx::{base, sorted};
 use crate::cpic::GeneCall;
+use crate::fda::class_of;
 use crate::rsid_sites::RsidSites;
-use dna_core::{Allele, Genome, Genotype};
+use dna_core::{Genome, Genotype};
 use dna_db::Store;
 use serde::Serialize;
 use std::collections::{BTreeSet, HashMap};
@@ -75,21 +77,6 @@ enum Cond {
     Skip,
 }
 
-fn class_of(phenotype: &str) -> Option<&'static str> {
-    let p = phenotype.to_lowercase();
-    if p.contains("ultrarapid") {
-        Some("UM")
-    } else if p.contains("poor metabolizer") {
-        Some("PM")
-    } else if p.contains("intermediate metabolizer") {
-        Some("IM")
-    } else if p.contains("normal metabolizer") {
-        Some("NM")
-    } else {
-        None
-    }
-}
-
 fn pairs(s: &str) -> Vec<(String, String)> {
     s.split(" or ")
         .filter_map(|x| {
@@ -156,22 +143,6 @@ fn parse(label: &str, gene: &str) -> Cond {
 /// Rows about a genotype read by rsid, not about the gene reading.
 fn specific_geno(label: &str, gene: &str) -> bool {
     matches!(parse(label, gene), Cond::Geno(..))
-}
-
-fn base(a: &Allele) -> Option<char> {
-    match a {
-        Allele::A => Some('A'),
-        Allele::C => Some('C'),
-        Allele::G => Some('G'),
-        Allele::T => Some('T'),
-        _ => None,
-    }
-}
-
-fn sorted(s: &str) -> String {
-    let mut v: Vec<char> = s.chars().collect();
-    v.sort();
-    v.into_iter().collect()
 }
 
 fn translations(lang: &str) -> HashMap<String, &'static str> {
