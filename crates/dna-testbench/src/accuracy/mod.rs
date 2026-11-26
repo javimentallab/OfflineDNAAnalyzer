@@ -29,6 +29,29 @@ use std::path::PathBuf;
 
 pub use dna_ancestry::calibrate::Rng;
 
+/// Baraja `v` con `rng` (Fisher-Yates): con la misma semilla, siempre el mismo orden.
+pub fn shuffle<T>(rng: &mut Rng, v: &mut [T]) {
+    for i in (1..v.len()).rev() {
+        let j = rng.below(i + 1);
+        v.swap(i, j);
+    }
+}
+
+/// El nivel de un hallazgo clásico, como lo escriben las medidas.
+pub(crate) fn rel_name(r: dna_health::classic::Reliability) -> &'static str {
+    use dna_health::classic::Reliability::*;
+    match r {
+        Good => "good",
+        Fair => "fair",
+        Poor => "poor",
+    }
+}
+
+/// Un valor como JSON (nulo si no se puede).
+pub(crate) fn sval<T: serde::Serialize>(v: &T) -> serde_json::Value {
+    serde_json::to_value(v).unwrap_or_default()
+}
+
 /// Carpeta de los resultados.
 pub fn dir() -> PathBuf {
     paths::bench_dir().join("accuracy")
@@ -88,11 +111,7 @@ pub fn pick(list: &[KgPerson], per_pop: usize, seed: u64, skip: &HashSet<String>
     let mut out = Vec::new();
     for pop in pops {
         let mut pool: Vec<&KgPerson> = list.iter().filter(|p| p.pop == pop && !skip.contains(&p.sample)).collect();
-        // Fisher-Yates con la semilla.
-        for i in (1..pool.len()).rev() {
-            let j = rng.below(i + 1);
-            pool.swap(i, j);
-        }
+        shuffle(&mut rng, &mut pool);
         out.extend(pool.into_iter().take(per_pop).cloned());
     }
     out
@@ -188,12 +207,12 @@ impl Out {
         std::fs::create_dir_all(dir())?;
         let p = dir().join(name);
         let mut done = HashSet::new();
-        if !fresh {
-            if let Ok(text) = std::fs::read_to_string(&p) {
-                for l in text.lines() {
-                    if let Some(k) = serde_json::from_str::<serde_json::Value>(l).ok().and_then(|v| v.get("case").and_then(|c| c.as_str()).map(str::to_string)) {
-                        done.insert(k);
-                    }
+        if !fresh
+            && let Ok(text) = std::fs::read_to_string(&p)
+        {
+            for l in text.lines() {
+                if let Some(k) = serde_json::from_str::<serde_json::Value>(l).ok().and_then(|v| v.get("case").and_then(|c| c.as_str()).map(str::to_string)) {
+                    done.insert(k);
                 }
             }
         }

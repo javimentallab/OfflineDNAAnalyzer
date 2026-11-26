@@ -14,7 +14,7 @@
 //! La sección compara tu haplogrupo con los de 1000 Genomes y la AADR, pero no lo usa para
 //! decidirlo: no hace falta apartar a nadie para medir la llamada.
 
-use super::{kg_list, opt_num, Out, Rng};
+use super::{kg_list, opt_num, shuffle, Out, Rng};
 use crate::checks::{expectations, Trees};
 use dna_core::{Allele, Build, Chrom, Format, Genome, Genotype, Sex, Variant};
 use dna_db::Store;
@@ -161,7 +161,7 @@ fn kg(store: &Store, args: &[String]) -> std::io::Result<()> {
         let diffs: Option<String> = kgdb.query_row("SELECT diffs FROM mt_seq WHERE sample = ?1", [&p.sample], |r| r.get(0)).ok();
         let mt_variants: Vec<Variant> = match &diffs {
             Some(d) => {
-                let alt: HashMap<u32, u8> = dna_db::kg_haplo::parse_diffs(d).into_iter().collect();
+                let alt: HashMap<u32, u8> = dna_db::kg_haplo::parse_diffs(d).collect();
                 chip_mt
                     .iter()
                     .filter_map(|&pos| {
@@ -239,10 +239,7 @@ fn aadr(store: &Store, args: &[String]) -> std::io::Result<()> {
         .filter(|s| s.best && !s.present_day() && s.date_bp.is_some() && s.sex == "M" && dna_ancient::assessment_rank(&s.assessment) == 0 && terminal.contains_key(&s.genetic_id))
         .collect();
     let mut rng = Rng::new(seed);
-    for i in (1..pool.len()).rev() {
-        let j = rng.below(i + 1);
-        pool.swap(i, j);
-    }
+    shuffle(&mut rng, &mut pool);
     pool.truncate(want);
     eprintln!("haplogrupos antiguos: {} hombres", pool.len());
     let ys: Vec<usize> = (0..aadr.snps.len()).filter(|&j| aadr.snps[j].chrom == 24).collect();
@@ -304,7 +301,7 @@ fn mt_check(store: &Store, args: &[String]) -> std::io::Result<()> {
     let origins = dna_haplo::origins::Origins::load("es");
     for sample in who {
         let diffs: String = kgdb.query_row("SELECT diffs FROM mt_seq WHERE sample = ?1", [&sample], |r| r.get(0)).map_err(std::io::Error::other)?;
-        let alt: HashMap<u32, u8> = dna_db::kg_haplo::parse_diffs(&diffs).into_iter().collect();
+        let alt: HashMap<u32, u8> = dna_db::kg_haplo::parse_diffs(&diffs).collect();
         let mut calls: HashMap<u32, u8> = HashMap::new();
         let mut variants = Vec::new();
         for &pos in &chip_mt {

@@ -14,7 +14,7 @@
 //!   entero del apartado, para comparar los modelos publicados con lo que dicen los artículos
 //!   y ver si los pueblos de la historia cambian con las posiciones del chip.
 
-use super::{kg_list, opt, opt_num, related, Out, Rng};
+use super::{kg_list, opt, opt_num, related, shuffle, Out, Rng};
 use dna_ancient::calls::Calls;
 use dna_ancient::leave_out::{nearest_excluding, peoples_excluding, record_calls};
 use dna_ancient::peoples::PeopleFit;
@@ -102,10 +102,7 @@ fn near(store: &Store, args: &[String]) -> std::io::Result<()> {
     let mut tests: Vec<&Sample> = Vec::new();
     for list in cells.values() {
         let mut pool = list.clone();
-        for i in (1..pool.len()).rev() {
-            let j = rng.below(i + 1);
-            pool.swap(i, j);
-        }
+        shuffle(&mut rng, &mut pool);
         // De grupos distintos primero.
         let mut used: HashSet<&str> = HashSet::new();
         let mut mine: Vec<&Sample> = Vec::new();
@@ -203,10 +200,7 @@ fn peoples(store: &Store, args: &[String]) -> std::io::Result<()> {
                 continue;
             }
             let mut pool = f.members.clone();
-            for i in (1..pool.len()).rev() {
-                let j = rng.below(i + 1);
-                pool.swap(i, j);
-            }
+            shuffle(&mut rng, &mut pool);
             let take = if f.members.len() >= two_from { per + 1 } else { per };
             for &i in pool.iter().take(take) {
                 let s = &aadr.samples[i as usize];

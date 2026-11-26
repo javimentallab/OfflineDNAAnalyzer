@@ -22,9 +22,10 @@
 //! Cada persona se escribe en memoria en el formato pedido (`formats::render`) y se lee con el
 //! lector del programa (`reader::read_text`), así que pasa por lo mismo que un fichero.
 
-use super::{dir, opt, opt_num, Out};
+use super::{dir, opt, opt_num, rel_name, sval, Out};
 use crate::formats::{self, Fmt};
 use crate::people::Person;
+use crate::prepare::gt_letters;
 use crate::truth::Row;
 use crate::{paths, prepare, tabix};
 use dna_core::Genome;
@@ -209,7 +210,7 @@ fn code(letters: &str) -> [u8; 2] {
     match b.len() {
         2 => [b[0], b[1]],
         1 => [b[0], b'.'],
-        _ => [b'-', b'-'],
+        _ => *b"--",
     }
 }
 
@@ -220,20 +221,6 @@ fn decode(c: &[u8]) -> String {
         [a, b] => format!("{}{}", *a as char, *b as char),
         _ => String::new(),
     }
-}
-
-/// Letras de un GT de VCF, solo con alelos de una base.
-fn gt_letters(gt: &str, alleles: &[&str]) -> String {
-    let gt = gt.split(':').next().unwrap_or(".");
-    let mut s = String::new();
-    for a in gt.split(['|', '/']) {
-        let Ok(i) = a.parse::<usize>() else { return String::new() };
-        match alleles.get(i) {
-            Some(x) if x.len() == 1 && "ACGT".contains(*x) => s.push_str(x),
-            _ => return String::new(),
-        }
-    }
-    s
 }
 
 fn open_gz(p: &Path) -> std::io::Result<Box<dyn BufRead>> {
@@ -563,19 +550,6 @@ impl Bank {
         let p = dna_core::reader::read_text(std::io::Cursor::new(text.into_bytes())).map_err(|e| std::io::Error::other(e.to_string()))?;
         Ok(Genome::from_parsed(p))
     }
-}
-
-fn rel_name(r: dna_health::classic::Reliability) -> &'static str {
-    use dna_health::classic::Reliability::*;
-    match r {
-        Good => "good",
-        Fair => "fair",
-        Poor => "poor",
-    }
-}
-
-fn sval<T: serde::Serialize>(v: &T) -> serde_json::Value {
-    serde_json::to_value(v).unwrap_or_default()
 }
 
 /// `kgfam sex`: el sexo de las 2.535 personas, en 23andMe (y una de cada diez en los demás

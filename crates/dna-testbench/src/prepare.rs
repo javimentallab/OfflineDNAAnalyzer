@@ -135,7 +135,7 @@ fn columns(header: &str, people: &[Person]) -> Vec<Option<usize>> {
 }
 
 /// Letras de un GT de VCF (`0|1`, `1`, `.`), solo con alelos de una base.
-fn gt_letters(gt: &str, alleles: &[&str]) -> String {
+pub(crate) fn gt_letters(gt: &str, alleles: &[&str]) -> String {
     let gt = gt.split(':').next().unwrap_or(".");
     let mut s = String::new();
     for a in gt.split(['|', '/']) {
@@ -191,11 +191,11 @@ pub fn prepare(log: &dyn Fn(&str)) -> std::io::Result<PrepareStats> {
     let mut lifted = 0usize;
     for (rs, s) in &chip {
         let Some(c) = dna_core::Chrom::parse(&s.chrom36).filter(|c| c.index() <= 23) else { continue };
-        if let Some((c37, p37)) = lift.map(c.index(), s.pos36) {
-            if c37 == c.index() {
-                lifted += 1;
-                wanted.entry((c37, p37)).or_insert(*rs);
-            }
+        if let Some((c37, p37)) = lift.map(c.index(), s.pos36)
+            && c37 == c.index()
+        {
+            lifted += 1;
+            wanted.entry((c37, p37)).or_insert(*rs);
         }
     }
     let mut sites: BTreeMap<(u8, u32), (u32, u8, u8)> = BTreeMap::new();
@@ -303,17 +303,17 @@ pub fn prepare(log: &dyn Fn(&str)) -> std::io::Result<PrepareStats> {
                 cols = columns(l, &people);
             } else if !l.starts_with('#') {
                 let c: Vec<&str> = l.split('\t').collect();
-                if let (Ok(pos), true) = (c[1].parse::<u32>(), c.len() > 9) {
-                    if let Some(&rs) = y_chip.get(&pos) {
-                        let alleles: Vec<&str> = std::iter::once(c[3]).chain(c[4].split(',')).collect();
-                        if c[3].len() == 1 && alleles.len() == 2 && alleles[1].len() == 1 && done.insert(pos) {
-                            for (k, p) in people.iter().enumerate() {
-                                let gt = match (p.is_male(), cols[k]) {
-                                    (true, Some(ci)) => gt_letters(c[ci], &alleles),
-                                    _ => String::new(),
-                                };
-                                rows[k].push(Row { chrom: 24, pos, rsid: rsid_of(rs), internal: internal_of(rs), reference: c[3].chars().next().unwrap(), alt: alleles[1].chars().next().unwrap(), gt });
-                            }
+                if let (Ok(pos), true) = (c[1].parse::<u32>(), c.len() > 9)
+                    && let Some(&rs) = y_chip.get(&pos)
+                {
+                    let alleles: Vec<&str> = std::iter::once(c[3]).chain(c[4].split(',')).collect();
+                    if c[3].len() == 1 && alleles.len() == 2 && alleles[1].len() == 1 && done.insert(pos) {
+                        for (k, p) in people.iter().enumerate() {
+                            let gt = match (p.is_male(), cols[k]) {
+                                (true, Some(ci)) => gt_letters(c[ci], &alleles),
+                                _ => String::new(),
+                            };
+                            rows[k].push(Row { chrom: 24, pos, rsid: rsid_of(rs), internal: internal_of(rs), reference: c[3].chars().next().unwrap(), alt: alleles[1].chars().next().unwrap(), gt });
                         }
                     }
                 }
@@ -343,12 +343,12 @@ pub fn prepare(log: &dyn Fn(&str)) -> std::io::Result<PrepareStats> {
                 cols = columns(l, &people);
             } else if !l.starts_with('#') {
                 let c: Vec<&str> = l.split('\t').collect();
-                if let Ok(pos) = c[1].parse::<u32>() {
-                    if mt_chip.contains_key(&pos) && !mt_lines.contains_key(&pos) {
-                        let alleles: Vec<String> = std::iter::once(c[3]).chain(c[4].split(',')).map(str::to_string).collect();
-                        let gts = cols.iter().map(|ci| ci.and_then(|i| c.get(i)).unwrap_or(&".").to_string()).collect();
-                        mt_lines.insert(pos, (alleles, gts));
-                    }
+                if let Ok(pos) = c[1].parse::<u32>()
+                    && mt_chip.contains_key(&pos) && !mt_lines.contains_key(&pos)
+                {
+                    let alleles: Vec<String> = std::iter::once(c[3]).chain(c[4].split(',')).map(str::to_string).collect();
+                    let gts = cols.iter().map(|ci| ci.and_then(|i| c.get(i)).unwrap_or(&".").to_string()).collect();
+                    mt_lines.insert(pos, (alleles, gts));
                 }
             }
             line.clear();
@@ -395,10 +395,10 @@ pub fn prepare(log: &dyn Fn(&str)) -> std::io::Result<PrepareStats> {
 /// otra vez.
 fn x_subset(kg: &Path, cache: &Path, segs: &[(u32, u32)], people: &[Person], st: &mut PrepareStats, log: &dyn Fn(&str)) -> std::io::Result<Vec<Vec<String>>> {
     let key = format!("##segments={segs:?};people={}", people.iter().map(|p| p.sample.as_str()).collect::<Vec<_>>().join(","));
-    if let Ok(text) = std::fs::read_to_string(cache) {
-        if text.lines().next() == Some(key.as_str()) {
-            return Ok(text.lines().skip(1).map(|l| l.split('\t').map(str::to_string).collect()).collect());
-        }
+    if let Ok(text) = std::fs::read_to_string(cache)
+        && text.lines().next() == Some(key.as_str())
+    {
+        return Ok(text.lines().skip(1).map(|l| l.split('\t').map(str::to_string).collect()).collect());
     }
     let url = format!("{KG}/{X_VCF}");
     let tbi = tabix::read_tbi(&kg.join(format!("{X_VCF}.tbi")))?;
