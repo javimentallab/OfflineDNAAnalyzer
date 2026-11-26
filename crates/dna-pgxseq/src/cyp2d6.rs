@@ -30,10 +30,37 @@ struct Seg {
     a7: u32,
 }
 
+/// From GRCh38 to the file's build at one locus: the stretches (`#piece`, GRCh38 first and
+/// last position and the shift there; GRCh37 has small indels against GRCh38, so CYP2D7 goes
+/// in three) and, outside them, one shift (`#shift`).
+#[derive(Clone, Debug, Default)]
+struct Shift {
+    pieces: Vec<(u32, u32, i64)>,
+    default: i64,
+}
+
+impl Shift {
+    fn of(&self, p38: u32) -> i64 {
+        self.pieces.iter().find(|(lo, hi, _)| (*lo..=*hi).contains(&p38)).map_or(self.default, |x| x.2)
+    }
+
+    /// A GRCh38 position on the file's build.
+    fn to_build(&self, p38: u32) -> u32 {
+        (p38 as i64 + self.of(p38)).max(1) as u32
+    }
+
+    /// A position of the file's build on GRCh38.
+    fn to_38(&self, p: u32) -> u32 {
+        let p = p as i64;
+        let s = self.pieces.iter().find(|(lo, hi, s)| (*lo as i64 + s..=*hi as i64 + s).contains(&p)).map_or(self.default, |x| x.2);
+        (p - s).max(0) as u32
+    }
+}
+
 struct Axis {
     sites: Vec<SSite>,
-    shift6: i64,
-    shift7: i64,
+    shift6: Shift,
+    shift7: Shift,
     d6: (u32, u32),
     d7: (u32, u32),
     /// Position of CYP2D7 (GRCh38) -> position of CYP2D6 it pairs with (0 = none), from `d7.0`.
@@ -48,13 +75,17 @@ fn axis() -> &'static Axis {
     static A: OnceLock<Axis> = OnceLock::new();
     A.get_or_init(|| {
         let (mut sites, mut segs) = (vec![], vec![]);
-        let (mut shift6, mut shift7, mut d6, mut d7) = (0i64, 0i64, (0u32, 0u32), (0u32, 0u32));
+        let (mut shift6, mut shift7, mut d6, mut d7) = (Shift::default(), Shift::default(), (0u32, 0u32), (0u32, 0u32));
         for l in TABLE.lines() {
             let f: Vec<&str> = l.split('\t').collect();
             match f[0] {
                 "#shift" => {
-                    shift6 = f[2].parse().unwrap();
-                    shift7 = f[3].parse().unwrap();
+                    shift6.default = f[2].parse().unwrap();
+                    shift7.default = f[3].parse().unwrap();
+                }
+                "#piece" if f.len() >= 6 && f[1] == "GRCh37" => {
+                    let piece = (f[3].parse().unwrap(), f[4].parse().unwrap(), f[5].parse().unwrap());
+                    if f[2] == "d6" { &mut shift6 } else { &mut shift7 }.pieces.push(piece);
                 }
                 "#d6" => d6 = (f[1].parse().unwrap(), f[2].parse().unwrap()),
                 "#d7" => d7 = (f[1].parse().unwrap(), f[2].parse().unwrap()),
@@ -225,10 +256,10 @@ fn plan(defs: &[StarDef]) -> Plan {
 }
 
 /// Reads one window and adds what it shows to `acc`. `second` = the CYP2D7 locus.
-fn read_window(file: &AlignmentFile, contig: &str, second: bool, shift: i64, lo38: u32, hi38: u32, plan: &Plan, acc: &mut Acc) -> Result<(), PgxError> {
+fn read_window(file: &AlignmentFile, contig: &str, second: bool, shift: &Shift, lo38: u32, hi38: u32, plan: &Plan, acc: &mut Acc) -> Result<(), PgxError> {
     let ax = axis();
     let mut rr = file.reader()?;
-    let to_build = |p: u32| (p as i64 + shift).max(1) as u32;
+    let to_build = |p: u32| shift.to_build(p);
     let mut bases: Vec<Aligned> = vec![];
     let mut inds: Vec<Indel> = vec![];
     let mut mapped: Vec<(u32, u8, u8)> = vec![];
@@ -238,7 +269,7 @@ fn read_window(file: &AlignmentFile, contig: &str, second: bool, shift: i64, lo3
         // To the CYP2D6 axis (GRCh38).
         mapped.clear();
         for b in &bases {
-            let p38 = (b.pos as i64 - shift) as u32;
+            let p38 = shift.to_38(b.pos);
             if !second {
                 if p38 >= ax.d6.0 && p38 <= ax.d6.1 {
                     mapped.push((p38, b.base, b.qual));
@@ -296,14 +327,14 @@ fn read_window(file: &AlignmentFile, contig: &str, second: bool, shift: i64, lo3
         }
         // Indels, only from reads placed on CYP2D6.
         if !second && !plan.inds.is_empty() {
-            let s38 = (start as i64 - shift) as u32;
-            let e38 = (end as i64 - shift) as u32;
+            let s38 = shift.to_38(start);
+            let e38 = shift.to_38(end);
             for (k, &(pos, len, ins)) in plan.inds.iter().enumerate() {
                 if s38 + 2 <= pos && e38 > pos + len {
                     acc.ind_cover[k] += 1;
                     // An aligner may place an indel of a repeat anywhere in it.
                     let hit = inds.iter().any(|d| {
-                        let dp = (d.pos as i64 - shift) as u32;
+                        let dp = shift.to_38(d.pos);
                         d.insertion == ins && d.len == len && dp + 8 >= pos && dp <= pos + 8
                     });
                     if hit {
@@ -324,9 +355,9 @@ fn read_window(file: &AlignmentFile, contig: &str, second: bool, shift: i64, lo3
 }
 
 /// Mean depth per position of a stretch of the same chromosome (median of 5 kb pieces).
-fn flank_depth(file: &AlignmentFile, contig: &str, shift: i64, lo38: u32, hi38: u32) -> Result<f64, PgxError> {
+fn flank_depth(file: &AlignmentFile, contig: &str, shift: &Shift, lo38: u32, hi38: u32) -> Result<f64, PgxError> {
     let mut rr = file.reader()?;
-    let to_build = |p: u32| (p as i64 + shift).max(1) as u32;
+    let to_build = |p: u32| shift.to_build(p);
     let piece = 5_000u32;
     let n = ((hi38 - lo38) / piece) as usize;
     let mut sums = vec![0u64; n];
@@ -334,7 +365,7 @@ fn flank_depth(file: &AlignmentFile, contig: &str, shift: i64, lo38: u32, hi38: 
     file.for_each_in(&mut rr, contig, to_build(lo38), to_build(hi38), &mut |r| {
         let Some(_) = walk(r, &mut bases, &mut inds) else { return true };
         for b in bases.iter() {
-            let p38 = (b.pos as i64 - shift) as u32;
+            let p38 = shift.to_38(b.pos);
             if p38 >= lo38 {
                 let k = ((p38 - lo38) / piece) as usize;
                 if k < n {
@@ -433,8 +464,8 @@ pub fn call(file: &AlignmentFile, defs: &[StarDef]) -> Result<Cyp2d6Result, PgxE
     }
     let ax = axis();
     let (shift6, shift7) = match file.build() {
-        Build::GRCh38 => (0, 0),
-        Build::GRCh37 => (ax.shift6, ax.shift7),
+        Build::GRCh38 => (Shift::default(), Shift::default()),
+        Build::GRCh37 => (ax.shift6.clone(), ax.shift7.clone()),
         _ => return Err(PgxError::NoContig("GRCh37 or GRCh38 reference")),
     };
     let (_, contig) = file.contig(Chrom::autosome(22).unwrap()).ok_or(PgxError::NoContig("chromosome 22"))?;
@@ -454,14 +485,14 @@ pub fn call(file: &AlignmentFile, defs: &[StarDef]) -> Result<Cyp2d6Result, PgxE
     };
     // Baseline: two stretches upstream of the genes, two copies each.
     let mut flanks = vec![
-        flank_depth(file, &name, shift6, ax.d6.0 - 90_000, ax.d6.0 - 5_000)?,
-        flank_depth(file, &name, shift6, ax.d6.0 - 180_000, ax.d6.0 - 95_000)?,
-        flank_depth(file, &name, shift7, ax.d7.1 + 20_000, ax.d7.1 + 105_000)?,
+        flank_depth(file, &name, &shift6, ax.d6.0 - 90_000, ax.d6.0 - 5_000)?,
+        flank_depth(file, &name, &shift6, ax.d6.0 - 180_000, ax.d6.0 - 95_000)?,
+        flank_depth(file, &name, &shift7, ax.d7.1 + 20_000, ax.d7.1 + 105_000)?,
     ];
     flanks.retain(|x| *x > 0.0);
     let baseline = crate::median(&mut flanks);
-    read_window(file, &name, false, shift6, ax.d6.0 - 300, ax.d6.1 + 300, &plan, &mut acc)?;
-    read_window(file, &name, true, shift7, ax.d7.0 - 300, ax.d7.1 + 300, &plan, &mut acc)?;
+    read_window(file, &name, false, &shift6, ax.d6.0 - 300, ax.d6.1 + 300, &plan, &mut acc)?;
+    read_window(file, &name, true, &shift7, ax.d7.0 - 300, ax.d7.1 + 300, &plan, &mut acc)?;
     let gene_depth = acc.seg_bases as f64 / ax.cols as f64;
     // A file cut to some regions (or reads that do not reach here) says nothing: not "no gene".
     if baseline < 5.0 || acc.reads < 20 {
@@ -636,7 +667,7 @@ fn interpret(defs: &[StarDef], plan: &Plan, acc: &Acc, total: f64, baseline: f64
     }
     // The copies: alleles found, then *1 for the rest of the full copies.
     let mut full: Vec<String> = chosen.iter().map(|&i| defs[i].name.clone()).collect();
-    full.sort_by(|a, b| rank(a).partial_cmp(&rank(b)).unwrap());
+    full.sort_by(|a, b| rank(a).total_cmp(&rank(b)));
     while full.len() < (n_full + n13) as usize {
         full.push("*1".into());
     }
@@ -809,7 +840,7 @@ fn counted(names: &[String]) -> String {
 /// duplicates together.
 pub fn format_diplotype(copies: &[String]) -> String {
     let mut sorted: Vec<String> = copies.to_vec();
-    sorted.sort_by(|a, b| rank(a).partial_cmp(&rank(b)).unwrap().then(a.cmp(b)));
+    sorted.sort_by(|a, b| rank(a).total_cmp(&rank(b)).then(a.cmp(b)));
     let del: Vec<String> = sorted.iter().filter(|c| *c == "*5").cloned().collect();
     let hyb: Vec<String> = sorted.iter().filter(|c| matches!(c.as_str(), "*13" | "*36" | "*68")).cloned().collect();
     let full: Vec<String> = sorted.iter().filter(|c| !matches!(c.as_str(), "*5" | "*13" | "*36" | "*68")).cloned().collect();
@@ -850,6 +881,34 @@ pub fn format_diplotype(copies: &[String]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// GRCh37: the CYP2D7 sites paired with exon 9 of CYP2D6 (the stretch of *36) are in the
+    /// first piece of CYP2D7 (+396.011), not at the single shift (+396.001); every position
+    /// goes and comes back the same.
+    #[test]
+    fn grch37_pieces_place_exon_9() {
+        let ax = axis();
+        assert_eq!(ax.shift7.pieces.len(), 3);
+        let exon9: Vec<(u32, u32)> = TABLE
+            .lines()
+            .filter(|l| l.starts_with("S\t"))
+            .map(|l| l.split('\t').collect::<Vec<_>>())
+            .map(|f| (f[1].parse::<u32>().unwrap(), f[3].parse::<u32>().unwrap()))
+            .filter(|(p6, _)| (42_126_499..=42_126_699).contains(p6))
+            .collect();
+        assert_eq!(exon9.len(), 15);
+        for (p6, p7) in exon9 {
+            assert_eq!(ax.shift6.to_build(p6), p6 + 396_002);
+            assert_eq!(ax.shift7.to_build(p7), p7 + 396_011, "{p7}");
+            assert_eq!(ax.shift7.to_38(p7 + 396_011), p7);
+            assert_eq!(ax.shift6.to_38(p6 + 396_002), p6);
+        }
+        // The other pieces, and outside them the single shift.
+        assert_eq!(ax.shift7.to_build(42_142_000), 42_142_000 + 396_010);
+        assert_eq!(ax.shift7.to_build(42_143_000), 42_143_000 + 396_001);
+        assert_eq!(ax.shift7.to_build(42_200_000), 42_200_000 + 396_001);
+        assert_eq!(Shift::default().to_build(42_140_302), 42_140_302);
+    }
 
     /// A *68 takes its own variants, not those of *36.
     #[test]
