@@ -228,7 +228,11 @@ fn compare(g: &Genome, sites: &RsidSites, trs: &HashMap<String, &'static str>, c
             let hit: Option<(String, Reliability, bool)> = match &cond {
                 Cond::Skip => None,
                 Cond::Pheno(class, _) => call.and_then(|c| {
-                    let mine = class_of(c.phenotype.as_deref()?)?;
+                    // DPWG counts CYP2C19 *1/*17 (CPIC's "Rapid") among its ultrarapid ones.
+                    let mine = match class_of(c.phenotype.as_deref()?)? {
+                        "RM" if gene == "CYP2C19" => "UM",
+                        x => x,
+                    };
                     readable = true;
                     (mine == *class).then(|| (c.diplotype.clone().unwrap_or_default(), c.reading, false))
                 }),

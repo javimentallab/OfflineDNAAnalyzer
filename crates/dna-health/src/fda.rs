@@ -87,10 +87,14 @@ fn genes_of(field: &str) -> Vec<String> {
 }
 
 /// UM, NM, IM, PM in the CPIC phenotype; `None` for rapid metabolizers, functions…
+/// CPIC's phenotype as a metabolizer group: UM, RM (CPIC's "Rapid", CYP2C19 *1/*17), NM, IM
+/// or PM; None for the rest (indeterminate, transporters…).
 pub(crate) fn class_of(phenotype: &str) -> Option<&'static str> {
     let p = phenotype.to_lowercase();
     if p.contains("ultrarapid") {
         Some("UM")
+    } else if p.contains("rapid metabolizer") {
+        Some("RM")
     } else if p.contains("poor metabolizer") {
         Some("PM")
     } else if p.contains("intermediate metabolizer") {
@@ -455,6 +459,9 @@ mod tests {
         let hit = |o: GeneOutcome| matches!(o, GeneOutcome::Read(true, ..));
         assert!(hit(gene_outcome(&g, &RsidSites::default(), "CYP2C19", "intermediate or poor metabolizers", Some(&pm))));
         assert!(!hit(gene_outcome(&g, &RsidSites::default(), "CYP2C19", "intermediate or poor metabolizers", Some(&nm))));
+        // A rapid metabolizer is read, and is in no group of poor ones.
+        let rm = call("CYP2C19", &["*1", "*17"], "Rapid Metabolizer", vec![]);
+        assert!(matches!(gene_outcome(&g, &RsidSites::default(), "CYP2C19", "intermediate or poor metabolizers", Some(&rm)), GeneOutcome::Read(false, ..)));
         // An indeterminate phenotype is not "not in the group".
         let ind = call("CYP2C19", &["*1", "*35"], "Indeterminate", vec![]);
         assert!(matches!(gene_outcome(&g, &RsidSites::default(), "CYP2C19", "intermediate or poor metabolizers", Some(&ind)), GeneOutcome::NotRead));
