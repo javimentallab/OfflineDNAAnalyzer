@@ -578,7 +578,6 @@ def formats():
         vals[r["sample"]][r["format"]] = v
     if not vals:
         return
-    say("## Formatos de fichero (12 personas del banco)")
     say()
     same = collections.Counter()
     tot = collections.Counter()
@@ -601,6 +600,10 @@ def formats():
                     diffs.append(f"{sample} {fmt} {k}: {base[k]} → sin resultado")
     keys = sorted({k for _, k in tot})
     fmts = sorted({f for f, _ in tot})
+    if not keys:
+        return
+    say("## Formatos de fichero (12 personas del banco)")
+    say()
     say("| Formato | " + " | ".join(keys) + " |")
     say("|---|" + "---|" * len(keys))
     for f in fmts:

@@ -95,7 +95,8 @@ pub fn run(store: &Store, args: &[String]) -> std::io::Result<()> {
     match args.get(1).map(String::as_str) {
         Some("kg") => kg(store, args),
         Some("aadr") => aadr(store, args),
-        _ => Err(std::io::Error::other("uso: accuracy haplo kg | aadr")),
+        Some("mt-check") => mt_check(store, args),
+        _ => Err(std::io::Error::other("uso: accuracy haplo kg | aadr | mt-check <muestras>")),
     }
 }
 
@@ -286,6 +287,47 @@ fn aadr(store: &Store, args: &[String]) -> std::io::Result<()> {
             row[label] = json!({"y": tree_json(&r.y), "y_rel": truth.as_deref().map(|x| relation(&yt.names, &yt.tree, x, &r.y.haplogroup)).unwrap_or(Value::Null), "y_positions": n});
         }
         out.write(&row)?;
+    }
+    Ok(())
+}
+
+/// `accuracy haplo mt-check HG03917,NA19701`: para ver de dónde sale un mt equivocado, el
+/// resultado del apartado con las posiciones del chip, cuántas llamadas dio la vuelta por la
+/// hebra, y la clasificación directa de las mismas llamadas sin darles la vuelta.
+fn mt_check(store: &Store, args: &[String]) -> std::io::Result<()> {
+    let who: Vec<String> = args.get(2).map(|s| s.split(',').map(str::to_string).collect()).unwrap_or_default();
+    let (_, chip_mt) = chip_y_mt(store)?;
+    let kgdb = store.open("kg_haplogroups").map_err(std::io::Error::other)?.ok_or_else(|| std::io::Error::other("kg_haplogroups"))?;
+    let rcrs: String = kgdb.query_row("SELECT value FROM meta WHERE key = 'rcrs'", [], |r| r.get(0)).map_err(std::io::Error::other)?;
+    let conn = store.open("phylotree").map_err(std::io::Error::other)?.ok_or_else(|| std::io::Error::other("phylotree"))?;
+    let t = dna_haplo::mt::MtTree::load(&conn).map_err(std::io::Error::other)?;
+    let origins = dna_haplo::origins::Origins::load("es");
+    for sample in who {
+        let diffs: String = kgdb.query_row("SELECT diffs FROM mt_seq WHERE sample = ?1", [&sample], |r| r.get(0)).map_err(std::io::Error::other)?;
+        let alt: HashMap<u32, u8> = dna_db::kg_haplo::parse_diffs(&diffs).into_iter().collect();
+        let mut calls: HashMap<u32, u8> = HashMap::new();
+        let mut variants = Vec::new();
+        for &pos in &chip_mt {
+            let b = match alt.get(&pos) {
+                Some(&b) => b,
+                None => match rcrs.as_bytes().get((pos as usize).wrapping_sub(1)) {
+                    Some(&b) => b,
+                    None => continue,
+                },
+            };
+            let Some(a) = letter(b as char) else { continue };
+            calls.insert(pos, "ACGT".find(b as char).unwrap() as u8);
+            variants.push(Variant { chrom: Chrom::MT, pos, rsid: None, reference: None, genotype: Genotype::Haploid(a), imputed: None });
+        }
+        let g = Genome::from_variants(Format::TwentyThreeAndMe, Build::GRCh37, Sex::Female, variants);
+        let r = dna_haplo::analyse(&g, store, "es").map_err(|e| std::io::Error::other(e.to_string()))?;
+        let mut turned = calls.clone();
+        let n_turned = t.resolve_strand(&mut turned);
+        let changed: Vec<String> = turned.iter().filter(|(p, b)| calls.get(p) != Some(b)).map(|(p, b)| format!("{p}:{}>{}", "ACGT".as_bytes()[calls[p] as usize] as char, "ACGT".as_bytes()[*b as usize] as char)).collect();
+        let direct = dna_haplo::mt::analyse(&t, &calls, &origins);
+        let flipped = dna_haplo::mt::analyse(&t, &turned, &origins);
+        eprintln!("{sample}: apartado {} (vueltas {}, yoruba {}); sin dar la vuelta {}; dándola {}; cambiadas {:?}", r.mt.haplogroup, r.coverage.mt_turned, r.coverage.mt_yoruba, direct.haplogroup, flipped.haplogroup, changed);
+        let _ = n_turned;
     }
     Ok(())
 }
