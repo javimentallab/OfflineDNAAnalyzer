@@ -49,6 +49,20 @@ def eye_class(text):
     return None
 
 
+SAME = re.compile(r"\s*(same|similar|identical|ditto)\b", re.I)
+
+
+def eyes_truth(left, right):
+    """La clase de los dos ojos: la de los que la encuesta describe (uno solo si el otro está en
+    blanco o dice que es igual, «same»), si todos caen en la misma. Un ojo descrito que no cuenta
+    (gris, ámbar…) deja a la persona fuera, sea el izquierdo o el derecho: antes, un ojo gris
+    contaba como el otro si era el derecho y dejaba fuera a la persona si era el izquierdo."""
+    classes = [eye_class(t) for t in (left, right) if t.strip() and not SAME.match(t)]
+    if not classes or any(c is None or c != classes[0] for c in classes):
+        return None
+    return classes[0]
+
+
 def blood_group(text):
     m = re.match(r"\s*(AB|A|B|O)\s*[+-]?", text or "")
     return m.group(1) if m else None
@@ -83,10 +97,7 @@ def main(bench):
         n += 1
         # Ojos.
         le, re_ = col(s, "2.3"), col(s, "2.4")
-        cl, cr = eye_class(le), eye_class(re_)
-        truth = cl if cl and (cr is None or cr == cl) else None
-        if cl and cr and cl != cr:
-            truth = None
+        truth = eyes_truth(le, re_)
         e = t.get("eye")
         out.write(json.dumps({"case": f"{hu}:eye", **base, "what": "eye", "truth_text": f"{le} | {re_}", "truth": truth,
                               "value": e and e["predicted"], "probability": e and e["probability"], "level": e and e["reliability"],
