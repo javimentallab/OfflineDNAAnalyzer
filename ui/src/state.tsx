@@ -166,8 +166,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [familyFiles, setFamilyFiles] = React.useState<FamilyFile[]>([]);
   const [family, setFamily] = React.useState<FamilyReport | null>(null);
   const [familyMode, setFamilyMode] = React.useState<Mode>("normal");
-  // Language each result was made in: names and texts depend on it.
-  const resultLang = React.useRef<Partial<Record<Section, string>>>({});
   const [changes, setChanges] = React.useState<Partial<Record<Section, SectionChanges>>>({});
   // The results on screen, to compare a new analysis with the one it replaces.
   const reportsRef = React.useRef<Partial<Record<Section, unknown>>>({});
@@ -321,7 +319,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     jobs.current[section] = job;
     const outcome: Promise<Outcome> = job
       .then((res): Outcome => {
-        resultLang.current[section] = lang;
         // Sections analysed next (History, Ancient) must see it before the next render.
         if (section === "ancestry") ancestryRef.current = res as AncestryReport;
         const diff = compareReports(section, previous, res);
@@ -394,7 +391,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           setArchaic(saved.archaic ?? null);
           setTraits(saved.traits ?? null);
           setHaplogroups(saved.haplogroups ?? null);
-          resultLang.current = { health: saved.lang, drugs: saved.lang, polygenic: saved.lang, extras: saved.lang, archaic: saved.lang, traits: saved.lang, haplogroups: saved.lang, ancient: saved.lang, ancestry: saved.lang, history: saved.lang };
           setAncient(saved.ancient ?? null);
           setAncestry(saved.ancestry ?? null);
           setAncestryMode(saved.ancestryMode ?? "normal");

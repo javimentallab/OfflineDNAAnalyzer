@@ -1662,6 +1662,8 @@ export interface HaploReport {
   bases_used: { id: string; version: string }[];
   /** Base kg_haplogroups; absent in reports saved before it existed. */
   kg?: KgHaploReport | null;
+  /** Missing in reports saved before the AADR tab; null when the base is not installed. */
+  aadr?: HaploAadr | null;
 }
 
 // Present-day ancestry (crate dna-ancestry). Pages must also read reports saved by older
@@ -2022,11 +2024,6 @@ export interface HaploAadr {
   version: string;
   mt: HaploAadrLine;
   y: HaploAadrLine;
-}
-
-export interface HaploReport {
-  /** Missing in reports saved before the AADR tab; null when the base is not installed. */
-  aadr?: HaploAadr | null;
 }
 
 // Haplogroups of the present-day people of 1000 Genomes (crate dna-haplo, module kg).

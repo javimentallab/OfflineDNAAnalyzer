@@ -381,8 +381,7 @@ function LineGlobe({ tree, kind, selected, onSelect }: { tree: HaploTree; kind: 
 
 /// The tree from the root to your branch, with the branches just below yours.
 function LineChart({ tree, kind }: { tree: HaploTree; kind: "mt" | "y" }) {
-  const { t, i18n } = useTranslation();
-  const lng = i18n.language;
+  const { t } = useTranslation();
   const nextShown = tree.next.slice(0, 8);
   const build = React.useCallback(
     (c: ChartTheme) => {
@@ -441,7 +440,6 @@ function LineChart({ tree, kind }: { tree: HaploTree; kind: "mt" | "y" }) {
     [tree, kind, t, nextShown],
   );
   const height = Math.max(260, tree.path.length * 20 + (nextShown.length ? 90 : 30));
-  void lng;
   return (
     <figure className="space-y-1">
       <FigureTitle title={t("haplo.chart_title")} tip={t("haplo.chart_caption")} />

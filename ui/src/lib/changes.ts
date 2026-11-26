@@ -192,14 +192,14 @@ const sameClass = (a: ChangeClass, b: ChangeClass) =>
 const imputedOf = (r: unknown) => ((r as { imputed_positions?: number }).imputed_positions ?? 0) > 0;
 const basesOf = (r: unknown) => arr((r as { bases_used?: { id: string; version: string }[] }).bases_used);
 
-/// Compare the new report of a section with the one it replaces. Null when there is nothing
-/// to say: no previous analysis, another kind of analysis (with and without imputation give
-/// different results by design), a section without results by variant, or no change at all.
 /** A medicine name as the cards write it, with a capital letter. */
 function cap(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+/// Compare the new report of a section with the one it replaces. Null when there is nothing
+/// to say: no previous analysis, another kind of analysis (with and without imputation give
+/// different results by design), a section without results by variant, or no change at all.
 export function compareReports(section: string, before: unknown, after: unknown, now: Date = new Date()): SectionChanges | null {
   const extract = EXTRACT[section];
   if (!extract || !before || !after) return null;

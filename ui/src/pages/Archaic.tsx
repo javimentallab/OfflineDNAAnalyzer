@@ -81,9 +81,9 @@ export default function ArchaicPage() {
     (e) => e.copies !== null && (!followed || e.genes.includes(followed)) && (!q || e.genes.some((g) => g.toLowerCase().includes(q)) || e.title.toLowerCase().includes(q) || e.snps.some((s) => s.rsid === q)),
   );
   const genomeOf = (tab: Tab): ArchaicGenomeResult | null => (tab === "vindija" ? archaic?.vindija ?? null : tab === "denisova" ? archaic?.denisova ?? null : null);
-  const genomeRegions = (g: ArchaicGenomeResult | null) => (g?.regions ?? []).filter((r) => geneHit(r.genes) || (!q && !followed));
-  const genomeEffects = (g: ArchaicGenomeResult | null) => (g?.effects ?? []).filter((e) => geneHit(e.genes) || (!q && !followed));
-  const freqs = (archaic?.frequencies ?? []).filter((f) => geneHit(f.genes) || (!q && !followed));
+  const genomeRegions = (g: ArchaicGenomeResult | null) => (g?.regions ?? []).filter((r) => geneHit(r.genes));
+  const genomeEffects = (g: ArchaicGenomeResult | null) => (g?.effects ?? []).filter((e) => geneHit(e.genes));
+  const freqs = (archaic?.frequencies ?? []).filter((f) => geneHit(f.genes));
   const genes = (archaic?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q)));
   const regionsById = React.useMemo(() => new Map((archaic?.regions ?? []).map((r) => [r.id, r])), [archaic]);
 
@@ -746,7 +746,7 @@ function GeneItemCard({ g, regions }: { g: ArchaicGene; regions: Map<string, Arc
             const r = regions.get(id);
             return (
               <p key={id} className="text-xs">
-                {t("archaic.gene_region", { cls: t(`archaic.class_m.${cls}`), copies: t(copies === 2 ? "archaic.copies_two" : "archaic.copies_one").toLowerCase().toLowerCase(), span: r ? span(r.chrom, r.your_start, r.your_end, lng) : id })}
+                {t("archaic.gene_region", { cls: t(`archaic.class_m.${cls}`), copies: t(copies === 2 ? "archaic.copies_two" : "archaic.copies_one").toLowerCase(), span: r ? span(r.chrom, r.your_start, r.your_end, lng) : id })}
               </p>
             );
           })}

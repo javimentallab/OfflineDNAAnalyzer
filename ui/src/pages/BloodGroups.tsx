@@ -193,7 +193,7 @@ export function BloodPrint({ blood }: { blood: BloodReport | null | undefined })
       {!blood ? (
         <p className="text-sm text-muted-foreground">{t("blood.reanalyse")}</p>
       ) : levelTabs(blood.results.map((x) => x.reliability)).length === 0 ? (
-        <BloodList list={blood.results.map((x) => ({ ...x, reliability: null }))} rel="none" />
+        <BloodList list={blood.results} rel="none" />
       ) : (
         levelTabs(blood.results.map((x) => x.reliability)).map((rel) => {
           const n = bloodCount(blood.results, rel);
