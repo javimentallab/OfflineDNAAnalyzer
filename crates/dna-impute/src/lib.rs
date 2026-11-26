@@ -179,6 +179,12 @@ pub fn impute(
                 anchors.entry(v.chrom.index()).or_default().insert(v.pos, (a, b));
             }
     }
+    // Every position the file reads: never deduced there (one without a call may be, and the
+    // deduced genotype then takes its place).
+    let mut listed: HashMap<u8, HashSet<u32>> = HashMap::new();
+    for v in placed.iter().filter(|v| v.genotype.is_called()) {
+        listed.entry(v.chrom.index()).or_default().insert(v.pos);
+    }
     let total = chroms.len() as u32;
     let done = AtomicU32::new(0);
     let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4).clamp(1, 8);
@@ -196,7 +202,8 @@ pub fn impute(
                             break;
                         }
                         let empty = HashMap::new();
-                        let r = impute_chromosome(&dir, c, anchors.get(&c).unwrap_or(&empty), opt, cancelled);
+                        let none = HashSet::new();
+                        let r = impute_chromosome(&dir, c, anchors.get(&c).unwrap_or(&empty), listed.get(&c).unwrap_or(&none), opt, cancelled);
                         mine.push(r);
                         progress(done.fetch_add(1, Ordering::SeqCst) + 1, total);
                     }
@@ -226,6 +233,9 @@ pub fn impute(
             variants.push(v);
         }
     }
+    // A position without a call that got a deduced genotype: only the deduced one.
+    let deduced: HashSet<(u8, u32)> = variants.iter().filter(|v| v.imputed.is_some()).map(|v| (v.chrom.index(), v.pos)).collect();
+    variants.retain(|v| v.imputed.is_some() || v.genotype.is_called() || !deduced.contains(&(v.chrom.index(), v.pos)));
     let mut out = Genome::from_variants(g.format, Build::GRCh37, g.sex, variants);
     // A VCF that listed only the differences still does for the positions it read; where it
     // has the reference, on GRCh37 now, without counting the deduced records as read.
@@ -283,6 +293,7 @@ fn impute_chromosome(
     dir: &std::path::Path,
     chrom: u8,
     anchors: &HashMap<u32, (u8, u8)>,
+    listed: &HashSet<u32>,
     opt: &Options,
     cancelled: &dyn Fn() -> bool,
 ) -> Result<(Vec<Variant>, Stats), ImputeError> {
@@ -354,20 +365,26 @@ fn impute_chromosome(
             .collect();
         let positions: Vec<u32> = win.iter().map(|&(i, _)| panel.sites[i].pos).collect();
         let post = forward_backward(&hm, win, &positions, k);
-        // 3. Untyped sites in the core, each with the nearest typed marker of the core.
+        // 3. Untyped sites in the core, each with the nearest typed marker of the core (or the
+        // first one of the next core). The core reaches the first typed marker of the next one:
+        // the sites between both cores are this window's (they were left out).
         let from_pos = if core_from == 0 { 0 } else { panel.sites[typed[core_from].0].pos };
-        let to_pos = if core_to == n { u32::MAX } else { panel.sites[typed[core_to - 1].0].pos };
+        let to_pos = if core_to == n { u32::MAX } else { panel.sites[typed[core_to].0].pos.saturating_sub(1) };
+        let last_marker = (core_to - start + 1).min(end - start);
         let first_site = panel.sites.partition_point(|s| s.pos < from_pos);
         let mut t_local = core_from - start;
         let mut site = first_site;
         while site < panel.sites.len() && panel.sites[site].pos <= to_pos {
             let pos = panel.sites[site].pos;
-            while t_local + 1 < core_to - start
+            while t_local + 1 < last_marker
                 && (positions[t_local + 1] as i64 - pos as i64).abs() <= (positions[t_local] as i64 - pos as i64).abs()
             {
                 t_local += 1;
             }
-            if !typed_set.contains(&site) {
+            // One genotype per position: not where the file has one, nor where the panel has
+            // several alternative alleles (each would give its own).
+            let several = panel.sites.get(site + 1).is_some_and(|s| s.pos == pos) || (site > 0 && panel.sites[site - 1].pos == pos);
+            if !typed_set.contains(&site) && !several && !listed.contains(&pos) {
                 let bits = panel.site_bits(site)?;
                 let mut p = [0f32; 3];
                 for &(i, j, w) in &post[t_local] {
