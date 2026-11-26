@@ -14,7 +14,34 @@ fichero) están en `testdata/public/testbench/accuracy/` (fuera del git).
 
 ## Resumen: cuando sale Fiable, acierta…
 
-{{RESUMEN}}
+- **Sexo**: Fiable acierta **siempre** (2.531 de 2.531 personas de 1000 Genomes; 112 de 113 chips reales del PGP, y el que no, una
+  persona que declara mujer y tiene un patrón XY también en su genoma). Nunca da el sexo contrario: lo que no ve claro lo deja «no está
+  claro» Poco fiable (4 mujeres de 1000 Genomes con el X casi sin heterocigotas, con el aviso de «posible X0» o «señales mezcladas»).
+  FamilyTreeDNA (sin Y) y las mujeres en VCF salen bien pero Con dudas.
+- **Parentesco** (1000 Genomes, relaciones publicadas):
+  - padre o madre e hijo **Fiable: 14 de 15**; hermanos Fiable: 9 de 9; segundo grado Fiable: 8 de 9;
+  - los fallos: un padre o madre e hijo de Sri Lanka sale **hermanos Fiable** (padres emparentados: un error de la regla, ver «Fallos
+    encontrados»); un segundo grado, justo en el corte, sale tercer grado Fiable; una «hermana» de la lista no se parece a sus hermanas
+    (error de la lista, con probabilidad);
+  - **no emparentados**: nunca sale un parentesco cercano; 9 de 52 parejas de la misma población salen «primos lejanos» (7-10 meiosis),
+    todas **Poco fiables**; de otra población, nunca;
+  - la misma persona con chip y genoma (PGP): 15 de 15 Fiables; chips de personas distintas: 102 de 105 sin parentesco, y las otras 3,
+    primos lejanos Poco fiables;
+  - **con VCF de genoma completo, todo mal y Fiable**: en el trío de GIAB el hijo sale «la misma persona» que sus padres y los padres
+    salen «padre e hijo» (fallo grave, ver «Fallos encontrados»).
+- **Tramos de homocigosis**: chip y genoma de la misma persona dan la misma estimación (15 de 15) y casi los mismos tramos; por
+  poblaciones, el orden es el esperado (sur de Asia y Perú arriba, África abajo). Con un VCF de genoma salen menos tramos.
+- **Imputación** (chip frente al genoma de la misma persona, cromosomas 20-22): lo deducido **Fiable acierta el 99,5 %**, y las
+  deducidas con el alelo alternativo, el 99 %; Con dudas, 91-94 %; Poco fiable, 84-88 %; lo que el programa descarta acertaría el
+  61-69 %. En las variantes de 0,5-1 % se deduce bien el alternativo solo el 59 % de las veces.
+- **Familia** (4 tríos de 1000 Genomes y el de GIAB): con los padres de verdad, **todo lo separado es correcto** (893.687 de 893.687
+  posiciones heterocigotas), Fiable, en los cuatro formatos; el origen de las variantes de enfermedad, 12 de 12. Un padre o una madre
+  falsos se detectan siempre (Poco fiable). No se detecta un padre y una madre cambiados de papel, ni el hijo marcado como padre.
+- **Riesgo poligénico** (sin verdad): chip frente a genoma, el percentil de las puntuaciones Fiables cambia 0,6 puntos de mediana (98
+  de cada 100 a 5 puntos o menos; como mucho 10, en celiaquía y diabetes tipo 1); el nivel es el mismo siempre.
+- **Historia** (sin verdad): chip y genoma, 180 de 180 iguales.
+- **Formatos**: dan lo mismo en los cuatro apartados (el VCF GRCh38 mueve unas décimas el percentil poligénico y hasta 2,4 cM los
+  tramos de homocigosis; FamilyTreeDNA deja el sexo en Con dudas).
 
 ## Cómo se ha medido
 
@@ -23,7 +50,7 @@ fichero) están en `testdata/public/testbench/accuracy/` (fuera del git).
 - **1000 Genomes, familias**: las 31 personas que 1000 Genomes dejó fuera de las 2.504 de la fase 3 por tener un pariente dentro
   (`20140625_related_individuals.txt`); sus genotipos están aparte (`supporting/related_samples_vcf`, 1,2 GB, bajado entero) y sus
   parientes sí están entre las 2.504. Salen 4 tríos (padre, madre e hija: HG00733 PUR, HG02024 KHV, NA19240 YRI y NA19675 MXL), 7
-  parejas más de padre o madre e hijo, 11 de hermanos (más 3 de dos hermanos de la misma persona) y 9 de segundo grado. Los padres de
+  parejas más de padre o madre e hijo, 10 de hermanos (más 1 de dos hermanas de la misma persona) y 9 de segundo grado. Los padres de
   cada trío hacen de pareja sin parentesco conocido.
 - **1000 Genomes, sin parentesco**: 10 personas al azar de cada una de las 26 poblaciones (semilla fija, sin las de las familias): 260.
   Con ellas, 2 parejas de la misma población y 1 de otra por población (78).
@@ -99,7 +126,40 @@ leen casi todas). Un genoma completo pasado a formato de chip con el Y poco leí
 
 ### 1.2 Parentesco
 
-{{KIN1000G}}
+**1000 Genomes** (relaciones publicadas; las dos personas en 23andMe; con la segunda en AncestryDNA, VCF GRCh38, o MyHeritage frente a
+FamilyTreeDNA, sale lo mismo en todas las parejas salvo una sin parentesco, que con el VCF GRCh38 pasa a «primos lejanos» Poco
+fiable):
+
+| Relación | n | Fiable | Con dudas | Poco fiable | Todos | Lo que sale cuando falla |
+|---|---|---|---|---|---|---|
+| Padre o madre e hijo | 15 | **14/15** | — | — | 14/15 | hermanos (Fiable) 1 |
+| Hermanos | 10 | **9/9** | 0/1 | — | 9/10 | sin parentesco (Con dudas) 1 |
+| Hermanos de la misma persona | 1 | — | 0/1 | — | 0/1 | sin parentesco 1 |
+| Segundo grado | 9 | **8/9** | — | — | 8/9 | tercer grado (Fiable) 1 |
+| Padres de un trío (sin parentesco conocido) | 4 | — | 3/4 | — | 3/4 | 6 meiosis, Con dudas (primos segundos) 1 |
+| Sin parentesco, misma población | 52 | — | **100 % (43/43)** | 0/9 | 83 % (43/52) | 7-10 meiosis, todas **Poco fiables** |
+| Sin parentesco, otra población | 26 | — | 100 % (26/26) | — | 26/26 | — |
+
+(La pareja de hermanos HG00702-HG00658 no se puede medir: HG00658 no está en la fase 3.)
+
+- Los valores son los que tocan: padre e hijo, parentesco 0,24-0,28, IBS0 0,0000-0,0001 y unos 3.530 cM compartidos; hermanos,
+  0,23-0,27, IBS0 0,011-0,020 y 2.440-2.840 cM (con 590-1.000 cM de tramos con las dos copias iguales); segundo grado, 0,10-0,16 y
+  1.500-2.200 cM.
+- **Fallos**:
+  - HG03948 y HG03673 (STU), padre o madre e hijo según 1000 Genomes, salen **hermanos, Fiable**, con un IBS0 de 0,0001 (el de padre e
+    hijo; los hermanos de esta medida tienen 0,011-0,020) y 552 cM con las dos copias iguales. Un hijo de padres emparentados comparte
+    a veces las dos copias con uno de ellos; la regla del programa pide menos de 300 cM así para «padre o madre e hijo» (ver «Fallos
+    encontrados»).
+  - HG01983 y HG01936 (PEL), segundo grado, salen tercer grado Fiable: parentesco 0,082, justo por debajo del corte de 0,088, y
+    1.252 cM. Está en la frontera; el programa no ofrece el segundo grado como alternativa.
+  - NA20344 (ASW), hermana de NA20334 según la lista, no se parece ni a NA20334 ni a NA20336 (la otra hermana de NA20334, que sí sale
+    hermana): parentesco 0,004-0,007, ningún tramo. Con los genotipos, la relación de la lista no se sostiene; es más probable un error
+    de la lista o de la muestra que del programa.
+- **No emparentados que no deben salir**: entre poblaciones distintas, nunca. Dentro de la misma población, 9 de 52 parejas salen
+  «parientes lejanos» (7 a 10 meiosis, primos segundos a cuartos, con 1-6 tramos de 10-44 cM), **todas Poco fiables**, con varias
+  alternativas; el resto, «sin parentesco» Con dudas. Ni una sale a 6 meiosis o menos. Dentro de una población parte de eso puede ser
+  parentesco real y lejano (1000 Genomes solo quitó los parientes cercanos), y el nivel lo dice bien. La pareja de un trío de Puerto
+  Rico (HG00731-HG00732, 130 cM en 12 tramos, primos segundos o terceros Con dudas) puede ser un parentesco real.
 
 **PGP** (chips reales de 23andMe v3):
 
@@ -133,7 +193,34 @@ encontrados».
 
 ### 1.3 Tramos de homocigosis (ROH)
 
-{{ROH1000G}}
+**1000 Genomes por población** (10 personas sin parientes de cada una, posiciones del chip; total de los tramos, mediana):
+
+| Población | Total cM (mediana / máx.) | FROH (mediana) | Tramo más largo (mediana / máx., cM) | Estimación distinta de «sin parentesco cercano» |
+|---|---|---|---|---|
+| STU (Sri Lanka) | **104** / 337 | 2,68 % | 19,4 / 44,1 | 8 de 10 (primos hermanos 2, primos hermanos una generación 3, lejano 3) |
+| ITU (India, telugu) | 55 / 228 | 1,76 % | 5,8 / 49,1 | 4 (primos hermanos, Fiables) |
+| PJL (Pakistán) | 45 / 496 | 1,32 % | 8,2 / 38,5 | 4 (segundo grado 1, primos hermanos 1, lejano 2) |
+| PEL (Perú) | 42 / 197 | 1,27 % | 8,7 / 25,4 | 3 |
+| GIH, FIN, MXL, CDX | 31-36 | 0,8-1,0 % | 3-7 | 0-3 |
+| Asia oriental (CHB, CHS, JPT, KHV) | 20-25 | 0,6-0,8 % | 2-2,4 | 0 |
+| Europa (GBR, IBS, CEU, TSI) | 11-21 | 0,4-0,8 % | 1,5-4,8 | 0-2 |
+| Resto de América (PUR, CLM) | 18-21 | 0,5 % | 3,6-6,1 | 1-2 |
+| BEB (Bangladés) | 9 / 114 | 0,49 % | 1,6 / 25,0 | 2 |
+| África (YRI, ESN, GWD, MSL, LWK, ACB, ASW) | **4-18** | 0,2-0,5 % | 1,4-2,8 | 0-2 |
+
+Por continente (mediana): Asia del Sur 40 cM, América 24, Asia oriental 23, Europa 19, África 7.
+
+- **El orden es el esperado**: lo más alto en el sur de Asia (Sri Lanka, telugus y Pakistán, donde el matrimonio entre parientes es
+  frecuente) y en Perú (ascendencia nativa americana, de poblaciones pequeñas), lo más bajo en África, y Asia oriental y Europa en
+  medio. Es lo que se publica de los tramos de homocigosis en poblaciones del mundo (Kirin et al. 2010, *PLoS ONE* 5:e13996: los nativos
+  de América, con los tramos más largos; el sur de Asia, más tramos largos por la consanguinidad; África, los menos; de una búsqueda y
+  de memoria, sin comprobar sus tablas aquí). Pemberton y Szpiech 2018 (PMC5985279; la revista, *Hum. Hered.*, de memoria), con la
+  fase 3 de 1000 Genomes, dicen que los dai (CDX) tienen más homocigosis que el resto de Asia oriental: aquí también (31 cM frente a 20-25). Dicen también que los
+  CHS tienen más que los CHB; aquí casi igual (22 y 21 cM). No se ha encontrado una tabla publicada por población con la que comparar
+  las cifras.
+- BEB (Bangladés) sale bajo (9 cM), lejos de sus vecinos; con 10 personas no se puede decir si es de la muestra o del programa.
+- El nivel: la estimación «sin parentesco cercano» sale Fiable siempre; las de primos hermanos, Fiables cuando hay un tramo de 20 cM o
+  más, y las demás Con dudas. No hay verdad persona a persona (1000 Genomes no dice quién tiene padres emparentados).
 
 **PGP: chip frente al genoma de la misma persona** (15 personas, mismas posiciones):
 
@@ -293,20 +380,28 @@ No se ha cambiado nada del programa. Lo encontrado:
    los padres «segundo grado» Fiable. En Familia, con los tres VCF el programa no reconoce a los padres (todo Poco fiable) y con los
    padres en VCF solo separa la mitad. Arreglo posible: con un fichero `sparse`, tomar como referencia/referencia las posiciones del
    otro fichero que el VCF no lista (dentro de lo leído, si el VCF trae regiones), o no dar parentesco con un VCF así sin avisar.
-2. **Tramos de homocigosis con VCF de genoma completo** (comportamiento, mismo origen). `roh::detect` solo ve las posiciones que lista
+2. **Padre o madre e hijo con padres emparentados sale «hermanos»** (error). En `relationship` de `crates/dna-extras/src/kinship.rs`,
+   con parentesco de primer grado es padre e hijo solo si `ibs0 < 0.002 && full_cm < 300.0`; si no, hermanos. HG03948-HG03673 (STU,
+   padre o madre e hijo) tiene IBS0 0,0001 pero 552 cM con las dos copias iguales (lo normal si los padres del hijo son parientes) y sale
+   **hermanos Fiable**, sin alternativa. Los hermanos de verdad tienen un IBS0 de 0,011-0,020: un IBS0 casi cero ya basta para
+   descartarlos (o, al menos, dar las dos como posibles). En Familia, ese padre saldría «no confirmado» y todo bajaría a Poco fiable.
+3. **Segundo grado justo en el corte** (para revisar). HG01983-HG01936 (PEL), segundo grado según 1000 Genomes, con parentesco 0,082
+   (el corte es 0,0884) y 1.252 cM, sale tercer grado Fiable y sin alternativas; los cortes de primer a tercer grado no ofrecen nunca
+   la relación vecina.
+4. **Tramos de homocigosis con VCF de genoma completo** (comportamiento, mismo origen que el 1). `roh::detect` solo ve las posiciones que lista
    el fichero: con un VCF de genoma salen menos tramos y más cortos (HG002: 4 tramos y 13 cM frente a 21 y 25 cM con las posiciones del
    chip). La estimación no cambió en estas tres personas, pero la consanguinidad sale por debajo.
-3. **Papeles de Familia que no se comprueban** (para revisar). Con el padre y la madre cambiados, o con el hijo marcado como padre, todo
+5. **Papeles de Familia que no se comprueban** (para revisar). Con el padre y la madre cambiados, o con el hijo marcado como padre, todo
    sale Fiable (`crates/dna-family/src/phase.rs`): el parentesco no dice la dirección. Con un hijo varón el X lo delataría (no medido:
    los cuatro tríos son de hijas); con una hija, el programa filtra las heterocigotas del X del padre y no lo ve. Podría avisar de que
    los papeles los pone la persona.
-4. **Puntuaciones poligénicas Fiables con pocas variantes de mucho peso** (para revisar umbrales). La de celiaquía (PGS000040, unas
+6. **Puntuaciones poligénicas Fiables con pocas variantes de mucho peso** (para revisar umbrales). La de celiaquía (PGS000040, unas
    200 variantes, muchas del HLA) se mueve 8-10 puntos de percentil entre el chip y el genoma de la misma persona por 3-4 variantes, y
    sale Fiable; la de diabetes tipo 1, 8 puntos. El nivel mira la concordancia de la puntuación parcial con la entera en 1000 Genomes,
    no cuánto pesa cada variante que falta.
-5. **Sexo con un genoma pasado a chip**: con el Y poco leído (22-28 %) sale «no está claro» Poco fiable (`crates/dna-extras/src/sex.rs`,
+7. **Sexo con un genoma pasado a chip**: con el Y poco leído (22-28 %) sale «no está claro» Poco fiable (`crates/dna-extras/src/sex.rs`,
    `y_on` pide más del 35 %). No es un error (no da el sexo contrario), pero un hombre con un genoma así no sabe que es hombre.
-6. En la herramienta de medida (arreglado): `kgfam::truth_phase` miraba la primera letra de un genotipo vacío; la descarga del VCF del X
+8. En la herramienta de medida (arreglado): `kgfam::truth_phase` miraba la primera letra de un genotipo vacío; la descarga del VCF del X
    por tramos en paralelo trajo un bloque dañado (se comprobó bloque a bloque y se volvió a bajar ese trozo). Y `giab_chip.py` reescribe
    sus dos listas con las muestras que se le dan (se le dieron las tres).
 
@@ -328,7 +423,24 @@ No se ha cambiado nada del programa. Lo encontrado:
 
 ## Tiempo y descargas
 
-{{TIEMPO}}
+Algo menos de 1 hora y 45 minutos de reloj en el mismo equipo, con varias medidas a la vez:
+
+- Descargas (en `testdata/public/testbench/`, fuera del git): los VCF de las 31 personas emparentadas de 1000 Genomes (1,2 GB, 7 min con 6
+  conexiones); el VCF del X de la fase 3 (1,9 GB, en `kg/`: al vuelo daba 0,56 MB/s, unos 55 min; por 24 tramos en paralelo, 5 min, y un
+  bloque que llegó dañado se volvió a bajar); HG003 y HG004 de GIAB (340 MB, 10 min). Se puede borrar el X entero después de `kgfam
+  build` (la caché, `accuracy/kgfam`, ocupa 0,7 GB y ya lleva lo necesario).
+- `kgfam build`: 8 min (el X de disco, 27 s; los autosomas de 323 personas, 7 min).
+- Sexo de 1000 Genomes: 3 min (4.059 lecturas de X e Y). Parentesco: 25 min (468 comparaciones, unos 3 s cada una, con las dos
+  personas escritas y leídas en memoria). Tramos de homocigosis: 31 min (323 personas, 6 s cada una: el apartado Extras entero).
+  Familia: 8 min (40 casos, 10-18 s cada uno).
+- PGP y formatos por Extras, Riesgo poligénico e Historia: 25 s por fichero (Riesgo poligénico 15 s, Extras 5,5 s, Historia 1,4 s); los
+  30 del PGP, 13 min, y los 84 de los formatos, 35 min. Sexo de los 120 chips del PGP: 14 min (4 s cada uno, con otras medidas a la
+  vez).
+- Parentesco del PGP: 8 min (120 parejas, 3,4 s cada una); GIAB: Extras 1,5 min, parejas 2,5 min, tríos 2 min (10 s con los ficheros
+  como de chip y 40 s con los tres VCF enteros).
+- Imputación: 18 chips en unos 7 min (4-11 s la imputación de los tres cromosomas; el resto, leer el fichero y escribir 720.000
+  posiciones); la comparación con los genomas, 4 min (6 a la vez).
+- Las tablas, segundos.
 
 ## Cómo repetirlo
 
