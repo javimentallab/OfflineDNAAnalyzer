@@ -256,7 +256,7 @@ pub fn genotype(
                         let r = file.for_each_in(&mut rr, &contig.name, s[0].pos, s[s.len() - 1].pos, &mut |read| {
                             p.add(read, &o.call);
                             n += 1;
-                            !(n % 20_000 == 0 && (cancel() || stop.load(Ordering::Relaxed)))
+                            !(n.is_multiple_of(20_000) && (cancel() || stop.load(Ordering::Relaxed)))
                         });
                         if let Err(e) = r {
                             failed.lock().unwrap().get_or_insert(map_io(e));
@@ -305,7 +305,7 @@ pub fn genotype(
         let r = file.for_each_all(
             &mut |ci, read| {
                 n += 1;
-                if n % 20_000 == 0 && cancel() {
+                if n.is_multiple_of(20_000) && cancel() {
                     return false;
                 }
                 if read.skip || read.start == 0 {

@@ -370,7 +370,7 @@ impl AlignmentFile {
                     if !f(id, &read) {
                         break;
                     }
-                    if n % 100_000 == 0 {
+                    if n.is_multiple_of(100_000) {
                         at(r.get_ref().position() as f64 / size);
                     }
                 }
@@ -388,7 +388,7 @@ impl AlignmentFile {
                     if !f(id, &read) {
                         break;
                     }
-                    if n % 100_000 == 0 {
+                    if n.is_multiple_of(100_000) {
                         at(f64::NAN);
                     }
                 }
