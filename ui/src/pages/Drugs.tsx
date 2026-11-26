@@ -452,6 +452,14 @@ function GeneReading({ c }: { c: GeneCall }) {
       {c.diplotype && (c.alleles.some((a) => a.evidence) || !c.reliability) && (
         <p>{c.reliability ? t("drugs.gene_level", { level: t(`reliability.${c.reliability}`) }) : t("drugs.gene_level_none")}</p>
       )}
+      {/* Un alelo que CPIC no gradúa es neutral: manda el otro (decidido por el autor, 26-nov). */}
+      {c.reliability && c.alleles.some((a) => a.evidence) && c.alleles.some((a) => !a.evidence) && (
+        <p className="text-muted-foreground">
+          {t("drugs.gene_level_neutral", {
+            alleles: [...new Set(c.alleles.filter((a) => !a.evidence).map((a) => alleleLabel(a.name, t)))].join(", "),
+          })}
+        </p>
+      )}
       <LoweredNotice from={c.source_level} to={c.reliability} />
       {c.notes.map((n) => (
         <p key={n} className="text-muted-foreground">

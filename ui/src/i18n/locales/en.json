@@ -997,7 +997,7 @@
     },
     "star_alleles": {
       "title": "Star alleles and diplotype",
-      "body": "In the genes involved in medicines, each known version of the gene has a name with an asterisk: *1, *2, *17… *1 is usually the normal one. Each version is defined by one or more specific variants.\n\nAs you have two copies of each gene, you have two versions: that pair is your diplotype. A chip reads only some of the positions that define the versions; if one is missing, the diplotype may not be exact.\n\nThe level of each gene is the one CPIC gives to the evidence for the function of your two alleles (the lower of the two): definitive or strong, Reliable; moderate, Some doubt; limited, inadequate or none, Unreliable. When CPIC does not give it for one of the two (as with the reference allele of some genes, such as CYP2C9 or DPYD, and with all those of UGT1A1 and CYP3A5), the gene has no level. When your file does not read the gene well, the level goes down and the card warns about it.",
+      "body": "In the genes involved in medicines, each known version of the gene has a name with an asterisk: *1, *2, *17… *1 is usually the normal one. Each version is defined by one or more specific variants.\n\nAs you have two copies of each gene, you have two versions: that pair is your diplotype. A chip reads only some of the positions that define the versions; if one is missing, the diplotype may not be exact.\n\nThe level of each gene is the one CPIC gives to the evidence for the function of your alleles (the lowest): definitive or strong, Reliable; moderate, Some doubt; limited, inadequate or none, Unreliable. An allele CPIC does not grade (the reference allele of some genes, such as CYP2C9 or DPYD) does not count, and the other one decides; when it grades neither of the two (CYP2C9 *1/*1, or any of UGT1A1 and CYP3A5), the gene has no level. When your file does not read the gene well, the level goes down and the card warns about it.",
       "example": "“Diplotype *1/*2” on a CYP2C9 card: one normal copy and one with decreased function."
     },
     "metabolizer": {
@@ -1885,8 +1885,9 @@
     "no_recommendation_for_result": "no CPIC recommendation for this result",
     "how_read": "how it was read",
     "allele_evidence": "CPIC evidence: {{level}}",
-    "gene_level": "Level of this gene: {{level}} (the strength of the evidence with which CPIC gives your two alleles their function, the lower of the two).",
-    "gene_level_none": "This gene has no level: CPIC does not give the strength of the evidence for the function of one of your two alleles.",
+    "gene_level": "Level of this gene: {{level}} (the strength of the evidence with which CPIC gives your alleles their function, the lowest of those it grades).",
+    "gene_level_none": "This gene has no level: CPIC grades the evidence for the function of neither of your two alleles.",
+    "gene_level_neutral": "CPIC does not grade {{alleles}}; the level is that of the other allele.",
     "alternatives": "If both variants were on the same copy of the gene, the result would be: {{list}}.",
     "reference_allele": "Reference",
     "strength_tag": "{{strength}} recommendation",
@@ -2727,7 +2728,7 @@
       "title": "Eye colour",
       "conclusion": {
         "blue": "From your DNA, blue eyes are the most likely.",
-        "intermediate": "From your DNA, intermediate eyes (green, hazel or grey) are the most likely.",
+        "intermediate": "From your DNA, intermediate eyes (green or hazel) are the most likely.",
         "brown": "From your DNA, brown eyes are the most likely."
       },
       "guide": "Reading: the most likely colour, as the authors advise.",

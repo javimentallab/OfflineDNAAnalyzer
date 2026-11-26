@@ -86,9 +86,9 @@ pub struct GeneCall {
     pub activity_score: Option<String>,
     pub consultation: Option<String>,
     /// Nivel de CPIC (norma del autor: solo la clasificación de la base): la fuerza de la
-    /// evidencia de la función de los dos alelos (`evidence_level`), la más baja de las dos,
-    /// bajada por `reading`. `None` cuando CPIC no da esa fuerza a alguno de los dos alelos o no
-    /// hay diplotipo.
+    /// evidencia de la función de los alelos (`evidence_level`), la más baja de los que CPIC
+    /// gradúa (uno sin grado es neutral), bajada por `reading`. `None` cuando CPIC no gradúa
+    /// ninguno de los dos o no hay diplotipo.
     pub reliability: Option<Reliability>,
     /// El nivel de CPIC, solo cuando la lectura de tu fichero lo bajó (la tarjeta lo avisa).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -825,21 +825,19 @@ pub fn evidence_level(strength: &str) -> Option<Reliability> {
 }
 
 /// Pone a un gen su fuerza de evidencia por alelo (`strength_of`: gen y nombre del alelo) y su
-/// nivel: el más bajo de sus dos alelos, bajado por la lectura (`reading`). Si CPIC no da la
-/// fuerza de alguno de los dos (los alelos de referencia de CYP2C9, CYP2B6 o DPYD, todo
-/// UGT1A1 y CYP3A5, los paneles propios de BCHE, el HLA…), el gen queda sin nivel: el programa
-/// no se lo inventa.
+/// nivel: el más bajo de los alelos que CPIC gradúa, bajado por la lectura (`reading`). Un
+/// alelo sin grado (el de referencia de CYP2C9, CYP2B6, DPYD o CYP2D6…) es neutral, decidido
+/// por el autor el 26-nov: no baja nada y manda el otro (CYP2C9 *1/*2 lleva el nivel del *2).
+/// Si ninguno de los dos tiene grado (CYP2C9 *1/*1, todo UGT1A1 y CYP3A5, el panel propio de
+/// BCHE, el HLA…), el gen queda sin nivel: el programa no se lo inventa.
 fn rate_call(c: &mut GeneCall, strength_of: &HashMap<(String, String), String>) {
     for a in &mut c.alleles {
         if a.evidence.is_none() {
             a.evidence = strength_of.get(&(c.gene.clone(), a.name.clone())).cloned();
         }
     }
-    let source = if c.diplotype.is_some() && !c.alleles.is_empty() {
-        c.alleles.iter().try_fold(Reliability::Good, |acc, a| a.evidence.as_deref().and_then(evidence_level).map(|l| worse(acc, l)))
-    } else {
-        None
-    };
+    let graded: Vec<Reliability> = c.alleles.iter().filter_map(|a| a.evidence.as_deref().and_then(evidence_level)).collect();
+    let source = if c.diplotype.is_some() { graded.into_iter().reduce(worse) } else { None };
     c.reliability = source.map(|s| worse(s, c.reading));
     c.source_level = source.filter(|s| worse(*s, c.reading) != *s);
 }
@@ -1013,10 +1011,15 @@ mod tests {
         let mut ev: Vec<(&str, Option<&str>)> = c.alleles.iter().map(|a| (a.name.as_str(), a.evidence.as_deref())).collect();
         ev.sort();
         assert_eq!(ev, vec![("*1", Some("Definitive")), ("*2", Some("Definitve"))]);
-        // NUDT15 *1/*3: CPIC no da fuerza a *1 en esta tabla, así que el gen queda sin nivel,
-        // aunque la lectura sea buena.
+        // NUDT15 *1/*3: CPIC no gradúa *1 en esta tabla; es neutral y manda *3 (Definitive). La
+        // lectura no lo baja: la repetición que no se lee no cuenta, pero *6 (solo la
+        // repetición) no se ve, y eso deja la lectura con dudas.
         let n = call(&r, "NUDT15");
-        assert_eq!((n.reliability, n.source_level), (None, None));
+        assert_eq!((n.reliability, n.source_level), (Some(Reliability::Fair), Some(Reliability::Good)));
+        // Ningún alelo graduado (NUDT15 *1/*1): sin nivel.
+        let g = genome("rs116855232\t13\t48619855\tCC\n");
+        let n = analyse(&g, &store, "en").calls.into_iter().find(|c| c.gene == "NUDT15").unwrap();
+        assert_eq!((n.diplotype.as_deref(), n.reliability), (Some("*1/*1"), None));
         // CYP2C19 *1/*4 (*4 Limited): Poco fiable por CPIC, no por la lectura.
         let g = genome("rs12248560\t10\t96521657\tCT\nrs28399504\t10\t96522463\tAG\nrs4244285\t10\t96541616\tGG\nrs3758581\t10\t96602623\tGG\n");
         let c = analyse(&g, &store, "en").calls.into_iter().find(|c| c.gene == "CYP2C19").unwrap();
