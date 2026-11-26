@@ -92,7 +92,15 @@ export interface CoupleReport {
   tested_partner: number;
 }
 
-export type PhaseReason = "one_parent" | "many_inconsistencies" | "parent_not_confirmed" | "few_shared" | "male_x";
+export type PhaseReason =
+  | "one_parent"
+  | "many_inconsistencies"
+  | "parent_not_confirmed"
+  | "few_shared"
+  | "male_x"
+  | "roles_swapped"
+  | "father_not_male"
+  | "mother_not_female";
 
 export interface PhaseChrom {
   chrom: string;

@@ -13,7 +13,7 @@ use dna_db::genetic_map::GeneticMap;
 use dna_extras::place::{Marker, Placed};
 use dna_health::classic::Reliability;
 use dna_health::findings::{Category, Finding, Zygosity};
-use dna_core::{Build, Chrom, Genome};
+use dna_core::{Build, Chrom, Genome, Sex};
 use serde::Serialize;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
@@ -29,6 +29,13 @@ pub enum PhaseReason {
     FewShared,
     /// Your X comes only from your mother: nothing to separate on it.
     MaleX,
+    /// The file marked as father is a woman's and the one marked as mother a man's (their X
+    /// and Y): they were used the other way round.
+    RolesSwapped,
+    /// The file marked as father is a woman's (two different X): it cannot be your father.
+    FatherNotMale,
+    /// The file marked as mother is a man's (one X and a Y): it cannot be your mother.
+    MotherNotFemale,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -297,14 +304,53 @@ pub fn phase(you: &Placed, father: Option<&Aligned>, mother: Option<&Aligned>, y
 /// A file marked as parent that does not look like one makes the separation meaningless.
 pub fn downgrade_unconfirmed(r: &mut PhaseReport) {
     if r.parents_confirmed.iter().any(|(_, ok)| *ok == Some(false)) {
-        r.reasons.push(PhaseReason::ParentNotConfirmed);
-        r.reliability = r.reliability.map(|_| Reliability::Poor);
-        for c in &mut r.chroms {
-            c.reliability = Reliability::Poor;
-            c.reasons.push(PhaseReason::ParentNotConfirmed);
-        }
-        for o in &mut r.origins {
-            o.reliability = Reliability::Poor;
+        downgrade(r, PhaseReason::ParentNotConfirmed);
+    }
+}
+
+/// Everything to "Poor", with the reason, like a file that is not your parent's.
+fn downgrade(r: &mut PhaseReport, reason: PhaseReason) {
+    r.reasons.push(reason);
+    r.reliability = r.reliability.map(|_| Reliability::Poor);
+    for c in &mut r.chroms {
+        c.reliability = Reliability::Poor;
+        c.reasons.push(reason);
+    }
+    for o in &mut r.origins {
+        o.reliability = Reliability::Poor;
+    }
+}
+
+/// Whether the files marked as father and mother fit, by the sex each file shows (its X and
+/// Y, `Genome::sex`): a father's file must be a man's and a mother's a woman's. Returns the
+/// two in the order to use (exchanged when both are the wrong way round) and the reason to
+/// show. Parent and child share the same in both directions, so a file marked the other way
+/// round is seen only by its sex or, with both parents, by the one that is not related.
+pub fn check_roles(father: Option<(usize, Sex)>, mother: Option<(usize, Sex)>) -> (Option<usize>, Option<usize>, Vec<PhaseReason>) {
+    let father_female = father.is_some_and(|f| f.1 == Sex::Female);
+    let mother_male = mother.is_some_and(|m| m.1 == Sex::Male);
+    let (f, m) = (father.map(|x| x.0), mother.map(|x| x.0));
+    if father_female && mother_male {
+        return (m, f, vec![PhaseReason::RolesSwapped]);
+    }
+    let mut reasons = Vec::new();
+    if father_female {
+        reasons.push(PhaseReason::FatherNotMale);
+    }
+    if mother_male {
+        reasons.push(PhaseReason::MotherNotFemale);
+    }
+    (f, m, reasons)
+}
+
+/// Adds the reasons of `check_roles`: a parent of the wrong sex makes the separation
+/// meaningless (as a file that is not your parent's); exchanged files only say so.
+pub fn apply_roles(r: &mut PhaseReport, reasons: &[PhaseReason]) {
+    for &reason in reasons {
+        if reason == PhaseReason::RolesSwapped {
+            r.reasons.push(reason);
+        } else {
+            downgrade(r, reason);
         }
     }
 }
@@ -440,6 +486,27 @@ mod tests {
         assert_eq!(d.alleles[0], Some((0, 2)));
         assert_eq!(d.alleles[1], None);
         assert!(d.report.reasons.contains(&PhaseReason::OneParent));
+    }
+
+    /// The files marked as father and mother, by their sex: exchanged when both are the wrong
+    /// way round, everything "Poor" when only one is.
+    #[test]
+    fn roles_by_sex() {
+        let (f, m, r) = check_roles(Some((0, Sex::Male)), Some((1, Sex::Female)));
+        assert_eq!((f, m, r), (Some(0), Some(1), vec![]));
+        let (f, m, r) = check_roles(Some((0, Sex::Female)), Some((1, Sex::Male)));
+        assert_eq!((f, m, r), (Some(1), Some(0), vec![PhaseReason::RolesSwapped]));
+        // Your daughter's file marked as your father's.
+        let (f, m, r) = check_roles(Some((0, Sex::Female)), None);
+        assert_eq!((f, m, r.clone()), (Some(0), None, vec![PhaseReason::FatherNotMale]));
+        let (_, _, r2) = check_roles(Some((0, Sex::Unknown)), Some((1, Sex::Male)));
+        assert_eq!(r2, vec![PhaseReason::MotherNotFemale]);
+        let mut rep = PhaseReport { reliability: Some(Reliability::Good), ..Default::default() };
+        apply_roles(&mut rep, &r);
+        assert_eq!(rep.reliability, Some(Reliability::Poor));
+        let mut rep = PhaseReport { reliability: Some(Reliability::Good), ..Default::default() };
+        apply_roles(&mut rep, &[PhaseReason::RolesSwapped]);
+        assert_eq!((rep.reliability, rep.reasons), (Some(Reliability::Good), vec![PhaseReason::RolesSwapped]));
     }
 
     #[test]

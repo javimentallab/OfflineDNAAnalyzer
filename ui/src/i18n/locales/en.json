@@ -5047,7 +5047,15 @@
         "many_inconsistencies": "More than 1 % of the positions do not fit (a reading error is about 1 in 1,000).",
         "parent_not_confirmed": "The file marked as parent does not look like your parent's.",
         "few_shared": "Few positions read in both files (different chips).",
-        "male_x": "Your X comes only from your mother: there is nothing to separate on it."
+        "male_x": "Your X comes only from your mother: there is nothing to separate on it.",
+        "roles_swapped": "The files of father and mother were the other way round: they were used exchanged.",
+        "father_not_male": "The file marked as father is a woman's.",
+        "mother_not_female": "The file marked as mother is a man's."
+      },
+      "role_text": {
+        "roles_swapped": "The file marked as father is a woman's and the one marked as mother a man's (by their X and Y chromosomes): each one was used in the role that fits it.",
+        "father_not_male": "The file marked as father is a woman's (two different X chromosomes): it cannot be your father's. Check who is who; the separation is not valid.",
+        "mother_not_female": "The file marked as mother is a man's (a single X and a Y chromosome): it cannot be your mother's. Check who is who; the separation is not valid."
       },
       "oreason": {
         "seen_in_parent": "Seen in a parent: two files read it, which makes a reading error less likely, though a faulty probe can fail alike in the same chip.",

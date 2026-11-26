@@ -573,6 +573,13 @@ function PhaseSummary({ ph, name }: { ph: PhaseReport; name: (id: number) => str
               {t("family.ph.not_parent", { name: name(id) })}
             </p>
           ))}
+        {ph.reasons
+          .filter((r) => r === "roles_swapped" || r === "father_not_male" || r === "mother_not_female")
+          .map((r) => (
+            <p key={r} className={r === "roles_swapped" ? undefined : "text-destructive"}>
+              {t(`family.ph.role_text.${r}`)}
+            </p>
+          ))}
         {ph.reliability && (
           <p className="flex items-center gap-2 text-xs">
             <ReliabilityBadge r={ph.reliability} />

@@ -5047,7 +5047,15 @@
         "many_inconsistencies": "Más del 1 % de las posiciones no encaja (un error de lectura es más o menos 1 de cada 1000).",
         "parent_not_confirmed": "El fichero marcado como padre o madre no parece serlo.",
         "few_shared": "Pocas posiciones leídas en los dos ficheros (chips distintos).",
-        "male_x": "Tu X viene solo de tu madre: en él no hay nada que separar."
+        "male_x": "Tu X viene solo de tu madre: en él no hay nada que separar.",
+        "roles_swapped": "Los ficheros de padre y madre estaban cambiados: se han usado al revés.",
+        "father_not_male": "El fichero marcado como padre es de una mujer.",
+        "mother_not_female": "El fichero marcado como madre es de un hombre."
+      },
+      "role_text": {
+        "roles_swapped": "El fichero marcado como padre es de una mujer y el marcado como madre, de un hombre (por sus cromosomas X e Y): se ha usado cada uno en el papel que le corresponde.",
+        "father_not_male": "El fichero marcado como padre es de una mujer (dos cromosomas X distintos): no puede ser el de tu padre. Comprueba quién es cada uno; la separación no es válida.",
+        "mother_not_female": "El fichero marcado como madre es de un hombre (un solo X y cromosoma Y): no puede ser el de tu madre. Comprueba quién es cada uno; la separación no es válida."
       },
       "oreason": {
         "seen_in_parent": "La tiene uno de tus padres: la leen dos ficheros, lo que hace menos probable un error de lectura, aunque una sonda defectuosa puede fallar igual en el mismo chip.",
