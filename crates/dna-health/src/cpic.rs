@@ -302,19 +302,32 @@ fn file_position(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Lif
 pub(crate) fn read_location_full(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Liftover>, alts: &HashSet<u8>) -> Option<(Vec<u8>, bool, bool)> {
     let by_rsid = loc.rsid.as_deref().and_then(dna_core::parse_rsid).and_then(|rs| g.by_rsid(rs));
     let at = file_position(g, loc, lift);
-    let v = match by_rsid.or_else(|| at.and_then(|(c, p)| g.at(c, p).first())) {
-        Some(v) => v,
-        None => {
-            let (c, p) = at?;
-            let r = loc.reference_here?;
-            // A base the alleles name here (the reference of GRCh38 or one of their variants).
-            let fits = loc.reference == Some(r) || alts.contains(&r);
-            return (fits && c.is_autosome() && g.absent_is_reference(c, p)).then(|| (vec![r, r], false, true));
-        }
+    // The record named by the rsid; otherwise every record at the position (a VCF may list
+    // one per alternative allele): of those whose alleles fit, the first with a variant.
+    let records: Vec<&dna_core::Variant> = match by_rsid {
+        Some(v) => vec![v],
+        None => at.map(|(c, p)| g.at(c, p).iter().collect()).unwrap_or_default(),
     };
+    if records.is_empty() {
+        let (c, p) = at?;
+        let r = loc.reference_here?;
+        // A base the alleles name here (the reference of GRCh38 or one of their variants).
+        let fits = loc.reference == Some(r) || alts.contains(&r);
+        return (fits && c.is_autosome() && g.absent_is_reference(c, p)).then(|| (vec![r, r], false, true));
+    }
+    let fitting: Vec<(Vec<u8>, bool, bool)> = records.into_iter().filter_map(|v| fitting_bases(v, loc, alts)).collect();
+    let variant = fitting.iter().position(|(b, ..)| b.iter().any(|x| Some(*x) != loc.reference));
+    fitting.into_iter().nth(variant.unwrap_or(0))
+}
+
+/// The two bases of a record at a location, on the plus strand, when they are the
+/// location's (its reference or the alleles' variants), with whether deduced. A single base
+/// of the mitochondria (MT-RNR1) is its only copy, written as two.
+fn fitting_bases(v: &dna_core::Variant, loc: &Location, alts: &HashSet<u8>) -> Option<(Vec<u8>, bool, bool)> {
     let imputed = v.imputed.is_some();
     let bases: Vec<u8> = match &v.genotype {
         Genotype::Diploid(a, b) => vec![base(a)?, base(b)?],
+        Genotype::Haploid(a) if v.chrom == Chrom::MT => vec![base(a)?, base(a)?],
         _ => return None,
     };
     let reference = loc.reference?;
@@ -1122,6 +1135,22 @@ mod tests {
         assert_eq!(c.diplotype.as_deref(), Some("*1/*2"));
         assert!(c.notes.contains(&CallNote::Imputed));
         assert_eq!((c.reading, c.reliability, c.source_level), (Reliability::Poor, Some(Reliability::Poor), Some(Reliability::Good)));
+    }
+
+    /// A VCF with two records at one position (one per alternative allele): the one whose
+    /// alleles fit; a mitochondrial base is its only copy.
+    #[test]
+    fn records_that_fit_and_the_mitochondria() {
+        let vcf = "##fileformat=VCFv4.2\n##contig=<ID=chr10,length=133797422>\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS\n\
+chr10\t94781859\t.\tG\tC\t50\tPASS\t.\tGT\t0/0\n\
+chr10\t94781859\t.\tG\tA\t50\tPASS\t.\tGT\t0/1\n\
+chrM\t1555\trs267606617\tA\tG\t50\tPASS\t.\tGT\t1\n";
+        let mut g = Genome::from_parsed(read_text(Cursor::new(vcf.as_bytes().to_vec())).unwrap());
+        g.build = Build::GRCh38;
+        let loc = Location { rsid: None, chrom: Chrom::autosome(10), pos: 94781859, reference: Some(b'G'), reference_here: Some(b'G') };
+        assert_eq!(read_location_full(&g, &loc, None, &HashSet::from([b'A'])), Some((vec![b'G', b'A'], false, false)));
+        let mt = Location { rsid: Some("rs267606617".into()), chrom: Some(Chrom::MT), pos: 1555, reference: Some(b'A'), reference_here: Some(b'A') };
+        assert_eq!(read_location_full(&g, &mt, None, &HashSet::from([b'G'])), Some((vec![b'G', b'G'], false, false)));
     }
 
     #[test]
