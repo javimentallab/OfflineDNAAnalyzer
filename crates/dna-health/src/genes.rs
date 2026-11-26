@@ -63,10 +63,10 @@ fn entry<'a>(genes: &'a mut BTreeMap<String, GeneInfo>, g: &str) -> &'a mut Gene
 }
 
 fn add_orpha(gi: &mut GeneInfo, code: Option<&String>, name: Option<&String>) {
-    if let (Some(c), Some(n)) = (code, name) {
-        if !gi.orphanet.iter().any(|o| &o.code == c) {
-            gi.orphanet.push(OrphaDisease { code: c.clone(), name: n.clone() });
-        }
+    if let (Some(c), Some(n)) = (code, name)
+        && !gi.orphanet.iter().any(|o| &o.code == c)
+    {
+        gi.orphanet.push(OrphaDisease { code: c.clone(), name: n.clone() });
     }
 }
 
@@ -159,11 +159,11 @@ pub fn gene_infos(
         }
     }
     // Where each gene is.
-    if let Some(conn) = store.open(&format!("genes_{suffix}")).ok().flatten() {
-        if let Ok(idx) = dna_db::genes::GeneIndex::load(&conn) {
-            for gi in genes.values_mut() {
-                gi.location = idx.locate(&gi.symbol).map(|(c, s, e)| (chrom_name(c), s, e));
-            }
+    if let Some(conn) = store.open(&format!("genes_{suffix}")).ok().flatten()
+        && let Ok(idx) = dna_db::genes::GeneIndex::load(&conn)
+    {
+        for gi in genes.values_mut() {
+            gi.location = idx.locate(&gi.symbol).map(|(c, s, e)| (chrom_name(c), s, e));
         }
     }
     // Population frequencies of every variant listed (GRCh37 tables).

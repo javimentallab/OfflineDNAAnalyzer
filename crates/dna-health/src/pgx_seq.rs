@@ -310,7 +310,7 @@ fn call_hla(file: &AlignmentFile, hla_conn: &rusqlite::Connection, cpic: Option<
         for t in hla_targets(&results, &c.gene) {
             let want = format!("{gene_prefix}{}", t.trim_start_matches('*'));
             let exact = c.alleles.iter().any(|a| a.name == want);
-            let shared = c.alleles.iter().any(|a| a.also.iter().any(|x| *x == want));
+            let shared = c.alleles.iter().any(|a| a.also.contains(&want));
             let word = if exact || shared { "positive" } else { "negative" };
             lookups.push(format!("{t} {word}"));
             shown.push(format!("{t} {word}{}", if !exact && shared { " (?)" } else { "" }));

@@ -111,10 +111,10 @@ fn parse(label: &str, gene: &str) -> Cond {
     let rest = l.strip_prefix(gene).unwrap_or(l).trim();
     let rest = if gene == "DPYD" { rest.strip_prefix("DPD").unwrap_or(rest).trim() } else { rest };
     let rl = rest.to_lowercase();
-    if let Some(x) = rl.strip_prefix("activity score").or_else(|| rl.strip_prefix("as")) {
-        if let Ok(v) = x.trim().parse::<f64>() {
-            return Cond::Activity(v);
-        }
+    if let Some(x) = rl.strip_prefix("activity score").or_else(|| rl.strip_prefix("as"))
+        && let Ok(v) = x.trim().parse::<f64>()
+    {
+        return Cond::Activity(v);
     }
     for class in ["PM", "IM", "UM", "NM"] {
         if rest.starts_with(class) {
@@ -202,8 +202,8 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
         })
         .unwrap_or_default();
     let mut rows: HashMap<String, Vec<Row>> = HashMap::new();
-    if let Ok(mut st) = c.prepare("SELECT guideline, label, drug, description, recommendation, alt_header, alt_recommendation, evidence, relevance FROM row") {
-        if let Ok(it) = st.query_map([], |r| {
+    if let Ok(mut st) = c.prepare("SELECT guideline, label, drug, description, recommendation, alt_header, alt_recommendation, evidence, relevance FROM row")
+        && let Ok(it) = st.query_map([], |r| {
             let s = |i: usize| r.get::<_, Option<String>>(i).map(|x| x.unwrap_or_default());
             Ok((
                 r.get::<_, String>(0)?,
@@ -214,7 +214,6 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
                 rows.entry(id).or_default().push(row);
             }
         }
-    }
     let mut findings = Vec::new();
     let mut no_change = BTreeSet::new();
     let mut unreadable = BTreeSet::new();
@@ -258,7 +257,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
                         _ => return None,
                     };
                     let rel = if v.imputed.is_some() { Reliability::Poor } else { Reliability::Good };
-                    (sorted(&mine) == sorted(want)).then(|| (mine, rel, true))
+                    (sorted(&mine) == sorted(want)).then_some((mine, rel, true))
                 }),
             };
             if let Some((yours, rel, specific)) = hit {

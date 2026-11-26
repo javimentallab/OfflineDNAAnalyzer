@@ -356,10 +356,10 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
         let gene_of_def: HashMap<i64, String> = defs.iter().filter_map(|d| Some((i(d, "id")?, s(d, "genesymbol")?))).collect();
         let mut chrom_of_loc: HashMap<i64, Chrom> = HashMap::new();
         for v in &alv {
-            if let (Some(d), Some(l)) = (i(v, "alleledefinitionid"), i(v, "locationid")) {
-                if let Some(c) = gene_of_def.get(&d).and_then(|gs| chr_of_gene.get(gs)) {
-                    chrom_of_loc.insert(l, *c);
-                }
+            if let (Some(d), Some(l)) = (i(v, "alleledefinitionid"), i(v, "locationid"))
+                && let Some(c) = gene_of_def.get(&d).and_then(|gs| chr_of_gene.get(gs))
+            {
+                chrom_of_loc.insert(l, *c);
             }
         }
         let positions: Vec<(u8, u32)> = locs
@@ -669,7 +669,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
                 break;
             };
             let want = want.as_str().map(str::to_string).unwrap_or_else(|| want.to_string());
-            if call.lookup_value.as_deref() != Some(want.as_str()) && !call.lookup_values.iter().any(|v| *v == want) {
+            if call.lookup_value.as_deref() != Some(want.as_str()) && !call.lookup_values.contains(&want) {
                 ok = false;
                 break;
             }
@@ -735,10 +735,10 @@ fn grch37_references(store: &Store, positions: &[(u8, u32)]) -> HashMap<(u8, u32
         if let Ok(mut st) = c.prepare("SELECT ref FROM variant WHERE chrom = ?1 AND pos = ?2 AND length(ref) = 1 AND lifted_from IS NULL") {
             for &(chrom, pos) in &wanted {
                 let found: Vec<String> = st.query_map(rusqlite::params![chrom, pos], |r| r.get::<_, String>(0)).map(|rows| rows.filter_map(Result::ok).collect()).unwrap_or_default();
-                if let Some(b) = found.first().and_then(|x| x.bytes().next()) {
-                    if found.iter().all(|x| x.bytes().next() == Some(b)) {
-                        cv.insert((chrom, pos), b.to_ascii_uppercase());
-                    }
+                if let Some(b) = found.first().and_then(|x| x.bytes().next())
+                    && found.iter().all(|x| x.bytes().next() == Some(b))
+                {
+                    cv.insert((chrom, pos), b.to_ascii_uppercase());
                 }
             }
         }

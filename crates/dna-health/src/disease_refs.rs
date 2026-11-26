@@ -184,11 +184,11 @@ fn codes_of(name: &ConditionName, orpha: Option<&Connection>) -> (Vec<String>, b
     // OMIM disease under it.
     if let Some(o) = orpha {
         for m in &mondo {
-            if let Ok(mut st) = o.prepare_cached("SELECT code FROM xref WHERE ref=?1") {
-                if let Ok(rows) = st.query_map(params![m], |r| r.get::<_, String>(0)) {
-                    for c in rows.flatten() {
-                        push(format!("ORPHA:{c}"));
-                    }
+            if let Ok(mut st) = o.prepare_cached("SELECT code FROM xref WHERE ref=?1")
+                && let Ok(rows) = st.query_map(params![m], |r| r.get::<_, String>(0))
+            {
+                for c in rows.flatten() {
+                    push(format!("ORPHA:{c}"));
                 }
             }
         }

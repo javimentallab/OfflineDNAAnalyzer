@@ -106,6 +106,7 @@ pub enum Reason {
 ///   (CYP2D7): the best known cases in clinical sequencing (Mandelker D et al., Genet Med
 ///   2016;18:1282-1289; for PMS2, Vaughn CP et al., Hum Mutat 2010;31:588-593; for STRC,
 ///   Mandelker D et al., J Mol Diagn 2014;16:639-647).
+///
 /// Genes where only a few exons are alike (PKD1, VWF, CHEK2…) are left out: the warning
 /// would fall on many variants that are read well.
 pub const PSEUDOGENE_GENES: &[(&str, &str)] = &[

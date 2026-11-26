@@ -180,16 +180,16 @@ pub fn annotate(
     let base = lang.split('-').next().unwrap_or(lang);
     let tr_id = format!("hpo_{base}");
     let mut translation = None;
-    if base != "en" && store.is_current(&tr_id) {
-        if let Some(tc) = store.open(&tr_id)? {
-            let mut st = tc.prepare("SELECT name FROM label WHERE id=?1")?;
-            for (id, t) in terms.iter_mut() {
-                if let Some(local) = st.query_map(params![id], |r| r.get::<_, String>(0))?.flatten().next() {
-                    t.en = Some(std::mem::replace(&mut t.name, local));
-                }
+    if base != "en" && store.is_current(&tr_id)
+        && let Some(tc) = store.open(&tr_id)?
+    {
+        let mut st = tc.prepare("SELECT name FROM label WHERE id=?1")?;
+        for (id, t) in terms.iter_mut() {
+            if let Some(local) = st.query_map(params![id], |r| r.get::<_, String>(0))?.flatten().next() {
+                t.en = Some(std::mem::replace(&mut t.name, local));
             }
-            translation = Some(tr_id);
         }
+        translation = Some(tr_id);
     }
     let release = conn.query_row("SELECT value FROM meta WHERE key='annotations_version'", [], |r| r.get::<_, String>(0)).ok().filter(|v| !v.is_empty());
     Ok(HpoReport { release, translation, terms, genes: out })

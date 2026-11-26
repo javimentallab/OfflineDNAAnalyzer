@@ -243,10 +243,10 @@ pub(crate) fn call(
     let (pheno, consultation) = phenotype(&best);
     let mut alternatives: Vec<String> = vec![];
     for (p, _) in pairs.iter().skip(1) {
-        if let Some(x) = phenotype(p).0 {
-            if Some(&x) != pheno.as_ref() && !alternatives.contains(&x) {
-                alternatives.push(x);
-            }
+        if let Some(x) = phenotype(p).0
+            && Some(&x) != pheno.as_ref() && !alternatives.contains(&x)
+        {
+            alternatives.push(x);
         }
     }
     let mut notes = vec![CallNote::OwnPanel];

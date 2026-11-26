@@ -89,7 +89,7 @@ pub fn annotate(conn: &Connection, genes: &[String], diseases: &[ResultDisease])
             continue;
         }
         // Your diseases first, then the others by name.
-        conditions.sort_by(|a, b| (a.matches.is_none(), a.summary.name.to_lowercase()).cmp(&(b.matches.is_none(), b.summary.name.to_lowercase())));
+        conditions.sort_by_key(|a| (a.matches.is_none(), a.summary.name.to_lowercase()));
         let reliability = conditions.iter().map(|c| c.reliability).fold(None, best_known);
         out.push(MedlineGene { symbol: g.clone(), summary, conditions, reliability });
     }
