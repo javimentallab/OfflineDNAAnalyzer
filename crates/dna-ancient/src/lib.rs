@@ -16,6 +16,7 @@
 pub mod calls;
 pub mod countries;
 pub mod eras;
+pub mod leave_out;
 pub mod models;
 pub mod peoples;
 pub mod periods;

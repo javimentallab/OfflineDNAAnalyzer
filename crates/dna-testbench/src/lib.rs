@@ -12,6 +12,7 @@
 //!
 //! Todo lo descargado y generado queda en `testdata/public/testbench/`, fuera del git.
 
+pub mod accuracy;
 pub mod checks;
 pub mod formats;
 pub mod i18n;

@@ -11,7 +11,7 @@
 //! apartados y guarda los resultados en `testdata/public/testbench/out/`; `report` escribe
 //! `testdata/testbench/INFORME.md` con lo guardado.
 
-use dna_testbench::{formats, paths, people, prepare, report};
+use dna_testbench::{accuracy, formats, paths, people, prepare, report};
 use std::time::Instant;
 
 fn arg_list(args: &[String], name: &str) -> Option<Vec<String>> {
@@ -89,6 +89,25 @@ fn main() {
                     std::fs::write(formats::path(&p.sample, f), formats::render(p, f, &rows, Some(&chain))).unwrap();
                 }
                 eprintln!("{}", p.sample);
+            }
+        }
+        Some("accuracy") => {
+            let Some(store) = paths::store_view() else {
+                eprintln!("no hay bases instaladas");
+                std::process::exit(1);
+            };
+            let rest = &args[1..];
+            let r = match rest.first().map(String::as_str) {
+                Some("ancestry") => accuracy::ancestry::run(&store, rest),
+                Some("ancestry-formats") => accuracy::ancestry::run_formats(&store, rest),
+                Some("ancient") => accuracy::ancient::run(&store, rest),
+                Some("archaic") => accuracy::archaic::run(&store, rest),
+                Some("haplo") => accuracy::haplo::run(&store, rest),
+                _ => Err(std::io::Error::other("uso: accuracy ancestry | ancestry-formats | ancient | archaic | haplo")),
+            };
+            if let Err(e) = r {
+                eprintln!("error: {e}");
+                std::process::exit(1);
             }
         }
         Some("report") => match report::write_report() {

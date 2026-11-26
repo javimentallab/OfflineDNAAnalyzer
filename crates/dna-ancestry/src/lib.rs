@@ -30,6 +30,7 @@ pub mod admix;
 pub mod calibrate;
 pub mod ebc;
 pub mod ho;
+pub mod leave_out;
 pub mod refs;
 
 use dna_core::{Allele, Build, Chrom, Genome, Genotype, Sex};
