@@ -295,7 +295,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setAnalysisErrors((e) => ({ ...e, [section]: undefined }));
     // The previous result stays on screen while the section is analysed again, and stays if the
     // new analysis fails or is cancelled: it is replaced only by the new one (with its mode).
-    if (imputed && section !== "haplogroups") setImputing((p) => p ?? { done: 0, total: 22 });
+    // The imputation progress appears with its first event: with the imputation already done
+    // for this file none comes, and a bar at 0 with a "Cancel" that does nothing would show.
     const run: Record<Section, () => Promise<unknown>> = {
       health: () => api.analyseHealth(lang, imputed),
       drugs: () => api.analyseDrugs(lang, imputed),
@@ -375,9 +376,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return outcome;
   }, []);
 
-  // Progress of the imputation, shared by every analysis that waits for it.
+  // Progress of the imputation, shared by every analysis that waits for it (none waits for
+  // one that goes on for a file no longer open).
   React.useEffect(() => {
-    const un = api.onImputeProgress((p) => setImputing(p));
+    const un = api.onImputeProgress((p) => {
+      // Once every chromosome is done there is nothing left to cancel: the analysis goes on.
+      if (Object.values(runningRef.current).includes("imputed")) setImputing(p.done < p.total ? p : null);
+    });
     return () => {
       void un.then((f) => f());
     };
