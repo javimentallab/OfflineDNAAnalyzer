@@ -1,13 +1,30 @@
 import * as React from "react";
 import i18n from "i18next";
-import { api, isUiError, REPORT_VERSION, type BaseProgress, type BaseView, type DrugsReport, type ExtrasReport, type HealthReport, type Latest, type Opened, type Settings } from "@/lib/api";
-import type { PolygenicReport } from "@/lib/api";
+import {
+  api,
+  isUiError,
+  REPORT_VERSION,
+  type AncestryReport,
+  type AncientReport,
+  type ArchaicReport,
+  type BaseProgress,
+  type BaseView,
+  type DrugsReport,
+  type ExtrasReport,
+  type HaploReport,
+  type HealthReport,
+  type HistoryReport,
+  type Latest,
+  type Opened,
+  type PolygenicReport,
+  type Settings,
+  type TraitsReport,
+} from "@/lib/api";
 import { compareReports, type SectionChanges } from "@/lib/changes";
 import { familyApi, type FamilyFile, type FamilyReport } from "@/lib/familyApi";
 
 export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
 export type Section = "health" | "drugs" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
-import type { AncestryReport, AncientReport, ArchaicReport, HaploReport, HistoryReport, TraitsReport } from "@/lib/api";
 
 export type Mode = "normal" | "imputed";
 
@@ -66,8 +83,8 @@ interface AppState {
   regionChoice: RegionChoiceState | null;
   setRegionChoice: (c: RegionChoiceState | null) => void;
   /// Kind of analysis wanted on the Health page.
-  healthMode: "normal" | "imputed";
-  setHealthMode: (m: "normal" | "imputed") => void;
+  healthMode: Mode;
+  setHealthMode: (m: Mode) => void;
   /// Delete the kept analysis and the results on screen; the file stays open.
   forgetAnalysis: () => Promise<void>;
   /// Analyses run here, not in the pages: several at once, and they go on while the
@@ -138,7 +155,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [ancestryMode, setAncestryMode] = React.useState<Mode>("normal");
   const [history, setHistory] = React.useState<HistoryReport | null>(null);
   const [regionChoice, setRegionChoice] = React.useState<RegionChoiceState | null>(null);
-  const [healthMode, setHealthMode] = React.useState<"normal" | "imputed">("normal");
+  const [healthMode, setHealthMode] = React.useState<Mode>("normal");
   const [running, setRunning] = React.useState<Partial<Record<Section, Mode>>>({});
   const [waitingAncestry, setWaitingAncestry] = React.useState<Partial<Record<Section, true>>>({});
   const [analysisErrors, setAnalysisErrors] = React.useState<Partial<Record<Section, AnalysisError>>>({});
@@ -221,8 +238,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setChecking(false);
     }
   }, []);
-  const setOpened = React.useCallback((o: Opened | null) => {
-    setOpenedRaw(o);
+  // The results on screen go, both when another file is opened and when the kept analysis is
+  // deleted (every setter used here is stable).
+  const clearResults = () => {
     setHealth(null);
     setDrugs(null);
     setPolygenic(null);
@@ -235,13 +253,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setHistory(null);
     setRegionChoice(null);
     setHealthMode("normal");
-    setAnalysisErrors({});
     setExtras(null);
+    setFamily(null);
+    setChanges({});
+  };
+  const setOpened = React.useCallback((o: Opened | null) => {
+    setOpenedRaw(o);
+    clearResults();
+    setAnalysisErrors({});
     setExtrasMode("normal");
     setRelative(null);
-    setChanges({});
     // The other people's files stay loaded for the next file; closing it forgets them too.
-    setFamily(null);
     setFamilyMode("normal");
     if (!o) setFamilyFiles([]);
   }, []);
@@ -417,7 +439,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       window.clearInterval(timer);
       void un.then((f) => f());
     };
-  }, [reloadBases, checkUpdates]);
+  }, [reloadBases]);
 
   // Keep the analysis on disk while the person wants it, a moment after each change.
   React.useEffect(() => {
@@ -431,21 +453,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const forgetAnalysis = React.useCallback(async () => {
     await api.clearAnalysis();
-    setHealth(null);
-    setDrugs(null);
-    setPolygenic(null);
-    setArchaic(null);
-    setTraits(null);
-    setHaplogroups(null);
-    setAncient(null);
-    setAncestry(null);
-    setAncestryMode("normal");
-    setHistory(null);
-    setRegionChoice(null);
-    setHealthMode("normal");
-    setExtras(null);
-    setFamily(null);
-    setChanges({});
+    clearResults();
   }, []);
 
   const value: AppState = {
