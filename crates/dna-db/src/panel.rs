@@ -105,6 +105,12 @@ pub fn import_chromosome(src: &Path, dir: &Path, progress: &mut dyn FnMut(u64), 
             }
             i += 1;
         }
+        // A line with fewer genotypes than people (a cut or damaged file) would shift every
+        // haplotype after it.
+        if h < nh {
+            err = Some(ImportError::Format("1000 Genomes genotypes"));
+            return false;
+        }
         sites.push(Site { pos, reference: rc, alt: ac, af });
         block.extend_from_slice(&bits);
         if sites.len().is_multiple_of(BLOCK)
@@ -250,5 +256,18 @@ mod tests {
         assert_eq!(b0, vec![false, true, true, true]);
         let b1: Vec<bool> = (0..4).map(|h| bit(p.site_bits(1).unwrap(), h)).collect();
         assert_eq!(b1, vec![true, false, false, false]);
+    }
+
+    #[test]
+    fn line_with_missing_genotypes_is_an_error() {
+        let dir = tempfile::tempdir().unwrap();
+        let src = dir.path().join("c.vcf.gz");
+        let text = "##fileformat=VCFv4.1\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tA\tB\n\
+22\t200\t.\tC\tT\t100\tPASS\tAF=0.5\tGT\t0|1\t1|1\n\
+22\t300\t.\tC\tT\t100\tPASS\tAF=0.5\tGT\t0|1\n";
+        let mut e = flate2::write::GzEncoder::new(File::create(&src).unwrap(), flate2::Compression::fast());
+        e.write_all(text.as_bytes()).unwrap();
+        e.finish().unwrap();
+        assert!(matches!(import_chromosome(&src, dir.path(), &mut |_| {}, &|| false), Err(ImportError::Format(_))));
     }
 }
