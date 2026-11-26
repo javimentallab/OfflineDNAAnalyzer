@@ -59,7 +59,7 @@ pub fn purity_one_strand(seq: &[u8], motif: &[u8]) -> f64 {
 }
 
 fn mismatches(a: &[u8], b: &[u8]) -> u32 {
-    a.iter().zip(b).filter(|(x, y)| x.to_ascii_uppercase() != y.to_ascii_uppercase()).count() as u32
+    a.iter().zip(b).filter(|(x, y)| !x.eq_ignore_ascii_case(y)).count() as u32
 }
 
 /// The only place where `anchor` is found with the fewest mismatches (at most

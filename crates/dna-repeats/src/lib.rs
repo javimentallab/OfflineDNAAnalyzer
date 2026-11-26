@@ -289,7 +289,7 @@ pub fn analyse(file: &AlignmentFile, sex: Sex, progress: &dyn Fn(usize, usize), 
             not_read.push(nr("no_reads"));
             continue;
         }
-        let ploidy = if chrom == Chrom::X && sex == Sex::Male { 1 } else if chrom == Chrom::Y { 1 } else { 2 };
+        let ploidy = if (chrom == Chrom::X && sex == Sex::Male) || chrom == Chrom::Y { 1 } else { 2 };
         let c = genotype::call(&lr, locus.motif_len(), ploidy, ls.spanning_overhead(), ls.ref_len, locus.is_codon_repeat());
         if c.alleles.is_empty() {
             // Nothing to measure with: too few reads, or reads too short for this repeat.
