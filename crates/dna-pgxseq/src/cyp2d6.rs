@@ -595,13 +595,6 @@ fn interpret(defs: &[StarDef], plan: &Plan, acc: &Acc, total: f64, baseline: f64
     hybrid_names.extend(std::iter::repeat_n("*36".to_string(), n36 as usize));
     hybrid_names.extend(std::iter::repeat_n("*68".to_string(), n68 as usize));
     hybrid_names.extend(std::iter::repeat_n("*13".to_string(), n13 as usize));
-    let subtract = |obs: &mut HashMap<VKey, i32>, vars: &[VKey], times: i32| {
-        for v in vars {
-            if let Some(x) = obs.get_mut(v) {
-                *x = (*x - times).max(0);
-            }
-        }
-    };
     let mut base_obs = obs.clone();
     if n36 > 0 {
         // The conversion of a *36 may reach into the stretch before exon 9: sites of the body that
@@ -615,27 +608,7 @@ fn interpret(defs: &[StarDef], plan: &Plan, acc: &Acc, total: f64, baseline: f64
             }
         }
     }
-    let mut hybrid_vars = def_vars("*36");
-    if n68 > 0 && n36 == 0 {
-        hybrid_vars = def_vars("*36");
-    }
-    let mut options: Vec<HashMap<VKey, i32>> = vec![];
-    if n36 + n68 > 0 {
-        let mut without = base_obs.clone();
-        subtract(&mut without, &hybrid_vars, n36 + n68);
-        let mut with = base_obs.clone();
-        let mut backbone = hybrid_vars.clone();
-        for v in def_vars("*10") {
-            if !backbone.contains(&v) {
-                backbone.push(v);
-            }
-        }
-        subtract(&mut with, &backbone, n36 + n68);
-        options.push(with);
-        options.push(without);
-    } else {
-        options.push(base_obs);
-    }
+    let options = hybrid_options(&base_obs, &def_vars("*36"), &def_vars("*68"), &def_vars("*10"), n36, n68);
     let k_slots = (n_full + n13) as usize;
     let mut best: Option<Search> = None;
     for o in options {
@@ -685,6 +658,32 @@ fn interpret(defs: &[StarDef], plan: &Plan, acc: &Acc, total: f64, baseline: f64
 }
 
 /// The copies of each kind of gene that fit the share of CYP2D6 in the three stretches best:
+/// What the alleles of the full copies have to explain, once the hybrids take their own
+/// variants: a *36 those of *36 (and, as a second try, also those of the *10 it nearly always
+/// sits on), a *68 those of *68. The options to try, the *36 on a *10 first.
+fn hybrid_options(obs: &HashMap<VKey, i32>, v36: &[VKey], v68: &[VKey], v10: &[VKey], n36: i32, n68: i32) -> Vec<HashMap<VKey, i32>> {
+    let subtract = |obs: &mut HashMap<VKey, i32>, vars: &[VKey], times: i32| {
+        for v in vars {
+            if let Some(x) = obs.get_mut(v) {
+                *x = (*x - times).max(0);
+            }
+        }
+    };
+    if n36 + n68 == 0 {
+        return vec![obs.clone()];
+    }
+    let mut without = obs.clone();
+    subtract(&mut without, v36, n36);
+    subtract(&mut without, v68, n68);
+    if n36 == 0 {
+        return vec![without];
+    }
+    let mut with = without.clone();
+    let extra: Vec<VKey> = v10.iter().filter(|v| !v36.contains(v)).copied().collect();
+    subtract(&mut with, &extra, n36);
+    vec![with, without]
+}
+
 /// `(full genes, *36-like, *68-like, *13-like)`. A full gene is CYP2D6 from end to end; a *36
 /// has CYP2D7 at exon 9; a *68 has CYP2D7 after intron 1; a *13 has CYP2D7 before its
 /// breakpoint and sits in the place of a CYP2D7. Copies of CYP2D6 with a 5' end are `slots`.
@@ -844,6 +843,19 @@ pub fn format_diplotype(copies: &[String]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A *68 takes its own variants, not those of *36.
+    #[test]
+    fn each_hybrid_takes_its_own_variants() {
+        let (a, b, c) = (VKey::Snv(0, b'T'), VKey::Snv(1, b'A'), VKey::Snv(2, b'G'));
+        let obs = HashMap::from([(a, 1), (b, 1), (c, 1)]);
+        // *36: a; *68: b; *10: a and c.
+        let only68 = hybrid_options(&obs, &[a], &[b], &[a, c], 0, 1);
+        assert_eq!(only68, vec![HashMap::from([(a, 1), (b, 0), (c, 1)])]);
+        let only36 = hybrid_options(&obs, &[a], &[b], &[a, c], 1, 0);
+        assert_eq!(only36, vec![HashMap::from([(a, 0), (b, 1), (c, 0)]), HashMap::from([(a, 0), (b, 1), (c, 1)])]);
+        assert_eq!(hybrid_options(&obs, &[a], &[b], &[a, c], 0, 0), vec![obs.clone()]);
+    }
 
     #[test]
     fn the_table_is_read() {
