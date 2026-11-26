@@ -4,11 +4,12 @@
 //!
 //! - chip: un 23andMe (GRCh37) con las posiciones del chip del banco que caen en esos genes; donde
 //!   la fase 3 no tiene variante se escribe la referencia (lo que lee un chip en casi todo el
-//!   mundo), como hace `prepare`.
+//!   mundo), salvo dentro de una deleción que lleva la persona (con las dos copias borradas,
+//!   sin lectura). Cuántas, en `files.json` y en lo que escribe al acabar cada cromosoma.
 //! - completo: un VCF GRCh37 con todos los registros de la fase 3 en esos genes (con las
 //!   inserciones y deleciones) y, en las posiciones de las tablas de CPIC que la fase 3 no tiene,
-//!   la referencia (lo que diría una secuenciación que las lee). Es la cota de arriba con estos
-//!   datos.
+//!   la referencia (lo que diría una secuenciación que las lee), salvo dentro de una deleción que
+//!   lleva la persona. Es la cota de arriba con estos datos.
 //!
 //! `accuracy getrm-files --samples lista.txt` (una muestra por línea) escribe los ficheros en
 //! `accuracy/getrm/files/` y las listas `getrm_chip.tsv` y `getrm_full.tsv` para
@@ -144,6 +145,30 @@ fn letters(gt: &str, alleles: &[&str]) -> String {
     s
 }
 
+/// El tramo `[desde, hasta]` que borran los alelos de deleción de un registro que lleva la
+/// persona (`gt`), y cuántas copias lleva: las de secuencia (`ACGT` → `A` borra las tres
+/// siguientes) y las estructurales `<CN0>` y `<DEL…>` (hasta su `END`).
+fn deletion(pos: u32, reference: &str, alts: &[&str], info: &str, gt: &str) -> Option<(u32, u32, usize)> {
+    let end_sv = info.split(';').find_map(|f| f.strip_prefix("END=")).and_then(|v| v.parse::<u32>().ok());
+    let mut span: Option<(u32, u32)> = None;
+    let mut copies = 0;
+    for a in gt.split(['|', '/']) {
+        let Some(alt) = a.parse::<usize>().ok().and_then(|i| i.checked_sub(1)).and_then(|j| alts.get(j)) else { continue };
+        let s = if alt.starts_with('<') {
+            (*alt == "<CN0>" || alt.starts_with("<DEL")).then_some(end_sv.map(|e| (pos + 1, e))).flatten()
+        } else if alt.len() < reference.len() {
+            Some((pos + alt.len() as u32, pos + reference.len() as u32 - 1))
+        } else {
+            None
+        };
+        if let Some((x, y)) = s {
+            copies += 1;
+            span = Some(span.map_or((x, y), |(a, b)| (a.min(x), b.max(y))));
+        }
+    }
+    span.map(|(a, b)| (a, b, copies))
+}
+
 /// `accuracy getrm-files --samples lista.txt`
 pub fn run(store: &Store, args: &[String]) -> std::io::Result<()> {
     let list = opt(args, "--samples").ok_or_else(|| std::io::Error::other("falta --samples"))?;
@@ -200,6 +225,8 @@ pub fn run(store: &Store, args: &[String]) -> std::io::Result<()> {
         // pos -> (id, ref, alts, gts por persona) de los registros de una base.
         let mut seen: HashSet<u32> = HashSet::new();
         let mut snv: HashMap<u32, (String, String, Vec<String>)> = HashMap::new();
+        // Por persona: los tramos que borran las deleciones que lleva (con sus copias).
+        let mut dels: Vec<Vec<(u32, u32, usize)>> = vec![Vec::new(); people.len()];
         let mut records = 0usize;
         {
             for l in cached_lines {
@@ -216,6 +243,7 @@ pub fn run(store: &Store, args: &[String]) -> std::io::Result<()> {
                     if seq_alts {
                         vcf_lines[k].push(format!("{chrom}\t{}\t{}\t{}\t{}\t.\tPASS\t.\tGT\t{}", f[1], f[2], f[3], f[4], gt.replace('|', "/")));
                     }
+                    dels[k].extend(deletion(pos, f[3], &alts, f.get(7).copied().unwrap_or(""), gt));
                 }
                 if is_snv {
                     let all: Vec<&str> = std::iter::once(f[3]).chain(alts.iter().copied()).collect();
@@ -224,29 +252,59 @@ pub fn run(store: &Store, args: &[String]) -> std::io::Result<()> {
                 }
             }
         }
-        // Posiciones de CPIC sin registro en la fase 3: la referencia.
+        // Copias borradas de la posición `p` en la persona `k`.
+        let deleted = |k: usize, p: u32| dels[k].iter().filter(|d| p >= d.0 && p <= d.1).map(|d| d.2).sum::<usize>();
+        // Posiciones de CPIC sin registro en la fase 3: la referencia, salvo dentro de una
+        // deleción que lleva la persona (ahí no se escribe nada: no es la referencia).
         let mut filled = 0usize;
+        let mut cpic_in_del = 0usize;
         for (&(c, p), (rs, rf, alt)) in &cpic {
             if c == chrom && in_regions(c, p) && !seen.contains(&p) {
                 filled += 1;
-                for v in vcf_lines.iter_mut() {
+                for (k, v) in vcf_lines.iter_mut().enumerate() {
+                    if deleted(k, p) > 0 {
+                        cpic_in_del += 1;
+                        continue;
+                    }
                     v.push(format!("{chrom}\t{p}\t{rs}\t{rf}\t{alt}\t.\tPASS\t.\tGT\t0/0"));
                 }
             }
         }
-        let mut chip_n = 0usize;
+        // Chip: el genotipo de la fase 3; sin registro, la referencia (lo que lee un chip en
+        // casi todo el mundo), salvo dentro de una deleción: con una copia borrada el chip lee
+        // la otra (la referencia, como homocigoto); con las dos, nada.
+        let (mut chip_n, mut chip_as_ref, mut chip_in_del, mut chip_no_call) = (0usize, 0usize, 0usize, 0usize);
         for r in chip.iter().filter(|r| r.chrom == chrom && in_regions(r.chrom, r.pos)) {
             chip_n += 1;
+            let record = snv.get(&r.pos).filter(|(_, rf, _)| rf.starts_with(r.reference));
+            chip_as_ref += record.is_none() as usize;
             for (k, rows) in chip_rows.iter_mut().enumerate() {
-                let gt = match snv.get(&r.pos) {
-                    Some((_, rf, gts)) if rf.starts_with(r.reference) && !gts[k].is_empty() => gts[k].clone(),
-                    _ => format!("{0}{0}", r.reference),
+                let gt = match record {
+                    // Vacío: la fase 3 no da ese genotipo (sin lectura).
+                    Some((_, _, gts)) => gts[k].clone(),
+                    None => match deleted(k, r.pos) {
+                        0 => format!("{0}{0}", r.reference),
+                        1 => {
+                            chip_in_del += 1;
+                            format!("{0}{0}", r.reference)
+                        }
+                        _ => {
+                            chip_in_del += 1;
+                            String::new()
+                        }
+                    },
                 };
+                chip_no_call += gt.is_empty() as usize;
                 rows.push(Row { gt, ..r.clone() });
             }
         }
-        stats.insert(chrom.to_string(), serde_json::json!({"tramos": segs, "registros": records, "cpic_rellenadas": filled, "chip": chip_n}));
-        eprintln!("cromosoma {chrom}: {records} registros, {chip_n} posiciones del chip, {filled} de CPIC como referencia");
+        stats.insert(
+            chrom.to_string(),
+            serde_json::json!({"tramos": segs, "registros": records, "cpic_rellenadas": filled, "cpic_en_delecion": cpic_in_del, "chip": chip_n, "chip_como_referencia": chip_as_ref, "chip_en_delecion": chip_in_del, "chip_sin_lectura": chip_no_call}),
+        );
+        eprintln!(
+            "cromosoma {chrom}: {records} registros; {chip_n} posiciones del chip, {chip_as_ref} sin registro escritas como referencia ({chip_in_del} persona-posición dentro de una deleción, {chip_no_call} sin lectura); {filled} de CPIC como referencia ({cpic_in_del} persona-posición en una deleción, sin escribir)"
+        );
     }
     let mut chip_list = String::new();
     let mut full_list = String::new();
@@ -279,4 +337,21 @@ pub fn run(store: &Store, args: &[String]) -> std::io::Result<()> {
     std::fs::write(dir().join("getrm").join("getrm_full.tsv"), full_list)?;
     std::fs::write(dir().join("getrm").join("files.json"), serde_json::to_vec_pretty(&serde_json::Value::Object(stats))?)?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::deletion;
+
+    #[test]
+    fn spans_of_deletions() {
+        // ACGT -> A borra 101-103; la persona la lleva en una copia o en las dos.
+        assert_eq!(deletion(100, "ACGT", &["A"], ".", "0|1"), Some((101, 103, 1)));
+        assert_eq!(deletion(100, "ACGT", &["A"], ".", "1|1"), Some((101, 103, 2)));
+        assert_eq!(deletion(100, "ACGT", &["A"], ".", "0|0"), None);
+        // Inserción y cambio de una base: no borran nada.
+        assert_eq!(deletion(100, "A", &["AT", "G"], ".", "1|2"), None);
+        // Estructural hasta su END; una duplicación no cuenta.
+        assert_eq!(deletion(100, "A", &["<CN0>", "<CN2>"], "SVTYPE=CNV;END=5000", "1|2"), Some((101, 5000, 1)));
+    }
 }
