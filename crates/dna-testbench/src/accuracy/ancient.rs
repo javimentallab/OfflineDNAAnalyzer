@@ -2,24 +2,25 @@
 //! sus posiciones o solo con las del chip), cada una apartada de todos los grupos:
 //!
 //! - `near`: personas antiguas de grupo conocido, repartidas por periodo y región del mundo:
-//!   ¿el grupo más cercano es el suyo, o uno de su misma cultura, periodo y región? Se calcula
-//!   como `dna_ancient::analyse_excluding` (los mismos componentes principales, el centro de
-//!   cada grupo pesado por la raíz de sus posiciones, el nivel de `judge_group`) pero sin la
-//!   persona: el apartado deja a la persona apartada entre las más cercanas (a distancia
-//!   cero de sí misma) y dentro del centro de su grupo, que es lo que se mide aquí.
+//!   ¿el grupo más cercano es el suyo, o uno de su misma cultura, periodo y región? Con la
+//!   lista de cercanos del apartado (`dna_ancient::leave_out::nearest_excluding`, la misma de
+//!   `analyse_excluding`), con la persona fuera de la lista y del centro de su grupo, sin el
+//!   resto del análisis (los modelos, que aquí no hacen falta y tardan).
 //! - `peoples`: personas de los pueblos de la historia de cada época: ¿su pueblo es la parte
 //!   más grande de la mezcla de su época (mundial y de su zona) y de la de todas las épocas?
+//!   «Su zona» es la de origen de su pueblo (`peoples::ORIGINS`, desde el 26-nov); la del lugar
+//!   donde se halló la persona se guarda aparte (`area_found`).
 //! - `kg`: personas de 1000 Genomes (están en la AADR con su genoma entero): el análisis
 //!   entero del apartado, para comparar los modelos publicados con lo que dicen los artículos
 //!   y ver si los pueblos de la historia cambian con las posiciones del chip.
 
 use super::{kg_list, opt, opt_num, related, Out, Rng};
 use dna_ancient::calls::Calls;
-use dna_ancient::leave_out::{peoples_excluding, record_calls};
+use dna_ancient::leave_out::{nearest_excluding, peoples_excluding, record_calls};
 use dna_ancient::peoples::PeopleFit;
-use dna_ancient::{assessment_rank, eras, judge_group, periods};
+use dna_ancient::{assessment_rank, eras, periods};
 use dna_db::aadr::{Aadr, Sample};
-use dna_db::aadr_pca::{Coords, K};
+use dna_db::aadr_pca::Coords;
 use dna_db::Store;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -55,10 +56,6 @@ fn region_of(s: &Sample) -> Option<&'static str> {
     dna_core::world::world_region_of(&s.country, s.lat, s.lon)
 }
 
-fn dist(a: &[f32; K], b: &[f32; K]) -> f64 {
-    a.iter().zip(b).map(|(x, y)| ((x - y) as f64).powi(2)).sum::<f64>().sqrt()
-}
-
 fn rel<T: serde::Serialize>(r: &T) -> Value {
     serde_json::to_value(r).unwrap_or(Value::Null)
 }
@@ -68,7 +65,8 @@ pub fn run(store: &Store, args: &[String]) -> std::io::Result<()> {
         Some("near") => near(store, args),
         Some("peoples") => peoples(store, args),
         Some("kg") => kg(store, args),
-        _ => Err(std::io::Error::other("uso: accuracy ancient near | peoples | kg")),
+        Some("origins") => origins(store),
+        _ => Err(std::io::Error::other("uso: accuracy ancient near | peoples | kg | origins")),
     }
 }
 
@@ -133,43 +131,17 @@ fn near(store: &Store, args: &[String]) -> std::io::Result<()> {
         for (label, m) in [("full", None), ("chip", Some(&mask))] {
             let calls = record_calls(&aadr, rec, m);
             let you: Coords = pca.place(calls.list.iter().map(|c| (c.snp as usize, c.copies)));
-            // Personas: todas las listadas menos la apartada (todos sus registros).
-            let mut people: Vec<(f64, &Sample)> = listed.iter().filter(|x| x.individual_id != s.individual_id).map(|x| (dist(&you.pc, &coords[x.idx as usize].pc), *x)).collect();
-            people.sort_by(|a, b| a.0.total_cmp(&b.0));
-            // Grupos, con su centro sin la persona.
-            let mut groups: Vec<(f64, &str, Value)> = Vec::new();
-            for (gid, ss) in &by_group {
-                let ss: Vec<&&Sample> = ss.iter().filter(|x| x.individual_id != s.individual_id).collect();
-                if ss.is_empty() {
-                    continue;
-                }
-                let mut centre = [0f64; K];
-                let mut w = 0f64;
-                for x in &ss {
-                    let c = &coords[x.idx as usize];
-                    let wi = (c.positions as f64).sqrt();
-                    for k in 0..K {
-                        centre[k] += wi * c.pc[k] as f64;
-                    }
-                    w += wi;
-                }
-                let centre: [f32; K] = std::array::from_fn(|k| (centre[k] / w) as f32);
-                let snps: u32 = ss.iter().map(|x| coords[x.idx as usize].positions).sum();
-                let assessments: Vec<&str> = ss.iter().map(|x| x.assessment.as_str()).collect();
-                let (level, _) = judge_group(snps, ss.len() as u32, you.positions, &assessments);
-                let dates: Vec<f64> = ss.iter().filter_map(|x| x.date_bp.map(f64::from)).collect();
-                let date = (dates.iter().sum::<f64>() / dates.len().max(1) as f64).round() as u32;
-                let lat = ss.iter().filter_map(|x| x.lat).sum::<f64>() / ss.iter().filter(|x| x.lat.is_some()).count().max(1) as f64;
-                let lon = ss.iter().filter_map(|x| x.lon).sum::<f64>() / ss.iter().filter(|x| x.lon.is_some()).count().max(1) as f64;
-                let gregion = dna_core::world::world_region_of(&ss[0].country, Some(lat), Some(lon));
-                let gperiod = periods::period(gid, Some(date), gregion);
-                groups.push((dist(&you.pc, &centre), gid, json!({"group": gid, "level": rel(&level), "period": gperiod, "region": gregion, "cultures": periods::cultures(gid), "people": ss.len()})));
-            }
-            groups.sort_by(|a, b| a.0.total_cmp(&b.0));
-            let own_rank = groups.iter().position(|g| g.1 == s.group_id).map(|r| r + 1);
+            // Personas y grupos como en el apartado, con la persona fuera de la lista y del
+            // centro de su grupo.
+            let (people, groups, _) = nearest_excluding(&aadr, &coords, &you, Some(&s.individual_id));
+            let groups: Vec<Value> = groups
+                .iter()
+                .map(|g| json!({"group": g.group_id, "level": rel(&g.reliability), "period": g.period, "region": g.region, "cultures": g.cultures, "people": g.people}))
+                .collect();
+            let own_rank = groups.iter().position(|g| g["group"] == s.group_id.as_str()).map(|r| r + 1);
             // Los primeros de cada nivel y los 10 primeros.
             let mut first_of: BTreeMap<String, Value> = BTreeMap::new();
-            for (_, _, v) in &groups {
+            for v in &groups {
                 let l = v["level"].as_str().unwrap_or("").to_string();
                 first_of.entry(l).or_insert_with(|| v.clone());
             }
@@ -179,9 +151,9 @@ fn near(store: &Store, args: &[String]) -> std::io::Result<()> {
                 "cultures": periods::cultures(&s.group_id), "date_bp": s.date_bp, "country": s.country,
                 "positions": label, "calls": calls.list.len(), "compared": you.positions,
                 "own_rank": own_rank, "groups": groups.len(),
-                "top_groups": groups.iter().take(10).map(|g| g.2.clone()).collect::<Vec<_>>(),
+                "top_groups": groups.iter().take(10).cloned().collect::<Vec<_>>(),
                 "first_of_level": first_of,
-                "top_people": people.iter().take(5).map(|(_, x)| json!({"id": x.individual_id, "group": x.group_id, "period": periods::period(&x.group_id, x.date_bp, region_of(x)), "region": region_of(x)})).collect::<Vec<_>>(),
+                "top_people": people.iter().take(5).map(|x| json!({"id": x.individual_id, "group": x.group_id, "period": x.period, "region": x.region})).collect::<Vec<_>>(),
             }))?;
         }
     }
@@ -200,6 +172,15 @@ fn fit_json(f: &PeopleFit) -> Value {
 fn area_of<'a>(fits: &'a [PeopleFit], region: Option<&str>) -> Option<&'a PeopleFit> {
     let r = region?;
     fits.iter().find(|f| f.regions.iter().any(|x| x == r))
+}
+
+/// La zona de una persona de un pueblo: la de la zona de origen de su pueblo
+/// (`peoples::ORIGINS`; si tiene varias, la de su lugar cuando es una de ellas) y, si esa
+/// región no tiene mezcla propia (el norte de África, el Cáucaso…), la de su lugar.
+fn zone_of<'a>(fits: &'a [PeopleFit], key: &str, found: Option<&str>) -> Option<&'a PeopleFit> {
+    let o = dna_ancient::peoples::origin(key);
+    let first = if found.is_some_and(|r| o.contains(&r)) { found } else { o.first().copied() };
+    area_of(fits, first).or_else(|| o.iter().find_map(|r| area_of(fits, Some(r)))).or_else(|| area_of(fits, found))
 }
 
 /// `accuracy ancient peoples [--per-people 1] [--two-from 30] [--seed 1] [--limit N]`: de cada
@@ -253,8 +234,13 @@ fn peoples(store: &Store, args: &[String]) -> std::io::Result<()> {
             out.write(&json!({
                 "case": case, "individual": s.individual_id, "group": s.group_id, "people": key, "era": era, "in_all_eras": in_all,
                 "region": region, "country": s.country, "date_bp": s.date_bp, "positions": label, "calls": calls.list.len(), "seconds": t.elapsed().as_secs_f64(),
-                "all": {"world": r.world.as_ref().map(fit_json), "area": area_of(&r.fits, region).map(fit_json)},
-                "era_fit": {"world": e.and_then(|e| e.world.as_ref()).map(fit_json), "area": e.and_then(|e| area_of(&e.fits, region)).map(fit_json)},
+                "origin": dna_ancient::peoples::origin(key),
+                "all": {"world": r.world.as_ref().map(fit_json), "area": zone_of(&r.fits, key, region).map(fit_json), "area_found": area_of(&r.fits, region).map(fit_json)},
+                "era_fit": {
+                    "world": e.and_then(|e| e.world.as_ref()).map(fit_json),
+                    "area": e.and_then(|e| zone_of(&e.fits, key, region)).map(fit_json),
+                    "area_found": e.and_then(|e| area_of(&e.fits, region)).map(fit_json),
+                },
             }))?;
             eprintln!("[pueblos] {}/{n} {} {} {era} {label} {} posiciones, {:.0} s", k + 1, s.individual_id, key, calls.list.len(), t.elapsed().as_secs_f64());
         }
@@ -342,5 +328,141 @@ fn kg(store: &Store, args: &[String]) -> std::io::Result<()> {
             eprintln!("[1000G antiguas] {}/{n} {} {} {label} {} posiciones, {:.0} s", k + 1, p.sample, p.pop, calls.list.len(), t.elapsed().as_secs_f64());
         }
     }
+    Ok(())
+}
+
+/// `accuracy ancient origins`: para decidir la zona de origen genético de cada pueblo de la
+/// historia (docs/pueblos-por-epocas.md), dónde se hallaron sus personas y a qué grupos se
+/// parecen más entre los componentes principales de la AADR: los antiguos más cercanos (sin
+/// sus propias etiquetas), los más cercanos de antes de su época (al menos 300 años más
+/// antiguos, con el recuento de sus regiones) y los actuales más cercanos, con la región del
+/// mundo de cada uno, y lo mismo para cada persona que usan los ajustes (`used_votes`). Escribe
+/// `ancient_origins.tsv` (una línea por pueblo) y avisa de los pueblos sin zona en el mapa y de
+/// la zona con más candidatos de cada época. Con `DNA_ORIGINS_DETAIL=avars,huns…`, el grupo
+/// más cercano de cada persona usada de esos pueblos; con `DNA_ORIGINS_CENTRES=1`, el centro de
+/// la zona de cada pueblo.
+fn origins(store: &Store) -> std::io::Result<()> {
+    const KK: usize = dna_db::aadr_pca::K;
+    struct G<'a> {
+        id: &'a str,
+        n: usize,
+        pc: [f64; KK],
+        region: &'static str,
+        date: f64,
+        today: bool,
+    }
+    let aadr = aadr_open(store)?;
+    let (_, coords) = aadr.pca().map_err(|e| std::io::Error::other(e.to_string()))?;
+    let usable = |s: &Sample| s.best && assessment_rank(&s.assessment) < 2 && coords[s.idx as usize].positions >= MIN_SNPS;
+    let mut by: BTreeMap<&str, Vec<&Sample>> = BTreeMap::new();
+    for s in aadr.samples.iter().filter(|s| usable(s) && !periods::is_archaic(&s.group_id) && !periods::is_outlier(&s.group_id)) {
+        by.entry(s.group_id.as_str()).or_default().push(s);
+    }
+    // Centro pesado por la raíz de las posiciones, como en el apartado.
+    let centre = |ss: &[&Sample]| {
+        let mut c = [0f64; KK];
+        let mut w = 0.0;
+        for s in ss {
+            let x = &coords[s.idx as usize];
+            let wi = (x.positions as f64).sqrt();
+            for (k, v) in c.iter_mut().enumerate() {
+                *v += wi * x.pc[k] as f64;
+            }
+            w += wi;
+        }
+        c.map(|v| v / w)
+    };
+    let regions = |ss: &[&Sample]| {
+        let mut m: BTreeMap<&'static str, usize> = BTreeMap::new();
+        for s in ss {
+            *m.entry(region_of(s).unwrap_or("?")).or_default() += 1;
+        }
+        m
+    };
+    let groups: Vec<G> = by
+        .iter()
+        .filter(|(_, ss)| ss.len() >= 3)
+        .map(|(id, ss)| {
+            let region = regions(ss).into_iter().max_by_key(|x| x.1).map(|x| x.0).unwrap_or("?");
+            let dates: Vec<f64> = ss.iter().filter_map(|s| s.date_bp.map(f64::from)).collect();
+            G { id, n: ss.len(), pc: centre(ss), region, date: dates.iter().sum::<f64>() / dates.len().max(1) as f64, today: ss.iter().all(|s| s.present_day()) }
+        })
+        .collect();
+    let d = |a: &[f64; KK], b: &[f64; KK]| a.iter().zip(b).map(|(x, y)| (x - y).powi(2)).sum::<f64>().sqrt();
+    let show = |v: &[&(f64, &G)]| v.iter().map(|(x, g)| format!("{} ({}, {:.0} BP, {}, {:.3})", g.id, g.region, g.date, g.n, x)).collect::<Vec<_>>().join("; ");
+    let mut out = String::from("people\tpeople_n\tdate_bp\tfound\tareas\tnearest_ancient\tnearest_older\tolder_votes\tnearest_today\tused_n\tused_votes\n");
+    // Las personas que usan los ajustes (las de todas las épocas y las de cada época).
+    let mut used: HashMap<&str, HashSet<u32>> = HashMap::new();
+    for f in dna_ancient::peoples::find(&aadr, None) {
+        used.entry(f.def.key).or_default().extend(f.members.iter().copied());
+    }
+    for &era in eras::ERAS {
+        for f in eras::find(&aadr, None, era) {
+            used.entry(f.def.key).or_default().extend(f.members.iter().copied());
+        }
+    }
+    for def in dna_ancient::peoples::PEOPLES {
+        let labels: Vec<&str> = def.labels.iter().chain(def.later).copied().collect();
+        let ss: Vec<&Sample> = labels.iter().flat_map(|l| by.get(l).cloned().unwrap_or_default()).collect();
+        if ss.is_empty() {
+            continue;
+        }
+        let c = centre(&ss);
+        let dates: Vec<f64> = ss.iter().filter_map(|s| s.date_bp.map(f64::from)).collect();
+        let date = dates.iter().sum::<f64>() / dates.len().max(1) as f64;
+        let found: Vec<String> = regions(&ss).iter().map(|(r, n)| format!("{r} {n}")).collect();
+        let areas: Vec<&str> = dna_ancient::peoples::AREAS.iter().filter(|a| a.peoples.contains(&def.key) || a.later.contains(&def.key)).map(|a| a.id).collect();
+        let mut near: Vec<(f64, &G)> = groups.iter().filter(|g| !labels.contains(&g.id)).map(|g| (d(&c, &g.pc), g)).collect();
+        near.sort_by(|a, b| a.0.total_cmp(&b.0));
+        let ancient: Vec<&(f64, &G)> = near.iter().filter(|x| !x.1.today).take(8).collect();
+        let older: Vec<&(f64, &G)> = near.iter().filter(|x| !x.1.today && x.1.date > date + 300.0).take(10).collect();
+        let mut votes: BTreeMap<&str, usize> = BTreeMap::new();
+        for x in &older {
+            *votes.entry(x.1.region).or_default() += 1;
+        }
+        let votes: Vec<String> = votes.iter().map(|(r, n)| format!("{r} {n}")).collect();
+        let today: Vec<&(f64, &G)> = near.iter().filter(|x| x.1.today).take(5).collect();
+        // Cada persona usada: la región del grupo más cercano de al menos 300 años antes.
+        let mut each: BTreeMap<&str, usize> = BTreeMap::new();
+        let mine = used.get(def.key).cloned().unwrap_or_default();
+        for &i in &mine {
+            let s = &aadr.samples[i as usize];
+            let x = &coords[i as usize];
+            let pc: [f64; KK] = std::array::from_fn(|k| x.pc[k] as f64);
+            let when = s.date_bp.map(f64::from).unwrap_or(date);
+            let best = groups.iter().filter(|g| !labels.contains(&g.id) && !g.today && g.date > when + 300.0).min_by(|a, b| d(&pc, &a.pc).total_cmp(&d(&pc, &b.pc)));
+            *each.entry(best.map(|g| g.region).unwrap_or("?")).or_default() += 1;
+            if std::env::var("DNA_ORIGINS_DETAIL").is_ok_and(|v| v.split(',').any(|k| k == def.key)) {
+                eprintln!("{} {} {} {:?} -> {:?}", def.key, s.individual_id, s.group_id, s.date_bp, best.map(|g| (g.id, g.region)));
+            }
+        }
+        let each: Vec<String> = each.iter().map(|(r, n)| format!("{r} {n}")).collect();
+        out.push_str(&format!("{}\t{}\t{date:.0}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n", def.key, ss.len(), found.join(", "), areas.join(", "), show(&ancient), show(&older[..older.len().min(8)]), votes.join(", "), show(&today), mine.len(), each.join(", ")));
+    }
+    // Los pueblos con personas en la mezcla que no tendrían zona en el mapa.
+    for (era, found) in std::iter::once(("all", dna_ancient::peoples::find(&aadr, None))).chain(eras::ERAS.iter().map(|&e| (e, eras::find(&aadr, None, e)))) {
+        for f in found.iter().filter(|f| !f.members.is_empty() && f.info.area.is_empty()) {
+            eprintln!("sin zona en el mapa: {} ({era})", f.def.key);
+        }
+        // Candidatos con bastantes personas en cada zona (los de la mezcla).
+        let mut most = (0, "");
+        for a in dna_ancient::peoples::AREAS {
+            let later: &[&str] = if era == "all" { &[] } else { a.later };
+            let n = a.peoples.iter().chain(later).filter(|k| found.iter().any(|f| f.def.key == **k && !f.members.is_empty())).count();
+            if n > most.0 {
+                most = (n, a.id);
+            }
+        }
+        eprintln!("más candidatos en una zona ({era}): {} ({})", most.0, most.1);
+        if era == "all" && std::env::var("DNA_ORIGINS_CENTRES").is_ok() {
+            for f in found.iter().filter(|f| !f.members.is_empty()) {
+                eprintln!("centro de la zona: {} {:?} {:.1?} {:.1?}", f.def.key, f.info.zones, f.info.lat, f.info.lon);
+            }
+        }
+    }
+    let path = super::dir().join("ancient_origins.tsv");
+    std::fs::create_dir_all(super::dir())?;
+    std::fs::write(&path, &out)?;
+    eprintln!("{}", path.display());
     Ok(())
 }

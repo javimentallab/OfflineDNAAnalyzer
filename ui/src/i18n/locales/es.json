@@ -4031,7 +4031,7 @@
       "method": "Cálculo: qpAdm por rotación (Harney et al. 2021). Se prueban {{tried}} mezclas de uno a tres pueblos (cuatro solo si no encaja ninguna); en cada una, los pueblos que no entran se suman a las {{count}} poblaciones de referencia del modelo de esta región ({{paper}}: {{right}}) y sirven para rechazar las mezclas equivocadas. Se elige la mezcla más sencilla que no se rechaza (p ≥ 0,01 y todos los porcentajes entre 0 y 100) y, entre las del mismo tamaño, la de mayor p. El margen de error sale de repetir el cálculo dejando fuera cada vez uno de los {{blocks}} trozos del genoma.",
       "open_method": "Abrir el artículo del método (Harney et al. 2021)",
       "open_paper": "Abrir el artículo de las poblaciones de referencia",
-      "globe_help": "La zona de cada pueblo es donde se hallaron sus personas en la AADR; cuanto más intenso el color, mayor el porcentaje. Pasa el ratón por encima para ver el nombre y el porcentaje.",
+      "globe_help": "Cada pueblo se pinta en la zona de donde viene su ADN (donde se hallaron sus personas en la AADR o, si llegaron de fuera, su tierra de origen); cuanto más intenso el color, mayor el porcentaje. Pasa el ratón por encima para ver el nombre y el porcentaje.",
       "coverage_one": "Pueblos de la historia: {{count}} pueblo con al menos {{min}} personas en la AADR.",
       "coverage_other": "Pueblos de la historia: {{count}} pueblos con al menos {{min}} personas en la AADR.",
       "coverage_scarce": "Pueblos que se quedan fuera por tener menos de {{min}} personas en la AADR (entre paréntesis, las que tiene): {{list}}.",

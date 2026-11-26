@@ -11,6 +11,10 @@ por el autor el 26-nov: «como MyHeritage: eliges una época y el mapa te los pi
 El código está en `crates/dna-ancient/src/eras.rs` (las épocas), `peoples.rs` (los pueblos, con sus artículos en los comentarios) y
 `lib.rs` (`fit_by_era`).
 
+Desde el 26-nov cada pueblo tiene una **zona de origen**, la de donde viene su ADN, y es candidato y se pinta allí, en «Todas las épocas» y
+en cada época (ver «Zona de origen de cada pueblo», al final). Eso cambia los candidatos de dos zonas (Europa central y occidental, y Asia
+oriental) también en «Todas las épocas».
+
 ## Las cuatro épocas
 
 Cada persona de la AADR cuenta en la época de su fecha, con la cronología europea para todo el mundo, de modo que cada época es «quién vivía
@@ -143,3 +147,92 @@ Medido con `tests_world.rs` (`world_of_aadr_people`, personas de la AADR, versi�
 - Ahora: lectura 4,3-4,6 s (las etiquetas se buscan con un índice y la AADR se lee con 8 lectores en vez de 4, aunque se cuentan unos 100 grupos
   más) y mezclas por épocas 2,1-6,2 s (las cuatro épocas a la vez, cada una en sus hilos; los pueblos cuyas personas son las de «Todas las
   épocas» reutilizan sus recuentos).
+
+## Zona de origen de cada pueblo (26-nov)
+
+**La regla** (decidida por el autor el 26-nov): cada pueblo va en la zona de donde viene su ADN, su origen genético, y nunca en la del lugar
+donde se hallaron sus personas si no son de allí. Vale para las dos cosas:
+
+- **Candidato**: un pueblo es siempre candidato en la mezcla de la zona de su origen. Las demás zonas que ya lo tenían de candidato siguen
+  igual: son las de la gente que puede llevar algo suyo (los romanos en Iberia, los vikingos en las islas británicas), no su zona.
+- **Mapa y globo**: el pueblo se pinta en su zona de origen, con sus personas halladas allí o, si no tiene ninguna allí, con los grupos de la
+  AADR de los que viene (`ORIGIN_SITES`).
+
+La tabla está en `peoples.rs` (`ORIGINS`, con los artículos en los comentarios) y cada informe guarda las regiones de origen de cada pueblo
+(`zones`).
+
+**Cómo se ha decidido.** Con la genética de sus propias personas y con lo que dicen sus artículos, no con la historia escrita sin más.
+`dna-testbench accuracy ancient origins` escribe, para cada pueblo, dónde se hallaron sus personas y, para cada una de las que usa la mezcla,
+la región del grupo de la AADR más parecido (entre los componentes principales) de al menos 300 años antes. Cambia de zona cuando sus
+artículos dicen que su gente llegó de otra parte poco antes y sus personas se parecen a la gente de allí. No cambia por una ascendencia de
+miles de años antes (la de los agricultores de Irán en el valle del Swat, la de los paleoesquimales en los aleutianos, la del Mediterráneo
+oriental en la Roma imperial): esos pueblos se formaron donde se hallaron. Si no está claro, se queda la del hallazgo, marcada «sin
+decidir».
+
+### Pueblos que cambian de zona
+
+«Antes»: las regiones donde se hallaron sus personas (donde se pintaba el pueblo y la zona que le daba la medida de aciertos).
+
+| Pueblo | Antes | Ahora | Por qué |
+|---|---|---|---|
+| húngaros de la conquista | Europa central y occidental (Hungría) | Europa del Este (Volga y Urales) | De sus 20 personas, 15 se parecen más a gente de las estepas de Kazajistán, Siberia y Mongolia que a la de la cuenca de los Cárpatos y los Balcanes (3); los grupos de su época más cercanos son los jázaros de Samara y la gente medieval de Baskortostán. Sus artículos los hacen venir de la cultura de Karayakúpovo, entre el Volga y los Urales (Csáky et al. 2020; Maróti et al. 2022, *Curr. Biol.* 32:2858; Szeifert et al. 2022). Ya eran candidatos de Europa del Este. Se pintan sobre los grupos de Karayakúpovo y Kushnarénkovo de Baskortostán, Tartaristán y Cheliábinsk. |
+| anglosajones | islas británicas | Europa central y occidental | De sus 40 personas, 30 se parecen más a gente del continente (Dinamarca, norte de Alemania, Países Bajos) que a la de Britania (10): hasta tres cuartas partes de su ADN viene del norte de Alemania y los Países Bajos (Gretzinger et al. 2022, *Nature* 610:112). Ya eran candidatos allí y siguen siéndolo de las islas británicas. Se pintan sobre los sajones de Baja Sajonia y los Países Bajos. |
+| lapita | Oceanía (Vanuatu, Tonga) | Asia oriental | Sus 10 personas se parecen más a los agricultores neolíticos de Fujian (sudeste de China) que a nadie: los primeros pobladores de Oceanía remota venían de Taiwán y el sudeste de China, sin ascendencia papú (Skoglund et al. 2016, *Nature* 538:510). Nuevo candidato de Asia oriental; sigue siéndolo de Oceanía. Se pintan sobre Fujian. |
+| Nepal (Mustang) | Asia del sur | Asia oriental | Sus 33 personas se parecen más a gente antigua del Tíbet y Qinghai: la gente de los valles altos del Himalaya tiene un origen en las altas tierras de Asia oriental (Jeong et al. 2016, *PNAS* 113:7485). Nuevo candidato de Asia oriental; sigue siéndolo de Asia del sur. Se pintan sobre el Tíbet y Qinghai. |
+| bantúes de la Edad del Hierro | África oriental y austral | África occidental y central | La expansión bantú salió de la frontera entre Camerún y Nigeria (Skoglund et al. 2017, *Cell* 171:59; Patin et al. 2017, *Science* 356:543); 4 de sus 8 personas se parecen más a gente de allí. Esa región no tiene mezcla propia: siguen de candidatos en África oriental y austral. Sin genomas antiguos de allí, se pintan sobre los lemande de Camerún (gente de hoy de lengua bantú). |
+| bereberes | Iberia (las Canarias, que la AADR pone en España) y norte de África | norte de África | 22 de sus 25 personas se parecen más al Neolítico de Marruecos. El norte de África no tiene mezcla propia: siguen de candidatos en Iberia e Italia. Se pintan sobre Argelia (las Canarias cuentan como Iberia por su país en la AADR). |
+| griegos | Italia (Hímera), Iberia (Ampurias), Europa del Este (Quersoneso) y Balcanes | Balcanes | Colonos: de sus 21 personas, 10 se parecen más a gente de los Balcanes y el Egeo, y ningún otro sitio pasa de 4. Se pintan sobre Macedonia del Norte. |
+| sármatas | Europa del Este, Europa central (Hungría), Irán y Asia central (Kazajistán) y el Cáucaso | Europa del Este | Pueblo de las estepas entre el Volga y los Urales: 33 de sus 40 personas se parecen más a gente de las estepas, del mar Negro a Siberia, y los de Hungría, sobre todo a los escitas de Ucrania. Se pintan sobre Rusia. |
+| sakas | Irán y Asia central, Asia oriental (Xinjiang) y Siberia (Tuvá) | Irán y Asia central | Pueblo de las estepas de Kazajistán y el Tian Shan; los de Jotán (Xinjiang) son de su misma gente (Kumar et al. 2022, *Science* 376:62). Se pintan sobre Kazajistán y Kirguistán. |
+| escitas | Europa del Este y Europa central (Hungría) | Europa del Este | Pueblo de las estepas del mar Negro (40 de 50 personas). |
+| tracios | Balcanes y Europa del Este (Ucrania) | Balcanes | 16 de sus 17 personas se parecen más a gente de los Balcanes. |
+| tarand (fineses y bálticos) | norte de Europa y Europa del Este (Ingria) | norte de Europa | Cultura del Báltico oriental (16 de 24 personas). |
+| otros germanos | Europa central, Italia y Balcanes (longobardos), Europa del Este (godos de Crimea) | Europa central y occidental | Pueblos llegados del centro y el norte de Europa. Dudoso entre Europa central y el norte de Europa: 25 de sus 40 personas se parecen más a la gente de Escandinavia de la Edad del Hierro. |
+| persas | Irán, Oriente Próximo (Turquía) y sin país (aqueménidas) | Irán y Asia central | 10 de sus 12 personas. |
+| turcos | Siberia y Mongolia, Irán y Asia central | Siberia y Mongolia | El primer jaganato túrquico es de Mongolia. |
+| Sargat | Siberia y Mongolia, Europa del Este | Siberia y Mongolia | Cultura de la estepa boscosa del oeste de Siberia (11 de 14 personas halladas allí). |
+| urarteos | Cáucaso (Armenia) y Oriente Próximo (Turquía) | Cáucaso | 19 de sus 20 personas. Región sin mezcla propia: siguen de candidatos en Oriente Próximo. |
+| romanos de los Balcanes | Balcanes y Europa central (Eslovenia) | Balcanes | |
+| chamorros (latte) | Oceanía y Norteamérica (las Marianas del Norte, que la AADR pone en EE. UU.) | Oceanía | |
+| Antiguo Mar de Bering | Europa del Este (error de la tabla de regiones con el meridiano 180) | Siberia y Mongolia | Arreglado en la tabla (`world_regions.tsv`), no es un cambio de la regla. |
+
+### Sin decidir (se quedan donde se hallaron)
+
+- **ávaros** (Europa central y occidental, y Balcanes): su élite del siglo VI venía de Mongolia (Gnecchi-Ruscone et al. 2022, *Cell*
+  185:1402), pero de las 45 personas que usa la mezcla solo 2 se parecen más a gente de Mongolia; las demás, a gente de la cuenca de los
+  Cárpatos y los Balcanes (31) o de las estepas del mar Negro (7). Su ADN en la referencia es sobre todo de allí. Nuevo candidato de Europa
+  central y occidental; siguen siéndolo de los Balcanes y Europa del Este. Si se quiere su origen en Mongolia, serían candidatos de
+  Siberia y Mongolia (12 candidatos allí).
+- **hunos** (Europa central y occidental, e Irán y Asia central): de sus 32 personas, 7 se parecen más a gente de Mongolia y el Altái, 6 a
+  la de Kazajistán, 8 a la de las estepas del mar Negro y 9 a la de Europa central (Maróti et al. 2022). Nuevo candidato de Europa
+  central y occidental.
+- **eslavos** (Europa central y occidental, y Balcanes): sus artículos los hacen venir del este de Europa, pero los componentes no los
+  separan de los germanos de su época y la AADR no tiene genomas de su tierra de origen para pintarlos allí.
+- **púnicos** (Italia, norte de África, Iberia): su ADN es sobre todo el de Sicilia y el Egeo, con poco de Levante (Ringbauer et al. 2025,
+  *Nature*): un pueblo de todo el Mediterráneo central.
+- **xianbei** (Asia oriental y Siberia y Mongolia): con menos de 5 personas en la AADR v66, no salen.
+
+### Candidatos nuevos
+
+- **Europa central y occidental**: ávaros y hunos (hallados en Hungría; antes su pueblo no podía salir en la mezcla de su zona).
+- **Asia oriental**: Nepal (Mustang) y lapita.
+
+Las zonas sin mezcla propia (Cáucaso, norte de África, África occidental y central) no ganan ni pierden candidatos.
+
+Europa central y occidental pasa de 9 a 11 candidatos en «Todas las épocas» (9 y 10 en época romana y en la Antigüedad tardía); Asia
+oriental lista 12, de los que 10 tienen bastantes personas en la AADR v66. Ninguna zona pasa de 11 candidatos con bastantes personas, en
+ninguna época (lo cuenta `accuracy ancient origins`). El análisis tarda lo mismo (ver docs/aciertos-origen.md, «Tiempo y descargas»).
+
+**Efecto en la medida de aciertos** (docs/aciertos-origen.md, 2.3; 119 personas antiguas apartadas, con el chip): con la mezcla de su
+época y su zona, el pueblo con más parte es el suyo el 74 % de las veces (antes, 67 %; las Fiables, 74 % frente a 68 %), y su pueblo es
+candidato siempre (antes faltaba en el 6 %); con la de todas las épocas, el 59 % (antes, 54 %). Las mezclas mundiales no cambian.
+
+### Lo que sigue igual
+
+Los pueblos que se formaron donde se hallaron siguen allí aunque sus personas se parezcan a gente de otra zona por una ascendencia mucho más
+antigua: los romanos (los componentes los acercan al Mediterráneo oriental, por la inmigración a Roma; Antonio et al. 2019), Swat y
+Roopkund (agricultores de Irán y gente de la estepa de hace miles de años), los bactrianos y kushanos, los aleutianos, los pastores del
+este de África, Tailandia, Dong Son, Palaos y los saudeleur (pobladores de hace miles de años de esas tierras).
+
+Dos cosas de la AADR que hacen que una parte de un pueblo no se pinte: las Canarias figuran como España (Iberia) y las Marianas del Norte
+como EE. UU. (Norteamérica).

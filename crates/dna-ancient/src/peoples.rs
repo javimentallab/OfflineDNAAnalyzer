@@ -46,8 +46,20 @@
 //! later era) and the peoples that only they have (`labels` empty, `later` candidates of the
 //! areas); the mixtures of all eras leave them out.
 //!
-//! The zone of each people on the map is where its people were found: the convex hull of
-//! their sites, widened by `MARGIN` degrees.
+//! # Zona de origen
+//!
+//! Cada pueblo tiene una zona de origen (`ORIGINS`, decidido por el autor el 26-nov): la región
+//! del mundo de donde viene su ADN, no la del lugar donde se hallaron sus personas cuando
+//! llegaron de fuera (los húngaros de la conquista, hallados en Hungría, vienen del Volga y los
+//! Urales; los lapita, hallados en Vanuatu y Tonga, del sudeste de China). Se decide con la
+//! genética de sus propias personas (los grupos antiguos más cercanos entre los componentes
+//! principales, `dna-testbench accuracy ancient origins`) y con lo que dicen sus artículos;
+//! cuando no está claro, se queda la del hallazgo. Un pueblo es siempre candidato en la zona de
+//! su origen, y en el mapa se pinta allí: la envolvente convexa de sus sitios de esa zona o, si
+//! no tiene personas allí, la de los grupos de los que viene (`ORIGIN_SITES`), ensanchada
+//! `MARGIN` grados. Las demás zonas que lo tienen de candidato son las de la gente que puede
+//! llevar algo suyo (los romanos en Iberia), y no cambian. La lista con las razones está en
+//! docs/pueblos-por-epocas.md.
 //!
 //! Peoples this close to each other are hard to tell apart (the Celts of Iberia from those of
 //! Gaul, the Anglo-Saxons from the Franks…): the shares are approximate, the margins of error
@@ -631,7 +643,7 @@ pub const AREAS: &[AreaDef] = &[
         id: "west_central_europe",
         regions: &["west_central_europe"],
         model: EUROPE,
-        peoples: &["gauls", "celts_central", "franks", "germanic", "romans", "anglosaxons", "vikings", "slavs", "britons"],
+        peoples: &["gauls", "celts_central", "franks", "germanic", "romans", "anglosaxons", "vikings", "slavs", "britons", "avars", "huns"],
         later: &["saxons", "frisians", "norse_iron_age"],
     },
     AreaDef {
@@ -681,7 +693,7 @@ pub const AREAS: &[AreaDef] = &[
         id: "east_asia",
         regions: &["east_asia"],
         model: "east_asia",
-        peoples: &["shang_zhou", "yunnan", "tibet", "korea", "japan_kofun", "taiwan_ia", "mongols", "xiongnu", "xianbei", "ming_south"],
+        peoples: &["shang_zhou", "yunnan", "tibet", "korea", "japan_kofun", "taiwan_ia", "mongols", "xiongnu", "xianbei", "ming_south", "nepal", "lapita"],
         later: &[],
     },
     AreaDef { id: "southeast_asia", regions: &["southeast_asia"], model: "southeast_asia", peoples: &["thailand_ia", "dongson", "taiwan_ia", "yunnan", "ming_south", "shang_zhou"], later: &[] },
@@ -708,6 +720,76 @@ pub const AREAS: &[AreaDef] = &[
         later: &[],
     },
 ];
+
+/// Zona de origen genético de cada pueblo: la región del mundo (`dna_core::world`) de donde
+/// viene su ADN (ver «Zona de origen» arriba). Un pueblo está en una sola, salvo cuando no está
+/// claro: entonces en las del hallazgo, marcado con «sin decidir». Las razones de cada cambio
+/// respecto al lugar del hallazgo, con sus artículos, están en docs/pueblos-por-epocas.md.
+pub const ORIGINS: &[(&str, &[&str])] = &[
+    // Púnicos (Sicilia, Cerdeña, Túnez, Iberia), sin decidir: su ascendencia es sobre todo la de
+    // Sicilia y el Egeo, con poca de Levante (Ringbauer et al. 2025, Nature).
+    ("iberia", &["iberians", "celtiberians", "hispanoromans", "visigoths", "andalusi", "punic"]),
+    ("british_isles", &["britons"]),
+    // Anglosajones: hallados en Inglaterra, su ADN viene sobre todo del continente, del norte de
+    // Alemania y los Países Bajos (Gretzinger et al. 2022, Nature 610:112). Ávaros, hunos y
+    // eslavos, sin decidir: ver docs/pueblos-por-epocas.md.
+    (
+        "west_central_europe",
+        &["gauls", "celts_central", "franks", "germanic", "anglosaxons", "saxons", "frisians", "slavs", "avars", "huns"],
+    ),
+    ("north_europe", &["vikings", "norse_iron_age", "tarand"]),
+    ("italy", &["romans", "etruscans", "punic"]),
+    ("balkans", &["balkan_romans", "greeks", "illyrians", "thracians", "slavs", "avars"]),
+    // Húngaros de la conquista: del Volga y los Urales (Csáky et al. 2020; Maróti et al. 2022,
+    // Curr. Biol. 32:2858; Szeifert et al. 2022).
+    ("east_europe", &["scythians", "sarmatians", "ryazan_oka", "magyars"]),
+    ("caucasus", &["alans", "armenians", "urartians"]),
+    ("near_east", &["byzantines", "levant_ia", "levant_medieval", "anatolians", "soqotri"]),
+    ("iran_central_asia", &["iran_ia", "persians", "sakas", "kangju", "steppe_medieval", "bactrians", "kushans", "huns"]),
+    ("south_asia", &["swat", "roopkund"]),
+    ("siberia_mongolia", &["xiongnu", "xianbei", "mongols", "turks", "slab_grave", "sagly", "tagar", "sargat", "old_bering_sea"]),
+    // Nepal: gente de las altas tierras del Tíbet (Jeong et al. 2016, PNAS 113:7485). Lapita:
+    // del sudeste de China y Taiwán (Skoglund et al. 2016, Nature 538:510).
+    ("east_asia", &["shang_zhou", "yunnan", "tibet", "korea", "japan_kofun", "taiwan_ia", "ming_south", "xianbei", "nepal", "lapita"]),
+    ("southeast_asia", &["thailand_ia", "dongson"]),
+    ("north_africa", &["berbers", "egyptians", "punic"]),
+    ("east_africa", &["swahili", "nubians", "pastoral_n"]),
+    ("southern_africa", &["southern_foragers"]),
+    // Bantúes de la Edad del Hierro: su ADN viene de África occidental y central, de donde salió
+    // la expansión bantú (Skoglund et al. 2017, Cell 171:59; Patin et al. 2017, Science 356:543).
+    ("west_central_africa", &["bantu_ia"]),
+    ("north_america", &["pueblo", "california", "aleut"]),
+    ("central_south_america", &["taino", "caribbean_archaic", "colombia_herrera", "maya", "mexico_nw", "panama", "andes", "argentina"]),
+    ("oceania", &["polynesians", "latte", "papua_south", "australia", "saudeleur", "palau"]),
+];
+
+/// Los pueblos sin personas suyas en su zona de origen: los grupos de la AADR de esa zona de
+/// los que viene su ADN, solo para pintarlos en el mapa (la mezcla usa sus propias personas).
+pub const ORIGIN_SITES: &[(&str, &[&str])] = &[
+    // La cultura de Karayakúpovo y Kushnarénkovo, con la que los relacionan esos artículos.
+    (
+        "magyars",
+        &[
+            "Russia_Bashkortostan_EarlyMedieval_Karayakupovo",
+            "Russia_Tatarstan_EarlyMedieval_Karayakupovo",
+            "Russia_Tatarstan_EarlyMedieval_Karayakupovo_Kushnarenkovo",
+            "Russia_Chelyabinsk_Karayakupovo_Kushnarenkovo",
+        ],
+    ),
+    // Los sajones de Baja Sajonia y los Países Bajos (Gretzinger et al. 2022).
+    ("anglosaxons", &["Germany_Hiddestorf_EarlyMedieval_Saxon", "Germany_Liebenau_EarlyMedieval_Saxon", "Netherlands_EarlyMedieval_Saxon"]),
+    // Los grupos más cercanos a sus personas, de antes de su época.
+    ("nepal", &["China_Tibet_Nudagang", "China_Qinghai_Zongri", "China_Qinghai_Pukagongma"]),
+    ("lapita", &["China_Fujian_Tanshishan_LN", "China_Fujian_Xitoucun_LN"]),
+    // No hay genomas antiguos de la tierra de origen: los lemande de Camerún, hablantes de una
+    // lengua bantú de cerca de donde empezó la expansión.
+    ("bantu_ia", &["Lemande"]),
+];
+
+/// Las regiones de origen de un pueblo (`ORIGINS`).
+pub fn origin(key: &str) -> Vec<&'static str> {
+    ORIGINS.iter().filter(|(_, ks)| ks.contains(&key)).map(|(r, _)| *r).collect()
+}
 
 pub fn people(key: &str) -> Option<&'static PeopleDef> {
     PEOPLES.iter().find(|p| p.key == key)
@@ -772,14 +854,17 @@ pub struct PeopleInfo {
     /// Usable people, and of them those used in the fits (0 when it has too few).
     pub people: u32,
     pub used: u32,
-    /// Centre of its sites and its dates (years before 1950: oldest, newest).
+    /// Centre of its zone and its dates (years before 1950: oldest, newest).
     pub lat: Option<f64>,
     pub lon: Option<f64>,
     pub date_from: u32,
     pub date_to: u32,
-    /// Zone on the map: a closed ring of [lon, lat], clockwise (longitudes may pass ±180 so
-    /// that a zone across the Pacific is not drawn the long way round).
+    /// Zone on the map, that of its origin (`ORIGINS`): a closed ring of [lon, lat], clockwise
+    /// (longitudes may pass ±180 so that a zone across the Pacific is not drawn the long way
+    /// round).
     pub area: Vec<[f64; 2]>,
+    /// Regiones del mundo de su origen (`ORIGINS`); vacío en los informes de antes del 26-nov.
+    pub zones: Vec<String>,
 }
 
 /// The mixtures of one era (`eras`): the same fits as the report's, with only the people who
@@ -863,7 +948,19 @@ pub(crate) fn gather<'a>(
             round += 1;
         }
     }
-    let sites: Vec<(f64, f64)> = all.iter().filter_map(|s| Some((s.lon?, s.lat?))).collect();
+    // La zona del mapa es la de su origen: sus sitios de allí (los de la época o, si en ella no
+    // tiene a nadie allí, los de cualquier época) o, si no tiene personas allí, los de los
+    // grupos de los que viene.
+    let zones = origin(def.key);
+    let from_home = |s: &&Sample| dna_core::world::world_region_of(&s.country, s.lat, s.lon).is_some_and(|r| zones.contains(&r));
+    let mut home: Vec<&Sample> = all.iter().copied().filter(from_home).collect();
+    if home.is_empty() {
+        home = labels.iter().flat_map(|l| by_group.get(l).into_iter().flatten().copied()).filter(from_home).collect();
+    }
+    if home.is_empty() {
+        home = ORIGIN_SITES.iter().filter(|(k, _)| *k == def.key).flat_map(|(_, ls)| ls.iter()).flat_map(|l| by_group.get(l).into_iter().flatten().copied()).collect();
+    }
+    let sites: Vec<(f64, f64)> = home.iter().filter_map(|s| Some((s.lon?, s.lat?))).collect();
     let dates: Vec<u32> = all.iter().filter_map(|s| s.date_bp).collect();
     let info = PeopleInfo {
         key: def.key.into(),
@@ -875,6 +972,7 @@ pub(crate) fn gather<'a>(
         date_from: dates.iter().copied().max().unwrap_or(0),
         date_to: dates.iter().copied().min().unwrap_or(0),
         area: if members.is_empty() { Vec::new() } else { outline(&sites) },
+        zones: zones.iter().map(|r| r.to_string()).collect(),
     };
     Found { def, members, info }
 }
@@ -1386,9 +1484,11 @@ mod tests {
             for r in a.regions {
                 assert!(regions.contains(r), "{}: unknown region {r}", a.id);
             }
-            assert!(a.peoples.len() <= 11, "{}: too many candidates", a.id);
-            // In an era only some of them have people of it (at most 11 in the installed AADR).
-            assert!(a.peoples.len() + a.later.len() <= 13, "{}: too many candidates by era", a.id);
+            // Con los pueblos de su zona de origen (`ORIGINS`), Asia oriental llega a 12 (dos
+            // de ellos, los kofun y los xianbei, sin bastantes personas en la AADR v66).
+            assert!(a.peoples.len() <= 12, "{}: too many candidates", a.id);
+            // In an era only some of them have people of it (at most 12 in the installed AADR).
+            assert!(a.peoples.len() + a.later.len() <= 14, "{}: too many candidates by era", a.id);
             for k in a.peoples.iter().chain(a.later) {
                 let p = people(k).unwrap_or_else(|| panic!("{}: no people {k}", a.id));
                 // A candidate is never one of the fixed outgroups.
@@ -1412,6 +1512,33 @@ mod tests {
         // Every people is a candidate somewhere.
         for p in PEOPLES {
             assert!(AREAS.iter().any(|a| a.peoples.contains(&p.key) || a.later.contains(&p.key)), "{} is in no area", p.key);
+        }
+    }
+
+    #[test]
+    fn every_people_has_an_origin_and_is_a_candidate_there() {
+        let regions: Vec<&str> = dna_core::world::world_regions().iter().map(|r| r.id).collect();
+        for (r, ks) in ORIGINS {
+            assert!(regions.contains(r), "origen en una región que no existe: {r}");
+            for k in *ks {
+                assert!(people(k).is_some(), "{r}: no hay pueblo {k}");
+                assert!(ks.iter().filter(|x| *x == k).count() == 1, "{r}: {k} dos veces");
+            }
+        }
+        for p in PEOPLES {
+            let o = origin(p.key);
+            assert!(!o.is_empty(), "{} no tiene zona de origen", p.key);
+            // En la zona de su origen es siempre candidato (las regiones sin zona, como el norte
+            // de África, no tienen mezcla propia).
+            for r in o {
+                if let Some(a) = AREAS.iter().find(|a| a.regions.contains(&r)) {
+                    assert!(a.peoples.contains(&p.key) || a.later.contains(&p.key), "{} no es candidato en {}, su zona de origen", p.key, a.id);
+                }
+            }
+        }
+        for (k, labels) in ORIGIN_SITES {
+            assert!(people(k).is_some(), "no hay pueblo {k}");
+            assert!(!labels.is_empty());
         }
     }
 
