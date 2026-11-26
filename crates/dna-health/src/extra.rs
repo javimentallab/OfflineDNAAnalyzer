@@ -59,6 +59,39 @@ pub fn frequencies(store: &Store, wanted: &[(u8, u32)]) -> Frequencies {
     f
 }
 
+/// `frequencies` at positions of `build`: the tables are on GRCh37, so GRCh38 positions are
+/// looked up at their GRCh37 position, moved with the UCSC chain (`liftover_grch38`; same-strand
+/// blocks only, so the alleles do not change), and given back at the GRCh38 ones. Without the
+/// chain, none.
+pub fn frequencies_on(store: &Store, build: Build, wanted: &[(u8, u32)]) -> Frequencies {
+    match build {
+        Build::GRCh37 => frequencies(store, wanted),
+        Build::GRCh38 => {
+            let Some(l) = store.open("liftover_grch38").ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok()) else { return Frequencies::default() };
+            let mut back: HashMap<(u8, u32), Vec<(u8, u32)>> = HashMap::new();
+            for &(c, p) in wanted {
+                if let Some(x) = l.map(c, p).filter(|x| x.0 == c) {
+                    back.entry(x).or_default().push((c, p));
+                }
+            }
+            let mut at37: Vec<(u8, u32)> = back.keys().copied().collect();
+            at37.sort();
+            let f37 = frequencies(store, &at37);
+            let mut f = Frequencies::default();
+            for (&(c, p, alt), v) in &f37.map {
+                for &(c38, p38) in back.get(&(c, p)).into_iter().flatten() {
+                    f.map.insert((c38, p38, alt), *v);
+                    if let Some(r) = f37.reference.get(&(c, p, alt)) {
+                        f.reference.insert((c38, p38, alt), *r);
+                    }
+                }
+            }
+            f
+        }
+        _ => Frequencies::default(),
+    }
+}
+
 /// Better frequencies for ClinVar rows on `build`, from gnomAD or 1000 Genomes (see
 /// `frequencies`). Both tables are on GRCh37: the rows of a GRCh38 ClinVar are looked up at
 /// their GRCh37 position, moved with the UCSC chain (`liftover_grch38`; same-strand blocks
@@ -258,7 +291,7 @@ pub fn predictions(
         let at: HashMap<(u8, u32), usize> = sites.iter().map(|(c, p, i)| ((*c, *p), *i)).collect();
         let genes_id = if build == Build::GRCh38 { "genes_grch38" } else { "genes_grch37" };
         let genes = store.open(genes_id).ok().flatten().and_then(|c| dna_db::genes::GeneIndex::load(&c).ok());
-        let freqs = if build == Build::GRCh37 { frequencies(store, &wanted) } else { Frequencies::default() };
+        let freqs = frequencies_on(store, build, &wanted);
         let am_recs: Vec<Record> = am.as_ref().filter(|(_, b)| *b == build).map(|(id, _)| lookup(store, id, &wanted)).unwrap_or_default();
         let cadd_recs: Vec<Record> = cadd.as_ref().filter(|(_, b)| *b == build).map(|(id, _)| lookup(store, id, &wanted)).unwrap_or_default();
         if let Some((_, b)) = &am
@@ -301,7 +334,7 @@ pub fn predictions(
             if gene_list.is_empty() {
                 return;
             }
-            let freq = freqs.map.get(&(r.chrom, r.pos, r.alt)).copied();
+            let freq = freqs.map.get(&(r.chrom, r.pos, r.alt)).copied().or_else(|| freqs.get_swapped(r.chrom, r.pos, reference, alternate));
             if freq.is_some_and(|(f, _)| f >= 0.01) {
                 return;
             }
