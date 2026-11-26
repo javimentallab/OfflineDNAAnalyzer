@@ -693,14 +693,18 @@ function TraitsPrint({ traits, geneTabs }: { traits: TraitsReport; geneTabs: { t
         </React.Fragment>
       ))}
       <BloodPrint blood={traits.blood} />
-      {geneTabs.map(({ tab, label }) => {
+      {geneTabs.map(({ tab, label, base }) => {
         const list = genesFor(tab, traits.genes);
+        // Not used by the analysis: not installed then (as Health says it).
+        const used = traits.bases_used.some((b) => family(b.id) === family(base));
         return (
           <React.Fragment key={tab}>
             {printSection(
               label,
               t(`traits.intro.${tab}`),
-              list.length === 0 ? (
+              !used ? (
+                <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+              ) : list.length === 0 ? (
                 <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p>
               ) : (
                 list.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} onFollow={() => {}} interpretations={new Map()} />)

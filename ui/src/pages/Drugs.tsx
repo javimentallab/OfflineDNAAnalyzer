@@ -492,14 +492,18 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
           );
         }),
       )}
-      {geneTabs.map(({ tab, label }) => {
+      {geneTabs.map(({ tab, label, base }) => {
         const list = genesFor(tab, drugs.genes);
+        // Not used by the analysis: not installed then (as Health says it).
+        const used = drugs.bases_used.some((b) => family(b.id) === family(base));
         return (
           <React.Fragment key={tab}>
             {printSection(
               label,
               t(`base_tab.${tab}`),
-              list.length === 0 ? (
+              !used ? (
+                <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+              ) : list.length === 0 ? (
                 <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p>
               ) : (
                 list.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} onFollow={() => {}} interpretations={new Map()} />)

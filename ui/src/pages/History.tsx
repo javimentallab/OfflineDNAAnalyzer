@@ -1108,19 +1108,24 @@ function HistoryPrint({ r, region, label }: { r: HistoryReport; region: string; 
             return <React.Fragment key={rel}>{printSub(t(`reliability.${rel}`), l.length, l.map((v) => <StudyCard key={v.id} v={v} region={region} />))}</React.Fragment>;
           }),
         )}
-        {(["thousand_genomes", "hgdp", "sgdp"] as const).map((tab) => (
-          <React.Fragment key={tab}>
-            {printSection(
-              label(tab),
-              t(`base_tab.history_${tab}`),
-              !installed[tab] ? (
-                <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
-              ) : (
-                vs.filter((v) => v.today && (v.today.pops.some((p) => p.source === TODAY_SOURCE[tab]) || (tab === "thousand_genomes" && v.today.continents))).map((v) => <TodayCard key={v.id} v={v} tab={tab} region={region} label={label(tab)} />)
-              ),
-            )}
-          </React.Fragment>
-        ))}
+        {(["thousand_genomes", "hgdp", "sgdp"] as const).map((tab) => {
+          const today = vs.filter((v) => v.today && (v.today.pops.some((p) => p.source === TODAY_SOURCE[tab]) || (tab === "thousand_genomes" && v.today.continents)));
+          return (
+            <React.Fragment key={tab}>
+              {printSection(
+                label(tab),
+                t(`base_tab.history_${tab}`),
+                !installed[tab] ? (
+                  <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+                ) : today.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p>
+                ) : (
+                  today.map((v) => <TodayCard key={v.id} v={v} tab={tab} region={region} label={label(tab)} />)
+                ),
+              )}
+            </React.Fragment>
+          );
+        })}
         {printSection(
           label("genes"),
           t("base_tab.history_genes"),
