@@ -1,0 +1,98 @@
+{
+  "source": "PGP",
+  "source_name": "Harvard Personal Genome Project",
+  "people": 120,
+  "chips": [
+    "23andMe"
+  ],
+  "date": "2026-11-26",
+  "doc": "docs/aciertos-salud.md",
+  "models": {
+    "eye": {
+      "counted": 105,
+      "levels": {
+        "good": [
+          {
+            "key": "blue_brown",
+            "ok": 56,
+            "n": 56
+          },
+          {
+            "key": "green_hazel",
+            "ok": 0,
+            "n": 25
+          }
+        ],
+        "fair": [
+          {
+            "key": "blue_brown",
+            "ok": 11,
+            "n": 11
+          },
+          {
+            "key": "green_hazel",
+            "ok": 0,
+            "n": 3
+          }
+        ],
+        "poor": [
+          {
+            "key": "blue_brown",
+            "ok": 0,
+            "n": 0
+          },
+          {
+            "key": "green_hazel",
+            "ok": 0,
+            "n": 10
+          }
+        ],
+        "all": [
+          {
+            "key": "blue_brown",
+            "ok": 67,
+            "n": 67
+          },
+          {
+            "key": "green_hazel",
+            "ok": 0,
+            "n": 38
+          }
+        ]
+      }
+    },
+    "hair": {
+      "counted": 91,
+      "levels": {
+        "good": [
+          {
+            "key": "all",
+            "ok": 14,
+            "n": 21
+          }
+        ],
+        "fair": [
+          {
+            "key": "all",
+            "ok": 30,
+            "n": 49
+          }
+        ],
+        "poor": [
+          {
+            "key": "all",
+            "ok": 13,
+            "n": 21
+          }
+        ],
+        "all": [
+          {
+            "key": "all",
+            "ok": 57,
+            "n": 91
+          }
+        ]
+      }
+    }
+  }
+}

@@ -63,6 +63,7 @@ export const TOPICS = [
   "introgression",
   "archaic_genomes",
   "trait_models",
+  "measured_accuracy",
   "gwas",
   "effect_size",
   "haplogroup",
