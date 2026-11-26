@@ -689,22 +689,30 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
 }
 
 /// The reference base of GRCh37 at these GRCh37 positions (chromosome, position), from the
-/// program's GRCh37 databases: 1000 Genomes and ClinVar. A position where they disagree, or
+/// program's GRCh37 databases: 1000 Genomes, gnomAD exomes and ClinVar. A position where they disagree, or
 /// that neither has, is left out: there a whole genome in GRCh37 that does not list it is not
 /// taken as anything.
 fn grch37_references(store: &Store, positions: &[(u8, u32)]) -> HashMap<(u8, u32), u8> {
     let mut wanted: Vec<(u8, u32)> = positions.to_vec();
     wanted.sort();
     wanted.dedup();
+    // 1000 Genomes and gnomAD exomes (both GRCh37): a base, or 0 where they disagree.
     let mut kg: HashMap<(u8, u32), u8> = HashMap::new();
-    if let Ok(Some(t)) = store.table("thousand_genomes") {
-        for r in t.lookup(&wanted).unwrap_or_default() {
-            kg.insert((r.chrom, r.pos), dna_db::postable::code_base(r.reference).as_bytes()[0]);
+    for id in ["thousand_genomes", "gnomad_exomes"] {
+        if let Ok(Some(t)) = store.table(id) {
+            for r in t.lookup(&wanted).unwrap_or_default() {
+                let b = dna_db::postable::code_base(r.reference).as_bytes()[0];
+                let e = kg.entry((r.chrom, r.pos)).or_insert(b);
+                if *e != b {
+                    *e = 0;
+                }
+            }
         }
     }
     let mut cv: HashMap<(u8, u32), u8> = HashMap::new();
     if let Ok(Some(c)) = store.open("clinvar_grch37") {
-        if let Ok(mut st) = c.prepare("SELECT ref FROM variant WHERE chrom = ?1 AND pos = ?2 AND length(ref) = 1") {
+        // Not the entries moved from GRCh38 (`lifted_from`): they keep the base of GRCh38.
+        if let Ok(mut st) = c.prepare("SELECT ref FROM variant WHERE chrom = ?1 AND pos = ?2 AND length(ref) = 1 AND lifted_from IS NULL") {
             for &(chrom, pos) in &wanted {
                 let found: Vec<String> = st.query_map(rusqlite::params![chrom, pos], |r| r.get::<_, String>(0)).map(|rows| rows.filter_map(Result::ok).collect()).unwrap_or_default();
                 if let Some(b) = found.first().and_then(|x| x.bytes().next()) {
