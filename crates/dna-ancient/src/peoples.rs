@@ -552,9 +552,24 @@ pub struct PeopleInfo {
     pub lon: Option<f64>,
     pub date_from: u32,
     pub date_to: u32,
+    /// Period of most of its usable people (`periods::PERIODS`; empty when it has none): the
+    /// mixtures of one period use only the peoples of that period.
+    pub period: String,
     /// Zone on the map: a closed ring of [lon, lat], clockwise (longitudes may pass ±180 so
     /// that a zone across the Pacific is not drawn the long way round).
     pub area: Vec<[f64; 2]>,
+}
+
+/// The mixtures of one period: the same fits as the report's, with only the peoples of that
+/// period as candidates (decided by the author, 26-nov: choosing a period changes the mixture).
+#[derive(Clone, Debug, Serialize)]
+pub struct PeriodPeoples {
+    /// Key of `periods::PERIODS`.
+    pub period: String,
+    /// The peoples of the period with enough people in the installed AADR.
+    pub peoples: Vec<String>,
+    pub fits: Vec<PeopleFit>,
+    pub world: Option<PeopleFit>,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -566,6 +581,34 @@ pub struct PeoplesReport {
     /// reports saved before it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub world: Option<PeopleFit>,
+    /// The mixtures of each period that has peoples, oldest first; absent in reports saved
+    /// before them.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub by_period: Vec<PeriodPeoples>,
+}
+
+/// The period of most of `people` (the first of the most common on a tie); empty when none.
+fn main_period(people: &[&Sample]) -> String {
+    let mut counts: Vec<(&'static str, usize)> = Vec::new();
+    for s in people {
+        let region = dna_core::world::world_region_of(&s.country, s.lat, s.lon);
+        let p = crate::periods::period(&s.group_id, s.date_bp, region);
+        match counts.iter_mut().find(|c| c.0 == p) {
+            Some(c) => c.1 += 1,
+            None => counts.push((p, 1)),
+        }
+    }
+    counts.iter().fold(None::<(&str, usize)>, |best, &c| match best {
+        Some(b) if b.1 >= c.1 => Some(b),
+        _ => Some(c),
+    })
+    .map(|c| c.0.to_string())
+    .unwrap_or_default()
+}
+
+/// The periods (oldest first) of the peoples with members.
+pub fn periods_of(found: &[Found]) -> Vec<&'static str> {
+    crate::periods::PERIODS.iter().copied().filter(|p| found.iter().any(|f| !f.members.is_empty() && f.info.period == *p)).collect()
 }
 
 /// A people of `PEOPLES` with its usable people and those chosen for the fits (empty when
@@ -614,6 +657,7 @@ pub fn find(aadr: &Aadr, exclude: Option<&str>) -> Vec<Found> {
                 lon: crate::mean(sites.iter().map(|s| s.0)),
                 date_from: dates.iter().copied().max().unwrap_or(0),
                 date_to: dates.iter().copied().min().unwrap_or(0),
+                period: main_period(&all),
                 area: if members.is_empty() { Vec::new() } else { outline(&sites) },
             };
             Found { def, members, info }
@@ -1038,13 +1082,15 @@ pub fn pops_of<'a>(found: &[Found], pops: &'a [Pop]) -> Vec<Option<&'a Pop>> {
 
 /// Fit every area, on several threads. `found` are the peoples (`find`) with their counts in
 /// `pops` (one per people with members, in the same order); `model_group` gives the counts of
-/// a group of the models.
+/// a group of the models. With `period`, only the peoples of that period are candidates (and
+/// only they are listed as missing); the report then has no `peoples`.
 pub fn fit_all<'a>(
     aadr: &Aadr,
     calls: &Calls,
     found: &[Found],
     pops: &'a [Pop],
     model_group: &ModelGroup<'a>,
+    period: Option<&str>,
     cancelled: &(dyn Fn() -> bool + Sync),
 ) -> PeoplesReport {
     let of = pops_of(found, pops);
@@ -1056,6 +1102,9 @@ pub fn fit_all<'a>(
             let mut missing = Vec::new();
             for key in def.peoples {
                 let i = found.iter().position(|f| f.def.key == *key).expect("people of an area");
+                if period.is_some_and(|p| found[i].info.period != p) {
+                    continue;
+                }
                 match of[i] {
                     Some(pop) => candidates.push((found[i].def.key, pop)),
                     None => missing.push(key.to_string()),
@@ -1090,9 +1139,10 @@ pub fn fit_all<'a>(
     });
     PeoplesReport {
         fits: results.into_iter().filter_map(|r| r.into_inner().unwrap()).collect(),
-        peoples: found.iter().map(|f| f.info.clone()).collect(),
+        peoples: if period.is_some() { Vec::new() } else { found.iter().map(|f| f.info.clone()).collect() },
         min_people: MIN_PEOPLE as u32,
         world: None,
+        by_period: Vec::new(),
     }
 }
 

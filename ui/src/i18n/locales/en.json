@@ -1674,7 +1674,8 @@
       }
     },
     "ancient_peoples_approximate": "Very alike peoples and a single person: the percentages are approximate.",
-    "ancient_world": "The program makes it with the sources of the 11 published models; the method (rotating qpAdm) is published."
+    "ancient_world": "The program makes it with the sources of the 11 published models; the method (rotating qpAdm) is published.",
+    "ancient_peoples_period": "Mixture computed only with the peoples of {{period}} ({{count}} with enough people in the AADR). Each people counts in the period of most of its people."
   },
   "base_kind": {
     "clinical": {
@@ -4229,7 +4230,11 @@
       "card_sub_world": "Method: {{paper}} · {{snps}} positions",
       "candidates_world": "Peoples preselected for looking like you, out of the {{pool}} with enough people in the AADR: {{list}}.",
       "method_world": "Calculation: rotating qpAdm (Harney et al. 2021). Of the {{pool}} peoples with enough people in the AADR, the {{cand}} that look most like you are chosen; {{tried}} mixtures of one to three peoples are tried (four only if none fits) and, in each one, the peoples left out join the {{count}} fixed deep populations ({{right}}) and serve to reject the wrong mixtures. The simplest mixture that is not rejected is kept (p ≥ 0.01, all the percentages between 0 and 100 and each people at least 5 %) and, among those of the same size, the one with the highest p. The margin of error comes from repeating the calculation leaving out one of the {{blocks}} pieces of the genome at a time.",
-      "coverage_world": "World mixture of peoples: the {{cand}} that look most like you are tried, out of the {{pool}} with enough people."
+      "coverage_world": "World mixture of peoples: the {{cand}} that look most like you are tried, out of the {{pool}} with enough people.",
+      "period_none": "No people of history is from {{period}}: each people counts in the period of most of its people in the AADR. There are peoples from: {{list}}.",
+      "period_old_report": "This analysis was saved before the mixtures by period existed. Press «Analyse again» to get them, or choose «All periods».",
+      "by_period": "Peoples of history by period",
+      "headline_period": "{{period}} · {{text}}"
     },
     "note_short": "Looking alike is not descending, and the percentages are approximate.",
     "note": "Looking alike is not descending. An ancient person or people who looks like you shares ancestors with you; that does not make them your ancestor: almost nobody from thousands of years ago has known descendants, and the one who looks like you may be a distant relative of your real ancestors. And the AADR only has the people who have been studied, not everyone who lived.\n\nThe percentages are approximate. The models are simplifications, and the peoples of one part of the world share almost all their ancestry (the Iberians, the Gauls and the Britons came from the same Bronze Age farmers and herders), so telling them apart with the DNA of one person is hard: every percentage carries its margin of error (“±”) and other mixtures may fit almost as well. 20 % of a people means that your DNA is better explained with that people than without it.",

@@ -28,7 +28,7 @@ import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
 import { useReferenceRegion } from "@/components/RegionSelect";
 import { worldRegion } from "@/lib/worldRegions";
 import { Paragraphs, ShortNote } from "@/components/ShortNote";
-import { PeoplesCoverage, PeoplesPrint, PeoplesTab, chosenPeoples, peoplesCount } from "@/pages/AncientPeoples";
+import { PeoplesCoverage, PeoplesPrint, PeoplesTab, chosenPeoples, peoplesCount, shownPeoples } from "@/pages/AncientPeoples";
 import { ChoiceSelect, ChoiceTitle, WORLD, WorldExtras, choiceOption, choiceTip, sourcePapers } from "@/pages/AncientWorld";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
@@ -254,7 +254,10 @@ export default function AncientPage() {
     const g = ancient?.groups.find((x) => x.group_id === gid);
     return g ? groupTitle(g, t, country) : gid;
   };
-  const peoplesFit = chosenPeoples(ancient?.peoples, zone);
+  // The tab follows the period chosen; the printout has the mixture of every period at once
+  // and a line per period.
+  const peoplesFit = shownPeoples(ancient?.peoples, period, zone);
+  const peoplesAll = chosenPeoples(ancient?.peoples, zone);
 
   // Only the AADR gives results (the imputation panel is used only when asked for).
   const newBases: typeof bases = [];
@@ -292,13 +295,14 @@ export default function AncientPage() {
               }}
             >
               <option value="all">{t("ancient.all_periods")}</option>
-              {PERIODS.map((p) => (
+              {/* In Peoples of history, only the periods that have peoples (and the one chosen). */}
+              {PERIODS.filter((p) => tab === "aadr" || p === period || !ancient.peoples?.by_period || ancient.peoples.by_period.some((e) => e.period === p)).map((p) => (
                 <option key={p} value={p}>
                   {periodLabel(p, t)}
                 </option>
               ))}
             </select>
-            <SearchBox value={query} onChange={setQuery} placeholder={t("ancient.search")} />
+            {tab === "aadr" && <SearchBox value={query} onChange={setQuery} placeholder={t("ancient.search")} />}
           </div>
           <FollowBanner gene={followed} text={followed ? t("ancient.following", { group: groupName(followed) }) : undefined} onStop={() => setFollowed(null)} />
 
@@ -312,7 +316,7 @@ export default function AncientPage() {
               </TabsTrigger>
             </TabsList>
             <TabsContent value="peoples">
-              <PeoplesTab a={ancient} zone={zone} onZone={setZone} yours={auto} />
+              <PeoplesTab a={ancient} period={period} zone={zone} onZone={setZone} yours={auto} />
             </TabsContent>
             <TabsContent value="aadr" className="space-y-3">
               <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
@@ -374,7 +378,7 @@ export default function AncientPage() {
             </TabsContent>
           </Tabs>
           {printing && <AncientPrint a={ancient} models={models} model={model} scale={scale} />}
-          {printing && <PeoplesPrint a={ancient} fit={peoplesFit} />}
+          {printing && <PeoplesPrint a={ancient} fit={peoplesAll} zone={zone} />}
 
           <Fold title={t("ancient.coverage_title")}>
             <Coverage a={ancient} models={models} />

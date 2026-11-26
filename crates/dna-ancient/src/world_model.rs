@@ -545,9 +545,18 @@ pub fn fit_sources(aadr: &Aadr, calls: &Calls, model_group: &ModelGroup<'_>, can
 
 /// Fit the world mixture of the peoples of history: every people with enough people at once.
 /// `found` and `pops` as in `peoples::fit_all`. `None` when cancelled.
-pub fn fit_peoples(aadr: &Aadr, calls: &Calls, found: &[Found], pops: &[Pop], model_group: &ModelGroup<'_>, cancelled: &(dyn Fn() -> bool + Sync)) -> Option<PeopleFit> {
+pub fn fit_peoples(
+    aadr: &Aadr,
+    calls: &Calls,
+    found: &[Found],
+    pops: &[Pop],
+    model_group: &ModelGroup<'_>,
+    period: Option<&str>,
+    cancelled: &(dyn Fn() -> bool + Sync),
+) -> Option<PeopleFit> {
     let fixed = items(fixed_groups().into_iter(), model_group);
-    let of = peoples::pops_of(found, pops);
+    // With a period, only its peoples (decided by the author, 26-nov).
+    let (found, of): (Vec<&Found>, Vec<Option<&Pop>>) = found.iter().zip(peoples::pops_of(found, pops)).filter(|(f, _)| period.is_none_or(|x| f.info.period == x)).unzip();
     let pool: Vec<(&'static str, &Pop)> = found.iter().zip(&of).filter_map(|(f, p)| p.map(|p| (f.def.key, p))).collect();
     let mut out = PeopleFit {
         id: WORLD_ID.into(),
@@ -572,7 +581,9 @@ pub fn fit_peoples(aadr: &Aadr, calls: &Calls, found: &[Found], pops: &[Pop], mo
         reliability: Reliability::Poor,
         reasons: Vec::new(),
     };
-    if pool.len() < 3 || fixed.len() < 4 || fixed[0].key != FIXED[0] {
+    // A period may have only one or two peoples.
+    let least = if period.is_some() { 1 } else { 3 };
+    if pool.len() < least || fixed.len() < 4 || fixed[0].key != FIXED[0] {
         out.reasons.push("missing_sources".into());
         return Some(out);
     }

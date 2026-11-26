@@ -1038,8 +1038,19 @@ export interface AncientPeopleInfo {
   lon: number | null;
   date_from: number;
   date_to: number;
+  /** Period of most of its people (missing in older reports; empty when it has none). */
+  period?: string;
   /** Zone on the map: a closed clockwise ring of [lon, lat]; empty with too few people. */
   area: [number, number][];
+}
+
+/** The mixtures of one period: only its peoples are candidates. */
+export interface AncientPeriodPeoples {
+  period: string;
+  /** Its peoples with enough people in the installed AADR. */
+  peoples: string[];
+  fits: AncientPeopleFit[];
+  world: AncientPeopleFit | null;
 }
 
 export interface AncientPeoples {
@@ -1048,6 +1059,8 @@ export interface AncientPeoples {
   min_people: number;
   /** The mixture of the peoples of the whole world at once (missing in older reports). */
   world?: AncientPeopleFit;
+  /** The mixtures of each period that has peoples, oldest first (missing in older reports). */
+  by_period?: AncientPeriodPeoples[];
 }
 
 // Extras: consanguinity, sex chromosomes, kinship, imputation, ClinVar changes.

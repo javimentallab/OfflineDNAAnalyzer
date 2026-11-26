@@ -636,15 +636,38 @@ fn fit_models(aadr: &Aadr, calls: &Calls, counted: &Counted) -> Vec<ModelFit> {
 /// The peoples of history of every part of the world fitted to you.
 fn fit_peoples(aadr: &Aadr, calls: &Calls, counted: &Counted, cancelled: &(dyn Fn() -> bool + Sync)) -> peoples::PeoplesReport {
     let model_group = |labels: &[&str]| counted.groups.iter().position(|g| *g == labels).map(|i| (&counted.pops[i], counted.members[i].as_slice()));
-    peoples::fit_all(aadr, calls, &counted.peoples, &counted.people_pops, &model_group, cancelled)
+    peoples::fit_all(aadr, calls, &counted.peoples, &counted.people_pops, &model_group, None, cancelled)
 }
 
 /// The world models (ancient sources and peoples of history): `None` when cancelled.
 fn fit_world(aadr: &Aadr, calls: &Calls, counted: &Counted, cancelled: &(dyn Fn() -> bool + Sync)) -> Option<(world_model::WorldModel, peoples::PeopleFit)> {
     let model_group = |labels: &[&str]| counted.groups.iter().position(|g| *g == labels).map(|i| (&counted.pops[i], counted.members[i].as_slice()));
     let sources = world_model::fit_sources(aadr, calls, &model_group, cancelled)?;
-    let peoples = world_model::fit_peoples(aadr, calls, &counted.peoples, &counted.people_pops, &model_group, cancelled)?;
+    let peoples = world_model::fit_peoples(aadr, calls, &counted.peoples, &counted.people_pops, &model_group, None, cancelled)?;
     Some((sources, peoples))
+}
+
+/// The peoples of history period by period: the same fits (areas and world) with only the
+/// peoples of each period. Empty when cancelled.
+fn fit_by_period(aadr: &Aadr, calls: &Calls, counted: &Counted, cancelled: &(dyn Fn() -> bool + Sync)) -> Vec<peoples::PeriodPeoples> {
+    let model_group = |labels: &[&str]| counted.groups.iter().position(|g| *g == labels).map(|i| (&counted.pops[i], counted.members[i].as_slice()));
+    let mut out = Vec::new();
+    for period in peoples::periods_of(&counted.peoples) {
+        let areas = peoples::fit_all(aadr, calls, &counted.peoples, &counted.people_pops, &model_group, Some(period), cancelled);
+        let Some(world) = world_model::fit_peoples(aadr, calls, &counted.peoples, &counted.people_pops, &model_group, Some(period), cancelled) else {
+            return Vec::new();
+        };
+        if cancelled() {
+            return Vec::new();
+        }
+        out.push(peoples::PeriodPeoples {
+            period: period.into(),
+            peoples: counted.peoples.iter().filter(|f| !f.members.is_empty() && f.info.period == period).map(|f| f.def.key.to_string()).collect(),
+            fits: areas.fits,
+            world: Some(world),
+        });
+    }
+    out
 }
 
 pub fn analyse(g: &Genome, store: &Store, cancelled: &(dyn Fn() -> bool + Sync)) -> Result<AncientReport, AncientError> {
@@ -660,6 +683,7 @@ pub fn analyse_excluding(g: &Genome, store: &Store, exclude: Option<&str>, cance
     let models = fit_models(&aadr, &calls, &counted);
     let mut peoples = fit_peoples(&aadr, &calls, &counted, cancelled);
     let world = fit_world(&aadr, &calls, &counted, cancelled);
+    peoples.by_period = fit_by_period(&aadr, &calls, &counted, cancelled);
     drop(counted);
     if cancelled() {
         return Err(AncientError::Cancelled);

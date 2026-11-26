@@ -1674,7 +1674,8 @@
       }
     },
     "ancient_peoples_approximate": "Pueblos muy parecidos entre sí y una sola persona: los porcentajes son aproximados.",
-    "ancient_world": "Lo hace el programa con las fuentes de los 11 modelos publicados; el método (qpAdm por rotación) sí está publicado."
+    "ancient_world": "Lo hace el programa con las fuentes de los 11 modelos publicados; el método (qpAdm por rotación) sí está publicado.",
+    "ancient_peoples_period": "Mezcla calculada solo con los pueblos de {{period}} ({{count}} con suficientes personas en la AADR). Cada pueblo cuenta en la época de la mayoría de sus personas."
   },
   "base_kind": {
     "clinical": {
@@ -4229,7 +4230,11 @@
       "card_sub_world": "Método: {{paper}} · {{snps}} posiciones",
       "candidates_world": "Pueblos preseleccionados por parecerse a ti, de los {{pool}} con suficientes personas en la AADR: {{list}}.",
       "method_world": "Cálculo: qpAdm por rotación (Harney et al. 2021). De los {{pool}} pueblos con suficientes personas en la AADR se eligen los {{cand}} que más se parecen a ti; se prueban {{tried}} mezclas de uno a tres pueblos (cuatro solo si no encaja ninguna) y, en cada una, los pueblos que no entran se suman a las {{count}} poblaciones profundas fijas ({{right}}) y sirven para rechazar las mezclas equivocadas. Se elige la mezcla más sencilla que no se rechaza (p ≥ 0,01, todos los porcentajes entre 0 y 100 y cada pueblo con al menos un 5 %) y, entre las del mismo tamaño, la de mayor p. El margen de error sale de repetir el cálculo dejando fuera cada vez uno de los {{blocks}} trozos del genoma.",
-      "coverage_world": "Mezcla mundial de pueblos: se prueban los {{cand}} que más se parecen a ti de los {{pool}} con suficientes personas."
+      "coverage_world": "Mezcla mundial de pueblos: se prueban los {{cand}} que más se parecen a ti de los {{pool}} con suficientes personas.",
+      "period_none": "Ningún pueblo de la historia es de {{period}}: cada pueblo cuenta en la época de la mayoría de sus personas en la AADR. Hay pueblos de: {{list}}.",
+      "period_old_report": "Este análisis se guardó antes de que existieran las mezclas por época. Pulsa «Volver a analizar» para obtenerlas, o elige «Todas las épocas».",
+      "by_period": "Pueblos de la historia por épocas",
+      "headline_period": "{{period}} · {{text}}"
     },
     "note_short": "Parecerse no es descender, y los porcentajes son aproximados.",
     "note": "Parecerse no es descender. Que una persona o un pueblo antiguo se parezca a ti quiere decir que compartís antepasados, no que sea tu antepasado: casi nadie de hace miles de años tiene descendientes conocidos, y quien se te parece puede ser un pariente lejano de tus verdaderos antepasados. Además, la AADR solo tiene a las personas que se han estudiado, no a todas las que vivieron.\n\nLos porcentajes son aproximados. Los modelos son simplificaciones, y los pueblos de una misma parte del mundo comparten casi toda su ascendencia (los íberos, los galos y los britanos venían de los mismos agricultores y pastores de la Edad del Bronce), así que separarlos con el ADN de una sola persona es difícil: cada porcentaje lleva su margen de error («±») y otras mezclas pueden encajar casi igual de bien. Un 20 % de un pueblo quiere decir que tu ADN se explica mejor con ese pueblo que sin él.",

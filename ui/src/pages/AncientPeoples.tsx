@@ -41,6 +41,31 @@ export function chosenPeoples(p: AncientPeoples | undefined, zone: string): Anci
   return zone === WORLD ? (p.world ?? null) : (p.fits.find((f) => f.id === zone) ?? null);
 }
 
+/// The mixtures of a period ("all": those of every people at once, the usual ones), as a
+/// report of their own. `old`: the report was saved before the periods; `none`: no people
+/// is of that period.
+export type PeriodPeoples = { p: AncientPeoples; count: number } | "old" | "none";
+
+export function peoplesAt(p: AncientPeoples, period: string): PeriodPeoples {
+  if (period === "all") return { p, count: 0 };
+  if (!p.by_period) return "old";
+  const e = p.by_period.find((x) => x.period === period);
+  return e ? { p: { ...p, fits: e.fits, world: e.world ?? undefined }, count: e.peoples.length } : "none";
+}
+
+/// The zone shown in a period: the one chosen if the period has peoples there, otherwise the
+/// whole world.
+export function zoneIn(p: AncientPeoples, zone: string): string {
+  return zone === WORLD || p.fits.some((f) => f.id === zone && f.candidates.length > 0) ? zone : WORLD;
+}
+
+/// The fit of the tab for its count: that of the period and part of the world chosen.
+export function shownPeoples(p: AncientPeoples | undefined, period: string, zone: string): AncientPeopleFit | null {
+  if (!p) return null;
+  const at = peoplesAt(p, period);
+  return typeof at === "string" ? null : chosenPeoples(at.p, zoneIn(at.p, zone));
+}
+
 /// Results of the tab for its count: the model shown, if any.
 export function peoplesCount(fit: AncientPeopleFit | null): number {
   return fit && fit.parts.length > 0 ? 1 : 0;
@@ -68,10 +93,13 @@ function list(items: string[], lng: string): string {
 }
 
 /// "Your DNA looks like a mixture of 40 % Celtiberians, 25 % Romans…".
-function headline(f: AncientPeopleFit, t: T, lng: string): string {
-  if (f.parts.length === 1) return t("ancient.peoples.headline_single", { name: peopleName(f.parts[0].key, t) });
-  const items = f.parts.map((p) => t("ancient.peoples.share_of", { pct: formatPercent(p.share, lng, 0), name: peopleName(p.key, t) }));
-  return t("ancient.peoples.headline", { list: list(items, lng) });
+function headline(f: AncientPeopleFit, t: T, lng: string, period?: string): string {
+  const text =
+    f.parts.length === 1
+      ? t("ancient.peoples.headline_single", { name: peopleName(f.parts[0].key, t) })
+      : t("ancient.peoples.headline", { list: list(f.parts.map((p) => t("ancient.peoples.share_of", { pct: formatPercent(p.share, lng, 0), name: peopleName(p.key, t) })), lng) });
+  // In a period: "Iron Age: your DNA looks like…".
+  return period ? t("ancient.peoples.headline_period", { period: t(`ancient.period.${period}`), text }) : text;
 }
 
 /// The zone of a people, wound the way the globe fills its inside.
@@ -85,29 +113,54 @@ function zone(info: AncientPeopleInfo): GeoJSON.Feature<GeoJSON.Polygon> | null 
 /// The tab: the usual row Fiable / Con dudas / Poco fiable, and in the level of the fit the
 /// globe, then the selector of the part of the world and then its card. Where the fit is not,
 /// the selector goes first.
-export function PeoplesTab({ a, zone, onZone, yours }: { a: AncientReport; zone: string; onZone: (z: string) => void; yours: ReferenceRegion | null }) {
+export function PeoplesTab({
+  a,
+  period,
+  zone,
+  onZone,
+  yours,
+}: {
+  a: AncientReport;
+  /// The period chosen above the tabs ("all" or a key of the periods).
+  period: string;
+  zone: string;
+  onZone: (z: string) => void;
+  yours: ReferenceRegion | null;
+}) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const fit = chosenPeoples(a.peoples, zone);
+  const at = a.peoples ? peoplesAt(a.peoples, period) : null;
+  const p = at && typeof at !== "string" ? at.p : undefined;
+  const shownZone = p ? zoneIn(p, zone) : zone;
+  const fit = chosenPeoples(p, shownZone);
   const shown = fit && fit.parts.length > 0 ? fit : null;
+  const inPeriod = period !== "all" && at && typeof at !== "string" ? { period, count: at.count } : undefined;
   const [level, setLevel] = React.useState<Reliability>(shown ? shown.reliability : "good");
-  // The level of what is shown opens, also when another part of the world is chosen.
+  // The level of what is shown opens, also when another part of the world or period is chosen.
   React.useEffect(() => {
     if (fit?.parts.length) setLevel(fit.reliability);
   }, [fit]);
   const options = React.useMemo(
     () => [
       choiceOption(t, lng, { kind: "zone", value: WORLD, name: t("ancient.peoples.area.world"), paper: "", regions: [], auto: yours }),
-      ...(a.peoples?.fits ?? []).map((f) => choiceOption(t, lng, { kind: "zone", value: f.id, name: t(`ancient.peoples.area.${f.id}`), paper: f.paper, regions: f.regions, auto: yours })),
+      // In a period, only the parts of the world that have peoples of it.
+      ...(p?.fits ?? [])
+        .filter((f) => period === "all" || f.candidates.length > 0)
+        .map((f) => choiceOption(t, lng, { kind: "zone", value: f.id, name: t(`ancient.peoples.area.${f.id}`), paper: f.paper, regions: f.regions, auto: yours })),
     ],
-    [a.peoples, yours, t, lng],
+    [p, period, yours, t, lng],
   );
-  const picker = <ChoiceSelect label={t("ancient.peoples.zone_label")} value={zone} options={options} onChange={onZone} />;
+  const picker = <ChoiceSelect label={t("ancient.peoples.zone_label")} value={shownZone} options={options} onChange={onZone} />;
+  const withPeoples = (a.peoples?.by_period ?? []).map((e) => t(`ancient.period.${e.period}`));
   return (
     <div className="space-y-3">
       {!a.peoples && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.old_report")}</p>}
-      {a.peoples && !fit && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.world_old_report")}</p>}
-      {a.peoples && (
+      {at === "old" && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.period_old_report")}</p>}
+      {at === "none" && (
+        <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.period_none", { period: t(`ancient.period.${period}`), list: list(withPeoples, lng) })}</p>
+      )}
+      {p && !fit && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.world_old_report")}</p>}
+      {p && (
         <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
           <TabsList>
             {RELIABILITY.map((r) => (
@@ -120,9 +173,9 @@ export function PeoplesTab({ a, zone, onZone, yours }: { a: AncientReport; zone:
             <TabsContent key={r} value={r} className="space-y-3">
               {shown?.reliability === r ? (
                 <>
-                  <PeoplesGlobe f={shown} infos={a.peoples!.peoples} />
+                  <PeoplesGlobe f={shown} infos={p.peoples} />
                   {picker}
-                  <PeopleCard f={shown} infos={a.peoples!.peoples} />
+                  <PeopleCard f={shown} infos={p.peoples} period={inPeriod} />
                 </>
               ) : (
                 <>
@@ -151,7 +204,18 @@ function PeopleLabel({ k, info, children }: { k: string; info?: AncientPeopleInf
   return <Tip text={tip}>{children}</Tip>;
 }
 
-export function PeopleCard({ f, infos, compact = false }: { f: AncientPeopleFit; infos: AncientPeopleInfo[]; compact?: boolean }) {
+export function PeopleCard({
+  f,
+  infos,
+  compact = false,
+  period,
+}: {
+  f: AncientPeopleFit;
+  infos: AncientPeopleInfo[];
+  compact?: boolean;
+  /// The period of the mixture, when one is chosen, and how many of its peoples there are.
+  period?: { period: string; count: number };
+}) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const info = (k: string) => infos.find((x) => x.key === k);
@@ -187,6 +251,11 @@ export function PeopleCard({ f, infos, compact = false }: { f: AncientPeopleFit;
       badges={
         <>
           <ReliabilityBadge r={f.reliability} />
+          {period && (
+            <Badge variant="secondary" tip={t("tip.ancient_peoples_period", { count: period.count, period: t(`ancient.period.${period.period}`) })}>
+              {t(`ancient.period.${period.period}`)}
+            </Badge>
+          )}
           <Badge variant="outline" tip={t("tip.ancient_peoples_approximate")}>
             {t("ancient.approximate")}
           </Badge>
@@ -198,7 +267,7 @@ export function PeopleCard({ f, infos, compact = false }: { f: AncientPeopleFit;
         </>
       }
       subtitle={t(world ? "ancient.peoples.card_sub_world" : "ancient.peoples.card_sub", { paper: f.paper, snps: formatNumber(f.snps, lng) })}
-      headline={headline(f, t, lng)}
+      headline={headline(f, t, lng, period?.period)}
       rows={[]}
       details={
         <>
@@ -358,11 +427,25 @@ export function PeoplesCoverage({ p }: { p: AncientPeoples | undefined }) {
 
 /// The tab on paper: the part of the world chosen in its level, with its map, and every other
 /// one (the world mixture included) in one line.
-export function PeoplesPrint({ a, fit }: { a: AncientReport; fit: AncientPeopleFit | null }) {
+export function PeoplesPrint({ a, fit, zone }: { a: AncientReport; fit: AncientPeopleFit | null; zone: string }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const p = a.peoples;
   const shown = fit && fit.parts.length > 0 ? fit : null;
+  const line = (f: AncientPeopleFit) =>
+    f.parts.length > 0
+      ? `${list(
+          f.parts.map((x) => `${formatPercent(x.share, lng, 0)} ${peopleName(x.key, t)}`),
+          lng,
+        )} (${pValue(f.p_value ?? 0, lng)}, ${t(`reliability.${f.reliability}`)})`
+      : t("ancient.peoples.unfitted_short");
+  // Period by period, the part of the world chosen (or the whole world if it has no peoples of that period).
+  const periods = (p?.by_period ?? []).flatMap((e) => {
+    const at = peoplesAt(p!, e.period);
+    if (typeof at === "string") return [];
+    const f = chosenPeoples(at.p, zoneIn(at.p, zone));
+    return f ? [{ period: e.period, f }] : [];
+  });
   return (
     <section className="print-only space-y-3 pt-4">
       <h2 className="border-b pb-1 text-xl font-semibold">{t("ancient.peoples.tab")}</h2>
@@ -391,15 +474,24 @@ export function PeoplesPrint({ a, fit }: { a: AncientReport; fit: AncientPeopleF
               .filter((f) => f.id !== shown?.id)
               .map((f) => (
                 <li key={f.id}>
-                  <span className="font-medium">{t(`ancient.peoples.area.${f.id}`)}</span>:{" "}
-                  {f.parts.length > 0
-                    ? `${list(
-                        f.parts.map((x) => `${formatPercent(x.share, lng, 0)} ${peopleName(x.key, t)}`),
-                        lng,
-                      )} (${pValue(f.p_value ?? 0, lng)}, ${t(`reliability.${f.reliability}`)})`
-                    : t("ancient.peoples.unfitted_short")}
+                  <span className="font-medium">{t(`ancient.peoples.area.${f.id}`)}</span>: {line(f)}
                 </li>
               ))}
+          </ul>
+        </div>
+      )}
+      {periods.length > 0 && (
+        <div className="space-y-1">
+          <h3 className="text-base font-semibold">{t("ancient.peoples.by_period")}</h3>
+          <ul className="list-disc space-y-0.5 pl-5 text-xs">
+            {periods.map(({ period, f }) => (
+              <li key={period}>
+                <span className="font-medium">
+                  {t(`ancient.period.${period}`)} ({t(`ancient.peoples.area.${f.id}`)})
+                </span>
+                : {line(f)}
+              </li>
+            ))}
           </ul>
         </div>
       )}

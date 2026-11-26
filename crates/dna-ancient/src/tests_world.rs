@@ -79,6 +79,29 @@ fn show(title: &str, aadr: &Aadr, calls: &Calls, exclude: Option<&str>, region: 
     for fit in regional.fits.iter().filter(|x| region.is_some_and(|r| x.regions.iter().any(|y| y == r))) {
         eprintln!("  REGIONAL PEOPLES {}: p={:.3e} {:?} {}", fit.id, fit.p_value.unwrap_or(f64::NAN), fit.reliability, shares(&fit.parts));
     }
+    let t4 = std::time::Instant::now();
+    let by_period = fit_by_period(aadr, calls, &counted, &|| false);
+    eprintln!("  BY PERIOD: {} periods in {:.1} s", by_period.len(), t4.elapsed().as_secs_f64());
+    for e in &by_period {
+        let w = e.world.as_ref().unwrap();
+        eprintln!(
+            "    {:<15} {:>2} peoples, world p={:.3e} {:?} {} {:?}",
+            e.period,
+            e.peoples.len(),
+            w.p_value.unwrap_or(f64::NAN),
+            w.reliability,
+            shares(&w.parts),
+            w.reasons
+        );
+        for fit in e.fits.iter().filter(|x| !x.candidates.is_empty() && region.is_some_and(|r| x.regions.iter().any(|y| y == r))) {
+            eprintln!("      own area {}: p={:.3e} {:?} {}", fit.id, fit.p_value.unwrap_or(f64::NAN), fit.reliability, shares(&fit.parts));
+        }
+    }
+    if std::env::var("DNA_LIST_PERIODS").is_ok() {
+        for e in &by_period {
+            eprintln!("    {}: {}", e.period, e.peoples.join(", "));
+        }
+    }
 }
 
 /// A store with the 36 → 37 chain imported (a file on build 36 needs it).
