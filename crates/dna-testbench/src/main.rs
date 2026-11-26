@@ -103,7 +103,11 @@ fn main() {
                 Some("ancient") => accuracy::ancient::run(&store, rest),
                 Some("archaic") => accuracy::archaic::run(&store, rest),
                 Some("haplo") => accuracy::haplo::run(&store, rest),
-                _ => Err(std::io::Error::other("uso: accuracy ancestry | ancestry-formats | ancient | archaic | haplo")),
+                Some("files") => accuracy::files::run(&store, rest),
+                Some("chip-sites") => accuracy::files::sites(&store, rest),
+                Some("getrm-files") => accuracy::getrm::run(&store, rest),
+                Some("cpic-export") => accuracy::getrm::export_cpic(&store),
+                _ => Err(std::io::Error::other("uso: accuracy ancestry | ancestry-formats | ancient | archaic | haplo | files | chip-sites | getrm-files | cpic-export")),
             };
             if let Err(e) = r {
                 eprintln!("error: {e}");
