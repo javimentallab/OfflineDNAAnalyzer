@@ -394,10 +394,15 @@ export default function GlobeLive(props: GlobeProps) {
   // Anything shown changed: draw again (the card may have changed size too).
   React.useLayoutEffect(() => schedule(), [schedule, props.points, props.areas, props.arcs, props.choropleth, selectedId, dark, height, plain, selected]);
 
-  // Fly to what is selected, and to a new centre asked for by the page.
+  // Fly to what is selected, and to a new centre asked for by the page. Only when the selection
+  // changes (its id or its place): pages that build their points again on each render
+  // (Ancestry, Ancient populations) would otherwise bring the globe back to it after the
+  // person turned it.
+  const selectedAt = selected ? `${selectedId}|${selected.center[0]}|${selected.center[1]}` : null;
   React.useEffect(() => {
-    if (selected) flyTo(selected.center);
-  }, [selected, flyTo]);
+    const s = latest.current.selected;
+    if (s) flyTo(s.center);
+  }, [selectedAt, flyTo]);
   React.useEffect(() => {
     if (center) flyTo(center);
   }, [center?.[0], center?.[1], flyTo]);
