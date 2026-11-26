@@ -31,7 +31,7 @@ import { Count, Fold, SearchBox, SectionHeader, SectionIntro, usePrinting, useSe
 import { printSection } from "@/components/PrintRows";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { CHROM_LEN_37, Ideogram, type IdeogramMark } from "@/components/Ideogram";
-import { cm, Facts, Offer, place, Reasons, ReliabilityTabs } from "@/pages/Extras";
+import { cm, Facts, ItemReliabilityTabs, Offer, place, Reasons } from "@/components/ExtrasParts";
 import { family as baseFamily } from "@/lib/tips";
 
 const TABS = ["carriers", "phase", "shared", "triangles"] as const;
@@ -318,7 +318,7 @@ function CarriersTab({ report, textOk, chromOk }: { report: FamilyReport; textOk
                 )}
               </CardContent>
             </Card>
-            <ReliabilityTabs items={genes} rel={(g) => g.reliability} render={(g) => <CarrierCard key={g.gene} g={g} c={c} report={report} />} intro={(r) => t(`tip.rel.car.${r}`)} />
+            <ItemReliabilityTabs items={genes} rel={(g) => g.reliability} render={(g) => <CarrierCard key={g.gene} g={g} c={c} report={report} />} intro={(r) => t(`tip.rel.car.${r}`)} />
           </div>
         );
       })}
@@ -513,7 +513,7 @@ function PhaseTab({ report, textOk, chromOk }: { report: FamilyReport; textOk: (
           </div>
         </CardContent>
       </Card>
-      <ReliabilityTabs
+      <ItemReliabilityTabs
         items={items}
         rel={(x) => ("o" in x ? x.o.reliability : x.c.reliability)}
         render={(x) => ("o" in x ? <OriginCard key={`o-${x.o.chrom}-${x.o.pos}-${x.o.alternate}`} o={x.o} ph={ph} name={name} /> : <PhaseChromCard key={`c-${x.c.chrom}`} c={x.c} />)}
@@ -766,7 +766,7 @@ function SharedTab({ report, chromOk, textOk }: { report: FamilyReport; chromOk:
           {t(`family.sh.error.${p.error}`, { a: name(p.a), b: name(p.b) })}
         </p>
       ))}
-      <ReliabilityTabs items={ok} rel={(p) => p.kinship!.reliability} render={(p) => <PairCard key={`${p.a}-${p.b}`} p={p} report={report} chromOk={chromOk} />} intro={(r) => t(`tip.rel.kin.${r}`)} />
+      <ItemReliabilityTabs items={ok} rel={(p) => p.kinship!.reliability} render={(p) => <PairCard key={`${p.a}-${p.b}`} p={p} report={report} chromOk={chromOk} />} intro={(r) => t(`tip.rel.kin.${r}`)} />
     </>
   );
 }
@@ -885,7 +885,7 @@ function TrianglesTab({ report, chromOk, textOk }: { report: FamilyReport; chrom
           <Ideogram marks={triangleMarks(list, name, lng)} />
         </CardContent>
       </Card>
-      <ReliabilityTabs items={list} rel={(x) => x.reliability} render={(x) => <TriangleCard key={`${x.people.join("-")}-${x.chrom}-${x.start}`} x={x} report={report} />} intro={(r) => t(`tip.rel.tr.${r}`)} />
+      <ItemReliabilityTabs items={list} rel={(x) => x.reliability} render={(x) => <TriangleCard key={`${x.people.join("-")}-${x.chrom}-${x.start}`} x={x} report={report} />} intro={(r) => t(`tip.rel.tr.${r}`)} />
     </>
   );
 }
