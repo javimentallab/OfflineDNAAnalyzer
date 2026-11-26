@@ -72,7 +72,8 @@ pub(crate) fn folder_bytes(dir: &Path) -> std::io::Result<u64> {
 }
 
 /// The imputation panel: one file per chromosome in `<id>.panel`. Progress counts finished
-/// chromosomes.
+/// chromosomes. Built in a temporary folder and moved in place once complete, so an update
+/// cut halfway does not mix chromosomes of two editions.
 fn import_panel(
     store: &Store,
     s: &Source,
@@ -82,13 +83,26 @@ fn import_panel(
     cancelled: &dyn Fn() -> bool,
 ) -> Result<Installed, ImportError> {
     let dir = store.panel_dir(s.id);
-    std::fs::create_dir_all(&dir)?;
+    let tmp = dir.with_extension("panel.tmp");
+    if tmp.exists() {
+        std::fs::remove_dir_all(&tmp)?;
+    }
+    std::fs::create_dir_all(&tmp)?;
     let mut rows = 0u64;
     for (i, f) in downloaded.iter().enumerate() {
-        let (_, n) = crate::panel::import_chromosome(f, &dir, &mut |_| {}, cancelled)?;
-        rows += n;
+        match crate::panel::import_chromosome(f, &tmp, &mut |_| {}, cancelled) {
+            Ok((_, n)) => rows += n,
+            Err(e) => {
+                let _ = std::fs::remove_dir_all(&tmp);
+                return Err(e);
+            }
+        }
         on_progress(i as u64 + 1);
     }
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir)?;
+    }
+    std::fs::rename(&tmp, &dir)?;
     let info = record(store, s, version, folder_bytes(&dir)?, rows)?;
     remove_downloads(downloaded);
     Ok(info)
@@ -710,6 +724,34 @@ mod tests {
     #[test]
     fn csv_with_quotes() {
         assert_eq!(csv_fields("\"a\",\"b, c\",\"d\"\"e\""), vec!["a", "b, c", "d\"e"]);
+    }
+
+    #[test]
+    fn panel_update_cut_halfway_keeps_the_old_edition() {
+        use flate2::{write::GzEncoder, Compression};
+        use std::io::Write;
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path()).unwrap();
+        let gz = |name: &str, text: &str| {
+            let p = dir.path().join(name);
+            let mut e = GzEncoder::new(File::create(&p).unwrap(), Compression::fast());
+            e.write_all(text.as_bytes()).unwrap();
+            e.finish().unwrap();
+            p
+        };
+        let head = "##fileformat=VCFv4.1\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tA\n";
+        let site = |c: u8, pos: u32| format!("{c}\t{pos}\t.\tA\tG\t.\tPASS\tAF=0.5\tGT\t0|1\n");
+        let src = crate::catalog::source("imputation_panel").unwrap();
+        let v1 = [gz("a21", &format!("{head}{}", site(21, 100))), gz("a22", &format!("{head}{}", site(22, 100)))];
+        assert_eq!(import(&store, src, &v1, "v1", &mut |_| {}, &|| false).unwrap().rows, 2);
+        // The new edition: chromosome 21 imports, chromosome 22 is damaged.
+        let v2 = [gz("b21", &format!("{head}{}{}", site(21, 100), site(21, 200))), gz("b22", "##fileformat=VCFv4.1\n")];
+        assert!(import(&store, src, &v2, "v2", &mut |_| {}, &|| false).is_err());
+        let panel = store.panel_dir("imputation_panel");
+        assert_eq!(crate::panel::Panel::open(&panel, 21).unwrap().sites.len(), 1);
+        assert_eq!(crate::panel::Panel::open(&panel, 22).unwrap().sites.len(), 1);
+        assert!(!panel.with_extension("panel.tmp").exists());
+        assert_eq!(store.installed("imputation_panel").unwrap().version, "v1");
     }
 
     #[test]
