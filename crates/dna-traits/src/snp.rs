@@ -22,17 +22,6 @@ pub struct Snp {
     pub eur_alt: f32,
 }
 
-impl Snp {
-    /// Frequency in Europeans of `allele` (one of the two of the SNP).
-    pub fn eur_freq(&self, allele: char) -> f32 {
-        if allele == self.alt {
-            self.eur_alt
-        } else {
-            1.0 - self.eur_alt
-        }
-    }
-}
-
 /// What was read for a SNP.
 #[derive(Clone, Debug, Serialize)]
 pub struct Called {

@@ -45,14 +45,6 @@ impl Origins {
     pub fn y(&self, name: &str) -> Option<Origin> {
         self.y.get(if name.is_empty() { "ROOT" } else { name }).cloned()
     }
-
-    pub fn mt_keys(&self) -> impl Iterator<Item = &String> {
-        self.mt.keys()
-    }
-
-    pub fn y_keys(&self) -> impl Iterator<Item = &String> {
-        self.y.keys()
-    }
 }
 
 #[cfg(test)]

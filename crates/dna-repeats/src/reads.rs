@@ -58,11 +58,6 @@ pub fn purity_one_strand(seq: &[u8], motif: &[u8]) -> f64 {
     hits as f64 / seq.len() as f64
 }
 
-/// The same on whichever strand fits better (for reads whose strand is not known).
-pub fn purity(seq: &[u8], motif: &[u8]) -> f64 {
-    purity_one_strand(seq, motif).max(purity_one_strand(seq, &revcomp(motif)))
-}
-
 fn mismatches(a: &[u8], b: &[u8]) -> u32 {
     a.iter().zip(b).filter(|(x, y)| x.to_ascii_uppercase() != y.to_ascii_uppercase()).count() as u32
 }

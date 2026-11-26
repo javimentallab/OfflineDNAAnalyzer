@@ -10,8 +10,6 @@ use dna_db::Store;
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Serialize;
 
-pub const GENOMES: [&str; 2] = ["archaic_vindija", "archaic_denisova"];
-
 /// What the genome says at one position.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Has {
