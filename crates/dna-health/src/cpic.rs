@@ -259,6 +259,10 @@ pub(crate) struct Location {
     /// GRCh38 position.
     pub(crate) pos: u32,
     pub(crate) reference: Option<u8>,
+    /// The reference base in the file's build, when known: a position a whole genome does not
+    /// list is taken as this one (GRCh37 and GRCh38 differ at some positions: rs3758581 of
+    /// CYP2C19 is G in GRCh37 and A in GRCh38).
+    pub(crate) reference_here: Option<u8>,
 }
 
 /// Bases read at a location (two for autosomes), on the plus strand, and whether the variant
@@ -278,9 +282,9 @@ fn file_position(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Lif
 }
 
 /// The same, and whether the file does not list the position and it was taken as the
-/// reference (`Genome::absent_is_reference`: a gVCF block or a whole genome). The
-/// reference base is CPIC's, of GRCh38; on 26-nov-2026 it was the same as ClinVar's of
-/// GRCh37 at the 338 locations that ClinVar has.
+/// reference (`Genome::absent_is_reference`: a gVCF block or a whole genome), with the
+/// reference base of the file's build (`Location::reference_here`); when that base is not
+/// known, the position is not read.
 pub(crate) fn read_location_full(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Liftover>, alts: &HashSet<u8>) -> Option<(Vec<u8>, bool, bool)> {
     let by_rsid = loc.rsid.as_deref().and_then(dna_core::parse_rsid).and_then(|rs| g.by_rsid(rs));
     let at = file_position(g, loc, lift);
@@ -288,8 +292,10 @@ pub(crate) fn read_location_full(g: &Genome, loc: &Location, lift: Option<&dna_d
         Some(v) => v,
         None => {
             let (c, p) = at?;
-            let r = loc.reference?;
-            return (c.is_autosome() && g.absent_is_reference(c, p)).then(|| (vec![r, r], false, true));
+            let r = loc.reference_here?;
+            // A base the alleles name here (the reference of GRCh38 or one of their variants).
+            let fits = loc.reference == Some(r) || alts.contains(&r);
+            return (fits && c.is_autosome() && g.absent_is_reference(c, p)).then(|| (vec![r, r], false, true));
         }
     };
     let imputed = v.imputed.is_some();
@@ -333,6 +339,32 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
     let lift = store.open("liftover_grch38").ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok());
 
     let gene_info: HashMap<String, &Value> = genes_t.iter().filter_map(|x| Some((s(x, "symbol")?, x))).collect();
+    // A whole genome in GRCh37 that does not list a position has there the base of GRCh37,
+    // which is not always CPIC's (of GRCh38).
+    let assumes = g.sparse && matches!(g.listing, dna_core::Listing::WholeGenome | dna_core::Listing::ReferenceBlocks);
+    let refs37: HashMap<(u8, u32), u8> = if assumes && g.build == Build::GRCh37 {
+        let chr_of_gene: HashMap<&String, Chrom> = gene_info.iter().filter_map(|(k, v)| Some((k, Chrom::parse(&s(v, "chr")?)?))).collect();
+        let gene_of_def: HashMap<i64, String> = defs.iter().filter_map(|d| Some((i(d, "id")?, s(d, "genesymbol")?))).collect();
+        let mut chrom_of_loc: HashMap<i64, Chrom> = HashMap::new();
+        for v in &alv {
+            if let (Some(d), Some(l)) = (i(v, "alleledefinitionid"), i(v, "locationid")) {
+                if let Some(c) = gene_of_def.get(&d).and_then(|gs| chr_of_gene.get(gs)) {
+                    chrom_of_loc.insert(l, *c);
+                }
+            }
+        }
+        let positions: Vec<(u8, u32)> = locs
+            .iter()
+            .filter_map(|l| {
+                let c = chrom_of_loc.get(&i(l, "id")?)?;
+                let (cc, pp) = lift.as_ref()?.map(c.index(), i(l, "position")? as u32)?;
+                (cc == c.index()).then_some((cc, pp))
+            })
+            .collect();
+        grch37_references(store, &positions)
+    } else {
+        HashMap::new()
+    };
     // Genes the recommendations depend on.
     let mut wanted: Vec<String> = recs
         .iter()
@@ -434,7 +466,11 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
                     _ => vec![],
                 })
                 .collect();
-            let loc = Location { rsid: s(l, "dbsnpid"), chrom, pos: i(l, "position").unwrap_or(0) as u32, reference };
+            let mut loc = Location { rsid: s(l, "dbsnpid"), chrom, pos: i(l, "position").unwrap_or(0) as u32, reference, reference_here: None };
+            loc.reference_here = match g.build {
+                Build::GRCh38 => reference,
+                _ => file_position(g, &loc, lift.as_ref()).and_then(|(c, p)| refs37.get(&(c.index(), p)).copied()),
+            };
             if let Some((b, _, absent)) = read_location_full(g, &loc, lift.as_ref(), &alts) {
                 reads.insert(*lid, b);
                 assumed += u32::from(absent);
@@ -650,6 +686,46 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
     }
     out.sort_by(|a, b| (&a.drug, &a.population).cmp(&(&b.drug, &b.population)));
     CpicResult { calls, recommendations: out }
+}
+
+/// The reference base of GRCh37 at these GRCh37 positions (chromosome, position), from the
+/// program's GRCh37 databases: 1000 Genomes and ClinVar. A position where they disagree, or
+/// that neither has, is left out: there a whole genome in GRCh37 that does not list it is not
+/// taken as anything.
+fn grch37_references(store: &Store, positions: &[(u8, u32)]) -> HashMap<(u8, u32), u8> {
+    let mut wanted: Vec<(u8, u32)> = positions.to_vec();
+    wanted.sort();
+    wanted.dedup();
+    let mut kg: HashMap<(u8, u32), u8> = HashMap::new();
+    if let Ok(Some(t)) = store.table("thousand_genomes") {
+        for r in t.lookup(&wanted).unwrap_or_default() {
+            kg.insert((r.chrom, r.pos), dna_db::postable::code_base(r.reference).as_bytes()[0]);
+        }
+    }
+    let mut cv: HashMap<(u8, u32), u8> = HashMap::new();
+    if let Ok(Some(c)) = store.open("clinvar_grch37") {
+        if let Ok(mut st) = c.prepare("SELECT ref FROM variant WHERE chrom = ?1 AND pos = ?2 AND length(ref) = 1") {
+            for &(chrom, pos) in &wanted {
+                let found: Vec<String> = st.query_map(rusqlite::params![chrom, pos], |r| r.get::<_, String>(0)).map(|rows| rows.filter_map(Result::ok).collect()).unwrap_or_default();
+                if let Some(b) = found.first().and_then(|x| x.bytes().next()) {
+                    if found.iter().all(|x| x.bytes().next() == Some(b)) {
+                        cv.insert((chrom, pos), b.to_ascii_uppercase());
+                    }
+                }
+            }
+        }
+    }
+    let mut out = HashMap::new();
+    for p in wanted {
+        match (kg.get(&p), cv.get(&p)) {
+            (Some(a), Some(b)) if a != b => {}
+            (Some(a), _) | (None, Some(a)) if b"ACGT".contains(a) => {
+                out.insert(p, *a);
+            }
+            _ => {}
+        }
+    }
+    out
 }
 
 /// An allele that the readings may explain: the bases that decide it and the ambiguous
