@@ -524,7 +524,6 @@ fn reliability(probability: f64, auc: f64, snps: &[SnpUse], provisional: bool) -
     }
     // The level is the model's own likelihood, the probability of the colour (decided by the
     // author, 25-nov): the rest (AUC, deduced, provisional coefficient) stays as reasons only.
-    let _ = (auc, many, provisional);
     let r = if probability >= 0.7 {
         Reliability::Good
     } else if probability >= 0.5 {

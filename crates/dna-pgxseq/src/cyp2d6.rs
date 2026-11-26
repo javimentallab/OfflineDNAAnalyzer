@@ -508,8 +508,6 @@ fn interpret(defs: &[StarDef], plan: &Plan, acc: &Acc, total: f64, baseline: f64
         let copies: Vec<String> = vec!["*5".into(), "*5".into()];
         return Ok(Cyp2d6Result { copies, diplotype: "*5/*5".into(), total_copies: total, profile, baseline_depth: baseline, gene_depth, confidence, notes, variants, unexplained, alternatives: 1, detail: String::new() });
     }
-    let p: Vec<i32> = profile.iter().map(|x| if x.is_nan() { -1 } else { (x.round() as i32).clamp(0, total_int) }).collect();
-    let _ = &p;
     let (n_full, n36, n68, n13) = fit_structure(&profile, slots);
     let n5 = (2 - slots).max(0);
     if slots == 2 && n36 == 0 && n68 == 0 && n13 == 0 {

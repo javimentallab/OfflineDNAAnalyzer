@@ -11,7 +11,7 @@
 //! gene) has no level, since no database classifies it. HPO also lowers each sign to its own
 //! evidence code (PCS good, TAS fair, IEA poor).
 
-use crate::classic::{ClassicResult, Reliability};
+use crate::classic::Reliability;
 use crate::extra::Prediction;
 use crate::findings::Finding;
 use crate::genes::GeneInfo;
@@ -141,7 +141,6 @@ pub fn annotate(
     orpha_id: &str,
     findings: &[Finding],
     predictions: &[Prediction],
-    classic: &[ClassicResult],
     genes: &[GeneInfo],
     namer: &crate::names::Namer,
 ) -> (Option<Vec<crate::medline::MedlineGene>>, Option<crate::phenotypes::HpoReport>) {
@@ -152,8 +151,6 @@ pub fn annotate(
     }
     let orpha = store.open(orpha_id).ok().flatten();
     let diseases = collect(findings, predictions, genes, orpha.as_ref());
-    // The classic markers no longer set the level of a gene's diseases (only ClinVar's stars do).
-    let _ = classic;
     let symbols: Vec<String> = genes.iter().map(|g| g.symbol.clone()).collect();
     let m = medline.map(|c| crate::medline::annotate(&c, &symbols, &diseases).unwrap_or_default());
     let h = hpo.and_then(|c| crate::phenotypes::annotate(&c, store, lang, &symbols, &diseases, namer).ok());

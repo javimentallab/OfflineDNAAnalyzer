@@ -369,7 +369,7 @@ pub fn match_rows(
             cov.allele_mismatches += 1;
             continue;
         }
-        if disease && !chip_indel {
+        if disease {
             cov.pathogenic_tested += 1;
             if acmg {
                 cov.acmg_tested += 1;
@@ -396,9 +396,6 @@ pub fn match_rows(
         let rare = row.af.is_none_or(|f| f < 0.0001);
         if chip && category.is_disease() && rare {
             reasons.push(Reason::ChipRare);
-        }
-        if chip_indel {
-            reasons.push(Reason::ChipIndel);
         }
         match row.stars {
             0 => reasons.push(Reason::NoReviewCriteria),

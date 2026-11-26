@@ -264,7 +264,6 @@ fn call_hla(file: &AlignmentFile, hla_conn: &rusqlite::Connection, cpic: Option<
         // HLA typed from the reads is experimental: it agreed with the reference typing of 1000
         // Genomes in only 59 % of the alleles (two fields) and its "reliable" readings failed
         // most of the time. It is always unreliable, whatever the depth.
-        let _ = c.confidence;
         let reliability = Reliability::Poor;
         out.hla.push(HlaDetail {
             gene: c.gene.clone(),
@@ -306,7 +305,6 @@ fn call_hla(file: &AlignmentFile, hla_conn: &rusqlite::Connection, cpic: Option<
         let gene_prefix = format!("{}*", c.gene);
         let mut lookups = vec![];
         let mut shown = vec![];
-        let mut doubtful = false;
         for t in hla_targets(&results, &c.gene) {
             let want = format!("{gene_prefix}{}", t.trim_start_matches('*'));
             let exact = c.alleles.iter().any(|a| a.name == want);
@@ -314,10 +312,7 @@ fn call_hla(file: &AlignmentFile, hla_conn: &rusqlite::Connection, cpic: Option<
             let word = if exact || shared { "positive" } else { "negative" };
             lookups.push(format!("{t} {word}"));
             shown.push(format!("{t} {word}{}", if !exact && shared { " (?)" } else { "" }));
-            doubtful |= !exact && shared;
         }
-        // A positive that rests on alleles that share the typed exons is not sure.
-        let _ = doubtful;
         out.calls.push(GeneCall {
             gene: c.gene.clone(),
             diplotype: Some(diplotype),

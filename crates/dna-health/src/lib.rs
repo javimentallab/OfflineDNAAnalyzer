@@ -166,12 +166,8 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HealthReport, He
     let skip: HashSet<u32> = classic::classic_rsids().into_iter().collect();
     let opt = MatchOptions { drugs: false, db_build, acmg: &acmg, skip_rsids: &skip };
     let rows = load_clinvar_rows(&conn, store, db_build)?;
-    let (mut findings, coverage) = findings::match_rows(g, rows.into_iter(), &inh, &namer, &opt);
-    health_rest(g, store, lang, id, db_build, &conn, inh, namer, findings_take(&mut findings), coverage, orpha_id, orpha_exists)
-}
-
-fn findings_take(f: &mut Vec<Finding>) -> Vec<Finding> {
-    std::mem::take(f)
+    let (findings, coverage) = findings::match_rows(g, rows.into_iter(), &inh, &namer, &opt);
+    health_rest(g, store, lang, id, db_build, &conn, inh, namer, findings, coverage, orpha_id, orpha_exists)
 }
 
 /// Every ClinVar row of the database, with frequencies from gnomAD or 1000 Genomes when
@@ -224,7 +220,6 @@ fn health_rest(
     orpha_id: String,
     orpha_exists: bool,
 ) -> Result<HealthReport, HealthError> {
-    let _ = lang;
     // The ACMG SF tag: carriers of one copy in its recessive genes do not count.
     acmg::tag_findings(&mut findings);
     // AlphaMissense and CADD scores for the ClinVar findings.
@@ -335,7 +330,7 @@ fn health_rest(
     let result_diseases = actionability::result_diseases(conn, &findings, &preds.items, &classic, &inh, &gencc);
     let actionability = actionability::section(store, &symbols, &result_diseases, &namer)?;
     let acmg_in_results = acmg::genes_in_results(&findings, &preds.items, &classic);
-    let (medlineplus, hpo) = disease_refs::annotate(store, lang, &orpha_id, &findings, &preds.items, &classic, &gene_list, &namer);
+    let (medlineplus, hpo) = disease_refs::annotate(store, lang, &orpha_id, &findings, &preds.items, &gene_list, &namer);
     Ok(HealthReport {
         clinvar_source: id.to_string(),
         clinvar_version: store.installed(id).map(|i| i.version).unwrap_or_default(),
