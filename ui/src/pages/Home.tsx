@@ -14,8 +14,11 @@ import { NeedsReference, SeqInfoBlock, SeqProgress } from "@/components/SeqFile"
 
 export default function HomePage() {
   const { t, i18n } = useTranslation();
-  const { opened, setOpened, settings, reloadSettings, health, drugs, polygenic, forgetAnalysis } = useApp();
+  const app = useApp();
+  const { opened, setOpened, settings, reloadSettings, forgetAnalysis } = app;
   const keep = !!settings?.keep_analysis;
+  // Any section analysed can be forgotten.
+  const analysed = [app.health, app.drugs, app.polygenic, app.extras, app.archaic, app.traits, app.haplogroups, app.ancient, app.ancestry, app.history, app.family].some((r) => r !== null);
   const [forgotten, setForgotten] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -158,7 +161,7 @@ export default function HomePage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  disabled={!health && !drugs && !polygenic && !keep}
+                  disabled={!analysed && !keep}
                   onClick={async () => {
                     await forgetAnalysis();
                     setForgotten(true);
