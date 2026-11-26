@@ -16,7 +16,7 @@ fn v(rsid: u32, chrom: u8, pos: u32, gt: &str, imputed: bool) -> Variant {
 }
 
 fn sample(id: &str, bp: f64, country: &str, lat: f64, lon: f64) -> AncientSample {
-    AncientSample { id: id.into(), date_bp: bp, lat: Some(lat), lon: Some(lon), country: country.into(), group: format!("{country}_{bp}"), snps: 500_000 }
+    AncientSample { id: id.into(), date_bp: bp, lat: Some(lat), lon: Some(lon), country: country.into(), group: format!("{country}_{bp}"), snps: 500_000, diploid: id.ends_with(".DG") }
 }
 
 /// A small set of ancient people with fixed genotypes at the lactase SNP.

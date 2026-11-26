@@ -485,6 +485,12 @@ fn mean(v: impl Iterator<Item = f64>) -> Option<f64> {
     (n > 0).then(|| s / n as f64)
 }
 
+/// Whether the file has a place among the components: `Pca::place` needs more than four
+/// positions per component.
+fn placed(you: &Coords) -> bool {
+    you.positions as usize > K * 4
+}
+
 /// Euclidean distance between two places among the components.
 fn distance(a: &[f32; K], b: &[f32; K]) -> f64 {
     a.iter().zip(b).map(|(x, y)| ((x - y) as f64).powi(2)).sum::<f64>().sqrt()
@@ -505,7 +511,7 @@ fn source_group(aadr: &Aadr, key: &str, labels: &[&str], who: &[u32]) -> SourceG
             .collect(),
         people: ss.len() as u32,
         lat: mean(ss.iter().filter_map(|s| s.lat)).unwrap_or(0.0),
-        lon: mean(ss.iter().filter_map(|s| s.lon)).unwrap_or(0.0),
+        lon: dna_core::world::mean_longitude(ss.iter().filter_map(|s| s.lon)).unwrap_or(0.0),
         date_bp: mean(ss.iter().filter_map(|s| s.date_bp.map(f64::from))).unwrap_or(0.0).round() as u32,
     }
 }
@@ -776,7 +782,9 @@ pub fn analyse_excluding(g: &Genome, store: &Store, exclude: Option<&str>, cance
     let you: Coords = pca.place(calls.list.iter().map(|c| (c.snp as usize, c.copies)));
     drop(pca);
     let present_day = aadr.samples.iter().filter(|s| s.best && s.present_day()).count() as u32;
-    let (people, groups, too_few) = nearest(&aadr, &coords, &you, exclude);
+    // Too few positions to place you among the components (`Pca::place` leaves you at the
+    // centre): no list of the closest, not one that looks like any other.
+    let (people, groups, too_few) = if placed(&you) { nearest(&aadr, &coords, &you, exclude) } else { (Vec::new(), Vec::new(), 0) };
     if cancelled() {
         return Err(AncientError::Cancelled);
     }
@@ -917,7 +925,7 @@ pub(crate) fn nearest(aadr: &Aadr, coords: &[Coords], you: &Coords, exclude: Opt
         let locality = places.into_iter().max_by(|a, b| a.1.cmp(&b.1).then(b.0.cmp(a.0))).map(|(l, _)| l.to_string()).unwrap_or_default();
         let date_bp = mean(dates.iter().map(|&d| d as f64)).unwrap_or(0.0).round() as u32;
         let country = ss[0].country.clone();
-        let (lat, lon) = (mean(ss.iter().filter_map(|s| s.lat)), mean(ss.iter().filter_map(|s| s.lon)));
+        let (lat, lon) = (mean(ss.iter().filter_map(|s| s.lat)), dna_core::world::mean_longitude(ss.iter().filter_map(|s| s.lon)));
         let region = dna_core::world::world_region_of(&country, lat, lon);
         groups.push(GroupMatch {
             group_id: gid.to_string(),

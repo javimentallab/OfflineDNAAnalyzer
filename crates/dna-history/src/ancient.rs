@@ -30,6 +30,9 @@ pub struct AncientSample {
     pub group: String,
     /// Positions of the AADR set read in this person (0 = unknown).
     pub snps: u32,
+    /// Both copies read (a diploid genotype); otherwise pseudo-haploid: one read per position,
+    /// written as two equal copies.
+    pub diploid: bool,
 }
 
 /// What the AADR says at one position: its two alleles (plus strand) and, for each sample of
@@ -326,6 +329,8 @@ pub fn frequencies(layout: &Layout, samples: &[AncientSample], calls: &SiteCalls
         }
         if copies > 0 {
             let year = (1950.0 - s.date_bp).round() as i32;
+            // A pseudo-haploid person read one copy: "two" would be the same read written twice.
+            let copies = if s.diploid { copies } else { 1 };
             let carrier = Carrier { id: s.id.clone(), group: s.group.clone(), country: s.country.clone(), year, copies, snps: (s.snps > 0).then_some(s.snps) };
             for r in [ri, world] {
                 carriers[r] += 1;

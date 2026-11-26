@@ -253,6 +253,9 @@ fn reliability_levels() {
     assert!(judge_person(10_000, "Pass", you).1.contains(&"few_snps".to_string()));
     assert_eq!(judge_person(400_000, "Pass", 5_000).0, Reliability::Good);
     assert!(judge_person(400_000, "Pass", 5_000).1.contains(&"you_few_snps".to_string()));
+    // Placed among the components only from more than four positions per component.
+    assert!(!placed(&dna_db::aadr_pca::Coords { positions: 80, pc: [0.0; dna_db::aadr_pca::K] }));
+    assert!(placed(&dna_db::aadr_pca::Coords { positions: 81, pc: [0.0; dna_db::aadr_pca::K] }));
     // A group: the most common assessment; on a tie, the worse one.
     assert_eq!(judge_group(400_000, 2, you, &["Pass", "Questionable"]).0, Reliability::Fair);
     assert_eq!(judge_group(400_000, 2, you, &["Questionable", "CRITICAL"]).0, Reliability::Poor);

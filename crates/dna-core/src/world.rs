@@ -98,6 +98,19 @@ pub fn world_regions() -> &'static [WorldRegion] {
     &table().regions
 }
 
+/// The mean of some longitudes on the circle: places on both sides of the 180th meridian
+/// (179 and -179) are next to each other, not on the other side of the world (0). None for
+/// none, or for places spread all round.
+pub fn mean_longitude(lons: impl Iterator<Item = f64>) -> Option<f64> {
+    let (mut s, mut c, mut n) = (0.0, 0.0, 0usize);
+    for l in lons {
+        s += l.to_radians().sin();
+        c += l.to_radians().cos();
+        n += 1;
+    }
+    (n > 0 && (s * s + c * c).sqrt() > 1e-9 * n as f64).then(|| s.atan2(c).to_degrees())
+}
+
 pub fn world_region(id: &str) -> Option<&'static WorldRegion> {
     table().regions.iter().find(|r| r.id == id)
 }
@@ -120,6 +133,14 @@ pub fn world_region_of(country: &str, lat: Option<f64>, lon: Option<f64>) -> Opt
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn longitudes_across_the_180th_meridian() {
+        let m = mean_longitude([179.0, -179.0].into_iter()).unwrap();
+        assert!((m.abs() - 180.0).abs() < 1e-6, "{m}");
+        assert!((mean_longitude([10.0, 20.0].into_iter()).unwrap() - 15.0).abs() < 1e-9);
+        assert_eq!(mean_longitude(std::iter::empty()), None);
+    }
 
     #[test]
     fn every_country_has_a_known_region() {

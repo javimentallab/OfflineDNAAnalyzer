@@ -572,7 +572,7 @@ pub(crate) fn analyse_with_specs(
                 high,
                 from_mixed,
                 lat: d.place.map(|p| p.0).or_else(|| mean(places.iter().filter_map(|p| p.lat))),
-                lon: d.place.map(|p| p.1).or_else(|| mean(places.iter().filter_map(|p| p.lon))),
+                lon: d.place.map(|p| p.1).or_else(|| dna_core::world::mean_longitude(places.iter().filter_map(|p| p.lon))),
                 reliability,
                 reasons,
                 country: d.country.clone(),

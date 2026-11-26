@@ -176,19 +176,25 @@ fn continents(recs: &[dna_db::postable::Record], v: &variants::VariantDef) -> Op
         return None;
     }
     let allele = dna_db::postable::base_code(&v.allele.to_string())?;
+    // A continent without a figure in 1000 Genomes is left out (not 0, not NaN), as in the
+    // Neanderthal section.
     Some(
         dna_db::big::KG_POPS
             .iter()
             .enumerate()
-            .map(|(k, p)| {
+            .filter_map(|(k, p)| {
                 let label = p.trim_end_matches("_AF").trim_end_matches("AF");
                 let label = if label.is_empty() { "ALL" } else { label };
+                let value = |r: &&dna_db::postable::Record| Some(r.values.get(k).copied()? as f64).filter(|x| x.is_finite());
                 let f = if allele == ref_code {
-                    1.0 - at.iter().map(|r| r.values[k] as f64).filter(|x| x.is_finite()).sum::<f64>()
+                    1.0 - at.iter().map(value).sum::<Option<f64>>()?
                 } else {
-                    at.iter().find(|r| r.alt == allele).map(|r| r.values[k] as f64).unwrap_or(0.0)
+                    match at.iter().find(|r| r.alt == allele) {
+                        Some(r) => value(r)?,
+                        None => 0.0,
+                    }
                 };
-                (label.to_string(), f.clamp(0.0, 1.0))
+                Some((label.to_string(), f.clamp(0.0, 1.0)))
             })
             .collect(),
     )

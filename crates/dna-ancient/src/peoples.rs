@@ -968,7 +968,7 @@ pub(crate) fn gather<'a>(
         people: all.len() as u32,
         used: members.len() as u32,
         lat: crate::mean(sites.iter().map(|s| s.1)),
-        lon: crate::mean(sites.iter().map(|s| s.0)),
+        lon: dna_core::world::mean_longitude(sites.iter().map(|s| s.0)),
         date_from: dates.iter().copied().max().unwrap_or(0),
         date_to: dates.iter().copied().min().unwrap_or(0),
         area: if members.is_empty() { Vec::new() } else { outline(&sites) },
