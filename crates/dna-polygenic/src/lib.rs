@@ -15,7 +15,9 @@
 //! score is placed against a reference blended with those proportions (`blend`). With one
 //! component at 100 %, that is the old comparison against that population.
 //!
-//! Reliability of each score (worst of these):
+//! Reliability of each score: the level of the score by what the PGS Catalog says of it
+//! (ancestry of development and evaluation, sex), lowered by what can be read of it (agreement,
+//! panel, nothing read, the HLA region; then `source_level` keeps the first). The worst of these:
 //! - Agreement between the partial and the complete score (in each population, weighted by
 //!   your proportions): r >= 0.9 reliable; 0.75-0.9 doubtful; below 0.75 unreliable.
 //! - Variants of the score present in the reference panel: below 80 % doubtful, below
@@ -28,14 +30,16 @@
 //!   proportion to it (Bitarello & Mathieson, G3 2020; Ding et al., Nature 2023), so a person
 //!   half European is not treated like one with no European ancestry.
 //! - No published evaluation in the PGS Catalog -> doubtful.
-//!
-//! Besides (it does not change the level): how much of the score, among the variants you
-//! have, comes from the HLA region (`hla_share`). It is the hardest part of the genome to
-//! read, for chips and for whole genomes alike; when it carries most of a score (coeliac
-//! disease, type 1 diabetes), a few positions read differently move the percentile a lot (up
-//! to 10 points between the chip and the genome of the same person in the PGP).
 //! - A score for one sex (breast, prostate cancer) and a file of the other sex -> unreliable.
 //! - Nothing of the score read -> unreliable.
+//! - Half or more of the spread of the score from the HLA region (`hla_share`) -> one level
+//!   down. It is the hardest part of the genome to read, for chips and for whole genomes
+//!   alike; when it carries most of a score (coeliac disease, type 1 diabetes), a few
+//!   positions read differently move the percentile a lot (up to 10 points between the chip
+//!   and the genome of the same person in the PGP).
+//!
+//! Agreement, panel, nothing read and the HLA region are the reading (they lower); ancestry,
+//! evaluation and sex, what the PGS Catalog says of the score.
 
 pub mod admix;
 pub mod traits;
@@ -177,6 +181,8 @@ pub struct ScoreResult {
     /// you have, that comes from the HLA region (`HLA_37`).
     pub hla_share: f64,
     pub reliability: Reliability,
+    /// The level by what the PGS Catalog says of the score, when the reading lowered it.
+    pub source_level: Option<Reliability>,
     pub reasons: Vec<Reason>,
 }
 
@@ -887,9 +893,18 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
         let evaluations = load_evaluations(&c, &m.id, &m.pgp)?;
         let usable_n = usable[s];
         let mut reasons = Vec::new();
-        let mut level = Reliability::Good;
+        // Two levels (the same criterion as the rest of the program): what the PGS Catalog
+        // says of the score (who it was developed and evaluated in, and for which sex) gives
+        // the score's level; what this file and the reference panel can read of it can only
+        // lower it, and then the card says so (`source_level`).
+        let mut source = Reliability::Good;
+        let mut reading = Reliability::Good;
         let mut cap = |r: Reliability, reason: Reason, reasons: &mut Vec<Reason>| {
-            level = level.max(r);
+            reading = reading.max(r);
+            reasons.push(reason);
+        };
+        let mut cap_source = |r: Reliability, reason: Reason, reasons: &mut Vec<Reason>| {
+            source = source.max(r);
             reasons.push(reason);
         };
         if read[s] + deduced[s] == 0 {
@@ -920,28 +935,36 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
                 .filter(|&k| dev_k[k] < DEV_MIN && q[k] >= 0.1)
                 .all(|k| share(&eval, &codes[k]) > 0.0 || evaluations.iter().any(|e| e.ancestry == codes[k]));
             if evaluated {
-                cap(Reliability::Fair, Reason { code: "ancestry_dev", value: Some(unrepresented) }, &mut reasons);
+                cap_source(Reliability::Fair, Reason { code: "ancestry_dev", value: Some(unrepresented) }, &mut reasons);
             } else {
-                cap(Reliability::Poor, Reason { code: "ancestry_none", value: Some(unrepresented) }, &mut reasons);
+                cap_source(Reliability::Poor, Reason { code: "ancestry_none", value: Some(unrepresented) }, &mut reasons);
             }
         } else if unrepresented >= UNREPRESENTED_PART {
-            cap(Reliability::Fair, Reason { code: "ancestry_partial", value: Some(unrepresented) }, &mut reasons);
+            cap_source(Reliability::Fair, Reason { code: "ancestry_partial", value: Some(unrepresented) }, &mut reasons);
         }
         if evaluations.is_empty() {
-            cap(Reliability::Fair, Reason { code: "no_evaluation", value: None }, &mut reasons);
+            cap_source(Reliability::Fair, Reason { code: "no_evaluation", value: None }, &mut reasons);
         }
         let other_sex = match (t.sex, g.sex) {
             (Some("female"), Sex::Male) | (Some("male"), Sex::Female) => true,
             _ => false,
         };
         if other_sex {
-            cap(Reliability::Poor, Reason { code: "sex_mismatch", value: None }, &mut reasons);
+            cap_source(Reliability::Poor, Reason { code: "sex_mismatch", value: None }, &mut reasons);
         }
-        // Not a level: what the reading of a hard region can do to the percentile.
+        // Most of the score in the HLA region, the hardest to read: a few positions read
+        // differently move the percentile a lot. A problem of reading: one level down.
         let hla_share = variance_share(&hla[s], &has[s]);
         if hla_share >= HLA_HEAVY {
+            let r = match reading.max(source) {
+                Reliability::Good => Reliability::Fair,
+                _ => Reliability::Poor,
+            };
+            reading = reading.max(r);
             reasons.push(Reason { code: "hla_heavy", value: Some(hla_share) });
         }
+        let level = source.max(reading);
+        let source_level = (level != source).then_some(source);
         let default_licence = m.licence.starts_with("PGS obtained from the Catalog should be cited");
         scores.push(ScoreResult {
             id: m.id.clone(),
@@ -975,6 +998,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
             by_population,
             hla_share,
             reliability: level,
+            source_level,
             reasons,
         });
     }

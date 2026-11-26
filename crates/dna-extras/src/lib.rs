@@ -6,6 +6,7 @@ pub mod clinvar;
 pub mod freq;
 pub mod imputation;
 pub mod kinship;
+pub mod level;
 pub mod place;
 pub mod roh;
 pub mod sex;

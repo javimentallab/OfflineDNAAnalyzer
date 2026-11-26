@@ -260,6 +260,7 @@ function RohEstimateCard({ r }: { r: RohReport }) {
   return (
     <ResultCard
       title={t("extras.roh.estimate_title")}
+      lowered={{ from: r.estimate_source_level, to: r.estimate_reliability }}
       badges={
         <>
           <ReliabilityBadge r={r.estimate_reliability} />
@@ -291,6 +292,7 @@ function RohCard({ x }: { x: RohTract }) {
   return (
     <ResultCard
       title={t("extras.chrom", { chrom: x.chrom })}
+      lowered={{ from: x.source_level, to: x.reliability }}
       badges={
         <>
           <ReliabilityBadge r={x.reliability} />
@@ -343,6 +345,7 @@ function SexCard({ f, s }: { f: SexFinding; s: SexReport }) {
   return (
     <ResultCard
       title={t(`extras.sex.${f.kind}.title`)}
+      lowered={{ from: f.source_level, to: f.reliability }}
       badges={
         <>
           <ReliabilityBadge r={f.reliability} />

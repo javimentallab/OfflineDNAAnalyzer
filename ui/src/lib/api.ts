@@ -748,6 +748,7 @@ export interface PgsScore {
   unrepresented: number;
   by_population: PgsPopScore[];
   reliability: Reliability;
+  source_level?: Reliability | null;
   reasons: { code: string; value: number | null }[];
 }
 
@@ -1090,6 +1091,7 @@ export interface RohTract {
   density: number;
   lod: number | null;
   reliability: Reliability;
+  source_level?: Reliability | null;
   reasons: string[];
 }
 
@@ -1103,6 +1105,7 @@ export interface RohReport {
   longest_cm: number;
   estimate: "none" | "distant" | "first_cousins_once_removed" | "first_cousins" | "second_degree" | "first_degree";
   estimate_reliability: Reliability;
+  estimate_source_level?: Reliability | null;
   lod_available: boolean;
   map_real: boolean;
   /** A whole genome in VCF: the runs were sought on a grid of common positions (absent in reports saved before 26-nov). */
@@ -1112,6 +1115,7 @@ export interface RohReport {
 export interface SexFinding {
   kind: string;
   reliability: Reliability;
+  source_level?: Reliability | null;
 }
 
 export interface SexReport {
@@ -1137,6 +1141,7 @@ export interface IbdSegment {
   informative: number | null;
   kind: "half" | "full";
   reliability: Reliability;
+  source_level?: Reliability | null;
   reasons: string[];
 }
 
@@ -1155,6 +1160,7 @@ export interface KinshipReport {
   relationship: string;
   alternatives: string[];
   reliability: Reliability;
+  source_level?: Reliability | null;
   reasons: string[];
   map_real: boolean;
   frequencies: boolean;

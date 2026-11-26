@@ -60,6 +60,8 @@ pub struct Segment {
     pub informative: Option<u32>,
     pub kind: SegmentKind,
     pub reliability: Reliability,
+    /// The level by its length (`crate::level`) when the markers or the map lowered it.
+    pub source_level: Option<Reliability>,
     pub reasons: Vec<SegmentReason>,
 }
 
@@ -128,6 +130,8 @@ pub struct KinshipReport {
     /// Other relationships that fit almost as well.
     pub alternatives: Vec<Relationship>,
     pub reliability: Reliability,
+    /// The method's level (`crate::level`) when the reading lowered it.
+    pub source_level: Option<Reliability>,
     pub reasons: Vec<KinshipReason>,
     pub map_real: bool,
     pub frequencies: bool,
@@ -252,16 +256,27 @@ fn segment(pairs: &[(Marker, Marker)], s: usize, e: usize, kind: SegmentKind, ma
     if !map.real {
         reasons.push(SegmentReason::ApproxMap);
     }
-    let mut reliability = if length_cm >= 12.0 && support >= 500 {
+    // The method (`crate::level`): by length, the usual cuts of the genealogy tools (under
+    // 7 cM often shared by chance, from 12 cM almost always inherited: Durand et al. 2014,
+    // ISOGG). The reading: informative markers and the genetic map.
+    let method = if length_cm >= 12.0 {
         Reliability::Good
-    } else if length_cm >= COUNT_CM && support >= 300 {
+    } else if length_cm >= COUNT_CM {
         Reliability::Fair
     } else {
         Reliability::Poor
     };
-    if !map.real && reliability == Reliability::Good {
-        reliability = Reliability::Fair;
+    let mut reading = if support >= 500 {
+        Reliability::Good
+    } else if support >= 300 {
+        Reliability::Fair
+    } else {
+        Reliability::Poor
+    };
+    if !map.real {
+        reading = crate::level::worse(reading, Reliability::Fair);
     }
+    let (reliability, source_level) = crate::level::with_reading(method, reading);
     Some(Segment {
         chrom: crate::chrom_label(first.chrom),
         chrom_index: first.chrom,
@@ -273,6 +288,7 @@ fn segment(pairs: &[(Marker, Marker)], s: usize, e: usize, kind: SegmentKind, ma
         informative,
         kind,
         reliability,
+        source_level,
         reasons,
     })
 }
@@ -335,11 +351,17 @@ fn analyse_pairs(pairs: &[(Marker, Marker)], discordant: u64, map: &GeneticMap, 
     let lengths: Vec<f64> = counted(SegmentKind::Half).map(|s| s.length_cm).collect();
     let (relationship, alternatives, borderline) = relationship(kinship, ibs0, full_cm, &lengths);
     let mut reasons = Vec::new();
-    let mut reliability = match relationship {
-        Relationship::SamePerson | Relationship::ParentChild | Relationship::FullSiblings | Relationship::SecondDegree | Relationship::ThirdDegree => Reliability::Good,
+    // The method (`crate::level`): a KING degree clear of its cuts is reliable, one near a cut
+    // doubtful; ERSA tells second cousins (6 meioses) well and more distant relationships
+    // poorly (Huff et al. 2011), and finding nothing does not rule out a distant relative.
+    let method = match relationship {
+        Relationship::SamePerson | Relationship::ParentChild | Relationship::FullSiblings | Relationship::SecondDegree | Relationship::ThirdDegree => {
+            if borderline { Reliability::Fair } else { Reliability::Good }
+        }
         Relationship::Meioses5 | Relationship::Meioses6 | Relationship::NotDetected => Reliability::Fair,
         _ => Reliability::Poor,
     };
+    let mut reliability = method;
     if borderline {
         reasons.push(KinshipReason::Borderline);
     } else if !alternatives.is_empty() {
@@ -348,10 +370,8 @@ fn analyse_pairs(pairs: &[(Marker, Marker)], discordant: u64, map: &GeneticMap, 
     if relationship == Relationship::NotDetected {
         reasons.push(KinshipReason::DistantMayNotShow);
     }
-    let down = |r: Reliability| match r {
-        Reliability::Good => Reliability::Fair,
-        _ => Reliability::Poor,
-    };
+    // The reading lowers it a level each: few positions in common, no genetic map.
+    let down = crate::level::down;
     if pairs.len() < 20_000 {
         reasons.push(KinshipReason::FewSharedMarkers);
         reliability = down(reliability);
@@ -377,6 +397,7 @@ fn analyse_pairs(pairs: &[(Marker, Marker)], discordant: u64, map: &GeneticMap, 
         relationship,
         alternatives,
         reliability,
+        source_level: (reliability != method).then_some(method),
         reasons,
         map_real: map.real,
         frequencies: freqs.is_some_and(|f| !f.is_empty()),

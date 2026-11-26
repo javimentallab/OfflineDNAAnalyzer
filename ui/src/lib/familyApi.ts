@@ -111,6 +111,7 @@ export interface PhaseChrom {
   inconsistent: number;
   span_cm: number;
   reliability: Reliability;
+  source_level?: Reliability | null;
   reasons: PhaseReason[];
 }
 
@@ -137,6 +138,7 @@ export interface VariantOrigin {
   origin: Origin;
   health_reliability: Reliability;
   reliability: Reliability;
+  source_level?: Reliability | null;
   reasons: string[];
 }
 
@@ -150,6 +152,7 @@ export interface PhaseReport {
   phased: number;
   inconsistent: number;
   reliability: Reliability | null;
+  source_level?: Reliability | null;
   reasons: PhaseReason[];
   origins: VariantOrigin[];
 }

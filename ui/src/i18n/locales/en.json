@@ -2170,7 +2170,7 @@
       "no_evaluation": "No published evaluation.",
       "sex_mismatch": "This score is for the other sex: it does not apply to your file.",
       "ancestry_partial": "{{pct}} of your ancestry is from populations that were less than 10 % of the people it was developed with: for that part it predicts less well.",
-      "hla_heavy": "{{pct}} of the spread of this score comes from the HLA region, the hardest to read for chips and for genomes alike: a few positions read differently move the percentile a lot (between the chip and the genome of the same person, up to 10 points). It does not change the level."
+      "hla_heavy": "{{pct}} of the spread of this score comes from the HLA region, the hardest to read for chips and for genomes alike: a few positions read differently move the percentile a lot (between the chip and the genome of the same person, up to 10 points). That is why it goes down a level."
     },
     "licence_custom": "Its authors set their own licence: read it in the PGS Catalog before giving it any other use.",
     "open_pgs": "Open in the PGS Catalog",

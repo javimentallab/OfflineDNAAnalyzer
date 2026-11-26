@@ -53,6 +53,9 @@ pub struct PhaseChrom {
     /// Length covered by the phased positions, in cM (first to last).
     pub span_cm: f64,
     pub reliability: Reliability,
+    /// The method's level (`dna_extras::level`: separating by the parents' genotypes is
+    /// reliable) when the reading lowered it.
+    pub source_level: Option<Reliability>,
     pub reasons: Vec<PhaseReason>,
 }
 
@@ -107,6 +110,8 @@ pub struct VariantOrigin {
     pub origin: Origin,
     pub health_reliability: Reliability,
     pub reliability: Reliability,
+    /// The method's level (`dna_extras::level`) when the reading lowered it.
+    pub source_level: Option<Reliability>,
     pub reasons: Vec<OriginReason>,
 }
 
@@ -123,6 +128,8 @@ pub struct PhaseReport {
     pub phased: u64,
     pub inconsistent: u64,
     pub reliability: Option<Reliability>,
+    /// The method's level when the reading lowered it (see `PhaseChrom::source_level`).
+    pub source_level: Option<Reliability>,
     pub reasons: Vec<PhaseReason>,
     pub origins: Vec<VariantOrigin>,
 }
@@ -268,6 +275,7 @@ pub fn phase(you: &Placed, father: Option<&Aligned>, mother: Option<&Aligned>, y
                 inconsistent: bad,
                 span_cm,
                 reliability,
+                source_level: (reliability != Reliability::Good).then_some(Reliability::Good),
                 reasons,
             });
         }
@@ -296,7 +304,17 @@ pub fn phase(you: &Placed, father: Option<&Aligned>, mother: Option<&Aligned>, y
         }
     });
     Phased {
-        report: PhaseReport { chroms, compared, het, phased, inconsistent, reliability, reasons, ..Default::default() },
+        report: PhaseReport {
+            chroms,
+            compared,
+            het,
+            phased,
+            inconsistent,
+            source_level: reliability.filter(|r| *r != Reliability::Good).map(|_| Reliability::Good),
+            reliability,
+            reasons,
+            ..Default::default()
+        },
         alleles,
     }
 }
@@ -312,11 +330,14 @@ pub fn downgrade_unconfirmed(r: &mut PhaseReport) {
 fn downgrade(r: &mut PhaseReport, reason: PhaseReason) {
     r.reasons.push(reason);
     r.reliability = r.reliability.map(|_| Reliability::Poor);
+    r.source_level = r.reliability.map(|_| Reliability::Good);
     for c in &mut r.chroms {
         c.reliability = Reliability::Poor;
+        c.source_level = Some(Reliability::Good);
         c.reasons.push(reason);
     }
     for o in &mut r.origins {
+        o.source_level = o.source_level.or(Some(o.reliability)).filter(|s| *s != Reliability::Poor);
         o.reliability = Reliability::Poor;
     }
 }
@@ -419,15 +440,26 @@ pub fn origins(findings: &[Finding], db_build: Build, father: Option<&Genome>, m
             reasons.push(OriginReason::PoorInHealth);
         }
         let rare_chip = f.reasons.contains(&dna_health::findings::Reason::ChipRare);
-        let reliability = if f.imputed.is_some() || matches!(origin, Origin::Neither | Origin::Unknown) {
+        // The method (`dna_extras::level`): seen in one parent's file, reliable; inferred from
+        // the absence in the only parent loaded, or carried by both, doubtful; not in the
+        // parents or not read in them, unreliable.
+        let method = if matches!(origin, Origin::Neither | Origin::Unknown) {
             Reliability::Poor
-        } else if !seen || rare_chip || origin == Origin::Both || f.reliability == Reliability::Poor {
-            // Inferred from the absence in the only parent loaded, or seen in a parent but very
-            // rare and read by chips (a faulty probe fails alike in both).
+        } else if !seen || origin == Origin::Both {
             Reliability::Fair
         } else {
             Reliability::Good
         };
+        // The reading: deduced, unreliable; very rare and read by chips (a faulty probe fails
+        // alike in both) or already unreliable in Health, doubtful.
+        let reading = if f.imputed.is_some() {
+            Reliability::Poor
+        } else if rare_chip || f.reliability == Reliability::Poor {
+            Reliability::Fair
+        } else {
+            Reliability::Good
+        };
+        let (reliability, source_level) = dna_extras::level::with_reading(method, reading);
         out.push(VariantOrigin {
             genes: f.genes.clone(),
             conditions: f.conditions.clone(),
@@ -449,6 +481,7 @@ pub fn origins(findings: &[Finding], db_build: Build, father: Option<&Genome>, m
             origin,
             health_reliability: f.reliability,
             reliability,
+            source_level,
             reasons,
         });
     }

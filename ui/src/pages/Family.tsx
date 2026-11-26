@@ -27,7 +27,7 @@ import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, Card, CardContent, Input, Select, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
-import { ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
+import { ConditionList, LoweredNotice, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Fold, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { CHROM_LEN_37, Ideogram, type IdeogramMark } from "@/components/Ideogram";
@@ -586,6 +586,7 @@ function PhaseSummary({ ph, name }: { ph: PhaseReport; name: (id: number) => str
             {ph.reasons.map((r) => t(`family.ph.reason.${r}`)).join(" ")}
           </p>
         )}
+        {ph.reliability && <LoweredNotice from={ph.source_level} to={ph.reliability} />}
       </CardContent>
     </Card>
   );
@@ -599,6 +600,7 @@ function OriginCard({ o, ph, name }: { o: VariantOrigin; ph: PhaseReport; name: 
   return (
     <ResultCard
       title={o.genes.join(", ") || "—"}
+      lowered={{ from: o.source_level, to: o.reliability }}
       mono
       badges={
         <>
@@ -642,6 +644,7 @@ function PhaseChromCard({ c }: { c: PhaseChrom }) {
   return (
     <ResultCard
       title={t("extras.chrom", { chrom: c.chrom })}
+      lowered={{ from: c.source_level, to: c.reliability }}
       badges={
         <>
           <ReliabilityBadge r={c.reliability} />
@@ -810,6 +813,7 @@ function PairCard({ p, report, chromOk }: { p: Pair; report: FamilyReport; chrom
   return (
     <ResultCard
       title={t("family.sh.pair_title", { a: name(p.a), b: name(p.b) })}
+      lowered={{ from: k.source_level, to: k.reliability }}
       badges={
         <>
           <ReliabilityBadge r={k.reliability} />
