@@ -199,7 +199,7 @@ de 15 en HG002); ahora el programa sabe que es un genoma entero y da por referen
 
 En las 15 parejas, 13.956.249 posiciones leídas por los dos: **8.281 distintas (0,059 %)**; de ellas, 2.235 son el chip dando un alelo
 donde el genoma es referencia/referencia (de 7.056.775 posiciones así, el 0,03 %). El chip no leyó 112.783 posiciones y el genoma 485.073
-(de ellas, 24.336 leídas por el genoma con calidad baja, VQLOW, que no cuentan como verdad desde el 26-nov por la noche; contándolas,
+(21.727 más que antes: las que el genoma leyó con calidad baja, VQLOW, que no cuentan como verdad desde el 26-nov por la noche; contándolas,
 como antes, 13.977.976 posiciones y 8.885 distintas, el 0,064 %: 604 de esas diferencias estaban en llamadas VQLOW). Recalculado con lo que ya
 había escrito `pgp_wgs_at_chip.py` (`wgs_at_chip/*.raw.tsv`); los ficheros `wgs_at_chip/*.txt` y lo que sale de pasarlos por el programa
 siguen con las llamadas VQLOW hasta que se vuelvan a escribir.
