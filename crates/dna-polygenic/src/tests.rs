@@ -281,6 +281,19 @@ fn blended_reference() {
     assert_eq!(half.density.len(), 81);
 }
 
+/// A GWAS "multi-ancestry (including European)": for an East Asian person, not missing, only
+/// unknown; plain European: missing.
+#[test]
+fn multi_ancestry_is_not_only_european() {
+    let eas = [0.0, 0.0, 0.0, 1.0, 0.0];
+    let multi = parse_shares("Multi-ancestry (including European):100");
+    assert_eq!(crate::represented(&eas, &multi, &[]), (0.0, 1.0));
+    let european = parse_shares("European:100");
+    assert_eq!(crate::represented(&eas, &european, &[]), (1.0, 0.0));
+    let eur = [1.0, 0.0, 0.0, 0.0, 0.0];
+    assert_eq!(crate::represented(&eur, &multi, &[]), (0.0, 0.0));
+}
+
 #[test]
 fn alleles_and_shares() {
     // Effect G, other A at an A>G site: +1; effect A: -1; other strand C/T: +1 for C... no, G>A.

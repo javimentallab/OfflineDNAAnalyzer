@@ -886,7 +886,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
         let codes: Vec<String> = POPS.iter().map(|p| p.to_ascii_lowercase()).collect();
         let dev_k: Vec<f64> = codes.iter().map(|c| share(&gwas, c).max(share(&dev, c))).collect();
         let dev_share: f64 = (0..admix::K).map(|k| q[k] * dev_k[k]).sum();
-        let unrepresented: f64 = (0..admix::K).filter(|&k| dev_k[k] < DEV_MIN).map(|k| q[k]).sum();
+        let (unrepresented, unknown) = represented(&q, &gwas, &dev);
         if unrepresented >= UNREPRESENTED_MOST {
             // Evaluated in every group that makes up a real part of you and was missing.
             let evaluated = (0..admix::K)
@@ -899,6 +899,8 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
             }
         } else if unrepresented >= UNREPRESENTED_PART {
             cap_source(Reliability::Fair, Reason { code: "ancestry_partial", value: Some(unrepresented) }, &mut reasons);
+        } else if unrepresented + unknown >= UNREPRESENTED_PART {
+            cap_source(Reliability::Fair, Reason { code: "ancestry_multi", value: Some(unrepresented + unknown) }, &mut reasons);
         }
         if evaluations.is_empty() {
             cap_source(Reliability::Fair, Reason { code: "no_evaluation", value: None }, &mut reasons);
@@ -979,6 +981,28 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
         ancestry: anc.report,
         scores,
     })
+}
+
+/// The part of you (0-1) in groups under `DEV_MIN` of the people a score was developed with,
+/// and the part in groups missing by name but maybe in a "multi-ancestry" share that does not
+/// say which (with Europeans or without them): those are not taken as missing, only as
+/// unknown.
+fn represented(q: &[f64; admix::K], gwas: &[Share], dev: &[Share]) -> (f64, f64) {
+    let named = |v: &[Share], code: &str| v.iter().filter(|x| x.code == code || (code == "eur" && x.code == "mae")).map(|x| x.pct).sum::<f64>().min(100.0);
+    let mixed = |v: &[Share], code: &str| if code == "eur" { 0.0 } else { v.iter().filter(|x| x.code == "mae" || x.code == "mao").map(|x| x.pct).sum::<f64>().min(100.0) };
+    let (mut missing, mut unknown) = (0.0, 0.0);
+    for (k, p) in POPS.iter().enumerate() {
+        let c = p.to_ascii_lowercase();
+        if named(gwas, &c).max(named(dev, &c)) >= DEV_MIN {
+            continue;
+        }
+        if mixed(gwas, &c).max(mixed(dev, &c)) >= DEV_MIN {
+            unknown += q[k];
+        } else {
+            missing += q[k];
+        }
+    }
+    (missing, unknown)
 }
 
 /// A development cohort with less than this % of a group does not represent it.
