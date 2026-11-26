@@ -188,11 +188,6 @@ impl Sources {
         Sources { counts }
     }
 
-    /// Some source has this variant.
-    pub fn has(&self, variant: &str) -> bool {
-        self.counts.contains_key(variant)
-    }
-
     /// The report of one variant; `continents` from the 1000 Genomes sites table.
     pub fn today(&self, variant: &str, continents: Option<Vec<(String, f64)>>) -> Option<Today> {
         let counts = self.counts.get(variant).map(Vec::as_slice).unwrap_or(&[]);

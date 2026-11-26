@@ -76,11 +76,6 @@ pub fn fit_blocks(m: usize, k: usize, blocks: Vec<(f64, Vec<f64>)>) -> Option<Fi
     F4::from_blocks(m, k, blocks)?.solve()
 }
 
-/// Positions that every group of the model has read: how many a model would use.
-pub fn usable(target: &[u8], groups: &[&Pop]) -> usize {
-    (0..target.len()).filter(|&s| groups.iter().all(|p| p.alleles[s] > 0)).count()
-}
-
 /// The f4 statistics of a model, summed per jackknife block.
 struct F4 {
     m: usize,
