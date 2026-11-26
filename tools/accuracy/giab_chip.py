@@ -18,6 +18,9 @@ from pathlib import Path
 FILES = {
     "HG001": ("HG001_GRCh37_1_22_v4.2.1_benchmark.vcf.gz", "HG001_GRCh37_1_22_v4.2.1_benchmark.bed"),
     "HG002": ("HG002_GRCh37_1_22_v4.2.1_benchmark.vcf.gz", "HG002_GRCh37_1_22_v4.2.1_benchmark_noinconsistent.bed"),
+    # Padre y madre de HG002 (parte 3: Familia e imputación).
+    "HG003": ("HG003_GRCh37_1_22_v4.2.1_benchmark.vcf.gz", "HG003_GRCh37_1_22_v4.2.1_benchmark_noinconsistent.bed"),
+    "HG004": ("HG004_GRCh37_1_22_v4.2.1_benchmark.vcf.gz", "HG004_GRCh37_1_22_v4.2.1_benchmark_noinconsistent.bed"),
 }
 
 

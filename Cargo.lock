@@ -1259,6 +1259,7 @@ dependencies = [
  "dna-core",
  "dna-db",
  "dna-extras",
+ "dna-family",
  "dna-haplo",
  "dna-health",
  "dna-history",

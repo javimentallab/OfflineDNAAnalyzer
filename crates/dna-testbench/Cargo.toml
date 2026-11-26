@@ -21,6 +21,7 @@ dna-haplo.workspace = true
 dna-ancient.workspace = true
 dna-ancestry.workspace = true
 dna-history.workspace = true
+dna-family.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 rusqlite.workspace = true
