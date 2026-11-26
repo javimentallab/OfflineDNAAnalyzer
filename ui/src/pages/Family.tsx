@@ -32,7 +32,7 @@ import { printSection } from "@/components/PrintRows";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { CHROM_LEN_37, Ideogram, type IdeogramMark } from "@/components/Ideogram";
 import { cm, Facts, Offer, place, Reasons, ReliabilityTabs } from "@/pages/Extras";
-import { family as baseFamily } from "@/pages/Bases";
+import { family as baseFamily } from "@/lib/tips";
 
 const TABS = ["carriers", "phase", "shared", "triangles"] as const;
 type Tab = (typeof TABS)[number];

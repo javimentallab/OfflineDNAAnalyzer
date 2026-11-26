@@ -7,13 +7,7 @@ import { api, isUiError, type BaseView } from "@/lib/api";
 import { cn, formatBytes, formatNumber } from "@/lib/utils";
 import { hasUpdate, useApp } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Dialog, Progress, Tip } from "@/components/ui";
-
-/// Translation keys shared by the sources of the same family (clinvar_grch37 -> clinvar).
-export function family(id: string): string {
-  if (id.startsWith("hpo_")) return "hpo_translation";
-  for (const f of ["clinvar", "orphanet", "alphamissense", "cadd", "genes", "liftover"]) if (id.startsWith(f)) return f;
-  return id;
-}
+import { family } from "@/lib/tips";
 
 /// Sources worth showing: Orphanet only in the interface language.
 export function visibleBases(bases: BaseView[], lang: string): BaseView[] {

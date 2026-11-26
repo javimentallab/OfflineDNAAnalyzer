@@ -20,7 +20,8 @@ import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, Sec
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeChoropleth, type GlobePoint } from "@/components/Globe";
 import { countryShapes, hasShape } from "@/components/globe/countries";
-import { BaseCard, family } from "@/pages/Bases";
+import { family } from "@/lib/tips";
+import { BaseCard } from "@/pages/Bases";
 import { EbcPeopleLine, JointNote } from "@/components/EbcJoint";
 import { PRINT_ROWS } from "@/components/PrintRows";
 import { populationName } from "@/i18n/populations";

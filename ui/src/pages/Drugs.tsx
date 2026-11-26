@@ -9,7 +9,7 @@ import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsCont
 import { AlsoIn, FollowContext, LoweredNotice, ReliabilityBadge, ResultCard, levelKey, levelTabs } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel, useSectionRun, BaseUsedLine, NeedBase } from "@/components/Section";
-import { family } from "@/pages/Bases";
+import { family } from "@/lib/tips";
 import { PrintRows, printSection, printSub } from "@/components/PrintRows";
 import { FindingCard } from "@/pages/Health";
 import { FdaCoverage, FdaPrint, FdaTab, fdaFilter } from "@/pages/DrugsFda";

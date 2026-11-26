@@ -12,7 +12,7 @@ import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/component
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel, useSectionRun, BaseUsedLine, NeedBase } from "@/components/Section";
 import { printSection, printSub } from "@/components/PrintRows";
-import { family } from "@/pages/Bases";
+import { family } from "@/lib/tips";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { BLOOD_TAB, BloodCoverage, BloodPrint, BloodTab, bloodCount, bloodGenes, bloodResults } from "@/pages/BloodGroups";
 import measured from "@/assets/measured-accuracy.json";

@@ -20,7 +20,7 @@ import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitl
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase, ReliabilityTabs } from "@/components/Section";
 import { printSection, printSub } from "@/components/PrintRows";
-import { family } from "@/pages/Bases";
+import { family } from "@/lib/tips";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
 import { RegionSelect, useReferenceRegion, type RegionChoice } from "@/components/RegionSelect";

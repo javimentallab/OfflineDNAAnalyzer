@@ -15,10 +15,10 @@ import {
   TabsTrigger,
   Tip,
 } from "@/components/ui";
-import { baseTip } from "@/lib/tips";
+import { baseTip, family } from "@/lib/tips";
 import { ConditionLabel, ConditionList, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
 import { PrintRows, printSection, printSub } from "@/components/PrintRows";
-import { BaseCard, family } from "@/pages/Bases";
+import { BaseCard } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_GROUPS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";

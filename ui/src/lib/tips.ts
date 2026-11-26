@@ -1,7 +1,13 @@
 // The one-sentence explanations of the hover tips (texts `tip.*`): what a database is, from
 // the ids, tab names and labels the pages use for it.
 import type { TFunction } from "i18next";
-import { family } from "@/pages/Bases";
+
+/// Translation keys shared by the sources of the same family (clinvar_grch37 -> clinvar).
+export function family(id: string): string {
+  if (id.startsWith("hpo_")) return "hpo_translation";
+  for (const f of ["clinvar", "orphanet", "alphamissense", "cadd", "genes", "liftover"]) if (id.startsWith(f)) return f;
+  return id;
+}
 
 /// Tab ids and names that are not a database id → the key of that database in `tip.base`.
 const ALIAS: Record<string, string> = {

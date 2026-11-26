@@ -16,7 +16,7 @@ import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/component
 import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine } from "@/components/Section";
 import { PercentileChart } from "@/components/PercentileChart";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
-import { family } from "@/pages/Bases";
+import { family } from "@/lib/tips";
 import { BaseCard } from "@/pages/Bases";
 import { ShortNote } from "@/components/ShortNote";
 

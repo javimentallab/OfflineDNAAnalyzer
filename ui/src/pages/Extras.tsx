@@ -22,7 +22,8 @@ import { ConditionList, ReliabilityBadge, ResultCard } from "@/components/Result
 import { Count, Fold, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
 import { printSection } from "@/components/PrintRows";
 import { Ideogram, type IdeogramMark } from "@/components/Ideogram";
-import { BaseCard, family } from "@/pages/Bases";
+import { family } from "@/lib/tips";
+import { BaseCard } from "@/pages/Bases";
 
 // Kinship lives in «Familia y pareja» only (its «ADN compartido» tab), decided by the author on 25-nov.
 const TABS = ["roh", "sex", "imputation", "clinvar"] as const;
