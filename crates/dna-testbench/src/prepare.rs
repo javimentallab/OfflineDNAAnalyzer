@@ -3,9 +3,12 @@
 //! De dónde sale cada genotipo (todo de la fase 3 de 1000 Genomes, GRCh37):
 //! - Autosomas: el panel de imputación instalado (`imputation_panel`), que son los haplotipos
 //!   en fase de la fase 3 de las 2.504 personas, en el orden de los VCF. Solo guarda las
-//!   variantes de una base con frecuencia entre 0,5 % y 99,5 %: en las posiciones del chip que
-//!   1000 Genomes tiene pero el panel no (más raras), se escribe la referencia en las dos
-//!   copias (lo que lee un chip en casi todo el mundo; se cuentan en `prepare.json`).
+//!   variantes de una base con frecuencia entre 0,5 % y 99,5 %. En las posiciones del chip que
+//!   1000 Genomes tiene pero el panel no, el genotipo sale de las frecuencias de la tabla
+//!   `thousand_genomes`, igual para todos: la referencia en las dos copias si es rara (menos del
+//!   0,5 %) en las cinco superpoblaciones, el alternativo si es casi fijo (más del 99,5 %) en
+//!   todas; si no (varios alternativos, una superpoblación en medio), la posición no se escribe
+//!   (se cuentan en `prepare.json`).
 //! - X: unos tramos del VCF del cromosoma X de la fase 3, bajados por rangos con su índice
 //!   tabix (fuera de las regiones pseudoautosómicas, más el gen G6PD).
 //! - Y: el VCF del cromosoma Y de la fase 3, entero (5,6 MB).
@@ -47,8 +50,17 @@ pub struct PrepareStats {
     pub chip_rsids: usize,
     /// Posiciones del chip escritas, por cromosoma.
     pub sites: BTreeMap<String, usize>,
-    /// Autosómicas que el panel no tiene (raras): escritas como referencia/referencia.
+    /// Autosómicas que el panel no tiene, raras en todas las superpoblaciones: escritas como
+    /// referencia/referencia.
     pub autosomal_rare_as_reference: usize,
+    /// Autosómicas que el panel no tiene con un alternativo casi fijo en todas: alternativo en
+    /// las dos copias.
+    #[serde(default)]
+    pub autosomal_fixed_as_alt: usize,
+    /// Autosómicas que el panel no tiene cuyo genotipo no se sabe (varios alternativos, o
+    /// frecuencias en medio en alguna superpoblación): no se escriben.
+    #[serde(default)]
+    pub autosomal_left_out: usize,
     pub autosomal_in_panel: usize,
     pub chip_not_in_1000g: usize,
     pub x_segments: Vec<(u32, u32)>,
@@ -90,8 +102,10 @@ fn internal_of(id: u32) -> Option<u32> {
     (id & INTERNAL != 0).then_some(id & !INTERNAL)
 }
 
-fn read_chip(p: &Path) -> std::io::Result<HashMap<u32, ChipSite>> {
-    let mut out = HashMap::new();
+/// Por identificador, en orden: donde dos dan la misma posición se queda siempre el primero
+/// (un rsid antes que un identificador interno), sea cual sea la ejecución.
+fn read_chip(p: &Path) -> std::io::Result<BTreeMap<u32, ChipSite>> {
+    let mut out = BTreeMap::new();
     for line in BufReader::new(std::fs::File::open(p)?).lines() {
         let line = line?;
         if line.starts_with('#') {
@@ -114,6 +128,51 @@ fn read_chip(p: &Path) -> std::io::Result<HashMap<u32, ChipSite>> {
         out.insert(rs, ChipSite { chrom36: c[1].trim().to_string(), pos36: pos });
     }
     Ok(out)
+}
+
+/// Un alternativo de la tabla `thousand_genomes` en una posición del chip.
+#[derive(Clone, Copy, Debug)]
+struct Freq {
+    reference: u8,
+    alt: u8,
+    /// La menor y la mayor frecuencia de las cinco superpoblaciones (NaN si falta alguna).
+    low: f32,
+    high: f32,
+}
+
+impl Freq {
+    /// `values`: las columnas de la tabla (`dna_db::big::KG_POPS`: todas y las cinco
+    /// superpoblaciones).
+    fn of(reference: u8, alt: u8, values: &[f32]) -> Freq {
+        let pops = values.get(1..6).unwrap_or(&[]);
+        let nan = pops.len() < 5 || pops.iter().any(|x| x.is_nan());
+        let low = if nan { f32::NAN } else { pops.iter().copied().fold(f32::INFINITY, f32::min) };
+        let high = if nan { f32::NAN } else { pops.iter().copied().fold(f32::NEG_INFINITY, f32::max) };
+        Freq { reference, alt, low, high }
+    }
+}
+
+/// Frecuencia por debajo de la cual el panel no guarda una variante (y por encima de 1 menos
+/// ella, tampoco): la de `dna_db::panel`.
+const PANEL_MIN_AF: f32 = 0.005;
+
+/// El genotipo, igual para todo el mundo, de una posición autosómica que 1000 Genomes tiene y
+/// el panel no: la referencia si todos sus alternativos son raros (menos del 0,5 %) en las
+/// cinco superpoblaciones; el alternativo si es uno solo y casi fijo (más del 99,5 %) en todas.
+/// Si no (varios alternativos frecuentes, una superpoblación en medio), no se sabe: `None`, y
+/// la posición no se escribe.
+fn outside_panel(reference: u8, freqs: &[Freq]) -> Option<u8> {
+    let own: Vec<&Freq> = freqs.iter().filter(|f| f.reference == reference).collect();
+    if own.is_empty() || own.len() != freqs.len() {
+        return None;
+    }
+    if own.iter().all(|f| f.high < PANEL_MIN_AF) {
+        return Some(reference);
+    }
+    match own[..] {
+        [f] if f.low > 1.0 - PANEL_MIN_AF => Some(f.alt),
+        _ => None,
+    }
 }
 
 fn code_char(c: u8) -> char {
@@ -188,26 +247,29 @@ pub fn prepare(log: &dyn Fn(&str)) -> std::io::Result<PrepareStats> {
     let lift = dna_db::liftover::Liftover::load(&store.open("liftover_grch36").map_err(std::io::Error::other)?.ok_or_else(|| std::io::Error::other("liftover_grch36"))?)
         .map_err(std::io::Error::other)?;
     let mut wanted: HashMap<(u8, u32), u32> = HashMap::new();
-    let mut lifted = 0usize;
     for (rs, s) in &chip {
         let Some(c) = dna_core::Chrom::parse(&s.chrom36).filter(|c| c.index() <= 23) else { continue };
         if let Some((c37, p37)) = lift.map(c.index(), s.pos36)
             && c37 == c.index()
         {
-            lifted += 1;
             wanted.entry((c37, p37)).or_insert(*rs);
         }
     }
     let mut sites: BTreeMap<(u8, u32), (u32, u8, u8)> = BTreeMap::new();
+    // Frecuencias de cada alternativo de la tabla en esas posiciones (para las que el panel no
+    // tiene): referencia, alternativo, la menor y la mayor de las cinco superpoblaciones.
+    let mut freqs: HashMap<(u8, u32), Vec<Freq>> = HashMap::new();
     {
         let mut r = store.table("thousand_genomes")?.ok_or_else(|| std::io::Error::other("thousand_genomes"))?;
         while let Some((c, p, rf, alt)) = r.next_key()? {
             if let Some(&rs) = wanted.get(&(c, p)) {
                 sites.entry((c, p)).or_insert((rs, rf, alt));
+                freqs.entry((c, p)).or_default().push(Freq::of(rf, alt, &r.values()));
             }
         }
     }
-    st.chip_not_in_1000g = lifted - sites.len();
+    // Posiciones, no rsid: dos rsid del chip en la misma posición son una.
+    st.chip_not_in_1000g = wanted.len() - sites.len();
 
     // 2. Autosomas, del panel de imputación.
     let panel_dir = store.panel_dir("imputation_panel");
@@ -237,9 +299,17 @@ pub fn prepare(log: &dyn Fn(&str)) -> std::io::Result<PrepareStats> {
                     }
                 }
                 None => {
-                    st.autosomal_rare_as_reference += 1;
+                    let Some(gt) = outside_panel(rf, freqs.get(&(chrom, pos)).map(Vec::as_slice).unwrap_or(&[])) else {
+                        st.autosomal_left_out += 1;
+                        continue;
+                    };
+                    if gt == rf {
+                        st.autosomal_rare_as_reference += 1;
+                    } else {
+                        st.autosomal_fixed_as_alt += 1;
+                    }
                     for r in rows.iter_mut() {
-                        r.push(Row { chrom, pos, rsid: rsid_of(rs), internal: internal_of(rs), reference: code_char(rf), alt: code_char(alt), gt: format!("{0}{0}", code_char(rf)) });
+                        r.push(Row { chrom, pos, rsid: rsid_of(rs), internal: internal_of(rs), reference: code_char(rf), alt: code_char(alt), gt: format!("{0}{0}", code_char(gt)) });
                     }
                 }
             }
@@ -287,7 +357,7 @@ pub fn prepare(log: &dyn Fn(&str)) -> std::io::Result<PrepareStats> {
         if s.chrom36 == "Y" {
             st.y_chip += 1;
             if let Some((24, p)) = lift.map(24, s.pos36) {
-                y_chip.insert(p, *rs);
+                y_chip.entry(p).or_insert(*rs);
             }
         }
     }
@@ -330,7 +400,10 @@ pub fn prepare(log: &dyn Fn(&str)) -> std::io::Result<PrepareStats> {
         .ok_or_else(|| std::io::Error::other("kg_haplogroups"))?
         .query_row("SELECT value FROM meta WHERE key = 'rcrs'", [], |r| r.get(0))
         .map_err(std::io::Error::other)?;
-    let mt_chip: BTreeMap<u32, u32> = chip.iter().filter(|(_, s)| s.chrom36 == "MT").map(|(rs, s)| (s.pos36, *rs)).collect();
+    let mut mt_chip: BTreeMap<u32, u32> = BTreeMap::new();
+    for (rs, s) in chip.iter().filter(|(_, s)| s.chrom36 == "MT") {
+        mt_chip.entry(s.pos36).or_insert(*rs);
+    }
     st.mt_chip = mt_chip.len();
     let mut mt_lines: HashMap<u32, (Vec<String>, Vec<String>)> = HashMap::new();
     {
@@ -429,4 +502,24 @@ fn x_subset(kg: &Path, cache: &Path, segs: &[(u32, u32)], people: &[Person], st:
     }
     std::fs::write(cache, text)?;
     Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn genotype_outside_the_panel() {
+        let f = |alt: u8, pops: [f32; 5]| Freq::of(0, alt, &[0.0, pops[0], pops[1], pops[2], pops[3], pops[4]]);
+        // Rara en todas las superpoblaciones: la referencia.
+        assert_eq!(outside_panel(0, &[f(2, [0.001, 0.0, 0.004, 0.0, 0.002])]), Some(0));
+        // Casi fija en todas: el alternativo (antes se escribía la referencia).
+        assert_eq!(outside_panel(0, &[f(2, [0.999, 1.0, 0.997, 1.0, 0.998])]), Some(2));
+        // Rara en conjunto pero frecuente en una superpoblación, dos alternativos frecuentes,
+        // una frecuencia que falta: no se sabe.
+        assert_eq!(outside_panel(0, &[f(2, [0.001, 0.0, 0.03, 0.0, 0.0])]), None);
+        assert_eq!(outside_panel(0, &[f(2, [0.4, 0.4, 0.4, 0.4, 0.4]), f(3, [0.6, 0.6, 0.6, 0.6, 0.6])]), None);
+        assert_eq!(outside_panel(0, &[f(2, [0.001, f32::NAN, 0.0, 0.0, 0.0])]), None);
+        assert_eq!(outside_panel(0, &[]), None);
+    }
 }

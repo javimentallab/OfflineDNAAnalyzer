@@ -15,8 +15,9 @@
 //! Posiciones: las del chip del banco (las mismas de `prepare`, `truth/HG00096.tsv`) en los
 //! autosomas y el Y; en el X, todas las del chip que tiene el VCF del X de la fase 3 (`prepare`
 //! solo baja unos tramos del X: con ellos el sexo no llega a Fiable). Autosomas de las 2.504, del
-//! panel de imputación (como `prepare`: donde el panel no tiene la variante, la referencia); de
-//! las 31 emparentadas, de su VCF, en las mismas posiciones y con la misma regla. Sin
+//! panel de imputación (donde el panel no tiene la variante, lo mismo que escribe `prepare` para
+//! todos, de las frecuencias de 1000 Genomes); de las 31 emparentadas, de su VCF, en las mismas
+//! posiciones y con la misma regla (si su VCF no tiene la posición, la referencia). Sin
 //! mitocondria (no la usa ninguna de estas medidas).
 //!
 //! Cada persona se escribe en memoria en el formato pedido (`formats::render`) y se lee con el
@@ -313,6 +314,7 @@ fn build(store: &Store, args: &[String]) -> std::io::Result<()> {
     let template = crate::truth::read(&crate::truth::path("HG00096"))?;
     let auto: Vec<Site> = template.iter().filter(|r| (1..=22).contains(&r.chrom)).map(|r| Site { chrom: r.chrom, pos: r.pos, rsid: r.rsid, internal: r.internal, reference: r.reference, alt: r.alt }).collect();
     let ysites: Vec<Site> = template.iter().filter(|r| r.chrom == 24).map(|r| Site { chrom: 24, pos: r.pos, rsid: r.rsid, internal: r.internal, reference: r.reference, alt: r.alt }).collect();
+    let outside: HashMap<(u8, u32), String> = template.iter().filter(|r| (1..=22).contains(&r.chrom)).map(|r| ((r.chrom, r.pos), r.gt.clone())).collect();
 
     // 2. X: el VCF de la fase 3 entero, leído al vuelo con curl (1,9 GB; solo se guardan las
     //    posiciones del chip), y el de las emparentadas.
@@ -457,9 +459,12 @@ fn build(store: &Store, args: &[String]) -> std::io::Result<()> {
                         gts[k].extend_from_slice(&code(&g));
                     }
                 }
+                // Fuera del panel, `prepare` escribe el mismo genotipo para todos (de las
+                // frecuencias de 1000 Genomes): el de la plantilla.
                 None => {
+                    let same = outside.get(&(s.chrom, s.pos)).map(String::as_str).unwrap_or("");
                     for g in gts.iter_mut() {
-                        g.extend_from_slice(&code(&refref));
+                        g.extend_from_slice(&code(same));
                     }
                 }
             }
