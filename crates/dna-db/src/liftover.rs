@@ -19,12 +19,11 @@ pub fn import_chain(conn: &mut Connection, path: &std::path::Path) -> Result<u64
             let f: Vec<&str> = h.split_whitespace().collect();
             // score tName tSize tStrand tStart tEnd qName qSize qStrand qStart qEnd id
             cur = None;
-            if f.len() >= 11 && f[3] == "+" && f[8] == "+" {
-                if let (Some(tc), Some(qc), Ok(ts), Ok(qs)) =
+            if f.len() >= 11 && f[3] == "+" && f[8] == "+"
+                && let (Some(tc), Some(qc), Ok(ts), Ok(qs)) =
                     (dna_core::Chrom::parse(f[1]), dna_core::Chrom::parse(f[6]), f[4].parse::<u32>(), f[9].parse::<u32>())
-                {
-                    cur = Some((tc.index(), ts, qc.index(), qs));
-                }
+            {
+                cur = Some((tc.index(), ts, qc.index(), qs));
             }
             return true;
         }

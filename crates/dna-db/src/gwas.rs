@@ -95,7 +95,7 @@ pub fn import(conn: &mut Connection, zip_path: &Path, on_progress: &mut dyn FnMu
         for line in lines {
             let line = line?;
             read += 1;
-            if read % 50_000 == 0 {
+            if read.is_multiple_of(50_000) {
                 if cancelled() {
                     return Err(ImportError::Cancelled);
                 }

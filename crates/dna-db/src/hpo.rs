@@ -197,7 +197,7 @@ pub fn import(conn: &mut Connection, parts: &[PathBuf], on_progress: &mut dyn Fn
                 aspect,
             ])?;
             rows += 1;
-            if rows % 50_000 == 0 && cancelled() {
+            if rows.is_multiple_of(50_000) && cancelled() {
                 return Err(ImportError::Cancelled);
             }
         }
@@ -215,10 +215,10 @@ pub fn import(conn: &mut Connection, parts: &[PathBuf], on_progress: &mut dyn Fn
                 continue;
             }
             let f: Vec<&str> = line.split('\t').collect();
-            if let (Some(g), Some(d)) = (f.get(1), f.get(5)) {
-                if !g.is_empty() && !d.is_empty() {
-                    ins_g.execute(params![g.trim(), d.trim()])?;
-                }
+            if let (Some(g), Some(d)) = (f.get(1), f.get(5))
+                && !g.is_empty() && !d.is_empty()
+            {
+                ins_g.execute(params![g.trim(), d.trim()])?;
             }
         }
         on_progress(3);

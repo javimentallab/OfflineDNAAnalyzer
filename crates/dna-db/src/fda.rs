@@ -187,7 +187,7 @@ pub(crate) mod tests {
         let p = dir.path().join("fda.html");
         std::fs::write(&p, page(40)).unwrap();
         let src = crate::catalog::source("fda_pgx").unwrap();
-        let info = crate::import::import(&store, src, &[p.clone()], "2026-09-10", &mut |_| {}, &|| false).unwrap();
+        let info = crate::import::import(&store, src, std::slice::from_ref(&p), "2026-09-10", &mut |_| {}, &|| false).unwrap();
         assert_eq!(info.rows, 120);
         let c = store.open("fda_pgx").unwrap().unwrap();
         let n: i64 = c.query_row("SELECT COUNT(*) FROM assoc WHERE section=3", [], |r| r.get(0)).unwrap();

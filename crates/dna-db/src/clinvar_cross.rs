@@ -136,7 +136,7 @@ impl Other {
                 return true;
             }
             lines += 1;
-            if lines % 200_000 == 0 && cancelled() {
+            if lines.is_multiple_of(200_000) && cancelled() {
                 stop = true;
                 return false;
             }
@@ -180,10 +180,10 @@ impl Other {
     }
 
     fn saw_reference(&mut self, chrom: u8, pos: u32, reference: &str) {
-        if let Some(r) = self.own_ref.get_mut(&(chrom, pos)) {
-            if r.len() < reference.len() {
-                *r = reference.to_string();
-            }
+        if let Some(r) = self.own_ref.get_mut(&(chrom, pos))
+            && r.len() < reference.len()
+        {
+            *r = reference.to_string();
         }
     }
 
