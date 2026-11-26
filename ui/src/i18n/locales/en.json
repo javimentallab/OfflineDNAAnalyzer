@@ -2375,6 +2375,10 @@
         "title": "No Y chromosome positions",
         "text": "Your file has no Y positions: the chromosomal sex comes from the X only."
       },
+      "y_not_measured": {
+        "title": "The Y chromosome cannot be measured",
+        "text": "Your file lists only what differs from the reference: having Y positions does not say whether there is a Y chromosome. The chromosomal sex comes from the X only."
+      },
       "few_x_markers": {
         "title": "Very few X positions",
         "text": "Your file reads too few X positions ({{xcalled}}) to say anything reliable."

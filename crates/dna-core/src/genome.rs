@@ -268,38 +268,10 @@ impl Genome {
         })
     }
 
+    /// The program's one rule (`crate::sex`): the X decides, the Y confirms where it says
+    /// something.
     fn infer_sex(&self) -> Sex {
-        let (mut y_total, mut y_called) = (0usize, 0usize);
-        let (mut x_called, mut x_het) = (0usize, 0usize);
-        for v in &self.variants {
-            if v.chrom == Chrom::Y {
-                y_total += 1;
-                if v.genotype.is_called() {
-                    y_called += 1;
-                }
-            } else if v.chrom == Chrom::X && v.genotype.is_called() {
-                x_called += 1;
-                if v.genotype.is_heterozygous() {
-                    x_het += 1;
-                }
-            }
-        }
-        if x_called < 500 && y_total < 50 {
-            return Sex::Unknown;
-        }
-        let x_het_rate = if x_called > 0 { x_het as f64 / x_called as f64 } else { 0.0 };
-        let y_rate = if y_total > 0 { y_called as f64 / y_total as f64 } else { 0.0 };
-        // Chips: males have almost no heterozygous X calls outside the pseudo-autosomal
-        // regions and most Y SNPs called. Females have the Y SNPs as no-calls. A Y read only
-        // in part (a whole genome written as a chip's file) leaves the X to decide, when it
-        // has enough positions (as Extras, `dna_extras::sex`).
-        if x_het_rate < 0.01 && (y_total == 0 || y_rate > 0.5 || (x_called >= 2000 && y_rate >= 0.15)) {
-            Sex::Male
-        } else if x_het_rate > 0.03 && (y_total == 0 || y_rate < 0.2) {
-            Sex::Female
-        } else {
-            Sex::Unknown
-        }
+        crate::sex::call(&crate::sex::SexCounts::of(&self.variants, self.build), self.listing).sex
     }
 
     pub fn summary(&self) -> Summary {

@@ -218,6 +218,17 @@ fn sex_from_x_and_y() {
     }
     assert_eq!(genome(&male).sex, Sex::Male);
     assert_eq!(genome(&female).sex, Sex::Female);
+    // A VCF of the differences of a woman, with a few records on the Y (reads of the X placed
+    // there): every record listed is called, and the Y says nothing.
+    let mut vcf = String::from("##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS\n");
+    for i in 0..600 {
+        vcf.push_str(&format!("X\t{}\t.\tA\tG\t50\tPASS\t.\tGT\t{}\n", 3_000_000 + i * 10, if i % 2 == 0 { "0/1" } else { "1/1" }));
+    }
+    for i in 0..100 {
+        vcf.push_str(&format!("Y\t{}\t.\tA\tG\t50\tPASS\t.\tGT\t1\n", 3_000_000 + i * 10));
+    }
+    let g = genome(&vcf);
+    assert_eq!((g.listing, g.sex), (crate::Listing::VariantsOnly, Sex::Female));
 }
 
 #[test]

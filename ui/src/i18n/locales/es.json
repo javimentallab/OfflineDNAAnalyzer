@@ -2375,6 +2375,10 @@
         "title": "Sin posiciones del cromosoma Y",
         "text": "Tu fichero no trae posiciones del Y: el sexo cromosómico se deduce solo del X."
       },
+      "y_not_measured": {
+        "title": "El cromosoma Y no se puede medir",
+        "text": "Tu fichero solo trae lo que difiere de la referencia: que tenga posiciones del Y no dice si hay cromosoma Y. El sexo cromosómico se deduce solo del X."
+      },
       "few_x_markers": {
         "title": "Muy pocas posiciones del X",
         "text": "Tu fichero lee muy pocas posiciones del X ({{xcalled}}) para decir nada fiable."

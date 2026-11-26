@@ -5,6 +5,7 @@ pub mod code;
 pub mod genome;
 pub mod model;
 pub mod reader;
+pub mod sex;
 pub mod world;
 
 pub use genome::{Genome, Listing, Summary};

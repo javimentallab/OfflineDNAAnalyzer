@@ -1,21 +1,13 @@
-//! Sex chromosomes: chromosomal sex from the X heterozygosity and the Y calls, and, only
-//! when the numbers support it, prudent warnings of a possible extra or missing sex
-//! chromosome (XXY, X0). A chip reads genotypes, not copy numbers: XXX and XYY look like
-//! XX and XY, and mosaics are hard to see. Every warning says «possible, confirm it».
+//! Sex chromosomes: chromosomal sex from the X heterozygosity and the Y calls (the
+//! program's one rule, `dna_core::sex`), and, only when the numbers support it, prudent
+//! warnings of a possible extra or missing sex chromosome (XXY, X0). A chip reads genotypes,
+//! not copy numbers: XXX and XYY look like XX and XY, and mosaics are hard to see. Every
+//! warning says «possible, confirm it».
 
-use dna_core::{Build, Chrom, Genome};
+use dna_core::sex::{SexCall, SexCounts, YSignal};
+use dna_core::{Genome, Listing, Sex};
 use dna_health::classic::Reliability;
 use serde::Serialize;
-
-/// Pseudo-autosomal regions of the X (behave like autosomes in both sexes): start-end of
-/// PAR1 and PAR2 on each build.
-fn par(build: Build) -> [(u32, u32); 2] {
-    match build {
-        Build::GRCh36 => [(1, 2_709_520), (154_584_238, 154_913_754)],
-        Build::GRCh38 => [(10_001, 2_781_479), (155_701_383, 156_030_895)],
-        _ => [(60_001, 2_699_520), (154_931_044, 155_260_560)],
-    }
-}
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -38,6 +30,9 @@ pub enum SexFindingKind {
     MixedSignals,
     /// The file has no Y positions: the sex comes only from the X.
     NoYData,
+    /// The file lists only its differences from the reference: its Y positions say nothing
+    /// of the sex, which comes only from the X.
+    YNotMeasured,
     /// Too few X positions to say anything.
     FewXMarkers,
 }
@@ -72,71 +67,35 @@ pub struct SexReport {
 }
 
 pub fn analyse(g: &Genome) -> SexReport {
-    let pars = par(g.build);
-    let in_par = |p: u32| pars.iter().any(|(s, e)| p >= *s && p <= *e);
-    let (mut x_called, mut x_het, mut x_haploid, mut y_total, mut y_called, mut a_called, mut a_het) = (0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64);
-    for v in g.variants.iter().filter(|v| v.imputed.is_none()) {
-        if v.genotype.has_chip_indel() {
-            continue;
-        }
-        if v.chrom == Chrom::X {
-            if in_par(v.pos) || !v.genotype.is_called() {
-                continue;
-            }
-            x_called += 1;
-            if v.genotype.is_heterozygous() {
-                x_het += 1;
-            }
-            if matches!(v.genotype, dna_core::Genotype::Haploid(_)) {
-                x_haploid += 1;
-            }
-        } else if v.chrom == Chrom::Y {
-            y_total += 1;
-            if v.genotype.is_called() {
-                y_called += 1;
-            }
-        } else if v.chrom.is_autosome() && v.genotype.is_called() {
-            a_called += 1;
-            if v.genotype.is_heterozygous() {
-                a_het += 1;
-            }
-        }
+    let c = SexCounts::of(&g.variants, g.build);
+    let (mut a_called, mut a_het) = (0u64, 0u64);
+    for v in g.variants.iter().filter(|v| v.imputed.is_none() && !v.genotype.has_chip_indel() && v.chrom.is_autosome() && v.genotype.is_called()) {
+        a_called += 1;
+        a_het += u64::from(v.genotype.is_heterozygous());
     }
-    let rate = |a: u64, b: u64| if b > 0 { a as f64 / b as f64 } else { 0.0 };
-    let x_het_rate = rate(x_het, x_called);
-    let y_rate = rate(y_called, y_total);
-    let autosomal_het_rate = rate(a_het, a_called);
-    let findings = classify(x_called, x_het_rate, y_total, y_rate);
-    SexReport { x_called, x_het, x_het_rate, x_haploid, y_total, y_called, y_rate, autosomal_het_rate, findings }
+    let autosomal_het_rate = if a_called > 0 { a_het as f64 / a_called as f64 } else { 0.0 };
+    let findings = classify(&c, g.listing);
+    SexReport { x_called: c.x_called, x_het: c.x_het, x_het_rate: c.x_het_rate(), x_haploid: c.x_haploid, y_total: c.y_total, y_called: c.y_called, y_rate: c.y_rate(), autosomal_het_rate, findings }
 }
 
-/// Chips: a man has almost no heterozygous X calls outside the pseudo-autosomal regions
-/// (errors only, well under 1 %) and most Y positions called; a woman has many
-/// heterozygous X calls and the Y positions empty (a few cross-reactive probes aside).
-/// A Y read only in part (15-35 % of its positions: a whole genome written as a chip's file,
-/// whose reads leave much of the Y without a call) says nothing either way; with enough X
-/// positions and no heterozygous ones, the X alone says one X, as in a file without Y.
-fn classify(x_called: u64, x_het: f64, y_total: u64, y_rate: f64) -> Vec<SexFinding> {
+/// The sex by the program's rule (`dna_core::sex::call`, the same as `Genome::sex`), its
+/// measures and the warnings the numbers allow.
+fn classify(c: &SexCounts, listing: Listing) -> Vec<SexFinding> {
     use Reliability::*;
     use SexFindingKind::*;
     let mut out = Vec::new();
-    if x_called < 300 {
+    let SexCall { sex, few_x, enough_x: enough, low_x, high_x, y } = dna_core::sex::call(c, listing);
+    if few_x {
         out.push(finding(FewXMarkers, Poor, Poor));
         return out;
     }
-    let enough = x_called >= 2000;
-    let has_y = y_total >= 50;
-    let low_x = x_het < 0.01;
-    let high_x = x_het > 0.03;
-    let y_on = has_y && y_rate > 0.35;
-    let y_off = has_y && y_rate < 0.15;
-    let y_partial = has_y && !y_on && !y_off;
-    let sex = if low_x && (y_on || !has_y || (y_partial && enough)) {
-        Male
-    } else if high_x && (y_off || !has_y) {
-        Female
-    } else {
-        Unclear
+    let (y_total, y_rate) = (c.y_total, c.y_rate());
+    let has_y = matches!(y, YSignal::On | YSignal::Off | YSignal::Partial);
+    let (y_on, y_off, y_partial) = (y == YSignal::On, y == YSignal::Off, y == YSignal::Partial);
+    let sex = match sex {
+        Sex::Male => Male,
+        Sex::Female => Female,
+        Sex::Unknown => Unclear,
     };
     // The method (`crate::level`): X and Y agree, reliable; the X alone (no Y, or a Y read
     // only in part), doubtful; neither pattern, unreliable. The reading: under 2,000 X
@@ -150,10 +109,10 @@ fn classify(x_called: u64, x_het: f64, y_total: u64, y_rate: f64) -> Vec<SexFind
     };
     out.push(finding(sex, method, x_read));
     out.push(finding(XHeterozygosity, Good, x_read));
-    if has_y {
-        out.push(finding(YPresence, Good, y_read));
-    } else {
-        out.push(finding(NoYData, Fair, Good));
+    match y {
+        YSignal::NotMeasured => out.push(finding(YNotMeasured, Fair, Good)),
+        _ if has_y => out.push(finding(YPresence, Good, y_read)),
+        _ => out.push(finding(NoYData, Fair, Good)),
     }
     // Possible, to confirm: doubtful at best; with few positions, unreliable.
     let both_read = if enough && y_total >= 200 { Good } else { Poor };
@@ -174,6 +133,22 @@ mod tests {
 
     fn kinds(v: &[SexFinding]) -> Vec<SexFindingKind> {
         v.iter().map(|f| f.kind).collect()
+    }
+
+    /// The findings of a chip with these numbers.
+    fn classify(x_called: u64, x_het: f64, y_total: u64, y_rate: f64) -> Vec<SexFinding> {
+        let c = SexCounts { x_called, x_het: (x_called as f64 * x_het).round() as u64, x_haploid: 0, y_total, y_called: (y_total as f64 * y_rate).round() as u64 };
+        super::classify(&c, Listing::Read)
+    }
+
+    /// A VCF of differences: the Y records say nothing (every one is called), the X decides;
+    /// a woman with a few Y records is not «possible XXY».
+    #[test]
+    fn files_of_differences() {
+        let c = SexCounts { x_called: 60_000, x_het: 33_000, x_haploid: 0, y_total: 400, y_called: 400 };
+        let f = super::classify(&c, Listing::WholeGenome);
+        assert_eq!(kinds(&f), vec![Female, XHeterozygosity, YNotMeasured]);
+        assert_eq!(f[0].reliability, Reliability::Fair);
     }
 
     #[test]
