@@ -2169,7 +2169,8 @@
       "ancestry_none": "El {{pct}} de tu ascendencia es de poblaciones que apenas estaban entre las personas con que se desarrolló, y no se ha evaluado en ellas.",
       "no_evaluation": "Sin evaluación publicada.",
       "sex_mismatch": "Esta puntuación es para el otro sexo: no se aplica a tu fichero.",
-      "ancestry_partial": "El {{pct}} de tu ascendencia es de poblaciones que fueron menos del 10 % de las personas con que se desarrolló: en esa parte predice peor."
+      "ancestry_partial": "El {{pct}} de tu ascendencia es de poblaciones que fueron menos del 10 % de las personas con que se desarrolló: en esa parte predice peor.",
+      "hla_heavy": "El {{pct}} de lo que varía esta puntuación sale de la región HLA, la más difícil de leer para los chips y para los genomas: unas pocas posiciones leídas de otra forma mueven mucho el percentil (entre el chip y el genoma de una misma persona, hasta 10 puntos). Por eso baja un nivel."
     },
     "licence_custom": "Sus autores le pusieron una licencia propia: consúltala en el PGS Catalog antes de darle otro uso.",
     "open_pgs": "Abrir en el PGS Catalog",
@@ -2257,6 +2258,7 @@
       "approx_map": "Sin el mapa genético, los centimorgans son una aproximación uniforme por cromosoma.",
       "no_lod": "Sin 1000 Genomes, los tramos de homocigosis no tienen puntuación LOD.",
       "read_only": "La consanguinidad y el parentesco usan solo lo que tu fichero leyó; lo deducido por imputación no cuenta.",
+      "reference_grid": "Tu fichero es un genoma entero en VCF, que solo trae dónde eres distinto de la referencia: los tramos de homocigosis se buscan en una rejilla de posiciones comunes de 1000 Genomes, como las de un chip, con la referencia donde tu fichero no trae nada.",
       "sex_limits": "Un chip lee genotipos, no número de copias: XXX y XYY se ven como XX y XY, y un mosaico pequeño no se ve. Que no salga ningún aviso no descarta nada.",
       "kinship_limits": "El parentesco compara solo los autosomas (ni el X, ni el Y, ni las mitocondrias). Los primos terceros o más lejanos a menudo no comparten ningún segmento medible: no encontrar nada no quiere decir que no seáis parientes.",
       "clinvar_limits": "La base de ClinVar del programa guarda solo las clasificaciones clínicamente relevantes: las variantes que pasan a benignas o de significado incierto aparecen como «Ha salido», con su nueva clasificación cuando ClinVar la da.",
@@ -2422,7 +2424,9 @@
       "few_shared_markers": "Menos de 20.000 posiciones en común (chips distintos): la estimación es menos precisa.",
       "approx_map": "Sin el mapa genético, los centimorgans son aproximados.",
       "overlapping": "Los parentescos lejanos se solapan mucho: varios encajan casi igual de bien.",
-      "distant_may_not_show": "Los parientes lejanos a menudo no comparten ningún segmento medible."
+      "borderline": "Las cifras quedan cerca del corte entre dos parentescos: el otro encaja casi igual de bien.",
+      "distant_may_not_show": "Los parientes lejanos a menudo no comparten ningún segmento medible.",
+      "reference_assumed": "Un fichero es un genoma entero en VCF, que solo trae dónde la persona es distinta de la referencia: donde no trae nada y el otro fichero sí, se ha tomado la referencia."
     },
     "seg_reason": {
       "short": "Mide menos de 7 cM: a menudo se comparte por azar entre personas del mismo origen.",
@@ -5044,7 +5048,15 @@
         "many_inconsistencies": "Más del 1 % de las posiciones no encaja (un error de lectura es más o menos 1 de cada 1000).",
         "parent_not_confirmed": "El fichero marcado como padre o madre no parece serlo.",
         "few_shared": "Pocas posiciones leídas en los dos ficheros (chips distintos).",
-        "male_x": "Tu X viene solo de tu madre: en él no hay nada que separar."
+        "male_x": "Tu X viene solo de tu madre: en él no hay nada que separar.",
+        "roles_swapped": "Los ficheros de padre y madre estaban cambiados: se han usado al revés.",
+        "father_not_male": "El fichero marcado como padre es de una mujer.",
+        "mother_not_female": "El fichero marcado como madre es de un hombre."
+      },
+      "role_text": {
+        "roles_swapped": "El fichero marcado como padre es de una mujer y el marcado como madre, de un hombre (por sus cromosomas X e Y): se ha usado cada uno en el papel que le corresponde.",
+        "father_not_male": "El fichero marcado como padre es de una mujer (dos cromosomas X distintos): no puede ser el de tu padre. Comprueba quién es cada uno; la separación no es válida.",
+        "mother_not_female": "El fichero marcado como madre es de un hombre (un solo X y cromosoma Y): no puede ser el de tu madre. Comprueba quién es cada uno; la separación no es válida."
       },
       "oreason": {
         "seen_in_parent": "La tiene uno de tus padres: la leen dos ficheros, lo que hace menos probable un error de lectura, aunque una sonda defectuosa puede fallar igual en el mismo chip.",

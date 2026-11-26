@@ -171,6 +171,7 @@ export default function ExtrasPage() {
               {!extras.on_grch37 && <p>{t("extras.cov.not_grch37")}</p>}
               {!extras.map_real && <p>{t("extras.cov.approx_map")}</p>}
               {!extras.roh.lod_available && <p>{t("extras.cov.no_lod")}</p>}
+              {extras.roh.reference_grid && <p>{t("extras.cov.reference_grid")}</p>}
               <p>{t("extras.cov.read_only")}</p>
               <p>{t("extras.cov.sex_limits")}</p>
               <p>{t("extras.cov.clinvar_limits")}</p>
@@ -259,6 +260,7 @@ function RohEstimateCard({ r }: { r: RohReport }) {
   return (
     <ResultCard
       title={t("extras.roh.estimate_title")}
+      lowered={{ from: r.estimate_source_level, to: r.estimate_reliability }}
       badges={
         <>
           <ReliabilityBadge r={r.estimate_reliability} />
@@ -290,6 +292,7 @@ function RohCard({ x }: { x: RohTract }) {
   return (
     <ResultCard
       title={t("extras.chrom", { chrom: x.chrom })}
+      lowered={{ from: x.source_level, to: x.reliability }}
       badges={
         <>
           <ReliabilityBadge r={x.reliability} />
@@ -342,6 +345,7 @@ function SexCard({ f, s }: { f: SexFinding; s: SexReport }) {
   return (
     <ResultCard
       title={t(`extras.sex.${f.kind}.title`)}
+      lowered={{ from: f.source_level, to: f.reliability }}
       badges={
         <>
           <ReliabilityBadge r={f.reliability} />

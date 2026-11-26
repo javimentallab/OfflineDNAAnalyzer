@@ -85,8 +85,11 @@ pub struct FamilyReport {
 /// with imputation (only the carrier comparison uses it; the rest compares what was read).
 pub fn analyse(you: &Genome, you_imputed: Option<&Genome>, others: &[Member], store: &Store, lang: &str) -> FamilyReport {
     let map = GeneticMap::from_store(store);
-    let placed_you = place::place(you, store);
-    let placed: Vec<Placed> = others.iter().map(|m| place::place(m.genome, store)).collect();
+    // Every file placed together: a whole genome in VCF gets the reference where it lists
+    // nothing and another file lists something (`place::place_all`).
+    let genomes: Vec<&Genome> = std::iter::once(you).chain(others.iter().map(|m| m.genome)).collect();
+    let mut placed = place::place_all(&genomes, store);
+    let placed_you = placed.remove(0);
     let mut people = vec![PersonInfo {
         id: 0,
         label: String::new(),
@@ -94,7 +97,7 @@ pub fn analyse(you: &Genome, you_imputed: Option<&Genome>, others: &[Member], st
         sex: you.sex,
         build: you.build,
         chip: you.format.is_chip(),
-        markers: placed_you.markers.len() as u64,
+        markers: placed_you.markers.len() as u64 - placed_you.assumed,
     }];
     for (m, p) in others.iter().zip(&placed) {
         people.push(PersonInfo {
@@ -104,7 +107,7 @@ pub fn analyse(you: &Genome, you_imputed: Option<&Genome>, others: &[Member], st
             sex: m.genome.sex,
             build: m.genome.build,
             chip: m.genome.format.is_chip(),
-            markers: p.markers.len() as u64,
+            markers: p.markers.len() as u64 - p.assumed,
         });
     }
 
@@ -130,8 +133,10 @@ pub fn analyse(you: &Genome, you_imputed: Option<&Genome>, others: &[Member], st
         .zip(&placed)
         .map(|(m, p)| align::align(&placed_you, p, same_build(you, &placed_you, m.genome, p), you.format == m.genome.format))
         .collect();
-    let father = others.iter().position(|m| m.role == Role::Father);
-    let mother = others.iter().position(|m| m.role == Role::Mother);
+    // Files marked as father and mother, checked by their sex (exchanged when both are the
+    // wrong way round).
+    let marked = |role: Role| others.iter().position(|m| m.role == role).map(|i| (i, others[i].genome.sex));
+    let (father, mother, role_reasons) = phase::check_roles(marked(Role::Father), marked(Role::Mother));
     let you_male = you.sex == Sex::Male;
     let phased = (father.is_some() || mother.is_some()).then(|| {
         phase::phase(
@@ -186,6 +191,7 @@ pub fn analyse(you: &Genome, you_imputed: Option<&Genome>, others: &[Member], st
             })
             .collect();
         phase::downgrade_unconfirmed(&mut r);
+        phase::apply_roles(&mut r, &role_reasons);
         // A variant of yours your parents do not have weakens the carrier comparison too (only
         // when the files marked as parents look like your parents').
         if !r.parents_confirmed.iter().any(|(_, ok)| *ok == Some(false)) {
@@ -244,13 +250,19 @@ pub fn same_build(a: &Genome, pa: &Placed, b: &Genome, pb: &Placed) -> bool {
 /// both are known.
 pub fn phased_table(you: &Genome, father: Option<&Genome>, mother: Option<&Genome>, store: &Store) -> Vec<(String, u32, char, char)> {
     let map = GeneticMap::from_store(store);
-    let pyou = place::place(you, store);
-    let al = |g: &Genome| {
-        let p = place::place(g, store);
+    // The same check of the files' sex as `analyse`: exchanged when both are the wrong way round.
+    let given = [father, mother];
+    let (f, m, _) = phase::check_roles(father.map(|g| (0, g.sex)), mother.map(|g| (1, g.sex)));
+    let (father, mother) = (f.and_then(|i| given[i]), m.and_then(|i| given[i]));
+    let genomes: Vec<&Genome> = std::iter::once(you).chain(father).chain(mother).collect();
+    let mut placed = place::place_all(&genomes, store).into_iter();
+    let pyou = placed.next().expect("your file");
+    let mut al = |g: &Genome| {
+        let p = placed.next().expect("a parent's file");
         align::align(&pyou, &p, same_build(you, &pyou, g, &p), you.format == g.format)
     };
-    let fa = father.map(al);
-    let ma = mother.map(al);
+    let fa = father.map(&mut al);
+    let ma = mother.map(&mut al);
     let ph = phase::phase(&pyou, fa.as_ref(), ma.as_ref(), you.sex == Sex::Male, &map);
     let base = |c: u8| ['A', 'C', 'G', 'T'][c as usize];
     pyou.markers

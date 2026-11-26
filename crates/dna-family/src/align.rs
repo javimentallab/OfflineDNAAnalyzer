@@ -71,10 +71,10 @@ mod tests {
 
     #[test]
     fn strands_and_missing() {
-        let you = Placed { markers: vec![m(1, 0, 2), m(2, 0, 2), m(3, 0, 3), m(4, 1, 1)], on_grch37: true };
+        let you = Placed { markers: vec![m(1, 0, 2), m(2, 0, 2), m(3, 0, 3), m(4, 1, 1)], on_grch37: true, assumed: 0 };
         // Position 2 reported on the other strand (T/C for A/G); 3 is A/T: kept only with the
         // same format; 4 missing.
-        let other = Placed { markers: vec![m(1, 2, 2), m(2, 3, 1), m(3, 3, 3)], on_grch37: true };
+        let other = Placed { markers: vec![m(1, 2, 2), m(2, 3, 1), m(3, 3, 3)], on_grch37: true, assumed: 0 };
         let r = align(&you, &other, true, false);
         assert_eq!(r.at[0], Some(m(1, 2, 2)));
         assert_eq!(r.at[1], Some(m(2, 0, 2)));

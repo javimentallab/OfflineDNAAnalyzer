@@ -713,6 +713,8 @@ export interface PgsAncestry {
 }
 
 export interface PgsScore {
+  /** Share (0-1) of the spread of the score that comes from the HLA region (absent before 26-nov). */
+  hla_share?: number;
   id: string;
   name: string;
   trait_key: string;
@@ -746,6 +748,7 @@ export interface PgsScore {
   unrepresented: number;
   by_population: PgsPopScore[];
   reliability: Reliability;
+  source_level?: Reliability | null;
   reasons: { code: string; value: number | null }[];
 }
 
@@ -1088,6 +1091,7 @@ export interface RohTract {
   density: number;
   lod: number | null;
   reliability: Reliability;
+  source_level?: Reliability | null;
   reasons: string[];
 }
 
@@ -1101,13 +1105,17 @@ export interface RohReport {
   longest_cm: number;
   estimate: "none" | "distant" | "first_cousins_once_removed" | "first_cousins" | "second_degree" | "first_degree";
   estimate_reliability: Reliability;
+  estimate_source_level?: Reliability | null;
   lod_available: boolean;
   map_real: boolean;
+  /** A whole genome in VCF: the runs were sought on a grid of common positions (absent in reports saved before 26-nov). */
+  reference_grid?: boolean;
 }
 
 export interface SexFinding {
   kind: string;
   reliability: Reliability;
+  source_level?: Reliability | null;
 }
 
 export interface SexReport {
@@ -1133,12 +1141,15 @@ export interface IbdSegment {
   informative: number | null;
   kind: "half" | "full";
   reliability: Reliability;
+  source_level?: Reliability | null;
   reasons: string[];
 }
 
 export interface KinshipReport {
   markers: number;
   discordant: number;
+  /** Positions taken as the reference because a whole genome in VCF does not list them (absent before 26-nov). */
+  assumed_reference?: number;
   kinship: number;
   ibs0: number;
   segments: IbdSegment[];
@@ -1149,6 +1160,7 @@ export interface KinshipReport {
   relationship: string;
   alternatives: string[];
   reliability: Reliability;
+  source_level?: Reliability | null;
   reasons: string[];
   map_real: boolean;
   frequencies: boolean;

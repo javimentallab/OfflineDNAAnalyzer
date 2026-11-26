@@ -92,7 +92,15 @@ export interface CoupleReport {
   tested_partner: number;
 }
 
-export type PhaseReason = "one_parent" | "many_inconsistencies" | "parent_not_confirmed" | "few_shared" | "male_x";
+export type PhaseReason =
+  | "one_parent"
+  | "many_inconsistencies"
+  | "parent_not_confirmed"
+  | "few_shared"
+  | "male_x"
+  | "roles_swapped"
+  | "father_not_male"
+  | "mother_not_female";
 
 export interface PhaseChrom {
   chrom: string;
@@ -103,6 +111,7 @@ export interface PhaseChrom {
   inconsistent: number;
   span_cm: number;
   reliability: Reliability;
+  source_level?: Reliability | null;
   reasons: PhaseReason[];
 }
 
@@ -129,6 +138,7 @@ export interface VariantOrigin {
   origin: Origin;
   health_reliability: Reliability;
   reliability: Reliability;
+  source_level?: Reliability | null;
   reasons: string[];
 }
 
@@ -142,6 +152,7 @@ export interface PhaseReport {
   phased: number;
   inconsistent: number;
   reliability: Reliability | null;
+  source_level?: Reliability | null;
   reasons: PhaseReason[];
   origins: VariantOrigin[];
 }

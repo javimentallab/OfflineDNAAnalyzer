@@ -59,6 +59,8 @@ pub struct Tract {
     pub density: f64,
     pub lod: Option<f64>,
     pub reliability: Reliability,
+    /// The level by its length (`crate::level`) when the reading lowered it.
+    pub source_level: Option<Reliability>,
     pub reasons: Vec<RohReason>,
 }
 
@@ -94,9 +96,14 @@ pub struct RohReport {
     pub longest_cm: f64,
     pub estimate: ParentsEstimate,
     pub estimate_reliability: Reliability,
+    /// The estimate's level by the method (`crate::level`) when the reading lowered it.
+    pub estimate_source_level: Option<Reliability>,
     /// 1000 Genomes was used for the LOD score.
     pub lod_available: bool,
     pub map_real: bool,
+    /// A whole genome in VCF: the runs were sought on a grid of common positions of 1000
+    /// Genomes, like a chip's, with the reference where the file lists nothing.
+    pub reference_grid: bool,
 }
 
 /// `markers` sorted, autosomal and diploid.
@@ -118,7 +125,7 @@ pub fn detect(markers: &[Marker], map: &GeneticMap, freqs: Option<&Freqs>) -> Ro
     let froh = tracts.iter().filter(|t| t.length_mb >= 1.5).map(|t| t.length_mb).fold(0.0, |a, b| a + b) / genome_mb;
     let f_long = tracts.iter().filter(|t| t.length_cm >= LONG_CM).map(|t| t.length_cm).fold(0.0, |a, b| a + b) / genome_cm;
     let longest_cm = tracts.iter().map(|t| t.length_cm).fold(0.0, f64::max);
-    let (estimate, estimate_reliability) = estimate(f_long, longest_cm, markers.len(), map.real);
+    let (estimate, estimate_reliability, estimate_source_level) = estimate(f_long, longest_cm, markers.len(), map.real);
     tracts.sort_by(|a, b| b.length_cm.total_cmp(&a.length_cm));
     RohReport {
         tracts,
@@ -130,15 +137,17 @@ pub fn detect(markers: &[Marker], map: &GeneticMap, freqs: Option<&Freqs>) -> Ro
         longest_cm,
         estimate,
         estimate_reliability,
+        estimate_source_level,
         lod_available: freqs.is_some_and(|f| !f.is_empty()),
         map_real: map.real,
+        reference_grid: false,
     }
 }
 
 /// Expected inbreeding of a child of: second cousins 1/64, first cousins once removed
 /// 1/32, first cousins 1/16, uncle and niece 1/8, siblings 1/4. The bands sit halfway
 /// between them (on a log scale).
-fn estimate(f_long: f64, longest: f64, markers: usize, map_real: bool) -> (ParentsEstimate, Reliability) {
+fn estimate(f_long: f64, longest: f64, markers: usize, map_real: bool) -> (ParentsEstimate, Reliability, Option<Reliability>) {
     let e = if f_long < 0.005 {
         ParentsEstimate::None
     } else if f_long < 0.022 {
@@ -152,20 +161,24 @@ fn estimate(f_long: f64, longest: f64, markers: usize, map_real: bool) -> (Paren
     } else {
         ParentsEstimate::FirstDegree
     };
-    let r = if markers < 100_000 {
+    // The method (`crate::level`).
+    let method = match e {
+        ParentsEstimate::None => Reliability::Good,
+        // Long runs in several places: hard to explain by anything else.
+        ParentsEstimate::FirstCousins | ParentsEstimate::SecondDegree | ParentsEstimate::FirstDegree if longest >= 20.0 => Reliability::Good,
+        // Distant relationships and small populations look alike.
+        _ => Reliability::Fair,
+    };
+    // The reading: positions read and the genetic map.
+    let reading = if markers < 100_000 {
         Reliability::Poor
     } else if !map_real {
         Reliability::Fair
     } else {
-        match e {
-            ParentsEstimate::None => Reliability::Good,
-            // Long runs in several places: hard to explain by anything else.
-            ParentsEstimate::FirstCousins | ParentsEstimate::SecondDegree | ParentsEstimate::FirstDegree if longest >= 20.0 => Reliability::Good,
-            // Distant relationships and small populations look alike.
-            _ => Reliability::Fair,
-        }
+        Reliability::Good
     };
-    (e, r)
+    let (r, source) = crate::level::with_reading(method, reading);
+    (e, r, source)
 }
 
 fn on_chromosome(m: &[Marker], map: &GeneticMap, freqs: Option<&Freqs>) -> Vec<Tract> {
@@ -255,16 +268,24 @@ fn tract(m: &[Marker], map: &GeneticMap, freqs: Option<&Freqs>) -> Option<Tract>
     if !map.real {
         reasons.push(RohReason::ApproxMap);
     }
-    let mut reliability = if length_cm >= LONG_CM && m.len() >= 300 && density >= 50.0 && lod.is_none_or(|l| l >= 10.0) {
+    // The method (`crate::level`): by length, 5 cM or more for recent consanguinity, under
+    // 2 cM what everyone has.
+    let method = if length_cm >= LONG_CM {
         Reliability::Good
-    } else if length_cm >= 2.0 && m.len() >= 150 {
+    } else if length_cm >= 2.0 {
         Reliability::Fair
     } else {
         Reliability::Poor
     };
-    if !map.real && reliability == Reliability::Good {
-        reliability = Reliability::Fair;
-    }
+    // The reading: markers, their density, the LOD of 1000 Genomes and the genetic map.
+    let reading = if m.len() >= 300 && density >= 50.0 && lod.is_none_or(|l| l >= 10.0) && map.real {
+        Reliability::Good
+    } else if m.len() >= 150 {
+        Reliability::Fair
+    } else {
+        Reliability::Poor
+    };
+    let (reliability, source_level) = crate::level::with_reading(method, reading);
     Some(Tract {
         chrom: crate::chrom_label(chrom),
         chrom_index: chrom,
@@ -277,6 +298,7 @@ fn tract(m: &[Marker], map: &GeneticMap, freqs: Option<&Freqs>) -> Option<Tract>
         density,
         lod,
         reliability,
+        source_level,
         reasons,
     })
 }

@@ -317,6 +317,7 @@ function ScoreCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; onFoll
   const headline = single ? t("polygenic.headline", { pct: pct(s.percentile, lng), pop }) : t("polygenic.headline_mix", { pct: pct(s.percentile, lng), ref: refText(r, t, lng) });
   return (
     <ResultCard
+      lowered={{ from: s.source_level, to: s.reliability }}
       title={
         <>
           <FollowTitle s={s} onFollow={onFollow} />
@@ -428,6 +429,7 @@ function PopulationCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; o
   const top = [...r.ancestry.components].sort((a, b) => b.share - a.share)[0]?.code;
   return (
     <ResultCard
+      lowered={{ from: s.source_level, to: s.reliability }}
       title={
         <>
           <FollowTitle s={s} onFollow={onFollow} />

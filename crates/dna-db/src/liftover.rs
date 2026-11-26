@@ -80,6 +80,29 @@ impl Liftover {
         let (s, size, tc, ts) = *v.get(i.checked_sub(1)?)?;
         (pos < s + size).then(|| (tc, ts + (pos - s)))
     }
+
+    /// The same blocks the other way round (from the target build back to the source one).
+    /// Where two blocks reach the same target position, a position mapped back is kept only
+    /// when it maps forward to where it came from (`map_back`).
+    pub fn inverse(&self) -> Liftover {
+        let mut by_chrom: HashMap<u8, Vec<(u32, u32, u8, u32)>> = HashMap::new();
+        for (&fc, blocks) in &self.by_chrom {
+            for &(fs, size, tc, ts) in blocks {
+                by_chrom.entry(tc).or_default().push((ts, size, fc, fs));
+            }
+        }
+        for v in by_chrom.values_mut() {
+            v.sort();
+        }
+        Liftover { by_chrom }
+    }
+
+    /// With the inverse of a chain: the position on the source build, only when the chain
+    /// maps it back to `pos` (`forward` is the chain this one was made from).
+    pub fn map_back(&self, forward: &Liftover, chrom: u8, pos: u32) -> Option<(u8, u32)> {
+        let (c, p) = self.map(chrom, pos)?;
+        (forward.map(c, p) == Some((chrom, pos))).then_some((c, p))
+    }
 }
 
 #[cfg(test)]

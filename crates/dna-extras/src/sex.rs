@@ -46,6 +46,14 @@ pub enum SexFindingKind {
 pub struct SexFinding {
     pub kind: SexFindingKind,
     pub reliability: Reliability,
+    /// The method's level (`crate::level`) when the reading lowered it.
+    pub source_level: Option<Reliability>,
+}
+
+/// A finding with the method's level (`crate::level`) and what the reading allows.
+fn finding(kind: SexFindingKind, method: Reliability, reading: Reliability) -> SexFinding {
+    let (reliability, source_level) = crate::level::with_reading(method, reading);
+    SexFinding { kind, reliability, source_level }
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -105,12 +113,15 @@ pub fn analyse(g: &Genome) -> SexReport {
 /// Chips: a man has almost no heterozygous X calls outside the pseudo-autosomal regions
 /// (errors only, well under 1 %) and most Y positions called; a woman has many
 /// heterozygous X calls and the Y positions empty (a few cross-reactive probes aside).
+/// A Y read only in part (15-35 % of its positions: a whole genome written as a chip's file,
+/// whose reads leave much of the Y without a call) says nothing either way; with enough X
+/// positions and no heterozygous ones, the X alone says one X, as in a file without Y.
 fn classify(x_called: u64, x_het: f64, y_total: u64, y_rate: f64) -> Vec<SexFinding> {
     use Reliability::*;
     use SexFindingKind::*;
     let mut out = Vec::new();
     if x_called < 300 {
-        out.push(SexFinding { kind: FewXMarkers, reliability: Poor });
+        out.push(finding(FewXMarkers, Poor, Poor));
         return out;
     }
     let enough = x_called >= 2000;
@@ -119,27 +130,39 @@ fn classify(x_called: u64, x_het: f64, y_total: u64, y_rate: f64) -> Vec<SexFind
     let high_x = x_het > 0.03;
     let y_on = has_y && y_rate > 0.35;
     let y_off = has_y && y_rate < 0.15;
-    let sex = if low_x && (y_on || !has_y) {
+    let y_partial = has_y && !y_on && !y_off;
+    let sex = if low_x && (y_on || !has_y || (y_partial && enough)) {
         Male
     } else if high_x && (y_off || !has_y) {
         Female
     } else {
         Unclear
     };
-    let sure = if enough && has_y && sex != Unclear { Good } else if sex != Unclear { Fair } else { Poor };
-    out.push(SexFinding { kind: sex, reliability: sure });
-    out.push(SexFinding { kind: XHeterozygosity, reliability: if enough { Good } else { Fair } });
+    // The method (`crate::level`): X and Y agree, reliable; the X alone (no Y, or a Y read
+    // only in part), doubtful; neither pattern, unreliable. The reading: under 2,000 X
+    // positions, or under 200 Y positions for the Y, it can only be doubtful.
+    let x_read = if enough { Good } else { Fair };
+    let y_read = if y_total >= 200 { Good } else { Fair };
+    let method = match sex {
+        Unclear => Poor,
+        _ if has_y && !y_partial => Good,
+        _ => Fair,
+    };
+    out.push(finding(sex, method, x_read));
+    out.push(finding(XHeterozygosity, Good, x_read));
     if has_y {
-        out.push(SexFinding { kind: YPresence, reliability: if y_total >= 200 { Good } else { Fair } });
+        out.push(finding(YPresence, Good, y_read));
     } else {
-        out.push(SexFinding { kind: NoYData, reliability: Fair });
+        out.push(finding(NoYData, Fair, Good));
     }
+    // Possible, to confirm: doubtful at best; with few positions, unreliable.
+    let both_read = if enough && y_total >= 200 { Good } else { Poor };
     if high_x && y_on {
-        out.push(SexFinding { kind: PossibleXxy, reliability: if enough && y_total >= 200 { Fair } else { Poor } });
+        out.push(finding(PossibleXxy, Fair, both_read));
     } else if low_x && y_off && y_rate < 0.1 {
-        out.push(SexFinding { kind: PossibleX0, reliability: if enough && y_total >= 200 { Fair } else { Poor } });
+        out.push(finding(PossibleX0, Fair, both_read));
     } else if sex == Unclear {
-        out.push(SexFinding { kind: MixedSignals, reliability: Poor });
+        out.push(finding(MixedSignals, Poor, Good));
     }
     out
 }
@@ -161,6 +184,18 @@ mod tests {
         assert_eq!(kinds(&classify(15000, 0.2, 2000, 0.9)), vec![Unclear, XHeterozygosity, YPresence, PossibleXxy]);
         assert_eq!(kinds(&classify(15000, 0.003, 2000, 0.02)), vec![Unclear, XHeterozygosity, YPresence, PossibleX0]);
         assert_eq!(kinds(&classify(15000, 0.02, 2000, 0.3)), vec![Unclear, XHeterozygosity, YPresence, MixedSignals]);
+        // A whole genome written as a chip's file: the Y read in part, the X of a man.
+        let partial = classify(15000, 0.001, 2000, 0.25);
+        assert_eq!(kinds(&partial), vec![Male, XHeterozygosity, YPresence]);
+        assert_eq!(partial[0].reliability, Reliability::Fair);
+        // Never the other sex: two X and a Y read in part stay unclear.
+        assert_eq!(classify(15000, 0.2, 2000, 0.25)[0].kind, Unclear);
+        // X and Y agree but few X positions: the reading lowers it, and says from where.
+        let few = classify(1000, 0.2, 2000, 0.02);
+        assert_eq!((few[0].kind, few[0].reliability, few[0].source_level), (Female, Reliability::Fair, Some(Reliability::Good)));
+        assert_eq!(classify(15000, 0.2, 2000, 0.02)[0].source_level, None);
+        // Few X positions: the X alone is not enough.
+        assert_eq!(classify(1000, 0.001, 2000, 0.25)[0].kind, Unclear);
         assert_eq!(kinds(&classify(15000, 0.2, 0, 0.0)), vec![Female, XHeterozygosity, NoYData]);
         assert_eq!(kinds(&classify(10, 0.2, 0, 0.0)), vec![FewXMarkers]);
     }

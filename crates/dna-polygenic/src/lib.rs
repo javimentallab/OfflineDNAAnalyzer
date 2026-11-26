@@ -15,7 +15,9 @@
 //! score is placed against a reference blended with those proportions (`blend`). With one
 //! component at 100 %, that is the old comparison against that population.
 //!
-//! Reliability of each score (worst of these):
+//! Reliability of each score: the level of the score by what the PGS Catalog says of it
+//! (ancestry of development and evaluation, sex), lowered by what can be read of it (agreement,
+//! panel, nothing read, the HLA region; then `source_level` keeps the first). The worst of these:
 //! - Agreement between the partial and the complete score (in each population, weighted by
 //!   your proportions): r >= 0.9 reliable; 0.75-0.9 doubtful; below 0.75 unreliable.
 //! - Variants of the score present in the reference panel: below 80 % doubtful, below
@@ -30,6 +32,14 @@
 //! - No published evaluation in the PGS Catalog -> doubtful.
 //! - A score for one sex (breast, prostate cancer) and a file of the other sex -> unreliable.
 //! - Nothing of the score read -> unreliable.
+//! - Half or more of the spread of the score from the HLA region (`hla_share`) -> one level
+//!   down. It is the hardest part of the genome to read, for chips and for whole genomes
+//!   alike; when it carries most of a score (coeliac disease, type 1 diabetes), a few
+//!   positions read differently move the percentile a lot (up to 10 points between the chip
+//!   and the genome of the same person in the PGP).
+//!
+//! Agreement, panel, nothing read and the HLA region are the reading (they lower); ancestry,
+//! evaluation and sex, what the PGS Catalog says of the score.
 
 pub mod admix;
 pub mod traits;
@@ -167,7 +177,12 @@ pub struct ScoreResult {
     /// Part of your ancestry (0-1) in groups that were less than 10 % of those people.
     pub unrepresented: f64,
     pub by_population: Vec<PopScore>,
+    /// Share (0-1) of the spread of the score among the reference people, with the variants
+    /// you have, that comes from the HLA region (`HLA_37`).
+    pub hla_share: f64,
     pub reliability: Reliability,
+    /// The level by what the PGS Catalog says of the score, when the reading lowered it.
+    pub source_level: Option<Reliability>,
     pub reasons: Vec<Reason>,
 }
 
@@ -230,6 +245,8 @@ struct Partial {
     /// ones you do not have.
     has: Vec<Vec<f64>>,
     miss: Vec<Vec<f64>>,
+    /// The part of `has` from the HLA region.
+    hla: Vec<Vec<f64>>,
     user: Vec<f64>,
     usable: Vec<u64>,
     in_panel: Vec<u64>,
@@ -494,6 +511,7 @@ fn chromosome(
     let mut p = Partial {
         has: vec![vec![0.0; n_people]; n_scores],
         miss: vec![vec![0.0; n_people]; n_scores],
+        hla: if chrom == HLA_37.0 { vec![vec![0.0; n_people]; n_scores] } else { Vec::new() },
         user: vec![0.0; n_scores],
         usable: vec![0; n_scores],
         in_panel: vec![0; n_scores],
@@ -571,6 +589,11 @@ fn chromosome(
                     for (a, x) in acc.iter_mut().zip(&d) {
                         *a += coef * x;
                     }
+                    if you.is_some() && chrom == HLA_37.0 && (HLA_37.1..=HLA_37.2).contains(&pos) {
+                        for (a, x) in p.hla[s].iter_mut().zip(&d) {
+                            *a += coef * x;
+                        }
+                    }
                 }
                 break;
             }
@@ -639,6 +662,24 @@ fn mean_sd(v: &[f64]) -> (f64, f64) {
     let m = v.iter().sum::<f64>() / n;
     let var = v.iter().map(|x| (x - m) * (x - m)).sum::<f64>() / (n - 1.0).max(1.0);
     (m, var.sqrt())
+}
+
+/// The extended HLA region (MHC) on GRCh37: chromosome 6, 28,477,797-33,448,354 (Genome
+/// Reference Consortium).
+const HLA_37: (u8, u32, u32) = (6, 28_477_797, 33_448_354);
+/// From this share of the spread of a score, the HLA region carries most of it (`hla_heavy`).
+const HLA_HEAVY: f64 = 0.5;
+
+/// Share (0-1) of the spread of `whole` that comes from its part `part`: cov(part, whole) /
+/// var(whole), so that the shares of the parts add up to 1.
+fn variance_share(part: &[f64], whole: &[f64]) -> f64 {
+    let (mp, _) = mean_sd(part);
+    let (mw, sw) = mean_sd(whole);
+    if sw == 0.0 || part.len() != whole.len() {
+        return 0.0;
+    }
+    let n = (whole.len() as f64 - 1.0).max(1.0);
+    (part.iter().zip(whole).map(|(x, y)| (x - mp) * (y - mw)).sum::<f64>() / n / (sw * sw)).clamp(0.0, 1.0)
 }
 
 fn correlation(a: &[f64], b: &[f64]) -> f64 {
@@ -814,6 +855,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
     let mut has = vec![vec![0f64; n_people]; n];
     let mut full = vec![vec![0f64; n_people]; n];
     let mut you = vec![0f64; n];
+    let mut hla = vec![vec![0f64; n_people]; n];
     let (mut usable, mut in_panel, mut read, mut deduced) = (vec![0u64; n], vec![0u64; n], vec![0u64; n], vec![0u64; n]);
     let mut anc_parts: Vec<admix::Sites> = Vec::new();
     for r in results {
@@ -823,6 +865,11 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
             for i in 0..n_people {
                 has[s][i] += p.has[s][i];
                 full[s][i] += p.has[s][i] + p.miss[s][i];
+            }
+            if let Some(h) = p.hla.get(s) {
+                for (a, x) in hla[s].iter_mut().zip(h) {
+                    *a += x;
+                }
             }
             you[s] += p.user[s];
             usable[s] += p.usable[s];
@@ -846,9 +893,18 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
         let evaluations = load_evaluations(&c, &m.id, &m.pgp)?;
         let usable_n = usable[s];
         let mut reasons = Vec::new();
-        let mut level = Reliability::Good;
+        // Two levels (the same criterion as the rest of the program): what the PGS Catalog
+        // says of the score (who it was developed and evaluated in, and for which sex) gives
+        // the score's level; what this file and the reference panel can read of it can only
+        // lower it, and then the card says so (`source_level`).
+        let mut source = Reliability::Good;
+        let mut reading = Reliability::Good;
         let mut cap = |r: Reliability, reason: Reason, reasons: &mut Vec<Reason>| {
-            level = level.max(r);
+            reading = reading.max(r);
+            reasons.push(reason);
+        };
+        let mut cap_source = |r: Reliability, reason: Reason, reasons: &mut Vec<Reason>| {
+            source = source.max(r);
             reasons.push(reason);
         };
         if read[s] + deduced[s] == 0 {
@@ -879,23 +935,36 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
                 .filter(|&k| dev_k[k] < DEV_MIN && q[k] >= 0.1)
                 .all(|k| share(&eval, &codes[k]) > 0.0 || evaluations.iter().any(|e| e.ancestry == codes[k]));
             if evaluated {
-                cap(Reliability::Fair, Reason { code: "ancestry_dev", value: Some(unrepresented) }, &mut reasons);
+                cap_source(Reliability::Fair, Reason { code: "ancestry_dev", value: Some(unrepresented) }, &mut reasons);
             } else {
-                cap(Reliability::Poor, Reason { code: "ancestry_none", value: Some(unrepresented) }, &mut reasons);
+                cap_source(Reliability::Poor, Reason { code: "ancestry_none", value: Some(unrepresented) }, &mut reasons);
             }
         } else if unrepresented >= UNREPRESENTED_PART {
-            cap(Reliability::Fair, Reason { code: "ancestry_partial", value: Some(unrepresented) }, &mut reasons);
+            cap_source(Reliability::Fair, Reason { code: "ancestry_partial", value: Some(unrepresented) }, &mut reasons);
         }
         if evaluations.is_empty() {
-            cap(Reliability::Fair, Reason { code: "no_evaluation", value: None }, &mut reasons);
+            cap_source(Reliability::Fair, Reason { code: "no_evaluation", value: None }, &mut reasons);
         }
         let other_sex = match (t.sex, g.sex) {
             (Some("female"), Sex::Male) | (Some("male"), Sex::Female) => true,
             _ => false,
         };
         if other_sex {
-            cap(Reliability::Poor, Reason { code: "sex_mismatch", value: None }, &mut reasons);
+            cap_source(Reliability::Poor, Reason { code: "sex_mismatch", value: None }, &mut reasons);
         }
+        // Most of the score in the HLA region, the hardest to read: a few positions read
+        // differently move the percentile a lot. A problem of reading: one level down.
+        let hla_share = variance_share(&hla[s], &has[s]);
+        if hla_share >= HLA_HEAVY {
+            let r = match reading.max(source) {
+                Reliability::Good => Reliability::Fair,
+                _ => Reliability::Poor,
+            };
+            reading = reading.max(r);
+            reasons.push(Reason { code: "hla_heavy", value: Some(hla_share) });
+        }
+        let level = source.max(reading);
+        let source_level = (level != source).then_some(source);
         let default_licence = m.licence.starts_with("PGS obtained from the Catalog should be cited");
         scores.push(ScoreResult {
             id: m.id.clone(),
@@ -927,7 +996,9 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
             dev_share,
             unrepresented,
             by_population,
+            hla_share,
             reliability: level,
+            source_level,
             reasons,
         });
     }
