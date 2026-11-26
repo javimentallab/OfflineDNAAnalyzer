@@ -55,6 +55,8 @@ export interface RepeatResult {
   in_repeat: number;
   spanning_counts: [number, number][];
   reliability: Reliability;
+  /** STRchive's level, only when the reading of the reads lowered it. */
+  source_level?: Reliability;
   reasons: string[];
 }
 

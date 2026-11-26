@@ -175,6 +175,7 @@ export function RepeatCard({ r }: { r: RepeatResult }) {
       title={r.gene}
       genes={[r.gene]}
       mono
+      lowered={{ from: r.source_level, to: r.reliability }}
       badges={
         <>
           <ReliabilityBadge r={r.reliability} />

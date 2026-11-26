@@ -109,9 +109,24 @@ pub struct RepeatResult {
     pub in_repeat: u32,
     /// Copies seen in the spanning reads and how many reads showed each.
     pub spanning_counts: Vec<(u32, u32)>,
-    /// `good`, `fair`, `poor`.
+    /// `good`, `fair`, `poor`: STRchive's strength of the gene-disease link (`source_level`),
+    /// lowered by the reading of the reads (`reasons`).
     pub reliability: String,
+    /// STRchive's level, only when the reading lowered it (the card warns).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<String>,
     pub reasons: Vec<String>,
+}
+
+/// STRchive's strength of the gene-disease link as a level, as the gene validity of ClinGen and
+/// GenCC everywhere in the program: Definitive and Strong Fiable, Moderate Con dudas, the rest
+/// Poco fiable (0, 1, 2).
+fn evidence_level(evidence: &str) -> usize {
+    match evidence.trim().to_ascii_lowercase().as_str() {
+        "definitive" | "strong" => 0,
+        "moderate" => 1,
+        _ => 2,
+    }
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -329,7 +344,11 @@ fn result(locus: &Locus, b: &catalog::LocusBuild, chrom: Chrom, ploidy: u8, lr: 
         })
         .collect();
     let status = alleles.iter().map(|a| a.range).max().unwrap_or(Range::Normal);
-    let (reliability, reasons) = reliability(locus, lr, c, overhead);
+    let (reading, reasons) = reliability(locus, lr, c, overhead);
+    let levels = ["good", "fair", "poor"];
+    let base = evidence_level(&locus.evidence);
+    let level = base.max(levels.iter().position(|l| *l == reading).unwrap_or(2));
+    let (reliability, source_level) = (levels[level].to_string(), (level != base).then(|| levels[base].to_string()));
     RepeatResult {
         id: locus.id.clone(),
         gene: locus.gene.clone(),
@@ -363,7 +382,16 @@ fn result(locus: &Locus, b: &catalog::LocusBuild, chrom: Chrom, ploidy: u8, lr: 
         in_repeat: lr.in_repeat,
         spanning_counts: counts,
         reliability,
+        source_level,
         reasons,
+    }
+}
+
+#[cfg(test)]
+mod level_tests {
+    #[test]
+    fn strchive_evidence_levels() {
+        assert_eq!((super::evidence_level("Definitive"), super::evidence_level("strong"), super::evidence_level("Moderate"), super::evidence_level("Limited")), (0, 0, 1, 2));
     }
 }
 
