@@ -437,7 +437,9 @@ fn load_evaluations(c: &Connection, id: &str, pgp: &str) -> Result<Vec<Evaluatio
             metrics,
         })
     })?;
-    let mut out: Vec<Evaluation> = rows.collect::<Result<Vec<_>, _>>()?.into_iter().filter(|e| !e.metrics.is_empty()).collect();
+    // Every evaluation, also those whose metrics the program does not read: they still say
+    // the score was evaluated, and in whom.
+    let mut out: Vec<Evaluation> = rows.collect::<Result<Vec<_>, _>>()?;
     out.sort_by_key(|e| std::cmp::Reverse(e.individuals.unwrap_or(0)));
     Ok(out)
 }
@@ -848,7 +850,9 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
         let gwas = parse_shares(&m.gwas);
         let dev = parse_shares(&m.dev);
         let eval = parse_shares(&m.eval);
-        let evaluations = load_evaluations(&c, &m.id, &m.pgp)?;
+        let all_evaluations = load_evaluations(&c, &m.id, &m.pgp)?;
+        // Shown: those with a metric the program reads.
+        let evaluations: Vec<Evaluation> = all_evaluations.iter().filter(|e| !e.metrics.is_empty()).cloned().collect();
         let usable_n = usable[s];
         let mut reasons = Vec::new();
         // Two levels (the same criterion as the rest of the program): what the PGS Catalog
@@ -891,7 +895,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
             // Evaluated in every group that makes up a real part of you and was missing.
             let evaluated = (0..admix::K)
                 .filter(|&k| dev_k[k] < DEV_MIN && q[k] >= 0.1)
-                .all(|k| share(&eval, &codes[k]) > 0.0 || evaluations.iter().any(|e| e.ancestry == codes[k]));
+                .all(|k| share(&eval, &codes[k]) > 0.0 || all_evaluations.iter().any(|e| e.ancestry == codes[k]));
             if evaluated {
                 cap_source(Reliability::Fair, Reason { code: "ancestry_dev", value: Some(unrepresented) }, &mut reasons);
             } else {
@@ -902,7 +906,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
         } else if unrepresented + unknown >= UNREPRESENTED_PART {
             cap_source(Reliability::Fair, Reason { code: "ancestry_multi", value: Some(unrepresented + unknown) }, &mut reasons);
         }
-        if evaluations.is_empty() {
+        if all_evaluations.is_empty() {
             cap_source(Reliability::Fair, Reason { code: "no_evaluation", value: None }, &mut reasons);
         }
         let other_sex = matches!((t.sex, g.sex), (Some("female"), Sex::Male) | (Some("male"), Sex::Female));
@@ -1005,6 +1009,10 @@ fn represented(q: &[f64; admix::K], gwas: &[Share], dev: &[Share]) -> (f64, f64)
     (missing, unknown)
 }
 
+/// Fewer ancestry positions than this: the proportions are not estimated (the same floor as
+/// the Ancestry section's, `dna_ancestry`, whose calibration starts at about 3,000).
+const MIN_ANCESTRY_SITES: usize = 3_000;
+
 /// A development cohort with less than this % of a group does not represent it.
 const DEV_MIN: f64 = 10.0;
 /// Part of your ancestry not represented from which the score is "doubtful"…
@@ -1037,12 +1045,13 @@ fn ancestry(mut parts: Vec<admix::Sites>, members: &[Vec<usize>], threads: usize
     let blocks = sites.blocks();
     let reference = admix::reference(&sites, &sizes, members[admix::AMR].len(), threads);
     let present: [bool; admix::K] = std::array::from_fn(|k| sizes[k] > 0);
-    let estimated = !sites.is_empty();
+    // Under `MIN_ANCESTRY_SITES` positions the proportions are noise: not estimated.
+    let estimated = sites.len() >= MIN_ANCESTRY_SITES;
     let (q, se) = if estimated {
         let e = admix::estimate(&reference.f, &present, &sites.you, &blocks, threads);
         (e.q, e.se)
     } else {
-        // Nothing to compare: Europeans, as most scores.
+        // Nothing (or too little) to compare: Europeans, as most scores.
         let mut q = [0.0; admix::K];
         q[admix::EUR] = 1.0;
         (q, [0.0; admix::K])

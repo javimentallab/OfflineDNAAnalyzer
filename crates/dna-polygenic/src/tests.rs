@@ -10,11 +10,14 @@ fn gz(path: &Path, text: &str) {
     e.finish().unwrap();
 }
 
-const ANCESTRY_SITES: [u32; 4] = [100_000, 200_000, 300_000, 400_000];
+/// Far apart sites for the ancestry proportions: as many as the analysis needs to estimate them.
+fn ancestry_sites() -> Vec<u32> {
+    (0..3_000).map(|i| 100_000 + i * 50_000).collect()
+}
 
 /// Your copies at the ancestry sites: none, like the Europeans of the panel.
 fn european(mut v: Vec<(u32, Allele, Allele, Option<f32>)>) -> Vec<(u32, Allele, Allele, Option<f32>)> {
-    v.extend(ANCESTRY_SITES.iter().map(|&p| (p, Allele::C, Allele::C, None)));
+    v.extend(ancestry_sites().into_iter().map(|p| (p, Allele::C, Allele::C, None)));
     v
 }
 
@@ -30,7 +33,7 @@ fn store(dir: &Path) -> Store {
 1\t200\t.\tC\tT\t100\tPASS\tAF=0.25\tGT\t0|0\t0|0\t0|1\t1|0\n\
 1\t300\t.\tA\tT\t100\tPASS\tAF=0.5\tGT\t1|1\t0|1\t0|0\t0|1\n",
     );
-    for pos in ANCESTRY_SITES {
+    for pos in ancestry_sites() {
         text.push_str(&format!("1\t{pos}\t.\tC\tT\t100\tPASS\tAF=0.5\tGT\t0|0\t0|0\t1|1\t1|1\n"));
     }
     gz(&vcf, &text);
@@ -116,9 +119,9 @@ fn score_against_the_reference_people() {
     // population the agreement is always perfect.)
     assert_eq!(s.reliability, Reliability::Fair);
     assert_eq!(s.reasons.iter().map(|x| x.code).collect::<Vec<_>>(), vec!["panel_partial"]);
-    // Ancestry: position 100 and the four far apart ones (200 and 300 are too close to 100);
-    // no African allele at those four: European, not mixed, and the percentile is Europe's.
-    assert_eq!(r.ancestry.sites, 5);
+    // Ancestry: position 100 and the far apart ones (200 and 300 are too close to 100); no
+    // African allele at those: European, not mixed, and the percentile is Europe's.
+    assert_eq!(r.ancestry.sites, 1 + ancestry_sites().len() as u64);
     assert_eq!(r.closest, "EUR");
     assert!(!r.ancestry.mixed);
     assert!(r.ancestry.components[0].share > 0.95, "{:?}", r.ancestry.components);
@@ -127,13 +130,25 @@ fn score_against_the_reference_people() {
     assert!(s.dev_share > 95.0 && s.unrepresented < 0.05);
 }
 
+/// A handful of ancestry positions do not estimate proportions: not estimated, as Europeans.
+#[test]
+fn few_ancestry_positions_are_not_an_estimate() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = store(dir.path());
+    let mut v = vec![(100, Allele::A, Allele::G, None)];
+    v.extend(ancestry_sites().into_iter().take(10).map(|p| (p, Allele::T, Allele::T, None)));
+    let r = analyse(&genome(Sex::Female, &v), &store, "es").unwrap();
+    assert!(!r.ancestry.estimated && r.ancestry.sites < 20);
+    assert_eq!(r.closest, "EUR");
+}
+
 #[test]
 fn a_mixed_file() {
     let dir = tempfile::tempdir().unwrap();
     let store = store(dir.path());
     // One copy of the African allele at every far apart site: half and half.
     let mut v = vec![(100, Allele::A, Allele::G, None), (200, Allele::G, Allele::G, None)];
-    v.extend(ANCESTRY_SITES.iter().map(|&p| (p, Allele::C, Allele::T, None)));
+    v.extend(ancestry_sites().into_iter().map(|p| (p, Allele::C, Allele::T, None)));
     let r = analyse(&genome(Sex::Female, &v), &store, "es").unwrap();
     assert!(r.ancestry.mixed, "{:?}", r.ancestry.components);
     let share = |c: &str| r.ancestry.components.iter().find(|x| x.code == c).unwrap().share;
