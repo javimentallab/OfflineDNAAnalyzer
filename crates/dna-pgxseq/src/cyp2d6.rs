@@ -299,7 +299,7 @@ fn read_window(file: &AlignmentFile, contig: &str, second: bool, shift: i64, lo3
             let s38 = (start as i64 - shift) as u32;
             let e38 = (end as i64 - shift) as u32;
             for (k, &(pos, len, ins)) in plan.inds.iter().enumerate() {
-                if s38 + 2 <= pos && e38 >= pos + len + 1 {
+                if s38 + 2 <= pos && e38 > pos + len {
                     acc.ind_cover[k] += 1;
                     // An aligner may place an indel of a repeat anywhere in it.
                     let hit = inds.iter().any(|d| {
@@ -542,23 +542,19 @@ fn interpret(defs: &[StarDef], plan: &Plan, acc: &Acc, total: f64, baseline: f64
             if BASES[k] == plan.snv_ref[i] || all[k] < 3 {
                 continue;
             }
-            let copies_alt;
-            let reads_alt;
-            if !cluster && n_d6 >= 8 {
+            let (copies_alt, reads_alt) = if !cluster && n_d6 >= 8 {
                 // Reads that the other differing sites of the read give to CYP2D6.
-                copies_alt = (d6[k] as f64 / n_d6 as f64 * copies_at(pos) as f64).round() as i32;
-                reads_alt = d6[k];
+                ((d6[k] as f64 / n_d6 as f64 * copies_at(pos) as f64).round() as i32, d6[k])
             } else {
                 let f = all[k] as f64 / n_all as f64;
                 let mut c = (f * total_int as f64).round() as i32;
-                if let Some(&si) = ax.s_index.get(&pos) {
-                    if BASES[k] == ax.sites[si].b7 {
-                        c -= (2 - if cluster { n13 } else { 0 }).max(0);
-                    }
+                if let Some(&si) = ax.s_index.get(&pos)
+                    && BASES[k] == ax.sites[si].b7
+                {
+                    c -= (2 - if cluster { n13 } else { 0 }).max(0);
                 }
-                copies_alt = c;
-                reads_alt = all[k];
-            }
+                (c, all[k])
+            };
             if copies_alt > 0 && reads_alt >= 3 {
                 let key = VKey::Snv(i, BASES[k]);
                 obs.insert(key, copies_alt.min(if cluster { total_int } else { copies_at(pos).max(1) }));
@@ -763,17 +759,17 @@ fn search(defs: &[StarDef], plan: &Plan, obs: &HashMap<VKey, i32>, weight: &Hash
     let mut left = obs.clone();
     for &i in &chosen {
         for ch in &defs[i].changes {
-            if let Some(v) = var_of(ch) {
-                if let Some(x) = left.get_mut(&v) {
-                    *x -= 1;
-                }
+            if let Some(v) = var_of(ch)
+                && let Some(x) = left.get_mut(&v)
+            {
+                *x -= 1;
             }
         }
         for ch in &defs[i].optional {
-            if let Some(v) = var_of(ch) {
-                if let Some(x) = left.get_mut(&v).filter(|x| **x > 0) {
-                    *x -= 1;
-                }
+            if let Some(v) = var_of(ch)
+                && let Some(x) = left.get_mut(&v).filter(|x| **x > 0)
+            {
+                *x -= 1;
             }
         }
     }
@@ -830,8 +826,8 @@ pub fn format_diplotype(copies: &[String]) -> String {
         let mut rest = full.clone();
         // One full copy alone on the first chromosome; with hybrids or repeats, the other one holds the rest.
         let dup = rest.iter().position(|x| rest.iter().filter(|y| *y == x).count() > 1);
-        if hyb.is_empty() && dup.is_some() {
-            let d = rest[dup.unwrap()].clone();
+        if let Some(di) = dup.filter(|_| hyb.is_empty()) {
+            let d = rest[di].clone();
             let (same, other): (Vec<String>, Vec<String>) = rest.into_iter().partition(|x| *x == d);
             b = same;
             a = other;
