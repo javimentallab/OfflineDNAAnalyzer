@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { Crosshair, ExternalLink, MapPin } from "lucide-react";
 import type { AncientComponent, AncientGroup, AncientModel, AncientPerson, AncientReport, AncientWorldModel, Reliability } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import { capitaliseLocale, formatList, formatNumber, formatPercent, formatPValue } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
@@ -30,7 +31,6 @@ import { Paragraphs, ShortNote } from "@/components/ShortNote";
 import { PeoplesCoverage, PeoplesPrint, PeoplesTab, chosenPeoples, peoplesCount, shownPeoples } from "@/pages/AncientPeoples";
 import { ChoiceSelect, ChoiceTitle, WORLD, WorldExtras, choiceOption, choiceTip, sourcePapers } from "@/pages/AncientWorld";
 
-const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 /// Periods oldest first: the European chronology, Antiquity for the rest of Asia and the
 /// divisions of the Holocene for the Americas, Africa south of the Sahara and Oceania (see
 /// crates/dna-ancient/src/periods.rs), interleaved by date.
@@ -298,7 +298,7 @@ export default function AncientPage() {
                 {t("ancient.peoples.tab")} <Count n={peoplesCount(peoplesFit)} />
               </TabsTrigger>
               <TabsTrigger value="aadr" tip={t("tip.tab.aadr_ancient")}>
-                AADR <Count n={RELIABILITY.reduce((n, r) => n + count(r), 0)} />
+                AADR <Count n={RELIABILITY_LEVELS.reduce((n, r) => n + count(r), 0)} />
               </TabsTrigger>
             </TabsList>
             <TabsContent value="peoples">
@@ -307,13 +307,13 @@ export default function AncientPage() {
             <TabsContent value="aadr" className="space-y-3">
               <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
                 <TabsList>
-                  {RELIABILITY.map((r) => (
+                  {RELIABILITY_LEVELS.map((r) => (
                     <TabsTrigger key={r} value={r} tip={t(`tip.rel.ancient.${r}`)}>
                       {t(`reliability.${r}`)} <Count n={count(r)} />
                     </TabsTrigger>
                   ))}
                 </TabsList>
-                {RELIABILITY.map((r) => {
+                {RELIABILITY_LEVELS.map((r) => {
                   const ps = people.filter((p) => p.reliability === r);
                   const gs = groups.filter((g) => g.reliability === r);
                   const comp = card?.reliability === r ? card : null;
@@ -932,7 +932,7 @@ function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: S
       <section className="space-y-3 pt-4">
         <h2 className="border-b pb-1 text-xl font-semibold">AADR</h2>
         <p className="text-sm">{t("base_tab.aadr")}</p>
-        {RELIABILITY.map((r) => {
+        {RELIABILITY_LEVELS.map((r) => {
           const gs = a.groups.filter((g) => g.reliability === r);
           const ps = a.individuals.filter((p) => p.reliability === r);
           const comp = shown?.reliability === r ? shown : null;

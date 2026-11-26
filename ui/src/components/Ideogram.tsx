@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import type { Reliability } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 
 /// Length of each chromosome on GRCh37 (1-22, X).
@@ -21,7 +22,6 @@ export interface IdeogramMark {
   title: string;
 }
 
-const LEVELS = ["good", "fair", "poor"] as const;
 
 type Api = { value: (i: number) => number; coord: (v: number[]) => number[]; size: (v: number[]) => number[] };
 
@@ -33,7 +33,7 @@ export function Ideogram({ marks, chromosomes = 22 }: { marks: IdeogramMark[]; c
     (c: ChartTheme) => {
       const mb = new Intl.NumberFormat(lng, { maximumFractionDigits: 2 });
       const barH = (api: Api) => Math.min(10, api.size([0, 1])[1] * 0.65);
-      const levels = LEVELS.map((r) => ({ r, list: marks.filter((m) => m.reliability === r && m.chrom <= chromosomes) }));
+      const levels = RELIABILITY_LEVELS.map((r) => ({ r, list: marks.filter((m) => m.reliability === r && m.chrom <= chromosomes) }));
       return {
         grid: { left: 28, right: 12, top: 4, bottom: 48 },
         tooltip: c.print ? undefined : { trigger: "item", confine: true, ...c.tooltip },
@@ -44,7 +44,7 @@ export function Ideogram({ marks, chromosomes = 22 }: { marks: IdeogramMark[]; c
           itemHeight: 8,
           selectedMode: false,
           textStyle: { color: c.text, fontSize: 11 },
-          data: LEVELS.map((r) => t(`reliability.${r}`)),
+          data: RELIABILITY_LEVELS.map((r) => t(`reliability.${r}`)),
         },
         xAxis: {
           type: "value",

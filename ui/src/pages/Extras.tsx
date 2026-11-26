@@ -4,6 +4,7 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { Sparkles } from "lucide-react";
 import {
+  RELIABILITY_LEVELS,
   type ClinvarChange,
   type ClinvarClass,
   type ExtrasReport,
@@ -23,7 +24,6 @@ import { printSection } from "@/components/PrintRows";
 import { Ideogram, type IdeogramMark } from "@/components/Ideogram";
 import { BaseCard, family } from "@/pages/Bases";
 
-const REL = ["good", "fair", "poor"] as const;
 // Kinship lives in «Familia y pareja» only (its «ADN compartido» tab), decided by the author on 25-nov.
 const TABS = ["roh", "sex", "imputation", "clinvar"] as const;
 type Tab = (typeof TABS)[number];
@@ -66,17 +66,17 @@ export function place(chrom: string, start: number, end: number, lng: string) {
 /// says what each level means here, on hover.
 export function ReliabilityTabs<T>({ items, rel, render, intro }: { items: T[]; rel: (x: T) => Reliability; render: (x: T) => React.ReactNode; intro?: (r: Reliability) => string }) {
   const { t } = useTranslation();
-  const first = REL.find((r) => items.some((x) => rel(x) === r)) ?? "good";
+  const first = RELIABILITY_LEVELS.find((r) => items.some((x) => rel(x) === r)) ?? "good";
   return (
     <Tabs defaultValue={first}>
       <TabsList className="no-print">
-        {REL.map((r) => (
+        {RELIABILITY_LEVELS.map((r) => (
           <TabsTrigger key={r} value={r} tip={intro ? intro(r) : t(`tip.level_tab.${r}`)}>
             {t(`reliability.${r}`)} <Count n={items.filter((x) => rel(x) === r).length} />
           </TabsTrigger>
         ))}
       </TabsList>
-      {REL.map((r) => (
+      {RELIABILITY_LEVELS.map((r) => (
         <TabsContent key={r} value={r} className="space-y-3">
           <PagedList items={items.filter((x) => rel(x) === r)} render={render} />
         </TabsContent>
@@ -374,7 +374,7 @@ function ImputationTab({ extras, chromOk, onImpute, panelReady, busy }: { extras
   }
   const chroms = im.chroms.filter((c) => chromOk(c.chrom));
   type Item = { c: ImputationChrom; rel: Reliability };
-  const items: Item[] = REL.flatMap((rel) => chroms.filter((c) => c[rel] > 0).map((c) => ({ c, rel })));
+  const items: Item[] = RELIABILITY_LEVELS.flatMap((rel) => chroms.filter((c) => c[rel] > 0).map((c) => ({ c, rel })));
   return (
     <>
       <Card>
@@ -504,7 +504,7 @@ function ExtrasPrint({ extras }: { extras: ExtrasReport }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const levels = <T,>(items: T[], rel: (x: T) => Reliability, render: (x: T) => React.ReactNode) =>
-    REL.map((r) => {
+    RELIABILITY_LEVELS.map((r) => {
       const list = items.filter((x) => rel(x) === r);
       return (
         <div key={r} className="space-y-2">
@@ -539,7 +539,7 @@ function ExtrasPrint({ extras }: { extras: ExtrasReport }) {
           <>
             <p className="text-sm">{t("extras.imp.summary", { read: formatNumber(im.read, lng), deduced: formatNumber(im.deduced, lng) })}</p>
             {levels(
-              REL.flatMap((rel) => im.chroms.filter((c) => c[rel] > 0).map((c) => ({ c, rel }))),
+              RELIABILITY_LEVELS.flatMap((rel) => im.chroms.filter((c) => c[rel] > 0).map((c) => ({ c, rel }))),
               (x) => x.rel,
               (x) => <ImputationCard key={`${x.c.chrom}-${x.rel}`} c={x.c} rel={x.rel} />,
             )}

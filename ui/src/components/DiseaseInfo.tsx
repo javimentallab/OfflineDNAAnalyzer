@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import type { HealthReport, HpoAnnotation, HpoGene, HpoReport, MedlineCondition, MedlineGene, MedlineText, Reliability } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import { useApp } from "@/state";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
@@ -15,7 +16,6 @@ import { PrintRows, printSection, printSub } from "@/components/PrintRows";
 import { Count, Hl, PagedList, usePrinting } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
 
-export const LEVELS: Reliability[] = ["good", "fair", "poor"];
 
 /// A MedlinePlus inheritance pattern ("Autosomal dominant", "Autosomal dominant+New variant")
 /// in the interface language; one it does not know stays as MedlinePlus writes it.
@@ -313,7 +313,7 @@ function LevelTabs<T>({
 }) {
   const { t } = useTranslation();
   // "Unrated" only when something has no level (no database classifies it).
-  const levels: LevelKey[] = items("none").length > 0 ? [...LEVELS, "none"] : LEVELS;
+  const levels: LevelKey[] = items("none").length > 0 ? [...RELIABILITY_LEVELS, "none"] : [...RELIABILITY_LEVELS];
   const first = levels.find((r) => items(r).length > 0) ?? "good";
   return (
     <Tabs defaultValue={first}>
@@ -431,7 +431,7 @@ export function DiseaseInfoPrint({
         !med ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
         ) : (
-          (medlineAt(med, "none").length > 0 ? ([...LEVELS, "none"] as LevelKey[]) : (LEVELS as LevelKey[])).map((r) => (
+          (medlineAt(med, "none").length > 0 ? ([...RELIABILITY_LEVELS, "none"] as LevelKey[]) : (RELIABILITY_LEVELS as LevelKey[])).map((r) => (
             <React.Fragment key={r}>
               {printSub(
                 t(`reliability.${r}`),
@@ -463,7 +463,7 @@ export function DiseaseInfoPrint({
         !hpo ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
         ) : (
-          LEVELS.map((r) => (
+          RELIABILITY_LEVELS.map((r) => (
             <React.Fragment key={r}>
               {printSub(
                 t(`reliability.${r}`),

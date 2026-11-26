@@ -7,6 +7,7 @@ import type { TFunction } from "i18next";
 import { ExternalLink, TriangleAlert } from "lucide-react";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import type { Opened, Reliability } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { Badge, Button, Progress, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
@@ -15,7 +16,6 @@ import { Count, Hl, PagedList } from "@/components/Section";
 import { RANGE_ORDER, refLabel, refUrl, strchiveUrl, useRepeats, type RepeatAllele, type RepeatResult, type RepeatsReport } from "@/lib/repeats";
 import { Paragraphs, ShortNote } from "@/components/ShortNote";
 
-const LEVELS: Reliability[] = ["good", "fair", "poor"];
 
 /// Whether the open file can be used: an indexed BAM or CRAM.
 export function repeatsFileState(opened: Opened | null): "ok" | "chip" | "no_index" {
@@ -57,7 +57,7 @@ export function RepeatsTab({ opened, followed, q }: { opened: Opened | null; fol
   const fileState = repeatsFileState(opened);
   const items = repeatsShown(r.report, r.shown, followed, q);
   const level = (l: Reliability) => items.filter((x) => x.reliability === l);
-  const first = LEVELS.find((l) => level(l).length > 0) ?? "good";
+  const first = RELIABILITY_LEVELS.find((l) => level(l).length > 0) ?? "good";
   return (
     <div className="space-y-4">
       {fileState === "chip" ? (
@@ -108,13 +108,13 @@ export function RepeatsTab({ opened, followed, q }: { opened: Opened | null; fol
               </div>
               <Tabs key={first} defaultValue={first}>
                 <TabsList className="no-print">
-                  {LEVELS.map((l) => (
+                  {RELIABILITY_LEVELS.map((l) => (
                     <TabsTrigger key={l} value={l} tip={t(`tip.rel.repeats.${l}`)}>
                       <Hl on={!!followed && level(l).length > 0}>{t(`reliability.${l}`)}</Hl> <Count n={level(l).length} />
                     </TabsTrigger>
                   ))}
                 </TabsList>
-                {LEVELS.map((l) => (
+                {RELIABILITY_LEVELS.map((l) => (
                   <TabsContent key={l} value={l} className="space-y-3">
                     <PagedList items={level(l)} render={(x) => <RepeatCard key={x.id} r={x} />} />
                   </TabsContent>
@@ -297,7 +297,7 @@ export function RepeatsPrint({
     ) : (
       <>
         <Warning />
-        {LEVELS.map((l) => {
+        {RELIABILITY_LEVELS.map((l) => {
           const xs = items.filter((x) => x.reliability === l);
           return (
             <React.Fragment key={l}>

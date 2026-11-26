@@ -3,12 +3,12 @@ import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import type { FdaFinding, FdaResult } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import { capitalise, formatNumber } from "@/lib/utils";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard, type VariantRow } from "@/components/ResultCard";
 import { Count, Hl, PagedList, firstLevel, NeedBase } from "@/components/Section";
 
-const RELIABILITY = ["good", "fair", "poor"] as const;
 const FDA_URL = "https://www.fda.gov/medical-devices/precision-medicine/table-pharmacogenetic-associations";
 
 /// Findings for the followed gene and the search.
@@ -31,7 +31,7 @@ export function FdaTab({ fda, list, followed }: { fda: FdaResult | undefined; li
       ) : (
         <Tabs defaultValue={firstLevel((rel) => list.filter((f) => f.reliability === rel).length)}>
           <TabsList className="no-print">
-            {RELIABILITY.map((rel) => {
+            {RELIABILITY_LEVELS.map((rel) => {
               const n = list.filter((f) => f.reliability === rel).length;
               return (
                 <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.fda.${rel}`)}>
@@ -40,7 +40,7 @@ export function FdaTab({ fda, list, followed }: { fda: FdaResult | undefined; li
               );
             })}
           </TabsList>
-          {RELIABILITY.map((rel) => (
+          {RELIABILITY_LEVELS.map((rel) => (
             <TabsContent key={rel} value={rel} className="space-y-3">
               <PagedList items={list.filter((f) => f.reliability === rel)} render={(f) => <FdaCard key={`${f.section}-${f.drug}-${f.genes.join()}`} f={f} url={fda.url} />} />
             </TabsContent>
@@ -131,7 +131,7 @@ export function FdaPrint({ fda }: { fda: FdaResult | undefined }) {
       {!fda?.installed ? (
         <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
       ) : (
-        RELIABILITY.map((rel) => {
+        RELIABILITY_LEVELS.map((rel) => {
           const list = fda.findings.filter((f) => f.reliability === rel);
           return (
             <div key={rel} className="space-y-2">

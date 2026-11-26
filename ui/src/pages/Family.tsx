@@ -6,7 +6,7 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { open as openDialog, save as saveDialog } from "@tauri-apps/plugin-dialog";
 import { AlertTriangle, Download, FileUp, Loader2, X } from "lucide-react";
-import { isUiError, type Reliability } from "@/lib/api";
+import { RELIABILITY_LEVELS, isUiError, type Reliability } from "@/lib/api";
 import {
   familyApi,
   ROLES,
@@ -34,7 +34,6 @@ import { CHROM_LEN_37, Ideogram, type IdeogramMark } from "@/components/Ideogram
 import { cm, Facts, Offer, place, Reasons, ReliabilityTabs } from "@/pages/Extras";
 import { family as baseFamily } from "@/pages/Bases";
 
-const REL = ["good", "fair", "poor"] as const;
 const TABS = ["carriers", "phase", "shared", "triangles"] as const;
 type Tab = (typeof TABS)[number];
 
@@ -926,7 +925,7 @@ function FamilyPrint({ report }: { report: FamilyReport }) {
   const lng = i18n.language;
   const name = useNames(report);
   const levels = <T,>(items: T[], rel: (x: T) => Reliability, render: (x: T) => React.ReactNode) =>
-    REL.map((r) => {
+    RELIABILITY_LEVELS.map((r) => {
       const list = items.filter((x) => rel(x) === r);
       return (
         <div key={r} className="space-y-2">

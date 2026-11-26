@@ -9,6 +9,7 @@ import type { TFunction } from "i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import {
+  RELIABILITY_LEVELS,
   type ArchaicEffect,
   type ArchaicEstimate,
   type ArchaicFrequency,
@@ -31,7 +32,6 @@ import { printSection, printSub } from "@/components/PrintRows";
 import { family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 
-const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 type Tab = "sprime" | "studies" | "vindija" | "denisova" | "thousand_genomes" | "genes";
 const TABS: { tab: Tab; base: string | null; label: string }[] = [
   { tab: "sprime", base: "sprime", label: "Sprime" },
@@ -295,7 +295,7 @@ function ReliabilityTabs({
   return (
     <Tabs defaultValue={defaultValue}>
       <TabsList className="no-print">
-        {RELIABILITY.map((r) => {
+        {RELIABILITY_LEVELS.map((r) => {
           const n = count(r);
           return (
             <TabsTrigger key={r} value={r} tip={tip ? tip(r) : t(`tip.level_tab.${r}`)}>
@@ -304,7 +304,7 @@ function ReliabilityTabs({
           );
         })}
       </TabsList>
-      {RELIABILITY.map((r) => (
+      {RELIABILITY_LEVELS.map((r) => (
         <TabsContent key={r} value={r} className="space-y-3">
           {count(r) === 0 && <Empty />}
           {render(r)}
@@ -815,7 +815,7 @@ function ArchaicPrint({ a, label }: { a: ArchaicReport; label: (t: Tab) => strin
       {printSection(
         "Sprime",
         t("base_tab.sprime"),
-        RELIABILITY.map((r) => {
+        RELIABILITY_LEVELS.map((r) => {
           const es = a.estimates.filter((e) => e.reliability === r);
           const rs = a.regions.filter((x) => x.reliability === r);
           return (
@@ -839,7 +839,7 @@ function ArchaicPrint({ a, label }: { a: ArchaicReport; label: (t: Tab) => strin
       {printSection(
         label("studies"),
         t("base_tab.archaic_studies"),
-        RELIABILITY.map((r) => {
+        RELIABILITY_LEVELS.map((r) => {
           const list = effects.filter((e) => e.reliability === r);
           return (
             <React.Fragment key={r}>
@@ -863,7 +863,7 @@ function ArchaicPrint({ a, label }: { a: ArchaicReport; label: (t: Tab) => strin
               !g.installed ? (
                 <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
               ) : (
-                RELIABILITY.map((r) => {
+                RELIABILITY_LEVELS.map((r) => {
                   const es = g.effects.filter((x) => x.reliability === r);
                   const rs = g.regions.filter((x) => x.reliability === r);
                   return (

@@ -13,6 +13,7 @@ import type { TFunction } from "i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink, Globe2 } from "lucide-react";
 import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Reliability } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import { capitaliseLocale, formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
@@ -25,7 +26,6 @@ import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
 import { RegionSelect, useReferenceRegion, type RegionChoice } from "@/components/RegionSelect";
 import { WORLD_REGIONS, worldRegion } from "@/lib/worldRegions";
 
-const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 type Tab = "aadr" | "studies" | "thousand_genomes" | "hgdp" | "sgdp" | "genes";
 const TABS: Tab[] = ["aadr", "studies", "thousand_genomes", "hgdp", "sgdp", "genes"];
 /// What each tab shows, on hover (texts `tip.tab.*`).
@@ -346,7 +346,7 @@ function ReliabilityTabs({
   return (
     <Tabs defaultValue={firstLevel(count)}>
       <TabsList className="no-print">
-        {RELIABILITY.map((r) => {
+        {RELIABILITY_LEVELS.map((r) => {
           const n = count(r);
           return (
             <TabsTrigger key={r} value={r} tip={tip ? tip(r) : t(`tip.level_tab.${r}`)}>
@@ -355,7 +355,7 @@ function ReliabilityTabs({
           );
         })}
       </TabsList>
-      {RELIABILITY.map((r) => (
+      {RELIABILITY_LEVELS.map((r) => (
         <TabsContent key={r} value={r} className="space-y-3">
           {count(r) === 0 && <Empty />}
           {render(r)}
@@ -1122,7 +1122,7 @@ function HistoryPrint({ r, region, label }: { r: HistoryReport; region: string; 
           `${t("base_tab.aadr_history")} ${t("history.print_region", { region: regionName(region, t) })}`,
           <>
             <FirstRule variants={withAadr} region={region} />
-            {RELIABILITY.map((rel) => {
+            {RELIABILITY_LEVELS.map((rel) => {
               const l = withAadr.filter((v) => aadrReliability(v, region) === rel);
               return <React.Fragment key={rel}>{printSub(t(`reliability.${rel}`), l.length, l.map((v) => <AadrCard key={v.id} v={v} report={r} region={region} onGlobe={() => {}} />))}</React.Fragment>;
             })}
@@ -1131,7 +1131,7 @@ function HistoryPrint({ r, region, label }: { r: HistoryReport; region: string; 
         {printSection(
           label("studies"),
           t("base_tab.history_studies"),
-          RELIABILITY.map((rel) => {
+          RELIABILITY_LEVELS.map((rel) => {
             const l = vs.filter((v) => v.study_reliability === rel);
             return <React.Fragment key={rel}>{printSub(t(`reliability.${rel}`), l.length, l.map((v) => <StudyCard key={v.id} v={v} region={region} />))}</React.Fragment>;
           }),

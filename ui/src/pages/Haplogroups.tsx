@@ -10,6 +10,7 @@ import * as echarts from "echarts/core";
 import { TreeChart } from "echarts/charts";
 import { Crosshair, MapPin } from "lucide-react";
 import type { HaploBranch, HaploMarker, HaploReport, HaploTree, HaploYMarker, Reliability } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, CardContent, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
@@ -24,7 +25,6 @@ import { KG_TAB, KgCoverage, KgPrint, KgTab, kgHas, kgItems, kgNewBases } from "
 
 echarts.use([TreeChart]);
 
-const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 type Tab = "phylotree" | "yfull" | "ybrowse" | "aadr" | "kg";
 const TABS: { tab: Tab; base: string; label: string }[] = [
   { tab: "phylotree", base: "phylotree", label: "PhyloTree" },
@@ -252,7 +252,7 @@ function ReliabilityTabs({
   return (
     <Tabs defaultValue={defaultValue}>
       <TabsList className="no-print">
-        {RELIABILITY.map((r) => {
+        {RELIABILITY_LEVELS.map((r) => {
           const n = count(r);
           return (
             <TabsTrigger key={r} value={r} tip={tip ? tip(r) : t(`tip.level_tab.${r}`)}>
@@ -261,7 +261,7 @@ function ReliabilityTabs({
           );
         })}
       </TabsList>
-      {RELIABILITY.map((r) => (
+      {RELIABILITY_LEVELS.map((r) => (
         <TabsContent key={r} value={r} className="space-y-3">
           {count(r) === 0 && <Empty />}
           {render(r)}
@@ -779,7 +779,7 @@ function HaploPrint({ r }: { r: HaploReport }) {
       ) : (
         <>
           <LineChart tree={tree} kind={kind} />
-          {RELIABILITY.map((rel) => {
+          {RELIABILITY_LEVELS.map((rel) => {
             const list = tree.path.slice(1).filter((b) => b.reliability === rel);
             const withResult = tree.reliability === rel;
             return (
@@ -811,7 +811,7 @@ function HaploPrint({ r }: { r: HaploReport }) {
         r.y.status !== "ok" && r.y.status !== "no_data" ? (
           <YStatus tree={r.y} />
         ) : (
-          RELIABILITY.map((rel) => {
+          RELIABILITY_LEVELS.map((rel) => {
             const list = markers.filter((m) => m.reliability === rel);
             return (
               <React.Fragment key={rel}>

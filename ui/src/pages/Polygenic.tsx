@@ -7,7 +7,8 @@ import type { TFunction } from "i18next";
 import i18n from "@/i18n";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { Crosshair, ExternalLink } from "lucide-react";
-import type { PgsEvaluation, PgsMetric, PgsName, PgsScore, PolygenicReport, Reliability } from "@/lib/api";
+import type { PgsEvaluation, PgsMetric, PgsName, PgsScore, PolygenicReport } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
@@ -19,7 +20,6 @@ import { family } from "@/pages/Bases";
 import { BaseCard } from "@/pages/Bases";
 import { ShortNote } from "@/components/ShortNote";
 
-const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 type Tab = "pgs" | "kg";
 const TAB_BASE: Record<Tab, string> = { pgs: "pgs_catalog", kg: "imputation_panel" };
 
@@ -173,9 +173,9 @@ export default function PolygenicPage() {
                       <>
                         {tab === "kg" && <AncestryCard r={polygenic} />}
                         {/* Opens on the first level with results. */}
-                        <Tabs defaultValue={RELIABILITY.find((rel) => scores.some((s) => s.reliability === rel)) ?? "good"}>
+                        <Tabs defaultValue={RELIABILITY_LEVELS.find((rel) => scores.some((s) => s.reliability === rel)) ?? "good"}>
                           <TabsList className="no-print">
-                            {RELIABILITY.map((rel) => {
+                            {RELIABILITY_LEVELS.map((rel) => {
                               const n = scores.filter((s) => s.reliability === rel).length;
                               return (
                                 <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.polygenic.${rel}`)}>
@@ -184,7 +184,7 @@ export default function PolygenicPage() {
                               );
                             })}
                           </TabsList>
-                          {RELIABILITY.map((rel) => (
+                          {RELIABILITY_LEVELS.map((rel) => (
                             <TabsContent key={rel} value={rel} className="space-y-3">
                               <PagedList
                                 items={scores.filter((s) => s.reliability === rel)}
@@ -659,7 +659,7 @@ function PolygenicPrint({ r }: { r: PolygenicReport }) {
           <h2 className="border-b pb-1 text-xl font-semibold">{tab === "pgs" ? "PGS Catalog" : "1000 Genomes"}</h2>
           <p className="text-sm">{t(`polygenic.tab.${tab}`)}</p>
           {tab === "kg" && <AncestryCard r={r} />}
-          {RELIABILITY.map((rel) => {
+          {RELIABILITY_LEVELS.map((rel) => {
             const list = r.scores.filter((s) => s.reliability === rel);
             return (
               <div key={rel} className="space-y-2">

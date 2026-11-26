@@ -4,6 +4,7 @@ import type { TFunction } from "i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import type { GwasFinding, PigmentPrediction, Reliability, TraitResult, TraitsReport } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
@@ -16,7 +17,6 @@ import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { BLOOD_TAB, BloodCoverage, BloodPrint, BloodTab, bloodCount, bloodGenes, bloodResults } from "@/pages/BloodGroups";
 import measured from "@/assets/measured-accuracy.json";
 
-const RELIABILITY = ["good", "fair", "poor"] as const;
 
 /// Colours of the categories in the probability bars, by model and category.
 const COLOURS: Record<string, string> = {
@@ -166,7 +166,7 @@ export default function TraitsPage() {
                   ) : (
                     <Tabs defaultValue={firstLevel((rel) => count(tab, rel))}>
                       <TabsList className="no-print">
-                        {RELIABILITY.map((rel) => {
+                        {RELIABILITY_LEVELS.map((rel) => {
                           const n = count(tab, rel);
                           return (
                             <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.${tab}.${rel}`)}>
@@ -175,7 +175,7 @@ export default function TraitsPage() {
                           );
                         })}
                       </TabsList>
-                      {RELIABILITY.map((rel) => (
+                      {RELIABILITY_LEVELS.map((rel) => (
                         <TabsContent key={rel} value={rel} className="space-y-3">
                           <TabResults tab={tab} rel={rel} pigments={pigments} table={table} gwas={gwas} sex={traits.sex} />
                         </TabsContent>
@@ -685,7 +685,7 @@ function TraitsPrint({ traits, geneTabs }: { traits: TraitsReport; geneTabs: { t
             ) : (
               <>
                 {tab === "hirisplex_s" && <Blocked traits={traits} />}
-                {RELIABILITY.map((rel) => {
+                {RELIABILITY_LEVELS.map((rel) => {
                   const n =
                     tab === "hirisplex_s"
                       ? pigmentsOf(traits).filter((p) => p.reliability === rel).length

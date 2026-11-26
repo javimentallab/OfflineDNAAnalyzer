@@ -6,6 +6,7 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import type { BaseView, HaploReport, KgHaploItem, KgHaploLine, KgHaploReport, Reliability } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
@@ -17,7 +18,6 @@ import { Globe, type GlobePoint } from "@/components/Globe";
 export const KG_BASE = "kg_haplogroups";
 export const KG_TAB = { tab: "kg", base: KG_BASE, label: "1000 Genomes" } as const;
 
-const LEVELS: Reliability[] = ["good", "fair", "poor"];
 const COLOR = { mt: "#be185d", y: "#1d4ed8" } as const;
 
 /// The report of the base, or nothing (base not installed, or a report saved before it).
@@ -221,7 +221,7 @@ export function KgTab({ report, items, followed }: { report: HaploReport; items:
       <KgGlobe items={of(level)} />
       <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
         <TabsList className="no-print">
-          {LEVELS.map((r) => {
+          {RELIABILITY_LEVELS.map((r) => {
             const n = of(r).length;
             return (
               <TabsTrigger key={r} value={r} tip={t(`tip.rel.kg_hg.${r}`)}>
@@ -230,7 +230,7 @@ export function KgTab({ report, items, followed }: { report: HaploReport; items:
             );
           })}
         </TabsList>
-        {LEVELS.map((r) => (
+        {RELIABILITY_LEVELS.map((r) => (
           <TabsContent key={r} value={r} className="space-y-3">
             {of(r).length === 0 ? <Empty /> : <PagedList items={of(r)} render={(i) => <KgCard key={`${i.kind}-${i.pop}-${i.level}`} i={i} kg={kg} />} />}
           </TabsContent>
@@ -253,7 +253,7 @@ export function KgPrint({ report }: { report: HaploReport }) {
       ) : (
         <>
           <Summary kg={kg} />
-          {LEVELS.map((r) => {
+          {RELIABILITY_LEVELS.map((r) => {
             const list = kg.items.filter((i) => i.reliability === r);
             return (
               <div key={r} className="space-y-2">

@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { Crosshair, ExternalLink, MapPin } from "lucide-react";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import type { HaploAadrLine, HaploAadrPerson, HaploReport, Reliability } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
@@ -19,7 +20,6 @@ import { calendar, cultureLabel, useCountryName } from "@/pages/Ancient";
 
 export const AADR_TAB = "aadr";
 export const AADR_BASE = "aadr_haplogroups";
-const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 type Line = "mt" | "y";
 const COLOUR: Record<Line, string> = { mt: "#be185d", y: "#1d4ed8" };
 
@@ -72,7 +72,7 @@ export function AadrTab({ report, query, followed }: { report: HaploReport; quer
       </div>
     );
   }
-  const first = RELIABILITY.find((r) => shown.some((p) => p.reliability === r)) ?? "good";
+  const first = RELIABILITY_LEVELS.find((r) => shown.some((p) => p.reliability === r)) ?? "good";
   return (
     <div className="space-y-3">
       <LineSummary line={a.mt} kind="mt" />
@@ -80,7 +80,7 @@ export function AadrTab({ report, query, followed }: { report: HaploReport; quer
       {/* The criterion of each level is on its tab, on hover; in full on paper. */}
       <Tabs defaultValue={first} key={first}>
         <TabsList className="no-print">
-          {RELIABILITY.map((r) => {
+          {RELIABILITY_LEVELS.map((r) => {
             const n = shown.filter((p) => p.reliability === r).length;
             return (
               <TabsTrigger key={r} value={r} tip={t(`tip.rel.haplo_aadr.${r}`)}>
@@ -89,7 +89,7 @@ export function AadrTab({ report, query, followed }: { report: HaploReport; quer
             );
           })}
         </TabsList>
-        {RELIABILITY.map((r) => (
+        {RELIABILITY_LEVELS.map((r) => (
           <TabsContent key={r} value={r} className="space-y-3">
             <Level people={shown.filter((p) => p.reliability === r)} level={r} report={report} />
           </TabsContent>
@@ -103,7 +103,7 @@ function Level({ people, level, report }: { people: Item[]; level: Reliability; 
   const { t, i18n } = useTranslation();
   const [selected, setSelected] = React.useState<string | null>(null);
   const a = report.aadr!;
-  const i = RELIABILITY.indexOf(level);
+  const i = RELIABILITY_LEVELS.indexOf(level);
   const cut = (["mt", "y"] as Line[]).filter((l) => a[l].counts[i] > a[l].people.filter((p) => p.reliability === level).length);
   return (
     <>
@@ -328,7 +328,7 @@ export function AadrPrint({ report }: { report: HaploReport }) {
           <LineSummary line={a.y} kind="y" />
           <p className="text-xs">{t("haplo_aadr.provisional")}</p>
           <PeopleGlobe people={all} selected={null} onSelect={() => {}} />
-          {RELIABILITY.map((r, i) => {
+          {RELIABILITY_LEVELS.map((r, i) => {
             const list = all.filter((p) => p.reliability === r);
             const total = a.mt.counts[i] + a.y.counts[i];
             return (

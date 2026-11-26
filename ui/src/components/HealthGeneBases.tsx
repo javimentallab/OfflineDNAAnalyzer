@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import type { ActionabilitySection, ActionItem, GenccDisease, GenccGene, GenccSection, GeneInfo, Reliability } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import { useApp } from "@/state";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, ConditionLabel, ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
@@ -14,7 +15,6 @@ import { YourVariants } from "@/components/GeneTabs";
 import { Count, Hl, PagedList } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
 
-const LEVELS: Reliability[] = ["good", "fair", "poor"];
 type Interpretations = Map<string, { interpretation: string; zygosity: string; label: string }>;
 type ActionGene = ActionabilitySection["genes"][number];
 
@@ -231,7 +231,7 @@ function BaseTab<G>({
   const { bases } = useApp();
   const base = bases.find((b) => b.source.id === baseId);
   const wrapped = genes.map((g) => ({ g, items: items(g) }));
-  const first = LEVELS.find((lv) => atLevel(wrapped, lv).length > 0) ?? "good";
+  const first = RELIABILITY_LEVELS.find((lv) => atLevel(wrapped, lv).length > 0) ?? "good";
   return (
     <>
       {!installed ? (
@@ -242,7 +242,7 @@ function BaseTab<G>({
       ) : (
         <Tabs defaultValue={first}>
           <TabsList className="no-print">
-            {LEVELS.map((lv) => {
+            {RELIABILITY_LEVELS.map((lv) => {
               const n = atLevel(wrapped, lv).length;
               return (
                 <TabsTrigger key={lv} value={lv} tip={t(`tip.rel.${tabId}.${lv}`)}>
@@ -251,7 +251,7 @@ function BaseTab<G>({
               );
             })}
           </TabsList>
-          {LEVELS.map((lv) => (
+          {RELIABILITY_LEVELS.map((lv) => (
             <TabsContent key={lv} value={lv} className="space-y-3">
               <PagedList items={atLevel(wrapped, lv)} render={(x) => card(x.g, lv)} />
             </TabsContent>
@@ -339,7 +339,7 @@ export function GeneBasesPrint({
 }) {
   const { t } = useTranslation();
   const levels = <G,>(genes: G[], items: (g: G) => { reliability: Reliability }[], card: (g: G, lv: Reliability) => React.ReactNode) =>
-    LEVELS.map((lv) => {
+    RELIABILITY_LEVELS.map((lv) => {
       const list = genes.filter((g) => items(g).some((x) => x.reliability === lv));
       return (
         <div key={lv} className="space-y-2">

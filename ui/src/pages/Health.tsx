@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { type ClassicResult, type Finding, type HealthReport, type Prediction } from "@/lib/api";
+import { RELIABILITY_LEVELS, type ClassicResult, type Finding, type HealthReport, type Opened, type Prediction } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import {
@@ -26,7 +26,6 @@ import { ActionabilityTab, GeneBasesPrint, GenccTab, actionGenes, genccGenes } f
 import { DiseaseInfoPrint, HpoTab, MedlineTab, hpoShown, medlineShown } from "@/components/DiseaseInfo";
 import { RepeatsPrint, RepeatsTab, repeatsShown } from "@/components/RepeatsTab";
 import { useRepeats } from "@/lib/repeats";
-import type { Opened } from "@/lib/api";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
@@ -647,7 +646,7 @@ function PrintReport({
         "ClinVar",
         t("base_tab.clinvar"),
         <>
-          {(["good", "fair", "poor"] as const).map((r) =>
+          {RELIABILITY_LEVELS.map((r) =>
             printSub(
               t(`reliability.${r}`),
               level(r).length,

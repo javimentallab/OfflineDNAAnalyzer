@@ -14,6 +14,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { geoArea } from "d3-geo";
 import { ExternalLink } from "lucide-react";
 import type { AncientPeopleFit, AncientPeopleInfo, AncientPeoples, AncientPeriodPeoples, AncientReport, Reliability } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import type { ReferenceRegion } from "@/lib/worldRegions";
 import { formatList, formatNumber, formatPercent, formatPValue } from "@/lib/utils";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
@@ -25,7 +26,6 @@ import { worldRegion } from "@/lib/worldRegions";
 import { ChoiceSelect, ChoiceTitle, WORLD, choiceOption, choiceTip } from "@/pages/AncientWorld";
 import { useReferenceRegion } from "@/components/RegionSelect";
 
-const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 /// Colours of the peoples of a model, largest share first.
 const COLOURS = ["#ea580c", "#2563eb", "#16a34a", "#9333ea", "#dc2626", "#0d9488"];
 /// Harney et al. 2021, on how qpAdm performs, rotation included.
@@ -161,13 +161,13 @@ export function PeoplesTab({
       {p && (
         <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
           <TabsList>
-            {RELIABILITY.map((r) => (
+            {RELIABILITY_LEVELS.map((r) => (
               <TabsTrigger key={r} value={r} tip={t(`tip.rel.ancient_peoples.${r}`)}>
                 {t(`reliability.${r}`)} <Count n={shown?.reliability === r ? 1 : 0} />
               </TabsTrigger>
             ))}
           </TabsList>
-          {RELIABILITY.map((r) => (
+          {RELIABILITY_LEVELS.map((r) => (
             <TabsContent key={r} value={r} className="space-y-3">
               {shown?.reliability === r ? (
                 <>
@@ -464,7 +464,7 @@ export function PeoplesPrint({ a, fit, zone }: { a: AncientReport; fit: AncientP
       <h2 className="border-b pb-1 text-xl font-semibold">{t("ancient.peoples.tab")}</h2>
       {!p && <p className="text-sm text-muted-foreground">{t("ancient.peoples.old_report")}</p>}
       {p &&
-        RELIABILITY.map((r) => (
+        RELIABILITY_LEVELS.map((r) => (
           <div key={r} className="space-y-2">
             <h3 className="text-base font-semibold">
               {t(`reliability.${r}`)} ({shown?.reliability === r ? 1 : 0})

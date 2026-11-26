@@ -9,7 +9,8 @@ import { useTranslation } from "react-i18next";
 import i18n from "i18next";
 import type { TFunction } from "i18next";
 import { Crosshair, MapPin } from "lucide-react";
-import type { AncestryComponent, AncestryCountry, AncestryPopulation, AncestryReference, AncestryReport, Reliability } from "@/lib/api";
+import type { AncestryComponent, AncestryCountry, AncestryPopulation, AncestryReference, AncestryReport } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import { formatList, formatNumber, formatPercent } from "@/lib/utils";
 import { countriesWithout, countryName, countryValues, isCountryCode, NO_REFERENCE, NO_REFERENCE_PRINT, presentCountries, SHARE_CLASSES, shareColor } from "@/lib/countryShares";
 import { useApp, type Mode } from "@/state";
@@ -25,7 +26,6 @@ import { PRINT_ROWS } from "@/components/PrintRows";
 import { populationName } from "@/i18n/populations";
 import { Paragraphs, ShortNote } from "@/components/ShortNote";
 
-const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
 type Tab = "ho" | "ebc" | "kg" | "hgdp" | "sgdp";
 /// The references by country first: they are the most detailed.
 const TABS: Tab[] = ["ho", "ebc", "kg", "hgdp", "sgdp"];
@@ -496,9 +496,9 @@ function BaseTab({
       {r.ebc && <JointNote r={r} aadrAlone={aadrAlone} />}
       <MixtureCard r={r} />
       {/* Opens on the first level with results. */}
-      <Tabs defaultValue={RELIABILITY.find((rel) => list.some((x) => itemReliability(x) === rel)) ?? "good"}>
+      <Tabs defaultValue={RELIABILITY_LEVELS.find((rel) => list.some((x) => itemReliability(x) === rel)) ?? "good"}>
         <TabsList className="no-print">
-          {RELIABILITY.map((rel) => {
+          {RELIABILITY_LEVELS.map((rel) => {
             const n = list.filter((x) => itemReliability(x) === rel).length;
             return (
               <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.${r.countries ? "ancestry_ho" : "ancestry"}.${rel}`)}>
@@ -507,7 +507,7 @@ function BaseTab({
             );
           })}
         </TabsList>
-        {RELIABILITY.map((rel) => (
+        {RELIABILITY_LEVELS.map((rel) => (
           <TabsContent key={rel} value={rel} className="space-y-3">
             <PagedList items={list.filter((x) => itemReliability(x) === rel)} render={(x) => <ItemCard key={key(x)} x={x} r={r} tab={tab} onFollow={onFollow} onShow={onShow} />} />
           </TabsContent>
@@ -1020,7 +1020,7 @@ function AncestryPrint({ report }: { report: AncestryReport }) {
                 )}
                 <MixtureCard r={r} />
                 {items(r).some((x) => x.kind === "population") && <p className="text-xs text-muted-foreground">{t("ancestry.distance_help")}</p>}
-                {RELIABILITY.map((rel) => {
+                {RELIABILITY_LEVELS.map((rel) => {
                   const list = items(r).filter((x) => itemReliability(x) === rel);
                   return (
                     <div key={rel} className="space-y-2">

@@ -5,7 +5,7 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { Crosshair, FileDown, FileUp, Loader2, Printer, RefreshCw, Search, Sparkles, X } from "lucide-react";
 import { save } from "@tauri-apps/plugin-dialog";
-import { api, isUiError, type BaseView } from "@/lib/api";
+import { api, isUiError, RELIABILITY_LEVELS, type BaseView, type Reliability } from "@/lib/api";
 import { useApp, type Mode, type Section } from "@/state";
 import { Button, Card, CardContent, Input, Progress, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
@@ -366,8 +366,8 @@ export function FollowBanner({ gene, onStop, text }: { gene: string | null; onSt
 
 /// The reliability tab to open first: the first one with results (an empty "Reliable" tab
 /// showing "Nothing here" while the results are in "Some doubt" looks like there are none).
-export function firstLevel(count: (r: "good" | "fair" | "poor") => number): "good" | "fair" | "poor" {
-  return (["good", "fair", "poor"] as const).find((r) => count(r) > 0) ?? "good";
+export function firstLevel(count: (r: Reliability) => number): Reliability {
+  return RELIABILITY_LEVELS.find((r) => count(r) > 0) ?? "good";
 }
 
 /// Tab name in yellow when the followed gene has results there.

@@ -2,13 +2,13 @@
 // (tab, card, coverage and print) and the reading of CYP2D6.
 import { useTranslation } from "react-i18next";
 import type { GeneCall, HlaDetail, SeqPgx } from "@/lib/api";
+import { RELIABILITY_LEVELS } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { Badge, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard, type VariantRow } from "@/components/ResultCard";
 import { Count, Hl, PagedList, NeedBase } from "@/components/Section";
 import { ShortNote } from "@/components/ShortNote";
 
-const RELIABILITY = ["good", "fair", "poor"] as const;
 
 /// HLA genes for the followed gene and the search.
 export function hlaFilter(reads: SeqPgx | undefined, followed: string | null, q: string): HlaDetail[] {
@@ -111,7 +111,7 @@ export function HlaTab({ reads, list, followed, calls }: { reads: SeqPgx | undef
     return (
       <Tabs defaultValue="poor">
         <TabsList className="no-print">
-          {RELIABILITY.map((rel) => {
+          {RELIABILITY_LEVELS.map((rel) => {
             const n = list.filter((h) => h.reliability === rel).length;
             return (
               <TabsTrigger key={rel} value={rel} tip={t(`tip.level_tab.${rel}`)}>
@@ -120,7 +120,7 @@ export function HlaTab({ reads, list, followed, calls }: { reads: SeqPgx | undef
             );
           })}
         </TabsList>
-        {RELIABILITY.map((rel) => (
+        {RELIABILITY_LEVELS.map((rel) => (
           <TabsContent key={rel} value={rel} className="space-y-3">
             <PagedList items={list.filter((h) => h.reliability === rel)} render={(h) => <HlaCard key={h.gene} h={h} call={calls.find((c) => c.gene === h.gene)} />} />
           </TabsContent>
@@ -150,7 +150,7 @@ export function HlaPrint({ reads, calls }: { reads: SeqPgx | undefined; calls: G
       ) : reads.hla_base_missing ? (
         <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
       ) : (
-        RELIABILITY.map((rel) => {
+        RELIABILITY_LEVELS.map((rel) => {
           const list = reads.hla.filter((h) => h.reliability === rel);
           return (
             <div key={rel} className="space-y-2">

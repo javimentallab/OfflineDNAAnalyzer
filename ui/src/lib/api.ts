@@ -176,6 +176,8 @@ export interface BaseProgress {
 }
 
 export type Reliability = "good" | "fair" | "poor";
+/** The three levels in the order of their tabs: Fiable, Con dudas, Poco fiable. */
+export const RELIABILITY_LEVELS: readonly Reliability[] = ["good", "fair", "poor"];
 /** A level that may be missing: `null` when no database classifies the result (decided by
  *  the author, 25-nov: Fiable / Con dudas / Poco fiable only when the database says so). */
 export type Level = Reliability | null;
