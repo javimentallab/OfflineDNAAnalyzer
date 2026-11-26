@@ -286,6 +286,9 @@ pub fn genotype(
             region_of[r.contig] = Some(k);
         }
         let mut cur: Option<(usize, Pileup)> = None;
+        // The chromosome of the last read, also when no position is asked on it (chrUn_*,
+        // hs37d5): its next read must not look like a chromosome seen before.
+        let mut cur_contig: Option<usize> = None;
         let mut seen = vec![false; file.contigs.len()];
         let mut last: Option<(usize, u32)> = None;
         let mut unsorted = false;
@@ -318,7 +321,8 @@ pub fn genotype(
                     return false;
                 }
                 last = Some((ci, read.start));
-                if cur.as_ref().map(|(k, _)| regions[*k].contig) != Some(ci) {
+                if cur_contig != Some(ci) {
+                    cur_contig = Some(ci);
                     finish(&mut cur);
                     if seen.get(ci).copied().unwrap_or(true) {
                         // A chromosome seen before: the file is not in order.

@@ -13,7 +13,9 @@ use sam::header::record::value::map::{Map, ReferenceSequence};
 use std::num::NonZeroUsize;
 use std::path::Path;
 
-const CONTIGS: &[(&str, usize)] = &[("chr1", 248_956_422), ("chr2", 242_193_529), ("chrX", 156_040_895), ("chrY", 57_227_415), ("chrM", 16_569)];
+/// The last one, a contig without any position asked: a file without an index must still be
+/// read as sorted.
+const CONTIGS: &[(&str, usize)] = &[("chr1", 248_956_422), ("chr2", 242_193_529), ("chrX", 156_040_895), ("chrY", 57_227_415), ("chrM", 16_569), ("chrUn_KI270302v1", 2_274)];
 
 fn header() -> sam::Header {
     use sam::header::record::value::map::header::{sort_order::COORDINATE, tag::SORT_ORDER};
@@ -73,6 +75,9 @@ fn write_bam(path: &Path, with_index: bool) {
     }
     for k in 0..30 {
         recs.push(read(4, 1 + k, 150, b'A', None));
+    }
+    for k in 0..3 {
+        recs.push(read(5, 100 + k, 100, b'A', None));
     }
     let mut w = bam::io::Writer::new(std::fs::File::create(path).unwrap());
     w.write_header(&h).unwrap();
