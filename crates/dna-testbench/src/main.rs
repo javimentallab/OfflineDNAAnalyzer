@@ -57,16 +57,16 @@ fn main() {
                     let out = report::out_path(&p.sample, f, imputed);
                     // Con una parte de los apartados, se suma a lo que ya hubiera guardado.
                     let mut merged = res.clone();
-                    if only.is_some() {
-                        if let Some(old) = std::fs::read(&out).ok().and_then(|b| serde_json::from_slice::<report::FileResult>(&b).ok()) {
-                            for sr in old.sections {
-                                if !merged.sections.iter().any(|x| x.section == sr.section) {
-                                    merged.sections.push(sr);
-                                }
+                    if only.is_some()
+                        && let Some(old) = std::fs::read(&out).ok().and_then(|b| serde_json::from_slice::<report::FileResult>(&b).ok())
+                    {
+                        for sr in old.sections {
+                            if !merged.sections.iter().any(|x| x.section == sr.section) {
+                                merged.sections.push(sr);
                             }
-                            let order = |n: &str| dna_testbench::run::SECTIONS.iter().position(|x| *x == n).unwrap_or(99);
-                            merged.sections.sort_by_key(|x| order(&x.section));
                         }
+                        let order = |n: &str| dna_testbench::run::SECTIONS.iter().position(|x| *x == n).unwrap_or(99);
+                        merged.sections.sort_by_key(|x| order(&x.section));
                     }
                     std::fs::write(&out, serde_json::to_vec(&merged).unwrap()).unwrap();
                     let errs: Vec<String> = res.sections.iter().filter_map(|s| s.error.as_ref().map(|e| format!("{}: {e}", s.section))).collect();

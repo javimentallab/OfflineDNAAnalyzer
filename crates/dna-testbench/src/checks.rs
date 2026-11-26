@@ -352,12 +352,12 @@ pub fn check_file(r: &FileResult, e: &Expect, truth: &[Row], trees: &Trees, i18n
                 let lvl = if tab == "kg" && e.super_pop != "AMR" { Fallo } else { Sospechoso };
                 out.push(f(lvl, "ancestry", r, format!("[{tab}] continente principal {top}, {want} solo {:.0} % (esperado {want}, {} {})", 100.0 * mine, e.pop, e.super_pop)));
             }
-            if tab == "kg" {
-                if let Some(p0) = rf["populations"].as_array().and_then(|p| p.first()) {
-                    let code = s(&p0["code"]);
-                    if super_of(&code) != e.super_pop {
-                        out.push(f(if e.super_pop == "AMR" { Sospechoso } else { Fallo }, "ancestry", r, format!("[kg] población más parecida {code} ({}), la persona es {} ({})", super_of(&code), e.pop, e.super_pop)));
-                    }
+            if tab == "kg"
+                && let Some(p0) = rf["populations"].as_array().and_then(|p| p.first())
+            {
+                let code = s(&p0["code"]);
+                if super_of(&code) != e.super_pop {
+                    out.push(f(if e.super_pop == "AMR" { Sospechoso } else { Fallo }, "ancestry", r, format!("[kg] población más parecida {code} ({}), la persona es {} ({})", super_of(&code), e.pop, e.super_pop)));
                 }
             }
         }
@@ -499,18 +499,18 @@ pub fn compare_formats(results: &[&FileResult]) -> Vec<Finding> {
             if (!fmt.has_y_mt() && (key.starts_with("haplo.") || key == "extras.sexo" || key == "salud.hallazgos")) || (vcf && key == "extras.sexo" && v0.starts_with("female")) {
                 continue;
             }
-            if let Some(v) = k.get(key) {
-                if v != v0 {
-                    let sec = key.split('.').next().unwrap_or("");
-                    out.push(Finding {
-                        level: Level::Sospechoso,
-                        section: sec.into(),
-                        sample: r.sample.clone(),
-                        format: r.format.clone(),
-                        imputed: false,
-                        message: format!("{key}: «{v}» frente a «{v0}» en 23andMe (mismos genotipos)"),
-                    });
-                }
+            if let Some(v) = k.get(key)
+                && v != v0
+            {
+                let sec = key.split('.').next().unwrap_or("");
+                out.push(Finding {
+                    level: Level::Sospechoso,
+                    section: sec.into(),
+                    sample: r.sample.clone(),
+                    format: r.format.clone(),
+                    imputed: false,
+                    message: format!("{key}: «{v}» frente a «{v0}» en 23andMe (mismos genotipos)"),
+                });
             }
         }
     }
