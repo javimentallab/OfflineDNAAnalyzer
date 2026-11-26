@@ -4,10 +4,13 @@
 //! models, the world model of ancient sources and the nearest people), which are not needed
 //! to measure them. The fits are the section's own (`count`, `fit_peoples`, the peoples part
 //! of `fit_world` and `fit_by_era`).
+//! `nearest_excluding` da la lista de personas y grupos más cercanos del apartado, con la
+//! persona fuera (la misma función que usa `analyse_excluding`).
 
 use crate::calls::{self, Call, Calls};
-use crate::{count, fit_by_era, fit_peoples, peoples, world_model, AncientError};
+use crate::{count, fit_by_era, fit_peoples, peoples, world_model, AncientError, GroupMatch, IndividualMatch};
 use dna_db::aadr::Aadr;
+use dna_db::aadr_pca::Coords;
 use std::collections::HashSet;
 
 /// The calls of one AADR record: every autosomal position read that is not A/T or C/G, and
@@ -35,4 +38,13 @@ pub fn peoples_excluding(aadr: &Aadr, calls: &Calls, exclude: Option<&str>) -> R
     report.world = world_model::fit_peoples(aadr, calls, &counted.peoples, &of, &model_group, false, world_model::threads(), &cancelled);
     report.by_period = fit_by_era(aadr, calls, &counted, &cancelled);
     Ok(report)
+}
+
+/// Las personas y los grupos antiguos más cercanos (enteros, sin la lista corta del informe),
+/// como los calcula el apartado (`analyse_excluding`), con la persona `exclude` fuera de la
+/// lista y del centro de su grupo; `coords` son los de `Aadr::pca` y `you`, el sitio de las
+/// llamadas entre los componentes. Devuelve también cuántas personas no salen por tener muy
+/// pocas posiciones.
+pub fn nearest_excluding(aadr: &Aadr, coords: &[Coords], you: &Coords, exclude: Option<&str>) -> (Vec<IndividualMatch>, Vec<GroupMatch>, u32) {
+    crate::nearest(aadr, coords, you, exclude)
 }

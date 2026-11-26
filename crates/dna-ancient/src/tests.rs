@@ -205,6 +205,14 @@ fn closest_people_and_models() {
     assert_eq!(rep.coverage.present_day_skipped as usize, today);
     assert!(rep.individuals[0].snps > 10_000 && rep.coverage.snps_compared > 10_000);
     assert_eq!(rep.bases_used[0].id, "aadr");
+    // Apartada la persona más cercana (como hacen las herramientas de desarrollo): fuera de la
+    // lista y del centro y el recuento de su grupo.
+    let first = rep.individuals[0].individual_id.clone();
+    let spain = rep.groups.iter().find(|x| x.group_id == "Spain_BA").unwrap().people;
+    let out = analyse_excluding(&g, &store, Some(&first), &|| false).unwrap();
+    assert!(out.individuals.iter().all(|p| p.individual_id != first), "{first} sigue en la lista");
+    assert_eq!(out.coverage.people, rep.coverage.people - 1);
+    assert_eq!(out.groups.iter().find(|x| x.group_id == "Spain_BA").unwrap().people, spain - 1);
 
     // The peoples of history: every part of the world is listed; this small AADR has none of
     // their groups.
