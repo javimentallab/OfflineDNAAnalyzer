@@ -115,7 +115,7 @@ pub struct ModelFit {
     pub p_value: Option<f64>,
     pub reliability: Reliability,
     pub reasons: Vec<String>,
-    /// Sources of the model marked "Con dudas" (see `models::DOUBTFUL`).
+    /// Sources of the model that are approximate ("Fuente aproximada", see `models::DOUBTFUL`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub doubtful: Vec<String>,
     /// `Some(false)` when the model is not meant for you (see `models::NEEDS`): it is not
@@ -309,7 +309,7 @@ pub fn judge_group(snps: u32, people: u32, you: u32, assessments: &[&str]) -> (R
         counts[assessment_rank(a).min(2) as usize] += 1;
     }
     // The most common rank; on a tie, the higher rank (the worse quality).
-    let rank = (0..3).rev().max_by_key(|&k| counts[k]).unwrap_or(0);
+    let rank = (0..3).max_by_key(|&k| (counts[k], k)).unwrap_or(0);
     let r = match rank {
         0 => {
             reasons.push("quality_pass".into());
@@ -379,10 +379,12 @@ pub fn judge_model(snps: u32, imputed: u32, se: &[f64], p: f64, dropped: bool) -
     (r, reasons)
 }
 
-/// The rules of `models::DOUBTFUL` and `models::NEEDS` on a fitted model. A source marked
-/// "Con dudas" that has a share (above 1 %) keeps the model at most Con dudas. A model that
-/// needs some sources (the Indigenous ones in the Americas) when they sum to less than the
-/// minimum is not meant for you: Poco fiable, not proposable, with its reason.
+/// The rules of `models::DOUBTFUL` and `models::NEEDS` on a fitted model. A source of
+/// `models::DOUBTFUL` that has a share (above 1 %) is said ("Fuente aproximada", and its
+/// reason) but does not change the level: that comes only from the fit (decided by the
+/// author). A model that needs some sources (the Indigenous ones in the Americas) when they
+/// sum to less than the minimum is not meant for you: Poco fiable, not proposable, with its
+/// reason.
 fn apply_rules(fit: &mut ModelFit) {
     let share = |key: &str| fit.parts.iter().find(|p| p.key == key && !p.dropped).map(|p| p.share).unwrap_or(0.0);
     let doubtful: Vec<String> = models::DOUBTFUL.iter().filter(|(m, k)| *m == fit.id && share(k) > 0.01).map(|(_, k)| k.to_string()).collect();
@@ -392,7 +394,6 @@ fn apply_rules(fit: &mut ModelFit) {
         fit.reliability = Reliability::Poor;
         fit.reasons.insert(0, "no_indigenous".into());
     } else if !doubtful.is_empty() {
-        fit.reliability = fit.reliability.max(Reliability::Fair);
         fit.reasons.insert(0, "doubtful_source".into());
     }
     fit.doubtful = doubtful;

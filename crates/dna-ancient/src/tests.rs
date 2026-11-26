@@ -253,6 +253,10 @@ fn reliability_levels() {
     assert!(judge_person(10_000, "Pass", you).1.contains(&"few_snps".to_string()));
     assert_eq!(judge_person(400_000, "Pass", 5_000).0, Reliability::Good);
     assert!(judge_person(400_000, "Pass", 5_000).1.contains(&"you_few_snps".to_string()));
+    // A group: the most common assessment; on a tie, the worse one.
+    assert_eq!(judge_group(400_000, 2, you, &["Pass", "Questionable"]).0, Reliability::Fair);
+    assert_eq!(judge_group(400_000, 2, you, &["Questionable", "CRITICAL"]).0, Reliability::Poor);
+    assert_eq!(judge_group(400_000, 3, you, &["Pass", "Pass", "Questionable"]).0, Reliability::Good);
     // Models: the fit, the precision of the shares, the positions and the imputation.
     assert_eq!(judge_model(200_000, 0, &[0.01, 0.03, 0.02], 0.4, false).0, Reliability::Good);
     assert_eq!(judge_model(200_000, 0, &[0.01, 0.03, 0.02], 0.02, false).0, Reliability::Fair);
@@ -294,10 +298,11 @@ fn the_americas_model_needs_an_indigenous_share() {
     apply_rules(&mut m);
     assert_eq!((m.proposable, m.reliability), (Some(false), Reliability::Poor));
     assert_eq!(m.reasons[0], "no_indigenous");
-    // With an Indigenous share the model counts, but its Caribbean source is "Con dudas".
+    // With an Indigenous share the model counts; its Caribbean source is said to be
+    // approximate, and the level stays that of the fit.
     let mut m = fit_of("americas", &[("caribbean_ceramic", 0.17, false), ("ceu", 0.64, false), ("yri", 0.19, false)], Reliability::Good);
     apply_rules(&mut m);
-    assert_eq!((m.proposable, m.reliability), (None, Reliability::Fair));
+    assert_eq!((m.proposable, m.reliability), (None, Reliability::Good));
     assert_eq!(m.doubtful, vec!["caribbean_ceramic".to_string()]);
     assert_eq!(m.reasons[0], "doubtful_source");
     // Other models are not touched.
