@@ -85,6 +85,15 @@ export function ConditionList({ conditions }: { conditions: ConditionName[] }) {
   );
 }
 
+/// A link that opens in the browser (hidden on paper).
+export function LinkButton({ url, label }: { url: string; label: string }) {
+  return (
+    <Button variant="link" size="sm" className="no-print h-auto px-0" onClick={() => void openUrl(url)}>
+      <ExternalLink /> {label}
+    </Button>
+  );
+}
+
 /// The level of a result; `null` (no database classifies it) shows "Unrated".
 export function ReliabilityBadge({ r }: { r: Level }) {
   const { t } = useTranslation();

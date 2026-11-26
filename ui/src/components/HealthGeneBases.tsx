@@ -4,12 +4,11 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
-import { ExternalLink } from "lucide-react";
 import type { ActionabilitySection, ActionItem, GenccDisease, GenccGene, GenccSection, GeneInfo, Reliability } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { useApp } from "@/state";
-import { Badge, Button, Tip } from "@/components/ui";
-import { AlsoIn, ConditionLabel, ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
+import { Badge, Tip } from "@/components/ui";
+import { AlsoIn, ConditionLabel, ConditionList, LinkButton, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { printSection } from "@/components/PrintRows";
 import { YourVariants } from "@/components/GeneTabs";
 import { PagedList, ReliabilityTabs } from "@/components/Section";
@@ -35,14 +34,6 @@ function AcmgBadge() {
     <Badge variant="outline" tip={t("tip.acmg_badge")}>
       ACMG SF
     </Badge>
-  );
-}
-
-function Link({ url, label }: { url: string; label: string }) {
-  return (
-    <Button variant="link" size="sm" className="no-print h-auto px-0" onClick={() => void openUrl(url)}>
-      <ExternalLink /> {label}
-    </Button>
   );
 }
 
@@ -137,7 +128,7 @@ export function GenccCard({
               <GenccDiseaseBlock key={d.mondo || d.disease.en} d={d} />
             ))}
           </ul>
-          {g.hgnc && <Link url={`https://thegencc.org/genes/${g.hgnc}`} label={t("gencc.page")} />}
+          {g.hgnc && <LinkButton url={`https://thegencc.org/genes/${g.hgnc}`} label={t("gencc.page")} />}
           <AlsoIn genes={[g.symbol]} current="gencc" />
         </>
       }
