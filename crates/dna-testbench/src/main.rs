@@ -107,7 +107,11 @@ fn main() {
                 Some("chip-sites") => accuracy::files::sites(&store, rest),
                 Some("getrm-files") => accuracy::getrm::run(&store, rest),
                 Some("cpic-export") => accuracy::getrm::export_cpic(&store),
-                _ => Err(std::io::Error::other("uso: accuracy ancestry | ancestry-formats | ancient | archaic | haplo | files | chip-sites | getrm-files | cpic-export")),
+                Some("kgfam") => accuracy::kgfam::run(&store, rest),
+                Some("impute") => accuracy::impute::run(&store, rest),
+                Some("pairs") => accuracy::filefam::pairs(&store, rest),
+                Some("trio") => accuracy::filefam::trio(&store, rest),
+                _ => Err(std::io::Error::other("uso: accuracy ancestry | ancestry-formats | ancient | archaic | haplo | files | chip-sites | getrm-files | cpic-export | kgfam | impute | pairs | trio")),
             };
             if let Err(e) = r {
                 eprintln!("error: {e}");

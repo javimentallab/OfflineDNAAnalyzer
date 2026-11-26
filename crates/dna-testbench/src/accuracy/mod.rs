@@ -13,9 +13,12 @@
 pub mod ancestry;
 pub mod ancient;
 pub mod archaic;
+pub mod filefam;
 pub mod files;
 pub mod getrm;
 pub mod haplo;
+pub mod impute;
+pub mod kgfam;
 
 use crate::{paths, prepare, tabix};
 use dna_db::panel::{bit, Panel};
