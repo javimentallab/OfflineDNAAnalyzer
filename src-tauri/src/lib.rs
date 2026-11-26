@@ -58,8 +58,6 @@ struct AppState {
     impute_lock: tokio::sync::Mutex<()>,
     file_name: Mutex<Option<String>>,
     jobs: Mutex<HashMap<String, Arc<AtomicBool>>>,
-    /// The loaded file (see family.rs) that the kinship tab of Extras compares, and its name.
-    relative: Mutex<Option<(Arc<Genome>, String)>>,
 }
 
 /// Errors reach the interface as a code it can translate, plus the technical detail.
@@ -271,7 +269,6 @@ fn close_dna(st: State<AppState>, sq: State<seq::SeqState>, fam: State<family::F
     *st.imputed.lock().unwrap() = None;
     *st.imputed_found.lock().unwrap() = None;
     *st.file_name.lock().unwrap() = None;
-    *st.relative.lock().unwrap() = None;
 }
 
 #[derive(Serialize)]
@@ -801,49 +798,17 @@ fn extras_error(e: dna_extras::ExtrasError) -> UiError {
     }
 }
 
-/// Extras: consanguinity, sex chromosomes, imputation, ClinVar changes and, when a
-/// relative's file is open, the kinship comparison.
+/// Extras: consanguinity, sex chromosomes, imputation and ClinVar changes (the kinship
+/// comparison lives in Family and partner).
 #[tauri::command]
 async fn analyse_extras(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_extras::ExtrasReport> {
     let read = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
     let imp = if imputed { Some(imputed_found(&app, &st).await?) } else { None };
-    let relative = st.relative.lock().unwrap().clone();
     let store = st.store();
-    tauri::async_runtime::spawn_blocking(move || {
-        let mut r = dna_extras::analyse(&read, imp.as_deref(), &store, &lang)?;
-        if let Some((other, _)) = relative {
-            r.kinship = dna_extras::compare(&read, &other, &store).ok();
-        }
-        Ok::<_, dna_extras::ExtrasError>(r)
-    })
+    tauri::async_runtime::spawn_blocking(move || dna_extras::analyse(&read, imp.as_deref(), &store, &lang))
     .await
     .map_err(|e| UiError::new("analysis", e))?
     .map_err(extras_error)
-}
-
-#[derive(Serialize)]
-struct RelativeOpened {
-    file_name: String,
-    summary: Summary,
-    kinship: dna_extras::kinship::KinshipReport,
-}
-
-/// Open a relative's file and compare it with the open one. It joins the files loaded for
-/// "Family and partner" (in memory only).
-#[tauri::command]
-async fn open_relative(st: State<'_, AppState>, fam: State<'_, family::FamilyState>, path: String) -> R<RelativeOpened> {
-    st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
-    let added = family::add(&fam, path, None, String::new(), None).await?;
-    family::compare_relative(st, fam, added.id()).await
-}
-
-/// Forget the relative's file (also from the loaded files).
-#[tauri::command]
-fn close_relative(st: State<AppState>, fam: State<family::FamilyState>) {
-    let rel = st.relative.lock().unwrap().take();
-    if let Some((g, _)) = rel {
-        fam.remove_genome(&g);
-    }
 }
 
 /// Ancient populations: the published mixture models of every region of the world (all of them
@@ -970,7 +935,6 @@ pub fn run() {
                 impute_lock: tokio::sync::Mutex::new(()),
                 file_name: Mutex::new(None),
                 jobs: Mutex::new(HashMap::new()),
-                relative: Mutex::new(None),
             });
             app.manage(vault::Vault::default());
             app.manage(seq::SeqState::default());
@@ -1011,8 +975,6 @@ pub fn run() {
             cancel_imputation,
             analyse_polygenic,
             analyse_extras,
-            open_relative,
-            close_relative,
             analyse_archaic,
             analyse_haplogroups,
             analyse_traits,
@@ -1027,7 +989,6 @@ pub fn run() {
             family::family_remove,
             family::analyse_family,
             family::family_export_phase,
-            family::compare_relative,
         ])
         .build(tauri::generate_context!())
         .expect("error while running OfflineDNAAnalyzer")

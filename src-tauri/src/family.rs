@@ -3,7 +3,7 @@
 //! memory only; when the analysis is kept (encrypted), the interface saves where they are, with
 //! their names and roles, and opens them again next time.
 
-use crate::{extras_error, AppState, RelativeOpened, UiError, R};
+use crate::{AppState, UiError, R};
 use dna_core::{Genome, Summary};
 use dna_family::Role;
 use serde::Serialize;
@@ -28,21 +28,6 @@ pub struct FamilyState {
 impl FamilyState {
     pub fn clear(&self) {
         self.files.lock().unwrap().clear();
-    }
-
-    fn get(&self, id: u32) -> Option<(Arc<Genome>, String)> {
-        self.files.lock().unwrap().iter().find(|f| f.id == id).map(|f| (f.genome.clone(), f.file_name.clone()))
-    }
-
-    /// Forget the file holding this genome.
-    pub fn remove_genome(&self, g: &Arc<Genome>) {
-        self.files.lock().unwrap().retain(|f| !Arc::ptr_eq(&f.genome, g));
-    }
-}
-
-impl FamilyFileView {
-    pub fn id(&self) -> u32 {
-        self.id
     }
 }
 
@@ -120,17 +105,10 @@ pub fn family_update(fam: State<FamilyState>, id: u32, role: Role, label: String
     Ok(())
 }
 
-/// Forget a file: nothing of it stays in memory (nor in Extras, if it was compared there).
+/// Forget a file: nothing of it stays in memory.
 #[tauri::command]
-pub fn family_remove(st: State<AppState>, fam: State<FamilyState>, id: u32) {
-    let mut files = fam.files.lock().unwrap();
-    if let Some(i) = files.iter().position(|f| f.id == id) {
-        let f = files.remove(i);
-        let mut rel = st.relative.lock().unwrap();
-        if rel.as_ref().is_some_and(|(g, _)| Arc::ptr_eq(g, &f.genome)) {
-            *rel = None;
-        }
-    }
+pub fn family_remove(fam: State<FamilyState>, id: u32) {
+    fam.files.lock().unwrap().retain(|f| f.id != id);
 }
 
 fn members(fam: &FamilyState) -> Vec<(u32, String, Role, Arc<Genome>)> {
@@ -179,20 +157,4 @@ pub async fn family_export_phase(st: State<'_, AppState>, fam: State<'_, FamilyS
     .await
     .map_err(|e| UiError::new("disk", e))?
     .map_err(|e| UiError::new("disk", e))
-}
-
-/// Extras: compare with one of the loaded files.
-#[tauri::command]
-pub async fn compare_relative(st: State<'_, AppState>, fam: State<'_, FamilyState>, id: u32) -> R<RelativeOpened> {
-    let you = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
-    let (other, file_name) = fam.get(id).ok_or_else(|| UiError::new("not_found", id))?;
-    let store = st.store();
-    let o2 = other.clone();
-    let kinship = tauri::async_runtime::spawn_blocking(move || dna_extras::compare(&you, &o2, &store))
-        .await
-        .map_err(|e| UiError::new("analysis", e))?
-        .map_err(extras_error)?;
-    let summary = other.summary();
-    *st.relative.lock().unwrap() = Some((other, file_name.clone()));
-    Ok(RelativeOpened { file_name, summary, kinship })
 }
