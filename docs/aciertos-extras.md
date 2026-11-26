@@ -601,6 +601,18 @@ Lo encontrado por la mañana, con lo que se ha hecho el 26-nov por la tarde (los
 - Imputación solo en los cromosomas 20, 21 y 22 (un 5 % del panel), para no guardar millones de posiciones por persona: el resultado de
   cada cromosoma no depende de los demás, pero los otros cromosomas podrían ir algo mejor o peor.
 
+**Pendiente de volver a medir** (arreglos de las herramientas del 26-nov por la noche; las cifras de arriba son de antes):
+
+- `dna-testbench prepare` y después `accuracy kgfam build` y sus medidas (1.1 a 1.3 y 2 con 1000 Genomes): en las posiciones del chip que
+  el panel no tiene, el alternativo casi fijo (más del 99,5 %) iba como referencia/referencia para todos, y las multialélicas frecuentes
+  también; ahora va el alternativo o la posición no se escribe (`kgfam` toma lo mismo de la verdad del banco). Las personas elegidas por
+  `kgfam` no cambian.
+- GIAB (parentesco, tríos e imputación de HG001-HG004): `giab_chip.py` y las medidas de sus ficheros. Las posiciones del chip cubiertas por
+  una deleción que empieza en otra del chip salían como referencia/referencia.
+- PGP con `wgs_at_chip` (parentesco del chip con el genoma de la misma persona; Extras y Riesgo poligénico del genoma):
+  `pgp_wgs_at_chip.py` ya no toma las llamadas VQLOW del genoma como genotipo (0,2 % de las posiciones), y luego `accuracy pairs` y
+  `accuracy files` con esa lista.
+
 ## Tiempo y descargas
 
 Algo menos de 1 hora y 45 minutos de reloj en el mismo equipo, con varias medidas a la vez:

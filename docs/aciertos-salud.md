@@ -499,6 +499,18 @@ guardados (son del modelo, no de la persona).
   (my.pgp-hms.org) daba un bucle de redirecciones el 26-nov: la lista de ficheros y las encuestas salen de la copia de untap y los
   ficheros, de Arvados y del almacén público de Google del PGP.
 
+**Pendiente de volver a medir** (arreglos de las herramientas del 26-nov por la noche; las cifras de arriba son de antes, salvo 1.4):
+
+- `dna-testbench prepare`: en las posiciones del chip que el panel no tiene, el alternativo casi fijo (más del 99,5 %) iba como
+  referencia/referencia, y las multialélicas frecuentes también; ahora va el alternativo o la posición no se escribe. Cambian la verdad y
+  los ficheros del banco, y con ellos `dna-testbench run`, `accuracy getrm-files` (toma de ahí las posiciones del chip) y `giab_chip.py`.
+- GeT-RM (2.1): `accuracy getrm-files`, `accuracy files` y `getrm_compare.py`. Las posiciones de CPIC y del chip que caen dentro de una
+  deleción de la persona ya no se escriben como referencia.
+- GIAB (1.2, 1.3, 3.2): `giab_chip.py`, `accuracy files` y `health_compare.py`. Las posiciones del chip cubiertas por una deleción que
+  empieza en otra del chip salían como referencia/referencia.
+- PGP (1.2 «lo que da el genoma», 2.2, 3.2): `pgp_wgs_at_chip.py` (ya sin las llamadas VQLOW), `accuracy files` con `wgs_at_chip` y
+  `health_compare.py`. La concordancia de 1.4 ya está rehecha (con los `raw.tsv` que había); lo que da el chip (1.1) no cambia.
+
 ## Tiempo y descargas
 
 Unas 2 horas de reloj en el mismo equipo, con varias medidas a la vez; lo que más pesa son las descargas:
