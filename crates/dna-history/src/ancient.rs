@@ -45,8 +45,9 @@ pub struct SiteCalls {
 pub trait AncientGenomes {
     /// Samples that passed the quality checks of the AADR.
     fn samples(&self) -> &[AncientSample];
-    /// Genotypes at GRCh37 positions (autosomes); None where the data set has no SNP.
-    fn calls(&self, sites: &[(u8, u32)]) -> Vec<Option<SiteCalls>>;
+    /// Genotypes at GRCh37 positions (autosomes); None where the data set has no SNP. An
+    /// error when the data set cannot be read.
+    fn calls(&self, sites: &[(u8, u32)]) -> Result<Vec<Option<SiteCalls>>, String>;
 }
 
 /// The id of the whole world, next to the region ids.
@@ -162,6 +163,10 @@ pub struct RegionSummary {
 pub struct AncientResult {
     /// The AADR has this position.
     pub found: bool,
+    /// The installed AADR could not be read (a damaged file): nothing is known, not "not in
+    /// the AADR".
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub error: bool,
     /// Every region with data, and the whole world ([`WORLD`]), period by period.
     pub cells: Vec<Cell>,
     /// Places of the globe with data at this position.
@@ -403,10 +408,24 @@ fn empty(found: bool, imputed: bool) -> AncientResult {
         .chain([WORLD])
         .map(|r| RegionSummary { region: r.into(), n: 0, epochs: 0, first: None, first_confirmed: None, first_carriers: 0, carriers: 0, common_from: None, reliability, reasons: reasons.clone() })
         .collect();
-    AncientResult { found, cells: vec![], points: vec![], regions, total_n: 0 }
+    AncientResult { found, error: false, cells: vec![], points: vec![], regions, total_n: 0 }
 }
 
 /// The AADR does not have the position.
 pub fn not_found(imputed: bool) -> AncientResult {
     empty(false, imputed)
+}
+
+/// The AADR could not be read: unreliable, saying so instead of "not in the AADR".
+pub fn read_failed(imputed: bool) -> AncientResult {
+    let mut r = empty(false, imputed);
+    r.error = true;
+    for s in &mut r.regions {
+        for x in &mut s.reasons {
+            if x == "not_in_aadr" {
+                *x = "aadr_read_error".into();
+            }
+        }
+    }
+    r
 }

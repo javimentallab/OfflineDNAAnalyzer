@@ -3108,6 +3108,7 @@
     },
     "reason": {
       "not_in_aadr": "La AADR no tiene esta posición.",
+      "aadr_read_error": "No se ha podido leer la AADR instalada. Si se repite, vuelve a instalarla.",
       "imputed": "Tu genotipo se ha deducido por imputación: baja un nivel.",
       "evidence_good": "Varios estudios coinciden.",
       "evidence_fair": "Un estudio, o los artículos solo lo dicen en parte.",

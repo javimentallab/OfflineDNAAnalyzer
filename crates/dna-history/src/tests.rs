@@ -29,9 +29,30 @@ impl AncientGenomes for Fake {
     fn samples(&self) -> &[AncientSample] {
         &self.samples
     }
-    fn calls(&self, sites: &[(u8, u32)]) -> Vec<Option<SiteCalls>> {
-        sites.iter().map(|&s| (s == (2, 136608646)).then(|| SiteCalls { allele1: 'G', allele2: 'A', copies: self.lct.clone() })).collect()
+    fn calls(&self, sites: &[(u8, u32)]) -> Result<Vec<Option<SiteCalls>>, String> {
+        Ok(sites.iter().map(|&s| (s == (2, 136608646)).then(|| SiteCalls { allele1: 'G', allele2: 'A', copies: self.lct.clone() })).collect())
     }
+}
+
+/// An AADR that cannot be read: every variant says so, not "not in the AADR".
+#[test]
+fn an_aadr_that_cannot_be_read() {
+    struct Broken(Vec<AncientSample>);
+    impl AncientGenomes for Broken {
+        fn samples(&self) -> &[AncientSample] {
+            &self.0
+        }
+        fn calls(&self, _: &[(u8, u32)]) -> Result<Vec<Option<SiteCalls>>, String> {
+            Err("damaged".into())
+        }
+    }
+    let dir = tempfile::tempdir().unwrap();
+    let store = dna_db::Store::new(dir.path()).unwrap();
+    let g = Genome::from_variants(Format::TwentyThreeAndMe, Build::GRCh37, Sex::Unknown, vec![v(4988235, 2, 136608646, "AG", false)]);
+    let r = analyse_with(&g, &store, "es", &Broken(vec![]));
+    let a = r.variants[0].aadr.as_ref().unwrap();
+    assert!(a.error && !a.found);
+    assert!(a.regions.iter().all(|x| x.reasons.contains(&"aadr_read_error".to_string()) && !x.reasons.contains(&"not_in_aadr".to_string())));
 }
 
 fn fake() -> Fake {
@@ -56,7 +77,7 @@ fn fake() -> Fake {
 #[test]
 fn frequencies_by_region_and_period() {
     let f = fake();
-    let calls = f.calls(&[(2, 136608646)]).pop().unwrap().unwrap();
+    let calls = f.calls(&[(2, 136608646)]).unwrap().pop().unwrap().unwrap();
     let layout = Layout::new(&f.samples);
     let r = ancient::frequencies(&layout, &f.samples, &calls, 'A', false);
     assert!(r.found);
@@ -121,7 +142,7 @@ fn first_carrier_needs_another_one_within_the_window() {
     let mut f = fake();
     f.samples.push(sample("B2.AG", 3500.0, "Spain", 41.0, -3.0)); // 1550 BC
     f.lct.push(Some(1));
-    let calls = f.calls(&[(2, 136608646)]).pop().unwrap().unwrap();
+    let calls = f.calls(&[(2, 136608646)]).unwrap().pop().unwrap().unwrap();
     let r = ancient::frequencies(&Layout::new(&f.samples), &f.samples, &calls, 'A', false);
     let ib = r.region("iberia").unwrap();
     assert_eq!((ib.first_confirmed.as_ref().unwrap().id.as_str(), ib.first_carriers, ib.carriers), ("B1.AG", 2, 3));
@@ -277,7 +298,7 @@ fn reader_over_the_shared_aadr() {
     assert_eq!(ids, vec!["A.AG", "B.SG", "D.AG", "F.DG"]);
     assert_eq!(a.samples()[0].date_bp, 7000.0);
     assert_eq!(a.samples()[3].date_bp, 0.0);
-    let c = a.calls(&[(2, 136608646), (9, 1), (23, 10)]);
+    let c = a.calls(&[(2, 136608646), (9, 1), (23, 10)]).unwrap();
     let lct = c[0].as_ref().unwrap();
     assert_eq!((lct.allele1, lct.allele2), ('G', 'A'));
     assert_eq!(lct.copies, vec![Some(2), Some(2), Some(2), Some(1)]);

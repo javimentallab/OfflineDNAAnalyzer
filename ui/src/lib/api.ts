@@ -1824,6 +1824,8 @@ export interface HistoryRegionSummary {
 
 export interface HistoryAncient {
   found: boolean;
+  /** The installed AADR could not be read. */
+  error?: boolean;
   cells: HistoryCell[];
   /// [index in HistoryReport.places, people with data, frequency].
   points: [number, number, number][];
@@ -1878,6 +1880,8 @@ export interface HistoryVariant {
   genotype: string;
   copies: number;
   imputed: boolean;
+  /** Not listed in a VCF of differences: taken as the reference, not read. */
+  assumed_reference?: boolean;
   title: string;
   trait: string;
   history: string;

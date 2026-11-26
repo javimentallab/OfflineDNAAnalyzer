@@ -3108,6 +3108,7 @@
     },
     "reason": {
       "not_in_aadr": "The AADR does not have this position.",
+      "aadr_read_error": "The installed AADR could not be read. If it happens again, install it again.",
       "imputed": "Your genotype was deduced by imputation: one level down.",
       "evidence_good": "Several studies agree.",
       "evidence_fair": "One study, or the articles say it only in part.",

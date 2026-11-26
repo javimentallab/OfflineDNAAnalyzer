@@ -80,13 +80,13 @@ impl AncientGenomes for AadrGenomes {
         &self.samples
     }
 
-    fn calls(&self, sites: &[(u8, u32)]) -> Vec<Option<SiteCalls>> {
+    fn calls(&self, sites: &[(u8, u32)]) -> Result<Vec<Option<SiteCalls>>, String> {
         // Autosomes only, as the interface says.
         let found: Vec<Option<usize>> = sites.iter().map(|&(c, p)| if (1..=22).contains(&c) { self.db.find(c, p) } else { None }).collect();
         let cols: Vec<usize> = found.iter().flatten().copied().collect();
-        let Ok(values) = self.db.columns(&self.rows, &cols, 4) else { return vec![None; sites.len()] };
+        let values = self.db.columns(&self.rows, &cols, 4).map_err(|e| e.to_string())?;
         let mut k = 0;
-        found
+        Ok(found
             .iter()
             .map(|f| {
                 let j = (*f)?;
@@ -95,6 +95,6 @@ impl AncientGenomes for AadrGenomes {
                 let snp = self.db.snps[j];
                 Some(SiteCalls { allele1: base(snp.a1), allele2: base(snp.a2), copies: values.iter().map(|row| Some(row[col]).filter(|v| *v < 3)).collect() })
             })
-            .collect()
+            .collect())
     }
 }

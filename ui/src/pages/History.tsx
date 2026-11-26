@@ -438,6 +438,7 @@ function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: H
           {s && <ReliabilityBadge r={s.reliability} />}
           <Badge variant="outline">{t(`history.category.${v.category}`)}</Badge>
           {v.imputed && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
+          {v.assumed_reference && <Badge variant="outline" tip={t("traits.assumed_reference_note")}>{t("traits.assumed_reference")}</Badge>}
           {v.untranslated && <Badge variant="outline">{t("condition.english")}</Badge>}
         </>
       }
@@ -699,6 +700,7 @@ function StudyCard({ v, region, onGlobe }: { v: HistoryVariant; region: string; 
             </Badge>
           ))}
           {v.imputed && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
+          {v.assumed_reference && <Badge variant="outline" tip={t("traits.assumed_reference_note")}>{t("traits.assumed_reference")}</Badge>}
           {v.untranslated && <Badge variant="outline">{t("condition.english")}</Badge>}
         </>
       }
@@ -730,7 +732,9 @@ function StudyCard({ v, region, onGlobe }: { v: HistoryVariant; region: string; 
                   ? t("history.arrival_unconfirmed")
                   : v.aadr?.found
                     ? t("history.arrival_no_carrier")
-                    : t("history.arrival_not_in_aadr")}
+                    : v.aadr?.error
+                      ? t("history.reason.aadr_read_error")
+                      : t("history.arrival_not_in_aadr")}
             </p>
           )}
           {(region === WORLD ? arrivals : others).length > 0 && (

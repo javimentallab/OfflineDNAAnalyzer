@@ -72,6 +72,8 @@ pub struct VariantResult {
     pub genotype: String,
     pub copies: u8,
     pub imputed: bool,
+    /// Not listed in a VCF of differences: taken as the reference, not read.
+    pub assumed_reference: bool,
     pub title: String,
     #[serde(rename = "trait")]
     pub trait_text: String,
@@ -209,7 +211,8 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, aadr: &dyn AncientGen
     }
     // The AADR at those positions.
     let sites: Vec<(u8, u32)> = read.iter().map(|(v, _)| (v.snp.chrom, v.snp.pos37)).collect();
-    let calls = aadr.calls(&sites);
+    // A data set that cannot be read says nothing of any position (not "not in the AADR").
+    let calls = aadr.calls(&sites).ok();
     let samples = aadr.samples();
     let layout = Layout::new(samples);
     // Today: 1000 Genomes sites, and the populations of 1000 Genomes, HGDP and SGDP.
@@ -231,9 +234,10 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, aadr: &dyn AncientGen
             study_reasons.push("imputed".into());
             study_reliability = study_reliability.lower();
         }
-        let a = match &calls[i] {
-            Some(sc) => ancient::frequencies(&layout, samples, sc, v.allele, c.imputed),
-            None => ancient::not_found(c.imputed),
+        let a = match calls.as_ref().map(|c| &c[i]) {
+            Some(Some(sc)) => ancient::frequencies(&layout, samples, sc, v.allele, c.imputed),
+            Some(None) => ancient::not_found(c.imputed),
+            None => ancient::read_failed(c.imputed),
         };
         let today = sources.today(&v.id, kg.as_ref().and_then(|recs| continents(recs, v)));
         out.push(VariantResult {
@@ -249,6 +253,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, aadr: &dyn AncientGen
             genotype: c.genotype.clone(),
             copies,
             imputed: c.imputed,
+            assumed_reference: c.assumed_reference,
             title,
             trait_text,
             history,
