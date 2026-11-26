@@ -15,18 +15,6 @@ import { SectionDataNotice } from "@/components/SeqFile";
 import { sectionData } from "@/lib/coverage";
 import { ShortNote } from "@/components/ShortNote";
 
-/// Progress of the imputation (chromosomes done), while it runs.
-export function useImputeProgress() {
-  const [imputing, setImputing] = React.useState<{ done: number; total: number } | null>(null);
-  React.useEffect(() => {
-    const un = api.onImputeProgress((p) => setImputing(p));
-    return () => {
-      void un.then((f) => f());
-    };
-  }, []);
-  return [imputing, setImputing] as const;
-}
-
 export function SectionHeader({
   title,
   subtitle,

@@ -10,9 +10,6 @@ import { AlsoIn, conditionLabel } from "@/components/ResultCard";
 
 export type GeneTab = "clingen" | "orphanet" | "thousand_genomes" | "gnomad" | "genes";
 
-/// ClinGen evidence levels, each one a sub-tab.
-export const CLINGEN_LEVELS = ["Definitive", "Strong", "Moderate", "Limited", "Disputed", "Refuted", "No Known Disease Relationship"];
-
 /// ClinGen's classes as Fiable / Con dudas / Poco fiable, with the same synonyms as GenCC
 /// (decided by the author, 25-nov: every tab speaks of the same three levels).
 export const CLINGEN_GROUPS: { rel: "good" | "fair" | "poor"; classes: string[] }[] = [

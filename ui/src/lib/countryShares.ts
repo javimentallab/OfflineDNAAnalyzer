@@ -12,8 +12,6 @@ export const SHARE_CLASSES: { from: number; color: string }[] = [
   { from: 0.25, color: "#c4501b" },
   { from: 0.5, color: "#8f3410" },
 ];
-/// Below this share a country with people of reference is left unfilled ("nothing").
-export const SHARE_MIN = SHARE_CLASSES[0].from;
 /// Countries with nobody of reference: a grey veil on the globe, grey on paper.
 export const NO_REFERENCE = "rgba(150, 158, 168, 0.72)";
 export const NO_REFERENCE_PRINT = "#b9bec3";

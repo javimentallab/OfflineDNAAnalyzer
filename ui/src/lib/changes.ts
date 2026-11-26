@@ -186,9 +186,6 @@ function history(r: HistoryReport): Entry[] {
 /// Sections with results by variant or gene, and how to list them.
 const EXTRACT: Record<string, (r: never) => Entry[]> = { health, drugs, traits, polygenic, archaic, history };
 
-/// Sections the comparison covers.
-export const COMPARED_SECTIONS = Object.keys(EXTRACT);
-
 const sameClass = (a: ChangeClass, b: ChangeClass) =>
   a.reliability === b.reliability && a.category === b.category && (a.stars ?? null) === (b.stars ?? null) && (a.level ?? null) === (b.level ?? null) && (a.value ?? null) === (b.value ?? null);
 

@@ -170,7 +170,7 @@ export default function FamilyPage() {
                   </Tip>{" "}
                   <span className="text-muted-foreground">({u.version})</span>
                   {": "}
-                  {t(`family.base_role.${baseFamily(u.id)}`, { defaultValue: t(`base_role.${baseFamily(u.id)}`) })}
+                  {t(`base_role.${baseFamily(u.id)}`)}
                 </p>
               ))}
               <p>{t("family.own_methods")}</p>
