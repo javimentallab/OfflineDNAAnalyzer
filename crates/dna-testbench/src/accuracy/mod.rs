@@ -13,6 +13,8 @@
 pub mod ancestry;
 pub mod ancient;
 pub mod archaic;
+pub mod files;
+pub mod getrm;
 pub mod haplo;
 
 use crate::{paths, prepare, tabix};
