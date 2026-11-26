@@ -73,6 +73,10 @@ pub fn place(g: &Genome, store: &Store) -> Placed {
             .collect();
         (m, true)
     };
+    // The pseudo-autosomal regions of the X are inherited as autosomes, from both parents: not
+    // as the X (a son's X from his mother only).
+    let build = if on_grch37 { Build::GRCh37 } else { g.build };
+    markers.retain(|m| m.chrom != 23 || !dna_core::sex::in_par(build, m.pos));
     markers.sort_by_key(|m| (m.chrom, m.pos));
     markers.dedup_by_key(|m| (m.chrom, m.pos));
     Placed { markers, on_grch37, assumed: 0 }

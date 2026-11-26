@@ -233,7 +233,10 @@ pub fn phase(you: &Placed, father: Option<&Aligned>, mother: Option<&Aligned>, y
             continue;
         }
         let x = c == 23;
-        let male = x && (you_male || you.markers[i..j].iter().all(|m| m.haploid || m.a == m.b));
+        // Of unknown sex, one X: heterozygous calls below 1 % (reading errors), as the sex of
+        // the file (`dna_core::sex`); a single one does not make a daughter.
+        let het_x = you.markers[i..j].iter().filter(|m| !m.haploid && m.a != m.b).count();
+        let male = x && (you_male || (het_x as f64) < 0.01 * (j - i) as f64);
         let (mut compared, mut het, mut phased, mut bad) = (0u32, 0u32, 0u32, 0u32);
         let (mut first, mut last) = (None, None);
         for k in i..j {
@@ -587,5 +590,12 @@ mod tests {
         let r = phase(&you, None, Some(&m), true, &GeneticMap::approximate());
         assert_eq!(r.report.chroms[0].inconsistent, 1);
         assert!(r.report.chroms[0].reasons.contains(&PhaseReason::MaleX));
+        // Sex unknown: one heterozygous call among 200 (an error) is still one X.
+        let mut markers: Vec<Marker> = (1..=200).map(|p| Marker { chrom: 23, pos: p * 10_000, a: 0, b: 0, haploid: false }).collect();
+        markers[100].b = 2;
+        let you = Placed { markers, on_grch37: true, assumed: 0 };
+        let m = Aligned { at: (1..=200).map(|p| Some(Marker { chrom: 23, pos: p * 10_000, a: 0, b: 0, haploid: false })).collect(), shared: 200, discordant: 0 };
+        let r = phase(&you, None, Some(&m), false, &GeneticMap::approximate());
+        assert!(r.report.chroms[0].reasons.contains(&PhaseReason::MaleX), "{:?}", r.report.chroms[0].reasons);
     }
 }

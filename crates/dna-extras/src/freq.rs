@@ -6,6 +6,9 @@ use std::collections::HashMap;
 pub struct Freqs {
     /// (chrom, pos) -> (ref, alt, frequency of alt).
     map: HashMap<(u8, u32), (u8, u8, f32)>,
+    /// Positions with more than one alternative in 1000 Genomes (only the commonest is kept):
+    /// there another base is one of the others, not the kept one on the other strand.
+    several: std::collections::HashSet<(u8, u32)>,
 }
 
 impl Freqs {
@@ -14,18 +17,22 @@ impl Freqs {
     pub fn load(store: &Store, wanted: &[(u8, u32)]) -> Option<Freqs> {
         let t = store.table("thousand_genomes").ok().flatten()?;
         let mut map = HashMap::new();
+        let mut several = std::collections::HashSet::new();
         for r in t.lookup(wanted).ok()? {
             let af = r.values.first().copied().unwrap_or(f32::NAN);
             if !af.is_finite() {
                 continue;
             }
             // Several alternatives at one position: keep the most common one.
+            if map.contains_key(&(r.chrom, r.pos)) {
+                several.insert((r.chrom, r.pos));
+            }
             let e = map.entry((r.chrom, r.pos)).or_insert((r.reference, r.alt, af));
             if af > e.2 {
                 *e = (r.reference, r.alt, af);
             }
         }
-        Some(Freqs { map })
+        Some(Freqs { map, several })
     }
 
     /// Frequency of this allele (base code) at the position, on either strand when that
@@ -38,7 +45,7 @@ impl Freqs {
         if allele == r {
             return Some(1.0 - af);
         }
-        if 3 - r != a {
+        if 3 - r != a && !self.several.contains(&(chrom, pos)) {
             let c = 3 - allele;
             if c == a {
                 return Some(af);
@@ -97,11 +104,30 @@ impl Freqs {
                 pending = Some((c, p, r, a, af));
             }
         }
-        Some((sites, Freqs { map }))
+        Some((sites, Freqs { map, several: Default::default() }))
     }
 
     #[cfg(test)]
     pub fn from_map(map: HashMap<(u8, u32), (u8, u8, f32)>) -> Freqs {
-        Freqs { map }
+        Freqs { map, several: Default::default() }
+    }
+
+    #[cfg(test)]
+    pub fn with_several(mut self, at: (u8, u32)) -> Freqs {
+        self.several.insert(at);
+        self
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    /// A/G kept at a position that also has A/C: C is the other alternative, not G on the
+    /// other strand.
+    #[test]
+    fn no_strand_turn_where_there_are_several_alternatives() {
+        let f = super::Freqs::from_map(std::collections::HashMap::from([((1, 10), (0, 2, 0.3)), ((1, 20), (0, 2, 0.3))])).with_several((1, 10));
+        assert_eq!(f.allele(1, 10, 1), None);
+        assert_eq!(f.allele(1, 20, 1), Some(0.3));
+        assert_eq!(f.allele(1, 10, 2), Some(0.3));
     }
 }
