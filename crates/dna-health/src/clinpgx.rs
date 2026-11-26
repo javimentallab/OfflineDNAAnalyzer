@@ -39,7 +39,9 @@ pub struct ClinPgxFinding {
     pub texts: Vec<AlleleText>,
     pub url: String,
     pub population: Option<String>,
-    pub reliability: Reliability,
+    /// El nivel de evidencia de ClinPGx como nivel (`level_reliability`), bajado por la lectura;
+    /// `None` si ClinPGx no da uno de sus niveles.
+    pub reliability: Option<Reliability>,
     /// The database's own level, only when the reading of your file lowered it (the card
     /// warns that the result is less reliable because the file cannot be read well).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -112,11 +114,16 @@ fn sorted(s: &str) -> String {
     v.into_iter().collect()
 }
 
-fn level_reliability(level: &str) -> Reliability {
-    match level {
-        "1A" | "1B" => Reliability::Good,
-        "2A" | "2B" => Reliability::Fair,
-        _ => Reliability::Poor,
+/// El nivel de evidencia de ClinPGx (de 1A a 4) como nivel: 1A y 1B, Fiable; 2A y 2B, Con
+/// dudas; 3 (un solo estudio o resultados que no concuerdan) y 4 (casos aislados o pruebas de
+/// laboratorio), Poco fiable. Otro valor no es un nivel de ClinPGx: sin nivel (antes iba a
+/// Poco fiable sin que lo dijera la base).
+fn level_reliability(level: &str) -> Option<Reliability> {
+    match level.trim() {
+        "1A" | "1B" => Some(Reliability::Good),
+        "2A" | "2B" => Some(Reliability::Fair),
+        "3" | "4" => Some(Reliability::Poor),
+        _ => None,
     }
 }
 
@@ -178,7 +185,8 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Cli
         let Some(list) = rows.get(&id) else { continue };
         let mut matched: Vec<AlleleText> = vec![];
         let genotype: String;
-        let mut reliability = level_reliability(&level);
+        // Lo que vale la lectura de tu fichero: solo baja el nivel de ClinPGx.
+        let mut reading = Reliability::Good;
         let mut imputed = false;
         if let Some(rs) = dna_core::parse_rsid(&variant) {
             // Single-letter genotypes only.
@@ -234,15 +242,17 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Cli
                 continue;
             }
             genotype = call.diplotype.clone().unwrap_or_default();
-            reliability = worse(reliability, call.reliability);
+            reading = worse(reading, call.reading);
         } else {
             continue;
         }
         if imputed {
-            reliability = Reliability::Poor;
+            reading = Reliability::Poor;
         }
         let split = |s: &str| s.split(';').map(|x| x.trim()).filter(|x| !x.is_empty()).map(|x| tr_word(&trs, x)).collect::<Vec<_>>();
-        let source_level = Some(level_reliability(&level)).filter(|s| *s != reliability);
+        let source = level_reliability(&level);
+        let reliability = source.map(|s| worse(s, reading));
+        let source_level = source.filter(|s| Some(*s) != reliability);
         out.push(ClinPgxFinding {
             id,
             gene,

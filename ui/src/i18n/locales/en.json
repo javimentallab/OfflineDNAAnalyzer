@@ -997,7 +997,7 @@
     },
     "star_alleles": {
       "title": "Star alleles and diplotype",
-      "body": "In the genes involved in medicines, each known version of the gene has a name with an asterisk: *1, *2, *17… *1 is usually the normal one. Each version is defined by one or more specific variants.\n\nAs you have two copies of each gene, you have two versions: that pair is your diplotype. A chip reads only some of the positions that define the versions; if one is missing, the diplotype may not be exact.",
+      "body": "In the genes involved in medicines, each known version of the gene has a name with an asterisk: *1, *2, *17… *1 is usually the normal one. Each version is defined by one or more specific variants.\n\nAs you have two copies of each gene, you have two versions: that pair is your diplotype. A chip reads only some of the positions that define the versions; if one is missing, the diplotype may not be exact.\n\nThe level of each gene is the one CPIC gives to the evidence for the function of your two alleles (the lower of the two): definitive or strong, Reliable; moderate, Some doubt; limited, inadequate or none, Unreliable. When CPIC does not give it for one of the two (as with the reference allele of some genes, such as CYP2C9 or DPYD, and with all those of UGT1A1 and CYP3A5), the gene has no level. When your file does not read the gene well, the level goes down and the card warns about it.",
       "example": "“Diplotype *1/*2” on a CYP2C9 card: one normal copy and one with decreased function."
     },
     "metabolizer": {
@@ -1551,7 +1551,8 @@
       "clinpgx": {
         "good": "Levels 1A and 1B: in clinical guidelines or well studied.",
         "fair": "Levels 2A and 2B, or 1A and 1B with a doubtful reading of the gene.",
-        "poor": "Levels 3 and 4, readings that need a clinical test, or what was deduced."
+        "poor": "Levels 3 and 4, readings that need a clinical test, or what was deduced.",
+        "none": "Annotations without one of ClinPGx's levels (1A to 4): ClinPGx does not rate them."
       },
       "polygenic": {
         "good": "Your file reads the score well and it was built with people of your ancestry.",
@@ -1878,6 +1879,9 @@
     "cpic_genes": "CPIC genes in your file",
     "no_recommendation_for_result": "no CPIC recommendation for this result",
     "how_read": "how it was read",
+    "allele_evidence": "CPIC evidence: {{level}}",
+    "gene_level": "Level of this gene: {{level}} (the strength of the evidence with which CPIC gives your two alleles their function, the lower of the two).",
+    "gene_level_none": "This gene has no level: CPIC does not give the strength of the evidence for the function of one of your two alleles.",
     "alternatives": "If both variants were on the same copy of the gene, the result would be: {{list}}.",
     "reference_allele": "Reference",
     "strength_tag": "{{strength}} recommendation",
@@ -1993,6 +1997,14 @@
     "normal risk of aminoglycoside-induced hearing loss": "Normal risk of aminoglycoside-induced hearing loss",
     "increased risk of aminoglycoside-induced hearing loss": "Increased risk of aminoglycoside-induced hearing loss",
     "uncertain risk of aminoglycoside-induced hearing loss": "Uncertain risk of aminoglycoside-induced hearing loss"
+  },
+  "cpic_evidence": {
+    "definitive": "definitive",
+    "strong": "strong",
+    "moderate": "moderate",
+    "limited": "limited",
+    "inadequate": "inadequate",
+    "no_evidence": "none"
   },
   "allele_function": {
     "Normal function": "Normal function",

@@ -997,7 +997,7 @@
     },
     "star_alleles": {
       "title": "Alelos estrella y diplotipo",
-      "body": "En los genes de los fármacos, cada versión conocida del gen tiene un nombre con un asterisco: *1, *2, *17… La *1 suele ser la normal. Cada versión se define por una o varias variantes concretas.\n\nComo tienes dos copias de cada gen, tienes dos versiones: esa pareja es tu diplotipo. Un chip lee solo algunas de las posiciones que definen las versiones; si falta alguna, el diplotipo puede no ser exacto.",
+      "body": "En los genes de los fármacos, cada versión conocida del gen tiene un nombre con un asterisco: *1, *2, *17… La *1 suele ser la normal. Cada versión se define por una o varias variantes concretas.\n\nComo tienes dos copias de cada gen, tienes dos versiones: esa pareja es tu diplotipo. Un chip lee solo algunas de las posiciones que definen las versiones; si falta alguna, el diplotipo puede no ser exacto.\n\nEl nivel de cada gen es el que da CPIC a la evidencia de la función de tus dos alelos (la más baja de las dos): definitiva o fuerte, Fiable; moderada, Con dudas; limitada, insuficiente o ninguna, Poco fiable. Si CPIC no la da para alguno de los dos (pasa con el alelo de referencia de algunos genes, como CYP2C9 o DPYD, y con todos los de UGT1A1 y CYP3A5), el gen va sin nivel. Si tu fichero no lee bien el gen, el nivel baja y se avisa.",
       "example": "«Diplotipo *1/*2» en una tarjeta de CYP2C9: una copia normal y otra de función disminuida."
     },
     "metabolizer": {
@@ -1551,7 +1551,8 @@
       "clinpgx": {
         "good": "Niveles 1A y 1B: lo que recogen las guías o está muy estudiado.",
         "fair": "Niveles 2A y 2B, o 1A y 1B con una lectura dudosa del gen.",
-        "poor": "Niveles 3 y 4, lecturas que piden una prueba clínica o lo deducido."
+        "poor": "Niveles 3 y 4, lecturas que piden una prueba clínica o lo deducido.",
+        "none": "Anotaciones sin uno de los niveles de ClinPGx (de 1A a 4): ClinPGx no las clasifica."
       },
       "polygenic": {
         "good": "Tu fichero lee bien la puntuación y se desarrolló con personas de tu ascendencia.",
@@ -1878,6 +1879,9 @@
     "cpic_genes": "Genes de CPIC en tu fichero",
     "no_recommendation_for_result": "sin recomendación de CPIC para este resultado",
     "how_read": "cómo se ha leído",
+    "allele_evidence": "evidencia de CPIC: {{level}}",
+    "gene_level": "Nivel de este gen: {{level}} (la fuerza de la evidencia con la que CPIC da su función a tus dos alelos, la más baja de las dos).",
+    "gene_level_none": "Este gen no tiene nivel: CPIC no da la fuerza de la evidencia de la función de alguno de tus dos alelos.",
     "alternatives": "Si las dos variantes estuvieran en la misma copia del gen, el resultado sería: {{list}}.",
     "reference_allele": "Referencia",
     "strength_tag": "Recomendación {{strength}}",
@@ -1993,6 +1997,14 @@
     "normal risk of aminoglycoside-induced hearing loss": "Riesgo normal de sordera por aminoglucósidos",
     "increased risk of aminoglycoside-induced hearing loss": "Riesgo aumentado de sordera por aminoglucósidos",
     "uncertain risk of aminoglycoside-induced hearing loss": "Riesgo incierto de sordera por aminoglucósidos"
+  },
+  "cpic_evidence": {
+    "definitive": "definitiva",
+    "strong": "fuerte",
+    "moderate": "moderada",
+    "limited": "limitada",
+    "inadequate": "insuficiente",
+    "no_evidence": "ninguna"
   },
   "allele_function": {
     "Normal function": "Función normal",

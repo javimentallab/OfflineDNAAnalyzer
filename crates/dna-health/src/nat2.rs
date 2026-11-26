@@ -214,7 +214,9 @@ pub(crate) fn call(
         phenotype: None,
         activity_score: None,
         consultation: None,
-        reliability: Reliability::Poor,
+        reliability: None,
+        source_level: None,
+        reading: Reliability::Poor,
         notes,
         positions_read,
         positions_total,
@@ -240,7 +242,7 @@ pub(crate) fn call(
         .map(|(a, b)| {
             let (na, fa, pa) = name_haplotype(a, read_mask, &table);
             let (nb, fb, pb) = name_haplotype(b, read_mask, &table);
-            ([CalledAllele { name: na, function: fa, activity: None, also: vec![] }, CalledAllele { name: nb, function: fb, activity: None, also: vec![] }], pa * pb)
+            ([CalledAllele { name: na, function: fa, activity: None, also: vec![], evidence: None }, CalledAllele { name: nb, function: fb, activity: None, also: vec![], evidence: None }], pa * pb)
         })
         .collect();
     pairs.sort_by(|x, y| y.1.total_cmp(&x.1).then_with(|| (&x.0[0].name, &x.0[1].name).cmp(&(&y.0[0].name, &y.0[1].name))));
@@ -259,17 +261,17 @@ pub(crate) fn call(
     // The two most common variants (341 and 590) decide most readings; without one of them
     // the result is not to be trusted. The rarer two only leave a doubt.
     let unread_functional = |i: usize| read.copies[i].is_none();
-    let mut reliability = Reliability::Good;
+    let mut reading = Reliability::Good;
     if (0..4).any(unread_functional) {
         notes.push(CallNote::MissingPositions);
-        reliability = if unread_functional(1) || unread_functional(2) { Reliability::Poor } else { Reliability::Fair };
+        reading = if unread_functional(1) || unread_functional(2) { Reliability::Poor } else { Reliability::Fair };
     }
     if !alternatives.is_empty() {
         notes.push(CallNote::PhaseAmbiguous);
-        reliability = worse(reliability, Reliability::Fair);
+        reading = worse(reading, Reliability::Fair);
     }
     if pheno.is_none() || pheno.as_deref() == Some("Indeterminate") || read.imputed {
-        reliability = Reliability::Poor;
+        reading = Reliability::Poor;
     }
     GeneCall {
         gene: "NAT2".to_string(),
@@ -278,7 +280,10 @@ pub(crate) fn call(
         phenotype: pheno.clone(),
         activity_score: None,
         consultation,
-        reliability,
+        // El nivel lo pone `cpic::analyse_with` con la fuerza de evidencia de CPIC.
+        reliability: None,
+        source_level: None,
+        reading,
         notes,
         positions_read,
         positions_total,
@@ -380,24 +385,24 @@ mod tests {
         let c = run(&f, &body(["GG", "TT", "GG", "GG", "GG"]));
         assert_eq!(c.diplotype.as_deref(), Some("*1/*1"));
         assert_eq!(c.phenotype.as_deref(), Some("Rapid Metabolizer"));
-        assert_eq!(c.reliability, Reliability::Good);
+        assert_eq!(c.reading, Reliability::Good);
         assert!(c.alternatives.is_empty());
         // 341 CC and 590 GG, 803 AA: *16/*16 (slow, both copies).
         let c = run(&f, &body(["GG", "CC", "GG", "GG", "AA"]));
         assert_eq!(c.diplotype.as_deref(), Some("*16/*16"));
         assert_eq!(c.phenotype.as_deref(), Some("Poor Metabolizer"));
-        assert_eq!(c.reliability, Reliability::Good);
+        assert_eq!(c.reading, Reliability::Good);
         // One decreased variant on its own: intermediate, no doubt about the phenotype
         // even though 803 could be on either copy.
         let c = run(&f, &body(["GG", "TC", "GG", "GG", "AG"]));
         assert_eq!(c.phenotype.as_deref(), Some("Intermediate Metabolizer"));
-        assert_eq!(c.reliability, Reliability::Good);
+        assert_eq!(c.reading, Reliability::Good);
         assert!(c.alternatives.is_empty());
         assert_eq!(c.diplotype.as_deref(), Some("*4/*5"));
         // A homozygous decreased variant fixes both copies: the other het site cannot change it.
         let c = run(&f, &body(["GG", "CC", "GA", "GG", "AG"]));
         assert_eq!(c.phenotype.as_deref(), Some("Poor Metabolizer"));
-        assert_eq!(c.reliability, Reliability::Good);
+        assert_eq!(c.reading, Reliability::Good);
     }
 
     #[test]
@@ -408,7 +413,7 @@ mod tests {
         assert_eq!(c.diplotype.as_deref(), Some("*5/*6"));
         assert_eq!(c.phenotype.as_deref(), Some("Poor Metabolizer"));
         assert_eq!(c.alternatives, vec!["Intermediate Metabolizer"]);
-        assert_eq!(c.reliability, Reliability::Fair);
+        assert_eq!(c.reading, Reliability::Fair);
         assert!(c.notes.contains(&CallNote::PhaseAmbiguous));
     }
 
@@ -418,11 +423,11 @@ mod tests {
         // Without 341 (the commonest slow variant) the reading is poor.
         let b: String = PANEL.iter().zip(["GG", "TT", "GG", "GG", "GG"]).enumerate().filter(|(i, _)| *i != 1).map(|(_, (s, g))| line(s.rs, s.pos, g)).collect();
         let c = run(&f, &b);
-        assert_eq!(c.reliability, Reliability::Poor);
+        assert_eq!(c.reading, Reliability::Poor);
         assert_eq!(c.missing, vec!["rs1801280"]);
         // Without 857 only a doubt.
         let b: String = PANEL.iter().zip(["GG", "TC", "GG", "GG", "AG"]).enumerate().filter(|(i, _)| *i != 3).map(|(_, (s, g))| line(s.rs, s.pos, g)).collect();
-        assert_eq!(run(&f, &b).reliability, Reliability::Fair);
+        assert_eq!(run(&f, &b).reading, Reliability::Fair);
         // Nothing read.
         let c = run(&f, "rs1\t1\t10\tAA\n");
         assert_eq!(c.diplotype, None);

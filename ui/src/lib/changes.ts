@@ -121,7 +121,7 @@ function drugs(r: DrugsReport): Entry[] {
       key: `cpic:${c.gene}`,
       title: c.gene,
       detail: c.diplotype,
-      cls: { reliability: c.reliability, value: c.phenotype ?? c.diplotype ?? undefined, valueKey: c.phenotype ? `cpic_pheno.${c.phenotype}` : undefined },
+      cls: { reliability: c.reliability ?? undefined, value: c.phenotype ?? c.diplotype ?? undefined, valueKey: c.phenotype ? `cpic_pheno.${c.phenotype}` : undefined },
     });
   for (const d of arr(r.cpic?.recommendations))
     out.push({
@@ -132,7 +132,7 @@ function drugs(r: DrugsReport): Entry[] {
       cls: { reliability: d.reliability ?? undefined, level: d.classification, levelKind: "strength" },
     });
   for (const f of arr(r.clinpgx?.findings))
-    out.push({ base: "ClinPGx", key: `clinpgx:${f.id}`, title: `${f.gene} · ${f.variant}`, detail: arr(f.drugs).join(", ") || null, cls: { reliability: f.reliability, level: f.level, levelKind: "evidence" } });
+    out.push({ base: "ClinPGx", key: `clinpgx:${f.id}`, title: `${f.gene} · ${f.variant}`, detail: arr(f.drugs).join(", ") || null, cls: { reliability: f.reliability ?? undefined, level: f.level, levelKind: "evidence" } });
   for (const f of arr(r.dpwg?.findings))
     out.push({ base: "DPWG", key: `dpwg:${f.guideline}:${f.gene}:${f.drug}`, title: cap(f.drug), detail: f.gene, cls: { reliability: f.reliability ?? undefined, value: f.phenotype ?? f.yours, valueKey: f.phenotype ? `cpic_pheno.${f.phenotype}` : undefined } });
   for (const f of arr(r.fda?.findings))
