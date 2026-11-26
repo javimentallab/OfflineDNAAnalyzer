@@ -373,6 +373,7 @@ def ancient_near():
         t.add((r["positions"], "su grupo"), g0["level"], same)
         t.add((r["positions"], "su grupo, entre los 5 primeros"), g0["level"], r["own_rank"] is not None and r["own_rank"] <= 5)
         t.add((r["positions"], "mismo periodo y región"), g0["level"], close)
+        t.add((r["positions"], "misma región (cualquier periodo)"), g0["level"], same or g0["region"] == r["region"])
         t.add((r["positions"], "misma cultura"), g0["level"], cultural)
         p0 = r["top_people"][0]
         t.add((r["positions"], "persona más cercana de su grupo"), g0["level"], p0["group"] == own)
@@ -388,6 +389,9 @@ def ancient_near():
             g0 = r["top_groups"][0]
             by_period[r["period"]][0] += 1
             by_period[r["period"]][1] += g0["group"] == r["group"] or (g0["period"] == r["period"] and g0["region"] == r["region"])
+    ranks = sorted(r["own_rank"] or 10**6 for r in rows if r["positions"] == "chip")
+    say(f"Puesto de su propio grupo (chip), entre {num(rows[0]['groups'])} grupos: mediana {ranks[len(ranks) // 2]}, el 75 % en el puesto {ranks[3 * len(ranks) // 4]} o antes.")
+    say()
     say("Por periodo (chip, mismo periodo y región): " + "; ".join(f"{p} {pct(h, n)} ({h}/{n})" for p, (n, h) in sorted(by_period.items())))
     say()
 
@@ -407,6 +411,7 @@ def ancient_peoples():
     t = Tally()
     cand = collections.Counter()
     errors = collections.Counter()
+    empty = collections.Counter()
     for r in rows:
         key = r["people"]
         for scope, fit_key, cond in [("época", "era_fit", True), ("todas las épocas", "all", r["in_all_eras"])]:
@@ -414,6 +419,8 @@ def ancient_peoples():
                 continue
             for zone in ["world", "area"]:
                 f = r[fit_key][zone]
+                if f and not f["parts"]:
+                    empty[(r["positions"], scope, zone)] += 1
                 if not f or not f["parts"]:
                     continue
                 listed = key in (f["candidates"] if zone == "area" else f["pool"])
@@ -430,6 +437,8 @@ def ancient_peoples():
                 if top[0] != key:
                     errors[(scope, zone, key, top[0])] += 1
     table("¿Su pueblo es la mayor parte de la mezcla? (nivel: el del ajuste)", t, lambda k: f"{k[0]}, {k[1]}, {k[2]}: {k[3]}", "Posiciones, mezcla, zona: acierto")
+    say("Sin resultado (muy pocas posiciones en común): " + "; ".join(f"{k[0]}, {k[1]}, {k[2]}: {v}" for k, v in sorted(empty.items())) + ".")
+    say()
     say("Su pueblo entre los candidatos (zona: lista de la zona; mundial: los 77 pueblos y, entre paréntesis, los 16 preseleccionados):")
     say()
     seen = sorted({k[:3] for k in cand})
@@ -532,6 +541,78 @@ def ancient_kg():
     say()
 
 
+def formats():
+    """Los 12 ficheros del banco en cada formato (`dna-testbench run`, carpeta out/): ¿da cada
+    formato lo mismo que el 23andMe en Haplogrupos, Neandertal y Poblaciones antiguas?"""
+    d = os.path.join(BENCH, "out")
+    if not os.path.isdir(d):
+        return
+    vals = collections.defaultdict(dict)
+    for f in os.listdir(d):
+        if not f.endswith(".json") or ".imp." in f:
+            continue
+        with open(os.path.join(d, f), encoding="utf8") as fh:
+            r = json.load(fh)
+        v = {}
+        for sec in r.get("sections", []):
+            rep = sec.get("report")
+            if not rep:
+                continue
+            if sec["section"] == "haplogroups":
+                v["Y"] = rep["y"]["haplogroup"] or rep["y"]["status"]
+                v["mt"] = rep["mt"]["haplogroup"] or rep["mt"]["status"]
+            elif sec["section"] == "archaic":
+                for e in rep["estimates"]:
+                    v[e["class"]] = round(e["percent"], 2)
+            elif sec["section"] == "ancient":
+                pw = (rep.get("peoples") or {}).get("world")
+                if pw and pw["parts"]:
+                    v["pueblos (mundial)"] = max(pw["parts"], key=lambda p: p["share"])["key"]
+                for e in (rep.get("peoples") or {}).get("by_period", []):
+                    w = e.get("world")
+                    if w and w["parts"]:
+                        v[f"pueblos ({e['period']})"] = max(w["parts"], key=lambda p: p["share"])["key"]
+                eu = next((m for m in rep["models"] if m["id"] == "europe" and m["parts"]), None)
+                if eu:
+                    v["estepa (Europa)"] = round(next((p["share"] for p in eu["parts"] if p["key"] == "steppe"), 0), 2)
+        vals[r["sample"]][r["format"]] = v
+    if not vals:
+        return
+    say("## Formatos de fichero (12 personas del banco)")
+    say()
+    same = collections.Counter()
+    tot = collections.Counter()
+    diffs = []
+    for sample, by in vals.items():
+        base = by.get("23andme", {})
+        for fmt, v in by.items():
+            if fmt == "23andme":
+                continue
+            for k, x in v.items():
+                if k not in base:
+                    continue
+                tot[(fmt, k)] += 1
+                same[(fmt, k)] += x == base[k]
+                if x != base[k]:
+                    diffs.append(f"{sample} {fmt} {k}: {base[k]} → {x}")
+            for k in base:
+                if k not in v:
+                    tot[(fmt, k)] += 1
+                    diffs.append(f"{sample} {fmt} {k}: {base[k]} → sin resultado")
+    keys = sorted({k for _, k in tot})
+    fmts = sorted({f for f, _ in tot})
+    say("| Formato | " + " | ".join(keys) + " |")
+    say("|---|" + "---|" * len(keys))
+    for f in fmts:
+        say(f"| {f} | " + " | ".join(f"{same[(f, k)]}/{tot[(f, k)]}" if tot[(f, k)] else "—" for k in keys) + " |")
+    say()
+    say("Cada casilla: personas con el mismo resultado que con el 23andMe / personas. Diferencias:")
+    say()
+    for x in diffs[:40]:
+        say(f"- {x}")
+    say()
+
+
 if __name__ == "__main__":
     ancestry()
     ancient_near()
@@ -539,6 +620,7 @@ if __name__ == "__main__":
     ancient_kg()
     archaic()
     haplo()
+    formats()
     text = "\n".join(out_md) + "\n"
     with open(os.path.join(ACC, "resumen.md"), "w", encoding="utf8", newline="\n") as f:
         f.write(text)

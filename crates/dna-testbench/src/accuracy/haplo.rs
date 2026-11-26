@@ -99,10 +99,14 @@ pub fn run(store: &Store, args: &[String]) -> std::io::Result<()> {
     }
 }
 
-/// `accuracy haplo kg [--per-pop 20] [--seed 1]`: `per-pop` personas de cada población (Y de
-/// los hombres, mt de todas).
+/// `accuracy haplo kg [--per-pop 20] [--full-per-pop 2] [--seed 1]`: `per-pop` personas de cada
+/// población (Y de los hombres, mt de todas); el Y con todo el VCF, solo los `full-per-pop`
+/// primeros hombres de cada población (unos 28 s cada uno: el apartado busca en YBrowse cada
+/// una de sus 60.000 posiciones).
 fn kg(store: &Store, args: &[String]) -> std::io::Result<()> {
     let per_pop = opt_num(args, "--per-pop", 20);
+    let full_per_pop = opt_num(args, "--full-per-pop", 2);
+    let mut full_done: HashMap<String, usize> = HashMap::new();
     let seed = opt_num(args, "--seed", 1) as u64;
     let list = super::pick(&kg_list()?, per_pop, seed, &std::collections::HashSet::new());
     let trees = Trees::load(store);
@@ -179,8 +183,13 @@ fn kg(store: &Store, args: &[String]) -> std::io::Result<()> {
         };
         let mut row = json!({"case": p.sample, "sample": p.sample, "pop": p.pop, "super_pop": p.super_pop, "male": male, "y_truth": e.y_node, "y_isogg": e.y_isogg, "y_major": e.y_major, "mt_truth": e.mt_full});
         let t0 = std::time::Instant::now();
-        for (label, yv) in [("chip", if male { y_var(&|pos| chip_y.contains(&pos)) } else { Vec::new() }), ("full", if male { y_var(&|_| true) } else { Vec::new() })] {
-            if label == "full" && !male {
+        let full = male && {
+            let n = full_done.entry(p.pop.clone()).or_default();
+            *n += 1;
+            *n <= full_per_pop
+        };
+        for (label, yv) in [("chip", if male { y_var(&|pos| chip_y.contains(&pos)) } else { Vec::new() }), ("full", if full { y_var(&|_| true) } else { Vec::new() })] {
+            if label == "full" && !full {
                 continue;
             }
             let mut variants = yv;
