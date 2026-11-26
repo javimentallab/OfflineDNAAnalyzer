@@ -89,7 +89,7 @@ describe("compareReports", () => {
           recommendations: [{ drug: "clopidogrel", genes: ["CYP2C19"], population: "general", classification, reliability: "good" }],
         },
         clinpgx: { installed: true, total: 1, findings: [{ id: "x1", gene: "CYP2C19", variant: "rs4244285", drugs: ["clopidogrel"], level, reliability: "good" }] },
-        dpwg: { installed: false, findings: [], no_change: [], unreadable: [] },
+        dpwg: { installed: false, findings: [], no_change: [], unreadable: [], not_read: [] },
       }) as unknown as DrugsReport;
     const c = compareReports("drugs", drugs("Normal Metabolizer", "Strong", "1A"), drugs("Intermediate Metabolizer", "Moderate", "1B"))!;
     expect(c.changed.map((x) => x.base).sort()).toEqual(["CPIC", "CPIC", "ClinPGx"]);

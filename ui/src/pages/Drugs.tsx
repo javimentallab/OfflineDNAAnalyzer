@@ -270,6 +270,7 @@ export default function DrugsPage() {
                 </p>
               )}
               {drugs.dpwg.installed && drugs.dpwg.unreadable.length > 0 && <p>{t("drugs.dpwg_unreadable", { genes: drugs.dpwg.unreadable.join(", ") })}</p>}
+              {drugs.dpwg.installed && drugs.dpwg.not_read.length > 0 && <p>{t("drugs.dpwg_not_read", { genes: drugs.dpwg.not_read.join(", ") })}</p>}
               <FdaCoverage fda={drugs.fda} />
               <ReadsCoverage reads={drugs.from_reads} />
               {drugs.clinpgx.installed && (

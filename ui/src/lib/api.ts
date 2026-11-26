@@ -459,6 +459,7 @@ export interface GeneCall {
     | "repeat_not_read"
     | "absent_as_reference"
     | "variants_only"
+    | "imputed"
   )[];
   positions_read: number;
   positions_total: number;
@@ -569,7 +570,7 @@ export interface DrugsReport {
   cpic: { calls: GeneCall[]; recommendations: DrugRecommendation[] };
   cpic_installed: boolean;
   clinpgx: { installed: boolean; findings: ClinPgxFinding[]; total: number };
-  dpwg: { installed: boolean; findings: DpwgFinding[]; no_change: string[]; unreadable: string[] };
+  dpwg: { installed: boolean; findings: DpwgFinding[]; no_change: string[]; unreadable: string[]; not_read: string[] };
   /** Missing in reports saved before the FDA table was added. */
   fda?: FdaResult;
   /** Missing for a chip, a VCF and reports saved before CYP2D6 and HLA were read from the reads. */

@@ -52,6 +52,10 @@ pub struct DpwgResult {
     pub no_change: Vec<String>,
     /// Genes in DPWG guidelines that a chip cannot read (CYP2D6, HLA…).
     pub unreadable: Vec<String>,
+    /// Genes of the guidelines that could not be read from your file (positions missing, a
+    /// genotype not read, an indeterminate phenotype): their medicines are neither findings
+    /// nor "no change".
+    pub not_read: Vec<String>,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -155,6 +159,17 @@ fn translations(lang: &str) -> HashMap<String, &'static str> {
     map
 }
 
+/// Whether a genotype read (plus strand) is the one a row asks for, on either strand: a chip
+/// may give the other one. A/T and C/G pairs are the same on both strands: only as read.
+fn same_genotype(mine: &str, want: &str) -> bool {
+    if sorted(mine) == sorted(want) {
+        return true;
+    }
+    let comp = |s: &str| -> String { s.bytes().map(|b| dna_core::code::complement_byte(b) as char).collect() };
+    let palindromic = |s: &str| s.bytes().any(|b| s.bytes().any(|c| dna_core::code::complement_byte(b) == c));
+    !palindromic(want) && !palindromic(mine) && sorted(&comp(mine)) == sorted(want)
+}
+
 fn tr(map: &HashMap<String, &'static str>, s: &str) -> String {
     let s: String = s.split_whitespace().collect::<Vec<_>>().join(" ");
     map.get(&s).map(|x| x.to_string()).unwrap_or(s)
@@ -163,7 +178,6 @@ fn tr(map: &HashMap<String, &'static str>, s: &str) -> String {
 pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> DpwgResult {
     let Some(c) = store.open("dpwg").ok().flatten() else { return DpwgResult::default() };
     let trs = translations(lang);
-    let by_gene: HashMap<&str, &GeneCall> = calls.iter().map(|c| (c.gene.as_str(), c)).collect();
     let sites = RsidSites::new(store, g.build);
     let guidelines: Vec<(String, String, String, String)> = c
         .prepare("SELECT id, url, genes, drugs FROM guideline")
@@ -185,23 +199,37 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
                 rows.entry(id).or_default().push(row);
             }
         }
+    compare(g, &sites, &trs, calls, guidelines, &rows)
+}
+
+/// The guidelines (id, url, genes, medicines) and their rows against your file and the gene
+/// readings of CPIC.
+fn compare(g: &Genome, sites: &RsidSites, trs: &HashMap<String, &'static str>, calls: &[GeneCall], guidelines: Vec<(String, String, String, String)>, rows: &HashMap<String, Vec<Row>>) -> DpwgResult {
+    let by_gene: HashMap<&str, &GeneCall> = calls.iter().map(|c| (c.gene.as_str(), c)).collect();
     let mut findings = Vec::new();
     let mut no_change = BTreeSet::new();
     let mut unreadable = BTreeSet::new();
+    let mut not_read = BTreeSet::new();
+    let mut with_finding: BTreeSet<String> = BTreeSet::new();
     for (id, url, genes, drugs) in guidelines {
         // DPWG guidelines are about one gene and one medicine.
         let Some(gene) = genes.split(';').next().map(str::to_string).filter(|x| !x.is_empty()) else { continue };
         let call = by_gene.get(gene.as_str()).copied().filter(|c| c.diplotype.is_some());
         let list = rows.get(&id).cloned().unwrap_or_default();
         let mut matched: Vec<(Row, String, Reliability, bool)> = vec![];
+        // Whether the file says what some row asks (a phenotype that is a metabolizer group, a
+        // diplotype, an activity score, a genotype read); otherwise its medicines are not read,
+        // not "no change".
         let mut readable = false;
+        let mut asked = false;
         for row in &list {
             let cond = parse(&row.label, &gene);
+            asked |= cond != Cond::Skip;
             let hit: Option<(String, Reliability, bool)> = match &cond {
                 Cond::Skip => None,
                 Cond::Pheno(class, _) => call.and_then(|c| {
-                    readable = true;
                     let mine = class_of(c.phenotype.as_deref()?)?;
+                    readable = true;
                     (mine == *class).then(|| (c.diplotype.clone().unwrap_or_default(), c.reading, false))
                 }),
                 Cond::Diplo(p) => call.and_then(|c| {
@@ -217,18 +245,18 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
                         .then(|| (c.diplotype.clone().unwrap_or_default(), c.reading, true))
                 }),
                 Cond::Activity(v) => call.and_then(|c| {
-                    readable = true;
                     let mine: f64 = c.activity_score.as_deref()?.parse().ok()?;
+                    readable = true;
                     ((mine - v).abs() < 0.01).then(|| (c.diplotype.clone().unwrap_or_default(), c.reading, false))
                 }),
                 Cond::Geno(rs, want) => sites.find(g, *rs).and_then(|v| {
-                    readable = true;
                     let mine: String = match &v.genotype {
                         Genotype::Diploid(a, b) => [base(a)?, base(b)?].iter().collect(),
                         _ => return None,
                     };
+                    readable = true;
                     let rel = if v.imputed.is_some() { Reliability::Poor } else { Reliability::Good };
-                    (sorted(&mine) == sorted(want)).then_some((mine, rel, true))
+                    same_genotype(&mine, want).then_some((mine, rel, true))
                 }),
             };
             if let Some((yours, rel, specific)) = hit {
@@ -236,8 +264,10 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
             }
         }
         if !readable {
-            if list.iter().any(|r| parse(&r.label, &gene) == Cond::Skip) && call.is_none() {
+            if list.iter().any(|r| parse(&r.label, &gene) == Cond::Skip) && call.is_none() && by_gene.get(gene.as_str()).is_none_or(|c| c.notes.contains(&crate::cpic::CallNote::NotReadableFromChip)) {
                 unreadable.insert(gene.clone());
+            } else if asked {
+                not_read.insert(gene.clone());
             }
             continue;
         }
@@ -249,9 +279,12 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
         }
         if matched.is_empty() {
             for d in drugs.split(';').filter(|d| !d.is_empty()) {
-                no_change.insert(tr(&trs, d));
+                no_change.insert(tr(trs, d));
             }
             continue;
+        }
+        for d in drugs.split(';').filter(|d| !d.is_empty()) {
+            with_finding.insert(tr(trs, d));
         }
         for (row, yours, read, _) in matched {
             let evidence = evidence_level(&row.evidence);
@@ -261,16 +294,16 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
             let rec = row.recommendation.trim_start().to_lowercase();
             let action = !(rec.starts_with("no action") || rec.starts_with("none") || rec.is_empty());
             let phenotype = if specific_geno(&row.label, &gene) { None } else { call.and_then(|c| c.phenotype.clone()) };
-            let opt = |s: &str| Some(tr(&trs, s)).filter(|x| !x.is_empty());
+            let opt = |s: &str| Some(tr(trs, s)).filter(|x| !x.is_empty());
             findings.push(DpwgFinding {
                 guideline: id.clone(),
                 gene: gene.clone(),
-                drug: row.drug.split(';').map(|d| tr(&trs, d)).filter(|d| !d.is_empty()).collect::<Vec<_>>().join(", "),
+                drug: row.drug.split(';').map(|d| tr(trs, d)).filter(|d| !d.is_empty()).collect::<Vec<_>>().join(", "),
                 label: row.label.clone(),
                 yours,
-                description: tr(&trs, &row.description),
-                recommendation: tr(&trs, &row.recommendation),
-                alt: (!row.alt_header.is_empty()).then(|| (tr(&trs, &row.alt_header), tr(&trs, &row.alt_recommendation))),
+                description: tr(trs, &row.description),
+                recommendation: tr(trs, &row.recommendation),
+                alt: (!row.alt_header.is_empty()).then(|| (tr(trs, &row.alt_header), tr(trs, &row.alt_recommendation))),
                 evidence: opt(&row.evidence),
                 relevance: opt(&row.relevance),
                 phenotype,
@@ -282,7 +315,91 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
         }
     }
     findings.sort_by(|a, b| b.action.cmp(&a.action).then(a.drug.cmp(&b.drug)));
-    DpwgResult { installed: true, findings, no_change: no_change.into_iter().collect(), unreadable: unreadable.into_iter().collect() }
+    // A medicine with a finding in one guideline is not "no change" because of another.
+    for f in &findings {
+        with_finding.extend(f.drug.split(", ").map(str::to_string));
+    }
+    let no_change = no_change.into_iter().filter(|d| !with_finding.contains(d)).collect();
+    DpwgResult { installed: true, findings, no_change, unreadable: unreadable.into_iter().collect(), not_read: not_read.into_iter().collect() }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::cpic::CalledAllele;
+
+    fn genome(body: &str) -> Genome {
+        let text = format!("# This data file generated by 23andMe\n# build 37\n{body}");
+        Genome::from_parsed(dna_core::reader::read_text(std::io::Cursor::new(text.into_bytes())).unwrap())
+    }
+
+    fn row(label: &str, drug: &str, recommendation: &str) -> Row {
+        Row { label: label.into(), drug: drug.into(), recommendation: recommendation.into(), evidence: "4".into(), ..Default::default() }
+    }
+
+    fn call(gene: &str, phenotype: &str) -> GeneCall {
+        GeneCall {
+            gene: gene.into(),
+            diplotype: Some("*1/*35".into()),
+            alleles: ["*1", "*35"].iter().map(|a| CalledAllele { name: a.to_string(), function: String::new(), activity: None, also: vec![], evidence: None }).collect(),
+            phenotype: Some(phenotype.into()),
+            activity_score: None,
+            consultation: None,
+            reliability: None,
+            source_level: None,
+            reading: Reliability::Good,
+            notes: vec![],
+            positions_read: 1,
+            positions_total: 1,
+            missing: vec![],
+            lookup_value: None,
+            alternatives: vec![],
+            lookup_values: vec![],
+        }
+    }
+
+    fn run(g: &Genome, calls: &[GeneCall]) -> DpwgResult {
+        let guidelines = vec![
+            ("g1".to_string(), String::new(), "SLCO1B1".to_string(), "simvastatin".to_string()),
+            ("g2".to_string(), String::new(), "CYP2C19".to_string(), "clopidogrel".to_string()),
+            ("g3".to_string(), String::new(), "CYP2C9".to_string(), "clopidogrel".to_string()),
+        ];
+        let rows = HashMap::from([
+            ("g1".to_string(), vec![row("SLCO1B1 521 TC", "simvastatin", "Choose another statin"), row("SLCO1B1 521 CC", "simvastatin", "Avoid")]),
+            ("g2".to_string(), vec![row("CYP2C19 PM", "clopidogrel", "Choose another"), row("CYP2C19 IM", "clopidogrel", "Choose another")]),
+            ("g3".to_string(), vec![row("CYP2C9 PM", "clopidogrel", "Lower dose")]),
+        ]);
+        compare(g, &RsidSites::default(), &HashMap::new(), calls, guidelines, &rows)
+    }
+
+    /// A genotype not read, or an indeterminate phenotype: not read, never "no change".
+    #[test]
+    fn what_is_not_read_is_not_no_change() {
+        let g = genome("rs4149056\t12\t21331549\t--\n");
+        let r = run(&g, &[call("CYP2C19", "Indeterminate")]);
+        assert!(r.findings.is_empty());
+        assert!(r.no_change.is_empty(), "{:?}", r.no_change);
+        assert_eq!(r.not_read, vec!["CYP2C19", "CYP2C9", "SLCO1B1"]);
+        // Read and outside every row: no change.
+        let g = genome("rs4149056\t12\t21331549\tTT\n");
+        let r = run(&g, &[call("CYP2C19", "Normal Metabolizer"), call("CYP2C9", "Normal Metabolizer")]);
+        assert_eq!(r.no_change, vec!["clopidogrel", "simvastatin"]);
+        assert!(r.not_read.is_empty());
+    }
+
+    /// The other strand of a chip (521 AG is TC), and a medicine with a finding in one
+    /// guideline is not "no change" because of another.
+    #[test]
+    fn other_strand_and_one_medicine_once() {
+        let g = genome("rs4149056\t12\t21331549\tAG\n");
+        let r = run(&g, &[call("CYP2C19", "Poor Metabolizer"), call("CYP2C9", "Normal Metabolizer")]);
+        let drugs: Vec<&str> = r.findings.iter().map(|f| f.drug.as_str()).collect();
+        assert_eq!(drugs, vec!["clopidogrel", "simvastatin"]);
+        assert!(r.no_change.is_empty(), "{:?}", r.no_change);
+        assert!(same_genotype("TC", "CT") && same_genotype("AG", "TC") && !same_genotype("CC", "TT"));
+        // A/T reads the same on both strands: only as read.
+        assert!(same_genotype("AT", "TA") && !same_genotype("AT", "CG"));
+    }
 }
 
 /// DPWG's scale of the level of evidence (0-4), as its older tables write it (decided by the

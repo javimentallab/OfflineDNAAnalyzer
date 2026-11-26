@@ -270,6 +270,11 @@ fn gene_outcome(g: &Genome, sites: &RsidSites, gene: &str, subgroup: &str, call:
     let has = |x: &str| names.iter().filter(|n| n.split('+').any(|p| p == x)).count();
     let class = c.phenotype.as_deref().and_then(class_of);
     let class_hit = class.is_some_and(|k| w.classes.contains(&k));
+    // A group of metabolizers and a phenotype that is none (indeterminate, or not in CPIC's
+    // lookup): not read, not "not in the group".
+    if w.diplos.is_empty() && !w.classes.is_empty() && class.is_none() && !w.carriers.iter().any(|x| has(x) >= 1) {
+        return GeneOutcome::NotRead;
+    }
     // La lectura del gen, no su nivel de CPIC: solo la lectura baja el nivel de la FDA.
     let mut rel = c.reading;
     let hit = if !w.diplos.is_empty() {
@@ -378,11 +383,13 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Fda
         });
     }
     findings.sort_by(|a, b| a.section.cmp(&b.section).then(a.drug.cmp(&b.drug)));
+    // A medicine with a finding in one row is not "no change" because of another row.
+    let no_change: Vec<String> = no_change.into_iter().filter(|d| !findings.iter().any(|f| &f.drug == d)).collect();
     FdaResult {
         installed: true,
         findings,
         total: rows.len() as u64,
-        no_change: no_change.into_iter().collect(),
+        no_change,
         unreadable: unreadable.into_iter().collect(),
         not_read: not_read.into_iter().collect(),
         url: dna_db::catalog::source("fda_pgx").map(|s| s.homepage.to_string()).unwrap_or_default(),
@@ -448,6 +455,10 @@ mod tests {
         let hit = |o: GeneOutcome| matches!(o, GeneOutcome::Read(true, ..));
         assert!(hit(gene_outcome(&g, &RsidSites::default(), "CYP2C19", "intermediate or poor metabolizers", Some(&pm))));
         assert!(!hit(gene_outcome(&g, &RsidSites::default(), "CYP2C19", "intermediate or poor metabolizers", Some(&nm))));
+        // An indeterminate phenotype is not "not in the group".
+        let ind = call("CYP2C19", &["*1", "*35"], "Indeterminate", vec![]);
+        assert!(matches!(gene_outcome(&g, &RsidSites::default(), "CYP2C19", "intermediate or poor metabolizers", Some(&ind)), GeneOutcome::NotRead));
+        assert!(hit(gene_outcome(&g, &RsidSites::default(), "CYP2C9", "poor metabolizers or *3 carriers", Some(&call("CYP2C9", &["*3", "*61"], "Indeterminate", vec![])))));
         // Carriers of *3 are in the group whatever their phenotype.
         let im3 = call("CYP2C9", &["*1", "*3"], "Intermediate Metabolizer", vec![]);
         assert!(hit(gene_outcome(&g, &RsidSites::default(), "CYP2C9", "poor metabolizers or *3 carriers", Some(&im3))));
@@ -558,7 +569,7 @@ mod tests {
         let rows: [&[(&str, &str, &str)]; 3] = [
             &[("Clopidogrel", "CYP2C19", "intermediate or poor metabolizers"), ("Abacavir", "HLA-B", "*57:01 allele positive"), ("Azathioprine", "TPMT and/or NUDT15", "intermediate or poor metabolizers")],
             &[("Simvastatin", "SLCO1B1", "521 TC or 521 CC (intermediate or poor function transporters)"), ("Isoniazid", "Nonspecific (NAT)", "poor metabolizers")],
-            &[("Omeprazole", "CYP2C19", "intermediate or poor metabolizers"), ("Diazepam", "CYP2C19", "poor metabolizers")],
+            &[("Omeprazole", "CYP2C19", "intermediate or poor metabolizers"), ("Diazepam", "CYP2C19", "poor metabolizers"), ("Clopidogrel", "CYP2C19", "ultrarapid metabolizers")],
         ];
         for (i, list) in rows.iter().enumerate() {
             html.push_str(&format!("<h2>Section {}: Pharmacogenetic Associations</h2><table><tr><th>Drug</th><th>Gene</th><th>Affected Subgroups+</th><th>Description of Gene-Drug Interaction</th></tr>", i + 1));
@@ -576,7 +587,7 @@ mod tests {
         let calls = vec![call("CYP2C19", &["*1", "*2"], "Intermediate Metabolizer", vec![]), call("TPMT", &["*1", "*1"], "Normal Metabolizer", vec![])];
         let r = analyse(&g, &store, "es", &calls);
         assert!(r.installed);
-        assert_eq!(r.total, 140);
+        assert_eq!(r.total, 160);
         let drugs: BTreeSet<&str> = r.findings.iter().map(|f| f.drug.as_str()).collect();
         assert_eq!(drugs, ["Clopidogrel", "Omeprazol", "Simvastatina"].into_iter().collect());
         let rel = |d: &str| r.findings.iter().find(|f| f.drug == d).unwrap().reliability;
@@ -584,6 +595,7 @@ mod tests {
         let f = r.findings.iter().find(|f| f.drug == "Clopidogrel").unwrap();
         assert_eq!(f.subgroup, "metabolizadores intermedios o lentos");
         assert_eq!(f.readings[0].value, "*1/*2");
+        // Clopidogrel has a finding: its row for ultrarapid metabolizers does not make it "no change".
         assert_eq!(r.no_change, vec!["Diazepam"]);
         assert_eq!(r.unreadable, vec!["HLA-B"]);
         // NUDT15 not read: azathioprine is not "no change"; NAT is read as NAT2, which the
