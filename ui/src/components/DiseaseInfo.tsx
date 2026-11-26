@@ -4,16 +4,14 @@
 // reliability level.
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { openUrl } from "@tauri-apps/plugin-opener";
-import { ExternalLink } from "lucide-react";
 import type { HealthReport, HpoAnnotation, HpoGene, HpoReport, MedlineCondition, MedlineGene, MedlineText, Reliability } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { useApp } from "@/state";
-import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { Badge, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
-import { AlsoIn, ConditionLabel, ReliabilityBadge, ResultCard, conditionLabel, levelKey, type LevelKey } from "@/components/ResultCard";
+import { AlsoIn, ConditionLabel, LinkButton, ReliabilityBadge, ResultCard, conditionLabel, levelKey, type LevelKey } from "@/components/ResultCard";
 import { PrintRows, printSection, printSub } from "@/components/PrintRows";
-import { Count, Hl, PagedList, usePrinting } from "@/components/Section";
+import { Count, Hl, PagedList, useLevelTab, usePrinting } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
 
 
@@ -61,14 +59,6 @@ export function hpoAt(list: HpoGene[], r: Reliability): HpoEntry[] {
   return out;
 }
 
-function Link({ url, label }: { url: string; label: string }) {
-  return (
-    <Button variant="link" size="sm" className="no-print h-auto px-0" onClick={() => void openUrl(url)}>
-      <ExternalLink /> {label}
-    </Button>
-  );
-}
-
 /// The paragraphs of a MedlinePlus text: the first one, and the rest on demand (all of them
 /// when printing).
 function Paragraphs({ text }: { text: string }) {
@@ -98,7 +88,7 @@ function Reviewed({ s }: { s: MedlineText }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
       {s.reviewed && <span>{t("medlineplus.reviewed", { date: s.reviewed })}</span>}
-      <Link url={s.url} label={t("medlineplus.page")} />
+      <LinkButton url={s.url} label={t("medlineplus.page")} />
     </div>
   );
 }
@@ -273,7 +263,7 @@ export function HpoCard({ g, level, r }: { g: HpoEntry; level: Reliability; r: H
                   {!d.in_results && <Badge variant="outline">{t("hpo.gene_disease")}</Badge>}
                   <Tip text={baseTip(t, d.id.split(":")[0])} cursor={false}>
                     <span>
-                      <Link url={diseaseUrl(d.id)} label={d.id.split(":")[0]} />
+                      <LinkButton url={diseaseUrl(d.id)} label={d.id.split(":")[0]} />
                     </span>
                   </Tip>
                 </div>
@@ -314,9 +304,9 @@ function LevelTabs<T>({
   const { t } = useTranslation();
   // "Unrated" only when something has no level (no database classifies it).
   const levels: LevelKey[] = items("none").length > 0 ? [...RELIABILITY_LEVELS, "none"] : [...RELIABILITY_LEVELS];
-  const first = levels.find((r) => items(r).length > 0) ?? "good";
+  const [open, setOpen] = useLevelTab(levels, (r) => items(r).length);
   return (
-    <Tabs defaultValue={first}>
+    <Tabs value={open} onValueChange={setOpen}>
       <TabsList className="no-print">
         {levels.map((r) => (
           <TabsTrigger key={r} value={r} tip={intro(r)}>

@@ -13,7 +13,7 @@ import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine } from "@/components/Section";
+import { Count, Fold, FollowBanner, Hl, PagedList, ReliabilityTabs, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine } from "@/components/Section";
 import { PercentileChart } from "@/components/PercentileChart";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { family } from "@/lib/tips";
@@ -172,29 +172,19 @@ export default function PolygenicPage() {
                     ) : (
                       <>
                         {tab === "kg" && <AncestryCard r={polygenic} />}
-                        {/* Opens on the first level with results. */}
-                        <Tabs defaultValue={RELIABILITY_LEVELS.find((rel) => scores.some((s) => s.reliability === rel)) ?? "good"}>
-                          <TabsList className="no-print">
-                            {RELIABILITY_LEVELS.map((rel) => {
-                              const n = scores.filter((s) => s.reliability === rel).length;
-                              return (
-                                <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.polygenic.${rel}`)}>
-                                  <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
-                                </TabsTrigger>
-                              );
-                            })}
-                          </TabsList>
-                          {RELIABILITY_LEVELS.map((rel) => (
-                            <TabsContent key={rel} value={rel} className="space-y-3">
-                              <PagedList
-                                items={scores.filter((s) => s.reliability === rel)}
-                                render={(s) =>
-                                  tab === "pgs" ? <ScoreCard key={s.id} s={s} r={polygenic} onFollow={follow} /> : <PopulationCard key={s.id} s={s} r={polygenic} onFollow={follow} />
-                                }
-                              />
-                            </TabsContent>
-                          ))}
-                        </Tabs>
+                        <ReliabilityTabs
+                          followed={!!followed}
+                          count={(rel) => scores.filter((s) => s.reliability === rel).length}
+                          tip={(rel) => t(`tip.rel.polygenic.${rel}`)}
+                          render={(rel) => (
+                            <PagedList
+                              items={scores.filter((s) => s.reliability === rel)}
+                              render={(s) =>
+                                tab === "pgs" ? <ScoreCard key={s.id} s={s} r={polygenic} onFollow={follow} /> : <PopulationCard key={s.id} s={s} r={polygenic} onFollow={follow} />
+                              }
+                            />
+                          )}
+                        />
                       </>
                     )}
                   </TabsContent>

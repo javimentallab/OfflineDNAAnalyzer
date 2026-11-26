@@ -7,7 +7,7 @@ use dna_health::HealthReport;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use tauri::{AppHandle, Emitter, Manager, State};
 
@@ -51,9 +51,15 @@ struct AppState {
     /// That one without the genotypes deduced as the reference (see `imputed_found`), and
     /// the imputation it comes from.
     imputed_found: Mutex<Option<(Arc<Genome>, Arc<Genome>)>>,
-    impute_cancel: Arc<AtomicBool>,
+    /// Goes up with each "Cancel" of the imputation (`cancel_imputation`). Every analysis notes
+    /// it before it waits for the imputation; if it changed, that analysis is cancelled too,
+    /// instead of starting the imputation again from scratch once the one cancelled stops.
+    impute_epoch: Arc<AtomicU64>,
     /// Set by "Cancel" while Ancestry is being analysed (`cancel_ancestry`).
     ancestry_cancel: Arc<AtomicBool>,
+    /// Goes up with each "Cancel" of Ancient populations (`cancel_ancient`): an analysis that
+    /// started before stops.
+    ancient_epoch: Arc<AtomicU64>,
     /// Held while imputing, so analyses started together share one imputation.
     impute_lock: tokio::sync::Mutex<()>,
     file_name: Mutex<Option<String>>,
@@ -537,6 +543,8 @@ fn imputation_sites(store: &Store) -> dna_impute::Sites {
 /// The open file with imputed positions, computed once per file and shared by every
 /// section.
 async fn imputed_genome(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Genome>> {
+    let epoch = st.impute_epoch.clone();
+    let mine = epoch.load(Ordering::SeqCst);
     let key = imputation_key(&st.store());
     let cached = || st.imputed.lock().unwrap().as_ref().filter(|(k, _)| *k == key).map(|(_, g)| g.clone());
     if let Some(g) = cached() {
@@ -547,11 +555,13 @@ async fn imputed_genome(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Geno
     if let Some(g) = cached() {
         return Ok(g);
     }
+    // Cancelled while it waited.
+    if epoch.load(Ordering::SeqCst) != mine {
+        return Err(UiError::new("cancelled", ""));
+    }
     let g = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
     let source = g.clone();
     let store = st.store();
-    let cancel = st.impute_cancel.clone();
-    cancel.store(false, Ordering::Relaxed);
     let app2 = app.clone();
     let (imp, _stats) = tauri::async_runtime::spawn_blocking(move || {
         let opt = dna_impute::Options { keep_reference_at: Arc::new(imputation_sites(&store)), ..Default::default() };
@@ -562,7 +572,7 @@ async fn imputed_genome(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Geno
             &|done, total| {
                 let _ = app2.emit("impute-progress", ImputeProgress { done, total });
             },
-            &|| cancel.load(Ordering::Relaxed),
+            &|| epoch.load(Ordering::Relaxed) != mine,
         )
     })
     .await
@@ -601,7 +611,7 @@ async fn imputed_found(app: &AppHandle, st: &State<'_, AppState>) -> R<Arc<Genom
 
 #[tauri::command]
 fn cancel_imputation(st: State<AppState>) {
-    st.impute_cancel.store(true, Ordering::Relaxed);
+    st.impute_epoch.fetch_add(1, Ordering::SeqCst);
 }
 
 /// Width and height in inches of the paper the user's region uses (Windows regional
@@ -672,21 +682,30 @@ async fn save_pdf(window: tauri::WebviewWindow, path: String) -> R<()> {
     }
 }
 
-/// The system print dialog, instead of the browser's print preview.
+/// The system print dialog, instead of the browser's print preview. Async, like `save_pdf`:
+/// the webview runs the call on the main thread and the answer is awaited off it.
 #[tauri::command]
-fn print_page(window: tauri::WebviewWindow) -> R<()> {
+async fn print_page(window: tauri::WebviewWindow) -> R<()> {
     #[cfg(windows)]
     {
+        let (tx, rx) = std::sync::mpsc::channel::<Result<(), String>>();
         window
-            .with_webview(|wv| {
+            .with_webview(move |wv| {
                 use webview2_com::Microsoft::Web::WebView2::Win32::{ICoreWebView2_16, COREWEBVIEW2_PRINT_DIALOG_KIND_SYSTEM};
                 use windows::core::Interface;
-                let _ = (|| -> windows::core::Result<()> {
+                let shown = (|| -> windows::core::Result<()> {
                     let core = unsafe { wv.controller().CoreWebView2()? };
                     let w16: ICoreWebView2_16 = core.cast()?;
                     unsafe { w16.ShowPrintUI(COREWEBVIEW2_PRINT_DIALOG_KIND_SYSTEM) }
                 })();
+                // Nobody waits any more only if the command already gave up: nothing to do then.
+                let _ = tx.send(shown.map_err(|e| e.to_string()));
             })
+            .map_err(|e| UiError::new("pdf", e))?;
+        tauri::async_runtime::spawn_blocking(move || rx.recv_timeout(std::time::Duration::from_secs(30)))
+            .await
+            .map_err(|e| UiError::new("pdf", e))?
+            .map_err(|e| UiError::new("pdf", e))?
             .map_err(|e| UiError::new("pdf", e))
     }
     #[cfg(not(windows))]
@@ -816,20 +835,29 @@ async fn analyse_extras(app: AppHandle, st: State<'_, AppState>, lang: String, i
 /// (AADR). Reads the genotypes of the AADR people it needs.
 #[tauri::command]
 async fn analyse_ancient(app: AppHandle, st: State<'_, AppState>, imputed: bool) -> R<dna_ancient::AncientReport> {
+    let epoch = st.ancient_epoch.clone();
+    let mine = epoch.load(Ordering::SeqCst);
     let g = if imputed {
         imputed_genome(&app, &st).await?
     } else {
         st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?
     };
     let store = st.store();
-    tauri::async_runtime::spawn_blocking(move || dna_ancient::analyse(&g, &store, &|| false))
+    tauri::async_runtime::spawn_blocking(move || dna_ancient::analyse(&g, &store, &|| epoch.load(Ordering::Relaxed) != mine))
         .await
         .map_err(|e| UiError::new("analysis", e))?
         .map_err(|e| match e {
             dna_ancient::AncientError::MissingAadr => UiError::new("missing_aadr", e),
             dna_ancient::AncientError::NoLiftover => UiError::new("no_liftover", e),
+            dna_ancient::AncientError::Cancelled => UiError::new("cancelled", e),
             _ => UiError::new("analysis", e),
         })
+}
+
+/// Stop the Ancient populations analysis under way (if any).
+#[tauri::command]
+fn cancel_ancient(st: State<AppState>) {
+    st.ancient_epoch.fetch_add(1, Ordering::SeqCst);
 }
 
 /// The ABO group of the open file for the summary of «Tu fichero» (asked by the author, 25-nov):
@@ -930,8 +958,9 @@ pub fn run() {
                 genome: Mutex::new(None),
                 imputed: Mutex::new(None),
                 imputed_found: Mutex::new(None),
-                impute_cancel: Arc::new(AtomicBool::new(false)),
+                impute_epoch: Arc::new(AtomicU64::new(0)),
                 ancestry_cancel: Arc::new(AtomicBool::new(false)),
+                ancient_epoch: Arc::new(AtomicU64::new(0)),
                 impute_lock: tokio::sync::Mutex::new(()),
                 file_name: Mutex::new(None),
                 jobs: Mutex::new(HashMap::new()),
@@ -982,6 +1011,7 @@ pub fn run() {
             analyse_ancient,
             analyse_ancestry,
             cancel_ancestry,
+            cancel_ancient,
             analyse_history,
             family::family_list,
             family::family_add,

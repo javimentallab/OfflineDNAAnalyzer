@@ -4,15 +4,14 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
-import { ExternalLink } from "lucide-react";
 import type { ActionabilitySection, ActionItem, GenccDisease, GenccGene, GenccSection, GeneInfo, Reliability } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { useApp } from "@/state";
-import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
-import { AlsoIn, ConditionLabel, ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
+import { Badge, Tip } from "@/components/ui";
+import { AlsoIn, ConditionLabel, ConditionList, LinkButton, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { printSection } from "@/components/PrintRows";
 import { YourVariants } from "@/components/GeneTabs";
-import { Count, Hl, PagedList } from "@/components/Section";
+import { PagedList, ReliabilityTabs } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
 
 type Interpretations = Map<string, { interpretation: string; zygosity: string; label: string }>;
@@ -35,14 +34,6 @@ function AcmgBadge() {
     <Badge variant="outline" tip={t("tip.acmg_badge")}>
       ACMG SF
     </Badge>
-  );
-}
-
-function Link({ url, label }: { url: string; label: string }) {
-  return (
-    <Button variant="link" size="sm" className="no-print h-auto px-0" onClick={() => void openUrl(url)}>
-      <ExternalLink /> {label}
-    </Button>
   );
 }
 
@@ -137,7 +128,7 @@ export function GenccCard({
               <GenccDiseaseBlock key={d.mondo || d.disease.en} d={d} />
             ))}
           </ul>
-          {g.hgnc && <Link url={`https://thegencc.org/genes/${g.hgnc}`} label={t("gencc.page")} />}
+          {g.hgnc && <LinkButton url={`https://thegencc.org/genes/${g.hgnc}`} label={t("gencc.page")} />}
           <AlsoIn genes={[g.symbol]} current="gencc" />
         </>
       }
@@ -231,7 +222,6 @@ function BaseTab<G>({
   const { bases } = useApp();
   const base = bases.find((b) => b.source.id === baseId);
   const wrapped = genes.map((g) => ({ g, items: items(g) }));
-  const first = RELIABILITY_LEVELS.find((lv) => atLevel(wrapped, lv).length > 0) ?? "good";
   return (
     <>
       {!installed ? (
@@ -240,23 +230,12 @@ function BaseTab<G>({
           {base && <BaseCard b={base} compact />}
         </>
       ) : (
-        <Tabs defaultValue={first}>
-          <TabsList className="no-print">
-            {RELIABILITY_LEVELS.map((lv) => {
-              const n = atLevel(wrapped, lv).length;
-              return (
-                <TabsTrigger key={lv} value={lv} tip={t(`tip.rel.${tabId}.${lv}`)}>
-                  <Hl on={!!followed && n > 0}>{t(`reliability.${lv}`)}</Hl> <Count n={n} />
-                </TabsTrigger>
-              );
-            })}
-          </TabsList>
-          {RELIABILITY_LEVELS.map((lv) => (
-            <TabsContent key={lv} value={lv} className="space-y-3">
-              <PagedList items={atLevel(wrapped, lv)} render={(x) => card(x.g, lv)} />
-            </TabsContent>
-          ))}
-        </Tabs>
+        <ReliabilityTabs
+          followed={!!followed}
+          count={(lv) => atLevel(wrapped, lv).length}
+          tip={(lv) => t(`tip.rel.${tabId}.${lv}`)}
+          render={(lv) => <PagedList items={atLevel(wrapped, lv)} render={(x) => card(x.g, lv)} />}
+        />
       )}
     </>
   );

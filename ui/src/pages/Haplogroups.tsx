@@ -264,7 +264,7 @@ function TreeTab({ tree, kind, report, path, showResult }: { tree: HaploTree; ki
     <>
       <LineGlobe tree={tree} kind={kind} selected={selected} onSelect={setSelected} />
       <ReliabilityTabs
-        defaultValue={tree.reliability}
+        prefer={tree.reliability}
         followed={false}
         count={(r) => path.filter((b) => b.reliability === r).length + (showResult && tree.reliability === r ? 1 : 0)}
         tip={(r) => t(`tip.rel.branches.${r}`)}

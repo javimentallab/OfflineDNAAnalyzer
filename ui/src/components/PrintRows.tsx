@@ -4,6 +4,8 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { formatNumber } from "@/lib/utils";
+import type { Level } from "@/lib/api";
+import { levelKey, levelTabs, type LevelKey } from "@/components/ResultCard";
 
 /// Results printed as full cards before the short rows.
 export const PRINT_CARDS = 5;
@@ -30,6 +32,21 @@ export function printSub(title: string, count: number, children: React.ReactNode
       </h3>
       {count === 0 ? <PrintEmpty /> : children}
     </div>
+  );
+}
+
+/// A list by level in a printed report, as on screen (`LevelTabs`): one part per level, with
+/// "Unrated" when some item has no level; one list without parts when none has a level.
+export function PrintLevels({ levels, children }: { levels: Level[]; children: (rel: LevelKey) => React.ReactNode }) {
+  const { t } = useTranslation();
+  const tabs = levelTabs(levels);
+  if (tabs.length === 0) return levels.length === 0 ? <PrintEmpty /> : <>{children("none")}</>;
+  return (
+    <>
+      {tabs.map((rel) => (
+        <React.Fragment key={rel}>{printSub(t(`reliability.${rel}`), levels.filter((l) => levelKey(l) === rel).length, children(rel))}</React.Fragment>
+      ))}
+    </>
   );
 }
 

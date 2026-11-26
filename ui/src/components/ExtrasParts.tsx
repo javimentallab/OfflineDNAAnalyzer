@@ -6,7 +6,7 @@ import { RELIABILITY_LEVELS, type Reliability } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
-import { Count, PagedList } from "@/components/Section";
+import { Count, PagedList, useLevelTab } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
 
 /// Label/value pairs in the same grid as the result cards.
@@ -43,13 +43,13 @@ export function place(chrom: string, start: number, end: number, lng: string) {
   return `${chrom}:${formatNumber(start, lng)}–${formatNumber(end, lng)}`;
 }
 
-/// One row of reliability sub-tabs with their counts and the cards of each level; `intro`
-/// says what each level means here, on hover.
+/// One row of reliability sub-tabs with their counts and the cards of each level, on the first
+/// level with results (see `useLevelTab`); `intro` says what each level means here, on hover.
 export function ItemReliabilityTabs<T>({ items, rel, render, intro }: { items: T[]; rel: (x: T) => Reliability; render: (x: T) => React.ReactNode; intro?: (r: Reliability) => string }) {
   const { t } = useTranslation();
-  const first = RELIABILITY_LEVELS.find((r) => items.some((x) => rel(x) === r)) ?? "good";
+  const [open, setOpen] = useLevelTab(RELIABILITY_LEVELS, (r) => items.filter((x) => rel(x) === r).length);
   return (
-    <Tabs defaultValue={first}>
+    <Tabs value={open} onValueChange={setOpen}>
       <TabsList className="no-print">
         {RELIABILITY_LEVELS.map((r) => (
           <TabsTrigger key={r} value={r} tip={intro ? intro(r) : t(`tip.level_tab.${r}`)}>

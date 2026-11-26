@@ -79,7 +79,7 @@ export default function SettingsPage() {
                 {t("settings.reset_dir")}
               </Button>
             )}
-            <Button variant="ghost" size="sm" onClick={() => void revealItemInDir(settings.data_dir)}>
+            <Button variant="ghost" size="sm" onClick={() => void revealItemInDir(settings.data_dir).catch((e) => setError(String(e)))}>
               {t("settings.show_folder")}
             </Button>
           </div>
