@@ -42,6 +42,9 @@ export interface SeqInfo {
   threads: number;
 }
 
+/// What a position the file does not list means (dna_core::Listing).
+export type Listing = "read" | "reference_blocks" | "whole_genome" | "variants_only";
+
 export interface Summary {
   format: Format;
   build: Build;
@@ -58,6 +61,7 @@ export interface Summary {
   skipped_lines: number;
   multi_sample_vcf: boolean;
   sparse: boolean;
+  listing: Listing;
 }
 
 export interface Opened {
@@ -286,6 +290,7 @@ export interface HealthReport {
   matched_by_rsid: boolean;
   chip: boolean;
   sparse: boolean;
+  listing: Listing;
   findings: Finding[];
   classic: ClassicResult[];
   coverage: Coverage;
@@ -443,6 +448,8 @@ export interface GeneCall {
     | "phase_ambiguous"
     | "own_panel"
     | "repeat_not_read"
+    | "absent_as_reference"
+    | "variants_only"
   )[];
   positions_read: number;
   positions_total: number;
@@ -543,6 +550,7 @@ export interface DrugsReport {
   clinvar_version: string;
   matched_by_rsid: boolean;
   chip: boolean;
+  listing: Listing;
   findings: Finding[];
   drug_total: number;
   genes: GeneInfo[];

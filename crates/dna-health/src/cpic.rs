@@ -54,6 +54,12 @@ pub enum CallNote {
     /// (NUDT15 *3: `GAGTCG(3) or GAGTCG(4)`); the file does not read repeats, so the allele was
     /// recognised by its other variants.
     RepeatNotRead,
+    /// The file lists only the differences of a whole genome (or is a gVCF): positions it does
+    /// not list were taken as the reference.
+    AbsentAsReference,
+    /// The file lists only the differences and nothing says it is a whole genome (an exome,
+    /// a panel): positions it does not list were not tested.
+    VariantsOnly,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -255,27 +261,37 @@ pub(crate) struct Location {
     pub(crate) reference: Option<u8>,
 }
 
-/// Bases read at a location (two for autosomes), on the plus strand, or None.
-fn read_location(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Liftover>, alts: &HashSet<u8>) -> Option<Vec<u8>> {
-    read_location_flag(g, loc, lift, alts).map(|x| x.0)
+/// Bases read at a location (two for autosomes), on the plus strand, and whether the variant
+/// was deduced by imputation instead of read.
+pub(crate) fn read_location_flag(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Liftover>, alts: &HashSet<u8>) -> Option<(Vec<u8>, bool)> {
+    read_location_full(g, loc, lift, alts).map(|(b, imputed, _)| (b, imputed))
 }
 
-/// The same, and whether the variant was deduced by imputation instead of read.
-pub(crate) fn read_location_flag(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Liftover>, alts: &HashSet<u8>) -> Option<(Vec<u8>, bool)> {
-    let v = loc
-        .rsid
-        .as_deref()
-        .and_then(dna_core::parse_rsid)
-        .and_then(|rs| g.by_rsid(rs))
-        .or_else(|| {
-            let chrom = loc.chrom?;
-            let pos = match g.build {
-                Build::GRCh38 => Some((chrom, loc.pos)),
-                Build::GRCh37 => lift.and_then(|l| l.map(chrom.index(), loc.pos)).and_then(|(c, p)| (c == chrom.index()).then_some((chrom, p))),
-                _ => None,
-            }?;
-            g.at(pos.0, pos.1).first()
-        })?;
+/// Where a location is in the file's build.
+fn file_position(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Liftover>) -> Option<(Chrom, u32)> {
+    let chrom = loc.chrom?;
+    match g.build {
+        Build::GRCh38 => Some((chrom, loc.pos)),
+        Build::GRCh37 => lift.and_then(|l| l.map(chrom.index(), loc.pos)).and_then(|(c, p)| (c == chrom.index()).then_some((chrom, p))),
+        _ => None,
+    }
+}
+
+/// The same, and whether the file does not list the position and it was taken as the
+/// reference (`Genome::absent_is_reference`: a gVCF block or a whole genome). The
+/// reference base is CPIC's, of GRCh38; on 26-nov-2026 it was the same as ClinVar's of
+/// GRCh37 at the 338 locations that ClinVar has.
+pub(crate) fn read_location_full(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Liftover>, alts: &HashSet<u8>) -> Option<(Vec<u8>, bool, bool)> {
+    let by_rsid = loc.rsid.as_deref().and_then(dna_core::parse_rsid).and_then(|rs| g.by_rsid(rs));
+    let at = file_position(g, loc, lift);
+    let v = match by_rsid.or_else(|| at.and_then(|(c, p)| g.at(c, p).first())) {
+        Some(v) => v,
+        None => {
+            let (c, p) = at?;
+            let r = loc.reference?;
+            return (c.is_autosome() && g.absent_is_reference(c, p)).then(|| (vec![r, r], false, true));
+        }
+    };
     let imputed = v.imputed.is_some();
     let bases: Vec<u8> = match &v.genotype {
         Genotype::Diploid(a, b) => vec![base(a)?, base(b)?],
@@ -284,13 +300,13 @@ pub(crate) fn read_location_flag(g: &Genome, loc: &Location, lift: Option<&dna_d
     let reference = loc.reference?;
     let fits = |x: &u8| *x == reference || alts.contains(x);
     if bases.iter().all(fits) {
-        return Some((bases, imputed));
+        return Some((bases, imputed, false));
     }
     // Other strand, unless the pair is ambiguous (A/T, C/G).
     let flipped: Vec<u8> = bases.iter().map(|b| comp(*b)).collect();
     let palindromic = alts.iter().any(|a| comp(*a) == reference);
     if !palindromic && flipped.iter().all(fits) {
-        return Some((flipped, imputed));
+        return Some((flipped, imputed, false));
     }
     None
 }
@@ -394,6 +410,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
         loc_ids.sort();
         loc_ids.dedup();
         let mut reads: HashMap<i64, Vec<u8>> = HashMap::new();
+        let mut assumed = 0u32;
         // Reference base of each location and its value in the gene's reference allele.
         let mut ref_base: HashMap<i64, u8> = HashMap::new();
         let reference_values: HashMap<i64, String> = i(reference_def, "id").and_then(|d| variants_of.get(&d)).into_iter().flatten().map(|(l, va)| (*l, va.clone())).collect();
@@ -418,18 +435,29 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
                 })
                 .collect();
             let loc = Location { rsid: s(l, "dbsnpid"), chrom, pos: i(l, "position").unwrap_or(0) as u32, reference };
-            if let Some(b) = read_location(g, &loc, lift.as_ref(), &alts) {
+            if let Some((b, _, absent)) = read_location_full(g, &loc, lift.as_ref(), &alts) {
                 reads.insert(*lid, b);
+                assumed += u32::from(absent);
             }
         }
         let positions_total = loc_ids.len() as u32;
         let positions_read = reads.len() as u32;
+        // What the file says about the positions it does not list.
+        let mut listing_notes: Vec<CallNote> = vec![];
+        if assumed > 0 {
+            listing_notes.push(CallNote::AbsentAsReference);
+        }
+        if g.listing == dna_core::Listing::VariantsOnly && positions_read < positions_total {
+            listing_notes.push(CallNote::VariantsOnly);
+        }
         if positions_read == 0 {
-            calls.push(GeneCall { positions_total, ..empty(vec![CallNote::NoPositionsRead]) });
+            let mut notes = vec![CallNote::NoPositionsRead];
+            notes.extend(listing_notes);
+            calls.push(GeneCall { positions_total, ..empty(notes) });
             continue;
         }
         // Candidate alleles and how many copies the readings allow.
-        let mut notes: Vec<CallNote> = vec![];
+        let mut notes: Vec<CallNote> = listing_notes;
         let mut missing: HashSet<String> = HashSet::new();
         let mut candidates: Vec<Candidate> = vec![];
         for d in &gene_defs {

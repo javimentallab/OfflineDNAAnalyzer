@@ -354,8 +354,8 @@ fn read_insertion(g: &Genome, s: &Site) -> Option<Read> {
     let chrom = Chrom::autosome(s.chrom)?;
     let vs = g.at(chrom, pos);
     if vs.is_empty() {
-        // Only a VCF that lists just the differences says "not listed = reference".
-        if !g.sparse {
+        // Only a gVCF or the differences of a whole genome say "not listed = reference".
+        if !g.absent_is_reference(chrom, pos) {
             return None;
         }
         return Some(Read { genotype: "C/C".into(), copies: 0, imputed: false, assumed_reference: true });

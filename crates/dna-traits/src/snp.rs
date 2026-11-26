@@ -89,9 +89,10 @@ pub fn fit(gt: &Genotype, s: &Snp) -> Option<String> {
     None
 }
 
-/// Read a SNP from the file. `sparse` files (a VCF of the whole genome) list only differences:
-/// a position not listed is taken as the reference when the build is known. Not in a VCF
-/// made from a chip, which lists the reference positions too.
+/// Read a SNP from the file. A gVCF or a VCF of the differences of a whole genome: a position
+/// not listed is taken as the reference when the build is known
+/// (`Genome::absent_is_reference`). Not in a VCF made from a chip, which lists the reference
+/// positions too, nor in a VCF of differences that may not be a whole genome (an exome).
 pub fn read(g: &Genome, s: &Snp) -> Option<Called> {
     let pos = match g.build {
         Build::GRCh37 => Some(s.pos37),
@@ -114,7 +115,7 @@ pub fn read(g: &Genome, s: &Snp) -> Option<Called> {
             return Some(Called { genotype, imputed: v.imputed.is_some(), assumed_reference: false });
         }
     }
-    if g.sparse && pos.is_some() && g.at(chrom, pos.unwrap()).is_empty() {
+    if pos.is_some_and(|p| g.absent_is_reference(chrom, p)) {
         let r = s.reference.to_string();
         return Some(Called { genotype: format!("{r}{r}"), imputed: false, assumed_reference: true });
     }

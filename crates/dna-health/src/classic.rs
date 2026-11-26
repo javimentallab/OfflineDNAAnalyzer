@@ -151,10 +151,21 @@ fn observed(g: &Genome, s: &Site) -> Option<(Genotype, u8)> {
     let chrom = Chrom::autosome(s.chrom).or((s.chrom == 23).then_some(Chrom::X))?;
     // Only what the file read: these results have no mark for a genotype deduced by
     // imputation (the deduced lines have no rsid, so they never came in by rsid either).
-    g.at(chrom, pos).iter().filter(|v| v.genotype.is_called() && v.imputed.is_none()).find_map(|v| match crate::findings::dosage(v, s.reference, s.alt) {
+    let found = g.at(chrom, pos).iter().filter(|v| v.genotype.is_called() && v.imputed.is_none()).find_map(|v| match crate::findings::dosage(v, s.reference, s.alt) {
         Some((n, _, false)) => Some((v.genotype.clone(), n)),
         _ => None,
-    })
+    });
+    if found.is_some() || g.by_rsid(s.rsid).is_some() || !g.absent_is_reference(chrom, pos) {
+        return found;
+    }
+    // Not listed in a gVCF block or a whole genome: the reference, one copy on the X of a
+    // man (outside the pseudoautosomal regions, where these markers are), two otherwise.
+    let r = Allele::from_seq(s.reference);
+    match (chrom == Chrom::X, g.sex) {
+        (false, _) | (true, dna_core::Sex::Female) => Some((Genotype::Diploid(r.clone(), r), 0)),
+        (true, dna_core::Sex::Male) => Some((Genotype::Haploid(r), 0)),
+        (true, _) => None,
+    }
 }
 
 pub fn analyse(g: &Genome) -> Vec<ClassicResult> {

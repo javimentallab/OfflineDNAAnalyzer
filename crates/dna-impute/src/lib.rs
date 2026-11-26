@@ -248,7 +248,7 @@ pub fn impute(
     }
     let mut out = Genome::from_variants(g.format, Build::GRCh37, g.sex, variants);
     // A VCF that listed only the differences still does for the positions it read.
-    out.sparse = g.sparse;
+    out.copy_listing(g);
     Ok((out, stats))
 }
 

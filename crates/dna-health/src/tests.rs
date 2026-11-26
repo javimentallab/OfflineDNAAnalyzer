@@ -181,12 +181,37 @@ fn abo_vcf_from_a_chip_does_not_assume_the_reference() {
     assert!(c.missing.contains(&8176719));
     // The same with only the differences: the deletion is the reference (O), the B read
     // leaves room for one copy only.
-    let only_diff = genome(&vcf.lines().filter(|l| !l.ends_with("0/0")).collect::<Vec<_>>().join("\n").replace("##fileformat=VCFv4.2\n", "##fileformat=VCFv4.2\n##reference=GRCh37\n"));
+    // Variants near the markers on both sides, as a whole genome has.
+    vcf.push_str("9\t136100000\t.\tA\tG\t.\tPASS\t.\tGT\t0/1\n9\t136170000\t.\tA\tG\t.\tPASS\t.\tGT\t0/1\n");
+    let mut only_diff = genome(&vcf.lines().filter(|l| !l.ends_with("0/0")).collect::<Vec<_>>().join("\n").replace("##fileformat=VCFv4.2\n", "##fileformat=VCFv4.2\n##reference=GRCh37\n"));
     assert_eq!(only_diff.build, dna_core::Build::GRCh37);
     assert!(only_diff.sparse);
+    // Nothing says it is a whole genome: the deletion is not tested.
+    assert_eq!(only_diff.listing, dna_core::Listing::VariantsOnly);
+    assert_eq!(crate::abo::call(&only_diff).result, "not_tested");
+    // A whole genome (millions of variants in a real file): the reference is assumed.
+    only_diff.listing = dna_core::Listing::WholeGenome;
     let c = crate::abo::call(&only_diff);
     assert_eq!(c.result, "b");
     assert!(c.reasons.contains(&"incoherent") && c.reasons.contains(&"assumed_reference"));
+}
+
+/// The classic markers and the CPIC positions of a gVCF: inside a block read as the
+/// reference they are the reference; outside, not tested.
+#[test]
+fn gvcf_blocks_are_the_reference() {
+    let mut vcf = String::from("##fileformat=VCFv4.2\n##reference=GRCh37\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS1\n");
+    vcf.push_str("1\t169500000\t.\tA\t<NON_REF>\t.\t.\tEND=169530000\tGT:GQ\t0/0:40\n");
+    vcf.push_str("6\t26090000\t.\tA\t<NON_REF>\t.\t.\tEND=26092000\tGT:GQ\t./.:0\n");
+    vcf.push_str("19\t45411941\trs429358\tT\tC\t.\tPASS\t.\tGT\t0/1\n");
+    let g = genome(&vcf);
+    assert_eq!(g.listing, dna_core::Listing::ReferenceBlocks);
+    let classic = crate::classic::analyse(&g);
+    let r = |id: &str| classic.iter().find(|c| c.id == id).unwrap().result.clone();
+    // F5 Leiden (1:169519049) inside a 0/0 block; HFE H63D (6:26091179) in a ./. block.
+    assert_eq!(r("f5_leiden"), "none");
+    assert_eq!(r("hfe_h63d"), "not_tested");
+    assert_eq!(r("hfe_c282y"), "not_tested");
 }
 
 #[test]

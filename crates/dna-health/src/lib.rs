@@ -54,6 +54,9 @@ pub struct HealthReport {
     /// A VCF that lists only differences (`Genome::sparse`): a position that is not there is
     /// probably the reference, but cannot be told from a position not read.
     pub sparse: bool,
+    /// What a position the file does not list means: taken as the reference (a gVCF, a whole
+    /// genome) or not tested (ariants_only).
+    pub listing: dna_core::Listing,
     pub findings: Vec<Finding>,
     pub classic: Vec<ClassicResult>,
     pub coverage: Coverage,
@@ -340,6 +343,7 @@ fn health_rest(
         matched_by_rsid: g.build != db_build,
         chip: g.format.is_chip(),
         sparse: g.sparse,
+        listing: g.listing,
         findings,
         classic,
         coverage,

@@ -39,6 +39,9 @@ pub struct Parsed {
     pub report: ReadReport,
     /// Comment lines (vendor header). Kept only to detect the build; never shown or stored.
     pub header: Vec<String>,
+    /// gVCF reference blocks called `0/0`: chromosome, first and last position, sorted and
+    /// joined when they touch.
+    pub blocks: Vec<(Chrom, u32, u32)>,
 }
 
 /// Open a file from disk, unpacking `.gz` and `.zip` transparently.
@@ -108,11 +111,12 @@ pub fn read_text<R: BufRead>(mut r: R) -> Result<Parsed, ReadError> {
     let format = sniff(&header, &first)?;
     let mut report = ReadReport { header_build: build_from_header(&header), ..Default::default() };
     let mut variants = Vec::with_capacity(700_000);
+    let mut blocks = Vec::new();
 
     if format == Format::Vcf {
         let vcf = VcfColumns::from_header(&header);
         report.multi_sample_vcf = vcf.samples > 1;
-        handle_vcf_line(&first, &mut variants, &mut report);
+        handle_vcf_line(&first, &mut variants, &mut report, &mut blocks);
         loop {
             line.clear();
             if r.read_line(&mut line)? == 0 {
@@ -122,7 +126,7 @@ pub fn read_text<R: BufRead>(mut r: R) -> Result<Parsed, ReadError> {
             if t.is_empty() || t.starts_with('#') {
                 continue;
             }
-            handle_vcf_line(t, &mut variants, &mut report);
+            handle_vcf_line(t, &mut variants, &mut report, &mut blocks);
         }
     } else {
         // The first data line may be a column header ("rsid", "RSID", ...).
@@ -145,7 +149,21 @@ pub fn read_text<R: BufRead>(mut r: R) -> Result<Parsed, ReadError> {
         return Err(ReadError::NoGenotypes);
     }
     variants.sort_by_key(|v| (v.chrom, v.pos));
-    Ok(Parsed { format, variants, report, header })
+    Ok(Parsed { format, variants, report, header, blocks: join_blocks(blocks) })
+}
+
+/// Blocks sorted, the ones that touch or overlap joined.
+pub(crate) fn join_blocks(mut blocks: Vec<(Chrom, u32, u32)>) -> Vec<(Chrom, u32, u32)> {
+    blocks.sort();
+    let mut out: Vec<(Chrom, u32, u32)> = Vec::with_capacity(blocks.len() / 4 + 1);
+    for b in blocks {
+        match out.last_mut() {
+            Some(l) if l.0 == b.0 && b.1 <= l.2.saturating_add(1) => l.2 = l.2.max(b.2),
+            _ => out.push(b),
+        }
+    }
+    out.shrink_to_fit();
+    out
 }
 
 fn is_column_header(line: &str) -> bool {
@@ -280,10 +298,11 @@ impl VcfColumns {
     }
 }
 
-fn handle_vcf_line(line: &str, out: &mut Vec<Variant>, rep: &mut ReadReport) {
+fn handle_vcf_line(line: &str, out: &mut Vec<Variant>, rep: &mut ReadReport, blocks: &mut Vec<(Chrom, u32, u32)>) {
     rep.lines += 1;
     let mut cols = line.split('\t');
     let mut block = false;
+    let mut called_block: Option<(Chrom, u32, u32)> = None;
     let parsed = (|| {
         let chrom = Chrom::parse(cols.next()?)?;
         let pos: u32 = cols.next()?.parse().ok()?;
@@ -295,9 +314,18 @@ fn handle_vcf_line(line: &str, out: &mut Vec<Variant>, rep: &mut ReadReport) {
         let info = cols.next()?;
         let format = cols.next()?;
         let sample = cols.next()?;
-        // gVCF reference blocks span many positions; they say nothing site by site here.
+        // gVCF reference blocks span many positions: kept as stretches read as the reference
+        // when the block is called `0/0` (a `./.` block was not read).
         if (alt == "." || alt == "<NON_REF>" || alt == "<*>") && info.split(';').any(|f| f.starts_with("END=")) {
             block = true;
+            let end = info.split(';').find_map(|f| f.strip_prefix("END=")).and_then(|e| e.parse::<u32>().ok());
+            let gt = format.split(':').position(|f| f == "GT").and_then(|i| sample.split(':').nth(i));
+            let reference = gt.is_some_and(|t| !t.is_empty() && t.split(['/', '|']).all(|a| a == "0"));
+            if let (Some(end), true) = (end, reference) {
+                if end >= pos {
+                    called_block = Some((chrom, pos, end));
+                }
+            }
             return Some(None);
         }
         let gt_idx = format.split(':').position(|f| f == "GT")?;
@@ -341,6 +369,9 @@ fn handle_vcf_line(line: &str, out: &mut Vec<Variant>, rep: &mut ReadReport) {
     })();
     if block {
         rep.reference_blocks += 1;
+    }
+    if let Some(b) = called_block {
+        blocks.push(b);
     }
     match parsed {
         Some(Some(v)) => out.push(v),

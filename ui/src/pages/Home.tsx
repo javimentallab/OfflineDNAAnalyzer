@@ -195,6 +195,7 @@ export default function HomePage() {
               {s.build === "GRCh36" && <Badge variant="fair">{t("summary.old_build")}</Badge>}
               {s.multi_sample_vcf && <Badge variant="fair">{t("summary.multi_sample")}</Badge>}
               {s.sparse && <p className="text-muted-foreground">{t("summary.sparse")}</p>}
+              {s.sparse && s.listing && s.listing !== "read" && <p className="text-muted-foreground">{t(`summary.${s.listing}`)}</p>}
             </div>
             <div className="flex flex-wrap gap-1.5">
               {s.per_chromosome.map(([c, n]) => (

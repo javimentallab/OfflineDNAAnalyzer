@@ -5,6 +5,7 @@ use crate::reader::{self, Parsed, ReadError, ReadReport};
 use serde::Serialize;
 use std::collections::HashMap;
 use std::path::Path;
+use std::sync::Arc;
 
 /// Well-known SNPs whose position differs between builds. Used when the header says
 /// nothing about the build.
@@ -31,7 +32,47 @@ pub struct Genome {
     /// False for chips, sequencing reads and VCFs made from a chip, which list the positions
     /// read, reference ones too (`0/0`): there a position not listed is unknown.
     pub sparse: bool,
+    /// Whether a position the file does not list can be taken as the reference
+    /// (`absent_is_reference`).
+    pub listing: Listing,
+    /// gVCF reference blocks called `0/0`, sorted and joined.
+    blocks: Arc<Vec<(Chrom, u32, u32)>>,
 }
+
+/// What a position the file does not list means.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Listing {
+    /// The file lists every position it read, reference ones too (chips, VCFs made from a
+    /// chip, positions genotyped from reads): one it does not list was not read.
+    Read,
+    /// A gVCF: its reference blocks say which positions were read as the reference; one
+    /// outside them and not listed was not read.
+    ReferenceBlocks,
+    /// Only the differences of a whole genome (millions of variants on every autosome,
+    /// `WHOLE_GENOME_*`): a position it does not list is the reference, when the file has
+    /// variants near it on both sides (`NEIGHBOUR_WINDOW`).
+    WholeGenome,
+    /// Only the differences, and nothing says that it is a whole genome (an exome, a panel,
+    /// part of a genome): a position it does not list was not tested.
+    VariantsOnly,
+}
+
+/// A VCF of differences is a whole genome with at least this many called records on the
+/// autosomes (a genome has 3.5-5 million variants; an exome, 20.000-100.000)…
+const WHOLE_GENOME_RECORDS: usize = 2_000_000;
+/// …and at least this many per million bases on each of the 22 autosomes (a genome has
+/// about 1.000; an exome, under 50; a VCF cut to some chromosomes, none on the others).
+const WHOLE_GENOME_PER_MB: f64 = 200.0;
+/// A position not listed is the reference only with a listed record this close on each
+/// side: a stretch of a whole genome without any variant is more likely not called (low
+/// coverage, a region left out) than equal to the reference.
+const NEIGHBOUR_WINDOW: u32 = 50_000;
+/// Length of each autosome in GRCh38, in millions of bases (GRCh37 differs by under 1 %).
+const AUTOSOME_MB: [f64; 22] = [
+    248.96, 242.19, 198.30, 190.21, 181.54, 170.81, 159.35, 145.14, 138.39, 133.80, 135.09, 133.28, 114.36, 107.04, 101.99, 90.34, 83.26, 80.37,
+    58.62, 64.44, 46.71, 50.82,
+];
 
 /// Above this share of called records equal to the reference (`0/0`), a VCF lists every
 /// position read (a chip converted to VCF: usually 60-75 %), not only the differences
@@ -56,6 +97,8 @@ pub struct Summary {
     pub multi_sample_vcf: bool,
     /// True for VCF: sites not listed are unknown, not "normal".
     pub sparse: bool,
+    /// What a position the file does not list means (see `Listing`).
+    pub listing: Listing,
 }
 
 impl Genome {
@@ -74,7 +117,15 @@ impl Genome {
                 by_rsid.entry(rs).or_insert(i);
             }
         }
-        Genome { format, build, sex, variants, by_rsid, report: ReadReport::default(), sparse: format == Format::Vcf }
+        let sparse = format == Format::Vcf;
+        let listing = if !sparse {
+            Listing::Read
+        } else if whole_genome(&variants) {
+            Listing::WholeGenome
+        } else {
+            Listing::VariantsOnly
+        };
+        Genome { format, build, sex, variants, by_rsid, report: ReadReport::default(), sparse, listing, blocks: Arc::default() }
     }
 
     /// The same genome without the genotypes deduced as the reference. The imputation keeps
@@ -84,8 +135,50 @@ impl Genome {
         let variants = self.variants.iter().filter(|v| !v.is_deduced_reference()).cloned().collect();
         let mut g = Genome::from_variants(self.format, self.build, self.sex, variants);
         g.report = self.report.clone();
-        g.sparse = self.sparse;
+        g.copy_listing(self);
         g
+    }
+
+    /// What `other` says about the positions it does not list (`sparse`, `listing` and the
+    /// reference blocks), for a genome built from it.
+    pub fn copy_listing(&mut self, other: &Genome) {
+        self.sparse = other.sparse;
+        self.listing = other.listing;
+        self.blocks = other.blocks.clone();
+    }
+
+    /// Whether a position the file does not list can be taken as the reference: only in a
+    /// gVCF, inside a block read as the reference, or in a VCF of the differences of a whole
+    /// genome with variants near it on both sides; never when a listed record (a deletion,
+    /// say) covers it. Chips, exomes and other VCFs of differences: never.
+    pub fn absent_is_reference(&self, chrom: Chrom, pos: u32) -> bool {
+        if !self.sparse || !self.at(chrom, pos).is_empty() || self.covered(chrom, pos) {
+            return false;
+        }
+        match self.listing {
+            Listing::ReferenceBlocks => {
+                let i = self.blocks.partition_point(|b| (b.0, b.1) <= (chrom, pos));
+                i > 0 && self.blocks[i - 1].0 == chrom && self.blocks[i - 1].2 >= pos
+            }
+            Listing::WholeGenome => {
+                let start = self.variants.partition_point(|v| (v.chrom, v.pos) < (chrom, pos.saturating_sub(NEIGHBOUR_WINDOW)));
+                let before = self.variants.get(start).is_some_and(|v| v.chrom == chrom && v.pos < pos);
+                let next = self.variants.partition_point(|v| (v.chrom, v.pos) <= (chrom, pos));
+                let after = self.variants.get(next).is_some_and(|v| v.chrom == chrom && v.pos <= pos.saturating_add(NEIGHBOUR_WINDOW));
+                before && after
+            }
+            Listing::Read | Listing::VariantsOnly => false,
+        }
+    }
+
+    /// A listed record that starts before `pos` and whose reference reaches it (a deletion,
+    /// a longer change): the file says something there.
+    fn covered(&self, chrom: Chrom, pos: u32) -> bool {
+        let start = self.variants.partition_point(|v| (v.chrom, v.pos) < (chrom, pos.saturating_sub(1_000)));
+        self.variants[start..]
+            .iter()
+            .take_while(|v| (v.chrom, v.pos) < (chrom, pos))
+            .any(|v| v.chrom == chrom && v.reference.as_deref().is_some_and(|r| v.pos as u64 + r.len() as u64 > pos as u64))
     }
 
     /// Positions deduced by imputation with the alternative allele. The ones deduced as the
@@ -96,7 +189,7 @@ impl Genome {
     }
 
     pub fn from_parsed(p: Parsed) -> Genome {
-        let Parsed { format, variants, report, header: _ } = p;
+        let Parsed { format, variants, report, header: _, blocks } = p;
         let mut by_rsid = HashMap::with_capacity(variants.len());
         for (i, v) in variants.iter().enumerate() {
             if let Some(rs) = v.rsid {
@@ -104,7 +197,17 @@ impl Genome {
             }
         }
         let sparse = format == Format::Vcf && (report.reference_blocks > 0 || !lists_reference_records(&variants));
-        let mut g = Genome { format, build: Build::Unknown, sex: Sex::Unknown, variants, by_rsid, report, sparse };
+        let listing = if !sparse {
+            Listing::Read
+        } else if report.reference_blocks > 0 {
+            Listing::ReferenceBlocks
+        } else if whole_genome(&variants) {
+            Listing::WholeGenome
+        } else {
+            Listing::VariantsOnly
+        };
+        let blocks = Arc::new(blocks);
+        let mut g = Genome { format, build: Build::Unknown, sex: Sex::Unknown, variants, by_rsid, report, sparse, listing, blocks };
         g.build = g.detect_build();
         g.sex = g.infer_sex();
         g
@@ -227,8 +330,26 @@ impl Genome {
             skipped_lines: self.report.skipped,
             multi_sample_vcf: self.report.multi_sample_vcf,
             sparse: self.sparse,
+            listing: self.listing,
         }
     }
+}
+
+/// Whether a VCF of differences covers a whole genome: `WHOLE_GENOME_RECORDS` called records
+/// on the autosomes, at least `WHOLE_GENOME_PER_MB` on each of them.
+pub(crate) fn whole_genome(variants: &[Variant]) -> bool {
+    let mut per = [0usize; 22];
+    for v in variants {
+        let c = v.chrom.index();
+        if (1..=22).contains(&c) && v.genotype.is_called() {
+            per[c as usize - 1] += 1;
+        }
+    }
+    whole_genome_counts(&per)
+}
+
+pub(crate) fn whole_genome_counts(per: &[usize; 22]) -> bool {
+    per.iter().sum::<usize>() >= WHOLE_GENOME_RECORDS && per.iter().zip(AUTOSOME_MB).all(|(n, mb)| *n as f64 >= WHOLE_GENOME_PER_MB * mb)
 }
 
 /// Whether a VCF lists the positions equal to the reference (`0/0`) as well: more than

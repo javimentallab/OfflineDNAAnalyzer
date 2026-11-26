@@ -6,7 +6,7 @@ pub mod model;
 pub mod reader;
 pub mod world;
 
-pub use genome::{Genome, Summary};
+pub use genome::{Genome, Listing, Summary};
 pub use model::*;
 pub use reader::ReadError;
 
