@@ -134,6 +134,53 @@ rs8176719\t9\t136132909\tDI\nrs8176746\t9\t136131322\tGT\nrs1050828\tX\t15376421
     assert_eq!(get("hfe_c282y").missing, vec![1800562]);
 }
 
+/// A man's chip (a single X, a Y) with these lines too.
+fn male(lines: &str) -> Genome {
+    let mut t = String::from(HEAD);
+    for i in 0..600 {
+        t.push_str(&format!("rs{}\tX\t{}\tA\n", 90_000_000 + i, 10_000 + i));
+    }
+    for i in 0..100 {
+        t.push_str(&format!("rs{}\tY\t{}\tC\n", 91_000_000 + i, 10_000 + i));
+    }
+    t.push_str(lines);
+    let g = genome(&t);
+    assert_eq!(g.sex, dna_core::Sex::Male);
+    g
+}
+
+/// Alleles that are not the marker's are not "normal"; the other strand counts, with doubts;
+/// the X of a man has one copy.
+#[test]
+fn classic_markers_alleles_strand_and_x() {
+    let get = |g: &Genome, id: &str| crate::classic::analyse(g).into_iter().find(|c| c.id == id).unwrap();
+    let g = genome(&format!("{HEAD}rs6025\t1\t169519049\tDD\nrs1800562\t6\t26093141\tTT\n"));
+    let f5 = get(&g, "f5_leiden");
+    assert_eq!((f5.result.as_str(), f5.reading), ("mismatch", Reliability::Poor));
+    // HFE G>A written on the other strand: TT is AA, two copies.
+    let hfe = get(&g, "hfe_c282y");
+    assert_eq!((hfe.result.as_str(), hfe.copies, hfe.reading), ("homozygous", Some(2), Reliability::Fair));
+    let m = male("rs1050828\tX\t153764217\tTT\nrs5030868\tX\t153762634\tAG\n");
+    let a = get(&m, "g6pd_a_minus");
+    assert_eq!((a.result.as_str(), a.copies), ("hemizygous", Some(1)));
+    let med = get(&m, "g6pd_mediterranean");
+    assert_eq!((med.result.as_str(), med.reading), ("male_x_heterozygous", Reliability::Poor));
+}
+
+/// A man is never a carrier of an X-linked disease: two different alleles on his X are not
+/// read, two equal ones are his only copy.
+#[test]
+fn x_of_a_man_is_one_copy() {
+    let cv = "X\t31000000\t9\tG\tA\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=reviewed_by_expert_panel;CLNDN=Duchenne;GENEINFO=DMD:1756;RS=999;AF_EXAC=0.001\n\
+X\t31000100\t10\tC\tT\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=reviewed_by_expert_panel;CLNDN=Duchenne;GENEINFO=DMD:1756;RS=998;AF_EXAC=0.001\n";
+    let cg = "\"DMD\",\"HGNC:2928\",\"Duchenne\",\"MONDO:3\",\"XLR\",\"SOP8\",\"Definitive\",\"u\",\"d\",\"g\"\n";
+    let (_d, store) = store_with(cv, cg);
+    let r = crate::analyse(&male("rs999\tX\t31000000\tGA\nrs998\tX\t31000100\tTT\n"), &store, "en").unwrap();
+    assert!(r.findings.iter().all(|f| f.pos != 31000000), "a heterozygous call on a man's X is not read");
+    let f = r.findings.iter().find(|f| f.pos == 31000100).unwrap();
+    assert_eq!((f.zygosity, f.copies, f.interpretation), (Zygosity::Hemizygous, 1, Interpretation::AtRisk));
+}
+
 /// 23andMe gives some clinical positions only with its own codes (`i3002432` is F2
 /// G20210A): the marker is found at its position when the alleles fit.
 #[test]

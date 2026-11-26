@@ -27,6 +27,13 @@ pub fn in_par(build: Build, pos: u32) -> bool {
     par(build).iter().any(|(s, e)| pos >= *s && pos <= *e)
 }
 
+/// A position of a single copy in this person: the X of a man outside the pseudo-autosomal
+/// regions. A diploid call there is one allele written twice (or, when heterozygous, an
+/// error).
+pub fn one_x_copy(sex: Sex, build: Build, chrom: Chrom, pos: u32) -> bool {
+    chrom == Chrom::X && sex == Sex::Male && !in_par(build, pos)
+}
+
 /// Fewer X positions than this (outside the pseudo-autosomal regions): nothing can be said.
 pub const MIN_X: u64 = 300;
 /// From this many X positions the X alone can say one X when the Y is read only in part.

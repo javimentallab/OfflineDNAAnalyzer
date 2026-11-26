@@ -369,6 +369,14 @@ pub fn match_rows(
             cov.allele_mismatches += 1;
             continue;
         }
+        // The X of a man has one copy: two different alleles cannot be read, and two equal
+        // ones are one copy.
+        let one_copy = dna_core::sex::one_x_copy(g.sex, g.build, v.chrom, v.pos);
+        if one_copy && v.genotype.is_heterozygous() {
+            cov.allele_mismatches += 1;
+            continue;
+        }
+        let copies = if one_copy && matches!(v.genotype, Genotype::Diploid(..)) { copies / 2 } else { copies };
         if disease {
             cov.pathogenic_tested += 1;
             if acmg {
@@ -389,6 +397,7 @@ pub fn match_rows(
         }
         let zygosity = match (&v.genotype, copies) {
             (Genotype::Haploid(_), _) => Zygosity::Hemizygous,
+            _ if one_copy => Zygosity::Hemizygous,
             (_, 1) => Zygosity::Heterozygous,
             _ => Zygosity::Homozygous,
         };

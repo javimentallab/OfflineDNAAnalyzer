@@ -162,15 +162,21 @@ pub fn classic_rsids() -> Vec<u32> {
     v
 }
 
+/// What the file says of a marker: its genotype, the copies of the allele of interest
+/// (`None` when the alleles read are not the marker's on either strand: a chip's `DD`, other
+/// bases) and whether they fit only on the other strand.
+type Read = (Genotype, Option<u8>, bool);
+
 /// The genotype of a marker and the copies of its allele of interest: by rsid (vendors
-/// report on the plus strand, as the table above) or, when the file does not name the
-/// marker so, at its position on the file's build with alleles that fit (on the other
-/// strand only when the pair is not A/T or C/G) and read, not deduced.
-fn observed(g: &Genome, s: &Site) -> Option<(Genotype, u8)> {
-    let alt = Allele::from_seq(s.alt);
+/// report on the plus strand, as the table above; the other strand is tried, except for an
+/// A/T or C/G pair) or, when the file does not name the marker so, at its position on the
+/// file's build with alleles that fit and read, not deduced.
+fn observed(g: &Genome, s: &Site) -> Option<Read> {
     if let Some(v) = g.by_rsid(s.rsid).filter(|v| v.genotype.is_called()) {
-        let n = v.genotype.alleles().iter().filter(|a| ***a == alt).count() as u8;
-        return Some((v.genotype.clone(), n));
+        return Some(match crate::findings::dosage(v, s.reference, s.alt) {
+            Some((n, flipped, false)) => (v.genotype.clone(), Some(n), flipped),
+            _ => (v.genotype.clone(), None, false),
+        });
     }
     let pos = match g.build {
         Build::GRCh37 => s.pos37,
@@ -181,7 +187,7 @@ fn observed(g: &Genome, s: &Site) -> Option<(Genotype, u8)> {
     // Only what the file read: these results have no mark for a genotype deduced by
     // imputation (the deduced lines have no rsid, so they never came in by rsid either).
     let found = g.at(chrom, pos).iter().filter(|v| v.genotype.is_called() && v.imputed.is_none()).find_map(|v| match crate::findings::dosage(v, s.reference, s.alt) {
-        Some((n, _, false)) => Some((v.genotype.clone(), n)),
+        Some((n, flipped, false)) => Some((v.genotype.clone(), Some(n), flipped)),
         _ => None,
     });
     if found.is_some() || g.by_rsid(s.rsid).is_some() || !g.absent_is_reference(chrom, pos) {
@@ -191,9 +197,23 @@ fn observed(g: &Genome, s: &Site) -> Option<(Genotype, u8)> {
     // man (outside the pseudoautosomal regions, where these markers are), two otherwise.
     let r = Allele::from_seq(s.reference);
     match (chrom == Chrom::X, g.sex) {
-        (false, _) | (true, dna_core::Sex::Female) => Some((Genotype::Diploid(r.clone(), r), 0)),
-        (true, dna_core::Sex::Male) => Some((Genotype::Haploid(r), 0)),
+        (false, _) | (true, dna_core::Sex::Female) => Some((Genotype::Diploid(r.clone(), r), Some(0), false)),
+        (true, dna_core::Sex::Male) => Some((Genotype::Haploid(r), Some(0), false)),
         (true, _) => None,
+    }
+}
+
+/// On the X of a man (one copy): a diploid call is that one allele written twice; two
+/// different alleles cannot be read (`None`).
+fn on_one_x(g: &Genome, s: &Site, gt: &Genotype, n: u8) -> Option<(Genotype, u8)> {
+    let pos = if g.build == Build::GRCh38 { s.pos38 } else { s.pos37 };
+    if s.chrom != 23 || !dna_core::sex::one_x_copy(g.sex, g.build, Chrom::X, pos) {
+        return Some((gt.clone(), n));
+    }
+    match gt {
+        Genotype::Diploid(a, b) if a == b => Some((Genotype::Haploid(a.clone()), n / 2)),
+        Genotype::Diploid(..) => None,
+        _ => Some((gt.clone(), n)),
     }
 }
 
@@ -215,10 +235,25 @@ pub fn analyse(g: &Genome) -> Vec<ClassicResult> {
         };
         match observed(g, &s.site) {
             None => r.missing.push(s.site.rsid),
-            Some((gt, n)) => {
-                let gt = &gt;
+            Some((gt, None, _)) => {
+                // Alleles that are not the marker's: not read, never "normal".
                 r.observed.push(Observed { rsid: s.site.rsid, genotype: gt.display() });
+                r.result = "mismatch".into();
+                r.reading = Reliability::Poor;
+            }
+            Some((gt, Some(n), flipped)) => {
+                r.observed.push(Observed { rsid: s.site.rsid, genotype: gt.display() });
+                let Some((gt, n)) = on_one_x(g, &s.site, &gt, n) else {
+                    r.result = "male_x_heterozygous".into();
+                    r.reading = Reliability::Poor;
+                    out.push(r);
+                    continue;
+                };
+                let gt = &gt;
                 r.copies = Some(n);
+                if flipped {
+                    r.reading = Reliability::Fair;
+                }
                 r.result = match (gt, n) {
                     (Genotype::Haploid(_), 1) => "hemizygous",
                     (_, 0) => "none",
@@ -254,12 +289,20 @@ fn apoe(g: &Genome) -> ClassicResult {
     let b = observed(g, &APOE_E2);
     for (rs, gt) in [(APOE_E4.rsid, &a), (APOE_E2.rsid, &b)] {
         match gt {
-            Some((gt, _)) => r.observed.push(Observed { rsid: rs, genotype: gt.display() }),
+            Some((gt, ..)) => r.observed.push(Observed { rsid: rs, genotype: gt.display() }),
             None => r.missing.push(rs),
         }
     }
-    let (Some((_, n4)), Some((_, n2))) = (a, b) else { return r };
+    let (Some((_, n4, f4)), Some((_, n2, f2))) = (a, b) else { return r };
+    if f4 || f2 {
+        r.reading = Reliability::Fair;
+    }
     // ε4 carries C at rs429358; ε2 carries T at rs7412; ε3 has neither.
+    let (Some(n4), Some(n2)) = (n4, n2) else {
+        r.result = "unreadable".into();
+        r.reading = Reliability::Poor;
+        return r;
+    };
     if n4 + n2 > 2 {
         r.result = "unreadable".into();
         r.reading = Reliability::Poor;

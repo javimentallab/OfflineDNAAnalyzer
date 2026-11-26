@@ -403,6 +403,8 @@
     "homozygous": "Two copies.",
     "hemizygous": "Present on your single X chromosome.",
     "unreadable": "The markers do not fit any known combination.",
+    "mismatch": "What your file has here are not the alleles of this marker: it cannot be read.",
+    "male_x_heterozygous": "Your file gives two different alleles on the X chromosome, and a man has only one: it cannot be read.",
     "partial": "Your file has only some of the markers needed, so it cannot be read."
   },
   "classic": {
