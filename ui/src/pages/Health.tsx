@@ -247,8 +247,8 @@ export default function HealthPage() {
               {/* While a gene is followed, each database tab shows how much it says about it. */}
               {[
                 ["clinvar", "ClinVar", findings.length + classic.length],
-                ["alphamissense", "AlphaMissense", predictionsShown.filter((p) => p.source === "alpha_missense").length],
-                ["cadd", "CADD", predictionsShown.filter((p) => p.source === "cadd").length],
+                ["alphamissense", "AlphaMissense", predictionsShown.filter((p) => p.source === "alpha_missense" && matchPrediction(p)).length],
+                ["cadd", "CADD", predictionsShown.filter((p) => p.source === "cadd" && matchPrediction(p)).length],
                 ...GENE_TABS.slice(0, 1).map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
                 ["gencc", "GenCC", genccShown.length],
                 ["actionability", "ClinGen Actionability", actionShown.length],
