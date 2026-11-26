@@ -44,7 +44,7 @@ pub fn align(you: &Placed, other: &Placed, comparable: bool, same_format: bool) 
                 if x.chrom <= 23 {
                     shared += 1;
                     if fits(&[x.a, x.b, y.a, y.b]) {
-                        if same_format || !(palindromic(&x) || palindromic(&y)) {
+                        if same_format || !dna_extras::kinship::palindromic_pair(&x, &y) {
                             at[i] = Some(y);
                         }
                     } else if fits(&[x.a, x.b, 3 - y.a, 3 - y.b]) && !palindromic(&x) {

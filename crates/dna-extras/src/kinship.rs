@@ -171,8 +171,9 @@ fn pair(a: &[Marker], b: &[Marker], same_format: bool) -> (Vec<(Marker, Marker)>
                 };
                 let palindromic = |m: &Marker| m.a != m.b && 3 - m.a == m.b;
                 if fits(&[x.a, x.b, y.a, y.b]) {
-                    // A/T or C/G from two different companies may be on opposite strands.
-                    if !same_format && (palindromic(&x) || palindromic(&y)) {
+                    // A/T or C/G from two different companies may be on opposite strands: also
+                    // two opposite homozygotes (AA and TT), which may be the same genotype.
+                    if !same_format && palindromic_pair(&x, &y) {
                         continue;
                     }
                     out.push((x, y));
@@ -185,6 +186,14 @@ fn pair(a: &[Marker], b: &[Marker], same_format: bool) -> (Vec<(Marker, Marker)>
         }
     }
     (out, bad)
+}
+
+/// The alleles of both markers are the two bases of an A/T or C/G pair (`AT` and `AA`, `AA`
+/// and `TT`…): on the other strand of one file they read the same. Two equal homozygotes are
+/// left aside: nothing tells an A/T position from an A/G one there.
+pub fn palindromic_pair(x: &Marker, y: &Marker) -> bool {
+    let v = [x.a, x.b, y.a, y.b];
+    v.iter().all(|&c| c == v[0] || c == 3 - v[0]) && v.iter().any(|&c| c != v[0])
 }
 
 fn ibs(x: &Marker, y: &Marker) -> u8 {
@@ -482,7 +491,11 @@ fn relationship(kinship: f64, ibs0: f64, full_cm: f64, lengths: &[f64]) -> (Rela
     }
     alt.retain(|r| *r != main);
     alt.dedup();
-    let borderline = third && main != ThirdDegree;
+    // ERSA's third degree with a kinship under KING's cut for it: the two methods disagree.
+    if main == ThirdDegree && !alt.contains(&Meioses5) {
+        alt.push(Meioses5);
+    }
+    let borderline = (third && main != ThirdDegree) || main == ThirdDegree;
     (main, alt, borderline)
 }
 
@@ -622,6 +635,15 @@ mod tests {
         let many: Vec<f64> = vec![30.0; 28];
         let (r, _, _) = relationship(0.03, 0.03, 0.0, &many);
         assert!(matches!(r, Relationship::ThirdDegree | Relationship::Meioses5), "{r:?}");
+        // ERSA's third degree under KING's cut: doubtful, with the next one as alternative.
+        let (r, alt, near) = relationship(0.03, 0.03, 0.0, &many);
+        if r == Relationship::ThirdDegree {
+            assert!(near && alt.contains(&Relationship::Meioses5));
+        }
+        let x = |a, b| Marker { chrom: 1, pos: 1, a, b, haploid: false };
+        // AA and TT, AT and AA: A/T; AA and AA, AG and AA: not.
+        assert!(palindromic_pair(&x(0, 0), &x(3, 3)) && palindromic_pair(&x(0, 3), &x(0, 0)));
+        assert!(!palindromic_pair(&x(0, 0), &x(0, 0)) && !palindromic_pair(&x(0, 2), &x(0, 0)));
         let few = vec![9.0];
         let (r, _, _) = relationship(0.0, 0.03, 0.0, &few);
         assert!(matches!(r, Relationship::Meioses8 | Relationship::Meioses9 | Relationship::Meioses10 | Relationship::NotDetected), "{r:?}");
