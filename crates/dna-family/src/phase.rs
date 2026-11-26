@@ -294,7 +294,7 @@ pub fn phase(you: &Placed, father: Option<&Aligned>, mother: Option<&Aligned>, y
     if compared < 20_000 {
         reasons.push(PhaseReason::FewShared);
     }
-    let reliability = (compared > 0).then(|| {
+    let reliability = (compared > 0).then_some({
         if rate > 0.05 {
             Reliability::Poor
         } else if rate > 0.01 || compared < 20_000 {

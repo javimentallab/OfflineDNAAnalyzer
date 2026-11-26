@@ -211,7 +211,7 @@ mod tests {
         let c = run(&body("AG", "CC", "GG", "GA"));
         assert_eq!((c.diplotype.as_deref(), c.phenotype.as_deref()), (Some("AK/U"), Some("Intermediate Metabolizer")));
         // Fluoride variants not in the file: only a doubt.
-        let c = run(&format!("{}{}", format!("{}\t3\t{}\tTC\n", ATYPICAL.rs, ATYPICAL.pos), format!("{}\t3\t{}\tCC\n", K.rs, K.pos)));
+        let c = run(&format!("{}\t3\t{}\tTC\n{}\t3\t{}\tCC\n", ATYPICAL.rs, ATYPICAL.pos, K.rs, K.pos));
         assert_eq!((c.phenotype.as_deref(), c.reading), (Some("Intermediate Metabolizer"), Reliability::Fair));
         assert_eq!(c.missing, vec!["rs28933389", "rs28933390"]);
         assert!(c.notes.contains(&CallNote::MissingPositions));

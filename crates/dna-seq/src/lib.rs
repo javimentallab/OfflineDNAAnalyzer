@@ -149,13 +149,6 @@ pub fn read_mt_fasta(path: &Path) -> Result<SeqGenome, SeqError> {
     Ok(SeqGenome { genome, info })
 }
 
-/// Header facts of an alignment without reading its reads (for asking the reference of a
-/// CRAM before the long part).
-pub fn peek_alignment(path: &Path, kind: SeqKind) -> Result<(Build, bool), SeqError> {
-    let f = AlignmentFile::open(path, kind, None)?;
-    Ok((f.build(), f.is_indexed()))
-}
-
 /// A BAM or CRAM genotyped at the positions `sites_for` gives for its build (the
 /// mitochondria is always read whole).
 pub fn read_alignment(

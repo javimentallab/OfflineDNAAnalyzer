@@ -11,7 +11,7 @@
 //! gene) has no level, since no database classifies it. HPO also lowers each sign to its own
 //! evidence code (PCS good, TAS fair, IEA poor).
 
-use crate::classic::{ClassicResult, Reliability};
+use crate::classic::Reliability;
 use crate::extra::Prediction;
 use crate::findings::Finding;
 use crate::genes::GeneInfo;
@@ -37,28 +37,12 @@ pub struct ResultDisease {
 /// ClinGen levels that prove a gene causes a disease (the ones that give the inheritance).
 const PROVEN: [&str; 3] = ["Definitive", "Strong", "Moderate"];
 
-fn rank(r: Reliability) -> u8 {
-    match r {
-        Reliability::Good => 0,
-        Reliability::Fair => 1,
-        Reliability::Poor => 2,
-    }
-}
-
 pub fn best(a: Reliability, b: Reliability) -> Reliability {
-    if rank(a) <= rank(b) {
-        a
-    } else {
-        b
-    }
+    a.better(b)
 }
 
 pub fn worse(a: Reliability, b: Reliability) -> Reliability {
-    if rank(a) >= rank(b) {
-        a
-    } else {
-        b
-    }
+    a.worse(b)
 }
 
 /// ClinVar's review stars as a level, the classification ClinVar itself gives (decided by the
@@ -157,7 +141,6 @@ pub fn annotate(
     orpha_id: &str,
     findings: &[Finding],
     predictions: &[Prediction],
-    classic: &[ClassicResult],
     genes: &[GeneInfo],
     namer: &crate::names::Namer,
 ) -> (Option<Vec<crate::medline::MedlineGene>>, Option<crate::phenotypes::HpoReport>) {
@@ -168,8 +151,6 @@ pub fn annotate(
     }
     let orpha = store.open(orpha_id).ok().flatten();
     let diseases = collect(findings, predictions, genes, orpha.as_ref());
-    // The classic markers no longer set the level of a gene's diseases (only ClinVar's stars do).
-    let _ = classic;
     let symbols: Vec<String> = genes.iter().map(|g| g.symbol.clone()).collect();
     let m = medline.map(|c| crate::medline::annotate(&c, &symbols, &diseases).unwrap_or_default());
     let h = hpo.and_then(|c| crate::phenotypes::annotate(&c, store, lang, &symbols, &diseases, namer).ok());
@@ -200,11 +181,11 @@ fn codes_of(name: &ConditionName, orpha: Option<&Connection>) -> (Vec<String>, b
     // OMIM disease under it.
     if let Some(o) = orpha {
         for m in &mondo {
-            if let Ok(mut st) = o.prepare_cached("SELECT code FROM xref WHERE ref=?1") {
-                if let Ok(rows) = st.query_map(params![m], |r| r.get::<_, String>(0)) {
-                    for c in rows.flatten() {
-                        push(format!("ORPHA:{c}"));
-                    }
+            if let Ok(mut st) = o.prepare_cached("SELECT code FROM xref WHERE ref=?1")
+                && let Ok(rows) = st.query_map(params![m], |r| r.get::<_, String>(0))
+            {
+                for c in rows.flatten() {
+                    push(format!("ORPHA:{c}"));
                 }
             }
         }

@@ -258,12 +258,6 @@ impl Format {
             Format::TwentyThreeAndMe | Format::AncestryDna | Format::MyHeritage | Format::FamilyTreeDna | Format::LivingDna | Format::Generic
         )
     }
-
-    /// Read from sequencing reads by this program (BAM, CRAM, mitochondrial FASTA): every
-    /// position listed was read, including the ones equal to the reference.
-    pub fn is_sequencing(self) -> bool {
-        matches!(self, Format::Bam | Format::Cram | Format::MtFasta)
-    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]

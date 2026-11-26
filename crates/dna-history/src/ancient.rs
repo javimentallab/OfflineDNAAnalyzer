@@ -10,6 +10,7 @@
 //! The periods are the same for every region: bands of years before present ([`EPOCHS`]).
 
 use crate::Reliability;
+use dna_core::code::complement_letter as complement;
 use dna_core::world::{world_region_of, world_regions};
 use serde::Serialize;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -246,26 +247,9 @@ pub fn wilson(p: f64, n: f64) -> (f64, f64) {
     ((centre - half).max(0.0), (centre + half).min(1.0))
 }
 
-fn complement(c: char) -> char {
-    match c {
-        'A' => 'T',
-        'T' => 'A',
-        'C' => 'G',
-        'G' => 'C',
-        x => x,
-    }
-}
-
 /// The person who carries the AADR id without its data-type suffix (`I1234.AG` → `I1234`).
 fn person(id: &str) -> &str {
     id.split('.').next().unwrap_or(id)
-}
-
-pub(crate) fn lower(r: Reliability) -> Reliability {
-    match r {
-        Reliability::Good => Reliability::Fair,
-        _ => Reliability::Poor,
-    }
 }
 
 /// How far the curve of one region (or of the world) can be trusted: people with data and
@@ -290,7 +274,7 @@ pub fn judge(found: bool, n: u32, epochs: u32, imputed: bool) -> (Reliability, V
     };
     if imputed {
         reasons.push("imputed".into());
-        r = lower(r);
+        r = r.lower();
     }
     (r, reasons)
 }

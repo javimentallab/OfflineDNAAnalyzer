@@ -1,5 +1,5 @@
 use super::*;
-use dna_core::{Format, Variant};
+use dna_core::{Allele, Chrom, Format, Genotype, Variant};
 use flate2::{write::GzEncoder, Compression};
 use std::io::Write;
 use std::path::{Path, PathBuf};

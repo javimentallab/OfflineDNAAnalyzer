@@ -6,9 +6,9 @@
 //! * good (Fiable): genome-wide significant (p ≤ 5×10⁻⁸) in two or more publications;
 //! * fair (Con dudas): genome-wide significant in a single publication;
 //! * poor (Poco fiable): only suggestive (5×10⁻⁸ < p ≤ 10⁻⁵, the catalogue's threshold).
+//!
 //! A genotype deduced by imputation lowers it one step.
 
-use crate::table::lower;
 use crate::Reliability;
 use dna_core::{Build, Chrom, Genome};
 use dna_db::Store;
@@ -156,10 +156,10 @@ fn genes_of(s: &str) -> Vec<String> {
 /// The genotype of a catalogue variant: by rsid, or by position (GRCh38 directly, or moved
 /// to GRCh37 for GRCh37 files and imputed genomes).
 fn genotype_of<'a>(g: &'a Genome, r: &Row, lift: Option<&dna_db::liftover::Liftover>) -> Option<&'a dna_core::Variant> {
-    if let Ok(rs) = u32::try_from(r.rsid) {
-        if let Some(v) = g.by_rsid(rs).filter(|v| v.genotype.is_called()) {
-            return Some(v);
-        }
+    if let Ok(rs) = u32::try_from(r.rsid)
+        && let Some(v) = g.by_rsid(rs).filter(|v| v.genotype.is_called())
+    {
+        return Some(v);
     }
     let chrom = Chrom::parse(&r.chrom)?;
     let pos38 = r.pos?;
@@ -319,7 +319,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> rusqlite::Result<GwasRe
             best_mlog,
             significant_pubs,
             studies,
-            reliability: if imputed { lower(base) } else { base },
+            reliability: if imputed { base.lower() } else { base },
             imputed,
         });
     }

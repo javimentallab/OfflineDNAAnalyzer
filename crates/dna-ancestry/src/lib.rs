@@ -33,7 +33,8 @@ pub mod ho;
 pub mod leave_out;
 pub mod refs;
 
-use dna_core::{Allele, Build, Chrom, Genome, Genotype, Sex};
+pub(crate) use dna_core::code::{allele_code, complement, dosage};
+use dna_core::{Build, Chrom, Genome, Genotype, Sex};
 use dna_db::ancref;
 use dna_db::panel::{bit, Panel};
 use dna_db::Store;
@@ -190,36 +191,6 @@ pub struct AncestryReport {
     pub chip: bool,
     pub imputed_positions: u64,
     pub references: Vec<RefReport>,
-}
-
-fn allele_code(a: &Allele) -> Option<u8> {
-    match a {
-        Allele::A => Some(0),
-        Allele::C => Some(1),
-        Allele::G => Some(2),
-        Allele::T => Some(3),
-        _ => None,
-    }
-}
-
-fn complement(c: u8) -> u8 {
-    3 - c
-}
-
-/// Copies of `alt` in a read genotype at a reference site, or None if it does not fit.
-fn dosage(a: u8, b: u8, r: u8, alt: u8) -> Option<u8> {
-    let fits = |x: u8| x == r || x == alt;
-    if fits(a) && fits(b) {
-        return Some((a == alt) as u8 + (b == alt) as u8);
-    }
-    // The other strand, only where that cannot be confused (A/T and C/G pairs).
-    if complement(r) != alt {
-        let (ca, cb) = (complement(a), complement(b));
-        if fits(ca) && fits(cb) {
-            return Some((ca == alt) as u8 + (cb == alt) as u8);
-        }
-    }
-    None
 }
 
 /// Your genotypes on GRCh37, per autosome, sorted: position, alleles (A=0 C=1 G=2 T=3),

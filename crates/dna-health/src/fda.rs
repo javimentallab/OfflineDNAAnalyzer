@@ -14,6 +14,7 @@
 
 use crate::classic::Reliability;
 use crate::cpic::{CallNote, GeneCall};
+use crate::disease_refs::worse;
 use crate::rsid_sites::RsidSites;
 use dna_core::{Genome, Genotype};
 use dna_db::Store;
@@ -86,7 +87,7 @@ fn genes_of(field: &str) -> Vec<String> {
 }
 
 /// UM, NM, IM, PM in the CPIC phenotype; `None` for rapid metabolizers, functions…
-fn class_of(phenotype: &str) -> Option<&'static str> {
+pub(crate) fn class_of(phenotype: &str) -> Option<&'static str> {
     let p = phenotype.to_lowercase();
     if p.contains("ultrarapid") {
         Some("UM")
@@ -187,10 +188,10 @@ fn want(gene: &str, subgroup: &str) -> Want {
     }
     // "*1/*6, *1/*28 (…) or *6/*6" and "*3 carriers".
     for tok in subgroup.split(|c: char| c == ',' || c.is_whitespace() || c == '(' || c == ')') {
-        if let Some((a, b)) = tok.split_once('/') {
-            if a.starts_with('*') && b.starts_with('*') {
-                w.diplos.push((a.to_string(), b.to_string()));
-            }
+        if let Some((a, b)) = tok.split_once('/')
+            && a.starts_with('*') && b.starts_with('*')
+        {
+            w.diplos.push((a.to_string(), b.to_string()));
         }
     }
     if s.contains("carriers") {
@@ -202,15 +203,6 @@ fn want(gene: &str, subgroup: &str) -> Want {
         }
     }
     w
-}
-
-fn worse(a: Reliability, b: Reliability) -> Reliability {
-    let rank = |r: Reliability| match r {
-        Reliability::Good => 0,
-        Reliability::Fair => 1,
-        Reliability::Poor => 2,
-    };
-    if rank(b) > rank(a) { b } else { a }
 }
 
 fn section_reliability(section: u8) -> Reliability {
@@ -260,7 +252,7 @@ fn gene_outcome(g: &Genome, sites: &RsidSites, gene: &str, subgroup: &str, call:
         let Some(c) = call.filter(|c| c.diplotype.is_some()) else { return GeneOutcome::NotRead };
         let want = format!("{gene}*{}", target.trim_start_matches('*'));
         let exact = c.alleles.iter().any(|a| a.name == want);
-        let shared = c.alleles.iter().any(|a| a.also.iter().any(|x| *x == want));
+        let shared = c.alleles.iter().any(|a| a.also.contains(&want));
         let rel = if !exact && shared { worse(c.reading, Reliability::Fair) } else { c.reading };
         let reading = FdaReading { gene: gene.to_string(), phenotype: None, value: c.diplotype.clone().unwrap_or_default() };
         return GeneOutcome::Read(exact || shared, reading, rel, false);

@@ -79,14 +79,6 @@ pub struct Triangle {
     pub reasons: Vec<TriangleReason>,
 }
 
-fn rank(r: Reliability) -> u8 {
-    match r {
-        Reliability::Good => 0,
-        Reliability::Fair => 1,
-        Reliability::Poor => 2,
-    }
-}
-
 /// Segments of one copy shared, long enough to count.
 fn counted(k: &KinshipReport) -> impl Iterator<Item = &kinship::Segment> {
     k.segments.iter().filter(|s| s.kind == SegmentKind::Half && s.length_cm >= COUNT_CM)
@@ -122,8 +114,8 @@ pub fn triangulate(pairs: &[Pair], map: &GeneticMap) -> Vec<Triangle> {
                                 continue;
                             }
                             let mut reasons = Vec::new();
-                            let weakest = [s1.reliability, s2.reliability, s3.reliability].into_iter().max_by_key(|r| rank(*r)).unwrap();
-                            let mut reliability = if length_cm >= 12.0 { weakest } else { Reliability::Fair.max_rank(weakest) };
+                            let weakest = [s1.reliability, s2.reliability, s3.reliability].into_iter().max_by_key(|r| r.rank()).unwrap();
+                            let mut reliability = if length_cm >= 12.0 { weakest } else { Reliability::Fair.worse(weakest) };
                             if length_cm < 12.0 {
                                 reasons.push(TriangleReason::Short);
                             }
@@ -132,7 +124,7 @@ pub fn triangulate(pairs: &[Pair], map: &GeneticMap) -> Vec<Triangle> {
                             }
                             if approx {
                                 reasons.push(TriangleReason::ApproxMap);
-                                reliability = Reliability::Fair.max_rank(reliability);
+                                reliability = Reliability::Fair.worse(reliability);
                             }
                             out.push(Triangle {
                                 people: [a, b, c],
@@ -150,19 +142,8 @@ pub fn triangulate(pairs: &[Pair], map: &GeneticMap) -> Vec<Triangle> {
             }
         }
     }
-    out.sort_by(|p, q| (p.people, p.chrom_index, p.start).cmp(&(q.people, q.chrom_index, q.start)));
+    out.sort_by_key(|p| (p.people, p.chrom_index, p.start));
     out
-}
-
-trait MaxRank {
-    fn max_rank(self, other: Reliability) -> Reliability;
-}
-
-impl MaxRank for Reliability {
-    /// The less trustworthy of the two.
-    fn max_rank(self, other: Reliability) -> Reliability {
-        if rank(self) >= rank(other) { self } else { other }
-    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]

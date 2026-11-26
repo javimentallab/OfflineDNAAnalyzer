@@ -32,7 +32,8 @@
 //! every group), so the usual reading is the one with them on different copies.
 
 use crate::classic::Reliability;
-use crate::cpic::{read_location_flag, CallNote, CalledAllele, GeneCall, Location};
+use crate::cpic::{natural, read_location_flag, CallNote, CalledAllele, GeneCall, Location};
+use crate::disease_refs::worse;
 use dna_core::{Chrom, Genome};
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
@@ -176,15 +177,6 @@ fn splits(copies: &[Option<u8>; 5]) -> Vec<(u8, u8)> {
     out
 }
 
-fn worse(a: Reliability, b: Reliability) -> Reliability {
-    let rank = |r: Reliability| match r {
-        Reliability::Good => 0,
-        Reliability::Fair => 1,
-        Reliability::Poor => 2,
-    };
-    if rank(b) > rank(a) { b } else { a }
-}
-
 /// Everything the CPIC tables give for the gene, as `cpic::analyse` has them loaded.
 pub(crate) struct Tables<'a> {
     pub defs: &'a [&'a Value],
@@ -251,10 +243,10 @@ pub(crate) fn call(
     let (pheno, consultation) = phenotype(&best);
     let mut alternatives: Vec<String> = vec![];
     for (p, _) in pairs.iter().skip(1) {
-        if let Some(x) = phenotype(p).0 {
-            if Some(&x) != pheno.as_ref() && !alternatives.contains(&x) {
-                alternatives.push(x);
-            }
+        if let Some(x) = phenotype(p).0
+            && Some(&x) != pheno.as_ref() && !alternatives.contains(&x)
+        {
+            alternatives.push(x);
         }
     }
     let mut notes = vec![CallNote::OwnPanel];
@@ -292,12 +284,6 @@ pub(crate) fn call(
         lookup_values: vec![],
         alternatives,
     }
-}
-
-/// "*5" before "*16".
-fn natural(n: &str) -> (u32, String) {
-    let num: String = n.trim_start_matches('*').chars().take_while(|c| c.is_ascii_digit()).collect();
-    (num.parse().unwrap_or(u32::MAX), n.to_string())
 }
 
 #[cfg(test)]

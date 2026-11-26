@@ -136,20 +136,8 @@ pub struct CoupleReport {
     pub tested_partner: u64,
 }
 
-fn rank(r: Reliability) -> u8 {
-    match r {
-        Reliability::Good => 0,
-        Reliability::Fair => 1,
-        Reliability::Poor => 2,
-    }
-}
-
-fn worst(a: Reliability, b: Reliability) -> Reliability {
-    if rank(a) >= rank(b) { a } else { b }
-}
-
 fn best(list: &[CarrierVariant]) -> Option<Reliability> {
-    list.iter().map(|v| v.reliability).min_by_key(|r| rank(*r))
+    list.iter().map(|v| v.reliability).min_by_key(|r| r.rank())
 }
 
 fn variant(f: &Finding) -> CarrierVariant {
@@ -309,7 +297,7 @@ pub fn compare(partner: u32, you_sex: Sex, partner_sex: Sex, you: &DiseaseVarian
         let you_rel = best(&you_v);
         let partner_rel = best(&partner_v);
         let reliability = match (you_rel, partner_rel) {
-            (Some(x), Some(y)) => worst(x, y),
+            (Some(x), Some(y)) => x.worse(y),
             (Some(x), None) | (None, Some(x)) => x,
             (None, None) => Reliability::Poor,
         };
@@ -345,7 +333,7 @@ pub fn compare(partner: u32, you_sex: Sex, partner_sex: Sex, you: &DiseaseVarian
     // Highest chance first, then the most trustworthy.
     genes.sort_by(|x, y| {
         let p = |g: &CarrierGene| g.risk.affected.or(g.risk.sons_affected).unwrap_or(0.0);
-        p(y).total_cmp(&p(x)).then(rank(x.reliability).cmp(&rank(y.reliability))).then(x.gene.cmp(&y.gene))
+        p(y).total_cmp(&p(x)).then(x.reliability.rank().cmp(&y.reliability.rank())).then(x.gene.cmp(&y.gene))
     });
     CoupleReport {
         partner,
@@ -377,7 +365,7 @@ pub fn apply_origins(r: &mut CoupleReport, origins: &[crate::phase::VariantOrigi
         }
         g.you_reliability = best(&g.you);
         g.reliability = match (g.you_reliability, g.partner_reliability) {
-            (Some(x), Some(y)) => worst(x, y),
+            (Some(x), Some(y)) => x.worse(y),
             (Some(x), None) | (None, Some(x)) => x,
             (None, None) => Reliability::Poor,
         };

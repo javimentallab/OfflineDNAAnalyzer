@@ -9,6 +9,7 @@
 //! Everything runs on this computer; the result is a new genome on GRCh37 with the read
 //! variants plus the deduced ones, marked as imputed.
 
+use dna_core::code::{allele_code, dosage};
 use dna_core::{Allele, Build, Chrom, Genome, Genotype, Variant};
 use dna_db::panel::{bit, Panel};
 use dna_db::postable::code_base;
@@ -119,36 +120,6 @@ pub struct Stats {
 
 const EPS: f32 = 0.01;
 
-fn allele_code(a: &Allele) -> Option<u8> {
-    match a {
-        Allele::A => Some(0),
-        Allele::C => Some(1),
-        Allele::G => Some(2),
-        Allele::T => Some(3),
-        _ => None,
-    }
-}
-
-fn complement(c: u8) -> u8 {
-    3 - c
-}
-
-/// Alternative allele count of a read genotype at a panel site, or None if it does not fit.
-fn dosage(a: u8, b: u8, r: u8, alt: u8) -> Option<u8> {
-    let fits = |x: u8| x == r || x == alt;
-    if fits(a) && fits(b) {
-        return Some((a == alt) as u8 + (b == alt) as u8);
-    }
-    // Other strand, only when that cannot be confused (A/T and C/G pairs are ambiguous).
-    if complement(r) != alt {
-        let (ca, cb) = (complement(a), complement(b));
-        if fits(ca) && fits(cb) {
-            return Some((ca == alt) as u8 + (cb == alt) as u8);
-        }
-    }
-    None
-}
-
 /// Place the file on GRCh37. Returns the moved variants (all of them, also those that will
 /// not be anchors) and the per-chromosome anchors: position, alleles.
 fn to_grch37(g: &Genome, store: &Store) -> Result<Vec<Variant>, ImputeError> {
@@ -201,13 +172,12 @@ pub fn impute(
     // Anchors per chromosome: position -> allele codes.
     let mut anchors: HashMap<u8, HashMap<u32, (u8, u8)>> = HashMap::new();
     for v in &placed {
-        if let Genotype::Diploid(a, b) = &v.genotype {
-            if let (Some(a), Some(b)) = (allele_code(a), allele_code(b)) {
-                if !opt.mask.contains(&(v.chrom.index(), v.pos)) {
-                    anchors.entry(v.chrom.index()).or_default().insert(v.pos, (a, b));
-                }
+        if let Genotype::Diploid(a, b) = &v.genotype
+            && let (Some(a), Some(b)) = (allele_code(a), allele_code(b))
+                && !opt.mask.contains(&(v.chrom.index(), v.pos))
+            {
+                anchors.entry(v.chrom.index()).or_default().insert(v.pos, (a, b));
             }
-        }
     }
     let total = chroms.len() as u32;
     let done = AtomicU32::new(0);
@@ -265,10 +235,10 @@ fn impute_chromosome(
     // Typed markers: panel site index and alternative allele count.
     let mut typed: Vec<(usize, u8)> = Vec::new();
     for (i, s) in panel.sites.iter().enumerate() {
-        if let Some(&(a, b)) = anchors.get(&s.pos) {
-            if let Some(g) = dosage(a, b, s.reference, s.alt) {
-                typed.push((i, g));
-            }
+        if let Some(&(a, b)) = anchors.get(&s.pos)
+            && let Some(g) = dosage(a, b, s.reference, s.alt)
+        {
+            typed.push((i, g));
         }
     }
     let mut st = Stats { typed_used: typed.len() as u64, ..Default::default() };

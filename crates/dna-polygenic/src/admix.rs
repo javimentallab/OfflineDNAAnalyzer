@@ -142,7 +142,7 @@ fn flat(f: &[[f64; K]]) -> Vec<f64> {
 }
 
 fn rows(v: &[f64]) -> Vec<[f64; K]> {
-    v.chunks_exact(K).map(|c| std::array::from_fn(|k| c[k])).collect()
+    v.as_chunks::<K>().0.iter().map(|c| std::array::from_fn(|k| c[k])).collect()
 }
 
 /// Frequencies of the five components: four from their reference people, the Native

@@ -8,7 +8,9 @@
 
 use crate::classic::Reliability;
 use crate::cpic::GeneCall;
+use crate::disease_refs::worse;
 use crate::rsid_sites::RsidSites;
+use dna_core::code::complement_letter as comp;
 use dna_core::{Allele, Genome, Genotype};
 use dna_db::Store;
 use serde::Serialize;
@@ -88,7 +90,7 @@ fn tr_word(map: &HashMap<String, &'static str>, s: &str) -> String {
     map.get(&s).map(|x| x.to_string()).unwrap_or(s)
 }
 
-fn base(a: &Allele) -> Option<char> {
+pub(crate) fn base(a: &Allele) -> Option<char> {
     match a {
         Allele::A => Some('A'),
         Allele::C => Some('C'),
@@ -98,17 +100,8 @@ fn base(a: &Allele) -> Option<char> {
     }
 }
 
-fn comp(c: char) -> char {
-    match c {
-        'A' => 'T',
-        'T' => 'A',
-        'C' => 'G',
-        'G' => 'C',
-        x => x,
-    }
-}
-
-fn sorted(s: &str) -> String {
+/// The letters of `s` in order (to compare genotypes whatever the order of the copies).
+pub(crate) fn sorted(s: &str) -> String {
     let mut v: Vec<char> = s.chars().collect();
     v.sort();
     v.into_iter().collect()
@@ -125,15 +118,6 @@ fn level_reliability(level: &str) -> Option<Reliability> {
         "3" | "4" => Some(Reliability::Poor),
         _ => None,
     }
-}
-
-fn worse(a: Reliability, b: Reliability) -> Reliability {
-    let r = |x: Reliability| match x {
-        Reliability::Good => 0,
-        Reliability::Fair => 1,
-        Reliability::Poor => 2,
-    };
-    if r(b) > r(a) { b } else { a }
 }
 
 struct Row {

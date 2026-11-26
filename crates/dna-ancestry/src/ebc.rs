@@ -29,7 +29,7 @@
 //! but Spain, Italy and Russia lose a few points): with both, only the positions both read
 //! are used (about 37,000 instead of 64,000 with that chip). Hence the notes of the interface.
 
-use crate::{ho, AncestryError, DeducedOk, Gathered, RefReport, UserSites};
+use crate::{complement, ho, AncestryError, DeducedOk, Gathered, RefReport, UserSites};
 use dna_db::aadr_ho::{genotype, Ho, Person};
 use dna_db::ebc::{same_person, Fingerprint, FINGERPRINT_SITES};
 use serde::Serialize;
@@ -79,10 +79,6 @@ struct JSite {
     flip: bool,
 }
 
-fn comp(b: u8) -> u8 {
-    3 - b
-}
-
 /// Positions of one chromosome: those of the Estonian Biocentre, or with `aadr` those both
 /// read with the same two alleles.
 fn sites_of(ebc: &Ho, aadr: Option<&Ho>, chrom: u8) -> Vec<JSite> {
@@ -103,9 +99,9 @@ fn sites_of(ebc: &Ho, aadr: Option<&Ho>, chrom: u8) -> Vec<JSite> {
             j += 1;
             continue;
         }
-        let flip = if (y.reference, y.alt) == (x.reference, x.alt) || (comp(y.reference), comp(y.alt)) == (x.reference, x.alt) {
+        let flip = if (y.reference, y.alt) == (x.reference, x.alt) || (complement(y.reference), complement(y.alt)) == (x.reference, x.alt) {
             Some(false)
-        } else if (y.alt, y.reference) == (x.reference, x.alt) || (comp(y.alt), comp(y.reference)) == (x.reference, x.alt) {
+        } else if (y.alt, y.reference) == (x.reference, x.alt) || (complement(y.alt), complement(y.reference)) == (x.reference, x.alt) {
             Some(true)
         } else {
             None

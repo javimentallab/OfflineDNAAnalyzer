@@ -50,6 +50,7 @@
 
 use crate::snp::{read, Snp};
 use crate::Reliability;
+use dna_core::code::complement_letter as complement;
 use dna_core::{Allele, Build, Chrom, Format, Genome, Genotype};
 use serde::Serialize;
 use std::sync::OnceLock;
@@ -91,16 +92,6 @@ impl Site {
     }
     pub fn snp(&self) -> Snp {
         Snp { rsid: self.rsid, gene: self.gene, chrom: self.chrom, pos37: self.pos37, pos38: self.pos38, reference: self.reference, alt: self.alt, eur_alt: self.eur_alt }
-    }
-}
-
-fn complement(c: char) -> char {
-    match c {
-        'A' => 'T',
-        'T' => 'A',
-        'C' => 'G',
-        'G' => 'C',
-        x => x,
     }
 }
 
@@ -533,7 +524,6 @@ fn reliability(probability: f64, auc: f64, snps: &[SnpUse], provisional: bool) -
     }
     // The level is the model's own likelihood, the probability of the colour (decided by the
     // author, 25-nov): the rest (AUC, deduced, provisional coefficient) stays as reasons only.
-    let _ = (auc, many, provisional);
     let r = if probability >= 0.7 {
         Reliability::Good
     } else if probability >= 0.5 {

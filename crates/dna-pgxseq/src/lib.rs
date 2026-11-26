@@ -24,6 +24,7 @@ pub mod cpic_defs;
 pub mod cyp2d6;
 pub mod hla;
 
+pub use dna_core::code::complement_byte as comp;
 use dna_seq::pileup::{Op, Read};
 use serde::Serialize;
 
@@ -130,16 +131,6 @@ pub fn walk(r: &Read, bases: &mut Vec<Aligned>, indels: &mut Vec<Indel>) -> Opti
         }
     }
     if bases.is_empty() { None } else { Some((r.start, rpos.saturating_sub(1))) }
-}
-
-pub fn comp(b: u8) -> u8 {
-    match b {
-        b'A' => b'T',
-        b'T' => b'A',
-        b'C' => b'G',
-        b'G' => b'C',
-        x => x,
-    }
 }
 
 /// Median of a list (0 when empty).

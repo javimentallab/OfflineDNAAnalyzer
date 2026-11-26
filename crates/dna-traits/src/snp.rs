@@ -3,6 +3,7 @@
 //! in 1000 Genomes; each was checked on 17-nov-2026 against the 1000 Genomes phase 3
 //! sites (reference, alternative and European frequency) and dbSNP.
 
+use dna_core::code::complement_letter as complement;
 use dna_core::{Allele, Build, Chrom, Genome, Genotype};
 use serde::Serialize;
 
@@ -19,17 +20,6 @@ pub struct Snp {
     /// Frequency of `alt` in the Europeans of 1000 Genomes (to fill a missing genotype
     /// with its expected value in the models).
     pub eur_alt: f32,
-}
-
-impl Snp {
-    /// Frequency in Europeans of `allele` (one of the two of the SNP).
-    pub fn eur_freq(&self, allele: char) -> f32 {
-        if allele == self.alt {
-            self.eur_alt
-        } else {
-            1.0 - self.eur_alt
-        }
-    }
 }
 
 /// What was read for a SNP.
@@ -56,16 +46,6 @@ fn base(a: &Allele) -> Option<char> {
         Allele::G => Some('G'),
         Allele::T => Some('T'),
         _ => None,
-    }
-}
-
-fn complement(c: char) -> char {
-    match c {
-        'A' => 'T',
-        'T' => 'A',
-        'C' => 'G',
-        'G' => 'C',
-        x => x,
     }
 }
 

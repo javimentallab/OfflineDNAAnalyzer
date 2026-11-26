@@ -321,10 +321,10 @@ fn handle_vcf_line(line: &str, out: &mut Vec<Variant>, rep: &mut ReadReport, blo
             let end = info.split(';').find_map(|f| f.strip_prefix("END=")).and_then(|e| e.parse::<u32>().ok());
             let gt = format.split(':').position(|f| f == "GT").and_then(|i| sample.split(':').nth(i));
             let reference = gt.is_some_and(|t| !t.is_empty() && t.split(['/', '|']).all(|a| a == "0"));
-            if let (Some(end), true) = (end, reference) {
-                if end >= pos {
-                    called_block = Some((chrom, pos, end));
-                }
+            if let (Some(end), true) = (end, reference)
+                && end >= pos
+            {
+                called_block = Some((chrom, pos, end));
             }
             return Some(None);
         }

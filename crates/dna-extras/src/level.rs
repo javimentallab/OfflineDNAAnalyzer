@@ -17,25 +17,14 @@
 
 use dna_health::classic::Reliability;
 
-fn rank(r: Reliability) -> u8 {
-    match r {
-        Reliability::Good => 0,
-        Reliability::Fair => 1,
-        Reliability::Poor => 2,
-    }
-}
-
 /// The less reliable of the two.
 pub fn worse(a: Reliability, b: Reliability) -> Reliability {
-    if rank(a) >= rank(b) { a } else { b }
+    a.worse(b)
 }
 
 /// One level down.
 pub fn down(r: Reliability) -> Reliability {
-    match r {
-        Reliability::Good => Reliability::Fair,
-        _ => Reliability::Poor,
-    }
+    r.lower()
 }
 
 /// The level of a result: the method's, capped by what the reading allows; and the method's

@@ -398,7 +398,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<ArchaicReport, A
     let vindija = genomes::analyse(store, "archaic_vindija", &sp, &reads, &regions, &effects);
     let denisova = genomes::analyse(store, "archaic_denisova", &sp, &reads, &regions, &effects);
     let (frequencies, kg_installed) = frequencies(store, &sp, &reads, &regions, &effects);
-    let genes = gene_items(store, &genes_db, &regions, &effects);
+    let genes = gene_items(&genes_db, &regions, &effects);
 
     let mut bases_used = Vec::new();
     let mut used = |id: &str| {
@@ -514,9 +514,8 @@ fn frequencies(store: &Store, sp: &Sprime, reads: &[Read], regions: &[RegionResu
     (out, true)
 }
 
-fn gene_items(store: &Store, genes_db: &Option<HashMap<u8, Vec<(u32, u32, String)>>>, regions: &[RegionResult], effects: &[effects::EffectResult]) -> Vec<GeneItem> {
+fn gene_items(genes_db: &Option<HashMap<u8, Vec<(u32, u32, String)>>>, regions: &[RegionResult], effects: &[effects::EffectResult]) -> Vec<GeneItem> {
     let Some(gd) = genes_db else { return Vec::new() };
-    let _ = store;
     let mut items: BTreeMap<String, GeneItem> = BTreeMap::new();
     let locate = |sym: &str| -> Option<(u8, u32, u32)> {
         gd.iter().find_map(|(c, l)| l.iter().find(|(_, _, g)| g == sym).map(|(s, e, _)| (*c, *s, *e)))

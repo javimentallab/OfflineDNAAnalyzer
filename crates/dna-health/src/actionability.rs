@@ -77,11 +77,11 @@ pub fn result_diseases(
     let mut st = clinvar.prepare("SELECT condition_ids FROM variant WHERE chrom=?1 AND pos=?2 AND alt=?3").ok();
     for f in findings {
         let mut ids = HashSet::new();
-        if let (Some(st), Some(c)) = (st.as_mut(), dna_core::Chrom::parse(&f.chrom)) {
-            if let Ok(rows) = st.query_map(rusqlite::params![c.index(), f.pos, f.alternate], |r| r.get::<_, Option<String>>(0)) {
-                for s in rows.flatten().flatten() {
-                    add_ids(&mut ids, &s);
-                }
+        if let (Some(st), Some(c)) = (st.as_mut(), dna_core::Chrom::parse(&f.chrom))
+            && let Ok(rows) = st.query_map(rusqlite::params![c.index(), f.pos, f.alternate], |r| r.get::<_, Option<String>>(0))
+        {
+            for s in rows.flatten().flatten() {
+                add_ids(&mut ids, &s);
             }
         }
         for c in &f.conditions {

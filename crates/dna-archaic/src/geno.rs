@@ -1,5 +1,6 @@
 //! The file's genotypes placed on GRCh37 (every archaic source is on GRCh37).
 
+pub use dna_core::code::dosage;
 use dna_core::{Allele, Build, Genome};
 use dna_db::Store;
 use std::collections::HashMap;
@@ -76,26 +77,6 @@ impl Calls {
         c.placed = c.map.len();
         c
     }
-}
-
-fn complement(c: u8) -> u8 {
-    3 - c
-}
-
-/// Copies of `alt` in a genotype read at a site with alleles `r`/`alt`, or None if it does
-/// not fit. The other strand is tried only when it cannot be confused (A/T and C/G pairs).
-pub fn dosage(a: u8, b: u8, r: u8, alt: u8) -> Option<u8> {
-    let fits = |x: u8| x == r || x == alt;
-    if fits(a) && fits(b) {
-        return Some((a == alt) as u8 + (b == alt) as u8);
-    }
-    if complement(r) != alt {
-        let (ca, cb) = (complement(a), complement(b));
-        if fits(ca) && fits(cb) {
-            return Some((ca == alt) as u8 + (cb == alt) as u8);
-        }
-    }
-    None
 }
 
 /// Genotype text (`AG`) from codes.

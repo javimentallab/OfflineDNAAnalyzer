@@ -370,7 +370,7 @@ impl AlignmentFile {
                     if !f(id, &read) {
                         break;
                     }
-                    if n % 100_000 == 0 {
+                    if n.is_multiple_of(100_000) {
                         at(r.get_ref().position() as f64 / size);
                     }
                 }
@@ -388,32 +388,13 @@ impl AlignmentFile {
                     if !f(id, &read) {
                         break;
                     }
-                    if n % 100_000 == 0 {
+                    if n.is_multiple_of(100_000) {
                         at(f64::NAN);
                     }
                 }
             }
         }
         Ok(())
-    }
-
-    /// Compressed bytes the index gives to each contig (a measure of how many reads it has),
-    /// when the index says so.
-    pub fn bytes_per_contig(&self) -> Option<Vec<u64>> {
-        match &self.index {
-            Some(Index::Cram(ix)) => {
-                let mut v = vec![0u64; self.contigs.len()];
-                for r in ix.iter() {
-                    if let Some(id) = r.reference_sequence_id()
-                        && id < v.len()
-                    {
-                        v[id] += r.slice_length();
-                    }
-                }
-                Some(v)
-            }
-            _ => None,
-        }
     }
 }
 

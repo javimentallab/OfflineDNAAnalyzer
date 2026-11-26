@@ -234,10 +234,10 @@ pub fn period(label: &str, date_bp: Option<u32>, region: Option<&str>) -> &'stat
 pub fn cultures(label: &str) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     for w in words(label).skip(1) {
-        if let Some((_, c)) = CULTURES.iter().find(|(k, _)| *k == w) {
-            if !out.iter().any(|x| x == c) {
-                out.push(c.to_string());
-            }
+        if let Some((_, c)) = CULTURES.iter().find(|(k, _)| *k == w)
+            && !out.iter().any(|x| x == c)
+        {
+            out.push(c.to_string());
         }
     }
     out

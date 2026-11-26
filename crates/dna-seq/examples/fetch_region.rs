@@ -33,7 +33,7 @@ impl HttpFile {
         let len = head
             .lines()
             .filter_map(|l| l.strip_prefix("content-length:"))
-            .last()
+            .next_back()
             .and_then(|v| v.trim().parse().ok())
             .expect("content-length");
         HttpFile { url: url.into(), len, pos: 0, cache: HashMap::new(), fetched: 0 }

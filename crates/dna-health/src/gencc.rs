@@ -213,14 +213,9 @@ pub fn section(store: &Store, symbols: &[String], inh: &Inheritance, namer: &Nam
                 disagree: p.disagree,
             })
             .collect();
-        let rank = |r: Reliability| match r {
-            Reliability::Good => 0,
-            Reliability::Fair => 1,
-            Reliability::Poor => 2,
-        };
         diseases.sort_by(|a, b| {
-            (rank(a.reliability), crate::classification_rank(&a.best), a.disease.en.to_lowercase())
-                .cmp(&(rank(b.reliability), crate::classification_rank(&b.best), b.disease.en.to_lowercase()))
+            (a.reliability.rank(), crate::classification_rank(&a.best), a.disease.en.to_lowercase())
+                .cmp(&(b.reliability.rank(), crate::classification_rank(&b.best), b.disease.en.to_lowercase()))
         });
         genes.push(GenccGene {
             symbol: sym.clone(),

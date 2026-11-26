@@ -106,6 +106,7 @@ pub enum Reason {
 ///   (CYP2D7): the best known cases in clinical sequencing (Mandelker D et al., Genet Med
 ///   2016;18:1282-1289; for PMS2, Vaughn CP et al., Hum Mutat 2010;31:588-593; for STRC,
 ///   Mandelker D et al., J Mol Diagn 2014;16:639-647).
+///
 /// Genes where only a few exons are alike (PKD1, VWF, CHEK2…) are left out: the warning
 /// would fall on many variants that are read well.
 pub const PSEUDOGENE_GENES: &[(&str, &str)] = &[
@@ -368,7 +369,7 @@ pub fn match_rows(
             cov.allele_mismatches += 1;
             continue;
         }
-        if disease && !chip_indel {
+        if disease {
             cov.pathogenic_tested += 1;
             if acmg {
                 cov.acmg_tested += 1;
@@ -395,9 +396,6 @@ pub fn match_rows(
         let rare = row.af.is_none_or(|f| f < 0.0001);
         if chip && category.is_disease() && rare {
             reasons.push(Reason::ChipRare);
-        }
-        if chip_indel {
-            reasons.push(Reason::ChipIndel);
         }
         match row.stars {
             0 => reasons.push(Reason::NoReviewCriteria),
@@ -442,7 +440,7 @@ pub fn match_rows(
         } else {
             Reliability::Good
         };
-        let reliability = if rank(read) > rank(source) { read } else { source };
+        let reliability = source.worse(read);
         let source_level = (reliability != source).then_some(source);
         let inheritance: Vec<String> = {
             let mut m: Vec<String> = genes.iter().flat_map(|x| inh.by_gene.get(x).cloned().unwrap_or_default()).collect();
@@ -508,17 +506,9 @@ pub fn match_rows(
     cov.chip_indel_genes.sort();
     mark_compound_heterozygotes(&mut out);
     out.sort_by(|a, b| {
-        (a.category, rank(a.reliability), !a.acmg, &a.genes).cmp(&(b.category, rank(b.reliability), !b.acmg, &b.genes))
+        (a.category, a.reliability.rank(), !a.acmg, &a.genes).cmp(&(b.category, b.reliability.rank(), !b.acmg, &b.genes))
     });
     (out, cov)
-}
-
-fn rank(r: Reliability) -> u8 {
-    match r {
-        Reliability::Good => 0,
-        Reliability::Fair => 1,
-        Reliability::Poor => 2,
-    }
 }
 
 pub fn interpret(category: Category, moi: &[String], z: Zygosity) -> Interpretation {

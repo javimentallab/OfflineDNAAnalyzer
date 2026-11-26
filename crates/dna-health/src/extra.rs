@@ -124,10 +124,10 @@ pub fn sites_on(g: &Genome, store: &Store, build: Build) -> Vec<(u8, u32, usize)
             return out;
         };
         for (i, v) in g.variants.iter().enumerate() {
-            if called(i) {
-                if let Some((c, p)) = lift.map(v.chrom.index(), v.pos) {
-                    out.push((c, p, i));
-                }
+            if called(i)
+                && let Some((c, p)) = lift.map(v.chrom.index(), v.pos)
+            {
+                out.push((c, p, i));
             }
         }
     }
@@ -261,15 +261,15 @@ pub fn predictions(
         let freqs = if build == Build::GRCh37 { frequencies(store, &wanted) } else { Frequencies::default() };
         let am_recs: Vec<Record> = am.as_ref().filter(|(_, b)| *b == build).map(|(id, _)| lookup(store, id, &wanted)).unwrap_or_default();
         let cadd_recs: Vec<Record> = cadd.as_ref().filter(|(_, b)| *b == build).map(|(id, _)| lookup(store, id, &wanted)).unwrap_or_default();
-        if let Some((_, b)) = &am {
-            if *b == build {
-                out.alphamissense = PredictionSummary { sites: wanted.len() as u64, installed: true, build: Some(format!("{b:?}")), ..Default::default() };
-            }
+        if let Some((_, b)) = &am
+            && *b == build
+        {
+            out.alphamissense = PredictionSummary { sites: wanted.len() as u64, installed: true, build: Some(format!("{b:?}")), ..Default::default() };
         }
-        if let Some((_, b)) = &cadd {
-            if *b == build {
-                out.cadd = PredictionSummary { sites: wanted.len() as u64, installed: true, build: Some(format!("{b:?}")), ..Default::default() };
-            }
+        if let Some((_, b)) = &cadd
+            && *b == build
+        {
+            out.cadd = PredictionSummary { sites: wanted.len() as u64, installed: true, build: Some(format!("{b:?}")), ..Default::default() };
         }
         let cadd_at: HashMap<(u8, u32, u8), f32> = cadd_recs.iter().map(|r| ((r.chrom, r.pos, r.alt), r.values[0])).collect();
         let am_at: HashMap<(u8, u32, u8), (f32, String)> =

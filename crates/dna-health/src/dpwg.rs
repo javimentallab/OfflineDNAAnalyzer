@@ -4,9 +4,11 @@
 //! the few genotype rows (SLCO1B1 521, VKORC1 -1639, ABCG2 Q141K) are read by rsid.
 
 use crate::classic::Reliability;
+use crate::clinpgx::{base, sorted};
 use crate::cpic::GeneCall;
+use crate::fda::class_of;
 use crate::rsid_sites::RsidSites;
-use dna_core::{Allele, Genome, Genotype};
+use dna_core::{Genome, Genotype};
 use dna_db::Store;
 use serde::Serialize;
 use std::collections::{BTreeSet, HashMap};
@@ -75,21 +77,6 @@ enum Cond {
     Skip,
 }
 
-fn class_of(phenotype: &str) -> Option<&'static str> {
-    let p = phenotype.to_lowercase();
-    if p.contains("ultrarapid") {
-        Some("UM")
-    } else if p.contains("poor metabolizer") {
-        Some("PM")
-    } else if p.contains("intermediate metabolizer") {
-        Some("IM")
-    } else if p.contains("normal metabolizer") {
-        Some("NM")
-    } else {
-        None
-    }
-}
-
 fn pairs(s: &str) -> Vec<(String, String)> {
     s.split(" or ")
         .filter_map(|x| {
@@ -111,10 +98,10 @@ fn parse(label: &str, gene: &str) -> Cond {
     let rest = l.strip_prefix(gene).unwrap_or(l).trim();
     let rest = if gene == "DPYD" { rest.strip_prefix("DPD").unwrap_or(rest).trim() } else { rest };
     let rl = rest.to_lowercase();
-    if let Some(x) = rl.strip_prefix("activity score").or_else(|| rl.strip_prefix("as")) {
-        if let Ok(v) = x.trim().parse::<f64>() {
-            return Cond::Activity(v);
-        }
+    if let Some(x) = rl.strip_prefix("activity score").or_else(|| rl.strip_prefix("as"))
+        && let Ok(v) = x.trim().parse::<f64>()
+    {
+        return Cond::Activity(v);
     }
     for class in ["PM", "IM", "UM", "NM"] {
         if rest.starts_with(class) {
@@ -158,22 +145,6 @@ fn specific_geno(label: &str, gene: &str) -> bool {
     matches!(parse(label, gene), Cond::Geno(..))
 }
 
-fn base(a: &Allele) -> Option<char> {
-    match a {
-        Allele::A => Some('A'),
-        Allele::C => Some('C'),
-        Allele::G => Some('G'),
-        Allele::T => Some('T'),
-        _ => None,
-    }
-}
-
-fn sorted(s: &str) -> String {
-    let mut v: Vec<char> = s.chars().collect();
-    v.sort();
-    v.into_iter().collect()
-}
-
 fn translations(lang: &str) -> HashMap<String, &'static str> {
     let mut map = crate::clinpgx::translations(lang);
     let t = match lang {
@@ -202,8 +173,8 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
         })
         .unwrap_or_default();
     let mut rows: HashMap<String, Vec<Row>> = HashMap::new();
-    if let Ok(mut st) = c.prepare("SELECT guideline, label, drug, description, recommendation, alt_header, alt_recommendation, evidence, relevance FROM row") {
-        if let Ok(it) = st.query_map([], |r| {
+    if let Ok(mut st) = c.prepare("SELECT guideline, label, drug, description, recommendation, alt_header, alt_recommendation, evidence, relevance FROM row")
+        && let Ok(it) = st.query_map([], |r| {
             let s = |i: usize| r.get::<_, Option<String>>(i).map(|x| x.unwrap_or_default());
             Ok((
                 r.get::<_, String>(0)?,
@@ -214,7 +185,6 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
                 rows.entry(id).or_default().push(row);
             }
         }
-    }
     let mut findings = Vec::new();
     let mut no_change = BTreeSet::new();
     let mut unreadable = BTreeSet::new();
@@ -258,7 +228,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
                         _ => return None,
                     };
                     let rel = if v.imputed.is_some() { Reliability::Poor } else { Reliability::Good };
-                    (sorted(&mine) == sorted(want)).then(|| (mine, rel, true))
+                    (sorted(&mine) == sorted(want)).then_some((mine, rel, true))
                 }),
             };
             if let Some((yours, rel, specific)) = hit {

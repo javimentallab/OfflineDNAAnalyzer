@@ -173,7 +173,7 @@ pub fn reference(f: Vec<f64>, k: usize, free: usize, g: &[u8], n: usize, threads
 
 /// As `reference`, stopping early (frequencies that mean nothing) if `cancel` is set.
 pub(crate) fn reference_cancel(mut f: Vec<f64>, k: usize, free: usize, g: &[u8], n: usize, threads: usize, cancel: &crate::Cancel) -> Reference {
-    let m = if k == 0 { 0 } else { f.len() / k };
+    let m = f.len().checked_div(k).unwrap_or(0);
     if m == 0 || n == 0 {
         return Reference { f, mixed_q: vec![], iterations: 0 };
     }
@@ -749,7 +749,7 @@ const SCREEN: f64 = 2e-3;
 #[allow(clippy::too_many_arguments)]
 pub fn estimate_jackknife(f: &[f64], k: usize, present: &[bool], g: &[u8], blocks: &[Range<usize>], threads: usize, prune: bool, cancel: &crate::Cancel) -> (Estimate, Jackknife) {
     if prune {
-        let m = if k == 0 { 0 } else { f.len() / k };
+        let m = f.len().checked_div(k).unwrap_or(0);
         let rough = proportions_cancel(f, k, present, g, blocks, None, threads, 1e-5, 1e-3, cancel);
         let mut active: Vec<usize> = (0..k).filter(|&c| present[c] && rough[c] >= SCREEN).collect();
         if active.is_empty() {

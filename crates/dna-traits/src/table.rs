@@ -10,6 +10,7 @@
 //!   or moderate: the trait also depends on many other genes or on habits.
 //! * poor (Poco fiable): a single study, or an effect too small to say anything of one
 //!   person.
+//!
 //! A genotype deduced by imputation lowers the level by one step.
 
 use crate::snp::{read, Snp};
@@ -272,13 +273,6 @@ pub struct TraitResult {
     pub refs: Vec<RefView>,
 }
 
-pub fn lower(r: Reliability) -> Reliability {
-    match r {
-        Reliability::Good => Reliability::Fair,
-        _ => Reliability::Poor,
-    }
-}
-
 pub fn analyse(g: &Genome) -> (Vec<TraitResult>, Vec<&'static str>) {
     let mut out = Vec::new();
     let mut missing = Vec::new();
@@ -287,7 +281,7 @@ pub fn analyse(g: &Genome) -> (Vec<TraitResult>, Vec<&'static str>) {
             missing.push(t.id);
             continue;
         };
-        let reliability = if c.imputed { lower(t.level) } else { t.level };
+        let reliability = if c.imputed { t.level.lower() } else { t.level };
         out.push(TraitResult {
             id: t.id,
             category: t.category,
