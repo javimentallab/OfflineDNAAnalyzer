@@ -15,16 +15,18 @@
 //! Posiciones: las del chip del banco (las mismas de `prepare`, `truth/HG00096.tsv`) en los
 //! autosomas y el Y; en el X, todas las del chip que tiene el VCF del X de la fase 3 (`prepare`
 //! solo baja unos tramos del X: con ellos el sexo no llega a Fiable). Autosomas de las 2.504, del
-//! panel de imputación (como `prepare`: donde el panel no tiene la variante, la referencia); de
-//! las 31 emparentadas, de su VCF, en las mismas posiciones y con la misma regla. Sin
+//! panel de imputación (donde el panel no tiene la variante, lo mismo que escribe `prepare` para
+//! todos, de las frecuencias de 1000 Genomes); de las 31 emparentadas, de su VCF, en las mismas
+//! posiciones y con la misma regla (si su VCF no tiene la posición, la referencia). Sin
 //! mitocondria (no la usa ninguna de estas medidas).
 //!
 //! Cada persona se escribe en memoria en el formato pedido (`formats::render`) y se lee con el
 //! lector del programa (`reader::read_text`), así que pasa por lo mismo que un fichero.
 
-use super::{dir, opt, opt_num, Out};
+use super::{dir, opt, opt_num, rel_name, sval, Out};
 use crate::formats::{self, Fmt};
 use crate::people::Person;
+use crate::prepare::gt_letters;
 use crate::truth::Row;
 use crate::{paths, prepare, tabix};
 use dna_core::Genome;
@@ -209,7 +211,7 @@ fn code(letters: &str) -> [u8; 2] {
     match b.len() {
         2 => [b[0], b[1]],
         1 => [b[0], b'.'],
-        _ => [b'-', b'-'],
+        _ => *b"--",
     }
 }
 
@@ -220,20 +222,6 @@ fn decode(c: &[u8]) -> String {
         [a, b] => format!("{}{}", *a as char, *b as char),
         _ => String::new(),
     }
-}
-
-/// Letras de un GT de VCF, solo con alelos de una base.
-fn gt_letters(gt: &str, alleles: &[&str]) -> String {
-    let gt = gt.split(':').next().unwrap_or(".");
-    let mut s = String::new();
-    for a in gt.split(['|', '/']) {
-        let Ok(i) = a.parse::<usize>() else { return String::new() };
-        match alleles.get(i) {
-            Some(x) if x.len() == 1 && "ACGT".contains(*x) => s.push_str(x),
-            _ => return String::new(),
-        }
-    }
-    s
 }
 
 fn open_gz(p: &Path) -> std::io::Result<Box<dyn BufRead>> {
@@ -326,6 +314,7 @@ fn build(store: &Store, args: &[String]) -> std::io::Result<()> {
     let template = crate::truth::read(&crate::truth::path("HG00096"))?;
     let auto: Vec<Site> = template.iter().filter(|r| (1..=22).contains(&r.chrom)).map(|r| Site { chrom: r.chrom, pos: r.pos, rsid: r.rsid, internal: r.internal, reference: r.reference, alt: r.alt }).collect();
     let ysites: Vec<Site> = template.iter().filter(|r| r.chrom == 24).map(|r| Site { chrom: 24, pos: r.pos, rsid: r.rsid, internal: r.internal, reference: r.reference, alt: r.alt }).collect();
+    let outside: HashMap<(u8, u32), String> = template.iter().filter(|r| (1..=22).contains(&r.chrom)).map(|r| ((r.chrom, r.pos), r.gt.clone())).collect();
 
     // 2. X: el VCF de la fase 3 entero, leído al vuelo con curl (1,9 GB; solo se guardan las
     //    posiciones del chip), y el de las emparentadas.
@@ -470,9 +459,12 @@ fn build(store: &Store, args: &[String]) -> std::io::Result<()> {
                         gts[k].extend_from_slice(&code(&g));
                     }
                 }
+                // Fuera del panel, `prepare` escribe el mismo genotipo para todos (de las
+                // frecuencias de 1000 Genomes): el de la plantilla.
                 None => {
+                    let same = outside.get(&(s.chrom, s.pos)).map(String::as_str).unwrap_or("");
                     for g in gts.iter_mut() {
-                        g.extend_from_slice(&code(&refref));
+                        g.extend_from_slice(&code(same));
                     }
                 }
             }
@@ -502,9 +494,9 @@ fn chosen(all: &[Sample], rels: &[Relation], per_pop: usize) -> std::io::Result<
             out.insert(r.b.clone());
         }
     }
-    let skip: HashSet<String> = out.clone();
-    let list = super::kg_list()?;
-    for p in super::pick(&list, per_pop, 3_2026, &skip) {
+    // Las de las familias, fuera de la lista antes de barajar (como se eligieron las medidas).
+    let list: Vec<super::KgPerson> = super::kg_list()?.into_iter().filter(|p| !out.contains(&p.sample)).collect();
+    for p in super::pick(&list, per_pop, 3_2026, &HashSet::new()) {
         out.insert(p.sample);
     }
     Ok(out)
@@ -563,19 +555,6 @@ impl Bank {
         let p = dna_core::reader::read_text(std::io::Cursor::new(text.into_bytes())).map_err(|e| std::io::Error::other(e.to_string()))?;
         Ok(Genome::from_parsed(p))
     }
-}
-
-fn rel_name(r: dna_health::classic::Reliability) -> &'static str {
-    use dna_health::classic::Reliability::*;
-    match r {
-        Good => "good",
-        Fair => "fair",
-        Poor => "poor",
-    }
-}
-
-fn sval<T: serde::Serialize>(v: &T) -> serde_json::Value {
-    serde_json::to_value(v).unwrap_or_default()
 }
 
 /// `kgfam sex`: el sexo de las 2.535 personas, en 23andMe (y una de cada diez en los demás

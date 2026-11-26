@@ -51,6 +51,8 @@ pub struct CrossStats {
     /// variant allele is this build's reference, so almost everyone carries it (F5
     /// VariationID 226007 on GRCh38): a disputed entry would show up for nearly every file.
     pub reference_changed_conflicting: u64,
+    /// Left out: without a VariationID, so whether the own file has it cannot be told.
+    pub no_variation_id: u64,
 }
 
 impl CrossStats {
@@ -136,7 +138,7 @@ impl Other {
                 return true;
             }
             lines += 1;
-            if lines % 200_000 == 0 && cancelled() {
+            if lines.is_multiple_of(200_000) && cancelled() {
                 stop = true;
                 return false;
             }
@@ -180,10 +182,10 @@ impl Other {
     }
 
     fn saw_reference(&mut self, chrom: u8, pos: u32, reference: &str) {
-        if let Some(r) = self.own_ref.get_mut(&(chrom, pos)) {
-            if r.len() < reference.len() {
-                *r = reference.to_string();
-            }
+        if let Some(r) = self.own_ref.get_mut(&(chrom, pos))
+            && r.len() < reference.len()
+        {
+            *r = reference.to_string();
         }
     }
 
@@ -193,7 +195,11 @@ impl Other {
         let unplaced = std::mem::take(&mut self.unplaced).into_iter().map(|e| (e, false));
         let mut st = std::mem::take(&mut self.stats);
         for (mut e, by_chain) in placed.chain(unplaced) {
-            if e.vid.is_none_or(|v| self.in_own.contains(&v)) {
+            let Some(vid) = e.vid else {
+                st.no_variation_id += 1;
+                continue;
+            };
+            if self.in_own.contains(&vid) {
                 st.in_own += 1;
                 continue;
             }
@@ -201,7 +207,7 @@ impl Other {
             let conflicting = e.sig.to_ascii_lowercase().starts_with("conflicting");
             // The own file has it without an alternative allele, and its reference there is
             // this entry's variant allele: the reference changed, where ClinVar says.
-            if let Some((c, p, r)) = e.vid.and_then(|v| self.at_reference.get(&v))
+            if let Some((c, p, r)) = self.at_reference.get(&vid)
                 && snv
                 && r.eq_ignore_ascii_case(&e.alt)
             {
@@ -282,6 +288,7 @@ mod tests {
 1\t1150\t12\tC\tG\t.\t.\tCLNSIG=Likely_pathogenic;CLNREVSTAT=criteria_provided,_single_submitter;GENEINFO=BBB:2;RS=222\n\
 1\t1160\t13\tA\tG\t.\t.\tCLNSIG=drug_response;CLNREVSTAT=criteria_provided,_single_submitter;GENEINFO=DPYD:1806;RS=1801265\n\
 1\t1170\t14\tG\tA\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter\n\
+1\t1175\t.\tG\tA\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter\n\
 1\t1180\t15\tCA\tC\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter\n\
 1\t5000\t16\tC\tT\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single_submitter\n\
 1\t1190\t17\tC\tT\t.\t.\tCLNSIG=Benign;CLNREVSTAT=criteria_provided,_single_submitter\n\
@@ -324,7 +331,7 @@ MT\t1555\t18\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_single
         let stats: String = c.query_row("SELECT value FROM meta WHERE key='lifted_stats'", [], |r| r.get(0)).unwrap();
         assert_eq!(
             stats,
-            "CrossStats { other_entries: 10, in_own: 1, added_checked: 1, added_reference_changed: 2, added_by_chain: 2, no_chain: 1, reference_mismatch: 1, reference_changed_conflicting: 2 }"
+            "CrossStats { other_entries: 11, in_own: 1, added_checked: 1, added_reference_changed: 2, added_by_chain: 2, no_chain: 1, reference_mismatch: 1, reference_changed_conflicting: 2, no_variation_id: 1 }"
         );
     }
 

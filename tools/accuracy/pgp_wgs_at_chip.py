@@ -7,14 +7,15 @@ escribe:
 
 - `pgp/wgs_at_chip/<huid>.txt`: un fichero de 23andMe con las mismas líneas que el chip (mismas
   posiciones, misma versión del genoma, mismos rsid) pero con los genotipos del genoma completo
-  (`--` donde el genoma no leyó la posición, tiene allí una inserción o una deleción, o no se
-  conoce la base de referencia). Pasado por los apartados, las diferencias con el chip son solo
-  los errores del chip.
+  (`--` donde el genoma no leyó la posición, la leyó con calidad baja (VQLOW), tiene allí una
+  inserción o una deleción, o no se conoce la base de referencia). Pasado por los apartados, las
+  diferencias con el chip son solo los errores del chip.
 - `accuracy/pgp_concordance.jsonl`: chip frente a genoma en cada posición que leen los dos.
 
 Uso: python -I tools/accuracy/pgp_wgs_at_chip.py <banco> [--jobs 4]
 """
 import json
+import os
 import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -51,7 +52,10 @@ def one(args):
             # el propio genoma en el alelo cambiado.
             rf = rf or refbase
             al = [a1] if ploidy == 1 else [a1, a2]
-            if all(a in "ACGT" or a == "=" for a in al) and (rf or "=" not in al):
+            # Una llamada VQLOW (calidad baja según Complete Genomics) no es verdad: sin lectura.
+            if low:
+                conc["genoma_vqlow"] += 1
+            elif all(a in "ACGT" or a == "=" for a in al) and (rf or "=" not in al):
                 letters = "".join(rf if a == "=" else a for a in al)
                 if len(gt) == 2 and len(letters) == 1:
                     letters = letters * 2
@@ -98,10 +102,13 @@ def main(bench):
     jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 4
     pairs = [l.rstrip("\n").split("\t") for l in open(b / "pgp" / "pairs.tsv", encoding="utf-8") if l.strip()]
     tasks = [(bench, p[0], p[4]) for p in pairs if len(p) > 4]
-    with ProcessPoolExecutor(jobs) as ex, open(b / "accuracy" / "pgp_concordance.jsonl", "w", encoding="utf-8") as w:
+    # Se escribe aparte y se pone en su sitio al acabar: si se corta, el fichero de antes queda entero.
+    dest = b / "accuracy" / "pgp_concordance.jsonl"
+    with ProcessPoolExecutor(jobs) as ex, open(str(dest) + ".tmp", "w", encoding="utf-8") as w:
         for r in ex.map(one, tasks):
             w.write(json.dumps(r) + "\n")
             print(r["huid"], r.get("ambos"), r.get("distintos"), r.get("falso_alelo_raro"), flush=True)
+    os.replace(str(dest) + ".tmp", dest)
     (b / "pgp" / "wgs_at_chip.tsv").write_text("".join(f"{p[0]}\t{b / 'pgp' / 'wgs_at_chip' / (p[0] + '.txt')}\n" for p in pairs), encoding="utf-8")
 
 

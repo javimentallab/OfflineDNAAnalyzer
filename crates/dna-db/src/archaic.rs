@@ -232,7 +232,7 @@ pub fn import_archaic_genome(conn: &mut Connection, parts: &[std::path::PathBuf]
                     return true;
                 }
                 lines += 1;
-                if lines % 1_000_000 == 0 && cancelled() {
+                if lines.is_multiple_of(1_000_000) && cancelled() {
                     stopped = true;
                     return false;
                 }
@@ -279,11 +279,14 @@ pub fn import_archaic_genome(conn: &mut Connection, parts: &[std::path::PathBuf]
                         _ => 0,
                     };
                     if copies > 0 {
-                        if let Err(e) = ins_v.execute(params![chrom, pos, r, a, copies]) {
-                            err = Some(e.into());
-                            return false;
+                        // A position given twice is kept once: count what went in.
+                        match ins_v.execute(params![chrom, pos, r, a, copies]) {
+                            Ok(n) => total += n as u64,
+                            Err(e) => {
+                                err = Some(e.into());
+                                return false;
+                            }
                         }
-                        total += 1;
                     }
                 }
                 true
@@ -363,12 +366,13 @@ mod tests {
 22\t11\t.\tA\tG\t50\t.\t.\tGT:DP:GQ\t1/1:20:50\n\
 22\t12\t.\tT\tC\t50\t.\t.\tGT:DP:GQ\t0/1:20:5\n\
 22\t13\t.\tT\tC\t50\t.\t.\tGT:DP:GQ\t0/1:20:60\n\
+22\t13\t.\tT\tA\t50\t.\t.\tGT:DP:GQ\t0/1:20:60\n\
 22\t20\t.\tG\t.\t50\t.\t.\tGT:DP:GQ\t0/0:20:60\n";
         let mut e = flate2::write::GzEncoder::new(std::fs::File::create(&p).unwrap(), flate2::Compression::fast());
         e.write_all(vcf.as_bytes()).unwrap();
         e.finish().unwrap();
         let mut c = Connection::open_in_memory().unwrap();
-        assert_eq!(import_archaic_genome(&mut c, &[p], &mut |_| {}, &|| false).unwrap(), 2, "low quality site dropped");
+        assert_eq!(import_archaic_genome(&mut c, &[p], &mut |_| {}, &|| false).unwrap(), 2, "low quality site dropped, position 13 counted once");
         let runs: Vec<(u32, u32)> = c.prepare("SELECT start, end FROM callable ORDER BY start").unwrap().query_map([], |r| Ok((r.get(0)?, r.get(1)?))).unwrap().map(|x| x.unwrap()).collect();
         assert_eq!(runs, vec![(10, 11), (13, 13), (20, 20)]);
     }

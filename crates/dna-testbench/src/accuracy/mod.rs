@@ -29,6 +29,29 @@ use std::path::PathBuf;
 
 pub use dna_ancestry::calibrate::Rng;
 
+/// Baraja `v` con `rng` (Fisher-Yates): con la misma semilla, siempre el mismo orden.
+pub fn shuffle<T>(rng: &mut Rng, v: &mut [T]) {
+    for i in (1..v.len()).rev() {
+        let j = rng.below(i + 1);
+        v.swap(i, j);
+    }
+}
+
+/// El nivel de un hallazgo clásico, como lo escriben las medidas.
+pub(crate) fn rel_name(r: dna_health::classic::Reliability) -> &'static str {
+    use dna_health::classic::Reliability::*;
+    match r {
+        Good => "good",
+        Fair => "fair",
+        Poor => "poor",
+    }
+}
+
+/// Un valor como JSON (nulo si no se puede).
+pub(crate) fn sval<T: serde::Serialize>(v: &T) -> serde_json::Value {
+    serde_json::to_value(v).unwrap_or_default()
+}
+
 /// Carpeta de los resultados.
 pub fn dir() -> PathBuf {
     paths::bench_dir().join("accuracy")
@@ -71,15 +94,33 @@ pub fn kg_list() -> std::io::Result<Vec<KgPerson>> {
     Ok(out)
 }
 
-/// Las muestras con algún pariente en la fase 3 (lista publicada por 1000 Genomes).
+/// Las muestras con algún pariente en 1000 Genomes (lista publicada por 1000 Genomes): las 31
+/// que quedaron fuera de la fase 3 (primera columna) y sus parientes, que están entre las
+/// 2.504 (cuarta, `trio:HG00731,HG00732`). Las 31 están en la AADR: una persona de las 2.504
+/// con un pariente entre ellas lo tendría en la referencia de Poblaciones antiguas y en la
+/// AADR Human Origins de Ascendencia.
 pub fn related() -> std::io::Result<HashSet<String>> {
     let p = paths::kg_dir().join(RELATED_FILE);
     tabix::fetch_file(&format!("{}/{}", prepare::KG, RELATED_FILE), &p)?;
-    Ok(std::fs::read_to_string(&p)?.lines().skip(1).filter_map(|l| l.split('\t').next()).map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect())
+    Ok(related_in(&std::fs::read_to_string(&p)?))
 }
 
-/// `per_pop` personas sin parientes de cada población, al azar con la semilla `seed`
-/// (siempre las mismas), dejando fuera las de `skip`.
+fn related_in(text: &str) -> HashSet<String> {
+    let mut out = HashSet::new();
+    for l in text.lines().skip(1) {
+        let c: Vec<&str> = l.split('\t').map(str::trim).collect();
+        out.extend(c.first().filter(|s| !s.is_empty()).map(|s| s.to_string()));
+        if let Some((_, who)) = c.get(3).and_then(|r| r.split_once(':')) {
+            out.extend(who.split(',').map(str::trim).filter(|s| !s.is_empty()).map(str::to_string));
+        }
+    }
+    out
+}
+
+/// `per_pop` personas de cada población, al azar con la semilla `seed` (siempre las mismas),
+/// dejando fuera las de `skip`. Se baraja la población entera y se toman, en ese orden, las
+/// primeras que no están en `skip`: apartar a alguien solo cambia esa persona por la siguiente,
+/// no las de las demás poblaciones.
 pub fn pick(list: &[KgPerson], per_pop: usize, seed: u64, skip: &HashSet<String>) -> Vec<KgPerson> {
     let mut rng = Rng::new(seed);
     let mut pops: Vec<&str> = list.iter().map(|p| p.pop.as_str()).collect();
@@ -87,13 +128,9 @@ pub fn pick(list: &[KgPerson], per_pop: usize, seed: u64, skip: &HashSet<String>
     pops.dedup();
     let mut out = Vec::new();
     for pop in pops {
-        let mut pool: Vec<&KgPerson> = list.iter().filter(|p| p.pop == pop && !skip.contains(&p.sample)).collect();
-        // Fisher-Yates con la semilla.
-        for i in (1..pool.len()).rev() {
-            let j = rng.below(i + 1);
-            pool.swap(i, j);
-        }
-        out.extend(pool.into_iter().take(per_pop).cloned());
+        let mut pool: Vec<&KgPerson> = list.iter().filter(|p| p.pop == pop).collect();
+        shuffle(&mut rng, &mut pool);
+        out.extend(pool.into_iter().filter(|p| !skip.contains(&p.sample)).take(per_pop).cloned());
     }
     out
 }
@@ -188,12 +225,12 @@ impl Out {
         std::fs::create_dir_all(dir())?;
         let p = dir().join(name);
         let mut done = HashSet::new();
-        if !fresh {
-            if let Ok(text) = std::fs::read_to_string(&p) {
-                for l in text.lines() {
-                    if let Some(k) = serde_json::from_str::<serde_json::Value>(l).ok().and_then(|v| v.get("case").and_then(|c| c.as_str()).map(str::to_string)) {
-                        done.insert(k);
-                    }
+        if !fresh
+            && let Ok(text) = std::fs::read_to_string(&p)
+        {
+            for l in text.lines() {
+                if let Some(k) = serde_json::from_str::<serde_json::Value>(l).ok().and_then(|v| v.get("case").and_then(|c| c.as_str()).map(str::to_string)) {
+                    done.insert(k);
                 }
             }
         }
@@ -215,4 +252,36 @@ pub fn opt<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
 
 pub fn opt_num(args: &[String], name: &str, default: usize) -> usize {
     opt(args, name).and_then(|v| v.parse().ok()).unwrap_or(default)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn relatives_of_both_columns() {
+        let text = "Sample \tPopulation\tGender\tReason for exclusion\n\
+HG00733\tPUR\tfemale\ttrio:HG00731,HG00732\n\
+NA19660\tMXL\tfemale\tSecond Order:NA19664\n";
+        let r = related_in(text);
+        for s in ["HG00733", "HG00731", "HG00732", "NA19660", "NA19664"] {
+            assert!(r.contains(s), "{s}");
+        }
+        assert_eq!(r.len(), 5);
+    }
+
+    #[test]
+    fn skipping_someone_changes_only_that_person() {
+        let list: Vec<KgPerson> = (0..40)
+            .map(|i| KgPerson { sample: format!("S{i}"), pop: ["AAA", "BBB", "CCC", "DDD"][i % 4].into(), super_pop: "X".into(), male: false, index: i })
+            .collect();
+        let none = pick(&list, 3, 7, &HashSet::new());
+        let gone = none[1].sample.clone();
+        let some = pick(&list, 3, 7, &HashSet::from([gone.clone()]));
+        assert!(!some.iter().any(|p| p.sample == gone));
+        let changed: Vec<_> = none.iter().zip(&some).filter(|(a, b)| a.sample != b.sample).collect();
+        // Solo la población de esa persona: las suyas siguientes suben un puesto.
+        assert!(changed.iter().all(|(a, _)| a.pop == none[1].pop), "{changed:?}");
+        assert_eq!(none.len(), some.len());
+    }
 }

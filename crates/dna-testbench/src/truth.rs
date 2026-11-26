@@ -2,7 +2,6 @@
 //! salen de 1000 Genomes. De aquí se escriben todos los formatos y con esto se comparan los
 //! resultados.
 
-use std::collections::HashMap;
 use std::io::{BufRead, BufReader, BufWriter, Write};
 use std::path::{Path, PathBuf};
 
@@ -35,14 +34,6 @@ impl Row {
             (None, Some(n)) => format!("i{n}"),
             _ => ".".into(),
         }
-    }
-
-    /// Copias del alelo alternativo, si hay lectura (haploide: 0 o 1).
-    pub fn alt_copies(&self) -> Option<u8> {
-        if self.gt.is_empty() {
-            return None;
-        }
-        Some(self.gt.chars().filter(|&c| c == self.alt).count() as u8)
     }
 }
 
@@ -87,9 +78,4 @@ pub fn read(p: &Path) -> std::io::Result<Vec<Row>> {
         });
     }
     Ok(out)
-}
-
-/// Por rsid, para buscar rápido lo que el fichero debería leer en una posición.
-pub fn by_rsid(rows: &[Row]) -> HashMap<u32, &Row> {
-    rows.iter().filter_map(|r| r.rsid.map(|n| (n, r))).collect()
 }

@@ -297,6 +297,34 @@ fn f(level: Level, section: &str, r: &FileResult, message: String) -> Finding {
 }
 
 /// Lo que falla o es sospechoso en el resultado de un fichero.
+/// Las letras de un genotipo, ordenadas.
+fn sorted(gt: &str) -> String {
+    let mut v: Vec<char> = gt.chars().collect();
+    v.sort();
+    v.into_iter().collect()
+}
+
+/// `got` (ordenado) es el genotipo de la verdad, o el mismo leído en la otra hebra. Lo segundo
+/// solo se puede decir cuando los dos alelos de la posición no son complementarios entre sí
+/// (A/T, C/G): ahí la otra hebra de un genotipo es otro genotipo posible.
+fn same_or_other_strand(got: &str, tr: &Row) -> bool {
+    let want = sorted(&tr.gt);
+    if got == want {
+        return true;
+    }
+    let comp = |c: char| match c {
+        'A' => 'T',
+        'T' => 'A',
+        'C' => 'G',
+        'G' => 'C',
+        x => x,
+    };
+    if comp(tr.reference) == tr.alt {
+        return false;
+    }
+    got == sorted(&want.chars().map(comp).collect::<String>())
+}
+
 pub fn check_file(r: &FileResult, e: &Expect, truth: &[Row], trees: &Trees, i18n: Option<&crate::i18n::Checker>) -> Vec<Finding> {
     use Level::*;
     let mut out = Vec::new();
@@ -352,12 +380,12 @@ pub fn check_file(r: &FileResult, e: &Expect, truth: &[Row], trees: &Trees, i18n
                 let lvl = if tab == "kg" && e.super_pop != "AMR" { Fallo } else { Sospechoso };
                 out.push(f(lvl, "ancestry", r, format!("[{tab}] continente principal {top}, {want} solo {:.0} % (esperado {want}, {} {})", 100.0 * mine, e.pop, e.super_pop)));
             }
-            if tab == "kg" {
-                if let Some(p0) = rf["populations"].as_array().and_then(|p| p.first()) {
-                    let code = s(&p0["code"]);
-                    if super_of(&code) != e.super_pop {
-                        out.push(f(if e.super_pop == "AMR" { Sospechoso } else { Fallo }, "ancestry", r, format!("[kg] población más parecida {code} ({}), la persona es {} ({})", super_of(&code), e.pop, e.super_pop)));
-                    }
+            if tab == "kg"
+                && let Some(p0) = rf["populations"].as_array().and_then(|p| p.first())
+            {
+                let code = s(&p0["code"]);
+                if super_of(&code) != e.super_pop {
+                    out.push(f(if e.super_pop == "AMR" { Sospechoso } else { Fallo }, "ancestry", r, format!("[kg] población más parecida {code} ({}), la persona es {} ({})", super_of(&code), e.pop, e.super_pop)));
                 }
             }
         }
@@ -416,16 +444,8 @@ pub fn check_file(r: &FileResult, e: &Expect, truth: &[Row], trees: &Trees, i18n
                     continue;
                 }
                 if let Some(tr) = by_pos.get(&(c, p)) {
-                    let mut v: Vec<char> = tr.gt.chars().collect();
-                    v.sort();
-                    let want: String = v.into_iter().collect();
-                    // Alelos en la otra hebra (pares no A/T ni C/G): se aceptan si son los complementarios.
-                    let comp: String = {
-                        let mut v: Vec<char> = want.chars().map(|c| match c { 'A' => 'T', 'T' => 'A', 'C' => 'G', _ => 'C' }).collect();
-                        v.sort();
-                        v.into_iter().collect()
-                    };
-                    if got != want && got != comp {
+                    let want = sorted(&tr.gt);
+                    if !same_or_other_strand(&got, tr) {
                         out.push(f(Fallo, "traits", r, format!("sangre {id}: lee {got} en {c}:{p}, 1000 Genomes {want}")));
                     }
                 }
@@ -499,20 +519,41 @@ pub fn compare_formats(results: &[&FileResult]) -> Vec<Finding> {
             if (!fmt.has_y_mt() && (key.starts_with("haplo.") || key == "extras.sexo" || key == "salud.hallazgos")) || (vcf && key == "extras.sexo" && v0.starts_with("female")) {
                 continue;
             }
-            if let Some(v) = k.get(key) {
-                if v != v0 {
-                    let sec = key.split('.').next().unwrap_or("");
-                    out.push(Finding {
-                        level: Level::Sospechoso,
-                        section: sec.into(),
-                        sample: r.sample.clone(),
-                        format: r.format.clone(),
-                        imputed: false,
-                        message: format!("{key}: «{v}» frente a «{v0}» en 23andMe (mismos genotipos)"),
-                    });
-                }
+            if let Some(v) = k.get(key)
+                && v != v0
+            {
+                let sec = key.split('.').next().unwrap_or("");
+                out.push(Finding {
+                    level: Level::Sospechoso,
+                    section: sec.into(),
+                    sample: r.sample.clone(),
+                    format: r.format.clone(),
+                    imputed: false,
+                    message: format!("{key}: «{v}» frente a «{v0}» en 23andMe (mismos genotipos)"),
+                });
             }
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn row(reference: char, alt: char, gt: &str) -> Row {
+        Row { chrom: 1, pos: 1, rsid: None, internal: None, reference, alt, gt: gt.into() }
+    }
+
+    #[test]
+    fn blood_reads_on_the_other_strand() {
+        // C/T: la otra hebra (G/A) es el mismo genotipo.
+        assert!(same_or_other_strand("CT", &row('C', 'T', "TC")));
+        assert!(same_or_other_strand("AG", &row('C', 'T', "TC")));
+        assert!(!same_or_other_strand("CC", &row('C', 'T', "TC")));
+        // A/T y C/G: la otra hebra de AA es TT, otro genotipo; no vale.
+        assert!(same_or_other_strand("AA", &row('A', 'T', "AA")));
+        assert!(!same_or_other_strand("TT", &row('A', 'T', "AA")));
+        assert!(!same_or_other_strand("CC", &row('G', 'C', "GG")));
+    }
 }

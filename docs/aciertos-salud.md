@@ -37,7 +37,8 @@ encontrados», 5 y 6). Rasgos con chip, Salud con chip y los formatos no cambian
   - lo que el chip **no ve**: de los 16 hallazgos de enfermedad del genoma en las posiciones del chip, el chip da 5; los otros 11 son
     posiciones que el chip no leyó (8) o leyó como referencia (3), y varios de ellos son, con probabilidad, errores del propio genoma
     (pseudogenes). Con un genoma GIAB, el chip del banco ve **1 de los 4** hallazgos de enfermedad (los otros 3 no están en el chip);
-  - genotipos chip frente a genoma: distintos en el **0,064 %** de 14 millones de posiciones leídas por los dos;
+  - genotipos chip frente a genoma: distintos en el **0,059 %** de 14 millones de posiciones leídas por los dos (sin las llamadas de
+    calidad baja del genoma, VQLOW; con ellas, 0,064 %);
   - pruebas clásicas (APOE, F5 Leiden, HFE, SERPINA1, G6PD, BCHE, lactasa, HLA-DQ, ABO): **iguales en el chip y en el genoma siempre**;
   - con el VCF entero de GIAB (solo trae variantes): ahora se leen 13 de 15 pruebas (antes 3) y salen como con el chip; las dos de G6PD no,
     porque ese VCF no trae el X.
@@ -196,8 +197,12 @@ de 15 en HG002); ahora el programa sabe que es un genoma entero y da por referen
 
 ### 1.4 Genotipos del chip frente al genoma
 
-En las 15 parejas, 13.977.976 posiciones leídas por los dos: **8.885 distintas (0,064 %)**; de ellas, 2.235 son el chip dando un alelo
-donde el genoma es referencia/referencia (de 7.056.778 posiciones así, el 0,03 %). El chip no leyó 112.783 posiciones y el genoma 463.346.
+En las 15 parejas, 13.956.249 posiciones leídas por los dos: **8.281 distintas (0,059 %)**; de ellas, 2.235 son el chip dando un alelo
+donde el genoma es referencia/referencia (de 7.056.775 posiciones así, el 0,03 %). El chip no leyó 112.783 posiciones y el genoma 485.073
+(21.727 más que antes: las que el genoma leyó con calidad baja, VQLOW, que no cuentan como verdad desde el 26-nov por la noche; contándolas,
+como antes, 13.977.976 posiciones y 8.885 distintas, el 0,064 %: 604 de esas diferencias estaban en llamadas VQLOW). Recalculado con lo que ya
+había escrito `pgp_wgs_at_chip.py` (`wgs_at_chip/*.raw.tsv`); los ficheros `wgs_at_chip/*.txt` y lo que sale de pasarlos por el programa
+siguen con las llamadas VQLOW hasta que se vuelvan a escribir.
 
 ## 2. Fármacos
 
@@ -493,6 +498,18 @@ guardados (son del modelo, no de la persona).
   reales de AncestryDNA, MyHeritage o FamilyTreeDNA con genoma de la misma persona (el PGP casi no tiene). La web del PGP
   (my.pgp-hms.org) daba un bucle de redirecciones el 26-nov: la lista de ficheros y las encuestas salen de la copia de untap y los
   ficheros, de Arvados y del almacén público de Google del PGP.
+
+**Pendiente de volver a medir** (arreglos de las herramientas del 26-nov por la noche; las cifras de arriba son de antes, salvo 1.4):
+
+- `dna-testbench prepare`: en las posiciones del chip que el panel no tiene, el alternativo casi fijo (más del 99,5 %) iba como
+  referencia/referencia, y las multialélicas frecuentes también; ahora va el alternativo o la posición no se escribe. Cambian la verdad y
+  los ficheros del banco, y con ellos `dna-testbench run`, `accuracy getrm-files` (toma de ahí las posiciones del chip) y `giab_chip.py`.
+- GeT-RM (2.1): `accuracy getrm-files`, `accuracy files` y `getrm_compare.py`. Las posiciones de CPIC y del chip que caen dentro de una
+  deleción de la persona ya no se escriben como referencia.
+- GIAB (1.2, 1.3, 3.2): `giab_chip.py`, `accuracy files` y `health_compare.py`. Las posiciones del chip cubiertas por una deleción que
+  empieza en otra del chip salían como referencia/referencia.
+- PGP (1.2 «lo que da el genoma», 2.2, 3.2): `pgp_wgs_at_chip.py` (ya sin las llamadas VQLOW), `accuracy files` con `wgs_at_chip` y
+  `health_compare.py`. La concordancia de 1.4 ya está rehecha (con los `raw.tsv` que había); lo que da el chip (1.1) no cambia.
 
 ## Tiempo y descargas
 

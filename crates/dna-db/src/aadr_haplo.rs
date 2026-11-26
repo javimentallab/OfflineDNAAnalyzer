@@ -24,6 +24,7 @@
 //! Empty texts are `''` (AADR writes `..` and `n/a (female)`, `n/a (<2x)`…); empty numbers,
 //! NULL. Records without any haplogroup are left out.
 
+use crate::aadr::{field, num};
 use crate::import::ImportError;
 use rusqlite::{params, Connection};
 use std::path::Path;
@@ -109,23 +110,11 @@ fn columns(header: &str) -> Result<Columns, ImportError> {
     })
 }
 
-/// A field without quotes and spaces; AADR writes `..` for an empty one.
-fn field<'a>(f: &[&'a str], i: Option<usize>) -> &'a str {
-    match i.and_then(|i| f.get(i)).map(|x| x.trim().trim_matches('"').trim()) {
-        Some("..") | None => "",
-        Some(x) => x,
-    }
-}
-
 /// A haplogroup field: `n/a (female)`, `n/a (sex unknown)`, `n/a (<2x)` and their misspelt
 /// forms (`n/a..(sex.unknown)`) are empty too.
 fn haplogroup<'a>(f: &[&'a str], i: Option<usize>) -> &'a str {
     let v = field(f, i);
     if v.len() >= 3 && v[..3].eq_ignore_ascii_case("n/a") { "" } else { v }
-}
-
-fn num<T: std::str::FromStr>(f: &[&str], i: Option<usize>) -> Option<T> {
-    field(f, i).replace(',', "").parse().ok()
 }
 
 /// The records of ancient people with some haplogroup, from the text of the `.anno` file.
@@ -295,7 +284,7 @@ E5.AG\t6\tE5\tX2020\t..\t2000\t..\t..\tItaly_IA\t..\tItaly\t42\t12\t..\t50000\tM
         let p = dir.path().join("x.anno");
         std::fs::write(&p, ANNO).unwrap();
         let src = crate::catalog::source("aadr_haplogroups").unwrap();
-        let info = crate::import::import(&store, src, &[p.clone()], "v66.p1", &mut |_| {}, &|| false).unwrap();
+        let info = crate::import::import(&store, src, std::slice::from_ref(&p), "v66.p1", &mut |_| {}, &|| false).unwrap();
         assert_eq!(info.rows, 4);
         let c = store.open("aadr_haplogroups").unwrap().unwrap();
         let all = load(&c).unwrap();

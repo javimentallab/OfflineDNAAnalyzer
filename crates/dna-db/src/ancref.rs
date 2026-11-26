@@ -215,14 +215,14 @@ impl Reader {
         let mut buf = vec![0u8; n_sites * 6];
         f.read_exact(&mut buf)?;
         let sites = buf
-            .chunks_exact(6)
+            .as_chunks::<6>().0.iter()
             .map(|c| Site { pos: u32::from_le_bytes(c[0..4].try_into().unwrap()), reference: c[4], alt: c[5] })
             .collect();
         let n_blocks = n_sites.div_ceil(BLOCK);
         let mut ib = vec![0u8; n_blocks * 12];
         f.read_exact(&mut ib)?;
         let index = ib
-            .chunks_exact(12)
+            .as_chunks::<12>().0.iter()
             .map(|c| (u64::from_le_bytes(c[0..8].try_into().unwrap()), u32::from_le_bytes(c[8..12].try_into().unwrap())))
             .collect();
         let data_start = 21 + (n_sites * 6) as u64 + (n_blocks * 12) as u64;

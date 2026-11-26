@@ -25,7 +25,45 @@ fn info_get<'a>(info: &'a str, key: &str) -> Option<&'a str> {
     info.split(';').find_map(|f| f.strip_prefix(key).and_then(|r| r.strip_prefix('=')))
 }
 
-fn check(seen: bool, what: &'static str) -> Result<(), ImportError> {
+/// Read every line of `src`. Comment and empty lines only go to `header`, which says
+/// whether one of them is the line that proves the format (`what`); every data line goes to
+/// `row`. Cancellation is checked every `every` data lines, and the first error of `row`
+/// stops the reading.
+fn scan(
+    src: &Path,
+    progress: Progress,
+    cancel: Cancel,
+    every: u64,
+    what: &'static str,
+    header: impl Fn(&str) -> bool,
+    mut row: impl FnMut(&str) -> std::io::Result<()>,
+) -> Result<(), ImportError> {
+    let mut seen = false;
+    let mut err: Option<std::io::Error> = None;
+    let mut n = 0u64;
+    let mut stopped = false;
+    for_each_line(src, progress, &mut |line| {
+        if line.starts_with('#') || line.is_empty() {
+            seen |= header(line);
+            return true;
+        }
+        n += 1;
+        if n.is_multiple_of(every) && cancel() {
+            stopped = true;
+            return false;
+        }
+        if let Err(e) = row(line) {
+            err = Some(e);
+            return false;
+        }
+        true
+    })?;
+    if let Some(e) = err {
+        return Err(e.into());
+    }
+    if stopped {
+        return Err(ImportError::Cancelled);
+    }
     if seen { Ok(()) } else { Err(ImportError::Format(what)) }
 }
 
@@ -33,25 +71,12 @@ fn check(seen: bool, what: &'static str) -> Result<(), ImportError> {
 /// the rsid (used to place files on other builds).
 pub fn thousand_genomes(src: &Path, dest: &Path, progress: Progress, cancel: Cancel) -> Result<u64, ImportError> {
     let mut w = Writer::new(dest, KG_POPS.len(), 10)?;
-    let mut seen = false;
-    let mut err: Option<std::io::Error> = None;
-    let mut n = 0u64;
-    let mut stopped = false;
-    for_each_line(src, progress, &mut |line| {
-        if line.starts_with('#') || line.is_empty() {
-            seen |= line.starts_with("#CHROM");
-            return true;
-        }
-        n += 1;
-        if n % 1_000_000 == 0 && cancel() {
-            stopped = true;
-            return false;
-        }
+    scan(src, progress, cancel, 1_000_000, "1000 Genomes", |l| l.starts_with("#CHROM"), |line| {
         let c: Vec<&str> = line.splitn(9, '\t').collect();
         if c.len() < 8 || c[6] != "PASS" {
-            return true;
+            return Ok(());
         }
-        let (Some(chrom), Ok(pos), Some(r)) = (Chrom::parse(c[0]), c[1].parse::<u32>(), base_code(c[3])) else { return true };
+        let (Some(chrom), Ok(pos), Some(r)) = (Chrom::parse(c[0]), c[1].parse::<u32>(), base_code(c[3])) else { return Ok(()) };
         let rsid = c[2].strip_prefix("rs").unwrap_or("");
         let pops: Vec<Vec<f64>> = KG_POPS
             .iter()
@@ -60,24 +85,16 @@ pub fn thousand_genomes(src: &Path, dest: &Path, progress: Progress, cancel: Can
         for (i, alt) in c[4].split(',').enumerate() {
             let Some(a) = base_code(alt) else { continue };
             let af = pops[0].get(i).copied().unwrap_or(0.0);
+            // Written this way so that a missing frequency (NaN) is left out too.
+            #[allow(clippy::neg_cmp_op_on_partial_ord)]
             if !(af >= KG_MIN_AF) {
                 continue;
             }
             let vals: Vec<f32> = pops.iter().map(|p| p.get(i).copied().unwrap_or(f64::NAN) as f32).collect();
-            if let Err(e) = w.push(chrom.index(), pos, r, a, &vals, rsid) {
-                err = Some(e);
-                return false;
-            }
+            w.push(chrom.index(), pos, r, a, &vals, rsid)?;
         }
-        true
+        Ok(())
     })?;
-    if let Some(e) = err {
-        return Err(e.into());
-    }
-    if stopped {
-        return Err(ImportError::Cancelled);
-    }
-    check(seen, "1000 Genomes")?;
     Ok(w.finish()?)
 }
 
@@ -85,58 +102,36 @@ pub fn thousand_genomes(src: &Path, dest: &Path, progress: Progress, cancel: Can
 /// overall and per population.
 pub fn gnomad_exomes(src: &Path, dest: &Path, progress: Progress, cancel: Cancel) -> Result<u64, ImportError> {
     let mut w = Writer::new(dest, GNOMAD_POPS.len(), 10)?;
-    let mut seen = false;
-    let mut err: Option<std::io::Error> = None;
-    let mut n = 0u64;
-    let mut stopped = false;
-    for_each_line(src, progress, &mut |line| {
-        if line.starts_with('#') || line.is_empty() {
-            seen |= line.starts_with("#CHROM");
-            return true;
-        }
-        n += 1;
-        if n % 1_000_000 == 0 && cancel() {
-            stopped = true;
-            return false;
-        }
+    scan(src, progress, cancel, 1_000_000, "gnomAD", |l| l.starts_with("#CHROM"), |line| {
         let c: Vec<&str> = line.splitn(9, '\t').collect();
         if c.len() < 8 || c[6] != "PASS" {
-            return true;
+            return Ok(());
         }
         let (Some(chrom), Ok(pos), Some(r), Some(a)) = (Chrom::parse(c[0]), c[1].parse::<u32>(), base_code(c[3]), base_code(c[4])) else {
-            return true;
+            return Ok(());
         };
         // The INFO field is long (annotations); stop reading it once every value is found.
         let mut vals = [f32::NAN; GNOMAD_POPS.len()];
         let mut found = 0;
         for f in c[7].split(';') {
-            if let Some((k, v)) = f.split_once('=') {
-                if let Some(i) = GNOMAD_POPS.iter().position(|p| *p == k) {
-                    vals[i] = v.parse().unwrap_or(f32::NAN);
-                    found += 1;
-                    if found == GNOMAD_POPS.len() {
-                        break;
-                    }
+            if let Some((k, v)) = f.split_once('=')
+                && let Some(i) = GNOMAD_POPS.iter().position(|p| *p == k)
+            {
+                vals[i] = v.parse().unwrap_or(f32::NAN);
+                found += 1;
+                if found == GNOMAD_POPS.len() {
+                    break;
                 }
             }
         }
+        // Written this way so that a missing frequency (NaN) is left out too.
+        #[allow(clippy::neg_cmp_op_on_partial_ord)]
         if !(vals[0] > 0.0) {
-            return true;
+            return Ok(());
         }
         let rsid = c[2].strip_prefix("rs").unwrap_or("");
-        if let Err(e) = w.push(chrom.index(), pos, r, a, &vals, rsid) {
-            err = Some(e);
-            return false;
-        }
-        true
+        w.push(chrom.index(), pos, r, a, &vals, rsid)
     })?;
-    if let Some(e) = err {
-        return Err(e.into());
-    }
-    if stopped {
-        return Err(ImportError::Cancelled);
-    }
-    check(seen, "gnomAD")?;
     Ok(w.finish()?)
 }
 
@@ -144,88 +139,87 @@ pub fn gnomad_exomes(src: &Path, dest: &Path, progress: Progress, cancel: Cancel
 /// the protein change.
 pub fn alphamissense(src: &Path, dest: &Path, progress: Progress, cancel: Cancel) -> Result<u64, ImportError> {
     let mut w = Writer::new(dest, 1, 24)?;
-    let mut seen = false;
-    let mut err: Option<std::io::Error> = None;
-    let mut n = 0u64;
-    let mut stopped = false;
-    for_each_line(src, progress, &mut |line| {
-        if line.starts_with('#') || line.is_empty() {
-            seen |= line.starts_with("#CHROM");
-            return true;
-        }
-        n += 1;
-        if n % 1_000_000 == 0 && cancel() {
-            stopped = true;
-            return false;
-        }
+    scan(src, progress, cancel, 1_000_000, "AlphaMissense", |l| l.starts_with("#CHROM"), |line| {
         let c: Vec<&str> = line.split('\t').collect();
         if c.len() < 10 || !matches!(c[9], "pathogenic" | "likely_pathogenic") {
-            return true;
+            return Ok(());
         }
         let (Some(chrom), Ok(pos), Some(r), Some(a), Ok(score)) =
             (Chrom::parse(c[0]), c[1].parse::<u32>(), base_code(c[2]), base_code(c[3]), c[8].parse::<f32>())
         else {
-            return true;
+            return Ok(());
         };
         let text = format!("{}:{}", c[5], c[7]);
-        if let Err(e) = w.push(chrom.index(), pos, r, a, &[score], &text) {
-            err = Some(e);
-            return false;
-        }
-        true
+        w.push(chrom.index(), pos, r, a, &[score], &text)
     })?;
-    if let Some(e) = err {
-        return Err(e.into());
-    }
-    if stopped {
-        return Err(ImportError::Cancelled);
-    }
-    check(seen, "AlphaMissense")?;
     Ok(w.finish()?)
 }
 
 /// CADD: every possible single-base change scored; only PHRED 20 or more is kept.
 pub fn cadd(src: &Path, dest: &Path, progress: Progress, cancel: Cancel) -> Result<u64, ImportError> {
     let mut w = Writer::new(dest, 1, 0)?;
-    let mut seen = false;
-    let mut err: Option<std::io::Error> = None;
-    let mut n = 0u64;
-    let mut stopped = false;
-    for_each_line(src, progress, &mut |line| {
-        if line.starts_with('#') || line.is_empty() {
-            seen |= line.starts_with("#Chrom") || line.starts_with("## CADD") || line.starts_with("##CADD");
-            return true;
-        }
-        n += 1;
-        if n % 10_000_000 == 0 && cancel() {
-            stopped = true;
-            return false;
-        }
+    let header = |l: &str| l.starts_with("#Chrom") || l.starts_with("## CADD") || l.starts_with("##CADD");
+    scan(src, progress, cancel, 10_000_000, "CADD", header, |line| {
         // Chrom, Pos, Ref, Alt, RawScore, PHRED: PHRED is the last field.
-        let Some(tab) = line.rfind('\t') else { return true };
-        let Ok(phred) = line[tab + 1..].parse::<f32>() else { return true };
+        let Some(tab) = line.rfind('\t') else { return Ok(()) };
+        let Ok(phred) = line[tab + 1..].parse::<f32>() else { return Ok(()) };
         if phred < CADD_MIN_PHRED {
-            return true;
+            return Ok(());
         }
         let c: Vec<&str> = line.split('\t').collect();
         if c.len() < 6 {
-            return true;
+            return Ok(());
         }
         let (Some(chrom), Ok(pos), Some(r), Some(a)) = (Chrom::parse(c[0]), c[1].parse::<u32>(), base_code(c[2]), base_code(c[3])) else {
-            return true;
+            return Ok(());
         };
-        if let Err(e) = w.push(chrom.index(), pos, r, a, &[phred], "") {
-            err = Some(e);
-            return false;
-        }
-        true
+        w.push(chrom.index(), pos, r, a, &[phred], "")
     })?;
-    if let Some(e) = err {
-        return Err(e.into());
-    }
-    if stopped {
-        return Err(ImportError::Cancelled);
-    }
-    check(seen, "CADD")?;
     Ok(w.finish()?)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::Write;
+
+    fn gz(path: &Path, text: &str) {
+        let mut e = flate2::write::GzEncoder::new(std::fs::File::create(path).unwrap(), flate2::Compression::fast());
+        e.write_all(text.as_bytes()).unwrap();
+        e.finish().unwrap();
+    }
+
+    #[test]
+    fn thousand_genomes_keeps_common_snvs() {
+        let dir = tempfile::tempdir().unwrap();
+        let src = dir.path().join("kg.vcf.gz");
+        gz(
+            &src,
+            "##fileformat=VCFv4.1\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\n\
+             1\t100\trs1\tA\tG,T\t.\tPASS\tAC=1;AF=0.1,0.0001;EAS_AF=0.2,0;AMR_AF=0.1,0;AFR_AF=0,0;EUR_AF=0.3,0;SAS_AF=0.1,0\n\
+             1\t200\trs2\tC\tT\t.\tLowQual\tAF=0.5\n\
+             1\t300\trs3\tC\tCT\t.\tPASS\tAF=0.5\n\
+             2\t50\trs4\tG\tA\t.\tPASS\tAC=3\n",
+        );
+        let dest = dir.path().join("kg.pt");
+        assert_eq!(thousand_genomes(&src, &dest, &mut |_| {}, &|| false).unwrap(), 1);
+        let got = crate::postable::Reader::open(&dest).unwrap().lookup(&[(1, 100)]).unwrap();
+        assert_eq!((got[0].alt, got[0].text.as_str()), (2, "1"));
+        assert_eq!(got[0].values[..2], [0.1, 0.2]);
+        // Cancelling is only asked every million lines.
+        assert_eq!(thousand_genomes(&src, &dest, &mut |_| {}, &|| true).unwrap(), 1);
+        // Without the header line it is not the file.
+        let bad = dir.path().join("bad.vcf.gz");
+        gz(&bad, "1\t100\trs1\tA\tG\t.\tPASS\tAF=0.1\n");
+        assert!(matches!(thousand_genomes(&bad, &dest, &mut |_| {}, &|| false), Err(ImportError::Format(_))));
+    }
+
+    #[test]
+    fn cadd_keeps_high_scores() {
+        let dir = tempfile::tempdir().unwrap();
+        let src = dir.path().join("cadd.tsv.gz");
+        gz(&src, "## CADD GRCh37-v1.7\n#Chrom\tPos\tRef\tAlt\tRawScore\tPHRED\n1\t10\tA\tC\t1.0\t25.0\n1\t10\tA\tG\t0.1\t3.0\n");
+        let dest = dir.path().join("cadd.pt");
+        assert_eq!(cadd(&src, &dest, &mut |_| {}, &|| false).unwrap(), 1);
+    }
 }

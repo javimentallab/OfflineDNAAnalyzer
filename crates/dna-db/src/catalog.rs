@@ -962,10 +962,13 @@ const fn archaic_genome(id: &'static str, name: &'static str, homepage: &'static
     }
 }
 
+/// Source id, dataset DOI and, per part, the end of its file name and its pinned MD5.
+pub type DataverseSet = (&'static str, &'static str, &'static [(&'static str, &'static str)]);
+
 /// Datasets on Harvard Dataverse: source id, dataset DOI and, for each part (same order as
 /// `parts`), the end of its file name (after the release prefix such as `v66.p1_`) and the
 /// MD5 of the pinned release, used when Dataverse cannot be asked for the latest one.
-pub const DATAVERSE: &[(&str, &str, &[(&str, &str)])] = &[
+pub const DATAVERSE: &[DataverseSet] = &[
     (
         "aadr",
         "doi:10.7910/DVN/FFIDCW",

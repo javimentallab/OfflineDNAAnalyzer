@@ -12,7 +12,7 @@ TABLE = "Consolidated_PGx-HLA_table_1-22-25-V4.PGx_HLA_Genotypes.tsv"
 
 def main(bench):
     b = Path(bench)
-    kg = {l.split("\t")[0] for l in (b / "kg" / "integrated_call_samples_v3.20130502.ALL.panel").read_text().splitlines()[1:]}
+    kg = {l.split("\t")[0] for l in (b / "kg" / "integrated_call_samples_v3.20130502.ALL.panel").read_text(encoding="utf-8").splitlines()[1:]}
     rows = list(csv.reader(open(b / "getrm" / TABLE, encoding="utf-8"), delimiter="\t"))
     ids = sorted({r[1].strip() for r in rows[1:] if len(r) > 1 and r[1].strip() in kg})
     (b / "getrm" / "samples_1000g.txt").write_text("\n".join(ids) + "\n")

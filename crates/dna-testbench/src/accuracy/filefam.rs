@@ -8,24 +8,11 @@
 //!
 //! Una línea JSON por caso en `accuracy/<nombre>.jsonl`.
 
-use super::{opt, Out};
+use super::{opt, rel_name, sval, Out};
 use dna_core::Genome;
 use dna_db::Store;
 use serde_json::json;
 use std::time::Instant;
-
-fn rel_name(r: dna_health::classic::Reliability) -> &'static str {
-    use dna_health::classic::Reliability::*;
-    match r {
-        Good => "good",
-        Fair => "fair",
-        Poor => "poor",
-    }
-}
-
-fn sval<T: serde::Serialize>(v: &T) -> serde_json::Value {
-    serde_json::to_value(v).unwrap_or_default()
-}
 
 fn lines(list: &str) -> std::io::Result<Vec<Vec<String>>> {
     Ok(std::fs::read_to_string(list)?.lines().filter(|l| !l.trim().is_empty() && !l.starts_with('#')).map(|l| l.split('\t').map(str::to_string).collect()).collect())

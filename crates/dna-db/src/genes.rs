@@ -24,7 +24,10 @@ impl GeneIndex {
         }
         let longest = by_chrom.iter().map(|(c, v)| (*c, v.iter().map(|(s, e, _)| e - s).max().unwrap_or(0))).collect();
         let mut by_symbol = HashMap::new();
-        for (c, v) in &by_chrom {
+        // By chromosome: a gene of both pseudo-autosomal regions is placed on X, every time.
+        let mut chroms: Vec<_> = by_chrom.iter().collect();
+        chroms.sort_by_key(|(c, _)| **c);
+        for (c, v) in chroms {
             for (s, e, g) in v {
                 by_symbol.entry(g.clone()).or_insert((*c, *s, *e));
             }
@@ -32,7 +35,7 @@ impl GeneIndex {
         Ok(GeneIndex { by_chrom, longest, by_symbol })
     }
 
-    /// Where a gene is (the first span found for that symbol).
+    /// Where a gene is (the span on the lowest chromosome, X before Y).
     pub fn locate(&self, symbol: &str) -> Option<(u8, u32, u32)> {
         self.by_symbol.get(symbol).copied()
     }
@@ -42,7 +45,7 @@ impl GeneIndex {
         let Some(v) = self.by_chrom.get(&chrom) else { return vec![] };
         let longest = self.longest.get(&chrom).copied().unwrap_or(0);
         let from = v.partition_point(|(s, _, _)| *s + longest < pos);
-        let to = v.partition_point(|(s, _, _)| *s < pos);
+        let to = v.partition_point(|(s, _, _)| *s <= pos);
         let mut out: Vec<&str> = v[from..to].iter().filter(|(_, e, _)| *e >= pos).map(|(_, _, g)| g.as_str()).collect();
         out.sort();
         out.dedup();
@@ -89,17 +92,34 @@ pub fn import_refgene(conn: &mut Connection, path: &std::path::Path) -> Result<u
 mod tests {
     #[test]
     fn overlapping_genes() {
-        let mut c = rusqlite::Connection::open_in_memory().unwrap();
+        let c = rusqlite::Connection::open_in_memory().unwrap();
         c.execute_batch(
             "CREATE TABLE gene(chrom INTEGER, start INTEGER, end INTEGER, symbol TEXT);
              INSERT INTO gene VALUES (1, 100, 5000, 'BIG'), (1, 200, 300, 'SMALL'), (1, 6000, 7000, 'FAR'), (2, 1, 10, 'TWO');",
         )
         .unwrap();
-        let _ = &mut c;
         let g = super::GeneIndex::load(&c).unwrap();
         assert_eq!(g.at(1, 250), vec!["BIG", "SMALL"]);
         assert_eq!(g.at(1, 4000), vec!["BIG"]);
         assert!(g.at(1, 5500).is_empty());
         assert_eq!(g.at(2, 5), vec!["TWO"]);
+        // The first and the last base of a gene are in it.
+        assert_eq!(g.at(1, 100), vec!["BIG"]);
+        assert_eq!(g.at(1, 6000), vec!["FAR"]);
+        assert_eq!(g.at(1, 7000), vec!["FAR"]);
+    }
+
+    #[test]
+    fn pseudo_autosomal_gene_is_on_x() {
+        let c = rusqlite::Connection::open_in_memory().unwrap();
+        c.execute_batch(
+            "CREATE TABLE gene(chrom INTEGER, start INTEGER, end INTEGER, symbol TEXT);
+             INSERT INTO gene VALUES (24, 624344, 659411, 'SHOX'), (23, 624344, 659411, 'SHOX'), (1, 1, 2, 'A'), (2, 1, 2, 'B'), (3, 1, 2, 'C');",
+        )
+        .unwrap();
+        // The order of a HashMap changes from one to the next.
+        for _ in 0..20 {
+            assert_eq!(super::GeneIndex::load(&c).unwrap().locate("SHOX"), Some((23, 624344, 659411)));
+        }
     }
 }

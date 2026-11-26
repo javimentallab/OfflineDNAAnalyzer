@@ -8,7 +8,8 @@ Dos clases de parejas:
   se mira en los alelos del genoma (`pgp/wgs_at_chip/<huid>.raw.tsv`):
   - real: el genoma lleva el alelo (exacto: con el mismo número de copias);
   - falso: el genoma leyó la posición y no lo lleva;
-  - sin cubrir: el genoma no leyó la posición (o cae dentro de una inserción o una deleción).
+  - sin cubrir: el genoma no leyó la posición, la leyó con calidad baja (VQLOW) o cae dentro de
+    una inserción o una deleción.
 - `giab`: un fichero como de chip escrito desde un genoma de referencia de GIAB (sin errores de
   chip) frente al VCF del propio genoma pasado por el apartado: lo que cambia viene del programa
   o de lo que un chip no puede ver.
@@ -20,6 +21,7 @@ Uso: python -I tools/accuracy/health_compare.py <banco>
 Escribe accuracy/health_findings.jsonl, health_classic.jsonl, drugs_pairs.jsonl y traits_pairs.jsonl.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -102,7 +104,8 @@ def compare_health(case, chip, truth, raw, chip_gt, out_f, out_c, kind):
         k = key(f)
         t = tf.get(k)
         g = raw.get(k[:2]) if raw is not None else None
-        n = genome_copies(g[0], f["alternate"]) if g else None
+        # Una llamada VQLOW del genoma no es verdad: como si no la hubiera leído.
+        n = genome_copies(g[0], f["alternate"]) if g and not g[1] else None
         if kind == "pgp":
             if n is None:
                 verdict = "sin_cubrir"
@@ -176,7 +179,8 @@ def compare_traits(case, chip, truth, out, kind):
 def main(bench):
     b = Path(bench)
     acc = b / "accuracy"
-    outs = {n: open(acc / n, "w", encoding="utf-8") for n in ("health_findings.jsonl", "health_classic.jsonl", "drugs_pairs.jsonl", "traits_pairs.jsonl")}
+    # Se escribe aparte y se pone en su sitio al acabar: si se corta, el fichero de antes queda entero.
+    outs = {n: open(str(acc / n) + ".tmp", "w", encoding="utf-8") for n in ("health_findings.jsonl", "health_classic.jsonl", "drugs_pairs.jsonl", "traits_pairs.jsonl")}
     pairs = []
     if (b / "pgp" / "pairs.tsv").exists():
         for line in open(b / "pgp" / "pairs.tsv", encoding="utf-8"):
@@ -199,8 +203,9 @@ def main(bench):
         if chip.get("traits") and truth.get("traits"):
             compare_traits(case, chip["traits"], truth["traits"], outs["traits_pairs.jsonl"], kind)
         print(kind, case)
-    for f in outs.values():
+    for n, f in outs.items():
         f.close()
+        os.replace(str(acc / n) + ".tmp", acc / n)
 
 
 if __name__ == "__main__":

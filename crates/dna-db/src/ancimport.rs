@@ -12,6 +12,8 @@ use std::io::{BufRead, BufReader, Read};
 use std::path::{Path, PathBuf};
 
 type Progress<'a> = &'a mut dyn FnMut(u64);
+/// Sample name -> population, region, latitude, longitude.
+type SampleInfo = HashMap<String, (String, String, f64, f64)>;
 type Cancel<'a> = &'a dyn Fn() -> bool;
 
 /// Mean of the valid coordinates, or None.
@@ -28,7 +30,7 @@ struct Groups {
 }
 
 /// `samples`: the samples in data order; `info`: sample -> (population, region, lat, lon).
-fn groups(samples: &[String], info: &HashMap<String, (String, String, f64, f64)>) -> Groups {
+fn groups(samples: &[String], info: &SampleInfo) -> Groups {
     let mut index: HashMap<String, usize> = HashMap::new();
     let mut pops: Vec<PopInfo> = Vec::new();
     let mut coords: Vec<(Vec<f64>, Vec<f64>)> = Vec::new();
@@ -61,7 +63,7 @@ fn to_u8(v: &[u32]) -> Vec<u8> {
 }
 
 /// HGDP metadata: sample, ..., population (6th column), latitude, longitude, region.
-fn hgdp_metadata(path: &Path) -> Result<HashMap<String, (String, String, f64, f64)>, ImportError> {
+fn hgdp_metadata(path: &Path) -> Result<SampleInfo, ImportError> {
     let text = String::from_utf8_lossy(&std::fs::read(path)?).to_string();
     let mut lines = text.lines();
     let head: Vec<&str> = lines.next().unwrap_or("").split('\t').collect();
@@ -119,7 +121,7 @@ pub fn hgdp(parts: &[PathBuf], dir: &Path, progress: Progress, cancel: Cancel) -
             return true;
         }
         lines += 1;
-        if lines % 200_000 == 0 && cancel() {
+        if lines.is_multiple_of(200_000) && cancel() {
             stopped = true;
             return false;
         }
@@ -136,18 +138,29 @@ pub fn hgdp(parts: &[PathBuf], dir: &Path, progress: Progress, cancel: Cancel) -
         }
         let (Some(chrom), Ok(pos)) = (dna_core::Chrom::parse(ch), p.parse::<u32>()) else { return true };
         let Some((c37, p37)) = lift.map(chrom.index(), pos) else { return true };
-        // Genotypes are three characters each ("0|1", "./."), separated by tabs.
+        // Genotypes are usually three characters each ("0|1", "./."), separated by tabs: read
+        // them by place. Otherwise (a lone ".", more fields than GT) one by one.
         let b = gts.as_bytes();
         let n = gr.of_sample.len();
-        if b.len() + 1 < 4 * n {
-            return true;
+        let fixed = b.len() + 1 == 4 * n;
+        let mut each: Vec<[u8; 2]> = Vec::new();
+        if !fixed {
+            each.extend(gts.split('\t').map(|g| match g.split(':').next().unwrap_or("").as_bytes() {
+                [a] => [*a, b'.'],
+                [a, _, c, ..] => [*a, *c],
+                _ => [b'.', b'.'],
+            }));
+            if each.len() != n {
+                return true;
+            }
         }
         alt.iter_mut().for_each(|x| *x = 0);
         called.iter_mut().for_each(|x| *x = 0);
-        let (mut tot_alt, mut tot_called) = (0u32, 0u32);
+        let mut tot_called = 0u32;
         for (i, grp) in gr.of_sample.iter().enumerate() {
             let Some(k) = grp else { continue };
-            for &x in [b[4 * i], b[4 * i + 2]].iter() {
+            let pair = if fixed { [b[4 * i], b[4 * i + 2]] } else { each[i] };
+            for &x in pair.iter() {
                 match x {
                     b'0' => {
                         called[*k] += 1;
@@ -157,13 +170,11 @@ pub fn hgdp(parts: &[PathBuf], dir: &Path, progress: Progress, cancel: Cancel) -
                         called[*k] += 1;
                         alt[*k] += 1;
                         tot_called += 1;
-                        tot_alt += 1;
                     }
                     _ => {}
                 }
             }
         }
-        let _ = tot_alt;
         if let Err(e) = c.push(c37, p37, rc, ac, &to_u8(&alt), &to_u8(&called), tot_called) {
             err = Some(e.into());
             return false;
@@ -187,7 +198,7 @@ pub fn hgdp(parts: &[PathBuf], dir: &Path, progress: Progress, cancel: Cancel) -
 
 /// SGDP metadata (Latin-1 text): only the samples of category X (fully public), under every
 /// name they are known by.
-fn sgdp_metadata(path: &Path) -> Result<HashMap<String, (String, String, f64, f64)>, ImportError> {
+fn sgdp_metadata(path: &Path) -> Result<SampleInfo, ImportError> {
     let bytes = std::fs::read(path)?;
     let text: String = bytes.iter().map(|&b| b as char).collect();
     let mut lines = text.lines();
@@ -249,7 +260,7 @@ pub fn sgdp(parts: &[PathBuf], dir: &Path, progress: Progress, cancel: Cancel) -
         let line = line?;
         bed.read_exact(&mut rec)?;
         done += 1;
-        if done % 500_000 == 0 {
+        if done.is_multiple_of(500_000) {
             progress(done * per as u64);
             if cancel() {
                 return Err(ImportError::Cancelled);
@@ -325,6 +336,28 @@ mod tests {
         let (alt, called) = r.counts(0).unwrap();
         assert_eq!(alt, &[3, 0]);
         assert_eq!(called, Some(&[4u8, 2][..]));
+    }
+
+    #[test]
+    fn hgdp_genotypes_of_other_widths() {
+        let dir = tempfile::tempdir().unwrap();
+        let vcf = dir.path().join("h.vcf.gz");
+        let mut t = String::from("##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS1\tS2\tS3\tS4\n");
+        // A lone "." in S2; more fields than the genotype.
+        t.push_str("chr1\t1005\t.\tA\tG\t.\tPASS\t.\tGT\t0|1\t.\t0|0\t1|1\n");
+        t.push_str("chr1\t1010\t.\tC\tT\t.\tPASS\t.\tGT:DP\t1|1:30\t0|0:30\t0|1:30\t0|0:30\n");
+        gz(&vcf, &t);
+        let meta = dir.path().join("m.txt");
+        std::fs::write(&meta, "sample\tlibrary\tx\tsource\tlt\tpopulation\tlatitude\tlongitude\tregion\nS1\t.\t.\t.\t.\tBasque\t43\t0\tEUROPE\nS2\t.\t.\t.\t.\tBasque\t43\t0\tEUROPE\nS3\t.\t.\t.\t.\tYoruba\t8\t5\tAFRICA\nS4\t.\t.\t.\t.\tYoruba\t8\t5\tAFRICA\n").unwrap();
+        let chain = dir.path().join("c.chain.gz");
+        gz(&chain, "chain 1 chr1 100000 + 999 2000 chr1 100000 + 1099 2100 1\n1001\n\n");
+        let out = dir.path().join("ref");
+        assert_eq!(hgdp(&[vcf, meta, chain], &out, &mut |_| {}, &|| false).unwrap(), 2);
+        let mut r = crate::ancref::Reader::open(&out, 1).unwrap();
+        let (alt, called) = r.counts(0).unwrap();
+        assert_eq!((alt.to_vec(), called.map(<[u8]>::to_vec)), (vec![1, 2], Some(vec![2, 4])));
+        let (alt, called) = r.counts(1).unwrap();
+        assert_eq!((alt.to_vec(), called.map(<[u8]>::to_vec)), (vec![2, 1], Some(vec![4, 4])));
     }
 
     #[test]

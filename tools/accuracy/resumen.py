@@ -19,6 +19,14 @@ BENCH = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__fil
 ACC = os.path.join(BENCH, "accuracy")
 LEVELS = ["good", "fair", "poor"]
 LEVEL_ES = {"good": "Fiable", "fair": "Con dudas", "poor": "Poco fiable", "all": "Todos"}
+# Tramos de la suma de la región o el continente, que el programa no clasifica: se cuentan por
+# su valor, sin nivel de fiabilidad (Fiable / Con dudas / Poco fiable son solo los del programa).
+SHARE_BANDS = ["50+", "30-50", "<30"]
+SHARE_ES = {"50+": "Suma desde el 50 %", "30-50": "Del 30 al 50 %", "<30": "Menos del 30 %"}
+
+
+def share_band(share):
+    return "50+" if share >= 0.5 else "30-50" if share >= 0.3 else "<30"
 
 # Población: país (ISO), región del mundo, componente de 1000 Genomes, continente. Las
 # mezcladas (MIX) solo cuentan para la población más parecida.
@@ -88,8 +96,8 @@ class Tally:
             self.n[(key, lv)] += 1
             self.h[(key, lv)] += bool(hit)
 
-    def row(self, key):
-        return [f"{pct(self.h[(key, lv)], self.n[(key, lv)])} ({self.h[(key, lv)]}/{self.n[(key, lv)]})" for lv in LEVELS + ["all"]]
+    def row(self, key, levels=LEVELS):
+        return [f"{pct(self.h[(key, lv)], self.n[(key, lv)])} ({self.h[(key, lv)]}/{self.n[(key, lv)]})" for lv in levels + ["all"]]
 
     def keys(self):
         seen = []
@@ -99,13 +107,13 @@ class Tally:
         return seen
 
 
-def table(title, tally, key_names, first_col):
+def table(title, tally, key_names, first_col, levels=LEVELS, names=LEVEL_ES):
     say(f"**{title}**")
     say()
-    say(f"| {first_col} | Fiable | Con dudas | Poco fiable | Todos |")
-    say("|---|---|---|---|---|")
+    say(f"| {first_col} | " + " | ".join(names[lv] for lv in levels) + " | Todos |")
+    say("|---|" + "---|" * (len(levels) + 1))
     for k in tally.keys():
-        say("| " + " | ".join([key_names(k)] + tally.row(k)) + " |")
+        say("| " + " | ".join([key_names(k)] + tally.row(k, levels)) + " |")
     say()
 
 
@@ -118,8 +126,22 @@ def tsv(name, rows, header):
 
 # --------------------------------------------------------------------------- Ascendencia
 
+def ho_people_path():
+    """`people.tsv` de la AADR Human Origins instalada: `DNA_HO_PEOPLE`, o la carpeta de
+    `aadr_ho` en la vista de las bases del banco (`store-view/manifest.json`)."""
+    if os.environ.get("DNA_HO_PEOPLE"):
+        return os.environ["DNA_HO_PEOPLE"]
+    try:
+        with open(os.path.join(BENCH, "store-view", "manifest.json"), encoding="utf8") as f:
+            folder = json.load(f).get("folders", {}).get("aadr_ho")
+    except (OSError, ValueError):
+        folder = None
+    return os.path.join(folder, "aadr_ho.dataset", "people.tsv") if folder else None
+
+
 def ho_labels():
-    """Etiquetas de la AADR Human Origins de la gente de cada población de 1000 Genomes."""
+    """Etiquetas de la AADR Human Origins de la gente de cada población de 1000 Genomes, o
+    None si no se encuentra la lista de la AADR (entonces ese acierto no se puede contar)."""
     panel = os.path.join(BENCH, "kg", "integrated_call_samples_v3.20130502.ALL.panel")
     pop_of = {}
     with open(panel, encoding="utf8") as f:
@@ -127,16 +149,19 @@ def ho_labels():
         for l in f:
             c = l.split("\t")
             pop_of[c[0]] = c[1]
+    ho = ho_people_path()
+    if not ho or not os.path.exists(ho):
+        print(f"AVISO: no encuentro la lista de personas de la AADR Human Origins ({ho or 'sin carpeta de aadr_ho'}; "
+              "DNA_HO_PEOPLE): la población más parecida de AADR HO y Estonian Biocentre no se cuenta", file=sys.stderr)
+        return None
     labels = collections.defaultdict(set)
-    ho = os.environ.get("DNA_HO_PEOPLE", r"D:\dna-bbdd\aadr_ho.dataset\people.tsv")
-    if os.path.exists(ho):
-        with open(ho, encoding="utf8") as f:
-            for l in f:
-                if l.startswith("#"):
-                    continue
-                c = l.rstrip("\n").split("\t")
-                if c[0] in pop_of:
-                    labels[pop_of[c[0]]].add(c[2])
+    with open(ho, encoding="utf8") as f:
+        for l in f:
+            if l.startswith("#"):
+                continue
+            c = l.rstrip("\n").split("\t")
+            if c[0] in pop_of:
+                labels[pop_of[c[0]]].add(c[2])
     return labels
 
 
@@ -169,7 +194,7 @@ def ancestry():
                 p0 = ref["pops"][0]
                 if tab == "kg":
                     hit = p0[0] == pop
-                elif tab in ("ho", "ebc"):
+                elif tab in ("ho", "ebc") and labels is not None:
                     hit = p0[1] in labels.get(pop, set())
                 else:
                     hit = None
@@ -197,8 +222,7 @@ def ancestry():
                         by[c[7]] += c[1]
                 if by:
                     reg, share = by.most_common(1)[0]
-                    lv = "good" if share >= 0.5 else "fair" if share >= 0.3 else "poor"
-                    t_reg.add((tab, pos), lv, reg in region.split("|"))
+                    t_reg.add((tab, pos), share_band(share), reg in region.split("|"))
                     if reg not in region.split("|"):
                         errors[(f"{tab} región", pop, reg)] += 1
             else:
@@ -219,8 +243,7 @@ def ancestry():
                 for c in comps:
                     by[c[5]] += c[1]
                 cont0, share = by.most_common(1)[0]
-                lv = "good" if share >= 0.5 else "fair" if share >= 0.3 else "poor"
-                t_reg.add((tab, pos), lv, cont0 == cont)
+                t_reg.add((tab, pos), share_band(share), cont0 == cont)
                 if cont0 != cont:
                     errors[(f"{tab} continente", pop, cont0)] += 1
                 if tab != "kg":
@@ -231,7 +254,10 @@ def ancestry():
     name = lambda k: f"{tab_es.get(k[0], k[0])}, {k[1]}" + (f", {'mezcladas' if k[2] == 'mix' else 'sin mezcla'}" if len(k) > 2 else "")
     table("Lo más grande de la mezcla: componente de su población (1000 Genomes), país de sus antepasados (AADR HO, Estonian Biocentre) o componente de su continente (HGDP, SGDP). Nivel: el de esa tarjeta.", t_top, name, "Referencia, posiciones")
     table("Población más parecida (la primera de la lista): la suya (1000 Genomes) o una etiqueta de su gente (AADR HO, Estonian Biocentre). Nivel: el de esa tarjeta.", t_pop, name, "Referencia, posiciones")
-    table("Región del mundo (AADR HO, Estonian Biocentre) o continente (1000 Genomes, HGDP, SGDP) que suma más. Nivel por su suma: Fiable desde el 50 %, Con dudas del 30 al 50 %.", t_reg, name, "Referencia, posiciones")
+    if labels is None:
+        say("**Sin la lista de personas de la AADR Human Origins: la población más parecida de AADR HO y Estonian Biocentre no se ha contado.**")
+        say()
+    table("Región del mundo (AADR HO, Estonian Biocentre) o continente (1000 Genomes, HGDP, SGDP) que suma más. El programa no da nivel a esta suma: por tramos de la suma, sin nivel.", t_reg, name, "Referencia, posiciones", SHARE_BANDS, SHARE_ES)
     say("Fallos en los que el valor verdadero cabe en el margen de error del mostrado (empate dentro del intervalo):")
     say()
     for k, v in sorted(tie.items()):
@@ -279,28 +305,38 @@ def archaic():
     say("## Neandertal y denisovano")
     say()
     by = collections.defaultdict(lambda: collections.defaultdict(list))
+    # El chip de las personas que también se midieron con todas las posiciones: completo y chip
+    # se comparan en las mismas personas (las de completo son solo la primera de cada población).
+    full_people = {r["sample"] for r in rows if r["positions"] == "full"}
     levels = collections.Counter()
     for r in rows:
         for e in r["estimates"]:
             by[(r["positions"], e["class"])][r["pop"]].append(e["percent"])
             by[(r["positions"], e["class"])]["#" + r["super_pop"]].append(e["percent"])
+            if r["positions"] == "chip" and r["sample"] in full_people:
+                by[("chip_of_full", e["class"])][r["pop"]].append(e["percent"])
+                by[("chip_of_full", e["class"])]["#" + r["super_pop"]].append(e["percent"])
             levels[(r["positions"], e["class"], e["level"])] += 1
     order = ["#EUR", "#EAS", "#SAS", "#AMR", "#AFR", "IBS", "TSI", "CEU", "GBR", "FIN", "CHB", "CHS", "CDX", "JPT", "KHV", "BEB", "GIH", "ITU", "PJL", "STU", "MXL", "PUR", "CLM", "PEL", "YRI", "LWK", "GWD", "MSL", "ESN", "ACB", "ASW"]
-    say("| Población | n chip | Neandertal chip | Neandertal completo | Sankararaman 2014 | Denisovano chip | Denisovano completo |")
-    say("|---|---|---|---|---|---|---|")
+    say("Completo: media de las personas medidas con todas las posiciones y, entre paréntesis, la del chip en esas mismas personas.")
+    say()
+    say("| Población | n chip | Neandertal chip | n completo | Neandertal completo (chip) | Sankararaman 2014 | Denisovano chip | Denisovano completo (chip) |")
+    say("|---|---|---|---|---|---|---|---|")
     rows_tsv = []
     m = lambda v: sum(v) / len(v) if v else float("nan")
     for p in order:
         nc = by[("chip", "neanderthal")].get(p, [])
         if not nc:
             continue
-        vals = [m(by[(pos, c)].get(p, [])) for pos, c in [("chip", "neanderthal"), ("full", "neanderthal"), ("chip", "denisovan"), ("full", "denisovan")]]
+        keys = [("chip", "neanderthal"), ("full", "neanderthal"), ("chip_of_full", "neanderthal"), ("chip", "denisovan"), ("full", "denisovan"), ("chip_of_full", "denisovan")]
+        vals = [m(by[k].get(p, [])) for k in keys]
+        nf = len(by[("full", "neanderthal")].get(p, []))
         ref = SANK2014.get(p, "")
         f = lambda x: "—" if x != x else f"{x:.2f} %"
-        say(f"| {p.lstrip('#') + (' (media)' if p.startswith('#') else '')} | {len(nc)} | {f(vals[0])} | {f(vals[1])} | {ref and f'{ref:.2f} %'} | {f(vals[2])} | {f(vals[3])} |")
-        rows_tsv.append([p, len(nc)] + [f"{v:.4f}" for v in vals] + [ref])
+        say(f"| {p.lstrip('#') + (' (media)' if p.startswith('#') else '')} | {len(nc)} | {f(vals[0])} | {nf} | {f(vals[1])} ({f(vals[2])}) | {ref and f'{ref:.2f} %'} | {f(vals[3])} | {f(vals[4])} ({f(vals[5])}) |")
+        rows_tsv.append([p, len(nc), nf] + [f"{v:.4f}" for v in vals] + [ref])
     say()
-    tsv("resumen_archaic.tsv", rows_tsv, ["pop", "n", "nea_chip", "nea_full", "den_chip", "den_full", "sankararaman2014"])
+    tsv("resumen_archaic.tsv", rows_tsv, ["pop", "n", "n_full", "nea_chip", "nea_full", "nea_chip_of_full", "den_chip", "den_full", "den_chip_of_full", "sankararaman2014"])
     say("Niveles:")
     say()
     for (pos, c, lv), n in sorted(levels.items()):

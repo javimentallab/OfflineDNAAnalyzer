@@ -64,7 +64,7 @@ impl Pca {
             for k in 0..K {
                 b[k] += (w[k] * y) as f64;
             }
-            if n % A_STRIDE == 0 {
+            if n.is_multiple_of(A_STRIDE) {
                 for k in 0..K {
                     let wk = w[k];
                     for l in 0..=k {
@@ -82,11 +82,11 @@ impl Pca {
             row[k] += 1e-6;
         }
         let mut pc = [0f32; K];
-        if n as usize > K * 4 {
-            if let Some(x) = solve(a, b) {
-                for k in 0..K {
-                    pc[k] = x[k] as f32;
-                }
+        if n as usize > K * 4
+            && let Some(x) = solve(a, b)
+        {
+            for k in 0..K {
+                pc[k] = x[k] as f32;
             }
         }
         Coords { positions: n, pc }

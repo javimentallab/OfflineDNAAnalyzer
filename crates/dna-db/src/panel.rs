@@ -62,7 +62,7 @@ pub fn import_chromosome(src: &Path, dir: &Path, progress: &mut dyn FnMut(u64), 
             return true;
         }
         lines += 1;
-        if lines % 100_000 == 0 && cancel() {
+        if lines.is_multiple_of(100_000) && cancel() {
             stopped = true;
             return false;
         }
@@ -105,13 +105,19 @@ pub fn import_chromosome(src: &Path, dir: &Path, progress: &mut dyn FnMut(u64), 
             }
             i += 1;
         }
+        // A line with fewer genotypes than people (a cut or damaged file) would shift every
+        // haplotype after it.
+        if h < nh {
+            err = Some(ImportError::Format("1000 Genomes genotypes"));
+            return false;
+        }
         sites.push(Site { pos, reference: rc, alt: ac, af });
         block.extend_from_slice(&bits);
-        if sites.len() % BLOCK == 0 {
-            if let Err(e) = flush(&mut block, &mut body, &mut offset, &mut index) {
-                err = Some(e.into());
-                return false;
-            }
+        if sites.len().is_multiple_of(BLOCK)
+            && let Err(e) = flush(&mut block, &mut body, &mut offset, &mut index)
+        {
+            err = Some(e.into());
+            return false;
         }
         true
     })?;
@@ -178,7 +184,7 @@ impl Panel {
         let mut buf = vec![0u8; n_sites * 10];
         f.read_exact(&mut buf)?;
         let sites = buf
-            .chunks_exact(10)
+            .as_chunks::<10>().0.iter()
             .map(|c| Site {
                 pos: u32::from_le_bytes(c[0..4].try_into().unwrap()),
                 reference: c[4],
@@ -190,7 +196,7 @@ impl Panel {
         let mut ib = vec![0u8; n_blocks * 12];
         f.read_exact(&mut ib)?;
         let index = ib
-            .chunks_exact(12)
+            .as_chunks::<12>().0.iter()
             .map(|c| (u64::from_le_bytes(c[0..8].try_into().unwrap()), u32::from_le_bytes(c[8..12].try_into().unwrap())))
             .collect();
         let data_start = 20 + (n_sites * 10) as u64 + (n_blocks * 12) as u64;
@@ -250,5 +256,18 @@ mod tests {
         assert_eq!(b0, vec![false, true, true, true]);
         let b1: Vec<bool> = (0..4).map(|h| bit(p.site_bits(1).unwrap(), h)).collect();
         assert_eq!(b1, vec![true, false, false, false]);
+    }
+
+    #[test]
+    fn line_with_missing_genotypes_is_an_error() {
+        let dir = tempfile::tempdir().unwrap();
+        let src = dir.path().join("c.vcf.gz");
+        let text = "##fileformat=VCFv4.1\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tA\tB\n\
+22\t200\t.\tC\tT\t100\tPASS\tAF=0.5\tGT\t0|1\t1|1\n\
+22\t300\t.\tC\tT\t100\tPASS\tAF=0.5\tGT\t0|1\n";
+        let mut e = flate2::write::GzEncoder::new(File::create(&src).unwrap(), flate2::Compression::fast());
+        e.write_all(text.as_bytes()).unwrap();
+        e.finish().unwrap();
+        assert!(matches!(import_chromosome(&src, dir.path(), &mut |_| {}, &|| false), Err(ImportError::Format(_))));
     }
 }

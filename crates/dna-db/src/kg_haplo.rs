@@ -12,7 +12,7 @@
 //!   Catalog base uses). People outside it (relatives left out of phase 3) are dropped.
 
 use crate::catalog::{Importer, Kind, Section, Source, VersionProbe};
-use crate::import::{today, ImportError};
+use crate::import::{record, remove_downloads, replace_file, ImportError};
 use crate::store::{Installed, Store};
 use flate2::read::MultiGzDecoder;
 use rusqlite::{params, Connection};
@@ -144,31 +144,34 @@ pub fn import(
             return Err(e);
         }
     };
-    if final_path.exists() {
-        std::fs::remove_file(&final_path)?;
-    }
-    std::fs::rename(&tmp, &final_path)?;
-    let info = Installed { version: version.to_string(), installed_at: today(), disk_bytes: std::fs::metadata(&final_path)?.len(), rows, schema: s.importer.schema() };
-    store.mark_installed(s.id, info.clone())?;
-    for f in downloaded {
-        let _ = std::fs::remove_file(f);
-    }
+    replace_file(&tmp, &final_path)?;
+    let info = record(store, s, version, std::fs::metadata(&final_path)?.len(), rows)?;
+    remove_downloads(downloaded);
     Ok(info)
 }
 
-fn build(tmp: &Path, parts: &[PathBuf], version: &str, on_progress: &mut dyn FnMut(u64), cancelled: &dyn Fn() -> bool) -> Result<u64, ImportError> {
-    // The sample list: sample, population, super-population, sex.
-    let mut people: HashMap<String, (String, String, String)> = HashMap::new();
+/// Population, super-population and sex of each sample.
+type People = HashMap<String, (String, String, String)>;
+
+/// The sample list: sample, population, super-population, sex. A sample listed twice keeps
+/// its first line (the table has one row per sample).
+fn read_people(r: impl BufRead) -> std::io::Result<(People, Vec<String>)> {
+    let mut people: People = HashMap::new();
     let mut order: Vec<String> = Vec::new();
-    for line in gz_reader(&parts[3])?.lines() {
+    for line in r.lines() {
         let line = line?;
         let f: Vec<&str> = line.split('\t').collect();
-        if f.len() < 3 || f[0] == "sample" || f[0].is_empty() {
+        if f.len() < 3 || f[0] == "sample" || f[0].is_empty() || people.contains_key(f[0]) {
             continue;
         }
         order.push(f[0].to_string());
         people.insert(f[0].to_string(), (f[1].to_string(), f[2].to_string(), f.get(3).copied().unwrap_or("").to_string()));
     }
+    Ok((people, order))
+}
+
+fn build(tmp: &Path, parts: &[PathBuf], version: &str, on_progress: &mut dyn FnMut(u64), cancelled: &dyn Fn() -> bool) -> Result<u64, ImportError> {
+    let (people, order) = read_people(gz_reader(&parts[3])?)?;
     if people.len() < 1000 {
         return Err(ImportError::Format("the 1000 Genomes sample list"));
     }
@@ -214,7 +217,7 @@ fn build(tmp: &Path, parts: &[PathBuf], version: &str, on_progress: &mut dyn FnM
                 continue;
             }
             mt += ins.execute(params![name, mt_diffs(&seq, &rcrs)])? as u64;
-            if mt % 250 == 0 {
+            if mt.is_multiple_of(250) {
                 on_progress(rows + mt);
                 if cancelled() {
                     return Err(ImportError::Cancelled);
@@ -238,6 +241,14 @@ fn build(tmp: &Path, parts: &[PathBuf], version: &str, on_progress: &mut dyn FnM
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sample_listed_twice_is_kept_once() {
+        let text = "sample\tpop\tsuper_pop\tgender\nHG1\tGBR\tEUR\tmale\nHG2\tYRI\tAFR\tfemale\nHG1\tIBS\tEUR\tmale\n";
+        let (people, order) = read_people(text.as_bytes()).unwrap();
+        assert_eq!(order, vec!["HG1", "HG2"]);
+        assert_eq!(people["HG1"].0, "GBR");
+    }
 
     #[test]
     fn y_lines() {

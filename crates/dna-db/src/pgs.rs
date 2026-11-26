@@ -57,7 +57,7 @@ pub fn unpack(blob: &[u8]) -> std::io::Result<Vec<Weight>> {
     let mut raw = Vec::new();
     flate2::read::DeflateDecoder::new(blob).read_to_end(&mut raw)?;
     Ok(raw
-        .chunks_exact(RECORD)
+        .as_chunks::<RECORD>().0.iter()
         .map(|c| Weight {
             chrom: c[0],
             pos: u32::from_le_bytes(c[1..5].try_into().unwrap()),
@@ -231,7 +231,11 @@ pub fn import(conn: &mut Connection, parts: &[PathBuf], on_progress: &mut dyn Fn
         return Err(ImportError::Format("the PGS Catalog downloads"));
     }
     let wanted: HashSet<&str> = scores.iter().map(|(id, _)| id.as_str()).collect();
-    let eval_by_set: HashMap<&str, &HashMap<String, String>> = eval.iter().map(|r| (field(r, "PGS Sample Set (PSS)"), r)).collect();
+    // A sample set may have several samples (cohorts, ancestries), one row each.
+    let mut eval_by_set: HashMap<&str, Vec<&HashMap<String, String>>> = HashMap::new();
+    for r in eval {
+        eval_by_set.entry(field(r, "PGS Sample Set (PSS)")).or_default().push(r);
+    }
     let tx = conn.transaction()?;
     let mut rows = 0u64;
     {
@@ -276,13 +280,26 @@ pub fn import(conn: &mut Connection, parts: &[PathBuf], on_progress: &mut dyn Fn
             rows += sf.weights.len() as u64;
         }
         for r in perf.iter().filter(|r| wanted.contains(field(r, "Evaluated Score"))) {
-            let set = eval_by_set.get(field(r, "PGS Sample Set (PSS)"));
-            let num = |k: &str| set.and_then(|s| field(s, k).parse::<f64>().ok()).map(|x| x as i64);
+            let set: &[&HashMap<String, String>] = eval_by_set.get(field(r, "PGS Sample Set (PSS)")).map(Vec::as_slice).unwrap_or(&[]);
+            // The total of the samples, only when every one of them gives the number.
+            let num = |k: &str| -> Option<i64> {
+                if set.is_empty() {
+                    return None;
+                }
+                set.iter().map(|s| field(s, k).parse::<f64>().ok().map(|x| x as i64)).sum()
+            };
+            let mut ancestry: Vec<&str> = Vec::new();
+            for s in set {
+                let a = field(s, "Broad Ancestry Category");
+                if !a.is_empty() && !ancestry.contains(&a) {
+                    ancestry.push(a);
+                }
+            }
             ins_p.execute(params![
                 field(r, "Evaluated Score"),
                 field(r, "PGS Performance Metric (PPM) ID"),
                 field(r, "PGS Publication (PGP) ID"),
-                set.map(|s| field(s, "Broad Ancestry Category")).unwrap_or(""),
+                ancestry.join(", "),
                 num("Number of Individuals"),
                 num("Number of Cases"),
                 field(r, "Hazard Ratio (HR)"),
@@ -313,6 +330,47 @@ mod tests {
     fn pack_round_trip() {
         let ws = vec![Weight { chrom: 1, pos: 12345, effect: 0, other: 3, weight: -0.25 }, Weight { chrom: 22, pos: 9, effect: NOT_SNV, other: UNKNOWN, weight: 1e-5 }];
         assert_eq!(unpack(&pack(&ws).unwrap()).unwrap(), ws);
+    }
+
+    #[test]
+    fn sample_set_of_several_cohorts_is_added_up() {
+        use flate2::{write::GzEncoder, Compression};
+        let dir = tempfile::tempdir().unwrap();
+        let files = [
+            ("scores.csv", "Polygenic Score (PGS) ID,PGS Name\nPGS000010,X\n"),
+            ("perf.csv", "PGS Performance Metric (PPM) ID,Evaluated Score,PGS Sample Set (PSS),PGS Publication (PGP) ID,Odds Ratio (OR)\nPPM1,PGS000010,PSS8,PGP1,1.5\nPPM2,PGS000010,PSS9,PGP1,1.4\n"),
+            // PSS8: three cohorts, one without the number of cases; PSS9: two ancestries.
+            (
+                "eval.csv",
+                "PGS Sample Set (PSS),Polygenic Score (PGS) ID,Number of Individuals,Number of Cases,Broad Ancestry Category\n\
+PSS8,PGS000010,27271,,European\nPSS8,PGS000010,8749,108.0,European\nPSS8,PGS000010,6978,149.0,European\n\
+PSS9,PGS000010,2878,320.0,European\nPSS9,PGS000010,1999,229.0,East Asian\n",
+            ),
+            ("samples.panel", "sample\tpop\tsuper_pop\tgender\nP1\tGBR\tEUR\tfemale\n"),
+        ];
+        let mut parts: Vec<PathBuf> = files
+            .iter()
+            .map(|(n, t)| {
+                let p = dir.path().join(n);
+                std::fs::write(&p, t).unwrap();
+                p
+            })
+            .collect();
+        let score = dir.path().join("PGS000010.txt.gz");
+        let mut e = GzEncoder::new(std::fs::File::create(&score).unwrap(), Compression::fast());
+        e.write_all(b"#pgs_id=PGS000010\nchr_name\tchr_position\teffect_allele\tother_allele\teffect_weight\thm_chr\thm_pos\n1\t100\tG\tA\t1.0\t1\t100\n").unwrap();
+        e.finish().unwrap();
+        parts.push(score);
+        let mut conn = Connection::open_in_memory().unwrap();
+        import(&mut conn, &parts, &mut |_| {}, &|| false).unwrap();
+        let rows: Vec<(String, Option<i64>, Option<i64>)> = conn
+            .prepare("SELECT ancestry, individuals, cases FROM performance ORDER BY ppm")
+            .unwrap()
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
+            .unwrap()
+            .collect::<Result<_, _>>()
+            .unwrap();
+        assert_eq!(rows, vec![("European".into(), Some(42998), None), ("European, East Asian".into(), Some(4877), Some(549))]);
     }
 
     #[test]

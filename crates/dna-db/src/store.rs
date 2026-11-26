@@ -167,6 +167,20 @@ impl Store {
         }
     }
 
+    /// Where the files of the download of `id` that are its own (not shared, see
+    /// `download_dest`) are written.
+    fn own_download_dests(&self, id: &str) -> Vec<PathBuf> {
+        match catalog::source(id) {
+            Some(s) => catalog::files_of(s)
+                .iter()
+                .enumerate()
+                .filter(|(_, u)| !catalog::shared_download(u))
+                .map(|(n, _)| self.download_dest(s, n))
+                .collect(),
+            None => vec![self.download_path(id)],
+        }
+    }
+
     /// `path` is a download that `s` may share with other databases.
     pub fn is_shared_dest(&self, s: &Source, path: &Path) -> bool {
         catalog::files_of(s).iter().enumerate().any(|(n, u)| catalog::shared_download(u) && self.download_dest(s, n) == path)
@@ -252,10 +266,12 @@ impl Store {
     }
 
     /// Give a database its own folder (`None` = back to the default one). What is
-    /// already installed, and an unfinished download, move with it.
+    /// already installed, and an unfinished download (every file of it, finished or not),
+    /// move with it.
     pub fn set_folder(&self, id: &str, folder: Option<&Path>) -> std::io::Result<()> {
         let old_dir = self.base_dir(id);
         let old_dl = self.download_path(id);
+        let old_dests = self.own_download_dests(id);
         let new_dir = folder.map(Path::to_path_buf).unwrap_or_else(|| self.root.join("bases"));
         std::fs::create_dir_all(&new_dir)?;
         if old_dir != new_dir {
@@ -279,19 +295,22 @@ impl Store {
             if let (Some(s), Some(old_dir)) = (catalog::source(id), old_dl.parent()) {
                 release_shared_in(old_dir, s);
             }
-            // The unfinished download, with the note of which file it comes from.
-            for ext in ["part", "partinfo"] {
-                let (a, b) = (old_dl.with_extension(ext), new_dl.with_extension(ext));
-                if a.exists() {
-                    move_file(&a, &b)?;
+            // The unfinished download: the files already finished, the one on its way and the
+            // note of which file that one comes from.
+            for (old, new) in old_dests.iter().zip(self.own_download_dests(id)) {
+                for ext in ["download", "part", "partinfo"] {
+                    let (a, b) = (old.with_extension(ext), new.with_extension(ext));
+                    if a.exists() {
+                        move_file(&a, &b)?;
+                    }
                 }
             }
         }
         // Databases installed before the version file existed get one now.
-        if let Some(info) = self.installed(id) {
-            if !self.sidecar_path(id).exists() {
-                std::fs::write(self.sidecar_path(id), serde_json::to_vec_pretty(&info)?)?;
-            }
+        if let Some(info) = self.installed(id)
+            && !self.sidecar_path(id).exists()
+        {
+            std::fs::write(self.sidecar_path(id), serde_json::to_vec_pretty(&info)?)?;
         }
         Ok(())
     }
@@ -396,7 +415,7 @@ fn release_shared_in(dir: &Path, s: &Source) {
 
 /// Rename, or copy and delete when the folders are on different disks. Works for
 /// folders too (the imputation panel).
-fn move_file(from: &Path, to: &Path) -> std::io::Result<()> {
+pub(crate) fn move_file(from: &Path, to: &Path) -> std::io::Result<()> {
     if std::fs::rename(from, to).is_ok() {
         return Ok(());
     }
@@ -440,6 +459,26 @@ mod tests {
         // Back to the default folder.
         store.set_folder(id, None).unwrap();
         assert!(store.data_path(id).exists());
+    }
+
+    #[test]
+    fn parts_of_a_download_move_with_the_folder() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path().join("data")).unwrap();
+        let s = catalog::source("imputation_panel").unwrap();
+        // Part 0 finished, part 1 on its way.
+        let (p0, p1) = (store.download_dest(s, 0), store.download_dest(s, 1));
+        std::fs::write(&p0, b"0").unwrap();
+        std::fs::write(p1.with_extension("part"), b"1").unwrap();
+        std::fs::write(p1.with_extension("partinfo"), b"etag").unwrap();
+        let own = dir.path().join("other disk");
+        store.set_folder(s.id, Some(&own)).unwrap();
+        let (n0, n1) = (store.download_dest(s, 0), store.download_dest(s, 1));
+        assert!(n0.starts_with(&own) && n0 != p0);
+        assert_eq!(std::fs::read(&n0).unwrap(), b"0");
+        assert_eq!(std::fs::read(n1.with_extension("part")).unwrap(), b"1");
+        assert_eq!(std::fs::read(n1.with_extension("partinfo")).unwrap(), b"etag");
+        assert!(!p0.exists() && !p1.with_extension("part").exists() && !p1.with_extension("partinfo").exists());
     }
 
     #[test]

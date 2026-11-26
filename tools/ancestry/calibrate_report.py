@@ -13,14 +13,27 @@ not less than half of the truth either: |share - truth| <= 0.5 * max(share, trut
 
 The thresholds are searched on a grid: the loosest rule (the one that classes most readings) for
 "Fiable" whose readings are right at least `--good` of the times, and then the loosest for "Con dudas"
-among the rest whose readings are right at least `--fair` of the times. Only the Python standard
-library is used.
+among the rest whose readings are right at least `--fair` of the times.
+
+The readings are split in two halves by person (`case`, always the same way): thresholds are searched
+on one half and measured on the other, so the rate reported for a found rule is not the one it was
+picked for. When a half has fewer than `--min-n` readings there is nothing to split and the report
+says so. The program's rules (`old_class`, `new_class`) were set from earlier readings like these: the
+report measures them on the measuring half and says that they are not independent of it if those
+readings are the same. Only the Python standard library is used.
 """
 import csv
 import itertools
 import math
 import sys
+import zlib
 from collections import defaultdict
+
+
+def half(r):
+    """0: readings to search thresholds on; 1: readings to measure them on. By person, so that the
+    components of one analysis never fall on both sides."""
+    return zlib.crc32(r["case"].encode("utf-8")) % 2
 
 SCALES = {"imputation_panel": "pops", "hgdp": "pops", "sgdp": "pops", "aadr_ho": "countries", "estonian_biocentre": "countries"}
 
@@ -117,7 +130,7 @@ def table(title, rows, key, bins, labels=None):
     for i, (lo, hi) in enumerate(bins):
         sel = [r for r in rows if lo <= r[key] < hi]
         name = labels[i] if labels else f"{lo} - {hi}"
-        out.append(f"| {name} | " + fmt(sel).replace(" | ", " | ", 1) + " |")
+        out.append(f"| {name} | " + fmt(sel) + " |")
     out.append("")
     return out
 
@@ -158,7 +171,6 @@ def search(rows, target, taken, min_n):
 
 
 def main(argv):
-    paths = [a for a in argv if not a.startswith("--")]
     opt = {}
     i = 0
     while i < len(argv):
@@ -213,29 +225,49 @@ def main(argv):
                 cells.append(f"{p:.0f} % ({n})" if n >= 5 else f"({n})")
             out.append(f"| {name} | " + " | ".join(cells) + " |")
         out.append("")
+        # Search on one half, measure on the other.
+        find = [r for r in sub if half(r) == 0]
+        test = [r for r in sub if half(r) == 1]
+        split = len(find) >= min_n and len(test) >= min_n
+        out += ["#### Lecturas para buscar y para medir", ""]
+        if split:
+            out.append(f"Por persona, en dos mitades: {len(find)} lecturas para buscar los umbrales y {len(test)} para medirlos. Las reglas del programa se miden en la mitad de medida; "
+                       "si salieron de estas mismas lecturas (la del 21-nov salio de ellas), esa cifra tampoco es independiente: lo seria con otra tanda de personas.")
+        else:
+            out.append(f"**No hay lecturas para separar** ({len(find)} y {len(test)}; hacen falta {min_n} en cada mitad): los umbrales se buscan y se miden con las mismas "
+                       "lecturas, y el acierto que se da de ellos es optimista.")
+            find = test = sub
+        out.append("")
         # The old rule.
         out += ["#### La regla anterior, medida", "", "| Nivel anterior | Lecturas | Aciertos | Exactos (share entre la mitad y el doble) | Error medio (puntos) |", "|---|---|---|---|---|"]
         for lv, name in enumerate(("Fiable", "Con dudas", "Poco fiable")):
-            out.append(f"| {name} | " + fmt([r for r in sub if r["old"] == lv]) + " |")
+            out.append(f"| {name} | " + fmt([r for r in test if r["old"] == lv]) + " |")
         out.append("")
         out += ["#### La regla nueva, medida", "", "| Nivel nuevo | Lecturas | Aciertos | Exactos (share entre la mitad y el doble) | Error medio (puntos) |", "|---|---|---|---|---|"]
         for lv, name in enumerate(("Fiable", "Con dudas", "Poco fiable")):
-            out.append(f"| {name} | " + fmt([r for r in sub if r["new"] == lv]) + " |")
+            out.append(f"| {name} | " + fmt([r for r in test if r["new"] == lv]) + " |")
         out.append("")
-        # Thresholds.
+        # Thresholds: searched on `find`, measured on `test`.
+        measured = lambda sel: f"{rate(sel)[0]} lecturas, {rate(sel)[2]:.1f} % de aciertos"
         taken = set()
-        b1 = search(sub, good, taken, min_n)
+        taken_test = set()
+        b1 = search(find, good, taken, min_n)
         out += [f"#### Umbrales buscados (Fiable >= {good:.0%} de aciertos; Con dudas >= {fair:.0%})", ""]
         if b1:
             _, (q, w, m, n), cnt, acc = b1
-            out.append(f"- Fiable: peso >= {q:.0%}, anchura relativa <= {w:.0%}, posiciones >= {m}, personas de referencia >= {n}: {cnt} lecturas, {acc:.1f} % de aciertos.")
-            taken = {id(r) for r in sub if rule(r, q, w, m, n)}
+            sel = [r for r in test if rule(r, q, w, m, n)]
+            out.append(f"- Fiable: peso >= {q:.0%}, anchura relativa <= {w:.0%}, posiciones >= {m}, personas de referencia >= {n}: al buscar, {cnt} lecturas, {acc:.1f} % de aciertos"
+                       + (f"; medida en la otra mitad, {measured(sel)}." if split else "."))
+            taken = {id(r) for r in find if rule(r, q, w, m, n)}
+            taken_test = {id(r) for r in sel}
         else:
             out.append("- Fiable: ninguna regla de la rejilla llega al objetivo.")
-        b2 = search(sub, fair, taken, min_n)
+        b2 = search(find, fair, taken, min_n)
         if b2:
             _, (q, w, m, n), cnt, acc = b2
-            out.append(f"- Con dudas (de las que no son Fiable): peso >= {q:.0%}, anchura relativa <= {w:.0%}, posiciones >= {m}, personas >= {n}: {cnt} lecturas, {acc:.1f} % de aciertos.")
+            sel = [r for r in test if id(r) not in taken_test and rule(r, q, w, m, n)]
+            out.append(f"- Con dudas (de las que no son Fiable): peso >= {q:.0%}, anchura relativa <= {w:.0%}, posiciones >= {m}, personas >= {n}: al buscar, {cnt} lecturas, {acc:.1f} % de aciertos"
+                       + (f"; medida en la otra mitad, {measured(sel)}." if split else "."))
         else:
             out.append("- Con dudas: ninguna regla de la rejilla llega al objetivo.")
         out.append("")
