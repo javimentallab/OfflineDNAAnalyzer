@@ -265,16 +265,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setRegionChoice(null);
     setHealthMode("normal");
     setExtras(null);
+    setExtrasMode("normal");
     setFamily(null);
+    setFamilyMode("normal");
     setChanges({});
+    setAnalysisErrors({});
   };
   const setOpened = React.useCallback((o: Opened | null) => {
     setOpenedRaw(o);
     clearResults();
-    setAnalysisErrors({});
-    setExtrasMode("normal");
     // The other people's files stay loaded for the next file; closing it forgets them too.
-    setFamilyMode("normal");
     if (!o) setFamilyFiles([]);
   }, []);
 
@@ -289,7 +289,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (file !== undefined && file !== fileGen.current) return Promise.resolve("cancelled");
     const gen = fileGen.current;
     const stale = () => fileGen.current !== gen;
-    if (runningRef.current[section]) return outcomes.current[section] ?? Promise.resolve("done");
+    const now = runningRef.current[section];
+    if (now) {
+      const pending = outcomes.current[section] ?? Promise.resolve<Outcome>("done");
+      // The same analysis is already under way; the other kind (normal or imputed) goes after it.
+      return now === mode ? pending : pending.then(() => start(section, mode, gen));
+    }
     const imputed = mode === "imputed";
     const lang = i18n.language;
     const previous = reportsRef.current[section] ?? null;
@@ -411,8 +416,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           // What was analysed stays analysed, whatever the language or the program version:
           // it only goes when the person deletes it or opens another file (decided by the
           // author). Reports must therefore stay readable when they gain fields.
-          setHealth(saved.health);
-          setDrugs(saved.drugs);
+          setHealth(saved.health ?? null);
+          setDrugs(saved.drugs ?? null);
           setPolygenic(saved.polygenic ?? null);
           setArchaic(saved.archaic ?? null);
           setTraits(saved.traits ?? null);

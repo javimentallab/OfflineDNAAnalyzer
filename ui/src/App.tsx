@@ -25,6 +25,7 @@ import { cn } from "@/lib/utils";
 import { hasUpdate, useApp, type Page } from "@/state";
 import { Badge, Button, Dialog } from "@/components/ui";
 import { NoticeText } from "@/components/Notice";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import HomePage from "@/pages/Home";
 import HealthPage from "@/pages/Health";
 import DrugsPage from "@/pages/Drugs";
@@ -144,6 +145,8 @@ export default function App() {
             {t("app.save_failed", { error: errorText(saveError) })}
           </p>
         )}
+        {/* A page that fails shows what went wrong in its place; another page starts afresh. */}
+        <ErrorBoundary key={page}>
         {page === "home" && <HomePage />}
         {page === "health" && <HealthPage />}
         {page === "drugs" && <DrugsPage />}
@@ -159,6 +162,7 @@ export default function App() {
         {page === "ancestry" && <AncestryPage />}
         {page === "history" && <HistoryPage />}
         {page === "family" && <FamilyPage />}
+        </ErrorBoundary>
       </main>
       <Dialog
         open={!settings.notice_accepted}
