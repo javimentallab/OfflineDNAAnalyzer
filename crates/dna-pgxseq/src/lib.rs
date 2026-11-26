@@ -135,10 +135,12 @@ pub fn walk(r: &Read, bases: &mut Vec<Aligned>, indels: &mut Vec<Indel>) -> Opti
 
 /// Median of a list (0 when empty).
 pub fn median(v: &mut Vec<f64>) -> f64 {
+    // A NaN (a stretch without data) is no value, and does not stop the program.
+    v.retain(|x| !x.is_nan());
     if v.is_empty() {
         return 0.0;
     }
-    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    v.sort_by(|a, b| a.total_cmp(b));
     let n = v.len();
     if n % 2 == 1 { v[n / 2] } else { (v[n / 2 - 1] + v[n / 2]) / 2.0 }
 }
