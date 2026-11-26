@@ -157,7 +157,8 @@ fn prep(gene: usize, rows: &[SeqRow]) -> Option<GenePrep> {
     for r in rows {
         *counts.entry((r.exon2.len(), if nexon > 1 { r.exon3.len() } else { 0 })).or_default() += r.names.len();
     }
-    let (&(l2, l3), _) = counts.iter().max_by_key(|(_, c)| **c)?;
+    // On a tie, the shorter lengths: the same choice whatever the order of the map.
+    let (&(l2, l3), _) = counts.iter().max_by_key(|(k, c)| (**c, std::cmp::Reverse(**k)))?;
     let exon_len: Vec<usize> = if nexon > 1 { vec![l2, l3] } else { vec![l2] };
     let keep: Vec<usize> = (0..rows.len()).filter(|&i| rows[i].exon2.len() == l2 && (nexon == 1 || rows[i].exon3.len() == l3)).collect();
     if keep.len() < 20 {
@@ -369,16 +370,19 @@ fn type_reads(preps: &[GenePrep], db: &HlaDb, reads: &[RawRead]) -> Vec<HlaGeneC
             }
             // Best diagonal of each (gene, exon) with at least two seeds.
             let mut by_exon: HashMap<(u8, u8), (i32, u32)> = HashMap::new();
+            // On a tie, the smaller diagonal; genes and exons in order: the same reading
+            // whatever the order of the maps.
             for (&(g, e, d), &v) in &votes {
-                if v >= 2 && by_exon.get(&(g, e)).is_none_or(|x| x.1 < v) {
+                if v >= 2 && by_exon.get(&(g, e)).is_none_or(|x| x.1 < v || (x.1 == v && d < x.0)) {
                     by_exon.insert((g, e), (d, v));
                 }
             }
-            let mut by_gene: HashMap<u8, Vec<(u8, i32)>> = HashMap::new();
+            let mut by_gene: std::collections::BTreeMap<u8, Vec<(u8, i32)>> = std::collections::BTreeMap::new();
             for (&(g, e), &(d, _)) in &by_exon {
                 by_gene.entry(g).or_default().push((e, d));
             }
-            for (g, diags) in by_gene {
+            for (g, mut diags) in by_gene {
+                diags.sort_unstable();
                 let p = &preps[g as usize];
                 let Some(o) = observe(p, &seq, &qual, &diags) else { continue };
                 costs(p, &o, &mut tmp);
@@ -386,7 +390,7 @@ fn type_reads(preps: &[GenePrep], db: &HlaDb, reads: &[RawRead]) -> Vec<HlaGeneC
                 found.push((g as usize, m, o));
             }
         }
-        found.sort_by(|a, b| a.1.partial_cmp(&b.1).unwrap());
+        found.sort_by(|a, b| a.1.total_cmp(&b.1).then(a.0.cmp(&b.0)));
         if let Some(first) = found.first() {
             let second = found.iter().find(|x| x.0 != first.0).map(|x| x.1).unwrap_or(f32::MAX);
             // A read that fits no allele (paralog, another gene) or fits two genes the same.
@@ -434,7 +438,7 @@ fn type_gene(p: &GenePrep, rows: &[SeqRow], obs: &[Obs]) -> HlaGeneCall {
         .collect();
     // Candidates: the sequences that explain most reads.
     let mut score: Vec<(f32, usize)> = (0..n).map(|a| (cost.iter().map(|c| c[a]).sum::<f32>() + prior[a], a)).collect();
-    score.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+    score.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
     let kmax = 400.min(n);
     let cands: Vec<usize> = score.iter().take(kmax).map(|x| x.1).collect();
     // Pairs.
@@ -450,7 +454,7 @@ fn type_gene(p: &GenePrep, rows: &[SeqRow], obs: &[Obs]) -> HlaGeneCall {
             best.push((ll, a, b));
         }
     }
-    best.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+    best.sort_by(|a, b| b.0.total_cmp(&a.0).then((a.1, a.2).cmp(&(b.1, b.2))));
     let (ll0, a0, b0) = best[0];
     // The next typing that differs in the two-field names.
     let names2 = |a: usize| -> Vec<String> {

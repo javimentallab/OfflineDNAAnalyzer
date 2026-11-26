@@ -31,6 +31,7 @@ enum Parsed {
     Unknown,
 }
 
+/// The bases of an IUPAC code; the same table as `dna_health::cpic` reads.
 fn iupac(c: u8) -> &'static [u8] {
     match c {
         b'R' => b"AG",
@@ -39,8 +40,31 @@ fn iupac(c: u8) -> &'static [u8] {
         b'W' => b"AT",
         b'K' => b"GT",
         b'M' => b"AC",
+        b'B' => b"CGT",
+        b'D' => b"AGT",
+        b'H' => b"ACT",
+        b'V' => b"ACG",
+        b'N' => b"ACGT",
         _ => b"",
     }
+}
+
+/// The bases a value of the table allows at one position: a base, an IUPAC code or
+/// `A or G`. As `dna_health::cpic` reads it, an ambiguous value is a variant of only some
+/// sub-alleles only when the reference is among its bases; otherwise it is not read.
+fn bases_of(allele: &str, reference: u8) -> Option<Vec<u8>> {
+    let a = allele.trim();
+    let bases: Vec<u8> = if a.len() == 1 {
+        let b = a.as_bytes()[0];
+        if b"ACGT".contains(&b) { vec![b] } else { iupac(b).to_vec() }
+    } else {
+        let parts: Vec<&str> = a.split(" or ").map(str::trim).collect();
+        if parts.len() < 2 || !parts.iter().all(|p| p.len() == 1 && b"ACGT".contains(&p.as_bytes()[0])) {
+            return None;
+        }
+        parts.iter().map(|p| p.as_bytes()[0]).collect()
+    };
+    (bases.len() == 1 || bases.contains(&reference)).then_some(bases).filter(|b| !b.is_empty())
 }
 
 /// `g.42126578C>T`, `g.42128242del`, `g.42126658_42126666dup`, `g.…_…insAG`.
@@ -54,18 +78,18 @@ fn parse_change(location: &str, allele: &str) -> Parsed {
     let Some((p1, l1)) = digits(body) else { return Parsed::Unknown };
     let rest = &body[l1..];
     if let Some((r, a)) = rest.split_once('>') {
-        if r.len() != 1 || a.len() != 1 || !b"ACGT".contains(&r.as_bytes()[0]) || allele.len() != 1 {
+        if r.len() != 1 || a.len() != 1 || !b"ACGT".contains(&r.as_bytes()[0]) {
             return Parsed::Unknown;
         }
         let reference = r.as_bytes()[0];
-        let alt = allele.as_bytes()[0];
-        if alt == reference {
+        let Some(bases) = bases_of(allele, reference) else { return Parsed::Unknown };
+        if bases == [reference] {
             return Parsed::Same;
         }
-        if b"ACGT".contains(&alt) {
-            return Parsed::Change(Change::Snv { pos: p1, reference, alt });
+        if bases.len() == 1 {
+            return Parsed::Change(Change::Snv { pos: p1, reference, alt: bases[0] });
         }
-        let opts: Vec<Change> = iupac(alt).iter().filter(|&&b| b != reference).map(|&b| Change::Snv { pos: p1, reference, alt: b }).collect();
+        let opts: Vec<Change> = bases.iter().filter(|&&b| b != reference).map(|&b| Change::Snv { pos: p1, reference, alt: b }).collect();
         return if opts.is_empty() { Parsed::Unknown } else { Parsed::Optional(opts) };
     }
     let (p2, tail) = if let Some(t) = rest.strip_prefix('_') {
@@ -142,5 +166,11 @@ mod tests {
         assert_eq!(parse_change("g.42126658_42126666dup", "AGTGGGCAC"), Parsed::Change(Change::Insertion { pos: 42126666, len: 9 }));
         assert_eq!(parse_change("g.42129033C>A; g.42129033C>T", "T"), snv(42129033, b'C', b'T'));
         assert_eq!(parse_change("g.42128934AAAGGGGCG[3]", "AAAGGGGCG(2)"), Parsed::Unknown);
+        // As CPIC's reading of the other genes: a code without the reference is not read; three
+        // bases and "or" are.
+        assert_eq!(parse_change("g.42126611C>G", "R"), Parsed::Unknown);
+        let opt = |alts: &[u8]| Parsed::Optional(alts.iter().map(|&alt| Change::Snv { pos: 1, reference: b'C', alt }).collect());
+        assert_eq!(parse_change("g.1C>G", "V"), opt(b"AG"));
+        assert_eq!(parse_change("g.1C>G", "C or T"), opt(b"T"));
     }
 }

@@ -358,6 +358,9 @@ struct Cand {
     opt: Vec<usize>,
 }
 
+/// Steps of the search for the set of alleles before it stops (`Search::truncated`).
+const SOLVER_STEPS: u32 = 400_000;
+
 struct Solver<'a> {
     cands: &'a [Cand],
     /// What leaving one copy of a variant unexplained costs.
@@ -370,7 +373,7 @@ struct Solver<'a> {
 impl Solver<'_> {
     fn go(&mut self, rem: &mut Vec<i32>, k: usize, chosen: &mut Vec<usize>, cost: f64) {
         self.nodes += 1;
-        if self.nodes > 400_000 || cost > self.best_cost + 1e-9 {
+        if self.nodes > SOLVER_STEPS || cost > self.best_cost + 1e-9 {
             return;
         }
         let Some(v) = rem.iter().position(|&x| x > 0) else {
@@ -621,7 +624,8 @@ fn interpret(defs: &[StarDef], plan: &Plan, acc: &Acc, total: f64, baseline: f64
     let chosen = r.chosen.clone();
     let alternatives = r.alternatives;
     let detail = format!("slots {k_slots} full {n_full} n36 {n36} n68 {n68} n13 {n13} cost {:.2} left {:?}", r.cost, r.left);
-    if alternatives > 1 {
+    // A search that stopped at its limit cannot say there is no other set: as several.
+    if alternatives > 1 || r.truncated {
         notes.push(Cyp2d6Note::AmbiguousAlleles);
         confidence = confidence.worse(Confidence::Fair);
     }
@@ -716,6 +720,8 @@ fn fit_structure(profile: &[f64], slots: i32) -> (i32, i32, i32, i32) {
 struct Search {
     chosen: Vec<usize>,
     alternatives: u32,
+    /// The search stopped at its limit of steps: another set might explain the reads better.
+    truncated: bool,
     cost: f64,
     left: Vec<String>,
     unexplained: Vec<String>,
@@ -751,6 +757,7 @@ fn search(defs: &[StarDef], plan: &Plan, obs: &HashMap<VKey, i32>, weight: &Hash
     }
     let mut solver = Solver { cands: &cands, weight: &w, nodes: 0, best: vec![], best_cost: f64::MAX };
     solver.go(&mut rem, k_slots, &mut vec![], 0.0);
+    let truncated = solver.nodes > SOLVER_STEPS;
     let chosen: Vec<usize> = solver.best.first().map(|b| b.1.clone()).unwrap_or_default();
     // What is still unexplained with the alleles chosen.
     let mut left = obs.clone();
@@ -784,7 +791,7 @@ fn search(defs: &[StarDef], plan: &Plan, obs: &HashMap<VKey, i32>, weight: &Hash
         VKey::Snv(i, b) => format!("{}{}={r}", plan.snv_pos[*i], *b as char),
         VKey::Ind(i) => format!("ind{}={r}", plan.inds[*i].0),
     });
-    Search { chosen, alternatives: solver.best.len().max(1) as u32, cost: solver.best_cost, left: shown.collect(), unexplained }
+    Search { chosen, alternatives: solver.best.len().max(1) as u32, truncated, cost: solver.best_cost, left: shown.collect(), unexplained }
 }
 
 fn counted(names: &[String]) -> String {
