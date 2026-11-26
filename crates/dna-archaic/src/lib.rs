@@ -303,7 +303,10 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<ArchaicReport, A
     }
     let reference = match &scan {
         Some(s) => {
-            let kk = if with == "panel" { k } else { [1.0, 1.0] };
+            // A correction that could not be worked out (no anchor site read: 0 / 0) is none,
+            // as for your own estimate (`Estimate::correct`).
+            let usable = |x: f64| if x.is_finite() && x > 0.0 { x } else { 1.0 };
+            let kk = if with == "panel" { [usable(k[0]), usable(k[1])] } else { [1.0, 1.0] };
             Some(reference::Reference {
                 source: "panel".into(),
                 sites: [s.sites[0] as u32, s.sites[1] as u32],
@@ -472,18 +475,23 @@ fn frequencies(store: &Store, sp: &Sprime, reads: &[Read], regions: &[RegionResu
         if at.is_empty() {
             return None;
         }
+        // A population without a figure in 1000 Genomes is left out (not 0, not NaN).
         Some(
             pops.iter()
                 .enumerate()
-                .map(|(i, p)| {
+                .filter_map(|(i, p)| {
                     let label = p.trim_end_matches("_AF").trim_end_matches("AF");
                     let label = if label.is_empty() { "ALL" } else { label };
+                    let value = |r: &&dna_db::postable::Record| Some(r.values.get(i).copied()? as f64).filter(|x| x.is_finite());
                     let f = if archaic == reference {
-                        1.0 - at.iter().map(|r| r.values[i] as f64).filter(|x| x.is_finite()).sum::<f64>()
+                        1.0 - at.iter().map(value).sum::<Option<f64>>()?
                     } else {
-                        at.iter().find(|r| r.alt == archaic).map(|r| r.values[i] as f64).unwrap_or(0.0)
+                        match at.iter().find(|r| r.alt == archaic) {
+                            Some(r) => value(r)?,
+                            None => 0.0,
+                        }
                     };
-                    (label.to_string(), f.clamp(0.0, 1.0))
+                    Some((label.to_string(), f.clamp(0.0, 1.0)))
                 })
                 .collect(),
         )
