@@ -519,6 +519,16 @@ prueba, cerca de un corte o varias respuestas posibles; Poco fiable: las pruebas
 | | no la tiene ninguno; no leída en los padres | Poco fiable | |
 | Imputación | probabilidad del genotipo deducido ≥ 99 % / ≥ 95 % / ≥ 90 % | Fiable / Con dudas / Poco fiable | — |
 
+Cambios de la revisión de los crates (26-nov por la noche), con el mismo criterio:
+
+| Resultado | Antes | Ahora |
+|---|---|---|
+| Sexo | dos reglas (la del fichero y la de Extras) | una sola (`dna_core::sex`), por el X; en un VCF de diferencias el Y no cuenta: el X solo, Con dudas, con el aviso «El cromosoma Y no se puede medir» |
+| Parentesco | tercer grado de ERSA, Fiable aunque KING no llegue a su corte | Con dudas (al límite), con 5 meiosis como alternativa |
+| Origen de tus variantes (Familia) | dos copias con un padre que lleva la variante y el otro leído sin ninguna: «del padre», Fiable | no encaja con la herencia: Poco fiable (aviso «not_mendelian»); con un solo padre cargado: de los dos, Con dudas |
+| Portadores de la pareja | ninguno de los padres la lleva: Poco fiable sin decir de dónde | Poco fiable, con `source_level` (el de ClinVar) y el aviso |
+| Riesgo poligénico | GWAS «multiascendencia» contado solo como europeo | para las demás ascendencias, desconocido: Con dudas («ancestry_multi»), no Poco fiable |
+
 Con esto cambian dos cosas frente a la mañana: un grado de parentesco cerca de un corte pasa a Con dudas, y las puntuaciones con la
 mitad o más en el HLA bajan un nivel. Lo demás da los mismos niveles, con el aviso de bajada cuando es la lectura la que baja.
 

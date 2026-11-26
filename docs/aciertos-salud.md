@@ -446,6 +446,20 @@ arreglos están en la rama `worktree-agent-ab4a2f5c435487850` (un commit por fal
    del X (no se ha rehecho `prepare`, para no cambiar los datos de la parte 1). También: `accuracy files` no admitía columnas detrás de la
    ruta y la descarga del PGP fallaba con nombres que ya traían escapes (`%5B`).
 
+## Niveles normalizados (revisión de los crates, 26-nov por la noche)
+
+Mismo criterio en todos los apartados: el nivel es la clasificación de la base; la lectura del fichero solo lo baja, con `source_level`
+y el aviso ámbar. Lo que cambia frente a la tarde:
+
+| Resultado | Etiqueta de la fuente | Nivel | La lectura lo baja con |
+|---|---|---|---|
+| Gen de CPIC | fuerza de evidencia del alelo (Definitive / Strong; Moderate; Limited, Inadequate, No evidence) | Fiable; Con dudas; Poco fiable | alguna posición del gen deducida por imputación (Poco fiable, aviso «imputed»); otra fase con otro fenotipo o variantes que ningún alelo explica (Con dudas) |
+| Repetición (STRchive) | fuerza del vínculo gen-enfermedad (Definitive / Strong; Moderate; el resto) | Fiable; Con dudas; Poco fiable | profundidad, lecturas que no abarcan el alelo, parálogos… (los criterios de antes, ahora como bajada) |
+| Enfermedad de un resultado (MedlinePlus, HPO) | estrellas de ClinVar del hallazgo que la nombra | las del hallazgo | la lectura del hallazgo (antes no: tomaba las estrellas solas) |
+| Prueba clásica | estrellas de ClinVar | las de antes | alelos que no son los del marcador o X de un hombre con dos alelos distintos (Poco fiable, «no se puede leer»); solo encaja en la otra hebra (Con dudas) |
+| Modelo antiguo de América | solo el ajuste (p) | el del ajuste | — (la fuente aproximada del Caribe ya no lo baja: solo la nota «Fuente aproximada») |
+| Grupo antiguo | evaluación de la AADR, la más frecuente; en empate, la peor | | |
+
 ## Arreglado el 26-nov: antes y después
 
 | Medida | Antes (mañana) | Después (tarde) |
