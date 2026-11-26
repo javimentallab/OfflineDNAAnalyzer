@@ -93,7 +93,12 @@ def main(bench):
         name = names[0]
         ext = name.split(".", 1)[1] if "." in name else "txt"
         target = pgp / "chips" / f"{hu}.{ext.lower()}"
-        size = download(base + urllib.parse.quote(name), target)
+        # La página ya da algunos nombres con escapes (`%5B`): se quitan antes de volver a ponerlos.
+        try:
+            size = download(base + urllib.parse.quote(urllib.parse.unquote(name)), target)
+        except RuntimeError as e:
+            print("no se pudo bajar", hu, e, flush=True)
+            return None, 0
         line = [hu, str(target), r["chip_type"], r["note"]]
         if kind == "pairs" and "--no-cg" not in sys.argv:
             var = r["cg_var"].split(";")[0]

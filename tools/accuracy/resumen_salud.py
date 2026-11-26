@@ -188,9 +188,16 @@ def traits(acc):
                 if not s:
                     continue
                 body.append([what, LEVEL_ES.get(lv, lv), len(s), pct(sum(r["ok"] for r in s), len(s))])
-            nt = sum(r["what"] == what and r.get("truth") and r.get("value") is None for r in t)
+            nt = sum(bool(r["what"] == what and r.get("truth") and r.get("value") is None) for r in t)
             body.append([what, "sin resultado (con respuesta en la encuesta)", nt, ""])
         table(["rasgo", "nivel", "personas", "acierta"], body)
+        # Ojos azules o marrones (sin los verdes y avellana, que el modelo casi nunca da).
+        body = []
+        for lv in LEVELS + ["all"]:
+            s = [r for r in t if r["what"] == "eye" and r.get("ok") is not None and r["truth"] != "intermediate" and (lv == "all" or r["level"] == lv)]
+            i = [r for r in t if r["what"] == "eye" and r.get("ok") is not None and r["truth"] == "intermediate" and (lv == "all" or r["level"] == lv)]
+            body.append([LEVEL_ES[lv], pct(sum(r["ok"] for r in s), len(s)), pct(sum(r["ok"] for r in i), len(i))])
+        table(["nivel (ojos)", "azules o marrones: acierta", "verdes o avellana: acierta"], body)
         for what in ("eye", "hair"):
             m = collections.Counter((r["truth"], r["value"], LEVEL_ES[r["level"]]) for r in t if r["what"] == what and r.get("ok") is not None)
             p(f"{what}: " + "; ".join(f"{a}→{b} ({c}) {n}" for (a, b, c), n in sorted(m.items(), key=str)) + "\n")
@@ -232,8 +239,8 @@ def formats(acc):
             if not a or not b:
                 continue
             if a.get("health") and b.get("health"):
-                fa = {(x["chrom"], x["pos"], x["alternate"]): x["reliability"] for x in a["health"]["findings"]}
-                fb = {(x["chrom"], x["pos"], x["alternate"]): x["reliability"] for x in b["health"]["findings"]}
+                fa = {(x.get("variation_id") or x.get("rsid"), x["alternate"]): x["reliability"] for x in a["health"]["findings"]}
+                fb = {(x.get("variation_id") or x.get("rsid"), x["alternate"]): x["reliability"] for x in b["health"]["findings"]}
                 tot_f += len(fa)
                 same_f += len(fa.keys() & fb.keys())
                 extra += len(fb.keys() - fa.keys())
