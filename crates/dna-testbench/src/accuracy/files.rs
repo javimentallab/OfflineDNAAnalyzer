@@ -28,7 +28,7 @@ pub fn sites(store: &Store, args: &[String]) -> std::io::Result<()> {
     std::fs::create_dir_all(&out)?;
     let lift = |id: &str| store.open(id).ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok());
     let (l36, l38) = (lift("liftover_grch36"), lift("liftover_grch38"));
-    // id -> (chrom, file pos, pos37, rsid, genotype)
+    // id -> (cromosoma, posición del fichero, posición en GRCh37, rsid, genotipo)
     let mut all: Vec<(String, Vec<(u8, u32, Option<u32>, Option<u32>, String)>)> = Vec::new();
     for line in std::fs::read_to_string(list)?.lines().filter(|l| !l.trim().is_empty()) {
         let Some((id, rest)) = line.split_once('\t') else { continue };
@@ -52,7 +52,7 @@ pub fn sites(store: &Store, args: &[String]) -> std::io::Result<()> {
                 let c = v.chrom.index();
                 let pos37 = match (g.build, l, c) {
                     (dna_core::Build::GRCh37, _, _) => Some(v.pos),
-                    // The mitochondria keeps its own numbering.
+                    // La mitocondria conserva su numeración.
                     (_, _, 25) => Some(v.pos),
                     (_, Some(l), _) => l.map(c, v.pos).filter(|x| x.0 == c).map(|x| x.1),
                     _ => None,

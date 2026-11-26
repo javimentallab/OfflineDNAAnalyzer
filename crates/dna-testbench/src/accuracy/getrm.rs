@@ -78,7 +78,7 @@ fn cpic_rows(store: &Store, name: &str) -> Vec<serde_json::Value> {
 fn cpic_positions(store: &Store) -> HashMap<(u8, u32), (String, char, char)> {
     let lift = store.open("liftover_grch38").ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok());
     let alv = cpic_rows(store, "allele_location_value");
-    // The chromosome of a location is that of the gene of the alleles that use it.
+    // El cromosoma de una posición es el del gen de los alelos que la usan.
     let chr_of_gene: HashMap<String, String> = cpic_rows(store, "gene")
         .iter()
         .filter_map(|g| Some((g.get("symbol")?.as_str()?.to_string(), g.get("chr")?.as_str()?.to_string())))
@@ -120,7 +120,7 @@ fn cpic_positions(store: &Store) -> HashMap<(u8, u32), (String, char, char)> {
 /// `accuracy cpic-export`
 pub fn export_cpic(store: &Store) -> std::io::Result<()> {
     let mut m = serde_json::Map::new();
-    for t in ["gene", "allele_definition", "allele", "gene_result", "gene_result_lookup"] {
+    for t in ["gene", "allele_definition", "allele", "gene_result", "gene_result_lookup", "sequence_location", "allele_location_value"] {
         m.insert(t.into(), serde_json::Value::Array(cpic_rows(store, t)));
     }
     let v = store.installed("cpic").map(|i| i.version).unwrap_or_default();
@@ -157,6 +157,7 @@ pub fn run(store: &Store, args: &[String]) -> std::io::Result<()> {
     eprintln!("{} de {} muestras en 1000 Genomes", people.len(), wanted.len());
     let regs = regions(store)?;
     let cpic = cpic_positions(store);
+    eprintln!("{} posiciones de CPIC en GRCh37", cpic.len());
     // Posiciones del chip del banco (las de cualquier persona del banco: son las mismas).
     let any = crate::people::saved().and_then(|v| v.first().cloned()).ok_or_else(|| std::io::Error::other("falta `prepare`"))?;
     let chip: Vec<Row> = crate::truth::read(&crate::truth::path(&any.sample))?.into_iter().filter(|r| r.chrom <= 22).collect();
@@ -169,21 +170,39 @@ pub fn run(store: &Store, args: &[String]) -> std::io::Result<()> {
     let mut vcf_lines: Vec<Vec<String>> = vec![Vec::new(); people.len()];
     let mut stats = serde_json::Map::new();
     for (&chrom, segs) in &regs {
-        let name = vcf_name(chrom);
-        let tbi_path = kgdir.join(format!("{name}.tbi"));
-        tabix::fetch_file(&format!("{}/{name}.tbi", prepare::KG), &tbi_path)?;
-        let tbi = tabix::read_tbi(&tbi_path)?;
-        let url = format!("{}/{name}", prepare::KG);
-        let header = tabix::fetch_header(&url)?;
-        let cols: Vec<&str> = header.split('\t').collect();
-        let col: Vec<usize> = people.iter().map(|p| cols.iter().position(|c| *c == p.sample).ok_or_else(|| std::io::Error::other(format!("{} no está en {name}", p.sample)))).collect::<Result<_, _>>()?;
+        // Los registros de los tramos con solo estas muestras, guardados en disco (las líneas
+        // enteras llevan 2.504 personas).
+        let cache = dir().join("getrm").join(format!("phase3_chr{chrom}.tsv"));
+        if !cache.exists() {
+            let name = vcf_name(chrom);
+            let tbi_path = kgdir.join(format!("{name}.tbi"));
+            tabix::fetch_file(&format!("{}/{name}.tbi", prepare::KG), &tbi_path)?;
+            let tbi = tabix::read_tbi(&tbi_path)?;
+            let url = format!("{}/{name}", prepare::KG);
+            let header = tabix::fetch_header(&url)?;
+            let cols: Vec<&str> = header.split('\t').collect();
+            let col: Vec<usize> = people.iter().map(|p| cols.iter().position(|c| *c == p.sample).ok_or_else(|| std::io::Error::other(format!("{} no está en {name}", p.sample)))).collect::<Result<_, _>>()?;
+            let mut text = String::new();
+            let _ = writeln!(text, "{}\t{}", cols[..9].join("\t"), people.iter().map(|p| p.sample.as_str()).collect::<Vec<_>>().join("\t"));
+            for &(s, e) in segs {
+                for l in tabix::fetch_region(&url, &tbi, &chrom.to_string(), s, e)? {
+                    let f: Vec<&str> = l.split('\t').collect();
+                    let gts: Vec<&str> = col.iter().map(|&c| f.get(c).copied().unwrap_or(".")).collect();
+                    let _ = writeln!(text, "{}\t{}", f[..9].join("\t"), gts.join("\t"));
+                }
+            }
+            std::fs::write(&cache, text)?;
+        }
+        let cached = std::fs::read_to_string(&cache)?;
+        let mut cached_lines = cached.lines();
+        let head: Vec<&str> = cached_lines.next().unwrap_or_default().split('\t').collect();
+        let col: Vec<usize> = people.iter().map(|p| head.iter().position(|c| *c == p.sample).ok_or_else(|| std::io::Error::other(format!("{} no está en {}", p.sample, cache.display())))).collect::<Result<_, _>>()?;
         // pos -> (id, ref, alts, gts por persona) de los registros de una base.
         let mut seen: HashSet<u32> = HashSet::new();
         let mut snv: HashMap<u32, (String, String, Vec<String>)> = HashMap::new();
         let mut records = 0usize;
-        for &(s, e) in segs {
-            let lines = tabix::fetch_region(&url, &tbi, &chrom.to_string(), s, e)?;
-            for l in &lines {
+        {
+            for l in cached_lines {
                 let f: Vec<&str> = l.split('\t').collect();
                 let Ok(pos) = f[1].parse::<u32>() else { continue };
                 records += 1;
