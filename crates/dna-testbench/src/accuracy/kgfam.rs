@@ -348,15 +348,23 @@ fn build(store: &Store, args: &[String]) -> std::io::Result<()> {
     } else {
         eprintln!("leyendo el VCF del X de la fase 3 ({} posiciones del chip)", want_x.len());
         let t = Instant::now();
-        let mut child = std::process::Command::new("curl").args(["-s", "-f", "--retry", "3", &format!("{}/{}", prepare::KG, prepare::X_VCF)]).stdout(std::process::Stdio::piped()).spawn()?;
-        let stdout = child.stdout.take().ok_or_else(|| std::io::Error::other("curl sin salida"))?;
-        let mut r = BufReader::with_capacity(1 << 20, MultiGzDecoder::new(BufReader::with_capacity(1 << 20, stdout)));
         let main_names: Vec<String> = all.iter().filter(|s| s.index.is_some()).map(|s| s.sample.clone()).collect();
-        let main = scan_vcf(&mut r, &want_x, &main_names, &|_, _, _| true)?;
-        let st = child.wait()?;
-        if !st.success() {
-            return Err(std::io::Error::other(format!("curl falló ({st}) con el X")));
-        }
+        // Si ya está bajado entero (`kg/`, p. ej. por tramos en paralelo: el servidor da poco por
+        // conexión), de disco; si no, al vuelo con curl.
+        let local = paths::kg_dir().join(prepare::X_VCF);
+        let main = if local.exists() {
+            scan_vcf(&mut *open_gz(&local)?, &want_x, &main_names, &|_, _, _| true)?
+        } else {
+            let mut child = std::process::Command::new("curl").args(["-s", "-f", "--retry", "3", &format!("{}/{}", prepare::KG, prepare::X_VCF)]).stdout(std::process::Stdio::piped()).spawn()?;
+            let stdout = child.stdout.take().ok_or_else(|| std::io::Error::other("curl sin salida"))?;
+            let mut r = BufReader::with_capacity(1 << 20, MultiGzDecoder::new(BufReader::with_capacity(1 << 20, stdout)));
+            let main = scan_vcf(&mut r, &want_x, &main_names, &|_, _, _| true)?;
+            let st = child.wait()?;
+            if !st.success() {
+                return Err(std::io::Error::other(format!("curl falló ({st}) con el X")));
+            }
+            main
+        };
         eprintln!("X de la fase 3: {} posiciones en {:.0} s", main.len(), t.elapsed().as_secs_f64());
         let mut rr = open_gz(&rdir.join(related_vcf("X")))?;
         let rel = scan_vcf(&mut rr, &want_x, &related, &|p, a, b| main.get(&p).is_some_and(|m| m.0.to_string() == a && m.1.to_string() == b))?;
@@ -716,7 +724,7 @@ fn truth_phase(c: &str, f: &str, m: &str, x_male: bool) -> Option<(char, char)> 
     }
     let hom = |g: &str| {
         let v: Vec<char> = g.chars().collect();
-        (v.len() == 2 && v[0] == v[1]).then_some(v[0]).or_else(|| (v.len() == 1).then_some(v[0]))
+        ((v.len() == 2 && v[0] == v[1]) || v.len() == 1).then(|| v[0])
     };
     let other = |x: char| if x == a { b } else { a };
     if let Some(p) = hom(f).filter(|p| *p == a || *p == b) {

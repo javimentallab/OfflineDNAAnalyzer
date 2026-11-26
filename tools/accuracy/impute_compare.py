@@ -13,7 +13,7 @@ Cada posición deducida se cuenta por nivel (el de Extras: Fiable desde el 99 %,
 Poco fiable desde el 90 %; por debajo el programa no la guarda) y por la frecuencia del alelo menos
 común en las 2.504 personas del panel. Escribe `accuracy/impute_compare.jsonl` (una línea por persona).
 
-Uso: python -I tools/accuracy/impute_compare.py <banco> <nombre> lista.tsv
+Uso: python -I tools/accuracy/impute_compare.py <banco> <nombre> lista.tsv [--jobs 4]
 La lista: identificador, tipo (giab o pgp), ficheros de la verdad (giab: vcf,bed; pgp: var).
 """
 import bisect
@@ -119,45 +119,56 @@ def pgp_truth(var, rows):
     return truth
 
 
-def main(bench, name, lst):
+def one(args):
+    bench, name, ident, kind, paths = args
     b = Path(bench)
-    out = open(b / "accuracy" / "impute_compare.jsonl", "w", encoding="utf-8")
+    p = b / "accuracy" / name / f"{ident}.imp.tsv.gz"
+    if not p.exists():
+        return None
+    rows = read_imp(p)
+    if kind == "giab":
+        vcf, bed = paths.split(",")
+        truth = giab_truth(vcf, bed, rows)
+    else:
+        truth = pgp_truth(paths, rows)
+    # counts[nivel][frecuencia] = [posiciones, aciertos, deducidas con el alternativo, de ellas
+    # bien, verdad con el alternativo, de ellas deducidas igual, sin verdad]
+    counts = defaultdict(lambda: defaultdict(lambda: [0] * 7))
+    for c, pos, rf, alt, copies, prob, af in rows:
+        t = truth(c, pos, rf, alt)
+        k = counts[band(prob)][maf_bin(af)]
+        if t is None:
+            k[6] += 1
+            continue
+        k[0] += 1
+        k[1] += t == copies
+        if copies > 0:
+            k[2] += 1
+            k[3] += t == copies
+        if t > 0:
+            k[4] += 1
+            k[5] += t == copies
+    return {"id": ident, "kind": kind, "counts": {bd: dict(v) for bd, v in counts.items()}}
+
+
+def main(bench, name, lst):
+    from concurrent.futures import ProcessPoolExecutor
+    b = Path(bench)
+    jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 4
+    tasks = []
     for line in open(lst, encoding="utf-8"):
         if not line.strip() or line.startswith("#"):
             continue
         ident, kind, paths = line.rstrip("\n").split("\t")[:3]
-        p = b / "accuracy" / name / f"{ident}.imp.tsv.gz"
-        if not p.exists():
-            print(ident, "sin imputación")
-            continue
-        rows = read_imp(p)
-        if kind == "giab":
-            vcf, bed = paths.split(",")
-            truth = giab_truth(vcf, bed, rows)
-        else:
-            truth = pgp_truth(paths, rows)
-        # counts[nivel][frecuencia] = [posiciones, aciertos, deducidas con el alternativo, de ellas
-        # bien, verdad con el alternativo, de ellas deducidas igual, sin verdad]
-        counts = defaultdict(lambda: defaultdict(lambda: [0] * 7))
-        for c, pos, rf, alt, copies, prob, af in rows:
-            t = truth(c, pos, rf, alt)
-            k = counts[band(prob)][maf_bin(af)]
-            if t is None:
-                k[6] += 1
+        tasks.append((bench, name, ident, kind, paths))
+    with ProcessPoolExecutor(jobs) as ex, open(b / "accuracy" / "impute_compare.jsonl", "w", encoding="utf-8") as out:
+        for rec in ex.map(one, tasks):
+            if not rec:
                 continue
-            k[0] += 1
-            k[1] += t == copies
-            if copies > 0:
-                k[2] += 1
-                k[3] += t == copies
-            if t > 0:
-                k[4] += 1
-                k[5] += t == copies
-        rec = {"id": ident, "kind": kind, "counts": {bd: dict(v) for bd, v in counts.items()}}
-        out.write(json.dumps(rec) + "\n")
-        out.flush()
-        tot = [sum(v[i] for bd in counts.values() for v in bd.values()) for i in range(7)]
-        print(ident, kind, "posiciones", tot[0], "aciertos", tot[1], "sin verdad", tot[6], flush=True)
+            out.write(json.dumps(rec) + "\n")
+            out.flush()
+            tot = [sum(v[i] for bd in rec["counts"].values() for v in bd.values()) for i in range(7)]
+            print(rec["id"], rec["kind"], "posiciones", tot[0], "aciertos", tot[1], "sin verdad", tot[6], flush=True)
 
 
 if __name__ == "__main__":
