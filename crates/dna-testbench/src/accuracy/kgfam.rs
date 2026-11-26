@@ -489,9 +489,9 @@ fn chosen(all: &[Sample], rels: &[Relation], per_pop: usize) -> std::io::Result<
             out.insert(r.b.clone());
         }
     }
-    let skip: HashSet<String> = out.clone();
-    let list = super::kg_list()?;
-    for p in super::pick(&list, per_pop, 3_2026, &skip) {
+    // Las de las familias, fuera de la lista antes de barajar (como se eligieron las medidas).
+    let list: Vec<super::KgPerson> = super::kg_list()?.into_iter().filter(|p| !out.contains(&p.sample)).collect();
+    for p in super::pick(&list, per_pop, 3_2026, &HashSet::new()) {
         out.insert(p.sample);
     }
     Ok(out)
