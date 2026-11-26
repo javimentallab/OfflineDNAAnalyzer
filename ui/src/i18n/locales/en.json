@@ -2423,6 +2423,7 @@
       "few_shared_markers": "Fewer than 20,000 positions in common (different chips): the estimate is less precise.",
       "approx_map": "Without the genetic map, centimorgans are approximate.",
       "overlapping": "Distant relationships overlap a lot: several fit almost as well.",
+      "borderline": "The figures sit close to the cut between two relationships: the other one fits almost as well.",
       "distant_may_not_show": "Distant relatives often share no measurable segment.",
       "reference_assumed": "One file is a whole genome in VCF, which only lists where the person differs from the reference: where it lists nothing and the other file lists something, the reference was taken."
     },

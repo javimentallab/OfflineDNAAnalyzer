@@ -96,6 +96,8 @@ pub enum KinshipReason {
     ApproxMap,
     /// Distant relationships overlap a lot: several fit.
     Overlapping,
+    /// Close to the cut between two close relationships: the other one fits almost as well.
+    Borderline,
     /// Nothing found, but distant relatives often share nothing measurable.
     DistantMayNotShow,
     /// A whole genome in VCF lists only its differences: where it lists nothing and the other
@@ -331,14 +333,16 @@ fn analyse_pairs(pairs: &[(Marker, Marker)], discordant: u64, map: &GeneticMap, 
     let longest_cm = counted(SegmentKind::Half).map(|s| s.length_cm).fold(0.0, f64::max);
     let full_cm: f64 = counted(SegmentKind::Full).map(|s| s.length_cm).fold(0.0, |a, b| a + b);
     let lengths: Vec<f64> = counted(SegmentKind::Half).map(|s| s.length_cm).collect();
-    let (relationship, alternatives) = relationship(kinship, ibs0, full_cm, &lengths);
+    let (relationship, alternatives, borderline) = relationship(kinship, ibs0, full_cm, &lengths);
     let mut reasons = Vec::new();
     let mut reliability = match relationship {
         Relationship::SamePerson | Relationship::ParentChild | Relationship::FullSiblings | Relationship::SecondDegree | Relationship::ThirdDegree => Reliability::Good,
         Relationship::Meioses5 | Relationship::Meioses6 | Relationship::NotDetected => Reliability::Fair,
         _ => Reliability::Poor,
     };
-    if !alternatives.is_empty() {
+    if borderline {
+        reasons.push(KinshipReason::Borderline);
+    } else if !alternatives.is_empty() {
         reasons.push(KinshipReason::Overlapping);
     }
     if relationship == Relationship::NotDetected {
@@ -380,44 +384,85 @@ fn analyse_pairs(pairs: &[(Marker, Marker)], discordant: u64, map: &GeneticMap, 
     }
 }
 
+/// Opposite homozygotes of parent and child: reading errors only, well under this share.
+const PARENT_IBS0: f64 = 0.002;
+/// Full siblings share nothing in about a quarter of the genome, where opposite homozygotes
+/// show up as between unrelated people: 0.011-0.020 of the positions of a chip (1000
+/// Genomes, `docs/aciertos-extras.md`). From here, they cannot be parent and child.
+const SIBLING_IBS0: f64 = 0.005;
+/// A kinship coefficient this close to a cut (on a log2 scale, about 11 %) fits the
+/// neighbouring degree almost as well.
+const NEAR_CUT_LOG2: f64 = 0.15;
+
+fn near(kinship: f64, cut: f64) -> bool {
+    kinship > 0.0 && (kinship / cut).log2().abs() < NEAR_CUT_LOG2
+}
+
 /// KING degrees for close relatives (kinship 1/2, 1/4, 1/8, 1/16, cut halfway on a log
-/// scale), ERSA for the rest.
-fn relationship(kinship: f64, ibs0: f64, full_cm: f64, lengths: &[f64]) -> (Relationship, Vec<Relationship>) {
-    if kinship > 0.354 {
-        return (Relationship::SamePerson, vec![]);
-    }
-    if kinship >= 0.177 {
-        // Parent and child share one copy everywhere: no opposite homozygotes, almost no
-        // stretches with both copies shared.
-        let r = if ibs0 < 0.002 && full_cm < 300.0 { Relationship::ParentChild } else { Relationship::FullSiblings };
-        return (r, vec![]);
-    }
-    if kinship >= 0.0884 {
-        return (Relationship::SecondDegree, vec![]);
-    }
-    if kinship >= 0.0442 {
-        return (Relationship::ThirdDegree, vec![]);
+/// scale), ERSA for the rest. Also the other relationships that fit almost as well, and
+/// whether that is because the figures sit close to a cut between two close relationships.
+fn relationship(kinship: f64, ibs0: f64, full_cm: f64, lengths: &[f64]) -> (Relationship, Vec<Relationship>, bool) {
+    use Relationship::*;
+    // Close relationships and the cut below each one.
+    const CUTS: [(f64, Relationship); 4] = [(0.354, SamePerson), (0.177, ParentChild), (0.0884, SecondDegree), (0.0442, ThirdDegree)];
+    let first_degree = |ibs0: f64| -> (Relationship, Option<Relationship>) {
+        // Parent and child share one copy everywhere: no opposite homozygotes. The stretches
+        // with both copies shared do not decide: a child of related parents shares both copies
+        // with a parent in places (HG03673 and HG03948 of 1000 Genomes, 552 cM).
+        if ibs0 < PARENT_IBS0 {
+            (ParentChild, None)
+        } else if ibs0 >= SIBLING_IBS0 {
+            (FullSiblings, None)
+        } else if full_cm < 300.0 {
+            (ParentChild, Some(FullSiblings))
+        } else {
+            (FullSiblings, Some(ParentChild))
+        }
+    };
+    if let Some(k) = CUTS.iter().position(|(cut, _)| kinship >= *cut) {
+        let main = if CUTS[k].1 == ParentChild { first_degree(ibs0) } else { (CUTS[k].1, None) };
+        let mut alt: Vec<Relationship> = main.1.into_iter().collect();
+        // Just above its cut: the degree below; just under the cut above: the degree above.
+        let below = CUTS.get(k + 1).map(|c| c.1).unwrap_or(Meioses5);
+        let below = if below == ParentChild { first_degree(ibs0).0 } else { below };
+        if near(kinship, CUTS[k].0) {
+            alt.push(below);
+        }
+        if k > 0 && near(kinship, CUTS[k - 1].0) {
+            let above = if CUTS[k - 1].1 == ParentChild { first_degree(ibs0).0 } else { CUTS[k - 1].1 };
+            alt.push(above);
+        }
+        alt.retain(|r| *r != main.0);
+        alt.dedup();
+        let borderline = !alt.is_empty();
+        return (main.0, alt, borderline);
     }
     let ll = ersa(lengths);
     let best = ll.iter().cloned().fold((0usize, f64::NEG_INFINITY), |m, (d, l)| if l > m.1 { (d, l) } else { m });
     let unrelated = ersa_unrelated(lengths);
+    // Just under the cut of the third degree.
+    let third = near(kinship, CUTS[3].0);
     if best.1 < unrelated + 1.0 {
-        return (Relationship::NotDetected, vec![]);
+        return if third { (NotDetected, vec![ThirdDegree], true) } else { (NotDetected, vec![], false) };
     }
     let code = |d: usize| match d {
-        0..=4 => Relationship::ThirdDegree,
-        5 => Relationship::Meioses5,
-        6 => Relationship::Meioses6,
-        7 => Relationship::Meioses7,
-        8 => Relationship::Meioses8,
-        9 => Relationship::Meioses9,
-        _ => Relationship::Meioses10,
+        0..=4 => ThirdDegree,
+        5 => Meioses5,
+        6 => Meioses6,
+        7 => Meioses7,
+        8 => Meioses8,
+        9 => Meioses9,
+        _ => Meioses10,
     };
     let main = code(best.0);
     let mut alt: Vec<Relationship> = ll.iter().filter(|(d, l)| *d != best.0 && *l >= best.1 - 2.0).map(|(d, _)| code(*d)).collect();
+    if third {
+        alt.insert(0, ThirdDegree);
+    }
     alt.retain(|r| *r != main);
     alt.dedup();
-    (main, alt)
+    let borderline = third && main != ThirdDegree;
+    (main, alt, borderline)
 }
 
 const R: f64 = 35.28;
@@ -522,18 +567,42 @@ mod tests {
         assert_eq!(runs(&ok), vec![(0, 9), (11, 399)]);
     }
 
+    /// IBS0 tells parent and child from siblings, also when the child's parents are related
+    /// (both copies shared with a parent in places); figures close to a cut offer the
+    /// neighbouring degree.
+    #[test]
+    fn first_degree_and_cuts() {
+        // HG03948 and HG03673 of 1000 Genomes: parent and child, 552 cM with both copies shared.
+        let (r, alt, near) = relationship(0.25, 0.0001, 552.0, &[]);
+        assert_eq!((r, alt.is_empty(), near), (Relationship::ParentChild, true, false));
+        let (r, alt, _) = relationship(0.25, 0.015, 800.0, &[]);
+        assert_eq!((r, alt.is_empty()), (Relationship::FullSiblings, true));
+        // Between both: the other one as the alternative.
+        let (r, alt, near) = relationship(0.25, 0.003, 0.0, &[]);
+        assert_eq!((r, alt, near), (Relationship::ParentChild, vec![Relationship::FullSiblings], true));
+        let (r, alt, _) = relationship(0.25, 0.003, 700.0, &[]);
+        assert_eq!((r, alt), (Relationship::FullSiblings, vec![Relationship::ParentChild]));
+        // HG01983 and HG01936: second degree, kinship 0.082 just under the cut of 0.0884.
+        let (r, alt, near) = relationship(0.082, 0.02, 0.0, &[]);
+        assert_eq!((r, alt, near), (Relationship::ThirdDegree, vec![Relationship::SecondDegree], true));
+        let (r, alt, _) = relationship(0.13, 0.02, 0.0, &[]);
+        assert_eq!((r, alt.is_empty()), (Relationship::SecondDegree, true));
+        let (r, alt, _) = relationship(0.18, 0.001, 0.0, &[]);
+        assert_eq!((r, alt), (Relationship::ParentChild, vec![Relationship::SecondDegree]));
+    }
+
     #[test]
     fn ersa_prefers_close_for_many_long_segments() {
         // About 230 cM in 10 segments: what second cousins share on average.
         let some: Vec<f64> = vec![40.0, 35.0, 30.0, 25.0, 25.0, 20.0, 18.0, 15.0, 12.0, 10.0];
-        let (r, _) = relationship(0.01, 0.03, 0.0, &some);
+        let (r, _, _) = relationship(0.01, 0.03, 0.0, &some);
         assert!(matches!(r, Relationship::Meioses5 | Relationship::Meioses6 | Relationship::Meioses7), "{r:?}");
         // About 850 cM in 28 segments: first cousins.
         let many: Vec<f64> = vec![30.0; 28];
-        let (r, _) = relationship(0.03, 0.03, 0.0, &many);
+        let (r, _, _) = relationship(0.03, 0.03, 0.0, &many);
         assert!(matches!(r, Relationship::ThirdDegree | Relationship::Meioses5), "{r:?}");
         let few = vec![9.0];
-        let (r, _) = relationship(0.0, 0.03, 0.0, &few);
+        let (r, _, _) = relationship(0.0, 0.03, 0.0, &few);
         assert!(matches!(r, Relationship::Meioses8 | Relationship::Meioses9 | Relationship::Meioses10 | Relationship::NotDetected), "{r:?}");
     }
 }

@@ -2423,6 +2423,7 @@
       "few_shared_markers": "Menos de 20.000 posiciones en común (chips distintos): la estimación es menos precisa.",
       "approx_map": "Sin el mapa genético, los centimorgans son aproximados.",
       "overlapping": "Los parentescos lejanos se solapan mucho: varios encajan casi igual de bien.",
+      "borderline": "Las cifras quedan cerca del corte entre dos parentescos: el otro encaja casi igual de bien.",
       "distant_may_not_show": "Los parientes lejanos a menudo no comparten ningún segmento medible.",
       "reference_assumed": "Un fichero es un genoma entero en VCF, que solo trae dónde la persona es distinta de la referencia: donde no trae nada y el otro fichero sí, se ha tomado la referencia."
     },
