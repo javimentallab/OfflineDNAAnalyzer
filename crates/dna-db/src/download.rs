@@ -403,13 +403,17 @@ pub async fn fetch_url(
     let info = dest.with_extension("partinfo");
     receive(c, url, &part, &info, &mut on_progress, &cancelled).await?;
 
-    let expected = match md5 {
+    let (expected, published) = match md5 {
+        // A server may answer the `.md5` with a page (an error, a redirect to a portal):
+        // then there is no MD5 to compare with, and the file is checked as one without it.
         Md5::Url(md5_url) => {
             let text = c.get(*md5_url).send().await?.error_for_status()?.text().await?;
-            Some(text.split_whitespace().next().unwrap_or("").to_ascii_lowercase())
+            let m = md5_in(&text);
+            let found = m.is_some();
+            (m, found)
         }
-        Md5::Known(m) => Some(m.to_ascii_lowercase()),
-        Md5::None => None,
+        Md5::Known(m) => (Some(m.to_ascii_lowercase()), false),
+        Md5::None => (None, false),
     };
     if let Some(expected) = expected {
         let part2 = part.clone();
@@ -420,7 +424,7 @@ pub async fn fetch_url(
         }
     }
     // A published `.md5` is enough; otherwise the file is also decompressed whole.
-    if !matches!(md5, Md5::Url(_))
+    if !published
         && let Err(why) = check_blocking(part.clone(), url.to_string()).await
     {
         discard(&part, &info).await;
@@ -472,7 +476,10 @@ fn dest_lock(dest: &Path) -> std::sync::Arc<tokio::sync::Mutex<()>> {
 pub async fn outdated(c: &reqwest::Client, path: &Path, md5: &Md5) -> bool {
     let expected = match md5 {
         Md5::Url(u) => match async { c.get(*u).send().await?.error_for_status()?.text().await }.await {
-            Ok(t) => t.split_whitespace().next().unwrap_or("").to_ascii_lowercase(),
+            Ok(t) => match md5_in(&t) {
+                Some(m) => m,
+                None => return false,
+            },
             Err(_) => return false,
         },
         Md5::Known(m) => m.to_ascii_lowercase(),
@@ -522,6 +529,12 @@ pub async fn damaged(files: &[(PathBuf, &str, Md5)]) -> Vec<(usize, String)> {
         }
     }
     bad
+}
+
+/// The MD5 a `.md5` file gives (its first word, 32 hexadecimal digits), in lower case.
+fn md5_in(text: &str) -> Option<String> {
+    let w = text.split_whitespace().next()?;
+    (w.len() == 32 && w.bytes().all(|b| b.is_ascii_hexdigit())).then(|| w.to_ascii_lowercase())
 }
 
 async fn check_blocking(path: PathBuf, url: String) -> Result<(), String> {
@@ -896,6 +909,30 @@ mod tests {
         let e = fetch_url(&c, &srv.url, &Md5::Known("0123456789abcdef0123456789abcdef".into()), &dest, |_| {}, || false).await.unwrap_err();
         assert!(matches!(e, DownloadError::Checksum) && e.retryable());
         assert!(!dest.exists() && !dest.with_extension("part").exists());
+    }
+
+    /// A `.md5` answered with a web page: no MD5 to compare with, the file is checked by
+    /// decompressing it (it used to be deleted as damaged and downloaded again without end).
+    #[tokio::test(flavor = "multi_thread")]
+    async fn md5_file_that_is_a_page() {
+        let data = gz(&noise(300_000, 10));
+        let srv = serve(data.clone(), vec![]);
+        let page = serve(b"<!DOCTYPE html><html><body>Moved</body></html>".to_vec(), vec![]);
+        let md5 = Md5::Url(Box::leak(page.url.clone().into_boxed_str()));
+        let dir = tempfile::tempdir().unwrap();
+        let dest = dir.path().join("x.download");
+        let c = client();
+        fetch_url(&c, &srv.url, &md5, &dest, |_| {}, || false).await.unwrap();
+        assert_eq!(std::fs::read(&dest).unwrap(), data);
+        assert!(!outdated(&c, &dest, &md5).await);
+        // A damaged file is still found out.
+        let mut bad = data.clone();
+        bad[150_000] ^= 0x20;
+        *srv.data.lock().unwrap() = bad;
+        let dest = dir.path().join("y.download");
+        assert!(matches!(fetch_url(&c, &srv.url, &md5, &dest, |_| {}, || false).await, Err(DownloadError::Corrupt(_))));
+        assert_eq!(md5_in("D41D8CD98F00B204E9800998ECF8427E  file.gz\n").as_deref(), Some("d41d8cd98f00b204e9800998ecf8427e"));
+        assert_eq!(md5_in("<html>"), None);
     }
 
     #[tokio::test(flavor = "multi_thread")]
