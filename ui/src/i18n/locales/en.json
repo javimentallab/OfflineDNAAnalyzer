@@ -1954,7 +1954,8 @@
     "same_typed_exons": "Several alleles with different names have the same sequence in the exons that were typed: the name given is the first of them.",
     "odd_reads": "Some reads fit no allele of the database well: it may be a new allele, or reads of another gene.",
     "partly_covered": "Part of the typed exons has few reads.",
-    "experimental": "HLA typed from the reads is experimental and always unreliable: confirm any risk allele with a clinical HLA typing test before deciding anything about a medicine."
+    "experimental": "HLA typed from the reads is experimental and always unreliable: confirm any risk allele with a clinical HLA typing test before deciding anything about a medicine.",
+    "repeat_not_read": "CPIC defines one of the alleles found with a repeat that may or may not be there (NUDT15 *3, which now includes *2). Your file does not read repeats, so the allele was recognised by its other variants. Alleles defined by the repeat alone (NUDT15 *6 and *9) are not seen."
   },
   "cpic_pheno": {
     "Normal Metabolizer": "Normal metabolizer",

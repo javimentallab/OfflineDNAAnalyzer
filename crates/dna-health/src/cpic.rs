@@ -50,6 +50,10 @@ pub enum CallNote {
     PartlyCovered,
     /// HLA typed from the reads: experimental, always unreliable, to confirm with a clinical test.
     Experimental,
+    /// An allele found has, in CPIC's table, a position that may or may not carry a repeat
+    /// (NUDT15 *3: `GAGTCG(3) or GAGTCG(4)`); the file does not read repeats, so the allele was
+    /// recognised by its other variants.
+    RepeatNotRead,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -163,6 +167,74 @@ fn base(a: &Allele) -> Option<u8> {
         Allele::T => Some(b'T'),
         _ => None,
     }
+}
+
+/// The bases of an IUPAC ambiguity code (`R` = A or G); empty for anything else.
+fn iupac(c: u8) -> &'static [u8] {
+    match c {
+        b'R' => b"AG",
+        b'Y' => b"CT",
+        b'S' => b"CG",
+        b'W' => b"AT",
+        b'K' => b"GT",
+        b'M' => b"AC",
+        b'B' => b"CGT",
+        b'D' => b"AGT",
+        b'H' => b"ACT",
+        b'V' => b"ACG",
+        b'N' => b"ACGT",
+        _ => b"",
+    }
+}
+
+/// What one value of CPIC's allele table asks of the file at its position.
+#[derive(Debug, PartialEq)]
+enum Need {
+    /// This base.
+    Base(u8),
+    /// Either of these bases, the reference among them: CPIC's "ambiguous change", a
+    /// variant present in some but not all sub-alleles of the allele (an IUPAC code, `R`, or
+    /// `A or G`). It does not decide the allele; when the variant is there, it is the
+    /// allele's.
+    Either(Vec<u8>),
+    /// Either of several values, the reference among them, that the file cannot read (a
+    /// repeat: `GAGTCG(3) or GAGTCG(4)`). It does not decide the allele either.
+    EitherUnread,
+    /// Something a chip or a VCF read site by site cannot see (an insertion, a deletion, a
+    /// repeat, a value without the reference among its options).
+    Unseen,
+}
+
+/// What `value` asks of the file at a location whose reference base is `reference` and
+/// whose value in the reference allele of the gene is `reference_value`. CPIC's tables
+/// write the variants found in only some sub-alleles of an allele as ambiguous changes, with
+/// an IUPAC code or with "or" (notes of the allele definition tables of CYP2C19 and NUDT15,
+/// files.cpicpgx.org, read on 26-nov-2026).
+fn need(value: &str, reference: Option<u8>, reference_value: Option<&str>) -> Need {
+    let v = value.trim();
+    if v.len() == 1 {
+        let b = v.as_bytes()[0];
+        if b"ACGT".contains(&b) {
+            return Need::Base(b);
+        }
+        let bases = iupac(b);
+        return match reference {
+            Some(r) if bases.contains(&r) => Need::Either(bases.to_vec()),
+            _ => Need::Unseen,
+        };
+    }
+    let options: Vec<&str> = v.split(" or ").map(str::trim).collect();
+    if options.len() > 1 {
+        let is_reference = |o: &str| reference_value == Some(o) || (o.len() == 1 && reference == Some(o.as_bytes()[0]));
+        if !options.iter().any(|o| is_reference(o)) {
+            return Need::Unseen;
+        }
+        if options.iter().all(|o| o.len() == 1 && b"ACGT".contains(&o.as_bytes()[0])) {
+            return Need::Either(options.iter().map(|o| o.as_bytes()[0]).collect());
+        }
+        return Need::EitherUnread;
+    }
+    Need::Unseen
 }
 
 fn comp(b: u8) -> u8 {
@@ -322,17 +394,28 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
         loc_ids.sort();
         loc_ids.dedup();
         let mut reads: HashMap<i64, Vec<u8>> = HashMap::new();
+        // Reference base of each location and its value in the gene's reference allele.
+        let mut ref_base: HashMap<i64, u8> = HashMap::new();
+        let reference_values: HashMap<i64, String> = i(reference_def, "id").and_then(|d| variants_of.get(&d)).into_iter().flatten().map(|(l, va)| (*l, va.clone())).collect();
         for lid in &loc_ids {
             let Some(l) = loc_by_id.get(lid) else { continue };
             let cl = s(l, "chromosomelocation").unwrap_or_default();
             // g.94781859G>A: single-base changes only.
             let reference = cl.split('>').next().and_then(|x| x.chars().last()).filter(|c| "ACGT".contains(*c)).map(|c| c as u8);
+            if let Some(r) = reference {
+                ref_base.insert(*lid, r);
+            }
+            // The bases the alleles name here, the ambiguity codes (`R`) as their bases.
             let alts: HashSet<u8> = gene_defs
                 .iter()
                 .filter_map(|d| i(d, "id"))
                 .flat_map(|d| variants_of.get(&d).into_iter().flatten())
                 .filter(|(x, _)| x == lid)
-                .filter_map(|(_, va)| (va.len() == 1).then(|| va.as_bytes()[0]))
+                .flat_map(|(_, va)| match need(va, reference, None) {
+                    Need::Base(b) => vec![b],
+                    Need::Either(bs) => bs,
+                    _ => vec![],
+                })
                 .collect();
             let loc = Location { rsid: s(l, "dbsnpid"), chrom, pos: i(l, "position").unwrap_or(0) as u32, reference };
             if let Some(b) = read_location(g, &loc, lift.as_ref(), &alts) {
@@ -348,7 +431,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
         // Candidate alleles and how many copies the readings allow.
         let mut notes: Vec<CallNote> = vec![];
         let mut missing: HashSet<String> = HashSet::new();
-        let mut candidates: Vec<(i64, String, Vec<(i64, u8)>)> = vec![];
+        let mut candidates: Vec<Candidate> = vec![];
         for d in &gene_defs {
             let Some(id) = i(d, "id") else { continue };
             if id == i(reference_def, "id").unwrap_or(-1) {
@@ -359,14 +442,22 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             let changed = !function.eq_ignore_ascii_case("normal function") && !function.is_empty();
             let structural = d.get("structuralvariation").and_then(|x| x.as_bool()) == Some(true);
             let vars = variants_of.get(&id).cloned().unwrap_or_default();
-            let snv = !structural && !vars.is_empty() && vars.iter().all(|(_, va)| va.len() == 1 && "ACGT".contains(va.as_str()));
-            if !snv {
+            // No positions and no structural change: a sub-allele CPIC has folded into another
+            // (NUDT15 *2 into *3, table of 2026): nothing of its own to look for.
+            if vars.is_empty() && !structural {
+                continue;
+            }
+            let needs: Vec<(i64, Need)> = vars.iter().map(|(l, va)| (*l, need(va, ref_base.get(l).copied(), reference_values.get(l).map(String::as_str)))).collect();
+            let required: Vec<(i64, u8)> = needs.iter().filter_map(|(l, n)| if let Need::Base(b) = n { Some((*l, *b)) } else { None }).collect();
+            let seen = !structural && !required.is_empty() && !needs.iter().any(|(_, n)| *n == Need::Unseen);
+            if !seen {
                 if changed && !notes.contains(&CallNote::UnseenAlleleTypes) {
                     notes.push(CallNote::UnseenAlleleTypes);
                 }
                 continue;
             }
-            let unread: Vec<i64> = vars.iter().filter(|(l, _)| !reads.contains_key(l)).map(|(l, _)| *l).collect();
+            // Only the positions that decide the allele must be read; the ambiguous ones may not.
+            let unread: Vec<i64> = required.iter().filter(|(l, _)| !reads.contains_key(l)).map(|(l, _)| *l).collect();
             if !unread.is_empty() {
                 if changed {
                     for l in unread {
@@ -377,10 +468,12 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
                 }
                 continue;
             }
-            candidates.push((id, name, vars.iter().map(|(l, va)| (*l, va.as_bytes()[0])).collect()));
+            let either: Vec<(i64, Vec<u8>)> = needs.iter().filter_map(|(l, n)| if let Need::Either(b) = n { Some((*l, b.clone())) } else { None }).collect();
+            let repeat_unread = needs.iter().any(|(_, n)| *n == Need::EitherUnread);
+            candidates.push(Candidate { id, name, size: vars.len(), required, either, repeat_unread });
         }
         // Greedy: alleles defined by more variants first.
-        candidates.sort_by(|a, b| b.2.len().cmp(&a.2.len()).then(a.1.cmp(&b.1)));
+        candidates.sort_by(|a, b| b.size.cmp(&a.size).then(a.name.cmp(&b.name)));
         let mut left: HashMap<(i64, u8), u32> = HashMap::new();
         for (l, bases) in &reads {
             for b in bases {
@@ -388,19 +481,34 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             }
         }
         let mut assigned: Vec<i64> = vec![];
-        for (id, _, vars) in &candidates {
+        for c in &candidates {
             loop {
-                let ok = vars.iter().all(|k| left.get(k).copied().unwrap_or(0) > 0);
+                let ok = c.required.iter().all(|k| left.get(k).copied().unwrap_or(0) > 0);
                 if !ok {
                     break;
                 }
-                for k in vars {
+                for k in &c.required {
                     *left.get_mut(k).unwrap() -= 1;
                 }
-                assigned.push(*id);
+                // An ambiguous position takes the variant when the file has it left (CYP2C19
+                // *4 with the -806T of *17 on the same copy is *4, not *4 plus *17), otherwise
+                // the reference.
+                for (l, bases) in &c.either {
+                    let reference = ref_base.get(l).copied();
+                    let pick = bases.iter().filter(|b| Some(**b) != reference).chain(bases.iter().filter(|b| Some(**b) == reference)).find(|b| left.get(&(*l, **b)).copied().unwrap_or(0) > 0);
+                    if let Some(b) = pick {
+                        *left.get_mut(&(*l, *b)).unwrap() -= 1;
+                    }
+                }
+                if c.repeat_unread && !notes.contains(&CallNote::RepeatNotRead) {
+                    notes.push(CallNote::RepeatNotRead);
+                }
+                assigned.push(c.id);
             }
         }
-        let mut reliability = if missing.is_empty() && notes.is_empty() { Reliability::Good } else { Reliability::Fair };
+        // The repeat left unread does not change the phenotype (NUDT15 *2 and *3 both have no
+        // function): it is said, not counted against the reading.
+        let mut reliability = if missing.is_empty() && notes.iter().all(|n| *n == CallNote::RepeatNotRead) { Reliability::Good } else { Reliability::Fair };
         if !missing.is_empty() {
             notes.push(CallNote::MissingPositions);
         }
@@ -516,6 +624,18 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
     CpicResult { calls, recommendations: out }
 }
 
+/// An allele that the readings may explain: the bases that decide it and the ambiguous
+/// positions that it takes when the variant is there.
+struct Candidate {
+    id: i64,
+    name: String,
+    /// Positions of its definition, for the order of the greedy assignment.
+    size: usize,
+    required: Vec<(i64, u8)>,
+    either: Vec<(i64, Vec<u8>)>,
+    repeat_unread: bool,
+}
+
 /// CPIC's phenotype for a pair of alleles: the gene result whose lookup key is the
 /// multiset of their activity values or functions.
 fn phenotype_of<'a>(gene: &str, activity: bool, called: &[CalledAllele], results: &'a [Value], lookups: &[Value]) -> Option<&'a Value> {
@@ -563,4 +683,124 @@ fn worse(a: Reliability, b: Reliability) -> Reliability {
 fn natural(n: &str) -> (u32, String) {
     let num: String = n.trim_start_matches('*').chars().take_while(|c| c.is_ascii_digit()).collect();
     (num.parse().unwrap_or(u32::MAX), n.to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use dna_core::reader::read_text;
+    use serde_json::json;
+    use std::io::Cursor;
+
+    #[test]
+    fn ambiguous_values() {
+        assert_eq!(need("A", Some(b'G'), None), Need::Base(b'A'));
+        assert_eq!(need("R", Some(b'A'), None), Need::Either(b"AG".to_vec()));
+        // A code without the reference among its bases is not an ambiguous change.
+        assert_eq!(need("Y", Some(b'A'), None), Need::Unseen);
+        assert_eq!(need("GAGTCG(3) or GAGTCG(4)", None, Some("GAGTCG(3)")), Need::EitherUnread);
+        assert_eq!(need("GAGTCG(4)", None, Some("GAGTCG(3)")), Need::Unseen);
+        assert_eq!(need("A or G", Some(b'G'), None), Need::Either(b"AG".to_vec()));
+        assert_eq!(need("delA", Some(b'A'), None), Need::Unseen);
+    }
+
+    fn genome(body: &str) -> Genome {
+        let text = format!("# This data file generated by 23andMe\n# build 37\n{body}");
+        Genome::from_parsed(read_text(Cursor::new(text.into_bytes())).unwrap())
+    }
+
+    /// A CPIC store with part of the CYP2C19 and NUDT15 tables, as the API gives them.
+    fn store() -> (tempfile::TempDir, Store) {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path().join("data")).unwrap();
+        // Locations: id, rsid, HGVS, GRCh38 position.
+        let locs = [
+            (1, "rs12248560", "g.94761900C>T", 94761900),
+            (2, "rs28399504", "g.94762706A>G", 94762706),
+            (3, "rs12769205", "g.94775367A>G", 94775367),
+            (4, "rs58973490", "g.94775507G>A", 94775507),
+            (5, "rs4244285", "g.94781859G>A", 94781859),
+            (6, "rs3758581", "g.94842866A>G", 94842866),
+            (7, "rs746071566", "g.48037784GAGTCG[2]; g.48037784GAGTCG[4]", 48037784),
+            (8, "rs116855232", "g.48045719C>T", 48045719),
+        ];
+        // Alleles: id, gene, name, function, reference?, values (location, value).
+        let defs: [(i64, &str, &str, &str, bool, &[(i64, &str)]); 9] = [
+            (10, "CYP2C19", "*38", "Normal function", true, &[(1, "C"), (2, "A"), (3, "A"), (4, "G"), (5, "G"), (6, "A")]),
+            (11, "CYP2C19", "*1", "Normal function", false, &[(6, "G")]),
+            (12, "CYP2C19", "*2", "No function", false, &[(3, "R"), (4, "R"), (5, "A"), (6, "R")]),
+            (13, "CYP2C19", "*4", "No function", false, &[(1, "Y"), (2, "G"), (6, "G")]),
+            (14, "CYP2C19", "*17", "Increased function", false, &[(1, "T"), (6, "G")]),
+            (20, "NUDT15", "*1", "Normal function", true, &[(7, "GAGTCG(3)"), (8, "C")]),
+            (21, "NUDT15", "*2", "No function", false, &[]),
+            (22, "NUDT15", "*3", "No function", false, &[(7, "GAGTCG(3) or GAGTCG(4)"), (8, "T")]),
+            (23, "NUDT15", "*6", "No function", false, &[(7, "GAGTCG(4)")]),
+        ];
+        let mut d = vec![];
+        let mut alv = vec![];
+        let mut al = vec![];
+        for (id, gene, name, f, reference, values) in defs {
+            d.push(json!({"id": id, "genesymbol": gene, "name": name, "matchesreferencesequence": reference, "structuralvariation": false}));
+            al.push(json!({"definitionid": id, "genesymbol": gene, "name": name, "clinicalfunctionalstatus": f}));
+            for (l, v) in values {
+                alv.push(json!({"alleledefinitionid": id, "locationid": l, "variantallele": v}));
+            }
+        }
+        let sl: Vec<Value> = locs.iter().map(|(id, rs, cl, p)| json!({"id": id, "dbsnpid": rs, "chromosomelocation": cl, "position": p})).collect();
+        let gene = json!([{"symbol": "CYP2C19", "chr": "chr10", "lookupmethod": "PHENOTYPE"}, {"symbol": "NUDT15", "chr": "chr13", "lookupmethod": "PHENOTYPE"}]);
+        let mut results = vec![];
+        let mut lookups = vec![];
+        let mut n = 100;
+        for (gene, pairs) in [
+            ("CYP2C19", vec![("Normal Metabolizer", vec![("Normal function", 2)]), ("Intermediate Metabolizer", vec![("Normal function", 1), ("No function", 1)]), ("Poor Metabolizer", vec![("No function", 2)]), ("Intermediate Metabolizer", vec![("Increased function", 1), ("No function", 1)])]),
+            ("NUDT15", vec![("Normal Metabolizer", vec![("Normal function", 2)]), ("Intermediate Metabolizer", vec![("Normal function", 1), ("No function", 1)])]),
+        ] {
+            for (result, key) in pairs {
+                n += 1;
+                results.push(json!({"id": n, "genesymbol": gene, "result": result}));
+                let key: serde_json::Map<String, Value> = key.into_iter().map(|(k, c)| (k.to_string(), json!(c))).collect();
+                lookups.push(json!({"phenotypeid": n, "lookupkey": key}));
+            }
+        }
+        let recs = json!([{"lookupkey": {"CYP2C19": "Normal Metabolizer"}}, {"lookupkey": {"NUDT15": "Normal Metabolizer"}}]);
+        let tables = [json!(d), json!(alv), json!(sl), json!(al), gene, json!(results), json!(lookups), json!([]), json!([]), recs, json!([])];
+        let mut paths = vec![];
+        for (i, t) in tables.iter().enumerate() {
+            let p = dir.path().join(format!("t{i}.json"));
+            std::fs::write(&p, t.to_string()).unwrap();
+            paths.push(p);
+        }
+        dna_db::import::import(&store, dna_db::catalog::source("cpic").unwrap(), &paths, "test", &mut |_| {}, &|| false).unwrap();
+        (dir, store)
+    }
+
+    fn call<'a>(r: &'a CpicResult, gene: &str) -> &'a GeneCall {
+        r.calls.iter().find(|c| c.gene == gene).unwrap()
+    }
+
+    /// CYP2C19 *2 is defined with IUPAC codes (`R`): they do not keep it from being called.
+    #[test]
+    fn alleles_with_ambiguity_codes() {
+        let (_d, store) = store();
+        let g = genome("rs12248560\t10\t96521657\tCC\nrs28399504\t10\t96522463\tAA\nrs12769205\t10\t96535124\tAG\nrs58973490\t10\t96535264\tGG\nrs4244285\t10\t96541616\tGA\nrs3758581\t10\t96602623\tGG\nrs116855232\t13\t48619855\tCT\n");
+        let r = analyse(&g, &store, "en");
+        let c = call(&r, "CYP2C19");
+        assert_eq!(c.diplotype.as_deref(), Some("*1/*2"));
+        assert_eq!(c.phenotype.as_deref(), Some("Intermediate Metabolizer"));
+        // NUDT15 *3: the repeat is not read and does not keep it from being called.
+        let n = call(&r, "NUDT15");
+        assert_eq!(n.diplotype.as_deref(), Some("*1/*3"));
+        assert!(n.notes.contains(&CallNote::RepeatNotRead));
+        // *6 is the repeat alone: not seen, and said.
+        assert!(n.notes.contains(&CallNote::UnseenAlleleTypes));
+        // Two copies of *2.
+        let g = genome("rs12248560\t10\t96521657\tCC\nrs28399504\t10\t96522463\tAA\nrs4244285\t10\t96541616\tAA\nrs3758581\t10\t96602623\tGG\n");
+        assert_eq!(call(&analyse(&g, &store, "en"), "CYP2C19").diplotype.as_deref(), Some("*2/*2"));
+        // *4 with the -806T of *17 on the same copy (*4B): *1/*4, not *4 plus *17.
+        let g = genome("rs12248560\t10\t96521657\tCT\nrs28399504\t10\t96522463\tAG\nrs4244285\t10\t96541616\tGG\nrs3758581\t10\t96602623\tGG\n");
+        assert_eq!(call(&analyse(&g, &store, "en"), "CYP2C19").diplotype.as_deref(), Some("*1/*4"));
+        // *1/*17 is still *1/*17.
+        let g = genome("rs12248560\t10\t96521657\tCT\nrs28399504\t10\t96522463\tAA\nrs4244285\t10\t96541616\tGG\nrs3758581\t10\t96602623\tGG\n");
+        assert_eq!(call(&analyse(&g, &store, "en"), "CYP2C19").diplotype.as_deref(), Some("*1/*17"));
+    }
 }

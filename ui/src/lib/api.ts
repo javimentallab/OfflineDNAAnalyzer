@@ -442,6 +442,7 @@ export interface GeneCall {
     | "experimental"
     | "phase_ambiguous"
     | "own_panel"
+    | "repeat_not_read"
   )[];
   positions_read: number;
   positions_total: number;
