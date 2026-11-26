@@ -339,6 +339,10 @@ def family_part(b):
     table(["Hijo", "Población", "Prueba", "Formato del hijo", "Padres confirmados", "Parentesco padre / madre", "Nivel", "Comparadas", "Heterocigotas", "Separadas", "Incoherentes", "Separadas bien", "Separadas sin poder saberlo", "Separables no separadas"], tab)
     orig = Counter()
     for r in rows:
+        # Con el hijo en GRCh38 la posición de la variante es la de GRCh38 (la verdad está en
+        # GRCh37), y con un solo padre la verdad «los dos» no se puede ver: solo los tríos.
+        if r["test"] not in ("trio", "trio_child_ancestrydna", "trio_ftdna"):
+            continue
         for o in r.get("origins") or []:
             if o.get("truth"):
                 orig[(o["origin"], o["truth"], o["reliability"])] += 1

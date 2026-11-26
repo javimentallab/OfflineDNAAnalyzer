@@ -4,6 +4,7 @@
   (la misma persona) y los chips de las 15 personas entre sí (sin parentesco conocido).
 - `giab_kin.tsv`: el trío de GIAB (HG002 hijo, HG003 padre, HG004 madre), con los ficheros como de
   chip y con los VCF enteros, y cada uno frente a sí mismo (chip frente a VCF).
+- `giab_ext.tsv`: los tres de GIAB como de chip y en VCF entero, para Extras.
 - `giab_trio.tsv`: el trío de GIAB para Familia, con los ficheros como de chip, con los VCF y mezclado.
 - `impute.tsv` e `impute_truth.tsv`: los chips que se imputan y su verdad (GIAB HG002-HG004 y las 15
   parejas del PGP; ninguna está en el panel de 1000 Genomes).
@@ -40,6 +41,8 @@ def main(bench):
     for h in chip:
         kin.append(f"{h}:chip-vcf\t{chip[h]}\t{vcf[h]}\tsame_person")
     (d / "giab_kin.tsv").write_text("\n".join(kin) + "\n", encoding="utf-8")
+    ext = [f"{h}.chip\t{chip[h]}" for h in chip] + [f"{h}.vcf\t{vcf[h]}" for h in vcf]
+    (d / "giab_ext.tsv").write_text("\n".join(ext) + "\n", encoding="utf-8")
     trio = [
         f"HG002:chip\t{chip['HG002']}\t{chip['HG003']}\t{chip['HG004']}",
         f"HG002:vcf\t{vcf['HG002']}\t{vcf['HG003']}\t{vcf['HG004']}",
