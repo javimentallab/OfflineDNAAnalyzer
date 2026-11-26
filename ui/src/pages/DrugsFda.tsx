@@ -5,9 +5,9 @@ import { ExternalLink } from "lucide-react";
 import type { FdaFinding, FdaResult } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { capitalise, formatNumber } from "@/lib/utils";
-import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard, type VariantRow } from "@/components/ResultCard";
-import { Count, Hl, PagedList, firstLevel, NeedBase } from "@/components/Section";
+import { PagedList, NeedBase, ReliabilityTabs } from "@/components/Section";
 
 const FDA_URL = "https://www.fda.gov/medical-devices/precision-medicine/table-pharmacogenetic-associations";
 
@@ -29,23 +29,12 @@ export function FdaTab({ fda, list, followed }: { fda: FdaResult | undefined; li
       {!fda?.installed ? (
         <NeedBase id="fda_pgx" />
       ) : (
-        <Tabs defaultValue={firstLevel((rel) => list.filter((f) => f.reliability === rel).length)}>
-          <TabsList className="no-print">
-            {RELIABILITY_LEVELS.map((rel) => {
-              const n = list.filter((f) => f.reliability === rel).length;
-              return (
-                <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.fda.${rel}`)}>
-                  <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
-                </TabsTrigger>
-              );
-            })}
-          </TabsList>
-          {RELIABILITY_LEVELS.map((rel) => (
-            <TabsContent key={rel} value={rel} className="space-y-3">
-              <PagedList items={list.filter((f) => f.reliability === rel)} render={(f) => <FdaCard key={`${f.section}-${f.drug}-${f.genes.join()}`} f={f} url={fda.url} />} />
-            </TabsContent>
-          ))}
-        </Tabs>
+        <ReliabilityTabs
+          followed={!!followed}
+          count={(rel) => list.filter((f) => f.reliability === rel).length}
+          tip={(rel) => t(`tip.rel.fda.${rel}`)}
+          render={(rel) => <PagedList items={list.filter((f) => f.reliability === rel)} render={(f) => <FdaCard key={`${f.section}-${f.drug}-${f.genes.join()}`} f={f} url={fda.url} />} />}
+        />
       )}
     </>
   );

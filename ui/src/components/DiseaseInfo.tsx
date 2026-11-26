@@ -13,7 +13,7 @@ import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/
 import { baseTip } from "@/lib/tips";
 import { AlsoIn, ConditionLabel, ReliabilityBadge, ResultCard, conditionLabel, levelKey, type LevelKey } from "@/components/ResultCard";
 import { PrintRows, printSection, printSub } from "@/components/PrintRows";
-import { Count, Hl, PagedList, usePrinting } from "@/components/Section";
+import { Count, Hl, PagedList, useLevelTab, usePrinting } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
 
 
@@ -314,9 +314,9 @@ function LevelTabs<T>({
   const { t } = useTranslation();
   // "Unrated" only when something has no level (no database classifies it).
   const levels: LevelKey[] = items("none").length > 0 ? [...RELIABILITY_LEVELS, "none"] : [...RELIABILITY_LEVELS];
-  const first = levels.find((r) => items(r).length > 0) ?? "good";
+  const [open, setOpen] = useLevelTab(levels, (r) => items(r).length);
   return (
-    <Tabs defaultValue={first}>
+    <Tabs value={open} onValueChange={setOpen}>
       <TabsList className="no-print">
         {levels.map((r) => (
           <TabsTrigger key={r} value={r} tip={intro(r)}>

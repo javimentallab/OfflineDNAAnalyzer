@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 import type { GeneCall, HlaDetail, SeqPgx } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
-import { Badge, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard, type VariantRow } from "@/components/ResultCard";
-import { Count, Hl, PagedList, NeedBase } from "@/components/Section";
+import { PagedList, NeedBase, ReliabilityTabs } from "@/components/Section";
 import { ShortNote } from "@/components/ShortNote";
 
 
@@ -109,23 +109,11 @@ export function HlaTab({ reads, list, followed, calls }: { reads: SeqPgx | undef
     if (reads.hla_base_missing) return <NeedBase id="imgt_hla" />;
     if (reads.hla.length === 0) return <p className="text-sm">{t("drugs.hla_not_read")}</p>;
     return (
-      <Tabs defaultValue="poor">
-        <TabsList className="no-print">
-          {RELIABILITY_LEVELS.map((rel) => {
-            const n = list.filter((h) => h.reliability === rel).length;
-            return (
-              <TabsTrigger key={rel} value={rel} tip={t(`tip.level_tab.${rel}`)}>
-                <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
-              </TabsTrigger>
-            );
-          })}
-        </TabsList>
-        {RELIABILITY_LEVELS.map((rel) => (
-          <TabsContent key={rel} value={rel} className="space-y-3">
-            <PagedList items={list.filter((h) => h.reliability === rel)} render={(h) => <HlaCard key={h.gene} h={h} call={calls.find((c) => c.gene === h.gene)} />} />
-          </TabsContent>
-        ))}
-      </Tabs>
+      <ReliabilityTabs
+        followed={!!followed}
+        count={(rel) => list.filter((h) => h.reliability === rel).length}
+        render={(rel) => <PagedList items={list.filter((h) => h.reliability === rel)} render={(h) => <HlaCard key={h.gene} h={h} call={calls.find((c) => c.gene === h.gene)} />} />}
+      />
     );
   };
   return (

@@ -16,7 +16,7 @@ import { countriesWithout, countryName, countryValues, isCountryCode, NO_REFEREN
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine } from "@/components/Section";
+import { Count, Fold, FollowBanner, Hl, PagedList, ReliabilityTabs, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine } from "@/components/Section";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeChoropleth, type GlobePoint } from "@/components/Globe";
 import { countryShapes, hasShape } from "@/components/globe/countries";
@@ -496,24 +496,12 @@ function BaseTab({
     <>
       {r.ebc && <JointNote r={r} aadrAlone={aadrAlone} />}
       <MixtureCard r={r} />
-      {/* Opens on the first level with results. */}
-      <Tabs defaultValue={RELIABILITY_LEVELS.find((rel) => list.some((x) => itemReliability(x) === rel)) ?? "good"}>
-        <TabsList className="no-print">
-          {RELIABILITY_LEVELS.map((rel) => {
-            const n = list.filter((x) => itemReliability(x) === rel).length;
-            return (
-              <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.${r.countries ? "ancestry_ho" : "ancestry"}.${rel}`)}>
-                <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
-              </TabsTrigger>
-            );
-          })}
-        </TabsList>
-        {RELIABILITY_LEVELS.map((rel) => (
-          <TabsContent key={rel} value={rel} className="space-y-3">
-            <PagedList items={list.filter((x) => itemReliability(x) === rel)} render={(x) => <ItemCard key={key(x)} x={x} r={r} tab={tab} onFollow={onFollow} onShow={onShow} />} />
-          </TabsContent>
-        ))}
-      </Tabs>
+      <ReliabilityTabs
+        followed={!!followed}
+        count={(rel) => list.filter((x) => itemReliability(x) === rel).length}
+        tip={(rel) => t(`tip.rel.${r.countries ? "ancestry_ho" : "ancestry"}.${rel}`)}
+        render={(rel) => <PagedList items={list.filter((x) => itemReliability(x) === rel)} render={(x) => <ItemCard key={key(x)} x={x} r={r} tab={tab} onFollow={onFollow} onShow={onShow} />} />}
+      />
     </>
   );
 }

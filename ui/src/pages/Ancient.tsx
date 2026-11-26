@@ -20,7 +20,7 @@ import { capitaliseLocale, formatList, formatNumber, formatPercent, formatPValue
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useLevelTab, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
 import { PRINT_CARDS, PrintRows, printSub } from "@/components/PrintRows";
 import { family } from "@/lib/tips";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
@@ -173,7 +173,6 @@ export default function AncientPage() {
   const [period, setPeriod] = React.useState("all");
   const [followed, setFollowed] = React.useState<string | null>(null);
   const [selected, setSelected] = React.useState<string | null>(null);
-  const [level, setLevel] = React.useState<Reliability>("good");
   const [tab, setTab] = React.useState<"aadr" | "peoples">("peoples");
   // What is shown: the whole world (the program's own models) until the user chooses another.
   const [modelId, setModelId] = React.useState<string>(WORLD);
@@ -198,10 +197,11 @@ export default function AncientPage() {
     ],
     [models, auto, t, lng, ancient?.world?.stage],
   );
-  // The level of the model shown is opened (also when another model is chosen).
+  // The level of the model shown is opened (also when another model is chosen), if its card
+  // is there.
   const shownId = model?.id ?? null;
   React.useEffect(() => {
-    if (model && model.parts.length > 0) setLevel(model.reliability);
+    if (model && model.parts.length > 0 && count(model.reliability) > 0) setLevel(model.reliability);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shownId, ancient]);
 
@@ -227,6 +227,8 @@ export default function AncientPage() {
   const groups = (ancient?.groups ?? []).filter(keep);
   const card = !q && period === "all" && !followed && model && model.parts.length > 0 ? model : null;
   const count = (r: Reliability) => (card?.reliability === r ? 1 : 0) + groups.filter((g) => g.reliability === r).length + people.filter((p) => p.reliability === r).length;
+  // AADR by level: the first one with results, or the one of the model shown.
+  const [level, setLevel] = useLevelTab(RELIABILITY_LEVELS, count, card?.reliability);
   // The nearest and the farthest listed, for the bars of the cards.
   const near = Math.min(...(ancient?.individuals ?? []).map((p) => p.distance), Infinity);
   const far = Math.max(...(ancient?.individuals ?? []).map((p) => p.distance), 0);
@@ -305,7 +307,7 @@ export default function AncientPage() {
               <PeoplesTab a={ancient} period={period} zone={zone} onZone={setZone} yours={auto} />
             </TabsContent>
             <TabsContent value="aadr" className="space-y-3">
-              <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
+              <Tabs value={level} onValueChange={setLevel}>
                 <TabsList>
                   {RELIABILITY_LEVELS.map((r) => (
                     <TabsTrigger key={r} value={r} tip={t(`tip.rel.ancient.${r}`)}>

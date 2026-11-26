@@ -267,7 +267,7 @@ export default function HistoryPage() {
 
               <TabsContent value="aadr" className="space-y-3">
                 <FirstRule variants={withAadr} region={region} />
-                <ReliabilityTabs openFirst
+                <ReliabilityTabs
                   followed={!!followed}
                   count={(r) => withAadr.filter((v) => aadrReliability(v, region) === r).length}
                   tip={(r) => t(`tip.rel.history_aadr.${r}`)}
@@ -280,7 +280,7 @@ export default function HistoryPage() {
               </TabsContent>
 
               <TabsContent value="studies" className="space-y-3">
-                <ReliabilityTabs openFirst
+                <ReliabilityTabs
                   followed={!!followed}
                   count={(r) => list.filter((v) => v.study_reliability === r).length}
                   tip={(r) => t(`tip.rel.history_studies.${r}`)}

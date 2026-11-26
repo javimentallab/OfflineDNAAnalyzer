@@ -5,7 +5,9 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { Crosshair, FileDown, FileUp, Loader2, Printer, RefreshCw, Search, Sparkles, X } from "lucide-react";
 import { save } from "@tauri-apps/plugin-dialog";
-import { api, isUiError, RELIABILITY_LEVELS, type BaseView, type Reliability } from "@/lib/api";
+import { api, isUiError, RELIABILITY_LEVELS, type BaseView, type Level, type Reliability } from "@/lib/api";
+import { levelTabAfter } from "@/lib/levels";
+import { levelKey, levelTabs, type LevelKey } from "@/components/ResultCard";
 import { useApp, type Mode, type Section } from "@/state";
 import { Button, Card, CardContent, Input, Progress, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
@@ -364,24 +366,34 @@ export function FollowBanner({ gene, onStop, text }: { gene: string | null; onSt
   );
 }
 
-/// The reliability tab to open first: the first one with results (an empty "Reliable" tab
-/// showing "Nothing here" while the results are in "Some doubt" looks like there are none).
-export function firstLevel(count: (r: Reliability) => number): Reliability {
-  return RELIABILITY_LEVELS.find((r) => count(r) > 0) ?? "good";
+/// The level sub-tab open, for a `<Tabs value onValueChange>`: the first one with results to
+/// begin with. When the counts change (a gene followed, a search, another analysis) and the
+/// one open is left empty, the first one with results again (an empty "Reliable" tab showing
+/// "Nothing here" while the results are in "Some doubt" looks like there are none). A tab the
+/// person opens stays open while the counts stay the same. `prefer`: the tab to open first if
+/// it has results (the level of the main result).
+export function useLevelTab<K extends string>(tabs: readonly K[], count: (k: K) => number, prefer?: K): [K, (v: string) => void] {
+  const counts = tabs.map((k) => count(k));
+  const sig = tabs.map((k, i) => `${k}=${counts[i]}`).join(";");
+  const [state, setState] = React.useState(() => ({ open: levelTabAfter(tabs, counts, prefer ?? null), sig }));
+  let open = state.open;
+  if (state.sig !== sig) {
+    open = levelTabAfter(tabs, counts, state.open);
+    setState({ open, sig });
+  }
+  return [open, (v: string) => setState({ open: v as K, sig })];
 }
 
-/// One row of sub-tabs: Fiable / Con dudas / Poco fiable, with their counts. It opens on
-/// `defaultValue`, or on the first level with results when `openFirst` is set.
+/// One row of sub-tabs: Fiable / Con dudas / Poco fiable, with their counts, on the first
+/// level with results (see `useLevelTab`), or on `prefer` if it has results.
 export function ReliabilityTabs({
-  defaultValue = "good",
-  openFirst = false,
+  prefer,
   followed,
   count,
   render,
   tip,
 }: {
-  defaultValue?: Reliability;
-  openFirst?: boolean;
+  prefer?: Reliability;
   followed: boolean;
   count: (r: Reliability) => number;
   render: (r: Reliability) => React.ReactNode;
@@ -389,8 +401,9 @@ export function ReliabilityTabs({
   tip?: (r: Reliability) => string;
 }) {
   const { t } = useTranslation();
+  const [open, setOpen] = useLevelTab(RELIABILITY_LEVELS, count, prefer);
   return (
-    <Tabs defaultValue={openFirst ? firstLevel(count) : defaultValue}>
+    <Tabs value={open} onValueChange={setOpen}>
       <TabsList className="no-print">
         {RELIABILITY_LEVELS.map((r) => {
           const n = count(r);
@@ -403,8 +416,51 @@ export function ReliabilityTabs({
       </TabsList>
       {RELIABILITY_LEVELS.map((r) => (
         <TabsContent key={r} value={r} className="space-y-3">
-          {count(r) === 0 && <Empty />}
-          {render(r)}
+          {/* Not both: a `PagedList` in `render` shows its own "Nothing here". */}
+          {count(r) === 0 ? <Empty /> : render(r)}
+        </TabsContent>
+      ))}
+    </Tabs>
+  );
+}
+
+/// Sub-tabs by level for items that may have none: Fiable / Con dudas / Poco fiable, and
+/// "Unrated" when some item has no level, on the first level with results (see `useLevelTab`).
+/// When no item has a level (no database classifies them), one list without tabs, as in
+/// Blood groups. `render` draws the items at a level, "Nothing here" included.
+export function LevelTabs({
+  levels,
+  followed,
+  render,
+  tip,
+}: {
+  /** The level of each item shown. */
+  levels: Level[];
+  followed: boolean;
+  render: (k: LevelKey) => React.ReactNode;
+  /** What each tab means here, on hover. */
+  tip?: (k: LevelKey) => string;
+}) {
+  const { t } = useTranslation();
+  const tabs = levelTabs(levels);
+  const count = (k: LevelKey) => levels.filter((l) => levelKey(l) === k).length;
+  const [open, setOpen] = useLevelTab(tabs.length ? tabs : (["none"] as LevelKey[]), count);
+  if (tabs.length === 0) return <>{render("none")}</>;
+  return (
+    <Tabs value={open} onValueChange={setOpen}>
+      <TabsList className="no-print">
+        {tabs.map((k) => {
+          const n = count(k);
+          return (
+            <TabsTrigger key={k} value={k} tip={tip ? tip(k) : t(`tip.level_tab.${k}`)}>
+              <Hl on={followed && n > 0}>{t(`reliability.${k}`)}</Hl> <Count n={n} />
+            </TabsTrigger>
+          );
+        })}
+      </TabsList>
+      {tabs.map((k) => (
+        <TabsContent key={k} value={k} className="space-y-3">
+          {render(k)}
         </TabsContent>
       ))}
     </Tabs>
