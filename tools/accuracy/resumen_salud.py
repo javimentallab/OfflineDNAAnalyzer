@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 LEVELS = ["good", "fair", "poor"]
+DISEASE = {"pathogenic", "likely_pathogenic"}
 LEVEL_ES = {"good": "Fiable", "fair": "Con dudas", "poor": "Poco fiable", None: "sin nivel", "all": "Todos"}
 OUT = []
 
@@ -54,7 +55,7 @@ def health(acc):
             continue
         people = sorted({r["person"] for r in chip + only})
         p(f"### {title} ({len(people)} personas)\n")
-        cats = ["pathogenic", "risk_factor", "conflicting", "protective", "other"]
+        cats = ["pathogenic", "likely_pathogenic", "risk_factor", "conflicting", "protective", "other"]
         body = []
         for cat in cats + ["all"]:
             for lv in LEVELS + ["all"]:
@@ -70,7 +71,7 @@ def health(acc):
             body = []
             for rar in ["<0,01 %", "0,01-0,1 %", "0,1-1 %", "1-5 %", ">=5 %", "sin_frecuencia"]:
                 for lv in LEVELS:
-                    sel = [r for r in chip if r["category"] == "pathogenic" and r["rarity"] == rar and r["level"] == lv]
+                    sel = [r for r in chip if r["category"] in DISEASE and r["rarity"] == rar and r["level"] == lv]
                     if not sel:
                         continue
                     v = collections.Counter(r["verdict"] for r in sel)
@@ -78,7 +79,7 @@ def health(acc):
                     body.append([rar, LEVEL_ES[lv], len(sel), real, v["falso"], v["sin_cubrir"], pct(real, real + v["falso"])])
             p("Patogénicos y probablemente patogénicos, por frecuencia del alelo:\n")
             table(["frecuencia", "nivel", "hallazgos", "reales", "falsos", "sin cubrir", "reales de los mirados"], body)
-            fx = [r for r in chip if r["verdict"] == "falso" and r["category"] == "pathogenic"]
+            fx = [r for r in chip if r["verdict"] == "falso" and r["category"] in DISEASE]
             if fx:
                 p("Falsos patogénicos:\n")
                 table(["persona", "gen", "rs", "chip", "genoma", "frecuencia", "nivel", "motivos"],
@@ -97,7 +98,7 @@ def health(acc):
         table(["categoría", "nivel", "del genoma", "también en el chip", "posición no está en el chip", "el chip no la lee", "el chip lee la referencia", "otra lectura"], body)
         if kind == "giab":
             for r in only:
-                if r["category"] == "pathogenic":
+                if r["category"] in DISEASE:
                     p(f"- {r['person']}: {','.join(r['genes'])} rs{r['rsid']} {r['genotype']} ({r['rarity']}, {LEVEL_ES[r['level']]}): {r['chip_read']}")
             p("")
     c = rows(acc / "health_classic.jsonl")
@@ -158,7 +159,13 @@ def drugs(acc):
                 p("")
         vk = [r for r in g if r["gene"] == "VKORC1"]
         if vk:
-            p(f"VKORC1 rs9923231: {len(vk)} casos; ejemplos: " + "; ".join(f"{r['sample']} {r['positions']} {r['truth']} → {r['shown']}" for r in vk[:6]) + "\n")
+            # GeT-RM lo escribe en la hebra del gen (c.-1639G>A); el programa, en la de GRCh37 (C>T).
+            comp = {"G": "C", "A": "T", "C": "G", "T": "A"}
+            for kind in ("chip", "full"):
+                s = [r for r in vk if r["positions"] == kind]
+                ok = sum(("".join(sorted(comp.get(x, x) for x in r["truth"])) == "".join(sorted(r["shown"] or "")) or (r["truth"] == "GG" and not r["shown"])) for r in s)
+                if s:
+                    p(f"VKORC1 rs9923231 ({kind}): igual {pct(ok, len(s))}\n")
     d = rows(acc / "drugs_pairs.jsonl")
     if d:
         p("### Fármacos: chip frente a genoma de la misma persona\n")
