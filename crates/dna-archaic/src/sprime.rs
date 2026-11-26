@@ -120,7 +120,8 @@ impl Sprime {
         })?;
         for row in rows {
             let (pop, chrom, start, end, score, nm, nmis, dm, dmis) = row?;
-            let pop = SPRIME_POPS.iter().position(|p| *p == pop).unwrap_or(0) as u8;
+            // A population the program does not know: in no population (not in the first).
+            let pop = SPRIME_POPS.iter().position(|p| *p == pop).map_or(u8::MAX, |i| i as u8);
             segments.push(Segment { pop, chrom, start, end, score, class: classify(nm, nmis, dm, dmis) });
         }
         let mut sites = Vec::new();
@@ -163,10 +164,10 @@ impl Sprime {
                 match regions.last_mut() {
                     Some(r) if r.class == class && r.chrom == chrom && start <= r.end => {
                         r.end = r.end.max(end);
-                        r.pops |= 1 << pop;
+                        r.pops |= pop_bit(pop);
                         r.max_score = r.max_score.max(score);
                     }
-                    _ => regions.push(Region { class, chrom, start, end, pops: 1 << pop, max_score: score, n: [0; 2], d: [0; 2], sites: 0 }),
+                    _ => regions.push(Region { class, chrom, start, end, pops: pop_bit(pop), max_score: score, n: [0; 2], d: [0; 2], sites: 0 }),
                 }
             }
         }
@@ -214,6 +215,11 @@ impl Sprime {
     pub fn covered_fraction(&self, class: Class) -> f64 {
         self.covered[class.index()] as f64 / GRCH37_AUTOSOMES
     }
+}
+
+/// The bit of a population in a mask; none for one not in `SPRIME_POPS`.
+fn pop_bit(pop: u8) -> u32 {
+    if (pop as usize) < SPRIME_POPS.len() { 1 << pop } else { 0 }
 }
 
 /// The file at one Sprime site: archaic copies and whether it was deduced.
@@ -271,5 +277,8 @@ mod tests {
         assert_eq!(sp.sites[2].region, 1);
         assert_eq!(sp.regions[sp.sites[3].region].class, Class::Denisovan);
         assert_eq!(sp.regions[0].sites, 2);
+        // A population the program does not know adds none.
+        let sp = Sprime::build(vec![seg(u8::MAX, 100, 200, Class::Neanderthal)], vec![]);
+        assert_eq!(sp.regions[0].pops, 0);
     }
 }

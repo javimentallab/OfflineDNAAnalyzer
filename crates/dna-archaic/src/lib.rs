@@ -530,8 +530,12 @@ fn frequencies(store: &Store, sp: &Sprime, reads: &[Read], regions: &[RegionResu
 fn gene_items(genes_db: &Option<HashMap<u8, Vec<(u32, u32, String)>>>, regions: &[RegionResult], effects: &[effects::EffectResult]) -> Vec<GeneItem> {
     let Some(gd) = genes_db else { return Vec::new() };
     let mut items: BTreeMap<String, GeneItem> = BTreeMap::new();
-    let locate = |sym: &str| -> Option<(u8, u32, u32)> {
-        gd.iter().find_map(|(c, l)| l.iter().find(|(_, _, g)| g == sym).map(|(s, e, _)| (*c, *s, *e)))
+    // On the chromosome of the effect's own variants first, then in chromosome order (a gene
+    // listed on two, the X and the Y, would otherwise depend on the order of a map).
+    let locate = |sym: &str, near: Option<u8>| -> Option<(u8, u32, u32)> {
+        let mut chroms: Vec<u8> = gd.keys().copied().collect();
+        chroms.sort_by_key(|c| (Some(*c) != near, *c));
+        chroms.into_iter().find_map(|c| gd[&c].iter().find(|(_, _, g)| g == sym).map(|(s, e, _)| (c, *s, *e)))
     };
     for r in regions {
         for g in &r.genes {
@@ -544,7 +548,7 @@ fn gene_items(genes_db: &Option<HashMap<u8, Vec<(u32, u32, String)>>>, regions: 
     for e in effects {
         for g in &e.genes {
             if !items.contains_key(g) {
-                let Some((c, s, end)) = locate(g) else { continue };
+                let Some((c, s, end)) = locate(g, e.snps.first().map(|x| x.chrom)) else { continue };
                 items.insert(g.clone(), GeneItem { symbol: g.clone(), chrom: c, start: s, end, regions: Vec::new(), effects: Vec::new() });
             }
             if let Some(it) = items.get_mut(g) {
