@@ -153,6 +153,41 @@ impl Genome {
         self.sparse && matches!(self.listing, Listing::WholeGenome | Listing::ReferenceBlocks)
     }
 
+    /// The stretches where a position the file does not list is the reference
+    /// (`absent_is_reference`), as reference blocks: a gVCF's own blocks; for the differences
+    /// of a whole genome, between two records read, the part with both within
+    /// `NEIGHBOUR_WINDOW` (and past the reference of the first). Empty for other files.
+    pub fn reference_stretches(&self) -> Vec<(Chrom, u32, u32)> {
+        if !self.assumes_reference() {
+            return vec![];
+        }
+        if self.listing == Listing::ReferenceBlocks || !self.blocks.is_empty() {
+            return self.blocks.to_vec();
+        }
+        let read: Vec<&Variant> = self.variants.iter().filter(|v| v.imputed.is_none()).collect();
+        let mut out = vec![];
+        for w in read.windows(2) {
+            let (a, b) = (w[0], w[1]);
+            if a.chrom != b.chrom {
+                continue;
+            }
+            let past_a = a.pos as u64 + a.reference.as_deref().map_or(1, |r| r.len().max(1)) as u64;
+            let lo = past_a.max(b.pos.saturating_sub(NEIGHBOUR_WINDOW) as u64);
+            let hi = (b.pos as u64).saturating_sub(1).min(a.pos as u64 + NEIGHBOUR_WINDOW as u64);
+            if lo <= hi {
+                out.push((a.chrom, lo as u32, hi as u32));
+            }
+        }
+        reader::join_blocks(out)
+    }
+
+    /// Where a position not listed is the reference, given as stretches (`reference_stretches`
+    /// of the file this genome was made from, moved to its build): a genome built by the
+    /// imputation, whose deduced records must not count as records read.
+    pub fn use_reference_stretches(&mut self, stretches: Vec<(Chrom, u32, u32)>) {
+        self.blocks = Arc::new(reader::join_blocks(stretches));
+    }
+
     /// Whether a position the file does not list can be taken as the reference: only in a
     /// gVCF, inside a block read as the reference, or in a VCF of the differences of a whole
     /// genome with variants near it on both sides; never when a listed record (a deletion,
@@ -162,10 +197,8 @@ impl Genome {
             return false;
         }
         match self.listing {
-            Listing::ReferenceBlocks => {
-                let i = self.blocks.partition_point(|b| (b.0, b.1) <= (chrom, pos));
-                i > 0 && self.blocks[i - 1].0 == chrom && self.blocks[i - 1].2 >= pos
-            }
+            Listing::ReferenceBlocks => self.in_blocks(chrom, pos),
+            Listing::WholeGenome if !self.blocks.is_empty() => self.in_blocks(chrom, pos),
             Listing::WholeGenome => {
                 let start = self.variants.partition_point(|v| (v.chrom, v.pos) < (chrom, pos.saturating_sub(NEIGHBOUR_WINDOW)));
                 let before = self.variants.get(start).is_some_and(|v| v.chrom == chrom && v.pos < pos);
@@ -175,6 +208,11 @@ impl Genome {
             }
             Listing::Read | Listing::VariantsOnly => false,
         }
+    }
+
+    fn in_blocks(&self, chrom: Chrom, pos: u32) -> bool {
+        let i = self.blocks.partition_point(|b| (b.0, b.1) <= (chrom, pos));
+        i > 0 && self.blocks[i - 1].0 == chrom && self.blocks[i - 1].2 >= pos
     }
 
     /// A listed record that starts before `pos` and whose reference reaches it (a deletion,

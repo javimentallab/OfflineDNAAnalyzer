@@ -231,6 +231,37 @@ fn sex_from_x_and_y() {
     assert_eq!((g.listing, g.sex), (crate::Listing::VariantsOnly, Sex::Female));
 }
 
+/// The differences of a whole genome: its reference stretches say the same as the rule of the
+/// neighbours, and keep saying it once deduced records are added (an imputed genome).
+#[test]
+fn whole_genome_reference_stretches() {
+    let mut vcf = String::from("##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS\n");
+    for (p, r) in [(1_000, "A"), (30_000, "ACGT"), (200_000, "A"), (210_000, "A")] {
+        vcf.push_str(&format!("1\t{p}\t.\t{r}\tG\t50\tPASS\t.\tGT\t0/1\n"));
+    }
+    let mut g = genome(&vcf);
+    g.listing = crate::Listing::WholeGenome;
+    let c = Chrom::autosome(1).unwrap();
+    let st = g.reference_stretches();
+    assert_eq!(st, vec![(c, 1_001, 29_999), (c, 200_001, 209_999)]);
+    let probe = [500, 1_000, 1_001, 20_000, 30_002, 30_005, 80_000, 80_001, 150_000, 170_000, 205_000, 250_000];
+    let rule: Vec<bool> = probe.iter().map(|&p| g.absent_is_reference(c, p)).collect();
+    let inside = |p: u32| st.iter().any(|s| s.1 <= p && p <= s.2);
+    assert_eq!(rule, probe.iter().map(|&p| inside(p) && g.at(c, p).is_empty()).collect::<Vec<_>>());
+    // Deduced records between them (40 kb apart, far from the read ones) do not make new
+    // stretches.
+    let mut vars = g.variants.clone();
+    for p in [100_000, 140_000] {
+        vars.push(Variant { chrom: c, pos: p, rsid: None, reference: Some("A".into()), genotype: Genotype::Diploid(Allele::A, Allele::G), imputed: Some(0.9) });
+    }
+    let mut imp = Genome::from_variants(g.format, g.build, g.sex, vars);
+    imp.copy_listing(&g);
+    imp.listing = crate::Listing::WholeGenome;
+    imp.use_reference_stretches(st.clone());
+    assert!(!imp.absent_is_reference(c, 120_000));
+    assert!(imp.absent_is_reference(c, 20_000));
+}
+
 #[test]
 fn summary_counts_only_what_was_read() {
     let g = genome(T23);

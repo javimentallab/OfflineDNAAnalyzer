@@ -208,18 +208,75 @@ pub fn impute(
     });
     let mut stats = Stats::default();
     let mut variants = placed;
+    // A whole genome in VCF, or a gVCF, says where it has the reference: nothing is deduced
+    // there (it would take the place of what the file says).
+    let assumed = dna_db::assumed::AssumedReference::new(g, store);
     for r in results {
         let (vars, st) = r?;
         stats.typed_used += st.typed_used;
         stats.imputed += st.imputed;
         stats.imputed_carrying += st.imputed_carrying;
         stats.chromosomes += 1;
-        variants.extend(vars);
+        for v in vars {
+            if assumed.as_ref().is_some_and(|a| a.is_reference(v.chrom.index(), v.pos)) {
+                stats.imputed = stats.imputed.saturating_sub(1);
+                stats.imputed_carrying = stats.imputed_carrying.saturating_sub(u64::from(!v.is_deduced_reference()));
+                continue;
+            }
+            variants.push(v);
+        }
     }
     let mut out = Genome::from_variants(g.format, Build::GRCh37, g.sex, variants);
-    // A VCF that listed only the differences still does for the positions it read.
+    // A VCF that listed only the differences still does for the positions it read; where it
+    // has the reference, on GRCh37 now, without counting the deduced records as read.
     out.copy_listing(g);
+    if g.assumes_reference() {
+        let stretches = g.reference_stretches();
+        let stretches = match (g.build, reference_chain(g, store)) {
+            (Build::GRCh37, _) => stretches,
+            (_, Some(l)) => {
+                let mut out = Vec::new();
+                for (c, s, e) in stretches {
+                    lift_stretch(&|c, p| l.map(c, p), c, s, e, &mut out);
+                }
+                out
+            }
+            (_, None) => Vec::new(),
+        };
+        out.use_reference_stretches(stretches);
+    }
     Ok((out, stats))
+}
+
+/// The chain from the file's build to GRCh37.
+fn reference_chain(g: &Genome, store: &Store) -> Option<dna_db::liftover::Liftover> {
+    let id = match g.build {
+        Build::GRCh36 => "liftover_grch36",
+        Build::GRCh38 => "liftover_grch38",
+        _ => return None,
+    };
+    dna_db::liftover::Liftover::load(&store.open(id).ok().flatten()?).ok()
+}
+
+/// A stretch moved with a chain (`map`): whole when both ends land on the same chromosome
+/// at the same distance (one block of the chain), otherwise split in two; pieces under 64
+/// bases that do not move whole are left out.
+fn lift_stretch(map: &dyn Fn(u8, u32) -> Option<(u8, u32)>, c: Chrom, s: u32, e: u32, out: &mut Vec<(Chrom, u32, u32)>) {
+    if let (Some((ca, pa)), Some((cb, pb))) = (map(c.index(), s), map(c.index(), e))
+        && ca == c.index()
+        && cb == ca
+        && pb >= pa
+        && pb - pa == e - s
+    {
+        out.push((c, pa, pb));
+        return;
+    }
+    if e - s < 64 {
+        return;
+    }
+    let m = s + (e - s) / 2;
+    lift_stretch(map, c, s, m, out);
+    lift_stretch(map, c, m + 1, e, out);
 }
 
 fn impute_chromosome(
@@ -446,6 +503,33 @@ fn forward_backward(hm: &[Vec<u8>], win: &[(usize, u8)], positions: &[u32], k: u
         normalise(&mut beta);
     }
     out
+}
+
+#[cfg(test)]
+mod lift_tests {
+    use super::*;
+
+    /// A stretch across two blocks of a chain (100 more from 10.000 on) moves in pieces; the
+    /// short piece that falls in no block is left out.
+    #[test]
+    fn stretches_move_in_pieces() {
+        let map = |c: u8, p: u32| -> Option<(u8, u32)> {
+            match p {
+                0..=9_999 => Some((c, p + 50)),
+                10_000..=10_031 => None,
+                _ => Some((c, p + 150)),
+            }
+        };
+        let c = Chrom::autosome(1).unwrap();
+        let mut out = vec![];
+        lift_stretch(&map, c, 1_000, 5_000, &mut out);
+        assert_eq!(out, vec![(c, 1_050, 5_050)]);
+        out.clear();
+        lift_stretch(&map, c, 9_000, 11_000, &mut out);
+        let covered: u32 = out.iter().map(|x| x.2 - x.1 + 1).sum();
+        assert!(out.iter().all(|x| map(1, x.1 - 50).is_some() || x.1 >= 10_182), "{out:?}");
+        assert!(covered > 1_800 && covered < 2_001, "{out:?}");
+    }
 }
 
 #[cfg(test)]
