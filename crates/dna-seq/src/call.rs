@@ -151,7 +151,9 @@ impl Evidence {
     }
 
     /// Mitochondria: one base, or two when the second reaches `mt_mixture` of the reads
-    /// (heteroplasmy, shown as a mixture and not used to classify).
+    /// (heteroplasmy, shown as a mixture and not used to classify). A second base under
+    /// `mt_mixture` (a low heteroplasmy, 10-20 % of the reads) leaves the main one, as the
+    /// haplogroup tools read it: the haploid call of the X and Y would leave it unread.
     pub fn call_mt(&self, o: &CallOptions) -> Genotype {
         let d = self.depth();
         if d < o.min_depth as u32 {
@@ -165,7 +167,10 @@ impl Evidence {
             let (x, y) = if a < b { (a, b) } else { (b, a) };
             return Genotype::Diploid(allele(x), allele(y));
         }
-        self.call_haploid(o)
+        match self.call_haploid(o) {
+            Genotype::NoCall if minor < o.mt_mixture && self.counts[a as usize] as f64 >= (1.0 - o.mt_mixture) * d as f64 => Genotype::Haploid(allele(a)),
+            g => g,
+        }
     }
 }
 
@@ -263,5 +268,9 @@ mod tests {
         let mut mostly = vec![(b'A', 30); 95];
         mostly.extend([(b'G', 30); 5]);
         assert_eq!(ev(&mostly).call_mt(&o), Genotype::Haploid(Allele::A));
+        // A low heteroplasmy (15 %): the main base, not unread.
+        let mut low = vec![(b'A', 30); 85];
+        low.extend([(b'G', 30); 15]);
+        assert_eq!(ev(&low).call_mt(&o), Genotype::Haploid(Allele::A));
     }
 }
