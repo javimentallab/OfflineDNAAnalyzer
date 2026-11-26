@@ -8,7 +8,30 @@ Se mide, no se cambia nada del análisis. Cada persona se aparta de todas las re
 inflado: la persona se parece a sí misma). Las tablas completas, con los recuentos, se rehacen con el resumen del final («Cómo repetirlo»);
 los resultados crudos (una línea JSON por caso) están en `testdata/public/testbench/accuracy/` (fuera del git).
 
-{{RESUMEN}}
+## Resumen: cuando sale Fiable, acierta…
+
+- **Ascendencia** (78 personas de las 26 poblaciones de 1000 Genomes, apartadas de todas las referencias, con un chip de 23andMe):
+  - el país más grande de la AADR Human Origins (la pestaña que se abre primero): **100 de cada 100** Fiables (38/38); Con dudas, 67;
+  - el del Estonian Biocentre: **87 de cada 100** (falla con Bangladés, Pakistán y Sri Lanka, que salen India);
+  - el componente de 1000 Genomes: **98 de cada 100**; en HGDP y SGDP el componente es siempre de su continente;
+  - la región del mundo o el continente que suma más: **siempre** (60 de 60);
+  - la población más parecida es la suya 98 de cada 100 en 1000 Genomes y 85-88 en las bases por países (si no, una vecina).
+- **Poblaciones antiguas**:
+  - grupo antiguo más cercano (481 personas antiguas apartadas): el suyo **1 de cada 4**; de su misma región **7 de cada 10**; el nivel
+    Fiable dice la calidad del genoma del grupo, no la cercanía;
+  - modelo de Europa en 1000 Genomes: el orden y los valores de la estepa son los de Haak et al. 2015 y Mathieson et al. 2015 (CEU 50 %,
+    GBR 51 %, IBS 33 %, TSI 37 %, FIN 55 %);
+  - pueblos de la historia (119 personas antiguas de 119 pueblos y épocas, apartadas): con la mezcla de su época Fiable, el pueblo con más
+    parte es el suyo **68 de cada 100** en su zona y **63** en el mundo; con la de todas las épocas, 58 y 62. Para la gente de hoy, el
+    pueblo principal cambia entre el chip y el genoma entero 1 de cada 4 veces.
+- **Neandertal y denisovano**: valores del orden de lo publicado (neandertal 1,6-2,0 % fuera de África con todas las posiciones, dentro de
+  Prüfer et al. 2017; África casi cero) y el orden Asia oriental > Europa con el genoma entero; **con un chip ese orden se pierde**
+  (Europa sube un 15-20 %).
+- **Haplogrupos**: Y Fiable con chip **en la línea verdadera siempre** (0 de 252 en otra rama; exacto el 50 %, más general el 37 %); mt
+  Fiable con chip en la línea verdadera **94 de cada 100** (exacto 38, rama vecina equivocada 6); Y antiguo, 95-97 de cada 100.
+- **Formatos**: dan lo mismo (VCF GRCh38: diferencias de centésimas; FamilyTreeDNA: sin Y ni mt).
+- Encontrado: Chukotka sale en «Europa del Este» por la tabla de regiones; `analyse_excluding` no aparta a la persona de la lista de
+  cercanos (ver «Cosas encontradas»).
 
 ## Cómo se ha medido
 
@@ -45,7 +68,7 @@ población (26). Con los formatos, las 12 del banco.
 - Estonian Biocentre: el programa lo analiza junto con la AADR Human Origins; la persona sale de las dos.
 - HGDP y SGDP no tienen personas de 1000 Genomes.
 
-Es la misma forma de apartar de la calibración de 2025 (`docs/ancestry-calibration.md`), salvo que allí 1000 Genomes no probaba a los
+Es la misma forma de apartar de la calibración del 21 y el 25-nov (`docs/ancestry-calibration.md`), salvo que allí 1000 Genomes no probaba a los
 latinoamericanos.
 
 **Verdad.** La población de la persona; el país de sus antepasados (GBR Reino Unido, IBS España, TSI Italia, FIN Finlandia, YRI y ESN
@@ -96,7 +119,8 @@ aciertos no cambian de forma apreciable: lo que decide es la parte del component
 
 Formatos: los cinco formatos de chip y el VCF GRCh37 dan exactamente las mismas posiciones y genotipos que el 23andMe (911.234 posiciones
 autosómicas leídas, ninguna distinta) y, por tanto, el mismo resultado. El VCF GRCh38 pierde unas 1.030 posiciones al volver a GRCh37
-(0,1 %) y gana 4; {{FORMATOS_ANC}}
+(0,1 %) y gana 4; en las 12 personas y las 5 referencias, el país o componente más grande y la población más parecida son los mismos que
+con el 23andMe (60 de 60) y las partes cambian como mucho 0,8 puntos.
 
 ### Errores más frecuentes
 
@@ -129,8 +153,8 @@ autosómicas leídas, ninguna distinta) y, por tanto, el mismo resultado. El VCF
 personas: hasta 4 de cada combinación de periodo y región del mundo (125 combinaciones), de grupos distintos cuando se puede.
 
 **Cómo.** Como el apartado: la persona se sitúa entre los componentes principales de la AADR con sus propias posiciones (todas, o solo las
-del chip: mediana de 670.936 y 348.483 posiciones; de ellas, 570.704 y 324.789 con peso en los componentes), y se ordenan los grupos por la distancia al centro de cada uno (pesado por la raíz de
-las posiciones de su gente). La persona se quita de la lista de personas y del centro de su grupo. Esto se calcula en el banco
+del chip: mediana de 670.936 y 348.483 posiciones; de ellas, 570.704 y 324.789 con peso en los componentes), y se ordenan los
+grupos por la distancia al centro de cada uno (pesado por la raíz de las posiciones de su gente). La persona se quita de la lista de personas y del centro de su grupo. Esto se calcula en el banco
 (`accuracy/ancient.rs`) con las mismas fórmulas, porque `analyse_excluding` aparta a la persona de los modelos y los pueblos, pero la
 deja en la lista de personas (a distancia cero de sí misma) y dentro del centro de su grupo (ver «Cosas encontradas»). Los componentes
 principales se calcularon al instalar la AADR con todas las personas: eso no se puede rehacer sin ella.
@@ -163,13 +187,45 @@ veces y es de su misma región 7 de cada 10. El nivel Fiable no habla de la cerc
 
 ### 2.2 Modelos publicados (personas de 1000 Genomes)
 
-{{MODELOS}}
+**Quién.** 41 personas de 1000 Genomes sin parientes: 4 de CEU, GBR, IBS, TSI y FIN y 1 de cada una de las otras 21 poblaciones. Las
+2.548 personas de 1000 Genomes están en la AADR con su genoma entero (unas 1.087.000 posiciones), así que se prueban con sus propios
+genotipos de la AADR (completo) y solo con las del chip (unas 597.500), y se apartan de todos los grupos con `analyse_excluding` (importa:
+el modelo de América usa a CEU y YRI como fuentes).
+
+**Modelo de Europa** (Haak et al. 2015: cazadores-recolectores occidentales, agricultores de Anatolia y estepa), media de las cuatro
+personas de cada población, frente a lo publicado:
+
+| Población | WHG | Agricultores | Estepa | Fiables (de 4) | Mathieson et al. 2015 (HG / EF / estepa) | Haak et al. 2015, fig. S9.25c (WHG / EN / Yamnaya) |
+|---|---|---|---|---|---|---|
+| CEU | 11 % | 39 % | 50 % | 4 | 20 / 26 / 55 % | — |
+| GBR | 10 % | 39 % | 51 % | 4 | 36 / 23 / 41 % | ingleses: 14 / 45 / 42 % |
+| IBS | 9 % | 58 % | 33 % | 2 | 0 / 69 / 31 % | españoles: 0 / 78 / 22 % |
+| TSI | 2 % | 62 % | 37 % | 0 | 0 / 64 / 36 % | toscanos: 0 / 73 / 27 % |
+| FIN | 13 % | 32 % | 55 % | 1 | no encaja (no lo dan) | fineses: 32 / 0 / 68 % (encaja mal; con nganasan, 8 / 32 / 50 %) |
+
+Con todas las posiciones; con el chip, las medias cambian como mucho un punto (y Fiables: los mismos, salvo un TSI más). Fuentes: Mathieson
+et al. 2015 (*Nature* 528:499, Métodos: las proporciones de CEU, GBR, IBS y TSI que usan para su búsqueda de selección; sin FIN porque «no
+encaja bien en este modelo»); Haak et al. 2015 (*Nature* 522:207, información suplementaria 9, figuras S9.25c y S9.26c, valores impresos en
+la figura, sin error típico).
+
+- **Estepa**: el orden es el publicado (fineses y noroeste de Europa por encima del 50 %, Iberia e Italia hacia un tercio) y los valores
+  caen entre los de los dos artículos, o cerca: CEU 50 % (Mathieson 55 %), IBS 33 % (31 y 22 %), TSI 37 % (36 y 27 %). Los británicos
+  salen algo más esteparios (51 % frente a 41-42 %).
+- **Cazadores y agricultores**: los artículos no se ponen de acuerdo entre ellos (el reparto entre WHG y agricultores depende de qué grupos
+  antiguos se usen); el programa da menos WHG que los dos en el noroeste de Europa (10-11 % frente a 14-36 %).
+- **Encaje**: Fiable en los 8 del noroeste de Europa, en 2 de 4 españoles, en ninguno de los toscanos y en 1 de 4 fineses (que tampoco
+  encajan en los artículos sin una cuarta fuente siberiana).
+
+**El modelo publicado de su región**, en las 37 personas que tienen uno (las 4 de África occidental no tienen): Fiable en 21 y Con dudas en
+7 con todas las posiciones (21 y 8 con el chip). El de América no es para ASW ni ACB (el propio apartado lo dice). Ejemplos: CHB, Yellow
+River 91 % + Liangdao 9 % (Fiable); GIH, AASI 34 % + Indus Periphery 49 % + estepa 16 % (Con dudas); PEL, Caribe 79 % + CEU 21 % (Con
+dudas). El modelo mundial de fuentes antiguas encaja (Fiable) en 21 de 41 con todas las posiciones y en 26 con el chip; la segunda tanda
+(fuentes de la Edad del Hierro y época romana) hizo falta en 13 y 10.
 
 ### 2.3 Pueblos de la historia, de todas las épocas y por épocas
 
 **Quién.** De cada pueblo de cada época con al menos 6 personas útiles (para que, apartada una, queden las 5 que pide el programa), una
-persona al azar: 119 personas antiguas de 119 pueblos-época. Cada una con todas sus posiciones de la
-AADR (mediana 596.070, de 5.850 a 1.134.853) y solo con las del chip (mediana 311.745, de 3.138 a 603.496: casi todos los genomas
+persona al azar: 119 personas antiguas de 119 pueblos-época. Cada una con todas sus posiciones de la AADR (mediana 596.070, de 5.850 a 1.134.853) y solo con las del chip (mediana 311.745, de 3.138 a 603.496: casi todos los genomas
 antiguos leen menos posiciones que un chip, y el chip solo lee la mitad de las suyas).
 
 **Cómo.** `dna_ancient::leave_out::peoples_excluding`: el recuento y los ajustes del apartado (`count`, `fit_peoples`, la parte de pueblos
@@ -207,11 +263,81 @@ de Europa central → íberos, anatolios → persas. Cuando falla, su pueblo sig
 mezcla de todas las épocas acierta menos (55-60 de cada 100), porque compiten pueblos de épocas distintas del mismo sitio. Con el chip
 sale lo mismo que con todas las posiciones.
 
-{{PUEBLOS_KG}}
+**Gente de hoy (las 41 de 1000 Genomes de 2.2).** No hay verdad para ella; lo que se mide es si el resultado se mantiene al leer solo las
+posiciones del chip.
+
+| Mezcla mundial | Misma mayor parte, chip y completo | Mismo nivel | Diferencia media de las partes |
+|---|---|---|---|
+| Todas las épocas | 76 % (31/41) | 88 % | 27 puntos |
+| Edad del Hierro | 71 % | 78 % | 29 puntos |
+| Época romana | 78 % | 90 % | 21 puntos |
+| Antigüedad tardía | 66 % | 95 % | 34 puntos |
+| Edad Media | 85 % | 90 % | 19 puntos |
+
+(Diferencia de las partes: la mitad de la suma de las diferencias de todos los pueblos; 100 sería una mezcla sin ningún pueblo en común.)
+Una de cada cuatro veces cambia el pueblo principal y las partes se mueven 20-35 puntos: son pueblos muy parecidos que se reparten la parte.
+De las cuatro personas de cada población europea, el pueblo principal tampoco coincide entre ellas: con todas las posiciones, los GBR salen
+en la Edad Media vikingos (2), anglosajones o francos, y en época romana galos (2), britanos o frisones; los IBS, hispanorromanos en la Edad
+Media (3 de 4) pero galos en la Edad del Hierro (3 de 4); los TSI, romanos en época romana y en la Antigüedad tardía; los FIN, Tarand en la
+Antigüedad tardía (4 de 4). Niveles de las mezclas por época: Fiable 58 % (95 de 164), Con dudas 12 %, Poco fiable 30 %.
 
 ## 3. Neandertal y denisovano
 
-{{ARCAICO}}
+**Quién.** Las mismas 78 personas de Ascendencia (3 por población) con las posiciones del chip, y la primera de cada población (26) con
+todas las posiciones de Sprime que tiene el panel. Pasadas por el apartado tal cual (`dna_archaic::analyse`).
+
+**No se puede apartar a la persona**: Sprime (Browning et al. 2018, *Cell* 173:53) se calculó con estos mismos genomas de 1000 Genomes, y
+la corrección del apartado por las posiciones leídas sale de la gente no africana del panel (una persona entre unas 1.500: no cambia nada
+apreciable). Por eso aquí no hay «acierto» persona a persona, sino promedios por población frente a lo publicado.
+
+**Posiciones de Sprime leídas** (neandertal): 7.601 con el chip, 375.832 con todas.
+
+| Población | n | Neandertal chip | Neandertal completo | Sankararaman 2014 | Denisovano chip | Denisovano completo |
+|---|---|---|---|---|---|---|
+| Europa (media) | 15 | 1,92 % | 1,63 % | 1,07-1,20 % | 0,18 % | 0,11 % |
+| Asia oriental (media) | 15 | 1,91 % | 1,99 % | 1,37-1,40 % | 0,26 % | 0,31 % |
+| Asia del Sur (media) | 15 | 1,56 % | 1,74 % | — | 0,14 % | 0,21 % |
+| América (media) | 12 | 1,78 % | 1,69 % | 1,05-1,22 % | 0,20 % | 0,20 % |
+| África (media, con ACB y ASW) | 21 | 0,12 % | 0,11 % | LWK 0,08 %, ASW 0,34 % | 0,01 % | 0,02 % |
+| IBS / TSI / CEU / GBR / FIN | 3 c. u. | 1,84 / 1,85 / 2,02 / 1,98 / 1,93 % | 1,69 / 1,61 / 1,66 / 1,65 / 1,56 % | 1,07 / 1,11 / 1,17 / 1,15 / 1,20 % | | |
+| CHB / CHS / JPT | 3 c. u. | 1,94 / 1,99 / 1,90 % | 1,98 / 2,25 / 1,91 % | 1,40 / 1,37 / 1,38 % | | |
+| YRI / LWK / ESN / GWD / MSL | 3 c. u. | 0,01-0,09 % | 0,02-0,10 % | LWK 0,08 % | | |
+
+(Tabla con todas las poblaciones en `accuracy/resumen.md`.)
+
+Lo publicado:
+
+- Sankararaman et al. 2014 (*Nature* 507:354, tabla 1): neandertal 1,07-1,20 % en las cinco europeas, 1,37-1,40 % en CHB, CHS y JPT,
+  1,05-1,22 % en las americanas, 0,08 % en LWK y 0,34 % en ASW; Asia oriental 1,38 % y Europa 1,15 % de media.
+- Prüfer et al. 2017 (*Science* 358:655), con el genoma de Vindija: 1,8-2,6 % fuera de África y Oceanía (Asia oriental 2,3-2,6 %, oeste de
+  Eurasia 1,8-2,4 %).
+- Sankararaman et al. 2016 (*Curr. Biol.* 26:1241, tabla 1): denisovano 0,02 % en el oeste de Eurasia, 0,06 % en Asia del Sur y oriental,
+  0,05 % en América, 0,85 % en Oceanía (papúes 1,12 %).
+- Vernot et al. 2016 (*Science* 352:235): secuencia arcaica por persona de 65 Mb en Asia oriental, 55 Mb en Asia del Sur y 51 Mb en
+  Europa; casi nada en África.
+
+**Comparación.**
+
+- **Valores**: los del programa (1,6-2,0 % fuera de África con todas las posiciones) quedan por encima de Sankararaman 2014 y dentro del
+  intervalo de Prüfer 2017, que es la estimación más reciente. África sale casi a cero (0,01-0,10 %), como en lo publicado, y los
+  afroamericanos y afrocaribeños, con su parte europea, en 0,2-0,3 % (Sankararaman 2014: ASW 0,34 %).
+- **Orden** con todas las posiciones: Asia oriental (1,99 %) > Asia del Sur (1,74 %) ≈ América (1,69 %) > Europa (1,63 %) > África,
+  como en lo publicado (Asia oriental un 20 % por encima de Europa; Sankararaman 2014, un 20 %).
+- **Con el chip el orden se pierde**: Europa 1,92 % ≈ Asia oriental 1,91 % > Asia del Sur 1,56 %. El chip solo lee unas 7.600 posiciones
+  de Sprime y la corrección por las posiciones leídas es un solo factor para todos (×0,49, de toda la gente no africana del panel): sube a
+  los europeos un 15-20 % sobre su valor completo y baja a los del sur de Asia un 5-17 %. Para Asia oriental y América el chip da casi lo
+  mismo que todas las posiciones.
+- **Denisovano**: el orden (Asia oriental y del Sur por encima de Europa, África a cero) es el publicado, pero los valores son de 2 a 5
+  veces los de Sankararaman 2016 (0,11-0,31 % frente a 0,02-0,06 %), y con el chip el orden entre Asia del Sur y Europa se invierte. 1000
+  Genomes no tiene oceánicos: la ascendencia denisovana alta de Oceanía no se ha podido medir.
+
+**Niveles** (chip): neandertal Fiable en las 57 personas no africanas y en 1 africana, Con dudas en 14 africanas y Poco fiable en 6; con
+todas las posiciones, Fiable en las 19 no africanas y Con dudas en las 7 africanas. Denisovano: nunca Fiable (Con dudas 26 y Poco fiable
+52 con el chip).
+
+**Qué quiere decir.** El porcentaje de neandertal Fiable es del orden correcto (1,4-2,2 % fuera de África) y separa bien África del resto,
+pero con un chip no sirve para comparar regiones: un europeo y un asiático oriental salen igual, y un europeo sale algo más alto de lo que
+daría su genoma entero. El denisovano es solo orientativo (el propio apartado lo deja en Con dudas o Poco fiable).
 
 ## 4. Haplogrupos
 
@@ -231,8 +357,8 @@ publicado.
 El apartado compara tu haplogrupo con los de 1000 Genomes y la AADR, pero no los usa para decidirlo: no hace falta apartar a nadie.
 
 **Posiciones.** Y de 1000 Genomes: las del Y del 23andMe que tiene el VCF del Y de la fase 3 (como `prepare`; mediana de 804
-marcadores del árbol leídos) o todo el VCF (mediana de 36.839 marcadores del árbol). mt: las 2.578 del chip (782 del árbol). Y antiguo: sus posiciones del Y de la AADR (todas,
-mediana de 11.951) o solo las del chip (mediana de 397).
+marcadores del árbol leídos) o todo el VCF (mediana de 36.839). mt: las 2.578 del chip (782 del árbol). Y antiguo: sus posiciones del Y
+de la AADR (todas, mediana de 11.951) o solo las del chip (mediana de 397).
 
 **Acierto**, en el árbol: **exacto**; **más concreto** (una rama por debajo de la verdad: el programa baja más que la llamada publicada,
 que con YFull suele ser lo esperable, pero no se puede comprobar); **antepasado** (correcto pero menos concreto); **otra rama** (error).
@@ -243,28 +369,74 @@ que con YFull suele ser lo esperable, pero no se puede comprobar); **antepasado*
 | Y 1000 Genomes, todo el VCF | Fiable (todos) | 52 | 4 % | 96 % | 0 % | **0 %** |
 | mt 1000 Genomes, chip | Fiable | 482 | 38 % | 2 % | 54 % | **6 %** |
 | mt 1000 Genomes, chip | Con dudas | 38 | 11 % | 5 % | 84 % | 0 % |
-{{HAPLO_AADR}}
+| Y antiguo AADR, chip | Fiable | 158 | 16 % | 6 % | 75 % | **3 %** |
+| Y antiguo AADR, chip | Con dudas / Poco fiable | 12 / 5 | 1 de 17 | 0 | 16 de 17 | 0 |
+| Y antiguo AADR, todas sus posiciones | Fiable | 174 | 33 % | 29 % | 33 % | **5 %** |
 
-(En el Y de 1000 Genomes, 2 hombres sin rama de YFull para comparar.) Antepasado correcto, niveles por encima de la verdad: Y chip, 30 de
-los 95 a 6 o más niveles (por ejemplo, R-L657 y R-Y7 que se quedan en R-M417, 11 hombres); mt chip, 150 de 291 a 1-2 niveles.
+(En el Y de 1000 Genomes, 2 hombres sin rama de YFull para comparar. De los 200 antiguos, 25 tienen un haplogrupo de la AADR que no se
+encuentra en YFull y no cuentan, y 5 no tienen resultado con el chip por leer demasiado pocas posiciones.)
+
+Antepasado correcto, niveles por encima de la verdad: Y chip, 30 de los 95 a 6 o más niveles (por ejemplo, R-L657 y R-Y7 que se quedan en R-M417, 11 hombres); mt chip, 150 de 291 a 1-2 niveles.
 
 **Errores del mt** (6 % de los Fiables): una rama hermana o prima elegida con muchos marcadores a favor y casi ninguno en contra en las
 posiciones del chip (D1 → D4j3, M35 → C1d1c1, T2b → T2e1a1a, U3a1a → U4a2a, HV15 → HV4a2a, C7a1 → C7b, C1c3 → C1d1a). Se comprobó que no
 vienen de la corrección de hebra ni de la numeración Yoruba (`dna-testbench accuracy haplo mt-check …`: las mismas llamadas sin darles la
 vuelta dan lo mismo): son marcadores que el chip lee de la rama equivocada (recurrentes) y que le faltan de la buena.
 
+**Errores del Y antiguo.** Con el chip (unas 400 posiciones del Y) casi todo se queda en un antepasado (68 de 134 a 6 o más niveles: la
+letra y poco más). Los 5 de otra rama con el chip y los 8 con todas las posiciones son casi todos Fiables con muchos marcadores a favor
+(un sajón de Inglaterra R-S16185 sale I-Z58 con 555 a favor y 4 en contra; un vikingo I-Y14999 sale I-A6625 con 41 a favor y ninguno en
+contra; un Yamnaya de Moldavia J-L283 sale I-M423 con solo 120 posiciones del chip). Con tantos marcadores a favor puede que el error sea
+de la llamada de la AADR y no del apartado; con estos datos no se puede saber.
+
 **Qué quiere decir.**
 
-- **Y**: con un chip, el haplogrupo Fiable está en tu línea verdadera en todos los hombres medidos (0 de 254 en otra rama); la mitad de las
+- **Y**: con un chip, el haplogrupo Fiable está en tu línea verdadera en todos los hombres medidos (0 de 252 en otra rama); la mitad de las
   veces es exactamente el publicado y un tercio se queda más arriba. Con el Y entero (secuenciación) baja más que el estudio.
 - **mt**: con un chip, el Fiable está en tu línea 94 de cada 100 veces, pero solo 38 de cada 100 es la rama exacta (más de la mitad se
   queda 1-3 niveles por encima); 6 de cada 100 es una rama vecina equivocada.
+- **Y antiguo** (datos con daño y lecturas sueltas): en la línea verdadera 97 de cada 100 con el chip y 95 con todas las posiciones; con el
+  chip, casi siempre solo la parte alta del árbol.
 
-{{FORMATOS}}
+## Formatos de fichero (Haplogrupos, Neandertal, Poblaciones antiguas)
+
+Las 12 personas del banco, con cada fichero pasado por el apartado (`dna-testbench run`); Poblaciones antiguas, solo con 23andMe,
+AncestryDNA y VCF GRCh38 (es el más lento y los demás formatos dan las mismas posiciones). Personas con el mismo resultado que con el
+23andMe:
+
+| Formato | Y | mt | Neandertal | Denisovano | Estepa (modelo de Europa) | Pueblo principal (todas las épocas y cada época) |
+|---|---|---|---|---|---|---|
+| AncestryDNA | 12/12 | 12/12 | 12/12 | 12/12 | 12/12 | 12/12 en las cinco |
+| MyHeritage, LivingDNA, VCF GRCh37 | 12/12 | 12/12 | 12/12 | 12/12 | — | — |
+| FamilyTreeDNA | sin datos (no trae Y) | sin datos (no trae mt) | 12/12 | 12/12 | — | — |
+| VCF GRCh38 | 12/12 | 12/12 | 9/12 (±0,01 puntos) | 12/12 | 7/12 (±1 punto) | 12/12 en las cinco |
+
+El formato no cambia nada que se note: el VCF GRCh38 solo mueve en una centésima el neandertal y en un punto la estepa por las posiciones
+que se pierden al volver a GRCh37. FamilyTreeDNA (Family Finder) no tiene Y ni mitocondria, y el apartado lo dice («sin datos»).
 
 ## Cosas encontradas
 
-{{BUGS}}
+No se ha cambiado nada del análisis. Lo encontrado:
+
+1. **Chukotka sale en «Europa del Este»** (error). En `crates/dna-core/data/world_regions.tsv`, la regla `country Russia east_europe
+   lon<=60` también la cumplen las longitudes negativas del este de Chukotka (más allá del meridiano 180). Caso: la gente del Antiguo Mar de
+   Bering (`Russia_Chukotka_OldBeringSea`, `Russia_IA_OldBeringSea`…, lat. 66,1, lon. −170,5) queda en la región `east_europe` en vez de
+   `siberia_mongolia`: `dna_core::world::world_region_of("Russia", Some(66.12), Some(-170.46))` da `east_europe`. Afecta a la región de esos
+   grupos en Poblaciones antiguas (y a su zona en los pueblos de la historia: su pueblo no es candidato de «Europa del Este») y a quien use
+   la misma tabla. Arreglo posible: `lon>=19 lon<=60` en esa línea.
+2. **`analyse_excluding` no aparta del todo** (solo herramientas de desarrollo; no afecta a quien usa el programa). Saca a la persona de los
+   modelos, el modelo mundial y los pueblos, pero no de la lista de personas más cercanas (sale la primera, a distancia cero de sí misma) ni
+   del centro de su grupo (`lib.rs`, bucle sobre `aadr.samples` sin mirar `exclude`). Por eso esta medida calcula los grupos cercanos
+   aparte. Las pruebas de `tests_world.rs` que miran la lista de cercanos con personas de la AADR la verían inflada.
+3. **La zona de los pueblos es la del lugar del hallazgo** (no es un error de código, pero da fallos seguros): ávaros, hunos, sármatas y
+   húngaros hallados en Hungría caen en «Europa central y occidental», que no los tiene de candidatos; los sakas de Xinjiang, en «Asia
+   oriental». En la mezcla de su zona su pueblo no puede salir (6-8 % de los casos).
+4. **Neandertal con chip**: la corrección por las posiciones leídas es un solo factor para todas las poblaciones y borra la diferencia entre
+   Europa y Asia oriental (sección 3).
+5. **Fiable que falla**, para revisar los umbrales: país del Estonian Biocentre en el sur de Asia (5 de 39 Fiables fallan, India al 50-56
+   %); mt con chip (6 % de los Fiables en una rama vecina, con 8-11 marcadores a favor y 0-1 en contra); Y antiguo (3-5 %, sección 4).
+6. En la propia herramienta: `ancient peoples --two-from` no hace nada con 30, porque cada pueblo usa como mucho 20 personas
+   (`MAX_PER_PEOPLE`); se dejó una persona por pueblo y época.
 
 ## Lo que no dice
 
@@ -276,9 +448,12 @@ vuelta dan lo mismo): son marcadores que el chip lee de la rama equivocada (recu
 
 ## Tiempo y descargas
 
-Unas 2 horas de cálculo en total, varias medidas a la vez en el mismo equipo (lo que más pesa es la lectura del disco de las bases):
-Ascendencia 51 min (unos 25 s por persona), pueblos de la historia 49 min (unos 12 s por prueba), Haplogrupos de 1000 Genomes 29 min
-(28 s cada Y completo: el apartado busca en YBrowse cada posición), {{TIEMPOS}}.
+Unas 3 horas y 45 minutos de cálculo en total, repartidas en varias medidas a la vez (unas 2 horas y media de reloj en el mismo equipo; lo
+que más pesa es leer las bases del disco): Ascendencia 51 min (unos 25 s por persona y juego de posiciones) más 10 min de formatos;
+pueblos de la historia 49 min (unos 12 s por prueba); 1000 Genomes en Poblaciones antiguas 31 min (unos 22 s por análisis entero);
+Haplogrupos de 1000 Genomes 29 min (28 s cada Y completo: el apartado busca en YBrowse cada una de sus posiciones) y antiguos 17 min;
+Neandertal 16 min; grupos cercanos, unos 5 min; los 12 ficheros del banco por formato, 22 min. Cada medida por separado cabe en menos de
+una hora.
 
 Descargado (en `testdata/public/testbench/`, fuera del git): la lista de muestras y la de parientes de 1000 Genomes (menos de 1 MB), los
 VCF del Y y del mt de la fase 3 (6 MB) y unos tramos del VCF del X para los ficheros del banco (70 MB, de `prepare`). Nada más.

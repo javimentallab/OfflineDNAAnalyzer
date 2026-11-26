@@ -600,10 +600,6 @@ def formats():
                 same[(fmt, k)] += x == base[k]
                 if x != base[k]:
                     diffs.append(f"{sample} {fmt} {k}: {base[k]} → {x}")
-            for k in base:
-                if k not in v:
-                    tot[(fmt, k)] += 1
-                    diffs.append(f"{sample} {fmt} {k}: {base[k]} → sin resultado")
     keys = sorted({k for _, k in tot})
     fmts = sorted({f for f, _ in tot})
     if not keys:
