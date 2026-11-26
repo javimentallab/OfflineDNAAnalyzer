@@ -262,6 +262,9 @@ pub(crate) fn call(
         notes.push(CallNote::PhaseAmbiguous);
         reading = worse(reading, Reliability::Fair);
     }
+    if read.imputed {
+        notes.push(CallNote::Imputed);
+    }
     if pheno.is_none() || pheno.as_deref() == Some("Indeterminate") || read.imputed {
         reading = Reliability::Poor;
     }

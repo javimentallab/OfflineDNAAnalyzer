@@ -2,9 +2,11 @@
 //! recommendations for the medicines that depend on them.
 //!
 //! Each allele is defined by the variants it carries (GRCh38 positions with rsids). With
-//! unphased chip genotypes, alleles are assigned greedily (the ones explaining more
-//! variants first, at most two copies); the rest is the reference allele. The phenotype
-//! comes from the function or activity of the two alleles, through CPIC's own lookup.
+//! unphased chip genotypes, every pair of alleles the readings allow is tried (`pairs`); the
+//! one given is the greedy assignment (the alleles explaining more variants first, at most
+//! two copies; the rest is the reference allele), and the other pairs that explain the
+//! readings as well are said when they give another phenotype. The phenotype comes from the
+//! function or activity of the two alleles, through CPIC's own lookup.
 
 use crate::classic::Reliability;
 use crate::disease_refs::worse;
@@ -62,6 +64,9 @@ pub enum CallNote {
     /// The file lists only the differences and nothing says it is a whole genome (an exome,
     /// a panel): positions it does not list were not tested.
     VariantsOnly,
+    /// Some positions of the gene were deduced by imputation, not read: the call is not to be
+    /// trusted.
+    Imputed,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -454,6 +459,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
         loc_ids.dedup();
         let mut reads: HashMap<i64, Vec<u8>> = HashMap::new();
         let mut assumed = 0u32;
+        let mut imputed = false;
         // Reference base of each location and its value in the gene's reference allele.
         let mut ref_base: HashMap<i64, u8> = HashMap::new();
         let reference_values: HashMap<i64, String> = i(reference_def, "id").and_then(|d| variants_of.get(&d)).into_iter().flatten().map(|(l, va)| (*l, va.clone())).collect();
@@ -482,9 +488,10 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
                 Build::GRCh38 => reference,
                 _ => file_position(g, &loc, lift.as_ref()).and_then(|(c, p)| refs37.get(&(c.index(), p)).copied()),
             };
-            if let Some((b, _, absent)) = read_location_full(g, &loc, lift.as_ref(), &alts) {
+            if let Some((b, deduced, absent)) = read_location_full(g, &loc, lift.as_ref(), &alts) {
                 reads.insert(*lid, b);
                 assumed += u32::from(absent);
+                imputed |= deduced;
             }
         }
         let positions_total = loc_ids.len() as u32;
@@ -555,6 +562,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
                 *left.entry((*l, *b)).or_default() += 1;
             }
         }
+        let observed = left.clone();
         let mut assigned: Vec<i64> = vec![];
         for c in &candidates {
             loop {
@@ -575,11 +583,32 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
                         *left.get_mut(&(*l, *b)).unwrap() -= 1;
                     }
                 }
-                if c.repeat_unread && !notes.contains(&CallNote::RepeatNotRead) {
-                    notes.push(CallNote::RepeatNotRead);
-                }
                 assigned.push(c.id);
             }
+        }
+        let reference_id = i(reference_def, "id").unwrap_or(-1);
+        let all_pairs = pairs(&candidates, &observed, &ref_base);
+        if assigned.len() > 2 {
+            notes.push(CallNote::Ambiguous);
+            if !missing.is_empty() {
+                notes.push(CallNote::MissingPositions);
+            }
+            calls.push(GeneCall { positions_read, positions_total, missing: sorted(missing), ..empty(notes) });
+            continue;
+        }
+        // The greedy pair, unless another pair explains more of the readings.
+        let best_left = all_pairs.first().map(|p| p.2).unwrap_or(0);
+        let greedy = (assigned.first().copied(), assigned.get(1).copied());
+        let greedy_left = all_pairs.iter().find(|p| same_pair((p.0, p.1), greedy)).map(|p| p.2);
+        let chosen = match greedy_left {
+            Some(l) if l <= best_left => greedy,
+            _ => all_pairs.first().map(|p| (p.0, p.1)).unwrap_or(greedy),
+        };
+        let unexplained = all_pairs.iter().find(|p| same_pair((p.0, p.1), chosen)).map(|p| p.2).unwrap_or(0);
+        let others: Vec<(Option<i64>, Option<i64>)> = all_pairs.iter().filter(|p| p.2 == unexplained && !same_pair((p.0, p.1), chosen)).map(|p| (p.0, p.1)).collect();
+        assigned = [chosen.0, chosen.1].into_iter().flatten().collect();
+        if candidates.iter().any(|c| c.repeat_unread && assigned.contains(&c.id)) && !notes.contains(&CallNote::RepeatNotRead) {
+            notes.push(CallNote::RepeatNotRead);
         }
         // The repeat left unread does not change the phenotype (NUDT15 *2 and *3 both have no
         // function): it is said, not counted against the reading.
@@ -587,22 +616,19 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
         if !missing.is_empty() {
             notes.push(CallNote::MissingPositions);
         }
-        if assigned.len() > 2 {
-            notes.push(CallNote::Ambiguous);
-            calls.push(GeneCall { positions_read, positions_total, missing: sorted(missing), ..empty(notes) });
-            continue;
+        if unexplained > 0 {
+            notes.push(CallNote::UnexplainedVariants);
+            reading = worse(reading, Reliability::Fair);
         }
         while assigned.len() < 2 {
-            assigned.push(i(reference_def, "id").unwrap_or(-1));
+            assigned.push(reference_id);
         }
         let name_of = |id: i64| gene_defs.iter().find(|d| i(d, "id") == Some(id)).and_then(|d| s(d, "name")).unwrap_or_default();
-        let called: Vec<CalledAllele> = assigned
-            .iter()
-            .map(|id| {
-                let (function, activity) = func_of.get(id).cloned().unwrap_or_default();
-                CalledAllele { name: name_of(*id), function, activity, also: vec![], evidence: None }
-            })
-            .collect();
+        let allele_of = |id: &i64| {
+            let (function, activity) = func_of.get(id).cloned().unwrap_or_default();
+            CalledAllele { name: name_of(*id), function, activity, also: vec![], evidence: None }
+        };
+        let called: Vec<CalledAllele> = assigned.iter().map(allele_of).collect();
         let mut names: Vec<String> = called.iter().map(|a| a.name.clone()).collect();
         names.sort_by_key(|n| natural(n));
         let diplotype = Some(names.join("/"));
@@ -612,7 +638,25 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
         let phenotype = result.and_then(|r| s(r, "result"));
         let activity_score = result.and_then(|r| s(r, "activityscore")).filter(|x| x != "n/a");
         let lookup_value = if activity { activity_score.clone() } else { phenotype.clone() };
-        if phenotype.is_none() || phenotype.as_deref() == Some("Indeterminate") {
+        // The other pairs that explain the readings as well: their phenotypes, when different.
+        let mut alternatives: Vec<String> = vec![];
+        for (a, b) in &others {
+            let pair: Vec<CalledAllele> = [a.unwrap_or(reference_id), b.unwrap_or(reference_id)].iter().map(allele_of).collect();
+            if let Some(x) = phenotype_of(gene, activity, &pair, &results, &lookups).and_then(|r| s(r, "result"))
+                && Some(&x) != phenotype.as_ref()
+                && !alternatives.contains(&x)
+            {
+                alternatives.push(x);
+            }
+        }
+        if !alternatives.is_empty() {
+            notes.push(CallNote::PhaseAmbiguous);
+            reading = worse(reading, Reliability::Fair);
+        }
+        if imputed {
+            notes.push(CallNote::Imputed);
+        }
+        if phenotype.is_none() || phenotype.as_deref() == Some("Indeterminate") || imputed {
             reading = Reliability::Poor;
         }
         calls.push(GeneCall {
@@ -630,7 +674,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             positions_total,
             missing: sorted(missing),
             lookup_value,
-            alternatives: vec![],
+            alternatives,
             lookup_values: vec![],
         });
     }
@@ -768,6 +812,54 @@ struct Candidate {
     repeat_unread: bool,
 }
 
+/// The same pair of alleles in either order (`None` = the reference allele).
+fn same_pair(a: (Option<i64>, Option<i64>), b: (Option<i64>, Option<i64>)) -> bool {
+    a == b || (a.0, a.1) == (b.1, b.0)
+}
+
+/// Every pair of `candidates` (`None` = the reference allele) whose deciding variants are all
+/// in the readings (`observed`: copies of each base at each location), with the variants of
+/// the readings it leaves unexplained, fewest first. The ambiguous positions of an allele
+/// explain a variant when it is there.
+fn pairs(candidates: &[Candidate], observed: &HashMap<(i64, u8), u32>, ref_base: &HashMap<i64, u8>) -> Vec<(Option<i64>, Option<i64>, u32)> {
+    let is_variant = |l: i64, b: u8| ref_base.get(&l).is_some_and(|r| *r != b);
+    let variants: u32 = observed.iter().filter(|((l, b), _)| is_variant(*l, *b)).map(|(_, n)| *n).sum();
+    let mut out = vec![];
+    let options: Vec<Option<&Candidate>> = std::iter::once(None).chain(candidates.iter().map(Some)).collect();
+    for (x, a) in options.iter().enumerate() {
+        for b in &options[x..] {
+            let mut left = observed.clone();
+            let mut fits = true;
+            let mut explained = 0u32;
+            for c in [a, b].into_iter().flatten() {
+                for k in &c.required {
+                    match left.get_mut(k) {
+                        Some(n) if *n > 0 => {
+                            *n -= 1;
+                            explained += u32::from(is_variant(k.0, k.1));
+                        }
+                        _ => fits = false,
+                    }
+                }
+            }
+            if !fits {
+                continue;
+            }
+            for c in [a, b].into_iter().flatten() {
+                for (l, bases) in &c.either {
+                    if let Some(b) = bases.iter().find(|b| is_variant(*l, **b) && left.get(&(*l, **b)).copied().unwrap_or(0) > 0) {
+                        *left.get_mut(&(*l, *b)).unwrap() -= 1;
+                        explained += 1;
+                    }
+                }
+            }
+            out.push((a.map(|c| c.id), b.map(|c| c.id), variants.saturating_sub(explained)));
+        }
+    }
+    out.sort_by_key(|p| p.2);
+    out
+}
+
 /// CPIC's phenotype for a pair of alleles: the gene result whose lookup key is the
 /// multiset of their activity values or functions.
 fn phenotype_of<'a>(gene: &str, activity: bool, called: &[CalledAllele], results: &'a [Value], lookups: &[Value]) -> Option<&'a Value> {
@@ -878,9 +970,11 @@ mod tests {
             (6, "rs3758581", "g.94842866A>G", 94842866),
             (7, "rs746071566", "g.48037784GAGTCG[2]; g.48037784GAGTCG[4]", 48037784),
             (8, "rs116855232", "g.48045719C>T", 48045719),
+            (9, "rs1800460", "g.18138997C>T", 18138997),
+            (10, "rs1142345", "g.18130687T>C", 18130687),
         ];
         // Alleles: id, gene, name, function, reference?, values (location, value).
-        let defs: [(i64, &str, &str, &str, bool, &[(i64, &str)]); 9] = [
+        let defs: [(i64, &str, &str, &str, bool, &[(i64, &str)]); 13] = [
             (10, "CYP2C19", "*38", "Normal function", true, &[(1, "C"), (2, "A"), (3, "A"), (4, "G"), (5, "G"), (6, "A")]),
             (11, "CYP2C19", "*1", "Normal function", false, &[(6, "G")]),
             (12, "CYP2C19", "*2", "No function", false, &[(3, "R"), (4, "R"), (5, "A"), (6, "R")]),
@@ -890,6 +984,10 @@ mod tests {
             (21, "NUDT15", "*2", "No function", false, &[]),
             (22, "NUDT15", "*3", "No function", false, &[(7, "GAGTCG(3) or GAGTCG(4)"), (8, "T")]),
             (23, "NUDT15", "*6", "No function", false, &[(7, "GAGTCG(4)")]),
+            (30, "TPMT", "*1", "Normal function", true, &[(9, "C"), (10, "T")]),
+            (31, "TPMT", "*3A", "No function", false, &[(9, "T"), (10, "C")]),
+            (32, "TPMT", "*3B", "No function", false, &[(9, "T")]),
+            (33, "TPMT", "*3C", "No function", false, &[(10, "C")]),
         ];
         let mut d = vec![];
         let mut alv = vec![];
@@ -911,13 +1009,14 @@ mod tests {
             }
         }
         let sl: Vec<Value> = locs.iter().map(|(id, rs, cl, p)| json!({"id": id, "dbsnpid": rs, "chromosomelocation": cl, "position": p})).collect();
-        let gene = json!([{"symbol": "CYP2C19", "chr": "chr10", "lookupmethod": "PHENOTYPE"}, {"symbol": "NUDT15", "chr": "chr13", "lookupmethod": "PHENOTYPE"}]);
+        let gene = json!([{"symbol": "CYP2C19", "chr": "chr10", "lookupmethod": "PHENOTYPE"}, {"symbol": "NUDT15", "chr": "chr13", "lookupmethod": "PHENOTYPE"}, {"symbol": "TPMT", "chr": "chr6", "lookupmethod": "PHENOTYPE"}]);
         let mut results = vec![];
         let mut lookups = vec![];
         let mut n = 100;
         for (gene, pairs) in [
             ("CYP2C19", vec![("Normal Metabolizer", vec![("Normal function", 2)]), ("Intermediate Metabolizer", vec![("Normal function", 1), ("No function", 1)]), ("Poor Metabolizer", vec![("No function", 2)]), ("Intermediate Metabolizer", vec![("Increased function", 1), ("No function", 1)])]),
             ("NUDT15", vec![("Normal Metabolizer", vec![("Normal function", 2)]), ("Intermediate Metabolizer", vec![("Normal function", 1), ("No function", 1)])]),
+            ("TPMT", vec![("Normal Metabolizer", vec![("Normal function", 2)]), ("Intermediate Metabolizer", vec![("Normal function", 1), ("No function", 1)]), ("Poor Metabolizer", vec![("No function", 2)])]),
         ] {
             for (result, key) in pairs {
                 n += 1;
@@ -926,7 +1025,7 @@ mod tests {
                 lookups.push(json!({"phenotypeid": n, "lookupkey": key}));
             }
         }
-        let recs = json!([{"lookupkey": {"CYP2C19": "Normal Metabolizer"}}, {"lookupkey": {"NUDT15": "Normal Metabolizer"}}]);
+        let recs = json!([{"lookupkey": {"CYP2C19": "Normal Metabolizer"}}, {"lookupkey": {"NUDT15": "Normal Metabolizer"}}, {"lookupkey": {"TPMT": "Normal Metabolizer"}}]);
         let tables = [json!(d), json!(alv), json!(sl), json!(al), gene, json!(results), json!(lookups), json!([]), json!([]), recs, json!([])];
         let mut paths = vec![];
         for (i, t) in tables.iter().enumerate() {
@@ -966,6 +1065,63 @@ mod tests {
         // *1/*17 is still *1/*17.
         let g = genome("rs12248560\t10\t96521657\tCT\nrs28399504\t10\t96522463\tAA\nrs4244285\t10\t96541616\tGG\nrs3758581\t10\t96602623\tGG\n");
         assert_eq!(call(&analyse(&g, &store, "en"), "CYP2C19").diplotype.as_deref(), Some("*1/*17"));
+    }
+
+    /// TPMT with both variants of *3A in one copy each: *1/*3A or *3B/*3C, which the file
+    /// cannot tell apart; the second is a poor metabolizer, and that is said.
+    #[test]
+    fn phase_that_changes_the_phenotype() {
+        let (_d, store) = store();
+        let g = genome("rs1800460\t6\t18139228\tCT\nrs1142345\t6\t18130918\tTC\n");
+        let c = call(&analyse(&g, &store, "en"), "TPMT").clone();
+        assert_eq!(c.diplotype.as_deref(), Some("*1/*3A"));
+        assert_eq!(c.phenotype.as_deref(), Some("Intermediate Metabolizer"));
+        assert_eq!(c.alternatives, vec!["Poor Metabolizer".to_string()]);
+        assert!(c.notes.contains(&CallNote::PhaseAmbiguous));
+        assert_eq!(c.reading, Reliability::Fair);
+        // Both variants in two copies: only *3A/*3A.
+        let g = genome("rs1800460\t6\t18139228\tTT\nrs1142345\t6\t18130918\tCC\n");
+        let c = call(&analyse(&g, &store, "en"), "TPMT").clone();
+        assert_eq!((c.diplotype.as_deref(), c.alternatives.len()), (Some("*3A/*3A"), 0));
+        // CYP2C19 *4 with the -806T: *4/*17 fits too, with the same phenotype: nothing said.
+        let g = genome("rs12248560\t10\t96521657\tCT\nrs28399504\t10\t96522463\tAG\nrs4244285\t10\t96541616\tGG\nrs3758581\t10\t96602623\tGG\n");
+        let c = call(&analyse(&g, &store, "en"), "CYP2C19").clone();
+        assert!(c.alternatives.is_empty() && !c.notes.contains(&CallNote::PhaseAmbiguous));
+    }
+
+    /// A variant that no allele explains is said, and the reading doubts.
+    #[test]
+    fn unexplained_variant() {
+        let (_d, store) = store();
+        // rs12769205 (an ambiguous position of *2) with its variant, without *2's own one.
+        let g = genome("rs12248560\t10\t96521657\tCC\nrs28399504\t10\t96522463\tAA\nrs12769205\t10\t96535124\tAG\nrs4244285\t10\t96541616\tGG\nrs3758581\t10\t96602623\tGG\n");
+        let c = call(&analyse(&g, &store, "en"), "CYP2C19").clone();
+        assert_eq!(c.diplotype.as_deref(), Some("*1/*1"));
+        assert!(c.notes.contains(&CallNote::UnexplainedVariants));
+        assert_eq!(c.reading, Reliability::Fair);
+    }
+
+    /// A genotype deduced by imputation: the call is shown, but its reading is unreliable.
+    #[test]
+    fn imputed_positions_lower_the_reading() {
+        let (_d, store) = store();
+        let v = |rs: u32, pos: u32, a: Allele, b: Allele, imputed: Option<f32>| dna_core::Variant { chrom: Chrom::autosome(10).unwrap(), pos, rsid: Some(rs), reference: None, genotype: Genotype::Diploid(a, b), imputed };
+        let g = Genome::from_variants(
+            dna_core::Format::TwentyThreeAndMe,
+            Build::GRCh37,
+            dna_core::Sex::Unknown,
+            vec![
+                v(12248560, 96521657, Allele::C, Allele::C, None),
+                v(28399504, 96522463, Allele::A, Allele::A, None),
+                v(4244285, 96541616, Allele::G, Allele::A, Some(0.9)),
+                v(3758581, 96602623, Allele::G, Allele::G, None),
+            ],
+        );
+        let r = analyse(&g, &store, "en");
+        let c = call(&r, "CYP2C19");
+        assert_eq!(c.diplotype.as_deref(), Some("*1/*2"));
+        assert!(c.notes.contains(&CallNote::Imputed));
+        assert_eq!((c.reading, c.reliability, c.source_level), (Reliability::Poor, Some(Reliability::Poor), Some(Reliability::Good)));
     }
 
     #[test]

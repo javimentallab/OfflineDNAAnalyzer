@@ -144,6 +144,7 @@ pub(crate) fn call(g: &Genome, lift: Option<&dna_db::liftover::Liftover>) -> Gen
         reading = Reliability::Fair;
     }
     if reads.iter().flatten().any(|r| r.1) {
+        gene.notes.push(CallNote::Imputed);
         reading = Reliability::Poor;
     }
     gene.reading = reading;
