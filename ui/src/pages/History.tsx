@@ -929,8 +929,15 @@ function HistoryGlobe({ report, region, variantId, onVariant }: { report: Histor
   // The first period with data in the region, else anywhere.
   const inRegion = (id: string) => (v?.aadr?.cells ?? []).some((c) => c.region === region && c.epoch === id);
   const firstWithData = epochs.find((e) => inRegion(e.id))?.id ?? epochs.find((e) => has(e.id))?.id ?? epochs[0]?.id;
-  const [epoch, setEpoch] = React.useState<string | null>(null);
-  const [selected, setSelected] = React.useState<string | null>(null);
+  // The period and the point chosen hold for one variant and region: with another one the
+  // globe opens again on its first period with data (the one chosen may have none there).
+  const shownKey = `${v?.id ?? ""}|${region}`;
+  const [choice, setChoice] = React.useState<{ key: string; epoch: string | null; selected: string | null }>({ key: shownKey, epoch: null, selected: null });
+  const mine = choice.key === shownKey ? choice : { key: shownKey, epoch: null, selected: null };
+  const epoch = mine.epoch && has(mine.epoch) ? mine.epoch : null;
+  const selected = mine.selected;
+  const setEpoch = (x: string) => setChoice({ ...mine, epoch: x });
+  const setSelected = (x: string | null) => setChoice((c) => ({ ...(c.key === shownKey ? c : { key: shownKey, epoch: null, selected: null }), selected: x }));
   const ep = epoch ?? firstWithData ?? null;
   const name = regionName(region, t);
   const points: GlobePoint[] = React.useMemo(() => {
