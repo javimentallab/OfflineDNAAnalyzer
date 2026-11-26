@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import type { FdaFinding, FdaResult } from "@/lib/api";
-import { formatNumber } from "@/lib/utils";
+import { capitalise, formatNumber } from "@/lib/utils";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard, type VariantRow } from "@/components/ResultCard";
 import { Count, Hl, PagedList, firstLevel, NeedBase } from "@/components/Section";
@@ -18,10 +18,6 @@ export function fdaFilter(fda: FdaResult | undefined, followed: string | null, q
       (!followed || f.genes.includes(followed)) &&
       (!q || f.drug.toLowerCase().includes(q) || f.genes.some((g) => g.toLowerCase().includes(q)) || f.subgroup.toLowerCase().includes(q)),
   );
-}
-
-function cap(s: string): string {
-  return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 
@@ -74,7 +70,7 @@ export function FdaCard({ f, url }: { f: FdaFinding; url?: string }) {
   const { t } = useTranslation();
   return (
     <ResultCard
-      title={cap(f.drug)}
+      title={capitalise(f.drug)}
       genes={f.genes}
       lowered={{ from: f.source_level, to: f.reliability }}
       badges={

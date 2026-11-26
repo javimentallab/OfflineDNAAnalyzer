@@ -10,7 +10,7 @@ import i18n from "i18next";
 import type { TFunction } from "i18next";
 import { Crosshair, MapPin } from "lucide-react";
 import type { AncestryComponent, AncestryCountry, AncestryPopulation, AncestryReference, AncestryReport, Reliability } from "@/lib/api";
-import { formatNumber, formatPercent } from "@/lib/utils";
+import { formatList, formatNumber, formatPercent } from "@/lib/utils";
 import { countriesWithout, countryName, countryValues, isCountryCode, NO_REFERENCE, NO_REFERENCE_PRINT, presentCountries, SHARE_CLASSES, shareColor } from "@/lib/countryShares";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
@@ -450,12 +450,7 @@ function countryLine(r: AncestryReference, k: AncestryCountry, t: TFunction, lng
     .map((code) => r.components.find((c) => c.code === code))
     .filter((c): c is AncestryComponent => !!c)
     .map((c) => t("ancestry.region_part", { name: compName(c.code, t), people: people(c.samples) }));
-  let list = parts.join(", ");
-  try {
-    list = new Intl.ListFormat(lng, { type: "conjunction" }).format(parts);
-  } catch {
-    // Older engines: the plain list.
-  }
+  const list = formatList(parts, lng);
   return [
     t("ancestry.region_country", { country: countryName(k.code, lng), people: people(k.samples) }),
     parts.length > 0 ? t("ancestry.region_parts", { list }) : t("ancestry.region_no_parts"),

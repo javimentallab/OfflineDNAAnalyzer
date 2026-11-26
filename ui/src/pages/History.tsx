@@ -13,7 +13,7 @@ import type { TFunction } from "i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink, Globe2 } from "lucide-react";
 import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Reliability } from "@/lib/api";
-import { formatNumber, formatPercent } from "@/lib/utils";
+import { capitaliseLocale, formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
@@ -124,10 +124,6 @@ function epochCalendar(e: HistoryEpoch, t: TFunction, lng: string): string {
   if (e.start === null && e.end !== null) return t("history.before", { y: yearLabel(e.end, t, lng) });
   if (e.end === null && e.start !== null) return t("history.after", { y: yearLabel(e.start, t, lng) });
   return `${yearLabel(e.start ?? 0, t, lng)} – ${yearLabel(e.end ?? 0, t, lng)}`;
-}
-
-function cap(s: string): string {
-  return s.charAt(0).toLocaleUpperCase() + s.slice(1);
 }
 
 export function regionName(region: string, t: TFunction): string {
@@ -682,7 +678,7 @@ function RegionTable({ v, report, region }: { v: HistoryVariant; report: History
               return (
                 <tr key={e.id} className="border-t">
                   <td className="py-0.5 pr-3">
-                    {cap(epochName(e, t, lng))} <span className="text-muted-foreground">({epochCalendar(e, t, lng)})</span>
+                    {capitaliseLocale(epochName(e, t, lng))} <span className="text-muted-foreground">({epochCalendar(e, t, lng)})</span>
                   </td>
                   <td className="py-0.5 pr-3">{formatPercent(c.freq, lng, 0)}</td>
                   <td className="py-0.5 pr-3">
@@ -1006,8 +1002,8 @@ function HistoryGlobe({ report, region, variantId, onVariant }: { report: Histor
           to: [to.lon, to.lat],
           color: PEOPLE_COLOURS[a.people] ?? "#f97316",
           label: a.year !== null
-            ? t("history.globe_arc", { people: cap(t(`history.people.${a.people}`)), region: regionName(a.region, t), year: yearLabel(a.year, t, lng) })
-            : t("history.globe_arc_undated", { people: cap(t(`history.people.${a.people}`)), region: regionName(a.region, t) }),
+            ? t("history.globe_arc", { people: capitaliseLocale(t(`history.people.${a.people}`)), region: regionName(a.region, t), year: yearLabel(a.year, t, lng) })
+            : t("history.globe_arc_undated", { people: capitaliseLocale(t(`history.people.${a.people}`)), region: regionName(a.region, t) }),
         };
       })
       .filter((a): a is GlobeArc => a !== null);
@@ -1048,7 +1044,7 @@ function HistoryGlobe({ report, region, variantId, onVariant }: { report: Histor
               type="button"
               aria-pressed={ep === x.id}
               disabled={!has(x.id)}
-              title={`${cap(epochName(x, t, lng))} (${epochCalendar(x, t, lng)})`}
+              title={`${capitaliseLocale(epochName(x, t, lng))} (${epochCalendar(x, t, lng)})`}
               onClick={() => {
                 setEpoch(x.id);
                 setSelected(null);
@@ -1078,8 +1074,8 @@ function HistoryGlobe({ report, region, variantId, onVariant }: { report: Histor
         {e && (
           <p className="text-xs">
             {cell
-              ? t("history.globe_summary", { epoch: cap(epochName(e, t, lng)), range: epochCalendar(e, t, lng), region: name, pct: formatPercent(cell.freq, lng, 0), n: formatNumber(cell.n, lng), allele: v.allele })
-              : t("history.globe_no_region", { epoch: cap(epochName(e, t, lng)), region: name })}
+              ? t("history.globe_summary", { epoch: capitaliseLocale(epochName(e, t, lng)), range: epochCalendar(e, t, lng), region: name, pct: formatPercent(cell.freq, lng, 0), n: formatNumber(cell.n, lng), allele: v.allele })
+              : t("history.globe_no_region", { epoch: capitaliseLocale(epochName(e, t, lng)), region: name })}
           </p>
         )}
       </CardContent>

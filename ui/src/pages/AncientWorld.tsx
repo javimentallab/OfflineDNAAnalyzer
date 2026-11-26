@@ -10,7 +10,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import type { AncientPeopleShare, AncientWorldModel } from "@/lib/api";
 import type { ReferenceRegion } from "@/lib/worldRegions";
-import { formatPercent } from "@/lib/utils";
+import { formatList, formatPercent, formatPValue } from "@/lib/utils";
 import { Button, Tip } from "@/components/ui";
 import { TipSelect, type TipOption } from "@/components/TipSelect";
 import { REFERENCE_NAMES } from "@/components/RegionSelect";
@@ -90,23 +90,13 @@ export function sourcePapers(w: AncientWorldModel, key: string): { paper: string
     .map((p) => ({ paper: p.paper, doi: p.doi }));
 }
 
-function list(items: string[], lng: string): string {
-  try {
-    return new Intl.ListFormat(lng, { type: "conjunction" }).format(items);
-  } catch {
-    return items.join(", ");
-  }
-}
-
 /// What only the world model has: the other mixtures that also fit, how the candidates were
 /// chosen, how it was calculated, and the paper of the method.
 export function WorldExtras({ w }: { w: AncientWorldModel }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const name = (k: string) => t(`ancient.component.${k}`);
-  const mix = (parts: AncientPeopleShare[]) => list(parts.map((p) => `${formatPercent(p.share, lng, 0)} ${name(p.key)}`), lng);
-  const pValue = (p: number) =>
-    p < 1e-4 ? `p < ${new Intl.NumberFormat(lng, { maximumFractionDigits: 4 }).format(0.0001)}` : `p = ${new Intl.NumberFormat(lng, { maximumSignificantDigits: 2 }).format(p)}`;
+  const mix = (parts: AncientPeopleShare[]) => formatList(parts.map((p) => `${formatPercent(p.share, lng, 0)} ${name(p.key)}`), lng);
   return (
     <>
       {w.alternatives.length > 0 && (
@@ -115,15 +105,15 @@ export function WorldExtras({ w }: { w: AncientWorldModel }) {
           <ul className="list-disc pl-5 text-muted-foreground">
             {w.alternatives.map((a, i) => (
               <li key={i}>
-                {mix(a.parts)} ({pValue(a.p_value)})
+                {mix(a.parts)} ({formatPValue(a.p_value, lng)})
               </li>
             ))}
           </ul>
         </div>
       )}
       <p className="text-xs text-muted-foreground">
-        {t("ancient.world_candidates", { pool: w.pool.length - (w.stage === 2 ? 0 : (w.late?.length ?? 0)), list: list(w.candidates.map(name), lng) })}
-        {w.missing.length > 0 && ` ${t("ancient.world_missing", { list: list(w.missing.map(name), lng) })}`}
+        {t("ancient.world_candidates", { pool: w.pool.length - (w.stage === 2 ? 0 : (w.late?.length ?? 0)), list: formatList(w.candidates.map(name), lng) })}
+        {w.missing.length > 0 && ` ${t("ancient.world_missing", { list: formatList(w.missing.map(name), lng) })}`}
       </p>
       {(w.late?.length ?? 0) > 0 && <p className="text-xs font-medium">{t(w.stage === 2 ? "ancient.world_stage_2" : "ancient.world_stage_1")}</p>}
       <p className="text-xs text-muted-foreground">

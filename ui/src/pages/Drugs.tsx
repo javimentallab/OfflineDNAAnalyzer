@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import { type ClinPgxFinding, type DpwgFinding, type DrugRecommendation, type DrugsReport, type GeneCall } from "@/lib/api";
-import { formatNumber } from "@/lib/utils";
+import { capitalise, formatNumber } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, LoweredNotice, ReliabilityBadge, ResultCard, levelKey, levelTabs } from "@/components/ResultCard";
@@ -586,10 +586,9 @@ function dpwgRelevance(s: string, t: (k: string) => string): string {
 
 function DpwgCard({ f }: { f: DpwgFinding }) {
   const { t } = useTranslation();
-  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   return (
     <ResultCard
-      title={cap(f.drug)}
+      title={capitalise(f.drug)}
       genes={[f.gene]}
       lowered={{ from: f.source_level, to: f.reliability }}
       badges={
@@ -611,7 +610,7 @@ function DpwgCard({ f }: { f: DpwgFinding }) {
           {f.description && <p className="text-xs">{tidy(f.description)}</p>}
           {f.alt && (
             <p className="text-xs">
-              <span className="font-medium">{cap(f.alt[0])}:</span> {tidy(f.alt[1])}
+              <span className="font-medium">{capitalise(f.alt[0])}:</span> {tidy(f.alt[1])}
             </p>
           )}
           {f.evidence && (
@@ -642,11 +641,10 @@ function DpwgCard({ f }: { f: DpwgFinding }) {
 
 function ClinPgxCard({ f }: { f: ClinPgxFinding }) {
   const { t } = useTranslation();
-  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   const star = f.variant.includes("*");
   return (
     <ResultCard
-      title={f.drugs.map(cap).join(", ")}
+      title={f.drugs.map(capitalise).join(", ")}
       genes={genesOf(f.gene)}
       lowered={{ from: f.source_level, to: f.reliability }}
       badges={

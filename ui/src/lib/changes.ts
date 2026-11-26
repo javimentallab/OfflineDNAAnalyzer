@@ -4,6 +4,7 @@
 // classification = reclassified; only in the new one = new; only in the old one = gone.
 // Old saved reports may lack fields: everything here reads them defensively.
 import i18n from "@/i18n";
+import { capitalise } from "@/lib/utils";
 import type {
   ConditionName,
   DrugsReport,
@@ -127,19 +128,19 @@ function drugs(r: DrugsReport): Entry[] {
     out.push({
       base: "CPIC",
       key: `cpic:${d.drug}:${arr(d.genes).join("+")}:${d.population}`,
-      title: cap(d.drug),
+      title: capitalise(d.drug),
       detail: arr(d.genes).join(", "),
       cls: { reliability: d.reliability ?? undefined, level: d.classification, levelKind: "strength" },
     });
   for (const f of arr(r.clinpgx?.findings))
     out.push({ base: "ClinPGx", key: `clinpgx:${f.id}`, title: `${f.gene} · ${f.variant}`, detail: arr(f.drugs).join(", ") || null, cls: { reliability: f.reliability ?? undefined, level: f.level, levelKind: "evidence" } });
   for (const f of arr(r.dpwg?.findings))
-    out.push({ base: "DPWG", key: `dpwg:${f.guideline}:${f.gene}:${f.drug}`, title: cap(f.drug), detail: f.gene, cls: { reliability: f.reliability ?? undefined, value: f.phenotype ?? f.yours, valueKey: f.phenotype ? `cpic_pheno.${f.phenotype}` : undefined } });
+    out.push({ base: "DPWG", key: `dpwg:${f.guideline}:${f.gene}:${f.drug}`, title: capitalise(f.drug), detail: f.gene, cls: { reliability: f.reliability ?? undefined, value: f.phenotype ?? f.yours, valueKey: f.phenotype ? `cpic_pheno.${f.phenotype}` : undefined } });
   for (const f of arr(r.fda?.findings))
     out.push({
       base: "FDA",
       key: `fda:${f.section}:${f.drug}:${arr(f.genes).join("+")}:${f.subgroup}`,
-      title: cap(f.drug),
+      title: capitalise(f.drug),
       detail: arr(f.genes).join(", "),
       cls: { reliability: f.reliability },
     });
@@ -191,11 +192,6 @@ const sameClass = (a: ChangeClass, b: ChangeClass) =>
 
 const imputedOf = (r: unknown) => ((r as { imputed_positions?: number }).imputed_positions ?? 0) > 0;
 const basesOf = (r: unknown) => arr((r as { bases_used?: { id: string; version: string }[] }).bases_used);
-
-/** A medicine name as the cards write it, with a capital letter. */
-function cap(s: string): string {
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
 
 /// Compare the new report of a section with the one it replaces. Null when there is nothing
 /// to say: no previous analysis, another kind of analysis (with and without imputation give

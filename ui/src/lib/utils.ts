@@ -16,6 +16,31 @@ export function formatBytes(n: number, locale: string): string {
   return `${new Intl.NumberFormat(locale, { maximumFractionDigits: i ? 1 : 0 }).format(v)} ${units[i]}`;
 }
 
+/// The text with a capital letter (a medicine name, a sentence made of parts).
+export function capitalise(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+/// The same with the casing rules of the system's language (names of periods and places).
+export function capitaliseLocale(s: string): string {
+  return s.charAt(0).toLocaleUpperCase() + s.slice(1);
+}
+
+/// "a, b and c" in the language (the plain list on engines without Intl.ListFormat).
+export function formatList(items: string[], locale: string): string {
+  try {
+    return new Intl.ListFormat(locale, { type: "conjunction" }).format(items);
+  } catch {
+    return items.join(", ");
+  }
+}
+
+/// A p-value as the fits show it: "p = 0.032", or "p < 0.0001" below that.
+export function formatPValue(p: number, locale: string): string {
+  if (p < 1e-4) return `p < ${new Intl.NumberFormat(locale, { maximumFractionDigits: 4 }).format(0.0001)}`;
+  return `p = ${new Intl.NumberFormat(locale, { maximumSignificantDigits: 2 }).format(p)}`;
+}
+
 export function formatNumber(n: number, locale: string): string {
   return new Intl.NumberFormat(locale).format(n);
 }

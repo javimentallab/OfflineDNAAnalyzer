@@ -15,7 +15,7 @@ import { geoArea } from "d3-geo";
 import { ExternalLink } from "lucide-react";
 import type { AncientPeopleFit, AncientPeopleInfo, AncientPeoples, AncientPeriodPeoples, AncientReport, Reliability } from "@/lib/api";
 import type { ReferenceRegion } from "@/lib/worldRegions";
-import { formatNumber, formatPercent } from "@/lib/utils";
+import { formatList, formatNumber, formatPercent, formatPValue } from "@/lib/utils";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty } from "@/components/Section";
@@ -84,21 +84,8 @@ function peopleName(key: string, t: T, era?: string): string {
   return era ? t(`ancient.peoples.era_name.${key}.${era}`, { defaultValue: name }) : name;
 }
 
-function pValue(p: number, lng: string): string {
-  if (p < 1e-4) return `p < ${new Intl.NumberFormat(lng, { maximumFractionDigits: 4 }).format(0.0001)}`;
-  return `p = ${new Intl.NumberFormat(lng, { maximumSignificantDigits: 2 }).format(p)}`;
-}
-
 function share(x: number, se: number | null, lng: string): string {
   return `${formatPercent(x, lng, 0)}${se !== null && se > 0 ? ` ± ${formatPercent(se, lng, 0)}` : ""}`;
-}
-
-function list(items: string[], lng: string): string {
-  try {
-    return new Intl.ListFormat(lng, { type: "conjunction" }).format(items);
-  } catch {
-    return items.join(", ");
-  }
 }
 
 /// "Your DNA looks like a mixture of 40 % Celtiberians, 25 % Romans…".
@@ -106,7 +93,7 @@ function headline(f: AncientPeopleFit, t: T, lng: string, period?: string): stri
   const text =
     f.parts.length === 1
       ? t("ancient.peoples.headline_single", { name: peopleName(f.parts[0].key, t, period) })
-      : t("ancient.peoples.headline", { list: list(f.parts.map((p) => t("ancient.peoples.share_of", { pct: formatPercent(p.share, lng, 0), name: peopleName(p.key, t, period) })), lng) });
+      : t("ancient.peoples.headline", { list: formatList(f.parts.map((p) => t("ancient.peoples.share_of", { pct: formatPercent(p.share, lng, 0), name: peopleName(p.key, t, period) })), lng) });
   // In a period: "Iron Age: your DNA looks like…".
   return period ? t("ancient.peoples.headline_period", { period: t(`ancient.period.${period}`), text }) : text;
 }
@@ -168,7 +155,7 @@ export function PeoplesTab({
       {!a.peoples && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.old_report")}</p>}
       {at === "old" && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.period_old_report")}</p>}
       {at === "none" && (
-        <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.period_none", { period: t(`ancient.period.${period}`), list: list(withPeoples, lng) })}</p>
+        <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.period_none", { period: t(`ancient.period.${period}`), list: formatList(withPeoples, lng) })}</p>
       )}
       {p && !fit && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.world_old_report")}</p>}
       {p && (
@@ -214,7 +201,7 @@ function PeopleLabel({ k, info, eras, children }: { k: string; info?: AncientPeo
       {eras.length > 0 && (
         <span className="block text-muted-foreground">
           {t("ancient.peoples.in_eras", {
-            list: list(
+            list: formatList(
               eras.map((e) => t(`ancient.period.${e}`)),
               i18n.language,
             ),
@@ -298,7 +285,7 @@ export function PeopleCard({
       details={
         <>
           <EChart build={build} height={56} label={t("ancient.peoples.tab")} className="max-w-3xl" />
-          {fitKey && <p className="text-sm">{t(`ancient.${fitKey}`, { p: pValue(f.p_value!, lng) })}</p>}
+          {fitKey && <p className="text-sm">{t(`ancient.${fitKey}`, { p: formatPValue(f.p_value!, lng) })}</p>}
           <ul className="space-y-1 text-xs">
             {f.parts.map((p, i) => {
               const x = info(p.key);
@@ -322,11 +309,11 @@ export function PeopleCard({
               <ul className="list-disc pl-5 text-muted-foreground">
                 {f.alternatives.map((alt, i) => (
                   <li key={i}>
-                    {list(
+                    {formatList(
                       alt.parts.map((p) => `${formatPercent(p.share, lng, 0)} ${peopleName(p.key, t, era)}`),
                       lng,
                     )}{" "}
-                    ({pValue(alt.p_value, lng)})
+                    ({formatPValue(alt.p_value, lng)})
                   </li>
                 ))}
               </ul>
@@ -335,8 +322,8 @@ export function PeopleCard({
           {!compact && (
             <>
               <p className="text-xs text-muted-foreground">
-                {t(world ? "ancient.peoples.candidates_world" : "ancient.peoples.candidates", { list: list(f.candidates.map((k) => peopleName(k, t, era)), lng), pool: f.pool?.length ?? 0 })}
-                {f.missing.length > 0 && ` ${t("ancient.peoples.missing", { list: list(f.missing.map((k) => peopleName(k, t, era)), lng) })}`}
+                {t(world ? "ancient.peoples.candidates_world" : "ancient.peoples.candidates", { list: formatList(f.candidates.map((k) => peopleName(k, t, era)), lng), pool: f.pool?.length ?? 0 })}
+                {f.missing.length > 0 && ` ${t("ancient.peoples.missing", { list: formatList(f.missing.map((k) => peopleName(k, t, era)), lng) })}`}
               </p>
               <p className="text-xs text-muted-foreground">
                 {t(world ? "ancient.peoples.method_world" : "ancient.peoples.method", {
@@ -433,7 +420,7 @@ export function PeoplesCoverage({ p }: { p: AncientPeoples | undefined }) {
         <li>
           {t("ancient.peoples.coverage_scarce", {
             min: p.min_people,
-            list: list(
+            list: formatList(
               few.map((x) => `${peopleName(x.key, t)} (${formatNumber(x.people, lng)})`),
               lng,
             ),
@@ -441,7 +428,7 @@ export function PeoplesCoverage({ p }: { p: AncientPeoples | undefined }) {
         </li>
       )}
       {p.world && p.world.pool && <li>{t("ancient.peoples.coverage_world", { pool: p.world.pool.length, cand: p.world.candidates.length })}</li>}
-      <li>{t("ancient.peoples.coverage_no_area", { list: list(NO_AREA.map((r) => t(`world_region.${r}`)), lng) })}</li>
+      <li>{t("ancient.peoples.coverage_no_area", { list: formatList(NO_AREA.map((r) => t(`world_region.${r}`)), lng) })}</li>
       {p.fits
         .filter((f) => f.parts.length === 0)
         .map((f) => (
@@ -460,10 +447,10 @@ export function PeoplesPrint({ a, fit, zone }: { a: AncientReport; fit: AncientP
   const shown = fit && fit.parts.length > 0 ? fit : null;
   const line = (f: AncientPeopleFit, era?: string) =>
     f.parts.length > 0
-      ? `${list(
+      ? `${formatList(
           f.parts.map((x) => `${formatPercent(x.share, lng, 0)} ${peopleName(x.key, t, era)}`),
           lng,
-        )} (${pValue(f.p_value ?? 0, lng)}, ${t(`reliability.${f.reliability}`)})`
+        )} (${formatPValue(f.p_value ?? 0, lng)}, ${t(`reliability.${f.reliability}`)})`
       : t("ancient.peoples.unfitted_short");
   // Period by period, the part of the world chosen (or the whole world if it has no peoples of that period).
   const periods = (p?.by_period ?? []).flatMap((e) => {

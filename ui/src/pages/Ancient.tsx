@@ -15,7 +15,7 @@ import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { Crosshair, ExternalLink, MapPin } from "lucide-react";
 import type { AncientComponent, AncientGroup, AncientModel, AncientPerson, AncientReport, AncientWorldModel, Reliability } from "@/lib/api";
-import { formatNumber, formatPercent } from "@/lib/utils";
+import { capitaliseLocale, formatList, formatNumber, formatPercent, formatPValue } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { ReliabilityBadge, ResultCard } from "@/components/ResultCard";
@@ -155,17 +155,8 @@ function dist(x: number, lng: string): string {
 }
 
 /// A p-value as "p = 0,31", or "p < 0,0001" below that.
-function pValue(p: number, lng: string): string {
-  if (p < 1e-4) return `p < ${new Intl.NumberFormat(lng, { maximumFractionDigits: 4 }).format(0.0001)}`;
-  return `p = ${new Intl.NumberFormat(lng, { maximumSignificantDigits: 2 }).format(p)}`;
-}
-
 function periodLabel(p: string, t: (k: string) => string) {
   return t(`ancient.period.${p}`);
-}
-
-function cap(s: string): string {
-  return s.charAt(0).toLocaleUpperCase() + s.slice(1);
 }
 
 export default function AncientPage() {
@@ -464,7 +455,7 @@ function AncientGlobe({
         from: [s.lon, s.lat] as [number, number],
         to: target,
         color: sourceColour(model, s.key),
-        label: cap(t(`ancient.component.${s.key}`)),
+        label: capitaliseLocale(t(`ancient.component.${s.key}`)),
       }));
   }, [model, groups, centre, t]);
   const shown = PERIODS.filter((p) => people.some((x) => x.period === p));
@@ -569,12 +560,7 @@ function Reasons({ reasons }: { reasons: string[] }) {
 function modelHeadline(m: ShownModel, t: (k: string, o?: Record<string, unknown>) => string, lng: string): string {
   const pct = (x: number) => formatPercent(Math.max(0, x), lng, 0);
   const items = m.parts.filter((p) => !p.dropped).map((p) => t("ancient.share_of", { pct: pct(p.share), name: t(`ancient.component.${p.key}`) }));
-  let list = items.join(", ");
-  try {
-    list = new Intl.ListFormat(lng, { type: "conjunction" }).format(items);
-  } catch {
-    // Older engines: the plain list.
-  }
+  const list = formatList(items, lng);
   return t("ancient.model_headline", { list });
 }
 
@@ -582,7 +568,7 @@ function modelHeadline(m: ShownModel, t: (k: string, o?: Record<string, unknown>
 function fitText(m: ShownModel, t: (k: string, o?: Record<string, unknown>) => string, lng: string): string | null {
   if (m.p_value === null) return null;
   const key = m.p_value >= 0.05 ? "fit_good" : m.p_value >= 0.01 ? "fit_barely" : "fit_bad";
-  return t(`ancient.${key}`, { p: pValue(m.p_value, lng) });
+  return t(`ancient.${key}`, { p: formatPValue(m.p_value, lng) });
 }
 
 function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean }) {
@@ -604,7 +590,7 @@ function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean })
       xAxis: { type: "value", max: Math.max(1, shown.reduce((s, p) => s + Math.max(0, p.share), 0)), show: false },
       yAxis: { type: "category", data: [""], show: false },
       series: shown.map((p) => ({
-        name: cap(t(`ancient.component.${p.key}`)),
+        name: capitaliseLocale(t(`ancient.component.${p.key}`)),
         type: "bar",
         stack: "all",
         barWidth: 34,
@@ -612,7 +598,7 @@ function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean })
         label: { show: p.share >= 0.06, color: "#111", fontSize: 12, fontWeight: 600, formatter: () => pct(p.share) },
         data: [Math.max(0, p.share)],
         tooltip: {
-          formatter: () => tooltipHtml(cap(t(`ancient.component.${p.key}`)), [[t("ancient.share"), `${pct(p.share)}${p.se !== null && p.se > 0 ? ` ± ${formatPercent(p.se, lng, 1)}` : ""}`]]),
+          formatter: () => tooltipHtml(capitaliseLocale(t(`ancient.component.${p.key}`)), [[t("ancient.share"), `${pct(p.share)}${p.se !== null && p.se > 0 ? ` ± ${formatPercent(p.se, lng, 1)}` : ""}`]]),
         },
       })),
     }),
@@ -659,7 +645,7 @@ function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean })
                   <span className="mt-1 inline-block size-2.5 shrink-0 rounded-sm" style={{ background: p.dropped ? "transparent" : sourceColour(m, p.key), border: p.dropped ? "1px solid currentColor" : undefined }} />
                   <span>
                     <span className="font-medium">
-                      {cap(t(`ancient.component.${p.key}`))}: {p.dropped ? t("ancient.dropped") : pct(p.share)}
+                      {capitaliseLocale(t(`ancient.component.${p.key}`))}: {p.dropped ? t("ancient.dropped") : pct(p.share)}
                       {!p.dropped && p.se !== null && p.se > 0 && ` ± ${formatPercent(p.se, lng, 1)}`}
                     </span>
                     {m.doubtful?.includes(p.key) && !p.dropped && <ReliabilityBadge r="fair" />}
@@ -685,7 +671,7 @@ function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean })
                 <li key={s.key} className="flex items-start gap-2">
                   <span className="mt-1 inline-block size-2.5 shrink-0 rounded-sm border" />
                   <span>
-                    <span className="font-medium">{cap(t(`ancient.component.${s.key}`))}</span>
+                    <span className="font-medium">{capitaliseLocale(t(`ancient.component.${s.key}`))}</span>
                     {s.people > 0 && <span className="text-muted-foreground"> {t("ancient.component_people", { count: s.people, groups: s.groups.join(", ") })}</span>}
                   </span>
                 </li>
@@ -938,13 +924,8 @@ function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: S
   const line = (m: ShownModel) => {
     if (m.parts.length === 0) return t("ancient.peoples.unfitted_short");
     const items = m.parts.filter((x) => !x.dropped).map((x) => `${formatPercent(x.share, lng, 0)} ${t(`ancient.component.${x.key}`)}`);
-    let text = items.join(", ");
-    try {
-      text = new Intl.ListFormat(lng, { type: "conjunction" }).format(items);
-    } catch {
-      // Older engines: the plain list.
-    }
-    return `${text} (${m.p_value === null ? "" : `${pValue(m.p_value, lng)}, `}${t(`reliability.${m.reliability}`)})`;
+    const text = formatList(items, lng);
+    return `${text} (${m.p_value === null ? "" : `${formatPValue(m.p_value, lng)}, `}${t(`reliability.${m.reliability}`)})`;
   };
   return (
     <div className="print-only space-y-4">
