@@ -382,7 +382,7 @@ fn analyse_pairs(pairs: &[(Marker, Marker)], discordant: u64, map: &GeneticMap, 
             reliability = down(reliability);
         }
     }
-    segments.sort_by(|a, b| (a.chrom_index, a.start).cmp(&(b.chrom_index, b.start)));
+    segments.sort_by_key(|a| (a.chrom_index, a.start));
     KinshipReport {
         markers: pairs.len() as u64,
         discordant,

@@ -76,12 +76,12 @@ impl Freqs {
         while !done {
             let next = t.next_key().ok().flatten().filter(|k| k.0 <= 22);
             done = next.is_none();
-            if let (Some(q), Some((c, p, _, _))) = (pending, next) {
-                if (q.0, q.1) == (c, p) {
-                    pending = None;
-                    dropped = (c, p);
-                    continue;
-                }
+            if let (Some(q), Some((c, p, _, _))) = (pending, next)
+                && (q.0, q.1) == (c, p)
+            {
+                pending = None;
+                dropped = (c, p);
+                continue;
             }
             if let Some(q) = pending.take() {
                 last_bin = (q.0, q.1 / bin);

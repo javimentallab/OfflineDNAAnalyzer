@@ -142,7 +142,7 @@ pub fn triangulate(pairs: &[Pair], map: &GeneticMap) -> Vec<Triangle> {
             }
         }
     }
-    out.sort_by(|p, q| (p.people, p.chrom_index, p.start).cmp(&(q.people, q.chrom_index, q.start)));
+    out.sort_by_key(|p| (p.people, p.chrom_index, p.start));
     out
 }
 
