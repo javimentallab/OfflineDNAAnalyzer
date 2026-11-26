@@ -713,6 +713,8 @@ export interface PgsAncestry {
 }
 
 export interface PgsScore {
+  /** Share (0-1) of the spread of the score that comes from the HLA region (absent before 26-nov). */
+  hla_share?: number;
   id: string;
   name: string;
   trait_key: string;

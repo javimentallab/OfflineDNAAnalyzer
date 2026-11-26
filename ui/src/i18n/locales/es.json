@@ -2169,7 +2169,8 @@
       "ancestry_none": "El {{pct}} de tu ascendencia es de poblaciones que apenas estaban entre las personas con que se desarrolló, y no se ha evaluado en ellas.",
       "no_evaluation": "Sin evaluación publicada.",
       "sex_mismatch": "Esta puntuación es para el otro sexo: no se aplica a tu fichero.",
-      "ancestry_partial": "El {{pct}} de tu ascendencia es de poblaciones que fueron menos del 10 % de las personas con que se desarrolló: en esa parte predice peor."
+      "ancestry_partial": "El {{pct}} de tu ascendencia es de poblaciones que fueron menos del 10 % de las personas con que se desarrolló: en esa parte predice peor.",
+      "hla_heavy": "El {{pct}} de lo que varía esta puntuación sale de la región HLA, la más difícil de leer para los chips y para los genomas: unas pocas posiciones leídas de otra forma mueven mucho el percentil (entre el chip y el genoma de una misma persona, hasta 10 puntos). No cambia el nivel."
     },
     "licence_custom": "Sus autores le pusieron una licencia propia: consúltala en el PGS Catalog antes de darle otro uso.",
     "open_pgs": "Abrir en el PGS Catalog",
