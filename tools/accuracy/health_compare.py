@@ -1,16 +1,20 @@
-"""Salud, Fármacos and Rasgos: a chip report against a truth report of the same person.
+"""Salud, Fármacos y Rasgos: el informe de un chip frente al de un genoma de la misma persona.
 
-Two kinds of pairs:
+Dos clases de parejas:
 
-- `pgp`: the person's real 23andMe file against the same lines with the genotypes of the
-  person's whole genome (Complete Genomics; `pgp_wgs_at_chip.py`). Same positions, same build,
-  same identifiers: every difference is a chip error. For each finding of the chip:
-  - real: the genome carries the allele (exact: with the same number of copies);
-  - false: the genome read the position and does not carry it;
-  - not covered: the genome did not read the position (or it is inside an insertion/deletion).
-- `giab`: a chip-like file written from a GIAB benchmark genome (no chip errors) against the
-  benchmark VCF itself run through the section: what differs comes from the program (or from
-  what a chip cannot see).
+- `pgp`: el fichero de 23andMe real de la persona frente a las mismas líneas con los genotipos de
+  su genoma completo (Complete Genomics; `pgp_wgs_at_chip.py`). Mismas posiciones, misma versión
+  del genoma, mismos identificadores: cada diferencia es un error del chip. Cada hallazgo del chip
+  se mira en los alelos del genoma (`pgp/wgs_at_chip/<huid>.raw.tsv`):
+  - real: el genoma lleva el alelo (exacto: con el mismo número de copias);
+  - falso: el genoma leyó la posición y no lo lleva;
+  - sin cubrir: el genoma no leyó la posición (o cae dentro de una inserción o una deleción).
+- `giab`: un fichero como de chip escrito desde un genoma de referencia de GIAB (sin errores de
+  chip) frente al VCF del propio genoma pasado por el apartado: lo que cambia viene del programa
+  o de lo que un chip no puede ver.
+
+Los hallazgos del genoma que el chip no da (`solo_verdad`) se apuntan con lo que leyó el chip en
+esa posición: no está en el chip, el chip no la leyó, el chip leyó la referencia u otra cosa.
 
 Uso: python -I tools/accuracy/health_compare.py <banco>
 Escribe accuracy/health_findings.jsonl, health_classic.jsonl, drugs_pairs.jsonl y traits_pairs.jsonl.
@@ -19,7 +23,7 @@ import json
 import sys
 from pathlib import Path
 
-DISEASE = {"pathogenic", "likely_pathogenic"}
+CHROM = {"23": "X", "24": "Y", "25": "MT"}
 
 
 def load(p):
@@ -28,7 +32,7 @@ def load(p):
 
 
 def key(f):
-    return (f["chrom"], f["pos"], f["alternate"])
+    return (str(f["chrom"]), int(f["pos"]), f["alternate"])
 
 
 def rarity(af):
@@ -45,86 +49,98 @@ def rarity(af):
     return ">=5 %"
 
 
-def wgs_genotypes(bench, hu):
-    """(chrom, pos37) -> genotype of the genome at the chip line (or '--')."""
-    sites = [l.rstrip("\n").split("\t") for l in open(bench / "accuracy" / "pgp_sites" / f"{hu}.sites.tsv", encoding="utf-8") if not l.startswith("#")]
-    wgs = [l.rstrip("\n").split("\t") for l in open(bench / "pgp" / "wgs_at_chip" / f"{hu}.txt", encoding="ascii") if not l.startswith("#")]
+def pgp_truth(bench, hu):
+    """(cromosoma, posición GRCh37) -> alelos del genoma; y lo que leyó el chip en cada posición."""
+    raw = {}
+    for line in open(bench / "pgp" / "wgs_at_chip" / f"{hu}.raw.tsv", encoding="ascii"):
+        if line.startswith("#"):
+            continue
+        c, p, a1, a2, low, rf = line.rstrip("\n").split("\t")
+        raw[(CHROM.get(c, c), int(p))] = ([a1] if not a2 else [a1, a2], low == "1", rf)
     chip = {}
-    out = {}
-    for s, w in zip(sites, wgs):
-        c = {"23": "X", "24": "Y", "25": "MT"}.get(s[0], s[0])
-        if s[2]:
-            out[(c, int(s[2]))] = w[3]
-            chip[(c, int(s[2]))] = s[4]
-        if s[3]:
-            out.setdefault(("rs", int(s[3])), w[3])
-            chip.setdefault(("rs", int(s[3])), s[4])
-    return out, chip
+    for line in open(bench / "accuracy" / "pgp_sites" / f"{hu}.sites.tsv", encoding="utf-8"):
+        if line.startswith("#"):
+            continue
+        c, _pos, p37, _rs, gt, _rf = line.rstrip("\n").split("\t")
+        if p37:
+            chip[(CHROM.get(c, c), int(p37))] = gt
+    return raw, chip
 
 
-COMP = {"A": "T", "C": "G", "G": "C", "T": "A"}
+def giab_chip(bench, hg):
+    chip = {}
+    for line in open(bench / "giab" / f"{hg}.chip.txt", encoding="ascii"):
+        if line.startswith("#"):
+            continue
+        _rs, c, p, gt = line.rstrip("\n").split("\t")
+        chip[(c, int(p))] = gt
+    return chip
 
 
-def copies_in(gt, f):
-    """Copies of the finding's alternate allele in a genotype written on the plus strand."""
-    if not gt or gt == "--" or not all(x in "ACGT" for x in gt):
+def genome_copies(alleles, alt):
+    """Copias del alelo en el genoma, o None si el genoma no lo deja saber."""
+    if not alleles or any(a not in "ACGT=" or a == "" for a in alleles):
         return None
-    alt = f["alternate"]
-    if len(alt) != 1:
-        return None
-    n = gt.count(alt)
-    if "strand_flipped" in f.get("reasons", []):
-        n = sum(COMP[x] == alt for x in gt)
-    return n
+    return sum(a == alt for a in alleles)
 
 
-def compare_health(case, chip, truth, gt_of, out_f, out_c, kind):
+def chip_read(gt, f):
+    if gt is None:
+        return "no_en_chip"
+    if gt in ("--", "", "-", "00") or not all(x in "ACGT" for x in gt):
+        return "chip_sin_lectura"
+    if f["alternate"] in gt:
+        return "chip_lleva_el_alelo"
+    if set(gt) == {f["reference"]}:
+        return "chip_lee_referencia"
+    return "chip_lee_otro"
+
+
+def compare_health(case, chip, truth, raw, chip_gt, out_f, out_c, kind):
     tf = {key(f): f for f in truth["findings"]}
     for f in chip["findings"]:
-        t = tf.get(key(f))
-        g = None
-        if gt_of is not None:
-            g = gt_of.get((f["chrom"], f["pos"]))
-            if g is None and f.get("rsid"):
-                g = gt_of.get(("rs", f["rsid"]))
-        n = copies_in(g, f) if g is not None else None
-        if t is not None:
-            verdict = "real_exacto" if t["copies"] == f["copies"] else "real_otras_copias"
-        elif kind == "pgp":
+        k = key(f)
+        t = tf.get(k)
+        g = raw.get(k[:2]) if raw is not None else None
+        n = genome_copies(g[0], f["alternate"]) if g else None
+        if kind == "pgp":
             if n is None:
                 verdict = "sin_cubrir"
-            elif n > 0:
-                verdict = "real_exacto" if n == f["copies"] else "real_otras_copias"
-            else:
+            elif n == 0:
                 verdict = "falso"
+            else:
+                verdict = "real_exacto" if n == f["copies"] else "real_otras_copias"
+        elif t is not None:
+            verdict = "real_exacto" if t["copies"] == f["copies"] else "real_otras_copias"
         else:
             verdict = "no_en_completo"
         out_f.write(json.dumps({
-            "case": f"{case}:{f['chrom']}:{f['pos']}:{f['alternate']}", "kind": kind, "person": case, "side": "chip",
-            "chrom": f["chrom"], "pos": f["pos"], "rsid": f.get("rsid"), "ref": f["reference"], "alt": f["alternate"], "genes": f["genes"],
+            "case": f"{case}:{k[0]}:{k[1]}:{k[2]}", "kind": kind, "person": case, "side": "chip",
+            "chrom": k[0], "pos": k[1], "rsid": f.get("rsid"), "ref": f["reference"], "alt": f["alternate"], "genes": f["genes"],
             "category": f["category"], "significance": f["significance"], "stars": f["stars"], "af": f["allele_frequency"], "rarity": rarity(f["allele_frequency"]),
             "level": f["reliability"], "source_level": f.get("source_level"), "reasons": f["reasons"], "interpretation": f["interpretation"],
-            "genotype": f["genotype"], "copies": f["copies"], "truth_genotype": g, "truth_copies": n if t is None else t["copies"], "verdict": verdict,
+            "genotype": f["genotype"], "copies": f["copies"], "genome_alleles": g and g[0], "genome_vqlow": g and g[1], "genome_copies": n,
+            "in_truth_report": t is not None, "truth_level": t and t["reliability"], "verdict": verdict,
         }, ensure_ascii=False) + "\n")
-    # Findings of the truth that the chip run does not show.
+    # Hallazgos del genoma que el chip no da.
     cf = {key(f) for f in chip["findings"]}
     for f in truth["findings"]:
-        if key(f) in cf:
+        k = key(f)
+        if k in cf:
             continue
-        cg = None
-        if kind == "pgp":
-            cg = gt_of.chip.get((f["chrom"], f["pos"])) if hasattr(gt_of, "chip") else None
+        cg = chip_gt.get(k[:2]) if chip_gt is not None else None
         out_f.write(json.dumps({
-            "case": f"{case}:{f['chrom']}:{f['pos']}:{f['alternate']}:solo_verdad", "kind": kind, "person": case, "side": "solo_verdad",
-            "chrom": f["chrom"], "pos": f["pos"], "rsid": f.get("rsid"), "genes": f["genes"], "category": f["category"], "af": f["allele_frequency"],
-            "rarity": rarity(f["allele_frequency"]), "level": f["reliability"], "copies": f["copies"], "genotype": f["genotype"], "chip_genotype": cg,
+            "case": f"{case}:{k[0]}:{k[1]}:{k[2]}:solo_verdad", "kind": kind, "person": case, "side": "solo_verdad",
+            "chrom": k[0], "pos": k[1], "rsid": f.get("rsid"), "ref": f["reference"], "alt": f["alternate"], "genes": f["genes"], "category": f["category"],
+            "significance": f["significance"], "stars": f["stars"], "af": f["allele_frequency"], "rarity": rarity(f["allele_frequency"]), "level": f["reliability"],
+            "reasons": f["reasons"], "copies": f["copies"], "genotype": f["genotype"], "chip_genotype": cg, "chip_read": chip_read(cg, f),
         }, ensure_ascii=False) + "\n")
     tc = {c["id"]: c for c in truth["classic"]}
     for c in chip["classic"]:
         t = tc.get(c["id"])
         out_c.write(json.dumps({
             "case": f"{case}:{c['id']}", "kind": kind, "person": case, "id": c["id"], "result": c["result"], "level": c["reliability"],
-            "observed": c["observed"], "truth_result": t and t["result"], "truth_observed": t and t["observed"],
+            "observed": c["observed"], "truth_result": t and t["result"], "truth_level": t and t["reliability"], "truth_observed": t and t["observed"],
         }, ensure_ascii=False) + "\n")
 
 
@@ -134,7 +150,8 @@ def compare_drugs(case, chip, truth, out, kind):
         t = tc.get(c["gene"], {})
         out.write(json.dumps({
             "case": f"{case}:{c['gene']}", "kind": kind, "person": case, "gene": c["gene"], "diplotype": c["diplotype"], "phenotype": c["phenotype"],
-            "level": c["reliability"], "truth_diplotype": t.get("diplotype"), "truth_phenotype": t.get("phenotype"), "truth_level": t.get("reliability"),
+            "level": c["reliability"], "read": c["positions_read"], "total": c["positions_total"], "truth_diplotype": t.get("diplotype"),
+            "truth_phenotype": t.get("phenotype"), "truth_level": t.get("reliability"), "truth_read": t.get("positions_read"), "truth_total": t.get("positions_total"),
         }, ensure_ascii=False) + "\n")
 
 
@@ -143,21 +160,17 @@ def compare_traits(case, chip, truth, out, kind):
     for m in ("eye", "hair", "skin"):
         a, b = chip.get(m), truth.get(m)
         rows.append({"what": m, "value": a and a["predicted"], "level": a and a["reliability"], "conclusion": a and a["conclusion"],
-                     "truth_value": b and b["predicted"], "truth_conclusion": b and b["conclusion"]})
+                     "truth_value": b and b["predicted"], "truth_level": b and b["reliability"], "truth_conclusion": b and b["conclusion"]})
     tt = {x["id"]: x for x in truth["traits"]}
     for x in chip["traits"]:
         t = tt.get(x["id"])
-        rows.append({"what": x["id"], "value": x["copies"], "level": x.get("reliability", x.get("level")), "truth_value": t and t["copies"]})
+        rows.append({"what": x["id"], "value": x["copies"], "level": x.get("reliability"), "truth_value": t and t["copies"], "truth_level": t and t.get("reliability")})
     tb = {x["id"]: x for x in truth["blood"]["results"]}
     for x in chip["blood"]["results"]:
         t = tb.get(x["id"])
-        rows.append({"what": "blood_" + x["id"], "value": x["result"], "level": None, "truth_value": t and t["result"]})
+        rows.append({"what": "blood_" + x["id"], "value": x["result"], "level": x.get("reliability"), "truth_value": t and t["result"]})
     for r in rows:
         out.write(json.dumps({"case": f"{case}:{r['what']}", "kind": kind, "person": case, **r}, ensure_ascii=False) + "\n")
-
-
-class Gt(dict):
-    chip = {}
 
 
 def main(bench):
@@ -166,8 +179,8 @@ def main(bench):
     outs = {n: open(acc / n, "w", encoding="utf-8") for n in ("health_findings.jsonl", "health_classic.jsonl", "drugs_pairs.jsonl", "traits_pairs.jsonl")}
     pairs = []
     if (b / "pgp" / "pairs.tsv").exists():
-        for l in open(b / "pgp" / "pairs.tsv", encoding="utf-8"):
-            hu = l.split("\t")[0]
+        for line in open(b / "pgp" / "pairs.tsv", encoding="utf-8"):
+            hu = line.split("\t")[0]
             if (acc / "pgp_chip" / f"{hu}.json").exists() and (acc / "pgp_wgs" / f"{hu}.json").exists():
                 pairs.append(("pgp", hu, acc / "pgp_chip" / f"{hu}.json", acc / "pgp_wgs" / f"{hu}.json"))
     for hg in ("HG001", "HG002"):
@@ -175,13 +188,12 @@ def main(bench):
             pairs.append(("giab", hg, acc / "giab" / f"{hg}.chip.json", acc / "giab" / f"{hg}.full.json"))
     for kind, case, cp, tp in pairs:
         chip, truth = load(cp), load(tp)
-        gt = None
         if kind == "pgp":
-            g, c = wgs_genotypes(b, case)
-            gt = Gt(g)
-            gt.chip = c
+            raw, chip_gt = pgp_truth(b, case)
+        else:
+            raw, chip_gt = None, giab_chip(b, case)
         if chip.get("health") and truth.get("health"):
-            compare_health(case, chip["health"], truth["health"], gt, outs["health_findings.jsonl"], outs["health_classic.jsonl"], kind)
+            compare_health(case, chip["health"], truth["health"], raw, chip_gt, outs["health_findings.jsonl"], outs["health_classic.jsonl"], kind)
         if chip.get("drugs") and truth.get("drugs"):
             compare_drugs(case, chip["drugs"], truth["drugs"], outs["drugs_pairs.jsonl"], kind)
         if chip.get("traits") and truth.get("traits"):

@@ -1,4 +1,4 @@
-"""Write every sheet of an .xlsx file as a TSV next to it (no openpyxl: the file is a zip of XML).
+"""Escribe cada hoja de un fichero .xlsx como TSV a su lado (sin openpyxl: el fichero es un zip de XML).
 
 Uso: python -I tools/accuracy/xlsx_tsv.py fichero.xlsx
 """

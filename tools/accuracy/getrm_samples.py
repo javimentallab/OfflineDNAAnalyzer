@@ -1,5 +1,5 @@
-"""GeT-RM: the samples of the consolidated table (CDC, V4 of 22-jan-2025) that are in the
-1000 Genomes phase 3, one per line, for `dna-testbench accuracy getrm-files --samples`.
+"""GeT-RM: las muestras de la tabla consolidada (CDC, V4 del 22-ene-2025) que están en la fase 3 de
+1000 Genomes, una por línea, para `dna-testbench accuracy getrm-files --samples`.
 
 Uso: python -I tools/accuracy/getrm_samples.py <banco>
 """

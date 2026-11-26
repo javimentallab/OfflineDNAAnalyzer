@@ -1,11 +1,12 @@
-"""Harvard PGP: which public participants have a consumer chip file (23andMe, AncestryDNA…), a
-whole genome from Complete Genomics (public Google Cloud bucket) and the Basic Phenotypes survey.
+"""Harvard PGP: qué participantes públicos tienen un fichero de chip de consumo (23andMe,
+AncestryDNA…), un genoma completo de Complete Genomics (cubo público de Google Cloud) y la
+encuesta Basic Phenotypes.
 
-The PGP web site (my.pgp-hms.org) was answering with a redirect loop on 26-nov-2026, so the list
-of files comes from the untap snapshot (an Arvados collection with the scraped tables) and the
-files themselves from the Arvados collections where Tapestry keeps them
-("Tapestry--my.pgp-hms.org--UserFile--N", the N of /user_file/download/N), read with the
-anonymous token that the cluster publishes in its own configuration.
+La web del PGP (my.pgp-hms.org) respondía con un bucle de redirecciones el 26-nov-2026, así que
+la lista de ficheros sale de la copia de untap (una colección de Arvados con las tablas
+extraídas de la web) y los ficheros, de las colecciones de Arvados donde Tapestry los guarda
+("Tapestry--my.pgp-hms.org--UserFile--N", la N de /user_file/download/N), leídas con el token
+anónimo que el propio clúster publica en su configuración.
 
 Uso: python -I tools/accuracy/pgp_list.py <carpeta del banco>
 Escribe <banco>/pgp/collections.json, <banco>/pgp/gcs.json y <banco>/pgp/candidates.tsv.

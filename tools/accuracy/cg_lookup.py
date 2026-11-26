@@ -1,13 +1,14 @@
-"""Genotypes of a Complete Genomics whole genome (var-*.tsv.bz2, NCBI build 37) at given
-positions: the truth for a chip file of the same person.
+"""Genotipos de un genoma completo de Complete Genomics (var-*.tsv.bz2, NCBI build 37) en unas
+posiciones dadas: la verdad para un fichero de chip de la misma persona.
 
-The var file lists the whole genome as intervals per allele (0-based, half open): `ref`
-(the reference), `snp`/`sub` (with the sequence), `del`, `ins`, `no-call*` / `no-ref` (not
-read). For each position the two alleles come out as a base, `-` (deleted), `?` (not read) or
-`*` (inside a longer change). VQLOW calls are marked.
+El fichero var lista el genoma entero como intervalos por alelo (base 0, semiabiertos): `ref`
+(la referencia), `snp`/`sub` (con la secuencia), `del`, `ins`, `no-call*` / `no-ref` (sin leer).
+En cada posición los dos alelos salen como una base, `-` (borrado), `?` (sin leer) o `*` (dentro
+de un cambio más largo). Las llamadas VQLOW van marcadas.
 
-Uso (como módulo): lookup(var_path, {(chrom, pos37), ...}) -> {(chrom, pos37): (a1, a2, low, ploidy)}
-where `ref` alleles come out as `=` (the caller knows the reference base).
+Uso (como módulo): lookup(var_path, {(chrom, pos37), ...}) -> {(chrom, pos37): (a1, a2, low, ploidy, ref)}
+donde los alelos `ref` salen como `=` y `ref` es la base de referencia cuando la da una fila
+`snp`/`sub` del otro alelo (si no, vacía: quien llama tiene que conocerla).
 """
 import bz2
 import bisect
@@ -22,7 +23,7 @@ def lookup(var_path, wanted):
     for v in by_chrom.values():
         v.sort()
     out = {}
-    # locus -> list of (allele index, begin, end, type, ref, seq, quality)
+    # locus -> lista de (índice de alelo, inicio, fin, tipo, referencia, secuencia, calidad)
     cur_locus, rows = None, []
 
     def flush():
@@ -34,20 +35,21 @@ def lookup(var_path, wanted):
             return
         begin = min(r[2] for r in rows)
         end = max(r[3] for r in rows)
-        i = bisect.bisect_right(ps, begin)  # 1-based pos > begin  <=> 0-based >= begin
+        i = bisect.bisect_right(ps, begin)  # posición base 1 > inicio  <=> base 0 >= inicio
         ploidy = rows[0][0]
         while i < len(ps) and ps[i] <= end:
             p0 = ps[i] - 1
-            alleles, low = {}, False
+            alleles, low, refbase = {}, False, ""
             for (pl, _c, b, e, t, ref, seq, q, al) in rows:
                 if not (b <= p0 < e) and not (b == e == p0):
                     continue
-                if b == e:  # insertion before this base: the base itself is untouched
+                if b == e:  # inserción antes de esta base: la base en sí no cambia
                     continue
                 if t == "ref":
                     a = "="
                 elif t in ("snp", "sub") and len(seq) == len(ref) and seq != "?":
                     a = seq[p0 - b]
+                    refbase = ref[p0 - b]
                 elif t == "del" or (t == "sub" and seq == ""):
                     a = "-"
                 elif t.startswith("no-call") or t == "no-ref" or seq == "?" or "?" in seq:
@@ -59,9 +61,9 @@ def lookup(var_path, wanted):
                 for k in ([1, 2] if al == "all" else [int(al)] if al.isdigit() else [1]):
                     alleles[k] = a
             if ploidy == 1:
-                out[(chrom, ps[i])] = (alleles.get(1, "?"), "", low, 1)
+                out[(chrom, ps[i])] = (alleles.get(1, "?"), "", low, 1, refbase)
             else:
-                out[(chrom, ps[i])] = (alleles.get(1, "?"), alleles.get(2, "?"), low, 2)
+                out[(chrom, ps[i])] = (alleles.get(1, "?"), alleles.get(2, "?"), low, 2, refbase)
             i += 1
 
     with bz2.open(var_path, "rt", encoding="ascii", errors="replace") as f:

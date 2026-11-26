@@ -132,27 +132,41 @@ pub fn fetch_file(url: &str, dest: &Path) -> std::io::Result<()> {
 
 /// Las líneas de los registros de `seq:beg-end` de un VCF remoto con su índice local.
 pub fn fetch_region(url: &str, tbi: &Tbi, seq: &str, beg: u32, end: u32) -> std::io::Result<Vec<String>> {
-    let (from, skip, to) = tbi.byte_range(seq, beg, end).ok_or_else(|| std::io::Error::other(format!("{seq}:{beg}-{end} fuera del índice")))?;
-    let raw = fetch_range(url, from, to)?;
-    let text = inflate_blocks(&raw)?;
-    let text = &text[(skip as usize).min(text.len())..];
-    let mut out = Vec::new();
-    for line in text.split(|&c| c == b'\n') {
-        let Ok(l) = std::str::from_utf8(line) else { continue };
-        let mut cols = l.splitn(3, '\t');
-        let (Some(c), Some(p)) = (cols.next(), cols.next()) else { continue };
-        if c != seq {
-            continue;
+    let (from, skip, mut to) = tbi.byte_range(seq, beg, end).ok_or_else(|| std::io::Error::other(format!("{seq}:{beg}-{end} fuera del índice")))?;
+    // El índice lineal solo da un tope aproximado: en los VCF con variantes estructurales largas
+    // (1000 Genomes), una ventana posterior puede apuntar a un registro de antes y el tramo
+    // pedido se queda corto. Se pide el doble hasta ver un registro pasado `end` (o el final
+    // del fichero).
+    loop {
+        let raw = fetch_range(url, from, to)?;
+        let short = (raw.len() as u64) < to - from;
+        let text = inflate_blocks(&raw)?;
+        let text = &text[(skip as usize).min(text.len())..];
+        let mut out = Vec::new();
+        let mut past_end = false;
+        for line in text.split(|&c| c == b'\n') {
+            let Ok(l) = std::str::from_utf8(line) else { continue };
+            let mut cols = l.splitn(3, '\t');
+            let (Some(c), Some(p)) = (cols.next(), cols.next()) else { continue };
+            if c != seq {
+                // Otro cromosoma detrás: este ya se acabó.
+                past_end |= !out.is_empty();
+                continue;
+            }
+            let Ok(p) = p.parse::<u32>() else { continue };
+            if p > end {
+                past_end = true;
+                break;
+            }
+            if p >= beg && l.split('\t').count() > 9 {
+                out.push(l.to_string());
+            }
         }
-        let Ok(p) = p.parse::<u32>() else { continue };
-        if p > end {
-            break;
+        if past_end || short {
+            return Ok(out);
         }
-        if p >= beg && l.split('\t').count() > 9 {
-            out.push(l.to_string());
-        }
+        to = from + 2 * (to - from);
     }
-    Ok(out)
 }
 
 /// La línea `#CHROM` de un VCF remoto (está en los primeros bloques).

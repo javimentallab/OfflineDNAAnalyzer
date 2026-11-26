@@ -96,7 +96,13 @@ pub fn run(store: &Store, args: &[String]) -> std::io::Result<()> {
     let out = dir().join(name);
     std::fs::create_dir_all(&out)?;
     let text = std::fs::read_to_string(list)?;
-    let rows: Vec<(&str, &str)> = text.lines().filter(|l| !l.trim().is_empty() && !l.starts_with('#')).filter_map(|l| l.split_once('\t')).collect();
+    // Identificador y ruta (las columnas que siga habiendo detrás de la ruta no se usan).
+    let rows: Vec<(&str, &str)> = text
+        .lines()
+        .filter(|l| !l.trim().is_empty() && !l.starts_with('#'))
+        .filter_map(|l| l.split_once('\t'))
+        .map(|(id, rest)| (id, rest.split('\t').next().unwrap_or(rest)))
+        .collect();
     let n = rows.len();
     for (k, (id, path)) in rows.into_iter().enumerate() {
         let target = out.join(format!("{id}{}.json", if imputed { ".imp" } else { "" }));
