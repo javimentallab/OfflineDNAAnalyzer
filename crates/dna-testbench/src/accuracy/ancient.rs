@@ -202,10 +202,12 @@ fn area_of<'a>(fits: &'a [PeopleFit], region: Option<&str>) -> Option<&'a People
     fits.iter().find(|f| f.regions.iter().any(|x| x == r))
 }
 
-/// `accuracy ancient peoples [--per-people 1] [--seed 1] [--chip-every 1] [--limit N]`: de cada pueblo
-/// de cada época con al menos 6 personas útiles, `per-people` al azar.
+/// `accuracy ancient peoples [--per-people 1] [--two-from 30] [--seed 1] [--limit N]`: de cada
+/// pueblo de cada época con al menos 6 personas útiles, `per-people` al azar, y una más de
+/// los que tienen `two-from` o más.
 fn peoples(store: &Store, args: &[String]) -> std::io::Result<()> {
     let per = opt_num(args, "--per-people", 1);
+    let two_from = opt_num(args, "--two-from", 30);
     let seed = opt_num(args, "--seed", 1) as u64;
     let limit = opt_num(args, "--limit", usize::MAX);
     let aadr = aadr_open(store)?;
@@ -223,7 +225,8 @@ fn peoples(store: &Store, args: &[String]) -> std::io::Result<()> {
                 let j = rng.below(i + 1);
                 pool.swap(i, j);
             }
-            for &i in pool.iter().take(per) {
+            let take = if f.members.len() >= two_from { per + 1 } else { per };
+            for &i in pool.iter().take(take) {
                 let s = &aadr.samples[i as usize];
                 tests.push((i, f.def.key, era, f.def.labels.contains(&s.group_id.as_str())));
             }
