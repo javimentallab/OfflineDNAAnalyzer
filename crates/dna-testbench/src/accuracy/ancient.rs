@@ -1,5 +1,7 @@
 //! Poblaciones antiguas, con personas de la AADR (sus propios genotipos de la AADR, con todas
-//! sus posiciones o solo con las del chip), cada una apartada de todos los grupos:
+//! sus posiciones o solo con las del chip), cada una apartada de todos los grupos. En `near` y
+//! `peoples`, solo personas sin parientes anotados en la AADR (`has_relatives`): el apartado
+//! aparta a la persona, no a sus parientes.
 //!
 //! - `near`: personas antiguas de grupo conocido, repartidas por periodo y región del mundo:
 //!   ¿el grupo más cercano es el suyo, o uno de su misma cultura, periodo y región? Con la
@@ -50,6 +52,13 @@ fn records(aadr: &Aadr, idx: &[u32]) -> std::io::Result<HashMap<u32, Vec<u8>>> {
     }, &|| false)
     .map_err(|e| std::io::Error::other(e.to_string()))?;
     Ok(out.into_inner().unwrap())
+}
+
+/// La AADR anota los parientes detectados (`1.0d:I2176:I2177`, «family relations»): 3.747 de
+/// sus filas. Las que los tienen aciertan su grupo bastante más (26-nov, `near` con el chip: el
+/// suyo, 31 % frente a 21 %; mismo periodo y región, 55 % frente a 38 %).
+fn has_relatives(s: &Sample) -> bool {
+    !s.family.trim().is_empty()
 }
 
 fn region_of(s: &Sample) -> Option<&'static str> {
@@ -103,6 +112,10 @@ fn near(store: &Store, args: &[String]) -> std::io::Result<()> {
     for list in cells.values() {
         let mut pool = list.clone();
         shuffle(&mut rng, &mut pool);
+        // Sin las que tienen parientes en la AADR: el apartado solo aparta a la persona, y un
+        // pariente en la referencia acerca su grupo. Después de barajar, para no cambiar las de
+        // las demás casillas.
+        pool.retain(|s| !has_relatives(s));
         // De grupos distintos primero.
         let mut used: HashSet<&str> = HashSet::new();
         let mut mine: Vec<&Sample> = Vec::new();
@@ -202,7 +215,8 @@ fn peoples(store: &Store, args: &[String]) -> std::io::Result<()> {
             let mut pool = f.members.clone();
             shuffle(&mut rng, &mut pool);
             let take = if f.members.len() >= two_from { per + 1 } else { per };
-            for &i in pool.iter().take(take) {
+            // Sin parientes en la AADR (como en `near`).
+            for &i in pool.iter().filter(|&&i| !has_relatives(&aadr.samples[i as usize])).take(take) {
                 let s = &aadr.samples[i as usize];
                 tests.push((i, f.def.key, era, f.def.labels.contains(&s.group_id.as_str())));
             }
