@@ -88,7 +88,7 @@ const ICON: Record<Step, React.ElementType> = {
 
 export function AnalyseAllCard() {
   const { t } = useTranslation();
-  const { opened, bases, analyse, running, imputing, setPage, analysisErrors } = useApp();
+  const { opened, bases, analyse, fileId, running, imputing, setPage, analysisErrors } = useApp();
   const stored = useAnalyseAll();
   const run = stored && (stored.active || stored.path === opened?.path) ? stored : null;
   const active = !!run?.active;
@@ -103,7 +103,8 @@ export function AnalyseAllCard() {
       opened.path,
       mode,
       ALL_SECTIONS.map((section) => ({ section, needs: sectionNeeds(section, bases, build, lang) })),
-      analyse,
+      // Only this file: if another one is opened meanwhile, the rest of the run is dropped.
+      (s, m) => analyse(s, m, fileId),
     );
   };
 

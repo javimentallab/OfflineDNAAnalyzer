@@ -83,8 +83,12 @@ interface AppState {
   forgetAnalysis: () => Promise<void>;
   /// Analyses run here, not in the pages: several at once, and they go on while the
   /// person looks at another page.
-  /// Resolves when the analysis ends (it never rejects), with how it ended.
-  analyse: (section: Section, mode: Mode) => Promise<Outcome>;
+  /// Resolves when the analysis ends (it never rejects), with how it ended. With `file` (a
+  /// `fileId`), nothing is analysed if another file was opened since.
+  analyse: (section: Section, mode: Mode, file?: number) => Promise<Outcome>;
+  /// Changes when another file is opened or the kept analysis is deleted: the results of an
+  /// analysis started before are dropped.
+  fileId: number;
   running: Partial<Record<Section, Mode>>;
   /// Sections waiting for the Ancestry analysis they need, before their own.
   waitingAncestry: Partial<Record<Section, true>>;
@@ -224,9 +228,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setChecking(false);
     }
   }, []);
+  const runningRef = React.useRef<Partial<Record<Section, Mode>>>({});
+  const jobs = React.useRef<Partial<Record<Section, Promise<unknown>>>>({});
+  const outcomes = React.useRef<Partial<Record<Section, Promise<Outcome>>>>({});
+  // Changes when another file is opened or the kept analysis is deleted. Each analysis notes it
+  // when it starts and, if it changed meanwhile, drops its result when it ends: otherwise the
+  // results of the previous file would be shown, and kept, as those of the new one.
+  const fileGen = React.useRef(0);
+  const [fileId, setFileId] = React.useState(0);
   // The results on screen go, both when another file is opened and when the kept analysis is
   // deleted (every setter used here is stable).
   const clearResults = () => {
+    fileGen.current += 1;
+    setFileId(fileGen.current);
+    // The analyses under way end on their own and are dropped: the sections are free at once.
+    runningRef.current = {};
+    jobs.current = {};
+    outcomes.current = {};
+    setRunning({});
+    setWaitingAncestry({});
+    setImputing(null);
     setHealth(null);
     setDrugs(null);
     setPolygenic(null);
@@ -258,11 +279,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   // section. If Ancestry fails (e.g. its databases are missing), the section goes on without it.
   const ancestryRef = React.useRef<AncestryReport | null>(null);
   ancestryRef.current = ancestry;
-  const runningRef = React.useRef<Partial<Record<Section, Mode>>>({});
-  const jobs = React.useRef<Partial<Record<Section, Promise<unknown>>>>({});
 
-  const outcomes = React.useRef<Partial<Record<Section, Promise<Outcome>>>>({});
-  const analyse = React.useCallback(function start(section: Section, mode: Mode): Promise<Outcome> {
+  const analyse = React.useCallback(function start(section: Section, mode: Mode, file?: number): Promise<Outcome> {
+    // Asked for a file that is no longer the open one (e.g. by «Analyse everything»).
+    if (file !== undefined && file !== fileGen.current) return Promise.resolve("cancelled");
+    const gen = fileGen.current;
+    const stale = () => fileGen.current !== gen;
     if (runningRef.current[section]) return outcomes.current[section] ?? Promise.resolve("done");
     const imputed = mode === "imputed";
     const lang = i18n.language;
@@ -290,11 +312,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     };
     let before: Promise<unknown> = Promise.resolve();
     if (NEEDS_ANCESTRY.includes(section) && !ancestryRef.current) {
-      if (!jobs.current.ancestry) start("ancestry", mode);
+      if (!jobs.current.ancestry) start("ancestry", mode, gen);
       setWaitingAncestry((w) => ({ ...w, [section]: true }));
       before = (jobs.current.ancestry ?? Promise.resolve())
         .catch(() => undefined)
         .finally(() =>
+          !stale() &&
           setWaitingAncestry((w) => {
             const next = { ...w };
             delete next[section];
@@ -302,10 +325,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           }),
         );
     }
-    const job = before.then(() => run[section]());
+    const job = before.then(() => {
+      // Another file was opened while this one waited for Ancestry: it is not analysed.
+      if (stale()) throw { code: "cancelled", detail: "" };
+      return run[section]();
+    });
     jobs.current[section] = job;
     const outcome: Promise<Outcome> = job
       .then((res): Outcome => {
+        if (stale()) return "cancelled";
         // Sections analysed next (History, Ancient) must see it before the next render.
         if (section === "ancestry") ancestryRef.current = res as AncestryReport;
         const diff = compareReports(section, previous, res);
@@ -328,11 +356,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         return "done";
       })
       .catch((e): Outcome => {
-        if (isUiError(e) && e.code === "cancelled") return "cancelled";
+        if (stale() || (isUiError(e) && e.code === "cancelled")) return "cancelled";
         setAnalysisErrors((x) => ({ ...x, [section]: isUiError(e) ? { code: e.code, detail: e.detail } : { code: "analysis", detail: String(e) } }));
         return "error";
       })
       .finally(() => {
+        // Dropped with its file: the section may already be analysing the new one.
+        if (stale()) return;
         delete jobs.current[section];
         delete outcomes.current[section];
         const next = { ...runningRef.current };
@@ -471,6 +501,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     healthMode,
     forgetAnalysis,
     analyse,
+    fileId,
     running,
     waitingAncestry,
     analysisErrors,
