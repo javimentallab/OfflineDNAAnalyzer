@@ -23,7 +23,7 @@ fn main() {
     for v in &placed.variants {
         if chroms.contains(&v.chrom.index()) && v.genotype.is_called() && !v.genotype.has_chip_indel() {
             i += 1;
-            if i % every == 0 {
+            if i.is_multiple_of(every) {
                 mask.insert((v.chrom.index(), v.pos));
                 let mut al: Vec<String> = v.genotype.alleles().iter().map(|x| x.as_str().to_string()).collect();
                 al.sort();

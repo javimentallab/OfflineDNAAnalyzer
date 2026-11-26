@@ -172,13 +172,12 @@ pub fn impute(
     // Anchors per chromosome: position -> allele codes.
     let mut anchors: HashMap<u8, HashMap<u32, (u8, u8)>> = HashMap::new();
     for v in &placed {
-        if let Genotype::Diploid(a, b) = &v.genotype {
-            if let (Some(a), Some(b)) = (allele_code(a), allele_code(b)) {
-                if !opt.mask.contains(&(v.chrom.index(), v.pos)) {
-                    anchors.entry(v.chrom.index()).or_default().insert(v.pos, (a, b));
-                }
+        if let Genotype::Diploid(a, b) = &v.genotype
+            && let (Some(a), Some(b)) = (allele_code(a), allele_code(b))
+                && !opt.mask.contains(&(v.chrom.index(), v.pos))
+            {
+                anchors.entry(v.chrom.index()).or_default().insert(v.pos, (a, b));
             }
-        }
     }
     let total = chroms.len() as u32;
     let done = AtomicU32::new(0);
@@ -236,10 +235,10 @@ fn impute_chromosome(
     // Typed markers: panel site index and alternative allele count.
     let mut typed: Vec<(usize, u8)> = Vec::new();
     for (i, s) in panel.sites.iter().enumerate() {
-        if let Some(&(a, b)) = anchors.get(&s.pos) {
-            if let Some(g) = dosage(a, b, s.reference, s.alt) {
-                typed.push((i, g));
-            }
+        if let Some(&(a, b)) = anchors.get(&s.pos)
+            && let Some(g) = dosage(a, b, s.reference, s.alt)
+        {
+            typed.push((i, g));
         }
     }
     let mut st = Stats { typed_used: typed.len() as u64, ..Default::default() };
