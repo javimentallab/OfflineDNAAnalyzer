@@ -916,10 +916,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
         if evaluations.is_empty() {
             cap_source(Reliability::Fair, Reason { code: "no_evaluation", value: None }, &mut reasons);
         }
-        let other_sex = match (t.sex, g.sex) {
-            (Some("female"), Sex::Male) | (Some("male"), Sex::Female) => true,
-            _ => false,
-        };
+        let other_sex = matches!((t.sex, g.sex), (Some("female"), Sex::Male) | (Some("male"), Sex::Female));
         if other_sex {
             cap_source(Reliability::Poor, Reason { code: "sex_mismatch", value: None }, &mut reasons);
         }
