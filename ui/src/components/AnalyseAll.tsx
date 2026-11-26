@@ -68,13 +68,15 @@ export async function runAll(path: string, mode: Mode, plan: { section: Section;
   return run;
 }
 
-/// Stop after the section being analysed; an imputation or an Ancestry analysis under way
-/// stops at once.
+/// Stop after the section being analysed; an imputation, an Ancestry or an Ancient populations
+/// analysis under way stops at once.
 export function cancelAll() {
   if (!current?.active) return;
   publish({ ...current, cancelled: true });
+  const running = (s: Section) => current!.items.some((x) => x.section === s && x.step === "running");
   if (current.mode === "imputed") void api.cancelImputation();
-  if (current.items.some((x) => x.section === "ancestry" && x.step === "running")) void api.cancelAncestry();
+  if (running("ancestry")) void api.cancelAncestry();
+  if (running("ancient")) void api.cancelAncient();
 }
 
 const ICON: Record<Step, React.ElementType> = {

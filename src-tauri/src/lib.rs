@@ -57,6 +57,9 @@ struct AppState {
     impute_epoch: Arc<AtomicU64>,
     /// Set by "Cancel" while Ancestry is being analysed (`cancel_ancestry`).
     ancestry_cancel: Arc<AtomicBool>,
+    /// Goes up with each "Cancel" of Ancient populations (`cancel_ancient`): an analysis that
+    /// started before stops.
+    ancient_epoch: Arc<AtomicU64>,
     /// Held while imputing, so analyses started together share one imputation.
     impute_lock: tokio::sync::Mutex<()>,
     file_name: Mutex<Option<String>>,
@@ -823,20 +826,29 @@ async fn analyse_extras(app: AppHandle, st: State<'_, AppState>, lang: String, i
 /// (AADR). Reads the genotypes of the AADR people it needs.
 #[tauri::command]
 async fn analyse_ancient(app: AppHandle, st: State<'_, AppState>, imputed: bool) -> R<dna_ancient::AncientReport> {
+    let epoch = st.ancient_epoch.clone();
+    let mine = epoch.load(Ordering::SeqCst);
     let g = if imputed {
         imputed_genome(&app, &st).await?
     } else {
         st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?
     };
     let store = st.store();
-    tauri::async_runtime::spawn_blocking(move || dna_ancient::analyse(&g, &store, &|| false))
+    tauri::async_runtime::spawn_blocking(move || dna_ancient::analyse(&g, &store, &|| epoch.load(Ordering::Relaxed) != mine))
         .await
         .map_err(|e| UiError::new("analysis", e))?
         .map_err(|e| match e {
             dna_ancient::AncientError::MissingAadr => UiError::new("missing_aadr", e),
             dna_ancient::AncientError::NoLiftover => UiError::new("no_liftover", e),
+            dna_ancient::AncientError::Cancelled => UiError::new("cancelled", e),
             _ => UiError::new("analysis", e),
         })
+}
+
+/// Stop the Ancient populations analysis under way (if any).
+#[tauri::command]
+fn cancel_ancient(st: State<AppState>) {
+    st.ancient_epoch.fetch_add(1, Ordering::SeqCst);
 }
 
 /// The ABO group of the open file for the summary of «Tu fichero» (asked by the author, 25-nov):
@@ -939,6 +951,7 @@ pub fn run() {
                 imputed_found: Mutex::new(None),
                 impute_epoch: Arc::new(AtomicU64::new(0)),
                 ancestry_cancel: Arc::new(AtomicBool::new(false)),
+                ancient_epoch: Arc::new(AtomicU64::new(0)),
                 impute_lock: tokio::sync::Mutex::new(()),
                 file_name: Mutex::new(None),
                 jobs: Mutex::new(HashMap::new()),
@@ -989,6 +1002,7 @@ pub fn run() {
             analyse_ancient,
             analyse_ancestry,
             cancel_ancestry,
+            cancel_ancient,
             analyse_history,
             family::family_list,
             family::family_add,
