@@ -3,9 +3,9 @@ autosomas).
 
 Posiciones: las del chip del banco (las posiciones de 23andMe que conoce 1000 Genomes, de
 `truth/<cualquier muestra>.tsv`). Genotipo: la llamada de la referencia cuando la lista (cambios
-de una sola base; `--` si hay una inserción o una deleción en la posición); la referencia en las
-dos copias cuando la posición está dentro de las regiones de la referencia y no figura; `--` fuera
-de ellas. Así el fichero no tiene errores de chip: lo que difiere del genoma viene del programa.
+de una sola base; `--` si hay una inserción o una deleción en la posición o si una deleción la
+cubre); la referencia en las dos copias cuando la posición está dentro de las regiones de la
+referencia y no figura; `--` fuera de ellas. Así el fichero no tiene errores de chip: lo que difiere del genoma viene del programa.
 
 Uso: python -I tools/accuracy/giab_chip.py <banco> HG001 HG002
 Escribe giab/<HG>.chip.txt y la lista giab/giab_chip.tsv (y giab/giab_full.tsv con los VCF).
@@ -62,12 +62,14 @@ def main(bench, samples):
                 if not c.isdigit():
                     continue
                 key = (int(c), int(pos))
+                # Una deleción cubre las posiciones que siguen a la suya (empiece o no en una del
+                # chip): allí el chip no lee una base. Antes solo se marcaban si la deleción no
+                # empezaba en una posición del chip.
+                if len(rf) > 1:
+                    for k in range(1, len(rf)):
+                        if (int(c), int(pos) + k) in want:
+                            calls[(int(c), int(pos) + k)] = "--"
                 if key not in want:
-                    # Una deleción que empieza justo antes de una posición del chip la cubre.
-                    if len(rf) > 1:
-                        for k in range(1, len(rf)):
-                            if (int(c), int(pos) + k) in want:
-                                calls[(int(c), int(pos) + k)] = "--"
                     continue
                 gt = smp.split(":")[fmt.split(":").index("GT")]
                 alleles = [rf] + alt.split(",")
