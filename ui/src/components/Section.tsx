@@ -215,6 +215,7 @@ export function SectionIntro({
   error,
   noImputation,
   waitingAncestry,
+  hideChoice,
 }: {
   hasResults: boolean;
   newBases: BaseView[];
@@ -228,6 +229,8 @@ export function SectionIntro({
   noImputation?: string;
   /** Ancestry is being analysed first (step 1 of 2), because this section needs it. */
   waitingAncestry?: boolean;
+  /** Leave out the card that explains the two analyses; the buttons above keep their help. */
+  hideChoice?: boolean;
 }) {
   const { t } = useTranslation();
   const { opened, setPage, page } = useApp();
@@ -258,7 +261,7 @@ export function SectionIntro({
           ))}
         </div>
       )}
-      {opened && ready && !hasResults && !busy && (
+      {opened && ready && !hasResults && !busy && !hideChoice && (
         <Card className="no-print">
           <CardContent className="space-y-2 p-6 text-sm">
             <p className="font-medium">{t("analysis.choose_title")}</p>

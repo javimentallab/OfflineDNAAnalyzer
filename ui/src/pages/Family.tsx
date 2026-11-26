@@ -113,7 +113,7 @@ export default function FamilyPage() {
         panelReady={panelReady}
         onAnalyse={analyse}
       />
-      <SectionIntro hasResults={!!report} newBases={newBases} ready={true} needed={[]} busy={busy} imputing={imputing} panelReady={panelReady} error={error} />
+      <SectionIntro hasResults={!!report} newBases={newBases} ready={true} needed={[]} busy={busy} imputing={imputing} panelReady={panelReady} error={error} hideChoice />
       {opened && <FilesCard />}
       {stale && !busy && <p className="no-print rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm">{t("family.stale")}</p>}
 
