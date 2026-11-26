@@ -131,7 +131,8 @@ fn read_panel(g: &Genome, lift: Option<&dna_db::liftover::Liftover>) -> Reading 
 }
 
 /// A haplotype (bits over the panel) named with the best allele of the table that fits what
-/// was read; a combination the table does not define is a decreased-function allele.
+/// was read. A combination the table does not define has no function CPIC gives: "Unknown
+/// function" (CPIC's own term), not one the program would make up.
 fn name_haplotype(hap: u8, read_mask: u8, table: &[(u8, Named)]) -> (String, String, f64) {
     let best = table.iter().filter(|(m, _)| m & read_mask == hap & read_mask).max_by(|a, b| a.1.freq.total_cmp(&b.1.freq).then(b.1.name.cmp(&a.1.name)));
     match best {
@@ -141,7 +142,7 @@ fn name_haplotype(hap: u8, read_mask: u8, table: &[(u8, Named)]) -> (String, Str
                 .filter(|i| hap >> i & 1 == 1 && PANEL[*i].functional)
                 .map(|i| PANEL[i].rs.to_string())
                 .collect();
-            (parts.join("+"), "Decreased function".to_string(), 1e-9)
+            (parts.join("+"), "Unknown function".to_string(), 1e-9)
         }
     }
 }
@@ -345,8 +346,12 @@ mod tests {
         let defs: Vec<&Value> = f.defs.iter().collect();
         let loc: HashMap<i64, &Value> = f.loc_by_id.iter().map(|(k, v)| (*k, v)).collect();
         let t = Tables { defs: &defs, variants_of: &f.variants_of, loc_by_id: &loc, function_of: &f.function_of, alleles: &f.alleles };
-        // CPIC's lookup: increased + increased = rapid, one decreased = intermediate…
+        // CPIC's lookup: increased + increased = rapid, one decreased = intermediate…; an
+        // unknown function has no entry.
         let pheno = |a: &[CalledAllele]| {
+            if a.iter().any(|x| x.function == "Unknown function") {
+                return (None, None);
+            }
             let dec = a.iter().filter(|x| x.function == "Decreased function").count();
             let p = match dec {
                 0 => "Rapid Metabolizer",
