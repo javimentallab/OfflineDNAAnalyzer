@@ -2257,6 +2257,7 @@
       "approx_map": "Sin el mapa genético, los centimorgans son una aproximación uniforme por cromosoma.",
       "no_lod": "Sin 1000 Genomes, los tramos de homocigosis no tienen puntuación LOD.",
       "read_only": "La consanguinidad y el parentesco usan solo lo que tu fichero leyó; lo deducido por imputación no cuenta.",
+      "reference_grid": "Tu fichero es un genoma entero en VCF, que solo trae dónde eres distinto de la referencia: los tramos de homocigosis se buscan en una rejilla de posiciones comunes de 1000 Genomes, como las de un chip, con la referencia donde tu fichero no trae nada.",
       "sex_limits": "Un chip lee genotipos, no número de copias: XXX y XYY se ven como XX y XY, y un mosaico pequeño no se ve. Que no salga ningún aviso no descarta nada.",
       "kinship_limits": "El parentesco compara solo los autosomas (ni el X, ni el Y, ni las mitocondrias). Los primos terceros o más lejanos a menudo no comparten ningún segmento medible: no encontrar nada no quiere decir que no seáis parientes.",
       "clinvar_limits": "La base de ClinVar del programa guarda solo las clasificaciones clínicamente relevantes: las variantes que pasan a benignas o de significado incierto aparecen como «Ha salido», con su nueva clasificación cuando ClinVar la da.",
@@ -2422,7 +2423,8 @@
       "few_shared_markers": "Menos de 20.000 posiciones en común (chips distintos): la estimación es menos precisa.",
       "approx_map": "Sin el mapa genético, los centimorgans son aproximados.",
       "overlapping": "Los parentescos lejanos se solapan mucho: varios encajan casi igual de bien.",
-      "distant_may_not_show": "Los parientes lejanos a menudo no comparten ningún segmento medible."
+      "distant_may_not_show": "Los parientes lejanos a menudo no comparten ningún segmento medible.",
+      "reference_assumed": "Un fichero es un genoma entero en VCF, que solo trae dónde la persona es distinta de la referencia: donde no trae nada y el otro fichero sí, se ha tomado la referencia."
     },
     "seg_reason": {
       "short": "Mide menos de 7 cM: a menudo se comparte por azar entre personas del mismo origen.",

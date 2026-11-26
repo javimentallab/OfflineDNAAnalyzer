@@ -98,6 +98,9 @@ pub enum KinshipReason {
     Overlapping,
     /// Nothing found, but distant relatives often share nothing measurable.
     DistantMayNotShow,
+    /// A whole genome in VCF lists only its differences: where it lists nothing and the other
+    /// file lists something, the reference was taken (`assumed_reference`).
+    ReferenceAssumed,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -106,6 +109,9 @@ pub struct KinshipReport {
     pub markers: u64,
     /// Positions where the alleles did not fit (other strand, other variant).
     pub discordant: u64,
+    /// Positions of the two files taken as the reference because a whole genome in VCF does
+    /// not list them (`place::place_all`).
+    pub assumed_reference: u64,
     pub kinship: f64,
     /// Share of the compared positions with opposite homozygotes (0 in parent and child).
     pub ibs0: f64,
@@ -281,7 +287,12 @@ pub fn compare(a: &Placed, b: &Placed, same_format: bool, map: &GeneticMap, stor
         let wanted: Vec<(u8, u32)> = pairs.iter().map(|(x, _)| (x.chrom, x.pos)).collect();
         Freqs::load(s, &wanted)
     });
-    Ok(analyse_pairs(&pairs, discordant, map, freqs.as_ref(), a.on_grch37))
+    let mut r = analyse_pairs(&pairs, discordant, map, freqs.as_ref(), a.on_grch37);
+    r.assumed_reference = a.assumed + b.assumed;
+    if r.assumed_reference > 0 {
+        r.reasons.push(KinshipReason::ReferenceAssumed);
+    }
+    Ok(r)
 }
 
 fn analyse_pairs(pairs: &[(Marker, Marker)], discordant: u64, map: &GeneticMap, freqs: Option<&Freqs>, on_grch37: bool) -> KinshipReport {
@@ -351,6 +362,7 @@ fn analyse_pairs(pairs: &[(Marker, Marker)], discordant: u64, map: &GeneticMap, 
     KinshipReport {
         markers: pairs.len() as u64,
         discordant,
+        assumed_reference: 0,
         kinship,
         ibs0,
         segments,
@@ -475,10 +487,10 @@ mod tests {
         let map = GeneticMap::approximate();
         let a = markers(&person(1, 50_000));
         let b = markers(&person(99, 50_000));
-        let pa = Placed { markers: a.clone(), on_grch37: true };
-        let same = compare(&pa, &Placed { markers: a.clone(), on_grch37: true }, true, &map, None).unwrap();
+        let pa = Placed { markers: a.clone(), on_grch37: true, assumed: 0 };
+        let same = compare(&pa, &Placed { markers: a.clone(), on_grch37: true, assumed: 0 }, true, &map, None).unwrap();
         assert_eq!(same.relationship, Relationship::SamePerson);
-        let other = compare(&pa, &Placed { markers: b, on_grch37: true }, true, &map, None).unwrap();
+        let other = compare(&pa, &Placed { markers: b, on_grch37: true, assumed: 0 }, true, &map, None).unwrap();
         assert_eq!(other.relationship, Relationship::NotDetected, "{}", other.kinship);
         assert!(other.total_cm < 1.0);
     }
@@ -490,8 +502,8 @@ mod tests {
         let o = person(77, 50_000);
         let child: Vec<[u8; 2]> = p.iter().zip(&o).enumerate().map(|(i, (x, y))| [x[i % 2], y[0]]).collect();
         let r = compare(
-            &Placed { markers: markers(&p), on_grch37: true },
-            &Placed { markers: markers(&child), on_grch37: true },
+            &Placed { markers: markers(&p), on_grch37: true, assumed: 0 },
+            &Placed { markers: markers(&child), on_grch37: true, assumed: 0 },
             true,
             &map,
             None,

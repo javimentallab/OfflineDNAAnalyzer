@@ -423,7 +423,7 @@ mod tests {
         // You A/G at 1 (father A/A, mother G/G); A/G at 2 (father A/G, mother A/A: from the
         // mother A, from the father G); A/G at 3 both A/G: unknown; G/G at 4 with father A/A:
         // inconsistent.
-        let you = Placed { markers: vec![mk(1, 0, 2), mk(2, 0, 2), mk(3, 0, 2), mk(4, 2, 2)], on_grch37: true };
+        let you = Placed { markers: vec![mk(1, 0, 2), mk(2, 0, 2), mk(3, 0, 2), mk(4, 2, 2)], on_grch37: true, assumed: 0 };
         let f = Aligned { at: vec![Some(mk(1, 0, 0)), Some(mk(2, 0, 2)), Some(mk(3, 0, 2)), Some(mk(4, 0, 0))], shared: 4, discordant: 0 };
         let m = Aligned { at: vec![Some(mk(1, 2, 2)), Some(mk(2, 0, 0)), Some(mk(3, 0, 2)), Some(mk(4, 2, 2))], shared: 4, discordant: 0 };
         let map = GeneticMap::approximate();
@@ -445,7 +445,7 @@ mod tests {
     #[test]
     fn x_of_a_son_comes_from_his_mother() {
         let x = |pos, a| Marker { chrom: 23, pos, a, b: a, haploid: true };
-        let you = Placed { markers: vec![x(1, 0), x(2, 1)], on_grch37: true };
+        let you = Placed { markers: vec![x(1, 0), x(2, 1)], on_grch37: true, assumed: 0 };
         let m = Aligned { at: vec![Some(Marker { chrom: 23, pos: 1, a: 0, b: 2, haploid: false }), Some(Marker { chrom: 23, pos: 2, a: 0, b: 0, haploid: false })], shared: 2, discordant: 0 };
         let r = phase(&you, None, Some(&m), true, &GeneticMap::approximate());
         assert_eq!(r.report.chroms[0].inconsistent, 1);

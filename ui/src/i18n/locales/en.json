@@ -2257,6 +2257,7 @@
       "approx_map": "Without the genetic map, centimorgans are an even approximation per chromosome.",
       "no_lod": "Without 1000 Genomes, the runs of homozygosity have no LOD score.",
       "read_only": "Consanguinity and kinship use only what your file read; positions deduced by imputation do not count.",
+      "reference_grid": "Your file is a whole genome in VCF, which only lists where you differ from the reference: the runs of homozygosity are sought on a grid of common positions of 1000 Genomes, like a chip's, with the reference where your file lists nothing.",
       "sex_limits": "A chip reads genotypes, not copy numbers: XXX and XYY look like XX and XY, and a small mosaic cannot be seen. No warning does not rule anything out.",
       "kinship_limits": "Kinship compares only the autosomes (not the X, the Y or the mitochondria). Third cousins or more distant relatives often share no measurable segment: finding nothing does not mean you are not related.",
       "clinvar_limits": "The program's ClinVar database keeps only the clinically relevant classifications: variants that become benign or uncertain appear as «Left», with their new classification when ClinVar gives it.",
@@ -2422,7 +2423,8 @@
       "few_shared_markers": "Fewer than 20,000 positions in common (different chips): the estimate is less precise.",
       "approx_map": "Without the genetic map, centimorgans are approximate.",
       "overlapping": "Distant relationships overlap a lot: several fit almost as well.",
-      "distant_may_not_show": "Distant relatives often share no measurable segment."
+      "distant_may_not_show": "Distant relatives often share no measurable segment.",
+      "reference_assumed": "One file is a whole genome in VCF, which only lists where the person differs from the reference: where it lists nothing and the other file lists something, the reference was taken."
     },
     "seg_reason": {
       "short": "Under 7 cM: often shared by chance between people of the same origin.",

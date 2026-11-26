@@ -1103,6 +1103,8 @@ export interface RohReport {
   estimate_reliability: Reliability;
   lod_available: boolean;
   map_real: boolean;
+  /** A whole genome in VCF: the runs were sought on a grid of common positions (absent in reports saved before 26-nov). */
+  reference_grid?: boolean;
 }
 
 export interface SexFinding {
@@ -1139,6 +1141,8 @@ export interface IbdSegment {
 export interface KinshipReport {
   markers: number;
   discordant: number;
+  /** Positions taken as the reference because a whole genome in VCF does not list them (absent before 26-nov). */
+  assumed_reference?: number;
   kinship: number;
   ibs0: number;
   segments: IbdSegment[];

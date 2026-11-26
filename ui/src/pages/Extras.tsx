@@ -171,6 +171,7 @@ export default function ExtrasPage() {
               {!extras.on_grch37 && <p>{t("extras.cov.not_grch37")}</p>}
               {!extras.map_real && <p>{t("extras.cov.approx_map")}</p>}
               {!extras.roh.lod_available && <p>{t("extras.cov.no_lod")}</p>}
+              {extras.roh.reference_grid && <p>{t("extras.cov.reference_grid")}</p>}
               <p>{t("extras.cov.read_only")}</p>
               <p>{t("extras.cov.sex_limits")}</p>
               <p>{t("extras.cov.clinvar_limits")}</p>

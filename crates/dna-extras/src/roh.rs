@@ -97,6 +97,9 @@ pub struct RohReport {
     /// 1000 Genomes was used for the LOD score.
     pub lod_available: bool,
     pub map_real: bool,
+    /// A whole genome in VCF: the runs were sought on a grid of common positions of 1000
+    /// Genomes, like a chip's, with the reference where the file lists nothing.
+    pub reference_grid: bool,
 }
 
 /// `markers` sorted, autosomal and diploid.
@@ -132,6 +135,7 @@ pub fn detect(markers: &[Marker], map: &GeneticMap, freqs: Option<&Freqs>) -> Ro
         estimate_reliability,
         lod_available: freqs.is_some_and(|f| !f.is_empty()),
         map_real: map.real,
+        reference_grid: false,
     }
 }
 
