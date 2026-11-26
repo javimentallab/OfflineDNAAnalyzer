@@ -223,7 +223,7 @@ pub fn analyse_dataset(
     let m = ho::model_with(&people, &exclude, t, |i, p| if i < n_aadr { ho::table().place_of(p) } else { t.place_of(p) });
     let diploid: Vec<bool> = people.iter().map(|p| p.diploid).collect();
     let empty = Vec::new();
-    let data = crate::per_chromosome(threads, &opts.cancel, |chrom| chromosome(ebc, a, &sites[chrom as usize - 1], chrom, user.get(&chrom).unwrap_or(&empty), ok, &m, &diploid, &ebc_index, opts.spacing))?;
+    let data = crate::per_chromosome(threads, &opts.cancel, |chrom| chromosome(ebc, a, &sites[chrom as usize - 1], chrom, user.get(&chrom).unwrap_or(&empty), ok, &m, &diploid, &ebc_index, opts))?;
     let mut report = ho::finish(ID, "ebc", version, &m, t, &data, threads, opts);
     // What it is made of.
     let used = |range: std::ops::Range<usize>| range.filter(|&i| m.unit_of[i].is_some()).count() as u32;
@@ -251,13 +251,14 @@ fn chromosome(
     m: &ho::Model,
     diploid: &[bool],
     ebc_index: &[Option<usize>],
-    spacing: u32,
+    opts: &ho::Options,
 ) -> std::io::Result<Gathered> {
     let mut out = Gathered::default();
     if sites.is_empty() {
         return Ok(out);
     }
-    let chosen = crate::select(user, spacing, |pos| ok.is_some_and(|s| s.contains(chrom, pos)), |pos| {
+    let user = crate::with_reference(user, chrom, opts.reference, sites.iter().map(|s| (s.pos, s.reference)));
+    let chosen = crate::select(&user, opts.spacing, |pos| ok.is_some_and(|s| s.contains(chrom, pos)), |pos| {
         let k = sites.partition_point(|s| s.pos < pos);
         let s = sites.get(k)?;
         (s.pos == pos).then_some((k, s.reference, s.alt))

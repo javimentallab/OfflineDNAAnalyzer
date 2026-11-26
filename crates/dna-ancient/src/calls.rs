@@ -2,7 +2,9 @@
 //! the UCSC chains).
 
 use dna_core::{Allele, Build, Genome, Genotype};
-use dna_db::aadr::Aadr;
+use dna_db::aadr::{Aadr, Snp};
+use dna_db::assumed::AssumedReference;
+use dna_db::liftover::Liftover;
 use dna_db::Store;
 
 /// One autosomal AADR position that your file reads (or that imputation deduced).
@@ -26,6 +28,9 @@ pub struct Calls {
     pub mismatched: u32,
     /// AADR positions left out because A/T or C/G cannot tell the strand apart.
     pub ambiguous: u32,
+    /// AADR positions the file does not list and says are the reference (a whole genome in
+    /// VCF, a gVCF: `dna_db::assumed`), in `list` as two copies of the reference allele.
+    pub assumed: u32,
 }
 
 fn code(a: &Allele) -> Option<u8> {
@@ -70,6 +75,16 @@ impl Calls {
             }
             Build::Unknown => return None,
         };
+        Some(Calls::place(g, &aadr.snps, lift.as_ref(), AssumedReference::new(g, store).as_ref()))
+    }
+
+    /// The calls of `g` at the positions `snps` (sorted, as in the AADR), with the file moved to
+    /// GRCh37 by `lift`. With `assumed`, the positions it does not list and says are the
+    /// reference count as two copies of the reference allele (the EIGENSTRAT allele 1, the one
+    /// the genotypes count): without them a whole genome in VCF would be seen only where it
+    /// differs from the reference.
+    pub fn place(g: &Genome, snps: &[Snp], lift: Option<&Liftover>, assumed: Option<&AssumedReference>) -> Calls {
+        let find = |chrom: u8, pos: u32| snps.binary_search_by(|s| (s.chrom, s.pos).cmp(&(chrom, pos))).ok();
         let mut out = Calls { lifted: lift.is_some(), ..Default::default() };
         for v in &g.variants {
             if !v.chrom.is_autosome() {
@@ -77,7 +92,7 @@ impl Calls {
             }
             let Genotype::Diploid(x, y) = &v.genotype else { continue };
             let (Some(x), Some(y)) = (code(x), code(y)) else { continue };
-            let (chrom, pos) = match &lift {
+            let (chrom, pos) = match lift {
                 None => (v.chrom.index(), v.pos),
                 Some(l) => match l.map(v.chrom.index(), v.pos) {
                     Some((c, p)) if (1..=22).contains(&c) => (c, p),
@@ -85,8 +100,8 @@ impl Calls {
                 },
             };
             out.placed += 1;
-            let Some(j) = aadr.find(chrom, pos) else { continue };
-            let s = aadr.snps[j];
+            let Some(j) = find(chrom, pos) else { continue };
+            let s = snps[j];
             if ambiguous(s.a1, s.a2) {
                 out.ambiguous += 1;
                 continue;
@@ -98,7 +113,20 @@ impl Calls {
         }
         out.list.sort_by_key(|c| c.snp);
         out.list.dedup_by_key(|c| c.snp);
-        Some(out)
+        if let Some(a) = assumed {
+            let listed: std::collections::HashSet<u32> = out.list.iter().map(|c| c.snp).collect();
+            for (j, s) in snps.iter().enumerate() {
+                if !(1..=22).contains(&s.chrom) || s.a1 > 3 || s.a2 > 3 || ambiguous(s.a1, s.a2) || listed.contains(&(j as u32)) {
+                    continue;
+                }
+                if a.is_reference(s.chrom, s.pos) {
+                    out.list.push(Call { snp: j as u32, copies: 2, imputed: false });
+                    out.assumed += 1;
+                }
+            }
+            out.list.sort_by_key(|c| c.snp);
+        }
+        out
     }
 
     pub fn imputed(&self) -> u32 {
@@ -109,6 +137,25 @@ impl Calls {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A gVCF lists the reference blocks: the AADR positions inside one are the reference,
+    /// those outside (and not listed) are not read.
+    #[test]
+    fn reference_blocks_count_as_the_reference() {
+        let text = "##fileformat=VCFv4.2\n##contig=<ID=1,length=249250621>\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS\n\
+1\t100\t.\tA\t<NON_REF>\t.\t.\tEND=500\tGT\t0/0\n\
+1\t600\t.\tA\tG\t50\tPASS\t.\tGT\t0/1\n";
+        let mut g = Genome::from_parsed(dna_core::reader::read_text(std::io::Cursor::new(text.as_bytes().to_vec())).unwrap());
+        g.build = Build::GRCh37;
+        let snp = |pos: u32| Snp { chrom: 1, pos, a1: 0, a2: 2, rsid: 0 };
+        let snps = [snp(200), snp(600), snp(900)];
+        let without = Calls::place(&g, &snps, None, None);
+        assert_eq!(without.list, vec![Call { snp: 1, copies: 1, imputed: false }]);
+        let a = AssumedReference::grch37(&g).unwrap();
+        let with = Calls::place(&g, &snps, None, Some(&a));
+        assert_eq!(with.list, vec![Call { snp: 0, copies: 2, imputed: false }, Call { snp: 1, copies: 1, imputed: false }]);
+        assert_eq!(with.assumed, 1);
+    }
 
     #[test]
     fn copies_and_strand() {

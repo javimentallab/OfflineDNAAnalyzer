@@ -235,6 +235,27 @@ fn user_sites(g: &Genome, store: &Store) -> Result<UserSites, AncestryError> {
     Ok(out)
 }
 
+/// For a file that lists only its differences, where a position it does not list is the
+/// reference (`dna_db::assumed`); None for every other file.
+pub type Fill<'a> = Option<&'a dna_db::assumed::AssumedReference<'a>>;
+
+/// `user` (one chromosome) with the reference genotype added at each position of `sites`
+/// (position and reference base, sorted) that it does not list and that `fill` says is the
+/// reference. Without that, a whole genome in VCF would be seen only where it differs from
+/// the reference, and would resemble whichever populations carry the alternative alleles.
+pub fn with_reference<'u>(user: &'u [(u32, u8, u8, bool)], chrom: u8, fill: Fill, sites: impl Iterator<Item = (u32, u8)>) -> std::borrow::Cow<'u, [(u32, u8, u8, bool)]> {
+    let Some(fill) = fill else { return std::borrow::Cow::Borrowed(user) };
+    let mut out = user.to_vec();
+    for (pos, base) in sites {
+        if base < 4 && user.binary_search_by_key(&pos, |u| u.0).is_err() && fill.is_reference(chrom, pos) {
+            out.push((pos, base, base, false));
+        }
+    }
+    out.sort_unstable_by_key(|x| x.0);
+    out.dedup_by_key(|x| x.0);
+    std::borrow::Cow::Owned(out)
+}
+
 /// Positions to use on one chromosome: reference index, your copies of its alt allele and
 /// whether deduced. Read positions first, one every `SPACING` bases; deduced ones only
 /// where no chosen position is that close. `find` gives the reference site at a position.
@@ -312,7 +333,7 @@ struct KgPeople {
 /// Where a deduced position may be used (see the module notes); None = nowhere.
 pub type DeducedOk<'a> = Option<&'a dna_impute::Sites>;
 
-fn kg_chromosome(dir: &Path, chrom: u8, user: &[(u32, u8, u8, bool)], ok: DeducedOk, people: &KgPeople, n_pops: usize) -> std::io::Result<Gathered> {
+fn kg_chromosome(dir: &Path, chrom: u8, user: &[(u32, u8, u8, bool)], ok: DeducedOk, fill: Fill, people: &KgPeople, n_pops: usize) -> std::io::Result<Gathered> {
     let mut out = Gathered::default();
     if !Panel::path(dir, chrom).exists() {
         return Ok(out);
@@ -322,7 +343,12 @@ fn kg_chromosome(dir: &Path, chrom: u8, user: &[(u32, u8, u8, bool)], ok: Deduce
         return Err(std::io::Error::new(std::io::ErrorKind::InvalidData, "the imputation panel does not have the 2,504 people of 1000 Genomes"));
     }
     let sites = &panel.sites;
-    let chosen = select(user, SPACING, |pos| ok.is_some_and(|s| s.contains(chrom, pos)), |pos| {
+    // A file on another build may have another reference base where GRCh37 has the rare
+    // allele: there only where 1000 Genomes gives the alternative under 50 %.
+    let other_build = fill.is_some_and(|f| !f.same_build());
+    let usable = |s: &&dna_db::panel::Site| complement(s.reference) != s.alt && (MIN_MAF..=1.0 - MIN_MAF).contains(&s.af) && (!other_build || s.af < 0.5);
+    let user = with_reference(user, chrom, fill, sites.iter().filter(usable).map(|s| (s.pos, s.reference)));
+    let chosen = select(&user, SPACING, |pos| ok.is_some_and(|s| s.contains(chrom, pos)), |pos| {
         let k = sites.partition_point(|s| s.pos < pos);
         let s = sites.get(k)?;
         if s.pos != pos || sites.get(k + 1).is_some_and(|x| x.pos == pos) || complement(s.reference) == s.alt || !(MIN_MAF..=1.0 - MIN_MAF).contains(&s.af) {
@@ -351,7 +377,7 @@ fn kg_chromosome(dir: &Path, chrom: u8, user: &[(u32, u8, u8, bool)], ok: Deduce
     Ok(out)
 }
 
-fn ref_chromosome(dir: &Path, chrom: u8, user: &[(u32, u8, u8, bool)], ok: DeducedOk, samples: &[u32]) -> std::io::Result<Gathered> {
+fn ref_chromosome(dir: &Path, chrom: u8, user: &[(u32, u8, u8, bool)], ok: DeducedOk, fill: Fill, samples: &[u32]) -> std::io::Result<Gathered> {
     let mut out = Gathered::default();
     if !ancref::chrom_path(dir, chrom).exists() {
         return Ok(out);
@@ -361,7 +387,8 @@ fn ref_chromosome(dir: &Path, chrom: u8, user: &[(u32, u8, u8, bool)], ok: Deduc
         return Err(std::io::Error::new(std::io::ErrorKind::InvalidData, "population list and genotypes do not match"));
     }
     let sites = &r.sites;
-    let chosen = select(user, SPACING, |pos| ok.is_some_and(|s| s.contains(chrom, pos)), |pos| {
+    let user = with_reference(user, chrom, fill, sites.iter().map(|s| (s.pos, s.reference)));
+    let chosen = select(&user, SPACING, |pos| ok.is_some_and(|s| s.contains(chrom, pos)), |pos| {
         let k = sites.partition_point(|s| s.pos < pos);
         let s = sites.get(k)?;
         (s.pos == pos).then_some((k, s.reference, s.alt))
@@ -686,7 +713,7 @@ fn population_reliability(samples: u32, m: usize, mixed: bool) -> (Reliability, 
 }
 
 /// Against 1000 Genomes, with the phased genotypes of the imputation panel.
-fn analyse_kg(store: &Store, user: &UserSites, ok: DeducedOk, threads: usize, cancel: &Cancel) -> Result<Option<RefReport>, AncestryError> {
+fn analyse_kg(store: &Store, user: &UserSites, ok: DeducedOk, fill: Fill, threads: usize, cancel: &Cancel) -> Result<Option<RefReport>, AncestryError> {
     if !store.is_current("imputation_panel") {
         return Ok(None);
     }
@@ -698,7 +725,7 @@ fn analyse_kg(store: &Store, user: &UserSites, ok: DeducedOk, threads: usize, ca
         mixed: list.iter().map(|c| refs::KG_MIXED.contains(c)).collect(),
     };
     let empty = Vec::new();
-    let data = per_chromosome(threads, cancel, |chrom| kg_chromosome(&dir, chrom, user.get(&chrom).unwrap_or(&empty), ok, &people, codes.len()))?;
+    let data = per_chromosome(threads, cancel, |chrom| kg_chromosome(&dir, chrom, user.get(&chrom).unwrap_or(&empty), ok, fill, &people, codes.len()))?;
     let pops: Vec<PopMeta> = refs::KG_PLACES
         .iter()
         .enumerate()
@@ -718,7 +745,7 @@ fn analyse_kg(store: &Store, user: &UserSites, ok: DeducedOk, threads: usize, ca
 
 /// Against HGDP or SGDP.
 #[allow(clippy::too_many_arguments)]
-fn analyse_ref(store: &Store, id: &'static str, tab: &'static str, defs: &'static [CompDef], user: &UserSites, ok: DeducedOk, threads: usize, cancel: &Cancel) -> Result<Option<RefReport>, AncestryError> {
+fn analyse_ref(store: &Store, id: &'static str, tab: &'static str, defs: &'static [CompDef], user: &UserSites, ok: DeducedOk, fill: Fill, threads: usize, cancel: &Cancel) -> Result<Option<RefReport>, AncestryError> {
     if !store.is_current(id) {
         return Ok(None);
     }
@@ -726,7 +753,7 @@ fn analyse_ref(store: &Store, id: &'static str, tab: &'static str, defs: &'stati
     let meta = ancref::read_meta(&dir)?;
     let samples: Vec<u32> = meta.pops.iter().map(|p| p.samples).collect();
     let empty = Vec::new();
-    let data = per_chromosome(threads, cancel, |chrom| ref_chromosome(&dir, chrom, user.get(&chrom).unwrap_or(&empty), ok, &samples))?;
+    let data = per_chromosome(threads, cancel, |chrom| ref_chromosome(&dir, chrom, user.get(&chrom).unwrap_or(&empty), ok, fill, &samples))?;
     let pops: Vec<PopMeta> = meta
         .pops
         .iter()
@@ -763,13 +790,15 @@ pub fn analyse_cancellable(g: &Genome, store: &Store, _lang: &str, kept: Deduced
         return Err(AncestryError::NoReference);
     }
     let user = user_sites(g, store)?;
+    let assumed = dna_db::assumed::AssumedReference::new(g, store);
+    let fill = assumed.as_ref();
     let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4).clamp(1, 8);
-    let opts = ho::Options { cancel: cancel.clone(), ..Default::default() };
+    let opts = ho::Options { cancel: cancel.clone(), reference: fill, ..Default::default() };
     type Job<'a> = &'a dyn Fn() -> Result<Option<RefReport>, AncestryError>;
     let jobs: [Job; 5] = [
-        &|| analyse_kg(store, &user, kept, threads, cancel),
-        &|| analyse_ref(store, "hgdp", "hgdp", refs::HGDP, &user, kept, threads, cancel),
-        &|| analyse_ref(store, "sgdp", "sgdp", refs::SGDP, &user, kept, threads, cancel),
+        &|| analyse_kg(store, &user, kept, fill, threads, cancel),
+        &|| analyse_ref(store, "hgdp", "hgdp", refs::HGDP, &user, kept, fill, threads, cancel),
+        &|| analyse_ref(store, "sgdp", "sgdp", refs::SGDP, &user, kept, fill, threads, cancel),
         &|| ho::analyse(store, &user, kept, threads, &opts),
         &|| ebc::analyse(store, &user, kept, threads, &opts),
     ];

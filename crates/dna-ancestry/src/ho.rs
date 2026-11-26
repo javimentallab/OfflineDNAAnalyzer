@@ -306,14 +306,15 @@ pub struct CountryShare {
 }
 
 /// What the reference has at the positions used on one chromosome.
-fn chromosome(ho: &Ho, chrom: u8, user: &[(u32, u8, u8, bool)], ok: DeducedOk, m: &Model, diploid: &[bool], spacing: u32) -> std::io::Result<Gathered> {
+fn chromosome(ho: &Ho, chrom: u8, user: &[(u32, u8, u8, bool)], ok: DeducedOk, m: &Model, diploid: &[bool], opts: &Options) -> std::io::Result<Gathered> {
     let mut out = Gathered::default();
     let range = ho.chrom_range(chrom);
     if range.is_empty() {
         return Ok(out);
     }
     let sites = &ho.sites[range.clone()];
-    let chosen = crate::select(user, spacing, |pos| ok.is_some_and(|s| s.contains(chrom, pos)), |pos| {
+    let user = crate::with_reference(user, chrom, opts.reference, sites.iter().map(|s| (s.pos, s.reference)));
+    let chosen = crate::select(&user, opts.spacing, |pos| ok.is_some_and(|s| s.contains(chrom, pos)), |pos| {
         let k = sites.partition_point(|s| s.pos < pos);
         let s = sites.get(k)?;
         (s.pos == pos).then_some((range.start + k, s.reference, s.alt))
@@ -350,17 +351,26 @@ fn chromosome(ho: &Ho, chrom: u8, user: &[(u32, u8, u8, bool)], ok: DeducedOk, m
 }
 
 /// How the analysis is made (developer tools try others).
-#[derive(Clone, Debug)]
-pub struct Options {
+#[derive(Clone)]
+pub struct Options<'a> {
     /// Minimum distance between two positions used.
     pub spacing: u32,
     /// Asked to stop (what comes out then means nothing: the caller gives up).
     pub cancel: crate::Cancel,
+    /// For a file that lists only its differences, where a position it does not list is the
+    /// reference (`crate::with_reference`).
+    pub reference: crate::Fill<'a>,
 }
 
-impl Default for Options {
+impl std::fmt::Debug for Options<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Options").field("spacing", &self.spacing).field("cancel", &self.cancel).field("reference", &self.reference.is_some()).finish()
+    }
+}
+
+impl Default for Options<'_> {
     fn default() -> Self {
-        Options { spacing: crate::SPACING, cancel: crate::Cancel::default() }
+        Options { spacing: crate::SPACING, cancel: crate::Cancel::default(), reference: None }
     }
 }
 
@@ -377,7 +387,7 @@ pub fn analyse_dataset(ho: &Ho, version: String, user: &UserSites, ok: DeducedOk
     let m = model(&ho.people, exclude);
     let diploid: Vec<bool> = ho.people.iter().map(|p| p.diploid).collect();
     let empty = Vec::new();
-    let data = crate::per_chromosome(threads, &opts.cancel, |chrom| chromosome(ho, chrom, user.get(&chrom).unwrap_or(&empty), ok, &m, &diploid, opts.spacing))?;
+    let data = crate::per_chromosome(threads, &opts.cancel, |chrom| chromosome(ho, chrom, user.get(&chrom).unwrap_or(&empty), ok, &m, &diploid, opts))?;
     Ok(finish("aadr_ho", "ho", version, &m, table(), &data, threads, opts))
 }
 

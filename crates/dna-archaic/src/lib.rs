@@ -258,7 +258,12 @@ fn genes_in(genes: &HashMap<u8, Vec<(u32, u32, String)>>, chrom: u8, start: u32,
 pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<ArchaicReport, ArchaicError> {
     let conn = store.open("sprime")?.ok_or(ArchaicError::MissingSprime)?;
     let sp = Sprime::load(&conn)?;
-    let calls = geno::Calls::new(g, store).ok_or(ArchaicError::NoLiftover)?;
+    let mut calls = geno::Calls::new(g, store).ok_or(ArchaicError::NoLiftover)?;
+    if let Some(a) = dna_db::assumed::AssumedReference::new(g, store) {
+        calls.add_reference(&a, sp.sites.iter().map(|s| (s.chrom, s.pos, s.reference)));
+        let table = effects::table();
+        calls.add_reference(&a, table.iter().flat_map(|e| e.snps.iter().map(|s| (s.chrom, s.pos, s.reference))));
+    }
     let reads = sprime::read_sites(&sp, &calls);
 
     // The 1000 Genomes people at the same sites (imputation panel), and the estimate on

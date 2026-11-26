@@ -121,7 +121,7 @@ pub fn analyse_kg_person(store: &Store, opened: &Opened, user: &UserSites, index
         references.push(r);
     }
     for (id, defs) in [("hgdp", refs::HGDP), ("sgdp", refs::SGDP)] {
-        if let Some(r) = analyse_ref(store, id, id, defs, user, None, threads, &cancel)? {
+        if let Some(r) = analyse_ref(store, id, id, defs, user, None, None, threads, &cancel)? {
             references.push(r);
         }
     }

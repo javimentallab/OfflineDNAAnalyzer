@@ -449,6 +449,7 @@ fn chromosome(
     chrom: u8,
     ids: &[String],
     user: &[(u32, u8, u8, bool)],
+    fill: dna_ancestry::Fill,
     group_of: &[Option<usize>],
 ) -> Result<Partial, PolygenicError> {
     let n_scores = ids.len();
@@ -488,6 +489,17 @@ fn chromosome(
     if panel.n_haps != 2 * n_people {
         return Err(PolygenicError::NoPanel);
     }
+    // A whole genome in VCF lists only its differences: the reference genotype at the
+    // positions of the scores and of the ancestry it does not list (`dna_db::assumed`). A file
+    // on another build may have another reference base where GRCh37 has the rare allele:
+    // there only where 1000 Genomes gives the alternative under 50 %.
+    let other_build = fill.is_some_and(|f| !f.same_build());
+    let wanted = |s: &&dna_db::panel::Site| {
+        (!other_build || s.af < 0.5)
+            && (entries.binary_search_by_key(&s.pos, |e| e.pos).is_ok() || (complement(s.reference) != s.alt && (admix::MIN_MAF..=1.0 - admix::MIN_MAF).contains(&s.af)))
+    };
+    let user = dna_ancestry::with_reference(user, chrom, fill, panel.sites.iter().filter(wanted).map(|s| (s.pos, s.reference)));
+    let user: &[(u32, u8, u8, bool)] = &user;
     // The ancestry positions are read in the same pass, in panel order, so each block of
     // the panel is unpacked once.
     let anc_sel = ancestry_selection(&panel, user);
@@ -774,6 +786,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
     let ids: Vec<String> = metas.iter().map(|m| m.id.clone()).collect();
     let group_of = reference_groups(&c)?;
     let user = user_sites(g, store)?;
+    let assumed = dna_db::assumed::AssumedReference::new(g, store);
     let empty = Vec::new();
     // Chromosomes on every core, biggest first.
     let next = AtomicUsize::new(0);
@@ -787,7 +800,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
                     loop {
                         let i = next.fetch_add(1, Ordering::SeqCst);
                         let Some(&chrom) = order.get(i) else { break };
-                        mine.push(chromosome(store, &panel_dir, chrom, &ids, user.get(&chrom).unwrap_or(&empty), &group_of));
+                        mine.push(chromosome(store, &panel_dir, chrom, &ids, user.get(&chrom).unwrap_or(&empty), assumed.as_ref(), &group_of));
                     }
                     mine
                 })

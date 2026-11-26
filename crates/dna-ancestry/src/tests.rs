@@ -117,6 +117,25 @@ fn deduced_positions_only_fill_gaps() {
     assert_eq!(sel, vec![(0, 1, false), (50, 2, false)]);
 }
 
+/// A gVCF: the reference positions inside a block called `0/0` count as the reference, the
+/// others not listed stay unread; a chip file never assumes anything.
+#[test]
+fn reference_blocks_fill_the_reference() {
+    let text = "##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS\n\
+1\t1000\t.\tA\t<NON_REF>\t.\t.\tEND=30000\tGT\t0/0\n\
+1\t40000\t.\tA\tG\t50\tPASS\t.\tGT\t1/1\n";
+    let mut g = Genome::from_parsed(dna_core::reader::read_text(std::io::Cursor::new(text.as_bytes().to_vec())).unwrap());
+    g.build = Build::GRCh37;
+    let a = dna_db::assumed::AssumedReference::grch37(&g).unwrap();
+    let user = vec![(40_000, 2, 2, false)];
+    let sites = [(5_000, 0), (40_000, 0), (60_000, 0)];
+    let filled = with_reference(&user, 1, Some(&a), sites.into_iter());
+    assert_eq!(filled.as_ref(), &[(5_000, 0, 0, false), (40_000, 2, 2, false)]);
+    let sel = select(&filled, SPACING, |_| false, |pos| Some((pos as usize / 1000, 0, 2)));
+    assert_eq!(sel, vec![(5, 0, false), (40, 2, false)]);
+    assert_eq!(with_reference(&user, 1, None, sites.into_iter()).as_ref(), user.as_slice());
+}
+
 #[test]
 fn reliability_of_a_component() {
     // Measured levels: 40 % with a narrow interval, 30 %, and under 30 %.

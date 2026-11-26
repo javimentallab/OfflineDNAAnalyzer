@@ -4,6 +4,7 @@ pub mod aadr;
 pub mod aadr_haplo;
 pub mod aadr_ho;
 pub mod aadr_pca;
+pub mod assumed;
 pub mod big;
 pub mod bgzf;
 pub mod catalog;

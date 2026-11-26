@@ -147,6 +147,12 @@ impl Genome {
         self.blocks = other.blocks.clone();
     }
 
+    /// Whether some positions the file does not list can be taken as the reference (a gVCF, or
+    /// a VCF of the differences of a whole genome): see `absent_is_reference`.
+    pub fn assumes_reference(&self) -> bool {
+        self.sparse && matches!(self.listing, Listing::WholeGenome | Listing::ReferenceBlocks)
+    }
+
     /// Whether a position the file does not list can be taken as the reference: only in a
     /// gVCF, inside a block read as the reference, or in a VCF of the differences of a whole
     /// genome with variants near it on both sides; never when a listed record (a deletion,
