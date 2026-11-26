@@ -12,6 +12,7 @@ Escribe `<muestra>_comun.vcf.gz` en la misma carpeta (fuera del git).
 
 import bisect
 import gzip
+import os
 import sys
 
 G = sys.argv[1]
@@ -61,7 +62,8 @@ def inside(c, p):
 
 for n in names:
     kept = dropped = 0
-    with gzip.open(f"{G}/{n}_GRCh37_1_22_v4.2.1_benchmark.vcf.gz", "rt") as f, gzip.open(f"{G}/{n}_comun.vcf.gz", "wt", compresslevel=3) as o:
+    # Se escribe aparte y se pone en su sitio al acabar: si se corta, no queda un .vcf.gz a medias.
+    with gzip.open(f"{G}/{n}_GRCh37_1_22_v4.2.1_benchmark.vcf.gz", "rt") as f, gzip.open(f"{G}/{n}_comun.vcf.gz.tmp", "wt", compresslevel=3) as o:
         for line in f:
             if line[0] == "#":
                 o.write(line)
@@ -72,4 +74,5 @@ for n in names:
                 kept += 1
             else:
                 dropped += 1
+    os.replace(f"{G}/{n}_comun.vcf.gz.tmp", f"{G}/{n}_comun.vcf.gz")
     print(n, "quedan", kept, "fuera", dropped)

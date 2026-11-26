@@ -11,14 +11,16 @@ lo compara con la verdad:
 
 Cada posición deducida se cuenta por nivel (el de Extras: Fiable desde el 99 %, Con dudas desde el 95 %,
 Poco fiable desde el 90 %; por debajo el programa no la guarda) y por la frecuencia del alelo menos
-común en las 2.504 personas del panel. Escribe `accuracy/impute_compare.jsonl` (una línea por persona).
+común en las 2.504 personas del panel. Escribe `accuracy/impute_compare.jsonl` (una línea por persona) si el nombre es
+`impute`, y si no `accuracy/impute_compare_<nombre>.jsonl`, para no pisar otra medida; `--out` elige otro.
 
-Uso: python -I tools/accuracy/impute_compare.py <banco> <nombre> lista.tsv [--jobs 4]
+Uso: python -I tools/accuracy/impute_compare.py <banco> <nombre> lista.tsv [--jobs 4] [--out fichero.jsonl]
 La lista: identificador, tipo (giab o pgp), ficheros de la verdad (giab: vcf,bed; pgp: var).
 """
 import bisect
 import gzip
 import json
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -161,7 +163,12 @@ def main(bench, name, lst):
             continue
         ident, kind, paths = line.rstrip("\n").split("\t")[:3]
         tasks.append((bench, name, ident, kind, paths))
-    with ProcessPoolExecutor(jobs) as ex, open(b / "accuracy" / "impute_compare.jsonl", "w", encoding="utf-8") as out:
+    if "--out" in sys.argv:
+        dest = Path(sys.argv[sys.argv.index("--out") + 1])
+    else:
+        dest = b / "accuracy" / ("impute_compare.jsonl" if name == "impute" else f"impute_compare_{name}.jsonl")
+    # Se escribe aparte y se pone en su sitio al acabar: si se corta, el fichero de antes queda entero.
+    with ProcessPoolExecutor(jobs) as ex, open(str(dest) + ".tmp", "w", encoding="utf-8") as out:
         for rec in ex.map(one, tasks):
             if not rec:
                 continue
@@ -169,6 +176,7 @@ def main(bench, name, lst):
             out.flush()
             tot = [sum(v[i] for bd in rec["counts"].values() for v in bd.values()) for i in range(7)]
             print(rec["id"], rec["kind"], "posiciones", tot[0], "aciertos", tot[1], "sin verdad", tot[6], flush=True)
+    os.replace(str(dest) + ".tmp", dest)
 
 
 if __name__ == "__main__":

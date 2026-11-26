@@ -21,6 +21,7 @@ Uso: python -I tools/accuracy/health_compare.py <banco>
 Escribe accuracy/health_findings.jsonl, health_classic.jsonl, drugs_pairs.jsonl y traits_pairs.jsonl.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -178,7 +179,8 @@ def compare_traits(case, chip, truth, out, kind):
 def main(bench):
     b = Path(bench)
     acc = b / "accuracy"
-    outs = {n: open(acc / n, "w", encoding="utf-8") for n in ("health_findings.jsonl", "health_classic.jsonl", "drugs_pairs.jsonl", "traits_pairs.jsonl")}
+    # Se escribe aparte y se pone en su sitio al acabar: si se corta, el fichero de antes queda entero.
+    outs = {n: open(str(acc / n) + ".tmp", "w", encoding="utf-8") for n in ("health_findings.jsonl", "health_classic.jsonl", "drugs_pairs.jsonl", "traits_pairs.jsonl")}
     pairs = []
     if (b / "pgp" / "pairs.tsv").exists():
         for line in open(b / "pgp" / "pairs.tsv", encoding="utf-8"):
@@ -201,8 +203,9 @@ def main(bench):
         if chip.get("traits") and truth.get("traits"):
             compare_traits(case, chip["traits"], truth["traits"], outs["traits_pairs.jsonl"], kind)
         print(kind, case)
-    for f in outs.values():
+    for n, f in outs.items():
         f.close()
+        os.replace(str(acc / n) + ".tmp", acc / n)
 
 
 if __name__ == "__main__":

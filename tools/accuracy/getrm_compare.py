@@ -12,6 +12,7 @@ Escribe accuracy/getrm_compare.jsonl (una línea por muestra, gen y juego de pos
 """
 import csv
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -153,7 +154,9 @@ def main(bench):
     col = {g: next(i for i, h in enumerate(head) if h.startswith(g) and "Reference" not in h) for g in GENES}
     vk = next(i for i, h in enumerate(head) if h.startswith("VKORC1") and "rs9923231" in h)
     truth = {r[1].strip(): r for r in rows[1:] if len(r) > 1 and r[1].strip()}
-    out = open(b / "accuracy" / "getrm_compare.jsonl", "w", encoding="utf-8")
+    # Se escribe aparte y se pone en su sitio al acabar: si se corta, el fichero de antes queda entero.
+    dest = b / "accuracy" / "getrm_compare.jsonl"
+    out = open(str(dest) + ".tmp", "w", encoding="utf-8")
     for kind in ("chip", "full"):
         d = b / "accuracy" / f"getrm_{kind}"
         for f in sorted(d.glob("*.json")):
@@ -202,6 +205,7 @@ def main(bench):
                 rec = {"case": f"{sample}:{kind}:VKORC1", "sample": sample, "positions": kind, "gene": "VKORC1", "truth": vt, "shown": shown}
                 out.write(json.dumps(rec, ensure_ascii=False) + "\n")
     out.close()
+    os.replace(str(dest) + ".tmp", dest)
     print("CPIC", cpic.version)
 
 

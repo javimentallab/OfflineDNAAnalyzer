@@ -18,6 +18,7 @@ Escribe accuracy/traits_pgp.jsonl (una línea por persona y rasgo).
 """
 import csv
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -76,7 +77,9 @@ def main(bench):
     for r in csv.DictReader(open(pgp / "untap" / "demographics.tsv", encoding="utf-8"), delimiter="\t"):
         demo.setdefault(r["human_id"], r)
     col = lambda r, p: next((r[k] for k in r if k.startswith(p)), "")  # noqa: E731
-    out = open(b / "accuracy" / "traits_pgp.jsonl", "w", encoding="utf-8")
+    # Se escribe aparte y se pone en su sitio al acabar: si se corta, el fichero de antes queda entero.
+    dest = b / "accuracy" / "traits_pgp.jsonl"
+    out = open(str(dest) + ".tmp", "w", encoding="utf-8")
     n = 0
     for line in open(pgp / "traits.tsv", encoding="utf-8"):
         f = line.rstrip("\n").split("\t")
@@ -124,6 +127,7 @@ def main(bench):
         out.write(json.dumps({"case": f"{hu}:abo", **base, "what": "abo", "truth_text": bt or demo.get(hu, {}).get("Blood Type", ""), "truth": truth,
                               "value": val, "reasons": abo and abo["reasons"], "level": abo and abo.get("reliability"), "ok": ok}, ensure_ascii=False) + "\n")
     out.close()
+    os.replace(str(dest) + ".tmp", dest)
     print(n, "personas")
 
 

@@ -13,6 +13,7 @@ Escribe <banco>/pgp/collections.json, <banco>/pgp/gcs.json y <banco>/pgp/candida
 """
 import csv
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -89,12 +90,14 @@ def main(bench):
                 continue
             c = by_file[int(m.group(1))]
             chips.setdefault(r[0], []).append((r[2], r[1], r[4], c["portable_data_hash"], c["file_size_total"], r[7] if len(r) > 7 else ""))
-    with open(pgp / "candidates.tsv", "w", encoding="utf-8") as w:
+    # Se escribe aparte y se pone en su sitio al acabar: si se corta, el fichero de antes queda entero.
+    with open(pgp / "candidates.tsv.tmp", "w", encoding="utf-8") as w:
         w.write("huid\tchip_type\tdate\tname\tpdh\tbytes\tnote\tcg_var\tsurvey\n")
         for hu, files in sorted(chips.items()):
             for t, date, name, pdh, size, note in files:
                 cg = ";".join(o["name"] for o in var.get(hu, []))
                 w.write(f"{hu}\t{t}\t{date}\t{name}\t{pdh}\t{size}\t{note}\t{cg}\t{int(hu in survey)}\n")
+    os.replace(pgp / "candidates.tsv.tmp", pgp / "candidates.tsv")
     both = [h for h in chips if h in var]
     print("colecciones", len(cols), "chips", len(chips), "con CG", len(both), "con encuesta", sum(h in survey for h in chips))
 

@@ -102,10 +102,13 @@ def main(bench):
     jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 4
     pairs = [l.rstrip("\n").split("\t") for l in open(b / "pgp" / "pairs.tsv", encoding="utf-8") if l.strip()]
     tasks = [(bench, p[0], p[4]) for p in pairs if len(p) > 4]
-    with ProcessPoolExecutor(jobs) as ex, open(b / "accuracy" / "pgp_concordance.jsonl", "w", encoding="utf-8") as w:
+    # Se escribe aparte y se pone en su sitio al acabar: si se corta, el fichero de antes queda entero.
+    dest = b / "accuracy" / "pgp_concordance.jsonl"
+    with ProcessPoolExecutor(jobs) as ex, open(str(dest) + ".tmp", "w", encoding="utf-8") as w:
         for r in ex.map(one, tasks):
             w.write(json.dumps(r) + "\n")
             print(r["huid"], r.get("ambos"), r.get("distintos"), r.get("falso_alelo_raro"), flush=True)
+    os.replace(str(dest) + ".tmp", dest)
     (b / "pgp" / "wgs_at_chip.tsv").write_text("".join(f"{p[0]}\t{b / 'pgp' / 'wgs_at_chip' / (p[0] + '.txt')}\n" for p in pairs), encoding="utf-8")
 
 
