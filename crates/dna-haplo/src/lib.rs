@@ -332,9 +332,14 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HaploReport, Hap
     let mut coverage = Coverage { imputed_ignored: g.imputed_count() as u64, ..Default::default() };
     let origins = origins::Origins::load(lang);
 
-    // Mitochondria: read positions only (the imputation never deduces them).
+    // Mitochondria: read positions only (the imputation never deduces them). Every position a
+    // record says something of (a mixture, a `./.`, the bases of an insertion or deletion):
+    // never the rCRS by default.
     let mut read_calls = std::collections::HashMap::new();
+    let mut listed: std::collections::HashSet<u32> = std::collections::HashSet::new();
     for v in g.variants.iter().filter(|v| v.chrom == Chrom::MT && v.imputed.is_none()) {
+        let len = v.reference.as_deref().map_or(1, |r| r.len().max(1)) as u32;
+        listed.extend(v.pos..v.pos + len);
         match single_base(&v.genotype) {
             Some(Ok(b)) => {
                 read_calls.insert(v.pos, b);
@@ -347,13 +352,15 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HaploReport, Hap
     let mt_tree = mt::MtTree::load(&conn)?;
     let (mut mt_calls, yoruba) = mt_tree.renumber(read_calls);
     coverage.mt_yoruba = yoruba;
-    // A VCF that lists only the differences from the reference (whole genome): where it has
-    // mitochondrial records, an unlisted position of the tree reads as the rCRS. Not a VCF
-    // made from a chip, which lists the positions read (the rCRS ones too) and nothing else.
-    if g.sparse && !mt_calls.is_empty() {
-        for (p, b) in mt_tree.rcrs() {
-            mt_calls.entry(p).or_insert(b);
-        }
+    // A VCF that lists only the differences of a whole genome (or a gVCF): where it has
+    // mitochondrial records, a position of the tree it does not list reads as the rCRS. Not a
+    // VCF made from a chip, which lists the positions read (the rCRS ones too) and nothing
+    // else, nor one that may be an exome or a panel (`Listing::VariantsOnly`): there a position
+    // not listed was not tested.
+    if g.assumes_reference() && !mt_calls.is_empty() {
+        let listed: std::collections::HashSet<u32> = if yoruba { listed.iter().filter_map(|&p| mt::yoruba_to_rcrs(p)).collect() } else { listed };
+        let blocks = g.listing == dna_core::Listing::ReferenceBlocks;
+        fill_rcrs(&mut mt_calls, mt_tree.rcrs(), &listed, &|p| !blocks || (!yoruba && g.absent_is_reference(Chrom::MT, p)));
     } else if g.format.is_chip() {
         // A VCF and sequencing reads (BAM, CRAM, mitochondrial FASTA) are always on the
         // forward strand: only chips can have it turned.
@@ -391,6 +398,29 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HaploReport, Hap
         bases_used.push(BaseUse { id: ancient::BASE.into(), version: aadr.as_ref().map(|a| a.version.clone()).unwrap_or_default() });
     }
     Ok(HaploReport { chip: g.format.is_chip(), sex: g.sex, build: g.build, lifted, mt, y, y_markers, coverage, bases_used, aadr, kg })
+}
+
+/// The rCRS at the positions of the tree a file of differences does not list (`listed`, on
+/// the rCRS numbering) where `reference` says it has the reference.
+fn fill_rcrs(calls: &mut std::collections::HashMap<u32, u8>, rcrs: std::collections::HashMap<u32, u8>, listed: &std::collections::HashSet<u32>, reference: &dyn Fn(u32) -> bool) {
+    for (p, b) in rcrs {
+        if !listed.contains(&p) && reference(p) {
+            calls.entry(p).or_insert(b);
+        }
+    }
+}
+
+#[cfg(test)]
+mod fill_tests {
+    /// A mixture, a `./.` or the bases of a deletion that the file lists are not the rCRS.
+    #[test]
+    fn listed_positions_are_not_filled() {
+        let rcrs = std::collections::HashMap::from([(73, 0u8), (150, 1), (263, 0), (310, 3)]);
+        let mut calls = std::collections::HashMap::from([(263, 2u8)]);
+        let listed = std::collections::HashSet::from([263, 150, 310, 311]);
+        super::fill_rcrs(&mut calls, rcrs, &listed, &|_| true);
+        assert_eq!(calls, std::collections::HashMap::from([(263, 2), (73, 0)]));
+    }
 }
 
 #[cfg(test)]
