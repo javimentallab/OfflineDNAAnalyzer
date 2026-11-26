@@ -305,28 +305,38 @@ def archaic():
     say("## Neandertal y denisovano")
     say()
     by = collections.defaultdict(lambda: collections.defaultdict(list))
+    # El chip de las personas que también se midieron con todas las posiciones: completo y chip
+    # se comparan en las mismas personas (las de completo son solo la primera de cada población).
+    full_people = {r["sample"] for r in rows if r["positions"] == "full"}
     levels = collections.Counter()
     for r in rows:
         for e in r["estimates"]:
             by[(r["positions"], e["class"])][r["pop"]].append(e["percent"])
             by[(r["positions"], e["class"])]["#" + r["super_pop"]].append(e["percent"])
+            if r["positions"] == "chip" and r["sample"] in full_people:
+                by[("chip_of_full", e["class"])][r["pop"]].append(e["percent"])
+                by[("chip_of_full", e["class"])]["#" + r["super_pop"]].append(e["percent"])
             levels[(r["positions"], e["class"], e["level"])] += 1
     order = ["#EUR", "#EAS", "#SAS", "#AMR", "#AFR", "IBS", "TSI", "CEU", "GBR", "FIN", "CHB", "CHS", "CDX", "JPT", "KHV", "BEB", "GIH", "ITU", "PJL", "STU", "MXL", "PUR", "CLM", "PEL", "YRI", "LWK", "GWD", "MSL", "ESN", "ACB", "ASW"]
-    say("| Población | n chip | Neandertal chip | Neandertal completo | Sankararaman 2014 | Denisovano chip | Denisovano completo |")
-    say("|---|---|---|---|---|---|---|")
+    say("Completo: media de las personas medidas con todas las posiciones y, entre paréntesis, la del chip en esas mismas personas.")
+    say()
+    say("| Población | n chip | Neandertal chip | n completo | Neandertal completo (chip) | Sankararaman 2014 | Denisovano chip | Denisovano completo (chip) |")
+    say("|---|---|---|---|---|---|---|---|")
     rows_tsv = []
     m = lambda v: sum(v) / len(v) if v else float("nan")
     for p in order:
         nc = by[("chip", "neanderthal")].get(p, [])
         if not nc:
             continue
-        vals = [m(by[(pos, c)].get(p, [])) for pos, c in [("chip", "neanderthal"), ("full", "neanderthal"), ("chip", "denisovan"), ("full", "denisovan")]]
+        keys = [("chip", "neanderthal"), ("full", "neanderthal"), ("chip_of_full", "neanderthal"), ("chip", "denisovan"), ("full", "denisovan"), ("chip_of_full", "denisovan")]
+        vals = [m(by[k].get(p, [])) for k in keys]
+        nf = len(by[("full", "neanderthal")].get(p, []))
         ref = SANK2014.get(p, "")
         f = lambda x: "—" if x != x else f"{x:.2f} %"
-        say(f"| {p.lstrip('#') + (' (media)' if p.startswith('#') else '')} | {len(nc)} | {f(vals[0])} | {f(vals[1])} | {ref and f'{ref:.2f} %'} | {f(vals[2])} | {f(vals[3])} |")
-        rows_tsv.append([p, len(nc)] + [f"{v:.4f}" for v in vals] + [ref])
+        say(f"| {p.lstrip('#') + (' (media)' if p.startswith('#') else '')} | {len(nc)} | {f(vals[0])} | {nf} | {f(vals[1])} ({f(vals[2])}) | {ref and f'{ref:.2f} %'} | {f(vals[3])} | {f(vals[4])} ({f(vals[5])}) |")
+        rows_tsv.append([p, len(nc), nf] + [f"{v:.4f}" for v in vals] + [ref])
     say()
-    tsv("resumen_archaic.tsv", rows_tsv, ["pop", "n", "nea_chip", "nea_full", "den_chip", "den_full", "sankararaman2014"])
+    tsv("resumen_archaic.tsv", rows_tsv, ["pop", "n", "n_full", "nea_chip", "nea_full", "nea_chip_of_full", "den_chip", "den_full", "den_chip_of_full", "sankararaman2014"])
     say("Niveles:")
     say()
     for (pos, c, lv), n in sorted(levels.items()):

@@ -27,7 +27,7 @@ los resultados crudos (una línea JSON por caso) están en `testdata/public/test
     pueblo principal cambia entre el chip y el genoma entero 1 de cada 4 veces.
 - **Neandertal y denisovano**: valores del orden de lo publicado (neandertal 1,6-2,0 % fuera de África con todas las posiciones, dentro de
   Prüfer et al. 2017; África casi cero) y el orden Asia oriental > Europa con el genoma entero; **con un chip ese orden se pierde**
-  (Europa sube un 15-20 %).
+  (en las mismas personas, Europa sube un 14 % de media y Asia oriental baja un 4 %).
 - **Haplogrupos**: Y Fiable con chip **en la línea verdadera siempre** (0 de 252 en otra rama; exacto el 50 %, más general el 37 %); mt
   Fiable con chip en la línea verdadera **94 de cada 100** (exacto 38, rama vecina equivocada 6); Y antiguo, 95-97 de cada 100.
 - **Formatos**: dan lo mismo (VCF GRCh38: diferencias de centésimas; FamilyTreeDNA: sin Y ni mt).
@@ -36,9 +36,11 @@ los resultados crudos (una línea JSON por caso) están en `testdata/public/test
 
 ## Cómo se ha medido
 
-**Personas.** De 1000 Genomes, solo las que no tienen ningún pariente en la fase 3 (lista publicada `20140625_related_individuals.txt`),
+**Personas.** De 1000 Genomes, solo las que no tienen ningún pariente en 1000 Genomes (lista publicada
+`20140625_related_individuals.txt`, las dos columnas: desde el 26-nov por la noche también los parientes que están entre las 2.504),
 elegidas al azar con una semilla fija dentro de cada una de las 26 poblaciones (siempre las mismas). De la AADR, personas antiguas de
-calidad «Pass» elegidas al azar por periodo y región del mundo, o por pueblo y época.
+calidad «Pass» sin parientes anotados en la AADR (desde el 26-nov por la noche), elegidas al azar por periodo y región del mundo, o por
+pueblo y época.
 
 **Posiciones.** Tres juegos:
 
@@ -57,8 +59,9 @@ cada apartado van en su sección.
 
 ## 1. Ascendencia
 
-**Quién.** 78 personas de 1000 Genomes, 3 de cada una de las 26 poblaciones, sin parientes. Con todas las posiciones, la primera de cada
-población (26). Con los formatos, las 12 del banco.
+**Quién.** 78 personas de 1000 Genomes, 3 de cada una de las 26 poblaciones, sin parientes (ni entre las 2.504 ni entre las 31 que
+quedaron fuera de la fase 3, que están en la AADR). Con todas las posiciones, la primera de cada población (26). Con los formatos, las 12
+del banco.
 
 **Cómo se aparta a la persona** (`dna_ancestry::leave_out`, el análisis del programa sin tocar):
 
@@ -102,11 +105,16 @@ seis poblaciones mezcladas (ASW, ACB, MXL, PUR, CLM, PEL) solo cuentan para la p
 
 | Referencia | Chip, sin mezcla | Chip, mezcladas | Completo, sin mezcla | Completo, mezcladas |
 |---|---|---|---|---|
-| 1000 Genomes | 98 % (59/60) | 72 % (13/18) | 20/20 | 4/6 |
-| AADR Human Origins | 85 % (51/60) | 72 % (13/18) | 17/20 | 4/6 |
-| Estonian Biocentre | 88 % (53/60) | 67 % (12/18) | 19/20 | 4/6 |
+| 1000 Genomes | 98 % (59/60) | 67 % (12/18) | 20/20 | 4/6 |
+| AADR Human Origins | 85 % (51/60) | 67 % (12/18) | 17/20 | 4/6 |
+| Estonian Biocentre | 88 % (53/60) | 61 % (11/18) | 19/20 | 4/6 |
 
 Todas estas tarjetas salen Fiables (las poblaciones de 1000 Genomes y de la AADR tienen gente de sobra).
+
+Cambio del 26-nov por la noche: una de las 78, NA19664 (MXL), tiene un pariente de segundo grado (NA19660) en la AADR Human Origins; el
+banco no apartaba a los parientes de la lista de 1000 Genomes que están entre las 2.504 (solo leía la primera columna). Ahora sale
+NA19651, la siguiente de su población, y la población más parecida de las mezcladas con el chip baja de 13 a 12 de 18 (1000 Genomes y
+AADR HO) y de 12 a 11 (Estonian Biocentre): NA19664 salía MXL y NA19651 no. Nada más cambia.
 
 ### Región del mundo o continente
 
@@ -309,18 +317,22 @@ apreciable). Por eso aquí no hay «acierto» persona a persona, sino promedios 
 
 **Posiciones de Sprime leídas** (neandertal): 7.601 con el chip, 375.832 con todas.
 
-| Población | n | Neandertal chip | Neandertal completo | Sankararaman 2014 | Denisovano chip | Denisovano completo |
-|---|---|---|---|---|---|---|
-| Europa (media) | 15 | 1,92 % | 1,63 % | 1,07-1,20 % | 0,18 % | 0,11 % |
-| Asia oriental (media) | 15 | 1,91 % | 1,99 % | 1,37-1,40 % | 0,26 % | 0,31 % |
-| Asia del Sur (media) | 15 | 1,56 % | 1,74 % | — | 0,14 % | 0,21 % |
-| América (media) | 12 | 1,78 % | 1,69 % | 1,05-1,22 % | 0,20 % | 0,20 % |
-| África (media, con ACB y ASW) | 21 | 0,12 % | 0,11 % | LWK 0,08 %, ASW 0,34 % | 0,01 % | 0,02 % |
-| IBS / TSI / CEU / GBR / FIN | 3 c. u. | 1,84 / 1,85 / 2,02 / 1,98 / 1,93 % | 1,69 / 1,61 / 1,66 / 1,65 / 1,56 % | 1,07 / 1,11 / 1,17 / 1,15 / 1,20 % | | |
-| CHB / CHS / JPT | 3 c. u. | 1,94 / 1,99 / 1,90 % | 1,98 / 2,25 / 1,91 % | 1,40 / 1,37 / 1,38 % | | |
-| YRI / LWK / ESN / GWD / MSL | 3 c. u. | 0,01-0,09 % | 0,02-0,10 % | LWK 0,08 % | | |
+Con el chip, las 78 (3 por población); completo, la primera de cada población (26) y, entre paréntesis, lo que da el chip en esas mismas
+personas (desde el 26-nov por la noche: antes se comparaba el completo con la media del chip de las tres, que son otras personas).
 
-(Tabla con todas las poblaciones en `accuracy/resumen.md`.)
+| Población | n | Neandertal chip | Neandertal completo (chip, mismas personas) | Sankararaman 2014 | Denisovano chip | Denisovano completo (chip, mismas personas) |
+|---|---|---|---|---|---|---|
+| Europa (media) | 15 / 5 | 1,92 % | 1,63 % (1,86 %) | 1,07-1,20 % | 0,18 % | 0,11 % (0,19 %) |
+| Asia oriental (media) | 15 / 5 | 1,91 % | 1,99 % (1,92 %) | 1,37-1,40 % | 0,26 % | 0,31 % (0,23 %) |
+| Asia del Sur (media) | 15 / 5 | 1,56 % | 1,74 % (1,58 %) | — | 0,14 % | 0,21 % (0,13 %) |
+| América (media) | 12 / 4 | 1,79 % | 1,69 % (1,88 %) | 1,05-1,22 % | 0,20 % | 0,20 % (0,24 %) |
+| África (media, con ACB y ASW) | 21 / 7 | 0,12 % | 0,11 % (0,11 %) | LWK 0,08 %, ASW 0,34 % | 0,01 % | 0,02 % (0,02 %) |
+| IBS / TSI / CEU / GBR / FIN | 3 / 1 c. u. | 1,84 / 1,85 / 2,02 / 1,98 / 1,93 % | 1,69 / 1,61 / 1,66 / 1,65 / 1,56 % (1,93 / 1,81 / 1,96 / 1,93 / 1,69 %) | 1,07 / 1,11 / 1,17 / 1,15 / 1,20 % | | |
+| CHB / CHS / JPT | 3 / 1 c. u. | 1,94 / 1,99 / 1,90 % | 1,98 / 2,25 / 1,91 % (1,85 / 2,18 / 1,84 %) | 1,40 / 1,37 / 1,38 % | | |
+| YRI / LWK / ESN / GWD / MSL | 3 / 1 c. u. | 0,01-0,09 % | 0,02-0,10 % (0,01-0,09 %) | LWK 0,08 % | | |
+
+(Tabla con todas las poblaciones en `accuracy/resumen.md`. El 26-nov por la noche, NA19664 (MXL), que tiene un pariente en la AADR, se
+cambió por NA19651: la media del chip de América pasa de 1,78 a 1,79 %.)
 
 Lo publicado:
 
@@ -341,9 +353,10 @@ Lo publicado:
 - **Orden** con todas las posiciones: Asia oriental (1,99 %) > Asia del Sur (1,74 %) ≈ América (1,69 %) > Europa (1,63 %) > África,
   como en lo publicado (Asia oriental un 20 % por encima de Europa; Sankararaman 2014, un 20 %).
 - **Con el chip el orden se pierde**: Europa 1,92 % ≈ Asia oriental 1,91 % > Asia del Sur 1,56 %. El chip solo lee unas 7.600 posiciones
-  de Sprime y la corrección por las posiciones leídas es un solo factor para todos (×0,49, de toda la gente no africana del panel): sube a
-  los europeos un 15-20 % sobre su valor completo y baja a los del sur de Asia un 5-17 %. Para Asia oriental y América el chip da casi lo
-  mismo que todas las posiciones.
+  de Sprime y la corrección por las posiciones leídas es un solo factor para todos (×0,49, de toda la gente no africana del panel). En las
+  mismas personas, sube a los europeos un 8-18 % sobre su valor completo (un 14 % de media) y a los americanos un 11 %, y baja a los del
+  sur de Asia un 4-17 % (un 9 % de media); para Asia oriental el chip da casi lo mismo (un 4 % menos). (Antes del 26-nov por la noche esto
+  se medía con la media del chip de las tres personas de cada población frente al completo de una: «un 15-20 %» y «un 5-17 %».)
 - **Denisovano**: el orden (Asia oriental y del Sur por encima de Europa, África a cero) es el publicado, pero los valores son de 2 a 5
   veces los de Sankararaman 2016 (0,11-0,31 % frente a 0,02-0,06 %), y con el chip el orden entre Asia del Sur y Europa se invierte. 1000
   Genomes no tiene oceánicos: la ascendencia denisovana alta de Oceanía no se ha podido medir.
