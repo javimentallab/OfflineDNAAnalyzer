@@ -57,8 +57,14 @@ def load(name):
     p = os.path.join(ACC, name)
     if not os.path.exists(p):
         return []
+    # Un caso repetido (una medida que se volvió a lanzar) cuenta una vez: la última.
+    by = {}
     with open(p, encoding="utf8") as f:
-        return [json.loads(l) for l in f if l.strip()]
+        for l in f:
+            if l.strip():
+                r = json.loads(l)
+                by[r.get("case")] = r
+    return list(by.values())
 
 
 def num(x):

@@ -204,7 +204,8 @@ fn area_of<'a>(fits: &'a [PeopleFit], region: Option<&str>) -> Option<&'a People
 
 /// `accuracy ancient peoples [--per-people 1] [--two-from 30] [--seed 1] [--limit N]`: de cada
 /// pueblo de cada época con al menos 6 personas útiles, `per-people` al azar, y una más de
-/// los que tienen `two-from` o más.
+/// los que tienen `two-from` o más (de los usados: como mucho `MAX_PER_PEOPLE`, 20, así que
+/// con 30 no hay ninguno).
 fn peoples(store: &Store, args: &[String]) -> std::io::Result<()> {
     let per = opt_num(args, "--per-people", 1);
     let two_from = opt_num(args, "--two-from", 30);
