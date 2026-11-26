@@ -7,19 +7,27 @@ e hijos, hermanos y parientes de segundo grado), el Personal Genome Project de H
 un genoma completo de Complete Genomics, y su sexo declarado) y Genome in a Bottle (GIAB: el trío de HG002, con su padre HG003 y su madre
 HG004). Es la parte 3 de 3; las otras son `docs/aciertos-origen.md` y `docs/aciertos-salud.md`.
 
-Se mide, no se cambia nada del análisis: los ficheros se leen con el lector del programa y pasan por las mismas funciones de cada
+Por la mañana se midió sin cambiar nada del análisis (por la tarde se arreglaron los fallos, ver abajo): los ficheros se leen con el lector del programa y pasan por las mismas funciones de cada
 apartado (`dna_extras::analyse` y `compare`, `dna_family::analyse`, `dna_impute::impute`, `run::section`). Las tablas completas, con los
 recuentos, se rehacen con el resumen del final («Cómo repetirlo»); los resultados crudos (una línea JSON por caso o un informe por
 fichero) están en `testdata/public/testbench/accuracy/` (fuera del git).
+
+**Puesta al día del 26-nov, por la tarde**: se han arreglado los siete fallos de «Fallos encontrados» y se han repetido las medidas que
+cambian (GIAB entero, Familia y parentesco de 1000 Genomes, PGP por Extras y Riesgo poligénico, sexo de los chips del PGP). Cada
+apartado da primero lo medido por la mañana y después, marcado **Arreglado el 26-nov** o **Revisado el 26-nov**, lo de ahora; lo
+que no se ha repetido no cambia con los arreglos (chips y VCF hechos de chip no son genomas enteros en VCF). Los resultados de la
+mañana que se han rehecho con el mismo nombre se guardan como `*.antes-26nov.jsonl`; los nuevos de GIAB y del PGP llevan `_26nov`.
 
 ## Resumen: cuando sale Fiable, acierta…
 
 - **Sexo**: Fiable acierta **siempre** (2.531 de 2.531 personas de 1000 Genomes; 112 de 113 chips reales del PGP, y el que no, una
   persona que declara mujer y tiene un patrón XY también en su genoma). Nunca da el sexo contrario: lo que no ve claro lo deja «no está
   claro» Poco fiable (4 mujeres de 1000 Genomes con el X casi sin heterocigotas, con el aviso de «posible X0» o «señales mezcladas»).
-  FamilyTreeDNA (sin Y) y las mujeres en VCF salen bien pero Con dudas.
+  FamilyTreeDNA (sin Y) y las mujeres en VCF salen bien pero Con dudas. **26-nov**: un genoma pasado a formato de chip con el Y poco
+  leído ya no se queda en «no está claro»: decide el X (10 de 10 hombres del PGP, Con dudas).
 - **Parentesco** (1000 Genomes, relaciones publicadas):
-  - padre o madre e hijo **Fiable: 14 de 15**; hermanos Fiable: 9 de 9; segundo grado Fiable: 8 de 9;
+  - padre o madre e hijo **Fiable: 14 de 15**; hermanos Fiable: 9 de 9; segundo grado Fiable: 8 de 9 (**26-nov**: padre o madre
+    e hijo 15 de 15; segundo grado, 8 de 8 Fiables, y el del corte, tercer grado Con dudas con el segundo como alternativa);
   - los fallos: un padre o madre e hijo de Sri Lanka sale **hermanos Fiable** (padres emparentados: un error de la regla, ver «Fallos
     encontrados»); un segundo grado, justo en el corte, sale tercer grado Fiable; una «hermana» de la lista no se parece a sus hermanas
     (error de la lista, con probabilidad);
@@ -28,17 +36,25 @@ fichero) están en `testdata/public/testbench/accuracy/` (fuera del git).
   - la misma persona con chip y genoma (PGP): 15 de 15 Fiables; chips de personas distintas: 102 de 105 sin parentesco, y las otras 3,
     primos lejanos Poco fiables;
   - **con VCF de genoma completo, todo mal y Fiable**: en el trío de GIAB el hijo sale «la misma persona» que sus padres y los padres
-    salen «padre e hijo» (fallo grave, ver «Fallos encontrados»).
+    salen «padre e hijo» (fallo grave, ver «Fallos encontrados»). **Arreglado el 26-nov**: con un chip y un VCF, todo bien (padre e
+    hijo 2 de 2, los padres sin parentesco, la misma persona 3 de 3); con dos VCF de GIAB recortados a las regiones fiables comunes,
+    todo bien; con los VCF de GIAB enteros, el coeficiente ya es el bueno pero padre e hijo salen «hermanos», por las regiones de GIAB,
+    distintas en cada persona (no pasaría con un genoma de una empresa; ver 1.2).
 - **Tramos de homocigosis**: chip y genoma de la misma persona dan la misma estimación (15 de 15) y casi los mismos tramos; por
   poblaciones, el orden es el esperado (sur de Asia y Perú arriba, África abajo). Con un VCF de genoma salen menos tramos.
+  **Arreglado el 26-nov**: con un VCF de genoma, una rejilla de posiciones comunes; HG002, 27 cM frente a 25 con el chip (antes 13).
 - **Imputación** (chip frente al genoma de la misma persona, cromosomas 20-22): lo deducido **Fiable acierta el 99,5 %**, y las
   deducidas con el alelo alternativo, el 99 %; Con dudas, 91-94 %; Poco fiable, 84-88 %; lo que el programa descarta acertaría el
   61-69 %. En las variantes de 0,5-1 % se deduce bien el alternativo solo el 59 % de las veces.
 - **Familia** (4 tríos de 1000 Genomes y el de GIAB): con los padres de verdad, **todo lo separado es correcto** (893.687 de 893.687
   posiciones heterocigotas), Fiable, en los cuatro formatos; el origen de las variantes de enfermedad, 12 de 12. Un padre o una madre
   falsos se detectan siempre (Poco fiable). No se detecta un padre y una madre cambiados de papel, ni el hijo marcado como padre.
+  **Arreglado el 26-nov**: por el sexo de cada fichero, padre y madre cambiados se detectan y se corrigen (4 de 4) y la hija marcada
+  como padre se detecta (4 de 4, Poco fiable); con los padres en VCF de genoma se separa el 81 % (antes el 42 %).
 - **Riesgo poligénico** (sin verdad): chip frente a genoma, el percentil de las puntuaciones Fiables cambia 0,6 puntos de mediana (98
-  de cada 100 a 5 puntos o menos; como mucho 10, en celiaquía y diabetes tipo 1); el nivel es el mismo siempre.
+  de cada 100 a 5 puntos o menos; como mucho 10, en celiaquía y diabetes tipo 1); el nivel es el mismo siempre. **Revisado el
+  26-nov**: lo de celiaquía y diabetes tipo 1 viene de la región HLA, difícil de leer; esas puntuaciones lo avisan y bajan a Con
+  dudas (las Fiables se mueven ahora como mucho 8,3 puntos).
 - **Historia** (sin verdad): chip y genoma, 180 de 180 iguales.
 - **Formatos**: dan lo mismo en los cuatro apartados (el VCF GRCh38 mueve unas décimas el percentil poligénico y hasta 2,4 cM los
   tramos de homocigosis; FamilyTreeDNA deja el sexo en Con dudas).
@@ -124,6 +140,13 @@ del programa.
 Genomics solo lee el 22-28 % de las posiciones del Y del chip, y la regla pide más del 35 % para un hombre (está hecha para chips, que
 leen casi todas). Un genoma completo pasado a formato de chip con el Y poco leído sale así; no da el sexo contrario.
 
+**Arreglado el 26-nov** (fallo 7): con el Y a medio leer (15-35 % de sus posiciones, que no dice ni una cosa ni otra), al menos 2.000
+posiciones del X y casi sin heterocigotas, decide el X, como en un fichero sin Y, y sale Con dudas. Ahora los 15 genomas salen con el
+sexo de su chip: **5 mujeres Fiables y 10 hombres Con dudas** (antes «no está claro»); frente al sexo declarado, 14 de 15 (hu868880, la
+del patrón XY de arriba). Dos X con el Y a medio leer siguen sin estar claros: nunca da el sexo contrario. El sexo que da el lector
+(`Genome::sex`, el de Familia y Riesgo poligénico) sigue la misma regla. Los chips no cambian: leen el Y casi entero (en 1000 Genomes nadie tiene el Y entre el 15 y el 35 %; los 120 chips del PGP,
+repetidos, dan lo mismo que por la mañana).
+
 ### 1.2 Parentesco
 
 **1000 Genomes** (relaciones publicadas; las dos personas en 23andMe; con la segunda en AncestryDNA, VCF GRCh38, o MyHeritage frente a
@@ -141,6 +164,19 @@ fiable):
 | Sin parentesco, otra población | 26 | — | 100 % (26/26) | — | 26/26 | — |
 
 (La pareja de hermanos HG00702-HG00658 no se puede medir: HG00658 no está en la fase 3.)
+
+**Arreglado el 26-nov** (fallos 2 y 3; repetidas las 468 comparaciones): cambian 8, las dos parejas de abajo en los cuatro pares de
+formatos; las demás, igual.
+
+| Relación | n | Fiable | Con dudas | Lo que sale cuando falla |
+|---|---|---|---|---|
+| Padre o madre e hijo | 15 | **15/15** (antes 14/15) | — | — |
+| Segundo grado | 9 | 8/8 | 0/1 | tercer grado, **Con dudas y con el segundo grado como alternativa** (antes Fiable, sin alternativa) |
+
+- HG03948-HG03673 sale ya padre o madre e hijo, Fiable: manda el IBS0 (0,0001; los hermanos, 0,011-0,020), no los 552 cM con las dos
+  copias iguales.
+- HG01983-HG01936 (0,082, a un 7 % del corte de 0,0884) sale tercer grado con el segundo como alternativa y el motivo «las cifras
+  quedan cerca del corte», y Con dudas por el criterio común de niveles (ver «Niveles»).
 
 - Los valores son los que tocan: padre e hijo, parentesco 0,24-0,28, IBS0 0,0000-0,0001 y unos 3.530 cM compartidos; hermanos,
   0,23-0,27, IBS0 0,011-0,020 y 2.440-2.840 cM (con 590-1.000 cM de tramos con las dos copias iguales); segundo grado, 0,10-0,16 y
@@ -190,6 +226,31 @@ referencia; el programa compara las posiciones leídas en los dos ficheros, que 
 las dos personas, y ahí casi nunca hay homocigotos opuestos (IBS0 de 0,0001 en vez del 0,06 de dos personas sin parentesco). Mezclando
 un chip y un VCF el error es menor pero sigue (los padres, «segundo grado» Fiable, con un parentesco de 0,117). Ver «Fallos
 encontrados».
+
+**Arreglado el 26-nov** (fallo 1): un genoma entero en VCF recibe la referencia en las posiciones que el otro fichero lista y él no,
+donde el programa puede darla por hecha (`Genome::absent_is_reference`: variantes a menos de 50 kb a los dos lados).
+
+| Pareja | Chip frente a VCF, antes | Chip frente a VCF, ahora | VCF entero, antes | VCF entero, ahora | VCF recortado a lo común, ahora |
+|---|---|---|---|---|---|
+| HG002-HG003 (hijo y padre) | padre o madre e hijo, Fiable (0,291) | **padre o madre e hijo**, Fiable (0,246; IBS0 0,0007) | la misma persona, Fiable | hermanos, Fiable (0,232; IBS0 0,0066) | **padre o madre e hijo**, Fiable (0,247; IBS0 0,0000; 3.535 cM) |
+| HG002-HG004 (hijo y madre) | padre o madre e hijo, Fiable (0,293) | **padre o madre e hijo**, Fiable (0,248) | la misma persona, Fiable | hermanos, Fiable (0,235; IBS0 0,0067) | **padre o madre e hijo**, Fiable (0,251; 3.535 cM) |
+| HG003-HG004 (los padres) | segundo grado, Fiable (0,117) | **sin parentesco**, Con dudas (−0,008) | padre o madre e hijo, Fiable | **sin parentesco**, Con dudas (−0,021) | **sin parentesco**, Con dudas (−0,005) |
+| Cada uno consigo mismo | la misma persona, Fiable (3/3) | la misma persona, Fiable (3/3; 0,500) | — | — | — |
+
+(Entre paréntesis, el coeficiente de parentesco; el que toca es 0,25 para padre e hijo y 0 sin parentesco. Ahora se comparan unas
+893.000 posiciones con chip y VCF, antes 444.000, y unos 4 millones con dos VCF.)
+
+- Con un chip y un VCF, todo bien. Con dos VCF, el coeficiente es ya el bueno (0,23 en vez de 0,37), pero padre e hijo salen
+  **hermanos**: sobran homocigotos opuestos (IBS0 0,0066) y los tramos compartidos se cortan (56 cM en vez de 3.500). **No es del
+  programa, es de los VCF de GIAB**: solo listan las variantes dentro de las regiones que GIAB da por seguras en cada persona, y cada
+  persona tiene las suyas. De los 29.690 homocigotos opuestos que salen de tomar la referencia (uno homocigoto de la variante y el otro
+  sin nada en su VCF) entre HG002 y HG003, **29.310 caen fuera de las regiones de GIAB del que no lista nada** (`tools/accuracy/giab_ibs0_bed.py`):
+  ahí su VCF no dice nada porque GIAB no lo da por seguro, no porque sea la referencia.
+- Un genoma de una empresa llama en todo lo que se puede leer, y lo que no se puede leer suele ser lo mismo para todo el mundo. Para
+  medir así, los tres VCF se han recortado a las regiones que GIAB da por seguras en los tres (2,47 Gb; `tools/accuracy/giab_common_bed.py`):
+  **todo bien**, con las cifras de padre e hijo de libro (IBS0 0,0000 y 3.535 cM).
+- Con VCF de genoma que no cubran lo mismo en las dos personas (como los de GIAB) el parentesco puede seguir saliendo mal; el informe
+  avisa ahora de cuántas posiciones se han tomado como referencia (motivo «se ha tomado la referencia»).
 
 ### 1.3 Tramos de homocigosis (ROH)
 
@@ -243,6 +304,21 @@ las posiciones iguales a la referencia, que son las que forman los tramos. El tr
 cM). Con un genoma en VCF, la consanguinidad sale por debajo; con padres emparentados se podría quedar corta (no medido: no hay un
 genoma público así con su VCF).
 
+**Arreglado el 26-nov** (fallo 4): con un genoma entero en VCF, los tramos se buscan en una rejilla de posiciones comunes de 1000
+Genomes (la primera con el alelo menos común al 5 % o más en cada tramo de 3.000 bases: unas 858.000, como un chip), con la
+referencia donde el VCF no trae nada:
+
+| Persona | Como de chip | VCF entero, antes | VCF entero, ahora | VCF recortado a lo común, ahora |
+|---|---|---|---|---|
+| HG002 | 21 / 25 / 0,58 % | 4 / 13 / 0,37 % | **27 / 27 / 0,78 %** | 28 / 28 / 0,68 % |
+| HG003 | 39 / 52 / 1,10 % | 14 / 37 / 0,74 % | **49 / 58 / 1,30 %** | 51 / 59 / 1,25 % |
+| HG004 | 22 / 23 / 0,52 % | 4 / 15 / 0,41 % | **34 / 34 / 0,89 %** | 32 / 32 / 0,82 % |
+
+(Tramos / total cM / FROH.) Ahora sale algo **por encima** del chip (+2 a +11 cM) en vez de la mitad, con la misma estimación
+(«sin parentesco cercano», Fiable) y el mismo tramo más largo (4,8, 6,2 y 10,3 cM). Aquí las regiones de GIAB apenas importan. Con una posición cada 5.000 bases (520.000) salía más (HG002, 32 cM): por eso
+la rejilla es tan densa como un chip. Lo que queda por encima se debe a que la rejilla solo tiene posiciones comunes y el chip
+también raras, casi siempre homocigotas.
+
 ### 1.4 Imputación
 
 Lo que deduce el programa desde un chip en los cromosomas 20, 21 y 22 (unas 770.000 posiciones del panel; cada cromosoma se imputa por
@@ -295,8 +371,10 @@ de los tríos de 1000 Genomes son mujeres):
 | Solo el padre / solo la madre | 4 de 4 / 4 de 4 | Fiable | 49-56 % | 100 % (1.121.620/1.121.620) | 38-80 |
 | Padre falso (otro hombre de su población) | el falso: **no** (4/4) | **Poco fiable** (4/4) | — | — | 105.558-124.843 |
 | Madre falsa | la falsa: **no** (4/4) | **Poco fiable** (4/4) | — | — | 103.645-125.335 |
-| Padre y madre cambiados de papel | 8 de 8 | Fiable | — | todo al revés | igual |
-| El padre como «tú» y la hija como su padre | 4 de 4 | Fiable | — | sin sentido | 47-76 |
+| Padre y madre cambiados de papel (antes) | 8 de 8 | Fiable | — | todo al revés | igual |
+| Padre y madre cambiados de papel (**26-nov**) | 8 de 8 | Fiable, con «estaban cambiados» (4/4) | — | **corregido** (se usan al revés) | igual |
+| El padre como «tú» y la hija como su padre (antes) | 4 de 4 | Fiable | — | sin sentido | 47-76 |
+| El padre como «tú» y la hija como su padre (**26-nov**) | 4 de 4 | **Poco fiable**, «es de una mujer» (4/4) | — | sin sentido, avisado | 47-76 |
 
 - Con los padres de verdad, **todo lo que separa está bien** (893.687 de 893.687 posiciones heterocigotas con los tres ficheros en
   23andMe) y solo deja sin separar las que no se pueden saber (los dos padres heterocigotos) y unas pocas incoherentes. Las 93-213
@@ -306,10 +384,16 @@ de los tríos de 1000 Genomes son mujeres):
   las A/T y C/G, que el programa no compara entre empresas distintas por la hebra.
 - **Un padre o una madre que no lo son se detectan siempre**: el programa dice que el fichero no parece de su padre (o madre) y pone
   todo en Poco fiable.
-- **Lo que no puede ver**: con los papeles cambiados (el padre marcado como madre y al revés) todo sale Fiable y con los orígenes al
-  revés; con las hijas no hay forma de saberlo con estas posiciones (el X del padre lo filtra el programa). Y si se marca como «padre» al
-  hijo, el parentesco es el mismo (padre e hijo se parecen igual en las dos direcciones) y sale Fiable. Depende de que la persona ponga
-  bien quién es quién.
+- **Lo que no puede ver** (antes del 26-nov): con los papeles cambiados (el padre marcado como madre y al revés) todo sale Fiable y con
+  los orígenes al revés; con las hijas no hay forma de saberlo con estas posiciones (el X del padre lo filtra el programa). Y si se marca
+  como «padre» al hijo, el parentesco es el mismo (padre e hijo se parecen igual en las dos direcciones) y sale Fiable. Depende de que la
+  persona ponga bien quién es quién.
+- **Arreglado el 26-nov** (fallo 5): el programa mira el sexo de cada fichero (X e Y, `Genome::sex`). Padre y madre cambiados: **4 de 4
+  detectados y corregidos** (se usan al revés, con el aviso «estaban cambiados»; el nivel sigue Fiable porque ya están bien). La hija
+  marcada como padre del padre: **4 de 4 detectados**, con el aviso «el fichero marcado como padre es de una mujer» y todo Poco fiable.
+  Con los padres de verdad nada cambia (893.687 de 893.687 bien). Sigue sin verse un padre y un hijo varones intercambiados en un dúo, o
+  una madre y una hija (comparten lo mismo en las dos direcciones y tienen el mismo sexo); con los dos padres, el que no es pariente lo
+  delata («no parece tu padre»).
 - **De quién viene cada variante de enfermedad** (tríos completos en 23andMe, AncestryDNA y FamilyTreeDNA): 12 de 12 bien (del padre 6,
   Fiables; de la madre 3 y de los dos 3, Con dudas). Con un solo padre, el programa dice que viene de ese padre y lo marca («falta el otro
   padre»); en las dos variantes que tienen los dos padres, eso es medio cierto.
@@ -329,6 +413,21 @@ Con genomas de referencia casi no hay incoherencias (1 de casi 900.000). Con los
 «la misma persona» que el hijo, el programa no los da por padres y lo baja todo a Poco fiable; con los padres en VCF entero se separa la
 mitad, porque las posiciones donde el padre es referencia/referencia no están en su fichero.
 
+**Arreglado el 26-nov** (fallo 1, la referencia donde un genoma en VCF no lista nada):
+
+| Ficheros | Antes: padres / nivel / separadas / incoherentes | Ahora: padres / nivel / separadas / incoherentes |
+|---|---|---|
+| Los tres como de chip | sí, sí / Fiable / 80 % / 1 | igual |
+| Hijo en VCF entero, padres como de chip | sí, sí / Fiable / 80 % (de 446.176 comparadas) / 0 | sí, sí / Fiable / 80 % (de 896.852 comparadas) / 645 |
+| Hijo como de chip, padres en VCF entero | sí, sí / Fiable / **42 %** / 1 | sí, sí / Fiable / **81 %** (217.926 de 270.171) / 1.764 |
+| Los tres en VCF entero | **no, no** («la misma persona») / Poco fiable / 36 % / 13 | no, no («hermanos») / Poco fiable / 82 % / 69.741 (1,5 %) |
+| Los tres en VCF recortado a lo común | — | **sí, sí / Fiable / 83 %** (1.648.747 de 1.991.378) / 1.151 (0,03 %) |
+
+Con los tres VCF de GIAB enteros sigue sin reconocer a los padres por lo de 1.2 (las regiones de GIAB, distintas en cada persona,
+dan un 1,5 % de incoherencias); recortados a las regiones comunes, como sería un genoma de una empresa, todo bien. Las incoherencias que
+aparecen al mezclar chip y VCF (645 y 1.764, un 0,1-0,2 %) son de lo mismo: posiciones del chip fuera de las regiones de GIAB del VCF,
+tomadas como referencia; quedan por debajo del 1 % que baja el nivel.
+
 ## 3. Riesgo poligénico
 
 No hay verdad con la que comparar el percentil de una persona. Se mide si el chip da lo mismo que el genoma de la misma persona en las
@@ -347,6 +446,25 @@ mismas posiciones (PGP; lo que cambia son los errores del chip) y si los formato
   con muchas variantes del HLA, y triglicéridos, tensión sistólica e inflamación intestinal (5-8 puntos), con cientos de miles de
   variantes. En la de celiaquía, el chip lee 4 variantes más que el genoma (195 de 228) y eso basta para mover el percentil 10 puntos:
   es una puntuación con pocas variantes de mucho peso que sale Fiable.
+- **Revisado el 26-nov** (fallo 6): no es por las variantes que faltan. En la celiaquía la puntuación con lo que lee el fichero
+  concuerda **1,000** con la entera en 1000 Genomes, en el chip y en el genoma (falte lo que falte, no pesa); lo que cambia son los
+  genotipos de la **región HLA**, la más difícil de leer para chips y genomas: en hu034DB1 (72 frente a 62), 21 posiciones del HLA
+  con genotipo distinto entre chip y genoma (varias de HLA-DQ, las de la celiaquía) y 535 que el genoma no lee. Ahora cada puntuación
+  dice qué parte de su variación sale del HLA (`hla_share`) y, desde la mitad, lo explica y **baja un nivel** como problema de lectura,
+  con el aviso de bajada (el nivel de la puntuación es el de lo que dice el PGS Catalog; ver «Niveles»). Lo llevan 5 de las 32: celiaquía (94 %), esclerosis
+  múltiple (88 %), diabetes tipo 1 (86 %), psoriasis (73 %) y artritis reumatoide (67 %), entre ellas las 3 Fiables que más se
+  movían por el HLA (celiaquía 10 y 8,3 puntos; diabetes tipo 1, 8,1). Las otras 4 Fiables que se mueven más de 5 puntos
+  (triglicéridos, tensión sistólica, inflamación intestinal) tienen el HLA por debajo del 10 % y cientos de miles de variantes.
+  Con el programa del 26-nov, la tabla queda así (480 de 480 con el mismo nivel en chip y genoma):
+
+  | Nivel del chip | Puntuaciones | Diferencia (mediana) | Máxima | A 5 puntos o menos | A 10 o menos |
+  |---|---|---|---|---|---|
+  | Fiable | 246 (antes 306) | 0,6 | **8,3** (antes 10,0) | 98 % (242/246) | 100 % |
+  | Con dudas | 84 (antes 24) | 0,4 | 10,0 | 95 % (80/84) | 83/84 |
+  | Poco fiable | 150 | 0,2 | 33,6 | 91 % (137/150) | 146/150 |
+
+  Las 60 que pasan de Fiable a Con dudas son las 15 de celiaquía, diabetes tipo 1, esclerosis múltiple y psoriasis; la de artritis
+  reumatoide ya era Poco fiable.
 - Las Poco fiables que más se mueven son las de pocas variantes (cáncer de próstata, PGS000662, unas 40 leídas: 52 frente a 19; LDL,
   trombosis venosa, Alzheimer, glaucoma), con el aviso «se parece poco a la puntuación entera»: el nivel avisa bien.
 
@@ -368,9 +486,45 @@ Los 12 ficheros del banco en cada formato frente a su 23andMe: mismo sexo 12/12 
 los seis; el total de los tramos, idéntico salvo en VCF GRCh38 (hasta 2,4 cM de diferencia, por las posiciones que se pierden). En
 parentesco y Familia, los formatos están dentro de cada tabla (1.2 y 2).
 
+## Niveles (normalizados el 26-nov)
+
+Como en el resto del programa, el nivel sale de la clasificación de la fuente cuando la hay, y lo que mide la lectura del fichero solo
+lo baja, con `source_level` y el aviso ámbar «la base lo clasifica como… y aquí baja a…». Donde ninguna base clasifica el resultado
+(los métodos propios de Extras y Familia), un criterio común, en `crates/dna-extras/src/level.rs`: el método da el nivel por sus
+cortes publicados y las pruebas que lo sostienen (Fiable: lejos de los cortes y con las pruebas de acuerdo; Con dudas: una sola
+prueba, cerca de un corte o varias respuestas posibles; Poco fiable: las pruebas no deciden), y la lectura solo baja.
+
+| Resultado | Etiqueta o criterio de la fuente o del método | Nivel | La lectura lo baja con |
+|---|---|---|---|
+| Riesgo poligénico | PGS Catalog: desarrollada y evaluada en tu ascendencia, con evaluación publicada | Fiable | concordancia de lo leído con la puntuación entera < 0,9 (Con dudas) o < 0,75 (Poco fiable); variantes en el panel < 80 % / < 50 %; nada leído (Poco fiable); la mitad o más de la variación en el HLA (un nivel) |
+| | PGS Catalog: 20 % o más de tu ascendencia en grupos con menos del 10 % de las personas de desarrollo; o sin evaluación publicada; o 80 % o más pero evaluada en ellos | Con dudas | |
+| | PGS Catalog: 80 % o más de tu ascendencia sin representar y sin evaluar; o la puntuación es del otro sexo | Poco fiable | |
+| Sexo | X e Y de acuerdo (XX sin Y, XY con el Y leído) | Fiable | menos de 2.000 posiciones del X (Con dudas) |
+| | solo el X (sin Y en el fichero, o el Y a medio leer); posible XXY o X0 | Con dudas | pocas posiciones del X o del Y (Poco fiable, en los posibles) |
+| | ni XX ni XY; señales mezcladas | Poco fiable | |
+| Parentesco | grado de KING (misma persona a tercer grado) lejos de los cortes | Fiable | menos de 20.000 posiciones en común (un nivel); sin mapa genético (un nivel, salvo misma persona, padre e hijo y hermanos) |
+| | grado de KING a menos de un 11 % de un corte, o padre e hijo / hermanos sin decidir; 5-6 meiosis de ERSA; sin parentesco detectable | Con dudas | |
+| | 7 meiosis o más (ERSA) | Poco fiable | |
+| Segmento compartido | 12 cM o más (Durand et al. 2014, ISOGG) | Fiable | menos de 500 marcadores informativos (Con dudas) o de 300 (Poco fiable); sin mapa genético (Con dudas) |
+| | 7-12 cM | Con dudas | |
+| | menos de 7 cM | Poco fiable | |
+| Tramo de homocigosis | 5 cM o más | Fiable | menos de 300 marcadores, menos de 50 por Mb, LOD < 10 o sin mapa (Con dudas); menos de 150 marcadores (Poco fiable) |
+| | 2-5 cM | Con dudas | |
+| | menos de 2 cM | Poco fiable | |
+| Estimación de consanguinidad | sin consanguinidad reciente; primos hermanos o más cercano con un tramo de 20 cM o más | Fiable | menos de 100.000 posiciones (Poco fiable); sin mapa genético (Con dudas) |
+| | el resto (parientes lejanos y poblaciones pequeñas se parecen) | Con dudas | |
+| Tus dos copias separadas (Familia) | separación por los genotipos de los padres | Fiable | más del 1 % de posiciones que no encajan o pocas comparadas (Con dudas); más del 5 % (Poco fiable); padre no confirmado o del sexo que no toca (Poco fiable) |
+| Origen de tus variantes (Familia) | vista en el fichero de un padre | Fiable | deducida por imputación (Poco fiable); muy rara y leída por chips, o Poco fiable en Salud (Con dudas); padre no confirmado (Poco fiable) |
+| | deducida porque no la tiene el único padre cargado; la tienen los dos | Con dudas | |
+| | no la tiene ninguno; no leída en los padres | Poco fiable | |
+| Imputación | probabilidad del genotipo deducido ≥ 99 % / ≥ 95 % / ≥ 90 % | Fiable / Con dudas / Poco fiable | — |
+
+Con esto cambian dos cosas frente a la mañana: un grado de parentesco cerca de un corte pasa a Con dudas, y las puntuaciones con la
+mitad o más en el HLA bajan un nivel. Lo demás da los mismos niveles, con el aviso de bajada cuando es la lectura la que baja.
+
 ## Fallos encontrados
 
-No se ha cambiado nada del programa. Lo encontrado:
+Lo encontrado por la mañana, con lo que se ha hecho el 26-nov por la tarde (los siete, con el sí del autor):
 
 1. **Parentesco y Familia con VCF de genoma completo** (error, grave). `dna_extras::kinship::pair` (`crates/dna-extras/src/kinship.rs`)
    compara solo las posiciones leídas en los dos ficheros, y `place::place` (`crates/dna-extras/src/place.rs`) toma del VCF solo lo que
@@ -380,27 +534,53 @@ No se ha cambiado nada del programa. Lo encontrado:
    los padres «segundo grado» Fiable. En Familia, con los tres VCF el programa no reconoce a los padres (todo Poco fiable) y con los
    padres en VCF solo separa la mitad. Arreglo posible: con un fichero `sparse`, tomar como referencia/referencia las posiciones del
    otro fichero que el VCF no lista (dentro de lo leído, si el VCF trae regiones), o no dar parentesco con un VCF así sin avisar.
+   **Arreglado el 26-nov**: `place::place_all` (`crates/dna-extras/src/place.rs`), que usan Extras y Familia, da la referencia a un
+   fichero donde `Genome::absent_is_reference` lo permite (gVCF, o genoma entero con variantes a menos de 50 kb a los dos lados; nunca
+   chips, exomas ni paneles), en las posiciones que listan los otros ficheros. La base de referencia sale de los propios VCF GRCh37 y de
+   1000 Genomes; en un fichero GRCh38 o GRCh36, solo donde 1000 Genomes da esa base como la común (GRCh38 cambió la referencia en
+   algunas posiciones de alelo raro), y la posición vuelve al genoma del fichero con la inversa de su cadena (`Liftover::inverse`). El
+   informe dice cuántas posiciones se han tomado así (motivo `reference_assumed`). Resultados en 1.2 y 2: con chip y VCF, bien; con
+   dos VCF de GIAB enteros sigue saliendo mal por las regiones fiables de GIAB, distintas en cada persona (29.310 de 29.690
+   homocigotos opuestos caen fuera de ellas), y bien con los VCF recortados a las regiones comunes.
 2. **Padre o madre e hijo con padres emparentados sale «hermanos»** (error). En `relationship` de `crates/dna-extras/src/kinship.rs`,
    con parentesco de primer grado es padre e hijo solo si `ibs0 < 0.002 && full_cm < 300.0`; si no, hermanos. HG03948-HG03673 (STU,
    padre o madre e hijo) tiene IBS0 0,0001 pero 552 cM con las dos copias iguales (lo normal si los padres del hijo son parientes) y sale
    **hermanos Fiable**, sin alternativa. Los hermanos de verdad tienen un IBS0 de 0,011-0,020: un IBS0 casi cero ya basta para
    descartarlos (o, al menos, dar las dos como posibles). En Familia, ese padre saldría «no confirmado» y todo bajaría a Poco fiable.
+   **Arreglado el 26-nov**: padre o madre e hijo con IBS0 por debajo de 0,002, hermanos desde 0,005; en medio, los tramos con las dos
+   copias iguales y la otra relación como alternativa. HG03948-HG03673: padre o madre e hijo, Fiable, en los cuatro pares de formatos.
 3. **Segundo grado justo en el corte** (para revisar). HG01983-HG01936 (PEL), segundo grado según 1000 Genomes, con parentesco 0,082
    (el corte es 0,0884) y 1.252 cM, sale tercer grado Fiable y sin alternativas; los cortes de primer a tercer grado no ofrecen nunca
    la relación vecina.
+   **Arreglado el 26-nov**: a menos de un 11 % de un corte de KING (0,15 en log2) se da el grado vecino como alternativa, con el
+   motivo «cerca del corte», y el nivel es Con dudas (ver «Niveles»). HG01983-HG01936: tercer grado, Con dudas, alternativa segundo.
 4. **Tramos de homocigosis con VCF de genoma completo** (comportamiento, mismo origen que el 1). `roh::detect` solo ve las posiciones que lista
    el fichero: con un VCF de genoma salen menos tramos y más cortos (HG002: 4 tramos y 13 cM frente a 21 y 25 cM con las posiciones del
    chip). La estimación no cambió en estas tres personas, pero la consanguinidad sale por debajo.
+   **Arreglado el 26-nov**: con un genoma entero en VCF, los tramos se buscan en una rejilla de posiciones comunes de 1000 Genomes (una
+   cada 3.000 bases, unas 858.000), con la referencia donde el VCF no lista nada (`Freqs::grid` y `place::add_reference`; aviso
+   `reference_grid` en «Lo que tu fichero puede decir»). HG002: 27 tramos y 27 cM (antes 4 y 13; con el chip, 21 y 25).
 5. **Papeles de Familia que no se comprueban** (para revisar). Con el padre y la madre cambiados, o con el hijo marcado como padre, todo
    sale Fiable (`crates/dna-family/src/phase.rs`): el parentesco no dice la dirección. Con un hijo varón el X lo delataría (no medido:
    los cuatro tríos son de hijas); con una hija, el programa filtra las heterocigotas del X del padre y no lo ve. Podría avisar de que
    los papeles los pone la persona.
+   **Arreglado el 26-nov**: `phase::check_roles` mira el sexo de los ficheros marcados como padre y madre (`Genome::sex`): los dos al
+   revés se usan cambiados, con el aviso; uno solo que no encaja (la hija marcada como padre) avisa y baja todo a Poco fiable, como un
+   padre no confirmado. 1000 Genomes: 4 de 4 y 4 de 4. Lo que no se puede ver: padre e hijo varones, o madre e hija, intercambiados en
+   un dúo.
 6. **Puntuaciones poligénicas Fiables con pocas variantes de mucho peso** (para revisar umbrales). La de celiaquía (PGS000040, unas
    200 variantes, muchas del HLA) se mueve 8-10 puntos de percentil entre el chip y el genoma de la misma persona por 3-4 variantes, y
    sale Fiable; la de diabetes tipo 1, 8 puntos. El nivel mira la concordancia de la puntuación parcial con la entera en 1000 Genomes,
    no cuánto pesa cada variante que falta.
+   **Revisado el 26-nov**: no es por las variantes que faltan (la puntuación parcial concuerda 1,000 con la entera), sino por genotipos
+   distintos entre chip y genoma en la región HLA. Cada puntuación dice ahora qué parte de su variación sale del HLA (`hla_share`) y,
+   desde la mitad, lo explica (`hla_heavy`) y baja un nivel como problema de lectura, con el aviso de bajada: el nivel de la puntuación
+   es el de lo que dice el PGS Catalog (ver «Niveles»). Lo llevan celiaquía, esclerosis múltiple, diabetes tipo 1, psoriasis y artritis
+   reumatoide. Ver 3.
 7. **Sexo con un genoma pasado a chip**: con el Y poco leído (22-28 %) sale «no está claro» Poco fiable (`crates/dna-extras/src/sex.rs`,
    `y_on` pide más del 35 %). No es un error (no da el sexo contrario), pero un hombre con un genoma así no sabe que es hombre.
+   **Arreglado el 26-nov**: con el Y a medio leer (15-35 %), 2.000 posiciones del X o más y casi sin heterocigotas, decide el X y sale
+   XY Con dudas (como sin Y); también en `Genome::sex`. PGP: 10 de 10 hombres bien, Con dudas; ninguna persona cambia de sexo.
 8. En la herramienta de medida (arreglado): `kgfam::truth_phase` miraba la primera letra de un genotipo vacío; la descarga del VCF del X
    por tramos en paralelo trajo un bloque dañado (se comprobó bloque a bloque y se volvió a bajar ese trozo). Y `giab_chip.py` reescribe
    sus dos listas con las muestras que se le dan (se le dieron las tres).
@@ -441,6 +621,10 @@ Algo menos de 1 hora y 45 minutos de reloj en el mismo equipo, con varias medida
 - Imputación: 18 chips en unos 7 min (4-11 s la imputación de los tres cromosomas; el resto, leer el fichero y escribir 720.000
   posiciones); la comparación con los genomas, 4 min (6 a la vez).
 - Las tablas, segundos.
+- **26-nov por la tarde**: recortar los VCF de GIAB, 4 min; parejas de GIAB, 3 min (unos 20 s cada una con dos VCF: se comparan 4
+  millones de posiciones); tríos de GIAB, 1,5 min; Extras de GIAB, 12-14 s por VCF (la rejilla de 1000 Genomes se lee entera);
+  Familia de 1000 Genomes, 8 min; PGP por Extras y Riesgo poligénico, 8 min; parentesco de 1000 Genomes, 25 min; sexo de los 120
+  chips, 8 min.
 
 ## Cómo repetirlo
 
@@ -479,6 +663,30 @@ python -I tools/accuracy/impute_compare.py %B% impute %B%\accuracy\listas3\imput
 rem Tablas: accuracy/resumen_extras.md
 python -I tools/accuracy/resumen_extras.py %B%
 ```
+
+Lo repetido el 26-nov por la tarde, con el programa ya arreglado (unos 50 minutos; antes, copiar `kgfam_kinship.jsonl` y
+`kgfam_family.jsonl` a `*.antes-26nov.jsonl`):
+
+```text
+rem GIAB: VCF recortados a las regiones fiables de los tres (2,47 Gb) y homocigotos opuestos fuera de ellas
+python -I tools/accuracy/giab_common_bed.py %B%\giab HG002 HG003 HG004
+python -I tools/accuracy/giab_ibs0_bed.py %B%\giab HG002 HG003
+rem listas3\giab_kin_comun.tsv, giab_trio_comun.tsv y giab_ext_comun.tsv: las de GIAB con *_comun.vcf.gz (solo VCF)
+dna-testbench accuracy pairs --list %B%\accuracy\listas3\giab_kin.tsv --out giab_kin_26nov
+dna-testbench accuracy pairs --list %B%\accuracy\listas3\giab_kin_comun.tsv --out giab_kin_26nov
+dna-testbench accuracy trio --list %B%\accuracy\listas3\giab_trio.tsv --out giab_trio_26nov
+dna-testbench accuracy trio --list %B%\accuracy\listas3\giab_trio_comun.tsv --out giab_trio_26nov
+dna-testbench accuracy files --list %B%\accuracy\listas3\giab_ext.tsv --out giab_ext_26nov --sections extras
+dna-testbench accuracy files --list %B%\accuracy\listas3\giab_ext_comun.tsv --out giab_ext_26nov --sections extras
+dna-testbench accuracy kgfam family --fresh
+dna-testbench accuracy kgfam kinship --fresh
+dna-testbench accuracy files --list %B%\pgp\wgs_at_chip.tsv --out pgp_wgs_ep_26nov --sections extras,polygenic
+dna-testbench accuracy files --list %B%\pgp\pairs.tsv --out pgp_chip_ep_26nov --sections extras,polygenic
+dna-testbench accuracy files --list %B%\pgp\traits.tsv --out pgp_traits_ext_26nov --sections extras
+```
+
+Las cifras del 26-nov por la tarde se han sacado de esos ficheros a mano (unas líneas de Python); `resumen_extras.py` lee los
+`kgfam_*.jsonl` (ya los nuevos) y, de GIAB y del PGP, los de la mañana.
 
 Cada orden salta lo ya hecho (`--fresh` lo rehace). El código está en
 `crates/dna-testbench/src/accuracy/kgfam.rs`, `filefam.rs` e `impute.rs` y en `tools/accuracy/` (`impute_compare.py`,
