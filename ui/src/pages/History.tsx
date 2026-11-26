@@ -14,11 +14,11 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink, Globe2 } from "lucide-react";
 import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
-import { useApp } from "@/state";
+import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel, useSectionRun } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
@@ -155,12 +155,9 @@ export function isWorldReport(r: HistoryReport | null | undefined): r is History
 
 export default function HistoryPage() {
   const { t } = useTranslation();
-  const { opened, setPage, bases, history: saved, analyse: run, running, waitingAncestry, analysisErrors, imputing: imputingAll } = useApp();
-  const busy = !!running.history;
+  const { opened, setPage, bases, history: saved, analyse: run, waitingAncestry } = useApp();
+  const { busy, imputing, error, panelReady } = useSectionRun("history");
   const printing = usePrinting();
-  const imputing = running.history === "imputed" ? imputingAll : null;
-  const err = analysisErrors.history;
-  const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   const [query, setQuery] = React.useState("");
   const [followed, setFollowed] = React.useState<string | null>(null);
   const [topTab, setTopTab] = React.useState<string>("aadr");
@@ -173,8 +170,7 @@ export default function HistoryPage() {
 
   const needed = bases.filter((b) => b.source.id === "aadr");
   const ready = needed.length > 0 && needed.every((b) => b.current);
-  const panelReady = !!bases.find((b) => b.source.id === "imputation_panel")?.current;
-  const analyse = (mode: "normal" | "imputed") => {
+  const analyse = (mode: Mode) => {
     if (!opened || !ready || busy) return;
     run("history", mode);
   };

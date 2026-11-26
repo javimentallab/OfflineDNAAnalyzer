@@ -12,11 +12,11 @@ import { Crosshair, MapPin } from "lucide-react";
 import type { AncestryComponent, AncestryCountry, AncestryPopulation, AncestryReference, AncestryReport, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { countriesWithout, countryName, countryValues, isCountryCode, NO_REFERENCE, NO_REFERENCE_PRINT, presentCountries, SHARE_CLASSES, shareColor } from "@/lib/countryShares";
-import { useApp } from "@/state";
+import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
+import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun } from "@/components/Section";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeChoropleth, type GlobePoint } from "@/components/Globe";
 import { countryShapes, hasShape } from "@/components/globe/countries";
@@ -136,12 +136,9 @@ const popTitle = (p: AncestryPopulation, t: TFunction) => popName(p.label ?? p.c
 export default function AncestryPage() {
   const { t, i18n: i18nInstance } = useTranslation();
   const lng = i18nInstance.language;
-  const { opened, setPage, bases, ancestry, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
-  const busy = !!running.ancestry;
+  const { opened, setPage, bases, ancestry, analyse: run } = useApp();
+  const { busy, imputing, error, panelReady } = useSectionRun("ancestry");
   const printing = usePrinting();
-  const imputing = running.ancestry === "imputed" ? imputingAll : null;
-  const err = analysisErrors.ancestry;
-  const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   const [query, setQuery] = React.useState("");
   const [followed, setFollowed] = React.useState<string | null>(null);
   const [topTab, setTopTab] = React.useState<Tab>("ho");
@@ -159,8 +156,7 @@ export default function AncestryPage() {
   const current = (id: string) => !!bases.find((b) => b.source.id === id)?.current;
   // Any one reference is enough; files on another build also need their equivalences.
   const ready = refIds.some(current) && (!liftId || current(liftId));
-  const panelReady = current("imputation_panel");
-  const analyse = (mode: "normal" | "imputed") => {
+  const analyse = (mode: Mode) => {
     if (!opened || !ready || busy) return;
     run("ancestry", mode);
   };

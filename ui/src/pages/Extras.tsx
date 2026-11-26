@@ -15,11 +15,11 @@ import {
   type SexReport,
 } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
-import { useApp } from "@/state";
+import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Fold, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
+import { Count, Fold, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun } from "@/components/Section";
 import { Ideogram, type IdeogramMark } from "@/components/Ideogram";
 import { BaseCard, family } from "@/pages/Bases";
 
@@ -101,17 +101,13 @@ export function Offer({ id, text }: { id: string; text: string }) {
 export default function ExtrasPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const { opened, setPage, bases, extras, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
-  const busy = !!running.extras;
+  const { opened, setPage, bases, extras, analyse: run } = useApp();
+  const { busy, imputing, error, panelReady } = useSectionRun("extras");
   const printing = usePrinting();
-  const imputing = running.extras === "imputed" ? imputingAll : null;
-  const err = analysisErrors.extras;
-  const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   const [query, setQuery] = React.useState("");
   const [tab, setTab] = React.useState<Tab>("roh");
   const build = opened?.summary.build;
-  const panelReady = !!bases.find((b) => b.source.id === "imputation_panel")?.current;
-  const analyse = (mode: "normal" | "imputed") => {
+  const analyse = (mode: Mode) => {
     if (!opened || busy) return;
     run("extras", mode);
   };

@@ -21,11 +21,11 @@ import {
   type Reliability,
 } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
-import { useApp } from "@/state";
+import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 
@@ -54,12 +54,9 @@ function pct(x: number, lng: string, digits = 2): string {
 export default function ArchaicPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const { opened, setPage, bases, archaic, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
-  const busy = !!running.archaic;
+  const { opened, setPage, bases, archaic, analyse: run } = useApp();
+  const { busy, imputing, error, panelReady } = useSectionRun("archaic");
   const printing = usePrinting();
-  const imputing = running.archaic === "imputed" ? imputingAll : null;
-  const err = analysisErrors.archaic;
-  const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   const [query, setQuery] = React.useState("");
   const [followed, setFollowed] = React.useState<string | null>(null);
   const [topTab, setTopTab] = React.useState<string>("sprime");
@@ -68,8 +65,7 @@ export default function ArchaicPage() {
   const liftId = build === "GRCh36" ? "liftover_grch36" : build === "GRCh38" ? "liftover_grch38" : null;
   const needed = bases.filter((b) => b.source.id === "sprime" || b.source.id === liftId);
   const ready = needed.length > 0 && needed.every((b) => b.current);
-  const panelReady = !!bases.find((b) => b.source.id === "imputation_panel")?.current;
-  const analyse = (mode: "normal" | "imputed") => {
+  const analyse = (mode: Mode) => {
     if (!opened || !ready || busy) return;
     run("archaic", mode);
   };

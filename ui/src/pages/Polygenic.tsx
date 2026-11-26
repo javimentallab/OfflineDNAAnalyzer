@@ -9,11 +9,11 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { Crosshair, ExternalLink } from "lucide-react";
 import type { PgsEvaluation, PgsMetric, PgsName, PgsScore, PolygenicReport, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
-import { useApp } from "@/state";
+import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
+import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun } from "@/components/Section";
 import { PercentileChart } from "@/components/PercentileChart";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { family } from "@/pages/Bases";
@@ -78,12 +78,9 @@ function refText(r: PolygenicReport, t: TFunction, lng: string): string {
 export default function PolygenicPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const { opened, setPage, bases, polygenic, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
-  const busy = !!running.polygenic;
+  const { opened, setPage, bases, polygenic, analyse: run } = useApp();
+  const { busy, imputing, error, panelReady } = useSectionRun("polygenic");
   const printing = usePrinting();
-  const imputing = running.polygenic === "imputed" ? imputingAll : null;
-  const err = analysisErrors.polygenic;
-  const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   const [query, setQuery] = React.useState("");
   const [followed, setFollowed] = React.useState<string | null>(null);
   const [topTab, setTopTab] = React.useState<Tab>("pgs");
@@ -94,8 +91,7 @@ export default function PolygenicPage() {
   const neededIds = ["pgs_catalog", "imputation_panel", ...(liftId ? [liftId] : [])];
   const needed = bases.filter((b) => neededIds.includes(b.source.id));
   const ready = needed.length === neededIds.length && needed.every((b) => b.current);
-  const panelReady = !!bases.find((b) => b.source.id === "imputation_panel")?.current;
-  const analyse = (mode: "normal" | "imputed") => {
+  const analyse = (mode: Mode) => {
     if (!opened || !ready || busy) return;
     run("polygenic", mode);
   };

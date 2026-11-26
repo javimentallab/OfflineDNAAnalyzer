@@ -15,7 +15,7 @@ import { useApp } from "@/state";
 import { Badge, Button, CardContent, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
@@ -69,11 +69,9 @@ function markerMatches(q: string, m: HaploMarker): boolean {
 
 export default function HaplogroupsPage() {
   const { t } = useTranslation();
-  const { opened, setPage, bases, haplogroups: report, analyse: run, running, analysisErrors } = useApp();
-  const busy = !!running.haplogroups;
+  const { opened, setPage, bases, haplogroups: report, analyse: run } = useApp();
+  const { busy, error } = useSectionRun("haplogroups");
   const printing = usePrinting();
-  const err = analysisErrors.haplogroups;
-  const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   const [query, setQuery] = React.useState("");
   const [followed, setFollowed] = React.useState<string | null>(null);
   const [topTab, setTopTab] = React.useState<string>("phylotree");

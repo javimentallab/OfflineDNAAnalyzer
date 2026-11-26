@@ -16,11 +16,11 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { Crosshair, ExternalLink, MapPin } from "lucide-react";
 import type { AncientComponent, AncientGroup, AncientModel, AncientPerson, AncientReport, AncientWorldModel, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
-import { useApp } from "@/state";
+import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun } from "@/components/Section";
 import { PRINT_CARDS, PrintRows } from "@/components/PrintRows";
 import { family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
@@ -173,12 +173,9 @@ export default function AncientPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const country = useCountryName();
-  const { opened, setPage, bases, ancient, analyse: run, running, waitingAncestry, analysisErrors, imputing: imputingAll } = useApp();
-  const busy = !!running.ancient;
+  const { opened, setPage, bases, ancient, analyse: run, waitingAncestry } = useApp();
+  const { busy, imputing, error, panelReady } = useSectionRun("ancient");
   const printing = usePrinting();
-  const imputing = running.ancient === "imputed" ? imputingAll : null;
-  const err = analysisErrors.ancient;
-  const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   // The reference region here is always the whole world; your region from Ancestry only marks
   // its option in the lists of models and of parts of the world.
   const { auto } = useReferenceRegion();
@@ -196,8 +193,7 @@ export default function AncientPage() {
   const liftId = build === "GRCh36" ? "liftover_grch36" : build === "GRCh38" ? "liftover_grch38" : null;
   const needed = bases.filter((b) => b.source.id === "aadr" || b.source.id === liftId);
   const ready = needed.length > 0 && needed.every((b) => b.current);
-  const panelReady = !!bases.find((b) => b.source.id === "imputation_panel")?.current;
-  const analyse = (mode: "normal" | "imputed") => {
+  const analyse = (mode: Mode) => {
     if (!opened || !ready || busy) return;
     run("ancient", mode);
   };

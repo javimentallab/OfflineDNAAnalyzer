@@ -24,11 +24,11 @@ import {
   type VariantOrigin,
 } from "@/lib/familyApi";
 import { formatNumber, formatPercent } from "@/lib/utils";
-import { useApp } from "@/state";
+import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, Input, Select, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { ConditionList, LoweredNotice, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Fold, SearchBox, SectionHeader, SectionIntro, usePrinting } from "@/components/Section";
+import { Count, Fold, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun } from "@/components/Section";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { CHROM_LEN_37, Ideogram, type IdeogramMark } from "@/components/Ideogram";
 import { cm, Facts, Offer, place, Reasons, ReliabilityTabs } from "@/pages/Extras";
@@ -67,18 +67,14 @@ function chance(p: number, lng: string, t: (k: string, o?: Record<string, unknow
 export default function FamilyPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const { opened, setPage, bases, family: report, familyFiles, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
-  const busy = !!running.family;
+  const { opened, setPage, bases, family: report, familyFiles, analyse: run } = useApp();
+  const { busy, imputing, error, panelReady } = useSectionRun("family");
   const printing = usePrinting();
-  const imputing = running.family === "imputed" ? imputingAll : null;
-  const err = analysisErrors.family;
-  const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   const [query, setQuery] = React.useState("");
   const [tab, setTab] = React.useState<Tab>("carriers");
   const build = opened?.summary.build;
-  const panelReady = !!bases.find((b) => b.source.id === "imputation_panel")?.current;
   const loaded = familyFiles.filter((f) => !f.missing);
-  const analyse = (mode: "normal" | "imputed") => {
+  const analyse = (mode: Mode) => {
     if (!opened || busy || loaded.length === 0) return;
     run("family", mode);
   };

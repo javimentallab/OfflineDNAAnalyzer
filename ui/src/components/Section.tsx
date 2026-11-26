@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { Crosshair, FileDown, FileUp, Loader2, Printer, RefreshCw, Search, Sparkles, X } from "lucide-react";
 import { save } from "@tauri-apps/plugin-dialog";
 import { api, isUiError, type BaseView } from "@/lib/api";
-import { useApp } from "@/state";
+import { useApp, type Mode, type Section } from "@/state";
 import { Button, Card, CardContent, Input, Progress } from "@/components/ui";
 import { NoticeBanner, NoticeText } from "@/components/Notice";
 import { BaseCard } from "@/pages/Bases";
@@ -14,6 +14,21 @@ import { AnalysisChanges, UpdatedBasesNote, useUpdatedBases } from "@/components
 import { SectionDataNotice } from "@/components/SeqFile";
 import { sectionData } from "@/lib/coverage";
 import { ShortNote } from "@/components/ShortNote";
+
+/// How the analysis of a section is going: running or not, the imputation progress (only
+/// while its own analysis imputes), the error of its last try in the interface language,
+/// and whether the imputation panel is installed.
+export function useSectionRun(section: Section) {
+  const { t } = useTranslation();
+  const { running, analysisErrors, imputing, bases } = useApp();
+  const err = analysisErrors[section];
+  return {
+    busy: !!running[section],
+    imputing: running[section] === "imputed" ? imputing : null,
+    error: err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null,
+    panelReady: !!bases.find((b) => b.source.id === "imputation_panel")?.current,
+  };
+}
 
 export function SectionHeader({
   title,
@@ -34,7 +49,7 @@ export function SectionHeader({
   /** Databases installed since the last analysis: "Analyse" stands out. */
   highlight: boolean;
   panelReady: boolean;
-  onAnalyse: (mode: "normal" | "imputed") => void;
+  onAnalyse: (mode: Mode) => void;
   /** The section cannot use the imputation (only autosomal): no button for it, this text instead. */
   noImputation?: string;
 }) {

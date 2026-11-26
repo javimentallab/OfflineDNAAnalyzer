@@ -4,12 +4,12 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import { type ClinPgxFinding, type DpwgFinding, type DrugRecommendation, type DrugsReport, type GeneCall } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
-import { useApp } from "@/state";
+import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, LoweredNotice, ReliabilityBadge, ResultCard, levelKey, levelTabs } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel, useSectionRun } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
 import { PrintRows } from "@/components/PrintRows";
 import { FindingCard } from "@/pages/Health";
@@ -74,12 +74,9 @@ function readingOf(c: GeneCall, t: (k: string, o?: Record<string, unknown>) => s
 export default function DrugsPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const { opened, setPage, bases, drugs, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
-  const busy = !!running.drugs;
+  const { opened, setPage, bases, drugs, analyse: run } = useApp();
+  const { busy, imputing, error, panelReady } = useSectionRun("drugs");
   const printing = usePrinting();
-  const imputing = running.drugs === "imputed" ? imputingAll : null;
-  const err = analysisErrors.drugs;
-  const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   const [query, setQuery] = React.useState("");
   const [followed, setFollowed] = React.useState<string | null>(null);
   const [topTab, setTopTab] = React.useState("cpic");
@@ -89,9 +86,8 @@ export default function DrugsPage() {
   const clinvarId = build === "GRCh38" ? "clinvar_grch38" : "clinvar_grch37";
   const needed = bases.filter((b) => b.source.id === clinvarId || b.source.id === "cpic");
   const ready = needed.every((b) => b.current || (b.source.id.startsWith("clinvar") && bases.some((x) => x.source.id.startsWith("clinvar") && x.current)));
-  const panelReady = !!bases.find((b) => b.source.id === "imputation_panel")?.current;
 
-  const analyse = (mode: "normal" | "imputed") => {
+  const analyse = (mode: Mode) => {
     if (!opened || !ready || busy) return;
     run("drugs", mode);
   };

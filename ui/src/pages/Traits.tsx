@@ -5,12 +5,12 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import type { GwasFinding, PigmentPrediction, Reliability, TraitResult, TraitsReport } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
-import { useApp } from "@/state";
+import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel, useSectionRun } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { BLOOD_TAB, BloodCoverage, BloodPrint, BloodTab, bloodCount, bloodGenes, bloodResults } from "@/pages/BloodGroups";
@@ -67,20 +67,16 @@ function effectLabel(s: { effect: number | null; beta: boolean }, lng: string, t
 export default function TraitsPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const { opened, setPage, bases, traits, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
-  const busy = !!running.traits;
+  const { opened, setPage, bases, traits, analyse: run } = useApp();
+  const { busy, imputing, error, panelReady } = useSectionRun("traits");
   const printing = usePrinting();
-  const imputing = running.traits === "imputed" ? imputingAll : null;
-  const err = analysisErrors.traits;
-  const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   const [query, setQuery] = React.useState("");
   const [followed, setFollowed] = React.useState<string | null>(null);
   const [topTab, setTopTab] = React.useState<string>("hirisplex_s");
 
   const build = opened?.summary.build;
   const suffix = build === "GRCh38" ? "grch38" : "grch37";
-  const panelReady = !!bases.find((b) => b.source.id === "imputation_panel")?.current;
-  const analyse = (mode: "normal" | "imputed") => {
+  const analyse = (mode: Mode) => {
     if (!opened || busy) return;
     run("traits", mode);
   };

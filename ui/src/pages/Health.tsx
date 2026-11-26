@@ -2,7 +2,7 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { type ClassicResult, type Finding, type HealthReport, type Prediction } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
-import { useApp } from "@/state";
+import { useApp, type Mode } from "@/state";
 import {
   Badge,
   Button,
@@ -22,7 +22,7 @@ import { PrintRows } from "@/components/PrintRows";
 import { BaseCard, family } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_GROUPS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel } from "@/components/Section";
+import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel, useSectionRun } from "@/components/Section";
 import { ActionabilityTab, GeneBasesPrint, GenccTab, actionGenes, genccGenes } from "@/components/HealthGeneBases";
 import { DiseaseInfoPrint, HpoTab, MedlineTab, hpoShown, medlineShown } from "@/components/DiseaseInfo";
 import { RepeatsPrint, RepeatsTab, repeatsShown } from "@/components/RepeatsTab";
@@ -34,13 +34,10 @@ const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
 
 export default function HealthPage() {
   const { t, i18n } = useTranslation();
-  const { opened, setPage, bases, health, analyse: run, running, analysisErrors, imputing: imputingAll } = useApp();
+  const { opened, setPage, bases, health, analyse: run } = useApp();
   const lng = i18n.language;
-  const busy = !!running.health;
+  const { busy, imputing, error, panelReady } = useSectionRun("health");
   const printing = usePrinting();
-  const imputing = running.health === "imputed" ? imputingAll : null;
-  const err = analysisErrors.health;
-  const error = err ? t(`error.${err.code}`, { defaultValue: err.detail }) : null;
   const [query, setQuery] = React.useState("");
   // A gene followed across every database tab.
   const [followed, setFollowed] = React.useState<string | null>(null);
@@ -57,10 +54,8 @@ export default function HealthPage() {
   const needed = bases.filter((b) => b.source.id === clinvarId || b.source.id === "clingen_validity" || b.source.id === orphanetId);
   const ready = bases.some((b) => b.source.id.startsWith("clinvar") && b.current) && needed.every((b) => b.current || b.source.id.startsWith("clinvar"));
 
-  const panel = bases.find((b) => b.source.id === "imputation_panel");
-  const panelReady = !!panel?.current;
   // Nothing runs until the user chooses how to analyse.
-  const analyse = (mode: "normal" | "imputed") => {
+  const analyse = (mode: Mode) => {
     if (!opened || !ready || busy) return;
     run("health", mode);
   };
