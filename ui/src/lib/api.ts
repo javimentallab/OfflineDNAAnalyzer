@@ -816,8 +816,6 @@ export const api = {
   printPage: () => invoke<void>("print_page"),
   cancelImputation: () => invoke<void>("cancel_imputation"),
   analyseExtras: (lang: string, imputed: boolean) => invoke<ExtrasReport>("analyse_extras", { lang, imputed }),
-  openRelative: (path: string) => invoke<RelativeOpened>("open_relative", { path }),
-  closeRelative: () => invoke<void>("close_relative"),
   onImputeProgress: (cb: (p: { done: number; total: number }) => void): Promise<UnlistenFn> =>
     listen<{ done: number; total: number }>("impute-progress", (e) => cb(e.payload)),
   onBaseProgress: (cb: (p: BaseProgress) => void): Promise<UnlistenFn> =>
@@ -1243,12 +1241,6 @@ export interface ExtrasReport {
   kinship: KinshipReport | null;
   bases_used: { id: string; version: string }[];
   imputed_positions: number;
-}
-
-export interface RelativeOpened {
-  file_name: string;
-  summary: Summary;
-  kinship: KinshipReport;
 }
 
 // Neanderthal and Denisovan section.

@@ -188,7 +188,7 @@ function tabCount(r: FamilyReport, tab: Tab): number {
 
 function FilesCard() {
   const { t } = useTranslation();
-  const { familyFiles: family, setFamilyFiles: setFamily, relative, setRelative, extras, setExtras } = useApp();
+  const { familyFiles: family, setFamilyFiles: setFamily } = useApp();
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [role, setRole] = React.useState<Role>("partner");
@@ -219,14 +219,8 @@ function FilesCard() {
     await familyApi.update(id, role, label).catch(() => {});
   };
   const remove = async (id: number) => {
-    const f = family.find((x) => x.id === id);
     await familyApi.remove(id);
     setFamily(family.filter((x) => x.id !== id));
-    // The same file was compared in Extras: that comparison goes too.
-    if (f && relative === f.file_name) {
-      setRelative(null);
-      if (extras) setExtras({ ...extras, kinship: null });
-    }
   };
   return (
     <Card className="no-print">

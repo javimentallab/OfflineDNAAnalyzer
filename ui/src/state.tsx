@@ -63,28 +63,22 @@ interface AppState {
   page: Page;
   setPage: (p: Page) => void;
   health: HealthReport | null;
-  setHealth: (h: HealthReport | null) => void;
   drugs: DrugsReport | null;
-  setDrugs: (d: DrugsReport | null) => void;
   polygenic: PolygenicReport | null;
   archaic: ArchaicReport | null;
-  setArchaic: (d: ArchaicReport | null) => void;
   traits: TraitsReport | null;
-  setTraits: (d: TraitsReport | null) => void;
   haplogroups: HaploReport | null;
   ancient: AncientReport | null;
   ancestry: AncestryReport | null;
   /// Kind of analysis the ancestry results come from.
   ancestryMode: Mode;
   history: HistoryReport | null;
-  setHistory: (d: HistoryReport | null) => void;
   /// Reference region chosen in Your traits in history and Ancient populations (null = the
   /// one of your Ancestry); kept across pages and with the saved analysis.
   regionChoice: RegionChoiceState | null;
   setRegionChoice: (c: RegionChoiceState | null) => void;
   /// Kind of analysis wanted on the Health page.
   healthMode: Mode;
-  setHealthMode: (m: Mode) => void;
   /// Delete the kept analysis and the results on screen; the file stays open.
   forgetAnalysis: () => Promise<void>;
   /// Analyses run here, not in the pages: several at once, and they go on while the
@@ -98,11 +92,7 @@ interface AppState {
   /// Chromosomes deduced so far, while an imputation runs.
   imputing: { done: number; total: number } | null;
   extras: ExtrasReport | null;
-  setExtras: (e: ExtrasReport | null) => void;
   extrasMode: Mode;
-  /// Name of the relative's file compared in Extras (it stays in memory only).
-  relative: string | null;
-  setRelative: (name: string | null) => void;
   /// What changed in each section since its previous analysis; shown until dismissed or analysed again.
   changes: Partial<Record<Section, SectionChanges>>;
   dismissChanges: (section: Section) => void;
@@ -112,7 +102,6 @@ interface AppState {
   setFamilyFiles: (f: FamilyFile[]) => void;
   /// The report (named like the section: pages read `app[page]`).
   family: FamilyReport | null;
-  setFamily: (r: FamilyReport | null) => void;
   familyMode: Mode;
 }
 
@@ -162,7 +151,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [imputing, setImputing] = React.useState<{ done: number; total: number } | null>(null);
   const [extras, setExtras] = React.useState<ExtrasReport | null>(null);
   const [extrasMode, setExtrasMode] = React.useState<Mode>("normal");
-  const [relative, setRelative] = React.useState<string | null>(null);
   const [familyFiles, setFamilyFiles] = React.useState<FamilyFile[]>([]);
   const [family, setFamily] = React.useState<FamilyReport | null>(null);
   const [familyMode, setFamilyMode] = React.useState<Mode>("normal");
@@ -260,7 +248,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     clearResults();
     setAnalysisErrors({});
     setExtrasMode("normal");
-    setRelative(null);
     // The other people's files stay loaded for the next file; closing it forgets them too.
     setFamilyMode("normal");
     if (!o) setFamilyFiles([]);
@@ -470,24 +457,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     page,
     setPage,
     health,
-    setHealth,
     drugs,
-    setDrugs,
     polygenic,
     archaic,
-    setArchaic,
     traits,
-    setTraits,
     haplogroups,
     ancient,
     ancestry,
     ancestryMode,
     history,
-    setHistory,
     regionChoice,
     setRegionChoice,
     healthMode,
-    setHealthMode,
     forgetAnalysis,
     analyse,
     running,
@@ -495,16 +476,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     analysisErrors,
     imputing,
     extras,
-    setExtras,
     extrasMode,
-    relative,
-    setRelative,
     changes,
     dismissChanges,
     familyFiles,
     setFamilyFiles,
     family,
-    setFamily,
     familyMode,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
