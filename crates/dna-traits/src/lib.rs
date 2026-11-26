@@ -207,11 +207,11 @@ fn gene_infos(
         }
     }
     let suffix = if g.build == Build::GRCh38 { "grch38" } else { "grch37" };
-    if let Some(conn) = store.open(&format!("genes_{suffix}")).ok().flatten() {
-        if let Ok(idx) = dna_db::genes::GeneIndex::load(&conn) {
-            for gi in genes.values_mut() {
-                gi.location = idx.locate(&gi.symbol).map(|(c, s, e)| (chrom_name(c), s, e));
-            }
+    if let Some(conn) = store.open(&format!("genes_{suffix}")).ok().flatten()
+        && let Ok(idx) = dna_db::genes::GeneIndex::load(&conn)
+    {
+        for gi in genes.values_mut() {
+            gi.location = idx.locate(&gi.symbol).map(|(c, s, e)| (chrom_name(c), s, e));
         }
     }
     genes.into_values().collect()

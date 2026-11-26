@@ -32,6 +32,7 @@
 //!   as such and chips read the position well.
 //! * fair (Con dudas): the position decides it in most people, but a near copy of the gene
 //!   (GYPB, RHCE), a regulatory change (P1) or the phase can mislead.
+//!
 //! A genotype deduced by imputation lowers the level by one step.
 
 use crate::snp::{read, Called, Snp};

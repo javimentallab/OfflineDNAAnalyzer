@@ -10,6 +10,7 @@
 //!   or moderate: the trait also depends on many other genes or on habits.
 //! * poor (Poco fiable): a single study, or an effect too small to say anything of one
 //!   person.
+//!
 //! A genotype deduced by imputation lowers the level by one step.
 
 use crate::snp::{read, Snp};
