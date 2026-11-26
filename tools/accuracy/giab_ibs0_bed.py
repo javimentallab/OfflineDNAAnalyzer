@@ -27,7 +27,7 @@ def vcf(name):
 
 def bed(name):
     b = {}
-    with open(f"{G}/{name}_GRCh37_1_22_v4.2.1_benchmark_noinconsistent.bed") as f:
+    with open(f"{G}/{name}_GRCh37_1_22_v4.2.1_benchmark_noinconsistent.bed", encoding="utf-8") as f:
         for line in f:
             c, s, e = line.split()[:3]
             b.setdefault(c, []).append((int(s), int(e)))

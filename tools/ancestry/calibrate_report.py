@@ -117,7 +117,7 @@ def table(title, rows, key, bins, labels=None):
     for i, (lo, hi) in enumerate(bins):
         sel = [r for r in rows if lo <= r[key] < hi]
         name = labels[i] if labels else f"{lo} - {hi}"
-        out.append(f"| {name} | " + fmt(sel).replace(" | ", " | ", 1) + " |")
+        out.append(f"| {name} | " + fmt(sel) + " |")
     out.append("")
     return out
 
@@ -158,7 +158,6 @@ def search(rows, target, taken, min_n):
 
 
 def main(argv):
-    paths = [a for a in argv if not a.startswith("--")]
     opt = {}
     i = 0
     while i < len(argv):
