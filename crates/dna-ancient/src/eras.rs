@@ -28,9 +28,11 @@
 //! (`peoples::fit_all` and `world_model::fit_peoples` with `era` false) do not use them, and
 //! stay as they were. Each area has, likewise, `later` candidates only for these mixtures.
 //!
-//! The zone, dates, labels and counts of a people are those of its people of the era
-//! (`PeriodPeoples::infos`). The list of peoples per era and the reasons are in
-//! docs/pueblos-por-epocas.md.
+//! The dates, labels and counts of a people are those of its people of the era
+//! (`PeriodPeoples::infos`). Su zona es la de su origen (`peoples::ORIGINS`), igual en todas
+//! las épocas: es candidato en ella y se pinta con sus personas de la época halladas allí (o
+//! con los grupos de los que viene, `peoples::ORIGIN_SITES`). The list of peoples per era and
+//! the reasons are in docs/pueblos-por-epocas.md.
 
 use crate::peoples::{gather, usable_by_group, Found, PEOPLES};
 use dna_db::aadr::{Aadr, Sample};

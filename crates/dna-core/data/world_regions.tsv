@@ -77,8 +77,12 @@ country	Crimea	east_europe
 country	Moldova	east_europe
 country	Belarus	east_europe
 # Russia: the North Caucasus, the European part with the Pontic-Caspian steppe, and Siberia.
+# La parte europea va de Kaliningrado (lon. 19,6) a los Urales (lon. 60): sin «lon>=19», también
+# cumplía «lon<=60» el este de Chukotka, al otro lado del meridiano 180 (lon. negativas).
+# Rusia es el único país con condiciones de longitud; los demás que cruzan el meridiano 180
+# (EE. UU. con Alaska y las Aleutianas) van enteros a una región.
 country	Russia	caucasus	lat<44.8 lon>=38 lon<=49
-country	Russia	east_europe	lon<=60
+country	Russia	east_europe	lon>=19 lon<=60
 country	Russia	siberia_mongolia
 country	Georgia	caucasus
 country	Abkhazia	caucasus

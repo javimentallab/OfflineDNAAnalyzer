@@ -775,10 +775,68 @@ pub fn analyse_excluding(g: &Genome, store: &Store, exclude: Option<&str>, cance
     let you: Coords = pca.place(calls.list.iter().map(|c| (c.snp as usize, c.copies)));
     drop(pca);
     let present_day = aadr.samples.iter().filter(|s| s.best && s.present_day()).count() as u32;
+    let (people, groups, too_few) = nearest(&aadr, &coords, &you, exclude);
+    if cancelled() {
+        return Err(AncientError::Cancelled);
+    }
+    let coverage = Coverage {
+        aadr_snps: aadr.snps.iter().filter(|s| (1..=22).contains(&s.chrom)).count() as u32,
+        snps_used: calls.list.len() as u32,
+        snps_imputed: calls.imputed(),
+        snps_compared: you.positions,
+        ambiguous: calls.ambiguous,
+        mismatched: calls.mismatched,
+        placed: calls.placed,
+        people: people.len() as u32,
+        groups: groups.len() as u32,
+        people_too_few: too_few,
+        present_day_skipped: present_day,
+    };
+    let individuals = shortlist(people, |p| (p.reliability, p.period.as_str(), p.region.as_deref()), TOP, TOP_PER_PERIOD, TOP_PER_REGION);
+    let groups = shortlist(groups, |g| (g.reliability, g.period.as_str(), g.region.as_deref()), TOP_GROUPS, TOP_GROUPS_PER_PERIOD, TOP_GROUPS_PER_REGION);
+
+    let mut bases_used = Vec::new();
+    let mut used = |id: &str| {
+        if store.is_current(id) {
+            bases_used.push(BaseUse { id: id.into(), version: store.installed(id).map(|i| i.version).unwrap_or_default() });
+        }
+    };
+    used(AADR);
+    if g.imputed_count() > 0 {
+        used("imputation_panel");
+    }
+    match g.build {
+        dna_core::Build::GRCh36 => used("liftover_grch36"),
+        dna_core::Build::GRCh38 => used("liftover_grch38"),
+        _ => {}
+    }
+    Ok(AncientReport {
+        aadr_version: store.installed(AADR).map(|i| i.version).unwrap_or_default(),
+        chip: g.format.is_chip(),
+        lifted: calls.lifted,
+        imputed_positions: g.imputed_count() as u64,
+        models,
+        you_pc: [you.pc[0], you.pc[1]],
+        groups,
+        individuals,
+        coverage,
+        bases_used,
+        peoples: Some(peoples),
+        world,
+    })
+}
+
+/// Cada persona y cada grupo antiguos por su distancia a ti (`you`, tu sitio entre los
+/// componentes), de más a menos cercanos, y cuántas personas se quedan fuera por tener muy
+/// pocas posiciones. `exclude` (un id de persona) la saca de la lista y del centro de su grupo,
+/// para las herramientas de desarrollo que prueban el apartado con personas de la AADR (si no,
+/// la persona sale la primera, a distancia cero de sí misma).
+pub(crate) fn nearest(aadr: &Aadr, coords: &[Coords], you: &Coords, exclude: Option<&str>) -> (Vec<IndividualMatch>, Vec<GroupMatch>, u32) {
     let mut people: Vec<IndividualMatch> = Vec::new();
     let mut too_few = 0u32;
     let mut by_group: BTreeMap<&str, Vec<&Sample>> = BTreeMap::new();
-    for s in aadr.samples.iter().filter(|s| s.best && !s.present_day() && s.date_bp.is_some() && !periods::is_archaic(&s.group_id)) {
+    let listed = |s: &&Sample| s.best && !s.present_day() && s.date_bp.is_some() && !periods::is_archaic(&s.group_id) && exclude != Some(s.individual_id.as_str());
+    for s in aadr.samples.iter().filter(listed) {
         let c = &coords[s.idx as usize];
         let region = dna_core::world::world_region_of(&s.country, s.lat, s.lon);
         if c.positions < MIN_SNPS {
@@ -823,9 +881,6 @@ pub fn analyse_excluding(g: &Genome, store: &Store, exclude: Option<&str>, cance
             reliability,
             reasons,
         });
-    }
-    if cancelled() {
-        return Err(AncientError::Cancelled);
     }
     people.sort_by(|a, b| a.distance.total_cmp(&b.distance));
     for (i, p) in people.iter_mut().enumerate() {
@@ -890,51 +945,7 @@ pub fn analyse_excluding(g: &Genome, store: &Store, exclude: Option<&str>, cance
     for (i, g) in groups.iter_mut().enumerate() {
         g.rank = i as u32 + 1;
     }
-    let coverage = Coverage {
-        aadr_snps: aadr.snps.iter().filter(|s| (1..=22).contains(&s.chrom)).count() as u32,
-        snps_used: calls.list.len() as u32,
-        snps_imputed: calls.imputed(),
-        snps_compared: you.positions,
-        ambiguous: calls.ambiguous,
-        mismatched: calls.mismatched,
-        placed: calls.placed,
-        people: people.len() as u32,
-        groups: groups.len() as u32,
-        people_too_few: too_few,
-        present_day_skipped: present_day,
-    };
-    let individuals = shortlist(people, |p| (p.reliability, p.period.as_str(), p.region.as_deref()), TOP, TOP_PER_PERIOD, TOP_PER_REGION);
-    let groups = shortlist(groups, |g| (g.reliability, g.period.as_str(), g.region.as_deref()), TOP_GROUPS, TOP_GROUPS_PER_PERIOD, TOP_GROUPS_PER_REGION);
-
-    let mut bases_used = Vec::new();
-    let mut used = |id: &str| {
-        if store.is_current(id) {
-            bases_used.push(BaseUse { id: id.into(), version: store.installed(id).map(|i| i.version).unwrap_or_default() });
-        }
-    };
-    used(AADR);
-    if g.imputed_count() > 0 {
-        used("imputation_panel");
-    }
-    match g.build {
-        dna_core::Build::GRCh36 => used("liftover_grch36"),
-        dna_core::Build::GRCh38 => used("liftover_grch38"),
-        _ => {}
-    }
-    Ok(AncientReport {
-        aadr_version: store.installed(AADR).map(|i| i.version).unwrap_or_default(),
-        chip: g.format.is_chip(),
-        lifted: calls.lifted,
-        imputed_positions: g.imputed_count() as u64,
-        models,
-        you_pc: [you.pc[0], you.pc[1]],
-        groups,
-        individuals,
-        coverage,
-        bases_used,
-        peoples: Some(peoples),
-        world,
-    })
+    (people, groups, too_few)
 }
 
 /// Of a list sorted from most to least alike, keep per reliability level the first `top`,

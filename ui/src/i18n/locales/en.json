@@ -4031,7 +4031,7 @@
       "method": "Method: rotating qpAdm (Harney et al. 2021). {{tried}} mixtures of one to three peoples are tried (four only if none fits); in each one, the peoples left out join the {{count}} reference populations of this region's model ({{paper}}: {{right}}) and serve to reject the wrong mixtures. The simplest mixture that is not rejected is kept (p ≥ 0.01 and every percentage between 0 and 100) and, among those of the same size, the one with the highest p. The margin of error comes from repeating the calculation leaving out each of the {{blocks}} pieces of the genome in turn.",
       "open_method": "Open the paper of the method (Harney et al. 2021)",
       "open_paper": "Open the paper of the reference populations",
-      "globe_help": "The zone of each people is where its people were found in the AADR; the stronger the colour, the larger the percentage. Hover over it to see the name and the percentage.",
+      "globe_help": "Each people is drawn in the zone its DNA comes from (where its people were found in the AADR or, if they came from elsewhere, their homeland); the stronger the colour, the larger the percentage. Hover over it to see the name and the percentage.",
       "coverage_one": "Peoples of history: {{count}} people with at least {{min}} people in the AADR.",
       "coverage_other": "Peoples of history: {{count}} peoples with at least {{min}} people in the AADR.",
       "coverage_scarce": "Peoples left out for having fewer than {{min}} people in the AADR (in brackets, how many it has): {{list}}.",

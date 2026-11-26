@@ -140,4 +140,14 @@ mod tests {
         assert_eq!(world_region_of("Russia", None, None), Some("siberia_mongolia"));
         assert_eq!(world_region_of("Atlantis", Some(0.0), Some(0.0)), None);
     }
+
+    #[test]
+    fn russia_across_the_180th_meridian() {
+        // El Antiguo Mar de Bering (Chukotka oriental, longitud negativa) es Siberia, no Europa
+        // del Este; Kaliningrado, la punta occidental, sigue en Europa del Este.
+        assert_eq!(world_region_of("Russia", Some(66.12), Some(-170.46)), Some("siberia_mongolia"));
+        assert_eq!(world_region_of("Russia", Some(64.7), Some(177.5)), Some("siberia_mongolia"));
+        assert_eq!(world_region_of("Russia", Some(54.7), Some(20.5)), Some("east_europe"));
+        assert_eq!(world_region_of("Russia", Some(55.75), Some(37.6)), Some("east_europe"));
+    }
 }

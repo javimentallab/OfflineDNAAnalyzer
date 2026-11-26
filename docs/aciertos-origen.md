@@ -17,12 +17,13 @@ los resultados crudos (una línea JSON por caso) están en `testdata/public/test
   - la región del mundo o el continente que suma más: **siempre** (60 de 60);
   - la población más parecida es la suya 98 de cada 100 en 1000 Genomes y 85-88 en las bases por países (si no, una vecina).
 - **Poblaciones antiguas**:
-  - grupo antiguo más cercano (481 personas antiguas apartadas): el suyo **1 de cada 4**; de su misma región **7 de cada 10**; el nivel
+  - grupo antiguo más cercano (485 personas antiguas apartadas): el suyo **1 de cada 4**; de su misma región **7 de cada 10**; el nivel
     Fiable dice la calidad del genoma del grupo, no la cercanía;
   - modelo de Europa en 1000 Genomes: el orden y los valores de la estepa son los de Haak et al. 2015 y Mathieson et al. 2015 (CEU 50 %,
     GBR 51 %, IBS 33 %, TSI 37 %, FIN 55 %);
   - pueblos de la historia (119 personas antiguas de 119 pueblos y épocas, apartadas): con la mezcla de su época Fiable, el pueblo con más
-    parte es el suyo **68 de cada 100** en su zona y **63** en el mundo; con la de todas las épocas, 58 y 62. Para la gente de hoy, el
+    parte es el suyo **74 de cada 100** en su zona y **63** en el mundo; con la de todas las épocas, 60 y 62 (desde el 26-nov, con la
+    zona de origen de cada pueblo; antes, 68 y 58 en su zona). Para la gente de hoy, el
     pueblo principal cambia entre el chip y el genoma entero 1 de cada 4 veces.
 - **Neandertal y denisovano**: valores del orden de lo publicado (neandertal 1,6-2,0 % fuera de África con todas las posiciones, dentro de
   Prüfer et al. 2017; África casi cero) y el orden Asia oriental > Europa con el genoma entero; **con un chip ese orden se pierde**
@@ -30,8 +31,8 @@ los resultados crudos (una línea JSON por caso) están en `testdata/public/test
 - **Haplogrupos**: Y Fiable con chip **en la línea verdadera siempre** (0 de 252 en otra rama; exacto el 50 %, más general el 37 %); mt
   Fiable con chip en la línea verdadera **94 de cada 100** (exacto 38, rama vecina equivocada 6); Y antiguo, 95-97 de cada 100.
 - **Formatos**: dan lo mismo (VCF GRCh38: diferencias de centésimas; FamilyTreeDNA: sin Y ni mt).
-- Encontrado: Chukotka sale en «Europa del Este» por la tabla de regiones; `analyse_excluding` no aparta a la persona de la lista de
-  cercanos (ver «Cosas encontradas»).
+- Encontrado y arreglado el 26-nov: Chukotka salía en «Europa del Este» por la tabla de regiones; `analyse_excluding` no apartaba a la
+  persona de la lista de cercanos; la zona de los pueblos era la del lugar del hallazgo y no la de su origen (ver «Cosas encontradas»).
 
 ## Cómo se ha medido
 
@@ -149,41 +150,50 @@ con el 23andMe (60 de 60) y las partes cambian como mucho 0,8 puntos.
 
 ### 2.1 Grupos y personas antiguas más cercanos
 
-**Quién.** 481 personas antiguas de la AADR de calidad «Pass», con 100.000 posiciones leídas o más y de grupos con al menos otras tres
-personas: hasta 4 de cada combinación de periodo y región del mundo (125 combinaciones), de grupos distintos cuando se puede.
+**Quién.** 485 personas antiguas de la AADR de calidad «Pass», con 100.000 posiciones leídas o más y de grupos con al menos otras tres
+personas: hasta 4 de cada combinación de periodo y región del mundo (126 combinaciones), de grupos distintos cuando se puede. (Rehecho el
+26-nov con los arreglos 1 y 2 de «Cosas encontradas»: antes eran 481 de 125 combinaciones; ver «Qué cambió el 26-nov» al final de este
+apartado.)
 
 **Cómo.** Como el apartado: la persona se sitúa entre los componentes principales de la AADR con sus propias posiciones (todas, o solo las
 del chip: mediana de 670.936 y 348.483 posiciones; de ellas, 570.704 y 324.789 con peso en los componentes), y se ordenan los
-grupos por la distancia al centro de cada uno (pesado por la raíz de las posiciones de su gente). La persona se quita de la lista de personas y del centro de su grupo. Esto se calcula en el banco
-(`accuracy/ancient.rs`) con las mismas fórmulas, porque `analyse_excluding` aparta a la persona de los modelos y los pueblos, pero la
-deja en la lista de personas (a distancia cero de sí misma) y dentro del centro de su grupo (ver «Cosas encontradas»). Los componentes
-principales se calcularon al instalar la AADR con todas las personas: eso no se puede rehacer sin ella.
+grupos por la distancia al centro de cada uno (pesado por la raíz de las posiciones de su gente). La persona se quita de la lista de personas y del centro de su grupo,
+con la misma función del apartado (`dna_ancient::leave_out::nearest_excluding`, la que usa `analyse_excluding` desde el arreglo 2 del
+26-nov; antes el banco lo calculaba aparte con las mismas fórmulas). Los componentes principales se calcularon al instalar la AADR con
+todas las personas: eso no se puede rehacer sin ella.
 
 **Acierto**: el primer grupo de la lista es el suyo, uno del mismo periodo y región, uno de la misma región o uno de su cultura. Nivel: el
 del grupo (en este apartado, la calidad de la AADR de la mayoría de su gente, no la cercanía).
 
 | Acierto del primer grupo | Chip: Fiable | Chip: Con dudas | Chip: todos | Completo: todos |
 |---|---|---|---|---|
-| Su propio grupo | 24 % (105/431) | 2 % (1/50) | 22 % | 27 % |
-| Su grupo entre los 5 primeros | 52 % (223/431) | 32 % (16/50) | 50 % | 51 % |
-| Mismo periodo y región | 43 % (185/431) | 20 % (10/50) | 41 % | 44 % |
-| Misma región, cualquier periodo | **71 % (307/431)** | 58 % (29/50) | 70 % | 72 % |
-| Misma cultura | 28 % (122/431) | 4 % (2/50) | 26 % | 31 % |
-| Persona más cercana de su grupo | 29 % (124/431) | 16 % (8/50) | 27 % | 28 % |
-| Persona más cercana del mismo periodo y región | 42 % (183/431) | 30 % (15/50) | 41 % | 40 % |
+| Su propio grupo | 25 % (110/434) | 2 % (1/51) | 23 % | 27 % |
+| Su grupo entre los 5 primeros | 53 % (229/434) | 27 % (14/51) | 50 % | 53 % |
+| Mismo periodo y región | 44 % (189/434) | 18 % (9/51) | 41 % | 42 % |
+| Misma región, cualquier periodo | **70 % (303/434)** | 57 % (29/51) | 68 % | 69 % |
+| Misma cultura | 29 % (128/434) | 6 % (3/51) | 27 % | 31 % |
+| Persona más cercana de su grupo | 31 % (133/434) | 12 % (6/51) | 29 % | 29 % |
+| Persona más cercana del mismo periodo y región | 45 % (195/434) | 27 % (14/51) | 43 % | 41 % |
 
-Su propio grupo está, entre 3.536, en el puesto 6 de mediana (el 75 % en el 23 o antes). Por periodo, el mismo periodo y región acierta
-más en el Neolítico (57 %), el Holoceno africano (78-91 %) y el Paleolítico superior (61 %) que en las épocas históricas: Edad del Hierro
-28 %, época romana 4 % (1 de 24), Antigüedad tardía 22 %, Edad Media 35 %, Edad Moderna 30 %.
+Su propio grupo está, entre 3.536, en el puesto 5 de mediana (el 75 % en el 22 o antes). Por periodo, el mismo periodo y región acierta
+más en el Neolítico (54 %), el Holoceno africano (78-91 %) y el Paleolítico superior (61 %) que en las épocas históricas: Edad del Hierro
+28 %, época romana 17 % (4 de 24), Antigüedad tardía 22 %, Edad Media 32 %, Edad Moderna 34 %.
 
-**Errores.** De los 481 (completo), el primer grupo es del mismo periodo y región en 202, de la misma región y otro periodo en 142, del
-mismo periodo y otra región en 52 y de ambos distintos en 85. Lo más común es un grupo del mismo sitio de la época de antes o de después
+**Errores.** De los 485 (completo), el primer grupo es del mismo periodo y región en 197, de la misma región y otro periodo en 139, del
+mismo periodo y otra región en 55 y de ambos distintos en 94. Lo más común es un grupo del mismo sitio de la época de antes o de después
 (continuidad: Yamnaya del Don temprano frente a Yamnaya del Don medio, Irlanda megalítica frente al Neolítico de Escocia) o, en épocas con
 mucha gente que se movía (romanos, medievales), uno de lejos (conquistadores húngaros cerca de la Edad del Hierro de Bulgaria). El chip
 casi no cambia nada (2-5 puntos menos).
 
 **Qué quiere decir.** El grupo más cercano no es «tu» grupo: con estas personas de origen conocido, el primero es el suyo 1 de cada 4
 veces y es de su misma región 7 de cada 10. El nivel Fiable no habla de la cercanía sino de la calidad de los genomas del grupo.
+
+**Qué cambió el 26-nov.** Con los arreglos 1 y 2 de «Cosas encontradas», la lista de cercanos sale de la función del apartado y la gente
+del Antiguo Mar de Bering cuenta en Siberia. Las 380 personas que salen en las dos medidas dan el mismo primer grupo, el mismo puesto de su
+grupo y la misma persona más cercana que con el cálculo aparte del banco (756 de 760 pruebas con los diez primeros grupos idénticos; las
+otras 4, del Antiguo Mar de Bering, solo cambian de región). Las cifras se mueven 1-3 puntos porque cambian 105 de las personas elegidas
+al azar: el sorteo es por combinación de periodo y región, y la gente de Chukotka ha pasado de Europa del Este a Siberia. Las de antes
+están en `ancient_near.antes-26nov.jsonl`.
 
 ### 2.2 Modelos publicados (personas de 1000 Genomes)
 
@@ -232,35 +242,41 @@ antiguos leen menos posiciones que un chip, y el chip solo lee la mitad de las s
 de `fit_world` y `fit_by_era`) con la persona fuera de todos los grupos y pueblos. Se miran cuatro mezclas: la de su época (mundial y de su
 zona del mundo) y la de todas las épocas (mundial y de su zona); en la de todas las épocas solo las personas de las etiquetas de siempre
 de su pueblo (no las que solo usan las épocas). Las personas con muy pocas posiciones (4-6 casos según la mezcla) no tienen resultado y
-no cuentan.
+no cuentan. «Su zona» es, desde el 26-nov, la de origen de su pueblo (arreglo 3 de «Cosas encontradas»; antes, la del lugar donde se
+halló la persona); si esa región no tiene mezcla propia (el Cáucaso, el norte de África), la de su lugar. Rehecho el 26-nov con las mismas
+119 personas; lo de antes está en `ancient_peoples.antes-26nov.jsonl`.
 
 **Acierto**: su pueblo es la parte más grande. (Ser el 50 % o más da casi lo mismo, porque las mezclas son de dos pueblos.) Nivel: el
 del ajuste, que sale del valor p (si el modelo encaja), no de si el pueblo es el bueno.
 
-| Mezcla | Chip: Fiable | Chip: Con dudas | Chip: Poco fiable | Chip: todos | Completo: todos | Su pueblo tiene algo (chip) |
-|---|---|---|---|---|---|---|
-| Su época, su zona | **68 % (60/88)** | 75 % (6/8) | 57 % (8/14) | 67 % (74/110) | 69 % (77/111) | 80 % |
-| Su época, mundial | **63 % (64/101)** | 60 % (6/10) | 2/2 | 64 % (72/113) | 65 % (73/113) | 73 % |
-| Todas las épocas, su zona | 58 % (35/60) | 17 % (1/6) | 50 % (7/14) | 54 % (43/80) | 58 % (47/81) | 66 % |
-| Todas las épocas, mundial | 62 % (46/74) | 50 % (2/4) | 50 % (2/4) | 61 % (50/82) | 52 % (43/83) | 66 % |
+| Mezcla | Chip: Fiable | Chip: Con dudas | Chip: Poco fiable | Chip: todos | Completo: todos | Su pueblo tiene algo (chip) | Antes del 26-nov (chip: Fiable / todos) |
+|---|---|---|---|---|---|---|---|
+| Su época, su zona | **74 % (67/91)** | 75 % (6/8) | 75 % (9/12) | 74 % (82/111) | 73 % (82/112) | 85 % | 68 % / 67 % |
+| Su época, mundial | **63 % (64/101)** | 60 % (6/10) | 2/2 | 64 % (72/113) | 65 % (73/113) | 73 % | igual |
+| Todas las épocas, su zona | 60 % (38/63) | 3/6 | 58 % (7/12) | 59 % (48/81) | 60 % (49/82) | 70 % | 58 % / 54 % |
+| Todas las épocas, mundial | 62 % (46/74) | 50 % (2/4) | 50 % (2/4) | 61 % (50/82) | 52 % (43/83) | 66 % | igual |
 
-Por época (chip, su zona): Edad del Hierro 72 % (18/25), época romana 67 % (20/30), Antigüedad tardía 56 % (10/18), Edad Media 70 %
-(26/37).
+Por época (chip, su zona): Edad del Hierro 77 % (20/26), época romana 77 % (23/30), Antigüedad tardía 61 % (11/18), Edad Media 76 %
+(28/37); antes del 26-nov, 72, 67, 56 y 70 %.
 
-**Su pueblo no era candidato** en su zona en el 6-8 % de los casos: personas cuyo lugar cae en una zona que no lista su pueblo (ávaros,
-hunos, sármatas y húngaros hallados en Hungría, que es «Europa central y occidental»; sakas de Xinjiang, que es «Asia oriental»; los del
-Antiguo Mar de Bering, por el error de la región de Chukotka de «Cosas encontradas»). En la mezcla mundial su pueblo siempre está, y la
-preselección de 16 lo deja dentro el 90-100 % de las veces.
+**Su pueblo es siempre candidato** en su zona desde el 26-nov. Antes no lo era en el 6-8 % de los casos: personas cuyo lugar cae en una
+zona que no lista su pueblo (ávaros, hunos, sármatas y húngaros hallados en Hungría, que es «Europa central y occidental»; sakas de
+Xinjiang, que es «Asia oriental»; los del Antiguo Mar de Bering, por el error de la región de Chukotka). Con la zona de origen, 11 de las
+111 pruebas de su época (chip) cambian de zona (húngaros a Europa del Este, anglosajones a Europa central, lapita y Nepal a Asia oriental,
+sármatas a Europa del Este, sakas a Irán y Asia central, tarand al norte de Europa, griegos a los Balcanes, persas a Irán), y en 7 de
+ellas sale su pueblo (antes, en 2). Aun midiendo con la zona del lugar, como antes, el acierto sube (71 % con el chip en su época, 72 % las Fiables),
+porque los ávaros y los hunos son ahora candidatos de Europa central y occidental. Las mezclas mundiales no usan las zonas y no cambian.
+En la mezcla mundial su pueblo siempre está, y la preselección de 16 lo deja dentro el 90-100 % de las veces.
 
 **Errores más frecuentes** (pueblo verdadero → mayor parte): pueblos vecinos y emparentados que los propios artículos separan con
-dificultad: tibetanos ↔ Nepal, germanos ↔ nórdicos antes de los vikingos, romanos de los Balcanes → bizantinos, ávaros → romanos de los
-Balcanes, escitas → sármatas, sakas → Sargat, galos → britanos, etruscos, griegos y púnicos entre sí (y con tracios y romanos), celtas
-de Europa central → íberos, anatolios → persas. Cuando falla, su pueblo sigue en la mezcla con alguna parte en 14 de 36 casos (chip, su
-época y zona).
+dificultad: tibetanos ↔ Nepal, germanos ↔ nórdicos antes de los vikingos, romanos de los Balcanes → bizantinos y romanos, francos →
+galos, ávaros → romanos, escitas → sármatas, sakas → hunos, galos y celtas de Europa central → britanos, etruscos, griegos y púnicos entre
+sí (y con tracios), anatolios → fenicios de Levante. Cuando falla, su pueblo sigue en la mezcla con alguna parte en 12 de 29 casos (chip,
+su época y zona; antes, 14 de 36).
 
-**Qué quiere decir.** Cuando la mezcla de tu época sale Fiable, el pueblo con más parte es el de una persona de ese pueblo unas 2 de cada
-3 veces (68 de cada 100 en su zona, 63 en el mundo); Fiable quiere decir que el modelo encaja, no que el nombre del pueblo sea seguro. La
-mezcla de todas las épocas acierta menos (55-60 de cada 100), porque compiten pueblos de épocas distintas del mismo sitio. Con el chip
+**Qué quiere decir.** Cuando la mezcla de tu época sale Fiable, el pueblo con más parte es el de una persona de ese pueblo unas 3 de cada
+4 veces en su zona (74 de cada 100) y 2 de cada 3 en el mundo (63); Fiable quiere decir que el modelo encaja, no que el nombre del pueblo
+sea seguro. La mezcla de todas las épocas acierta menos (60 de cada 100), porque compiten pueblos de épocas distintas del mismo sitio. Con el chip
 sale lo mismo que con todas las posiciones.
 
 **Gente de hoy (las 41 de 1000 Genomes de 2.2).** No hay verdad para ella; lo que se mide es si el resultado se mantiene al leer solo las
@@ -416,21 +432,33 @@ que se pierden al volver a GRCh37. FamilyTreeDNA (Family Finder) no tiene Y ni m
 
 ## Cosas encontradas
 
-No se ha cambiado nada del análisis. Lo encontrado:
+La medida no cambió nada del análisis. Lo encontrado (los tres primeros, arreglados el 26-nov):
 
-1. **Chukotka sale en «Europa del Este»** (error). En `crates/dna-core/data/world_regions.tsv`, la regla `country Russia east_europe
+1. **Chukotka sale en «Europa del Este»** (error; **arreglado el 26-nov**). En `crates/dna-core/data/world_regions.tsv`, la regla `country Russia east_europe
    lon<=60` también la cumplen las longitudes negativas del este de Chukotka (más allá del meridiano 180). Caso: la gente del Antiguo Mar de
    Bering (`Russia_Chukotka_OldBeringSea`, `Russia_IA_OldBeringSea`…, lat. 66,1, lon. −170,5) queda en la región `east_europe` en vez de
    `siberia_mongolia`: `dna_core::world::world_region_of("Russia", Some(66.12), Some(-170.46))` da `east_europe`. Afecta a la región de esos
    grupos en Poblaciones antiguas (y a su zona en los pueblos de la historia: su pueblo no es candidato de «Europa del Este») y a quien use
-   la misma tabla. Arreglo posible: `lon>=19 lon<=60` en esa línea.
-2. **`analyse_excluding` no aparta del todo** (solo herramientas de desarrollo; no afecta a quien usa el programa). Saca a la persona de los
+   la misma tabla. Arreglo posible: `lon>=19 lon<=60` en esa línea. **Arreglo**: esa línea es ahora `lon>=19 lon<=60` (Kaliningrado está
+   en lon. 19,6), con una prueba en `world.rs`. Rusia es el único país de la tabla con condiciones de longitud: los demás que cruzan el
+   meridiano 180 (EE. UU. con Alaska y las Aleutianas) van enteros a una región. Cambia la región de los grupos del Antiguo Mar de Bering en
+   la lista de cercanos (2.1) y su zona en los pueblos (2.3).
+2. **`analyse_excluding` no aparta del todo** (solo herramientas de desarrollo; no afecta a quien usa el programa; **arreglado el
+   26-nov**). Saca a la persona de los
    modelos, el modelo mundial y los pueblos, pero no de la lista de personas más cercanas (sale la primera, a distancia cero de sí misma) ni
    del centro de su grupo (`lib.rs`, bucle sobre `aadr.samples` sin mirar `exclude`). Por eso esta medida calcula los grupos cercanos
-   aparte. Las pruebas de `tests_world.rs` que miran la lista de cercanos con personas de la AADR la verían inflada.
-3. **La zona de los pueblos es la del lugar del hallazgo** (no es un error de código, pero da fallos seguros): ávaros, hunos, sármatas y
+   aparte. Las pruebas de `tests_world.rs` que miran la lista de cercanos con personas de la AADR la verían inflada. **Arreglo**: la lista
+   de cercanos sale ahora de una función (`nearest`, en `lib.rs`) que deja fuera a la persona apartada, de la lista y del centro de su
+   grupo; la usan `analyse_excluding` y el banco (`leave_out::nearest_excluding`), que ya no la calcula aparte. Da lo mismo que el cálculo
+   aparte (2.1, «Qué cambió el 26-nov»). Ninguna prueba de `tests_world.rs` mira la lista de cercanos (solo modelos y pueblos); quien la veía
+   inflada era el ejemplo `dump_ancient validate`, que ya sale bien.
+3. **La zona de los pueblos es la del lugar del hallazgo** (no es un error de código, pero da fallos seguros; **cambiado el 26-nov**): ávaros, hunos, sármatas y
    húngaros hallados en Hungría caen en «Europa central y occidental», que no los tiene de candidatos; los sakas de Xinjiang, en «Asia
-   oriental». En la mezcla de su zona su pueblo no puede salir (6-8 % de los casos).
+   oriental». En la mezcla de su zona su pueblo no puede salir (6-8 % de los casos). **Cambio** (decidido por el autor): cada pueblo tiene
+   una zona de origen, la de donde viene su ADN según sus propias personas y sus artículos, y es siempre candidato y se pinta allí; si no
+   está claro, la del hallazgo. Los ávaros y los hunos se quedan en Europa central y occidental (su ADN en la referencia es sobre todo de
+   allí) y pasan a ser candidatos de esa zona; los húngaros de la conquista van a Europa del Este; los sakas, a Irán y Asia central. La lista
+   completa de cambios, con las razones, está en docs/pueblos-por-epocas.md («Zona de origen de cada pueblo»), y el efecto en 2.3.
 4. **Neandertal con chip**: la corrección por las posiciones leídas es un solo factor para todas las poblaciones y borra la diferencia entre
    Europa y Asia oriental (sección 3).
 5. **Fiable que falla**, para revisar los umbrales: país del Estonian Biocentre en el sur de Asia (5 de 39 Fiables fallan, India al 50-56
@@ -450,10 +478,15 @@ No se ha cambiado nada del análisis. Lo encontrado:
 
 Unas 3 horas y 45 minutos de cálculo en total, repartidas en varias medidas a la vez (unas 2 horas y media de reloj en el mismo equipo; lo
 que más pesa es leer las bases del disco): Ascendencia 51 min (unos 25 s por persona y juego de posiciones) más 10 min de formatos;
-pueblos de la historia 49 min (unos 12 s por prueba); 1000 Genomes en Poblaciones antiguas 31 min (unos 22 s por análisis entero);
+pueblos de la historia 49 min (unos 12 s por prueba; repetida el 26-nov, 40 min y unos 9 s con el equipo menos cargado); 1000 Genomes en Poblaciones antiguas 31 min (unos 22 s por análisis entero);
 Haplogrupos de 1000 Genomes 29 min (28 s cada Y completo: el apartado busca en YBrowse cada una de sus posiciones) y antiguos 17 min;
-Neandertal 16 min; grupos cercanos, unos 5 min; los 12 ficheros del banco por formato, 22 min. Cada medida por separado cabe en menos de
+Neandertal 16 min; grupos cercanos, unos 5 min (3 min al repetirla el 26-nov); los 12 ficheros del banco por formato, 22 min. Cada medida por separado cabe en menos de
 una hora.
+
+**Tiempo de Poblaciones antiguas con la zona de origen (26-nov).** Igual que antes: las mismas 6 personas de los pueblos, una tras otra con
+el programa de antes y el de ahora, 100 y 99 s; el análisis entero de dos personas de 1000 Genomes (CEU y YRI, completo y chip), 83-84 s
+antes y 84-94 s ahora (de 9 a 33 s por análisis; la diferencia es del ruido del equipo). Las dos zonas con candidatos nuevos (Europa
+central y occidental, 11; Asia oriental, 12, dos sin bastantes personas en la AADR v66) prueban algunas combinaciones más.
 
 Descargado (en `testdata/public/testbench/`, fuera del git): la lista de muestras y la de parientes de 1000 Genomes (menos de 1 MB), los
 VCF del Y y del mt de la fase 3 (6 MB) y unos tramos del VCF del X para los ficheros del banco (70 MB, de `prepare`). Nada más.
@@ -473,6 +506,7 @@ dna-testbench accuracy ancestry --per-pop 3 --full-per-pop 1
 dna-testbench accuracy ancestry-formats
 dna-testbench accuracy ancient near --per-cell 4
 dna-testbench accuracy ancient peoples --per-people 1
+dna-testbench accuracy ancient origins                  # zona de origen: ancient_origins.tsv
 dna-testbench accuracy ancient kg --per-pop 4 --others 1
 dna-testbench accuracy archaic --per-pop 3 --full-per-pop 1
 dna-testbench accuracy haplo kg --per-pop 20 --full-per-pop 2
@@ -483,6 +517,6 @@ python -I tools/accuracy/resumen.py %DNA_TESTBENCH_DIR%  # tablas: accuracy/resu
 ```
 
 Cada orden sigue donde se quedó si se corta (salvo `ancient near` y `haplo`, que son rápidas y empiezan de cero); `--fresh` empieza de
-nuevo. El código está en `crates/dna-testbench/src/accuracy/` y, para apartar a la persona dentro del análisis sin tocarlo, en
+nuevo (hace falta tras cambiar el análisis: si no, se saltan los casos ya hechos con el de antes). El código está en `crates/dna-testbench/src/accuracy/` y, para apartar a la persona dentro del análisis sin tocarlo, en
 `crates/dna-ancestry/src/leave_out.rs` y `crates/dna-ancient/src/leave_out.rs` (solo herramientas de desarrollo: usan las funciones del
 apartado tal cual).
