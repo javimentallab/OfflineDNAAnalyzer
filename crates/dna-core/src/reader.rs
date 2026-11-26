@@ -31,6 +31,9 @@ pub struct ReadReport {
     pub header_build: Option<Build>,
     /// gVCF reference blocks (`END=`), skipped: the file lists every position it covers.
     pub reference_blocks: u64,
+    /// VCF records whose FILTER is not `PASS` (or `.`): read as no call.
+    #[serde(default)]
+    pub filtered: u64,
 }
 
 pub struct Parsed {
@@ -42,6 +45,10 @@ pub struct Parsed {
     /// gVCF reference blocks called `0/0`: chromosome, first and last position, sorted and
     /// joined when they touch.
     pub blocks: Vec<(Chrom, u32, u32)>,
+    /// Stretches a record says something about beyond its first base without spelling it
+    /// (a structural variant: `<DEL>`, `<DUP>`… with `END=`), sorted and joined: never the
+    /// reference.
+    pub spans: Vec<(Chrom, u32, u32)>,
 }
 
 /// Open a file from disk, unpacking `.gz` and `.zip` transparently.
@@ -112,11 +119,12 @@ pub fn read_text<R: BufRead>(mut r: R) -> Result<Parsed, ReadError> {
     let mut report = ReadReport { header_build: build_from_header(&header), ..Default::default() };
     let mut variants = Vec::with_capacity(700_000);
     let mut blocks = Vec::new();
+    let mut spans = Vec::new();
 
     if format == Format::Vcf {
         let vcf = VcfColumns::from_header(&header);
         report.multi_sample_vcf = vcf.samples > 1;
-        handle_vcf_line(&first, &mut variants, &mut report, &mut blocks);
+        handle_vcf_line(&first, &mut variants, &mut report, &mut blocks, &mut spans);
         loop {
             line.clear();
             if r.read_line(&mut line)? == 0 {
@@ -126,7 +134,7 @@ pub fn read_text<R: BufRead>(mut r: R) -> Result<Parsed, ReadError> {
             if t.is_empty() || t.starts_with('#') {
                 continue;
             }
-            handle_vcf_line(t, &mut variants, &mut report, &mut blocks);
+            handle_vcf_line(t, &mut variants, &mut report, &mut blocks, &mut spans);
         }
     } else {
         // The first data line may be a column header ("rsid", "RSID", ...).
@@ -149,7 +157,7 @@ pub fn read_text<R: BufRead>(mut r: R) -> Result<Parsed, ReadError> {
         return Err(ReadError::NoGenotypes);
     }
     variants.sort_by_key(|v| (v.chrom, v.pos));
-    Ok(Parsed { format, variants, report, header, blocks: join_blocks(blocks) })
+    Ok(Parsed { format, variants, report, header, blocks: join_blocks(blocks), spans: join_blocks(spans) })
 }
 
 /// Blocks sorted, the ones that touch or overlap joined.
@@ -166,9 +174,12 @@ pub(crate) fn join_blocks(mut blocks: Vec<(Chrom, u32, u32)>) -> Vec<(Chrom, u32
     out
 }
 
+/// A line of column names (`rsid`, `SNP Name`, `marker`…), not a marker whose name starts so
+/// (`SNP_A-1234`, `marker_12`): those have a position in the third column.
 fn is_column_header(line: &str) -> bool {
     let l = line.trim_start_matches('"').to_ascii_lowercase();
-    l.starts_with("rsid") || l.starts_with("snp") || l.starts_with("name\t") || l.starts_with("marker")
+    let named = l.starts_with("rsid") || l.starts_with("snp") || l.starts_with("name\t") || l.starts_with("marker");
+    named && split_cols(line).get(2).is_none_or(|p| p.parse::<u32>().is_err())
 }
 
 fn sniff(header: &[String], first: &str) -> Result<Format, ReadError> {
@@ -227,7 +238,7 @@ fn build_from_header(header: &[String]) -> Option<Build> {
         }
         let b = if l.contains("grch38") || l.contains("hg38") || l.contains("build 38") || l.contains("build=38") {
             Some(Build::GRCh38)
-        } else if l.contains("grch37") || l.contains("hg19") || l.contains("build 37") || l.contains("b37") || l.contains("build=37") {
+        } else if l.contains("grch37") || l.contains("hg19") || l.contains("build 37") || has_token(&l, "b37") || l.contains("build=37") {
             Some(Build::GRCh37)
         } else if l.contains("build 36") || l.contains("hg18") || l.contains("ncbi36") {
             Some(Build::GRCh36)
@@ -239,6 +250,16 @@ fn build_from_header(header: &[String]) -> Option<Build> {
         }
     }
     found
+}
+
+/// Whether `word` is in `line` on its own (`b37`, `/ref/b37/`, `b37.fasta`), not inside another
+/// word or number (`ab37f`, `rs1b37`).
+fn has_token(line: &str, word: &str) -> bool {
+    line.match_indices(word).any(|(i, _)| {
+        let before = line[..i].chars().next_back();
+        let after = line[i + word.len()..].chars().next();
+        before.is_none_or(|c| !c.is_ascii_alphanumeric()) && after.is_none_or(|c| !c.is_ascii_alphanumeric())
+    })
 }
 
 /// Chip genotype text: `AG`, `A`, `--`, `00`, `DI`, `II`...
@@ -298,11 +319,13 @@ impl VcfColumns {
     }
 }
 
-fn handle_vcf_line(line: &str, out: &mut Vec<Variant>, rep: &mut ReadReport, blocks: &mut Vec<(Chrom, u32, u32)>) {
+fn handle_vcf_line(line: &str, out: &mut Vec<Variant>, rep: &mut ReadReport, blocks: &mut Vec<(Chrom, u32, u32)>, spans: &mut Vec<(Chrom, u32, u32)>) {
     rep.lines += 1;
     let mut cols = line.split('\t');
     let mut block = false;
     let mut called_block: Option<(Chrom, u32, u32)> = None;
+    let mut span: Option<(Chrom, u32, u32)> = None;
+    let mut filtered = false;
     let parsed = (|| {
         let chrom = Chrom::parse(cols.next()?)?;
         let pos: u32 = cols.next()?.parse().ok()?;
@@ -310,23 +333,32 @@ fn handle_vcf_line(line: &str, out: &mut Vec<Variant>, rep: &mut ReadReport, blo
         let reference = cols.next()?;
         let alt = cols.next()?;
         let _qual = cols.next()?;
-        let _filter = cols.next()?;
+        let filter = cols.next()?;
         let info = cols.next()?;
         let format = cols.next()?;
         let sample = cols.next()?;
+        // A call that failed the caller's filters (`LowQual`, `VQSRTranche…`) is not a call.
+        filtered = !(filter == "PASS" || filter == "." || filter.is_empty());
+        let end = info.split(';').find_map(|f| f.strip_prefix("END=")).and_then(|e| e.parse::<u32>().ok());
         // gVCF reference blocks span many positions: kept as stretches read as the reference
         // when the block is called `0/0` (a `./.` block was not read).
         if (alt == "." || alt == "<NON_REF>" || alt == "<*>") && info.split(';').any(|f| f.starts_with("END=")) {
             block = true;
-            let end = info.split(';').find_map(|f| f.strip_prefix("END=")).and_then(|e| e.parse::<u32>().ok());
             let gt = format.split(':').position(|f| f == "GT").and_then(|i| sample.split(':').nth(i));
             let reference = gt.is_some_and(|t| !t.is_empty() && t.split(['/', '|']).all(|a| a == "0"));
-            if let (Some(end), true) = (end, reference)
+            if let (Some(end), true, false) = (end, reference, filtered)
                 && end >= pos
             {
                 called_block = Some((chrom, pos, end));
             }
             return Some(None);
+        }
+        // A structural variant says something of the whole stretch up to its END.
+        if let Some(end) = end
+            && end > pos
+            && alt.split(',').any(|a| a.starts_with('<'))
+        {
+            span = Some((chrom, pos, end));
         }
         let gt_idx = format.split(':').position(|f| f == "GT")?;
         let gt_text = sample.split(':').nth(gt_idx)?;
@@ -363,15 +395,20 @@ fn handle_vcf_line(line: &str, out: &mut Vec<Variant>, rep: &mut ReadReport, blo
             pos,
             rsid,
             reference: Some(reference.to_ascii_uppercase().into_boxed_str()),
-            genotype,
+            genotype: if filtered { Genotype::NoCall } else { genotype },
             imputed: None,
         }))
     })();
     if block {
         rep.reference_blocks += 1;
+    } else if filtered && matches!(parsed, Some(Some(_))) {
+        rep.filtered += 1;
     }
     if let Some(b) = called_block {
         blocks.push(b);
+    }
+    if let Some(s) = span {
+        spans.push(s);
     }
     match parsed {
         Some(Some(v)) => out.push(v),

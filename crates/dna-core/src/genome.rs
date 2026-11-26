@@ -37,6 +37,9 @@ pub struct Genome {
     pub listing: Listing,
     /// gVCF reference blocks called `0/0`, sorted and joined.
     blocks: Arc<Vec<(Chrom, u32, u32)>>,
+    /// Stretches covered by a structural variant of the file (`Parsed::spans`): never the
+    /// reference.
+    spans: Arc<Vec<(Chrom, u32, u32)>>,
 }
 
 /// What a position the file does not list means.
@@ -111,12 +114,7 @@ impl Genome {
     /// differences; whoever builds it from a file read must copy that file's `sparse`.
     pub fn from_variants(format: Format, build: Build, sex: Sex, mut variants: Vec<Variant>) -> Genome {
         variants.sort_by_key(|v| (v.chrom, v.pos));
-        let mut by_rsid = HashMap::with_capacity(variants.len());
-        for (i, v) in variants.iter().enumerate() {
-            if let Some(rs) = v.rsid {
-                by_rsid.entry(rs).or_insert(i);
-            }
-        }
+        let by_rsid = index_rsids(&variants);
         let sparse = format == Format::Vcf;
         let listing = if !sparse {
             Listing::Read
@@ -125,7 +123,7 @@ impl Genome {
         } else {
             Listing::VariantsOnly
         };
-        Genome { format, build, sex, variants, by_rsid, report: ReadReport::default(), sparse, listing, blocks: Arc::default() }
+        Genome { format, build, sex, variants, by_rsid, report: ReadReport::default(), sparse, listing, blocks: Arc::default(), spans: Arc::default() }
     }
 
     /// The same genome without the genotypes deduced as the reference. The imputation keeps
@@ -145,6 +143,7 @@ impl Genome {
         self.sparse = other.sparse;
         self.listing = other.listing;
         self.blocks = other.blocks.clone();
+        self.spans = other.spans.clone();
     }
 
     /// Whether some positions the file does not list can be taken as the reference (a gVCF, or
@@ -193,7 +192,7 @@ impl Genome {
     /// genome with variants near it on both sides; never when a listed record (a deletion,
     /// say) covers it. Chips, exomes and other VCFs of differences: never.
     pub fn absent_is_reference(&self, chrom: Chrom, pos: u32) -> bool {
-        if !self.sparse || !self.at(chrom, pos).is_empty() || self.covered(chrom, pos) {
+        if !self.sparse || !self.at(chrom, pos).is_empty() || self.covered(chrom, pos) || in_stretches(&self.spans, chrom, pos) {
             return false;
         }
         match self.listing {
@@ -211,8 +210,7 @@ impl Genome {
     }
 
     fn in_blocks(&self, chrom: Chrom, pos: u32) -> bool {
-        let i = self.blocks.partition_point(|b| (b.0, b.1) <= (chrom, pos));
-        i > 0 && self.blocks[i - 1].0 == chrom && self.blocks[i - 1].2 >= pos
+        in_stretches(&self.blocks, chrom, pos)
     }
 
     /// A listed record that starts before `pos` and whose reference reaches it (a deletion,
@@ -233,13 +231,8 @@ impl Genome {
     }
 
     pub fn from_parsed(p: Parsed) -> Genome {
-        let Parsed { format, variants, report, header: _, blocks } = p;
-        let mut by_rsid = HashMap::with_capacity(variants.len());
-        for (i, v) in variants.iter().enumerate() {
-            if let Some(rs) = v.rsid {
-                by_rsid.entry(rs).or_insert(i);
-            }
-        }
+        let Parsed { format, variants, report, header: _, blocks, spans } = p;
+        let by_rsid = index_rsids(&variants);
         let sparse = format == Format::Vcf && (report.reference_blocks > 0 || !lists_reference_records(&variants));
         let listing = if !sparse {
             Listing::Read
@@ -251,7 +244,8 @@ impl Genome {
             Listing::VariantsOnly
         };
         let blocks = Arc::new(blocks);
-        let mut g = Genome { format, build: Build::Unknown, sex: Sex::Unknown, variants, by_rsid, report, sparse, listing, blocks };
+        let spans = Arc::new(spans);
+        let mut g = Genome { format, build: Build::Unknown, sex: Sex::Unknown, variants, by_rsid, report, sparse, listing, blocks, spans };
         g.build = g.detect_build();
         g.sex = g.infer_sex();
         g
@@ -351,6 +345,26 @@ impl Genome {
             listing: self.listing,
         }
     }
+}
+
+/// Each rsid's record: the first one read with a call, or the first one when none has.
+fn index_rsids(variants: &[Variant]) -> HashMap<u32, usize> {
+    let mut by_rsid: HashMap<u32, usize> = HashMap::with_capacity(variants.len());
+    for (i, v) in variants.iter().enumerate() {
+        if let Some(rs) = v.rsid {
+            let e = by_rsid.entry(rs).or_insert(i);
+            if !variants[*e].genotype.is_called() && v.genotype.is_called() {
+                *e = i;
+            }
+        }
+    }
+    by_rsid
+}
+
+/// Whether a position is inside one of these sorted, joined stretches.
+fn in_stretches(s: &[(Chrom, u32, u32)], chrom: Chrom, pos: u32) -> bool {
+    let i = s.partition_point(|b| (b.0, b.1) <= (chrom, pos));
+    i > 0 && s[i - 1].0 == chrom && s[i - 1].2 >= pos
 }
 
 /// Whether a VCF of differences covers a whole genome: `WHOLE_GENOME_RECORDS` called records

@@ -101,6 +101,38 @@ chr2\t7000\t.\tC\tG\t50\tPASS\t.\tGT\t./.\n";
     assert!(g.summary().sparse);
 }
 
+/// A call that failed the filters is no call; a structural variant is never the reference
+/// inside it; a reference block that failed the filters is not read.
+#[test]
+fn vcf_filters_and_structural_variants() {
+    let one = Chrom::autosome(1).unwrap();
+    let t = "##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS1\n\
+1\t100\t.\tA\t<NON_REF>\t.\t.\tEND=10000\tGT\t0/0\n\
+1\t2000\t.\tA\tG\t3\tLowQual\t.\tGT\t0/1\n\
+1\t3000\t.\tN\t<DEL>\t50\tPASS\tSVTYPE=DEL;END=4000\tGT\t0/1\n\
+1\t20000\t.\tA\t<NON_REF>\t.\tLowQual\tEND=30000\tGT\t0/0\n";
+    let g = genome(t);
+    assert_eq!(g.at(one, 2000)[0].genotype, Genotype::NoCall);
+    assert_eq!(g.report.filtered, 1);
+    assert!(g.absent_is_reference(one, 2500));
+    assert!(!g.absent_is_reference(one, 3500), "inside the deletion");
+    assert!(g.absent_is_reference(one, 4500));
+    assert!(!g.absent_is_reference(one, 25_000), "a block that failed the filters");
+}
+
+/// A chip that names a marker twice, the first time without a call; a marker whose name
+/// starts like a column header; `b37` inside another word.
+#[test]
+fn duplicates_headers_and_build_words() {
+    let g = genome("# 23andMe\nrs10\t1\t500\t--\nrs10\t1\t500\tAG\nSNP_A-1\t1\t600\tCC\n");
+    assert_eq!(g.by_rsid(10).unwrap().genotype, Genotype::Diploid(Allele::A, Allele::G));
+    assert_eq!(g.at(Chrom::autosome(1).unwrap(), 600).len(), 1);
+    let h = "# file id ab37f9\n# 23andMe\nrs1\t1\t500\tAG\n";
+    assert_eq!(genome(h).report.header_build, None);
+    let h = "##fileformat=VCFv4.2\n##reference=file:///ref/b37/human.fasta\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS1\n1\t500\t.\tA\tG\t50\tPASS\t.\tGT\t0/1\n";
+    assert_eq!(genome(h).report.header_build, Some(Build::GRCh37));
+}
+
 /// A VCF made from a chip lists the positions equal to the reference too (`0/0`): a position
 /// it does not list is unknown, not the reference.
 #[test]
