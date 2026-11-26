@@ -6,11 +6,10 @@ import { type ClinPgxFinding, type DpwgFinding, type DrugRecommendation, type Dr
 import { formatNumber } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
-import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, LoweredNotice, ReliabilityBadge, ResultCard, levelKey, levelTabs } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel, useSectionRun } from "@/components/Section";
-import { BaseCard, family } from "@/pages/Bases";
+import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel, useSectionRun, BaseUsedLine, NeedBase } from "@/components/Section";
+import { family } from "@/pages/Bases";
 import { PrintRows } from "@/components/PrintRows";
 import { FindingCard } from "@/pages/Health";
 import { FdaCoverage, FdaPrint, FdaTab, fdaFilter } from "@/pages/DrugsFda";
@@ -328,14 +327,7 @@ export default function DrugsPage() {
           <Fold title={t("health.bases_title")}>
             <CardContent className="space-y-2 pt-6 text-sm">
               {drugs.bases_used.map((u) => (
-                <p key={u.id}>
-                  <Tip text={baseTip(t, u.id)}>
-                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
-                  </Tip>{" "}
-                  <span className="text-muted-foreground">({u.version})</span>
-                  {": "}
-                  {t(`base_role_drugs.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
-                </p>
+                <BaseUsedLine key={u.id} id={u.id} version={u.version} role={t(`base_role_drugs.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })} />
               ))}
               <Button variant="link" size="sm" className="no-print h-auto" onClick={() => setPage("bases")}>
                 {t("nav.bases")}
@@ -348,17 +340,6 @@ export default function DrugsPage() {
   );
 }
 
-function NeedBase({ id }: { id: string }) {
-  const { t } = useTranslation();
-  const { bases } = useApp();
-  const base = bases.find((b) => b.source.id === id);
-  return (
-    <>
-      <p className="text-sm">{t("health.tab_needs_base")}</p>
-      {base && <BaseCard b={base} compact />}
-    </>
-  );
-}
 
 /// Recommendations at one reliability level, strongest first.
 function CpicList({ recs, reliability, calls }: { recs: DrugRecommendation[]; reliability: string; calls: GeneCall[] }) {

@@ -5,6 +5,7 @@
 // Poco fiable; everything else is a tag on the card.
 import * as React from "react";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import {
@@ -25,8 +26,8 @@ import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun } from "@/components/Section";
-import { BaseCard, family } from "@/pages/Bases";
+import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase } from "@/components/Section";
+import { family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 
 const RELIABILITY: Reliability[] = ["good", "fair", "poor"];
@@ -54,7 +55,7 @@ function pct(x: number, lng: string, digits = 2): string {
 export default function ArchaicPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const { opened, setPage, bases, archaic, analyse: run } = useApp();
+  const { opened, bases, archaic, analyse: run } = useApp();
   const { busy, imputing, error, panelReady } = useSectionRun("archaic");
   const printing = usePrinting();
   const [query, setQuery] = React.useState("");
@@ -211,7 +212,7 @@ export default function ArchaicPage() {
                 return (
                   <TabsContent key={tab} value={tab} className="space-y-3">
                     {!g.installed ? (
-                      <NeedBase id={id} />
+                      <NeedBase id={id} adds={addsText(t, id)} />
                     ) : (
                       <>
                         {g.chromosomes.length < 22 && <p className="text-sm text-fair">{t("archaic.genome_partial", { list: g.chromosomes.join(", ") })}</p>}
@@ -240,11 +241,11 @@ export default function ArchaicPage() {
               })}
 
               <TabsContent value="thousand_genomes" className="space-y-3">
-                {!archaic.thousand_genomes_installed ? <NeedBase id="thousand_genomes" /> : <PagedList items={freqs} render={(f) => <FrequencyCard key={`${f.kind}-${f.id}`} f={f} region={regionsById.get(f.id)} />} />}
+                {!archaic.thousand_genomes_installed ? <NeedBase id="thousand_genomes" adds={addsText(t, "thousand_genomes")} /> : <PagedList items={freqs} render={(f) => <FrequencyCard key={`${f.kind}-${f.id}`} f={f} region={regionsById.get(f.id)} />} />}
               </TabsContent>
 
               <TabsContent value="genes" className="space-y-3">
-                {!archaic.genes_installed ? <NeedBase id="genes_grch37" /> : <PagedList items={genes} render={(g) => <GeneItemCard key={g.symbol} g={g} regions={regionsById} />} />}
+                {!archaic.genes_installed ? <NeedBase id="genes_grch37" adds={addsText(t, "genes_grch37")} /> : <PagedList items={genes} render={(g) => <GeneItemCard key={g.symbol} g={g} regions={regionsById} />} />}
               </TabsContent>
             </Tabs>
             {printing && <ArchaicPrint a={archaic} label={label} />}
@@ -256,14 +257,7 @@ export default function ArchaicPage() {
           <Fold title={t("health.bases_title")}>
             <CardContent className="space-y-2 pt-6 text-sm">
               {archaic.bases_used.map((u) => (
-                <p key={u.id}>
-                  <Tip text={baseTip(t, u.id)}>
-                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
-                  </Tip>{" "}
-                  <span className="text-muted-foreground">({u.version})</span>
-                  {": "}
-                  {t(`base_role_archaic.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
-                </p>
+                <BaseUsedLine key={u.id} id={u.id} version={u.version} role={t(`base_role_archaic.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })} />
               ))}
               <p>
                 <Tip text={baseTip(t, "studies")}>
@@ -272,14 +266,7 @@ export default function ArchaicPage() {
                 {": "}
                 {t("base_role_archaic.studies")}
               </p>
-              {optionalMissing.length > 0 && (
-                <p className="no-print text-muted-foreground">
-                  {t("health.optional_missing", { list: optionalMissing.map((b) => t(`base_name.${b.source.id}`)).join(", ") })}{" "}
-                  <Button variant="link" size="sm" className="h-auto" onClick={() => setPage("bases")}>
-                    {t("nav.bases")}
-                  </Button>
-                </p>
-              )}
+              <OptionalMissing ids={optionalMissing.map((b) => b.source.id)} />
             </CardContent>
           </Fold>
         </>
@@ -326,17 +313,10 @@ function ReliabilityTabs({
   );
 }
 
-function NeedBase({ id }: { id: string }) {
-  const { t } = useTranslation();
-  const { bases } = useApp();
-  const base = bases.find((b) => b.source.id === id);
-  return (
-    <>
-      <p className="text-sm">{t("archaic.adds", { what: t(`base_role_archaic.${family(id)}`, { defaultValue: t(`base_role.${family(id)}`) }) })}</p>
-      <p className="text-sm">{t("health.tab_needs_base")}</p>
-      {base && <BaseCard b={base} compact />}
-    </>
-  );
+
+/// What a database that is not installed would add here (shown by NeedBase).
+function addsText(t: TFunction, id: string): string {
+  return t("archaic.adds", { what: t(`base_role_archaic.${family(id)}`, { defaultValue: t(`base_role.${family(id)}`) }) });
 }
 
 function ClassBadge({ c }: { c: string }) {

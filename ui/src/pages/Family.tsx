@@ -25,10 +25,9 @@ import {
 } from "@/lib/familyApi";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
-import { Badge, Button, Card, CardContent, Input, Select, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
-import { baseTip } from "@/lib/tips";
+import { Badge, Button, Card, CardContent, Input, Select, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { ConditionList, LoweredNotice, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Fold, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun } from "@/components/Section";
+import { Count, Fold, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { CHROM_LEN_37, Ideogram, type IdeogramMark } from "@/components/Ideogram";
 import { cm, Facts, Offer, place, Reasons, ReliabilityTabs } from "@/pages/Extras";
@@ -67,7 +66,7 @@ function chance(p: number, lng: string, t: (k: string, o?: Record<string, unknow
 export default function FamilyPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const { opened, setPage, bases, family: report, familyFiles, analyse: run } = useApp();
+  const { opened, bases, family: report, familyFiles, analyse: run } = useApp();
   const { busy, imputing, error, panelReady } = useSectionRun("family");
   const printing = usePrinting();
   const [query, setQuery] = React.useState("");
@@ -160,24 +159,10 @@ export default function FamilyPage() {
           <Fold title={t("health.bases_title")}>
             <CardContent className="space-y-2 pt-6 text-sm">
               {report.bases_used.map((u) => (
-                <p key={u.id}>
-                  <Tip text={baseTip(t, u.id)}>
-                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
-                  </Tip>{" "}
-                  <span className="text-muted-foreground">({u.version})</span>
-                  {": "}
-                  {t(`base_role.${baseFamily(u.id)}`)}
-                </p>
+                <BaseUsedLine key={u.id} id={u.id} version={u.version} role={t(`base_role.${baseFamily(u.id)}`)} />
               ))}
               <p>{t("family.own_methods")}</p>
-              {optionalMissing.length > 0 && (
-                <p className="no-print text-muted-foreground">
-                  {t("health.optional_missing", { list: optionalMissing.map((b) => t(`base_name.${b.source.id}`)).join(", ") })}{" "}
-                  <Button variant="link" size="sm" className="h-auto" onClick={() => setPage("bases")}>
-                    {t("nav.bases")}
-                  </Button>
-                </p>
-              )}
+              <OptionalMissing ids={optionalMissing.map((b) => b.source.id)} />
             </CardContent>
           </Fold>
         </>

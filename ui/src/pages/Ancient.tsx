@@ -18,9 +18,8 @@ import type { AncientComponent, AncientGroup, AncientModel, AncientPerson, Ancie
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
-import { baseTip } from "@/lib/tips";
 import { ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
 import { PRINT_CARDS, PrintRows } from "@/components/PrintRows";
 import { family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
@@ -173,7 +172,7 @@ export default function AncientPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const country = useCountryName();
-  const { opened, setPage, bases, ancient, analyse: run, waitingAncestry } = useApp();
+  const { opened, bases, ancient, analyse: run, waitingAncestry } = useApp();
   const { busy, imputing, error, panelReady } = useSectionRun("ancient");
   const printing = usePrinting();
   // The reference region here is always the whole world; your region from Ancestry only marks
@@ -382,14 +381,7 @@ export default function AncientPage() {
           <Fold title={t("health.bases_title")}>
             <CardContent className="space-y-2 pt-6 text-sm">
               {ancient.bases_used.map((u) => (
-                <p key={u.id}>
-                  <Tip text={baseTip(t, u.id)}>
-                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
-                  </Tip>{" "}
-                  <span className="text-muted-foreground">({u.version})</span>
-                  {": "}
-                  {t(`base_role_ancient.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
-                </p>
+                <BaseUsedLine key={u.id} id={u.id} version={u.version} role={t(`base_role_ancient.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })} />
               ))}
               <p className="text-muted-foreground">{t("ancient.models_papers")}</p>
               <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
@@ -401,14 +393,7 @@ export default function AncientPage() {
                 ))}
                 {ancient.peoples && <li>{t("ancient.peoples.papers")}</li>}
               </ul>
-              {!panelReady && (
-                <p className="no-print text-muted-foreground">
-                  {t("health.optional_missing", { list: t("base_name.imputation_panel") })}{" "}
-                  <Button variant="link" size="sm" className="h-auto" onClick={() => setPage("bases")}>
-                    {t("nav.bases")}
-                  </Button>
-                </p>
-              )}
+              <OptionalMissing ids={panelReady ? [] : ["imputation_panel"]} />
             </CardContent>
           </Fold>
         </>

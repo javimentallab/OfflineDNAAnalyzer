@@ -5,7 +5,6 @@ import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import {
   Badge,
-  Button,
   CardContent,
   CardDescription,
   CardHeader,
@@ -22,7 +21,7 @@ import { PrintRows } from "@/components/PrintRows";
 import { BaseCard, family } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_GROUPS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel, useSectionRun } from "@/components/Section";
+import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
 import { ActionabilityTab, GeneBasesPrint, GenccTab, actionGenes, genccGenes } from "@/components/HealthGeneBases";
 import { DiseaseInfoPrint, HpoTab, MedlineTab, hpoShown, medlineShown } from "@/components/DiseaseInfo";
 import { RepeatsPrint, RepeatsTab, repeatsShown } from "@/components/RepeatsTab";
@@ -34,7 +33,7 @@ const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
 
 export default function HealthPage() {
   const { t, i18n } = useTranslation();
-  const { opened, setPage, bases, health, analyse: run } = useApp();
+  const { opened, bases, health, analyse: run } = useApp();
   const lng = i18n.language;
   const { busy, imputing, error, panelReady } = useSectionRun("health");
   const printing = usePrinting();
@@ -421,14 +420,7 @@ export default function HealthPage() {
           <Fold title={t("health.bases_title")}>
             <CardContent className="space-y-2 text-sm">
               {health.bases_used.map((u) => (
-                <p key={u.id}>
-                  <Tip text={baseTip(t, u.id)}>
-                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
-                  </Tip>{" "}
-                  <span className="text-muted-foreground">({u.version})</span>
-                  {": "}
-                  {t(`base_role.${family(u.id)}`)}
-                </p>
+                <BaseUsedLine key={u.id} id={u.id} version={u.version} role={t(`base_role.${family(u.id)}`)} />
               ))}
               <p>
                 <Tip text={baseTip(t, "acmg")}>
@@ -444,14 +436,7 @@ export default function HealthPage() {
                 {": "}
                 {t("repeats.base_role")}
               </p>
-              {optionalMissing.length > 0 && (
-                <p className="no-print text-muted-foreground">
-                  {t("health.optional_missing", { list: optionalMissing.map((b) => t(`base_name.${b.source.id}`)).join(", ") })}{" "}
-                  <Button variant="link" size="sm" className="h-auto" onClick={() => setPage("bases")}>
-                    {t("nav.bases")}
-                  </Button>
-                </p>
-              )}
+              <OptionalMissing ids={optionalMissing.map((b) => b.source.id)} />
               {unusedInstalled.map((b) => (
                 <p key={b.source.id} className="text-muted-foreground">
                   {t("health.base_unused", { name: t(`base_name.${b.source.id}`), build: build ?? "" })}

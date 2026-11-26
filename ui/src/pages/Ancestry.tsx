@@ -14,9 +14,8 @@ import { formatNumber, formatPercent } from "@/lib/utils";
 import { countriesWithout, countryName, countryValues, isCountryCode, NO_REFERENCE, NO_REFERENCE_PRINT, presentCountries, SHARE_CLASSES, shareColor } from "@/lib/countryShares";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
-import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun } from "@/components/Section";
+import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine } from "@/components/Section";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeChoropleth, type GlobePoint } from "@/components/Globe";
 import { countryShapes, hasShape } from "@/components/globe/countries";
@@ -284,14 +283,7 @@ export default function AncestryPage() {
           <Fold title={t("health.bases_title")}>
             <CardContent className="space-y-2 pt-6 text-sm">
               {(ancestry.bases_used ?? []).map((u) => (
-                <p key={u.id}>
-                  <Tip text={baseTip(t, u.id)}>
-                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
-                  </Tip>{" "}
-                  <span className="text-muted-foreground">({u.version})</span>
-                  {": "}
-                  {t(`base_role_ancestry.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
-                </p>
+                <BaseUsedLine key={u.id} id={u.id} version={u.version} role={t(`base_role_ancestry.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })} />
               ))}
               {TABS.filter((tab) => !refOf(tab)).map((tab) => (
                 <p key={tab} className="text-muted-foreground">

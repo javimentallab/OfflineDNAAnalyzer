@@ -7,7 +7,8 @@ import { Crosshair, FileDown, FileUp, Loader2, Printer, RefreshCw, Search, Spark
 import { save } from "@tauri-apps/plugin-dialog";
 import { api, isUiError, type BaseView } from "@/lib/api";
 import { useApp, type Mode, type Section } from "@/state";
-import { Button, Card, CardContent, Input, Progress } from "@/components/ui";
+import { Button, Card, CardContent, Input, Progress, Tip } from "@/components/ui";
+import { baseTip } from "@/lib/tips";
 import { NoticeBanner, NoticeText } from "@/components/Notice";
 import { BaseCard } from "@/pages/Bases";
 import { AnalysisChanges, UpdatedBasesNote, useUpdatedBases } from "@/components/AnalysisChanges";
@@ -395,6 +396,52 @@ export function Fold({ title, children }: { title: string; children: React.React
       </summary>
       <div className="-mt-3">{children}</div>
     </details>
+  );
+}
+
+/// A tab whose database is not installed: what it would add (when given), "press Analyse
+/// again" and its download card.
+export function NeedBase({ id, adds }: { id: string; adds?: string }) {
+  const { t } = useTranslation();
+  const { bases } = useApp();
+  const base = bases.find((b) => b.source.id === id);
+  return (
+    <>
+      {adds && <p className="text-sm">{adds}</p>}
+      <p className="text-sm">{t("health.tab_needs_base")}</p>
+      {base && <BaseCard b={base} compact />}
+    </>
+  );
+}
+
+/// One database in "What each database adds": its name (its description as tooltip), the
+/// version used and what it did in this section.
+export function BaseUsedLine({ id, version, name, role }: { id: string; version: string; name?: React.ReactNode; role: React.ReactNode }) {
+  const { t } = useTranslation();
+  return (
+    <p>
+      <Tip text={baseTip(t, id)}>
+        <span className="font-medium">{name ?? t(`base_name.${id}`)}</span>
+      </Tip>{" "}
+      <span className="text-muted-foreground">({version})</span>
+      {": "}
+      {role}
+    </p>
+  );
+}
+
+/// Optional databases this section would use and are not installed, with the way to them.
+export function OptionalMissing({ ids }: { ids: string[] }) {
+  const { t } = useTranslation();
+  const { setPage } = useApp();
+  if (ids.length === 0) return null;
+  return (
+    <p className="no-print text-muted-foreground">
+      {t("health.optional_missing", { list: ids.map((id) => t(`base_name.${id}`)).join(", ") })}{" "}
+      <Button variant="link" size="sm" className="h-auto" onClick={() => setPage("bases")}>
+        {t("nav.bases")}
+      </Button>
+    </p>
   );
 }
 

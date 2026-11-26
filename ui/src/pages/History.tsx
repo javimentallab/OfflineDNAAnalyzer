@@ -15,11 +15,10 @@ import { ExternalLink, Globe2 } from "lucide-react";
 import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
-import { baseTip } from "@/lib/tips";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel, useSectionRun } from "@/components/Section";
-import { BaseCard, family } from "@/pages/Bases";
+import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase } from "@/components/Section";
+import { family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
 import { RegionSelect, useReferenceRegion, type RegionChoice } from "@/components/RegionSelect";
@@ -155,7 +154,7 @@ export function isWorldReport(r: HistoryReport | null | undefined): r is History
 
 export default function HistoryPage() {
   const { t } = useTranslation();
-  const { opened, setPage, bases, history: saved, analyse: run, waitingAncestry } = useApp();
+  const { opened, bases, history: saved, analyse: run, waitingAncestry } = useApp();
   const { busy, imputing, error, panelReady } = useSectionRun("history");
   const printing = usePrinting();
   const [query, setQuery] = React.useState("");
@@ -299,7 +298,7 @@ export default function HistoryPage() {
               {(["thousand_genomes", "hgdp", "sgdp"] as const).map((tab) => (
                 <TabsContent key={tab} value={tab} className="space-y-3">
                   {!installed[tab] ? (
-                    <NeedBase id={baseOf[tab]} />
+                    <NeedBase id={baseOf[tab]} adds={addsText(t, baseOf[tab])} />
                   ) : (
                     <>
                       {todayOf(tab).length === 0 && <Empty />}
@@ -310,7 +309,7 @@ export default function HistoryPage() {
               ))}
 
               <TabsContent value="genes" className="space-y-3">
-                {!history.genes_installed ? <NeedBase id="genes_grch37" /> : <PagedList items={genes} render={(g) => <GeneLocCard key={g.symbol} g={g} report={history} />} />}
+                {!history.genes_installed ? <NeedBase id="genes_grch37" adds={addsText(t, "genes_grch37")} /> : <PagedList items={genes} render={(g) => <GeneLocCard key={g.symbol} g={g} report={history} />} />}
               </TabsContent>
             </Tabs>
             {printing && <HistoryPrint r={history} region={region} label={label} />}
@@ -322,23 +321,9 @@ export default function HistoryPage() {
           <Fold title={t("health.bases_title")}>
             <CardContent className="space-y-2 pt-6 text-sm">
               {history.bases_used.map((u) => (
-                <p key={u.id}>
-                  <Tip text={baseTip(t, u.id)}>
-                    <span className="font-medium">{t(`history.base.${u.id}`, { defaultValue: t(`base_name.${u.id}`) })}</span>
-                  </Tip>{" "}
-                  <span className="text-muted-foreground">({u.version})</span>
-                  {": "}
-                  {t(`history.role.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
-                </p>
+                <BaseUsedLine key={u.id} id={u.id} version={u.version} name={t(`history.base.${u.id}`, { defaultValue: t(`base_name.${u.id}`) })} role={t(`history.role.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })} />
               ))}
-              {optionalMissing.length > 0 && (
-                <p className="no-print text-muted-foreground">
-                  {t("health.optional_missing", { list: optionalMissing.map((b) => t(`base_name.${b.source.id}`)).join(", ") })}{" "}
-                  <Button variant="link" size="sm" className="h-auto" onClick={() => setPage("bases")}>
-                    {t("nav.bases")}
-                  </Button>
-                </p>
-              )}
+              <OptionalMissing ids={optionalMissing.map((b) => b.source.id)} />
             </CardContent>
           </Fold>
         </>
@@ -383,17 +368,10 @@ function ReliabilityTabs({
   );
 }
 
-function NeedBase({ id }: { id: string }) {
-  const { t } = useTranslation();
-  const { bases } = useApp();
-  const base = bases.find((b) => b.source.id === id);
-  return (
-    <>
-      <p className="text-sm">{t("history.adds", { what: t(`history.role.${family(id)}`, { defaultValue: t(`base_role.${family(id)}`) }) })}</p>
-      <p className="text-sm">{t("health.tab_needs_base")}</p>
-      {base && <BaseCard b={base} compact />}
-    </>
-  );
+
+/// What a database that is not installed would add here (shown by NeedBase).
+function addsText(t: TFunction, id: string): string {
+  return t("history.adds", { what: t(`history.role.${family(id)}`, { defaultValue: t(`base_role.${family(id)}`) }) });
 }
 
 function Reasons({ reasons, s, region }: { reasons: string[]; s?: HistoryRegionSummary | null; region?: string }) {

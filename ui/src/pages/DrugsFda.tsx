@@ -4,11 +4,9 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import type { FdaFinding, FdaResult } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
-import { useApp } from "@/state";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard, type VariantRow } from "@/components/ResultCard";
-import { Count, Hl, PagedList, firstLevel } from "@/components/Section";
-import { BaseCard } from "@/pages/Bases";
+import { Count, Hl, PagedList, firstLevel, NeedBase } from "@/components/Section";
 
 const RELIABILITY = ["good", "fair", "poor"] as const;
 const FDA_URL = "https://www.fda.gov/medical-devices/precision-medicine/table-pharmacogenetic-associations";
@@ -26,17 +24,6 @@ function cap(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-function NeedFda() {
-  const { t } = useTranslation();
-  const { bases } = useApp();
-  const base = bases.find((b) => b.source.id === "fda_pgx");
-  return (
-    <>
-      <p className="text-sm">{t("health.tab_needs_base")}</p>
-      {base && <BaseCard b={base} compact />}
-    </>
-  );
-}
 
 /// The FDA tab: one row of sub-tabs, Reliable / Doubtful / Unreliable.
 export function FdaTab({ fda, list, followed }: { fda: FdaResult | undefined; list: FdaFinding[]; followed: string | null }) {
@@ -44,7 +31,7 @@ export function FdaTab({ fda, list, followed }: { fda: FdaResult | undefined; li
   return (
     <>
       {!fda?.installed ? (
-        <NeedFda />
+        <NeedBase id="fda_pgx" />
       ) : (
         <Tabs defaultValue={firstLevel((rel) => list.filter((f) => f.reliability === rel).length)}>
           <TabsList className="no-print">

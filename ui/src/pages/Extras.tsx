@@ -16,10 +16,9 @@ import {
 } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
-import { Badge, Button, Card, CardContent, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
-import { baseTip } from "@/lib/tips";
+import { Badge, Button, Card, CardContent, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Fold, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun } from "@/components/Section";
+import { Count, Fold, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
 import { Ideogram, type IdeogramMark } from "@/components/Ideogram";
 import { BaseCard, family } from "@/pages/Bases";
 
@@ -101,7 +100,7 @@ export function Offer({ id, text }: { id: string; text: string }) {
 export default function ExtrasPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const { opened, setPage, bases, extras, analyse: run } = useApp();
+  const { opened, bases, extras, analyse: run } = useApp();
   const { busy, imputing, error, panelReady } = useSectionRun("extras");
   const printing = usePrinting();
   const [query, setQuery] = React.useState("");
@@ -177,25 +176,11 @@ export default function ExtrasPage() {
           <Fold title={t("health.bases_title")}>
             <CardContent className="space-y-2 pt-6 text-sm">
               {extras.bases_used.map((u) => (
-                <p key={u.id}>
-                  <Tip text={baseTip(t, u.id)}>
-                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
-                  </Tip>{" "}
-                  <span className="text-muted-foreground">({u.version})</span>
-                  {": "}
-                  {t(`extras.base_role.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })}
-                </p>
+                <BaseUsedLine key={u.id} id={u.id} version={u.version} role={t(`extras.base_role.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })} />
               ))}
               {extras.bases_used.length === 0 && <p className="text-muted-foreground">{t("extras.no_bases_used")}</p>}
               <p>{t("extras.own_methods")}</p>
-              {optionalMissing.length > 0 && (
-                <p className="no-print text-muted-foreground">
-                  {t("health.optional_missing", { list: optionalMissing.map((b) => t(`base_name.${b.source.id}`)).join(", ") })}{" "}
-                  <Button variant="link" size="sm" className="h-auto" onClick={() => setPage("bases")}>
-                    {t("nav.bases")}
-                  </Button>
-                </p>
-              )}
+              <OptionalMissing ids={optionalMissing.map((b) => b.source.id)} />
             </CardContent>
           </Fold>
         </>

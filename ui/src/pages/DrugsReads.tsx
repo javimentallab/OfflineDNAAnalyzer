@@ -3,11 +3,9 @@
 import { useTranslation } from "react-i18next";
 import type { GeneCall, HlaDetail, SeqPgx } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
-import { useApp } from "@/state";
 import { Badge, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard, type VariantRow } from "@/components/ResultCard";
-import { Count, Hl, PagedList } from "@/components/Section";
-import { BaseCard } from "@/pages/Bases";
+import { Count, Hl, PagedList, NeedBase } from "@/components/Section";
 import { ShortNote } from "@/components/ShortNote";
 
 const RELIABILITY = ["good", "fair", "poor"] as const;
@@ -34,17 +32,6 @@ export function hlaPhenotypeText(c: GeneCall, t: (k: string, o?: Record<string, 
     .join(" · ");
 }
 
-function NeedBase() {
-  const { t } = useTranslation();
-  const { bases } = useApp();
-  const base = bases.find((b) => b.source.id === "imgt_hla");
-  return (
-    <>
-      <p className="text-sm">{t("health.tab_needs_base")}</p>
-      {base && <BaseCard b={base} compact />}
-    </>
-  );
-}
 
 /// The warning of the HLA tab and of its printed part.
 function ExperimentalNotice() {
@@ -119,7 +106,7 @@ export function HlaTab({ reads, list, followed, calls }: { reads: SeqPgx | undef
   const { t } = useTranslation();
   const body = () => {
     if (!reads) return <p className="text-sm">{t("drugs.hla_needs_reads")}</p>;
-    if (reads.hla_base_missing) return <NeedBase />;
+    if (reads.hla_base_missing) return <NeedBase id="imgt_hla" />;
     if (reads.hla.length === 0) return <p className="text-sm">{t("drugs.hla_not_read")}</p>;
     return (
       <Tabs defaultValue="poor">

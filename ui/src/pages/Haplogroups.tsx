@@ -13,9 +13,8 @@ import type { HaploBranch, HaploMarker, HaploReport, HaploTree, HaploYMarker, Re
 import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, CardContent, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
-import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
@@ -69,7 +68,7 @@ function markerMatches(q: string, m: HaploMarker): boolean {
 
 export default function HaplogroupsPage() {
   const { t } = useTranslation();
-  const { opened, setPage, bases, haplogroups: report, analyse: run } = useApp();
+  const { opened, bases, haplogroups: report, analyse: run } = useApp();
   const { busy, error } = useSectionRun("haplogroups");
   const printing = usePrinting();
   const [query, setQuery] = React.useState("");
@@ -217,28 +216,14 @@ export default function HaplogroupsPage() {
           <Fold title={t("health.bases_title")}>
             <CardContent className="space-y-2 pt-6 text-sm">
               {report.bases_used.map((u) => (
-                <p key={u.id}>
-                  <Tip text={baseTip(t, u.id)}>
-                    <span className="font-medium">{t(`base_name.${u.id}`)}</span>
-                  </Tip>{" "}
-                  <span className="text-muted-foreground">({u.version})</span>
-                  {": "}
-                  {t(`base_role_haplo.${u.id}`, { defaultValue: t(`base_role.${u.id}`, { defaultValue: "" }) })}
-                </p>
+                <BaseUsedLine key={u.id} id={u.id} version={u.version} role={t(`base_role_haplo.${u.id}`, { defaultValue: t(`base_role.${u.id}`, { defaultValue: "" }) })} />
               ))}
               <p>
                 <span className="font-medium">{t("haplo.origins_table")}</span>
                 {": "}
                 {t("base_role_haplo.origins")}
               </p>
-              {optionalMissing.length > 0 && (
-                <p className="no-print text-muted-foreground">
-                  {t("health.optional_missing", { list: optionalMissing.map((b) => t(`base_name.${b.source.id}`)).join(", ") })}{" "}
-                  <Button variant="link" size="sm" className="h-auto" onClick={() => setPage("bases")}>
-                    {t("nav.bases")}
-                  </Button>
-                </p>
-              )}
+              <OptionalMissing ids={optionalMissing.map((b) => b.source.id)} />
             </CardContent>
           </Fold>
         </>
