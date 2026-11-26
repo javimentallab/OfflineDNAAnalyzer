@@ -256,6 +256,8 @@ export default function HealthPage() {
                   </TabsTrigger>
                 </TabsList>
                 <TabsContent value="classic" className="space-y-3">
+                  {health.listing === "variants_only" && <p className="rounded-lg border border-amber-500/50 bg-amber-500/10 p-3 text-sm">{t("health.listing_variants_only")}</p>}
+                  {(health.listing === "whole_genome" || health.listing === "reference_blocks") && <p className="text-sm text-muted-foreground">{t("health.listing_absent_reference")}</p>}
                   {classic.map((c) => (
                     <ClassicCard key={c.id} c={c} />
                   ))}

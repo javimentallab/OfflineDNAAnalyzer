@@ -117,7 +117,9 @@ fn read_panel(g: &Genome, lift: Option<&dna_db::liftover::Liftover>) -> Reading 
     let mut copies = [None; 5];
     let mut imputed = false;
     for (i, s) in PANEL.iter().enumerate() {
-        let loc = Location { rsid: Some(s.rs.to_string()), chrom, pos: s.pos, reference: Some(s.reference) };
+        // The reference base is the same in GRCh37 and GRCh38 at these five positions (ClinVar of
+        // both builds and the phase 3 of 1000 Genomes, checked on 26-nov-2026).
+        let loc = Location { rsid: Some(s.rs.to_string()), chrom, pos: s.pos, reference: Some(s.reference), reference_here: Some(s.reference) };
         let alts: HashSet<u8> = HashSet::from([s.alt]);
         if let Some((bases, imp)) = read_location_flag(g, &loc, lift, &alts) {
             copies[i] = Some(bases.iter().filter(|b| **b == s.alt).count() as u8);

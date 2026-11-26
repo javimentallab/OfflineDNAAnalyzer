@@ -60,7 +60,9 @@ const F2: Snp = Snp { rs: "rs28933390", pos: 165829781, reference: b'C', alt: b'
 
 /// Copies of the alternative allele, and whether it was deduced by imputation.
 fn read(g: &Genome, lift: Option<&dna_db::liftover::Liftover>, s: &Snp) -> Option<(u8, bool)> {
-    let loc = Location { rsid: Some(s.rs.to_string()), chrom: Chrom::autosome(3), pos: s.pos, reference: Some(s.reference) };
+    // The reference base is the same in GRCh37 and GRCh38 at these four positions (ClinVar of
+    // both builds, checked on 26-nov-2026).
+    let loc = Location { rsid: Some(s.rs.to_string()), chrom: Chrom::autosome(3), pos: s.pos, reference: Some(s.reference), reference_here: Some(s.reference) };
     let (bases, imputed) = read_location_flag(g, &loc, lift, &HashSet::from([s.alt]))?;
     Some((bases.iter().filter(|b| **b == s.alt).count() as u8, imputed))
 }

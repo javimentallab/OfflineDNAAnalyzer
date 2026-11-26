@@ -172,6 +172,8 @@ export default function DrugsPage() {
       {drugs && (
         <>
           <SearchBox value={query} onChange={setQuery} placeholder={t("drugs.search")} />
+          {drugs.listing === "variants_only" && <p className="rounded-lg border border-amber-500/50 bg-amber-500/10 p-3 text-sm">{t("drugs.listing_variants_only")}</p>}
+          {(drugs.listing === "whole_genome" || drugs.listing === "reference_blocks") && <p className="text-sm text-muted-foreground">{t("drugs.listing_absent_reference")}</p>}
           <FollowBanner gene={followed} onStop={() => setFollowed(null)} />
           <FollowContext.Provider value={followApi}>
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">

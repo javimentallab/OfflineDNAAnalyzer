@@ -15,6 +15,8 @@ pub struct DrugsReport {
     pub clinvar_version: String,
     pub matched_by_rsid: bool,
     pub chip: bool,
+    /// What a position the file does not list means (see HealthReport::listing).
+    pub listing: dna_core::Listing,
     /// ClinVar entries classified as drug response that your file carries.
     pub findings: Vec<Finding>,
     /// Drug-response positions in ClinVar, and how many your file reads.
@@ -70,6 +72,7 @@ pub fn analyse_drugs_reads(g: &Genome, store: &Store, lang: &str, alignment: Opt
         clinvar_version: store.installed(id).map(|i| i.version).unwrap_or_default(),
         matched_by_rsid: g.build != db_build,
         chip: g.format.is_chip(),
+        listing: g.listing,
         findings,
         drug_total,
         genes,

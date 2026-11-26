@@ -141,12 +141,13 @@ fn lines<'a>(g: &'a Genome, m: &Marker) -> Vec<(&'a Variant, bool)> {
     out
 }
 
-/// Nothing at all at the position of a VCF of known build that lists only the differences
-/// (`Genome::sparse`): the reference is assumed, as the rest of the program does. Not in a
-/// VCF made from a chip, which lists the reference positions too.
+/// Nothing at all at the position of a gVCF block or of a whole genome that lists only the
+/// differences (`Genome::absent_is_reference`): the reference is assumed, as the rest of the
+/// program does. Not in a VCF made from a chip, which lists the reference positions too, nor
+/// in a VCF of differences that may not be a whole genome (an exome).
 fn assumed_reference(g: &Genome, m: &Marker) -> bool {
     let chrom = Chrom::autosome(CHROM).expect("chromosome 9");
-    g.sparse && g.by_rsid(m.rsid).is_none() && position(g, m).is_some_and(|p| g.at(chrom, p).is_empty())
+    g.by_rsid(m.rsid).is_none() && position(g, m).is_some_and(|p| g.absent_is_reference(chrom, p))
 }
 
 /// Copies of the O deletion.

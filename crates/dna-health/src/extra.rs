@@ -327,11 +327,16 @@ pub fn predictions(
             if v.imputed.is_some() {
                 reasons.push(Reason::Imputed);
             }
+            // Sequencing in a gene with a pseudogene, as in the ClinVar findings.
+            let pseudogene = !chip && crate::findings::has_pseudogene(&gene_list);
+            if pseudogene {
+                reasons.push(Reason::Pseudogene);
+            }
             // Decided by the author (25-nov): AlphaMissense keeps only what it classes as "likely
             // pathogenic", taken as Con dudas, and lowered by the reading as ClinVar is; CADD has
             // no classes of its own, so no level.
             let reliability = match source {
-                Predictor::AlphaMissense if (chip && rare) || v.imputed.is_some() => Some(Reliability::Poor),
+                Predictor::AlphaMissense if (chip && rare) || v.imputed.is_some() || pseudogene => Some(Reliability::Poor),
                 Predictor::AlphaMissense => Some(Reliability::Fair),
                 Predictor::Cadd => None,
             };

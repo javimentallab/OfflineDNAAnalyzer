@@ -296,9 +296,29 @@ fn unfit_alleles_are_not_read() {
     assert!(missing.contains(&"earwax_abcc11"));
 }
 
+/// A VCF of the differences of a whole genome: a position not listed is the reference. The
+/// genome has some variant near every position of the traits, as a real one has.
 #[test]
 fn sparse_vcf_absent_means_reference() {
-    let g = Genome::from_variants(Format::Vcf, Build::GRCh37, Sex::Unknown, vec![v(12913832, 15, 28365618, "GG")]);
+    let mut vs = vec![v(12913832, 15, 28365618, "GG")];
+    let mut sites: Vec<(u8, u32)> = table::TRAITS.iter().map(|t| (t.snp.chrom, t.snp.pos37)).collect();
+    sites.extend(SITES.iter().map(|s| (s.chrom, s.pos37)));
+    for (n, (chrom, pos)) in sites.into_iter().enumerate() {
+        if let Some(c) = Chrom::autosome(chrom) {
+            for p in [pos - 3_000, pos + 3_000] {
+                vs.push(Variant { chrom: c, pos: p, rsid: Some(900_000_000 + n as u32 * 2 + u32::from(p > pos)), reference: Some("A".into()), genotype: Genotype::Diploid(al('A'), al('G')), imputed: None });
+            }
+        }
+    }
+    let mut g = Genome::from_variants(Format::Vcf, Build::GRCh37, Sex::Unknown, vs);
+    // Nothing says it is a whole genome: what it does not list is not tested.
+    assert_eq!(g.listing, dna_core::Listing::VariantsOnly);
+    let (r, missing) = table::analyse(&g);
+    assert!(r.iter().all(|t| t.id != "lactase_lct"));
+    assert!(missing.contains(&"lactase_lct"));
+    assert!(hirisplex::analyse(&g).skin.is_none());
+    // Known to be a whole genome (millions of variants in a real file).
+    g.listing = dna_core::Listing::WholeGenome;
     let (r, _) = table::analyse(&g);
     let lct = r.iter().find(|t| t.id == "lactase_lct").unwrap();
     assert!(lct.assumed_reference);
