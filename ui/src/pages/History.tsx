@@ -12,14 +12,14 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink, Globe2 } from "lucide-react";
-import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Reliability } from "@/lib/api";
+import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Level } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { capitaliseLocale, formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
-import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase, ReliabilityTabs } from "@/components/Section";
-import { printSection, printSub } from "@/components/PrintRows";
+import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard, levelKey } from "@/components/ResultCard";
+import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase, LevelTabs, ReliabilityTabs } from "@/components/Section";
+import { PrintLevels, printSection, printSub } from "@/components/PrintRows";
 import { family } from "@/lib/tips";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
@@ -139,9 +139,10 @@ function summaryOf(v: HistoryVariant, region: string): HistoryRegionSummary | nu
   return v.aadr?.regions.find((r) => r.region === region) ?? null;
 }
 
-/// Reliability of the AADR curve of the chosen region.
-function aadrReliability(v: HistoryVariant, region: string): Reliability {
-  return summaryOf(v, region)?.reliability ?? "poor";
+/// Reliability of the AADR curve of the chosen region; none without data of the region (no
+/// data, no level).
+function aadrReliability(v: HistoryVariant, region: string): Level {
+  return summaryOf(v, region)?.reliability ?? null;
 }
 
 /// The report has the layout of this page (older saved reports were centred on the peninsula).
@@ -267,14 +268,12 @@ export default function HistoryPage() {
 
               <TabsContent value="aadr" className="space-y-3">
                 <FirstRule variants={withAadr} region={region} />
-                <ReliabilityTabs
+                <LevelTabs
+                  levels={withAadr.map((v) => aadrReliability(v, region))}
                   followed={!!followed}
-                  count={(r) => withAadr.filter((v) => aadrReliability(v, region) === r).length}
                   tip={(r) => t(`tip.rel.history_aadr.${r}`)}
                   render={(r) => (
-                    <>
-                      <PagedList items={withAadr.filter((v) => aadrReliability(v, region) === r)} render={(v) => <AadrCard key={v.id} v={v} report={history} region={region} onGlobe={showOnGlobe} />} />
-                    </>
+                    <PagedList items={withAadr.filter((v) => levelKey(aadrReliability(v, region)) === r)} render={(v) => <AadrCard key={v.id} v={v} report={history} region={region} onGlobe={showOnGlobe} />} />
                   )}
                 />
               </TabsContent>
@@ -436,7 +435,7 @@ function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: H
       genes={[v.gene]}
       badges={
         <>
-          <ReliabilityBadge r={s?.reliability ?? "poor"} />
+          {s && <ReliabilityBadge r={s.reliability} />}
           <Badge variant="outline">{t(`history.category.${v.category}`)}</Badge>
           {v.imputed && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
           {v.untranslated && <Badge variant="outline">{t("condition.english")}</Badge>}
@@ -1085,10 +1084,13 @@ function HistoryPrint({ r, region, label }: { r: HistoryReport; region: string; 
           `${t("base_tab.aadr_history")} ${t("history.print_region", { region: regionName(region, t) })}`,
           <>
             <FirstRule variants={withAadr} region={region} />
-            {RELIABILITY_LEVELS.map((rel) => {
-              const l = withAadr.filter((v) => aadrReliability(v, region) === rel);
-              return <React.Fragment key={rel}>{printSub(t(`reliability.${rel}`), l.length, l.map((v) => <AadrCard key={v.id} v={v} report={r} region={region} onGlobe={() => {}} />))}</React.Fragment>;
-            })}
+            <PrintLevels levels={withAadr.map((v) => aadrReliability(v, region))}>
+              {(rel) =>
+                withAadr
+                  .filter((v) => levelKey(aadrReliability(v, region)) === rel)
+                  .map((v) => <AadrCard key={v.id} v={v} report={r} region={region} onGlobe={() => {}} />)
+              }
+            </PrintLevels>
           </>,
         )}
         {printSection(

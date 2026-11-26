@@ -1418,6 +1418,7 @@
     },
     "aadr_quality": "Genome quality according to the AADR: “PASS” good, “Questionable” doubtful, “CRITICAL” serious.",
     "ancient_approximate": "Simplified model with few sources: the shares are approximate.",
+    "ancient_source_approx": "A few genomes from a small area stand here for many more people: this share is approximate.",
     "archaic_approximate": "Estimate from Sprime's stretches: mostly useful to compare populations.",
     "haplo_approximate": "Their haplogroup could only be placed roughly in the tree.",
     "repeats_range": {
@@ -1602,7 +1603,8 @@
       "history_aadr": {
         "good": "Curve built on 100 people or more and 4 eras or more, with your genotype read.",
         "fair": "Curve built on 30 people or more, or your genotype was deduced by imputation.",
-        "poor": "Few or no people with data: the curve may change a lot."
+        "poor": "Few people with data: the curve may change a lot.",
+        "none": "No ancient genomes of this region for this variant: no level."
       },
       "history_studies": {
         "good": "Several studies agree on where and when the allele appeared and how it spread.",
@@ -3771,6 +3773,7 @@
     "rank": "Rank",
     "share": "Share",
     "approximate": "Approximate",
+    "source_approx": "Approximate source",
     "component": {
       "whg": "western hunter-gatherers",
       "anatolia_n": "Anatolian farmers",
@@ -3874,7 +3877,7 @@
       "model_few_snps": "Few positions in common with the groups of the model.",
       "missing_sources": "One of the sources is missing from the installed version of the AADR.",
       "too_few_snps": "Your file has too few positions in common with the groups of the model.",
-      "doubtful_source": "One of its sources, the Indigenous Caribbeans, is marked \"doubtful\": a few dozen genomes from some islands that stand here for all the Indigenous people of the Americas.",
+      "doubtful_source": "One of its sources, the Indigenous Caribbeans, is approximate: a few dozen genomes from some islands that stand here for all the Indigenous people of the Americas.",
       "no_indigenous": "This model only makes sense with Indigenous American ancestry (at least 5 % from the Indigenous source): its European and African sources explain almost anyone, so its fitting means nothing.",
       "no_model_fits": "No mixture among those tried fits your DNA (p < 0.01): the closest one is shown, only as a guide. Part of your ancestors probably comes from groups that are not among those tried or from later times.",
       "no_mixture_fits": "No mixture of several groups, with at least 5 % of each, fits your DNA: the simplest model that does fit is shown.",

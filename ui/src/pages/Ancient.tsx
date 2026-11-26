@@ -650,7 +650,12 @@ function ModelCard({ m, compact = false }: { m: ShownModel; compact?: boolean })
                       {capitaliseLocale(t(`ancient.component.${p.key}`))}: {p.dropped ? t("ancient.dropped") : pct(p.share)}
                       {!p.dropped && p.se !== null && p.se > 0 && ` ± ${formatPercent(p.se, lng, 1)}`}
                     </span>
-                    {m.doubtful?.includes(p.key) && !p.dropped && <ReliabilityBadge r="fair" />}
+                    {/* The program's own list (models::DOUBTFUL), not a level given by a database. */}
+                    {m.doubtful?.includes(p.key) && !p.dropped && (
+                      <Badge variant="outline" tip={t("tip.ancient_source_approx")}>
+                        {t("ancient.source_approx")}
+                      </Badge>
+                    )}
                     {!compact && (
                       <>
                         {" — "}

@@ -1418,6 +1418,7 @@
     },
     "aadr_quality": "Calidad del genoma según la AADR: «PASS», buena; «Questionable», dudosa; «CRITICAL», grave.",
     "ancient_approximate": "Modelo simplificado con pocas fuentes: las proporciones son aproximadas.",
+    "ancient_source_approx": "Unos pocos genomas de una zona pequeña representan aquí a mucha más gente: esta parte es aproximada.",
     "archaic_approximate": "Estimación con los tramos de Sprime: sirve sobre todo para comparar poblaciones.",
     "haplo_approximate": "Su haplogrupo solo se ha podido situar aproximadamente en el árbol.",
     "repeats_range": {
@@ -1602,7 +1603,8 @@
       "history_aadr": {
         "good": "Curva con 100 personas o más y 4 épocas o más, con tu genotipo leído.",
         "fair": "Curva con 30 personas o más, o tu genotipo se ha deducido por imputación.",
-        "poor": "Pocas personas con datos, o ninguna: la curva puede cambiar mucho."
+        "poor": "Pocas personas con datos: la curva puede cambiar mucho.",
+        "none": "No hay genomas antiguos de esta región para esta variante: no lleva nivel."
       },
       "history_studies": {
         "good": "Varios estudios coinciden en dónde y cuándo apareció el alelo y cómo se extendió.",
@@ -3771,6 +3773,7 @@
     "rank": "Puesto",
     "share": "Proporción",
     "approximate": "Aproximado",
+    "source_approx": "Fuente aproximada",
     "component": {
       "whg": "cazadores-recolectores occidentales",
       "anatolia_n": "agricultores de Anatolia",
@@ -3874,7 +3877,7 @@
       "model_few_snps": "Pocas posiciones en común con los grupos del modelo.",
       "missing_sources": "Falta alguna de las fuentes en la versión instalada de la AADR.",
       "too_few_snps": "Tu fichero comparte demasiado pocas posiciones con los grupos del modelo.",
-      "doubtful_source": "Una de sus fuentes, los indígenas del Caribe, está marcada «con dudas»: son pocas decenas de genomas de unas islas que aquí representan a todos los indígenas de América.",
+      "doubtful_source": "Una de sus fuentes, los indígenas del Caribe, es aproximada: son pocas decenas de genomas de unas islas que aquí representan a todos los indígenas de América.",
       "no_indigenous": "Este modelo solo tiene sentido con ascendencia indígena de América (al menos un 5 % de la fuente indígena): sus fuentes europea y africana explican a casi cualquiera, así que el que encaje no significa nada.",
       "no_model_fits": "Ninguna mezcla de las que se prueban encaja con tu ADN (p < 0,01): se muestra la que más se acerca, solo como orientación. Seguramente parte de tus antepasados viene de grupos que no están entre los que se prueban o de épocas posteriores.",
       "no_mixture_fits": "Ninguna mezcla de varios grupos, con al menos un 5 % de cada uno, encaja con tu ADN: se muestra el modelo más sencillo que sí encaja.",
