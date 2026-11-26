@@ -962,7 +962,7 @@
     },
     "reliability": {
       "title": "Fiable, con dudas, poco fiable, sin clasificar",
-      "body": "Cada resultado lleva el grado que le da su propia base de datos, traducido a Fiable, Con dudas o Poco fiable: por ejemplo, las estrellas de ClinVar o las clases de ClinGen. Si la base no clasifica sus resultados, salen como «Sin clasificar». En algunos apartados (Ascendencia, Riesgo poligénico…) el baremo es el del apartado, y se explica al pasar el ratón por cada nivel.\n\nSi tu fichero no lee bien una variante (una variante rara leída por un chip, un dato deducido…), el nivel baja y la tarjeta lo avisa. Poco fiable se enseña para no ocultar nada: no te fíes de ello sin una prueba clínica.",
+      "body": "Cada resultado lleva el grado que le da su propia base de datos, traducido a Fiable, Con dudas o Poco fiable: por ejemplo, las estrellas de ClinVar o las clases de ClinGen. Si la base no clasifica sus resultados, salen como «Sin clasificar». En algunos apartados (Ascendencia, Riesgo poligénico…) el baremo es el del apartado, y se explica al pasar el ratón por cada nivel. Lo que mide el propio programa con personas reales no es un nivel: va aparte, como «Aciertos medidos».\n\nSi tu fichero no lee bien una variante (una variante rara leída por un chip, un dato deducido…), el nivel baja y la tarjeta lo avisa. Poco fiable se enseña para no ocultar nada: no te fíes de ello sin una prueba clínica.",
       "example": "Las etiquetas verde, ámbar, roja y gris, las pestañas con esos nombres y el aviso ámbar de las tarjetas cuyo nivel baja."
     },
     "chip_limits": {
@@ -997,7 +997,7 @@
     },
     "star_alleles": {
       "title": "Alelos estrella y diplotipo",
-      "body": "En los genes de los fármacos, cada versión conocida del gen tiene un nombre con un asterisco: *1, *2, *17… La *1 suele ser la normal. Cada versión se define por una o varias variantes concretas.\n\nComo tienes dos copias de cada gen, tienes dos versiones: esa pareja es tu diplotipo. Un chip lee solo algunas de las posiciones que definen las versiones; si falta alguna, el diplotipo puede no ser exacto.",
+      "body": "En los genes de los fármacos, cada versión conocida del gen tiene un nombre con un asterisco: *1, *2, *17… La *1 suele ser la normal. Cada versión se define por una o varias variantes concretas.\n\nComo tienes dos copias de cada gen, tienes dos versiones: esa pareja es tu diplotipo. Un chip lee solo algunas de las posiciones que definen las versiones; si falta alguna, el diplotipo puede no ser exacto.\n\nEl nivel de cada gen es el que da CPIC a la evidencia de la función de tus alelos (la más baja): definitiva o fuerte, Fiable; moderada, Con dudas; limitada, insuficiente o ninguna, Poco fiable. Un alelo que CPIC no gradúa (el de referencia de algunos genes, como CYP2C9 o DPYD) no cuenta, y manda el otro; si no gradúa ninguno de los dos (CYP2C9 *1/*1, o cualquiera de UGT1A1 y CYP3A5), el gen va sin nivel. Si tu fichero no lee bien el gen, el nivel baja y se avisa.",
       "example": "«Diplotipo *1/*2» en una tarjeta de CYP2C9: una copia normal y otra de función disminuida."
     },
     "metabolizer": {
@@ -1085,9 +1085,14 @@
       "body": "A partir de unos pocos huesos de neandertales y denisovanos, el Instituto Max Planck de Leipzig ha leído su genoma completo muchas veces. La neandertal Vindija 33.19 (Croacia, de unos 50.000 años) pertenece al grupo más cercano al que se mezcló con nuestros antepasados; la niña Denisova 3 (Siberia) es casi todo lo que sabemos de los denisovanos: un hueso de un dedo y unos pocos dientes.\n\nComparar tus alelos arcaicos con estos genomas confirma de dónde viene un tramo. Un tramo que no coincide bien con ninguno puede venir de otro grupo arcaico que no se ha secuenciado.\n\nNo todas las versiones arcaicas son perjudiciales ni útiles: la mayoría no tienen un efecto visible. Algunas estudiadas cambian el riesgo de COVID-19 grave o de diabetes de tipo 2, la sensibilidad al dolor o el color de la piel, y están en la pestaña «Variantes estudiadas» con sus referencias.",
       "example": "La pestaña Vindija 33.19: «Vindija 33.19 lleva 5 de tus 5 alelos arcaicos de esta región»."
     },
+    "measured_accuracy": {
+      "title": "Aciertos medidos",
+      "body": "El nivel de un resultado (Fiable, Con dudas, Poco fiable) sale siempre de su fuente: de la clasificación de la base de datos o, en un modelo de predicción, de la probabilidad que da el propio modelo. El programa no se lo inventa.\n\nLos aciertos medidos son otra cosa: cuántas veces acertó el programa con personas reales de las que se sabe la verdad. Para los ojos y el pelo se midió con personas del Personal Genome Project de Harvard que tienen un chip de 23andMe y dicen su color en una encuesta. Así se ve lo que el nivel no dice: HIrisPlex-S da como Fiables, azules o marrones, unos ojos que son verdes o avellana, y en el pelo acierta más o menos lo mismo con cualquier nivel.\n\nCuando el nivel y los aciertos medidos no cuadran, los aciertos medidos dicen cómo le fue al modelo con personas como las del estudio: pocas y casi todas de origen europeo.",
+      "example": "El recuadro «Aciertos medidos» de las tarjetas «Color de ojos» y «Color de pelo» de Rasgos."
+    },
     "trait_models": {
       "title": "Modelos de predicción: probabilidades y AUC",
-      "body": "Para rasgos como el color de ojos, los investigadores ajustan un modelo con miles de personas de las que conocen el ADN y el color. El modelo da, para cada genotipo, una probabilidad de cada color (por ejemplo, 80 % marrón, 15 % intermedio y 5 % azul); el color previsto es el más probable. En el pelo y la piel, los autores dan además una guía de lectura que mira el tono o la segunda categoría: «castaño o castaño oscuro», «pálida, tirando a más oscura».\n\nLa exactitud se mide con el AUC: 1 es acertar siempre y 0,5 es lo mismo que echarlo a cara o cruz. HIrisPlex-S distingue muy bien los ojos azules y los marrones (0,94 y 0,95), el pelo pelirrojo (0,92) y las pieles oscuras (0,87 y 0,97), y peor los ojos intermedios y las pieles claras (de 0,72 a 0,74).\n\nEn el programa, una predicción es fiable si el color previsto pasa del 70 %, el modelo acierta bien esa categoría (AUC de 0,85 o más) y todas sus variantes se han leído en tu fichero, sin deducir ninguna.",
+      "body": "Para rasgos como el color de ojos, los investigadores ajustan un modelo con miles de personas de las que conocen el ADN y el color. El modelo da, para cada genotipo, una probabilidad de cada color (por ejemplo, 80 % marrón, 15 % intermedio y 5 % azul); el color previsto es el más probable. En el pelo y la piel, los autores dan además una guía de lectura que mira el tono o la segunda categoría: «castaño o castaño oscuro», «pálida, tirando a más oscura».\n\nLa exactitud se mide con el AUC: 1 es acertar siempre y 0,5 es lo mismo que echarlo a cara o cruz. HIrisPlex-S distingue muy bien los ojos azules y los marrones (0,94 y 0,95), el pelo pelirrojo (0,92) y las pieles oscuras (0,87 y 0,97), y peor los ojos intermedios y las pieles claras (de 0,72 a 0,74).\n\nEn el programa, el nivel de cada predicción es la probabilidad que da el propio modelo al color previsto: Fiable desde el 70 %, Con dudas del 50 al 70 % y Poco fiable por debajo. El AUC y lo deducido se dicen en la tarjeta, pero no cambian el nivel. Lo que se midió con personas reales va aparte, en «Aciertos medidos».",
       "example": "La tarjeta «Color de ojos» de la pestaña HIrisPlex-S, con una barra por color."
     },
     "gwas": {
@@ -1551,7 +1556,8 @@
       "clinpgx": {
         "good": "Niveles 1A y 1B: lo que recogen las guías o está muy estudiado.",
         "fair": "Niveles 2A y 2B, o 1A y 1B con una lectura dudosa del gen.",
-        "poor": "Niveles 3 y 4, lecturas que piden una prueba clínica o lo deducido."
+        "poor": "Niveles 3 y 4, lecturas que piden una prueba clínica o lo deducido.",
+        "none": "Anotaciones sin uno de los niveles de ClinPGx (de 1A a 4): ClinPGx no las clasifica."
       },
       "polygenic": {
         "good": "Tu fichero lee bien la puntuación y se desarrolló con personas de tu ascendencia.",
@@ -1878,6 +1884,10 @@
     "cpic_genes": "Genes de CPIC en tu fichero",
     "no_recommendation_for_result": "sin recomendación de CPIC para este resultado",
     "how_read": "cómo se ha leído",
+    "allele_evidence": "evidencia de CPIC: {{level}}",
+    "gene_level": "Nivel de este gen: {{level}} (la fuerza de la evidencia con la que CPIC da su función a tus alelos, la más baja de los que gradúa).",
+    "gene_level_none": "Este gen no tiene nivel: CPIC no gradúa la evidencia de la función de ninguno de tus dos alelos.",
+    "gene_level_neutral": "CPIC no gradúa {{alleles}}; el nivel es el del otro alelo.",
     "alternatives": "Si las dos variantes estuvieran en la misma copia del gen, el resultado sería: {{list}}.",
     "reference_allele": "Referencia",
     "strength_tag": "Recomendación {{strength}}",
@@ -1993,6 +2003,14 @@
     "normal risk of aminoglycoside-induced hearing loss": "Riesgo normal de sordera por aminoglucósidos",
     "increased risk of aminoglycoside-induced hearing loss": "Riesgo aumentado de sordera por aminoglucósidos",
     "uncertain risk of aminoglycoside-induced hearing loss": "Riesgo incierto de sordera por aminoglucósidos"
+  },
+  "cpic_evidence": {
+    "definitive": "definitiva",
+    "strong": "fuerte",
+    "moderate": "moderada",
+    "limited": "limitada",
+    "inadequate": "insuficiente",
+    "no_evidence": "ninguna"
   },
   "allele_function": {
     "Normal function": "Función normal",
@@ -2714,7 +2732,7 @@
       "title": "Color de ojos",
       "conclusion": {
         "blue": "Según tu ADN, lo más probable son unos ojos azules.",
-        "intermediate": "Según tu ADN, lo más probable son unos ojos intermedios (verdes, avellana o grises).",
+        "intermediate": "Según tu ADN, lo más probable son unos ojos intermedios (verdes o avellana).",
         "brown": "Según tu ADN, lo más probable son unos ojos marrones."
       },
       "guide": "Lectura: el color más probable, como indican los autores.",
@@ -2782,6 +2800,19 @@
     "hirisplex_source": "Parámetros: los de la página web de HIrisPlex-S (hirisplex.erasmusmc.nl), reconstruidos a partir de sus resultados, publicados por Maróti Z. y otros, Sci Rep 2026 (CC BY 4.0). Con ellos, el programa da lo mismo que la web en 93 genomas de 1000 Genomes. Solo es provisional el coeficiente de Y152OCH (rs201326893) en el color de pelo.",
     "predicted": "Previsto: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
+    "measured": {
+      "title": "Aciertos medidos",
+      "tip": "No es el nivel. El nivel (Fiable, Con dudas, Poco fiable) sale de la probabilidad que da el propio modelo; esto es cuántas veces acertó el modelo con personas reales que dicen su color.",
+      "at_level": "Con el nivel «{{level}}»: {{parts}}.",
+      "all_levels": "Con todos los niveles: {{parts}}.",
+      "none": "nadie tuvo este nivel",
+      "group": {
+        "eye_blue_brown": "con ojos azules o marrones, acertó {{ok}} de {{n}}",
+        "eye_green_hazel": "con ojos verdes o avellana, {{ok}} de {{n}}",
+        "hair_all": "acertó {{ok}} de {{n}}, unas {{tenths}} de cada 10"
+      },
+      "source": "Medido el {{date}} con los chips ({{chips}}) de {{people}} personas del Personal Genome Project de Harvard y el color que dice cada una en su encuesta; {{counted}} dan un color que se puede comparar. Más en Nociones básicas, «Aciertos medidos»."
+    },
     "provisional_badge": "Coeficiente provisional",
     "reason": {
       "very_low_probability": "La probabilidad del color previsto no llega al 50 %: el modelo no se decide entre varias categorías.",

@@ -79,7 +79,10 @@ pub(crate) fn call(g: &Genome, lift: Option<&dna_db::liftover::Liftover>) -> Gen
         phenotype: None,
         activity_score: None,
         consultation: None,
-        reliability: Reliability::Poor,
+        // CPIC no tiene tabla de alelos de BCHE ni, por tanto, fuerza de evidencia: sin nivel.
+        reliability: None,
+        source_level: None,
+        reading: Reliability::Poor,
         notes: vec![CallNote::OwnPanel],
         positions_read,
         positions_total: snps.len() as u32,
@@ -125,7 +128,7 @@ pub(crate) fn call(g: &Genome, lift: Option<&dna_db::liftover::Liftover>) -> Gen
         "U" => "Normal function",
         _ => "Decreased function",
     };
-    gene.alleles = copy_names.iter().map(|n| CalledAllele { name: n.clone(), function: function(n).to_string(), activity: None, also: vec![] }).collect();
+    gene.alleles = copy_names.iter().map(|n| CalledAllele { name: n.clone(), function: function(n).to_string(), activity: None, also: vec![], evidence: None }).collect();
     gene.diplotype = Some(copy_names.join("/"));
     let phenotype = match severe {
         0 => "Normal Metabolizer",
@@ -133,17 +136,17 @@ pub(crate) fn call(g: &Genome, lift: Option<&dna_db::liftover::Liftover>) -> Gen
         _ => "Poor Metabolizer",
     };
     gene.phenotype = Some(phenotype.to_string());
-    // The atypical variant carries the evidence; a fluoride variant alone has less.
-    let mut reliability = if severe > 0 && a == 0 { Reliability::Fair } else { Reliability::Good };
-    // The fluoride variants not read: you could carry one without knowing.
+    // Lo que vale la lectura (no la evidencia de cada variante, que no clasifica ninguna base):
+    // sin las variantes del fluoruro podrías llevar una sin saberlo; lo deducido, poco.
+    let mut reading = Reliability::Good;
     if reads[1].is_none() || reads[2].is_none() {
         gene.notes.push(CallNote::MissingPositions);
-        reliability = Reliability::Fair;
+        reading = Reliability::Fair;
     }
     if reads.iter().flatten().any(|r| r.1) {
-        reliability = Reliability::Poor;
+        reading = Reliability::Poor;
     }
-    gene.reliability = reliability;
+    gene.reading = reading;
     gene
 }
 
@@ -170,19 +173,22 @@ mod tests {
     #[test]
     fn groups() {
         let c = run(&body("TT", "GG", "CC", "CC"));
-        assert_eq!((c.diplotype.as_deref(), c.phenotype.as_deref(), c.reliability), (Some("U/U"), Some("Normal Metabolizer"), Reliability::Good));
+        assert_eq!((c.diplotype.as_deref(), c.phenotype.as_deref(), c.reading), (Some("U/U"), Some("Normal Metabolizer"), Reliability::Good));
+        // Sin tabla de CPIC no hay fuerza de evidencia: sin nivel.
+        assert_eq!(c.reliability, None);
         // One atypical copy: intermediate.
         let c = run(&body("TC", "GG", "CC", "CC"));
-        assert_eq!((c.diplotype.as_deref(), c.phenotype.as_deref(), c.reliability), (Some("A/U"), Some("Intermediate Metabolizer"), Reliability::Good));
+        assert_eq!((c.diplotype.as_deref(), c.phenotype.as_deref(), c.reading), (Some("A/U"), Some("Intermediate Metabolizer"), Reliability::Good));
         // Two atypical copies: poor.
         let c = run(&body("CC", "GG", "CC", "CC"));
-        assert_eq!((c.diplotype.as_deref(), c.phenotype.as_deref(), c.reliability), (Some("A/A"), Some("Poor Metabolizer"), Reliability::Good));
+        assert_eq!((c.diplotype.as_deref(), c.phenotype.as_deref(), c.reading), (Some("A/A"), Some("Poor Metabolizer"), Reliability::Good));
         // Atypical and fluoride: poor (about 30 minutes of apnoea in Nogueira 1992).
         let c = run(&body("TC", "GA", "CC", "CC"));
         assert_eq!((c.diplotype.as_deref(), c.phenotype.as_deref()), (Some("A/F-1"), Some("Poor Metabolizer")));
-        // A fluoride variant on its own has less evidence.
+        // Una variante del fluoruro sola: la lectura es buena (lo que pese su evidencia no lo
+        // clasifica ninguna base, así que no baja nada).
         let c = run(&body("TT", "GG", "CA", "CC"));
-        assert_eq!((c.phenotype.as_deref(), c.reliability), (Some("Intermediate Metabolizer"), Reliability::Fair));
+        assert_eq!((c.phenotype.as_deref(), c.reading), (Some("Intermediate Metabolizer"), Reliability::Good));
     }
 
     #[test]
@@ -206,12 +212,12 @@ mod tests {
         assert_eq!((c.diplotype.as_deref(), c.phenotype.as_deref()), (Some("AK/U"), Some("Intermediate Metabolizer")));
         // Fluoride variants not in the file: only a doubt.
         let c = run(&format!("{}{}", format!("{}\t3\t{}\tTC\n", ATYPICAL.rs, ATYPICAL.pos), format!("{}\t3\t{}\tCC\n", K.rs, K.pos)));
-        assert_eq!((c.phenotype.as_deref(), c.reliability), (Some("Intermediate Metabolizer"), Reliability::Fair));
+        assert_eq!((c.phenotype.as_deref(), c.reading), (Some("Intermediate Metabolizer"), Reliability::Fair));
         assert_eq!(c.missing, vec!["rs28933389", "rs28933390"]);
         assert!(c.notes.contains(&CallNote::MissingPositions));
         // Without the atypical variant nothing is said.
         let c = run(&format!("{}\t3\t{}\tCC\n", K.rs, K.pos));
-        assert_eq!((c.diplotype, c.reliability), (None, Reliability::Poor));
+        assert_eq!((c.diplotype, c.reading, c.reliability), (None, Reliability::Poor, None));
         // Nothing at all.
         let c = run("rs1\t1\t10\tAA\n");
         assert_eq!(c.notes, vec![CallNote::NoPositionsRead]);

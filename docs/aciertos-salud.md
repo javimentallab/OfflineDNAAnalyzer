@@ -16,6 +16,17 @@ las posiciones, GIAB HG001 y HG002 y las parejas del PGP. Las cifras de abajo so
 antes y después». Los niveles de los ojos y del pelo no se han cambiado (no hay forma de hacerlo con lo que dice la fuente; ver «Fallos
 encontrados», 5 y 6). Rasgos con chip, Salud con chip y los formatos no cambian con estos arreglos y no se han vuelto a medir.
 
+**Puesta al día del 26-nov (noche).** Dos cambios por la norma del autor (el nivel sale solo de la clasificación de la fuente):
+
+- **Fármacos**: el nivel de cada gen de CPIC ya no lo pone el programa según lo leído; es la fuerza de la evidencia con la que CPIC
+  da su función a cada alelo (columna `strength` de su tabla de alelos), la más baja de los que CPIC gradúa, y la lectura solo lo
+  baja (con el aviso de la tarjeta). Un alelo que CPIC no gradúa (el \*1 de referencia de CYP2C9, CYP2B6, DPYD…) es neutral, decidido
+  por el autor: manda el otro. Si no gradúa ninguno de los dos, el gen va sin nivel. Vuelto a medir GeT-RM (chip y completo) y las parejas del PGP: los
+  diplotipos y fenotipos son los mismos (471 de 531 y 485 de 536, como por la tarde); cambian los niveles (2.1 y 2.2). Las
+  recomendaciones de CPIC, DPWG, FDA y ClinPGx no cambian: siguen bajando con la lectura del gen, no con su nivel nuevo.
+- **Rasgos**: el nivel de los ojos y del pelo se queda como lo da HIrisPlex-S y, aparte, cada tarjeta enseña los «Aciertos medidos»
+  de este documento (apartado 3.1), con su nivel y con todos juntos (opción a de «Fallos encontrados», 5 y 6).
+
 ## Resumen: cuando sale Fiable, acierta…
 
 - **Salud** (15 personas del PGP con chip de 23andMe v3 y genoma completo; 1.289 hallazgos del chip):
@@ -30,33 +41,39 @@ encontrados», 5 y 6). Rasgos con chip, Salud con chip y los formatos no cambian
   - pruebas clásicas (APOE, F5 Leiden, HFE, SERPINA1, G6PD, BCHE, lactasa, HLA-DQ, ABO): **iguales en el chip y en el genoma siempre**;
   - con el VCF entero de GIAB (solo trae variantes): ahora se leen 13 de 15 pruebas (antes 3) y salen como con el chip; las dos de G6PD no,
     porque ese VCF no trae el X.
-- **Fármacos** (173 muestras de GeT-RM en 1000 Genomes, 669 casos gen-muestra):
-  - **Fiable: 38 de 38** con el fenotipo de consenso (solo NAT2 sale Fiable);
-  - Con dudas: **93 de cada 100 con el chip y 96 con todas las posiciones** (antes 87 y 89); Poco fiable: 12-15 de cada 100 (UGT1A1 \*28 y
-    los genes que no se pueden leer);
+- **Fármacos** (173 muestras de GeT-RM en 1000 Genomes, 669 casos gen-muestra), con el nivel de CPIC (fuerza de la evidencia de la
+  función de los alelos, desde el 26-nov por la noche):
+  - **Fiable: 38 de 38** con el fenotipo de consenso (solo NAT2 sale Fiable: en los demás genes al chip le falta alguna posición y la
+    lectura baja el nivel);
+  - Con dudas: **93 de cada 100 con el chip y 97 con todas las posiciones**; Poco fiable (alelos con evidencia «Limited» en CPIC):
+    75 y 76 de cada 100; **sin nivel** (CPIC no gradúa ninguno de los dos alelos: CYP2C9 y CYP2B6 \*1/\*1, DPYD sin variantes, todo
+    UGT1A1 y CYP3A5): 81 y 82 de cada 100. Con el nivel de antes (el que ponía el programa según lo leído): Con dudas 93 y
+    96, Poco fiable 12 y 15 (UGT1A1 \*28 y los genes que no se pueden leer, que ahora van sin nivel);
   - por gen, con el chip: **CYP2C19 100** (antes 65), CYP2C9 97, TPMT 88, CYP3A5 92, SLCO1B1 94, **CYP2B6 96** (antes 89), DPYD 83, NAT2 95,
     UGT1A1 40; con todas las posiciones, **NUDT15 73** (antes 27): los 3 que fallan son \*6 y \*9, que solo se definen por una repetición
     que no se lee (y el programa lo dice). CYP2D6 no se da (bien: el chip no lo puede leer); VKORC1 −1639: 60 de 60;
   - CYP2C19\*2 ya sale (arreglado el 26-nov): los 24 portadores de GeT-RM, con chip y con todas las posiciones;
-  - chip frente a genoma de la misma persona (PGP): el mismo fenotipo en **190 de 192** genes (Fiable 38 de 38), y ahora 6 de las 15
-    personas llevan CYP2C19\*2 en los dos;
+  - chip frente a genoma de la misma persona (PGP): el mismo fenotipo en **190 de 192** genes (Fiable 12 de 12 con el nivel de CPIC;
+    38 de 38 con el de antes; los dos distintos van sin nivel), y ahora 6 de las 15 personas llevan CYP2C19\*2 en los dos;
   - con el VCF entero de GIAB: «sin posiciones leídas» queda en 1 gen de 20 en HG002 (antes 13; el que queda es MT-RNR1, de la
     mitocondria, que ese VCF no trae; CYP2D6, G6PD y HLA siguen sin darse, como con un chip) y los genes salen como con el chip en los 26
     que leen los dos; HG001 (NA12878) da el diplotipo de GeT-RM en CYP2B6, CYP2C9, CYP2C19, CYP3A5,
     NAT2, SLCO1B1 y TPMT.
 - **Rasgos** (120 personas del PGP con chip de 23andMe y encuesta):
-  - color de ojos Fiable: **56 de 56** cuando los ojos son azules o marrones; **0 de 25** cuando son verdes o avellana (el modelo no da casi
-    nunca «intermedio», y los da Fiables como azules o marrones). En total, 69 de cada 100 Fiables;
+  - color de ojos Fiable: **49 de 49** cuando los ojos son azules o marrones; **0 de 25** cuando son verdes o avellana (el modelo no da casi
+    nunca «intermedio», y los da Fiables como azules o marrones). En total, 66 de cada 100 Fiables. Los ojos grises no cuentan (ver 3.1);
   - color de pelo: 63 de cada 100, con poca diferencia entre niveles (Fiable 67, Con dudas 61, Poco fiable 62); lo más frecuente es dar
     rubio a quien dice castaño;
   - grupo ABO: **97 de 100** (uno de los 3 «fallos» lo contradice también su genoma: es la encuesta la que falla);
-  - chip frente a genoma de la misma persona: los 17 rasgos iguales en las 15 personas.
+  - chip frente a genoma de la misma persona: los 17 rasgos iguales en las 15 personas;
+  - desde el 26-nov por la noche, las tarjetas de ojos y pelo enseñan estas cifras aparte, como «Aciertos medidos» (sacadas de
+    `traits_pgp.jsonl` con `tools/accuracy/aciertos_medidos.py`); el nivel sigue siendo el del modelo.
 - **Formatos**: dan lo mismo (AncestryDNA, MyHeritage, LivingDNA, VCF GRCh37 y GRCh38, iguales al 100 %; FamilyTreeDNA pierde los hallazgos
   de la mitocondria, que no trae).
 - Encontrado: CYP2C19\*2 y otros alelos definidos con códigos IUPAC no se llamaban nunca; NUDT15\*3 tampoco; con un VCF que solo trae
   variantes, Fármacos y las pruebas clásicas casi no leían nada; Salud no avisaba de los genes con pseudogén; y un fallo de la herramienta
-  de medida (tramos de tabix cortos). Todo eso, arreglado el 26-nov. Siguen sin arreglar los niveles de los ojos y del pelo (ver «Fallos
-  encontrados»).
+  de medida (tramos de tabix cortos). Todo eso, arreglado el 26-nov. Los niveles de los ojos y del pelo se quedan como
+  los da el modelo, con los aciertos medidos aparte en cada tarjeta (ver «Fallos encontrados», 5 y 6).
 
 ## Cómo se ha medido
 
@@ -91,7 +108,8 @@ encontrados», 5 y 6). Rasgos con chip, Salud con chip y los formatos no cambian
   avellana, intermedio; azul o gris sin marrón, azul; marrón o negro sin azul, gris ni verde, marrón; lo demás no cuenta). Pelo: el color
   natural de ahora (las canas no cuentan). ABO: el de la encuesta o, si no lo da, el de la ficha del participante.
 
-**Acierto.** Lo que el apartado enseña, contado por el nivel de fiabilidad con el que lo enseña (Fiable, Con dudas, Poco fiable).
+**Acierto.** Lo que el apartado enseña, contado por el nivel de fiabilidad con el que lo enseña (Fiable, Con dudas, Poco fiable, o sin
+nivel cuando la fuente no clasifica).
 
 ## 1. Salud
 
@@ -185,7 +203,38 @@ donde el genoma es referencia/referencia (de 7.056.778 posiciones así, el 0,03 
 
 ### 2.1 Frente al consenso de GeT-RM
 
-Fenotipo igual al de consenso, por gen y nivel (muestras con fenotipo de consenso):
+Fenotipo igual al de consenso, por gen y nivel (muestras con fenotipo de consenso). **Con el nivel de CPIC** (26-nov por la noche: la
+fuerza de la evidencia de la función de los alelos que CPIC gradúa, bajada por la lectura; un alelo sin grado es neutral; «sin nivel»
+cuando no gradúa ninguno de los dos):
+
+| Gen | Chip: Fiable | Chip: Con dudas | Chip: Poco fiable | Chip: sin nivel | Completo: Con dudas | Completo: Poco fiable | Completo: sin nivel |
+|---|---|---|---|---|---|---|---|
+| CYP2B6 | — | 97 % (32/33) | 1/2 | 100 % (18/18) | 97 % (32/33) | 1/3 | 100 % (17/17) |
+| CYP2C19 | — | **100 % (62/62)** | 10/10 | — | 100 % (62/62) | 10/10 | — |
+| CYP2C9 | — | 100 % (22/22) | — | 96 % (47/49) | 100 % (21/21) | 1/1 | 96 % (47/49) |
+| CYP2D6 | — | — | — | sin diplotipo (91) | — | — | sin diplotipo (91) |
+| CYP3A5 | — | — | — | 92 % (54/59) | — | — | 92 % (54/59) |
+| DPYD | — | 81 % (34/42) | 0/1 | 91 % (20/22) | 97 % (34/35) | 7/7 | 100 % (18/18) |
+| NAT2 | **100 % (38/38)** | 4/6 | — | — | 4/6 | — | — |
+| NUDT15 | — | — | — | sin diplotipo (11) | 73 % (8/11) | — | — |
+| SLCO1B1 | — | 100 % (47/47) | 3/6 | — | 95 % (42/44) | 2/8 | — |
+| TPMT | — | 88 % (60/68) | 1/1 | — | 100 % (64/64) | 5/5 | — |
+| UGT1A1 | — | — | — | 40 % (18/45) | — | — | 40 % (18/45) |
+| **Todos** | **100 % (38/38)** | **93 % (261/280)** | 75 % (15/20) | 81 % (157/193) | 97 % (267/276) | 76 % (26/34) | 82 % (154/188) |
+
+Con el alelo sin grado neutral, 148 casos gen-muestra de GeT-RM ganan nivel (74 con el chip y 74 con todas las posiciones: CYP2B6,
+CYP2C9 y DPYD con un alelo graduado frente al de referencia; casi todos Con dudas) y ninguno cambia de nivel. Con la regla estricta de
+antes (sin nivel si un alelo no tenía grado): chip Con dudas 94 % (198/211), Poco fiable 75 % (15/20), sin nivel 84 % (220/262);
+completo 97 % (205/212), 77 % (23/30) y 86 % (219/256).
+
+Con todas las posiciones, Fiable es también NAT2, 38 de 38. Los totales por gen no cambian (chip 89 %, 471 de 531; completo 90 %, 485
+de 536). Poco fiable es ahora lo que CPIC da con evidencia «Limited»: CYP2C19 \*35, \*39, \*4, \*9, \*13 y \*15; SLCO1B1 \*20, \*24,
+\*32…; TPMT \*24, \*40, \*46; CYP2B6 \*22; CYP2C9 y DPYD raros. Lo que no se lee (UGT1A1 \*28, CYP2D6, NUDT15 con chip), que antes
+llenaba Poco fiable, va ahora sin nivel o sin diplotipo. Por qué casi nada sale Fiable: CPIC da «Definitive» o «Strong» a los alelos
+de siempre (CYP2C19 \*1, \*2, \*17; TPMT \*1, \*3; SLCO1B1 \*1, \*5, \*15, \*37), pero al chip le falta alguna posición del gen y la
+lectura lo baja a Con dudas (con el aviso de la tarjeta).
+
+Con el nivel de antes (el que ponía el programa según lo leído; medida de la tarde):
 
 | Gen | Chip: Fiable | Chip: Con dudas | Chip: Poco fiable | Chip: todos | Completo: Con dudas | Completo: todos |
 |---|---|---|---|---|---|---|
@@ -226,13 +275,16 @@ nomenclatura antigua; NAT2 \*16 por \*5…).
 
 ### 2.2 Chip frente a genoma de la misma persona (PGP)
 
-| Nivel del chip | Genes con fenotipo en el genoma | Diplotipo igual | Fenotipo igual |
-|---|---|---|---|
-| Fiable | 38 | 100 % (38/38) | **100 % (38/38)** |
-| Con dudas | 145 | 97 % (140/145) | 99 % (143/145) |
-| Poco fiable | 9 | 9/9 | 9/9 |
+| Nivel del chip | Genes con fenotipo en el genoma | Diplotipo igual | Fenotipo igual | Con el nivel de antes |
+|---|---|---|---|---|
+| Fiable | 12 | 100 % (12/12) | **100 % (12/12)** | 38/38 |
+| Con dudas | 65 | 98 % (64/65) | 100 % (65/65) | 99 % (143/145) |
+| Poco fiable | 7 | 7/7 | 7/7 | 9/9 |
+| sin nivel | 108 | 97 % (105/108) | 98 % (106/108) | — |
 
-Los dos fenotipos distintos: CYP2C9 \*1/\*3 en el genoma y \*1/\*1 en el chip (hu3CAB43) y CFTR R75Q, que el chip no lee. Antes del
+Con el nivel de CPIC y el alelo sin grado neutral (26-nov por la noche; la columna de la derecha, el nivel de antes): ganan nivel 18
+genes de las 15 personas (CYP2B6 6, CYP2C9 5, DPYD 5, ABCG2 2). Los dos fenotipos distintos, los dos sin nivel:
+CYP2C9 \*1/\*3 en el genoma y \*1/\*1 en el chip (hu3CAB43) y CFTR R75Q, que el chip no lee. Antes del
 26-nov chip y genoma coincidían también en el fallo de CYP2C19\*2 (no lo daba ninguno), así que esta comparación no lo veía; ahora 6 de las
 15 personas llevan \*2 en los dos (las mismas cifras de la tabla, medidas otra vez el 26-nov por la tarde).
 
@@ -247,12 +299,20 @@ Normal).
 
 | Rasgo | Fiable | Con dudas | Poco fiable | Todos |
 |---|---|---|---|---|
-| Ojos | 69 % (56/81) | 79 % (11/14) | 0 % (0/10) | 64 % (67/105) |
-| Ojos azules o marrones | **100 % (56/56)** | 100 % (11/11) | — | 100 % (67/67) |
+| Ojos | 66 % (49/74) | 79 % (11/14) | 0 % (0/10) | 61 % (60/98) |
+| Ojos azules o marrones | **100 % (49/49)** | 100 % (11/11) | — | 100 % (60/60) |
 | Ojos verdes o avellana | **0 % (0/25)** | 0/3 | 0 % (0/10) | 0 % (0/38) |
 | Pelo | 67 % (14/21) | 61 % (30/49) | 62 % (13/21) | 63 % (57/91) |
 | Grupo ABO (sin nivel) | | | | 97 % (97/100) |
 
+- **Gris** (26-nov por la noche): los ojos grises ya no cuentan. Los autores de IrisPlex (Rotterdam: tres clases, azul, intermedio
+  y marrón, «según el color predominante»; Liu et al., PLoS Genet 2010) no dicen en qué clase va el gris, y los estudios que usan
+  HIrisPlex-S no coinciden: unos lo ponen en azul (un estudio italiano de Sci Rep 2022, doi 10.1038/s41598-022-17208-w,
+  leído: «blue (including blue-grey and sky-blue)») y otros en intermedio (un estudio español de Genes 2024, 15(10):1330, según un
+  buscador; la web de la revista no dejó leerlo). El artículo de HIrisPlex-S (Chaitanya et al. 2018) y la web de HIrisPlex-S no se han
+  podido leer el 26-nov (pago y sin respuesta). Antes se contaban como azules: 7 personas («blue-grey», «grayish-blue»,
+  «grey»…), las 7 previstas azules Fiables. Sin ellas, ojos Fiables con ojos azules o marrones, 49 de 49 (antes 56 de 56). El texto de
+  la tarjeta («intermedios: verdes o avellana») ya no nombra el gris.
 - **Ojos**: el modelo no da nunca «intermedio»; a los 38 con ojos verdes o avellana les da azul (24) o marrón (14), y 25 de ellos Fiables.
   Los Poco fiables son todos ojos intermedios: el nivel bajo sí avisa en esos casos, pero no en la mayoría.
 - **Pelo**: castaño leído como rubio 25 veces (5 Fiables), negro como castaño 5. El modelo de HIrisPlex-S tiene AUC de 0,80 para rubio y
@@ -261,7 +321,8 @@ Normal).
   también referencia en las dos posiciones del alelo B (rs8176746 y rs8176747): falla la encuesta, no el programa. Las otras dos no
   tienen genoma.
 - Los 120 ficheros dan los mismos aciertos en build 36 y 37.
-- Los niveles de ojos y pelo no se han cambiado el 26-nov: ver «Fallos encontrados», 5 y 6, con las opciones.
+- Los niveles de ojos y pelo no se han cambiado el 26-nov; desde la noche, las tarjetas enseñan esta tabla aparte como «Aciertos
+  medidos» (ver «Fallos encontrados», 5 y 6).
 
 ### 3.2 Chip frente a genoma de la misma persona
 
@@ -356,6 +417,11 @@ arreglos están en la rama `worktree-agent-ab4a2f5c435487850` (un commit por fal
    nivel con un umbral que elija él (no arregla los ojos); (c) bajar todas las predicciones de ojos a Con dudas porque el modelo no
    distingue la clase intermedia (AUC 0,74), lo que es una inferencia del programa, no algo que diga la fuente; (d) quitar Fiable / Con
    dudas / Poco fiable a ojos y pelo y enseñar solo las probabilidades del modelo.
+   **Hecho el 26-nov (noche): opción (a), decidida por el autor.** El nivel sigue siendo el del modelo; las tarjetas de ojos y pelo
+   (también al imprimir) llevan aparte un recuadro «Aciertos medidos» con lo de 3.1 para su nivel y para todos juntos, con la fuente
+   (PGP, 120 personas, chips de 23andMe) y la fecha; desde la noche, sin los ojos grises (ver 3.1). Las cifras salen de `traits_pgp.jsonl` con `tools/accuracy/aciertos_medidos.py`,
+   que escribe `ui/src/assets/measured-accuracy.json`; los textos solo las rellenan. Nociones básicas explica la diferencia
+   («Aciertos medidos»).
 7. **Pseudogenes con un genoma completo**: GBA1 L444P en dos copias en 6 de 15 genomas de Complete Genomics. Quien suba un VCF así vería
    un hallazgo patogénico Fiable falso; Salud no avisa de los genes con pseudogén (GBA1, CYP21A2, VWF, PMS2…).
    **Arreglado el 26-nov.** En un fichero de secuenciación (VCF, BAM, CRAM; no en un chip), los hallazgos de ClinVar y las predicciones de
@@ -394,8 +460,20 @@ arreglos están en la rama `worktree-agent-ab4a2f5c435487850` (un commit por fal
 | Salud con chip (PGP y GIAB) | — | sin cambios |
 | Rasgos frente a la encuesta, formatos | — | no cambian con los arreglos; no se han vuelto a medir |
 
+Niveles de Fármacos con la fuerza de evidencia de CPIC (26-nov por la noche; mismos diplotipos y fenotipos):
+
+| GeT-RM, fenotipo igual (chip / completo) | Nivel de antes (programa) | Nivel de CPIC |
+|---|---|---|
+| Fiable | 38/38 / 38/38 | 38/38 / 38/38 (NAT2) |
+| Con dudas | 93 % (429/459) / 96 % (441/459) | 93 % (261/280) / 97 % (267/276) |
+| Poco fiable | 12 % (4/34) / 15 % (6/39) | 75 % (15/20) / 76 % (26/34) |
+| sin nivel | — | 81 % (157/193) / 82 % (154/188) |
+
 Los informes guardados no piden volver a analizar (el programa solo lo pide cuando cambian las bases): para ver los arreglos hay que
-pulsar «Analizar» en Fármacos y, con un VCF o un BAM, también en Salud.
+pulsar «Analizar» en Fármacos y, con un VCF o un BAM, también en Salud. Un informe de Fármacos guardado antes del 26-nov por la noche
+conserva el nivel de gen de antes; la tarjeta no lo enseña como nivel de CPIC (no trae la evidencia de los alelos) y, al volver a
+analizar, «Qué ha cambiado» saldrá con muchos genes reclasificados. Los «Aciertos medidos» de Rasgos salen también en los informes
+guardados (son del modelo, no de la persona).
 
 ## Lo que no dice
 
@@ -465,7 +543,15 @@ python -I tools/accuracy/health_compare.py %B%
 python -I tools/accuracy/getrm_compare.py %B%
 python -I tools/accuracy/traits_compare.py %B%
 python -I tools/accuracy/resumen_salud.py %B%
+rem Las cifras de las tarjetas de ojos y pelo (ui/src/assets/measured-accuracy.json)
+python -I tools/accuracy/aciertos_medidos.py %B%
 ```
+
+La medida de Fármacos del 26-nov por la noche, en otro banco propio del `target` del worktree con enlaces a `getrm`, `pgp`,
+`accuracy/getrm` y `accuracy/pgp_sites` del banco principal y una copia de `cpic_tables.json`: `accuracy files --sections drugs` de
+GeT-RM (chip y completo) y de las parejas del PGP (`pairs.tsv` y `wgs_at_chip.tsv`), y luego `getrm_compare.py`, `health_compare.py`
+(solo sale la parte de Fármacos) y `resumen_salud.py`; para los ojos sin el gris, `traits_compare.py` (con `accuracy/pgp_traits`
+enlazado) y `aciertos_medidos.py`. Unos 13 min las dos de GeT-RM a la vez y 2 min las del PGP.
 
 La medida del 26-nov por la tarde se hizo con un banco propio en el `target` del worktree (`DNA_TESTBENCH_DIR` apuntando a él, con
 enlaces a `pgp`, `giab`, `getrm`, `files`, `accuracy/getrm`, `accuracy/pgp_sites` y `accuracy/formats_hdt` del banco principal y copias de

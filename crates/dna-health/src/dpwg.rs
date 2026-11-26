@@ -232,7 +232,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
                 Cond::Pheno(class, _) => call.and_then(|c| {
                     readable = true;
                     let mine = class_of(c.phenotype.as_deref()?)?;
-                    (mine == *class).then(|| (c.diplotype.clone().unwrap_or_default(), c.reliability, false))
+                    (mine == *class).then(|| (c.diplotype.clone().unwrap_or_default(), c.reading, false))
                 }),
                 Cond::Diplo(p) => call.and_then(|c| {
                     readable = true;
@@ -244,12 +244,12 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
                             x.sort();
                             x == mine
                         })
-                        .then(|| (c.diplotype.clone().unwrap_or_default(), c.reliability, true))
+                        .then(|| (c.diplotype.clone().unwrap_or_default(), c.reading, true))
                 }),
                 Cond::Activity(v) => call.and_then(|c| {
                     readable = true;
                     let mine: f64 = c.activity_score.as_deref()?.parse().ok()?;
-                    ((mine - v).abs() < 0.01).then(|| (c.diplotype.clone().unwrap_or_default(), c.reliability, false))
+                    ((mine - v).abs() < 0.01).then(|| (c.diplotype.clone().unwrap_or_default(), c.reading, false))
                 }),
                 Cond::Geno(rs, want) => sites.find(g, *rs).and_then(|v| {
                     readable = true;

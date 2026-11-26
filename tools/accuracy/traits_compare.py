@@ -5,9 +5,10 @@ su chip (`accuracy/pgp_traits/<huid>.json`, de `dna-testbench accuracy files`) y
 la encuesta «Basic Phenotypes Survey 2015» (`pgp/untap/PGP_Basic_Phenotypes_Survey_2015.csv`):
 
 - ojos: la descripción con sus palabras de cada ojo, pasada a las tres clases de HIrisPlex-S
-  (azul, intermedio, marrón). Verde o avellana es intermedio; azul o gris sin marrón, azul;
-  marrón o negro sin azul, gris ni verde, marrón. Lo demás (ámbar solo, «oscuro», mezclas que
-  no encajan) no cuenta. Si los dos ojos no caen en la misma clase, tampoco.
+  (azul, intermedio, marrón). Verde o avellana es intermedio; azul sin marrón ni gris, azul;
+  marrón o negro sin azul, gris ni verde, marrón. El gris (sin verde) no cuenta: la fuente no
+  dice en qué clase va. Lo demás (ámbar solo, «oscuro», mezclas que no encajan) tampoco cuenta,
+  ni si los dos ojos no caen en la misma clase.
 - pelo: el color natural de ahora (rubio, castaño, pelirrojo, negro); las canas no cuentan.
 - grupo ABO: el de la encuesta o, si no lo da, el de la ficha del participante
   (`demographics.tsv`). «not_o» (A o B sin poder decir cuál) acierta si no es O.
@@ -32,10 +33,15 @@ def eye_class(text):
     words = set(re.findall(r"[a-z]+", t))
     has = lambda *w: any(x in words or any(y.startswith(x) for y in words) for x in w)  # noqa: E731
     green = has("green", "hazel", "havel", "aqua", "teal")
-    blue = has("blue", "grey", "gray")
+    blue = has("blue")
     brown = has("brown", "black")
     if green:
         return "intermediate"
+    # El gris no cuenta (26-nov): los autores de IrisPlex no dicen en qué clase va (Rotterdam: «según
+    # el color predominante») y los estudios que usan HIrisPlex-S lo ponen unos en azul y otros en
+    # intermedio. Ni la medida ni el texto de la tarjeta lo asignan.
+    if has("grey", "gray"):
+        return None
     if blue and not brown and not has("amber", "gold", "golden", "yellow"):
         return "blue"
     if brown and not blue:

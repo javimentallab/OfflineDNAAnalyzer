@@ -962,7 +962,7 @@
     },
     "reliability": {
       "title": "Reliable, some doubt, unreliable, unrated",
-      "body": "Each result carries the grade its own database gives it, turned into Reliable, Some doubt or Unreliable: for example, ClinVar's stars or ClinGen's classes. When the database does not rate its results, they appear as “Unrated”. In some sections (Ancestry, Polygenic risk…) the scale is the section's own, and hovering over each level explains it.\n\nWhen your file does not read a variant well (a rare variant read by a chip, a deduced value…), the level goes down and the card warns about it. Unreliable is shown so that nothing is hidden: do not rely on it without a clinical test.",
+      "body": "Each result carries the grade its own database gives it, turned into Reliable, Some doubt or Unreliable: for example, ClinVar's stars or ClinGen's classes. When the database does not rate its results, they appear as “Unrated”. In some sections (Ancestry, Polygenic risk…) the scale is the section's own, and hovering over each level explains it. What the program itself measured with real people is not a level: it goes apart, as “Measured accuracy”.\n\nWhen your file does not read a variant well (a rare variant read by a chip, a deduced value…), the level goes down and the card warns about it. Unreliable is shown so that nothing is hidden: do not rely on it without a clinical test.",
       "example": "The green, amber, red and grey tags, the tabs with those names and the amber notice on cards whose level goes down."
     },
     "chip_limits": {
@@ -997,7 +997,7 @@
     },
     "star_alleles": {
       "title": "Star alleles and diplotype",
-      "body": "In the genes involved in medicines, each known version of the gene has a name with an asterisk: *1, *2, *17… *1 is usually the normal one. Each version is defined by one or more specific variants.\n\nAs you have two copies of each gene, you have two versions: that pair is your diplotype. A chip reads only some of the positions that define the versions; if one is missing, the diplotype may not be exact.",
+      "body": "In the genes involved in medicines, each known version of the gene has a name with an asterisk: *1, *2, *17… *1 is usually the normal one. Each version is defined by one or more specific variants.\n\nAs you have two copies of each gene, you have two versions: that pair is your diplotype. A chip reads only some of the positions that define the versions; if one is missing, the diplotype may not be exact.\n\nThe level of each gene is the one CPIC gives to the evidence for the function of your alleles (the lowest): definitive or strong, Reliable; moderate, Some doubt; limited, inadequate or none, Unreliable. An allele CPIC does not grade (the reference allele of some genes, such as CYP2C9 or DPYD) does not count, and the other one decides; when it grades neither of the two (CYP2C9 *1/*1, or any of UGT1A1 and CYP3A5), the gene has no level. When your file does not read the gene well, the level goes down and the card warns about it.",
       "example": "“Diplotype *1/*2” on a CYP2C9 card: one normal copy and one with decreased function."
     },
     "metabolizer": {
@@ -1085,9 +1085,14 @@
       "body": "From a few bones of Neanderthals and Denisovans, the Max Planck Institute in Leipzig has read their whole genome many times over. The Vindija 33.19 Neanderthal (Croatia, about 50,000 years old) belongs to the group closest to the one that mixed with our ancestors; the Denisova 3 girl (Siberia) is almost all we know of the Denisovans: a finger bone and a few teeth.\n\nComparing your archaic alleles with these genomes confirms where a stretch comes from. A stretch that matches neither well can come from another archaic group that has not been sequenced.\n\nNot every archaic version is harmful or useful: most have no visible effect. Some studied ones change the risk of severe COVID-19, of type 2 diabetes, pain sensitivity or skin colour, and they are in the «Studied variants» tab with their references.",
       "example": "The Vindija 33.19 tab: «Vindija 33.19 carries 5 of your 5 archaic alleles in this region»."
     },
+    "measured_accuracy": {
+      "title": "Measured accuracy",
+      "body": "The level of a result (Reliable, Some doubt, Unreliable) always comes from its source: from the database's classification or, for a prediction model, from the probability the model itself gives. The program does not make it up.\n\nMeasured accuracy is something else: how often the program was right with real people whose truth is known. For eyes and hair it was measured with people of the Harvard Personal Genome Project who have a 23andMe chip and give their colour in a survey. It shows what the level does not say: HIrisPlex-S gives as Reliable, blue or brown, eyes that are green or hazel, and for hair it is right about as often at any level.\n\nWhen the level and the measured accuracy do not match, the measured accuracy says how the model did with people like those of the study: few, and almost all of European origin.",
+      "example": "The “Measured accuracy” box of the “Eye colour” and “Hair colour” cards in Traits."
+    },
     "trait_models": {
       "title": "Prediction models: probabilities and AUC",
-      "body": "For traits such as eye colour, researchers fit a model on thousands of people whose DNA and colour are known. For each genotype the model gives a probability for each colour (for example, 80% brown, 15% intermediate and 5% blue); the predicted colour is the most likely one. For hair and skin, the authors also give a reading guide that looks at the shade or at the second category: “brown or dark brown”, “pale, leaning darker”.\n\nAccuracy is measured with the AUC: 1 is always right and 0.5 is no better than tossing a coin. HIrisPlex-S tells apart blue and brown eyes very well (0.94 and 0.95), red hair (0.92) and dark skins (0.87 and 0.97), and less well intermediate eyes and light skins (0.72 to 0.74).\n\nIn the program, a prediction is reliable when the predicted colour is above 70%, the model is good at that category (AUC of 0.85 or more) and all its variants were read from your file, none deduced.",
+      "body": "For traits such as eye colour, researchers fit a model on thousands of people whose DNA and colour are known. For each genotype the model gives a probability for each colour (for example, 80% brown, 15% intermediate and 5% blue); the predicted colour is the most likely one. For hair and skin, the authors also give a reading guide that looks at the shade or at the second category: “brown or dark brown”, “pale, leaning darker”.\n\nAccuracy is measured with the AUC: 1 is always right and 0.5 is no better than tossing a coin. HIrisPlex-S tells apart blue and brown eyes very well (0.94 and 0.95), red hair (0.92) and dark skins (0.87 and 0.97), and less well intermediate eyes and light skins (0.72 to 0.74).\n\nIn the program, the level of each prediction is the probability the model itself gives to the predicted colour: Reliable from 70%, Some doubt from 50 to 70% and Unreliable below. The AUC and what was deduced are said on the card but do not change the level. What was measured with real people goes apart, under “Measured accuracy”.",
       "example": "The “Eye colour” card in the HIrisPlex-S tab, with one bar per colour."
     },
     "gwas": {
@@ -1551,7 +1556,8 @@
       "clinpgx": {
         "good": "Levels 1A and 1B: in clinical guidelines or well studied.",
         "fair": "Levels 2A and 2B, or 1A and 1B with a doubtful reading of the gene.",
-        "poor": "Levels 3 and 4, readings that need a clinical test, or what was deduced."
+        "poor": "Levels 3 and 4, readings that need a clinical test, or what was deduced.",
+        "none": "Annotations without one of ClinPGx's levels (1A to 4): ClinPGx does not rate them."
       },
       "polygenic": {
         "good": "Your file reads the score well and it was built with people of your ancestry.",
@@ -1878,6 +1884,10 @@
     "cpic_genes": "CPIC genes in your file",
     "no_recommendation_for_result": "no CPIC recommendation for this result",
     "how_read": "how it was read",
+    "allele_evidence": "CPIC evidence: {{level}}",
+    "gene_level": "Level of this gene: {{level}} (the strength of the evidence with which CPIC gives your alleles their function, the lowest of those it grades).",
+    "gene_level_none": "This gene has no level: CPIC grades the evidence for the function of neither of your two alleles.",
+    "gene_level_neutral": "CPIC does not grade {{alleles}}; the level is that of the other allele.",
     "alternatives": "If both variants were on the same copy of the gene, the result would be: {{list}}.",
     "reference_allele": "Reference",
     "strength_tag": "{{strength}} recommendation",
@@ -1993,6 +2003,14 @@
     "normal risk of aminoglycoside-induced hearing loss": "Normal risk of aminoglycoside-induced hearing loss",
     "increased risk of aminoglycoside-induced hearing loss": "Increased risk of aminoglycoside-induced hearing loss",
     "uncertain risk of aminoglycoside-induced hearing loss": "Uncertain risk of aminoglycoside-induced hearing loss"
+  },
+  "cpic_evidence": {
+    "definitive": "definitive",
+    "strong": "strong",
+    "moderate": "moderate",
+    "limited": "limited",
+    "inadequate": "inadequate",
+    "no_evidence": "none"
   },
   "allele_function": {
     "Normal function": "Normal function",
@@ -2714,7 +2732,7 @@
       "title": "Eye colour",
       "conclusion": {
         "blue": "From your DNA, blue eyes are the most likely.",
-        "intermediate": "From your DNA, intermediate eyes (green, hazel or grey) are the most likely.",
+        "intermediate": "From your DNA, intermediate eyes (green or hazel) are the most likely.",
         "brown": "From your DNA, brown eyes are the most likely."
       },
       "guide": "Reading: the most likely colour, as the authors advise.",
@@ -2782,6 +2800,19 @@
     "hirisplex_source": "Parameters: those of the HIrisPlex-S website (hirisplex.erasmusmc.nl), reconstructed from its results as published by Maróti Z. et al., Sci Rep 2026 (CC BY 4.0). With them, the program gives the same as the website for 93 genomes of 1000 Genomes. Only the hair colour coefficient of Y152OCH (rs201326893) is provisional.",
     "predicted": "Predicted: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
+    "measured": {
+      "title": "Measured accuracy",
+      "tip": "This is not the level. The level (Reliable, Some doubt, Unreliable) comes from the probability the model itself gives; this is how often the model was right with real people who give their colour.",
+      "at_level": "At the level “{{level}}”: {{parts}}.",
+      "all_levels": "At all levels: {{parts}}.",
+      "none": "nobody had this level",
+      "group": {
+        "eye_blue_brown": "with blue or brown eyes, right {{ok}} times out of {{n}}",
+        "eye_green_hazel": "with green or hazel eyes, {{ok}} out of {{n}}",
+        "hair_all": "right {{ok}} times out of {{n}}, about {{tenths}} in 10"
+      },
+      "source": "Measured on {{date}} with the chips ({{chips}}) of {{people}} people of the Harvard Personal Genome Project and the colour each one gives in their survey; {{counted}} give a colour that can be compared. More in Basic notions, “Measured accuracy”."
+    },
     "provisional_badge": "Provisional coefficient",
     "reason": {
       "very_low_probability": "The probability of the predicted colour is below 50%: the model cannot decide between several categories.",

@@ -261,7 +261,7 @@ fn gene_outcome(g: &Genome, sites: &RsidSites, gene: &str, subgroup: &str, call:
         let want = format!("{gene}*{}", target.trim_start_matches('*'));
         let exact = c.alleles.iter().any(|a| a.name == want);
         let shared = c.alleles.iter().any(|a| a.also.iter().any(|x| *x == want));
-        let rel = if !exact && shared { worse(c.reliability, Reliability::Fair) } else { c.reliability };
+        let rel = if !exact && shared { worse(c.reading, Reliability::Fair) } else { c.reading };
         let reading = FdaReading { gene: gene.to_string(), phenotype: None, value: c.diplotype.clone().unwrap_or_default() };
         return GeneOutcome::Read(exact || shared, reading, rel, false);
     }
@@ -278,7 +278,8 @@ fn gene_outcome(g: &Genome, sites: &RsidSites, gene: &str, subgroup: &str, call:
     let has = |x: &str| names.iter().filter(|n| n.split('+').any(|p| p == x)).count();
     let class = c.phenotype.as_deref().and_then(class_of);
     let class_hit = class.is_some_and(|k| w.classes.contains(&k));
-    let mut rel = c.reliability;
+    // La lectura del gen, no su nivel de CPIC: solo la lectura baja el nivel de la FDA.
+    let mut rel = c.reading;
     let hit = if !w.diplos.is_empty() {
         let exact = w.diplos.iter().any(|(a, b)| {
             if a == b {
@@ -412,11 +413,13 @@ mod tests {
         GeneCall {
             gene: gene.into(),
             diplotype: Some(alleles.join("/")),
-            alleles: alleles.iter().map(|a| CalledAllele { name: a.to_string(), function: String::new(), activity: None, also: vec![] }).collect(),
+            alleles: alleles.iter().map(|a| CalledAllele { name: a.to_string(), function: String::new(), activity: None, also: vec![], evidence: None }).collect(),
             phenotype: Some(phenotype.into()),
             activity_score: None,
             consultation: None,
-            reliability: Reliability::Good,
+            reliability: None,
+            source_level: None,
+            reading: Reliability::Good,
             notes,
             positions_read: 1,
             positions_total: 1,

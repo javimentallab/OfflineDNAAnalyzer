@@ -425,12 +425,18 @@ export interface HpoReport {
 export interface GeneCall {
   gene: string;
   diplotype: string | null;
-  /** `also`: HLA, other two-field alleles with the same typed exons. */
-  alleles: { name: string; function: string; activity: string | null; also?: string[] }[];
+  /** `also`: HLA, other two-field alleles with the same typed exons. `evidence`: fuerza de la
+   *  evidencia con la que CPIC da su función al alelo («Definitive», «Moderate»…), si la da. */
+  alleles: { name: string; function: string; activity: string | null; also?: string[]; evidence?: string }[];
   phenotype: string | null;
   activity_score: string | null;
   consultation: string | null;
-  reliability: Reliability;
+  /** Nivel de CPIC: la fuerza de la evidencia de la función de los dos alelos (la más baja),
+   *  bajada por la lectura; `null` si CPIC no la da a alguno (informes de antes del 26-nov:
+   *  lo que puso el programa según la lectura). */
+  reliability: Level;
+  /** El nivel de CPIC, solo cuando la lectura de tu fichero lo bajó. */
+  source_level?: Reliability;
   notes: (
     | "not_readable_from_chip"
     | "no_positions_read"
@@ -488,7 +494,8 @@ export interface ClinPgxFinding {
   texts: { allele: string; text: string; function: string | null }[];
   url: string;
   population: string | null;
-  reliability: Reliability;
+  /** Nivel de evidencia de ClinPGx (1A-4) como nivel; `null` si no trae uno de sus niveles. */
+  reliability: Level;
   /** The database's level, only when the reading of your file lowered it (the card warns). */
   source_level?: Reliability;
   imputed: boolean;

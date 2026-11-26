@@ -70,6 +70,11 @@ pub struct CalledAllele {
     /// HLA: other two-field alleles with the same typed exons.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub also: Vec<String>,
+    /// Fuerza de la evidencia con la que CPIC da a este alelo su función, tal como la escribe
+    /// su tabla (`strength`: «Definitive», «Strong», «Moderate», «Limited», «Inadequate»,
+    /// «No evidence»); `None` cuando CPIC no la da. La pone `analyse_with` para todos los genes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evidence: Option<String>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -80,7 +85,19 @@ pub struct GeneCall {
     pub phenotype: Option<String>,
     pub activity_score: Option<String>,
     pub consultation: Option<String>,
-    pub reliability: Reliability,
+    /// Nivel de CPIC (norma del autor: solo la clasificación de la base): la fuerza de la
+    /// evidencia de la función de los alelos (`evidence_level`), la más baja de los que CPIC
+    /// gradúa (uno sin grado es neutral), bajada por `reading`. `None` cuando CPIC no gradúa
+    /// ninguno de los dos o no hay diplotipo.
+    pub reliability: Option<Reliability>,
+    /// El nivel de CPIC, solo cuando la lectura de tu fichero lo bajó (la tarjeta lo avisa).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<Reliability>,
+    /// Lo que vale la lectura del fichero en este gen (posiciones que faltan, fase dudosa,
+    /// lecturas de un BAM…). No es un nivel de la base: solo baja el de CPIC y el de las
+    /// recomendaciones, DPWG, FDA y ClinPGx que se apoyan en este gen.
+    #[serde(skip)]
+    pub reading: Reliability,
     pub notes: Vec<CallNote>,
     pub positions_read: u32,
     pub positions_total: u32,
@@ -404,7 +421,9 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             phenotype: None,
             activity_score: None,
             consultation: None,
-            reliability: Reliability::Poor,
+            reliability: None,
+            source_level: None,
+            reading: Reliability::Poor,
             notes,
             positions_read: 0,
             positions_total: 0,
@@ -572,7 +591,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
         }
         // The repeat left unread does not change the phenotype (NUDT15 *2 and *3 both have no
         // function): it is said, not counted against the reading.
-        let mut reliability = if missing.is_empty() && notes.iter().all(|n| *n == CallNote::RepeatNotRead) { Reliability::Good } else { Reliability::Fair };
+        let mut reading = if missing.is_empty() && notes.iter().all(|n| *n == CallNote::RepeatNotRead) { Reliability::Good } else { Reliability::Fair };
         if !missing.is_empty() {
             notes.push(CallNote::MissingPositions);
         }
@@ -589,7 +608,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             .iter()
             .map(|id| {
                 let (function, activity) = func_of.get(id).cloned().unwrap_or_default();
-                CalledAllele { name: name_of(*id), function, activity, also: vec![] }
+                CalledAllele { name: name_of(*id), function, activity, also: vec![], evidence: None }
             })
             .collect();
         let mut names: Vec<String> = called.iter().map(|a| a.name.clone()).collect();
@@ -602,7 +621,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
         let activity_score = result.and_then(|r| s(r, "activityscore")).filter(|x| x != "n/a");
         let lookup_value = if activity { activity_score.clone() } else { phenotype.clone() };
         if phenotype.is_none() || phenotype.as_deref() == Some("Indeterminate") {
-            reliability = Reliability::Poor;
+            reading = Reliability::Poor;
         }
         calls.push(GeneCall {
             gene: gene.clone(),
@@ -611,7 +630,9 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             phenotype,
             activity_score,
             consultation: result.and_then(|r| s(r, "consultationtext")).map(|x| tr(&trs, &x)),
-            reliability,
+            reliability: None,
+            source_level: None,
+            reading,
             notes,
             positions_read,
             positions_total,
@@ -628,6 +649,12 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
         if !calls.iter().any(|x| x.gene == c.gene) {
             calls.push(c.clone());
         }
+    }
+    // El nivel de cada gen: la fuerza de la evidencia que CPIC da a la función de sus alelos.
+    let strength_of: HashMap<(String, String), String> =
+        alleles.iter().filter_map(|a| Some(((s(a, "genesymbol")?, s(a, "name")?), s(a, "strength").filter(|x| !x.trim().is_empty())?))).collect();
+    for c in &mut calls {
+        rate_call(c, &strength_of);
     }
 
     // Recommendations whose genes were all read.
@@ -657,7 +684,8 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             // HLA: the allele asked about, not the whole list of alleles CPIC names for the gene.
             let shown = if call.lookup_values.is_empty() { call.phenotype.clone().unwrap_or(want) } else { want };
             applies_to.insert(gene.clone(), shown);
-            worst = worse(worst, call.reliability);
+            // Solo la lectura del gen baja la fuerza de la recomendación, no el nivel del gen.
+            worst = worse(worst, call.reading);
         }
         if !ok {
             continue;
@@ -782,6 +810,38 @@ pub fn strength_level(classification: &str) -> Option<Reliability> {
     }
 }
 
+/// La fuerza de la evidencia con la que CPIC da su función a un alelo (columna `strength` de
+/// su tabla de alelos, la misma escala que ClinGen) como nivel: «Definitive» y «Strong»,
+/// Fiable; «Moderate», Con dudas; «Limited», «Inadequate» y «No evidence», Poco fiable (como
+/// «Limited» e «Insufficient» de ClinGen en `actionability`). La tabla trae también la errata
+/// «Definitve» y valores en minúsculas. Sin fuerza, sin nivel.
+pub fn evidence_level(strength: &str) -> Option<Reliability> {
+    match strength.trim().to_lowercase().as_str() {
+        "definitive" | "definitve" | "strong" => Some(Reliability::Good),
+        "moderate" => Some(Reliability::Fair),
+        "limited" | "inadequate" | "inadequate evidence" | "no evidence" => Some(Reliability::Poor),
+        _ => None,
+    }
+}
+
+/// Pone a un gen su fuerza de evidencia por alelo (`strength_of`: gen y nombre del alelo) y su
+/// nivel: el más bajo de los alelos que CPIC gradúa, bajado por la lectura (`reading`). Un
+/// alelo sin grado (el de referencia de CYP2C9, CYP2B6, DPYD o CYP2D6…) es neutral, decidido
+/// por el autor el 26-nov: no baja nada y manda el otro (CYP2C9 *1/*2 lleva el nivel del *2).
+/// Si ninguno de los dos tiene grado (CYP2C9 *1/*1, todo UGT1A1 y CYP3A5, el panel propio de
+/// BCHE, el HLA…), el gen queda sin nivel: el programa no se lo inventa.
+fn rate_call(c: &mut GeneCall, strength_of: &HashMap<(String, String), String>) {
+    for a in &mut c.alleles {
+        if a.evidence.is_none() {
+            a.evidence = strength_of.get(&(c.gene.clone(), a.name.clone())).cloned();
+        }
+    }
+    let graded: Vec<Reliability> = c.alleles.iter().filter_map(|a| a.evidence.as_deref().and_then(evidence_level)).collect();
+    let source = if c.diplotype.is_some() { graded.into_iter().reduce(worse) } else { None };
+    c.reliability = source.map(|s| worse(s, c.reading));
+    c.source_level = source.filter(|s| worse(*s, c.reading) != *s);
+}
+
 fn worse(a: Reliability, b: Reliability) -> Reliability {
     let rank = |r: Reliability| match r {
         Reliability::Good => 0,
@@ -853,7 +913,16 @@ mod tests {
         let mut al = vec![];
         for (id, gene, name, f, reference, values) in defs {
             d.push(json!({"id": id, "genesymbol": gene, "name": name, "matchesreferencesequence": reference, "structuralvariation": false}));
-            al.push(json!({"definitionid": id, "genesymbol": gene, "name": name, "clinicalfunctionalstatus": f}));
+            // Fuerza de la evidencia de la función, como la escribe CPIC (con su errata
+            // «Definitve»); NUDT15 *1 sin ella.
+            let strength = match (gene, name) {
+                ("CYP2C19", "*2") => Some("Definitve"),
+                ("CYP2C19", "*4") => Some("Limited"),
+                ("CYP2C19", _) | ("NUDT15", "*3") => Some("Definitive"),
+                ("NUDT15", "*6") => Some("Moderate"),
+                _ => None,
+            };
+            al.push(json!({"definitionid": id, "genesymbol": gene, "name": name, "clinicalfunctionalstatus": f, "strength": strength}));
             for (l, v) in values {
                 alv.push(json!({"alleledefinitionid": id, "locationid": l, "variantallele": v}));
             }
@@ -914,5 +983,51 @@ mod tests {
         // *1/*17 is still *1/*17.
         let g = genome("rs12248560\t10\t96521657\tCT\nrs28399504\t10\t96522463\tAA\nrs4244285\t10\t96541616\tGG\nrs3758581\t10\t96602623\tGG\n");
         assert_eq!(call(&analyse(&g, &store, "en"), "CYP2C19").diplotype.as_deref(), Some("*1/*17"));
+    }
+
+    #[test]
+    fn evidence_levels() {
+        use Reliability::*;
+        assert_eq!(evidence_level("Definitive"), Some(Good));
+        assert_eq!(evidence_level("Definitve"), Some(Good));
+        assert_eq!(evidence_level("strong"), Some(Good));
+        assert_eq!(evidence_level("Moderate"), Some(Fair));
+        assert_eq!(evidence_level("limited"), Some(Poor));
+        assert_eq!(evidence_level("Inadequate evidence"), Some(Poor));
+        assert_eq!(evidence_level("No Evidence"), Some(Poor));
+        assert_eq!(evidence_level(""), None);
+        assert_eq!(evidence_level("n/a"), None);
+    }
+
+    /// El nivel de un gen sale de la fuerza de evidencia de CPIC de sus alelos, no de la lectura.
+    #[test]
+    fn gene_level_from_cpic_evidence() {
+        let (_d, store) = store();
+        // CYP2C19 *1/*2, todo leído: *1 Definitive y *2 «Definitve», Fiable.
+        let g = genome("rs12248560\t10\t96521657\tCC\nrs28399504\t10\t96522463\tAA\nrs12769205\t10\t96535124\tAG\nrs58973490\t10\t96535264\tGG\nrs4244285\t10\t96541616\tGA\nrs3758581\t10\t96602623\tGG\nrs116855232\t13\t48619855\tCT\n");
+        let r = analyse(&g, &store, "en");
+        let c = call(&r, "CYP2C19");
+        assert_eq!((c.reliability, c.source_level, c.reading), (Some(Reliability::Good), None, Reliability::Good));
+        let mut ev: Vec<(&str, Option<&str>)> = c.alleles.iter().map(|a| (a.name.as_str(), a.evidence.as_deref())).collect();
+        ev.sort();
+        assert_eq!(ev, vec![("*1", Some("Definitive")), ("*2", Some("Definitve"))]);
+        // NUDT15 *1/*3: CPIC no gradúa *1 en esta tabla; es neutral y manda *3 (Definitive). La
+        // lectura no lo baja: la repetición que no se lee no cuenta, pero *6 (solo la
+        // repetición) no se ve, y eso deja la lectura con dudas.
+        let n = call(&r, "NUDT15");
+        assert_eq!((n.reliability, n.source_level), (Some(Reliability::Fair), Some(Reliability::Good)));
+        // Ningún alelo graduado (NUDT15 *1/*1): sin nivel.
+        let g = genome("rs116855232\t13\t48619855\tCC\n");
+        let n = analyse(&g, &store, "en").calls.into_iter().find(|c| c.gene == "NUDT15").unwrap();
+        assert_eq!((n.diplotype.as_deref(), n.reliability), (Some("*1/*1"), None));
+        // CYP2C19 *1/*4 (*4 Limited): Poco fiable por CPIC, no por la lectura.
+        let g = genome("rs12248560\t10\t96521657\tCT\nrs28399504\t10\t96522463\tAG\nrs4244285\t10\t96541616\tGG\nrs3758581\t10\t96602623\tGG\n");
+        let c = analyse(&g, &store, "en").calls.into_iter().find(|c| c.gene == "CYP2C19").unwrap();
+        assert_eq!((c.reliability, c.source_level), (Some(Reliability::Poor), None));
+        // Sin rs4244285 (*2) la lectura duda: CPIC dice Fiable y la lectura lo baja.
+        let g = genome("rs12248560\t10\t96521657\tCC\nrs28399504\t10\t96522463\tAA\nrs3758581\t10\t96602623\tGG\n");
+        let c = analyse(&g, &store, "en").calls.into_iter().find(|c| c.gene == "CYP2C19").unwrap();
+        assert_eq!(c.diplotype.as_deref(), Some("*1/*1"));
+        assert_eq!((c.reliability, c.source_level, c.reading), (Some(Reliability::Fair), Some(Reliability::Good), Reliability::Fair));
     }
 }

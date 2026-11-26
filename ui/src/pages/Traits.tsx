@@ -14,6 +14,7 @@ import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHead
 import { BaseCard, family } from "@/pages/Bases";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { BLOOD_TAB, BloodCoverage, BloodPrint, BloodTab, bloodCount, bloodGenes, bloodResults } from "@/pages/BloodGroups";
+import measured from "@/assets/measured-accuracy.json";
 
 const RELIABILITY = ["good", "fair", "poor"] as const;
 
@@ -402,6 +403,7 @@ function PigmentCard({ p }: { p: PigmentPrediction }) {
               ))}
             </ul>
           )}
+          <MeasuredAccuracy model={p.model} level={p.reliability} />
           <SnpTable p={p} />
           <p className="text-xs text-muted-foreground">{t(`traits.${p.model}.model`)}</p>
           <p className="text-xs text-muted-foreground">{t("traits.hirisplex_source")}</p>
@@ -409,6 +411,43 @@ function PigmentCard({ p }: { p: PigmentPrediction }) {
         </>
       }
     />
+  );
+}
+
+/// Cifras de la medida con personas del PGP (`tools/accuracy/aciertos_medidos.py`).
+interface MeasuredGroup {
+  key: string;
+  ok: number;
+  n: number;
+}
+const MEASURED = measured as {
+  people: number;
+  chips: string[];
+  date: string;
+  models: Record<string, { counted: number; levels: Record<string, MeasuredGroup[]> }>;
+};
+
+/// «Aciertos medidos»: cuántas veces acertó el modelo con personas reales, con el nivel de la
+/// tarjeta y con todos juntos. No es el nivel, que da la probabilidad del propio modelo; va
+/// aparte y con otro nombre (decidido por el autor, 26-nov).
+function MeasuredAccuracy({ model, level }: { model: string; level: Reliability }) {
+  const { t, i18n } = useTranslation();
+  const m = MEASURED.models[model];
+  if (!m) return null;
+  const parts = (gs: MeasuredGroup[] | undefined) => {
+    const xs = (gs ?? []).filter((g) => g.n > 0).map((g) => t(`traits.measured.group.${model}_${g.key}`, { ok: g.ok, n: g.n, tenths: Math.round((10 * g.ok) / g.n) }));
+    return xs.length ? xs.join("; ") : t("traits.measured.none");
+  };
+  const date = new Date(`${MEASURED.date}T12:00:00`).toLocaleDateString(i18n.language, { day: "numeric", month: "long", year: "numeric" });
+  return (
+    <div className="space-y-0.5 rounded-md border p-2 text-xs">
+      <p className="font-medium">
+        <Tip text={t("traits.measured.tip")}>{t("traits.measured.title")}</Tip>
+      </p>
+      <p>{t("traits.measured.at_level", { level: t(`reliability.${level}`), parts: parts(m.levels[level]) })}</p>
+      <p>{t("traits.measured.all_levels", { parts: parts(m.levels.all) })}</p>
+      <p className="text-muted-foreground">{t("traits.measured.source", { date, chips: MEASURED.chips.join(", "), people: MEASURED.people, counted: m.counted })}</p>
+    </div>
   );
 }
 

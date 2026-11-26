@@ -7,7 +7,7 @@ import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
-import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard, levelKey, levelTabs } from "@/components/ResultCard";
+import { AlsoIn, FollowContext, LoweredNotice, ReliabilityBadge, ResultCard, levelKey, levelTabs } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel } from "@/components/Section";
 import { BaseCard, family } from "@/pages/Bases";
@@ -273,8 +273,8 @@ export default function DrugsPage() {
                 ) : (
                   <Tabs defaultValue={firstLevel((rel) => pgx.filter((f) => f.reliability === rel).length)}>
                     <TabsList className="no-print">
-                      {RELIABILITY.map((rel) => {
-                        const n = pgx.filter((f) => f.reliability === rel).length;
+                      {(levelTabs(pgx.map((f) => f.reliability)).length ? levelTabs(pgx.map((f) => f.reliability)) : RELIABILITY).map((rel) => {
+                        const n = pgx.filter((f) => levelKey(f.reliability) === rel).length;
                         return (
                           <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.clinpgx.${rel}`)}>
                             <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
@@ -282,9 +282,9 @@ export default function DrugsPage() {
                         );
                       })}
                     </TabsList>
-                    {RELIABILITY.map((rel) => (
+                    {(levelTabs(pgx.map((f) => f.reliability)).length ? levelTabs(pgx.map((f) => f.reliability)) : RELIABILITY).map((rel) => (
                       <TabsContent key={rel} value={rel} className="space-y-3">
-                        <PagedList items={pgx.filter((f) => f.reliability === rel)} render={(f) => <ClinPgxCard key={f.id} f={f} />} />
+                        <PagedList items={pgx.filter((f) => levelKey(f.reliability) === rel)} render={(f) => <ClinPgxCard key={f.id} f={f} />} />
                       </TabsContent>
                     ))}
                   </Tabs>
@@ -407,6 +407,15 @@ function CpicCoverage({ calls, recs }: { calls: GeneCall[]; recs: DrugRecommenda
   );
 }
 
+/// La fuerza de la evidencia de CPIC como clave de texto: la tabla la escribe con mayúsculas o
+/// sin ellas y con la errata «Definitve».
+function evidenceKey(e: string): string {
+  const k = e.trim().toLowerCase();
+  if (k === "definitve") return "definitive";
+  if (k === "inadequate evidence") return "inadequate";
+  return k.replace(/\s+/g, "_");
+}
+
 /// How a gene was read: its alleles, the positions read and why it may be doubtful.
 function GeneReading({ c }: { c: GeneCall }) {
   const { t } = useTranslation();
@@ -429,9 +438,29 @@ function GeneReading({ c }: { c: GeneCall }) {
       {c.alleles.map((a, i) => (
           <li key={i}>
             <span className="font-mono">{alleleLabel(a.name, t)}</span>: {t(`allele_function.${a.function}`, { defaultValue: a.function })}
+            {a.evidence && (
+              <span className="text-muted-foreground">
+                {" · "}
+                {t("drugs.allele_evidence", { level: t(`cpic_evidence.${evidenceKey(a.evidence)}`, { defaultValue: a.evidence }) })}
+              </span>
+            )}
           </li>
         ))}
       </ul>
+      {/* Un informe de antes del 26-nov no trae la evidencia de CPIC y su nivel lo puso el
+          programa según la lectura: no se enseña como nivel de CPIC. */}
+      {c.diplotype && (c.alleles.some((a) => a.evidence) || !c.reliability) && (
+        <p>{c.reliability ? t("drugs.gene_level", { level: t(`reliability.${c.reliability}`) }) : t("drugs.gene_level_none")}</p>
+      )}
+      {/* Un alelo que CPIC no gradúa es neutral: manda el otro (decidido por el autor, 26-nov). */}
+      {c.reliability && c.alleles.some((a) => a.evidence) && c.alleles.some((a) => !a.evidence) && (
+        <p className="text-muted-foreground">
+          {t("drugs.gene_level_neutral", {
+            alleles: [...new Set(c.alleles.filter((a) => !a.evidence).map((a) => alleleLabel(a.name, t)))].join(", "),
+          })}
+        </p>
+      )}
+      <LoweredNotice from={c.source_level} to={c.reliability} />
       {c.notes.map((n) => (
         <p key={n} className="text-muted-foreground">
           {t(`call_note.${n}`)}
@@ -521,8 +550,8 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
         !drugs.clinpgx.installed ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
         ) : (
-          RELIABILITY.map((rel) => {
-            const list = drugs.clinpgx.findings.filter((f) => f.reliability === rel);
+          (levelTabs(drugs.clinpgx.findings.map((f) => f.reliability)).length ? levelTabs(drugs.clinpgx.findings.map((f) => f.reliability)) : RELIABILITY).map((rel) => {
+            const list = drugs.clinpgx.findings.filter((f) => levelKey(f.reliability) === rel);
             return (
               <React.Fragment key={rel}>
                 {sub(

@@ -167,7 +167,7 @@ fn call_cyp2d6(file: &AlignmentFile, c: &rusqlite::Connection, out: &mut SeqPgx)
                 (Some(t), Some(a)) => Some(t + a),
                 _ => None,
             };
-            CalledAllele { name: n.clone(), function: f, activity: a.map(score_text), also: vec![] }
+            CalledAllele { name: n.clone(), function: f, activity: a.map(score_text), also: vec![], evidence: None }
         })
         .collect();
     let results: Vec<Value> = table(c, "gene_result").into_iter().filter(|x| text(x, "genesymbol").as_deref() == Some("CYP2D6")).collect();
@@ -183,9 +183,11 @@ fn call_cyp2d6(file: &AlignmentFile, c: &rusqlite::Connection, out: &mut SeqPgx)
         .find(|x| text(x, "result") == phenotype && text(x, "activityscore") == lookup)
         .and_then(|x| text(x, "consultationtext"))
         .or_else(|| results.iter().find(|x| text(x, "result") == phenotype).and_then(|x| text(x, "consultationtext")));
-    let mut reliability = rel(r.confidence);
+    // Lo que vale la lectura de las lecturas del BAM; el nivel lo pone `cpic::analyse_with` con
+    // la fuerza de evidencia de CPIC de cada alelo.
+    let mut reading = rel(r.confidence);
     if phenotype.is_none() || phenotype.as_deref() == Some("Indeterminate") {
-        reliability = Reliability::Poor;
+        reading = Reliability::Poor;
     }
     let mut notes = vec![CallNote::FromReads];
     notes.extend(r.notes.iter().filter_map(|n| cyp2d6_note(*n)));
@@ -196,7 +198,9 @@ fn call_cyp2d6(file: &AlignmentFile, c: &rusqlite::Connection, out: &mut SeqPgx)
         phenotype,
         activity_score,
         consultation,
-        reliability,
+        reliability: None,
+        source_level: None,
+        reading,
         notes,
         positions_read: 0,
         positions_total: 0,
@@ -282,7 +286,9 @@ fn call_hla(file: &AlignmentFile, hla_conn: &rusqlite::Connection, cpic: Option<
                 phenotype: None,
                 activity_score: None,
                 consultation: None,
-                reliability: Reliability::Poor,
+                reliability: None,
+                source_level: None,
+                reading: Reliability::Poor,
                 notes,
                 positions_read: 0,
                 positions_total: 0,
@@ -315,11 +321,15 @@ fn call_hla(file: &AlignmentFile, hla_conn: &rusqlite::Connection, cpic: Option<
         out.calls.push(GeneCall {
             gene: c.gene.clone(),
             diplotype: Some(diplotype),
-            alleles: c.alleles.iter().map(|a| CalledAllele { name: a.name.clone(), function: String::new(), activity: None, also: a.also.clone() }).collect(),
+            alleles: c.alleles.iter().map(|a| CalledAllele { name: a.name.clone(), function: String::new(), activity: None, also: a.also.clone(), evidence: None }).collect(),
             phenotype: if shown.is_empty() { None } else { Some(shown.join(", ")) },
             activity_score: None,
             consultation: None,
-            reliability,
+            // CPIC no da fuerza de evidencia a los alelos HLA: sin nivel; la lectura experimental
+            // (siempre poco fiable) baja lo que se apoye en ella.
+            reliability: None,
+            source_level: None,
+            reading: reliability,
             notes,
             positions_read: 0,
             positions_total: 0,
