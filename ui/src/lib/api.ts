@@ -1038,17 +1038,19 @@ export interface AncientPeopleInfo {
   lon: number | null;
   date_from: number;
   date_to: number;
-  /** Period of most of its people (missing in older reports; empty when it has none). */
-  period?: string;
   /** Zone on the map: a closed clockwise ring of [lon, lat]; empty with too few people. */
   area: [number, number][];
 }
 
-/** The mixtures of one period: only its peoples are candidates. */
+/** The mixtures of one era: only the people who lived then (each AADR person in the era of its date). */
 export interface AncientPeriodPeoples {
+  /** One of iron_age, roman, late_antiquity, medieval. */
   period: string;
   /** Its peoples with enough people in the installed AADR. */
   peoples: string[];
+  /** The peoples as found in that era (people, labels, dates and zone); missing in the reports
+   *  saved with the first mixtures by period, which the tab treats as old. */
+  infos?: AncientPeopleInfo[];
   fits: AncientPeopleFit[];
   world: AncientPeopleFit | null;
 }
@@ -1059,7 +1061,7 @@ export interface AncientPeoples {
   min_people: number;
   /** The mixture of the peoples of the whole world at once (missing in older reports). */
   world?: AncientPeopleFit;
-  /** The mixtures of each period that has peoples, oldest first (missing in older reports). */
+  /** The mixtures of each era, oldest first (missing in older reports). */
   by_period?: AncientPeriodPeoples[];
 }
 
