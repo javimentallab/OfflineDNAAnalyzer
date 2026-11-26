@@ -16,7 +16,7 @@ import sys
 
 
 def read(fn):
-    return ''.join(l.strip().upper() for l in gzip.open(fn, 'rt') if not l.startswith('>'))
+    return ''.join(l.strip().upper() for l in gzip.open(fn, 'rt', encoding='ascii') if not l.startswith('>'))
 
 
 def nw(a, b, band=1700):
@@ -115,8 +115,9 @@ def main():
     segs.insert(0, [s6, END9 - 1, s7, s7 + (END9 - 1 - s6)])
     for s in segs:
         lines.append("A\t%d\t%d\t%d\t%d" % tuple(s))
-    open(out, 'w', newline='\n').write('\n'.join(lines) + '\n')
+    open(out, 'w', newline='\n', encoding='utf-8').write('\n'.join(lines) + '\n')
     print(ndiff, 'differences,', sum(s[1] - s[0] + 1 for s in segs), 'aligned columns,', len(segs), 'segments')
 
 
-main()
+if __name__ == "__main__":
+    main()

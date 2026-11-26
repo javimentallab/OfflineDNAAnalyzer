@@ -89,13 +89,12 @@ pub fn import_refgene(conn: &mut Connection, path: &std::path::Path) -> Result<u
 mod tests {
     #[test]
     fn overlapping_genes() {
-        let mut c = rusqlite::Connection::open_in_memory().unwrap();
+        let c = rusqlite::Connection::open_in_memory().unwrap();
         c.execute_batch(
             "CREATE TABLE gene(chrom INTEGER, start INTEGER, end INTEGER, symbol TEXT);
              INSERT INTO gene VALUES (1, 100, 5000, 'BIG'), (1, 200, 300, 'SMALL'), (1, 6000, 7000, 'FAR'), (2, 1, 10, 'TWO');",
         )
         .unwrap();
-        let _ = &mut c;
         let g = super::GeneIndex::load(&c).unwrap();
         assert_eq!(g.at(1, 250), vec!["BIG", "SMALL"]);
         assert_eq!(g.at(1, 4000), vec!["BIG"]);

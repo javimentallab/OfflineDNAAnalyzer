@@ -173,7 +173,7 @@ pub fn import(conn: &mut Connection, path: &Path, cancelled: &dyn Fn() -> bool) 
             match res {
                 Ok(_) => {
                     n += 1;
-                    if n % 5000 == 0 && cancelled() {
+                    if n.is_multiple_of(5000) && cancelled() {
                         err = Some(ImportError::Cancelled);
                     }
                 }

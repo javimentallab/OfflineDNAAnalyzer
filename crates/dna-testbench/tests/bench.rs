@@ -15,9 +15,6 @@
 //! `CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16`. En el perfil de
 //! desarrollo los crates del programa van con `opt-level = 1` y Ascendencia tarda unos 4 min
 //! por fichero.
-//!
-//! ```text
-//! ```
 
 use dna_core::{Chrom, Genome, Genotype};
 use dna_testbench::checks::{self, Expect, Finding, Level, Trees};

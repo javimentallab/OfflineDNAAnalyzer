@@ -191,7 +191,7 @@ pub fn import(conn: &mut Connection, path: &Path, cancelled: &dyn Fn() -> bool) 
                         }
                         _ => {}
                     }
-                    if n % 500 == 0 && cancelled() {
+                    if n.is_multiple_of(500) && cancelled() {
                         return Err(ImportError::Cancelled);
                     }
                     text.clear();

@@ -39,7 +39,7 @@
 //! allele (`copies / 2`) and a diploid one adds 2.
 
 use crate::catalog::Source;
-use crate::import::{today, ImportError};
+use crate::import::{folder_bytes, record, remove_downloads, ImportError};
 use crate::store::{Installed, Store};
 use rusqlite::{params, Connection};
 use std::fs::File;
@@ -285,7 +285,7 @@ fn read_snps(path: &Path) -> Result<Vec<Snp>, AadrError> {
         return Err(AadrError::Damaged("position list size".into()));
     }
     Ok(bytes[12..]
-        .chunks_exact(SNP_BYTES)
+        .as_chunks::<SNP_BYTES>().0.iter()
         .map(|b| Snp {
             chrom: b[0],
             pos: u32::from_le_bytes(b[1..5].try_into().unwrap()),
@@ -389,14 +389,15 @@ fn columns(header: &str) -> Result<Columns, ImportError> {
 }
 
 /// AADR writes `..` for an empty field, and quotes some texts.
-fn field<'a>(f: &[&'a str], i: Option<usize>) -> &'a str {
+pub(crate) fn field<'a>(f: &[&'a str], i: Option<usize>) -> &'a str {
     match i.and_then(|i| f.get(i)).map(|x| x.trim().trim_matches('"').trim()) {
         Some("..") | None => "",
         Some(x) => x,
     }
 }
 
-fn num<T: std::str::FromStr>(f: &[&str], i: Option<usize>) -> Option<T> {
+/// A number in an AADR field (thousands may be separated by commas).
+pub(crate) fn num<T: std::str::FromStr>(f: &[&str], i: Option<usize>) -> Option<T> {
     field(f, i).replace(',', "").parse().ok()
 }
 
@@ -591,33 +592,21 @@ pub fn import(
         return Err(ImportError::Cancelled);
     }
     // Last, so a failure before leaves the download where it was.
-    move_or_copy(geno, &tmp.join(GENOTYPES))?;
+    crate::store::move_file(geno, &tmp.join(GENOTYPES))?;
     on_progress(3);
     let refs = crate::aadr_pca::reference_people(&samples);
     if let Err(e) = crate::aadr_pca::build(&tmp, &tmp.join(GENOTYPES), &snps, samples.len(), &refs, on_progress, cancelled) {
         // The genotype file goes back to the download, so trying again does not download it.
-        let _ = move_or_copy(&tmp.join(GENOTYPES), geno);
+        let _ = crate::store::move_file(&tmp.join(GENOTYPES), geno);
         return Err(if cancelled() { ImportError::Cancelled } else { ImportError::Io(e) });
     }
     if final_dir.exists() {
         std::fs::remove_dir_all(&final_dir)?;
     }
     std::fs::rename(&tmp, &final_dir)?;
-    let disk: u64 = std::fs::read_dir(&final_dir)?.filter_map(|e| e.ok()?.metadata().ok()).map(|m| m.len()).sum();
-    let info = Installed { version: version.to_string(), installed_at: today(), disk_bytes: disk, rows: samples.len() as u64, schema: s.importer.schema() };
-    store.mark_installed(s.id, info.clone())?;
-    for f in downloaded {
-        let _ = std::fs::remove_file(f);
-    }
+    let info = record(store, s, version, folder_bytes(&final_dir)?, samples.len() as u64)?;
+    remove_downloads(downloaded);
     Ok(info)
-}
-
-fn move_or_copy(from: &Path, to: &Path) -> std::io::Result<()> {
-    if std::fs::rename(from, to).is_ok() {
-        return Ok(());
-    }
-    std::fs::copy(from, to)?;
-    std::fs::remove_file(from)
 }
 
 #[cfg(test)]

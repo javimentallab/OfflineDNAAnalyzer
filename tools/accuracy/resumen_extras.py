@@ -206,9 +206,6 @@ def kinship_part(b):
 
 
 # ---------------------------------------------------------------- ROH
-EXPECTED_ORDER = None
-
-
 def roh_part(b):
     p("## Tramos de homocigosis (ROH)")
     rows = [r for r in jl(b / "accuracy" / "kgfam_roh.jsonl") if r["format"] == "23andme" and not r["related"]]

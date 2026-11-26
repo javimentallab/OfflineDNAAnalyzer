@@ -57,7 +57,7 @@ pub fn unpack(blob: &[u8]) -> std::io::Result<Vec<Weight>> {
     let mut raw = Vec::new();
     flate2::read::DeflateDecoder::new(blob).read_to_end(&mut raw)?;
     Ok(raw
-        .chunks_exact(RECORD)
+        .as_chunks::<RECORD>().0.iter()
         .map(|c| Weight {
             chrom: c[0],
             pos: u32::from_le_bytes(c[1..5].try_into().unwrap()),

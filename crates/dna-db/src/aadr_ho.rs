@@ -32,8 +32,9 @@
 //! Positions kept: autosomal, both alleles A/C/G/T and not A/T or C/G (the array has none),
 //! and both alleles common (`MIN_MAF`) among the people kept.
 
+use crate::aadr::{base_code, field};
 use crate::catalog::Source;
-use crate::import::{today, ImportError};
+use crate::import::{folder_bytes, record, remove_downloads, ImportError};
 use crate::store::{Installed, Store};
 use std::fs::File;
 use std::io::{BufRead, BufReader, BufWriter, Read, Seek, SeekFrom, Write};
@@ -169,7 +170,7 @@ fn read_sites(path: &Path) -> Result<Vec<Site>, HoError> {
         return Err(HoError::Damaged("position list size".into()));
     }
     Ok(b[12..]
-        .chunks_exact(7)
+        .as_chunks::<7>().0.iter()
         .map(|c| Site { chrom: c[0], pos: u32::from_le_bytes(c[1..5].try_into().unwrap()), reference: c[5], alt: c[6] })
         .collect())
 }
@@ -280,14 +281,6 @@ fn columns(header: &str) -> Result<Columns, ImportError> {
     })
 }
 
-/// AADR writes `..` for an empty field, and quotes some texts.
-fn field<'a>(f: &[&'a str], i: Option<usize>) -> &'a str {
-    match i.and_then(|i| f.get(i)).map(|x| x.trim().trim_matches('"').trim()) {
-        Some("..") | None => "",
-        Some(x) => x,
-    }
-}
-
 /// Whether a group label is one the AADR uses to set people aside (see the module notes).
 pub fn set_aside(group: &str) -> bool {
     let g = group.trim();
@@ -352,16 +345,6 @@ pub fn people_from_annotation(anno: &str, ind: &[String]) -> Result<Vec<(u32, Pe
     Ok(out)
 }
 
-fn base(s: &str) -> u8 {
-    match s {
-        "A" => 0,
-        "C" => 1,
-        "G" => 2,
-        "T" => 3,
-        _ => 255,
-    }
-}
-
 /// Import a downloaded release: parts in the catalog order (annotation, people, positions,
 /// genotypes). The downloads are removed once it is installed.
 pub fn import(
@@ -382,7 +365,7 @@ pub fn import(
     }
     std::fs::create_dir_all(&tmp)?;
     let result = build(&tmp, downloaded, on_progress, cancelled);
-    let (people, sites) = match result {
+    let (people, _sites) = match result {
         Ok(x) => x,
         Err(e) => {
             let _ = std::fs::remove_dir_all(&tmp);
@@ -393,13 +376,8 @@ pub fn import(
         std::fs::remove_dir_all(&final_dir)?;
     }
     std::fs::rename(&tmp, &final_dir)?;
-    let disk: u64 = std::fs::read_dir(&final_dir)?.filter_map(|e| e.ok()?.metadata().ok()).map(|m| m.len()).sum();
-    let info = Installed { version: version.to_string(), installed_at: today(), disk_bytes: disk, rows: people as u64, schema: s.importer.schema() };
-    store.mark_installed(s.id, info.clone())?;
-    let _ = sites;
-    for f in downloaded {
-        let _ = std::fs::remove_file(f);
-    }
+    let info = record(store, s, version, folder_bytes(&final_dir)?, people as u64)?;
+    remove_downloads(downloaded);
     Ok(info)
 }
 
@@ -419,7 +397,7 @@ fn build(dir: &Path, downloaded: &[PathBuf], on_progress: &mut dyn FnMut(u64), c
         let chrom: u8 = f[1].parse().unwrap_or(0);
         let pos: u32 = f[3].parse().map_err(|_| ImportError::Format("the AADR position list"))?;
         // The genotypes count allele 1 (column 5).
-        snps.push((chrom, pos, base(f[5]), base(f[4])));
+        snps.push((chrom, pos, base_code(f[5]), base_code(f[4])));
     }
     let ind: Vec<String> = BufReader::new(File::open(&downloaded[PART_IND])?)
         .lines()

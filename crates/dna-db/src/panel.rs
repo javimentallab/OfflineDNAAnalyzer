@@ -62,7 +62,7 @@ pub fn import_chromosome(src: &Path, dir: &Path, progress: &mut dyn FnMut(u64), 
             return true;
         }
         lines += 1;
-        if lines % 100_000 == 0 && cancel() {
+        if lines.is_multiple_of(100_000) && cancel() {
             stopped = true;
             return false;
         }
@@ -107,11 +107,11 @@ pub fn import_chromosome(src: &Path, dir: &Path, progress: &mut dyn FnMut(u64), 
         }
         sites.push(Site { pos, reference: rc, alt: ac, af });
         block.extend_from_slice(&bits);
-        if sites.len() % BLOCK == 0 {
-            if let Err(e) = flush(&mut block, &mut body, &mut offset, &mut index) {
-                err = Some(e.into());
-                return false;
-            }
+        if sites.len().is_multiple_of(BLOCK)
+            && let Err(e) = flush(&mut block, &mut body, &mut offset, &mut index)
+        {
+            err = Some(e.into());
+            return false;
         }
         true
     })?;
@@ -178,7 +178,7 @@ impl Panel {
         let mut buf = vec![0u8; n_sites * 10];
         f.read_exact(&mut buf)?;
         let sites = buf
-            .chunks_exact(10)
+            .as_chunks::<10>().0.iter()
             .map(|c| Site {
                 pos: u32::from_le_bytes(c[0..4].try_into().unwrap()),
                 reference: c[4],
@@ -190,7 +190,7 @@ impl Panel {
         let mut ib = vec![0u8; n_blocks * 12];
         f.read_exact(&mut ib)?;
         let index = ib
-            .chunks_exact(12)
+            .as_chunks::<12>().0.iter()
             .map(|c| (u64::from_le_bytes(c[0..8].try_into().unwrap()), u32::from_le_bytes(c[8..12].try_into().unwrap())))
             .collect();
         let data_start = 20 + (n_sites * 10) as u64 + (n_blocks * 12) as u64;

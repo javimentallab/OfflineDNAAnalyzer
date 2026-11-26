@@ -297,10 +297,10 @@ pub fn date_in_md5_line(text: &str) -> Option<String> {
 pub fn http_date_to_iso(h: &str) -> String {
     const M: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     let p: Vec<&str> = h.split_whitespace().collect();
-    if p.len() >= 4 {
-        if let Some(m) = M.iter().position(|x| *x == p[2]) {
-            return format!("{}-{:02}-{:0>2}", p[3], m + 1, p[1]);
-        }
+    if p.len() >= 4
+        && let Some(m) = M.iter().position(|x| *x == p[2])
+    {
+        return format!("{}-{:02}-{:0>2}", p[3], m + 1, p[1]);
     }
     h.to_string()
 }

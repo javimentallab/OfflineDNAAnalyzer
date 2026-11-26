@@ -7,7 +7,7 @@ use flate2::read::MultiGzDecoder;
 use rusqlite::{params, Connection};
 use std::fs::File;
 use std::io::{BufRead, BufReader};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 #[derive(Debug, thiserror::Error)]
 pub enum ImportError {
@@ -25,133 +25,167 @@ pub enum ImportError {
 pub fn import(
     store: &Store,
     s: &Source,
-    downloaded: &[std::path::PathBuf],
+    downloaded: &[PathBuf],
     version: &str,
     on_progress: &mut dyn FnMut(u64),
     cancelled: &dyn Fn() -> bool,
 ) -> Result<Installed, ImportError> {
-    if s.importer == Importer::ImputationPanel {
-        let dir = store.panel_dir(s.id);
-        std::fs::create_dir_all(&dir)?;
-        let mut rows = 0u64;
-        let total = downloaded.len() as u64;
-        for (i, f) in downloaded.iter().enumerate() {
-            // Progress here counts finished chromosomes.
-            let (_, n) = crate::panel::import_chromosome(f, &dir, &mut |_| {}, cancelled)?;
-            rows += n;
-            on_progress(i as u64 + 1);
-            let _ = total;
+    match s.importer {
+        Importer::ImputationPanel => import_panel(store, s, downloaded, version, on_progress, cancelled),
+        Importer::HgdpReference | Importer::SgdpReference => import_population_reference(store, s, downloaded, version, on_progress, cancelled),
+        Importer::Cpic => import_cpic(store, s, downloaded, version, on_progress),
+        Importer::Aadr => crate::aadr::import(store, s, downloaded, version, on_progress, cancelled),
+        Importer::AadrHo => crate::aadr_ho::import(store, s, downloaded, version, on_progress, cancelled),
+        Importer::KgHaplogroups => crate::kg_haplo::import(store, s, downloaded, version, on_progress, cancelled),
+        Importer::EstonianBiocentre => crate::ebc::import(store, s, downloaded, version, on_progress, cancelled),
+        Importer::Sprime | Importer::ArchaicGenome => import_parts_sqlite(store, s, downloaded, version, on_progress, cancelled),
+        i if i.is_table() => import_table(store, s, &downloaded[0], version, on_progress, cancelled),
+        _ => import_sqlite(store, s, downloaded, version, on_progress, cancelled),
+    }
+}
+
+/// Record `s` as installed now, built from `version` with the current importer.
+pub(crate) fn record(store: &Store, s: &Source, version: &str, disk_bytes: u64, rows: u64) -> std::io::Result<Installed> {
+    let info = Installed { version: version.to_string(), installed_at: today(), disk_bytes, rows, schema: s.importer.schema() };
+    store.mark_installed(s.id, info.clone())?;
+    Ok(info)
+}
+
+/// Put a finished file (built under a temporary name) in the place of `dest`.
+pub(crate) fn replace_file(tmp: &Path, dest: &Path) -> std::io::Result<()> {
+    if dest.exists() {
+        std::fs::remove_file(dest)?;
+    }
+    std::fs::rename(tmp, dest)
+}
+
+/// The downloads are no longer needed once their content is installed.
+pub(crate) fn remove_downloads(files: &[PathBuf]) {
+    for f in files {
+        let _ = std::fs::remove_file(f);
+    }
+}
+
+/// Bytes of the files directly inside `dir`.
+pub(crate) fn folder_bytes(dir: &Path) -> std::io::Result<u64> {
+    Ok(std::fs::read_dir(dir)?.filter_map(|e| e.ok()?.metadata().ok()).map(|m| m.len()).sum())
+}
+
+/// The imputation panel: one file per chromosome in `<id>.panel`. Progress counts finished
+/// chromosomes.
+fn import_panel(
+    store: &Store,
+    s: &Source,
+    downloaded: &[PathBuf],
+    version: &str,
+    on_progress: &mut dyn FnMut(u64),
+    cancelled: &dyn Fn() -> bool,
+) -> Result<Installed, ImportError> {
+    let dir = store.panel_dir(s.id);
+    std::fs::create_dir_all(&dir)?;
+    let mut rows = 0u64;
+    for (i, f) in downloaded.iter().enumerate() {
+        let (_, n) = crate::panel::import_chromosome(f, &dir, &mut |_| {}, cancelled)?;
+        rows += n;
+        on_progress(i as u64 + 1);
+    }
+    let info = record(store, s, version, folder_bytes(&dir)?, rows)?;
+    remove_downloads(downloaded);
+    Ok(info)
+}
+
+/// HGDP and SGDP (see `ancimport`): built in a temporary folder and moved in place once
+/// complete.
+fn import_population_reference(
+    store: &Store,
+    s: &Source,
+    downloaded: &[PathBuf],
+    version: &str,
+    on_progress: &mut dyn FnMut(u64),
+    cancelled: &dyn Fn() -> bool,
+) -> Result<Installed, ImportError> {
+    let dir = store.panel_dir(s.id);
+    let tmp = dir.with_extension("panel.tmp");
+    if tmp.exists() {
+        std::fs::remove_dir_all(&tmp)?;
+    }
+    let rows = match s.importer {
+        Importer::HgdpReference => crate::ancimport::hgdp(downloaded, &tmp, on_progress, cancelled),
+        _ => crate::ancimport::sgdp(downloaded, &tmp, on_progress, cancelled),
+    };
+    let rows = match rows {
+        Ok(r) => r,
+        Err(e) => {
+            let _ = std::fs::remove_dir_all(&tmp);
+            return Err(e);
         }
-        let disk: u64 = std::fs::read_dir(&dir)?.filter_map(|e| e.ok()?.metadata().ok()).map(|m| m.len()).sum();
-        let info = Installed { version: version.to_string(), installed_at: today(), disk_bytes: disk, rows, schema: s.importer.schema() };
-        store.mark_installed(s.id, info.clone())?;
-        for f in downloaded {
-            let _ = std::fs::remove_file(f);
-        }
-        return Ok(info);
+    };
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir)?;
     }
-    if matches!(s.importer, Importer::HgdpReference | Importer::SgdpReference) {
-        // Built in a temporary folder and moved in place once complete.
-        let dir = store.panel_dir(s.id);
-        let tmp = dir.with_extension("panel.tmp");
-        if tmp.exists() {
-            std::fs::remove_dir_all(&tmp)?;
-        }
-        let rows = match s.importer {
-            Importer::HgdpReference => crate::ancimport::hgdp(downloaded, &tmp, on_progress, cancelled),
-            _ => crate::ancimport::sgdp(downloaded, &tmp, on_progress, cancelled),
-        };
-        let rows = match rows {
-            Ok(r) => r,
-            Err(e) => {
-                let _ = std::fs::remove_dir_all(&tmp);
-                return Err(e);
-            }
-        };
-        if dir.exists() {
-            std::fs::remove_dir_all(&dir)?;
-        }
-        std::fs::rename(&tmp, &dir)?;
-        let disk: u64 = std::fs::read_dir(&dir)?.filter_map(|e| e.ok()?.metadata().ok()).map(|m| m.len()).sum();
-        let info = Installed { version: version.to_string(), installed_at: today(), disk_bytes: disk, rows, schema: s.importer.schema() };
-        store.mark_installed(s.id, info.clone())?;
-        for f in downloaded {
-            let _ = std::fs::remove_file(f);
-        }
-        return Ok(info);
+    std::fs::rename(&tmp, &dir)?;
+    let info = record(store, s, version, folder_bytes(&dir)?, rows)?;
+    remove_downloads(downloaded);
+    Ok(info)
+}
+
+/// CPIC: one table per downloaded part, kept as JSON (a few megabytes).
+fn import_cpic(store: &Store, s: &Source, downloaded: &[PathBuf], version: &str, on_progress: &mut dyn FnMut(u64)) -> Result<Installed, ImportError> {
+    let final_path = store.db_path(s.id);
+    let tmp = final_path.with_extension("sqlite.tmp");
+    let mut conn = Connection::open(&tmp)?;
+    conn.execute_batch("CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT); DROP TABLE IF EXISTS tbl; CREATE TABLE tbl(name TEXT PRIMARY KEY, json TEXT NOT NULL);")?;
+    let tx = conn.transaction()?;
+    let mut rows = 0u64;
+    for (i, f) in downloaded.iter().enumerate() {
+        let text = std::fs::read_to_string(f)?;
+        let v: serde_json::Value = serde_json::from_str(&text).map_err(|_| ImportError::Format("CPIC"))?;
+        rows += v.as_array().map(|a| a.len() as u64).unwrap_or(0);
+        let name = crate::catalog::CPIC_TABLES.get(i).copied().unwrap_or("unknown");
+        tx.execute("INSERT INTO tbl VALUES(?1, ?2)", params![name, text])?;
+        on_progress(i as u64 + 1);
     }
-    if s.importer == Importer::Cpic {
-        // One table per downloaded part, kept as JSON: a few megabytes.
-        let mut conn = Connection::open(store.db_path(s.id).with_extension("sqlite.tmp"))?;
-        conn.execute_batch("CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT); DROP TABLE IF EXISTS tbl; CREATE TABLE tbl(name TEXT PRIMARY KEY, json TEXT NOT NULL);")?;
-        let tx = conn.transaction()?;
-        let mut rows = 0u64;
-        for (i, f) in downloaded.iter().enumerate() {
-            let text = std::fs::read_to_string(f)?;
-            let v: serde_json::Value = serde_json::from_str(&text).map_err(|_| ImportError::Format("CPIC"))?;
-            rows += v.as_array().map(|a| a.len() as u64).unwrap_or(0);
-            let name = crate::catalog::CPIC_TABLES.get(i).copied().unwrap_or("unknown");
-            tx.execute("INSERT INTO tbl VALUES(?1, ?2)", params![name, text])?;
-            on_progress(i as u64 + 1);
-        }
-        tx.execute("INSERT OR REPLACE INTO meta VALUES('version', ?1)", params![version])?;
-        tx.commit()?;
-        drop(conn);
-        let final_path = store.db_path(s.id);
-        if final_path.exists() {
-            std::fs::remove_file(&final_path)?;
-        }
-        std::fs::rename(final_path.with_extension("sqlite.tmp"), &final_path)?;
-        let info = Installed {
-            version: version.to_string(),
-            installed_at: today(),
-            disk_bytes: std::fs::metadata(&final_path)?.len(),
-            rows,
-            schema: s.importer.schema(),
-        };
-        store.mark_installed(s.id, info.clone())?;
-        for f in downloaded {
-            let _ = std::fs::remove_file(f);
-        }
-        return Ok(info);
-    }
-    if s.importer == Importer::Aadr {
-        return crate::aadr::import(store, s, downloaded, version, on_progress, cancelled);
-    }
-    if s.importer == Importer::AadrHo {
-        return crate::aadr_ho::import(store, s, downloaded, version, on_progress, cancelled);
-    }
-    if s.importer == Importer::KgHaplogroups {
-        return crate::kg_haplo::import(store, s, downloaded, version, on_progress, cancelled);
-    }
-    if s.importer == Importer::EstonianBiocentre {
-        return crate::ebc::import(store, s, downloaded, version, on_progress, cancelled);
-    }
-    let all_parts = downloaded;
-    if matches!(s.importer, Importer::Sprime | Importer::ArchaicGenome) {
-        return import_parts_sqlite(store, s, downloaded, version, on_progress, cancelled);
-    }
-    let downloaded: &Path = &downloaded[0];
-    if s.importer.is_table() {
-        let dest = store.table_path(s.id);
-        let mut prog = |n: u64| on_progress(n);
-        let rows = match s.importer {
-            Importer::ThousandGenomes => crate::big::thousand_genomes(downloaded, &dest, &mut prog, cancelled)?,
-            Importer::GnomadExomes => crate::big::gnomad_exomes(downloaded, &dest, &mut prog, cancelled)?,
-            Importer::AlphaMissense => crate::big::alphamissense(downloaded, &dest, &mut prog, cancelled)?,
-            _ => crate::big::cadd(downloaded, &dest, &mut prog, cancelled)?,
-        };
-        let info = Installed {
-            version: version.to_string(),
-            installed_at: today(),
-            disk_bytes: std::fs::metadata(&dest)?.len(),
-            rows,
-            schema: s.importer.schema(),
-        };
-        store.mark_installed(s.id, info.clone())?;
-        let _ = std::fs::remove_file(downloaded);
-        return Ok(info);
-    }
+    tx.execute("INSERT OR REPLACE INTO meta VALUES('version', ?1)", params![version])?;
+    tx.commit()?;
+    drop(conn);
+    replace_file(&tmp, &final_path)?;
+    let info = record(store, s, version, std::fs::metadata(&final_path)?.len(), rows)?;
+    remove_downloads(downloaded);
+    Ok(info)
+}
+
+/// The very large sources (see `big`), kept as a positional table.
+fn import_table(
+    store: &Store,
+    s: &Source,
+    downloaded: &Path,
+    version: &str,
+    on_progress: &mut dyn FnMut(u64),
+    cancelled: &dyn Fn() -> bool,
+) -> Result<Installed, ImportError> {
+    let dest = store.table_path(s.id);
+    let rows = match s.importer {
+        Importer::ThousandGenomes => crate::big::thousand_genomes(downloaded, &dest, on_progress, cancelled)?,
+        Importer::GnomadExomes => crate::big::gnomad_exomes(downloaded, &dest, on_progress, cancelled)?,
+        Importer::AlphaMissense => crate::big::alphamissense(downloaded, &dest, on_progress, cancelled)?,
+        _ => crate::big::cadd(downloaded, &dest, on_progress, cancelled)?,
+    };
+    let info = record(store, s, version, std::fs::metadata(&dest)?.len(), rows)?;
+    let _ = std::fs::remove_file(downloaded);
+    Ok(info)
+}
+
+/// The sources kept as one SQLite database. `all_parts`: every downloaded file, in the order
+/// of the catalogue; most importers read only the first.
+fn import_sqlite(
+    store: &Store,
+    s: &Source,
+    all_parts: &[PathBuf],
+    version: &str,
+    on_progress: &mut dyn FnMut(u64),
+    cancelled: &dyn Fn() -> bool,
+) -> Result<Installed, ImportError> {
+    let downloaded: &Path = &all_parts[0];
     let final_path = store.db_path(s.id);
     let tmp = final_path.with_extension("sqlite.tmp");
     if tmp.exists() {
@@ -166,7 +200,6 @@ pub fn import(
         Importer::Orphanet => orphanet(&mut conn, downloaded, cancelled)?,
         Importer::Genes => crate::genes::import_refgene(&mut conn, downloaded)?,
         Importer::Liftover => crate::liftover::import_chain(&mut conn, downloaded)?,
-        Importer::Cpic => unreachable!("handled with its parts"),
         Importer::ClinPgxClinical => crate::clinpgx::import_clinical(&mut conn, downloaded)?,
         Importer::Dpwg => crate::clinpgx::import_dpwg(&mut conn, downloaded)?,
         Importer::FdaPgx => crate::fda::import(&mut conn, downloaded)?,
@@ -183,7 +216,7 @@ pub fn import(
         Importer::HpoTranslation => crate::hpo::import_translation(&mut conn, downloaded)?,
         Importer::AadrHaplogroups => crate::aadr_haplo::import(&mut conn, downloaded, cancelled)?,
         Importer::ImgtHla => crate::imgt_hla::import(&mut conn, all_parts, cancelled)?,
-        _ => unreachable!("tables are handled above"),
+        _ => unreachable!("the other importers are handled by `import`"),
     };
     // A source whose version comes from its own content (MedlinePlus: the date of its newest
     // summary, not of the file, which is generated again every day) says it here.
@@ -193,23 +226,13 @@ pub fn import(
     conn.execute_batch("ANALYZE; VACUUM;")?;
     drop(conn);
     // A new ClinVar version: keep what the old one said, to show what changed (Extras).
-    if s.importer == Importer::ClinVar && final_path.exists() {
-        if let Some(old) = store.installed(s.id).filter(|o| o.version != version) {
-            let _ = crate::clinvar_history::snapshot(&final_path, &old.version, &tmp, version, downloaded, &crate::clinvar_history::previous_path(store, s.id));
-        }
+    if s.importer == Importer::ClinVar && final_path.exists()
+        && let Some(old) = store.installed(s.id).filter(|o| o.version != version)
+    {
+        let _ = crate::clinvar_history::snapshot(&final_path, &old.version, &tmp, version, downloaded, &crate::clinvar_history::previous_path(store, s.id));
     }
-    if final_path.exists() {
-        std::fs::remove_file(&final_path)?;
-    }
-    std::fs::rename(&tmp, &final_path)?;
-    let info = Installed {
-        version: version.to_string(),
-        installed_at: today(),
-        disk_bytes: std::fs::metadata(&final_path)?.len(),
-        rows,
-        schema: s.importer.schema(),
-    };
-    store.mark_installed(s.id, info.clone())?;
+    replace_file(&tmp, &final_path)?;
+    let info = record(store, s, version, std::fs::metadata(&final_path)?.len(), rows)?;
     // A file shared with other databases (the ClinVar VCFs) stays while another one needs it.
     for f in all_parts.iter().filter(|f| !store.is_shared_dest(s, f)) {
         let _ = std::fs::remove_file(f);
@@ -222,7 +245,7 @@ pub fn import(
 fn import_parts_sqlite(
     store: &Store,
     s: &Source,
-    downloaded: &[std::path::PathBuf],
+    downloaded: &[PathBuf],
     version: &str,
     on_progress: &mut dyn FnMut(u64),
     cancelled: &dyn Fn() -> bool,
@@ -242,21 +265,9 @@ fn import_parts_sqlite(
     conn.execute("INSERT INTO meta VALUES('source', ?1), ('version', ?2)", params![s.id, version])?;
     conn.execute_batch("ANALYZE;")?;
     drop(conn);
-    if final_path.exists() {
-        std::fs::remove_file(&final_path)?;
-    }
-    std::fs::rename(&tmp, &final_path)?;
-    let info = Installed {
-        version: version.to_string(),
-        installed_at: today(),
-        disk_bytes: std::fs::metadata(&final_path)?.len(),
-        rows,
-        schema: s.importer.schema(),
-    };
-    store.mark_installed(s.id, info.clone())?;
-    for f in downloaded {
-        let _ = std::fs::remove_file(f);
-    }
+    replace_file(&tmp, &final_path)?;
+    let info = record(store, s, version, std::fs::metadata(&final_path)?.len(), rows)?;
+    remove_downloads(downloaded);
     Ok(info)
 }
 
@@ -322,10 +333,13 @@ pub(crate) struct ClinVarEntry {
     pub hgvs: String,
 }
 
+/// Chromosome, position, reference, VariationID and the entry (see `clinvar_line`).
+pub(crate) type ClinVarLine<'a> = (u8, u32, &'a str, Option<i64>, Option<ClinVarEntry>);
+
 /// One data line of a ClinVar VCF: chromosome, position, reference, VariationID and, when
 /// its classification is one the database keeps, the whole entry. `None` for lines with no
 /// alternative allele or an unknown chromosome.
-pub(crate) fn clinvar_line(t: &str) -> Option<(u8, u32, &str, Option<i64>, Option<ClinVarEntry>)> {
+pub(crate) fn clinvar_line(t: &str) -> Option<ClinVarLine<'_>> {
     let c: Vec<&str> = t.splitn(8, '\t').collect();
     if c.len() < 8 || c[4] == "." {
         return None;
@@ -485,7 +499,7 @@ fn clinvar(
                 return Err(ImportError::Format("ClinVar"));
             }
             lines += 1;
-            if lines % 200_000 == 0 {
+            if lines.is_multiple_of(200_000) {
                 on_progress(lines);
                 if cancelled() {
                     return Err(ImportError::Cancelled);
@@ -602,7 +616,7 @@ fn orphanet(conn: &mut Connection, path: &Path, cancelled: &dyn Fn() -> bool) ->
                                 ins_x.execute(params![r, code])?;
                             }
                             n += 1;
-                            if n % 1000 == 0 && cancelled() {
+                            if n.is_multiple_of(1000) && cancelled() {
                                 return Err(ImportError::Cancelled);
                             }
                         }
@@ -712,7 +726,7 @@ mod tests {
         e.write_all(vcf.as_bytes()).unwrap();
         e.finish().unwrap();
         let src = crate::catalog::source("clinvar_grch37").unwrap();
-        let info = import(&store, src, &[gz.clone()], "2026-11-08", &mut |_| {}, &|| false).unwrap();
+        let info = import(&store, src, std::slice::from_ref(&gz), "2026-11-08", &mut |_| {}, &|| false).unwrap();
         assert_eq!(info.rows, 1);
         let c = store.open("clinvar_grch37").unwrap().unwrap();
         let (genes, stars, cond): (String, i64, String) = c
@@ -729,7 +743,7 @@ mod tests {
         let p = dir.path().join("cg.csv");
         std::fs::write(&p, csv).unwrap();
         let src = crate::catalog::source("clingen_validity").unwrap();
-        assert_eq!(import(&store, src, &[p.clone()], "2026-11-16", &mut |_| {}, &|| false).unwrap().rows, 1);
+        assert_eq!(import(&store, src, std::slice::from_ref(&p), "2026-11-16", &mut |_| {}, &|| false).unwrap().rows, 1);
         assert!(store.installed("clingen_validity").is_some());
     }
 }

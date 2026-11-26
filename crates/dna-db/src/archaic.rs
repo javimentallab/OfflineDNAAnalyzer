@@ -232,7 +232,7 @@ pub fn import_archaic_genome(conn: &mut Connection, parts: &[std::path::PathBuf]
                     return true;
                 }
                 lines += 1;
-                if lines % 1_000_000 == 0 && cancelled() {
+                if lines.is_multiple_of(1_000_000) && cancelled() {
                     stopped = true;
                     return false;
                 }
