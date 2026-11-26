@@ -85,6 +85,9 @@ struct Rule {
 pub struct Table {
     /// AADR place name -> ISO code.
     pub(crate) iso: HashMap<&'static str, &'static str>,
+    /// ISO code -> the name of its country: of the place names with the code (Abkhazia and
+    /// Georgia are both GE), the last one of the table, not whichever a map gives first.
+    pub(crate) country_name: HashMap<&'static str, &'static str>,
     pub defs: Vec<Def>,
     rules: Vec<Rule>,
 }
@@ -120,6 +123,7 @@ pub fn table() -> &'static Table {
 pub(crate) fn parse(text: &'static str, base: Option<&Table>) -> Table {
     {
         let mut iso = base.map(|b| b.iso.clone()).unwrap_or_default();
+        let mut country_name = base.map(|b| b.country_name.clone()).unwrap_or_default();
         let mut defs: Vec<Def> = base.map(|b| b.defs.clone()).unwrap_or_default();
         let mut rules = Vec::new();
         let num = |s: &str| -> f64 { s.trim().parse().unwrap_or_else(|_| panic!("ho_components.tsv: number {s}")) };
@@ -128,6 +132,7 @@ pub(crate) fn parse(text: &'static str, base: Option<&Table>) -> Table {
             match c.as_slice() {
                 ["iso", name, code] => {
                     iso.insert(*name, *code);
+                    country_name.insert(*code, *name);
                 }
                 ["country", code, continent, lat, lon] => defs.push(Def { code, country: code, continent, lat: num(lat), lon: num(lon), kind: Kind::Country }),
                 ["region", code, country, lat, lon, continent, kind] => {
@@ -154,7 +159,7 @@ pub(crate) fn parse(text: &'static str, base: Option<&Table>) -> Table {
                 _ => panic!("ho_components.tsv: bad line {line}"),
             }
         }
-        Table { iso, defs, rules }
+        Table { iso, country_name, defs, rules }
     }
 }
 
@@ -395,7 +400,7 @@ pub fn analyse_dataset(ho: &Ho, version: String, user: &UserSites, ok: DeducedOk
 /// components of `t`.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn finish(id: &'static str, tab: &'static str, version: String, m: &Model, t: &'static Table, data: &crate::Gathered, threads: usize, opts: &Options) -> RefReport {
-    let iso_name: HashMap<&str, &str> = t.iso.iter().map(|(n, c)| (*c, *n)).collect();
+    let iso_name = &t.country_name;
     let specs: Vec<crate::CompSpec> = m
         .comps
         .iter()
@@ -505,6 +510,8 @@ mod tests {
         for c in t.iso.values() {
             assert!(t.def(c).is_some(), "no country line for {c}");
         }
+        // Two names with one code: always the country's.
+        assert_eq!(t.country_name.get("GE"), Some(&"Georgia"));
     }
 
     #[test]
