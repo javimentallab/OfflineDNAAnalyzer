@@ -27,6 +27,7 @@ import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsCont
 import { baseTip } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase } from "@/components/Section";
+import { printSection, printSub } from "@/components/PrintRows";
 import { family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 
@@ -808,25 +809,10 @@ function Coverage({ a }: { a: ArchaicReport }) {
 function ArchaicPrint({ a, label }: { a: ArchaicReport; label: (t: Tab) => string }) {
   const { t } = useTranslation();
   const regionsById = new Map(a.regions.map((r) => [r.id, r]));
-  const section = (title: string, intro: string, children: React.ReactNode) => (
-    <section className="space-y-3 pt-4">
-      <h2 className="border-b pb-1 text-xl font-semibold">{title}</h2>
-      <p className="text-sm">{intro}</p>
-      {children}
-    </section>
-  );
-  const sub = (title: string, count: number, children: React.ReactNode) => (
-    <div className="space-y-2">
-      <h3 className="text-base font-semibold">
-        {title} ({count})
-      </h3>
-      {count === 0 ? <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p> : children}
-    </div>
-  );
   const effects = a.effects.filter((e) => e.copies !== null);
   return (
     <div className="print-only space-y-4">
-      {section(
+      {printSection(
         "Sprime",
         t("base_tab.sprime"),
         RELIABILITY.map((r) => {
@@ -834,7 +820,7 @@ function ArchaicPrint({ a, label }: { a: ArchaicReport; label: (t: Tab) => strin
           const rs = a.regions.filter((x) => x.reliability === r);
           return (
             <React.Fragment key={r}>
-              {sub(
+              {printSub(
                 t(`reliability.${r}`),
                 es.length + rs.length,
                 <>
@@ -850,14 +836,14 @@ function ArchaicPrint({ a, label }: { a: ArchaicReport; label: (t: Tab) => strin
           );
         }),
       )}
-      {section(
+      {printSection(
         label("studies"),
         t("base_tab.archaic_studies"),
         RELIABILITY.map((r) => {
           const list = effects.filter((e) => e.reliability === r);
           return (
             <React.Fragment key={r}>
-              {sub(
+              {printSub(
                 t(`reliability.${r}`),
                 list.length,
                 list.map((e) => <EffectCard key={e.id} e={e} />),
@@ -871,7 +857,7 @@ function ArchaicPrint({ a, label }: { a: ArchaicReport; label: (t: Tab) => strin
         const id = tab === "vindija" ? "archaic_vindija" : "archaic_denisova";
         return (
           <React.Fragment key={tab}>
-            {section(
+            {printSection(
               label(tab),
               t(`base_tab.${id}`),
               !g.installed ? (
@@ -882,7 +868,7 @@ function ArchaicPrint({ a, label }: { a: ArchaicReport; label: (t: Tab) => strin
                   const rs = g.regions.filter((x) => x.reliability === r);
                   return (
                     <React.Fragment key={r}>
-                      {sub(
+                      {printSub(
                         t(`reliability.${r}`),
                         es.length + rs.length,
                         <>
@@ -902,7 +888,7 @@ function ArchaicPrint({ a, label }: { a: ArchaicReport; label: (t: Tab) => strin
           </React.Fragment>
         );
       })}
-      {section(
+      {printSection(
         "1000 Genomes",
         t("base_tab.archaic_thousand_genomes"),
         !a.thousand_genomes_installed ? (
@@ -913,7 +899,7 @@ function ArchaicPrint({ a, label }: { a: ArchaicReport; label: (t: Tab) => strin
           a.frequencies.map((f) => <FrequencyCard key={`${f.kind}-${f.id}`} f={f} region={regionsById.get(f.id)} />)
         ),
       )}
-      {section(
+      {printSection(
         "RefSeq",
         t("base_tab.archaic_genes"),
         !a.genes_installed ? (

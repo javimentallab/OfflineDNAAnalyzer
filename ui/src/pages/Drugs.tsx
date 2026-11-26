@@ -10,7 +10,7 @@ import { AlsoIn, FollowContext, LoweredNotice, ReliabilityBadge, ResultCard, lev
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel, useSectionRun, BaseUsedLine, NeedBase } from "@/components/Section";
 import { family } from "@/pages/Bases";
-import { PrintRows } from "@/components/PrintRows";
+import { PrintRows, printSection, printSub } from "@/components/PrintRows";
 import { FindingCard } from "@/pages/Health";
 import { FdaCoverage, FdaPrint, FdaTab, fdaFilter } from "@/pages/DrugsFda";
 import { HlaPrint, HlaTab, ReadsCoverage, hlaFilter, hlaPhenotypeText } from "@/pages/DrugsReads";
@@ -464,25 +464,10 @@ function GeneReading({ c }: { c: GeneCall }) {
 /// The whole analysis, base by base, for printing or saving as PDF.
 function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: GeneTab; base: string; label: string }[] }) {
   const { t } = useTranslation();
-  const section = (title: string, intro: string, children: React.ReactNode) => (
-    <section className="space-y-3 pt-4">
-      <h2 className="border-b pb-1 text-xl font-semibold">{title}</h2>
-      <p className="text-sm">{intro}</p>
-      {children}
-    </section>
-  );
-  const sub = (title: string, count: number, children: React.ReactNode) => (
-    <div className="space-y-2">
-      <h3 className="text-base font-semibold">
-        {title} ({count})
-      </h3>
-      {count === 0 ? <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p> : children}
-    </div>
-  );
   const recs = drugs.cpic.recommendations;
   return (
     <div className="print-only space-y-4">
-      {section(
+      {printSection(
         "CPIC",
         t("drugs.cpic_intro"),
         !drugs.cpic_installed ? (
@@ -490,7 +475,7 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
         ) : (
           (levelTabs(recs.map((r) => r.reliability)).length ? levelTabs(recs.map((r) => r.reliability)) : RELIABILITY).map((rel) => (
             <React.Fragment key={rel}>
-              {sub(
+              {printSub(
                 t(`reliability.${rel}`),
                 recs.filter((r) => levelKey(r.reliability) === rel).length,
                 <CpicList recs={recs} reliability={rel} calls={drugs.cpic.calls} />,
@@ -499,7 +484,7 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
           ))
         ),
       )}
-      {section(
+      {printSection(
         "DPWG",
         t("drugs.dpwg_intro"),
         !drugs.dpwg.installed ? (
@@ -509,7 +494,7 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
             const list = drugs.dpwg.findings.filter((f) => levelKey(f.reliability) === rel);
             return (
               <React.Fragment key={rel}>
-                {sub(
+                {printSub(
                   t(`reliability.${rel}`),
                   list.length,
                   list.map((f, i) => <DpwgCard key={`${f.guideline}-${i}`} f={f} />),
@@ -521,7 +506,7 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
       )}
       <FdaPrint fda={drugs.fda} />
       <HlaPrint reads={drugs.from_reads} calls={drugs.cpic.calls} />
-      {section(
+      {printSection(
         "ClinPGx",
         t("drugs.clinpgx_intro"),
         !drugs.clinpgx.installed ? (
@@ -531,7 +516,7 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
             const list = drugs.clinpgx.findings.filter((f) => levelKey(f.reliability) === rel);
             return (
               <React.Fragment key={rel}>
-                {sub(
+                {printSub(
                   t(`reliability.${rel}`),
                   list.length,
                   // Thousands of level 3 and 4 annotations: one line each, as Health does with
@@ -555,14 +540,14 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
           })
         ),
       )}
-      {section(
+      {printSection(
         "ClinVar",
         t("drugs.clinvar_intro"),
         RELIABILITY.map((r) => {
           const list = drugs.findings.filter((f) => f.reliability === r);
           return (
             <React.Fragment key={r}>
-              {sub(
+              {printSub(
                 t(`reliability.${r}`),
                 list.length,
                 list.map((f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />),
@@ -575,7 +560,7 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
         const list = genesFor(tab, drugs.genes);
         return (
           <React.Fragment key={tab}>
-            {section(
+            {printSection(
               label,
               t(`base_tab.${tab}`),
               list.length === 0 ? (

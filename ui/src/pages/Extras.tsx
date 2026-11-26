@@ -19,6 +19,7 @@ import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Fold, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
+import { printSection } from "@/components/PrintRows";
 import { Ideogram, type IdeogramMark } from "@/components/Ideogram";
 import { BaseCard, family } from "@/pages/Bases";
 
@@ -502,13 +503,6 @@ function ChangeCard({ x }: { x: ClinvarChange }) {
 function ExtrasPrint({ extras }: { extras: ExtrasReport }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const section = (title: string, intro: string, children: React.ReactNode) => (
-    <section className="space-y-3 pt-4">
-      <h2 className="border-b pb-1 text-xl font-semibold">{title}</h2>
-      <p className="text-sm">{intro}</p>
-      {children}
-    </section>
-  );
   const levels = <T,>(items: T[], rel: (x: T) => Reliability, render: (x: T) => React.ReactNode) =>
     REL.map((r) => {
       const list = items.filter((x) => rel(x) === r);
@@ -526,7 +520,7 @@ function ExtrasPrint({ extras }: { extras: ExtrasReport }) {
   const cv = extras.clinvar;
   return (
     <div className="print-only space-y-4">
-      {section(
+      {printSection(
         t("extras.tab.roh"),
         t("extras.intro.roh"),
         <>
@@ -537,8 +531,8 @@ function ExtrasPrint({ extras }: { extras: ExtrasReport }) {
           )}
         </>,
       )}
-      {section(t("extras.tab.sex"), t("extras.intro.sex"), levels(extras.sex.findings, (f) => f.reliability, (f) => <SexCard key={f.kind} f={f} s={extras.sex} />))}
-      {section(
+      {printSection(t("extras.tab.sex"), t("extras.intro.sex"), levels(extras.sex.findings, (f) => f.reliability, (f) => <SexCard key={f.kind} f={f} s={extras.sex} />))}
+      {printSection(
         t("extras.tab.imputation"),
         t("extras.intro.imputation"),
         im.done ? (
@@ -554,7 +548,7 @@ function ExtrasPrint({ extras }: { extras: ExtrasReport }) {
           <p className="text-sm text-muted-foreground">{t("extras.imp.not_done")}</p>
         ),
       )}
-      {section(
+      {printSection(
         t("extras.tab.clinvar"),
         t("extras.intro.clinvar"),
         cv.available ? (

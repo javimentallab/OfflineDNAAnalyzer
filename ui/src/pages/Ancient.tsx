@@ -20,7 +20,7 @@ import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
-import { PRINT_CARDS, PrintRows } from "@/components/PrintRows";
+import { PRINT_CARDS, PrintRows, printSub } from "@/components/PrintRows";
 import { family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
@@ -933,14 +933,6 @@ function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: S
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const country = useCountryName();
-  const sub = (title: string, count: number, children: React.ReactNode) => (
-    <div className="space-y-2">
-      <h3 className="text-base font-semibold">
-        {title} ({count})
-      </h3>
-      {count === 0 ? <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p> : children}
-    </div>
-  );
   const shown = model && model.parts.length > 0 ? model : null;
   const others: ShownModel[] = [...(a.world ? [a.world] : []), ...models].filter((m) => m.id !== shown?.id);
   const line = (m: ShownModel) => {
@@ -965,7 +957,7 @@ function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: S
           const comp = shown?.reliability === r ? shown : null;
           return (
             <React.Fragment key={r}>
-              {sub(
+              {printSub(
                 t(`reliability.${r}`),
                 gs.length + ps.length + (comp ? 1 : 0),
                 <>

@@ -10,6 +10,7 @@ import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsCont
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel, useSectionRun, BaseUsedLine, NeedBase } from "@/components/Section";
+import { printSection, printSub } from "@/components/PrintRows";
 import { family } from "@/pages/Bases";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { BLOOD_TAB, BloodCoverage, BloodPrint, BloodTab, bloodCount, bloodGenes, bloodResults } from "@/pages/BloodGroups";
@@ -672,26 +673,11 @@ function Coverage({ traits }: { traits: TraitsReport }) {
 /// The whole analysis, base by base, for printing or saving as PDF.
 function TraitsPrint({ traits, geneTabs }: { traits: TraitsReport; geneTabs: { tab: GeneTab; base: string; label: string }[] }) {
   const { t } = useTranslation();
-  const section = (title: string, intro: string, children: React.ReactNode) => (
-    <section className="space-y-3 pt-4">
-      <h2 className="border-b pb-1 text-xl font-semibold">{title}</h2>
-      <p className="text-sm">{intro}</p>
-      {children}
-    </section>
-  );
-  const sub = (title: string, count: number, children: React.ReactNode) => (
-    <div className="space-y-2">
-      <h3 className="text-base font-semibold">
-        {title} ({count})
-      </h3>
-      {count === 0 ? <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p> : children}
-    </div>
-  );
   return (
     <div className="print-only space-y-4">
       {MODEL_TABS.map((tab) => (
         <React.Fragment key={tab}>
-          {section(
+          {printSection(
             t(`traits.tab.${tab}`),
             t(`traits.intro.${tab}`),
             tab === "gwas_catalog" && !traits.gwas.installed ? (
@@ -708,7 +694,7 @@ function TraitsPrint({ traits, geneTabs }: { traits: TraitsReport; geneTabs: { t
                         : traits.gwas.findings.filter((f) => f.reliability === rel).length;
                   return (
                     <React.Fragment key={rel}>
-                      {sub(t(`reliability.${rel}`), n, <TabResults tab={tab} rel={rel} pigments={pigmentsOf(traits)} table={traits.traits} gwas={traits.gwas.findings} sex={traits.sex} />)}
+                      {printSub(t(`reliability.${rel}`), n, <TabResults tab={tab} rel={rel} pigments={pigmentsOf(traits)} table={traits.traits} gwas={traits.gwas.findings} sex={traits.sex} />)}
                     </React.Fragment>
                   );
                 })}
@@ -722,7 +708,7 @@ function TraitsPrint({ traits, geneTabs }: { traits: TraitsReport; geneTabs: { t
         const list = genesFor(tab, traits.genes);
         return (
           <React.Fragment key={tab}>
-            {section(
+            {printSection(
               label,
               t(`traits.intro.${tab}`),
               list.length === 0 ? (

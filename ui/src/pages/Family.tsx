@@ -28,6 +28,7 @@ import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, Input, Select, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { ConditionList, LoweredNotice, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Fold, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
+import { printSection } from "@/components/PrintRows";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { CHROM_LEN_37, Ideogram, type IdeogramMark } from "@/components/Ideogram";
 import { cm, Facts, Offer, place, Reasons, ReliabilityTabs } from "@/pages/Extras";
@@ -924,13 +925,6 @@ function FamilyPrint({ report }: { report: FamilyReport }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const name = useNames(report);
-  const section = (title: string, intro: string, children: React.ReactNode) => (
-    <section className="space-y-3 pt-4">
-      <h2 className="border-b pb-1 text-xl font-semibold">{title}</h2>
-      <p className="text-sm">{intro}</p>
-      {children}
-    </section>
-  );
   const levels = <T,>(items: T[], rel: (x: T) => Reliability, render: (x: T) => React.ReactNode) =>
     REL.map((r) => {
       const list = items.filter((x) => rel(x) === r);
@@ -948,7 +942,7 @@ function FamilyPrint({ report }: { report: FamilyReport }) {
   return (
     <div className="print-only space-y-4">
       <p className="text-sm">{t("family.print_people", { list: people })}</p>
-      {section(
+      {printSection(
         t("family.tab.carriers"),
         t("family.intro.carriers"),
         <>
@@ -962,7 +956,7 @@ function FamilyPrint({ report }: { report: FamilyReport }) {
           ))}
         </>,
       )}
-      {section(
+      {printSection(
         t("family.tab.phase"),
         t("family.intro.phase"),
         ph ? (
@@ -979,7 +973,7 @@ function FamilyPrint({ report }: { report: FamilyReport }) {
           <p className="text-sm text-muted-foreground">{t("family.ph.no_parents")}</p>
         ),
       )}
-      {section(
+      {printSection(
         t("family.tab.shared"),
         t("family.intro.shared"),
         <>
@@ -991,7 +985,7 @@ function FamilyPrint({ report }: { report: FamilyReport }) {
           )}
         </>,
       )}
-      {section(
+      {printSection(
         t("family.tab.triangles"),
         t("family.intro.triangles"),
         <>

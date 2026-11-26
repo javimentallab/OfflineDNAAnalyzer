@@ -10,6 +10,34 @@ export const PRINT_CARDS = 5;
 /// Short rows printed after the cards; the rest are only counted.
 export const PRINT_ROWS = 50;
 
+/// One database in a printed report: its title, what it is (left out when null) and its parts.
+export function printSection(title: string, intro: string | null, children: React.ReactNode) {
+  return (
+    <section className="space-y-3 pt-4">
+      <h2 className="border-b pb-1 text-xl font-semibold">{title}</h2>
+      {intro !== null && <p className="text-sm">{intro}</p>}
+      {children}
+    </section>
+  );
+}
+
+/// One part of a database in a printed report (a reliability level…), with its count.
+export function printSub(title: string, count: number, children: React.ReactNode) {
+  return (
+    <div className="space-y-2">
+      <h3 className="text-base font-semibold">
+        {title} ({count})
+      </h3>
+      {count === 0 ? <PrintEmpty /> : children}
+    </div>
+  );
+}
+
+function PrintEmpty() {
+  const { t } = useTranslation();
+  return <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p>;
+}
+
 /// `all`: every row, none only counted (the unreliable results of Health: one line each, but all).
 export function PrintRows({ title, headers, rows, all = false }: { title?: string; headers: string[]; rows: React.ReactNode[][]; all?: boolean }) {
   const { t, i18n } = useTranslation();

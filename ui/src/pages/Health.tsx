@@ -17,7 +17,7 @@ import {
 } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { ConditionLabel, ConditionList, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
-import { PrintRows } from "@/components/PrintRows";
+import { PrintRows, printSection, printSub } from "@/components/PrintRows";
 import { BaseCard, family } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_GROUPS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
@@ -640,30 +640,15 @@ function PrintReport({
   const { t } = useTranslation();
   const order = (f: Finding) => (DISEASE.includes(f.category) ? 0 : 10) + INTERPRETATION_ORDER.indexOf(f.interpretation);
   const level = (r: string) => health.findings.filter((f) => f.reliability === r).sort((a, b) => order(a) - order(b));
-  const section = (title: string, intro: string | null, children: React.ReactNode) => (
-    <section className="space-y-3 pt-4">
-      <h2 className="border-b pb-1 text-xl font-semibold">{title}</h2>
-      {intro && <p className="text-sm">{intro}</p>}
-      {children}
-    </section>
-  );
-  const sub = (title: string, count: number, children: React.ReactNode) => (
-    <div className="space-y-2">
-      <h3 className="text-base font-semibold">
-        {title} ({count})
-      </h3>
-      {count === 0 ? <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p> : children}
-    </div>
-  );
   const preds = (src: "alpha_missense" | "cadd") => health.predictions.filter((p) => p.source === src);
   return (
     <div className="print-only space-y-4">
-      {section(
+      {printSection(
         "ClinVar",
         t("base_tab.clinvar"),
         <>
           {(["good", "fair", "poor"] as const).map((r) =>
-            sub(
+            printSub(
               t(`reliability.${r}`),
               level(r).length,
               r === "poor" ? (
@@ -687,7 +672,7 @@ function PrintReport({
               ),
             ),
           )}
-          {sub(
+          {printSub(
             t("health.tab_classic"),
             health.classic.length,
             health.classic.map((c) => <ClassicCard key={c.id} c={c} />),
@@ -700,7 +685,7 @@ function PrintReport({
         const items = preds(src);
         return (
           <React.Fragment key={src}>
-            {section(
+            {printSection(
               src === "cadd" ? "CADD" : "AlphaMissense",
               t(`base_tab.${key}`),
               !summary.installed ? (
@@ -715,7 +700,7 @@ function PrintReport({
                 ) : (
                 <>
                   {(["fair", "poor"] as const).map((r) =>
-                    sub(
+                    printSub(
                       t(`reliability.${r}`),
                       items.filter((p) => p.reliability === r).length,
                       items.filter((p) => p.reliability === r).map((p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />),
@@ -735,11 +720,10 @@ function PrintReport({
         geneInfos={health.genes}
         interpretations={interpretations}
         acmg={acmg}
-        section={section}
       />
       {geneTabs.slice(1).map(geneSection)}
-      <DiseaseInfoPrint health={health} section={section} sub={sub} />
-      <RepeatsPrint opened={opened} section={section} sub={sub} />
+      <DiseaseInfoPrint health={health} />
+      <RepeatsPrint opened={opened} />
     </div>
   );
   // One database that describes genes (ClinGen, Orphanet, frequencies, positions).
@@ -748,7 +732,7 @@ function PrintReport({
     const used = health.bases_used.some((b) => family(b.id) === family(geneTabs.find((g) => g.tab === tab)!.base));
     return (
       <React.Fragment key={tab}>
-        {section(
+        {printSection(
           label,
           t(`base_tab.${tab}`),
           !used ? (
@@ -757,7 +741,7 @@ function PrintReport({
             <>
               {CLINGEN_GROUPS.map((x) => {
                 const genes = list.filter((g) => g.clingen.some((c) => x.classes.includes(c.classification)));
-                return sub(
+                return printSub(
                   t(`reliability.${x.rel}`),
                   genes.length,
                   genes.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} level={x.classes} onFollow={() => {}} interpretations={interpretations} />),

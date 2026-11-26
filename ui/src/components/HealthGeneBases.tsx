@@ -9,6 +9,7 @@ import type { ActionabilitySection, ActionItem, GenccDisease, GenccGene, GenccSe
 import { useApp } from "@/state";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, ConditionLabel, ConditionList, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
+import { printSection } from "@/components/PrintRows";
 import { YourVariants } from "@/components/GeneTabs";
 import { Count, Hl, PagedList } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
@@ -329,15 +330,12 @@ export function GeneBasesPrint({
   geneInfos,
   interpretations,
   acmg,
-  section,
 }: {
   gencc: GenccSection | undefined;
   actionability: ActionabilitySection | undefined;
   geneInfos: GeneInfo[];
   interpretations: Interpretations;
   acmg: Set<string>;
-  /// The page's section layout (title, intro, content).
-  section: (title: string, intro: string | null, children: React.ReactNode) => React.ReactNode;
 }) {
   const { t } = useTranslation();
   const levels = <G,>(genes: G[], items: (g: G) => { reliability: Reliability }[], card: (g: G, lv: Reliability) => React.ReactNode) =>
@@ -354,7 +352,7 @@ export function GeneBasesPrint({
     });
   return (
     <>
-      {section(
+      {printSection(
         "GenCC",
         t("base_tab.gencc"),
         !gencc?.installed ? (
@@ -365,7 +363,7 @@ export function GeneBasesPrint({
           ))
         ),
       )}
-      {section(
+      {printSection(
         "ClinGen Actionability",
         t("base_tab.actionability"),
         !actionability?.installed ? (

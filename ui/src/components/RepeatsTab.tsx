@@ -10,6 +10,7 @@ import type { Opened, Reliability } from "@/lib/api";
 import { formatNumber } from "@/lib/utils";
 import { Badge, Button, Progress, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
+import { printSection, printSub } from "@/components/PrintRows";
 import { Count, Hl, PagedList } from "@/components/Section";
 import { RANGE_ORDER, refLabel, refUrl, strchiveUrl, useRepeats, type RepeatAllele, type RepeatResult, type RepeatsReport } from "@/lib/repeats";
 import { Paragraphs, ShortNote } from "@/components/ShortNote";
@@ -280,17 +281,13 @@ export function RepeatCard({ r }: { r: RepeatResult }) {
 /// The printed report: the cards only if the person chose to see them.
 export function RepeatsPrint({
   opened,
-  section,
-  sub,
 }: {
   opened: Opened | null;
-  section: (title: string, intro: string | null, children: React.ReactNode) => React.ReactNode;
-  sub: (title: string, count: number, children: React.ReactNode) => React.ReactNode;
 }) {
   const { t } = useTranslation();
   const r = useRepeats(opened?.path ?? null);
   const items = repeatsShown(r.report, r.shown, null, "");
-  return section(
+  return printSection(
     t("repeats.tab"),
     t("base_tab.repeats"),
     !r.report ? (
@@ -304,7 +301,7 @@ export function RepeatsPrint({
           const xs = items.filter((x) => x.reliability === l);
           return (
             <React.Fragment key={l}>
-              {sub(
+              {printSub(
                 t(`reliability.${l}`),
                 xs.length,
                 xs.map((x) => <RepeatCard key={x.id} r={x} />),

@@ -18,6 +18,7 @@ import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase } from "@/components/Section";
+import { printSection, printSub } from "@/components/PrintRows";
 import { family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
@@ -1115,48 +1116,33 @@ function Coverage({ r }: { r: HistoryReport }) {
 function HistoryPrint({ r, region, label }: { r: HistoryReport; region: string; label: (t: Tab) => string }) {
   const { t } = useTranslation();
   const vs = r.variants;
-  const section = (title: string, intro: string, children: React.ReactNode) => (
-    <section className="space-y-3 pt-4">
-      <h2 className="border-b pb-1 text-xl font-semibold">{title}</h2>
-      <p className="text-sm">{intro}</p>
-      {children}
-    </section>
-  );
-  const sub = (title: string, n: number, children: React.ReactNode) => (
-    <div className="space-y-2">
-      <h3 className="text-base font-semibold">
-        {title} ({n})
-      </h3>
-      {n === 0 ? <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p> : children}
-    </div>
-  );
   const withAadr = vs.filter((v) => v.aadr?.found);
   const installed: Record<string, boolean> = { thousand_genomes: r.thousand_genomes_installed || r.panel_installed, hgdp: r.hgdp_installed, sgdp: r.sgdp_installed };
   return (
     <InPrint.Provider value={true}>
       <div className="print-only space-y-4">
-        {section(
+        {printSection(
           label("aadr"),
           `${t("base_tab.aadr_history")} ${t("history.print_region", { region: regionName(region, t) })}`,
           <>
             <FirstRule variants={withAadr} region={region} />
             {RELIABILITY.map((rel) => {
               const l = withAadr.filter((v) => aadrReliability(v, region) === rel);
-              return <React.Fragment key={rel}>{sub(t(`reliability.${rel}`), l.length, l.map((v) => <AadrCard key={v.id} v={v} report={r} region={region} onGlobe={() => {}} />))}</React.Fragment>;
+              return <React.Fragment key={rel}>{printSub(t(`reliability.${rel}`), l.length, l.map((v) => <AadrCard key={v.id} v={v} report={r} region={region} onGlobe={() => {}} />))}</React.Fragment>;
             })}
           </>,
         )}
-        {section(
+        {printSection(
           label("studies"),
           t("base_tab.history_studies"),
           RELIABILITY.map((rel) => {
             const l = vs.filter((v) => v.study_reliability === rel);
-            return <React.Fragment key={rel}>{sub(t(`reliability.${rel}`), l.length, l.map((v) => <StudyCard key={v.id} v={v} region={region} />))}</React.Fragment>;
+            return <React.Fragment key={rel}>{printSub(t(`reliability.${rel}`), l.length, l.map((v) => <StudyCard key={v.id} v={v} region={region} />))}</React.Fragment>;
           }),
         )}
         {(["thousand_genomes", "hgdp", "sgdp"] as const).map((tab) => (
           <React.Fragment key={tab}>
-            {section(
+            {printSection(
               label(tab),
               t(`base_tab.history_${tab}`),
               !installed[tab] ? (
@@ -1167,7 +1153,7 @@ function HistoryPrint({ r, region, label }: { r: HistoryReport; region: string; 
             )}
           </React.Fragment>
         ))}
-        {section(
+        {printSection(
           label("genes"),
           t("base_tab.history_genes"),
           !r.genes_installed ? <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p> : r.genes.map((g) => <GeneLocCard key={g.symbol} g={g} report={r} />),

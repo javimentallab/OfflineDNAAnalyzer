@@ -15,6 +15,7 @@ import { useApp } from "@/state";
 import { Badge, Button, CardContent, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
+import { printSection, printSub } from "@/components/PrintRows";
 import { BaseCard } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
@@ -769,23 +770,8 @@ function Coverage({ r }: { r: HaploReport }) {
 function HaploPrint({ r }: { r: HaploReport }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const section = (title: string, intro: string, children: React.ReactNode) => (
-    <section className="space-y-3 pt-4">
-      <h2 className="border-b pb-1 text-xl font-semibold">{title}</h2>
-      <p className="text-sm">{intro}</p>
-      {children}
-    </section>
-  );
-  const sub = (title: string, count: number, children: React.ReactNode) => (
-    <div className="space-y-2">
-      <h3 className="text-base font-semibold">
-        {title} ({count})
-      </h3>
-      {count === 0 ? <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p> : children}
-    </div>
-  );
   const treeSection = (tree: HaploTree, kind: "mt" | "y", title: string, intro: string) =>
-    section(
+    printSection(
       title,
       intro,
       tree.status !== "ok" ? (
@@ -798,7 +784,7 @@ function HaploPrint({ r }: { r: HaploReport }) {
             const withResult = tree.reliability === rel;
             return (
               <React.Fragment key={rel}>
-                {sub(
+                {printSub(
                   t(`reliability.${rel}`),
                   list.length + (withResult ? 1 : 0),
                   <>
@@ -819,7 +805,7 @@ function HaploPrint({ r }: { r: HaploReport }) {
     <div className="print-only space-y-4">
       {treeSection(r.mt, "mt", "PhyloTree", t("base_tab.phylotree"))}
       {treeSection(r.y, "y", "YFull", t("base_tab.yfull_ytree"))}
-      {section(
+      {printSection(
         "YBrowse",
         t("base_tab.ybrowse_snps"),
         r.y.status !== "ok" && r.y.status !== "no_data" ? (
@@ -829,7 +815,7 @@ function HaploPrint({ r }: { r: HaploReport }) {
             const list = markers.filter((m) => m.reliability === rel);
             return (
               <React.Fragment key={rel}>
-                {sub(
+                {printSub(
                   t(`reliability.${rel}`),
                   list.length,
                   <table className="w-full text-xs">

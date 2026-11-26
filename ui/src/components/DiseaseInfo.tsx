@@ -11,7 +11,7 @@ import { useApp } from "@/state";
 import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { AlsoIn, ConditionLabel, ReliabilityBadge, ResultCard, conditionLabel, levelKey, type LevelKey } from "@/components/ResultCard";
-import { PrintRows } from "@/components/PrintRows";
+import { PrintRows, printSection, printSub } from "@/components/PrintRows";
 import { Count, Hl, PagedList, usePrinting } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
 
@@ -417,19 +417,15 @@ export function HpoTab({ health, followed, q }: { health: HealthReport; followed
 /// Both databases in the printed report, level by level.
 export function DiseaseInfoPrint({
   health,
-  section,
-  sub,
 }: {
   health: HealthReport;
-  section: (title: string, intro: string | null, children: React.ReactNode) => React.ReactNode;
-  sub: (title: string, count: number, children: React.ReactNode) => React.ReactNode;
 }) {
   const { t } = useTranslation();
   const med = health.medlineplus;
   const hpo = health.hpo;
   return (
     <>
-      {section(
+      {printSection(
         "MedlinePlus Genetics",
         t("base_tab.medlineplus"),
         !med ? (
@@ -437,7 +433,7 @@ export function DiseaseInfoPrint({
         ) : (
           (medlineAt(med, "none").length > 0 ? ([...LEVELS, "none"] as LevelKey[]) : (LEVELS as LevelKey[])).map((r) => (
             <React.Fragment key={r}>
-              {sub(
+              {printSub(
                 t(`reliability.${r}`),
                 medlineAt(med, r).length,
                 r === "poor" ? (
@@ -461,7 +457,7 @@ export function DiseaseInfoPrint({
           ))
         ),
       )}
-      {section(
+      {printSection(
         "Human Phenotype Ontology (HPO)",
         t("base_tab.hpo"),
         !hpo ? (
@@ -469,7 +465,7 @@ export function DiseaseInfoPrint({
         ) : (
           LEVELS.map((r) => (
             <React.Fragment key={r}>
-              {sub(
+              {printSub(
                 t(`reliability.${r}`),
                 hpoAt(hpo.genes, r).length,
                 r === "poor" ? (
