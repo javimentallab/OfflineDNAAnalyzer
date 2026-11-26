@@ -682,21 +682,30 @@ async fn save_pdf(window: tauri::WebviewWindow, path: String) -> R<()> {
     }
 }
 
-/// The system print dialog, instead of the browser's print preview.
+/// The system print dialog, instead of the browser's print preview. Async, like `save_pdf`:
+/// the webview runs the call on the main thread and the answer is awaited off it.
 #[tauri::command]
-fn print_page(window: tauri::WebviewWindow) -> R<()> {
+async fn print_page(window: tauri::WebviewWindow) -> R<()> {
     #[cfg(windows)]
     {
+        let (tx, rx) = std::sync::mpsc::channel::<Result<(), String>>();
         window
-            .with_webview(|wv| {
+            .with_webview(move |wv| {
                 use webview2_com::Microsoft::Web::WebView2::Win32::{ICoreWebView2_16, COREWEBVIEW2_PRINT_DIALOG_KIND_SYSTEM};
                 use windows::core::Interface;
-                let _ = (|| -> windows::core::Result<()> {
+                let shown = (|| -> windows::core::Result<()> {
                     let core = unsafe { wv.controller().CoreWebView2()? };
                     let w16: ICoreWebView2_16 = core.cast()?;
                     unsafe { w16.ShowPrintUI(COREWEBVIEW2_PRINT_DIALOG_KIND_SYSTEM) }
                 })();
+                // Nobody waits any more only if the command already gave up: nothing to do then.
+                let _ = tx.send(shown.map_err(|e| e.to_string()));
             })
+            .map_err(|e| UiError::new("pdf", e))?;
+        tauri::async_runtime::spawn_blocking(move || rx.recv_timeout(std::time::Duration::from_secs(30)))
+            .await
+            .map_err(|e| UiError::new("pdf", e))?
+            .map_err(|e| UiError::new("pdf", e))?
             .map_err(|e| UiError::new("pdf", e))
     }
     #[cfg(not(windows))]

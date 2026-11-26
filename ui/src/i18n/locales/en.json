@@ -6,7 +6,8 @@
     "references": "References"
   },
   "app": {
-    "offline": "Works offline"
+    "offline": "Works offline",
+    "save_failed": "The analysis could not be saved: {{error}} It will be tried again with the next change."
   },
   "nav": {
     "home": "Your file",
@@ -1857,6 +1858,7 @@
     "print_only": "Print",
     "pdf_saved": "PDF saved to {{path}}",
     "pdf_failed": "The PDF could not be saved.",
+    "print_failed": "The print dialog could not be opened.",
     "show_more": "Show 50 more ({{shown}} of {{total}})",
     "print_more_one": "… and {{n}} more, shown in the program.",
     "print_more_other": "… and {{n}} more, shown in the program.",

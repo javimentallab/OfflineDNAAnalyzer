@@ -186,10 +186,12 @@ function ReportButtons({ title }: { title: string }) {
     }
   };
   const print = async () => {
+    setNote(null);
     try {
       await asPrinted(() => api.printPage());
     } catch (e) {
       if (isUiError(e) && e.code === "unsupported") window.print();
+      else setNote(t("analysis.print_failed"));
     }
   };
   return (

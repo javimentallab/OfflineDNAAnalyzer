@@ -20,7 +20,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import i18n, { systemLanguage } from "@/i18n";
-import { api } from "@/lib/api";
+import { api, isUiError } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { hasUpdate, useApp, type Page } from "@/state";
 import { Badge, Button, Dialog } from "@/components/ui";
@@ -60,8 +60,10 @@ const SECTIONS: { key: string; icon: React.ElementType; page?: Page }[] = [
 
 export default function App() {
   const { t } = useTranslation();
-  const { settings, reloadSettings, page, setPage, bases, latest, opened } = useApp();
+  const { settings, reloadSettings, page, setPage, bases, latest, opened, saveError } = useApp();
   const mainRef = React.useRef<HTMLElement>(null);
+  const [noticeError, setNoticeError] = React.useState<string | null>(null);
+  const errorText = (e: unknown) => (isUiError(e) ? t(`error.${e.code}`, { defaultValue: e.detail }) : String(e));
 
   // Every page opens at its top: the scroll of the page left behind is not the new one's.
   React.useLayoutEffect(() => {
@@ -137,6 +139,11 @@ export default function App() {
         </div>
       </aside>
       <main ref={mainRef} className="min-w-0 flex-1 overflow-y-auto">
+        {saveError && (
+          <p className="no-print mx-8 mt-6 rounded-lg border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive">
+            {t("app.save_failed", { error: errorText(saveError) })}
+          </p>
+        )}
         {page === "home" && <HomePage />}
         {page === "health" && <HealthPage />}
         {page === "drugs" && <DrugsPage />}
@@ -158,14 +165,22 @@ export default function App() {
         dismissable={false}
         title={t("notice.title")}
         footer={
-          <Button
-            onClick={async () => {
-              await api.acceptNotice();
-              await reloadSettings();
-            }}
-          >
-            {t("notice.accept")}
-          </Button>
+          <div className="flex flex-col items-end gap-2">
+            {noticeError && <p className="text-sm text-destructive">{noticeError}</p>}
+            <Button
+              onClick={async () => {
+                setNoticeError(null);
+                try {
+                  await api.acceptNotice();
+                  await reloadSettings();
+                } catch (e) {
+                  setNoticeError(errorText(e));
+                }
+              }}
+            >
+              {t("notice.accept")}
+            </Button>
+          </div>
         }
       >
         <NoticeText />

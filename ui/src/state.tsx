@@ -107,6 +107,9 @@ interface AppState {
   /// The report (named like the section: pages read `app[page]`).
   family: FamilyReport | null;
   familyMode: Mode;
+  /// The last automatic save of the analysis failed (disk full, vault locked…); null once one
+  /// works again.
+  saveError: AnalysisError | null;
 }
 
 /// How an analysis ended.
@@ -159,6 +162,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [family, setFamily] = React.useState<FamilyReport | null>(null);
   const [familyMode, setFamilyMode] = React.useState<Mode>("normal");
   const [changes, setChanges] = React.useState<Partial<Record<Section, SectionChanges>>>({});
+  const [saveError, setSaveError] = React.useState<AnalysisError | null>(null);
   // The results on screen, to compare a new analysis with the one it replaces.
   const reportsRef = React.useRef<Partial<Record<Section, unknown>>>({});
   reportsRef.current = { health, drugs, polygenic, archaic, traits, haplogroups, ancient, ancestry, history, extras, family };
@@ -461,10 +465,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   // Keep the analysis on disk while the person wants it, a moment after each change.
   React.useEffect(() => {
+    if (!settings?.keep_analysis) setSaveError(null);
     if (!restored.current || !settings?.keep_analysis || !opened) return;
     const id = window.setTimeout(() => {
       const familySaved = { files: familyFiles.map(({ missing: _, ...f }) => f), report: family, mode: familyMode };
-      void api.saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history, changes, region: regionChoice, family: familySaved }).catch(() => {});
+      api
+        .saveAnalysis({ version: 1, reports: REPORT_VERSION, lang: i18n.language, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history, changes, region: regionChoice, family: familySaved })
+        .then(() => setSaveError(null))
+        .catch((e) => setSaveError(isUiError(e) ? { code: e.code, detail: e.detail } : { code: "unknown", detail: String(e) }));
     }, 800);
     return () => window.clearTimeout(id);
   }, [settings?.keep_analysis, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history, changes, regionChoice, familyFiles, family, familyMode]);
@@ -519,6 +527,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setFamilyFiles,
     family,
     familyMode,
+    saveError,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

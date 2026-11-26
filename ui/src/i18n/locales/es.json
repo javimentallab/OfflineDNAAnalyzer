@@ -6,7 +6,8 @@
     "references": "Referencias"
   },
   "app": {
-    "offline": "Funciona sin conexión"
+    "offline": "Funciona sin conexión",
+    "save_failed": "No se ha podido guardar el análisis: {{error}} Se volverá a intentar con el próximo cambio."
   },
   "nav": {
     "home": "Tu fichero",
@@ -1857,6 +1858,7 @@
     "print_only": "Imprimir",
     "pdf_saved": "PDF guardado en {{path}}",
     "pdf_failed": "No se ha podido guardar el PDF.",
+    "print_failed": "No se ha podido abrir el diálogo de impresión.",
     "show_more": "Mostrar 50 más ({{shown}} de {{total}})",
     "print_more_one": "… y {{n}} más, que se ve en el programa.",
     "print_more_other": "… y {{n}} más, que se ven en el programa.",

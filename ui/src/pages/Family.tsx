@@ -219,8 +219,13 @@ function FilesCard() {
     await familyApi.update(id, role, label).catch(() => {});
   };
   const remove = async (id: number) => {
-    await familyApi.remove(id);
-    setFamily(family.filter((x) => x.id !== id));
+    setError(null);
+    try {
+      await familyApi.remove(id);
+      setFamily(family.filter((x) => x.id !== id));
+    } catch (e) {
+      setError(isUiError(e) ? t(`error.${e.code}`, { defaultValue: e.detail }) : String(e));
+    }
   };
   return (
     <Card className="no-print">
