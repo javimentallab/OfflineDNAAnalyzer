@@ -1,5 +1,5 @@
 use super::*;
-use dna_core::{Format, Variant};
+use dna_core::{Allele, Format, Variant};
 
 struct Lcg(u64);
 impl Lcg {

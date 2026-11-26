@@ -44,7 +44,8 @@
 pub mod admix;
 pub mod traits;
 
-use dna_core::{Allele, Build, Chrom, Genome, Genotype, Sex};
+use dna_core::code::{allele_code, complement, dosage};
+use dna_core::{Build, Chrom, Genome, Genotype, Sex};
 use dna_db::panel::{bit, Panel};
 use dna_db::pgs::{unpack, NOT_SNV, UNKNOWN};
 use dna_db::Store;
@@ -254,36 +255,6 @@ struct Partial {
     deduced: Vec<u64>,
     /// Positions for the ancestry proportions.
     anc: admix::Sites,
-}
-
-fn allele_code(a: &Allele) -> Option<u8> {
-    match a {
-        Allele::A => Some(0),
-        Allele::C => Some(1),
-        Allele::G => Some(2),
-        Allele::T => Some(3),
-        _ => None,
-    }
-}
-
-fn complement(c: u8) -> u8 {
-    3 - c
-}
-
-/// Copies of `alt` in a read genotype at a panel site, or None if it does not fit.
-fn dosage(a: u8, b: u8, r: u8, alt: u8) -> Option<u8> {
-    let fits = |x: u8| x == r || x == alt;
-    if fits(a) && fits(b) {
-        return Some((a == alt) as u8 + (b == alt) as u8);
-    }
-    // The other strand, only where that cannot be confused (A/T and C/G pairs).
-    if complement(r) != alt {
-        let (ca, cb) = (complement(a), complement(b));
-        if fits(ca) && fits(cb) {
-            return Some((ca == alt) as u8 + (cb == alt) as u8);
-        }
-    }
-    None
 }
 
 /// +1 when the effect allele is the panel's alternative allele, -1 when it is the

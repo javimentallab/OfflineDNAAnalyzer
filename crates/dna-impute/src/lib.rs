@@ -9,6 +9,7 @@
 //! Everything runs on this computer; the result is a new genome on GRCh37 with the read
 //! variants plus the deduced ones, marked as imputed.
 
+use dna_core::code::{allele_code, dosage};
 use dna_core::{Allele, Build, Chrom, Genome, Genotype, Variant};
 use dna_db::panel::{bit, Panel};
 use dna_db::postable::code_base;
@@ -118,36 +119,6 @@ pub struct Stats {
 }
 
 const EPS: f32 = 0.01;
-
-fn allele_code(a: &Allele) -> Option<u8> {
-    match a {
-        Allele::A => Some(0),
-        Allele::C => Some(1),
-        Allele::G => Some(2),
-        Allele::T => Some(3),
-        _ => None,
-    }
-}
-
-fn complement(c: u8) -> u8 {
-    3 - c
-}
-
-/// Alternative allele count of a read genotype at a panel site, or None if it does not fit.
-fn dosage(a: u8, b: u8, r: u8, alt: u8) -> Option<u8> {
-    let fits = |x: u8| x == r || x == alt;
-    if fits(a) && fits(b) {
-        return Some((a == alt) as u8 + (b == alt) as u8);
-    }
-    // Other strand, only when that cannot be confused (A/T and C/G pairs are ambiguous).
-    if complement(r) != alt {
-        let (ca, cb) = (complement(a), complement(b));
-        if fits(ca) && fits(cb) {
-            return Some((ca == alt) as u8 + (cb == alt) as u8);
-        }
-    }
-    None
-}
 
 /// Place the file on GRCh37. Returns the moved variants (all of them, also those that will
 /// not be anchors) and the per-chromosome anchors: position, alleles.
