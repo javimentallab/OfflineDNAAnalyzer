@@ -44,14 +44,13 @@
 pub mod admix;
 pub mod traits;
 
-use dna_core::code::{allele_code, complement, dosage};
-use dna_core::{Build, Chrom, Genome, Genotype, Sex};
+use dna_core::code::{complement, dosage};
+use dna_core::{Build, Genome, Sex};
 use dna_db::panel::{bit, Panel};
 use dna_db::pgs::{unpack, NOT_SNV, UNKNOWN};
 use dna_db::Store;
 use rusqlite::{params, Connection};
 use serde::Serialize;
-use std::collections::HashMap;
 use std::sync::atomic::{AtomicUsize, Ordering};
 pub use traits::{Name, NameOrigin};
 
@@ -371,37 +370,12 @@ pub fn score_positions(store: &Store) -> Result<dna_impute::Sites, PolygenicErro
 }
 
 /// Your genotypes on GRCh37, per chromosome, sorted: position, alleles, deduced.
-pub fn user_sites(g: &Genome, store: &Store) -> Result<HashMap<u8, Vec<(u32, u8, u8, bool)>>, PolygenicError> {
-    let lift = match g.build {
-        Build::GRCh37 => None,
-        Build::GRCh36 | Build::GRCh38 => {
-            let id = if g.build == Build::GRCh36 { "liftover_grch36" } else { "liftover_grch38" };
-            let c = store.open(id).ok().flatten().ok_or(PolygenicError::NoLiftover)?;
-            Some(dna_db::liftover::Liftover::load(&c).map_err(|_| PolygenicError::NoLiftover)?)
-        }
-        Build::Unknown => return Err(PolygenicError::UnknownBuild),
-    };
-    let mut out: HashMap<u8, Vec<(u32, u8, u8, bool)>> = HashMap::new();
-    for v in &g.variants {
-        let Genotype::Diploid(a, b) = &v.genotype else { continue };
-        let (Some(a), Some(b)) = (allele_code(a), allele_code(b)) else { continue };
-        let (chrom, pos) = match &lift {
-            None => (v.chrom.index(), v.pos),
-            Some(l) => match l.map(v.chrom.index(), v.pos) {
-                Some(x) => x,
-                None => continue,
-            },
-        };
-        if Chrom::autosome(chrom).is_none() {
-            continue;
-        }
-        out.entry(chrom).or_default().push((pos, a, b, v.imputed.is_some()));
-    }
-    for v in out.values_mut() {
-        v.sort_unstable_by_key(|x| x.0);
-        v.dedup_by_key(|x| x.0);
-    }
-    Ok(out)
+pub fn user_sites(g: &Genome, store: &Store) -> Result<dna_ancestry::UserSites, PolygenicError> {
+    // The same reading as Ancestry: only the error type differs.
+    dna_ancestry::genome_sites(g, store).map_err(|e| match e {
+        dna_ancestry::AncestryError::UnknownBuild => PolygenicError::UnknownBuild,
+        _ => PolygenicError::NoLiftover,
+    })
 }
 
 struct ScoreMeta {
