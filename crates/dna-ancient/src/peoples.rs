@@ -42,6 +42,10 @@
 //! `MAX_PER_PEOPLE` are used, taken in turns from each of its labels (those with most
 //! positions read first) so one big site does not stand for the whole people.
 //!
+//! The mixtures by era (`eras`) also use the `later` labels of a people (its people of a
+//! later era) and the peoples that only they have (`labels` empty, `later` candidates of the
+//! areas); the mixtures of all eras leave them out.
+//!
 //! The zone of each people on the map is where its people were found: the convex hull of
 //! their sites, widened by `MARGIN` degrees.
 //!
@@ -76,6 +80,10 @@ pub struct PeopleDef {
     /// Key of the interface texts (`ancient.peoples.name.<key>`).
     pub key: &'static str,
     pub labels: &'static [&'static str],
+    /// Labels used only in the mixtures by era (`eras`): the same people in a later era (the
+    /// Britons of Roman Britain), or all the labels of a people that only those mixtures have
+    /// (then `labels` is empty and the mixtures of all eras leave it out).
+    pub later: &'static [&'static str],
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -87,10 +95,22 @@ pub struct AreaDef {
     pub model: &'static str,
     /// Candidate peoples (keys of `PEOPLES`).
     pub peoples: &'static [&'static str],
+    /// Candidate peoples only in the mixtures by era (those that only they have).
+    pub later: &'static [&'static str],
 }
 
 const fn p(key: &'static str, labels: &'static [&'static str]) -> PeopleDef {
-    PeopleDef { key, labels }
+    PeopleDef { key, labels, later: &[] }
+}
+
+/// A people with labels for the mixtures by era only (see `PeopleDef::later`).
+const fn pl(key: &'static str, labels: &'static [&'static str], later: &'static [&'static str]) -> PeopleDef {
+    PeopleDef { key, labels, later }
+}
+
+/// A people that only the mixtures by era have.
+const fn pe(key: &'static str, later: &'static [&'static str]) -> PeopleDef {
+    PeopleDef { key, labels: &[], later }
 }
 
 pub const PEOPLES: &[PeopleDef] = &[
@@ -99,8 +119,31 @@ pub const PEOPLES: &[PeopleDef] = &[
     // the peninsula: La Hoya (Álava) and Monte Bernorio (Palencia).
     p("iberians", &["Spain_IA"]),
     p("celtiberians", &["Spain_IA_CeltIberian", "Spain_LIA"]),
+    // Hispano-Romans (by era only): the people of Roman and Late Antique Hispania, which the
+    // papers describe as the Iron Age Iberians plus central and eastern Mediterranean
+    // ancestry (Olalde et al. 2019, Science 363:1230: Granada and Tarragona in imperial times,
+    // Late Antique Catalonia and the early medieval people before the Islamic conquest;
+    // Roca-Rada et al. 2025, Genome Biology 26:248, and Antonio et al. 2024, eLife 12:RP79714:
+    // Roman and Late Antique Portugal), and the Christian community of Las Gobas (Burgos, 6th to
+    // 11th centuries; Rodríguez-Varela et al. 2024, Science Advances), their descendants under
+    // the Visigoths and after.
+    pe(
+        "hispanoromans",
+        &[
+            "Spain_LateAntiquity_ImperialRoman",
+            "Spain_LateAntiquity",
+            "Spain_EarlyMedieval",
+            "Spain_LateAntiquity_Christian",
+            "Portugal_Roman",
+            "Portugal_LateAntiquity_ImperialRoman_Roman",
+            "Portugal_EarlyMedieval",
+        ],
+    ),
     // Gauls: Iron Age France (Fischer et al. 2022, Brunel et al. 2020, Patterson et al. 2022).
-    p(
+    // By era also the Gallo-Romans: Roman and Late Antique Grand Est (Antonio et al. 2024,
+    // eLife 12:RP79714), Camp du Château (Jura) in Late Antiquity (McColl et al. 2025,
+    // bioRxiv) and Roman Tongeren, in Gallia Belgica (Veselka et al. 2024, Antiquity).
+    pl(
         "gauls",
         &[
             "France_GrandEst_IA2",
@@ -118,11 +161,14 @@ pub const PEOPLES: &[PeopleDef] = &[
             "France_Vix_Les_Tillies_IA_LaTene",
             "France_Manche_IA",
         ],
+        &["France_GrandEst_LateAntiquity_ImperialRoman_Roman", "France_GrandEst_LateAntiquity_Roman", "France_Camp_du_Chateau_LateAntiquity", "Belgium_Roman"],
     ),
     // Celts of central Europe: the La Tène culture of Bohemia, Hungary, Slovakia and Austria.
     p("celts_central", &["Czechia_IA_LaTene", "Hungary_IA_LaTene", "Czechia_Radovesice_II_IA_LaTene", "Slovakia_LIA_LaTene", "Austria_IA_LaTene"]),
-    // Britons: Iron Age Britain (Patterson et al. 2022).
-    p(
+    // Britons: Iron Age Britain (Patterson et al. 2022). By era also the Britons of Roman
+    // Britain: Driffield Terrace, York (Martiniano et al. 2016, Nature Communications 7:10326,
+    // who find them like the Iron Age Britons) and Roman Dorset (Cassidy et al. 2025, Nature).
+    pl(
         "britons",
         &[
             "England_IA",
@@ -136,9 +182,54 @@ pub const PEOPLES: &[PeopleDef] = &[
             "Scotland_LIA",
             "Scotland_LIA_MIA",
         ],
+        &["England_Roman", "England_Britannia_ImperialRoman"],
     ),
-    // Romans of imperial Rome and Lazio (Antonio et al. 2019).
-    p("romans", &["Italy_Lazio_ImperialRoman_Roman", "Italy_Lazio_LateAntiquity_ImperialRoman_Roman"]),
+    // Romans of imperial Rome and Lazio (Antonio et al. 2019). By era also the rest of Roman
+    // Italy (Pompeii, Pilli et al. 2024, Current Biology; the Marche and Sardinia, Antonio et al.
+    // 2024 and Marcus et al. 2020, Nature Communications 11:939; Roman Sicily, Ringbauer et al.
+    // 2025, Nature) and the Romans of Late Antique Italy (Lazio and Venosa, Posth et al. 2021,
+    // Science Advances 7:eabi7673; Pesaro, Ravasini et al. 2024, Genome Biology).
+    pl(
+        "romans",
+        &["Italy_Lazio_ImperialRoman_Roman", "Italy_Lazio_LateAntiquity_ImperialRoman_Roman"],
+        &[
+            "Italy_Campania_ImperialRoman",
+            "Italy_Marche_ImperialRoman",
+            "Italy_Marche_ImperialRoman_Roman",
+            "Italy_Sardinia_ImperialRoman_Roman",
+            "Italy_Sicily_ImperialRoman_Sicilia",
+            "Italy_Sicily_LateAntiquity_ImperialRoman_Sicilia",
+            "Italy_Tuscany_LateAntiquity_ImperialRoman_Roman",
+            "Italy_Lazio_LateAntiquity_Roman",
+            "Italy_Pesaro_LateAntiquity",
+            "Italy_Basilicata_LateAntiquity_Roman",
+        ],
+    ),
+    // Romans of the Balkans (by era only): the people of the Roman provinces of the Balkans,
+    // from Viminacium and Sirmium (Serbia) to Dalmatia, Pannonia (Croatia, Slovenia) and Doclea
+    // (Montenegro), with much Anatolian ancestry brought within the Empire (Olalde et al.
+    // 2023, Cell 186:5472; Antonio et al. 2024; Freilich et al. 2021, Scientific Reports;
+    // Zagorc et al. 2024).
+    pe(
+        "balkan_romans",
+        &[
+            "Serbia_ImperialRoman",
+            "Serbia_ImperialRoman_Elite_Roman",
+            "Serbia_LateAntiquity_ImperialRoman",
+            "Serbia_Roman_LateAntiquity",
+            "Croatia_ImperialRoman",
+            "Croatia_Dalmatia_ImperialRoman",
+            "Croatia_LateAntiquity_ImperialRoman",
+            "Croatia_LateAntiquity_ImperialRoman_Roman",
+            "Croatia_LateAntiquity",
+            "Croatia_Roman_LateAntiquity",
+            "Croatia_Dalmatia_LateAntiquity_Roman",
+            "Croatia_VenetiaHistria_LateAntiquity_Roman",
+            "Slovenia_VenetiaHistria_ImperialRoman",
+            "Slovenia_VenetiaHistria_LateAntiquity_ImperialRoman",
+            "Montenegro_DocleaBjelovine_Roman",
+        ],
+    ),
     // Etruscans of Tuscany and Lazio (Posth et al. 2021, Antonio et al. 2019).
     p(
         "etruscans",
@@ -182,12 +273,15 @@ pub const PEOPLES: &[PeopleDef] = &[
             "Portugal_Gruta_do_Caldeirao_Medieval_Visigoth",
         ],
     ),
-    // Franks: Merovingian graves of Belgium.
-    p("franks", &["Belgium_EarlyMedieval_Merovingian", "Belgium_Merovingian"]),
+    // Franks: Merovingian graves of Belgium. By era also the Merovingian cemetery of
+    // Inden-Altdorf in the Rhineland, Frankish land (Gretzinger et al. 2022, Nature 610:112).
+    pl("franks", &["Belgium_EarlyMedieval_Merovingian", "Belgium_Merovingian"], &["Germany_AltInden_EarlyMedieval"]),
     // Other Germanic peoples: Lombards (Amorim et al. 2018), Alamanni (Niederstotzingen),
     // Bavarians (Straubing, Altenerding), Thuringians (Hassleben) and Goths (Wielbark culture
-    // and Crimea).
-    p(
+    // and Crimea). By era also the Migration Period of Slovakia (Antonio et al. 2024), the
+    // Gepids of Serbia (Olalde et al. 2023), the Lombards of Lužice (Czechia; McColl et al.
+    // 2025) and the Bavarians of Altheim (Veeramah et al. 2018, PNAS 115:3494).
+    pl(
         "germanic",
         &[
             "Hungary_Lombards",
@@ -201,15 +295,79 @@ pub const PEOPLES: &[PeopleDef] = &[
             "Poland_Roman_Wielbark",
             "Crimea_SuvluKhaye_MigrationPeriod_Goth",
         ],
+        &["Slovakia_MigrationPeriod", "Serbia_MigrationPeriod_Gepids", "Czechia_Luzice_MigrationPeriod_Lombards", "Germany_Altheim_EarlyMedieval"],
     ),
     // Anglo-Saxons of England (Gretzinger et al. 2022).
     p("anglosaxons", &["England_Saxon", "England_EarlyMedieval_Saxon", "England_Anglian"]),
+    // Saxons of the continent (by era only): the Old Saxons of Lower Saxony and the Saxon
+    // period of the Netherlands, the homeland of the Anglo-Saxon migration (Gretzinger et al.
+    // 2022, Nature 610:112, who use them as its source; Akbari et al. 2026, Nature).
+    pe(
+        "saxons",
+        &[
+            "Germany_Hiddestorf_EarlyMedieval_Saxon",
+            "Germany_Liebenau_EarlyMedieval_Saxon",
+            "Germany_Anderten_Medieval_Saxon",
+            "Germany_Drantum_Medieval_Saxon",
+            "Germany_Dunum_Medieval_Saxon",
+            "Netherlands_Friesland_Medieval_Saxon",
+            "Netherlands_EarlyMedieval_Saxon",
+            "Netherlands_Medieval_Saxon",
+        ],
+    ),
+    // Frisians and other peoples of the Rhine delta (by era only): the native settlement of
+    // Valkenburg-Marktveld by the Roman fort (South Holland), Roman Tiel and the Frisians of the
+    // terps of Hogebeintum and Oosterbeintum (McColl et al. 2025, bioRxiv; Patterson et al. 2022).
+    pe(
+        "frisians",
+        &[
+            "Netherlands_ValkenburgMarktveld_Roman",
+            "Netherlands_ValkenburgMarktveld_EarlyRoman",
+            "Netherlands_Roman",
+            "Netherlands_Hogebeintum_IA_Frisian",
+            "Netherlands_Oosterbeintum_IA_Frisian",
+        ],
+    ),
     // Vikings of their homeland (Margaryan et al. 2020).
     p("vikings", &["Denmark_Viking", "Sweden_Viking", "Norway_Viking"]),
+    // Norse before the Vikings (by era only): Denmark, Scania and Norway in the Roman Iron Age
+    // and the Migration Period, among them the defeated army of the bog of Alken Enge and the
+    // fort of Sandby borg (McColl et al. 2025, bioRxiv; Margaryan et al. 2020, Nature 585:390;
+    // Rodríguez-Varela et al. 2023, Cell 186:32).
+    pe(
+        "norse_iron_age",
+        &[
+            "Denmark_Alken_Enge_EarlyRomanBogWar",
+            "Denmark_Asnaes_EarlyRoman",
+            "Denmark_Lillevasby_EarlyRoman",
+            "Denmark_MosedeFort_EarlyRoman",
+            "Denmark_Simonsborg_EarlyRoman",
+            "Denmark_Landledgard_EarlyRoman",
+            "Denmark_Bulbjerg_Roman",
+            "Denmark_Lundbjerggard_Roman",
+            "Denmark_Sanddal_Roman",
+            "Denmark_VindingeVestIII_Roman",
+            "Denmark_Regnemark_LateRoman",
+            "Denmark_SOEL_964_Engbjerg_LateRoman",
+            "Denmark_Skovgarde_LateRoman",
+            "Denmark_IA",
+            "Sweden_AlbacksbackenMaglarp_EarlyRoman",
+            "Sweden_AlbacksbackenMaglarp_Roman",
+            "Sweden_IA",
+            "Norway_IA",
+            "Norway_Skongeneshelleren_IA",
+        ],
+    ),
     // Early Slavs of Poland and Serbia.
     p("slavs", &["Poland_EarlyMedieval_Slav", "Poland_EarlySlav", "Serbia_EarlyMedieval_Byzantine_Slav", "Serbia_Medieval_Byzantine_Slav"]),
-    // Finnic and Baltic peoples of the tarand graves (Estonia, north-western Russia).
-    p("tarand", &["Estonia_EIA_TarandGraves", "Russia_Roman_TarandGraves"]),
+    // Finnic and Baltic peoples of the tarand graves (Estonia, north-western Russia). By era
+    // also the Balts of the Migration Period in Lithuania (Damgaard et al. 2018, Nature
+    // 557:369) and the people of Levänluhta, Finland (Lamnidis et al. 2018, Nature
+    // Communications 9:5018).
+    pl("tarand", &["Estonia_EIA_TarandGraves", "Russia_Roman_TarandGraves"], &["Lithuania_MigrationPeriod", "Finland_Levanluhta"]),
+    // Ryazan-Oka culture (by era only): the Oka basin in Roman times (Peltola et al. 2023,
+    // Current Biology 33:174).
+    pe("ryazan_oka", &["Russia_Roman_RyazanOka"]),
     // Berbers: the ancient Canary Islanders (Serrano et al. 2023, Fregel et al. 2019) and
     // Numidians of Algeria; the AADR has almost no North Africans of these periods.
     p(
@@ -267,12 +425,27 @@ pub const PEOPLES: &[PeopleDef] = &[
     ),
     // Peoples of the steppe.
     p("scythians", &["Ukraine_LIA_Scythian", "Ukraine_MIA_Scythian", "Ukraine_EIA_Scythian", "Moldova_Scythian", "Hungary_IA_Scythian"]),
-    p("sarmatians", &["Russia_Sarmatian", "Russia_EarlySarmatian", "Russia_LateSarmatian", "Kazakhstan_IA_Sarmatian", "Hungary_Madaras_MigrationPeriod_Sarmatian"]),
+    // By era also the Sarmatians of the Great Hungarian Plain and of Liubivka (Ukraine):
+    // McColl et al. 2025, Gnecchi-Ruscone et al. 2022 (Cell 185:1402), Saag et al. 2025.
+    pl(
+        "sarmatians",
+        &["Russia_Sarmatian", "Russia_EarlySarmatian", "Russia_LateSarmatian", "Kazakhstan_IA_Sarmatian", "Hungary_Madaras_MigrationPeriod_Sarmatian"],
+        &["Hungary_Kiskundorozsma_MigrationPeriod_Sarmatian", "Hungary_Roman_Transtisza_Sarmatian", "Ukraine_Liubivka_Classical_Sarmatian"],
+    ),
     p("alans", &["Russia_Alan", "Russia_Zaragizh_MigrationPeriod_Alan"]),
     p("huns", &["Hungary_Hun", "Hungary_EHun", "Hungary_Transtisza_EHun", "Kazakhstan_Berel_Hunnic", "Hungary_HajdunanasFurjhalomdulo2M340A_Hunnic"]),
     // Hungarians of the conquest of the 10th century.
     p("magyars", &["Hungary_Conqueror", "Hungary_Elite_Conqueror"]),
-    p("sakas", &["Kazakhstan_IA_Saka", "Kazakhstan_Saka", "Kyrgyzstan_BozBarmak_IA_Saka", "Kyrgyzstan_IA_Saka", "Kyrgyzstan_TianShan_Saka", "Russia_Aymyrlyg_IA_Saka"]),
+    // By era also the Saka kingdom of Khotan in the Tarim Basin (Sampula and Hotan; Kumar et
+    // al. 2022, Science 376:62).
+    pl(
+        "sakas",
+        &["Kazakhstan_IA_Saka", "Kazakhstan_Saka", "Kyrgyzstan_BozBarmak_IA_Saka", "Kyrgyzstan_IA_Saka", "Kyrgyzstan_TianShan_Saka", "Russia_Aymyrlyg_IA_Saka"],
+        &["China_Xinjiang_Hetian_Antiquity", "China_Xinjiang_ShanpulaSampula_Antiquity"],
+    ),
+    // Kangju (by era only): the kingdom of the middle Syr Darya, at Konyrtobe (Damgaard et al.
+    // 2018, Nature 557:369; Gnecchi-Ruscone et al. 2021, Science Advances 7:eabe4414).
+    pe("kangju", &["Kazakhstan_Kangju", "Kazakhstan_LIA"]),
     p("turks", &["Mongolia_Arkhangai_EarlyMedieval", "Mongolia_Khentii_EarlyMedieval_FirstTurkicKhaganatePeriod", "Kazakhstan_Turkic", "Kazakhstan_TurkicPeriod", "Kyrgyzstan_Turkic"]),
     p("steppe_medieval", &["Kazakhstan_Medieval_Nomad"]),
     // Xiongnu of Mongolia and Transbaikalia (Jeong et al. 2020).
@@ -311,9 +484,15 @@ pub const PEOPLES: &[PeopleDef] = &[
     p("sargat", &["Russia_EIA_IA_Sargatka"]),
     p("old_bering_sea", &["Russia_Chukotka_OldBeringSea", "Russia_Chukotka_EarlyModern_OldBeringSea", "Russia_Chukotka_Antiquity_OldBeringSea"]),
     // The Middle East.
-    p("levant_ia", &["Israel_Phoenician", "Lebanon_IA3"]),
+    // By era also Hellenistic and Roman Lebanon (Haber et al. 2019 and 2020, AJHG).
+    pl("levant_ia", &["Israel_Phoenician", "Lebanon_IA3"], &["Lebanon_Hellenistic", "Lebanon_ImperialRoman", "Lebanon_LateAntiquity_ImperialRoman_Roman"]),
     p("levant_medieval", &["Lebanon_Medieval"]),
-    p("anatolians", &["Turkey_Ancient", "Turkey_IA"]),
+    // By era also Roman Anatolia: Gordion, Cedit (Lazaridis et al. 2022, Science 377:eabm4247)
+    // and Nevalı Çori (Wang et al. 2023, PNAS).
+    pl("anatolians", &["Turkey_Ancient", "Turkey_IA"], &["Turkey_ImperialRoman", "Turkey_ImperialRoman_Roman", "Turkey_LateAntiquity_ImperialRoman"]),
+    // Armenians of Antiquity (by era only): the kingdom of Armenia of the Artaxiads and
+    // Arsacids, Beniamin, Aghitu and Sarukhan (Lazaridis et al. 2022; Antonio et al. 2024).
+    pe("armenians", &["Armenia_Beniamin_Antiquity", "Armenia_Aghitu_Antiquity", "Armenia_Sarukhan_Antiquity", "Armenia_Beniamin_EarlyMedieval"]),
     p("urartians", &["Armenia_Brardzryal_IA_Urartian", "Armenia_Harjis_Urartian_LIA", "Armenia_KarmirBlur_IA_Urartian", "Armenia_Pidjut_IA_Urartian", "Turkey_Urartian"]),
     p("iran_ia", &["Iran_Hasanlu_IA"]),
     // Persians of the Achaemenid, Parthian and Sasanian periods.
@@ -323,7 +502,8 @@ pub const PEOPLES: &[PeopleDef] = &[
     // Central and South Asia.
     p("bactrians", &["Uzbekistan_Antiquity"]),
     p("kushans", &["Tajikistan_Khatlon_KushanPeriod"]),
-    p("swat", &["Pakistan_IA", "Pakistan_Historic", "Pakistan_Historic_H"]),
+    // By era also the early historic Butkara IV (Narasimhan et al. 2019, Science 365:eaat7487).
+    pl("swat", &["Pakistan_IA", "Pakistan_Historic", "Pakistan_Historic_H"], &["Pakistan_EarlyHistoric_H"]),
     p("roopkund", &["India_Roopkund-A"]),
     p("nepal", &["Nepal_IA", "Nepal_LIA", "Nepal_LIA_EMiddleKingdoms", "Nepal_1500BP", "Nepal_Mustang_SamdzongTomb_MiddleKingdom"]),
     // East and Southeast Asia.
@@ -369,12 +549,20 @@ pub const PEOPLES: &[PeopleDef] = &[
             "DominicanRepublic_DynastyII_LateCeramic",
         ],
     ),
+    // Archaic peoples of Cuba (by era only): the Caribbean before the Ceramic Age (Nägele et al.
+    // 2020, Science 369:456).
+    pe("caribbean_archaic", &["Cuba_PreCeramic"]),
+    // People of the Bogotá highlands of the Herrera period (by era only; Krettek et al. 2025,
+    // Science Advances).
+    pe("colombia_herrera", &["Colombia_LagunadeLaHerrera_Formative"]),
     // Maya of Chichén Itzá, Copán and colonial Yucatán.
     p("maya", &["Mexico_LateClassic", "Honduras_Copan_Classic_Maya", "Mexico_Colonial_Maya"]),
     p("mexico_nw", &["Mexico_Tayopa_1000BP", "Mexico_600BP_TradicionTrincheras"]),
     p("panama", &["Panama_PreColonial"]),
-    // Andean peoples of Tiwanaku to the Inca.
-    p(
+    // Andean peoples of Tiwanaku to the Inca. By era also the Early Intermediate Period of the
+    // coast, the Moche among them (Nakatsuka et al. 2020, Cell 181:1131), and the Titicaca basin
+    // of 1,600 years ago (Lindo et al. 2018, Science Advances 4:eaau4921).
+    pl(
         "andes",
         &[
             "Peru_ChinchaValley_LateHorizon",
@@ -386,10 +574,22 @@ pub const PEOPLES: &[PeopleDef] = &[
             "Bolivia_Akapana_1000BP_Tiwanaku",
             "Bolivia_MHorizon",
         ],
+        &["Peru_1600BP", "Peru_EIP_1350BP", "Peru_EIP_1450BP", "Peru_EIP_Moche"],
     ),
-    p("argentina", &["Argentina_SantiagodelEstero_400BP", "Argentina_SantiagodelEstero_500BP", "Argentina_Cordoba_600BP", "Argentina_Cordoba_700BP", "Argentina_Cordoba_800BP"]),
+    // By era also the older people of Córdoba (Maravall-López et al. 2025, Nature).
+    pl(
+        "argentina",
+        &["Argentina_SantiagodelEstero_400BP", "Argentina_SantiagodelEstero_500BP", "Argentina_Cordoba_600BP", "Argentina_Cordoba_700BP", "Argentina_Cordoba_800BP"],
+        &["Argentina_Cordoba_1600BP", "Argentina_Cordoba_1700BP", "Argentina_Cordoba_1800BP"],
+    ),
     p("pueblo", &["USA_NewMexico_Chaco"]),
-    p("california", &["USA_California_LateHolocene_Chumash_Barbareno", "USA_California_600BP", "USA_California_800BP", "USA_California_900BP"]),
+    // By era also Carpinteria and San Nicolas Island (Scheib et al. 2018, Science 360:1024) and
+    // other people of California of 1,400-1,500 years ago (Nakatsuka et al. 2023, Nature).
+    pl(
+        "california",
+        &["USA_California_LateHolocene_Chumash_Barbareno", "USA_California_600BP", "USA_California_800BP", "USA_California_900BP"],
+        &["USA_1500BP", "USA_1600BP", "USA_California_1400BP", "USA_California_1500BP"],
+    ),
     p("aleut", &["USA_Alaska_NeoAleut", "USA_Alaska_PaleoAleut"]),
     // Oceania.
     p("lapita", &["Vanuatu_3000BP", "Vanuatu_2900BP", "Tonga_2700BP", "Tonga_2500BP"]),
@@ -398,7 +598,8 @@ pub const PEOPLES: &[PeopleDef] = &[
     p("papua_south", &["PapuaNewGuinea_Nebira_LateMedieval", "PapuaNewGuinea_Nebira_EarlyModern", "PapuaNewGuinea_Eriama_EarlyModern"]),
     p("australia", &["Australia_PreEuropean"]),
     p("saudeleur", &["FederatedStatesofMicronesia_SaudeleurDynasty"]),
-    p("palau", &["Palau_KororQuarry_1500BP"]),
+    // By era also two more sites of the same time (Liu et al. 2026, Cell).
+    pl("palau", &["Palau_KororQuarry_1500BP"], &["Palau_Ngkeklau_1400BP", "Palau_OmedokelCave_1400BP"]),
 ];
 
 const EUROPE: &str = "europe";
@@ -410,77 +611,101 @@ pub const AREAS: &[AreaDef] = &[
         regions: &["iberia"],
         model: SOUTH_EUROPE,
         peoples: &["iberians", "celtiberians", "gauls", "romans", "greeks", "punic", "visigoths", "franks", "andalusi", "berbers"],
+        later: &["hispanoromans"],
     },
     AreaDef {
         id: "italy",
         regions: &["italy"],
         model: SOUTH_EUROPE,
         peoples: &["romans", "etruscans", "greeks", "punic", "gauls", "celts_central", "germanic", "byzantines", "berbers"],
+        later: &[],
     },
-    AreaDef { id: "british_isles", regions: &["british_isles"], model: EUROPE, peoples: &["britons", "anglosaxons", "vikings", "gauls", "romans", "franks", "celts_central"] },
+    AreaDef {
+        id: "british_isles",
+        regions: &["british_isles"],
+        model: EUROPE,
+        peoples: &["britons", "anglosaxons", "vikings", "gauls", "romans", "franks", "celts_central"],
+        later: &["norse_iron_age", "saxons", "frisians"],
+    },
     AreaDef {
         id: "west_central_europe",
         regions: &["west_central_europe"],
         model: EUROPE,
         peoples: &["gauls", "celts_central", "franks", "germanic", "romans", "anglosaxons", "vikings", "slavs", "britons"],
+        later: &["saxons", "frisians", "norse_iron_age"],
     },
-    AreaDef { id: "north_europe", regions: &["north_europe"], model: EUROPE, peoples: &["vikings", "anglosaxons", "germanic", "slavs", "tarand", "britons", "celts_central"] },
+    AreaDef {
+        id: "north_europe",
+        regions: &["north_europe"],
+        model: EUROPE,
+        peoples: &["vikings", "anglosaxons", "germanic", "slavs", "tarand", "britons", "celts_central"],
+        later: &["norse_iron_age", "saxons", "frisians"],
+    },
     AreaDef {
         id: "balkans",
         regions: &["balkans"],
         model: EUROPE,
         peoples: &["illyrians", "thracians", "greeks", "romans", "slavs", "avars", "byzantines", "celts_central", "scythians"],
+        later: &["balkan_romans"],
     },
     AreaDef {
         id: "east_europe",
         regions: &["east_europe"],
         model: EUROPE,
         peoples: &["slavs", "scythians", "sarmatians", "alans", "huns", "vikings", "tarand", "avars", "germanic", "magyars"],
+        later: &["ryazan_oka"],
     },
     AreaDef {
         id: "near_east",
         regions: &["near_east"],
         model: "near_east",
         peoples: &["levant_ia", "levant_medieval", "anatolians", "byzantines", "urartians", "iran_ia", "persians", "soqotri", "egyptians", "romans", "greeks"],
+        later: &["armenians"],
     },
     AreaDef {
         id: "iran_central_asia",
         regions: &["iran_central_asia"],
         model: "south_asia",
         peoples: &["persians", "iran_ia", "sakas", "sarmatians", "huns", "bactrians", "kushans", "swat", "steppe_medieval", "turks", "xiongnu"],
+        later: &["kangju"],
     },
-    AreaDef { id: "south_asia", regions: &["south_asia"], model: "south_asia", peoples: &["swat", "roopkund", "nepal", "sakas", "bactrians", "kushans", "persians", "tibet"] },
+    AreaDef { id: "south_asia", regions: &["south_asia"], model: "south_asia", peoples: &["swat", "roopkund", "nepal", "sakas", "bactrians", "kushans", "persians", "tibet"], later: &[] },
     AreaDef {
         id: "siberia_mongolia",
         regions: &["siberia_mongolia"],
         model: "siberia",
         peoples: &["xiongnu", "xianbei", "mongols", "turks", "slab_grave", "sagly", "tagar", "sargat", "old_bering_sea", "sakas", "huns"],
+        later: &[],
     },
     AreaDef {
         id: "east_asia",
         regions: &["east_asia"],
         model: "east_asia",
         peoples: &["shang_zhou", "yunnan", "tibet", "korea", "japan_kofun", "taiwan_ia", "mongols", "xiongnu", "xianbei", "ming_south"],
+        later: &[],
     },
-    AreaDef { id: "southeast_asia", regions: &["southeast_asia"], model: "southeast_asia", peoples: &["thailand_ia", "dongson", "taiwan_ia", "yunnan", "ming_south", "shang_zhou"] },
+    AreaDef { id: "southeast_asia", regions: &["southeast_asia"], model: "southeast_asia", peoples: &["thailand_ia", "dongson", "taiwan_ia", "yunnan", "ming_south", "shang_zhou"], later: &[] },
     AreaDef {
         id: "east_africa",
         regions: &["east_africa"],
         model: "east_africa",
         peoples: &["swahili", "nubians", "pastoral_n", "bantu_ia", "soqotri", "levant_medieval", "persians", "egyptians"],
+        later: &[],
     },
-    AreaDef { id: "southern_africa", regions: &["southern_africa"], model: "southern_africa", peoples: &["bantu_ia", "southern_foragers", "swahili", "pastoral_n"] },
+    AreaDef { id: "southern_africa", regions: &["southern_africa"], model: "southern_africa", peoples: &["bantu_ia", "southern_foragers", "swahili", "pastoral_n"], later: &[] },
     AreaDef {
         id: "americas",
         regions: &["north_america", "central_south_america"],
         model: "americas",
         peoples: &["taino", "maya", "mexico_nw", "panama", "andes", "argentina", "pueblo", "california", "aleut", "iberians", "andalusi"],
+        later: &["caribbean_archaic", "colombia_herrera"],
     },
     AreaDef {
         id: "oceania",
         regions: &["oceania"],
         model: "oceania",
         peoples: &["lapita", "polynesians", "latte", "papua_south", "australia", "saudeleur", "palau", "taiwan_ia"],
+        later: &[],
     },
 ];
 
@@ -552,22 +777,23 @@ pub struct PeopleInfo {
     pub lon: Option<f64>,
     pub date_from: u32,
     pub date_to: u32,
-    /// Period of most of its usable people (`periods::PERIODS`; empty when it has none): the
-    /// mixtures of one period use only the peoples of that period.
-    pub period: String,
     /// Zone on the map: a closed ring of [lon, lat], clockwise (longitudes may pass ±180 so
     /// that a zone across the Pacific is not drawn the long way round).
     pub area: Vec<[f64; 2]>,
 }
 
-/// The mixtures of one period: the same fits as the report's, with only the peoples of that
-/// period as candidates (decided by the author, 26-nov: choosing a period changes the mixture).
+/// The mixtures of one era (`eras`): the same fits as the report's, with only the people who
+/// lived in that era (decided by the author, 26-nov: choosing an era changes the mixture, and
+/// a people appears in every era where the AADR has enough of its people).
 #[derive(Clone, Debug, Serialize)]
 pub struct PeriodPeoples {
-    /// Key of `periods::PERIODS`.
+    /// Key of `periods::PERIODS` (one of `eras::ERAS`).
     pub period: String,
-    /// The peoples of the period with enough people in the installed AADR.
+    /// The peoples of the era with enough people in the installed AADR.
     pub peoples: Vec<String>,
+    /// The peoples as found in that era (its people, labels, dates and zone), those with at
+    /// least one person of the era.
+    pub infos: Vec<PeopleInfo>,
     pub fits: Vec<PeopleFit>,
     pub world: Option<PeopleFit>,
 }
@@ -581,34 +807,9 @@ pub struct PeoplesReport {
     /// reports saved before it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub world: Option<PeopleFit>,
-    /// The mixtures of each period that has peoples, oldest first; absent in reports saved
-    /// before them.
+    /// The mixtures of each era, oldest first; absent in reports saved before them.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub by_period: Vec<PeriodPeoples>,
-}
-
-/// The period of most of `people` (the first of the most common on a tie); empty when none.
-fn main_period(people: &[&Sample]) -> String {
-    let mut counts: Vec<(&'static str, usize)> = Vec::new();
-    for s in people {
-        let region = dna_core::world::world_region_of(&s.country, s.lat, s.lon);
-        let p = crate::periods::period(&s.group_id, s.date_bp, region);
-        match counts.iter_mut().find(|c| c.0 == p) {
-            Some(c) => c.1 += 1,
-            None => counts.push((p, 1)),
-        }
-    }
-    counts.iter().fold(None::<(&str, usize)>, |best, &c| match best {
-        Some(b) if b.1 >= c.1 => Some(b),
-        _ => Some(c),
-    })
-    .map(|c| c.0.to_string())
-    .unwrap_or_default()
-}
-
-/// The periods (oldest first) of the peoples with members.
-pub fn periods_of(found: &[Found]) -> Vec<&'static str> {
-    crate::periods::PERIODS.iter().copied().filter(|p| found.iter().any(|f| !f.members.is_empty() && f.info.period == *p)).collect()
 }
 
 /// A people of `PEOPLES` with its usable people and those chosen for the fits (empty when
@@ -619,50 +820,63 @@ pub struct Found {
     pub info: PeopleInfo,
 }
 
-/// Every people of `PEOPLES` as found in the AADR; `exclude` leaves one person out.
+/// Every people of `PEOPLES` that the mixtures of all eras have (those with `labels`) as
+/// found in the AADR; `exclude` leaves one person out.
 pub fn find(aadr: &Aadr, exclude: Option<&str>) -> Vec<Found> {
-    PEOPLES
-        .iter()
-        .map(|def| {
-            let mut by_label: Vec<Vec<&Sample>> = def
-                .labels
-                .iter()
-                .map(|l| aadr.samples.iter().filter(|s| usable(s) && s.group_id == *l && exclude != Some(s.individual_id.as_str())).collect::<Vec<_>>())
-                .collect();
-            for v in &mut by_label {
-                v.sort_by(|a, b| b.snps.cmp(&a.snps).then(a.idx.cmp(&b.idx)));
-            }
-            let all: Vec<&Sample> = by_label.iter().flatten().copied().collect();
-            // In turns from each label, those with most positions first.
-            let mut members = Vec::new();
-            if all.len() >= MIN_PEOPLE {
-                let mut round = 0;
-                while members.len() < MAX_PER_PEOPLE && members.len() < all.len() {
-                    for s in by_label.iter().filter_map(|v| v.get(round)) {
-                        if members.len() < MAX_PER_PEOPLE {
-                            members.push(s.idx);
-                        }
-                    }
-                    round += 1;
+    let by_group = usable_by_group(aadr);
+    PEOPLES.iter().filter(|def| !def.labels.is_empty()).map(|def| gather(&by_group, def, def.labels.iter(), &|s| exclude != Some(s.individual_id.as_str()))).collect()
+}
+
+/// The usable people of the AADR by label, in the order of the AADR.
+pub(crate) fn usable_by_group(aadr: &Aadr) -> std::collections::HashMap<&str, Vec<&Sample>> {
+    let mut by: std::collections::HashMap<&str, Vec<&Sample>> = std::collections::HashMap::new();
+    for s in aadr.samples.iter().filter(|s| usable(s)) {
+        by.entry(s.group_id.as_str()).or_default().push(s);
+    }
+    by
+}
+
+/// A people as found in the AADR: its usable people (`by_group`, from `usable_by_group`) of
+/// `labels` that `keep` keeps, and of them those used in the fits.
+pub(crate) fn gather<'a>(
+    by_group: &std::collections::HashMap<&str, Vec<&Sample>>,
+    def: &'static PeopleDef,
+    labels: impl Iterator<Item = &'a &'static str>,
+    keep: &dyn Fn(&Sample) -> bool,
+) -> Found {
+    let labels: Vec<&str> = labels.copied().collect();
+    let mut by_label: Vec<Vec<&Sample>> = labels.iter().map(|l| by_group.get(l).map(|v| v.iter().copied().filter(|s| keep(s)).collect()).unwrap_or_default()).collect();
+    for v in &mut by_label {
+        v.sort_by(|a, b| b.snps.cmp(&a.snps).then(a.idx.cmp(&b.idx)));
+    }
+    let all: Vec<&Sample> = by_label.iter().flatten().copied().collect();
+    // In turns from each label, those with most positions first.
+    let mut members = Vec::new();
+    if all.len() >= MIN_PEOPLE {
+        let mut round = 0;
+        while members.len() < MAX_PER_PEOPLE && members.len() < all.len() {
+            for s in by_label.iter().filter_map(|v| v.get(round)) {
+                if members.len() < MAX_PER_PEOPLE {
+                    members.push(s.idx);
                 }
             }
-            let sites: Vec<(f64, f64)> = all.iter().filter_map(|s| Some((s.lon?, s.lat?))).collect();
-            let dates: Vec<u32> = all.iter().filter_map(|s| s.date_bp).collect();
-            let info = PeopleInfo {
-                key: def.key.into(),
-                groups: def.labels.iter().zip(&by_label).filter(|(_, v)| !v.is_empty()).map(|(l, _)| l.to_string()).collect(),
-                people: all.len() as u32,
-                used: members.len() as u32,
-                lat: crate::mean(sites.iter().map(|s| s.1)),
-                lon: crate::mean(sites.iter().map(|s| s.0)),
-                date_from: dates.iter().copied().max().unwrap_or(0),
-                date_to: dates.iter().copied().min().unwrap_or(0),
-                period: main_period(&all),
-                area: if members.is_empty() { Vec::new() } else { outline(&sites) },
-            };
-            Found { def, members, info }
-        })
-        .collect()
+            round += 1;
+        }
+    }
+    let sites: Vec<(f64, f64)> = all.iter().filter_map(|s| Some((s.lon?, s.lat?))).collect();
+    let dates: Vec<u32> = all.iter().filter_map(|s| s.date_bp).collect();
+    let info = PeopleInfo {
+        key: def.key.into(),
+        groups: labels.iter().zip(&by_label).filter(|(_, v)| !v.is_empty()).map(|(l, _)| l.to_string()).collect(),
+        people: all.len() as u32,
+        used: members.len() as u32,
+        lat: crate::mean(sites.iter().map(|s| s.1)),
+        lon: crate::mean(sites.iter().map(|s| s.0)),
+        date_from: dates.iter().copied().max().unwrap_or(0),
+        date_to: dates.iter().copied().min().unwrap_or(0),
+        area: if members.is_empty() { Vec::new() } else { outline(&sites) },
+    };
+    Found { def, members, info }
 }
 
 /// The zone of a people: the convex hull of its sites, each widened by a circle of `MARGIN`
@@ -1080,34 +1294,35 @@ pub fn pops_of<'a>(found: &[Found], pops: &'a [Pop]) -> Vec<Option<&'a Pop>> {
     found.iter().map(|f| if f.members.is_empty() { None } else { it.next() }).collect()
 }
 
-/// Fit every area, on several threads. `found` are the peoples (`find`) with their counts in
-/// `pops` (one per people with members, in the same order); `model_group` gives the counts of
-/// a group of the models. With `period`, only the peoples of that period are candidates (and
-/// only they are listed as missing); the report then has no `peoples`.
+/// Fit every area, on `threads` threads. `found` are the peoples (`find`, or `eras::find` for
+/// the mixtures of one era) and `of` their counts (`None` for those without members);
+/// `model_group` gives the counts of a group of the models. In the mixtures of one era
+/// (`era`), the candidates of an area are its `peoples` and its `later` ones with people of
+/// that era, and those listed as missing are the ones with some people of the era but too
+/// few; the report then has no `peoples`.
 pub fn fit_all<'a>(
     aadr: &Aadr,
     calls: &Calls,
     found: &[Found],
-    pops: &'a [Pop],
+    of: &[Option<&'a Pop>],
     model_group: &ModelGroup<'a>,
-    period: Option<&str>,
+    era: bool,
+    threads: usize,
     cancelled: &(dyn Fn() -> bool + Sync),
 ) -> PeoplesReport {
-    let of = pops_of(found, pops);
     let inputs: Vec<AreaInput> = AREAS
         .iter()
         .map(|def| {
             let model = crate::models::model(def.model).expect("model of an area");
             let mut candidates = Vec::new();
             let mut missing = Vec::new();
-            for key in def.peoples {
+            let later = if era { def.later } else { &[] };
+            for key in def.peoples.iter().chain(later) {
                 let i = found.iter().position(|f| f.def.key == *key).expect("people of an area");
-                if period.is_some_and(|p| found[i].info.period != p) {
-                    continue;
-                }
                 match of[i] {
                     Some(pop) => candidates.push((found[i].def.key, pop)),
-                    None => missing.push(key.to_string()),
+                    None if !era || found[i].info.people > 0 => missing.push(key.to_string()),
+                    None => {}
                 }
             }
             let right = model
@@ -1124,9 +1339,8 @@ pub fn fit_all<'a>(
     let block: Vec<u32> = calls.list.iter().map(|c| c.snp / crate::QP_BLOCK).collect();
     let next = std::sync::atomic::AtomicUsize::new(0);
     let results: Vec<std::sync::Mutex<Option<PeopleFit>>> = inputs.iter().map(|_| std::sync::Mutex::new(None)).collect();
-    let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4).clamp(1, 4);
     std::thread::scope(|s| {
-        for _ in 0..threads {
+        for _ in 0..threads.max(1) {
             s.spawn(|| loop {
                 let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                 if i >= inputs.len() || cancelled() {
@@ -1139,7 +1353,7 @@ pub fn fit_all<'a>(
     });
     PeoplesReport {
         fits: results.into_iter().filter_map(|r| r.into_inner().unwrap()).collect(),
-        peoples: if period.is_some() { Vec::new() } else { found.iter().map(|f| f.info.clone()).collect() },
+        peoples: if era { Vec::new() } else { found.iter().map(|f| f.info.clone()).collect() },
         min_people: MIN_PEOPLE as u32,
         world: None,
         by_period: Vec::new(),
@@ -1158,10 +1372,12 @@ mod tests {
         let mut labels = std::collections::HashSet::new();
         for p in PEOPLES {
             assert!(keys.insert(p.key), "duplicate people {}", p.key);
-            for l in p.labels {
+            // A label is in one people only, era-only labels included.
+            for l in p.labels.iter().chain(p.later) {
                 assert!(labels.insert(*l), "{l} is in two peoples");
                 assert!(!crate::periods::is_outlier(l), "{l} is an outlier label");
             }
+            assert!(!p.labels.is_empty() || !p.later.is_empty(), "{} has no labels", p.key);
         }
         let mut ids = std::collections::HashSet::new();
         for a in AREAS {
@@ -1171,12 +1387,23 @@ mod tests {
                 assert!(regions.contains(r), "{}: unknown region {r}", a.id);
             }
             assert!(a.peoples.len() <= 11, "{}: too many candidates", a.id);
-            for k in a.peoples {
+            // In an era only some of them have people of it (at most 11 in the installed AADR).
+            assert!(a.peoples.len() + a.later.len() <= 13, "{}: too many candidates by era", a.id);
+            for k in a.peoples.iter().chain(a.later) {
                 let p = people(k).unwrap_or_else(|| panic!("{}: no people {k}", a.id));
                 // A candidate is never one of the fixed outgroups.
                 for r in m.right {
-                    assert!(p.labels.iter().all(|l| !r.labels.contains(l)), "{}: {k} is an outgroup", a.id);
+                    assert!(p.labels.iter().chain(p.later).all(|l| !r.labels.contains(l)), "{}: {k} is an outgroup", a.id);
                 }
+                assert!(a.peoples.iter().chain(a.later).filter(|x| *x == k).count() == 1, "{}: {k} twice", a.id);
+            }
+            // The mixtures of all eras only have the peoples with `labels`: those that only the
+            // mixtures by era have are `later` candidates.
+            for k in a.peoples {
+                assert!(!people(k).unwrap().labels.is_empty(), "{}: {k} is only for the eras", a.id);
+            }
+            for k in a.later {
+                assert!(people(k).unwrap().labels.is_empty(), "{}: {k} has labels, it goes in `peoples`", a.id);
             }
         }
         for r in &regions {
@@ -1184,7 +1411,7 @@ mod tests {
         }
         // Every people is a candidate somewhere.
         for p in PEOPLES {
-            assert!(AREAS.iter().any(|a| a.peoples.contains(&p.key)), "{} is in no area", p.key);
+            assert!(AREAS.iter().any(|a| a.peoples.contains(&p.key) || a.later.contains(&p.key)), "{} is in no area", p.key);
         }
     }
 

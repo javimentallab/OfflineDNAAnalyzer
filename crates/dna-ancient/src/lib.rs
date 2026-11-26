@@ -15,6 +15,7 @@
 
 pub mod calls;
 pub mod countries;
+pub mod eras;
 pub mod models;
 pub mod peoples;
 pub mod periods;
@@ -438,9 +439,10 @@ pub fn group_counts(aadr: &Aadr, snps: &[u32], groups: &[Vec<u32>], cancelled: &
     }
     let pops: Vec<std::sync::Mutex<qpadm::Pop>> = groups.iter().map(|_| std::sync::Mutex::new(qpadm::Pop::new(n))).collect();
     let idx: Vec<u32> = of.keys().copied().collect();
+    // Eight readers: the peoples of each era add about a hundred groups to count.
     aadr.scan(
         &idx,
-        4,
+        8,
         &|i, rec| {
             let two = aadr.samples[i as usize].diploid;
             let mut c = vec![0u8; n];
@@ -516,6 +518,39 @@ struct Counted {
     /// The peoples, and the counts of those with enough people (in their order).
     peoples: Vec<peoples::Found>,
     people_pops: Vec<qpadm::Pop>,
+    /// The peoples of each era (`eras::ERAS`), and the counts of those of them whose people are
+    /// not those of `peoples`.
+    eras: Vec<EraCounted>,
+    era_pops: Vec<qpadm::Pop>,
+}
+
+/// Where the counts of a people of one era are.
+#[derive(Clone, Copy)]
+enum PopAt {
+    /// The same people as in the mixtures of all eras: `people_pops[i]`.
+    All(usize),
+    /// `era_pops[i]`.
+    Era(usize),
+}
+
+/// The peoples of one era and where their counts are (`None` for those with too few people).
+struct EraCounted {
+    era: &'static str,
+    found: Vec<peoples::Found>,
+    at: Vec<Option<PopAt>>,
+}
+
+impl Counted {
+    fn era_pops_of(&self, e: &EraCounted) -> Vec<Option<&qpadm::Pop>> {
+        e.at.iter()
+            .map(|a| {
+                a.map(|a| match a {
+                    PopAt::All(i) => &self.people_pops[i],
+                    PopAt::Era(i) => &self.era_pops[i],
+                })
+            })
+            .collect()
+    }
 }
 
 fn count(aadr: &Aadr, calls: &Calls, exclude: Option<&str>, cancelled: &(dyn Fn() -> bool + Sync)) -> Result<Counted, AncientError> {
@@ -534,11 +569,36 @@ fn count(aadr: &Aadr, calls: &Calls, exclude: Option<&str>, cancelled: &(dyn Fn(
     }
     let members: Vec<Vec<u32>> = groups.iter().map(|labels| group_members(aadr, labels, exclude)).collect();
     let found = peoples::find(aadr, exclude);
-    let all: Vec<Vec<u32>> = members.iter().cloned().chain(found.iter().filter(|f| !f.members.is_empty()).map(|f| f.members.clone())).collect();
+    let with: Vec<&peoples::Found> = found.iter().filter(|f| !f.members.is_empty()).collect();
+    // The peoples of each era: a people whose people are those of all eras reuses its counts,
+    // and the same people of an era are counted once (in the same reading of the AADR).
+    let mut extra: Vec<Vec<u32>> = Vec::new();
+    let mut eras = Vec::new();
+    for &era in eras::ERAS {
+        let found = eras::find(aadr, exclude, era);
+        let at = found
+            .iter()
+            .map(|f| {
+                if f.members.is_empty() {
+                    return None;
+                }
+                if let Some(i) = with.iter().position(|w| w.def.key == f.def.key && w.members == f.members) {
+                    return Some(PopAt::All(i));
+                }
+                Some(PopAt::Era(extra.iter().position(|m| *m == f.members).unwrap_or_else(|| {
+                    extra.push(f.members.clone());
+                    extra.len() - 1
+                })))
+            })
+            .collect();
+        eras.push(EraCounted { era, found, at });
+    }
+    let all: Vec<Vec<u32>> = members.iter().cloned().chain(with.iter().map(|f| f.members.clone())).chain(extra.iter().cloned()).collect();
     let snps: Vec<u32> = calls.list.iter().map(|c| c.snp).collect();
     let mut pops = group_counts(aadr, &snps, &all, cancelled)?;
+    let era_pops = pops.split_off(groups.len() + with.len());
     let people_pops = pops.split_off(groups.len());
-    Ok(Counted { groups, members, pops, peoples: found, people_pops })
+    Ok(Counted { groups, members, pops, peoples: found, people_pops, eras, era_pops })
 }
 
 /// Fit every published model to your calls. A model whose sources are missing from the
@@ -636,38 +696,50 @@ fn fit_models(aadr: &Aadr, calls: &Calls, counted: &Counted) -> Vec<ModelFit> {
 /// The peoples of history of every part of the world fitted to you.
 fn fit_peoples(aadr: &Aadr, calls: &Calls, counted: &Counted, cancelled: &(dyn Fn() -> bool + Sync)) -> peoples::PeoplesReport {
     let model_group = |labels: &[&str]| counted.groups.iter().position(|g| *g == labels).map(|i| (&counted.pops[i], counted.members[i].as_slice()));
-    peoples::fit_all(aadr, calls, &counted.peoples, &counted.people_pops, &model_group, None, cancelled)
+    let of = peoples::pops_of(&counted.peoples, &counted.people_pops);
+    peoples::fit_all(aadr, calls, &counted.peoples, &of, &model_group, false, world_model::threads(), cancelled)
 }
 
 /// The world models (ancient sources and peoples of history): `None` when cancelled.
 fn fit_world(aadr: &Aadr, calls: &Calls, counted: &Counted, cancelled: &(dyn Fn() -> bool + Sync)) -> Option<(world_model::WorldModel, peoples::PeopleFit)> {
     let model_group = |labels: &[&str]| counted.groups.iter().position(|g| *g == labels).map(|i| (&counted.pops[i], counted.members[i].as_slice()));
     let sources = world_model::fit_sources(aadr, calls, &model_group, cancelled)?;
-    let peoples = world_model::fit_peoples(aadr, calls, &counted.peoples, &counted.people_pops, &model_group, None, cancelled)?;
+    let of = peoples::pops_of(&counted.peoples, &counted.people_pops);
+    let peoples = world_model::fit_peoples(aadr, calls, &counted.peoples, &of, &model_group, false, world_model::threads(), cancelled)?;
     Some((sources, peoples))
 }
 
-/// The peoples of history period by period: the same fits (areas and world) with only the
-/// peoples of each period. Empty when cancelled.
-fn fit_by_period(aadr: &Aadr, calls: &Calls, counted: &Counted, cancelled: &(dyn Fn() -> bool + Sync)) -> Vec<peoples::PeriodPeoples> {
+/// The peoples of history era by era (`eras`): the same fits (areas and world) with only the
+/// peoples of each era, the eras at once on their own threads. Empty when cancelled.
+fn fit_by_era(aadr: &Aadr, calls: &Calls, counted: &Counted, cancelled: &(dyn Fn() -> bool + Sync)) -> Vec<peoples::PeriodPeoples> {
     let model_group = |labels: &[&str]| counted.groups.iter().position(|g| *g == labels).map(|i| (&counted.pops[i], counted.members[i].as_slice()));
-    let mut out = Vec::new();
-    for period in peoples::periods_of(&counted.peoples) {
-        let areas = peoples::fit_all(aadr, calls, &counted.peoples, &counted.people_pops, &model_group, Some(period), cancelled);
-        let Some(world) = world_model::fit_peoples(aadr, calls, &counted.peoples, &counted.people_pops, &model_group, Some(period), cancelled) else {
-            return Vec::new();
-        };
-        if cancelled() {
-            return Vec::new();
-        }
-        out.push(peoples::PeriodPeoples {
-            period: period.into(),
-            peoples: counted.peoples.iter().filter(|f| !f.members.is_empty() && f.info.period == period).map(|f| f.def.key.to_string()).collect(),
-            fits: areas.fits,
-            world: Some(world),
-        });
+    let threads = world_model::threads();
+    let out: Vec<Option<peoples::PeriodPeoples>> = std::thread::scope(|s| {
+        let runs: Vec<_> = counted
+            .eras
+            .iter()
+            .map(|e| {
+                let model_group = &model_group;
+                s.spawn(move || {
+                    let of = counted.era_pops_of(e);
+                    let areas = peoples::fit_all(aadr, calls, &e.found, &of, model_group, true, threads, cancelled);
+                    let world = world_model::fit_peoples(aadr, calls, &e.found, &of, model_group, true, threads, cancelled)?;
+                    Some(peoples::PeriodPeoples {
+                        period: e.era.into(),
+                        peoples: e.found.iter().filter(|f| !f.members.is_empty()).map(|f| f.def.key.to_string()).collect(),
+                        infos: e.found.iter().filter(|f| f.info.people > 0).map(|f| f.info.clone()).collect(),
+                        fits: areas.fits,
+                        world: Some(world),
+                    })
+                })
+            })
+            .collect();
+        runs.into_iter().map(|r| r.join().expect("fit of an era")).collect()
+    });
+    if cancelled() || out.iter().any(Option::is_none) {
+        return Vec::new();
     }
-    out
+    out.into_iter().flatten().collect()
 }
 
 pub fn analyse(g: &Genome, store: &Store, cancelled: &(dyn Fn() -> bool + Sync)) -> Result<AncientReport, AncientError> {
@@ -683,7 +755,7 @@ pub fn analyse_excluding(g: &Genome, store: &Store, exclude: Option<&str>, cance
     let models = fit_models(&aadr, &calls, &counted);
     let mut peoples = fit_peoples(&aadr, &calls, &counted, cancelled);
     let world = fit_world(&aadr, &calls, &counted, cancelled);
-    peoples.by_period = fit_by_period(&aadr, &calls, &counted, cancelled);
+    peoples.by_period = fit_by_era(&aadr, &calls, &counted, cancelled);
     drop(counted);
     if cancelled() {
         return Err(AncientError::Cancelled);

@@ -79,9 +79,15 @@ fn show(title: &str, aadr: &Aadr, calls: &Calls, exclude: Option<&str>, region: 
     for fit in regional.fits.iter().filter(|x| region.is_some_and(|r| x.regions.iter().any(|y| y == r))) {
         eprintln!("  REGIONAL PEOPLES {}: p={:.3e} {:?} {}", fit.id, fit.p_value.unwrap_or(f64::NAN), fit.reliability, shares(&fit.parts));
     }
+    // The mixtures of all eras in full (`DNA_DUMP=<folder>`), to compare them across changes.
+    if let Ok(dir) = std::env::var("DNA_DUMP") {
+        let all = serde_json::json!({ "fits": regional.fits, "peoples": regional.peoples, "world": wpeoples });
+        let name = title.split(' ').next().unwrap_or("dump");
+        std::fs::write(Path::new(&dir).join(format!("{name}.json")), serde_json::to_string_pretty(&all).unwrap()).unwrap();
+    }
     let t4 = std::time::Instant::now();
-    let by_period = fit_by_period(aadr, calls, &counted, &|| false);
-    eprintln!("  BY PERIOD: {} periods in {:.1} s", by_period.len(), t4.elapsed().as_secs_f64());
+    let by_period = fit_by_era(aadr, calls, &counted, &|| false);
+    eprintln!("  BY ERA: {} eras in {:.1} s ({} more groups counted)", by_period.len(), t4.elapsed().as_secs_f64(), counted.era_pops.len());
     for e in &by_period {
         let w = e.world.as_ref().unwrap();
         eprintln!(
@@ -94,12 +100,27 @@ fn show(title: &str, aadr: &Aadr, calls: &Calls, exclude: Option<&str>, region: 
             w.reasons
         );
         for fit in e.fits.iter().filter(|x| !x.candidates.is_empty() && region.is_some_and(|r| x.regions.iter().any(|y| y == r))) {
-            eprintln!("      own area {}: p={:.3e} {:?} {}", fit.id, fit.p_value.unwrap_or(f64::NAN), fit.reliability, shares(&fit.parts));
+            eprintln!("      own area {}: p={:.3e} {:?} {} (candidates {:?})", fit.id, fit.p_value.unwrap_or(f64::NAN), fit.reliability, shares(&fit.parts), fit.candidates);
         }
     }
     if std::env::var("DNA_LIST_PERIODS").is_ok() {
+        // The peoples of each era: "*" marks those that only the mixtures by era have, "+" those
+        // with people of their `later` labels in it.
         for e in &by_period {
-            eprintln!("    {}: {}", e.period, e.peoples.join(", "));
+            let mark = |k: &str| {
+                let def = peoples::people(k).unwrap();
+                let info = e.infos.iter().find(|i| i.key == k).unwrap();
+                if def.labels.is_empty() {
+                    format!("{k}*")
+                } else if info.groups.iter().any(|g| def.later.contains(&g.as_str())) {
+                    format!("{k}+")
+                } else {
+                    k.to_string()
+                }
+            };
+            eprintln!("    {} ({}): {}", e.period, e.peoples.len(), e.peoples.iter().map(|k| mark(k)).collect::<Vec<_>>().join(", "));
+            let most = e.fits.iter().map(|f| (f.candidates.len(), f.id.as_str())).max().unwrap();
+            eprintln!("      most candidates in an area: {} ({})", most.0, most.1);
         }
     }
 }

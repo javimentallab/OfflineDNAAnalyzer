@@ -100,7 +100,7 @@
 
 use crate::calls::Calls;
 use crate::models::{self, Group, ModelDef};
-use crate::peoples::{self, Found, Gram, Kind, ModelGroup, PeopleAlt, PeopleFit, Search};
+use crate::peoples::{Found, Gram, Kind, ModelGroup, PeopleAlt, PeopleFit, Search};
 use crate::qpadm::Pop;
 use crate::{judge_model, source_group, Component, ModelFit, Reliability, SourceGroup};
 use dna_db::aadr::Aadr;
@@ -319,7 +319,8 @@ fn items<'a>(groups: impl Iterator<Item = &'static Group>, model_group: &ModelGr
         .collect()
 }
 
-fn threads() -> usize {
+/// Threads of one rotation.
+pub(crate) fn threads() -> usize {
     std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4).clamp(1, 4)
 }
 
@@ -393,11 +394,11 @@ struct Rotation {
 }
 
 /// Rotate `cands` (counts) against the fixed outgroups `fixed` (the base one first).
-fn rotate(calls: &Calls, block: &[u32], cands: &[&Pop], fixed: &[&Pop], cancelled: &(dyn Fn() -> bool + Sync)) -> Option<Rotation> {
+fn rotate(calls: &Calls, block: &[u32], cands: &[&Pop], fixed: &[&Pop], threads: usize, cancelled: &(dyn Fn() -> bool + Sync)) -> Option<Rotation> {
     let groups: Vec<&Pop> = cands.iter().chain(fixed).copied().collect();
     let gram = Gram::new(calls, block, &groups);
     let base: Vec<usize> = (cands.len()..groups.len()).collect();
-    let search = Search::run(&gram, cands.len(), &base, threads(), cancelled)?;
+    let search = Search::run(&gram, cands.len(), &base, threads, cancelled)?;
     Some(Rotation { gram, search })
 }
 
@@ -420,7 +421,7 @@ fn run_stage(calls: &Calls, block: &[u32], pool: &[Item], idx: &[usize], fixed: 
     let cands: Vec<usize> = sel.chosen.iter().map(|&k| idx[k]).collect();
     let cand_pops: Vec<&Pop> = cands.iter().map(|&i| pool[i].pop).collect();
     let fixed_pops: Vec<&Pop> = fixed.iter().map(|i| i.pop).collect();
-    let rot = rotate(calls, block, &cand_pops, &fixed_pops, cancelled)?;
+    let rot = rotate(calls, block, &cand_pops, &fixed_pops, threads(), cancelled)?;
     Some(Stage { cands, rot })
 }
 
@@ -544,20 +545,20 @@ pub fn fit_sources(aadr: &Aadr, calls: &Calls, model_group: &ModelGroup<'_>, can
 }
 
 /// Fit the world mixture of the peoples of history: every people with enough people at once.
-/// `found` and `pops` as in `peoples::fit_all`. `None` when cancelled.
+/// `found`, `of`, `era` and `threads` as in `peoples::fit_all` (in the mixtures of one era,
+/// the peoples of that era; decided by the author, 26-nov). `None` when cancelled.
 pub fn fit_peoples(
     aadr: &Aadr,
     calls: &Calls,
     found: &[Found],
-    pops: &[Pop],
+    of: &[Option<&Pop>],
     model_group: &ModelGroup<'_>,
-    period: Option<&str>,
+    era: bool,
+    threads: usize,
     cancelled: &(dyn Fn() -> bool + Sync),
 ) -> Option<PeopleFit> {
     let fixed = items(fixed_groups().into_iter(), model_group);
-    // With a period, only its peoples (decided by the author, 26-nov).
-    let (found, of): (Vec<&Found>, Vec<Option<&Pop>>) = found.iter().zip(peoples::pops_of(found, pops)).filter(|(f, _)| period.is_none_or(|x| f.info.period == x)).unzip();
-    let pool: Vec<(&'static str, &Pop)> = found.iter().zip(&of).filter_map(|(f, p)| p.map(|p| (f.def.key, p))).collect();
+    let pool: Vec<(&'static str, &Pop)> = found.iter().zip(of).filter_map(|(f, p)| p.map(|p| (f.def.key, p))).collect();
     let mut out = PeopleFit {
         id: WORLD_ID.into(),
         regions: Vec::new(),
@@ -565,7 +566,7 @@ pub fn fit_peoples(
         paper: METHOD_PAPER.into(),
         doi: METHOD_DOI.into(),
         candidates: Vec::new(),
-        missing: found.iter().zip(&of).filter(|(_, p)| p.is_none()).map(|(f, _)| f.def.key.to_string()).collect(),
+        missing: found.iter().zip(of).filter(|(f, p)| p.is_none() && (!era || f.info.people > 0)).map(|(f, _)| f.def.key.to_string()).collect(),
         pool: pool.iter().map(|p| p.0.to_string()).collect(),
         right: fixed.iter().map(|i| source_group(aadr, i.key, i.labels, i.who).groups.join(" + ")).collect(),
         parts: Vec::new(),
@@ -581,8 +582,8 @@ pub fn fit_peoples(
         reliability: Reliability::Poor,
         reasons: Vec::new(),
     };
-    // A period may have only one or two peoples.
-    let least = if period.is_some() { 1 } else { 3 };
+    // An era may have only one or two peoples.
+    let least = if era { 1 } else { 3 };
     if pool.len() < least || fixed.len() < 4 || fixed[0].key != FIXED[0] {
         out.reasons.push("missing_sources".into());
         return Some(out);
@@ -594,7 +595,7 @@ pub fn fit_peoples(
     out.candidates = cands.iter().map(|c| c.0.to_string()).collect();
     let fixed_pops: Vec<&Pop> = fixed.iter().map(|i| i.pop).collect();
     let cand_pops: Vec<&Pop> = cands.iter().map(|c| c.1).collect();
-    let rot = rotate(calls, &block, &cand_pops, &fixed_pops, cancelled)?;
+    let rot = rotate(calls, &block, &cand_pops, &fixed_pops, threads, cancelled)?;
     let keys: Vec<&str> = cands.iter().map(|c| c.0).collect();
     out.tried = rot.search.tried;
     let pick = rot.search.pick();
@@ -628,6 +629,7 @@ pub fn fit_peoples(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::peoples;
     use crate::calls::Call;
 
     struct Lcg(u64);
@@ -692,7 +694,7 @@ mod tests {
         }
         let cands: Vec<&Pop> = sel.chosen.iter().map(|&i| &pool[i]).collect();
         let fixed_pops: Vec<&Pop> = fixed.iter().collect();
-        let rot = rotate(&calls, &block, &cands, &fixed_pops, &|| false).unwrap();
+        let rot = rotate(&calls, &block, &cands, &fixed_pops, threads(), &|| false).unwrap();
         let keys: Vec<String> = sel.chosen.iter().map(|i| format!("g{i}")).collect();
         let keys: Vec<&str> = keys.iter().map(String::as_str).collect();
         let pick = rot.search.pick();
@@ -746,7 +748,7 @@ mod tests {
         // Nor a candidate people.
         for p in peoples::PEOPLES {
             for f in &fixed {
-                assert!(p.labels.iter().all(|l| !f.labels.contains(l)), "{} is an outgroup", p.key);
+                assert!(p.labels.iter().chain(p.later).all(|l| !f.labels.contains(l)), "{} is an outgroup", p.key);
             }
         }
     }
