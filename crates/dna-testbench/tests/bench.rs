@@ -1,12 +1,13 @@
 //! Pruebas del banco con genomas públicos de 1000 Genomes.
 //!
 //! Requisitos: `cargo run -p dna-testbench -- prepare` (ficheros en
-//! `testdata/public/testbench/`) y, para las marcadas `#[ignore]`, las bases instaladas en el
-//! programa (se leen en solo lectura). Sin ficheros o sin bases, cada prueba lo dice y se da
-//! por buena sin comprobar nada.
+//! `testdata/public/testbench/`) y, salvo para la de los ficheros, las bases instaladas en el
+//! programa (se leen en solo lectura). Todas van marcadas `#[ignore]`: sin ficheros o sin las
+//! bases que pide, una prueba lanzada falla diciendo qué falta (no se da por buena sin
+//! comprobar nada).
 //!
 //! ```text
-//! cargo test -p dna-testbench                                   # ficheros contra 1000 Genomes
+//! cargo test -p dna-testbench -- --ignored ficheros             # ficheros contra 1000 Genomes
 //! cargo test -p dna-testbench --release -- --ignored --test-threads=1   # todos los apartados
 //! cargo test -p dna-testbench --release -- --ignored haplogrupos        # uno solo
 //! ```
@@ -24,14 +25,11 @@ use dna_testbench::report::{self, FileResult};
 use dna_testbench::{i18n, paths, truth};
 use std::sync::Mutex;
 
-fn prepared() -> Option<Vec<Person>> {
+fn prepared() -> Vec<Person> {
     let p = people::saved();
     let ok = p.as_ref().is_some_and(|v| v.iter().all(|x| formats::ALL.iter().all(|f| formats::path(&x.sample, *f).exists())));
-    if !ok {
-        eprintln!("SALTADA: faltan los ficheros del banco (cargo run -p dna-testbench -- prepare)");
-        return None;
-    }
-    p
+    assert!(ok, "faltan los ficheros del banco en {} (cargo run -p dna-testbench -- prepare)", paths::bench_dir().display());
+    p.unwrap_or_default()
 }
 
 /// Las letras de un genotipo leído, ordenadas, con los haploides repetidos como en el chip.
@@ -50,8 +48,9 @@ fn truth_letters(r: &truth::Row) -> String {
 /// Cada fichero se lee con el formato, el ensamblaje y el sexo correctos, y lee exactamente
 /// los genotipos de 1000 Genomes (comprueba la herramienta y los lectores).
 #[test]
+#[ignore = "necesita los ficheros del banco (prepare)"]
 fn ficheros_iguales_a_1000_genomes() {
-    let Some(people) = prepared() else { return };
+    let people = prepared();
     let mut bad = Vec::new();
     for p in &people {
         let rows = truth::read(&truth::path(&p.sample)).unwrap();
@@ -109,25 +108,19 @@ struct Bench {
     trees: Trees,
 }
 
-fn bench() -> Option<Bench> {
-    let people = prepared()?;
-    let Some(store) = paths::store_view() else {
-        eprintln!("SALTADA: no hay bases instaladas");
-        return None;
-    };
+fn bench() -> Bench {
+    let people = prepared();
+    let store = paths::store_view().expect("no hay bases instaladas");
     let trees = Trees::load(&store);
     let expects = checks::expectations(&store, &people, &trees);
-    Some(Bench { store, people, expects, trees })
+    Bench { store, people, expects, trees }
 }
 
 /// Pasa un apartado por todas las personas y formatos (4 personas a la vez) y comprueba.
 fn section_test(section: &str, needs: &[&str], imputed: bool) {
-    let Some(b) = bench() else { return };
+    let b = bench();
     let missing: Vec<&&str> = needs.iter().filter(|id| !b.store.is_current(id)).collect();
-    if !missing.is_empty() {
-        eprintln!("SALTADA: faltan las bases {missing:?}");
-        return;
-    }
+    assert!(missing.is_empty(), "faltan las bases {missing:?}");
     let findings: Mutex<Vec<Finding>> = Mutex::new(Vec::new());
     // Ascendencia tarda minutos por fichero: solo 23andMe y VCF GRCh38 (el otro camino).
     let formats: Vec<Fmt> = if imputed {
@@ -151,7 +144,8 @@ fn section_test(section: &str, needs: &[&str], imputed: bool) {
                     let ck = i18n::Checker::new();
                     let mut out = Vec::new();
                     for r in &results {
-                        out.extend(checks::check_file(r, e, &rows, &b.trees, ck.as_ref()).into_iter().filter(|x| x.section == section || x.section == "imputación"));
+                        // Con los de la lectura del fichero: uno que no se abre no puede pasar.
+                        out.extend(checks::check_file(r, e, &rows, &b.trees, ck.as_ref()).into_iter().filter(|x| x.section == section || x.section == "imputación" || x.section == "archivo"));
                     }
                     let refs: Vec<&FileResult> = results.iter().collect();
                     let key_prefix = match section {
@@ -244,11 +238,8 @@ fn extras() {
 #[test]
 #[ignore = "necesita las bases instaladas y el panel de imputación; tarda mucho"]
 fn todo_con_imputacion() {
-    let Some(b) = bench() else { return };
-    if !b.store.is_current("imputation_panel") {
-        eprintln!("SALTADA: falta el panel de imputación");
-        return;
-    }
+    let b = bench();
+    assert!(b.store.is_current("imputation_panel"), "falta el panel de imputación");
     let ck = i18n::Checker::new();
     let mut fails = Vec::new();
     for p in &b.people {
