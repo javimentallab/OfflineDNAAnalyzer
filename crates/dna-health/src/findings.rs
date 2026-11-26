@@ -442,7 +442,7 @@ pub fn match_rows(
         } else {
             Reliability::Good
         };
-        let reliability = if rank(read) > rank(source) { read } else { source };
+        let reliability = source.worse(read);
         let source_level = (reliability != source).then_some(source);
         let inheritance: Vec<String> = {
             let mut m: Vec<String> = genes.iter().flat_map(|x| inh.by_gene.get(x).cloned().unwrap_or_default()).collect();
@@ -508,17 +508,9 @@ pub fn match_rows(
     cov.chip_indel_genes.sort();
     mark_compound_heterozygotes(&mut out);
     out.sort_by(|a, b| {
-        (a.category, rank(a.reliability), !a.acmg, &a.genes).cmp(&(b.category, rank(b.reliability), !b.acmg, &b.genes))
+        (a.category, a.reliability.rank(), !a.acmg, &a.genes).cmp(&(b.category, b.reliability.rank(), !b.acmg, &b.genes))
     });
     (out, cov)
-}
-
-fn rank(r: Reliability) -> u8 {
-    match r {
-        Reliability::Good => 0,
-        Reliability::Fair => 1,
-        Reliability::Poor => 2,
-    }
 }
 
 pub fn interpret(category: Category, moi: &[String], z: Zygosity) -> Interpretation {

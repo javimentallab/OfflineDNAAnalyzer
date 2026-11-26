@@ -7,8 +7,10 @@
 //! repeats are not interpreted on chips.
 
 use crate::classic::Reliability;
+use crate::disease_refs::worse;
 use crate::cpic::GeneCall;
 use crate::rsid_sites::RsidSites;
+use dna_core::code::complement_letter as comp;
 use dna_core::{Allele, Genome, Genotype};
 use dna_db::Store;
 use serde::Serialize;
@@ -98,16 +100,6 @@ fn base(a: &Allele) -> Option<char> {
     }
 }
 
-fn comp(c: char) -> char {
-    match c {
-        'A' => 'T',
-        'T' => 'A',
-        'C' => 'G',
-        'G' => 'C',
-        x => x,
-    }
-}
-
 fn sorted(s: &str) -> String {
     let mut v: Vec<char> = s.chars().collect();
     v.sort();
@@ -125,15 +117,6 @@ fn level_reliability(level: &str) -> Option<Reliability> {
         "3" | "4" => Some(Reliability::Poor),
         _ => None,
     }
-}
-
-fn worse(a: Reliability, b: Reliability) -> Reliability {
-    let r = |x: Reliability| match x {
-        Reliability::Good => 0,
-        Reliability::Fair => 1,
-        Reliability::Poor => 2,
-    };
-    if r(b) > r(a) { b } else { a }
 }
 
 struct Row {

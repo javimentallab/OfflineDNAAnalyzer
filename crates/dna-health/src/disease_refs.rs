@@ -37,28 +37,12 @@ pub struct ResultDisease {
 /// ClinGen levels that prove a gene causes a disease (the ones that give the inheritance).
 const PROVEN: [&str; 3] = ["Definitive", "Strong", "Moderate"];
 
-fn rank(r: Reliability) -> u8 {
-    match r {
-        Reliability::Good => 0,
-        Reliability::Fair => 1,
-        Reliability::Poor => 2,
-    }
-}
-
 pub fn best(a: Reliability, b: Reliability) -> Reliability {
-    if rank(a) <= rank(b) {
-        a
-    } else {
-        b
-    }
+    a.better(b)
 }
 
 pub fn worse(a: Reliability, b: Reliability) -> Reliability {
-    if rank(a) >= rank(b) {
-        a
-    } else {
-        b
-    }
+    a.worse(b)
 }
 
 /// ClinVar's review stars as a level, the classification ClinVar itself gives (decided by the

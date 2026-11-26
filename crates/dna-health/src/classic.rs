@@ -23,6 +23,35 @@ pub enum Reliability {
     Poor,
 }
 
+impl Reliability {
+    /// 0 for the most reliable level, 2 for the least (to sort or compare levels).
+    pub fn rank(self) -> u8 {
+        match self {
+            Reliability::Good => 0,
+            Reliability::Fair => 1,
+            Reliability::Poor => 2,
+        }
+    }
+
+    /// The less reliable of the two.
+    pub fn worse(self, other: Reliability) -> Reliability {
+        if other.rank() > self.rank() { other } else { self }
+    }
+
+    /// The more reliable of the two.
+    pub fn better(self, other: Reliability) -> Reliability {
+        if other.rank() < self.rank() { other } else { self }
+    }
+
+    /// One level down (Poor stays Poor).
+    pub fn lower(self) -> Reliability {
+        match self {
+            Reliability::Good => Reliability::Fair,
+            _ => Reliability::Poor,
+        }
+    }
+}
+
 #[derive(Clone, Debug, Serialize)]
 pub struct Observed {
     pub rsid: u32,

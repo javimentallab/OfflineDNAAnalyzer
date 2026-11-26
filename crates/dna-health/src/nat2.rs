@@ -32,6 +32,7 @@
 //! every group), so the usual reading is the one with them on different copies.
 
 use crate::classic::Reliability;
+use crate::disease_refs::worse;
 use crate::cpic::{read_location_flag, CallNote, CalledAllele, GeneCall, Location};
 use dna_core::{Chrom, Genome};
 use serde_json::Value;
@@ -174,15 +175,6 @@ fn splits(copies: &[Option<u8>; 5]) -> Vec<(u8, u8)> {
         }
     }
     out
-}
-
-fn worse(a: Reliability, b: Reliability) -> Reliability {
-    let rank = |r: Reliability| match r {
-        Reliability::Good => 0,
-        Reliability::Fair => 1,
-        Reliability::Poor => 2,
-    };
-    if rank(b) > rank(a) { b } else { a }
 }
 
 /// Everything the CPIC tables give for the gene, as `cpic::analyse` has them loaded.

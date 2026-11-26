@@ -7,6 +7,8 @@
 //! comes from the function or activity of the two alleles, through CPIC's own lookup.
 
 use crate::classic::Reliability;
+use crate::disease_refs::worse;
+use dna_core::code::complement_byte as comp;
 use dna_core::{Allele, Build, Chrom, Genome, Genotype};
 use dna_db::Store;
 use serde::Serialize;
@@ -258,16 +260,6 @@ fn need(value: &str, reference: Option<u8>, reference_value: Option<&str>) -> Ne
         return Need::EitherUnread;
     }
     Need::Unseen
-}
-
-fn comp(b: u8) -> u8 {
-    match b {
-        b'A' => b'T',
-        b'T' => b'A',
-        b'C' => b'G',
-        b'G' => b'C',
-        x => x,
-    }
 }
 
 pub(crate) struct Location {
@@ -840,15 +832,6 @@ fn rate_call(c: &mut GeneCall, strength_of: &HashMap<(String, String), String>) 
     let source = if c.diplotype.is_some() { graded.into_iter().reduce(worse) } else { None };
     c.reliability = source.map(|s| worse(s, c.reading));
     c.source_level = source.filter(|s| worse(*s, c.reading) != *s);
-}
-
-fn worse(a: Reliability, b: Reliability) -> Reliability {
-    let rank = |r: Reliability| match r {
-        Reliability::Good => 0,
-        Reliability::Fair => 1,
-        Reliability::Poor => 2,
-    };
-    if rank(b) > rank(a) { b } else { a }
 }
 
 /// "*2" before "*10": compare the number after the star when there is one.

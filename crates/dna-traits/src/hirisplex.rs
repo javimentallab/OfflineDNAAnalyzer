@@ -50,6 +50,7 @@
 
 use crate::snp::{read, Snp};
 use crate::Reliability;
+use dna_core::code::complement_letter as complement;
 use dna_core::{Allele, Build, Chrom, Format, Genome, Genotype};
 use serde::Serialize;
 use std::sync::OnceLock;
@@ -91,16 +92,6 @@ impl Site {
     }
     pub fn snp(&self) -> Snp {
         Snp { rsid: self.rsid, gene: self.gene, chrom: self.chrom, pos37: self.pos37, pos38: self.pos38, reference: self.reference, alt: self.alt, eur_alt: self.eur_alt }
-    }
-}
-
-fn complement(c: char) -> char {
-    match c {
-        'A' => 'T',
-        'T' => 'A',
-        'C' => 'G',
-        'G' => 'C',
-        x => x,
     }
 }
 

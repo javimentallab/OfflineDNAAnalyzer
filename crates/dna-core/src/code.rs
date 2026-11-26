@@ -36,6 +36,28 @@ pub fn dosage(a: u8, b: u8, r: u8, alt: u8) -> Option<u8> {
     None
 }
 
+/// The complementary letter of a base (A-T, C-G); anything else stays as it is.
+pub fn complement_letter(c: char) -> char {
+    match c {
+        'A' => 'T',
+        'T' => 'A',
+        'C' => 'G',
+        'G' => 'C',
+        x => x,
+    }
+}
+
+/// The same for a byte (`b'A'`, ...).
+pub fn complement_byte(b: u8) -> u8 {
+    match b {
+        b'A' => b'T',
+        b'T' => b'A',
+        b'C' => b'G',
+        b'G' => b'C',
+        x => x,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -51,5 +73,7 @@ mod tests {
         assert_eq!(dosage(1, 1, 0, 3), None);
         assert_eq!(allele_code(&Allele::G), Some(2));
         assert_eq!(allele_code(&Allele::Del), None);
+        assert_eq!((complement_letter('C'), complement_letter('N')), ('G', 'N'));
+        assert_eq!((complement_byte(b'T'), complement_byte(b'-')), (b'A', b'-'));
     }
 }

@@ -13,6 +13,7 @@
 //! properties only) Poor — and a doubtful reading of the gene lowers it further.
 
 use crate::classic::Reliability;
+use crate::disease_refs::worse;
 use crate::cpic::{CallNote, GeneCall};
 use crate::rsid_sites::RsidSites;
 use dna_core::{Genome, Genotype};
@@ -202,15 +203,6 @@ fn want(gene: &str, subgroup: &str) -> Want {
         }
     }
     w
-}
-
-fn worse(a: Reliability, b: Reliability) -> Reliability {
-    let rank = |r: Reliability| match r {
-        Reliability::Good => 0,
-        Reliability::Fair => 1,
-        Reliability::Poor => 2,
-    };
-    if rank(b) > rank(a) { b } else { a }
 }
 
 fn section_reliability(section: u8) -> Reliability {

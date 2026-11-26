@@ -3,6 +3,7 @@
 //! in 1000 Genomes; each was checked on 17-nov-2026 against the 1000 Genomes phase 3
 //! sites (reference, alternative and European frequency) and dbSNP.
 
+use dna_core::code::complement_letter as complement;
 use dna_core::{Allele, Build, Chrom, Genome, Genotype};
 use serde::Serialize;
 
@@ -56,16 +57,6 @@ fn base(a: &Allele) -> Option<char> {
         Allele::G => Some('G'),
         Allele::T => Some('T'),
         _ => None,
-    }
-}
-
-fn complement(c: char) -> char {
-    match c {
-        'A' => 'T',
-        'T' => 'A',
-        'C' => 'G',
-        'G' => 'C',
-        x => x,
     }
 }
 

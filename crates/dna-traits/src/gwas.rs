@@ -8,7 +8,6 @@
 //! * poor (Poco fiable): only suggestive (5×10⁻⁸ < p ≤ 10⁻⁵, the catalogue's threshold).
 //! A genotype deduced by imputation lowers it one step.
 
-use crate::table::lower;
 use crate::Reliability;
 use dna_core::{Build, Chrom, Genome};
 use dna_db::Store;
@@ -319,7 +318,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> rusqlite::Result<GwasRe
             best_mlog,
             significant_pubs,
             studies,
-            reliability: if imputed { lower(base) } else { base },
+            reliability: if imputed { base.lower() } else { base },
             imputed,
         });
     }

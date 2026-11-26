@@ -229,7 +229,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, aadr: &dyn AncientGen
         let mut study_reliability = v.evidence;
         if c.imputed {
             study_reasons.push("imputed".into());
-            study_reliability = ancient::lower(study_reliability);
+            study_reliability = study_reliability.lower();
         }
         let a = match &calls[i] {
             Some(sc) => ancient::frequencies(&layout, samples, sc, v.allele, c.imputed),
