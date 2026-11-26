@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { RELIABILITY_LEVELS, type ClassicResult, type Finding, type HealthReport, type Opened, type Prediction } from "@/lib/api";
+import { RELIABILITY_LEVELS, type ClassicResult, type Finding, type GeneInfo, type HealthReport, type Opened, type Prediction, type Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import {
@@ -21,7 +21,7 @@ import { PrintRows, printSection, printSub } from "@/components/PrintRows";
 import { BaseCard } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_GROUPS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
+import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, ReliabilityTabs, usePrinting, useLevelTab, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
 import { ActionabilityTab, GeneBasesPrint, GenccTab, actionGenes, genccGenes } from "@/components/HealthGeneBases";
 import { DiseaseInfoPrint, HpoTab, MedlineTab, hpoShown, medlineShown } from "@/components/DiseaseInfo";
 import { RepeatsPrint, RepeatsTab, repeatsShown } from "@/components/RepeatsTab";
@@ -29,6 +29,35 @@ import { useRepeats } from "@/lib/repeats";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
+
+/// The ClinGen classes of a level (Fiable / Con dudas / Poco fiable, as GenCC).
+const clingenClasses = (r: Reliability) => CLINGEN_GROUPS.find((x) => x.rel === r)?.classes ?? [];
+/// The genes with a ClinGen class of that level.
+const clingenAt = (list: GeneInfo[], r: Reliability) => list.filter((g) => g.clingen.some((c) => clingenClasses(r).includes(c.classification)));
+
+/// AlphaMissense by level: it rates its predictions likely pathogenic at most (Con dudas).
+function AlphaMissenseLevels({ fairP, poorP, followed }: { fairP: Prediction[]; poorP: Prediction[]; followed: string | null }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useLevelTab(["fair", "poor"] as const, (k) => (k === "fair" ? fairP : poorP).length);
+  return (
+    <Tabs value={open} onValueChange={setOpen}>
+      <TabsList className="no-print">
+        <TabsTrigger value="fair" tip={t("tip.rel.alphamissense.fair")}>
+          <Hl on={!!followed && fairP.length > 0}>{t("reliability.fair")}</Hl> <Count n={Number(fairP.length)} />
+        </TabsTrigger>
+        <TabsTrigger value="poor" tip={t("tip.rel.health.poor")}>
+          <Hl on={!!followed && poorP.length > 0}>{t("reliability.poor")}</Hl> <Count n={Number(poorP.length)} />
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="fair" className="space-y-3">
+        <PagedList items={fairP} render={(p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />} />
+      </TabsContent>
+      <TabsContent value="poor" className="space-y-3">
+        <PagedList items={poorP} render={(p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />} />
+      </TabsContent>
+    </Tabs>
+  );
+}
 
 export default function HealthPage() {
   const { t, i18n } = useTranslation();
@@ -112,6 +141,8 @@ export default function HealthPage() {
     if (tab) setTopTab(tab);
   }, []);
   const repeatsList = repeatsShown(repeats.report, repeats.shown, followed, q);
+  const CLINVAR_TABS = ["good", "fair", "poor", "classic"] as const;
+  const [clinvarTab, setClinvarTab] = useLevelTab(CLINVAR_TABS, (k) => ({ good, fair, poor, classic })[k].length);
   const followApi = React.useMemo(() => {
     const all = health;
     const has = (g: string, tab: string): boolean => {
@@ -216,8 +247,8 @@ export default function HealthPage() {
               {/* While a gene is followed, each database tab shows how much it says about it. */}
               {[
                 ["clinvar", "ClinVar", findings.length + classic.length],
-                ["alphamissense", "AlphaMissense", predictionsShown.filter((p) => p.source === "alpha_missense").length],
-                ["cadd", "CADD", predictionsShown.filter((p) => p.source === "cadd").length],
+                ["alphamissense", "AlphaMissense", predictionsShown.filter((p) => p.source === "alpha_missense" && matchPrediction(p)).length],
+                ["cadd", "CADD", predictionsShown.filter((p) => p.source === "cadd" && matchPrediction(p)).length],
                 ...GENE_TABS.slice(0, 1).map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
                 ["gencc", "GenCC", genccShown.length],
                 ["actionability", "ClinGen Actionability", actionShown.length],
@@ -233,7 +264,7 @@ export default function HealthPage() {
               ))}
             </TabsList>
             <TabsContent value="clinvar">
-              <Tabs defaultValue={firstLevel((r) => ({ good, fair, poor })[r].length)}>
+              <Tabs value={clinvarTab} onValueChange={setClinvarTab}>
                 <TabsList className="no-print">
                   <TabsTrigger value="good" tip={t("tip.rel.health.good")}>
                     <Hl on={!!followed && good.length > 0}>{t("reliability.good")}</Hl> <Count n={Number(good.length)} />
@@ -300,22 +331,7 @@ export default function HealthPage() {
                       <PagedList items={items} render={(p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />} />
                     </>
                   ) : (
-                  <Tabs defaultValue="fair">
-                    <TabsList className="no-print">
-                      <TabsTrigger value="fair" tip={t("tip.rel.alphamissense.fair")}>
-                        <Hl on={!!followed && fairP.length > 0}>{t("reliability.fair")}</Hl> <Count n={Number(fairP.length)} />
-                      </TabsTrigger>
-                      <TabsTrigger value="poor" tip={t("tip.rel.health.poor")}>
-                        <Hl on={!!followed && poorP.length > 0}>{t("reliability.poor")}</Hl> <Count n={Number(poorP.length)} />
-                      </TabsTrigger>
-                    </TabsList>
-                    <TabsContent value="fair" className="space-y-3">
-                      <PagedList items={fairP} render={(p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />} />
-                    </TabsContent>
-                    <TabsContent value="poor" className="space-y-3">
-                      <PagedList items={poorP} render={(p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />} />
-                    </TabsContent>
-                  </Tabs>
+                    <AlphaMissenseLevels fairP={fairP} poorP={poorP} followed={followed} />
                   )}
                 </TabsContent>
               );
@@ -346,26 +362,17 @@ export default function HealthPage() {
                   ) : (
                     tab === "clingen" ? (
                       // Fiable / Con dudas / Poco fiable from ClinGen's classes, as GenCC.
-                      <Tabs defaultValue={CLINGEN_GROUPS.find((x) => list.some((g) => g.clingen.some((c) => x.classes.includes(c.classification))))?.rel ?? "good"}>
-                        <TabsList className="no-print">
-                          {CLINGEN_GROUPS.map((x) => {
-                            const n = list.filter((g) => g.clingen.some((c) => x.classes.includes(c.classification))).length;
-                            return (
-                              <TabsTrigger key={x.rel} value={x.rel} tip={t(`tip.rel.clingen.${x.rel}`)}>
-                                <Hl on={!!followed && n > 0}>{t(`reliability.${x.rel}`)}</Hl> <Count n={n} />
-                              </TabsTrigger>
-                            );
-                          })}
-                        </TabsList>
-                        {CLINGEN_GROUPS.map((x) => {
-                          const genes = list.filter((g) => g.clingen.some((c) => x.classes.includes(c.classification)));
-                          return (
-                            <TabsContent key={x.rel} value={x.rel} className="space-y-3">
-                              <PagedList items={genes} render={(g) => <GeneCard key={g.symbol} g={g} tab={tab} level={x.classes} onFollow={(y) => follow(y)} interpretations={interpretations} />} />
-                            </TabsContent>
-                          );
-                        })}
-                      </Tabs>
+                      <ReliabilityTabs
+                        followed={!!followed}
+                        count={(r) => clingenAt(list, r).length}
+                        tip={(r) => t(`tip.rel.clingen.${r}`)}
+                        render={(r) => (
+                          <PagedList
+                            items={clingenAt(list, r)}
+                            render={(g) => <GeneCard key={g.symbol} g={g} tab={tab} level={clingenClasses(r)} onFollow={(y) => follow(y)} interpretations={interpretations} />}
+                          />
+                        )}
+                      />
                     ) : (
                       <>
                         <PagedList items={list} render={(g) => <GeneCard key={g.symbol} g={g} tab={tab} onFollow={(x) => follow(x)} interpretations={interpretations} />} />

@@ -174,6 +174,8 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
   const notForFile = !!(b.source.build && fileBuild && (b.source.build === "GRCh38") !== (fileBuild === "GRCh38"));
 
   const [moving, setMoving] = React.useState(false);
+  // An error of this card, in the interface language (the technical detail if it has no text).
+  const fail = (e: unknown) => setError(isUiError(e) ? t(`error.${e.code}`, { defaultValue: e.detail }) : String(e));
   const pickFolder = async () => {
     const p = await openDialog({ directory: true, multiple: false, title: t("bases.choose_folder") });
     return typeof p === "string" ? p : null;
@@ -184,7 +186,7 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
     try {
       await api.setBaseFolder(b.source.id, path);
     } catch (e) {
-      setError(isUiError(e) ? t(`error.${e.code}`) : String(e));
+      fail(e);
     } finally {
       setMoving(false);
       await reloadBases();
@@ -197,7 +199,7 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
     try {
       await api.connectBase(b.source.id, p);
     } catch (e) {
-      setError(isUiError(e) ? t(`error.${e.code}`) : String(e));
+      fail(e);
     } finally {
       await reloadBases();
     }
@@ -209,7 +211,7 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
       await api.installBase(b.source.id);
     } catch (e) {
       if (isUiError(e) && e.code === "cancelled") return;
-      setError(isUiError(e) ? t(`error.${e.code}`) : String(e));
+      fail(e);
     } finally {
       await reloadBases();
     }
@@ -293,7 +295,7 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
         </div>
         <div className="flex flex-wrap gap-2">
           {running || bg ? (
-            <Button variant="outline" size="sm" onClick={() => void api.cancelBase(b.source.id)}>
+            <Button variant="outline" size="sm" onClick={() => void api.cancelBase(b.source.id).catch(fail)}>
               <X /> {t("bases.cancel")}
             </Button>
           ) : (
@@ -309,8 +311,14 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
                   variant="ghost"
                   size="sm"
                   onClick={async () => {
-                    await api.removeBase(b.source.id);
-                    await reloadBases();
+                    setError(null);
+                    try {
+                      await api.removeBase(b.source.id);
+                    } catch (e) {
+                      fail(e);
+                    } finally {
+                      await reloadBases();
+                    }
                   }}
                 >
                   <Trash2 /> {t("bases.remove")}
@@ -380,7 +388,7 @@ export function BaseCard({ b, compact = false }: { b: BaseView; compact?: boolea
                 </Button>
               )}
               {b.installed && (
-                <Button variant="ghost" size="sm" onClick={() => void revealItemInDir(b.folder)}>
+                <Button variant="ghost" size="sm" onClick={() => void revealItemInDir(b.folder).catch(fail)}>
                   <FolderOpen /> {t("settings.show_folder")}
                 </Button>
               )}

@@ -11,7 +11,7 @@ import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Hl, PagedList } from "@/components/Section";
+import { Count, Empty, Hl, PagedList, useLevelTab } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
 import { Globe, type GlobePoint } from "@/components/Globe";
 
@@ -212,14 +212,15 @@ function KgCard({ i, kg }: { i: KgHaploItem; kg: KgHaploReport }) {
 export function KgTab({ report, items, followed }: { report: HaploReport; items: KgHaploItem[]; followed: boolean }) {
   const { t } = useTranslation();
   const kg = kgOf(report);
-  const [level, setLevel] = React.useState<Reliability>("good");
-  if (!kg) return <KgStatus kg={report.kg} />;
   const of = (r: Reliability) => items.filter((i) => i.reliability === r);
+  // The globe shows the level open: the first one with results to begin with.
+  const [level, setLevel] = useLevelTab(RELIABILITY_LEVELS, (r) => of(r).length);
+  if (!kg) return <KgStatus kg={report.kg} />;
   return (
     <div className="space-y-3">
       <Summary kg={kg} />
       <KgGlobe items={of(level)} />
-      <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
+      <Tabs value={level} onValueChange={setLevel}>
         <TabsList className="no-print">
           {RELIABILITY_LEVELS.map((r) => {
             const n = of(r).length;

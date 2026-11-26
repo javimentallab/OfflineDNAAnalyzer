@@ -6,11 +6,11 @@ import { RELIABILITY_LEVELS, type ClinPgxFinding, type DpwgFinding, type DrugRec
 import { capitalise, formatNumber } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
-import { AlsoIn, FollowContext, LoweredNotice, ReliabilityBadge, ResultCard, levelKey, levelTabs } from "@/components/ResultCard";
+import { AlsoIn, FollowContext, LoweredNotice, ReliabilityBadge, ResultCard, levelKey } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Empty, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, firstLevel, useSectionRun, BaseUsedLine, NeedBase } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, Hl, LevelTabs, ReliabilityTabs, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, useSectionRun, BaseUsedLine, NeedBase } from "@/components/Section";
 import { family } from "@/lib/tips";
-import { PrintRows, printSection, printSub } from "@/components/PrintRows";
+import { PrintLevels, PrintRows, printSection, printSub } from "@/components/PrintRows";
 import { FindingCard } from "@/pages/Health";
 import { FdaCoverage, FdaPrint, FdaTab, fdaFilter } from "@/pages/DrugsFda";
 import { HlaPrint, HlaTab, ReadsCoverage, hlaFilter, hlaPhenotypeText } from "@/pages/DrugsReads";
@@ -184,72 +184,39 @@ export default function DrugsPage() {
                 {!drugs.cpic_installed ? (
                   <NeedBase id="cpic" />
                 ) : (
-                  <Tabs defaultValue={firstLevel((rel) => recs.filter((r) => r.reliability === rel).length)}>
-                    <TabsList className="no-print">
-                      {(levelTabs(recs.map((r) => r.reliability)).length ? levelTabs(recs.map((r) => r.reliability)) : RELIABILITY_LEVELS).map((rel) => {
-                        const n = recs.filter((r) => levelKey(r.reliability) === rel).length;
-                        return (
-                          <TabsTrigger key={rel} value={rel} tip={t(rel === "none" ? "tip.rel.cpic.none" : `tip.level_tab.${rel}`)}>
-                            <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
-                          </TabsTrigger>
-                        );
-                      })}
-                    </TabsList>
-                    {(levelTabs(recs.map((r) => r.reliability)).length ? levelTabs(recs.map((r) => r.reliability)) : RELIABILITY_LEVELS).map((rel) => (
-                      <TabsContent key={rel} value={rel} className="space-y-3">
-                        <CpicList recs={recs} reliability={rel} calls={drugs.cpic.calls} />
-                      </TabsContent>
-                    ))}
-                  </Tabs>
+                  <LevelTabs
+                    levels={recs.map((r) => r.reliability)}
+                    followed={!!followed}
+                    tip={(rel) => t(rel === "none" ? "tip.rel.cpic.none" : `tip.level_tab.${rel}`)}
+                    render={(rel) => <CpicList recs={recs} reliability={rel} calls={drugs.cpic.calls} />}
+                  />
                 )}
               </TabsContent>
 
               <TabsContent value="clinvar" className="space-y-3">
-                <Tabs defaultValue={firstLevel((r) => findings.filter((f) => f.reliability === r).length)}>
-                  <TabsList className="no-print">
-                    {RELIABILITY_LEVELS.map((r) => {
-                      const n = findings.filter((f) => f.reliability === r).length;
-                      return (
-                        <TabsTrigger key={r} value={r} tip={t(`tip.level_tab.${r}`)}>
-                          <Hl on={!!followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
-                        </TabsTrigger>
-                      );
-                    })}
-                  </TabsList>
-                  {RELIABILITY_LEVELS.map((r) => (
-                    <TabsContent key={r} value={r} className="space-y-3">
-                      {findings.filter((f) => f.reliability === r).length === 0 && <Empty />}
-                      {findings
-                        .filter((f) => f.reliability === r)
-                        .map((f) => (
-                          <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />
-                        ))}
-                    </TabsContent>
-                  ))}
-                </Tabs>
+                <ReliabilityTabs
+                  followed={!!followed}
+                  count={(r) => findings.filter((f) => f.reliability === r).length}
+                  render={(r) =>
+                    findings
+                      .filter((f) => f.reliability === r)
+                      .map((f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />)
+                  }
+                />
               </TabsContent>
 
               <TabsContent value="dpwg" className="space-y-3">
                 {!drugs.dpwg.installed ? (
                   <NeedBase id="dpwg" />
                 ) : (
-                  <Tabs defaultValue={firstLevel((rel) => dpwg.filter((f) => f.reliability === rel).length)}>
-                    <TabsList className="no-print">
-                      {(levelTabs(dpwg.map((f) => f.reliability)).length ? levelTabs(dpwg.map((f) => f.reliability)) : RELIABILITY_LEVELS).map((rel) => {
-                        const n = dpwg.filter((f) => levelKey(f.reliability) === rel).length;
-                        return (
-                          <TabsTrigger key={rel} value={rel} tip={t(rel === "none" ? "tip.rel.dpwg.none" : `tip.level_tab.${rel}`)}>
-                            <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
-                          </TabsTrigger>
-                        );
-                      })}
-                    </TabsList>
-                    {(levelTabs(dpwg.map((f) => f.reliability)).length ? levelTabs(dpwg.map((f) => f.reliability)) : RELIABILITY_LEVELS).map((rel) => (
-                      <TabsContent key={rel} value={rel} className="space-y-3">
-                        <PagedList items={dpwg.filter((f) => levelKey(f.reliability) === rel)} render={(f) => <DpwgCard key={`${f.guideline}-${f.label}-${f.recommendation.slice(0, 20)}`} f={f} />} />
-                      </TabsContent>
-                    ))}
-                  </Tabs>
+                  <LevelTabs
+                    levels={dpwg.map((f) => f.reliability)}
+                    followed={!!followed}
+                    tip={(rel) => t(rel === "none" ? "tip.rel.dpwg.none" : `tip.level_tab.${rel}`)}
+                    render={(rel) => (
+                      <PagedList items={dpwg.filter((f) => levelKey(f.reliability) === rel)} render={(f) => <DpwgCard key={`${f.guideline}-${f.label}-${f.recommendation.slice(0, 20)}`} f={f} />} />
+                    )}
+                  />
                 )}
               </TabsContent>
 
@@ -265,23 +232,12 @@ export default function DrugsPage() {
                 {!drugs.clinpgx.installed ? (
                   <NeedBase id="clinpgx_clinical" />
                 ) : (
-                  <Tabs defaultValue={firstLevel((rel) => pgx.filter((f) => f.reliability === rel).length)}>
-                    <TabsList className="no-print">
-                      {(levelTabs(pgx.map((f) => f.reliability)).length ? levelTabs(pgx.map((f) => f.reliability)) : RELIABILITY_LEVELS).map((rel) => {
-                        const n = pgx.filter((f) => levelKey(f.reliability) === rel).length;
-                        return (
-                          <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.clinpgx.${rel}`)}>
-                            <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
-                          </TabsTrigger>
-                        );
-                      })}
-                    </TabsList>
-                    {(levelTabs(pgx.map((f) => f.reliability)).length ? levelTabs(pgx.map((f) => f.reliability)) : RELIABILITY_LEVELS).map((rel) => (
-                      <TabsContent key={rel} value={rel} className="space-y-3">
-                        <PagedList items={pgx.filter((f) => levelKey(f.reliability) === rel)} render={(f) => <ClinPgxCard key={f.id} f={f} />} />
-                      </TabsContent>
-                    ))}
-                  </Tabs>
+                  <LevelTabs
+                    levels={pgx.map((f) => f.reliability)}
+                    followed={!!followed}
+                    tip={(rel) => t(`tip.rel.clinpgx.${rel}`)}
+                    render={(rel) => <PagedList items={pgx.filter((f) => levelKey(f.reliability) === rel)} render={(f) => <ClinPgxCard key={f.id} f={f} />} />}
+                  />
                 )}
               </TabsContent>
 
@@ -472,15 +428,7 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
         !drugs.cpic_installed ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
         ) : (
-          (levelTabs(recs.map((r) => r.reliability)).length ? levelTabs(recs.map((r) => r.reliability)) : RELIABILITY_LEVELS).map((rel) => (
-            <React.Fragment key={rel}>
-              {printSub(
-                t(`reliability.${rel}`),
-                recs.filter((r) => levelKey(r.reliability) === rel).length,
-                <CpicList recs={recs} reliability={rel} calls={drugs.cpic.calls} />,
-              )}
-            </React.Fragment>
-          ))
+          <PrintLevels levels={recs.map((r) => r.reliability)}>{(rel) => <CpicList recs={recs} reliability={rel} calls={drugs.cpic.calls} />}</PrintLevels>
         ),
       )}
       {printSection(
@@ -489,18 +437,13 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
         !drugs.dpwg.installed ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
         ) : (
-          (levelTabs(drugs.dpwg.findings.map((f) => f.reliability)).length ? levelTabs(drugs.dpwg.findings.map((f) => f.reliability)) : RELIABILITY_LEVELS).map((rel) => {
-            const list = drugs.dpwg.findings.filter((f) => levelKey(f.reliability) === rel);
-            return (
-              <React.Fragment key={rel}>
-                {printSub(
-                  t(`reliability.${rel}`),
-                  list.length,
-                  list.map((f, i) => <DpwgCard key={`${f.guideline}-${i}`} f={f} />),
-                )}
-              </React.Fragment>
-            );
-          })
+          <PrintLevels levels={drugs.dpwg.findings.map((f) => f.reliability)}>
+            {(rel) =>
+              drugs.dpwg.findings
+                .filter((f) => levelKey(f.reliability) === rel)
+                .map((f, i) => <DpwgCard key={`${f.guideline}-${i}`} f={f} />)
+            }
+          </PrintLevels>
         ),
       )}
       <FdaPrint fda={drugs.fda} />
@@ -511,32 +454,26 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
         !drugs.clinpgx.installed ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
         ) : (
-          (levelTabs(drugs.clinpgx.findings.map((f) => f.reliability)).length ? levelTabs(drugs.clinpgx.findings.map((f) => f.reliability)) : RELIABILITY_LEVELS).map((rel) => {
-            const list = drugs.clinpgx.findings.filter((f) => levelKey(f.reliability) === rel);
-            return (
-              <React.Fragment key={rel}>
-                {printSub(
-                  t(`reliability.${rel}`),
-                  list.length,
-                  // Thousands of level 3 and 4 annotations: one line each, as Health does with
-                  // its unreliable results (a full card each made a PDF of 940 pages).
-                  rel === "poor" && list.length > 0 ? (
-                    <>
-                      <p className="print-keep-next text-xs text-muted-foreground">{t("print.poor_rows")}</p>
-                      <PrintRows
-                        all
-                        headers={[t("print.col_gene"), t("print.col_variant"), t("print.col_genotype"), t("print.col_drugs"), t("drugs.evidence_col")]}
-                        // Genes come as «UGT1A1;UGT1A10;…»: with spaces they can wrap.
-                        rows={list.map((f) => [genesOf(f.gene).join(", "), f.variant, f.genotype || "—", f.drugs.join(", ") || "—", f.level])}
-                      />
-                    </>
-                  ) : (
-                    list.map((f) => <ClinPgxCard key={f.id} f={f} />)
-                  ),
-                )}
-              </React.Fragment>
-            );
-          })
+          <PrintLevels levels={drugs.clinpgx.findings.map((f) => f.reliability)}>
+            {(rel) => {
+              const list = drugs.clinpgx.findings.filter((f) => levelKey(f.reliability) === rel);
+              // Thousands of level 3 and 4 annotations: one line each, as Health does with
+              // its unreliable results (a full card each made a PDF of 940 pages).
+              return rel === "poor" && list.length > 0 ? (
+                <>
+                  <p className="print-keep-next text-xs text-muted-foreground">{t("print.poor_rows")}</p>
+                  <PrintRows
+                    all
+                    headers={[t("print.col_gene"), t("print.col_variant"), t("print.col_genotype"), t("print.col_drugs"), t("drugs.evidence_col")]}
+                    // Genes come as «UGT1A1;UGT1A10;…»: with spaces they can wrap.
+                    rows={list.map((f) => [genesOf(f.gene).join(", "), f.variant, f.genotype || "—", f.drugs.join(", ") || "—", f.level])}
+                  />
+                </>
+              ) : (
+                list.map((f) => <ClinPgxCard key={f.id} f={f} />)
+              );
+            }}
+          </PrintLevels>
         ),
       )}
       {printSection(
@@ -555,14 +492,18 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
           );
         }),
       )}
-      {geneTabs.map(({ tab, label }) => {
+      {geneTabs.map(({ tab, label, base }) => {
         const list = genesFor(tab, drugs.genes);
+        // Not used by the analysis: not installed then (as Health says it).
+        const used = drugs.bases_used.some((b) => family(b.id) === family(base));
         return (
           <React.Fragment key={tab}>
             {printSection(
               label,
               t(`base_tab.${tab}`),
-              list.length === 0 ? (
+              !used ? (
+                <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+              ) : list.length === 0 ? (
                 <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p>
               ) : (
                 list.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} onFollow={() => {}} interpretations={new Map()} />)

@@ -6,9 +6,9 @@ import type { TFunction } from "i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import type { BloodRead, BloodReport, BloodResult } from "@/lib/api";
-import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard, levelKey, levelTabs, type LevelKey } from "@/components/ResultCard";
-import { Count, Empty, Hl, firstLevel } from "@/components/Section";
+import { Empty, LevelTabs } from "@/components/Section";
 
 export const BLOOD_TAB = "blood_groups";
 
@@ -34,27 +34,14 @@ export function BloodTab({ blood, list, followed }: { blood: BloodReport | null 
     <>
       {!blood ? (
         <p className="text-sm">{t("blood.reanalyse")}</p>
-      ) : levelTabs(list.map((x) => x.reliability)).length === 0 ? (
-        // No database classifies these readings (decided by the author, 25-nov): one list.
-        list.length === 0 ? <Empty /> : <>{list.map((x) => <BloodCard key={x.id} x={x} />)}</>
       ) : (
-        <Tabs defaultValue={firstLevel((rel) => bloodCount(list, rel))}>
-          <TabsList className="no-print">
-            {levelTabs(list.map((x) => x.reliability)).map((rel) => {
-              const n = bloodCount(list, rel);
-              return (
-                <TabsTrigger key={rel} value={rel} tip={t(rel === "none" ? "tip.level_tab.none" : `tip.rel.blood.${rel}`)}>
-                  <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
-                </TabsTrigger>
-              );
-            })}
-          </TabsList>
-          {levelTabs(list.map((x) => x.reliability)).map((rel) => (
-            <TabsContent key={rel} value={rel} className="space-y-3">
-              <BloodList list={list} rel={rel} />
-            </TabsContent>
-          ))}
-        </Tabs>
+        // When no database classifies these readings, one list (decided by the author, 25-nov).
+        <LevelTabs
+          levels={list.map((x) => x.reliability)}
+          followed={!!followed}
+          tip={(rel) => t(rel === "none" ? "tip.level_tab.none" : `tip.rel.blood.${rel}`)}
+          render={(rel) => <BloodList list={list} rel={rel} />}
+        />
       )}
     </>
   );

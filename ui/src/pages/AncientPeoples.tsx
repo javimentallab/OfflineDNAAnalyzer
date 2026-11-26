@@ -450,7 +450,7 @@ export function PeoplesPrint({ a, fit, zone }: { a: AncientReport; fit: AncientP
       ? `${formatList(
           f.parts.map((x) => `${formatPercent(x.share, lng, 0)} ${peopleName(x.key, t, era)}`),
           lng,
-        )} (${formatPValue(f.p_value ?? 0, lng)}, ${t(`reliability.${f.reliability}`)})`
+        )} (${f.p_value === null ? "" : `${formatPValue(f.p_value, lng)}, `}${t(`reliability.${f.reliability}`)})`
       : t("ancient.peoples.unfitted_short");
   // Period by period, the part of the world chosen (or the whole world if it has no peoples of that period).
   const periods = (p?.by_period ?? []).flatMap((e) => {

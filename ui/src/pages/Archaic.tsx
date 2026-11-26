@@ -173,7 +173,7 @@ export default function ArchaicPage() {
 
               <TabsContent value="sprime" className="space-y-3">
                 <ReliabilityTabs
-                  defaultValue={sprimeDefault}
+                  prefer={sprimeDefault}
                   followed={!!followed}
                   count={(r) => estimates.filter((e) => e.reliability === r).length + regions.filter((x) => x.reliability === r).length}
                   tip={(r) => t(`tip.rel.sprime.${r}`)}

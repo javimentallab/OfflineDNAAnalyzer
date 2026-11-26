@@ -12,14 +12,14 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink, Globe2 } from "lucide-react";
-import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Reliability } from "@/lib/api";
+import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Level } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { capitaliseLocale, formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
-import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase, ReliabilityTabs } from "@/components/Section";
-import { printSection, printSub } from "@/components/PrintRows";
+import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard, levelKey } from "@/components/ResultCard";
+import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase, LevelTabs, ReliabilityTabs } from "@/components/Section";
+import { PrintLevels, printSection, printSub } from "@/components/PrintRows";
 import { family } from "@/lib/tips";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
@@ -139,9 +139,10 @@ function summaryOf(v: HistoryVariant, region: string): HistoryRegionSummary | nu
   return v.aadr?.regions.find((r) => r.region === region) ?? null;
 }
 
-/// Reliability of the AADR curve of the chosen region.
-function aadrReliability(v: HistoryVariant, region: string): Reliability {
-  return summaryOf(v, region)?.reliability ?? "poor";
+/// Reliability of the AADR curve of the chosen region; none without data of the region (no
+/// data, no level).
+function aadrReliability(v: HistoryVariant, region: string): Level {
+  return summaryOf(v, region)?.reliability ?? null;
 }
 
 /// The report has the layout of this page (older saved reports were centred on the peninsula).
@@ -267,20 +268,18 @@ export default function HistoryPage() {
 
               <TabsContent value="aadr" className="space-y-3">
                 <FirstRule variants={withAadr} region={region} />
-                <ReliabilityTabs openFirst
+                <LevelTabs
+                  levels={withAadr.map((v) => aadrReliability(v, region))}
                   followed={!!followed}
-                  count={(r) => withAadr.filter((v) => aadrReliability(v, region) === r).length}
                   tip={(r) => t(`tip.rel.history_aadr.${r}`)}
                   render={(r) => (
-                    <>
-                      <PagedList items={withAadr.filter((v) => aadrReliability(v, region) === r)} render={(v) => <AadrCard key={v.id} v={v} report={history} region={region} onGlobe={showOnGlobe} />} />
-                    </>
+                    <PagedList items={withAadr.filter((v) => levelKey(aadrReliability(v, region)) === r)} render={(v) => <AadrCard key={v.id} v={v} report={history} region={region} onGlobe={showOnGlobe} />} />
                   )}
                 />
               </TabsContent>
 
               <TabsContent value="studies" className="space-y-3">
-                <ReliabilityTabs openFirst
+                <ReliabilityTabs
                   followed={!!followed}
                   count={(r) => list.filter((v) => v.study_reliability === r).length}
                   tip={(r) => t(`tip.rel.history_studies.${r}`)}
@@ -436,7 +435,7 @@ function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: H
       genes={[v.gene]}
       badges={
         <>
-          <ReliabilityBadge r={s?.reliability ?? "poor"} />
+          {s && <ReliabilityBadge r={s.reliability} />}
           <Badge variant="outline">{t(`history.category.${v.category}`)}</Badge>
           {v.imputed && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
           {v.untranslated && <Badge variant="outline">{t("condition.english")}</Badge>}
@@ -930,8 +929,15 @@ function HistoryGlobe({ report, region, variantId, onVariant }: { report: Histor
   // The first period with data in the region, else anywhere.
   const inRegion = (id: string) => (v?.aadr?.cells ?? []).some((c) => c.region === region && c.epoch === id);
   const firstWithData = epochs.find((e) => inRegion(e.id))?.id ?? epochs.find((e) => has(e.id))?.id ?? epochs[0]?.id;
-  const [epoch, setEpoch] = React.useState<string | null>(null);
-  const [selected, setSelected] = React.useState<string | null>(null);
+  // The period and the point chosen hold for one variant and region: with another one the
+  // globe opens again on its first period with data (the one chosen may have none there).
+  const shownKey = `${v?.id ?? ""}|${region}`;
+  const [choice, setChoice] = React.useState<{ key: string; epoch: string | null; selected: string | null }>({ key: shownKey, epoch: null, selected: null });
+  const mine = choice.key === shownKey ? choice : { key: shownKey, epoch: null, selected: null };
+  const epoch = mine.epoch && has(mine.epoch) ? mine.epoch : null;
+  const selected = mine.selected;
+  const setEpoch = (x: string) => setChoice({ ...mine, epoch: x });
+  const setSelected = (x: string | null) => setChoice((c) => ({ ...(c.key === shownKey ? c : { key: shownKey, epoch: null, selected: null }), selected: x }));
   const ep = epoch ?? firstWithData ?? null;
   const name = regionName(region, t);
   const points: GlobePoint[] = React.useMemo(() => {
@@ -1085,10 +1091,13 @@ function HistoryPrint({ r, region, label }: { r: HistoryReport; region: string; 
           `${t("base_tab.aadr_history")} ${t("history.print_region", { region: regionName(region, t) })}`,
           <>
             <FirstRule variants={withAadr} region={region} />
-            {RELIABILITY_LEVELS.map((rel) => {
-              const l = withAadr.filter((v) => aadrReliability(v, region) === rel);
-              return <React.Fragment key={rel}>{printSub(t(`reliability.${rel}`), l.length, l.map((v) => <AadrCard key={v.id} v={v} report={r} region={region} onGlobe={() => {}} />))}</React.Fragment>;
-            })}
+            <PrintLevels levels={withAadr.map((v) => aadrReliability(v, region))}>
+              {(rel) =>
+                withAadr
+                  .filter((v) => levelKey(aadrReliability(v, region)) === rel)
+                  .map((v) => <AadrCard key={v.id} v={v} report={r} region={region} onGlobe={() => {}} />)
+              }
+            </PrintLevels>
           </>,
         )}
         {printSection(
@@ -1099,19 +1108,24 @@ function HistoryPrint({ r, region, label }: { r: HistoryReport; region: string; 
             return <React.Fragment key={rel}>{printSub(t(`reliability.${rel}`), l.length, l.map((v) => <StudyCard key={v.id} v={v} region={region} />))}</React.Fragment>;
           }),
         )}
-        {(["thousand_genomes", "hgdp", "sgdp"] as const).map((tab) => (
-          <React.Fragment key={tab}>
-            {printSection(
-              label(tab),
-              t(`base_tab.history_${tab}`),
-              !installed[tab] ? (
-                <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
-              ) : (
-                vs.filter((v) => v.today && (v.today.pops.some((p) => p.source === TODAY_SOURCE[tab]) || (tab === "thousand_genomes" && v.today.continents))).map((v) => <TodayCard key={v.id} v={v} tab={tab} region={region} label={label(tab)} />)
-              ),
-            )}
-          </React.Fragment>
-        ))}
+        {(["thousand_genomes", "hgdp", "sgdp"] as const).map((tab) => {
+          const today = vs.filter((v) => v.today && (v.today.pops.some((p) => p.source === TODAY_SOURCE[tab]) || (tab === "thousand_genomes" && v.today.continents)));
+          return (
+            <React.Fragment key={tab}>
+              {printSection(
+                label(tab),
+                t(`base_tab.history_${tab}`),
+                !installed[tab] ? (
+                  <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+                ) : today.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p>
+                ) : (
+                  today.map((v) => <TodayCard key={v.id} v={v} tab={tab} region={region} label={label(tab)} />)
+                ),
+              )}
+            </React.Fragment>
+          );
+        })}
         {printSection(
           label("genes"),
           t("base_tab.history_genes"),

@@ -123,11 +123,14 @@ export function useRepeats(file: string | null) {
     },
     () => state,
   );
-  // Another file: what was measured belongs to the previous one.
+  // Another file: what was measured, or is being measured, belongs to the previous one. A
+  // measurement under way stops; its progress, error and results are not shown here.
   React.useEffect(() => {
-    if (state.file !== file && !state.running) set({ file, report: null, shown: false, progress: null, error: null });
+    if (state.file === file) return;
+    if (state.running) void repeatsApi.cancel().catch(() => undefined);
+    else set({ file, report: null, shown: false, progress: null, error: null });
   }, [file]);
-  const current = s.file === file ? s : { ...s, report: null, shown: false };
+  const current = s.file === file ? s : { ...s, report: null, shown: false, progress: null, error: null };
   const run = React.useCallback(async () => {
     if (state.running) return;
     set({ file, running: true, error: null, progress: null, report: null, shown: false });

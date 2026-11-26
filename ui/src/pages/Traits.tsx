@@ -10,7 +10,7 @@ import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel, useSectionRun, BaseUsedLine, NeedBase } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, ReliabilityTabs, useSectionRun, BaseUsedLine, NeedBase } from "@/components/Section";
 import { printSection, printSub } from "@/components/PrintRows";
 import { family } from "@/lib/tips";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
@@ -164,23 +164,12 @@ export default function TraitsPage() {
                   {tab === "gwas_catalog" && !traits.gwas.installed ? (
                     <NeedBase id="gwas_catalog" />
                   ) : (
-                    <Tabs defaultValue={firstLevel((rel) => count(tab, rel))}>
-                      <TabsList className="no-print">
-                        {RELIABILITY_LEVELS.map((rel) => {
-                          const n = count(tab, rel);
-                          return (
-                            <TabsTrigger key={rel} value={rel} tip={t(`tip.rel.${tab}.${rel}`)}>
-                              <Hl on={!!followed && n > 0}>{t(`reliability.${rel}`)}</Hl> <Count n={n} />
-                            </TabsTrigger>
-                          );
-                        })}
-                      </TabsList>
-                      {RELIABILITY_LEVELS.map((rel) => (
-                        <TabsContent key={rel} value={rel} className="space-y-3">
-                          <TabResults tab={tab} rel={rel} pigments={pigments} table={table} gwas={gwas} sex={traits.sex} />
-                        </TabsContent>
-                      ))}
-                    </Tabs>
+                    <ReliabilityTabs
+                      followed={!!followed}
+                      count={(rel) => count(tab, rel)}
+                      tip={(rel) => t(`tip.rel.${tab}.${rel}`)}
+                      render={(rel) => <TabResults tab={tab} rel={rel} pigments={pigments} table={table} gwas={gwas} sex={traits.sex} />}
+                    />
                   )}
                 </TabsContent>
               ))}
@@ -704,14 +693,18 @@ function TraitsPrint({ traits, geneTabs }: { traits: TraitsReport; geneTabs: { t
         </React.Fragment>
       ))}
       <BloodPrint blood={traits.blood} />
-      {geneTabs.map(({ tab, label }) => {
+      {geneTabs.map(({ tab, label, base }) => {
         const list = genesFor(tab, traits.genes);
+        // Not used by the analysis: not installed then (as Health says it).
+        const used = traits.bases_used.some((b) => family(b.id) === family(base));
         return (
           <React.Fragment key={tab}>
             {printSection(
               label,
               t(`traits.intro.${tab}`),
-              list.length === 0 ? (
+              !used ? (
+                <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+              ) : list.length === 0 ? (
                 <p className="text-sm text-muted-foreground">{t("analysis.empty")}</p>
               ) : (
                 list.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} onFollow={() => {}} interpretations={new Map()} />)
