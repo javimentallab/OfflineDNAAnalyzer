@@ -15,7 +15,7 @@ import { formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, CardContent, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
+import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing, ReliabilityTabs } from "@/components/Section";
 import { printSection, printSub } from "@/components/PrintRows";
 import { BaseCard } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
@@ -230,44 +230,6 @@ export default function HaplogroupsPage() {
         </>
       )}
     </div>
-  );
-}
-
-/// One row of sub-tabs: Fiable / Con dudas / Poco fiable, with their counts.
-function ReliabilityTabs({
-  defaultValue = "good",
-  followed,
-  count,
-  render,
-  tip,
-}: {
-  defaultValue?: Reliability;
-  followed: boolean;
-  count: (r: Reliability) => number;
-  render: (r: Reliability) => React.ReactNode;
-  /** What each level means here, on hover. */
-  tip?: (r: Reliability) => string;
-}) {
-  const { t } = useTranslation();
-  return (
-    <Tabs defaultValue={defaultValue}>
-      <TabsList className="no-print">
-        {RELIABILITY_LEVELS.map((r) => {
-          const n = count(r);
-          return (
-            <TabsTrigger key={r} value={r} tip={tip ? tip(r) : t(`tip.level_tab.${r}`)}>
-              <Hl on={followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
-            </TabsTrigger>
-          );
-        })}
-      </TabsList>
-      {RELIABILITY_LEVELS.map((r) => (
-        <TabsContent key={r} value={r} className="space-y-3">
-          {count(r) === 0 && <Empty />}
-          {render(r)}
-        </TabsContent>
-      ))}
-    </Tabs>
   );
 }
 

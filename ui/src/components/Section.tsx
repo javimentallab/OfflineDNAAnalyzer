@@ -7,7 +7,7 @@ import { Crosshair, FileDown, FileUp, Loader2, Printer, RefreshCw, Search, Spark
 import { save } from "@tauri-apps/plugin-dialog";
 import { api, isUiError, RELIABILITY_LEVELS, type BaseView, type Reliability } from "@/lib/api";
 import { useApp, type Mode, type Section } from "@/state";
-import { Button, Card, CardContent, Input, Progress, Tip } from "@/components/ui";
+import { Button, Card, CardContent, Input, Progress, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { NoticeBanner, NoticeText } from "@/components/Notice";
 import { BaseCard } from "@/pages/Bases";
@@ -368,6 +368,47 @@ export function FollowBanner({ gene, onStop, text }: { gene: string | null; onSt
 /// showing "Nothing here" while the results are in "Some doubt" looks like there are none).
 export function firstLevel(count: (r: Reliability) => number): Reliability {
   return RELIABILITY_LEVELS.find((r) => count(r) > 0) ?? "good";
+}
+
+/// One row of sub-tabs: Fiable / Con dudas / Poco fiable, with their counts. It opens on
+/// `defaultValue`, or on the first level with results when `openFirst` is set.
+export function ReliabilityTabs({
+  defaultValue = "good",
+  openFirst = false,
+  followed,
+  count,
+  render,
+  tip,
+}: {
+  defaultValue?: Reliability;
+  openFirst?: boolean;
+  followed: boolean;
+  count: (r: Reliability) => number;
+  render: (r: Reliability) => React.ReactNode;
+  /** What each level means here, on hover. */
+  tip?: (r: Reliability) => string;
+}) {
+  const { t } = useTranslation();
+  return (
+    <Tabs defaultValue={openFirst ? firstLevel(count) : defaultValue}>
+      <TabsList className="no-print">
+        {RELIABILITY_LEVELS.map((r) => {
+          const n = count(r);
+          return (
+            <TabsTrigger key={r} value={r} tip={tip ? tip(r) : t(`tip.level_tab.${r}`)}>
+              <Hl on={followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
+            </TabsTrigger>
+          );
+        })}
+      </TabsList>
+      {RELIABILITY_LEVELS.map((r) => (
+        <TabsContent key={r} value={r} className="space-y-3">
+          {count(r) === 0 && <Empty />}
+          {render(r)}
+        </TabsContent>
+      ))}
+    </Tabs>
+  );
 }
 
 /// Tab name in yellow when the followed gene has results there.

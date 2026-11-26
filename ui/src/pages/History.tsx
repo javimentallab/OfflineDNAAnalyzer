@@ -18,7 +18,7 @@ import { capitaliseLocale, formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, firstLevel, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase, ReliabilityTabs } from "@/components/Section";
 import { printSection, printSub } from "@/components/PrintRows";
 import { family } from "@/pages/Bases";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
@@ -267,7 +267,7 @@ export default function HistoryPage() {
 
               <TabsContent value="aadr" className="space-y-3">
                 <FirstRule variants={withAadr} region={region} />
-                <ReliabilityTabs
+                <ReliabilityTabs openFirst
                   followed={!!followed}
                   count={(r) => withAadr.filter((v) => aadrReliability(v, region) === r).length}
                   tip={(r) => t(`tip.rel.history_aadr.${r}`)}
@@ -280,7 +280,7 @@ export default function HistoryPage() {
               </TabsContent>
 
               <TabsContent value="studies" className="space-y-3">
-                <ReliabilityTabs
+                <ReliabilityTabs openFirst
                   followed={!!followed}
                   count={(r) => list.filter((v) => v.study_reliability === r).length}
                   tip={(r) => t(`tip.rel.history_studies.${r}`)}
@@ -328,43 +328,6 @@ export default function HistoryPage() {
     </div>
   );
 }
-
-/// One row of sub-tabs: Fiable / Con dudas / Poco fiable, with their counts.
-function ReliabilityTabs({
-  followed,
-  count,
-  render,
-  tip,
-}: {
-  followed: boolean;
-  count: (r: Reliability) => number;
-  render: (r: Reliability) => React.ReactNode;
-  /** What each level means here, on hover. */
-  tip?: (r: Reliability) => string;
-}) {
-  const { t } = useTranslation();
-  return (
-    <Tabs defaultValue={firstLevel(count)}>
-      <TabsList className="no-print">
-        {RELIABILITY_LEVELS.map((r) => {
-          const n = count(r);
-          return (
-            <TabsTrigger key={r} value={r} tip={tip ? tip(r) : t(`tip.level_tab.${r}`)}>
-              <Hl on={followed && n > 0}>{t(`reliability.${r}`)}</Hl> <Count n={n} />
-            </TabsTrigger>
-          );
-        })}
-      </TabsList>
-      {RELIABILITY_LEVELS.map((r) => (
-        <TabsContent key={r} value={r} className="space-y-3">
-          {count(r) === 0 && <Empty />}
-          {render(r)}
-        </TabsContent>
-      ))}
-    </Tabs>
-  );
-}
-
 
 /// What a database that is not installed would add here (shown by NeedBase).
 function addsText(t: TFunction, id: string): string {
