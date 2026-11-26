@@ -85,6 +85,27 @@ pub enum OriginReason {
     /// Your variant was already "Poor" in Health (very rare on a chip, deduced…).
     PoorInHealth,
     Imputed,
+    /// You carry two copies and a parent read none: it does not fit inheritance (a reading
+    /// error, a deletion in that parent, or not that parent).
+    NotMendelian,
+    /// You carry two copies: one came from each parent, also from the one not loaded or not
+    /// read.
+    TwoCopies,
+}
+
+/// With two copies (not on the X of a son) one came from each parent: a parent read with
+/// none does not fit, and one parent carrying it means both. The origin, and the reason.
+fn two_copies(origin: Origin, copies: u8, father: Option<u8>, mother: Option<u8>) -> (Origin, Option<OriginReason>) {
+    if copies < 2 {
+        return (origin, None);
+    }
+    if father == Some(0) || mother == Some(0) {
+        return (origin, Some(OriginReason::NotMendelian));
+    }
+    match origin {
+        Origin::Father | Origin::Mother => (Origin::Both, Some(OriginReason::TwoCopies)),
+        _ => (origin, None),
+    }
 }
 
 /// One of your disease variants (Health) and the parent it came from.
@@ -425,10 +446,16 @@ pub fn origins(findings: &[Finding], db_build: Build, father: Option<&Genome>, m
                 }
             }
         };
+        let son_x = x && you_male;
+        let (origin, two) = if son_x { (origin, None) } else { two_copies(origin, f.copies, fc, mc) };
+        if two == Some(OriginReason::TwoCopies) {
+            reasons.retain(|r| *r != OriginReason::OtherParentMissing);
+        }
         let seen = in_f || in_m;
         if seen {
             reasons.push(OriginReason::SeenInParent);
         }
+        reasons.extend(two);
         match origin {
             Origin::Neither => reasons.push(OriginReason::NotInParents),
             Origin::Unknown => reasons.push(OriginReason::NotReadInParents),
@@ -443,7 +470,7 @@ pub fn origins(findings: &[Finding], db_build: Build, father: Option<&Genome>, m
         // The method (`dna_extras::level`): seen in one parent's file, reliable; inferred from
         // the absence in the only parent loaded, or carried by both, doubtful; not in the
         // parents or not read in them, unreliable.
-        let method = if matches!(origin, Origin::Neither | Origin::Unknown) {
+        let method = if matches!(origin, Origin::Neither | Origin::Unknown) || two == Some(OriginReason::NotMendelian) {
             Reliability::Poor
         } else if !seen || origin == Origin::Both {
             Reliability::Fair
@@ -523,6 +550,16 @@ mod tests {
 
     /// The files marked as father and mother, by their sex: exchanged when both are the wrong
     /// way round, everything "Poor" when only one is.
+    /// Two copies with the mother read in none: not "from the father", reliable; with one
+    /// parent only, from both.
+    #[test]
+    fn two_copies_come_from_both() {
+        assert_eq!(two_copies(Origin::Father, 2, Some(1), Some(0)), (Origin::Father, Some(OriginReason::NotMendelian)));
+        assert_eq!(two_copies(Origin::Father, 2, Some(1), None), (Origin::Both, Some(OriginReason::TwoCopies)));
+        assert_eq!(two_copies(Origin::Both, 2, Some(1), Some(1)), (Origin::Both, None));
+        assert_eq!(two_copies(Origin::Father, 1, Some(1), Some(0)), (Origin::Father, None));
+    }
+
     #[test]
     fn roles_by_sex() {
         let (f, m, r) = check_roles(Some((0, Sex::Male)), Some((1, Sex::Female)));

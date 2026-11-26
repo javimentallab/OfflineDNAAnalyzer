@@ -5108,7 +5108,9 @@
         "not_in_parents": "No la lleva ninguno de tus padres.",
         "not_read_in_parents": "Los ficheros de tus padres no leen esta posición.",
         "poor_in_health": "Ya era poco fiable en Salud (muy rara en un chip, sin revisar…).",
-        "imputed": "Deducida por imputación, no leída."
+        "imputed": "Deducida por imputación, no leída.",
+        "not_mendelian": "Llevas dos copias y uno de tus padres no tiene ninguna: no encaja con la herencia (un error de lectura, una deleción en ese progenitor u otro progenitor).",
+        "two_copies": "Llevas dos copias: una viene de cada uno de tus padres."
       }
     },
     "sh": {

@@ -403,6 +403,7 @@ function CarrierCard({ g, c, report }: { g: CarrierGene; c: CoupleReport; report
     <ResultCard
       title={g.gene}
       mono
+      lowered={{ from: g.source_level, to: g.reliability }}
       badges={
         <>
           <ReliabilityBadge r={g.reliability} />

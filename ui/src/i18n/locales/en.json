@@ -5108,7 +5108,9 @@
         "not_in_parents": "Neither parent carries it.",
         "not_read_in_parents": "Your parents' files do not read this position.",
         "poor_in_health": "It was already unreliable in Health (very rare on a chip, without review…).",
-        "imputed": "Deduced by imputation, not read."
+        "imputed": "Deduced by imputation, not read.",
+        "not_mendelian": "You carry two copies and one of your parents has none: it does not fit inheritance (a reading error, a deletion in that parent, or another parent).",
+        "two_copies": "You carry two copies: one comes from each of your parents."
       }
     },
     "sh": {

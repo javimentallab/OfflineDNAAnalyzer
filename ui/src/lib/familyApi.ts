@@ -48,6 +48,8 @@ export interface CarrierVariant {
   frequency_source: string | null;
   imputed: number | null;
   reliability: Reliability;
+  /** ClinVar's own level, only when the reading lowered it. */
+  source_level?: Reliability;
   reasons: string[];
   /// Which of your parents passed it to you (with their files; missing otherwise).
   origin?: Origin;
@@ -75,6 +77,8 @@ export interface CarrierGene {
   you_reliability: Reliability | null;
   partner_reliability: Reliability | null;
   reliability: Reliability;
+  /** The gene's level from ClinVar's alone, only when the reading lowered it. */
+  source_level?: Reliability;
   reasons: GeneReason[];
 }
 

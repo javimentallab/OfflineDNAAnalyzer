@@ -80,6 +80,10 @@ pub struct CarrierVariant {
     pub frequency_source: Option<String>,
     pub imputed: Option<f32>,
     pub reliability: Reliability,
+    /// ClinVar's own level, only when the reading lowered it (Health's, or here: neither
+    /// parent carries it).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<Reliability>,
     pub reasons: Vec<Reason>,
     /// Optional: which of your parents passed it to you, when their files are loaded.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -115,6 +119,9 @@ pub struct CarrierGene {
     pub you_reliability: Option<Reliability>,
     pub partner_reliability: Option<Reliability>,
     pub reliability: Reliability,
+    /// The same from ClinVar's levels alone, only when the reading lowered it (the card warns).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<Reliability>,
     pub reasons: Vec<GeneReason>,
 }
 
@@ -140,6 +147,21 @@ fn best(list: &[CarrierVariant]) -> Option<Reliability> {
     list.iter().map(|v| v.reliability).min_by_key(|r| r.rank())
 }
 
+/// The gene's levels: of each reading the most trustworthy variant, the worse of the two;
+/// and the same with ClinVar's own levels (before the reading lowered them), when different.
+fn gene_levels(you: &[CarrierVariant], partner: &[CarrierVariant]) -> (Option<Reliability>, Option<Reliability>, Reliability, Option<Reliability>) {
+    let both = |x: Option<Reliability>, y: Option<Reliability>| match (x, y) {
+        (Some(x), Some(y)) => x.worse(y),
+        (Some(x), None) | (None, Some(x)) => x,
+        (None, None) => Reliability::Poor,
+    };
+    let base = |l: &[CarrierVariant]| l.iter().map(|v| v.source_level.unwrap_or(v.reliability)).min_by_key(|r| r.rank());
+    let (y, p) = (best(you), best(partner));
+    let reliability = both(y, p);
+    let source = both(base(you), base(partner));
+    (y, p, reliability, (source != reliability).then_some(source))
+}
+
 fn variant(f: &Finding) -> CarrierVariant {
     CarrierVariant {
         variation_id: f.variation_id,
@@ -158,6 +180,7 @@ fn variant(f: &Finding) -> CarrierVariant {
         frequency_source: f.frequency_source.clone(),
         imputed: f.imputed,
         reliability: f.reliability,
+        source_level: f.source_level,
         reasons: f.reasons.clone(),
         origin: None,
     }
@@ -294,13 +317,7 @@ pub fn compare(partner: u32, you_sex: Sex, partner_sex: Sex, you: &DiseaseVarian
         if you_v.iter().chain(&partner_v).any(|v| v.imputed.is_some()) {
             reasons.push(GeneReason::Imputed);
         }
-        let you_rel = best(&you_v);
-        let partner_rel = best(&partner_v);
-        let reliability = match (you_rel, partner_rel) {
-            (Some(x), Some(y)) => x.worse(y),
-            (Some(x), None) | (None, Some(x)) => x,
-            (None, None) => Reliability::Poor,
-        };
+        let (you_rel, partner_rel, reliability, source_level) = gene_levels(&you_v, &partner_v);
         if reliability != Reliability::Good {
             reasons.push(GeneReason::WeakReading);
         }
@@ -327,6 +344,7 @@ pub fn compare(partner: u32, you_sex: Sex, partner_sex: Sex, you: &DiseaseVarian
             you_reliability: you_rel,
             partner_reliability: partner_rel,
             reliability,
+            source_level,
             reasons,
         });
     }
@@ -351,24 +369,21 @@ pub fn compare(partner: u32, you_sex: Sex, partner_sex: Sex, you: &DiseaseVarian
 }
 
 /// With your parents' files: the parent each of your variants came from. One that neither
-/// parent carries is most likely a reading error, and your reading of that gene becomes
-/// "Poor".
+/// parent carries is most likely a reading error: the reading lowers it to "Poor", keeping
+/// ClinVar's level in `source_level` (the card warns).
 pub fn apply_origins(r: &mut CoupleReport, origins: &[crate::phase::VariantOrigin]) {
     for g in &mut r.genes {
         for v in &mut g.you {
             if let Some(o) = origins.iter().find(|o| o.chrom == v.chrom && o.pos == v.pos && o.alternate == v.alternate) {
                 v.origin = Some(o.origin);
                 if o.origin == Origin::Neither {
+                    let base = v.source_level.unwrap_or(v.reliability);
                     v.reliability = Reliability::Poor;
+                    v.source_level = (base != Reliability::Poor).then_some(base);
                 }
             }
         }
-        g.you_reliability = best(&g.you);
-        g.reliability = match (g.you_reliability, g.partner_reliability) {
-            (Some(x), Some(y)) => x.worse(y),
-            (Some(x), None) | (None, Some(x)) => x,
-            (None, None) => Reliability::Poor,
-        };
+        (g.you_reliability, g.partner_reliability, g.reliability, g.source_level) = gene_levels(&g.you, &g.partner);
         if g.reliability != Reliability::Good && !g.reasons.contains(&GeneReason::WeakReading) {
             g.reasons.push(GeneReason::WeakReading);
         }
@@ -430,6 +445,44 @@ mod tests {
         assert_eq!(g.reliability, Reliability::Poor, "the worse reading decides");
         assert!(g.reasons.contains(&GeneReason::SameVariant));
         assert_eq!(r.only_you, vec!["HFE".to_string()]);
+    }
+
+    /// A variant neither parent carries: the reading lowers it to Poco fiable and the gene
+    /// says ClinVar's level, for the card's warning.
+    #[test]
+    fn origins_lower_with_the_level_of_the_base() {
+        let you = dv(vec![finding("CFTR", 10, 1, "AR", "7", Reliability::Good)]);
+        let partner = dv(vec![finding("CFTR", 10, 1, "AR", "7", Reliability::Good)]);
+        let mut r = compare(1, Sex::Female, Sex::Male, &you, &partner);
+        assert_eq!((r.genes[0].reliability, r.genes[0].source_level), (Reliability::Good, None));
+        let o = crate::phase::VariantOrigin {
+            genes: vec!["CFTR".into()],
+            conditions: vec![],
+            category: Category::Pathogenic,
+            variation_id: Some(10),
+            rsid: None,
+            chrom: "7".into(),
+            pos: 10,
+            reference: "A".into(),
+            alternate: "G".into(),
+            genotype: "AG".into(),
+            copies: 1,
+            zygosity: Zygosity::Heterozygous,
+            stars: 2,
+            father_genotype: Some("AA".into()),
+            mother_genotype: Some("AA".into()),
+            father_copies: Some(0),
+            mother_copies: Some(0),
+            origin: Origin::Neither,
+            health_reliability: Reliability::Good,
+            reliability: Reliability::Poor,
+            source_level: None,
+            reasons: vec![],
+        };
+        apply_origins(&mut r, &[o]);
+        let g = &r.genes[0];
+        assert_eq!((g.you[0].reliability, g.you[0].source_level), (Reliability::Poor, Some(Reliability::Good)));
+        assert_eq!((g.reliability, g.source_level), (Reliability::Poor, Some(Reliability::Good)));
     }
 
     #[test]
