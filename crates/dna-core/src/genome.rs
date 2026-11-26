@@ -284,8 +284,10 @@ impl Genome {
         let x_het_rate = if x_called > 0 { x_het as f64 / x_called as f64 } else { 0.0 };
         let y_rate = if y_total > 0 { y_called as f64 / y_total as f64 } else { 0.0 };
         // Chips: males have almost no heterozygous X calls outside the pseudo-autosomal
-        // regions and most Y SNPs called. Females have the Y SNPs as no-calls.
-        if x_het_rate < 0.01 && (y_total == 0 || y_rate > 0.5) {
+        // regions and most Y SNPs called. Females have the Y SNPs as no-calls. A Y read only
+        // in part (a whole genome written as a chip's file) leaves the X to decide, when it
+        // has enough positions (as Extras, `dna_extras::sex`).
+        if x_het_rate < 0.01 && (y_total == 0 || y_rate > 0.5 || (x_called >= 2000 && y_rate >= 0.15)) {
             Sex::Male
         } else if x_het_rate > 0.03 && (y_total == 0 || y_rate < 0.2) {
             Sex::Female
