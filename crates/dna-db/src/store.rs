@@ -288,10 +288,10 @@ impl Store {
             }
         }
         // Databases installed before the version file existed get one now.
-        if let Some(info) = self.installed(id) {
-            if !self.sidecar_path(id).exists() {
-                std::fs::write(self.sidecar_path(id), serde_json::to_vec_pretty(&info)?)?;
-            }
+        if let Some(info) = self.installed(id)
+            && !self.sidecar_path(id).exists()
+        {
+            std::fs::write(self.sidecar_path(id), serde_json::to_vec_pretty(&info)?)?;
         }
         Ok(())
     }
@@ -396,7 +396,7 @@ fn release_shared_in(dir: &Path, s: &Source) {
 
 /// Rename, or copy and delete when the folders are on different disks. Works for
 /// folders too (the imputation panel).
-fn move_file(from: &Path, to: &Path) -> std::io::Result<()> {
+pub(crate) fn move_file(from: &Path, to: &Path) -> std::io::Result<()> {
     if std::fs::rename(from, to).is_ok() {
         return Ok(());
     }

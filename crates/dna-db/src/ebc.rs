@@ -28,7 +28,7 @@
 
 use crate::aadr_ho::{self, Person};
 use crate::catalog::{Importer, Kind, Section, Source, VersionProbe};
-use crate::import::{today, ImportError};
+use crate::import::{folder_bytes, record, remove_downloads, ImportError};
 use crate::store::{Installed, Store};
 use std::collections::HashMap;
 use std::fs::File;
@@ -518,12 +518,8 @@ pub fn import(
         std::fs::remove_dir_all(&final_dir)?;
     }
     std::fs::rename(&tmp, &final_dir)?;
-    let disk: u64 = std::fs::read_dir(&final_dir)?.filter_map(|e| e.ok()?.metadata().ok()).map(|m| m.len()).sum();
-    let info = Installed { version: version.to_string(), installed_at: today(), disk_bytes: disk, rows: stats.people as u64, schema: s.importer.schema() };
-    store.mark_installed(s.id, info.clone())?;
-    for f in downloaded {
-        let _ = std::fs::remove_file(f);
-    }
+    let info = record(store, s, version, folder_bytes(&final_dir)?, stats.people as u64)?;
+    remove_downloads(downloaded);
     Ok(info)
 }
 
