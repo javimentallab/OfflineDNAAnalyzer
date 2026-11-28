@@ -47,12 +47,12 @@ también tienen candidatos solo para las épocas (`AreaDef::later`). Las mezclas
 | Pueblo | Se añade | Artículo |
 |---|---|---|
 | britanos | `England_Britannia_ImperialRoman` (Driffield Terrace, York), `England_Roman` (Dorset) | Martiniano et al. 2016, *Nat. Commun.* 7:10326, que los ve como los britanos de la Edad del Hierro; Cassidy et al. 2025, *Nature* |
-| galos (galorromanos) | `France_GrandEst_LateAntiquity_ImperialRoman_Roman`, `France_GrandEst_LateAntiquity_Roman`, `France_Camp_du_Chateau_LateAntiquity`, `Belgium_Roman` (Tongeren, Galia Bélgica) | Antonio et al. 2024, *eLife*; McColl et al. 2025, bioRxiv; Veselka et al. 2024, *Antiquity* |
+| galos (galorromanos) | `France_GrandEst_LateAntiquity_ImperialRoman_Roman`, `France_GrandEst_LateAntiquity_Roman`, `France_Camp_du_Chateau_LateAntiquity`, `Belgium_Roman` (Tongeren, Galia Bélgica) | Antonio et al. 2024, *eLife*; McColl et al. 2026, *Nature* 659:1031 (preprint en bioRxiv, 2025); Veselka et al. 2024, *Antiquity* 98:1576 |
 | romanos | el resto de la Italia romana (Pompeya, las Marcas, Cerdeña, Sicilia, Toscana) y la Italia de la Antigüedad tardía (`Italy_Lazio_LateAntiquity_Roman`, `Italy_Pesaro_LateAntiquity`, `Italy_Basilicata_LateAntiquity_Roman`) | Pilli et al. 2024; Antonio et al. 2024; Marcus et al. 2020; Ringbauer et al. 2025; Posth et al. 2021; Ravasini et al. 2024 |
 | francos | `Germany_AltInden_EarlyMedieval` (cementerio merovingio de Renania) | Gretzinger et al. 2022, *Nature* 610:112 |
-| otros germanos | `Slovakia_MigrationPeriod`, `Serbia_MigrationPeriod_Gepids`, `Czechia_Luzice_MigrationPeriod_Lombards`, `Germany_Altheim_EarlyMedieval` | Antonio et al. 2024; Olalde et al. 2023; McColl et al. 2025; Veeramah et al. 2018 |
+| otros germanos | `Slovakia_MigrationPeriod`, `Serbia_MigrationPeriod_Gepids`, `Czechia_Luzice_MigrationPeriod_Lombards`, `Germany_Altheim_EarlyMedieval` | Antonio et al. 2024; Olalde et al. 2023; McColl et al. 2026; Veeramah et al. 2018 |
 | fineses y bálticos | `Lithuania_MigrationPeriod`, `Finland_Levanluhta` | Damgaard et al. 2018; Lamnidis et al. 2018 |
-| sármatas | `Hungary_Kiskundorozsma_MigrationPeriod_Sarmatian`, `Hungary_Roman_Transtisza_Sarmatian`, `Ukraine_Liubivka_Classical_Sarmatian` | McColl et al. 2025; Gnecchi-Ruscone et al. 2022; Saag et al. 2025 |
+| sármatas | `Hungary_Kiskundorozsma_MigrationPeriod_Sarmatian`, `Hungary_Roman_Transtisza_Sarmatian`, `Ukraine_Liubivka_Classical_Sarmatian` | McColl et al. 2026; Gnecchi-Ruscone et al. 2022; Saag et al. 2025 |
 | sakas | `China_Xinjiang_Hetian_Antiquity`, `China_Xinjiang_ShanpulaSampula_Antiquity` (reino saka de Jotán) | Kumar et al. 2022, *Science* 376:62 |
 | fenicios de Levante (levantinos de época romana) | `Lebanon_Hellenistic`, `Lebanon_ImperialRoman`, `Lebanon_LateAntiquity_ImperialRoman_Roman` | Haber et al. 2019 y 2020, *AJHG* |
 | anatolios | `Turkey_ImperialRoman`, `Turkey_ImperialRoman_Roman`, `Turkey_LateAntiquity_ImperialRoman` | Lazaridis et al. 2022; Wang et al. 2023 |
@@ -72,9 +72,9 @@ Cuando la historiografía da otro nombre a la población de esa época, es un pu
 |---|---|---|---|
 | hispanorromanos | `Spain_LateAntiquity_ImperialRoman`, `Spain_LateAntiquity`, `Spain_EarlyMedieval`, `Spain_LateAntiquity_Christian` (Las Gobas), `Portugal_Roman`, `Portugal_LateAntiquity_ImperialRoman_Roman`, `Portugal_EarlyMedieval` | Iberia | Olalde et al. 2019; Roca-Rada et al. 2025; Antonio et al. 2024; Rodríguez-Varela et al. 2024 |
 | romanos de los Balcanes | 15 etiquetas imperiales y tardoantiguas de Serbia, Croacia, Eslovenia y Montenegro (Viminacio, Sirmio, Dalmacia, Doclea…) | Balcanes | Olalde et al. 2023, *Cell* 186:5472; Antonio et al. 2024; Freilich et al. 2021; Zagorc et al. 2024 |
-| nórdicos antes de los vikingos | 19 etiquetas de Dinamarca, Escania y Noruega de la Edad del Hierro romana y de las migraciones (Alken Enge, Simonsborg, Sandby borg…) | islas británicas, Europa central y occidental, norte de Europa | McColl et al. 2025; Margaryan et al. 2020; Rodríguez-Varela et al. 2023 |
+| nórdicos antes de los vikingos | 19 etiquetas de Dinamarca, Escania y Noruega de la Edad del Hierro romana y de las migraciones (Alken Enge, Simonsborg, Sandby borg…) | islas británicas, Europa central y occidental, norte de Europa | McColl et al. 2026; Margaryan et al. 2020; Rodríguez-Varela et al. 2023 |
 | sajones del continente | 8 etiquetas «Saxon» de Baja Sajonia y los Países Bajos | las mismas tres | Gretzinger et al. 2022; Akbari et al. 2026 |
-| frisones y otros pueblos del delta del Rin | `Netherlands_ValkenburgMarktveld_Roman` (y `_EarlyRoman`), `Netherlands_Roman`, `Netherlands_Hogebeintum_IA_Frisian`, `Netherlands_Oosterbeintum_IA_Frisian` | las mismas tres | McColl et al. 2025; Patterson et al. 2022 |
+| frisones y otros pueblos del delta del Rin | `Netherlands_ValkenburgMarktveld_Roman` (y `_EarlyRoman`), `Netherlands_Roman`, `Netherlands_Hogebeintum_IA_Frisian`, `Netherlands_Oosterbeintum_IA_Frisian` | las mismas tres | McColl et al. 2026; Patterson et al. 2022 |
 | armenios de la Antigüedad | `Armenia_Beniamin_Antiquity`, `Armenia_Aghitu_Antiquity`, `Armenia_Sarukhan_Antiquity`, `Armenia_Beniamin_EarlyMedieval` | Oriente Próximo | Lazaridis et al. 2022; Antonio et al. 2024 |
 | kangju | `Kazakhstan_Kangju`, `Kazakhstan_LIA` (el mismo yacimiento, Konyrtobe) | Irán y Asia central | Damgaard et al. 2018; Gnecchi-Ruscone et al. 2021 |
 | cultura de Riazán-Oka | `Russia_Roman_RyazanOka` | Europa del Este | Peltola et al. 2023 |

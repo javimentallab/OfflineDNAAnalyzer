@@ -102,7 +102,7 @@ bolsa, quien tenía ascendencia de Iberia o de Italia se quedaba sin ninguna fue
 |---|---|---|---|
 | Íberos de la Edad del Hierro (costa levantina y Cataluña) | `Spain_IA` (los dos celtíberos de La Hoya, `Spain_IA_CeltIberian`, se dejan fuera para que la fuente sea ibera) | 16 | Olalde et al. 2019, *Science* 363:1230–1234, doi:10.1126/science.aav4040 |
 | Iberia romana | `Spain_LateAntiquity_ImperialRoman` (Granada y Tarragona), `Portugal_Roman` (Idanha-a-Velha) | 5 + 6 | Olalde et al. 2019 (doi:10.1126/science.aav4040); Roca-Rada et al. 2025, *Genome Biology* 26:248, doi:10.1186/s13059-025-03707-2 |
-| Romanos de la Roma imperial (Lacio) | `Italy_Lazio_ImperialRoman_Roman`, `Italy_Lazio_LateAntiquity_ImperialRoman_Roman` | 25 + 22 | Antonio et al. 2019, *Science* 366:708–714, doi:10.1126/science.aay6826; Antonio et al. 2024, *eLife* 12:RP79714, doi:10.7554/eLife.79714 |
+| Romanos de la Roma imperial (Lacio) | `Italy_Lazio_ImperialRoman_Roman`, `Italy_Lazio_LateAntiquity_ImperialRoman_Roman` | 25 + 22 | Antonio et al. 2019, *Science* 366:708–714, doi:10.1126/science.aay6826; Antonio et al. 2024, *eLife* 13:e79714, doi:10.7554/eLife.79714 |
 | Gente de Roma del Mediterráneo oriental | `Italy_Lazio_ImperialRoman_Roman-oLevant`, `…-oAnatoliaCaucasus` (los atípicos que el artículo marca de ascendencia del Levante o de Anatolia y el Cáucaso) | 7 | Antonio et al. 2019 (doi:10.1126/science.aay6826) |
 
 Las etiquetas con `-o` son las que la AADR marca como atípicas de su grupo: aquí se usan a propósito porque el artículo las separa precisamente por

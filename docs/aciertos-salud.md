@@ -159,7 +159,7 @@ Los 32 falsos son cuatro variantes, todas Poco fiables por «variante rara leíd
 - **VHL rs5030814** (T>G): el chip lee GG en las 15; el genoma, referencia. Una sonda que falla siempre.
 - SDHA rs1061517 (1 persona) y GUCY2D rs61749668 (1 persona): errores sueltos del chip en variantes raras.
 
-Es lo que se esperaba (Weedon et al., BMJ 2021, cita de memoria sin comprobar aquí, ya vieron que las variantes muy raras de un chip son falsas casi siempre) y el programa ya
+Es lo que se esperaba (Weedon et al., BMJ 2021;372:n214, PMID 33589468, comprobada: ya vieron que las variantes muy raras de un chip son falsas casi siempre; con frecuencia de menos del 0,001 %, solo el 16 % se confirmaron al secuenciar) y el programa ya
 las baja a Poco fiable: con chip, **lo Fiable de enfermedad era real y lo Poco fiable, falso**. El único falso Con dudas es una
 clasificación en conflicto de CYP21A2 (gen con pseudogén, donde el genoma tampoco es seguro).
 
@@ -444,9 +444,10 @@ arreglos están en la rama `worktree-agent-ab4a2f5c435487850` (un commit por fal
 6. **Pelo**: el nivel no separa (Fiable 67 %, Poco fiable 62 %).
    **5 y 6, sin cambiar (26-nov): no hay forma de hacerlo con lo que dice la fuente.** El nivel de hoy sale de la probabilidad que da el
    propio modelo de HIrisPlex-S a la clase predicha (0,7 o más, Fiable; de 0,5 a 0,7, Con dudas; menos, Poco fiable), y 0,7 es el umbral
-   con el que los autores dan una predicción por buena (Liu et al. 2009; Walsh et al. 2011, IrisPlex, según los trabajos que lo usan;
-   cita sin comprobar aquí). Es la verosimilitud del modelo, así que cumple la norma; lo que falla es el modelo: da azul o marrón con 0,7
-   o más a ojos que son verdes o avellana. Lo que publican los autores de cada clase es el AUC (ojos: azul 0,94, intermedio 0,74, marrón
+   con el que los autores dan una predicción por buena (Walsh et al. 2012, *Forensic Sci Int Genet* 6:330-340, PMID 21813346,
+   comprobada en el resumen: «the empirically established probability threshold of 0.7»; los trabajos que lo usan lo atribuyen a
+   Liu et al. 2009, *Curr Biol* 19:R192-R193, PMID 19278628, que no se ha podido leer: muro de pago). Es la verosimilitud del modelo,
+   así que cumple la norma; lo que falla es el modelo: da azul o marrón con 0,7 o más a ojos que son verdes o avellana. Lo que publican los autores de cada clase es el AUC (ojos: azul 0,94, intermedio 0,74, marrón
    0,95; pelo: rubio 0,80, castaño 0,72, pelirrojo 0,92, negro 0,83), que dice lo bien que separan una clase de las demás, no que una
    predicción de «azul» falle a menudo con ojos intermedios; la fuente no da ningún umbral de AUC para «Fiable». Con los 120 del PGP:
    - si Fiable pidiera además AUC de 0,85 o más (la regla de antes del 25-nov): los ojos no cambian (azul y marrón pasan los dos); el pelo
@@ -470,8 +471,12 @@ arreglos están en la rama `worktree-agent-ab4a2f5c435487850` (un commit por fal
    de lectura: el nivel baja a Poco fiable con el mecanismo de siempre (`source_level` y el aviso ámbar de la tarjeta, que dice el nivel
    de la base). Fuentes, en `PSEUDOGENE_GENES` (`crates/dna-health/src/findings.rs`): GBA1/GBAP1, Toffoli et al., Commun Biol 2022;5:670
    (comprobada); SMN1/SMN2 y NCF1, Wagner et al., Nat Biotechnol 2022;40:672-680 (comprobada en el preprint); CYP21A2, PMS2, HBA1/HBA2,
-   STRC y CYP2D6, Mandelker et al., Genet Med 2016;18:1282-1289, Vaughn et al., Hum Mutat 2010 (PMS2) y Mandelker et al., J Mol Diagn 2014
-   (STRC), citas de memoria sin comprobar aquí (la web de las revistas pide suscripción). Fuera de la lista, los genes con solo algunos
+   STRC y CYP2D6, Mandelker et al., Genet Med 2016;18:1282-1289 (PMID 27228465; comprobado el resumen: un catálogo de las regiones del
+   exoma con homología alta, que dan falsos positivos y negativos con lecturas cortas; su lista gen a gen no se ha podido leer, la
+   revista pide suscripción). Comprobadas en el resumen, gen a gen: CYP21A2, HBA1/HBA2 y PMS2, Lee et al., Hum Genet 2021;140:477-492
+   (PMID 32915251); PMS2 y su pseudogén PMS2CL, Vaughn et al., Hum Mutat 2010;31:588-593 (PMID 20205264); STRC, idéntico al 99,6 % a
+   su pseudogén, Mandelker et al., J Mol Diagn 2014;16:639-647 (PMID 25157971); CYP2D6 y su pseudogén CYP2D7, Chen et al.,
+   Pharmacogenomics J 2021;21:251-261 (PMID 33462347). Fuera de la lista, los genes con solo algunos
    exones parecidos (PKD1, VWF, CHEK2), donde el aviso caería sobre muchas variantes que se leen bien. Con GIAB no sale ningún hallazgo en
    esos genes; con el genoma del PGP no se ve porque se lee en el formato de 23andMe (ver 1.2).
 8. En la herramienta de medida (arreglado): `tabix::fetch_region` (`crates/dna-testbench/src/tabix.rs`) calculaba el final del tramo con el

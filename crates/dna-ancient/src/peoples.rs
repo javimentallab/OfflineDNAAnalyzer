@@ -135,10 +135,10 @@ pub const PEOPLES: &[PeopleDef] = &[
     // papers describe as the Iron Age Iberians plus central and eastern Mediterranean
     // ancestry (Olalde et al. 2019, Science 363:1230: Granada and Tarragona in imperial times,
     // Late Antique Catalonia and the early medieval people before the Islamic conquest;
-    // Roca-Rada et al. 2025, Genome Biology 26:248, and Antonio et al. 2024, eLife 12:RP79714:
+    // Roca-Rada et al. 2025, Genome Biology 26:248, and Antonio et al. 2024, eLife 13:e79714:
     // Roman and Late Antique Portugal), and the Christian community of Las Gobas (Burgos, 6th to
-    // 11th centuries; Rodríguez-Varela et al. 2024, Science Advances), their descendants under
-    // the Visigoths and after.
+    // 11th centuries; Rodríguez-Varela et al. 2024, Science Advances 10:eadp8625), their
+    // descendants under the Visigoths and after.
     pe(
         "hispanoromans",
         &[
@@ -153,8 +153,9 @@ pub const PEOPLES: &[PeopleDef] = &[
     ),
     // Gauls: Iron Age France (Fischer et al. 2022, Brunel et al. 2020, Patterson et al. 2022).
     // By era also the Gallo-Romans: Roman and Late Antique Grand Est (Antonio et al. 2024,
-    // eLife 12:RP79714), Camp du Château (Jura) in Late Antiquity (McColl et al. 2025,
-    // bioRxiv) and Roman Tongeren, in Gallia Belgica (Veselka et al. 2024, Antiquity).
+    // eLife 13:e79714), Camp du Château (Jura) in Late Antiquity (McColl et al. 2026, Nature
+    // 659:1031, preprint in bioRxiv 2025) and Roman Tongeren, in Gallia Belgica (Veselka et al.
+    // 2024, Antiquity 98:1576).
     pl(
         "gauls",
         &[
@@ -179,7 +180,8 @@ pub const PEOPLES: &[PeopleDef] = &[
     p("celts_central", &["Czechia_IA_LaTene", "Hungary_IA_LaTene", "Czechia_Radovesice_II_IA_LaTene", "Slovakia_LIA_LaTene", "Austria_IA_LaTene"]),
     // Britons: Iron Age Britain (Patterson et al. 2022). By era also the Britons of Roman
     // Britain: Driffield Terrace, York (Martiniano et al. 2016, Nature Communications 7:10326,
-    // who find them like the Iron Age Britons) and Roman Dorset (Cassidy et al. 2025, Nature).
+    // who find them like the Iron Age Britons) and Roman Dorset (Cassidy et al. 2025, Nature
+    // 637:1136).
     pl(
         "britons",
         &[
@@ -199,8 +201,8 @@ pub const PEOPLES: &[PeopleDef] = &[
     // Romans of imperial Rome and Lazio (Antonio et al. 2019). By era also the rest of Roman
     // Italy (Pompeii, Pilli et al. 2024, Current Biology; the Marche and Sardinia, Antonio et al.
     // 2024 and Marcus et al. 2020, Nature Communications 11:939; Roman Sicily, Ringbauer et al.
-    // 2025, Nature) and the Romans of Late Antique Italy (Lazio and Venosa, Posth et al. 2021,
-    // Science Advances 7:eabi7673; Pesaro, Ravasini et al. 2024, Genome Biology).
+    // 2025, Nature 643:139) and the Romans of Late Antique Italy (Lazio and Venosa, Posth et al.
+    // 2021, Science Advances 7:eabi7673; Pesaro, Ravasini et al. 2024, Genome Biology 25:292).
     pl(
         "romans",
         &["Italy_Lazio_ImperialRoman_Roman", "Italy_Lazio_LateAntiquity_ImperialRoman_Roman"],
@@ -292,7 +294,7 @@ pub const PEOPLES: &[PeopleDef] = &[
     // Bavarians (Straubing, Altenerding), Thuringians (Hassleben) and Goths (Wielbark culture
     // and Crimea). By era also the Migration Period of Slovakia (Antonio et al. 2024), the
     // Gepids of Serbia (Olalde et al. 2023), the Lombards of Lužice (Czechia; McColl et al.
-    // 2025) and the Bavarians of Altheim (Veeramah et al. 2018, PNAS 115:3494).
+    // 2026) and the Bavarians of Altheim (Veeramah et al. 2018, PNAS 115:3494).
     pl(
         "germanic",
         &[
@@ -313,7 +315,8 @@ pub const PEOPLES: &[PeopleDef] = &[
     p("anglosaxons", &["England_Saxon", "England_EarlyMedieval_Saxon", "England_Anglian"]),
     // Saxons of the continent (by era only): the Old Saxons of Lower Saxony and the Saxon
     // period of the Netherlands, the homeland of the Anglo-Saxon migration (Gretzinger et al.
-    // 2022, Nature 610:112, who use them as its source; Akbari et al. 2026, Nature).
+    // 2022, Nature 610:112, who use them as its source; Akbari et al. 2026, Nature
+    // 654:419).
     pe(
         "saxons",
         &[
@@ -329,7 +332,8 @@ pub const PEOPLES: &[PeopleDef] = &[
     ),
     // Frisians and other peoples of the Rhine delta (by era only): the native settlement of
     // Valkenburg-Marktveld by the Roman fort (South Holland), Roman Tiel and the Frisians of the
-    // terps of Hogebeintum and Oosterbeintum (McColl et al. 2025, bioRxiv; Patterson et al. 2022).
+    // terps of Hogebeintum and Oosterbeintum (McColl et al. 2026, Nature 659:1031; Patterson et
+    // al. 2022).
     pe(
         "frisians",
         &[
@@ -344,8 +348,8 @@ pub const PEOPLES: &[PeopleDef] = &[
     p("vikings", &["Denmark_Viking", "Sweden_Viking", "Norway_Viking"]),
     // Norse before the Vikings (by era only): Denmark, Scania and Norway in the Roman Iron Age
     // and the Migration Period, among them the defeated army of the bog of Alken Enge and the
-    // fort of Sandby borg (McColl et al. 2025, bioRxiv; Margaryan et al. 2020, Nature 585:390;
-    // Rodríguez-Varela et al. 2023, Cell 186:32).
+    // fort of Sandby borg (McColl et al. 2026, Nature 659:1031; Margaryan et al. 2020, Nature
+    // 585:390; Rodríguez-Varela et al. 2023, Cell 186:32).
     pe(
         "norse_iron_age",
         &[
@@ -438,7 +442,8 @@ pub const PEOPLES: &[PeopleDef] = &[
     // Peoples of the steppe.
     p("scythians", &["Ukraine_LIA_Scythian", "Ukraine_MIA_Scythian", "Ukraine_EIA_Scythian", "Moldova_Scythian", "Hungary_IA_Scythian"]),
     // By era also the Sarmatians of the Great Hungarian Plain and of Liubivka (Ukraine):
-    // McColl et al. 2025, Gnecchi-Ruscone et al. 2022 (Cell 185:1402), Saag et al. 2025.
+    // McColl et al. 2026, Gnecchi-Ruscone et al. 2022 (Cell 185:1402), Saag et al. 2025 (Science
+    // Advances 11:eadr0695).
     pl(
         "sarmatians",
         &["Russia_Sarmatian", "Russia_EarlySarmatian", "Russia_LateSarmatian", "Kazakhstan_IA_Sarmatian", "Hungary_Madaras_MigrationPeriod_Sarmatian"],
@@ -588,7 +593,7 @@ pub const PEOPLES: &[PeopleDef] = &[
         ],
         &["Peru_1600BP", "Peru_EIP_1350BP", "Peru_EIP_1450BP", "Peru_EIP_Moche"],
     ),
-    // By era also the older people of Córdoba (Maravall-López et al. 2025, Nature).
+    // By era also the older people of Córdoba (Maravall-López et al. 2025, Nature 649:647).
     pl(
         "argentina",
         &["Argentina_SantiagodelEstero_400BP", "Argentina_SantiagodelEstero_500BP", "Argentina_Cordoba_600BP", "Argentina_Cordoba_700BP", "Argentina_Cordoba_800BP"],
@@ -610,7 +615,7 @@ pub const PEOPLES: &[PeopleDef] = &[
     p("papua_south", &["PapuaNewGuinea_Nebira_LateMedieval", "PapuaNewGuinea_Nebira_EarlyModern", "PapuaNewGuinea_Eriama_EarlyModern"]),
     p("australia", &["Australia_PreEuropean"]),
     p("saudeleur", &["FederatedStatesofMicronesia_SaudeleurDynasty"]),
-    // By era also two more sites of the same time (Liu et al. 2026, Cell).
+    // By era also two more sites of the same time (Liu et al. 2026, Cell 189:2573).
     pl("palau", &["Palau_KororQuarry_1500BP"], &["Palau_Ngkeklau_1400BP", "Palau_OmedokelCave_1400BP"]),
 ];
 
@@ -727,7 +732,7 @@ pub const AREAS: &[AreaDef] = &[
 /// respecto al lugar del hallazgo, con sus artículos, están en docs/pueblos-por-epocas.md.
 pub const ORIGINS: &[(&str, &[&str])] = &[
     // Púnicos (Sicilia, Cerdeña, Túnez, Iberia), sin decidir: su ascendencia es sobre todo la de
-    // Sicilia y el Egeo, con poca de Levante (Ringbauer et al. 2025, Nature).
+    // Sicilia y el Egeo, con poca de Levante (Ringbauer et al. 2025, Nature 643:139).
     ("iberia", &["iberians", "celtiberians", "hispanoromans", "visigoths", "andalusi", "punic"]),
     ("british_isles", &["britons"]),
     // Anglosajones: hallados en Inglaterra, su ADN viene sobre todo del continente, del norte de
@@ -776,7 +781,7 @@ pub const ORIGIN_SITES: &[(&str, &[&str])] = &[
             "Russia_Chelyabinsk_Karayakupovo_Kushnarenkovo",
         ],
     ),
-    // Los sajones de Baja Sajonia y los Países Bajos (Gretzinger et al. 2022).
+    // Los sajones de Baja Sajonia y los Países Bajos (Gretzinger et al. 2022; Akbari et al. 2026).
     ("anglosaxons", &["Germany_Hiddestorf_EarlyMedieval_Saxon", "Germany_Liebenau_EarlyMedieval_Saxon", "Netherlands_EarlyMedieval_Saxon"]),
     // Los grupos más cercanos a sus personas, de antes de su época.
     ("nepal", &["China_Tibet_Nudagang", "China_Qinghai_Zongri", "China_Qinghai_Pukagongma"]),

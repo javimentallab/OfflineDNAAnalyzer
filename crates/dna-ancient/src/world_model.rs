@@ -142,7 +142,7 @@ const LINDO: (&str, &str) = ("Lindo et al. 2018, Science Advances 4:eaau4921", "
 const POPOVIC: (&str, &str) = ("Popović et al. 2021, Science Advances 7:eabg7261", "10.1126/sciadv.abg7261");
 const OLALDE: (&str, &str) = ("Olalde et al. 2019, Science 363:1230–1234", "10.1126/science.aav4040");
 const ANTONIO: (&str, &str) = ("Antonio et al. 2019, Science 366:708–714", "10.1126/science.aay6826");
-const ANTONIO_2024: (&str, &str) = ("Antonio et al. 2024, eLife 12:RP79714", "10.7554/eLife.79714");
+const ANTONIO_2024: (&str, &str) = ("Antonio et al. 2024, eLife 13:e79714", "10.7554/eLife.79714");
 const ROCA_RADA: (&str, &str) = ("Roca-Rada et al. 2025, Genome Biology 26:248", "10.1186/s13059-025-03707-2");
 
 /// Ancient Indigenous sources of Mesoamerica and the Andes (AADR v66 labels):
