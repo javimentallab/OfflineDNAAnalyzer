@@ -2749,7 +2749,7 @@
         "brown": "Según tu ADN, lo más probable son unos ojos marrones."
       },
       "guide": "Lectura: el color más probable, como indican los autores.",
-      "model": "Modelo de color de ojos de HIrisPlex-S: 6 variantes, entrenado con 9466 personas, sobre todo europeas (Walsh S. y otros, Forensic Sci Int Genet 2014; Chaitanya L. y otros, Forensic Sci Int Genet 2018). Exactitud (AUC): azules 0,94, intermedios 0,74 y marrones 0,95 (Walsh S. y otros, Forensic Sci Int Genet 2011). En otras poblaciones acierta menos."
+      "model": "Modelo de color de ojos de HIrisPlex-S: 6 variantes, entrenado con 9466 personas, sobre todo europeas (la base de datos de la herramienta web HIrisPlex-S; el modelo es de Walsh S. y otros, Forensic Sci Int Genet 2014, y Chaitanya L. y otros, Forensic Sci Int Genet 2018). Exactitud (AUC): azules 0,94, intermedios 0,74 y marrones 0,95 (Walsh S. y otros, Forensic Sci Int Genet 2011). En otras poblaciones acierta menos."
     },
     "hair": {
       "title": "Color de pelo",
@@ -2765,7 +2765,7 @@
         "red": "Según tu ADN, lo más probable es un pelo pelirrojo."
       },
       "guide": "Lectura según la guía de los autores, que junta el color con su tono claro u oscuro (Walsh S. y otros, Forensic Sci Int Genet 2013 y 2014).",
-      "model": "Modelos de color y de tono del pelo de HIrisPlex-S: 22 y 20 variantes, entrenados con 1878 personas, sobre todo europeas (Walsh S. y otros, Forensic Sci Int Genet 2014; Chaitanya L. y otros, 2018). Exactitud (AUC): rubio 0,80, castaño 0,72, pelirrojo 0,92 y negro 0,83 (Walsh S. y otros, 2014). En otras poblaciones acierta menos."
+      "model": "Modelos de color y de tono del pelo de HIrisPlex-S: 22 y 20 variantes, entrenados con 1878 y 854 personas, sobre todo europeas (la base de datos de la herramienta web HIrisPlex-S; los modelos son de Walsh S. y otros, Forensic Sci Int Genet 2014, y Chaitanya L. y otros, 2018). Exactitud (AUC): rubio 0,80, castaño 0,72, pelirrojo 0,92 y negro 0,83 (Walsh S. y otros, 2014). En otras poblaciones acierta menos."
     },
     "skin": {
       "title": "Color de piel",

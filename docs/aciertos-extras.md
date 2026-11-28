@@ -293,10 +293,11 @@ Por continente (mediana): Asia del Sur 38 cM (40), América 24, Asia oriental 22
 
 - **El orden es el esperado**: lo más alto en el sur de Asia (Sri Lanka, telugus y Pakistán, donde el matrimonio entre parientes es
   frecuente) y en Perú (ascendencia nativa americana, de poblaciones pequeñas), lo más bajo en África, y Asia oriental y Europa en
-  medio. Es lo que se publica de los tramos de homocigosis en poblaciones del mundo (Kirin et al. 2010, *PLoS ONE* 5:e13996: los nativos
-  de América, con los tramos más largos; el sur de Asia, más tramos largos por la consanguinidad; África, los menos; de una búsqueda y
-  de memoria, sin comprobar sus tablas aquí). Pemberton y Szpiech 2018 (PMC5985279; la revista, *Hum. Hered.*, de memoria), con la
-  fase 3 de 1000 Genomes, dicen que los dai (CDX) tienen más homocigosis que el resto de Asia oriental: aquí también (30 cM frente a 20-25). Dicen también que los
+  medio. Es lo que se publica de los tramos de homocigosis en poblaciones del mundo (Kirin et al. 2010, *PLoS ONE* 5:e13996, PMID
+  21085596, comprobada: los nativos de América, con los tramos más largos; el sur de Asia, más tramos largos por la consanguinidad;
+  África, los menos). Pemberton y Szpiech 2018 (*Am. J. Hum. Genet.* 102:658-675, PMID 29551419, PMC5985279, comprobada), con la
+  fase 3 de 1000 Genomes, dicen que los dai (CDX) tienen más homocigosis que todas las demás poblaciones de 1000 Genomes; aquí tienen más que el resto de
+  Asia oriental (30 cM frente a 20-25), pero quedan por debajo del sur de Asia (38 cM). Dicen también que los
   CHS tienen más que los CHB; aquí casi igual (22 y 21 cM). No se ha encontrado una tabla publicada por población con la que comparar
   las cifras.
 - BEB (Bangladés) sale bajo (9 cM), lejos de sus vecinos; con 10 personas no se puede decir si es de la muestra o del programa.

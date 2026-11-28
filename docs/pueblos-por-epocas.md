@@ -47,12 +47,12 @@ también tienen candidatos solo para las épocas (`AreaDef::later`). Las mezclas
 | Pueblo | Se añade | Artículo |
 |---|---|---|
 | britanos | `England_Britannia_ImperialRoman` (Driffield Terrace, York), `England_Roman` (Dorset) | Martiniano et al. 2016, *Nat. Commun.* 7:10326, que los ve como los britanos de la Edad del Hierro; Cassidy et al. 2025, *Nature* |
-| galos (galorromanos) | `France_GrandEst_LateAntiquity_ImperialRoman_Roman`, `France_GrandEst_LateAntiquity_Roman`, `France_Camp_du_Chateau_LateAntiquity`, `Belgium_Roman` (Tongeren, Galia Bélgica) | Antonio et al. 2024, *eLife*; McColl et al. 2025, bioRxiv; Veselka et al. 2024, *Antiquity* |
+| galos (galorromanos) | `France_GrandEst_LateAntiquity_ImperialRoman_Roman`, `France_GrandEst_LateAntiquity_Roman`, `France_Camp_du_Chateau_LateAntiquity`, `Belgium_Roman` (Tongeren, Galia Bélgica) | Antonio et al. 2024, *eLife*; McColl et al. 2026, *Nature* 659:1031 (preprint en bioRxiv, 2025); Veselka et al. 2024, *Antiquity* 98:1576 |
 | romanos | el resto de la Italia romana (Pompeya, las Marcas, Cerdeña, Sicilia, Toscana) y la Italia de la Antigüedad tardía (`Italy_Lazio_LateAntiquity_Roman`, `Italy_Pesaro_LateAntiquity`, `Italy_Basilicata_LateAntiquity_Roman`) | Pilli et al. 2024; Antonio et al. 2024; Marcus et al. 2020; Ringbauer et al. 2025; Posth et al. 2021; Ravasini et al. 2024 |
 | francos | `Germany_AltInden_EarlyMedieval` (cementerio merovingio de Renania) | Gretzinger et al. 2022, *Nature* 610:112 |
-| otros germanos | `Slovakia_MigrationPeriod`, `Serbia_MigrationPeriod_Gepids`, `Czechia_Luzice_MigrationPeriod_Lombards`, `Germany_Altheim_EarlyMedieval` | Antonio et al. 2024; Olalde et al. 2023; McColl et al. 2025; Veeramah et al. 2018 |
+| otros germanos | `Slovakia_MigrationPeriod`, `Serbia_MigrationPeriod_Gepids`, `Czechia_Luzice_MigrationPeriod_Lombards`, `Germany_Altheim_EarlyMedieval` | Antonio et al. 2024; Olalde et al. 2023; McColl et al. 2026; Veeramah et al. 2018 |
 | fineses y bálticos | `Lithuania_MigrationPeriod`, `Finland_Levanluhta` | Damgaard et al. 2018; Lamnidis et al. 2018 |
-| sármatas | `Hungary_Kiskundorozsma_MigrationPeriod_Sarmatian`, `Hungary_Roman_Transtisza_Sarmatian`, `Ukraine_Liubivka_Classical_Sarmatian` | McColl et al. 2025; Gnecchi-Ruscone et al. 2022; Saag et al. 2025 |
+| sármatas | `Hungary_Kiskundorozsma_MigrationPeriod_Sarmatian`, `Hungary_Roman_Transtisza_Sarmatian`, `Ukraine_Liubivka_Classical_Sarmatian` | McColl et al. 2026; Gnecchi-Ruscone et al. 2022; Saag et al. 2025 |
 | sakas | `China_Xinjiang_Hetian_Antiquity`, `China_Xinjiang_ShanpulaSampula_Antiquity` (reino saka de Jotán) | Kumar et al. 2022, *Science* 376:62 |
 | fenicios de Levante (levantinos de época romana) | `Lebanon_Hellenistic`, `Lebanon_ImperialRoman`, `Lebanon_LateAntiquity_ImperialRoman_Roman` | Haber et al. 2019 y 2020, *AJHG* |
 | anatolios | `Turkey_ImperialRoman`, `Turkey_ImperialRoman_Roman`, `Turkey_LateAntiquity_ImperialRoman` | Lazaridis et al. 2022; Wang et al. 2023 |
@@ -72,11 +72,11 @@ Cuando la historiografía da otro nombre a la población de esa época, es un pu
 |---|---|---|---|
 | hispanorromanos | `Spain_LateAntiquity_ImperialRoman`, `Spain_LateAntiquity`, `Spain_EarlyMedieval`, `Spain_LateAntiquity_Christian` (Las Gobas), `Portugal_Roman`, `Portugal_LateAntiquity_ImperialRoman_Roman`, `Portugal_EarlyMedieval` | Iberia | Olalde et al. 2019; Roca-Rada et al. 2025; Antonio et al. 2024; Rodríguez-Varela et al. 2024 |
 | romanos de los Balcanes | 15 etiquetas imperiales y tardoantiguas de Serbia, Croacia, Eslovenia y Montenegro (Viminacio, Sirmio, Dalmacia, Doclea…) | Balcanes | Olalde et al. 2023, *Cell* 186:5472; Antonio et al. 2024; Freilich et al. 2021; Zagorc et al. 2024 |
-| nórdicos antes de los vikingos | 19 etiquetas de Dinamarca, Escania y Noruega de la Edad del Hierro romana y de las migraciones (Alken Enge, Simonsborg, Sandby borg…) | islas británicas, Europa central y occidental, norte de Europa | McColl et al. 2025; Margaryan et al. 2020; Rodríguez-Varela et al. 2023 |
+| nórdicos antes de los vikingos | 19 etiquetas de Dinamarca, Escania, Öland y Noruega de la Edad del Hierro romana y de las migraciones (Alken Enge, Simonsborg, Sandby borg…) | islas británicas, Europa central y occidental, norte de Europa | McColl et al. 2026; Margaryan et al. 2020; Rodríguez-Varela et al. 2023 |
 | sajones del continente | 8 etiquetas «Saxon» de Baja Sajonia y los Países Bajos | las mismas tres | Gretzinger et al. 2022; Akbari et al. 2026 |
-| frisones y otros pueblos del delta del Rin | `Netherlands_ValkenburgMarktveld_Roman` (y `_EarlyRoman`), `Netherlands_Roman`, `Netherlands_Hogebeintum_IA_Frisian`, `Netherlands_Oosterbeintum_IA_Frisian` | las mismas tres | McColl et al. 2025; Patterson et al. 2022 |
+| frisones y otros pueblos del delta del Rin | `Netherlands_ValkenburgMarktveld_Roman` (y `_EarlyRoman`), `Netherlands_Roman`, `Netherlands_Hogebeintum_IA_Frisian`, `Netherlands_Oosterbeintum_IA_Frisian` | las mismas tres | McColl et al. 2026; Patterson et al. 2022 |
 | armenios de la Antigüedad | `Armenia_Beniamin_Antiquity`, `Armenia_Aghitu_Antiquity`, `Armenia_Sarukhan_Antiquity`, `Armenia_Beniamin_EarlyMedieval` | Oriente Próximo | Lazaridis et al. 2022; Antonio et al. 2024 |
-| kangju | `Kazakhstan_Kangju`, `Kazakhstan_LIA` (el mismo yacimiento, Konyrtobe) | Irán y Asia central | Damgaard et al. 2018; Gnecchi-Ruscone et al. 2021 |
+| kangju | `Kazakhstan_Kangju`, `Kazakhstan_LIA` (Konyrtobe y Kok-Mardan, en Otrar) | Irán y Asia central | Damgaard et al. 2018; Gnecchi-Ruscone et al. 2021 |
 | cultura de Riazán-Oka | `Russia_Roman_RyazanOka` | Europa del Este | Peltola et al. 2023 |
 | pueblos arcaicos de Cuba | `Cuba_PreCeramic` | América | Nägele et al. 2020 |
 | gente del altiplano de Bogotá (periodo Herrera) | `Colombia_LagunadeLaHerrera_Formative` | América | Krettek et al. 2025 |
@@ -87,7 +87,7 @@ descriptivo. A la cultura de Riazán-Oka se la suele relacionar con los fineses 
 ### Etiquetas que se quedan fuera
 
 - `England_EarlyMedieval` (32 personas de la Antigüedad tardía): mezcla de britanos y anglosajones sin atribución propia.
-- `Kyrgyzstan_TianShan_Kenkol` (18, Damgaard et al. 2018) y `Ukraine_Classical` (10, Járkov; Saag et al. 2025): no he comprobado a qué
+- `Kyrgyzstan_TianShan_Kenkol` (18, Damgaard et al. 2018) y `Ukraine_Classical` (10, de las provincias de Cherkasy, Chernivtsi, Járkov y Poltava; Saag et al. 2025): no he comprobado a qué
   pueblo los atribuyen sus artículos (Kenkol podría ir con los hunos), así que se quedan fuera hasta comprobarlo.
 - `Norway_JoaNamsosM_IA_LateGermanic` y `Norway_VikKlepp_IA_LateGermanic`: fechadas en la Edad Media, junto a los vikingos; habrían hecho de
   los nórdicos anteriores un pueblo medieval repetido.
@@ -175,7 +175,7 @@ decidir».
 
 | Pueblo | Antes | Ahora | Por qué |
 |---|---|---|---|
-| húngaros de la conquista | Europa central y occidental (Hungría) | Europa del Este (Volga y Urales) | De sus 20 personas, 15 se parecen más a gente de las estepas de Kazajistán, Siberia y Mongolia que a la de la cuenca de los Cárpatos y los Balcanes (3); los grupos de su época más cercanos son los jázaros de Samara y la gente medieval de Baskortostán. Sus artículos los hacen venir de la cultura de Karayakúpovo, entre el Volga y los Urales (Csáky et al. 2020; Maróti et al. 2022, *Curr. Biol.* 32:2858; Szeifert et al. 2022). Ya eran candidatos de Europa del Este. Se pintan sobre los grupos de Karayakúpovo y Kushnarénkovo de Baskortostán, Tartaristán y Cheliábinsk. |
+| húngaros de la conquista | Europa central y occidental (Hungría) | Europa del Este (Volga y Urales) | De sus 20 personas, 15 se parecen más a gente de las estepas de Kazajistán, Siberia y Mongolia que a la de la cuenca de los Cárpatos y los Balcanes (3); los grupos de su época más cercanos son los jázaros de Samara y la gente medieval de Baskortostán. Sus artículos los hacen venir de la región del Volga y los Urales, de la cultura de Kushnarénkovo (Csáky et al. 2020, *Sci. Rep.* 10:19137; Szeifert et al. 2022, *Hum. Mol. Genet.* 31:3266); Maróti et al. 2022 (*Curr. Biol.* 32:2858) ven su núcleo inmigrante como una mezcla de mansis, sármatas antiguos y xiongnu tardíos. Ya eran candidatos de Europa del Este. Se pintan sobre los grupos de Karayakúpovo y Kushnarénkovo de Baskortostán, Tartaristán y Cheliábinsk. |
 | anglosajones | islas británicas | Europa central y occidental | De sus 40 personas, 30 se parecen más a gente del continente (Dinamarca, norte de Alemania, Países Bajos) que a la de Britania (10): hasta tres cuartas partes de su ADN viene del norte de Alemania y los Países Bajos (Gretzinger et al. 2022, *Nature* 610:112). Ya eran candidatos allí y siguen siéndolo de las islas británicas. Se pintan sobre los sajones de Baja Sajonia y los Países Bajos. |
 | lapita | Oceanía (Vanuatu, Tonga) | Asia oriental | Sus 10 personas se parecen más a los agricultores neolíticos de Fujian (sudeste de China) que a nadie: los primeros pobladores de Oceanía remota venían de Taiwán y el sudeste de China, sin ascendencia papú (Skoglund et al. 2016, *Nature* 538:510). Nuevo candidato de Asia oriental; sigue siéndolo de Oceanía. Se pintan sobre Fujian. |
 | Nepal (Mustang) | Asia del sur | Asia oriental | Sus 33 personas se parecen más a gente antigua del Tíbet y Qinghai: la gente de los valles altos del Himalaya tiene un origen en las altas tierras de Asia oriental (Jeong et al. 2016, *PNAS* 113:7485). Nuevo candidato de Asia oriental; sigue siéndolo de Asia del sur. Se pintan sobre el Tíbet y Qinghai. |

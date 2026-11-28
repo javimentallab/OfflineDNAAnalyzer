@@ -104,8 +104,13 @@ pub enum Reason {
 ///   (genes in large segmental duplications where short reads miss variants).
 /// * CYP21A2 (CYP21A1P), PMS2 (PMS2CL), HBA1 and HBA2 (each other), STRC (STRCP1), CYP2D6
 ///   (CYP2D7): the best known cases in clinical sequencing (Mandelker D et al., Genet Med
-///   2016;18:1282-1289; for PMS2, Vaughn CP et al., Hum Mutat 2010;31:588-593; for STRC,
-///   Mandelker D et al., J Mol Diagn 2014;16:639-647).
+///   2016;18:1282-1289, PMID 27228465: a catalogue of the highly homologous regions of the
+///   exome that short reads cannot analyse; its gene list is behind a paywall, not read).
+///   Checked in the abstracts: CYP21A2, HBA1/HBA2 and PMS2, Lee CY et al., Hum Genet
+///   2021;140:477-492 (PMID 32915251); PMS2, Vaughn CP et al., Hum Mutat 2010;31:588-593
+///   (PMID 20205264); STRC, 99.6 % alike its pseudogene, Mandelker D et al., J Mol Diagn
+///   2014;16:639-647 (PMID 25157971); CYP2D6, Chen X et al., Pharmacogenomics J
+///   2021;21:251-261 (PMID 33462347).
 ///
 /// Genes where only a few exons are alike (PKD1, VWF, CHEK2…) are left out: the warning
 /// would fall on many variants that are read well.

@@ -2749,7 +2749,7 @@
         "brown": "From your DNA, brown eyes are the most likely."
       },
       "guide": "Reading: the most likely colour, as the authors advise.",
-      "model": "HIrisPlex-S eye colour model: 6 variants, trained on 9466 people, mostly Europeans (Walsh S. et al., Forensic Sci Int Genet 2014; Chaitanya L. et al., Forensic Sci Int Genet 2018). Accuracy (AUC): blue 0.94, intermediate 0.74, brown 0.95 (Walsh S. et al., Forensic Sci Int Genet 2011). It is less accurate in other populations."
+      "model": "HIrisPlex-S eye colour model: 6 variants, trained on 9466 people, mostly Europeans (the database of the HIrisPlex-S web tool; the model is from Walsh S. et al., Forensic Sci Int Genet 2014, and Chaitanya L. et al., Forensic Sci Int Genet 2018). Accuracy (AUC): blue 0.94, intermediate 0.74, brown 0.95 (Walsh S. et al., Forensic Sci Int Genet 2011). It is less accurate in other populations."
     },
     "hair": {
       "title": "Hair colour",
@@ -2765,7 +2765,7 @@
         "red": "From your DNA, red hair is the most likely."
       },
       "guide": "Reading from the authors' guide, which puts the colour together with its light or dark shade (Walsh S. et al., Forensic Sci Int Genet 2013 and 2014).",
-      "model": "HIrisPlex-S hair colour and hair shade models: 22 and 20 variants, trained on 1878 people, mostly Europeans (Walsh S. et al., Forensic Sci Int Genet 2014; Chaitanya L. et al., 2018). Accuracy (AUC): blond 0.80, brown 0.72, red 0.92, black 0.83 (Walsh S. et al., 2014). It is less accurate in other populations."
+      "model": "HIrisPlex-S hair colour and hair shade models: 22 and 20 variants, trained on 1878 and 854 people, mostly Europeans (the database of the HIrisPlex-S web tool; the models are from Walsh S. et al., Forensic Sci Int Genet 2014, and Chaitanya L. et al., 2018). Accuracy (AUC): blond 0.80, brown 0.72, red 0.92, black 0.83 (Walsh S. et al., 2014). It is less accurate in other populations."
     },
     "skin": {
       "title": "Skin colour",
