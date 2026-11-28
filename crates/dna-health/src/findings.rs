@@ -245,6 +245,79 @@ pub struct MatchOptions<'a> {
     pub db_build: Build,
     pub acmg: &'a HashSet<&'static str>,
     pub skip_rsids: &'a HashSet<u32>,
+    /// The file's positions moved to `db_build`, when the file is on another build
+    /// (`ToDbBuild::load`; see `file_lines`).
+    pub to_db: Option<&'a ToDbBuild>,
+}
+
+/// Moves positions of the file's build to the build of ClinVar's file, with the UCSC chains
+/// (one or two steps), to check where a line named by an rsid is.
+pub struct ToDbBuild {
+    steps: Vec<dna_db::liftover::Liftover>,
+}
+
+impl ToDbBuild {
+    /// `None` on the same build, or when a chain it needs is not installed.
+    pub fn load(store: &dna_db::Store, from: Build, to: Build) -> Option<ToDbBuild> {
+        let ids: &[&str] = match (from, to) {
+            (Build::GRCh36, Build::GRCh37) => &["liftover_grch36"],
+            (Build::GRCh38, Build::GRCh37) => &["liftover_grch38"],
+            (Build::GRCh37, Build::GRCh38) => &["chain_grch37_38"],
+            (Build::GRCh36, Build::GRCh38) => &["liftover_grch36", "chain_grch37_38"],
+            _ => return None,
+        };
+        let steps = ids
+            .iter()
+            .map(|id| store.open(id).ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok()))
+            .collect::<Option<Vec<_>>>()?;
+        Some(ToDbBuild { steps })
+    }
+
+    pub fn map(&self, chrom: u8, pos: u32) -> Option<(u8, u32)> {
+        self.steps.iter().try_fold((chrom, pos), |(c, p), l| l.map(c, p))
+    }
+}
+
+/// On the mitochondria, files give positions on the rCRS (as ClinVar) or on the older
+/// sequence of hg18 and hg19 (NC_001807); the two are at most 2 bases apart (UCSC chains
+/// between hg19 and hg38).
+const MT_SHIFT: u32 = 2;
+
+/// The lines of the file for a ClinVar row (`chrom`, `pos` on `db_build`): on the same build,
+/// those at the row's position. When the file has nothing there, or is on another build, the
+/// line it names with the row's rsid, but only if that line is at the row's position (moved to
+/// `db_build` with `to_db`; not checked without it): a chip can name with a gene's rsid a probe
+/// somewhere else, and the genotype is that place's. 23andMe puts rs421016 (GBA1 L444P) some
+/// 20 kb away, in the pseudogene GBAP1, whose reference base is the variant's: taken by its
+/// rsid, everybody would carry L444P in two copies. The rsid is still enough on the
+/// mitochondria (`MT_SHIFT`) and for a chip's insertion or deletion call (`I`/`D`), which is
+/// never read as a variant, only counted.
+pub fn file_lines<'a>(g: &'a Genome, chrom: Chrom, pos: u32, rsid: Option<i64>, db_build: Build, to_db: Option<&ToDbBuild>) -> Vec<&'a Variant> {
+    let same_build = g.build == db_build;
+    if same_build {
+        let at = g.at(chrom, pos);
+        if !at.is_empty() {
+            return at.iter().collect();
+        }
+    }
+    let Some(v) = rsid.and_then(|r| u32::try_from(r).ok()).and_then(|r| g.by_rsid(r)) else {
+        return Vec::new();
+    };
+    let alleles = v.genotype.alleles();
+    let chip_indel = !alleles.is_empty() && alleles.iter().all(|a| a.is_chip_indel());
+    let here = if v.chrom != chrom {
+        false
+    } else if chrom == Chrom::MT {
+        v.pos.abs_diff(pos) <= MT_SHIFT
+    } else if chip_indel {
+        true
+    } else if same_build {
+        // Nothing at the row's position: the rsid's line is somewhere else.
+        false
+    } else {
+        to_db.is_none_or(|t| t.map(v.chrom.index(), v.pos) == Some((chrom.index(), pos)))
+    };
+    if here { vec![v] } else { Vec::new() }
 }
 
 /// How many copies of `alt` the genotype carries, or `None` if the alleles do not fit.
@@ -304,7 +377,6 @@ pub fn match_rows(
     namer: &Namer,
     opt: &MatchOptions,
 ) -> (Vec<Finding>, Coverage) {
-    let same_build = g.build == opt.db_build;
     let chip = g.format.is_chip();
     let mut cov = Coverage::default();
     let mut out = Vec::new();
@@ -332,13 +404,7 @@ pub fn match_rows(
         }) else {
             continue;
         };
-        let by_rs = || row.rsid.and_then(|r| u32::try_from(r).ok()).and_then(|r| g.by_rsid(r));
-        let candidates: Vec<&Variant> = if same_build {
-            let at = g.at(chrom, row.pos);
-            if at.is_empty() { by_rs().into_iter().collect() } else { at.iter().collect() }
-        } else {
-            by_rs().into_iter().collect()
-        };
+        let candidates = file_lines(g, chrom, row.pos, row.rsid, opt.db_build, opt.to_db);
         let called: Vec<&Variant> = candidates.into_iter().filter(|v| v.genotype.is_called()).collect();
         if called.is_empty() {
             continue;

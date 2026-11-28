@@ -164,7 +164,8 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HealthReport, He
     let namer = Namer::new(lang, if orpha_exists { store.open(&orpha_id)? } else { None });
     let acmg: HashSet<&'static str> = ACMG_SF_V3_3.iter().copied().collect();
     let skip: HashSet<u32> = classic::classic_rsids().into_iter().collect();
-    let opt = MatchOptions { drugs: false, db_build, acmg: &acmg, skip_rsids: &skip };
+    let to_db = findings::ToDbBuild::load(store, g.build, db_build);
+    let opt = MatchOptions { drugs: false, db_build, acmg: &acmg, skip_rsids: &skip, to_db: to_db.as_ref() };
     let rows = load_clinvar_rows(&conn, store, db_build)?;
     let (findings, coverage) = findings::match_rows(g, rows.into_iter(), &inh, &namer, &opt);
     health_rest(g, store, lang, id, db_build, &conn, inh, namer, findings, coverage, orpha_id, orpha_exists)

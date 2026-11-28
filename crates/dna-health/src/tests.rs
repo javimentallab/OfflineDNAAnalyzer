@@ -315,3 +315,66 @@ fn alphamissense_predictions_in_disease_genes() {
     assert_eq!(p.interpretation, Interpretation::Carrier);
     assert_eq!(p.reliability, Some(Reliability::Poor), "rare on a chip, frequency unknown");
 }
+
+/// GBA1 L444P (rs421016) in ClinVar, at 1:155205043.
+const GBA1_L444P: &str = "1\t155205043\t4288\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=reviewed_by_expert_panel;CLNDN=Gaucher_disease;GENEINFO=GBA1:2629;RS=421016;AF_EXAC=0.002\n";
+
+/// A chip on ClinVar's build that names with rs421016 a probe 20 kb away (23andMe's, in the
+/// pseudogene GBAP1, where the reference is G, the variant's base) does not read L444P:
+/// nothing at ClinVar's position is not tested, never two copies of L444P.
+#[test]
+fn rsid_at_another_position_is_not_the_variant() {
+    let (_d, store) = store_with(GBA1_L444P, CG);
+    let r = crate::analyse(&genome(&format!("{HEAD}rs421016\t1\t155184416\tGG\n")), &store, "en").unwrap();
+    assert!(r.findings.is_empty(), "{:?}", r.findings.iter().map(|f| (&f.genes, f.copies)).collect::<Vec<_>>());
+    assert_eq!(r.coverage.pathogenic_tested, 0);
+    // A line at ClinVar's position is read there, whatever its name.
+    let r = crate::analyse(&genome(&format!("{HEAD}rs421016\t1\t155184416\tGG\ni5007558\t1\t155205043\tAA\n")), &store, "en").unwrap();
+    assert!(r.findings.is_empty());
+    assert_eq!(r.coverage.pathogenic_tested, 1);
+    let r = crate::analyse(&genome(&format!("{HEAD}rs421016\t1\t155205043\tAG\n")), &store, "en").unwrap();
+    assert_eq!(r.findings.iter().map(|f| (f.pos, f.copies)).collect::<Vec<_>>(), vec![(155205043, 1)]);
+    // The same rule for whoever looks the variant up in another file (Family, ClinVar's news).
+    let g = genome(&format!("{HEAD}rs421016\t1\t155184416\tGG\n"));
+    assert!(file_lines(&g, dna_core::Chrom::autosome(1).unwrap(), 155205043, Some(421016), dna_core::Build::GRCh37, None).is_empty());
+}
+
+/// The rsid is still enough for a chip's insertion or deletion call, which is only counted,
+/// and on the mitochondria, where some files give the positions of the older sequence of
+/// hg18 and hg19 (rCRS 11778 is 11779 there). A single base three bases away is not taken.
+#[test]
+fn rsid_elsewhere_for_chip_indels_and_the_mitochondria() {
+    let cv = format!("{CV}MT\t11778\t9723\tG\tA\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=reviewed_by_expert_panel;CLNDN=Leber_optic_atrophy;GENEINFO=MT-ND4:4538;RS=199476112\n");
+    let (_d, store) = store_with(&cv, CG);
+    let g = genome(&format!("{HEAD}rs111\t7\t1003\tAG\nrs555\t7\t5001\tDI\nrs199476112\tMT\t11779\tA\n"));
+    let r = crate::analyse(&g, &store, "en").unwrap();
+    assert_eq!(r.coverage.chip_indel_sites, 1);
+    assert!(r.findings.iter().any(|f| f.pos == 11778));
+    assert!(r.findings.iter().all(|f| f.pos != 1000));
+}
+
+/// On another build, a line named by the rsid counts only where the chain moves it to
+/// ClinVar's position: rs421016 of a build 36 chip of 23andMe is at 153451040 (GBAP1; on
+/// GRCh37, 155184416), and L444P at 153471667 (on GRCh37, 155205043). The chain is
+/// liftOver's around GBA1: one block, 1,733,376 bases further on.
+#[test]
+fn other_build_checks_the_rsid_position_with_the_chain() {
+    use flate2::{write::GzEncoder, Compression};
+    let (dir, store) = store_with(GBA1_L444P, CG);
+    let b36 = |line: &str| genome(&format!("# 23andMe\n# We are using reference human assembly build 36.\n{line}"));
+    // Without the chain the position cannot be checked: by the rsid, as always.
+    let r = crate::analyse(&b36("rs421016\t1\t153451040\tAG\n"), &store, "en").unwrap();
+    assert!(r.matched_by_rsid);
+    assert_eq!(r.findings.len(), 1);
+    let p = dir.path().join("hg18ToHg19.over.chain.gz");
+    let mut e = GzEncoder::new(std::fs::File::create(&p).unwrap(), Compression::fast());
+    e.write_all(b"chain 1 chr1 247249719 + 153000000 154000000 chr1 249250621 + 154733376 155733376 1\n1000000\n\n").unwrap();
+    e.finish().unwrap();
+    dna_db::import::import(&store, dna_db::catalog::source("liftover_grch36").unwrap(), &[p], "test", &mut |_| {}, &|| false).unwrap();
+    let r = crate::analyse(&b36("rs421016\t1\t153451040\tGG\n"), &store, "en").unwrap();
+    assert!(r.matched_by_rsid);
+    assert!(r.findings.is_empty());
+    assert_eq!(r.coverage.pathogenic_tested, 0);
+    let r = crate::analyse(&b36("rs421016\t1\t153471667\tAG\n"), &store, "en").unwrap();
+    assert_eq!(r.findings.iter().map(|f| (f.pos, f.copies)).collect::<Vec<_>>(), vec![(155205043, 1)]);
+}

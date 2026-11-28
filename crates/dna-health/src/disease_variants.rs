@@ -58,7 +58,8 @@ pub fn disease_variants(genomes: &[&Genome], store: &Store, lang: &str) -> Resul
             loaded = Some((id, load_clinvar_rows(&conn, store, db_build)?));
         }
         let rows = &loaded.as_ref().unwrap().1;
-        let opt = MatchOptions { drugs: false, db_build, acmg: &acmg, skip_rsids: &skip };
+        let to_db = findings::ToDbBuild::load(store, g.build, db_build);
+        let opt = MatchOptions { drugs: false, db_build, acmg: &acmg, skip_rsids: &skip, to_db: to_db.as_ref() };
         let (findings, coverage) = findings::match_rows(g, rows.iter().map(copy_row), &inh, &namer, &opt);
         out.push(DiseaseVariants {
             findings,

@@ -134,7 +134,7 @@ fn better_frequencies(store: &Store, build: Build, a: &mut [ClinVarRow], b: &mut
     dna_health::extra::set_clinvar_frequencies(store, build, a.iter_mut().chain(b.iter_mut()).collect());
 }
 
-fn matched(g: &Genome, rows: Vec<ClinVarRow>, namer: &Namer, db_build: Build) -> Vec<Finding> {
+fn matched(g: &Genome, rows: Vec<ClinVarRow>, namer: &Namer, db_build: Build, to_db: Option<&findings::ToDbBuild>) -> Vec<Finding> {
     let inh = Inheritance { by_gene: HashMap::new(), curations: HashMap::new() };
     let acmg = HashSet::new();
     let skip = HashSet::new();
@@ -143,7 +143,7 @@ fn matched(g: &Genome, rows: Vec<ClinVarRow>, namer: &Namer, db_build: Build) ->
     let rows: Vec<ClinVarRow> = rows;
     let (drug, rest): (Vec<ClinVarRow>, Vec<ClinVarRow>) = rows.into_iter().partition(|r| Category::from_clinvar(&r.sig) == Category::DrugResponse);
     for (list, drugs) in [(rest, false), (drug, true)] {
-        let opt = MatchOptions { drugs, db_build, acmg: &acmg, skip_rsids: &skip };
+        let opt = MatchOptions { drugs, db_build, acmg: &acmg, skip_rsids: &skip, to_db };
         out.extend(findings::match_rows(g, list.into_iter(), &inh, namer, &opt).0);
     }
     out
@@ -202,8 +202,9 @@ pub fn changes(g: &Genome, store: &Store, lang: &str) -> rusqlite::Result<Clinva
     };
     let orpha_id = format!("orphanet_{lang}");
     let namer = Namer::new(lang, if dna_db::catalog::source(&orpha_id).is_some() { store.open(&orpha_id)? } else { None });
-    let after = matched(g, new_rows, &namer, db_build);
-    let before = matched(g, old_rows, &namer, db_build);
+    let to_db = findings::ToDbBuild::load(store, g.build, db_build);
+    let after = matched(g, new_rows, &namer, db_build, to_db.as_ref());
+    let before = matched(g, old_rows, &namer, db_build, to_db.as_ref());
     out.before_count = before.len() as u64;
     out.after_count = after.len() as u64;
     let old: HashMap<_, &Finding> = before.iter().map(|f| (key(f), f)).collect();

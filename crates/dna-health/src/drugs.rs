@@ -51,7 +51,8 @@ pub fn analyse_drugs_reads(g: &Genome, store: &Store, lang: &str, alignment: Opt
     let namer = Namer::new(lang, if dna_db::catalog::source(&orpha_id).is_some() { store.open(&orpha_id)? } else { None });
     let acmg = HashSet::new();
     let skip = HashSet::new();
-    let opt = MatchOptions { drugs: true, db_build, acmg: &acmg, skip_rsids: &skip };
+    let to_db = findings::ToDbBuild::load(store, g.build, db_build);
+    let opt = MatchOptions { drugs: true, db_build, acmg: &acmg, skip_rsids: &skip, to_db: to_db.as_ref() };
     let rows = load_clinvar_rows(&conn, store, db_build)?;
     let drug_total = rows.iter().filter(|r| Category::from_clinvar(&r.sig) == Category::DrugResponse).count() as u64;
     let (findings, _) = findings::match_rows(g, rows.into_iter(), &inh, &namer, &opt);

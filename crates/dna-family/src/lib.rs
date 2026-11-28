@@ -175,6 +175,7 @@ pub fn analyse(you: &Genome, you_imputed: Option<&Genome>, others: &[Member], st
                 father.map(|i| others[i].genome),
                 mother.map(|i| others[i].genome),
                 you_male,
+                store,
             )
         });
         let mut r = ph.report;

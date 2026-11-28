@@ -390,12 +390,12 @@ pub fn apply_origins(r: &mut CoupleReport, origins: &[crate::phase::VariantOrigi
     }
 }
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use dna_core::Build;
     use dna_health::findings::{Coverage, Interpretation};
 
-    fn finding(gene: &str, pos: u32, copies: u8, moi: &str, chrom: &str, rel: Reliability) -> Finding {
+    pub(crate) fn finding(gene: &str, pos: u32, copies: u8, moi: &str, chrom: &str, rel: Reliability) -> Finding {
         Finding {
             variation_id: Some(pos as i64),
             rsid: None,
