@@ -18,7 +18,8 @@
 //! Posiciones del chip: las de un 23andMe real (genoma público CC0 de Manu Sporny, build 36):
 //! sus rsid se sitúan en GRCh37 con la tabla de 1000 Genomes instalada (`thousand_genomes`);
 //! las del Y (sin rsid en 1000 Genomes) se mueven de build 36 a 37 con `liftover_grch36`, y
-//! las mitocondriales ya están en la numeración rCRS.
+//! las mitocondriales, que el build 36 de 23andMe numera sobre la secuencia Yoruba
+//! (NC_001807, como hg18 y el `chrM` de hg19), se pasan a la rCRS (`mt_yoruba`).
 
 use crate::paths;
 use crate::people::{self, Person};
@@ -69,6 +70,52 @@ pub struct PrepareStats {
     pub y_lifted: usize,
     pub mt_chip: usize,
     pub mt_in_vcf: usize,
+    /// La mitocondria del chip venía numerada sobre la secuencia Yoruba y se ha pasado a la
+    /// rCRS (`mt_yoruba`).
+    #[serde(default)]
+    pub mt_yoruba: bool,
+}
+
+/// La rCRS, la secuencia de la mitocondria de GRCh37 y de la fase 3 (base `kg_haplogroups`).
+pub fn rcrs(store: &Store) -> std::io::Result<Vec<u8>> {
+    let s: String = store
+        .open("kg_haplogroups")
+        .map_err(std::io::Error::other)?
+        .ok_or_else(|| std::io::Error::other("kg_haplogroups"))?
+        .query_row("SELECT value FROM meta WHERE key = 'rcrs'", [], |r| r.get(0))
+        .map_err(std::io::Error::other)?;
+    Ok(s.into_bytes())
+}
+
+/// Si un fichero numera la mitocondria sobre la secuencia Yoruba (NC_001807, 16.571 bases: la
+/// de hg18 y del `chrM` de hg19, que usa el build 36 de 23andMe) y no sobre la rCRS (16.569: la
+/// de GRCh37, la de sus ficheros de build 37 y la de la fase 3). Se decide con lo leído, no con
+/// la versión que dice el fichero: casi todas las lecturas de una base de la mitocondria son la
+/// base de la rCRS, y con la otra numeración solo lo son las de los tramos que no se mueven (1
+/// a 302). Con el 23andMe del banco, 719 de 2.584 tal cual y 2.529 pasadas a la rCRS; con un
+/// 23andMe de build 37 del PGP, 2.985 de 3.020 tal cual y 896 pasadas. `calls`: posición y base
+/// de cada lectura de una base (o de dos bases iguales).
+pub fn mt_yoruba(calls: &[(u32, u8)], rcrs: &[u8]) -> bool {
+    let base = |p: u32| rcrs.get((p as usize).wrapping_sub(1)).copied();
+    let direct = calls.iter().filter(|(p, b)| base(*p) == Some(*b)).count();
+    let moved = calls.iter().filter(|(p, b)| dna_haplo::mt::yoruba_to_rcrs(*p).and_then(base) == Some(*b)).count();
+    // El mismo margen que usa el apartado de Haplogrupos (`MtTree::renumber`).
+    !calls.is_empty() && moved as f64 > direct as f64 + 0.1 * calls.len() as f64
+}
+
+/// La posición en la rCRS de una posición mitocondrial del fichero (`None` en los tramos de la
+/// secuencia Yoruba que no tienen pareja base a base en la rCRS).
+pub fn mt_on_rcrs(pos: u32, yoruba: bool) -> Option<u32> {
+    if yoruba { dna_haplo::mt::yoruba_to_rcrs(pos) } else { Some(pos) }
+}
+
+/// La base de una lectura de la mitocondria (una letra, o dos iguales).
+pub fn mt_call(genotype: &str) -> Option<u8> {
+    let b = genotype.as_bytes();
+    match b {
+        [x] | [x, _] if b"ACGT".contains(x) && b.iter().all(|y| y == x) => Some(*x),
+        _ => None,
+    }
 }
 
 /// El fichero del chip: `DNA_TESTBENCH_CHIP`, o `testdata/public/sporny-23andme.txt` del
@@ -89,6 +136,7 @@ pub fn chip_file() -> Option<PathBuf> {
 struct ChipSite {
     chrom36: String,
     pos36: u32,
+    genotype: String,
 }
 
 /// Los identificadores internos de 23andMe (`i4001200`) van con este bit en los mapas.
@@ -125,7 +173,7 @@ fn read_chip(p: &Path) -> std::io::Result<BTreeMap<u32, ChipSite>> {
             },
         };
         let Ok(pos) = c[2].trim().parse() else { continue };
-        out.insert(rs, ChipSite { chrom36: c[1].trim().to_string(), pos36: pos });
+        out.insert(rs, ChipSite { chrom36: c[1].trim().to_string(), pos36: pos, genotype: c[3].trim().to_string() });
     }
     Ok(out)
 }
@@ -448,17 +496,17 @@ pub fn prepare(log: &dyn Fn(&str)) -> std::io::Result<PrepareStats> {
         }
     }
 
-    // 5. Mitocondria: el VCF mitocondrial y, donde no tiene variante, la rCRS.
+    // 5. Mitocondria: el VCF mitocondrial y, donde no tiene variante, la rCRS. Las posiciones
+    // del chip, en la rCRS (`mt_yoruba`).
     log("mitocondria");
-    let rcrs: String = store
-        .open("kg_haplogroups")
-        .map_err(std::io::Error::other)?
-        .ok_or_else(|| std::io::Error::other("kg_haplogroups"))?
-        .query_row("SELECT value FROM meta WHERE key = 'rcrs'", [], |r| r.get(0))
-        .map_err(std::io::Error::other)?;
+    let rcrs = rcrs(&store)?;
+    let calls: Vec<(u32, u8)> = chip.values().filter(|s| s.chrom36 == "MT").filter_map(|s| mt_call(&s.genotype).map(|b| (s.pos36, b))).collect();
+    st.mt_yoruba = mt_yoruba(&calls, &rcrs);
     let mut mt_chip: BTreeMap<u32, u32> = BTreeMap::new();
     for (rs, s) in chip.iter().filter(|(_, s)| s.chrom36 == "MT") {
-        mt_chip.entry(s.pos36).or_insert(*rs);
+        if let Some(pos) = mt_on_rcrs(s.pos36, st.mt_yoruba) {
+            mt_chip.entry(pos).or_insert(*rs);
+        }
     }
     st.mt_chip = mt_chip.len();
     let mut mt_lines: HashMap<u32, (Vec<String>, Vec<String>)> = HashMap::new();
@@ -485,7 +533,7 @@ pub fn prepare(log: &dyn Fn(&str)) -> std::io::Result<PrepareStats> {
     }
     st.mt_in_vcf = mt_lines.len();
     for (&pos, &rs) in &mt_chip {
-        let Some(base) = rcrs.as_bytes().get((pos as usize).wrapping_sub(1)).map(|&b| b as char).filter(|b| "ACGT".contains(*b)) else { continue };
+        let Some(base) = rcrs.get((pos as usize).wrapping_sub(1)).map(|&b| b as char).filter(|b| "ACGT".contains(*b)) else { continue };
         for (k, _) in people.iter().enumerate() {
             let (gt, alt) = match mt_lines.get(&pos) {
                 Some((alleles, gts)) if alleles[0].len() == 1 => {
@@ -577,5 +625,27 @@ mod tests {
         assert_eq!(outside_panel(0, &[f(2, [0.4, 0.4, 0.4, 0.4, 0.4]), f(3, [0.6, 0.6, 0.6, 0.6, 0.6])]), None);
         assert_eq!(outside_panel(0, &[f(2, [0.001, f32::NAN, 0.0, 0.0, 0.0])]), None);
         assert_eq!(outside_panel(0, &[]), None);
+    }
+
+    /// Un chip con la mitocondria en la numeración Yoruba (la de hg18: 11778 es la 11777 de la
+    /// rCRS) y otro en la de la rCRS; en la rCRS, 11777 es C y 11778, G.
+    #[test]
+    fn mitochondria_on_the_yoruba_numbering() {
+        // Una rCRS de juguete: posiciones con su base, el resto A.
+        let mut rcrs = vec![b'A'; 16569];
+        for (p, b) in [(100, b'C'), (500, b'G'), (2000, b'T'), (11777, b'C'), (11778, b'G'), (16300, b'T')] {
+            rcrs[p - 1] = b;
+        }
+        // Lecturas de la rCRS escritas en la numeración Yoruba (+2 de 319 a 3108, +1 de 3109 a
+        // 16183, +2 desde 16196).
+        let yoruba = [(100, b'C'), (502, b'G'), (2002, b'T'), (11778, b'C'), (11779, b'G'), (16302, b'T')];
+        assert!(mt_yoruba(&yoruba, &rcrs));
+        assert_eq!(mt_on_rcrs(11778, true), Some(11777));
+        assert_eq!(mt_on_rcrs(310, true), None);
+        let rcrs_calls = [(100, b'C'), (500, b'G'), (2000, b'T'), (11777, b'C'), (11778, b'G'), (16300, b'T')];
+        assert!(!mt_yoruba(&rcrs_calls, &rcrs));
+        assert_eq!(mt_on_rcrs(11778, false), Some(11778));
+        assert!(!mt_yoruba(&[], &rcrs));
+        assert_eq!((mt_call("A"), mt_call("GG"), mt_call("AG"), mt_call("--"), mt_call("D")), (Some(b'A'), Some(b'G'), None, None, None));
     }
 }

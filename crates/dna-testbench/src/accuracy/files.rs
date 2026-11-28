@@ -20,7 +20,9 @@ use std::time::Instant;
 /// con la posición del fichero y la de GRCh37 (las de build 36 pasadas con `liftover_grch36`,
 /// las de GRCh38 con `liftover_grch38`) y la base de referencia de GRCh37 cuando la tabla de 1000
 /// Genomes la tiene, para compararlo posición a posición con un genoma completo:
-/// `accuracy/<nombre>/<identificador>.sites.tsv`.
+/// `accuracy/<nombre>/<identificador>.sites.tsv`. La mitocondria, en la rCRS: un fichero que la
+/// numera sobre la secuencia Yoruba (el build 36 de 23andMe) se pasa a la rCRS
+/// (`prepare::mt_yoruba`).
 pub fn sites(store: &Store, args: &[String]) -> std::io::Result<()> {
     let list = opt(args, "--list").ok_or_else(|| std::io::Error::other("falta --list"))?;
     let name = opt(args, "--out").ok_or_else(|| std::io::Error::other("falta --out"))?;
@@ -28,6 +30,7 @@ pub fn sites(store: &Store, args: &[String]) -> std::io::Result<()> {
     std::fs::create_dir_all(&out)?;
     let lift = |id: &str| store.open(id).ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok());
     let (l36, l38) = (lift("liftover_grch36"), lift("liftover_grch38"));
+    let rcrs = crate::prepare::rcrs(store)?;
     // id -> (cromosoma, posición del fichero, posición en GRCh37, rsid, genotipo)
     let mut all: Vec<(String, Vec<(u8, u32, Option<u32>, Option<u32>, String)>)> = Vec::new();
     for line in std::fs::read_to_string(list)?.lines().filter(|l| !l.trim().is_empty()) {
@@ -45,22 +48,23 @@ pub fn sites(store: &Store, args: &[String]) -> std::io::Result<()> {
             dna_core::Build::GRCh38 => l38.as_ref(),
             _ => None,
         };
+        let calls: Vec<(u32, u8)> = g.variants.iter().filter(|v| v.chrom == dna_core::Chrom::MT).filter_map(|v| crate::prepare::mt_call(&v.genotype.display()).map(|b| (v.pos, b))).collect();
+        let yoruba = crate::prepare::mt_yoruba(&calls, &rcrs);
         let rows: Vec<_> = g
             .variants
             .iter()
             .map(|v| {
                 let c = v.chrom.index();
                 let pos37 = match (g.build, l, c) {
+                    (_, _, 25) => crate::prepare::mt_on_rcrs(v.pos, yoruba),
                     (dna_core::Build::GRCh37, _, _) => Some(v.pos),
-                    // La mitocondria conserva su numeración.
-                    (_, _, 25) => Some(v.pos),
                     (_, Some(l), _) => l.map(c, v.pos).filter(|x| x.0 == c).map(|x| x.1),
                     _ => None,
                 };
                 (c, v.pos, pos37, v.rsid, v.genotype.display())
             })
             .collect();
-        eprintln!("{id}: {:?} {:?}, {} posiciones, {} sin GRCh37", g.format, g.build, rows.len(), rows.iter().filter(|r| r.2.is_none()).count());
+        eprintln!("{id}: {:?} {:?}, {} posiciones, {} sin GRCh37{}", g.format, g.build, rows.len(), rows.iter().filter(|r| r.2.is_none()).count(), if yoruba { ", mitocondria Yoruba pasada a la rCRS" } else { "" });
         all.push((id.to_string(), rows));
     }
     let mut wanted: Vec<(u8, u32)> = all.iter().flat_map(|(_, r)| r.iter().filter_map(|x| x.2.map(|p| (x.0, p)))).collect();
