@@ -5,9 +5,15 @@
 //! * Eye colour: 6 SNPs, blue / intermediate / brown (the IrisPlex SNPs, retrained on 9466
 //!   people). Walsh S et al., Forensic Sci Int Genet 2014; Chaitanya L et al. 2018.
 //! * Hair colour: 22 variants, blond / brown / red / black; hair shade: 20 SNPs, light / dark
-//!   (1878 people). Walsh S et al. 2014.
+//!   (1878 and 854 people). Walsh S et al. 2014.
 //! * Skin colour: 36 SNPs, very pale / pale / intermediate / dark / dark to black (1423
 //!   people from 31 populations). Walsh S et al., Hum Genet 2017; Chaitanya L et al. 2018.
+//!
+//! The numbers of people of the eye and hair models (9466, 1878 and 854) are those of the
+//! database of the web tool (hirisplex.erasmusmc.nl, "Number of Individuals in the
+//! Database"; the whole database trains the model used for new data); the papers give
+//! smaller ones (Walsh 2014: 9188 for the eye, 1601 for the hair). The 1423 of the skin model
+//! are Walsh 2017's: those with all 36 genotypes of the 2025 genotyped.
 //!
 //! The parameters were reconstructed exactly from outputs of the web tool published with
 //! their inputs (Maróti Z et al., Sci Rep 2026, CC BY 4.0); see the data file. One value is
