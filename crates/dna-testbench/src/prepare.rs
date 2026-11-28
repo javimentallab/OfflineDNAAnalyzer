@@ -207,6 +207,85 @@ pub(crate) fn gt_letters(gt: &str, alleles: &[&str]) -> String {
     s
 }
 
+/// Las posiciones del chip en GRCh37 (autosomas y X) que tiene 1000 Genomes.
+struct OnGrch37 {
+    /// Cuántas posiciones da el chip movido a GRCh37.
+    wanted: usize,
+    /// (cromosoma, posición) -> (identificador, referencia, alternativo) de la tabla.
+    sites: BTreeMap<(u8, u32), (u32, u8, u8)>,
+    /// Frecuencias de cada alternativo de la tabla en esas posiciones (para las que el panel no
+    /// tiene): referencia, alternativo, la menor y la mayor de las cinco superpoblaciones.
+    freqs: HashMap<(u8, u32), Vec<Freq>>,
+}
+
+/// Posiciones del chip (build 36) -> GRCh37 con `liftover_grch36`, y sus alelos de la tabla de
+/// 1000 Genomes (autosomas y X). La tabla instalada no guarda los rsid, así que se casa por
+/// posición; el rsid que se escribe es el del chip.
+fn chip_on_grch37(store: &Store, chip: &BTreeMap<u32, ChipSite>, lift: &dna_db::liftover::Liftover) -> std::io::Result<OnGrch37> {
+    let mut wanted: HashMap<(u8, u32), u32> = HashMap::new();
+    for (rs, s) in chip {
+        let Some(c) = dna_core::Chrom::parse(&s.chrom36).filter(|c| c.index() <= 23) else { continue };
+        if let Some((c37, p37)) = lift.map(c.index(), s.pos36)
+            && c37 == c.index()
+        {
+            wanted.entry((c37, p37)).or_insert(*rs);
+        }
+    }
+    let mut sites: BTreeMap<(u8, u32), (u32, u8, u8)> = BTreeMap::new();
+    let mut freqs: HashMap<(u8, u32), Vec<Freq>> = HashMap::new();
+    let mut r = store.table("thousand_genomes")?.ok_or_else(|| std::io::Error::other("thousand_genomes"))?;
+    while let Some((c, p, rf, alt)) = r.next_key()? {
+        if let Some(&rs) = wanted.get(&(c, p)) {
+            sites.entry((c, p)).or_insert((rs, rf, alt));
+            freqs.entry((c, p)).or_default().push(Freq::of(rf, alt, &r.values()));
+        }
+    }
+    Ok(OnGrch37 { wanted: wanted.len(), sites, freqs })
+}
+
+/// Fichero del banco con todas las posiciones autosómicas del chip en GRCh37 (`chip_sites`).
+pub fn chip_sites_path() -> PathBuf {
+    paths::bench_dir().join("chip_sites_grch37.tsv")
+}
+
+/// Todas las posiciones autosómicas del chip del banco en GRCh37 que tiene 1000 Genomes, con
+/// su identificador y los alelos de la tabla, sin genotipo: también las que `prepare` no
+/// escribe porque no sabe su genotipo para las personas del banco (`autosomal_left_out`). Las
+/// medidas que escriben un chip con su propia verdad (GeT-RM, GIAB, `kgfam`) sacan de aquí las
+/// posiciones, no de `truth/`, que no las tiene (`with_all_chip_sites`). Se guardan en
+/// `chip_sites_path()`, con el fichero del chip y su tamaño en la primera línea, y se leen de
+/// ahí mientras ese fichero sea el mismo.
+pub fn chip_sites(store: &Store) -> std::io::Result<Vec<Row>> {
+    let chip_path = chip_file().ok_or_else(|| std::io::Error::other("no encuentro el fichero del chip (DNA_TESTBENCH_CHIP)"))?;
+    let stamp = format!("##chip={} bytes={}", chip_path.display(), std::fs::metadata(&chip_path)?.len());
+    let cache = chip_sites_path();
+    if std::fs::read_to_string(&cache).is_ok_and(|t| t.lines().next() == Some(stamp.as_str())) {
+        return truth::read(&cache);
+    }
+    let lift = dna_db::liftover::Liftover::load(&store.open("liftover_grch36").map_err(std::io::Error::other)?.ok_or_else(|| std::io::Error::other("liftover_grch36"))?)
+        .map_err(std::io::Error::other)?;
+    let on = chip_on_grch37(store, &read_chip(&chip_path)?, &lift)?;
+    let rows: Vec<Row> = on
+        .sites
+        .range((1, 0)..(23, 0))
+        .map(|(&(chrom, pos), &(rs, rf, alt))| Row { chrom, pos, rsid: rsid_of(rs), internal: internal_of(rs), reference: code_char(rf), alt: code_char(alt), gt: String::new() })
+        .collect();
+    truth::write(&cache, &rows)?;
+    let text = std::fs::read_to_string(&cache)?;
+    std::fs::write(&cache, format!("{stamp}\n{text}"))?;
+    Ok(rows)
+}
+
+/// Las filas de `rows` (de `truth/`) y, en las posiciones autosómicas del chip que no tienen
+/// (`chip_sites`), una fila sin genotipo; en orden.
+pub fn with_all_chip_sites(store: &Store, rows: Vec<Row>) -> std::io::Result<Vec<Row>> {
+    let have: HashSet<(u8, u32)> = rows.iter().map(|r| (r.chrom, r.pos)).collect();
+    let mut out = rows;
+    out.extend(chip_sites(store)?.into_iter().filter(|r| !have.contains(&(r.chrom, r.pos))));
+    out.sort_by_key(|r| (r.chrom, r.pos));
+    Ok(out)
+}
+
 fn open_vcf(p: &Path) -> std::io::Result<Box<dyn BufRead>> {
     Ok(Box::new(BufReader::new(flate2::read::MultiGzDecoder::new(std::fs::File::open(p)?))))
 }
@@ -240,36 +319,13 @@ pub fn prepare(log: &dyn Fn(&str)) -> std::io::Result<PrepareStats> {
     let mut st = PrepareStats { chip_file: chip_path.display().to_string(), chip_rsids: chip.len(), ..Default::default() };
     let mut rows: Vec<Vec<Row>> = vec![Vec::new(); people.len()];
 
-    // 1. Posiciones del chip (build 36) -> GRCh37 con `liftover_grch36`, y sus alelos de la
-    //    tabla de 1000 Genomes (autosomas y X). La tabla instalada no guarda los rsid, así
-    //    que se casa por posición; el rsid que se escribe es el del chip.
+    // 1. Posiciones del chip en GRCh37 (`chip_on_grch37`).
     log("situando las posiciones del chip en GRCh37");
     let lift = dna_db::liftover::Liftover::load(&store.open("liftover_grch36").map_err(std::io::Error::other)?.ok_or_else(|| std::io::Error::other("liftover_grch36"))?)
         .map_err(std::io::Error::other)?;
-    let mut wanted: HashMap<(u8, u32), u32> = HashMap::new();
-    for (rs, s) in &chip {
-        let Some(c) = dna_core::Chrom::parse(&s.chrom36).filter(|c| c.index() <= 23) else { continue };
-        if let Some((c37, p37)) = lift.map(c.index(), s.pos36)
-            && c37 == c.index()
-        {
-            wanted.entry((c37, p37)).or_insert(*rs);
-        }
-    }
-    let mut sites: BTreeMap<(u8, u32), (u32, u8, u8)> = BTreeMap::new();
-    // Frecuencias de cada alternativo de la tabla en esas posiciones (para las que el panel no
-    // tiene): referencia, alternativo, la menor y la mayor de las cinco superpoblaciones.
-    let mut freqs: HashMap<(u8, u32), Vec<Freq>> = HashMap::new();
-    {
-        let mut r = store.table("thousand_genomes")?.ok_or_else(|| std::io::Error::other("thousand_genomes"))?;
-        while let Some((c, p, rf, alt)) = r.next_key()? {
-            if let Some(&rs) = wanted.get(&(c, p)) {
-                sites.entry((c, p)).or_insert((rs, rf, alt));
-                freqs.entry((c, p)).or_default().push(Freq::of(rf, alt, &r.values()));
-            }
-        }
-    }
+    let OnGrch37 { wanted, sites, freqs } = chip_on_grch37(&store, &chip, &lift)?;
     // Posiciones, no rsid: dos rsid del chip en la misma posición son una.
-    st.chip_not_in_1000g = wanted.len() - sites.len();
+    st.chip_not_in_1000g = wanted - sites.len();
 
     // 2. Autosomas, del panel de imputación.
     let panel_dir = store.panel_dir("imputation_panel");

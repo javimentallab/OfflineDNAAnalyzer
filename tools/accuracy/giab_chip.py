@@ -1,8 +1,10 @@
 """GIAB: un fichero de chip tipo 23andMe a partir de un genoma de referencia (v4.2.1, GRCh37,
 autosomas).
 
-Posiciones: las del chip del banco (las posiciones de 23andMe que conoce 1000 Genomes, de
-`truth/<cualquier muestra>.tsv`). Genotipo: la llamada de la referencia cuando la lista (cambios
+Posiciones: las del chip del banco (las posiciones de 23andMe que conoce 1000 Genomes): las de
+`truth/<cualquier muestra>.tsv` y las que `prepare` no escribe porque no sabe su genotipo, de
+`chip_sites_grch37.tsv` del banco (lo escribe `dna-testbench accuracy bench-chip-sites`, y
+también `getrm-files` y `kgfam build`). Genotipo: la llamada de la referencia cuando la lista (cambios
 de una sola base; `--` si hay una inserción o una deleción en la posición o si una deleción la
 cubre); la referencia en las dos copias cuando la posición está dentro de las regiones de la
 referencia y no figura; `--` fuera de ellas. Así el fichero no tiene errores de chip: lo que difiere del genoma viene del programa.
@@ -25,15 +27,19 @@ FILES = {
 
 
 def chip_rows(bench):
+    sites = bench / "chip_sites_grch37.tsv"
+    if not sites.exists():
+        sys.exit(f"falta {sites}: dna-testbench accuracy bench-chip-sites")
     truth = sorted((bench / "truth").glob("*.tsv"))[0]
-    rows = []
-    for line in open(truth, encoding="utf-8"):
-        if line.startswith("#"):
-            continue
-        c, pos, rs, rf, alt, _gt = line.rstrip("\n").split("\t")
-        if c.isdigit() and int(c) <= 22:
-            rows.append((int(c), int(pos), rs, rf))
-    return rows
+    rows = {}
+    for path in (truth, sites):
+        for line in open(path, encoding="utf-8"):
+            if line.startswith("#"):
+                continue
+            c, pos, rs, rf, alt, _gt = line.rstrip("\n").split("\t")
+            if c.isdigit() and int(c) <= 22:
+                rows.setdefault((int(c), int(pos)), (int(c), int(pos), rs, rf))
+    return [rows[k] for k in sorted(rows)]
 
 
 def main(bench, samples):

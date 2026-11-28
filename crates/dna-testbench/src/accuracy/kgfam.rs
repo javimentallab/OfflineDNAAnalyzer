@@ -12,8 +12,8 @@
 //! accuracy kgfam family                    los 4 tríos (padre, madre e hijo)
 //! ```
 //!
-//! Posiciones: las del chip del banco (las mismas de `prepare`, `truth/HG00096.tsv`) en los
-//! autosomas y el Y; en el X, todas las del chip que tiene el VCF del X de la fase 3 (`prepare`
+//! Posiciones: las del chip del banco (las de `prepare`, `truth/HG00096.tsv`, y las autosómicas
+//! que `prepare` no escribe, `prepare::chip_sites`, sin genotipo) en los autosomas y el Y; en el X, todas las del chip que tiene el VCF del X de la fase 3 (`prepare`
 //! solo baja unos tramos del X: con ellos el sexo no llega a Fiable). Autosomas de las 2.504, del
 //! panel de imputación (donde el panel no tiene la variante, lo mismo que escribe `prepare` para
 //! todos, de las frecuencias de 1000 Genomes); de las 31 emparentadas, de su VCF, en las mismas
@@ -310,8 +310,10 @@ fn build(store: &Store, args: &[String]) -> std::io::Result<()> {
         tabix::fetch_file(&format!("{}/{RELATED_DIR}/{f}", prepare::KG), &rdir.join(&f))?;
     }
 
-    // 1. Autosomas y Y: las filas del banco.
-    let template = crate::truth::read(&crate::truth::path("HG00096"))?;
+    // 1. Autosomas y Y: las filas del banco, con las posiciones autosómicas del chip que
+    //    `prepare` no escribe (`prepare::chip_sites`; sin genotipo: fuera del panel y con
+    //    frecuencias que no lo dicen, aquí tampoco se sabe).
+    let template = prepare::with_all_chip_sites(store, crate::truth::read(&crate::truth::path("HG00096"))?)?;
     let auto: Vec<Site> = template.iter().filter(|r| (1..=22).contains(&r.chrom)).map(|r| Site { chrom: r.chrom, pos: r.pos, rsid: r.rsid, internal: r.internal, reference: r.reference, alt: r.alt }).collect();
     let ysites: Vec<Site> = template.iter().filter(|r| r.chrom == 24).map(|r| Site { chrom: 24, pos: r.pos, rsid: r.rsid, internal: r.internal, reference: r.reference, alt: r.alt }).collect();
     let outside: HashMap<(u8, u32), String> = template.iter().filter(|r| (1..=22).contains(&r.chrom)).map(|r| ((r.chrom, r.pos), r.gt.clone())).collect();

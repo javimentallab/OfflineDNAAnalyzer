@@ -2,7 +2,8 @@
 //! Genomes: para cada una se escriben dos ficheros con sus genotipos de la fase 3 en los genes de
 //! farmacogenética (bajados por tramos del VCF de cada cromosoma con su índice tabix):
 //!
-//! - chip: un 23andMe (GRCh37) con las posiciones del chip del banco que caen en esos genes; donde
+//! - chip: un 23andMe (GRCh37) con las posiciones del chip del banco que caen en esos genes (todas,
+//!   también las que `prepare` no escribe: `prepare::chip_sites`); donde
 //!   la fase 3 no tiene variante se escribe la referencia (lo que lee un chip en casi todo el
 //!   mundo), salvo dentro de una deleción que lleva la persona (con las dos copias borradas,
 //!   sin lectura). Cuántas, en `files.json` y en lo que escribe al acabar cada cromosoma.
@@ -183,9 +184,12 @@ pub fn run(store: &Store, args: &[String]) -> std::io::Result<()> {
     let regs = regions(store)?;
     let cpic = cpic_positions(store);
     eprintln!("{} posiciones de CPIC en GRCh37", cpic.len());
-    // Posiciones del chip del banco (las de cualquier persona del banco: son las mismas).
+    // Posiciones del chip del banco: las de cualquier persona del banco (son las mismas) y las
+    // que `prepare` no escribe porque no sabe su genotipo (`prepare::chip_sites`): aquí el
+    // genotipo es el de la fase 3.
     let any = crate::people::saved().and_then(|v| v.first().cloned()).ok_or_else(|| std::io::Error::other("falta `prepare`"))?;
-    let chip: Vec<Row> = crate::truth::read(&crate::truth::path(&any.sample))?.into_iter().filter(|r| r.chrom <= 22).collect();
+    let truth_rows = crate::truth::read(&crate::truth::path(&any.sample))?;
+    let chip: Vec<Row> = prepare::with_all_chip_sites(store, truth_rows)?.into_iter().filter(|r| r.chrom <= 22).collect();
     let in_regions = |c: u8, p: u32| regs.get(&c).is_some_and(|v| v.iter().any(|&(s, e)| p >= s && p <= e));
     let files = dir().join("getrm").join("files");
     std::fs::create_dir_all(&files)?;
