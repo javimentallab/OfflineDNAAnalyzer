@@ -112,7 +112,8 @@ fn main() {
                 Some("impute") => accuracy::impute::run(&store, rest),
                 Some("pairs") => accuracy::filefam::pairs(&store, rest),
                 Some("trio") => accuracy::filefam::trio(&store, rest),
-                _ => Err(std::io::Error::other("uso: accuracy ancestry | ancestry-formats | ancient | archaic | haplo | files | chip-sites | getrm-files | cpic-export | bench-chip-sites | kgfam | impute | pairs | trio")),
+                Some("rsid-elsewhere") => accuracy::rsid_elsewhere::run(&store, rest),
+                _ => Err(std::io::Error::other("uso: accuracy ancestry | ancestry-formats | ancient | archaic | haplo | files | chip-sites | getrm-files | cpic-export | bench-chip-sites | kgfam | impute | pairs | trio | rsid-elsewhere")),
             };
             if let Err(e) = r {
                 eprintln!("error: {e}");

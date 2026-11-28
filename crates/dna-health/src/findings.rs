@@ -297,6 +297,15 @@ const MT_SHIFT: u32 = 2;
 /// rsid, everybody would carry L444P in two copies. The rsid is still enough on the
 /// mitochondria (`MT_SHIFT`) and for a chip's insertion or deletion call (`I`/`D`), which is
 /// never read as a variant, only counted.
+///
+/// No other line named by the rsid elsewhere is taken. In the 120 real 23andMe files of the
+/// test bench (builds 36 and 37; `dna-testbench accuracy rsid-elsewhere`,
+/// `docs/aciertos-salud.md`, fault 11) the single-base probes so named are 26: in 15 the other
+/// position has the same reference base as ClinVar's (HBA1 at HBA2's place, MSH2, MLH1, OTC,
+/// COL1A1, COL1A2, VWF, CYP21A2 at CYP21A1P's), so a reading cannot tell the two places
+/// apart; in 3 the chip reads the other position's reference (VHL rs5030814, MLH1
+/// rs63751664) or its complement (GLB1 rs72555393); the rest are on another chromosome.
+/// None can be shown to be ClinVar's variant from the file and the installed databases.
 pub fn file_lines<'a>(g: &'a Genome, chrom: Chrom, pos: u32, rsid: Option<i64>, db_build: Build, to_db: Option<&ToDbBuild>) -> Vec<&'a Variant> {
     let same_build = g.build == db_build;
     if same_build {

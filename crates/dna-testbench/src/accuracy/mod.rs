@@ -19,6 +19,7 @@ pub mod getrm;
 pub mod haplo;
 pub mod impute;
 pub mod kgfam;
+pub mod rsid_elsewhere;
 
 use crate::{paths, prepare, tabix};
 use dna_db::panel::{bit, Panel};
