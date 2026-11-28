@@ -199,7 +199,8 @@ export type Reason =
   | "common_allele"
   | "low_penetrance"
   | "imputed"
-  | "pseudogene";
+  | "pseudogene"
+  | "mt_numbering";
 
 export interface ConditionName {
   en: string;
@@ -464,6 +465,7 @@ export interface GeneCall {
     | "absent_as_reference"
     | "variants_only"
     | "imputed"
+    | "mt_numbering"
   )[];
   positions_read: number;
   positions_total: number;

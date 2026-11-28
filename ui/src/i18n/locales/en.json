@@ -346,7 +346,8 @@
     "common_allele": "Common in the population: unlikely to cause a serious disease on its own.",
     "low_penetrance": "Low penetrance: many people with it never develop the condition.",
     "imputed": "Deduced by imputation, not read by the test: confirm it before giving it any weight.",
-    "pseudogene": "This gene has a pseudogene or a copy almost identical to it (GBA1 and GBAP1, SMN1 and SMN2, CYP21A2 and CYP21A1P, PMS2 and PMS2CL…). With the short reads of a sequencing, a variant of the other copy can show up as this gene's: the result may be false. Confirm it with a test made for this gene (long-range PCR or long reads)."
+    "pseudogene": "This gene has a pseudogene or a copy almost identical to it (GBA1 and GBAP1, SMN1 and SMN2, CYP21A2 and CYP21A1P, PMS2 and PMS2CL…). With the short reads of a sequencing, a variant of the other copy can show up as this gene's: the result may be false. Confirm it with a test made for this gene (long-range PCR or long reads).",
+    "mt_numbering": "Read on the mitochondria by its position, and it cannot be told for sure whether your file numbers it as the rCRS or as the sequence of hg19's chrM, two bases apart: the result may be of another position."
   },
   "error": {
     "read": "The file could not be read.",
@@ -1983,6 +1984,7 @@
     "experimental": "HLA typed from the reads is experimental and always unreliable: confirm any risk allele with a clinical HLA typing test before deciding anything about a medicine.",
     "absent_as_reference": "Your file lists only the differences of a whole genome: the positions of this gene it does not list have been taken as the reference.",
     "variants_only": "Your file lists only the variants and nothing says it is a whole genome: the positions of this gene it does not list were not tested.",
+    "mt_numbering": "This gene is on the mitochondria, and it cannot be told for sure whether your file numbers it as the rCRS or as the sequence of hg19's chrM, two bases apart: the result is unreliable.",
     "repeat_not_read": "CPIC defines one of the alleles found with a repeat that may or may not be there (NUDT15 *3, which now includes *2). Your file does not read repeats, so the allele was recognised by its other variants. Alleles defined by the repeat alone (NUDT15 *6 and *9) are not seen."
   },
   "cpic_pheno": {

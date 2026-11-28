@@ -1,15 +1,13 @@
 //! The revised Cambridge Reference Sequence of the human mitochondria (rCRS, GenBank
-//! NC_012920.1; Andrews et al. 1999, Nature Genetics 23:147), as 1000 Genomes publishes it
-//! (`release/20130502/supporting/MT/rCRS.fasta.gz`). Position 3107 is an `N`: the rCRS keeps
-//! it only so the numbering of the old Cambridge sequence does not change.
-//! It is the `MT` of GRCh37 (1000 Genomes) and the `chrM` of GRCh38.
+//! NC_012920.1), kept in `dna_core::mt` (where every section finds it) and named here as
+//! before. Position 3107 is an `N`. It is the `MT` of GRCh37 (1000 Genomes) and the `chrM` of
+//! GRCh38.
 
-pub const RCRS: &str = include_str!("rcrs.txt");
-pub const RCRS_LEN: usize = 16_569;
+pub use dna_core::mt::{RCRS, RCRS_LEN};
 
 /// Base of the rCRS at a 1-based position (`N` at 3107), `None` outside it.
 pub fn base(pos: u32) -> Option<u8> {
-    RCRS.as_bytes().get((pos as usize).checked_sub(1)?).copied()
+    dna_core::mt::rcrs_base(pos)
 }
 
 #[cfg(test)]

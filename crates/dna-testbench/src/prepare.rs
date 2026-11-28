@@ -99,7 +99,8 @@ pub fn mt_yoruba(calls: &[(u32, u8)], rcrs: &[u8]) -> bool {
     let base = |p: u32| rcrs.get((p as usize).wrapping_sub(1)).copied();
     let direct = calls.iter().filter(|(p, b)| base(*p) == Some(*b)).count();
     let moved = calls.iter().filter(|(p, b)| dna_haplo::mt::yoruba_to_rcrs(*p).and_then(base) == Some(*b)).count();
-    // El mismo margen que usa el apartado de Haplogrupos (`MtTree::renumber`).
+    // El mismo margen que usaba el apartado de Haplogrupos (`MtTree::renumber`, hasta que el
+    // programa pasó a decidirlo en un solo sitio, `dna_core::mt::decide`).
     !calls.is_empty() && moved as f64 > direct as f64 + 0.1 * calls.len() as f64
 }
 

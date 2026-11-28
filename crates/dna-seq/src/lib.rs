@@ -209,7 +209,11 @@ pub fn read_alignment(
         threads: if file.is_indexed() { o.threads } else { 1 },
     };
     let format = if kind == SeqKind::Cram { Format::Cram } else { Format::Bam };
-    let genome = Genome::from_variants(format, build, g.sex, g.variants);
+    let mut genome = Genome::from_variants(format, build, g.sex, g.variants);
+    // The numbering of the mitochondria from the `@SQ` of the header (hg19's `chrM`, 16,571
+    // bases, on a BAM in GRCh37) and the bases read (`dna_core::mt::decide`).
+    let contig = file.contig(dna_core::Chrom::MT).map(|(_, c)| dna_core::mt::Clues { length: Some(c.length), name: Some(c.name.clone()) });
+    genome.set_mt_contig(contig.unwrap_or_default());
     Ok(SeqGenome { genome, info })
 }
 

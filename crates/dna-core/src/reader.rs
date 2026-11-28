@@ -34,6 +34,10 @@ pub struct ReadReport {
     /// VCF records whose FILTER is not `PASS` (or `.`): read as no call.
     #[serde(default)]
     pub filtered: u64,
+    /// What the file says of its mitochondrial contig (length in the VCF header, name), to
+    /// tell its numbering (`dna_core::mt::decide`).
+    #[serde(skip)]
+    pub mt_contig: crate::mt::Clues,
 }
 
 pub struct Parsed {
@@ -116,7 +120,7 @@ pub fn read_text<R: BufRead>(mut r: R) -> Result<Parsed, ReadError> {
     }
     let first = first_data.ok_or(ReadError::NoGenotypes)?;
     let format = sniff(&header, &first)?;
-    let mut report = ReadReport { header_build: build_from_header(&header), ..Default::default() };
+    let mut report = ReadReport { header_build: build_from_header(&header), mt_contig: mt_contig_from_header(&header), ..Default::default() };
     let mut variants = Vec::with_capacity(700_000);
     let mut blocks = Vec::new();
     let mut spans = Vec::new();
@@ -252,6 +256,26 @@ fn build_from_header(header: &[String]) -> Option<Build> {
     found
 }
 
+/// The mitochondrial contig of a VCF header (`##contig=<ID=chrM,length=16571>`): its name and
+/// length.
+fn mt_contig_from_header(header: &[String]) -> crate::mt::Clues {
+    for h in header {
+        let Some(fields) = h.strip_prefix("##contig=<").and_then(|f| f.strip_suffix('>')) else { continue };
+        let field = |k: &str| fields.split(',').find_map(|f| f.split_once('=').filter(|(a, _)| a.trim().eq_ignore_ascii_case(k)).map(|(_, b)| b.trim()));
+        let Some(id) = field("ID").filter(|id| Chrom::parse(id) == Some(Chrom::MT)) else { continue };
+        return crate::mt::Clues { length: field("length").and_then(|l| l.parse().ok()), name: Some(id.to_string()) };
+    }
+    crate::mt::Clues::default()
+}
+
+/// The name a file gives the mitochondria, from its first mitochondrial record when the header
+/// does not say it.
+fn note_mt_name(rep: &mut ReadReport, chrom: Chrom, written: &str) {
+    if chrom == Chrom::MT && rep.mt_contig.name.is_none() {
+        rep.mt_contig.name = Some(written.trim().to_string());
+    }
+}
+
 /// Whether `word` is in `line` on its own (`b37`, `/ref/b37/`, `b37.fasta`), not inside another
 /// word or number (`ab37f`, `rs1b37`).
 fn has_token(line: &str, word: &str) -> bool {
@@ -299,7 +323,10 @@ fn handle_chip_line(format: Format, line: &str, out: &mut Vec<Variant>, rep: &mu
         Some(Variant { chrom, pos, rsid, reference: None, genotype: gt, imputed: None })
     })();
     match parsed {
-        Some(v) => out.push(v),
+        Some(v) => {
+            note_mt_name(rep, v.chrom, cols.get(1).copied().unwrap_or_default());
+            out.push(v)
+        }
         None => rep.skipped += 1,
     }
 }
@@ -411,7 +438,10 @@ fn handle_vcf_line(line: &str, out: &mut Vec<Variant>, rep: &mut ReadReport, blo
         spans.push(s);
     }
     match parsed {
-        Some(Some(v)) => out.push(v),
+        Some(Some(v)) => {
+            note_mt_name(rep, v.chrom, line.split('\t').next().unwrap_or_default());
+            out.push(v)
+        }
         Some(None) => {}
         None => rep.skipped += 1,
     }

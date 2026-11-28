@@ -164,9 +164,10 @@ fn genotype_of<'a>(g: &'a Genome, r: &Row, lift: Option<&dna_db::liftover::Lifto
     let chrom = Chrom::parse(&r.chrom)?;
     let pos38 = r.pos?;
     let pos = match g.build {
+        // Not with the chain (its GRCh37 side is hg19's `chrM`, on the Yoruba sequence): at the
+        // file's own numbering, and not where it is not sure (`Genome::mt`).
+        _ if chrom == Chrom::MT => g.mt_from(Build::GRCh38, pos38).filter(|&p| !g.mt.unsure_at(p))?,
         Build::GRCh38 => pos38,
-        // Not with the chain: its GRCh37 side is hg19's `chrM`, on the Yoruba sequence.
-        _ if chrom == Chrom::MT => dna_core::mt::between(Build::GRCh38, g.build, pos38)?,
         Build::GRCh37 => lift?.map(chrom.index(), pos38)?.1,
         _ => return None,
     };

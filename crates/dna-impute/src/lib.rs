@@ -135,20 +135,18 @@ fn to_grch37(g: &Genome, store: &Store) -> Result<Vec<Variant>, ImputeError> {
     let mut out = Vec::with_capacity(g.variants.len());
     for v in &g.variants {
         let mut v2 = v.clone();
-        if let Some(l) = &lift {
-            let Some((c, p)) = to37(l, g.build, v.chrom.index(), v.pos) else { continue };
-            let Some(chrom) = (match c {
-                1..=22 => Chrom::autosome(c),
-                23 => Some(Chrom::X),
-                24 => Some(Chrom::Y),
-                25 => Some(Chrom::MT),
-                _ => None,
-            }) else {
-                continue;
-            };
-            v2.chrom = chrom;
-            v2.pos = p;
-        }
+        let Some((c, p)) = to37(lift.as_ref(), g.mt.numbering, v.chrom.index(), v.pos) else { continue };
+        let Some(chrom) = (match c {
+            1..=22 => Chrom::autosome(c),
+            23 => Some(Chrom::X),
+            24 => Some(Chrom::Y),
+            25 => Some(Chrom::MT),
+            _ => None,
+        }) else {
+            continue;
+        };
+        v2.chrom = chrom;
+        v2.pos = p;
         out.push(v2);
     }
     Ok(out)
@@ -242,30 +240,39 @@ pub fn impute(
     out.copy_listing(g);
     if g.assumes_reference() {
         let stretches = g.reference_stretches();
-        let stretches = match (g.build, reference_chain(g, store)) {
-            (Build::GRCh37, _) => stretches,
-            (_, Some(l)) => {
+        let chain = match g.build {
+            Build::GRCh37 => Some(None),
+            _ => reference_chain(g, store).map(Some),
+        };
+        let stretches = match chain {
+            Some(l) => {
                 let mut out = Vec::new();
                 for (c, s, e) in stretches {
-                    lift_stretch(&|c, p| to37(&l, g.build, c, p), c, s, e, &mut out);
+                    lift_stretch(&|c, p| to37(l.as_ref(), g.mt.numbering, c, p), c, s, e, &mut out);
                 }
                 out
             }
-            (_, None) => Vec::new(),
+            None => Vec::new(),
         };
         out.use_reference_stretches(stretches);
     }
+    // The mitochondria is now on the rCRS (`to37`); a doubt about the file's numbering stays.
+    out.mt = dna_core::mt::MtNumbering { numbering: Some(dna_core::mt::Numbering::Rcrs), ..g.mt };
     Ok((out, stats))
 }
 
-/// A position of a file on `build` on GRCh37 with its chain (`l`), except on the
-/// mitochondria, which is moved with `dna_core::mt::between`: the chains' GRCh37 side is
-/// hg19's `chrM` (the Yoruba sequence), and GRCh37 numbers it on the rCRS.
-fn to37(l: &dna_db::liftover::Liftover, build: Build, chrom: u8, pos: u32) -> Option<(u8, u32)> {
+/// A position of a file on GRCh37 with the chain of its build (`l`; `None` for a file on
+/// GRCh37, that stays), except on the mitochondria, which goes from the file's own numbering
+/// (`mt`, `Genome::mt`) to the rCRS of GRCh37 with `dna_core::mt::convert`: the chains' GRCh37
+/// side is hg19's `chrM` (the Yoruba sequence), and a file on GRCh37 can number it so too.
+fn to37(l: Option<&dna_db::liftover::Liftover>, mt: Option<dna_core::mt::Numbering>, chrom: u8, pos: u32) -> Option<(u8, u32)> {
     if chrom == Chrom::MT.index() {
-        return dna_core::mt::between(build, Build::GRCh37, pos).map(|p| (chrom, p));
+        return dna_core::mt::convert(mt?, dna_core::mt::Numbering::Rcrs, pos).map(|p| (chrom, p));
     }
-    l.map(chrom, pos)
+    match l {
+        Some(l) => l.map(chrom, pos),
+        None => Some((chrom, pos)),
+    }
 }
 
 /// The chain from the file's build to GRCh37.
@@ -560,9 +567,11 @@ mod lift_tests {
 
     /// The mitochondria is not moved with the chain: from GRCh38 it keeps its position (both
     /// on the rCRS; UCSC's chain would give hg19's Yoruba numbering), from GRCh36 it goes
-    /// from the Yoruba numbering to the rCRS (the hg18 to hg19 chain would leave it as it is).
+    /// from the Yoruba numbering to the rCRS (the hg18 to hg19 chain would leave it as it is),
+    /// and so does a file on GRCh37 with hg19's `chrM` (no chain: it is on GRCh37 already).
     #[test]
     fn mitochondria_to_grch37() {
+        use dna_core::mt::Numbering::{Rcrs, Yoruba};
         let c = rusqlite::Connection::open_in_memory().unwrap();
         c.execute_batch(
             "CREATE TABLE block(from_chrom INTEGER, from_start INTEGER, size INTEGER, to_chrom INTEGER, to_start INTEGER);
@@ -570,10 +579,17 @@ mod lift_tests {
         )
         .unwrap();
         let l = dna_db::liftover::Liftover::load(&c).unwrap();
-        assert_eq!(to37(&l, Build::GRCh38, 25, 951), Some((25, 951)));
-        assert_eq!(to37(&l, Build::GRCh36, 25, 953), Some((25, 951)));
-        assert_eq!(to37(&l, Build::GRCh36, 25, 310), None);
-        assert_eq!(to37(&l, Build::GRCh38, 1, 500), Some((1, 600)));
+        assert_eq!(to37(Some(&l), Some(Rcrs), 25, 951), Some((25, 951)));
+        assert_eq!(to37(Some(&l), Some(Yoruba), 25, 953), Some((25, 951)));
+        assert_eq!(to37(Some(&l), Some(Yoruba), 25, 310), None);
+        assert_eq!(to37(Some(&l), Some(Rcrs), 1, 500), Some((1, 600)));
+        // GRCh37 with hg19's `chrM` (m.663 at 665, m.951 at 953), and with GRCh37's `MT`.
+        assert_eq!(to37(None, Some(Yoruba), 25, 953), Some((25, 951)));
+        assert_eq!(to37(None, Some(Yoruba), 25, 665), Some((25, 663)));
+        assert_eq!(to37(None, Some(Rcrs), 25, 951), Some((25, 951)));
+        assert_eq!(to37(None, Some(Yoruba), 1, 500), Some((1, 500)));
+        // Numbering unknown: the mitochondria is left out.
+        assert_eq!(to37(None, None, 25, 951), None);
     }
 }
 

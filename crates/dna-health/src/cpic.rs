@@ -67,6 +67,10 @@ pub enum CallNote {
     /// Some positions of the gene were deduced by imputation, not read: the call is not to be
     /// trusted.
     Imputed,
+    /// Some positions are on the mitochondria and nothing tells for sure whether the file
+    /// numbers it on the rCRS or on the Yoruba sequence of UCSC hg19's `chrM`, two bases apart
+    /// (`dna_core::mt::decide`): the call is not to be trusted.
+    MtNumbering,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -295,17 +299,39 @@ pub(crate) fn read_location_flag(g: &Genome, loc: &Location, lift: Lifts, alts: 
     read_location_full(g, loc, lift, alts).map(|(b, imputed, _)| (b, imputed))
 }
 
-/// Where a location is in the file's build.
+/// Where a location is in the file's build. The mitochondria, at the file's own numbering
+/// (`Genome::mt`): a file on GRCh37 can carry hg19's `chrM` (the Yoruba sequence), whose build
+/// does not say it.
 fn file_position(g: &Genome, loc: &Location, lift: Lifts) -> Option<(Chrom, u32)> {
-    on_build(loc.chrom?, loc.pos, g.build, lift.to37)
+    match loc.chrom? {
+        Chrom::MT => g.mt_from(Build::GRCh38, loc.pos).map(|p| (Chrom::MT, p)),
+        c => on_build(c, loc.pos, g.build, lift.to37),
+    }
+}
+
+/// The line the file names with a location's rsid, only where it is the location (moved to
+/// GRCh38): a chip can give a gene's rsid to a probe somewhere else (Health's rule,
+/// `named_line_is_here`).
+fn named_record<'a>(g: &'a Genome, loc: &Location, lift: Lifts) -> Option<&'a dna_core::Variant> {
+    loc.rsid
+        .as_deref()
+        .and_then(dna_core::parse_rsid)
+        .and_then(|rs| g.by_rsid(rs))
+        .filter(|v| loc.chrom.is_some_and(|c| crate::findings::named_line_is_here(g, v, c, loc.pos, Build::GRCh38, lift.to38)))
+}
+
+/// Whether a location of the mitochondria is read by its position on a numbering that is not
+/// sure (`MtNumbering::unsure_at`; a line named by its rsid is not in doubt).
+fn mt_unsure(g: &Genome, loc: &Location, lift: Lifts) -> bool {
+    loc.chrom == Some(Chrom::MT) && named_record(g, loc, lift).is_none() && file_position(g, loc, lift).is_some_and(|(_, p)| g.mt.unsure_at(p))
 }
 
 /// A GRCh38 position (CPIC's) on `build`: on GRCh37 with the chain (`to37`), except on the
 /// mitochondria, which is not moved with a chain (`dna_core::mt`): the chain's GRCh37 side
-/// is hg19's `chrM`, the Yoruba sequence, while files on GRCh37 number it on the rCRS, as
-/// CPIC. With the chain, MT-RNR1 m.951G>A was read at 953 of a file on GRCh37, whose
-/// reference base is the complement of the variant (`docs/aciertos-salud.md`, fault 12). A
-/// file on GRCh36 numbers it on the Yoruba sequence: there it is moved (`mt::between`).
+/// is hg19's `chrM`, the Yoruba sequence, while GRCh37 numbers it on the rCRS, as CPIC. With
+/// the chain, MT-RNR1 m.951G>A was read at 953 of a file on GRCh37, whose reference base is
+/// the complement of the variant (`docs/aciertos-salud.md`, fault 12). For the positions of a
+/// file, `file_position`, which takes the file's own numbering.
 fn on_build(chrom: Chrom, pos: u32, build: Build, to37: Option<&dna_db::liftover::Liftover>) -> Option<(Chrom, u32)> {
     match build {
         Build::GRCh38 => Some((chrom, pos)),
@@ -320,14 +346,7 @@ fn on_build(chrom: Chrom, pos: u32, build: Build, to37: Option<&dna_db::liftover
 /// reference base of the file's build (`Location::reference_here`); when that base is not
 /// known, the position is not read.
 pub(crate) fn read_location_full(g: &Genome, loc: &Location, lift: Lifts, alts: &HashSet<u8>) -> Option<(Vec<u8>, bool, bool)> {
-    // The record named by the rsid, only where it is the location (moved to GRCh38): a chip can
-    // give a gene's rsid to a probe somewhere else (Health's rule, `named_line_is_here`).
-    let by_rsid = loc
-        .rsid
-        .as_deref()
-        .and_then(dna_core::parse_rsid)
-        .and_then(|rs| g.by_rsid(rs))
-        .filter(|v| loc.chrom.is_some_and(|c| crate::findings::named_line_is_here(g, v, c, loc.pos, Build::GRCh38, lift.to38)));
+    let by_rsid = named_record(g, loc, lift);
     let at = file_position(g, loc, lift);
     // The record named by the rsid; otherwise every record at the position (a VCF may list
     // one per alternative allele): of those whose alleles fit, the first with a variant.
@@ -501,6 +520,8 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
         let mut reads: HashMap<i64, Vec<u8>> = HashMap::new();
         let mut assumed = 0u32;
         let mut imputed = false;
+        // Some position of the mitochondria read on a numbering that is not sure.
+        let mut mt_numbering = false;
         // Reference base of each location and its value in the gene's reference allele.
         let mut ref_base: HashMap<i64, u8> = HashMap::new();
         let reference_values: HashMap<i64, String> = i(reference_def, "id").and_then(|d| variants_of.get(&d)).into_iter().flatten().map(|(l, va)| (*l, va.clone())).collect();
@@ -533,6 +554,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
                 reads.insert(*lid, b);
                 assumed += u32::from(absent);
                 imputed |= deduced;
+                mt_numbering |= mt_unsure(g, &loc, lifts);
             }
         }
         let positions_total = loc_ids.len() as u32;
@@ -697,7 +719,10 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
         if imputed {
             notes.push(CallNote::Imputed);
         }
-        if phenotype.is_none() || phenotype.as_deref() == Some("Indeterminate") || imputed {
+        if mt_numbering {
+            notes.push(CallNote::MtNumbering);
+        }
+        if phenotype.is_none() || phenotype.as_deref() == Some("Indeterminate") || imputed || mt_numbering {
             reading = Reliability::Poor;
         }
         calls.push(GeneCall {
@@ -1211,10 +1236,114 @@ chrM\t1555\trs267606617\tA\tG\t50\tPASS\t.\tGT\t1\n";
         // Without the chain installed, the same.
         assert_eq!(read_location_full(&g, &m951, Lifts::default(), &a951), Some((vec![b'G', b'G'], false, false)));
         // Build 36: the same file on the Yoruba numbering (663 at 665, 951 at 953).
-        let mut g36 = genome("i701\tMT\t665\tG\ni702\tMT\t667\tC\ni703\tMT\t953\tG\ni704\tMT\t955\tT\n");
-        g36.build = Build::GRCh36;
+        let text = "# This data file generated by 23andMe\n# We are using reference human assembly build 36\ni701\tMT\t665\tG\ni702\tMT\t667\tC\ni703\tMT\t953\tG\ni704\tMT\t955\tT\n";
+        let g36 = Genome::from_parsed(read_text(Cursor::new(text.as_bytes().to_vec())).unwrap());
+        assert_eq!(g36.build, Build::GRCh36);
         assert_eq!(read_location_full(&g36, &m951, lifts, &a951), Some((vec![b'G', b'G'], false, false)));
         assert_eq!(read_location_full(&g36, &m663, lifts, &a663), Some((vec![b'G', b'G'], false, false)));
+    }
+
+    /// A file on GRCh37 aligned to UCSC's hg19, whose `chrM` is the Yoruba sequence (16,571
+    /// bases): a VCF that says so in its header, and a BAM (`@SQ chrM LN:16571`, its reads on
+    /// the Yoruba numbering). m.951 and m.663 are read at 953 and 665 (HG01565: the rCRS at 951,
+    /// m.663A>G). The same records on GRCh37's own `MT` (16,569 bases, the rCRS) are read where
+    /// they are.
+    #[test]
+    fn hg19_chrm_on_grch37_is_moved_to_the_rcrs() {
+        let m951 = Location { rsid: None, chrom: Some(Chrom::MT), pos: 951, reference: Some(b'G'), reference_here: None };
+        let m663 = Location { rsid: None, chrom: Some(Chrom::MT), pos: 663, reference: Some(b'A'), reference_here: None };
+        let (a951, a663) = (HashSet::from([b'A']), HashSet::from([b'G']));
+        let vcf = |contig: &str, name: &str, at663: u32, at951: u32| {
+            // The rCRS around: 665 is C and 953 T on the rCRS, A and G on the Yoruba numbering.
+            let t = format!(
+                "##fileformat=VCFv4.2\n##reference=GRCh37\n{contig}#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS\n\
+{name}\t{at663}\t.\tA\tG\t50\tPASS\t.\tGT\t1\n{name}\t{at951}\t.\tG\tA\t50\tPASS\t.\tGT\t0\n"
+            );
+            Genome::from_parsed(read_text(Cursor::new(t.into_bytes())).unwrap())
+        };
+        let hg19 = vcf("##contig=<ID=chrM,length=16571>\n", "chrM", 665, 953);
+        assert_eq!((hg19.build, hg19.mt.numbering, hg19.mt.doubtful), (Build::GRCh37, Some(dna_core::mt::Numbering::Yoruba), false));
+        assert_eq!(read_location_full(&hg19, &m951, Lifts::default(), &a951), Some((vec![b'G', b'G'], false, false)));
+        assert_eq!(read_location_full(&hg19, &m663, Lifts::default(), &a663), Some((vec![b'G', b'G'], false, false)));
+        let b37 = vcf("##contig=<ID=MT,length=16569>\n", "MT", 663, 951);
+        assert_eq!((b37.mt.numbering, b37.mt.doubtful), (Some(dna_core::mt::Numbering::Rcrs), false));
+        assert_eq!(read_location_full(&b37, &m951, Lifts::default(), &a951), Some((vec![b'G', b'G'], false, false)));
+        assert_eq!(read_location_full(&b37, &m663, Lifts::default(), &a663), Some((vec![b'G', b'G'], false, false)));
+        // The hg19 records read as if they were the rCRS (what happened before): 951 and 663 are
+        // not in the file, and the program does not take 953 or 665 for them.
+        let as_b37 = vcf("##contig=<ID=MT,length=16569>\n", "MT", 665, 953);
+        assert_eq!(read_location_full(&as_b37, &m951, Lifts::default(), &a951), None);
+        // A BAM in GRCh37 with hg19's `chrM`: what `dna_seq::read_alignment` builds (the bases
+        // read on the Yoruba numbering, the length of `@SQ`).
+        let mt = |pos: u32, a: Allele| dna_core::Variant { chrom: Chrom::MT, pos, rsid: None, reference: None, genotype: Genotype::Haploid(a), imputed: None };
+        let mut bam = Genome::from_variants(dna_core::Format::Bam, Build::GRCh37, dna_core::Sex::Unknown, vec![mt(665, Allele::G), mt(953, Allele::G)]);
+        bam.set_mt_contig(dna_core::mt::Clues { length: Some(16_571), name: Some("chrM".into()) });
+        assert_eq!((bam.mt.numbering, bam.mt.doubtful), (Some(dna_core::mt::Numbering::Yoruba), false));
+        assert_eq!(read_location_full(&bam, &m951, Lifts::default(), &a951), Some((vec![b'G', b'G'], false, false)));
+        assert_eq!(read_location_full(&bam, &m663, Lifts::default(), &a663), Some((vec![b'G', b'G'], false, false)));
+    }
+
+    /// A CPIC store with MT-RNR1 only (m.951G>A and m.663A>G), every allele Definitive.
+    fn mt_store() -> (tempfile::TempDir, Store) {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path().join("data")).unwrap();
+        let sl = json!([{"id": 1, "dbsnpid": null, "chromosomelocation": "m.951G>A", "position": 951}, {"id": 2, "dbsnpid": null, "chromosomelocation": "m.663A>G", "position": 663}]);
+        let d = json!([
+            {"id": 1, "genesymbol": "MT-RNR1", "name": "Reference", "matchesreferencesequence": true, "structuralvariation": false},
+            {"id": 2, "genesymbol": "MT-RNR1", "name": "m.951G>A", "matchesreferencesequence": false, "structuralvariation": false},
+            {"id": 3, "genesymbol": "MT-RNR1", "name": "m.663A>G", "matchesreferencesequence": false, "structuralvariation": false}
+        ]);
+        let alv = json!([
+            {"alleledefinitionid": 1, "locationid": 1, "variantallele": "G"}, {"alleledefinitionid": 1, "locationid": 2, "variantallele": "A"},
+            {"alleledefinitionid": 2, "locationid": 1, "variantallele": "A"}, {"alleledefinitionid": 3, "locationid": 2, "variantallele": "G"}
+        ]);
+        let al = json!([
+            {"definitionid": 1, "genesymbol": "MT-RNR1", "name": "Reference", "clinicalfunctionalstatus": "Normal risk", "strength": "Definitive"},
+            {"definitionid": 2, "genesymbol": "MT-RNR1", "name": "m.951G>A", "clinicalfunctionalstatus": "Increased risk", "strength": "Definitive"},
+            {"definitionid": 3, "genesymbol": "MT-RNR1", "name": "m.663A>G", "clinicalfunctionalstatus": "Increased risk", "strength": "Definitive"}
+        ]);
+        let gene = json!([{"symbol": "MT-RNR1", "chr": "chrM", "lookupmethod": "PHENOTYPE"}]);
+        let results = json!([{"id": 1, "genesymbol": "MT-RNR1", "result": "Normal risk"}, {"id": 2, "genesymbol": "MT-RNR1", "result": "Increased risk"}, {"id": 3, "genesymbol": "MT-RNR1", "result": "Increased risk"}]);
+        let lookups = json!([{"phenotypeid": 1, "lookupkey": {"Normal risk": 2}}, {"phenotypeid": 2, "lookupkey": {"Normal risk": 1, "Increased risk": 1}}, {"phenotypeid": 3, "lookupkey": {"Increased risk": 2}}]);
+        let recs = json!([{"lookupkey": {"MT-RNR1": "Normal risk"}}]);
+        let tables = [d, alv, sl, al, gene, results, lookups, json!([]), json!([]), recs, json!([])];
+        let mut paths = vec![];
+        for (i, t) in tables.iter().enumerate() {
+            let p = dir.path().join(format!("t{i}.json"));
+            std::fs::write(&p, t.to_string()).unwrap();
+            paths.push(p);
+        }
+        dna_db::import::import(&store, dna_db::catalog::source("cpic").unwrap(), &paths, "test", &mut |_| {}, &|| false).unwrap();
+        (dir, store)
+    }
+
+    /// MT-RNR1 of a file whose numbering of the mitochondria cannot be told for sure (a VCF on
+    /// GRCh37 with UCSC's `chrM` and no length, two records): read on the rCRS (the prudent
+    /// choice, as GRCh37), and the level of CPIC only goes down, with the notice. With the length
+    /// in the header, or a line at 1-302 only, no doubt.
+    #[test]
+    fn unsure_numbering_of_the_mitochondria_lowers_mt_rnr1() {
+        let (_d, store) = mt_store();
+        let vcf = |contig: &str| {
+            let t = format!(
+                "##fileformat=VCFv4.2\n##reference=GRCh37\n{contig}#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS\n\
+chrM\t663\t.\tA\t.\t50\tPASS\t.\tGT\t0\nchrM\t951\t.\tG\t.\t50\tPASS\t.\tGT\t0\n"
+            );
+            Genome::from_parsed(read_text(Cursor::new(t.into_bytes())).unwrap())
+        };
+        let unsure = vcf("");
+        assert!(unsure.mt.doubtful);
+        let r = analyse(&unsure, &store, "en");
+        let c = call(&r, "MT-RNR1");
+        assert_eq!(c.diplotype.as_deref(), Some("Reference/Reference"));
+        assert!(c.notes.contains(&CallNote::MtNumbering));
+        assert_eq!((c.reading, c.reliability, c.source_level), (Reliability::Poor, Some(Reliability::Poor), Some(Reliability::Good)));
+        // The header says the rCRS: Fiable, as CPIC.
+        let sure = vcf("##contig=<ID=chrM,length=16569>\n");
+        let r = analyse(&sure, &store, "en");
+        let c = call(&r, "MT-RNR1");
+        assert!(!c.notes.contains(&CallNote::MtNumbering));
+        assert_eq!((c.diplotype.as_deref(), c.reliability, c.source_level), (Some("Reference/Reference"), Some(Reliability::Good), None));
     }
 
     /// The line named by a location's rsid counts only at the location (Health's rule,

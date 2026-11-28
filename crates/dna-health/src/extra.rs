@@ -136,18 +136,24 @@ pub fn set_clinvar_frequencies(store: &Store, build: Build, rows: Vec<&mut crate
 }
 
 /// Where each called single-base variant of the file sits on `build`: directly when the
-/// file is on that build, or moved to GRCh37 with the UCSC chain of the file's build (the
-/// mitochondria with `dna_core::mt::between`).
+/// file is on that build, or moved to GRCh37 with the UCSC chain of the file's build. The
+/// mitochondria, from the file's own numbering (`Genome::mt_to`: a file on GRCh37 can carry
+/// hg19's `chrM`), and left out where that numbering is not sure.
 pub fn sites_on(g: &Genome, store: &Store, build: Build) -> Vec<(u8, u32, usize)> {
     let called = |i: usize| {
         let v = &g.variants[i];
         v.genotype.is_called() && v.genotype.alleles().iter().all(|a| a.is_single_base())
     };
+    let mt_on = |v: &dna_core::Variant| if g.mt.unsure_at(v.pos) { None } else { g.mt_to(build, v.pos).map(|p| (v.chrom.index(), p)) };
     let mut out: Vec<(u8, u32, usize)> = Vec::new();
     if g.build == build {
         for (i, v) in g.variants.iter().enumerate() {
-            if called(i) {
-                out.push((v.chrom.index(), v.pos, i));
+            if !called(i) {
+                continue;
+            }
+            let at = if v.chrom == Chrom::MT { mt_on(v) } else { Some((v.chrom.index(), v.pos)) };
+            if let Some((c, p)) = at {
+                out.push((c, p, i));
             }
         }
     } else if build == Build::GRCh37 {
@@ -164,7 +170,7 @@ pub fn sites_on(g: &Genome, store: &Store, build: Build) -> Vec<(u8, u32, usize)
                 continue;
             }
             // The mitochondria is not moved with the chain (`dna_core::mt`).
-            let moved = if v.chrom == Chrom::MT { dna_core::mt::between(g.build, build, v.pos).map(|p| (v.chrom.index(), p)) } else { lift.map(v.chrom.index(), v.pos) };
+            let moved = if v.chrom == Chrom::MT { mt_on(v) } else { lift.map(v.chrom.index(), v.pos) };
             if let Some((c, p)) = moved {
                 out.push((c, p, i));
             }

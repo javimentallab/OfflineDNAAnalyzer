@@ -40,6 +40,11 @@ pub struct Genome {
     /// Stretches covered by a structural variant of the file (`Parsed::spans`): never the
     /// reference.
     spans: Arc<Vec<(Chrom, u32, u32)>>,
+    /// How the file numbers its mitochondria (rCRS or the Yoruba sequence of hg18 and UCSC
+    /// hg19 `chrM`), told once from the header, the bases read and the build
+    /// (`dna_core::mt::decide`). Every reading of the mitochondria by position goes through it
+    /// (`mt_from`, `mt_to`).
+    pub mt: crate::mt::MtNumbering,
 }
 
 /// What a position the file does not list means.
@@ -123,7 +128,27 @@ impl Genome {
         } else {
             Listing::VariantsOnly
         };
-        Genome { format, build, sex, variants, by_rsid, report: ReadReport::default(), sparse, listing, blocks: Arc::default(), spans: Arc::default() }
+        let mt = crate::mt::decide(build, &crate::mt::Clues::default(), crate::mt::Vote::of(&variants));
+        Genome { format, build, sex, variants, by_rsid, report: ReadReport::default(), sparse, listing, blocks: Arc::default(), spans: Arc::default(), mt }
+    }
+
+    /// Tell the numbering of the mitochondria again with what the header of the file says of
+    /// its mitochondrial contig (a BAM or CRAM: its `@SQ` length and name).
+    pub fn set_mt_contig(&mut self, clues: crate::mt::Clues) {
+        self.mt = crate::mt::decide(self.build, &clues, crate::mt::Vote::of(&self.variants));
+        self.report.mt_contig = clues;
+    }
+
+    /// A mitochondrial position of a database on `build` (GRCh37 and GRCh38: the rCRS), at
+    /// the file's numbering (`mt`). `None` where the two sequences have no base-to-base pair,
+    /// or when the file's numbering is not known.
+    pub fn mt_from(&self, build: Build, pos: u32) -> Option<u32> {
+        crate::mt::convert(crate::mt::Numbering::of_build(build)?, self.mt.numbering?, pos)
+    }
+
+    /// A mitochondrial position of the file, on the numbering of `build`.
+    pub fn mt_to(&self, build: Build, pos: u32) -> Option<u32> {
+        crate::mt::convert(self.mt.numbering?, crate::mt::Numbering::of_build(build)?, pos)
     }
 
     /// The same genome without the genotypes deduced as the reference. The imputation keeps
@@ -134,6 +159,7 @@ impl Genome {
         let mut g = Genome::from_variants(self.format, self.build, self.sex, variants);
         g.report = self.report.clone();
         g.copy_listing(self);
+        g.mt = self.mt;
         g
     }
 
@@ -245,9 +271,11 @@ impl Genome {
         };
         let blocks = Arc::new(blocks);
         let spans = Arc::new(spans);
-        let mut g = Genome { format, build: Build::Unknown, sex: Sex::Unknown, variants, by_rsid, report, sparse, listing, blocks, spans };
+        let mt = crate::mt::MtNumbering::of_build(Build::Unknown);
+        let mut g = Genome { format, build: Build::Unknown, sex: Sex::Unknown, variants, by_rsid, report, sparse, listing, blocks, spans, mt };
         g.build = g.detect_build();
         g.sex = g.infer_sex();
+        g.mt = crate::mt::decide(g.build, &g.report.mt_contig, crate::mt::Vote::of(&g.variants));
         g
     }
 

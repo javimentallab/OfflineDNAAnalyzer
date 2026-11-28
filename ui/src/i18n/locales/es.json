@@ -346,7 +346,8 @@
     "common_allele": "Frecuente en la población: es poco probable que cause por sí sola una enfermedad grave.",
     "low_penetrance": "Penetrancia baja: muchas personas que la tienen nunca desarrollan la enfermedad.",
     "imputed": "Deducido por imputación, no leído por el test: confírmalo antes de darle ningún peso.",
-    "pseudogene": "Este gen tiene un pseudogén o una copia casi idéntica (GBA1 y GBAP1, SMN1 y SMN2, CYP21A2 y CYP21A1P, PMS2 y PMS2CL…). Con las lecturas cortas de una secuenciación, una variante de la otra copia puede aparecer como de este gen: el resultado puede ser falso. Confírmalo con una prueba hecha para este gen (PCR larga o lecturas largas)."
+    "pseudogene": "Este gen tiene un pseudogén o una copia casi idéntica (GBA1 y GBAP1, SMN1 y SMN2, CYP21A2 y CYP21A1P, PMS2 y PMS2CL…). Con las lecturas cortas de una secuenciación, una variante de la otra copia puede aparecer como de este gen: el resultado puede ser falso. Confírmalo con una prueba hecha para este gen (PCR larga o lecturas largas).",
+    "mt_numbering": "Leído en la mitocondria por su posición, y no se puede saber con seguridad si tu fichero la numera como la rCRS o como la secuencia del chrM de hg19, dos bases corrida: el resultado puede ser de otra posición."
   },
   "error": {
     "read": "No se ha podido leer el fichero.",
@@ -1983,6 +1984,7 @@
     "experimental": "El HLA tipado con las lecturas es experimental y siempre poco fiable: confirma cualquier alelo de riesgo con una prueba clínica de tipado HLA antes de decidir nada sobre un fármaco.",
     "absent_as_reference": "Tu fichero trae lo que difiere en un genoma entero: las posiciones de este gen que no trae se han tomado por la referencia.",
     "variants_only": "Tu fichero solo trae las variantes y nada dice que sea un genoma entero: las posiciones de este gen que no trae no se han probado.",
+    "mt_numbering": "Este gen está en la mitocondria, y no se puede saber con seguridad si tu fichero la numera como la rCRS o como la secuencia del chrM de hg19, dos bases corrida: el resultado es poco fiable.",
     "repeat_not_read": "CPIC define uno de los alelos encontrados con una repetición que puede estar o no (NUDT15 *3, que ahora incluye el *2). Tu fichero no lee repeticiones, así que el alelo se ha reconocido por sus otras variantes. Los alelos que solo se definen por la repetición (NUDT15 *6 y *9) no se ven."
   },
   "cpic_pheno": {

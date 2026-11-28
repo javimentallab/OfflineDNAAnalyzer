@@ -350,7 +350,10 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HaploReport, Hap
     }
     coverage.mt_calls = read_calls.len() as u32;
     let mt_tree = mt::MtTree::load(&conn)?;
-    let (mut mt_calls, yoruba) = mt_tree.renumber(read_calls);
+    // On the rCRS, from the file's own numbering: told once for every section, from the header
+    // and the bases read (`Genome::mt`, `dna_core::mt::decide`).
+    let yoruba = g.mt.numbering == Some(dna_core::mt::Numbering::Yoruba);
+    let mut mt_calls = if yoruba { read_calls.into_iter().filter_map(|(p, b)| mt::yoruba_to_rcrs(p).map(|r| (r, b))).collect() } else { read_calls };
     coverage.mt_yoruba = yoruba;
     // A VCF that lists only the differences of a whole genome (or a gVCF): where it has
     // mitochondrial records, a position of the tree it does not list reads as the rCRS. Not a

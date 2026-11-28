@@ -90,6 +90,10 @@ pub enum Reason {
     /// Read by sequencing in a gene with a nearly identical pseudogene or copy
     /// (`PSEUDOGENE_GENES`): short reads of the other copy may be taken for this one.
     Pseudogene,
+    /// Read by its position on the mitochondria, and nothing tells for sure whether the file
+    /// numbers it on the rCRS or on the Yoruba sequence of UCSC hg19's `chrM`, two bases apart
+    /// (`dna_core::mt::decide`).
+    MtNumbering,
 }
 
 /// Genes with a pseudogene or a copy so alike that short sequencing reads cannot always tell
@@ -308,7 +312,10 @@ const MT_SHIFT: u32 = 2;
 /// None can be shown to be ClinVar's variant from the file and the installed databases.
 pub fn file_lines<'a>(g: &'a Genome, chrom: Chrom, pos: u32, rsid: Option<i64>, db_build: Build, to_db: Option<&ToDbBuild>) -> Vec<&'a Variant> {
     let same_build = g.build == db_build;
-    if same_build {
+    // The mitochondria at the file's own numbering (`Genome::mt`): a file on GRCh37 can carry
+    // hg19's `chrM` (the Yoruba sequence), two bases away from ClinVar's rCRS.
+    let here = if chrom == Chrom::MT { g.mt_from(db_build, pos) } else { Some(pos) };
+    if same_build && let Some(pos) = here {
         let at = g.at(chrom, pos);
         if !at.is_empty() {
             return at.iter().collect();
@@ -514,6 +521,11 @@ pub fn match_rows(
         if v.imputed.is_some() {
             reasons.push(Reason::Imputed);
         }
+        // Read by its position on the mitochondria, on a numbering that is not sure (a line
+        // named by the variant's rsid is not in doubt).
+        if v.chrom == Chrom::MT && g.mt.unsure_at(v.pos) && (row.rsid.is_none() || v.rsid.map(i64::from) != row.rsid) {
+            reasons.push(Reason::MtNumbering);
+        }
         // Sequencing in a gene with a pseudogene: the variant may belong to the other copy.
         // A chip reads with probes, not short reads; its own problems are `ChipRare`.
         if !chip && has_pseudogene(&genes) {
@@ -528,7 +540,7 @@ pub fn match_rows(
         } else {
             Reliability::Good
         };
-        let read = if reasons.iter().any(|r| matches!(r, Reason::ChipRare | Reason::ChipIndel | Reason::Imputed | Reason::Pseudogene)) {
+        let read = if reasons.iter().any(|r| matches!(r, Reason::ChipRare | Reason::ChipIndel | Reason::Imputed | Reason::Pseudogene | Reason::MtNumbering)) {
             Reliability::Poor
         } else if reasons.iter().any(|r| matches!(r, Reason::StrandFlipped))
             || (chip && category.is_disease() && row.af.is_none_or(|f| f < 0.001))

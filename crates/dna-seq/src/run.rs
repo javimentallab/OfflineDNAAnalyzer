@@ -197,7 +197,8 @@ pub fn genotype(
     let build = file.build();
     let mut sites = sites.clone();
     // The whole mitochondria, numbered as in the file (rCRS, or the old Yoruba sequence of
-    // hg19 `chrM`, which the Haplogroups section renumbers).
+    // hg19 `chrM`, which `Genome::mt` tells from the header and the bases read, for every
+    // section).
     if let Some((_, mt)) = file.contig(Chrom::MT) {
         let rcrs_numbering = mt.length as usize == rcrs::RCRS_LEN;
         if !rcrs_numbering {

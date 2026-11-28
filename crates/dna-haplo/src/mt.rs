@@ -27,7 +27,9 @@ pub struct MtTree {
 }
 
 /// The Yoruba numbering of old files on the rCRS (moved to `dna_core::mt`, where the other
-/// sections find it too).
+/// sections find it too). Which numbering a file uses is told there too, once for every
+/// section (`Genome::mt`, `dna_core::mt::decide`, with the bases read: the same idea this
+/// section used with the tree, now on the whole rCRS).
 pub use dna_core::mt::yoruba_to_rcrs;
 
 /// A position mutated in more branches than this is "recurrent" and weighs half.
@@ -122,30 +124,6 @@ impl MtTree {
             }
         }
         turned
-    }
-
-    /// Share of the calls at positions of the tree whose allele the tree knows there: near 1
-    /// with the right numbering, about one half with the wrong one.
-    pub fn agreement(&self, calls: &HashMap<u32, u8>) -> f64 {
-        let (mut n, mut ok) = (0u32, 0u32);
-        for (p, b) in calls {
-            if let Some(&set) = self.known.get(p) {
-                n += 1;
-                ok += (set & (1 << *b) != 0) as u32;
-            }
-        }
-        if n == 0 { 0.0 } else { ok as f64 / n as f64 }
-    }
-
-    /// The calls on the rCRS numbering, and whether they came on the Yoruba one (decided by
-    /// which numbering agrees better with the tree, so mislabelled files are caught too).
-    pub fn renumber(&self, calls: HashMap<u32, u8>) -> (HashMap<u32, u8>, bool) {
-        let yoruba: HashMap<u32, u8> = calls.iter().filter_map(|(&p, &b)| yoruba_to_rcrs(p).map(|r| (r, b))).collect();
-        if self.agreement(&yoruba) > self.agreement(&calls) + 0.1 {
-            (yoruba, true)
-        } else {
-            (calls, false)
-        }
     }
 
     /// Score of every branch (see the module notes), in points (2 per ordinary marker).

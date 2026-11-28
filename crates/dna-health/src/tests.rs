@@ -92,6 +92,28 @@ fn pseudogene_lowers_sequencing() {
     assert!(!f.reasons.contains(&Reason::Pseudogene));
 }
 
+/// The mitochondria of a VCF on GRCh37 aligned to UCSC's hg19 (`chrM`, 16,571 bases, the Yoruba
+/// sequence): ClinVar's m.3243A>G (rCRS) is read at 3244. On GRCh37's own `MT` (16,569), at
+/// 3243. With UCSC's name and no length (and too few records to tell), read at 3243 too but
+/// Poco fiable, with the reason and ClinVar's level shown.
+#[test]
+fn hg19_chrm_and_unsure_numbering_in_health() {
+    let cv = "MT\t3243\t9643\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=reviewed_by_expert_panel;CLNDN=MELAS;GENEINFO=MT-TL1:4567;RS=199474657\n";
+    let (_d, store) = store_with(cv, CG);
+    let vcf = |contig: &str, name: &str, pos: u32| {
+        genome(&format!("##fileformat=VCFv4.2\n##reference=GRCh37\n{contig}#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS1\n{name}\t{pos}\t.\tA\tG\t50\tPASS\t.\tGT\t1\n"))
+    };
+    let find = |g: &Genome| crate::analyse(g, &store, "en").unwrap().findings.into_iter().find(|f| f.pos == 3243);
+    let hg19 = find(&vcf("##contig=<ID=chrM,length=16571>\n", "chrM", 3244)).expect("read at 3244 of hg19's chrM");
+    assert_eq!((hg19.reliability, hg19.source_level), (Reliability::Good, None));
+    assert!(find(&vcf("##contig=<ID=chrM,length=16571>\n", "chrM", 3243)).is_none());
+    let b37 = find(&vcf("##contig=<ID=MT,length=16569>\n", "MT", 3243)).unwrap();
+    assert_eq!((b37.reliability, b37.source_level), (Reliability::Good, None));
+    let unsure = find(&vcf("", "chrM", 3243)).unwrap();
+    assert!(unsure.reasons.contains(&Reason::MtNumbering));
+    assert_eq!((unsure.reliability, unsure.source_level), (Reliability::Poor, Some(Reliability::Good)));
+}
+
 #[test]
 fn other_build_matches_by_rsid() {
     let (_d, store) = store_with(CV, CG);

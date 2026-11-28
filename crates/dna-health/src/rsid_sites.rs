@@ -10,9 +10,16 @@ use dna_db::Store;
 use rusqlite::Connection;
 
 /// `Default`: by rsid only.
-#[derive(Default)]
 pub struct RsidSites {
     conn: Option<Connection>,
+    /// The build of that ClinVar.
+    build: Build,
+}
+
+impl Default for RsidSites {
+    fn default() -> RsidSites {
+        RsidSites { conn: None, build: Build::Unknown }
+    }
 }
 
 impl RsidSites {
@@ -22,9 +29,9 @@ impl RsidSites {
         let id = match build {
             Build::GRCh37 => "clinvar_grch37",
             Build::GRCh38 => "clinvar_grch38",
-            _ => return RsidSites { conn: None },
+            _ => return RsidSites::default(),
         };
-        RsidSites { conn: store.open(id).ok().flatten() }
+        RsidSites { conn: store.open(id).ok().flatten(), build }
     }
 
     /// The line of the file for `rsid`: by its rsid (called or not, as `Genome::by_rsid`),
@@ -44,6 +51,9 @@ impl RsidSites {
                 25 => Some(Chrom::MT),
                 _ => None,
             }?;
+            // The mitochondria at the file's own numbering (`Genome::mt`), and not where that
+            // numbering is not sure.
+            let p = if chrom == Chrom::MT { g.mt_from(self.build, p).filter(|&q| !g.mt.unsure_at(q))? } else { p };
             g.at(chrom, p).iter().find(|v| v.rsid.is_none() && v.genotype.is_called())
         })
     }
