@@ -113,10 +113,24 @@ pub fn store_view() -> Option<Store> {
         return None;
     }
     let own = manifest.get("folders").and_then(|f| f.as_object()).cloned().unwrap_or_default();
+    let mut bases = bases;
     let mut folders = BTreeMap::new();
     for id in bases.keys() {
         let dir = own.get(id).and_then(|v| v.as_str()).map(PathBuf::from).unwrap_or_else(|| real.join("bases"));
         folders.insert(id.clone(), serde_json::Value::String(dir.display().to_string()));
+    }
+    // Bases importadas aparte para el banco (p. ej. una base cuyo importador cambió de esquema
+    // y que la carpeta real aún no ha vuelto a importar): `bases-propias/` del banco, con su
+    // propio manifiesto (lo escribe `dna-db --example fetch_bases <banco>/bases-propias <id>`).
+    // Mandan sobre las de la carpeta real, que no se toca.
+    let extra = bench_dir().join("bases-propias");
+    if let Some(m) = std::fs::read(extra.join("manifest.json")).ok().and_then(|b| serde_json::from_slice::<serde_json::Value>(&b).ok()) {
+        let extra_folders = m.get("folders").and_then(|f| f.as_object()).cloned().unwrap_or_default();
+        for (id, info) in m.get("bases").and_then(|b| b.as_object()).cloned().unwrap_or_default() {
+            let dir = extra_folders.get(&id).and_then(|v| v.as_str()).map(PathBuf::from).unwrap_or_else(|| extra.join("bases"));
+            folders.insert(id.clone(), serde_json::Value::String(dir.display().to_string()));
+            bases.insert(id, info);
+        }
     }
     let view = bench_dir().join("store-view");
     std::fs::create_dir_all(&view).ok()?;
