@@ -41,6 +41,16 @@ venían del mismo error (VHL rs5030814 en las 15 personas y CYP21A2 rs9378252 en
 habían tomado por el pseudogén mal alineado. Las cifras de abajo son ya las de ab12883; lo de antes, en «Cambios frente a la medida
 anterior».
 
+**Arreglos del 28-nov por la tarde** (rama `worktree-agent-a38e70977ed57610b`): la regla del fallo 9 llevada a las pruebas clásicas,
+el ABO y Fármacos (4d79cb5), la mitocondria del 23andMe de build 36 pasada a la rCRS en el banco (3f25d12), `trio` y `pairs` con
+`--fresh` sin borrar los casos de otras listas (aa1bf3f) y la lista de las filas de ClinVar con el rsid en otra posición de los chips
+reales, de la que no se recupera ninguna (e7f5b52; «Fallos encontrados», 11). Vuelto a medir lo que cambia, **medido el 28-nov sobre
+e7f5b52** (el programa es el de 4d79cb5: e7f5b52 solo añade `accuracy rsid-elsewhere` y un comentario): ficheros del banco escritos
+otra vez (`prepare`), genomas del PGP en las posiciones del chip, Salud, Fármacos y Rasgos del PGP (chip y genoma), de GIAB como de chip,
+de GeT-RM con chip y de los formatos, y Rasgos de los 120 chips del PGP. Todo igual salvo la mitocondria: 2 hallazgos más del genoma
+del PGP que el chip también da (1.2), 40 genotipos distintos menos (1.4) y, en los formatos, un MT-RNR1 m.951G>A falso en los ficheros
+del banco en GRCh37 (Formatos y «Fallos encontrados», 12, sin arreglar). Lo de antes, en `accuracy/antes-arreglo-rsid/`.
+
 ## Resumen: cuando sale Fiable, acierta…
 
 - **Salud** (15 personas del PGP con chip de 23andMe v3 y genoma completo; 1.270 hallazgos del chip, medido el 28-nov sobre ab12883;
@@ -56,7 +66,7 @@ anterior».
     otros 3 no están en sus posiciones) y **no da ninguno falso** (183 de 183 reales; en la primera medida del 28-nov, GBA1 L444P falso
     Fiable en HG001 y HG002, fallos 9 y 10);
   - genotipos chip frente a genoma: distintos en el **0,059 %** de 14 millones de posiciones leídas por los dos (sin las llamadas de
-    calidad baja del genoma, VQLOW; con ellas, 0,064 %);
+    calidad baja del genoma, VQLOW; con ellas, 0,064 %); 28-nov sobre e7f5b52, con la mitocondria en su sitio: 8.241 de 13.956.430;
   - pruebas clásicas (APOE, F5 Leiden, HFE, SERPINA1, G6PD, BCHE, lactasa, HLA-DQ, ABO): **iguales en el chip y en el genoma siempre**;
   - con el VCF entero de GIAB (solo trae variantes): se leen 13 de 15 pruebas (antes del 26-nov, 3) y salen como con el chip en las 11
     que lee también el chip del banco (en la primera medida del 28-nov, 9: faltaban F2 G20210A y SERPINA1 Z, fallo 10); las dos de G6PD
@@ -91,12 +101,14 @@ anterior».
   - desde el 26-nov por la noche, las tarjetas de ojos y pelo enseñan estas cifras aparte, como «Aciertos medidos» (sacadas de
     `traits_pgp.jsonl` con `tools/accuracy/aciertos_medidos.py`); el nivel sigue siendo el del modelo.
 - **Formatos**: dan lo mismo (AncestryDNA, MyHeritage, LivingDNA, VCF GRCh37 y GRCh38, iguales al 100 %; FamilyTreeDNA pierde los hallazgos
-  de la mitocondria, que no trae).
+  de la mitocondria, que no trae). 28-nov sobre e7f5b52: Fármacos da un MT-RNR1 m.951G>A falso, Poco fiable, en las 12 personas con
+  los ficheros en GRCh37 (23andMe, AncestryDNA, MyHeritage, LivingDNA y VCF GRCh37), y no con el VCF GRCh38 («Fallos encontrados», 12).
 - Encontrado: CYP2C19\*2 y otros alelos definidos con códigos IUPAC no se llamaban nunca; NUDT15\*3 tampoco; con un VCF que solo trae
   variantes, Fármacos y las pruebas clásicas casi no leían nada; Salud no avisaba de los genes con pseudogén; y un fallo de la herramienta
   de medida (tramos de tabix cortos). Todo eso, arreglado el 26-nov. El 28-nov: Salud tomaba la línea del rsid de ClinVar aunque
   estuviera en otra posición (GBA1 L444P falso y Fiable, y dos falsos más del chip real) y el banco había perdido posiciones del chip;
-  arreglado el mismo día. Los niveles de los ojos y del pelo se quedan como
+  arreglado el mismo día, y por la tarde la misma regla en las pruebas clásicas, el ABO y Fármacos. Sin arreglar: con un fichero en
+  GRCh37, Fármacos lee MT-RNR1 en la numeración Yoruba y no en la rCRS (fallo 12). Los niveles de los ojos y del pelo se quedan como
   los da el modelo, con los aciertos medidos aparte en cada tarjeta (ver «Fallos encontrados», 5 y 6).
 
 ## Cómo se ha medido
@@ -139,8 +151,8 @@ nivel cuando la fuente no clasifica).
 
 ### 1.1 Lo que da el chip: ¿es real? (PGP, 15 personas)
 
-Medido el 28-nov sobre ab12883, con el fallo 9 arreglado. Unos 85 hallazgos por persona (Fiable 10 en total, Con dudas 137, Poco
-fiable 1.123). Frente al 26-nov (y a la primera medida del 28-nov, igual) se van 19 hallazgos, todos falsos o sin cubrir, que el chip
+Medido el 28-nov sobre ab12883, con el fallo 9 arreglado, y otra vez sobre e7f5b52: igual, hallazgo a hallazgo. Unos 85 hallazgos
+por persona (Fiable 10 en total, Con dudas 137, Poco fiable 1.123). Frente al 26-nov (y a la primera medida del 28-nov, igual) se van 19 hallazgos, todos falsos o sin cubrir, que el chip
 daba por el rsid de otra posición: VHL rs5030814 en las 15 personas y CYP21A2 rs9378252 en 4 (abajo y «Fallos encontrados», 9).
 
 | Categoría | Fiable | Con dudas | Poco fiable | Todos |
@@ -182,8 +194,8 @@ pseudogén CYP21A1P. También era el fallo 9.
 
 ### 1.2 Lo que da el genoma: ¿lo ve el chip?
 
-**PGP** (hallazgos que da el genoma en las posiciones del chip de la persona; nivel del genoma; medido el 28-nov sobre ab12883, con
-el genoma sin las llamadas VQLOW y el fallo 9 arreglado):
+**PGP** (hallazgos que da el genoma en las posiciones del chip de la persona; nivel del genoma; medido el 28-nov sobre e7f5b52, con
+el genoma sin las llamadas VQLOW, el fallo 9 arreglado y la mitocondria en la rCRS):
 
 | Categoría | Nivel | Del genoma | También en el chip | El chip no la lee | El chip lee la referencia |
 |---|---|---|---|---|---|
@@ -192,7 +204,11 @@ el genoma sin las llamadas VQLOW y el fallo 9 arreglado):
 | Enfermedad | Poco fiable | 1 | 0 | 0 | 1 |
 | Todos | Fiable | 11 | 10 | 1 | 0 |
 | Todos | Con dudas | 139 | 133 | 4 | 2 |
-| Todos | Poco fiable | 1.123 | 1.101 | 21 | 1 |
+| Todos | Poco fiable | 1.125 (antes 1.123) | 1.103 (antes 1.101) | 21 | 1 |
+
+Los 2 de más (28-nov sobre e7f5b52) son MT 16223 C>T, «otros» Poco fiables, en hu1F73AB y hu868880: el chip ya los daba; el genoma
+leído en las líneas del chip no, porque el 23andMe de build 36 numera la mitocondria sobre la secuencia Yoruba y el banco la tomaba por
+la rCRS (el genoma se leía en otra posición, a una o dos bases). Arreglado en el banco (3f25d12).
 
 Los 4 hallazgos de enfermedad que el chip no da: MUTYH rs34612342 (el chip no lo lee), CBS rs5742905 en dos personas (el chip lee la
 referencia; la región tiene la duplicación 844ins68, donde el genoma también puede fallar) y VWF rs2363337 (gen con pseudogén). Ninguno
@@ -219,7 +235,8 @@ posición de PLG ni la buena de L444P (fallo 10) y daba **2 falsos Fiables**, GB
 ### 1.3 Pruebas clásicas
 
 Medido el 28-nov sobre main 5876ce5 (cambia solo HLA-DQ2.5: el genoma sin las llamadas VQLOW deja de leerla en una persona) y sobre
-ab12883, con los fallos 9 y 10 arreglados: igual en el PGP; en GIAB, ver abajo.
+ab12883, con los fallos 9 y 10 arreglados: igual en el PGP; en GIAB, ver abajo. Otra vez sobre e7f5b52, con las pruebas clásicas y el
+ABO buscando el rsid solo en su posición (como Salud): igual en el PGP y en GIAB, prueba a prueba.
 
 | Prueba | PGP: leída en los dos | Igual | Nivel del chip |
 |---|---|---|---|
@@ -245,6 +262,11 @@ como antes, 13.977.976 posiciones y 8.885 distintas, el 0,064 %: 604 de esas dif
 volvieron a escribir con `pgp_wgs_at_chip.py` los ficheros `wgs_at_chip/*.txt` (ya sin las VQLOW) y salen las mismas cifras; lo que da
 pasarlos por el programa está en 1.2, 1.3, 2.2 y 3.2.
 
+28-nov sobre e7f5b52, con la mitocondria del 23andMe de build 36 pasada a la rCRS (`chip-sites` y `pgp_wgs_at_chip.py` otra vez):
+**13.956.430 posiciones leídas por los dos y 8.241 distintas (0,059 %)**; 2.235 con el chip dando un alelo donde el genoma es
+referencia/referencia (de 7.056.776); el genoma no leyó 484.892. Son 181 posiciones leídas más y 40 diferencias menos, todas de la
+mitocondria: antes el genoma se miraba en otra posición, a una o dos bases.
+
 ## 2. Fármacos
 
 ### 2.1 Frente al consenso de GeT-RM
@@ -252,7 +274,8 @@ pasarlos por el programa está en 1.2, 1.3, 2.2 y 3.2.
 Fenotipo igual al de consenso, por gen y nivel (muestras con fenotipo de consenso). **Con el nivel de CPIC** (26-nov por la noche: la
 fuerza de la evidencia de la función de los alelos que CPIC gradúa, bajada por la lectura; un alelo sin grado es neutral; «sin nivel»
 cuando no gradúa ninguno de los dos). Medido el 28-nov sobre ab12883, con los ficheros de GeT-RM escritos otra vez y todas las
-posiciones del chip (fallo 10 arreglado): igual que el 26-nov por la noche, casilla a casilla.
+posiciones del chip (fallo 10 arreglado): igual que el 26-nov por la noche, casilla a casilla. Con el chip, otra vez sobre e7f5b52
+(CPIC, NAT2 y BCHE toman la línea del rsid solo en su posición): igual, caso a caso.
 
 | Gen | Chip: Fiable | Chip: Con dudas | Chip: Poco fiable | Chip: sin nivel | Completo: Con dudas | Completo: Poco fiable | Completo: sin nivel |
 |---|---|---|---|---|---|---|---|
@@ -329,7 +352,7 @@ nomenclatura antigua; NAT2 \*16 por \*5…).
 
 ### 2.2 Chip frente a genoma de la misma persona (PGP)
 
-Medido el 28-nov sobre main 5876ce5 y sobre ab12883 (igual), con el genoma ya sin las llamadas VQLOW: igual que el 26-nov salvo un diplotipo Poco fiable
+Medido el 28-nov sobre main 5876ce5, sobre ab12883 y sobre e7f5b52 (igual), con el genoma ya sin las llamadas VQLOW: igual que el 26-nov salvo un diplotipo Poco fiable
 (hu448C4B, SLCO1B1 \*15/\*20 en el chip y \*15/\*37 en el genoma, con la misma función).
 
 | Nivel del chip | Genes con fenotipo en el genoma | Diplotipo igual | Fenotipo igual | Con el nivel de antes |
@@ -379,6 +402,7 @@ Normal).
   también referencia en las dos posiciones del alelo B (rs8176746 y rs8176747): falla la encuesta, no el programa. Las otras dos no
   tienen genoma.
 - Los 120 ficheros dan los mismos aciertos en build 36 y 37.
+- Vuelto a medir el 28-nov sobre e7f5b52 (el ABO de Rasgos toma la línea del rsid solo en su posición): igual, persona a persona.
 - Los niveles de ojos y pelo no se han cambiado el 26-nov; desde la noche, las tarjetas enseñan esta tabla aparte como «Aciertos
   medidos» (ver «Fallos encontrados», 5 y 6).
 
@@ -386,12 +410,13 @@ Normal).
 
 En las 15 parejas del PGP y las 2 de GIAB, los 17 rasgos con resultado en los dos (ojos, pelo, cafeína, alcohol, oreja, sabor amargo,
 lactasa, ACTN3, EDAR, pelo rizado, calvicie, pecas, piel SLC24A5 y SLC45A2) y los 14 grupos sanguíneos salen **iguales siempre**. Vuelto a
-medir el 26-nov por la tarde y el 28-nov sobre main 5876ce5 y sobre ab12883 (443 resultados del PGP y 55 de GIAB con resultado en los dos): igual; con el VCF entero de HG001 el color de piel ya no sale (ver «Fallos encontrados», 3), y el chip del
+medir el 26-nov por la tarde y el 28-nov sobre main 5876ce5, sobre ab12883 y sobre e7f5b52 (443 resultados del PGP y 55 de GIAB con resultado en los dos): igual; con el VCF entero de HG001 el color de piel ya no sale (ver «Fallos encontrados», 3), y el chip del
 banco tampoco lo da.
 
 ## Formatos de fichero
 
-Los 12 ficheros del banco en cada formato frente a su 23andMe (medido el 28-nov sobre ab12883, con los ficheros escritos otra vez):
+Los 12 ficheros del banco en cada formato frente a su 23andMe (medido el 28-nov sobre e7f5b52, con los ficheros escritos otra vez y la
+mitocondria en la rCRS):
 
 | Formato | Hallazgos de Salud iguales | De más | Con otro nivel | Genes de Fármacos iguales | Rasgos iguales |
 |---|---|---|---|---|---|
@@ -399,8 +424,14 @@ Los 12 ficheros del banco en cada formato frente a su 23andMe (medido el 28-nov 
 | MyHeritage | 100 % | 0 | 0 | 100 % | 100 % |
 | LivingDNA | 100 % | 0 | 0 | 100 % | 100 % |
 | VCF GRCh37 | 100 % | 0 | 0 | 100 % | 100 % |
-| VCF GRCh38 | 100 % | 0 | 0 | 100 % | 100 % |
-| FamilyTreeDNA | 99 % (995/1.003) | 0 | 0 | 100 % | 100 % |
+| VCF GRCh38 | 100 % | 0 | 0 | **95 % (228/240)**; sobre ab12883, 100 % | 100 % |
+| FamilyTreeDNA | 99 % (995/1.003) | 0 | 0 | **95 % (228/240)**; sobre ab12883, 100 % | 100 % |
+
+Los 12 genes de Fármacos que cambian con FamilyTreeDNA y el VCF GRCh38 (28-nov sobre e7f5b52) son MT-RNR1, uno por persona, y el que
+falla es el 23andMe (con AncestryDNA, MyHeritage, LivingDNA y el VCF GRCh37, que dan lo mismo): **m.951G>A en las 12 personas**, Poco
+fiable, cuando la fase 3 de 1000 Genomes da la referencia en 951 en las 12. El VCF GRCh38 da Reference/Reference en 10 y m.663A>G
+(el de los haplogrupos A) en HG01565 y NA18939; FamilyTreeDNA no trae la mitocondria. Es el fallo 12, del programa: antes de 3f25d12 los
+ficheros del banco tenían la mitocondria corrida una o dos bases, MT-RNR1 no salía con ningún formato en GRCh37 y no se veía.
 
 Los 8 que faltan con FamilyTreeDNA son de la mitocondria, que ese formato no trae. Son 1.003 hallazgos, como el 26-nov; en la primera
 medida del 28-nov salían 1.015: **GBA1 L444P en dos copias, falso**, en las 12 personas y los 7 formatos (fallo 9; Fiable en los chips
@@ -522,6 +553,39 @@ Encontrado en la medida del 28-nov y arreglado el mismo día (rama `worktree-age
     `kgfam build` toman las posiciones del chip de `chip_sites_grch37.tsv` (`accuracy bench-chip-sites`: las 911.234 autosómicas del
     23andMe que tiene 1000 Genomes), no de `truth/`.
 
+Encontrado al revisar el arreglo del fallo 9 y al volver a medir, 28-nov por la tarde (rama `worktree-agent-a38e70977ed57610b`):
+
+11. **Filas de ClinVar con el rsid en otra posición de los chips reales** (revisión del fallo 9; no se recupera ninguna). Con
+    a2f64fd la línea de un chip con el rsid de una fila de ClinVar en otra posición ya no vale. `dna-testbench accuracy rsid-elsewhere`
+    hace la lista (cada fichero y fila, la línea, la distancia, el genotipo, si se toma ahora y la base de referencia de GRCh37 en las
+    dos posiciones según 1000 Genomes, gnomAD, CADD y ClinVar) y `tools/accuracy/rsid_elsewhere.py` la junta por sonda y la mira en el
+    genoma de las 15 parejas del PGP (`accuracy/rsid_elsewhere_pgp.tsv` y `rsid_elsewhere_pgp_sondas.tsv`). Con los 120 23andMe reales
+    del PGP (56 de build 36, 64 de build 37), 67.821 filas fichero-fila:
+    - 65.581 son I/D (3.291 filas de ClinVar, casi todas a 1-5 bases) y 297 de la mitocondria (14 filas, a 1-2 bases): **se siguen
+      tomando** (las I/D solo se cuentan);
+    - 171 son letras en una fila de ClinVar que es una I/D o un cambio de varias bases (19 filas, a 1-14 bases, solo en 9 chips v5): la
+      misma variante escrita de otra manera, pero unas letras no dicen nada de ella; antes de a2f64fd daban «alelos que no cuadran» y
+      tampoco contaban;
+    - 1.772 de sondas de una base (26 sondas, 43 filas de ClinVar), y **ninguna se puede recuperar con seguridad**: en 15, a 80-32.734
+      bases (HBA1 en el sitio de HBA2, MSH2 ×3, MLH1 rs63750603, OTC ×5, COL1A1, COL1A2, VWF, CYP21A2 en CYP21A1P), la otra posición
+      tiene la misma base de referencia que la de ClinVar, casi siempre en el mismo gen y a veces con filas de ClinVar propias, todos los
+      chips leen esa base y el genoma de las 15 parejas es referencia en las dos: no se puede saber cuál lee la sonda; en VHL rs5030814 y
+      MLH1 rs63751664 el chip lee la base de la otra posición y el genoma dice otra cosa en la de ClinVar (15 de 15 y 7 de 7); en GLB1
+      rs72555393 la otra posición tiene la base complementaria (leída en la otra hebra sería esa posición); y 8 sondas, de un solo
+      chip cada una, tienen la línea en otro cromosoma.
+    `findings::file_lines` se queda como está (lo dice su comentario). La misma regla llega en 4d79cb5 a las pruebas clásicas, el ABO
+    (Salud, Rasgos y «Tu fichero») y Fármacos (CPIC, NAT2 y BCHE), con `findings::named_line_is_here`: no cambia ninguna cifra medida.
+12. **MT-RNR1 falso con un fichero en GRCh37** (error del programa, en Fármacos; **sin arreglar**). `cpic::file_position` lleva la
+    posición de CPIC (GRCh38, la rCRS) a GRCh37 con la cadena de UCSC (`liftover_grch38`), y en hg19 la mitocondria es la secuencia
+    Yoruba, corrida hasta dos bases; los ficheros en GRCh37 (23andMe de build 37, AncestryDNA, MyHeritage, LivingDNA, VCF) la numeran
+    en la rCRS. Para m.951G>A lee la línea 953: la referencia, T, que en la otra hebra es la A de la variante. Resultado: **m.951G>A en
+    dos copias, Poco fiable, en las 12 personas del banco** (con cinco formatos) y en los 23andMe reales de build 37 del PGP (probados
+    3 de 64; 63 de los 64 tienen esa línea con T); y m.663A>G, que tienen HG01565 y NA18939 (el VCF GRCh38 lo da), no sale con GRCh37.
+    Comprobado cambiando solo la línea MT 953 del 23andMe de HG00096 a C: MT-RNR1 pasa a Reference/Reference. Ya pasaba en main (no
+    viene de estos arreglos); no se veía porque los ficheros del banco tenían la mitocondria corrida (3f25d12). Con un 23andMe de build
+    36 MT-RNR1 no se lee por posición. El arreglo posible, que no se ha hecho: no pasar la mitocondria por la cadena con un fichero en
+    GRCh37 (o pasarla con `dna_haplo::mt` si el fichero numera en la Yoruba, como hace el apartado de Haplogrupos).
+
 ## Niveles normalizados (revisión de los crates, 26-nov por la noche)
 
 Mismo criterio en todos los apartados: el nivel es la clasificación de la base; la lectura del fichero solo lo baja, con `source_level`
@@ -631,6 +695,23 @@ ahora:
 - **Formatos**: 1.015 → 1.003 hallazgos por formato (se va el GBA1 falso de las 12 personas); los «con otro nivel» de los VCF, 12 → 0;
   Fármacos y Rasgos, iguales.
 
+### Tras los arreglos de la tarde del 28-nov (e7f5b52)
+
+Vuelto a medir lo que cambia con 3f25d12 (mitocondria del build 36 en la rCRS, en el banco), aa1bf3f (`--fresh` de `trio` y `pairs`) y
+4d79cb5 (pruebas clásicas, ABO y Fármacos con la regla del fallo 9); lo de antes, en `accuracy/antes-arreglo-rsid/`. Antes → ahora:
+
+- **PGP, chip real (1.1)**: igual, hallazgo a hallazgo (1.270; Fiable 10/10, Con dudas 133/133, Poco fiable 1.103/1.120).
+- **PGP, genoma en las posiciones del chip (1.2)**: Poco fiables 1.123 → 1.125, también en el chip 1.101 → 1.103 (MT 16223 C>T en dos
+  personas, que el genoma leía en otra posición); enfermedad, igual.
+- **Genotipos chip frente a genoma (1.4)**: leídas por los dos 13.956.249 → 13.956.430, distintas 8.281 → 8.241 (0,059 %), genoma sin
+  lectura 485.073 → 484.892: todo en la mitocondria.
+- **Pruebas clásicas y ABO (1.3, 3.1)**: iguales en el PGP (chip y genoma) y en GIAB; ABO frente a la encuesta, 97 de 100, igual
+  persona a persona.
+- **GIAB como de chip (1.2, 2.2, 3.2)**: igual.
+- **Fármacos**: GeT-RM con chip, igual caso a caso; PGP chip frente a genoma, igual.
+- **Formatos**: Salud y Rasgos, iguales; Fármacos con FamilyTreeDNA y el VCF GRCh38 frente al 23andMe, 240/240 → 228/240: con la
+  mitocondria en la rCRS sale el MT-RNR1 m.951G>A falso de los ficheros en GRCh37 (fallo 12).
+
 ## Tiempo y descargas
 
 Unas 2 horas de reloj en el mismo equipo, con varias medidas a la vez; lo que más pesa son las descargas:
@@ -651,6 +732,9 @@ Unas 2 horas de reloj en el mismo equipo, con varias medidas a la vez; lo que m�
 - **28-nov, tras arreglar los fallos 9 y 10** (una tras otra, `CARGO_BUILD_JOBS=2`): 40 min. `bench-chip-sites`, 5 s;
   `giab_chip.py` de los cuatro, 1,5 min; GIAB, 1 min; las 30 del PGP, 6 min; `getrm-files` y GeT-RM con chip, 12 min; formatos, 18 min;
   las tablas, 1 min.
+- **28-nov, tras los arreglos de la tarde** (una tras otra, con un apagado del equipo en medio): `prepare`, 1,5 min; formatos, 18 min;
+  `chip-sites`, 20 s; `pgp_wgs_at_chip.py`, 14 min; las 30 del PGP, 6 min; GIAB, 1 min; GeT-RM con chip, 10 min; Rasgos de los 120
+  chips, 2,5 min; las tablas, 1 min.
 
 ## Cómo repetirlo
 
@@ -711,6 +795,12 @@ HG001 a HG004, `accuracy files` de GIAB con `giab/lista_giab_28nov.tsv` (`HG001.
 Tras los arreglos de los fallos 9 y 10 (ab12883), en el mismo banco (lo de antes, en `accuracy/antes-arreglo-gba1/`; el registro, en
 `accuracy/arreglo-gba1-28nov.log`): `bench-chip-sites`, `giab_chip.py` con HG001 a HG004 y, con `--fresh`, `accuracy files` de GIAB,
 `pairs.tsv`, `wgs_at_chip.tsv`, `getrm_chip.tsv` (`--sections drugs`) y los formatos, `getrm-files` antes de GeT-RM y las tres tablas.
+Tras los arreglos de la tarde (e7f5b52), en el mismo banco (lo de antes, en `accuracy/antes-arreglo-rsid/`; el registro, en
+`accuracy/arreglo-rsid-28nov.log`): `prepare`, con `--fresh` los formatos, `chip-sites` de `pairs.tsv` (`pgp_sites`),
+`pgp_wgs_at_chip.py`, `pairs.tsv`, `wgs_at_chip.tsv`, GIAB, `getrm_chip.tsv` (`--sections drugs`) y `traits.tsv` (`--sections
+traits`), y luego `health_compare.py`, `getrm_compare.py`, `traits_compare.py` y `resumen_salud.py`. La lista del fallo 11:
+`dna-testbench accuracy rsid-elsewhere --list %B%\pgp\traits.tsv --out rsid_elsewhere_pgp` (los 120 chips) y
+`python -I tools/accuracy/rsid_elsewhere.py %B% rsid_elsewhere_pgp`.
 
 Cada `accuracy files` salta los ficheros ya hechos (`--fresh` los rehace); las descargas siguen donde se quedaron. El código está en
 `crates/dna-testbench/src/accuracy/files.rs` y `getrm.rs` y en `tools/accuracy/`.

@@ -10,6 +10,12 @@ antiguas entera (grupos cercanos, pueblos de cada época y personas de 1000 Geno
 Neandertal de 1000 Genomes, Haplogrupos de 1000 Genomes y de la AADR) no usa los ficheros del banco y no se ha repetido. Lo que cambia,
 en «Cambios frente a la medida anterior».
 
+**Arreglo del banco del 28-nov por la tarde** (rama `worktree-agent-a38e70977ed57610b`, 3f25d12): el 23andMe de build 36 del que salen
+las posiciones del chip numera la mitocondria sobre la secuencia Yoruba, no sobre la rCRS, y el banco la tomaba por la rCRS: cada
+posición mitocondrial del chip se leía en otra, a una o dos bases. Vuelto a medir lo que lee la mitocondria, **medido el 28-nov sobre
+e7f5b52**: Haplogrupos de 1000 Genomes y de los 84 ficheros del banco. El mt con chip mejora mucho (exacto 38 → 79 de cada 100 Fiables,
+otra rama 6 → 1); el Y, igual. Lo de antes, en `accuracy/antes-arreglo-rsid/`.
+
 Se mide, no se cambia nada del análisis. Cada persona se aparta de todas las referencias en las que está (si no, el resultado sale
 inflado: la persona se parece a sí misma). Las tablas completas, con los recuentos, se rehacen con el resumen del final («Cómo repetirlo»);
 los resultados crudos (una línea JSON por caso) están en `testdata/public/testbench/accuracy/` (fuera del git).
@@ -35,7 +41,8 @@ los resultados crudos (una línea JSON por caso) están en `testdata/public/test
   Prüfer et al. 2017; África casi cero) y el orden Asia oriental > Europa con el genoma entero; **con un chip ese orden se pierde**
   (en las mismas personas, Europa sube un 14 % de media y Asia oriental baja un 4 %).
 - **Haplogrupos**: Y Fiable con chip **en la línea verdadera siempre** (0 de 252 en otra rama; exacto el 50 %, más general el 37 %); mt
-  Fiable con chip en la línea verdadera **94 de cada 100** (exacto 38, rama vecina equivocada 6); Y antiguo, 95-97 de cada 100.
+  Fiable con chip en la línea verdadera **99 de cada 100** (exacto 79, rama vecina equivocada 1: 3 de 515; medido el 28-nov sobre
+  e7f5b52, con la mitocondria del chip en la rCRS; antes, 94, 38 y 6); Y antiguo, 95-97 de cada 100.
 - **Formatos** (28-nov, con los ficheros del banco escritos otra vez): dan lo mismo (VCF GRCh38: diferencias de centésimas en el
   neandertal y de un punto en la estepa; FamilyTreeDNA: sin Y ni mt).
 - Encontrado y arreglado el 26-nov: Chukotka salía en «Europa del Este» por la tabla de regiones; `analyse_excluding` no apartaba a la
@@ -420,7 +427,8 @@ publicado.
 El apartado compara tu haplogrupo con los de 1000 Genomes y la AADR, pero no los usa para decidirlo: no hace falta apartar a nadie.
 
 **Posiciones.** Y de 1000 Genomes: las del Y del 23andMe que tiene el VCF del Y de la fase 3 (como `prepare`; mediana de 804
-marcadores del árbol leídos) o todo el VCF (mediana de 36.839). mt: las 2.578 del chip (782 del árbol). Y antiguo: sus posiciones del Y
+marcadores del árbol leídos) o todo el VCF (mediana de 36.839). mt: las del chip pasadas a la rCRS (desde el 28-nov por la tarde; 1.875
+del árbol; antes, sin pasarlas, 782). Y antiguo: sus posiciones del Y
 de la AADR (todas, mediana de 11.951) o solo las del chip (mediana de 397).
 
 **Acierto**, en el árbol: **exacto**; **más concreto** (una rama por debajo de la verdad: el programa baja más que la llamada publicada,
@@ -430,8 +438,10 @@ que con YFull suele ser lo esperable, pero no se puede comprobar); **antepasado*
 |---|---|---|---|---|---|---|
 | Y 1000 Genomes, chip | Fiable (todos) | 254 | 50 % | 12 % | 37 % | **0 %** |
 | Y 1000 Genomes, todo el VCF | Fiable (todos) | 52 | 4 % | 96 % | 0 % | **0 %** |
-| mt 1000 Genomes, chip | Fiable | 482 | 38 % | 2 % | 54 % | **6 %** |
-| mt 1000 Genomes, chip | Con dudas | 38 | 11 % | 5 % | 84 % | 0 % |
+| mt 1000 Genomes, chip (28-nov sobre e7f5b52) | Fiable | 515 | **79 %** | 1 % | 19 % | **1 %** (3) |
+| mt 1000 Genomes, chip (28-nov sobre e7f5b52) | Con dudas | 5 | 1 de 5 | 0 | 4 de 5 | 0 |
+| mt 1000 Genomes, chip, antes (mitocondria sin pasar a la rCRS) | Fiable | 482 | 38 % | 2 % | 54 % | 6 % |
+| mt 1000 Genomes, chip, antes (mitocondria sin pasar a la rCRS) | Con dudas | 38 | 11 % | 5 % | 84 % | 0 % |
 | Y antiguo AADR, chip | Fiable | 158 | 16 % | 6 % | 75 % | **3 %** |
 | Y antiguo AADR, chip | Con dudas / Poco fiable | 12 / 5 | 1 de 17 | 0 | 16 de 17 | 0 |
 | Y antiguo AADR, todas sus posiciones | Fiable | 174 | 33 % | 29 % | 33 % | **5 %** |
@@ -439,12 +449,16 @@ que con YFull suele ser lo esperable, pero no se puede comprobar); **antepasado*
 (En el Y de 1000 Genomes, 2 hombres sin rama de YFull para comparar. De los 200 antiguos, 25 tienen un haplogrupo de la AADR que no se
 encuentra en YFull y no cuentan, y 5 no tienen resultado con el chip por leer demasiado pocas posiciones.)
 
-Antepasado correcto, niveles por encima de la verdad: Y chip, 30 de los 95 a 6 o más niveles (por ejemplo, R-L657 y R-Y7 que se quedan en R-M417, 11 hombres); mt chip, 150 de 291 a 1-2 niveles.
+Antepasado correcto, niveles por encima de la verdad: Y chip, 30 de los 95 a 6 o más niveles (por ejemplo, R-L657 y R-Y7 que se quedan en R-M417, 11 hombres); mt chip, 83 de 102 a 1-2 niveles y ninguno a más de 4 (antes, 150 de 291, y 43 a 5 o más).
 
-**Errores del mt** (6 % de los Fiables): una rama hermana o prima elegida con muchos marcadores a favor y casi ninguno en contra en las
-posiciones del chip (D1 → D4j3, M35 → C1d1c1, T2b → T2e1a1a, U3a1a → U4a2a, HV15 → HV4a2a, C7a1 → C7b, C1c3 → C1d1a). Se comprobó que no
-vienen de la corrección de hebra ni de la numeración Yoruba (`dna-testbench accuracy haplo mt-check …`: las mismas llamadas sin darles la
-vuelta dan lo mismo): son marcadores que el chip lee de la rama equivocada (recurrentes) y que le faltan de la buena.
+**Errores del mt.** Con la mitocondria del chip en la rCRS (28-nov sobre e7f5b52) quedan 3 de 515 Fiables en una rama hermana, con 31-36
+marcadores a favor y 0-1 en contra: N9b3 → N9b1 (NA19079, JPT), A2r1 → A2p2 (NA19722, MXL) y R6a2 → R6a1 (HG03491, PJL). Antes eran 30
+(6 %: D1 → D4j3, M35 → C1d1c1, T2b → T2e1a1a, U3a1a → U4a2a, HV15 → HV4a2a, C7a1 → C7b, C1c3 → C1d1a…) y se dijo que no venían de la
+corrección de hebra ni de la numeración Yoruba porque `dna-testbench accuracy haplo mt-check` daba lo mismo sin darles la vuelta. Esa
+comprobación usaba las mismas posiciones del chip, y eran las que estaban mal: el 23andMe de build 36 de donde salen numera la
+mitocondria sobre la secuencia Yoruba y el banco las tomaba por la rCRS (arreglado en 3f25d12: `accuracy haplo` las pasa a la rCRS con
+`prepare::mt_yoruba`). Los 30 errores eran casi todos de eso: con las posiciones bien, 24 salen exactos (T2b4 y C7a1, por ejemplo),
+5 en un antepasado y 1 sigue en otra rama (HG03491); los otros 2 errores de ahora antes salían en un antepasado.
 
 **Errores del Y antiguo.** Con el chip (unas 400 posiciones del Y) casi todo se queda en un antepasado (68 de 134 a 6 o más niveles: la
 letra y poco más). Los 5 de otra rama con el chip y los 8 con todas las posiciones son casi todos Fiables con muchos marcadores a favor
@@ -456,8 +470,9 @@ de la llamada de la AADR y no del apartado; con estos datos no se puede saber.
 
 - **Y**: con un chip, el haplogrupo Fiable está en tu línea verdadera en todos los hombres medidos (0 de 252 en otra rama); la mitad de las
   veces es exactamente el publicado y un tercio se queda más arriba. Con el Y entero (secuenciación) baja más que el estudio.
-- **mt**: con un chip, el Fiable está en tu línea 94 de cada 100 veces, pero solo 38 de cada 100 es la rama exacta (más de la mitad se
-  queda 1-3 niveles por encima); 6 de cada 100 es una rama vecina equivocada.
+- **mt**: con un chip, el Fiable está en tu línea 99 de cada 100 veces y 79 de cada 100 es la rama exacta (casi todo lo demás se queda
+  1-2 niveles por encima); 1 de cada 100 es una rama vecina equivocada (28-nov sobre e7f5b52; antes de pasar la mitocondria del chip a la
+  rCRS, 94, 38 y 6).
 - **Y antiguo** (datos con daño y lecturas sueltas): en la línea verdadera 97 de cada 100 con el chip y 95 con todas las posiciones; con el
   chip, casi siempre solo la parte alta del árbol.
 
@@ -483,6 +498,12 @@ el mismo pueblo, cambia el nivel en 4 mezclas (HG01565, Andes en todas las époc
 Poco fiable → Con dudas, NA19648 Con dudas → Fiable y NA18530 Fiable → Con dudas). La estepa se mueve como mucho 1,4 puntos. Son
 pueblos vecinos que se reparten la parte (lo de 2.3, «Gente de hoy»): con 10.000 posiciones del chip con otro genotipo basta para que
 cambie el primero.
+
+28-nov sobre e7f5b52, con la mitocondria de los ficheros del banco en la rCRS (`prepare` otra vez; Haplogrupos de los 84): el mt
+sigue siendo el mismo en los seis formatos que la traen (12/12 cada uno) y el Y no cambia. Lo que cambia es el haplogrupo mt de cada
+persona, igual en todos sus formatos, porque ahora se leen 1.799 marcadores del árbol en vez de 722: más concreto en 8 de las 12
+(HG00096 H → H16, HG01500 H → H3c, HG01565 A → A2, HG02923 L3 Con dudas → L3f1b1a Fiable, HG03007 L3'4 → M2b1, NA12878 H13 →
+H13a1a1, NA18488 L3'4 → L3e2b8, NA18939 A5a → A5a4), menos concreto en NA18530 (D5a2a1 → D5a) e igual en NA19020, NA19648 y NA20845.
 
 El formato no cambia nada que se note: el VCF GRCh38 solo mueve en una centésima el neandertal y en un punto la estepa por las posiciones
 que se pierden al volver a GRCh37. FamilyTreeDNA (Family Finder) no tiene Y ni mitocondria, y el apartado lo dice («sin datos»).
@@ -566,6 +587,19 @@ el `tabix` ya arreglado: 117.405 registros en vez de 116.949 (faltaban 456) y 1.
   esas mezclas.
 - No se ha encontrado ningún fallo nuevo del programa en esta parte.
 
+### Tras pasar la mitocondria del chip a la rCRS (28-nov, e7f5b52)
+
+Fallo del banco, no del programa (3f25d12): `prepare`, `accuracy chip-sites` y `accuracy haplo` tomaban la mitocondria del 23andMe de
+build 36 por la rCRS, y la numera sobre la secuencia Yoruba. Vuelto a medir lo que la lee (lo de antes, en `accuracy/antes-arreglo-rsid/`;
+el registro, en `accuracy/arreglo-rsid-28nov.log`); antes → ahora:
+
+- **mt de 1000 Genomes con chip (4)**: Fiables 482 → 515; exacto 38 % → 79 %, más concreto 2 % → 1 %, antepasado 54 % → 19 %, otra
+  rama 6 % (30) → 1 % (3); Con dudas 38 → 5. Marcadores del árbol leídos, 782 → 1.875. El Y, igual hombre a hombre.
+- **Formatos, Haplogrupos**: el mt sigue igual en los seis formatos con mitocondria; cambia el haplogrupo de 9 de las 12 personas (más
+  concreto en 8), con 1.799 marcadores leídos en vez de 722. Los ficheros del banco tienen 2.562 posiciones mitocondriales (antes
+  2.578: las de los tramos de C sin pareja base a base entre las dos secuencias ya no se escriben).
+- Ascendencia, Poblaciones antiguas y Neandertal no leen la mitocondria: no se han repetido.
+
 ## Tiempo y descargas
 
 Unas 3 horas y 45 minutos de cálculo en total, repartidas en varias medidas a la vez (unas 2 horas y media de reloj en el mismo equipo; lo
@@ -584,6 +618,9 @@ central y occidental, 11; Asia oriental, 12, dos sin bastantes personas en la AA
 70 MB); Ascendencia por formatos 8 min; Haplogrupos y Neandertal de los 84 ficheros 8 min (5-6 s cada uno); Poblaciones antiguas de 36
 ficheros 10,5 min (15-25 s); grupos cercanos y zonas de origen 1 min; pueblos de la historia 38 min (unos 10 s por prueba); 1000 Genomes
 en Poblaciones antiguas 26 min.
+
+**28-nov, tras pasar la mitocondria a la rCRS**: `prepare` 1,5 min; Haplogrupos de los 84 ficheros 1,5 min; Haplogrupos de 1000 Genomes
+16 min.
 
 Descargado (en `testdata/public/testbench/`, fuera del git): la lista de muestras y la de parientes de 1000 Genomes (menos de 1 MB), los
 VCF del Y y del mt de la fase 3 (6 MB) y unos tramos del VCF del X para los ficheros del banco (70 MB, de `prepare`). Nada más.

@@ -819,8 +819,15 @@ escribir «≥»).
 
 La medida tras arreglar los fallos 9 y 10 de Salud (ab12883), en el mismo banco (lo de antes, en `accuracy/antes-arreglo-gba1/`; el
 registro, en `accuracy/arreglo-gba1-28nov.log`): `kgfam build` y `kgfam family --fresh`, `giab_chip.py` con HG001 a HG004, y `trio`,
-`pairs` y `files --sections extras` de GIAB con `--fresh`. Con `--fresh`, `trio` y `pairs` reescriben su fichero solo con los casos
-de la lista: después hay que pasar sin `--fresh` `giab_trio_comun.tsv` y `giab_kin_comun.tsv` para que vuelvan los casos recortados.
+`pairs` y `files --sections extras` de GIAB con `--fresh`. Hasta aa1bf3f, con `--fresh`, `trio` y `pairs` reescribían su fichero solo
+con los casos de la lista y había que pasar después sin `--fresh` `giab_trio_comun.tsv` y `giab_kin_comun.tsv` para que volvieran los
+casos recortados; desde aa1bf3f, `--fresh` rehace los casos de la lista y deja los demás del fichero como estaban.
+
+Tras los arreglos de la tarde del 28-nov (rama `worktree-agent-a38e70977ed57610b`, **medido el 28-nov sobre e7f5b52**; lo de antes,
+en `accuracy/antes-arreglo-rsid/`; el registro, en `accuracy/arreglo-rsid-28nov.log`): `trio` con `giab_trio.tsv` y `pairs` con
+`giab_kin.tsv`, los dos con `--fresh`. Salen iguales, caso a caso, y los casos «comun» (de `giab_trio_comun.tsv` y
+`giab_kin_comun.tsv`) siguen en los ficheros. Lo demás de esta página no lee la mitocondria ni busca marcadores por su rsid fuera de
+`findings::file_lines` (que no cambia), y no se ha repetido.
 
 Cada orden salta lo ya hecho (`--fresh` lo rehace). El código está en
 `crates/dna-testbench/src/accuracy/kgfam.rs`, `filefam.rs` e `impute.rs` y en `tools/accuracy/` (`impute_compare.py`,
