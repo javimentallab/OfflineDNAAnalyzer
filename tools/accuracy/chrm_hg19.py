@@ -15,7 +15,15 @@ Las posiciones de la rCRS sin pareja en la secuencia Yoruba (las dos tiras de C,
 (`resumen_salud.py`) frente a su 23andMe.
 
 Uso: python -I tools/accuracy/chrm_hg19.py <banco>
+     python -I tools/accuracy/chrm_hg19.py <banco> compare <carpeta de accuracy con los informes de hg19>
+
+`compare` pone cada fichero con el `chrM` de hg19 frente al mismo con la rCRS de la carpeta
+`formats_hdt` de al lado (`vcf37hg19` frente a `vcf37`, `23andmehg19` frente a `23andme`):
+hallazgos de Salud, genes de Fármacos, MT-RNR1, rasgos y haplogrupo mitocondrial (este frente a
+`out/`, de `dna-testbench run`; la de al lado si la hay). Con `formats_hdt`, lo de ahora; con
+`antes-arreglo-chrm-hg19/formats_hg19`, lo del programa de antes.
 """
+import json
 import sys
 from pathlib import Path
 
@@ -91,5 +99,61 @@ def main(bench):
     (dst / "lista.tsv").write_text("".join(lista), encoding="utf-8")
 
 
+def report(path):
+    if not path.exists():
+        return None
+    d = json.load(open(path, encoding="utf-8"))
+    return {s["section"]: s.get("report") for s in d.get("sections", [])}
+
+
+def compare(bench, sub):
+    b = Path(bench)
+    # Los de la rCRS, de la misma medida: la carpeta de al lado (`antes-…/formats_hdt` y
+    # `antes-…/out` para lo de antes).
+    hg = b / "accuracy" / sub
+    ref = hg.parent / "formats_hdt"
+    out = hg.parent / "out" if (hg.parent / "out").exists() else b / "out"
+    tot = {}
+    for fmt, base in (("vcf37hg19", "vcf37"), ("23andmehg19", "23andme")):
+        t = tot.setdefault(fmt, {"personas": 0, "salud_iguales": 0, "salud": 0, "salud_de_mas": 0, "salud_otro_nivel": 0,
+                                 "farmacos_iguales": 0, "farmacos": 0, "rasgos_iguales": 0, "rasgos": 0, "mt_haplo_iguales": 0, "mt_haplo": 0})
+        for f in sorted(hg.glob(f"*.{fmt}.json")):
+            person = f.name.split(".")[0]
+            a, r, o = report(f), report(ref / f"{person}.{base}.json"), report(out / f"{person}.{base}.json")
+            if not a or not r:
+                continue
+            t["personas"] += 1
+            fa = {(x.get("variation_id") or x.get("rsid"), x["alternate"]): x["reliability"] for x in r["health"]["findings"]}
+            fb = {(x.get("variation_id") or x.get("rsid"), x["alternate"]): x["reliability"] for x in a["health"]["findings"]}
+            t["salud"] += len(fa)
+            t["salud_iguales"] += len(fa.keys() & fb.keys())
+            t["salud_de_mas"] += len(fb.keys() - fa.keys())
+            t["salud_otro_nivel"] += sum(fa[k] != fb[k] for k in fa.keys() & fb.keys())
+            ca = {x["gene"]: (x["diplotype"], x["phenotype"], x["reliability"]) for x in r["drugs"]["cpic"]["calls"]}
+            cb = {x["gene"]: (x["diplotype"], x["phenotype"], x["reliability"]) for x in a["drugs"]["cpic"]["calls"]}
+            t["farmacos"] += len(ca)
+            t["farmacos_iguales"] += sum(ca[g] == cb.get(g) for g in ca)
+            mt = lambda rep: next((x for x in rep["drugs"]["cpic"]["calls"] if x["gene"] == "MT-RNR1"), {})
+            ma, mb = mt(r), mt(a)
+            print(f"{person} {fmt}: MT-RNR1 {mb.get('diplotype')} {mb.get('reliability')} ({mb.get('positions_read')}/{mb.get('positions_total')}, notas {mb.get('notes')})"
+                  f" | con la rCRS {ma.get('diplotype')} {ma.get('reliability')} ({ma.get('positions_read')}/{ma.get('positions_total')})")
+            ta = {x["id"]: x["copies"] for x in r["traits"]["traits"]}
+            tb = {x["id"]: x["copies"] for x in a["traits"]["traits"]}
+            t["rasgos"] += len(ta)
+            t["rasgos_iguales"] += sum(ta[k] == tb.get(k) for k in ta)
+            if o and o.get("haplogroups") and a.get("haplogroups"):
+                ha, hb = o["haplogroups"]["mt"], a["haplogroups"]["mt"]
+                t["mt_haplo"] += 1
+                same = (ha["haplogroup"], ha["reliability"], ha["positions_read"]) == (hb["haplogroup"], hb["reliability"], hb["positions_read"])
+                t["mt_haplo_iguales"] += same
+                if not same:
+                    print(f"  haplogrupo mt {hb['haplogroup']} {hb['reliability']} ({hb['positions_read']}) | con la rCRS {ha['haplogroup']} {ha['reliability']} ({ha['positions_read']})")
+    for fmt, t in tot.items():
+        print(fmt, json.dumps(t, ensure_ascii=False))
+
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if len(sys.argv) > 3 and sys.argv[2] == "compare":
+        compare(sys.argv[1], sys.argv[3])
+    else:
+        main(sys.argv[1])
