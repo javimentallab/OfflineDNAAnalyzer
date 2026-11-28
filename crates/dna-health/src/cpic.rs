@@ -297,10 +297,20 @@ pub(crate) fn read_location_flag(g: &Genome, loc: &Location, lift: Lifts, alts: 
 
 /// Where a location is in the file's build.
 fn file_position(g: &Genome, loc: &Location, lift: Lifts) -> Option<(Chrom, u32)> {
-    let chrom = loc.chrom?;
-    match g.build {
-        Build::GRCh38 => Some((chrom, loc.pos)),
-        Build::GRCh37 => lift.to37.and_then(|l| l.map(chrom.index(), loc.pos)).and_then(|(c, p)| (c == chrom.index()).then_some((chrom, p))),
+    on_build(loc.chrom?, loc.pos, g.build, lift.to37)
+}
+
+/// A GRCh38 position (CPIC's) on `build`: on GRCh37 with the chain (`to37`), except on the
+/// mitochondria, which is not moved with a chain (`dna_core::mt`): the chain's GRCh37 side
+/// is hg19's `chrM`, the Yoruba sequence, while files on GRCh37 number it on the rCRS, as
+/// CPIC. With the chain, MT-RNR1 m.951G>A was read at 953 of a file on GRCh37, whose
+/// reference base is the complement of the variant (`docs/aciertos-salud.md`, fault 12). A
+/// file on GRCh36 numbers it on the Yoruba sequence: there it is moved (`mt::between`).
+fn on_build(chrom: Chrom, pos: u32, build: Build, to37: Option<&dna_db::liftover::Liftover>) -> Option<(Chrom, u32)> {
+    match build {
+        Build::GRCh38 => Some((chrom, pos)),
+        _ if chrom == Chrom::MT => dna_core::mt::between(Build::GRCh38, build, pos).map(|p| (chrom, p)),
+        Build::GRCh37 => to37.and_then(|l| l.map(chrom.index(), pos)).and_then(|(c, p)| (c == chrom.index()).then_some((chrom, p))),
         _ => None,
     }
 }
@@ -403,8 +413,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             .iter()
             .filter_map(|l| {
                 let c = chrom_of_loc.get(&i(l, "id")?)?;
-                let (cc, pp) = lift.as_ref()?.map(c.index(), i(l, "position")? as u32)?;
-                (cc == c.index()).then_some((cc, pp))
+                on_build(*c, i(l, "position")? as u32, Build::GRCh37, lift.as_ref()).map(|(c, p)| (c.index(), p))
             })
             .collect();
         grch37_references(store, &positions)
@@ -1170,6 +1179,42 @@ chrM\t1555\trs267606617\tA\tG\t50\tPASS\t.\tGT\t1\n";
         assert_eq!(read_location_full(&g, &loc, Lifts::default(), &HashSet::from([b'A'])), Some((vec![b'G', b'A'], false, false)));
         let mt = Location { rsid: Some("rs267606617".into()), chrom: Some(Chrom::MT), pos: 1555, reference: Some(b'A'), reference_here: Some(b'A') };
         assert_eq!(read_location_full(&g, &mt, Lifts::default(), &HashSet::from([b'G'])), Some((vec![b'G', b'G'], false, false)));
+    }
+
+    /// MT-RNR1 in a 23andMe on GRCh37 (the mitochondria on the rCRS, as CPIC): m.951G>A and
+    /// m.663A>G are read at 951 and 663, not where UCSC's chain from GRCh38 to hg19 puts them
+    /// (953 and 665 of hg19's `chrM`, the Yoruba sequence). At 953 the reference is T, the
+    /// complement of m.951's A: through the chain every such file carried m.951G>A in two
+    /// copies (fault 12). On GRCh36 (Yoruba numbering) the positions are moved.
+    #[test]
+    fn mitochondria_on_grch37_is_not_moved_with_the_chain() {
+        // hg38 to hg19 on `chrM`, as UCSC's chain (rCRS 317-3106 is Yoruba 319-3108).
+        let c = rusqlite::Connection::open_in_memory().unwrap();
+        c.execute_batch(
+            "CREATE TABLE block(from_chrom INTEGER, from_start INTEGER, size INTEGER, to_chrom INTEGER, to_start INTEGER);
+             INSERT INTO block VALUES(25, 1, 302, 25, 1), (25, 317, 2790, 25, 319);",
+        )
+        .unwrap();
+        let chain = dna_db::liftover::Liftover::load(&c).unwrap();
+        assert_eq!(chain.map(25, 951), Some((25, 953)), "the chain reproduces the fault");
+        let lifts = Lifts { to37: Some(&chain), to38: None };
+        let rcrs = |p: u32| dna_seq::rcrs::base(p).unwrap() as char;
+        assert_eq!((rcrs(951), rcrs(953), rcrs(663), rcrs(665)), ('G', 'T', 'A', 'C'));
+        let m951 = Location { rsid: None, chrom: Some(Chrom::MT), pos: 951, reference: Some(b'G'), reference_here: None };
+        let m663 = Location { rsid: None, chrom: Some(Chrom::MT), pos: 663, reference: Some(b'A'), reference_here: None };
+        let (a951, a663) = (HashSet::from([b'A']), HashSet::from([b'G']));
+        // HG01565: the rCRS at 951 and 953, and m.663A>G (G at 663, the rCRS at 665).
+        let g = genome("i701\tMT\t663\tG\ni702\tMT\t665\tC\ni703\tMT\t951\tG\ni704\tMT\t953\tT\n");
+        assert_eq!(g.build, Build::GRCh37);
+        assert_eq!(read_location_full(&g, &m951, lifts, &a951), Some((vec![b'G', b'G'], false, false)));
+        assert_eq!(read_location_full(&g, &m663, lifts, &a663), Some((vec![b'G', b'G'], false, false)));
+        // Without the chain installed, the same.
+        assert_eq!(read_location_full(&g, &m951, Lifts::default(), &a951), Some((vec![b'G', b'G'], false, false)));
+        // Build 36: the same file on the Yoruba numbering (663 at 665, 951 at 953).
+        let mut g36 = genome("i701\tMT\t665\tG\ni702\tMT\t667\tC\ni703\tMT\t953\tG\ni704\tMT\t955\tT\n");
+        g36.build = Build::GRCh36;
+        assert_eq!(read_location_full(&g36, &m951, lifts, &a951), Some((vec![b'G', b'G'], false, false)));
+        assert_eq!(read_location_full(&g36, &m663, lifts, &a663), Some((vec![b'G', b'G'], false, false)));
     }
 
     /// The line named by a location's rsid counts only at the location (Health's rule,

@@ -61,8 +61,8 @@ pub fn frequencies(store: &Store, wanted: &[(u8, u32)]) -> Frequencies {
 
 /// `frequencies` at positions of `build`: the tables are on GRCh37, so GRCh38 positions are
 /// looked up at their GRCh37 position, moved with the UCSC chain (`liftover_grch38`; same-strand
-/// blocks only, so the alleles do not change), and given back at the GRCh38 ones. Without the
-/// chain, none.
+/// blocks only, so the alleles do not change), and given back at the GRCh38 ones; the
+/// mitochondria keeps its position (both on the rCRS, `dna_core::mt`). Without the chain, none.
 pub fn frequencies_on(store: &Store, build: Build, wanted: &[(u8, u32)]) -> Frequencies {
     match build {
         Build::GRCh37 => frequencies(store, wanted),
@@ -70,7 +70,8 @@ pub fn frequencies_on(store: &Store, build: Build, wanted: &[(u8, u32)]) -> Freq
             let Some(l) = store.open("liftover_grch38").ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok()) else { return Frequencies::default() };
             let mut back: HashMap<(u8, u32), Vec<(u8, u32)>> = HashMap::new();
             for &(c, p) in wanted {
-                if let Some(x) = l.map(c, p).filter(|x| x.0 == c) {
+                let at37 = if c == Chrom::MT.index() { Some((c, p)) } else { l.map(c, p).filter(|x| x.0 == c) };
+                if let Some(x) = at37 {
                     back.entry(x).or_default().push((c, p));
                 }
             }
@@ -95,7 +96,8 @@ pub fn frequencies_on(store: &Store, build: Build, wanted: &[(u8, u32)]) -> Freq
 /// Better frequencies for ClinVar rows on `build`, from gnomAD or 1000 Genomes (see
 /// `frequencies`). Both tables are on GRCh37: the rows of a GRCh38 ClinVar are looked up at
 /// their GRCh37 position, moved with the UCSC chain (`liftover_grch38`; same-strand blocks
-/// only, so the alleles do not change). Rows without a frequency there keep ClinVar's.
+/// only, so the alleles do not change; the mitochondria keeps its position, `dna_core::mt`).
+/// Rows without a frequency there keep ClinVar's.
 pub fn set_clinvar_frequencies(store: &Store, build: Build, rows: Vec<&mut crate::findings::ClinVarRow>) {
     let lift = match build {
         Build::GRCh37 => None,
@@ -108,8 +110,8 @@ pub fn set_clinvar_frequencies(store: &Store, build: Build, rows: Vec<&mut crate
     let at37: Vec<Option<(u8, u32)>> = rows
         .iter()
         .map(|r| match &lift {
-            Some(l) => l.map(r.chrom, r.pos),
-            None => Some((r.chrom, r.pos)),
+            Some(l) if r.chrom != Chrom::MT.index() => l.map(r.chrom, r.pos),
+            _ => Some((r.chrom, r.pos)),
         })
         .collect();
     let mut wanted: Vec<(u8, u32)> = at37.iter().flatten().copied().collect();
@@ -134,7 +136,8 @@ pub fn set_clinvar_frequencies(store: &Store, build: Build, rows: Vec<&mut crate
 }
 
 /// Where each called single-base variant of the file sits on `build`: directly when the
-/// file is on that build, or moved to GRCh37 with the UCSC chain of the file's build.
+/// file is on that build, or moved to GRCh37 with the UCSC chain of the file's build (the
+/// mitochondria with `dna_core::mt::between`).
 pub fn sites_on(g: &Genome, store: &Store, build: Build) -> Vec<(u8, u32, usize)> {
     let called = |i: usize| {
         let v = &g.variants[i];
@@ -157,9 +160,12 @@ pub fn sites_on(g: &Genome, store: &Store, build: Build) -> Vec<(u8, u32, usize)
             return out;
         };
         for (i, v) in g.variants.iter().enumerate() {
-            if called(i)
-                && let Some((c, p)) = lift.map(v.chrom.index(), v.pos)
-            {
+            if !called(i) {
+                continue;
+            }
+            // The mitochondria is not moved with the chain (`dna_core::mt`).
+            let moved = if v.chrom == Chrom::MT { dna_core::mt::between(g.build, build, v.pos).map(|p| (v.chrom.index(), p)) } else { lift.map(v.chrom.index(), v.pos) };
+            if let Some((c, p)) = moved {
                 out.push((c, p, i));
             }
         }

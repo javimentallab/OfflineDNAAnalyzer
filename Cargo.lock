@@ -1188,6 +1188,7 @@ version = "0.1.0"
 dependencies = [
  "dna-core",
  "dna-db",
+ "rusqlite",
  "serde",
  "thiserror 2.0.21",
 ]

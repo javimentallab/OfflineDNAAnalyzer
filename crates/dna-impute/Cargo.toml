@@ -12,3 +12,6 @@ dna-core.workspace = true
 dna-db.workspace = true
 serde.workspace = true
 thiserror.workspace = true
+
+[dev-dependencies]
+rusqlite.workspace = true

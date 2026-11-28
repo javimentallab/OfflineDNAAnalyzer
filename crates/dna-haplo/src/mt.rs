@@ -26,19 +26,9 @@ pub struct MtTree {
     pub known: HashMap<u32, u8>,
 }
 
-/// Old files (GRCh36 / hg18, and UCSC hg19 `chrM`) number the mitochondria on the Yoruba
-/// sequence NC_001807 (16,571 bases) instead of the rCRS (16,569): two extra bases in the
-/// C stretch near 310, none at 3107 (an `N` kept in the rCRS only for the numbering) and one
-/// more in the C stretch near 16193. The two C stretches cannot be matched base to base.
-pub fn yoruba_to_rcrs(y: u32) -> Option<u32> {
-    match y {
-        1..=302 => Some(y),
-        319..=3108 => Some(y - 2),
-        3109..=16183 => Some(y - 1),
-        16196..=16571 => Some(y - 2),
-        _ => None,
-    }
-}
+/// The Yoruba numbering of old files on the rCRS (moved to `dna_core::mt`, where the other
+/// sections find it too).
+pub use dna_core::mt::yoruba_to_rcrs;
 
 /// A position mutated in more branches than this is "recurrent" and weighs half.
 const RECURRENT: u32 = 6;

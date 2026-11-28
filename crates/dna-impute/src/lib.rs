@@ -136,7 +136,7 @@ fn to_grch37(g: &Genome, store: &Store) -> Result<Vec<Variant>, ImputeError> {
     for v in &g.variants {
         let mut v2 = v.clone();
         if let Some(l) = &lift {
-            let Some((c, p)) = l.map(v.chrom.index(), v.pos) else { continue };
+            let Some((c, p)) = to37(l, g.build, v.chrom.index(), v.pos) else { continue };
             let Some(chrom) = (match c {
                 1..=22 => Chrom::autosome(c),
                 23 => Some(Chrom::X),
@@ -247,7 +247,7 @@ pub fn impute(
             (_, Some(l)) => {
                 let mut out = Vec::new();
                 for (c, s, e) in stretches {
-                    lift_stretch(&|c, p| l.map(c, p), c, s, e, &mut out);
+                    lift_stretch(&|c, p| to37(&l, g.build, c, p), c, s, e, &mut out);
                 }
                 out
             }
@@ -256,6 +256,16 @@ pub fn impute(
         out.use_reference_stretches(stretches);
     }
     Ok((out, stats))
+}
+
+/// A position of a file on `build` on GRCh37 with its chain (`l`), except on the
+/// mitochondria, which is moved with `dna_core::mt::between`: the chains' GRCh37 side is
+/// hg19's `chrM` (the Yoruba sequence), and GRCh37 numbers it on the rCRS.
+fn to37(l: &dna_db::liftover::Liftover, build: Build, chrom: u8, pos: u32) -> Option<(u8, u32)> {
+    if chrom == Chrom::MT.index() {
+        return dna_core::mt::between(build, Build::GRCh37, pos).map(|p| (chrom, p));
+    }
+    l.map(chrom, pos)
 }
 
 /// The chain from the file's build to GRCh37.
@@ -546,6 +556,24 @@ mod lift_tests {
         let covered: u32 = out.iter().map(|x| x.2 - x.1 + 1).sum();
         assert!(out.iter().all(|x| map(1, x.1 - 50).is_some() || x.1 >= 10_182), "{out:?}");
         assert!(covered > 1_800 && covered < 2_001, "{out:?}");
+    }
+
+    /// The mitochondria is not moved with the chain: from GRCh38 it keeps its position (both
+    /// on the rCRS; UCSC's chain would give hg19's Yoruba numbering), from GRCh36 it goes
+    /// from the Yoruba numbering to the rCRS (the hg18 to hg19 chain would leave it as it is).
+    #[test]
+    fn mitochondria_to_grch37() {
+        let c = rusqlite::Connection::open_in_memory().unwrap();
+        c.execute_batch(
+            "CREATE TABLE block(from_chrom INTEGER, from_start INTEGER, size INTEGER, to_chrom INTEGER, to_start INTEGER);
+             INSERT INTO block VALUES(25, 317, 2790, 25, 319), (1, 1, 1000, 1, 101);",
+        )
+        .unwrap();
+        let l = dna_db::liftover::Liftover::load(&c).unwrap();
+        assert_eq!(to37(&l, Build::GRCh38, 25, 951), Some((25, 951)));
+        assert_eq!(to37(&l, Build::GRCh36, 25, 953), Some((25, 951)));
+        assert_eq!(to37(&l, Build::GRCh36, 25, 310), None);
+        assert_eq!(to37(&l, Build::GRCh38, 1, 500), Some((1, 600)));
     }
 }
 

@@ -63,7 +63,14 @@ pub fn sites_for(store: &Store, build: Build) -> (SiteSet, Vec<String>) {
     };
     if !other.is_empty() {
         match store.open(chain).ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok()) {
-            Some(l) => own.merge(other.mapped(|c, p| l.map(c.index(), p).and_then(|(c2, p2)| dna_seq::sites::chrom_from_index(c2).map(|x| (x, p2))))),
+            // The mitochondria keeps its position: GRCh37 and GRCh38 number it on the rCRS, and
+            // the chain's GRCh37 side is hg19's `chrM`, the Yoruba sequence (`dna_core::mt`).
+            Some(l) => own.merge(other.mapped(|c, p| {
+                if c == Chrom::MT {
+                    return Some((c, p));
+                }
+                l.map(c.index(), p).and_then(|(c2, p2)| dna_seq::sites::chrom_from_index(c2).map(|x| (x, p2)))
+            })),
             None => missing.push(chain.to_string()),
         }
     }

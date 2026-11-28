@@ -165,6 +165,8 @@ fn genotype_of<'a>(g: &'a Genome, r: &Row, lift: Option<&dna_db::liftover::Lifto
     let pos38 = r.pos?;
     let pos = match g.build {
         Build::GRCh38 => pos38,
+        // Not with the chain: its GRCh37 side is hg19's `chrM`, on the Yoruba sequence.
+        _ if chrom == Chrom::MT => dna_core::mt::between(Build::GRCh38, g.build, pos38)?,
         Build::GRCh37 => lift?.map(chrom.index(), pos38)?.1,
         _ => return None,
     };
@@ -341,7 +343,9 @@ pub fn sites37(store: &Store) -> Vec<(u8, u32)> {
     rows.flatten()
         .filter_map(|(c, p)| {
             let c = Chrom::parse(&c?)?;
-            lift.map(c.index(), u32::try_from(p?).ok()?)
+            let p = u32::try_from(p?).ok()?;
+            // The mitochondria keeps its position (rCRS on both builds, `dna_core::mt`).
+            if c == Chrom::MT { Some((c.index(), p)) } else { lift.map(c.index(), p) }
         })
         .collect()
 }

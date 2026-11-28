@@ -4,6 +4,7 @@
 pub mod code;
 pub mod genome;
 pub mod model;
+pub mod mt;
 pub mod reader;
 pub mod sex;
 pub mod world;

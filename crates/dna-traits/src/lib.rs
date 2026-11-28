@@ -173,6 +173,8 @@ fn gene_infos(
         let Some(c) = dna_core::Chrom::parse(&f.chrom) else { continue };
         let pos37 = match (g.build, u32::try_from(f.rsid).ok().and_then(|r| g.by_rsid(r))) {
             (Build::GRCh37, Some(v)) => Some(v.pos),
+            // The mitochondria keeps its position (rCRS on both builds, `dna_core::mt`).
+            _ if c == dna_core::Chrom::MT => f.pos38,
             _ => f.pos38.and_then(|p| lift.as_ref()?.map(c.index(), p)).map(|x| x.1),
         };
         for gene in &f.genes {
