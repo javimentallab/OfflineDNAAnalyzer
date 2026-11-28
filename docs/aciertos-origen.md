@@ -4,6 +4,12 @@ Medida del 26-nov-2026 (AADR v66.p1, bases instaladas el 25-nov) de **Ascendenci
 denisovano** y **Haplogrupos**, con personas públicas cuyo origen se conoce: 1000 Genomes (fase 3, consentimiento abierto) y la AADR.
 Es la parte 1 de 3; Salud, Fármacos y Rasgos, y Extras, Familia, Poligénicos e Historia van aparte.
 
+**Vuelto a medir el 28-nov sobre main 5876ce5**, con los arreglos del 26-nov por la noche (programa y banco): los ficheros del banco
+escritos otra vez con `prepare` y todos los formatos (Ascendencia, Haplogrupos, Neandertal y Poblaciones antiguas), y Poblaciones
+antiguas entera (grupos cercanos, pueblos de cada época y personas de 1000 Genomes). Lo demás (Ascendencia de las 78 personas,
+Neandertal de 1000 Genomes, Haplogrupos de 1000 Genomes y de la AADR) no usa los ficheros del banco y no se ha repetido. Lo que cambia,
+en «Cambios frente a la medida anterior».
+
 Se mide, no se cambia nada del análisis. Cada persona se aparta de todas las referencias en las que está (si no, el resultado sale
 inflado: la persona se parece a sí misma). Las tablas completas, con los recuentos, se rehacen con el resumen del final («Cómo repetirlo»);
 los resultados crudos (una línea JSON por caso) están en `testdata/public/testbench/accuracy/` (fuera del git).
@@ -30,7 +36,8 @@ los resultados crudos (una línea JSON por caso) están en `testdata/public/test
   (en las mismas personas, Europa sube un 14 % de media y Asia oriental baja un 4 %).
 - **Haplogrupos**: Y Fiable con chip **en la línea verdadera siempre** (0 de 252 en otra rama; exacto el 50 %, más general el 37 %); mt
   Fiable con chip en la línea verdadera **94 de cada 100** (exacto 38, rama vecina equivocada 6); Y antiguo, 95-97 de cada 100.
-- **Formatos**: dan lo mismo (VCF GRCh38: diferencias de centésimas; FamilyTreeDNA: sin Y ni mt).
+- **Formatos** (28-nov, con los ficheros del banco escritos otra vez): dan lo mismo (VCF GRCh38: diferencias de centésimas en el
+  neandertal y de un punto en la estepa; FamilyTreeDNA: sin Y ni mt).
 - Encontrado y arreglado el 26-nov: Chukotka salía en «Europa del Este» por la tabla de regiones; `analyse_excluding` no apartaba a la
   persona de la lista de cercanos; la zona de los pueblos era la del lugar del hallazgo y no la de su origen (ver «Cosas encontradas»).
 
@@ -127,10 +134,12 @@ completo; HGDP 107.544 y 128.315; SGDP 103.239 y 121.049; AADR Human Origins 64.
 Con todas las posiciones se usan un 20-35 % más (en el Estonian Biocentre, casi las mismas: su límite son sus propios sitios), y los
 aciertos no cambian de forma apreciable: lo que decide es la parte del componente, como ya decía la calibración.
 
-Formatos: los cinco formatos de chip y el VCF GRCh37 dan exactamente las mismas posiciones y genotipos que el 23andMe (911.234 posiciones
-autosómicas leídas, ninguna distinta) y, por tanto, el mismo resultado. El VCF GRCh38 pierde unas 1.030 posiciones al volver a GRCh37
-(0,1 %) y gana 4; en las 12 personas y las 5 referencias, el país o componente más grande y la población más parecida son los mismos que
-con el 23andMe (60 de 60) y las partes cambian como mucho 0,8 puntos.
+Formatos (medido el 28-nov sobre main 5876ce5, con los 84 ficheros del banco escritos otra vez): los cinco formatos de chip y el VCF
+GRCh37 dan exactamente las mismas posiciones y genotipos que el 23andMe (902.307 posiciones autosómicas leídas, ninguna distinta) y, por
+tanto, el mismo resultado. El VCF GRCh38 pierde 1.017 posiciones al volver a GRCh37 (0,1 %) y gana 4; en las 12 personas y las 5
+referencias, el país o componente más grande y la población más parecida son los mismos que con el 23andMe (60 de 60) y las partes
+cambian como mucho 0,6 puntos (antes, 1,1). Son 8.927 posiciones menos que el 26-nov: las que `prepare` ya no escribe porque no se sabe
+su genotipo (ver «Cambios frente a la medida anterior»).
 
 ### Errores más frecuentes
 
@@ -174,15 +183,20 @@ todas las personas: eso no se puede rehacer sin ella.
 **Acierto**: el primer grupo de la lista es el suyo, uno del mismo periodo y región, uno de la misma región o uno de su cultura. Nivel: el
 del grupo (en este apartado, la calidad de la AADR de la mayoría de su gente, no la cercanía).
 
+Medido el 28-nov sobre main 5876ce5 (las mismas 481 personas):
+
 | Acierto del primer grupo | Chip: Fiable | Chip: Con dudas | Chip: todos | Completo: todos |
 |---|---|---|---|---|
-| Su propio grupo | 24 % (105/430) | 2 % (1/51) | 22 % | 25 % |
-| Su grupo entre los 5 primeros | 50 % (217/430) | 25 % (13/51) | 48 % | 50 % |
-| Mismo periodo y región | 42 % (179/430) | 16 % (8/51) | 39 % | 41 % |
-| Misma región, cualquier periodo | **69 % (296/430)** | 57 % (29/51) | 68 % | 69 % |
-| Misma cultura | 29 % (125/430) | 6 % (3/51) | 27 % | 30 % |
-| Persona más cercana de su grupo | 26 % (112/430) | 8 % (4/51) | 24 % | 25 % |
-| Persona más cercana del mismo periodo y región | 42 % (182/430) | 24 % (12/51) | 40 % | 39 % |
+| Su propio grupo | 24 % (104/426) | 4 % (2/55) | 22 % | 25 % |
+| Su grupo entre los 5 primeros | 50 % (214/426) | 29 % (16/55) | 48 % | 50 % |
+| Mismo periodo y región | 42 % (177/426) | 18 % (10/55) | 39 % | 41 % |
+| Misma región, cualquier periodo | **69 % (293/426)** | 58 % (32/55) | 68 % | 69 % |
+| Misma cultura | 29 % (124/426) | 7 % (4/55) | 27 % | 30 % |
+| Persona más cercana de su grupo | 26 % (110/426) | 11 % (6/55) | 24 % | 25 % |
+| Persona más cercana del mismo periodo y región | 42 % (180/426) | 25 % (14/55) | 40 % | 39 % |
+
+(El 26-nov: Fiable 430 y Con dudas 51; los aciertos de Fiable, 105, 217, 179, 296, 125, 112 y 182. Los grupos son los mismos; solo
+cambia el nivel de 9 de las 962 pruebas, ver «Cambios frente a la medida anterior».)
 
 Su propio grupo está, entre 3.536, en el puesto 6 de mediana (el 75 % en el 22 o antes). Por periodo, el mismo periodo y región acierta
 más en el Neolítico (48 %), el Holoceno africano (75-90 %) y el Paleolítico superior (65 %) que en las épocas históricas: Edad del Hierro
@@ -218,7 +232,7 @@ genotipos de la AADR (completo) y solo con las del chip (unas 597.500), y se apa
 el modelo de América usa a CEU y YRI como fuentes).
 
 **Modelo de Europa** (Haak et al. 2015: cazadores-recolectores occidentales, agricultores de Anatolia y estepa), media de las cuatro
-personas de cada población, frente a lo publicado:
+personas de cada población, frente a lo publicado (medido el 28-nov sobre main 5876ce5: igual que el 26-nov):
 
 | Población | WHG | Agricultores | Estepa | Fiables (de 4) | Mathieson et al. 2015 (HG / EF / estepa) | Haak et al. 2015, fig. S9.25c (WHG / EN / Yamnaya) |
 |---|---|---|---|---|---|---|
@@ -241,11 +255,14 @@ la figura, sin error típico).
 - **Encaje**: Fiable en los 8 del noroeste de Europa, en 2 de 4 españoles, en ninguno de los toscanos y en 1 de 4 fineses (que tampoco
   encajan en los artículos sin una cuarta fuente siberiana).
 
-**El modelo publicado de su región**, en las 37 personas que tienen uno (las 4 de África occidental no tienen): Fiable en 21 y Con dudas en
-7 con todas las posiciones (21 y 8 con el chip). El de América no es para ASW ni ACB (el propio apartado lo dice). Ejemplos: CHB, Yellow
-River 91 % + Liangdao 9 % (Fiable); GIH, AASI 34 % + Indus Periphery 49 % + estepa 16 % (Con dudas); PEL, Caribe 79 % + CEU 21 % (Con
-dudas). El modelo mundial de fuentes antiguas encaja (Fiable) en 21 de 41 con todas las posiciones y en 26 con el chip; la segunda tanda
-(fuentes de la Edad del Hierro y época romana) hizo falta en 13 y 10.
+**El modelo publicado de su región** (medido el 28-nov sobre main 5876ce5), en las 37 personas que tienen uno (las 4 de África
+occidental no tienen): Fiable en 24 y Con dudas en 4 con todas las posiciones (24 y 5 con el chip; el 26-nov, 21 y 7, y 21 y 8). Los 3
+que suben son los del modelo de América (CLM, PEL y PUR, con las mismas partes): la fuente aproximada del Caribe ya no baja el nivel,
+que sale solo del ajuste (arreglo del 26-nov por la noche; la nota «Fuente aproximada» sigue). El de América no es para ASW ni ACB (el
+propio apartado lo dice). Ejemplos: CHB, Yellow River 91 % + Liangdao 9 % (Fiable); GIH, AASI 34 % + Indus Periphery 49 % + estepa 16 %
+(Con dudas); PEL, Caribe 79 % + CEU 21 % (Fiable; antes Con dudas). El modelo mundial de fuentes antiguas encaja (Fiable) en 21 de 41 con
+todas las posiciones y en 26 con el chip, como el 26-nov; la segunda tanda (fuentes de la Edad del Hierro y época romana) hizo falta en
+13 y 10.
 
 ### 2.3 Pueblos de la historia, de todas las épocas y por épocas
 
@@ -263,6 +280,8 @@ halló la persona); si esa región no tiene mezcla propia (el Cáucaso, el norte
 
 **Acierto**: su pueblo es la parte más grande. (Ser el 50 % o más da casi lo mismo, porque las mezclas son de dos pueblos.) Nivel: el
 del ajuste, que sale del valor p (si el modelo encaja), no de si el pueblo es el bueno.
+
+Medido el 28-nov sobre main 5876ce5: las 238 pruebas (119 personas, chip y completo) dan exactamente lo mismo que el 26-nov por la noche.
 
 | Mezcla | Chip: Fiable | Chip: Con dudas | Chip: Poco fiable | Chip: todos | Completo: todos | Su pueblo tiene algo (chip) | Antes del 26-nov (chip: Fiable / todos) |
 |---|---|---|---|---|---|---|---|
@@ -302,6 +321,8 @@ sale lo mismo que con todas las posiciones.
 
 **Gente de hoy (las 41 de 1000 Genomes de 2.2).** No hay verdad para ella; lo que se mide es si el resultado se mantiene al leer solo las
 posiciones del chip.
+
+Medido el 28-nov sobre main 5876ce5 (igual que el 26-nov):
 
 | Mezcla mundial | Misma mayor parte, chip y completo | Mismo nivel | Diferencia media de las partes |
 |---|---|---|---|
@@ -444,14 +465,24 @@ de la llamada de la AADR y no del apartado; con estos datos no se puede saber.
 
 Las 12 personas del banco, con cada fichero pasado por el apartado (`dna-testbench run`); Poblaciones antiguas, solo con 23andMe,
 AncestryDNA y VCF GRCh38 (es el más lento y los demás formatos dan las mismas posiciones). Personas con el mismo resultado que con el
-23andMe:
+23andMe (medido el 28-nov sobre main 5876ce5, con los ficheros escritos otra vez):
 
 | Formato | Y | mt | Neandertal | Denisovano | Estepa (modelo de Europa) | Pueblo principal (todas las épocas y cada época) |
 |---|---|---|---|---|---|---|
 | AncestryDNA | 12/12 | 12/12 | 12/12 | 12/12 | 12/12 | 12/12 en las cinco |
 | MyHeritage, LivingDNA, VCF GRCh37 | 12/12 | 12/12 | 12/12 | 12/12 | — | — |
 | FamilyTreeDNA | sin datos (no trae Y) | sin datos (no trae mt) | 12/12 | 12/12 | — | — |
-| VCF GRCh38 | 12/12 | 12/12 | 9/12 (±0,01 puntos) | 12/12 | 7/12 (±1 punto) | 12/12 en las cinco |
+| VCF GRCh38 | 12/12 | 12/12 | 9/12 (±0,01 puntos) | 12/12 | 10/12 (±1 punto; antes 7/12) | 12/12 en las cinco |
+
+Frente a los ficheros del 26-nov, en el mismo formato: Y, mt, neandertal y denisovano, iguales en los 84; en Poblaciones antiguas,
+el grupo más cercano cambia en 1 de las 12 personas (HG01500, IBS: Daunios de la Edad del Hierro de Apulia → romanos imperiales de
+Portugal en la Antigüedad tardía, en los tres formatos) y el pueblo principal en 1 de 12 en cada mezcla (NA12878, CEU, en la Edad del
+Hierro: galos → tarand; HG01500, todas las épocas: celtas de Europa central → visigodos; HG01565, PEL, Antigüedad tardía: maya → Andes;
+NA19648, MXL, época romana: sármatas → romanos de los Balcanes; NA18488, YRI, Edad Media: cazadores-recolectores del sur → bantúes). Con
+el mismo pueblo, cambia el nivel en 4 mezclas (HG01565, Andes en todas las épocas, Con dudas → Fiable; en la Edad del Hierro, HG03007
+Poco fiable → Con dudas, NA19648 Con dudas → Fiable y NA18530 Fiable → Con dudas). La estepa se mueve como mucho 1,4 puntos. Son
+pueblos vecinos que se reparten la parte (lo de 2.3, «Gente de hoy»): con 10.000 posiciones del chip con otro genotipo basta para que
+cambie el primero.
 
 El formato no cambia nada que se note: el VCF GRCh38 solo mueve en una centésima el neandertal y en un punto la estepa por las posiciones
 que se pierden al volver a GRCh37. FamilyTreeDNA (Family Finder) no tiene Y ni mitocondria, y el apartado lo dice («sin datos»).
@@ -508,10 +539,32 @@ La medida no cambió nada del análisis. Lo encontrado (los tres primeros, arreg
 - No hay un segundo chip con otras posiciones (AncestryDNA, MyHeritage…): el banco las escribe todas con las del 23andMe.
 - Los componentes principales de la AADR y Sprime se calcularon con la gente que aquí se prueba: no se pueden apartar.
 
-**Pendiente de volver a medir.** Los formatos (la tabla de formatos de 1 y «Formatos de fichero») salen de los 12 ficheros del banco, que
-se escribieron antes del arreglo de `prepare` del 26-nov por la noche (en las posiciones que el panel no tiene, el alternativo casi fijo
-iba como referencia/referencia): hay que volver a pasar `prepare`, `accuracy ancestry-formats` y `run`. Lo demás de esta página no usa esos
-ficheros.
+## Cambios frente a la medida anterior (28-nov, main 5876ce5)
+
+**Los ficheros del banco.** `prepare`, con el arreglo del 26-nov por la noche, escribe de otra forma las posiciones del chip que el panel
+no tiene: antes iban como referencia/referencia 10.298; ahora, 1.144 como referencia (raras en las cinco superpoblaciones), 227 como el
+alternativo (casi fijo en todas) y 8.927 no se escriben (no se sabe el genotipo: varios alternativos, o frecuente en alguna
+superpoblación). Cada persona tiene 9.620 filas menos (las 8.927, más 693 de la misma posición). El tramo del X se ha vuelto a bajar con
+el `tabix` ya arreglado: 117.405 registros en vez de 116.949 (faltaban 456) y 1.117 posiciones del X del chip en vez de 1.116.
+
+- **Ascendencia, formatos**: lo mismo de antes (60 de 60 en país o componente y población); 902.307 posiciones leídas en vez de 911.234.
+  Con el 23andMe de cada persona, las partes se mueven hasta 3,8 puntos frente a los ficheros del 26-nov, sin cambiar nunca el primero
+  ni la población más parecida.
+- **Haplogrupos, Neandertal y denisovano, formatos**: iguales que el 26-nov en los 84 ficheros (con tres decimales).
+- **Poblaciones antiguas, formatos**: los formatos siguen dando lo mismo que el 23andMe (estepa en VCF GRCh38, 10 de 12 a menos de un
+  punto en vez de 7 de 12); los ficheros nuevos cambian el grupo más cercano de una persona y el pueblo principal de una persona en cada
+  mezcla (ver «Formatos de fichero»): son los pueblos vecinos que se reparten la parte.
+- **Grupos cercanos (2.1)**: las 481 personas y los 10 primeros grupos de las 962 pruebas, iguales. Cambia el nivel del primer grupo en
+  9 pruebas, de Fiable a Con dudas (Romania_N, China_Tibet_Sila, Morocco_Iberomaurusian, Latvia_LBA_FlatGraves,
+  Italy_Lombardy_RemedellodiSotto_North_C): un grupo con tantos «Pass» como «Questionable» toma ahora el peor (arreglo del 26-nov). Por
+  eso Fiable pasa de 430 a 426 pruebas con chip y Con dudas de 51 a 55; los porcentajes se mueven un punto o menos.
+- **Pueblos de la historia (2.3)**: las 238 pruebas, idénticas.
+- **Personas de 1000 Genomes (2.2)**: modelo de Europa, modelo mundial y mezclas mundiales, iguales; el modelo de América de CLM, PEL y
+  PUR pasa de Con dudas a Fiable (la fuente aproximada ya no baja el nivel), y un grupo cercano con empate de calidad baja a Con dudas
+  (Russia_Roman_TarandGraves, en las 4 personas FIN; en 2 es el primero de la lista). Las mezclas de zona cambian de candidatos en Europa central y occidental y en Asia oriental:
+  el fichero anterior (`ancient_kg.jsonl`) era de antes de la zona de origen de los pueblos del 26-nov por la mañana; esta página no usaba
+  esas mezclas.
+- No se ha encontrado ningún fallo nuevo del programa en esta parte.
 
 ## Tiempo y descargas
 
@@ -526,6 +579,11 @@ una hora.
 el programa de antes y el de ahora, 100 y 99 s; el análisis entero de dos personas de 1000 Genomes (CEU y YRI, completo y chip), 83-84 s
 antes y 84-94 s ahora (de 9 a 33 s por análisis; la diferencia es del ruido del equipo). Las dos zonas con candidatos nuevos (Europa
 central y occidental, 11; Asia oriental, 12, dos sin bastantes personas en la AADR v66) prueban algunas combinaciones más.
+
+**28-nov** (una medida tras otra, `CARGO_BUILD_JOBS=2`): 1 hora y 38 minutos. `prepare` 6 min (con el tramo del X bajado otra vez,
+70 MB); Ascendencia por formatos 8 min; Haplogrupos y Neandertal de los 84 ficheros 8 min (5-6 s cada uno); Poblaciones antiguas de 36
+ficheros 10,5 min (15-25 s); grupos cercanos y zonas de origen 1 min; pueblos de la historia 38 min (unos 10 s por prueba); 1000 Genomes
+en Poblaciones antiguas 26 min.
 
 Descargado (en `testdata/public/testbench/`, fuera del git): la lista de muestras y la de parientes de 1000 Genomes (menos de 1 MB), los
 VCF del Y y del mt de la fase 3 (6 MB) y unos tramos del VCF del X para los ficheros del banco (70 MB, de `prepare`). Nada más.
@@ -554,6 +612,10 @@ dna-testbench run --sections haplogroups,archaic        # formatos: 12 personas 
 dna-testbench run --formats 23andme,ancestrydna,vcf38 --sections ancient
 python -I tools/accuracy/resumen.py %DNA_TESTBENCH_DIR%  # tablas: accuracy/resumen.md y resumen_*.tsv
 ```
+
+`prepare` reutiliza el tramo del X guardado (`kg/chrX.subset.vcf`) si los tramos y las personas no cambian; para bajarlo otra vez (como
+el 28-nov, tras el arreglo de `tabix`), se quita ese fichero. Los resultados del 26-nov, antes de la medida del 28-nov, están en
+`accuracy/antes-28nov/` y `out.antes-28nov/`.
 
 Cada orden sigue donde se quedó si se corta (salvo `ancient near` y `haplo`, que son rápidas y empiezan de cero); `--fresh` empieza de
 nuevo (hace falta tras cambiar el análisis: si no, se saltan los casos ya hechos con el de antes). El código está en `crates/dna-testbench/src/accuracy/` y, para apartar a la persona dentro del análisis sin tocarlo, en
