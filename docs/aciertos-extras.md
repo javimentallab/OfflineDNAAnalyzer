@@ -18,6 +18,12 @@ apartado da primero lo medido por la mañana y después, marcado **Arreglado el 
 que no se ha repetido no cambia con los arreglos (chips y VCF hechos de chip no son genomas enteros en VCF). Los resultados de la
 mañana que se han rehecho con el mismo nombre se guardan como `*.antes-26nov.jsonl`; los nuevos de GIAB y del PGP llevan `_26nov`.
 
+**Vuelto a medir el 28-nov sobre main 5876ce5**, con los arreglos del 26-nov por la noche (programa y banco) y el PGS Catalog vuelto a
+importar con su esquema 2 (en una carpeta propia del banco, `bases-propias/`, sin tocar la del programa): ficheros del banco escritos
+otra vez (`prepare`), caché de 1000 Genomes (`kgfam build`, con el X ya guardado: no ha hecho falta el VCF entero del X), GIAB como de
+chip, genomas del PGP sin las llamadas VQLOW, y con ellos todo lo de esta página. Lo de antes está en `accuracy/antes-28nov/`. Las
+cifras de las tablas son ya las del 28-nov donde lo dice; lo que cambia, en «Cambios frente a la medida anterior».
+
 ## Resumen: cuando sale Fiable, acierta…
 
 - **Sexo**: Fiable acierta **siempre** (2.531 de 2.531 personas de 1000 Genomes; 112 de 113 chips reales del PGP, y el que no, una
@@ -50,11 +56,15 @@ mañana que se han rehecho con el mismo nombre se guardan como `*.antes-26nov.js
   posiciones heterocigotas), Fiable, en los cuatro formatos; el origen de las variantes de enfermedad, 12 de 12. Un padre o una madre
   falsos se detectan siempre (Poco fiable). No se detecta un padre y una madre cambiados de papel, ni el hijo marcado como padre.
   **Arreglado el 26-nov**: por el sexo de cada fichero, padre y madre cambiados se detectan y se corrigen (4 de 4) y la hija marcada
-  como padre se detecta (4 de 4, Poco fiable); con los padres en VCF de genoma se separa el 81 % (antes el 42 %).
+  como padre se detecta (4 de 4, Poco fiable); con los padres en VCF de genoma se separa el 81 % (antes el 42 %). **28-nov**: lo
+  separado, 893.294 de 893.294 bien; pero salen **12 orígenes falsos** de GBA1 L444P («de los dos padres», Con dudas), por el fallo de
+  Salud del rsid de otra posición (ver «Cambios frente a la medida anterior»).
 - **Riesgo poligénico** (sin verdad): chip frente a genoma, el percentil de las puntuaciones Fiables cambia 0,6 puntos de mediana (98
   de cada 100 a 5 puntos o menos; como mucho 10, en celiaquía y diabetes tipo 1); el nivel es el mismo siempre. **Revisado el
   26-nov**: lo de celiaquía y diabetes tipo 1 viene de la región HLA, difícil de leer; esas puntuaciones lo avisan y bajan a Con
-  dudas (las Fiables se mueven ahora como mucho 8,3 puntos).
+  dudas (las Fiables se mueven ahora como mucho 8,3 puntos). **28-nov** (PGS Catalog de esquema 2, genoma sin VQLOW): Fiables, 0,8 de
+  mediana y como mucho 8,1, 98 de cada 100 a 5 puntos o menos; Con dudas, como mucho 18,1 (antes 10,0), por el HLA; el chip da lo mismo
+  que el 26-nov.
 - **Historia** (sin verdad): chip y genoma, 180 de 180 iguales.
 - **Formatos**: dan lo mismo en los cuatro apartados (el VCF GRCh38 mueve unas décimas el percentil poligénico y hasta 2,4 cM los
   tramos de homocigosis; FamilyTreeDNA deja el sexo en Con dudas).
@@ -105,7 +115,7 @@ mañana que se han rehecho con el mismo nombre se guardan como `*.antes-26nov.js
 ### 1.1 Sexo
 
 **1000 Genomes** (2.535 personas; con 23andMe las 2.535, con los demás formatos una de cada diez, 254). Sexo que da Extras frente al
-de 1000 Genomes, por nivel:
+de 1000 Genomes, por nivel (medido el 28-nov sobre main 5876ce5: igual, persona a persona):
 
 | Formato | Fiable | Con dudas | Poco fiable | Sin sexo («no está claro») | Todos |
 |---|---|---|---|---|---|
@@ -123,10 +133,10 @@ de 1000 Genomes, por nivel:
   lo deja en Con dudas, como dice su regla.
 - El sexo que da el lector del fichero (`Genome::sex`, el que usan Familia y Riesgo poligénico) coincide con 1000 Genomes en las mismas
   2.531 y es «desconocido» en las mismas 4.
-- Con los ficheros del banco (`prepare`, 1.116 posiciones del X) el sexo sale bien en los 12, pero siempre Con dudas (hacen falta 2.000
+- Con los ficheros del banco (`prepare`, 1.116 posiciones del X; 1.117 desde el 28-nov) el sexo sale bien en los 12, pero siempre Con dudas (hacen falta 2.000
   posiciones del X para Fiable): eso es del banco, no del programa.
 
-**PGP, chips reales de 23andMe** (120 personas; 113 con sexo declarado):
+**PGP, chips reales de 23andMe** (120 personas; 113 con sexo declarado; medido el 28-nov sobre main 5876ce5: igual):
 
 | Fiable | Con dudas | Poco fiable | Sin sexo | Todos |
 |---|---|---|---|---|
@@ -142,7 +152,7 @@ leen casi todas). Un genoma completo pasado a formato de chip con el Y poco leí
 
 **Arreglado el 26-nov** (fallo 7): con el Y a medio leer (15-35 % de sus posiciones, que no dice ni una cosa ni otra), al menos 2.000
 posiciones del X y casi sin heterocigotas, decide el X, como en un fichero sin Y, y sale Con dudas. Ahora los 15 genomas salen con el
-sexo de su chip: **5 mujeres Fiables y 10 hombres Con dudas** (antes «no está claro»); frente al sexo declarado, 14 de 15 (hu868880, la
+sexo de su chip: **5 mujeres Fiables y 10 hombres Con dudas** (antes «no está claro»; el 28-nov, con el genoma sin VQLOW, igual); frente al sexo declarado, 14 de 15 (hu868880, la
 del patrón XY de arriba). Dos X con el Y a medio leer siguen sin estar claros: nunca da el sexo contrario. El sexo que da el lector
 (`Genome::sex`, el de Familia y Riesgo poligénico) sigue la misma regla. Los chips no cambian: leen el Y casi entero (en 1000 Genomes nadie tiene el Y entre el 15 y el 35 %; los 120 chips del PGP,
 repetidos, dan lo mismo que por la mañana).
@@ -166,7 +176,9 @@ fiable):
 (La pareja de hermanos HG00702-HG00658 no se puede medir: HG00658 no está en la fase 3.)
 
 **Arreglado el 26-nov** (fallos 2 y 3; repetidas las 468 comparaciones): cambian 8, las dos parejas de abajo en los cuatro pares de
-formatos; las demás, igual.
+formatos; las demás, igual. **Medido otra vez el 28-nov sobre main 5876ce5**, con los ficheros nuevos (902.307 posiciones comparadas en
+vez de 911.234): la misma relación y el mismo nivel en las 468, salvo lo que ya decía la tarde (HG01983-HG01936 Con dudas); las cifras
+de parentesco, IBS0 y cM se mueven en el tercer decimal.
 
 | Relación | n | Fiable | Con dudas | Lo que sale cuando falla |
 |---|---|---|---|---|
@@ -197,7 +209,7 @@ formatos; las demás, igual.
   parentesco real y lejano (1000 Genomes solo quitó los parientes cercanos), y el nivel lo dice bien. La pareja de un trío de Puerto
   Rico (HG00731-HG00732, 130 cM en 12 tramos, primos segundos o terceros Con dudas) puede ser un parentesco real.
 
-**PGP** (chips reales de 23andMe v3):
+**PGP** (chips reales de 23andMe v3; medido el 28-nov sobre main 5876ce5, con el genoma sin VQLOW: igual):
 
 | Pareja | n | Fiable | Con dudas | Poco fiable | Todos |
 |---|---|---|---|---|---|
@@ -238,7 +250,8 @@ donde el programa puede darla por hecha (`Genome::absent_is_reference`: variante
 | Cada uno consigo mismo | la misma persona, Fiable (3/3) | la misma persona, Fiable (3/3; 0,500) | — | — | — |
 
 (Entre paréntesis, el coeficiente de parentesco; el que toca es 0,25 para padre e hijo y 0 sin parentesco. Ahora se comparan unas
-893.000 posiciones con chip y VCF, antes 444.000, y unos 4 millones con dos VCF.)
+893.000 posiciones con chip y VCF, antes 444.000, y unos 4 millones con dos VCF. Medido otra vez el 28-nov sobre main 5876ce5, con los
+ficheros como de chip escritos de nuevo: las mismas relaciones, niveles y coeficientes; con chip y VCF se comparan unas 885.000.)
 
 - Con un chip y un VCF, todo bien. Con dos VCF, el coeficiente es ya el bueno (0,23 en vez de 0,37), pero padre e hijo salen
   **hermanos**: sobran homocigotos opuestos (IBS0 0,0066) y los tramos compartidos se cortan (56 cM en vez de 3.500). **No es del
@@ -254,29 +267,30 @@ donde el programa puede darla por hecha (`Genome::absent_is_reference`: variante
 
 ### 1.3 Tramos de homocigosis (ROH)
 
-**1000 Genomes por población** (10 personas sin parientes de cada una, posiciones del chip; total de los tramos, mediana):
+**1000 Genomes por población** (10 personas sin parientes de cada una, posiciones del chip; total de los tramos, mediana; medido el
+28-nov sobre main 5876ce5, con 902.307 posiciones en vez de 911.234; entre paréntesis, lo del 26-nov cuando cambia):
 
 | Población | Total cM (mediana / máx.) | FROH (mediana) | Tramo más largo (mediana / máx., cM) | Estimación distinta de «sin parentesco cercano» |
 |---|---|---|---|---|
-| STU (Sri Lanka) | **104** / 337 | 2,68 % | 19,4 / 44,1 | 8 de 10 (primos hermanos 2, primos hermanos una generación 3, lejano 3) |
-| ITU (India, telugu) | 55 / 228 | 1,76 % | 5,8 / 49,1 | 4 (primos hermanos, Fiables) |
-| PJL (Pakistán) | 45 / 496 | 1,32 % | 8,2 / 38,5 | 4 (segundo grado 1, primos hermanos 1, lejano 2) |
-| PEL (Perú) | 42 / 197 | 1,27 % | 8,7 / 25,4 | 3 |
-| GIH, FIN, MXL, CDX | 31-36 | 0,8-1,0 % | 3-7 | 0-3 |
-| Asia oriental (CHB, CHS, JPT, KHV) | 20-25 | 0,6-0,8 % | 2-2,4 | 0 |
+| STU (Sri Lanka) | **103** (104) / 337 | 2,65 % (2,68) | 19,4 / 44,1 | 8 de 10 (primos hermanos 2, primos hermanos una generación 3, lejano 3) |
+| ITU (India, telugu) | 55 / 228 | 1,70 % (1,76) | 5,8 / 49,1 | 4 (primos hermanos, Fiables) |
+| PJL (Pakistán) | 44 (45) / 496 | 1,29 % (1,32) | 8,2 / 38,5 | 4 (segundo grado 1, primos hermanos 1, lejano 2) |
+| PEL (Perú) | 42 / 197 | 1,18 % (1,27) | 5,5 (8,7) / 25,4 | 2 (3) |
+| GIH, FIN, MXL, CDX | 30-36 | 0,7-1,0 % | 3-6 | 0-3 |
+| Asia oriental (CHB, CHS, JPT, KHV) | 20-25 | 0,6-0,7 % | 2-2,4 | 0 |
 | Europa (GBR, IBS, CEU, TSI) | 11-21 | 0,4-0,8 % | 1,5-4,8 | 0-2 |
 | Resto de América (PUR, CLM) | 18-21 | 0,5 % | 3,6-6,1 | 1-2 |
-| BEB (Bangladés) | 9 / 114 | 0,49 % | 1,6 / 25,0 | 2 |
-| África (YRI, ESN, GWD, MSL, LWK, ACB, ASW) | **4-18** | 0,2-0,5 % | 1,4-2,8 | 0-2 |
+| BEB (Bangladés) | 9 / 114 | 0,39 % (0,49) | 1,4 (1,6) / 25,0 | 1 (2) |
+| África (YRI, ESN, GWD, MSL, LWK, ACB, ASW) | **4-18** | 0,2-0,4 % | 1,4-2,8 | 0-2 |
 
-Por continente (mediana): Asia del Sur 40 cM, América 24, Asia oriental 23, Europa 19, África 7.
+Por continente (mediana): Asia del Sur 38 cM (40), América 24, Asia oriental 22 (23), Europa 19, África 7.
 
 - **El orden es el esperado**: lo más alto en el sur de Asia (Sri Lanka, telugus y Pakistán, donde el matrimonio entre parientes es
   frecuente) y en Perú (ascendencia nativa americana, de poblaciones pequeñas), lo más bajo en África, y Asia oriental y Europa en
   medio. Es lo que se publica de los tramos de homocigosis en poblaciones del mundo (Kirin et al. 2010, *PLoS ONE* 5:e13996: los nativos
   de América, con los tramos más largos; el sur de Asia, más tramos largos por la consanguinidad; África, los menos; de una búsqueda y
   de memoria, sin comprobar sus tablas aquí). Pemberton y Szpiech 2018 (PMC5985279; la revista, *Hum. Hered.*, de memoria), con la
-  fase 3 de 1000 Genomes, dicen que los dai (CDX) tienen más homocigosis que el resto de Asia oriental: aquí también (31 cM frente a 20-25). Dicen también que los
+  fase 3 de 1000 Genomes, dicen que los dai (CDX) tienen más homocigosis que el resto de Asia oriental: aquí también (30 cM frente a 20-25). Dicen también que los
   CHS tienen más que los CHB; aquí casi igual (22 y 21 cM). No se ha encontrado una tabla publicada por población con la que comparar
   las cifras.
 - BEB (Bangladés) sale bajo (9 cM), lejos de sus vecinos; con 10 personas no se puede decir si es de la muestra o del programa.
@@ -311,8 +325,11 @@ referencia donde el VCF no trae nada:
 | Persona | Como de chip | VCF entero, antes | VCF entero, ahora | VCF recortado a lo común, ahora |
 |---|---|---|---|---|
 | HG002 | 21 / 25 / 0,58 % | 4 / 13 / 0,37 % | **27 / 27 / 0,78 %** | 28 / 28 / 0,68 % |
-| HG003 | 39 / 52 / 1,10 % | 14 / 37 / 0,74 % | **49 / 58 / 1,30 %** | 51 / 59 / 1,25 % |
-| HG004 | 22 / 23 / 0,52 % | 4 / 15 / 0,41 % | **34 / 34 / 0,89 %** | 32 / 32 / 0,82 % |
+| HG003 | 39 / 52 / 1,10 % (28-nov: 38 / 50 / 1,10 %) | 14 / 37 / 0,74 % | **49 / 58 / 1,30 %** | 51 / 59 / 1,25 % |
+| HG004 | 22 / 23 / 0,52 % (28-nov: 23 / 24 / 0,52 %) | 4 / 15 / 0,41 % | **34 / 34 / 0,89 %** | 32 / 32 / 0,82 % |
+
+(Medido otra vez el 28-nov sobre main 5876ce5: los VCF dan lo mismo; los ficheros como de chip, escritos de nuevo con unas 8.900
+posiciones menos, mueven 1-2 tramos y 1-2 cM en HG003 y HG004.)
 
 (Tramos / total cM / FROH.) Ahora sale algo **por encima** del chip (+2 a +11 cM) en vez de la mitad, con la misma estimación
 («sin parentesco cercano», Fiable) y el mismo tramo más largo (4,8, 6,2 y 10,3 cM). Aquí las regiones de GIAB apenas importan. Con una posición cada 5.000 bases (520.000) salía más (HG002, 32 cM): por eso
@@ -326,25 +343,27 @@ separado), frente al genoma completo de la misma persona. Niveles de Extras: Fia
 95 %, Poco fiable desde el 90 %; por debajo, el programa no guarda la posición («descartada»). Frecuencia: la del alelo menos común en
 las 2.504 personas del panel (el panel no tiene nada por debajo del 0,5 %).
 
-**PGP (15 chips reales de 23andMe v3), genotipo deducido igual al del genoma:**
+**PGP (15 chips reales de 23andMe v3), genotipo deducido igual al del genoma** (medido el 28-nov sobre main 5876ce5, con el genoma
+sin VQLOW y la imputación sin huecos entre ventanas: los mismos porcentajes, con unas 10.000 posiciones deducidas más):
 
 | Nivel | 0,5-1 % | 1-5 % | 5-20 % | 20-50 % | Todas |
 |---|---|---|---|---|---|
-| Fiable (≥ 99 %) | 100 % | 100 % | 99 % | 99 % | **99,5 % (9.601.149/9.651.683)** |
-| Con dudas (95-99 %) | 96 % | 95 % | 93 % | 92 % | 94 % (246.789/263.628) |
-| Poco fiable (90-95 %) | 92 % | 90 % | 88 % | 86 % | 88 % (96.522/109.554) |
-| Descartada (< 90 %) | 75 % | 72 % | 71 % | 66 % | 69 % (204.630/296.291) |
+| Fiable (≥ 99 %) | 100 % | 100 % | 99 % | 99 % | **99,5 % (9.611.067/9.661.653)** |
+| Con dudas (95-99 %) | 96 % | 95 % | 93 % | 92 % | 94 % (247.059/263.904) |
+| Poco fiable (90-95 %) | 92 % | 90 % | 88 % | 86 % | 88 % (96.635/109.687) |
+| Descartada (< 90 %) | 75 % | 72 % | 71 % | 66 % | 69 % (204.917/296.714) |
 
 **Solo las deducidas con el alelo alternativo** (lo que se ve en los apartados: la gran mayoría de lo deducido es «igual que la
 referencia» y casi siempre acierta):
 
 | Nivel | 0,5-1 % | 1-5 % | 5-20 % | 20-50 % | Todas |
 |---|---|---|---|---|---|
-| Fiable | 96 % (15.297/15.972) | 97 % | 99 % | 99 % | **99 % (1.559.113/1.578.328)** |
-| Con dudas | 78 % | 86 % | 90 % | 92 % | 91 % (94.533/104.105) |
-| Poco fiable | 69 % | 77 % | 84 % | 85 % | 84 % (38.791/46.397) |
+| Fiable | 96 % (15.331/16.007) | 97 % | 99 % | 99 % | **99 % (1.560.627/1.579.858)** |
+| Con dudas | 78 % | 86 % | 90 % | 92 % | 91 % (94.624/104.202) |
+| Poco fiable | 69 % | 77 % | 84 % | 85 % | 84 % (38.832/46.452) |
 
-**GIAB (HG002, HG003 y HG004, ficheros como de chip sin errores de chip)**: casi lo mismo. Todas las deducidas: Fiable 99,4 %, Con dudas
+**GIAB (HG002, HG003 y HG004, ficheros como de chip sin errores de chip)** (28-nov: exactamente las mismas cifras; las posiciones que
+ya no tiene el chip del banco no están en el panel y la imputación no las usa): casi lo mismo. Todas las deducidas: Fiable 99,4 %, Con dudas
 93 %, Poco fiable 88 %, descartadas 68 %; con el alelo alternativo: Fiable **99 % (305.157/308.285)** (96 % en las de 0,5-1 %), Con dudas
 91 %, Poco fiable 85 %.
 
@@ -360,17 +379,17 @@ referencia» y casi siempre acierta):
 ## 2. Familia
 
 **1000 Genomes, los 4 tríos** (las hijas HG00733 PUR, HG02024 KHV, NA19240 YRI y NA19675 MXL, con su padre y su madre; los cuatro hijos
-de los tríos de 1000 Genomes son mujeres):
+de los tríos de 1000 Genomes son mujeres; medido el 28-nov sobre main 5876ce5, con los ficheros nuevos):
 
 | Prueba | Padres confirmados | Nivel | Heterocigotas de la hija separadas | Separadas bien | Incoherentes |
 |---|---|---|---|---|---|
-| Trío, los tres en 23andMe | 8 de 8 | Fiable (4/4) | 80-83 % | **100 % (893.687/893.687)** | 93-213 (0,01-0,02 %) |
-| Hija en AncestryDNA, padres en 23andMe | 8 de 8 | Fiable (4/4) | 80-83 % | 100 % (888.559/888.559) | igual |
-| Hija en VCF GRCh38, padres en 23andMe | 8 de 8 | Fiable (4/4) | 80-82 % | 100 % (887.486/887.486) | igual |
-| Los tres en FamilyTreeDNA | 8 de 8 | Fiable (4/4) | 80-83 % | 100 % | igual |
-| Solo el padre / solo la madre | 4 de 4 / 4 de 4 | Fiable | 49-56 % | 100 % (1.121.620/1.121.620) | 38-80 |
-| Padre falso (otro hombre de su población) | el falso: **no** (4/4) | **Poco fiable** (4/4) | — | — | 105.558-124.843 |
-| Madre falsa | la falsa: **no** (4/4) | **Poco fiable** (4/4) | — | — | 103.645-125.335 |
+| Trío, los tres en 23andMe | 8 de 8 | Fiable (4/4) | 80-83 % | **100 % (893.294/893.294)** (antes 893.687) | 92-212 (0,01-0,02 %) |
+| Hija en AncestryDNA, padres en 23andMe | 8 de 8 | Fiable (4/4) | 80-83 % | 100 % (888.187/888.187) | 92-208 |
+| Hija en VCF GRCh38, padres en 23andMe | 8 de 8 | Fiable (4/4) | 80-82 % | 100 % (887.114/887.114) | 90-205 |
+| Los tres en FamilyTreeDNA | 8 de 8 | Fiable (4/4) | 80-83 % | 100 % | 92-212 |
+| Solo el padre / solo la madre | 4 de 4 / 4 de 4 | Fiable | 49-56 % | 100 % (1.121.126/1.121.126) | 37-80 |
+| Padre falso (otro hombre de su población) | el falso: **no** (4/4) | **Poco fiable** (4/4) | — | — | 105.514-124.796 |
+| Madre falsa | la falsa: **no** (4/4) | **Poco fiable** (4/4) | — | — | 103.618-125.292 |
 | Padre y madre cambiados de papel (antes) | 8 de 8 | Fiable | — | todo al revés | igual |
 | Padre y madre cambiados de papel (**26-nov**) | 8 de 8 | Fiable, con «estaban cambiados» (4/4) | — | **corregido** (se usan al revés) | igual |
 | El padre como «tú» y la hija como su padre (antes) | 4 de 4 | Fiable | — | sin sentido | 47-76 |
@@ -396,7 +415,10 @@ de los tríos de 1000 Genomes son mujeres):
   delata («no parece tu padre»).
 - **De quién viene cada variante de enfermedad** (tríos completos en 23andMe, AncestryDNA y FamilyTreeDNA): 12 de 12 bien (del padre 6,
   Fiables; de la madre 3 y de los dos 3, Con dudas). Con un solo padre, el programa dice que viene de ese padre y lo marca («falta el otro
-  padre»); en las dos variantes que tienen los dos padres, eso es medio cierto.
+  padre»); en las dos variantes que tienen los dos padres, eso es medio cierto. **28-nov**: las mismas 12 bien y **12 falsas más**, una
+  por trío y formato: GBA1 L444P en dos copias «de los dos padres», Con dudas, que no lleva nadie. Es el hallazgo falso de Salud por el
+  rsid de otra posición (`docs/aciertos-salud.md`, «Fallos encontrados», 9), que Familia hereda: los ficheros nuevos del banco ya no tienen
+  la posición buena de L444P.
 - Lados de la familia y triangulación: no se han podido medir (hace falta un tercer pariente con los padres; ninguna familia de 1000
   Genomes lo tiene).
 
@@ -422,6 +444,10 @@ mitad, porque las posiciones donde el padre es referencia/referencia no están e
 | Hijo como de chip, padres en VCF entero | sí, sí / Fiable / **42 %** / 1 | sí, sí / Fiable / **81 %** (217.926 de 270.171) / 1.764 |
 | Los tres en VCF entero | **no, no** («la misma persona») / Poco fiable / 36 % / 13 | no, no («hermanos») / Poco fiable / 82 % / 69.741 (1,5 %) |
 | Los tres en VCF recortado a lo común | — | **sí, sí / Fiable / 83 %** (1.648.747 de 1.991.378) / 1.151 (0,03 %) |
+
+Medido otra vez el 28-nov sobre main 5876ce5 (ficheros como de chip escritos de nuevo): lo mismo en las cinco pruebas; con chip, 80 %
+(217.156 de 270.206) y 1 incoherente; hijo en VCF, 80 % (215.850 de 268.605) y 635; padres en VCF, 81 % (216.747 de 268.711) y 1.734;
+los tres VCF enteros y los recortados, idénticos.
 
 Con los tres VCF de GIAB enteros sigue sin reconocer a los padres por lo de 1.2 (las regiones de GIAB, distintas en cada persona,
 dan un 1,5 % de incoherencias); recortados a las regiones comunes, como sería un genoma de una empresa, todo bien. Las incoherencias que
@@ -465,10 +491,27 @@ mismas posiciones (PGP; lo que cambia son los errores del chip) y si los formato
 
   Las 60 que pasan de Fiable a Con dudas son las 15 de celiaquía, diabetes tipo 1, esclerosis múltiple y psoriasis; la de artritis
   reumatoide ya era Poco fiable.
+
+  **Medido el 28-nov sobre main 5876ce5**, con el PGS Catalog importado otra vez (esquema 2) y el genoma sin las llamadas VQLOW (480 de
+  480 con el mismo nivel en chip y genoma):
+
+  | Nivel del chip | Puntuaciones | Diferencia (mediana) | Máxima | A 5 puntos o menos | A 10 o menos |
+  |---|---|---|---|---|---|
+  | Fiable | 246 | 0,8 | **8,1** | 98 % (241/246) | 100 % (246/246) |
+  | Con dudas | 84 | 0,6 | **18,1** | 92 % (77/84) | 95 % (80/84) |
+  | Poco fiable | 150 | 0,2 | 33,6 | 87 % (130/150) | 97 % (145/150) |
+
+  El chip da exactamente el mismo percentil que el 26-nov en las 480 puntuaciones, y los mismos niveles que la tabla de arriba: el
+  esquema 2 del PGS Catalog no cambia ninguna cifra de estas puntuaciones. Lo que se mueve es el genoma, que ya no lee las llamadas
+  VQLOW (en la celiaquía, PGS000040, lee 185-190 de sus variantes y el chip 188-195), y la diferencia con el chip sube en las Con dudas por el HLA (hu76CAA5, 65 frente a 47; hu627574, 64
+  frente a 52; hu034DB1, 72 frente a 61), que ya salen Con dudas con el aviso del HLA; en las Poco fiables de pocas variantes, la de
+  próstata de hu627574 pasa a 83 frente a 57 y la de LDL de hu1F73AB a 57 frente a 74. Las Fiables, igual que antes (la que más, la
+  tensión sistólica de hu72C17A, 35 frente a 27).
 - Las Poco fiables que más se mueven son las de pocas variantes (cáncer de próstata, PGS000662, unas 40 leídas: 52 frente a 19; LDL,
   trombosis venosa, Alzheimer, glaucoma), con el aviso «se parece poco a la puntuación entera»: el nivel avisa bien.
 
-**Formatos** (12 personas del banco, 32 puntuaciones, frente a su 23andMe): AncestryDNA, MyHeritage, FamilyTreeDNA, LivingDNA y VCF
+**Formatos** (12 personas del banco, 32 puntuaciones, frente a su 23andMe; medido el 28-nov sobre main 5876ce5, con los ficheros
+escritos otra vez y el PGS Catalog de esquema 2: las mismas cifras): AncestryDNA, MyHeritage, FamilyTreeDNA, LivingDNA y VCF
 GRCh37 dan **exactamente** el mismo percentil y nivel en las 384. El VCF GRCh38 pierde algunas posiciones al volver a GRCh37: mismo
 nivel en las 384, 98 % a 5 puntos o menos; las Fiables cambian como mucho 2,8 puntos; la de próstata (Poco fiable, una variante menos)
 hasta 13,7.
@@ -477,13 +520,15 @@ hasta 13,7.
 
 Tampoco hay verdad (son variantes con historia, no un resultado). Las 12 variantes del apartado:
 
-- **Chip frente a genoma** (PGP, 15 personas): leídas por los dos las 180; mismo genotipo, mismas copias y mismo nivel en las **180**.
-- **Formatos**: las 144 (12 personas por 12 variantes) iguales en los seis formatos frente al 23andMe, también en el VCF GRCh38.
+- **Chip frente a genoma** (PGP, 15 personas): leídas por los dos las 180; mismo genotipo, mismas copias y mismo nivel en las **180**
+  (medido el 28-nov sobre main 5876ce5, con el genoma sin VQLOW: igual).
+- **Formatos**: las 144 (12 personas por 12 variantes) iguales en los seis formatos frente al 23andMe, también en el VCF GRCh38
+  (28-nov: igual).
 
 ## Formatos de fichero (Extras)
 
-Los 12 ficheros del banco en cada formato frente a su 23andMe: mismo sexo 12/12 y misma estimación de los tramos de homocigosis 12/12 en
-los seis; el total de los tramos, idéntico salvo en VCF GRCh38 (hasta 2,4 cM de diferencia, por las posiciones que se pierden). En
+Los 12 ficheros del banco en cada formato frente a su 23andMe (medido el 28-nov sobre main 5876ce5: igual): mismo sexo 12/12 y misma
+estimación de los tramos de homocigosis 12/12 en los seis; el total de los tramos, idéntico salvo en VCF GRCh38 (hasta 2,4 cM de diferencia, por las posiciones que se pierden). En
 parentesco y Familia, los formatos están dentro de cada tabla (1.2 y 2).
 
 ## Niveles (normalizados el 26-nov)
@@ -611,17 +656,33 @@ Lo encontrado por la mañana, con lo que se ha hecho el 26-nov por la tarde (los
 - Imputación solo en los cromosomas 20, 21 y 22 (un 5 % del panel), para no guardar millones de posiciones por persona: el resultado de
   cada cromosoma no depende de los demás, pero los otros cromosomas podrían ir algo mejor o peor.
 
-**Pendiente de volver a medir** (arreglos de las herramientas del 26-nov por la noche; las cifras de arriba son de antes):
+## Cambios frente a la medida anterior (28-nov, main 5876ce5)
 
-- `dna-testbench prepare` y después `accuracy kgfam build` y sus medidas (1.1 a 1.3 y 2 con 1000 Genomes): en las posiciones del chip que
-  el panel no tiene, el alternativo casi fijo (más del 99,5 %) iba como referencia/referencia para todos, y las multialélicas frecuentes
-  también; ahora va el alternativo o la posición no se escribe (`kgfam` toma lo mismo de la verdad del banco). Las personas elegidas por
-  `kgfam` no cambian.
-- GIAB (parentesco, tríos e imputación de HG001-HG004): `giab_chip.py` y las medidas de sus ficheros. Las posiciones del chip cubiertas por
-  una deleción que empieza en otra del chip salían como referencia/referencia.
-- PGP con `wgs_at_chip` (parentesco del chip con el genoma de la misma persona; Extras y Riesgo poligénico del genoma):
-  `pgp_wgs_at_chip.py` ya no toma las llamadas VQLOW del genoma como genotipo (0,2 % de las posiciones), y luego `accuracy pairs` y
-  `accuracy files` con esa lista.
+Rehecho todo lo pendiente tras los arreglos de las herramientas del 26-nov por la noche: `prepare`, `kgfam build` y sus cuatro medidas,
+`giab_chip.py` y las medidas de GIAB, `pgp_wgs_at_chip.py` (sin VQLOW) y las del PGP, la imputación y los formatos, con el PGS
+Catalog importado otra vez (esquema 2). Las personas elegidas son las mismas. Los ficheros del banco tienen 8.927 posiciones del chip
+menos (las de genotipo desconocido; ver `docs/aciertos-origen.md`, «Cambios frente a la medida anterior»).
+
+- **Sexo**: igual en las 2.535 de 1000 Genomes, los 120 chips y los 15 genomas del PGP (Fiable 2.531 de 2.531; 112 de 113).
+- **Parentesco**: la misma relación y el mismo nivel en las 468 parejas de 1000 Genomes (las cifras se mueven en el tercer decimal), en
+  las 120 del PGP y en las 15 de GIAB.
+- **Tramos de homocigosis**: casi igual (STU 103 cM en vez de 104; PEL y BEB, una persona menos con una estimación distinta de «sin
+  parentesco cercano»; Asia del Sur 38 cM en vez de 40); en los ficheros como de chip de GIAB, 1-2 cM. Las estimaciones del PGP y de
+  GIAB, iguales.
+- **Imputación**: los mismos porcentajes por nivel (Fiable 99,5 %; con el alelo alternativo, 99 %); unas 10.000 posiciones deducidas más
+  en el PGP por el arreglo de las ventanas del 26-nov; GIAB, idéntico.
+- **Familia**: todo lo separado sigue bien (893.294 de 893.294) y los papeles, padres falsos e hija como padre se detectan igual. **Peor**:
+  12 orígenes de variante falsos (GBA1 L444P «de los dos padres», Con dudas), por el fallo de Salud del rsid de otra posición
+  (`docs/aciertos-salud.md`, «Fallos encontrados», 9); los ficheros nuevos ya no tienen la posición buena de L444P y el programa toma la
+  de 23andMe en el pseudogén.
+- **Riesgo poligénico**: con el chip, el mismo percentil y el mismo nivel en las 480 puntuaciones del PGP y en las 384 de los formatos:
+  el esquema 2 no cambia ninguna cifra. Frente al genoma, ahora sin las llamadas VQLOW, las Con dudas se separan más (máximo 18,1 puntos en
+  vez de 10,0; 92 % a 5 puntos o menos en vez de 95 %), por el HLA de la celiaquía, que ya llevan el aviso; las Fiables, máximo 8,1.
+- **Historia**: igual (180 de 180; 144 de 144 por formato).
+- «Riesgo poligénico frente a la encuesta» no existe en esta página: el PGP no pregunta nada que sirva de verdad para estas
+  puntuaciones; lo medido es chip frente a genoma y formatos.
+
+No se ha encontrado ningún fallo nuevo propio de Extras, Familia o Riesgo poligénico; el GBA1 falso de Familia viene de Salud.
 
 ## Tiempo y descargas
 
@@ -643,6 +704,10 @@ Algo menos de 1 hora y 45 minutos de reloj en el mismo equipo, con varias medida
 - Imputación: 18 chips en unos 7 min (4-11 s la imputación de los tres cromosomas; el resto, leer el fichero y escribir 720.000
   posiciones); la comparación con los genomas, 4 min (6 a la vez).
 - Las tablas, segundos.
+- **28-nov** (una medida tras otra, `CARGO_BUILD_JOBS=2`): 2 horas y 6 minutos, más 18 min de bajar (323 MB) e importar el PGS Catalog
+  en `bases-propias/`. `kgfam build` 2 min (el X, de la caché); sexo 2 min; Familia 6 min; parentesco 22 min; tramos de homocigosis 28
+  min; Extras, parejas y tríos de GIAB y parejas del PGP, 11 min; PGP por Extras, Riesgo poligénico e Historia y sexo de los 120 chips,
+  18 min; imputación y su comparación (`--jobs 2`), 14 min; formatos, 36 min (15-18 s por fichero).
 - **26-nov por la tarde**: recortar los VCF de GIAB, 4 min; parejas de GIAB, 3 min (unos 20 s cada una con dos VCF: se comparan 4
   millones de posiciones); tríos de GIAB, 1,5 min; Extras de GIAB, 12-14 s por VCF (la rejilla de 1000 Genomes se lee entera);
   Familia de 1000 Genomes, 8 min; PGP por Extras y Riesgo poligénico, 8 min; parentesco de 1000 Genomes, 25 min; sexo de los 120
@@ -709,6 +774,13 @@ dna-testbench accuracy files --list %B%\pgp\traits.tsv --out pgp_traits_ext_26no
 
 Las cifras del 26-nov por la tarde se han sacado de esos ficheros a mano (unas líneas de Python); `resumen_extras.py` lee los
 `kgfam_*.jsonl` (ya los nuevos) y, de GIAB y del PGP, los de la mañana.
+
+La medida del 28-nov, en el banco principal (lo de antes, en `accuracy/antes-28nov/`), con las mismas órdenes y `--fresh` en las de
+`kgfam`, `pairs` y `trio`. El PGS Catalog con el esquema 2 se importó aparte para el banco, sin tocar la carpeta del programa:
+`cargo run --release -p dna-db --example fetch_bases -- %B%\bases-propias pgs_catalog` (323 MB); la vista de bases del banco
+(`paths::store_view`) toma de `bases-propias/` lo que haya allí. El VCF entero del X no hace falta mientras esté
+`accuracy\kgfam\chrX.chip.tsv.gz`. `resumen_extras.py` se pasa con `python -I -X utf8` (sin él, en la consola de Windows falla al
+escribir «≥»).
 
 Cada orden salta lo ya hecho (`--fresh` lo rehace). El código está en
 `crates/dna-testbench/src/accuracy/kgfam.rs`, `filefam.rs` e `impute.rs` y en `tools/accuracy/` (`impute_compare.py`,
