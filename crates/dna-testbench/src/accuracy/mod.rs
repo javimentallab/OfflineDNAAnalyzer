@@ -238,10 +238,32 @@ impl Out {
         Ok(Out { file, done })
     }
 
+    /// Para las órdenes que pasan una lista de casos que puede ser solo una parte del fichero
+    /// (`pairs`, `trio`): con `fresh` se rehacen los casos de `cases` y las líneas de los demás
+    /// se quedan como estaban (y cuentan como hechas); sin `fresh`, como `open`.
+    pub fn open_redo(name: &str, fresh: bool, cases: &HashSet<String>) -> std::io::Result<Out> {
+        if fresh {
+            let p = dir().join(name);
+            if let Ok(text) = std::fs::read_to_string(&p) {
+                // Se escribe aparte y se pone en su sitio: si se corta, el fichero de antes queda entero.
+                let tmp = dir().join(format!("{name}.tmp"));
+                std::fs::write(&tmp, other_cases(&text, cases))?;
+                std::fs::rename(&tmp, &p)?;
+            }
+        }
+        Out::open(name, false)
+    }
+
     pub fn write(&mut self, v: &serde_json::Value) -> std::io::Result<()> {
         writeln!(self.file, "{}", serde_json::to_string(v).unwrap_or_default())?;
         self.file.flush()
     }
+}
+
+/// Las líneas de un fichero de resultados que no son de los casos `cases`.
+fn other_cases(text: &str, cases: &HashSet<String>) -> String {
+    let case_of = |l: &str| serde_json::from_str::<serde_json::Value>(l).ok().and_then(|v| v.get("case").and_then(|c| c.as_str()).map(str::to_string));
+    text.lines().filter(|l| case_of(l).is_none_or(|c| !cases.contains(&c))).map(|l| format!("{l}\n")).collect()
 }
 
 /// Valor de una opción `--nombre valor`.
@@ -257,6 +279,16 @@ pub fn opt_num(args: &[String], name: &str, default: usize) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// `--fresh` en `trio` y `pairs` con una lista de parte de los casos: se van solo los de
+    /// la lista; los demás (los «comun» de GIAB) se quedan.
+    #[test]
+    fn redoing_some_cases_keeps_the_others() {
+        let text = "{\"case\":\"HG002_trio\",\"x\":1}\n{\"case\":\"comun_HG002\",\"x\":2}\n{\"case\":\"HG003_par\",\"x\":3}\n";
+        let redo = HashSet::from(["HG002_trio".to_string(), "HG003_par".to_string()]);
+        assert_eq!(other_cases(text, &redo), "{\"case\":\"comun_HG002\",\"x\":2}\n");
+        assert_eq!(other_cases(text, &HashSet::new()), text);
+    }
 
     #[test]
     fn relatives_of_both_columns() {

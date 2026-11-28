@@ -6,7 +6,9 @@
 //! accuracy trio --list trios.tsv --out nombre       caso, hijo, padre, madre
 //! ```
 //!
-//! Una línea JSON por caso en `accuracy/<nombre>.jsonl`.
+//! Una línea JSON por caso en `accuracy/<nombre>.jsonl`. Los casos que ya están se saltan;
+//! `--fresh` rehace los de la lista y deja como estaban los demás casos del fichero (los de
+//! otra lista con el mismo `--out`, como los «comun» de GIAB).
 
 use super::{opt, rel_name, sval, Out};
 use dna_core::Genome;
@@ -18,12 +20,17 @@ fn lines(list: &str) -> std::io::Result<Vec<Vec<String>>> {
     Ok(std::fs::read_to_string(list)?.lines().filter(|l| !l.trim().is_empty() && !l.starts_with('#')).map(|l| l.split('\t').map(str::to_string).collect()).collect())
 }
 
+/// Los casos de la lista (primera columna).
+fn cases(rows: &[Vec<String>]) -> std::collections::HashSet<String> {
+    rows.iter().filter_map(|r| r.first().cloned()).collect()
+}
+
 pub fn pairs(store: &Store, args: &[String]) -> std::io::Result<()> {
     let list = opt(args, "--list").ok_or_else(|| std::io::Error::other("falta --list"))?;
     let name = opt(args, "--out").ok_or_else(|| std::io::Error::other("falta --out"))?;
-    let mut out = Out::open(&format!("{name}.jsonl"), args.iter().any(|a| a == "--fresh"))?;
-    let mut cache_a: Option<(String, Genome)> = None;
     let rows = lines(list)?;
+    let mut out = Out::open_redo(&format!("{name}.jsonl"), args.iter().any(|a| a == "--fresh"), &cases(&rows))?;
+    let mut cache_a: Option<(String, Genome)> = None;
     let n = rows.len();
     for (k, r) in rows.iter().enumerate() {
         let (Some(case), Some(a), Some(b)) = (r.first(), r.get(1), r.get(2)) else { continue };
@@ -65,9 +72,10 @@ pub fn pairs(store: &Store, args: &[String]) -> std::io::Result<()> {
 pub fn trio(store: &Store, args: &[String]) -> std::io::Result<()> {
     let list = opt(args, "--list").ok_or_else(|| std::io::Error::other("falta --list"))?;
     let name = opt(args, "--out").ok_or_else(|| std::io::Error::other("falta --out"))?;
-    let mut out = Out::open(&format!("{name}.jsonl"), args.iter().any(|a| a == "--fresh"))?;
+    let rows = lines(list)?;
+    let mut out = Out::open_redo(&format!("{name}.jsonl"), args.iter().any(|a| a == "--fresh"), &cases(&rows))?;
     use dna_family::{Member, Role};
-    for r in lines(list)? {
+    for r in rows {
         let (Some(case), Some(c)) = (r.first(), r.get(1)) else { continue };
         if out.done.contains(case) {
             continue;
