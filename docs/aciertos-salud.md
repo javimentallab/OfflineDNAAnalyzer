@@ -704,6 +704,17 @@ Encontrado al revisar el arreglo del fallo 9 y al volver a medir, 28-nov por la 
     el `=` del genoma es una lectura de la referencia, no una posición que falta. El `chrM` de Complete Genomics en build 37 es la rCRS
     (las 29 filas `snp` del `chrM` de hu034DB1 traen su base). Antes → ahora: `--` en 350 de 39.616 líneas; MT-RNR1 del genoma, 0-1 → 8-10
     posiciones de 22 y el mismo diplotipo que el chip en 14 de 15 (2.2); genotipos chip frente a genoma, 37.803 posiciones más (1.4).
+15. **Haplogrupos no baja de nivel con la numeración de la mitocondria dudosa** (programa; sin arreglar, visto el 28-nov). No tiene
+    `source_level`, así que el aviso `mt_numbering` de Fármacos y Salud no llega a Haplogrupos.
+16. **Salud con un fichero de build 36 lee la mitocondria solo por el rsid** (programa; sin arreglar). A 2 bases como mucho, no por
+    posición.
+17. **`dna_seq` marca «yoruba» cualquier mitocondria de longitud distinta de 16.569** (programa, apartado BAM/CRAM; sin arreglar). Es un
+    aviso que ya existía; no usa `dna_core::mt::decide`.
+18. **El recuento chip frente a genoma no corrige la otra hebra en la mitocondria** (banco, `pgp_wgs_at_chip.py`; sin arreglar). Solo la
+    corrige donde no conoce la referencia: las 179 diferencias nuevas de la mitocondria (1.4) son casi todas el chip dando la otra hebra en
+    unas 12 posiciones fijas. Los apartados del programa sí lo tienen en cuenta.
+19. **El banco decide la numeración de la mitocondria por su cuenta** (banco, `prepare::mt_yoruba`; sin arreglar), aparte de
+    `dna_core::mt::decide`.
 
 ## Niveles normalizados (revisión de los crates, 26-nov por la noche)
 
