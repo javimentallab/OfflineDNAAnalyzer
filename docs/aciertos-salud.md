@@ -31,38 +31,47 @@ encontrados», 5 y 6). Rasgos con chip, Salud con chip y los formatos no cambian
 escritos otra vez (`prepare`), GIAB como de chip (`giab_chip.py`), genomas del PGP en las posiciones del chip sin las llamadas VQLOW
 (`pgp_wgs_at_chip.py`), ficheros de GeT-RM (`getrm-files`) y, con todos ellos, Salud, Fármacos y Rasgos del PGP, de GIAB, de GeT-RM y
 de los formatos. No se han repetido Rasgos frente a la encuesta (120 chips del PGP, que no cambian). Lo que cambia, en «Cambios frente a
-la medida anterior»; dos cosas nuevas en «Fallos encontrados» (9 y 10).
+la medida anterior»; dos cosas nuevas en «Fallos encontrados» (9 y 10), arregladas el mismo día.
+
+**Arreglados el 28-nov los fallos 9 y 10** (rama `worktree-agent-a5a768447e990e281`: a2f64fd en el programa, ab12883 en el banco) y
+vuelto a medir lo que cambia, **medido el 28-nov sobre ab12883**: Salud, Fármacos y Rasgos del PGP (chip y genoma), de GIAB como de
+chip, de GeT-RM con chip y de los formatos. Ya no sale el GBA1 L444P falso, el chip del banco vuelve a tener todas sus posiciones (GeT-RM
+con chip, GIAB y las pruebas clásicas, como el 26-nov) y el arreglo del fallo 9 quita además, del chip real del PGP, dos falsos que
+venían del mismo error (VHL rs5030814 en las 15 personas y CYP21A2 rs9378252 en 4) y, del genoma del PGP, los 7 GBA1 L444P que se
+habían tomado por el pseudogén mal alineado. Las cifras de abajo son ya las de ab12883; lo de antes, en «Cambios frente a la medida
+anterior».
 
 ## Resumen: cuando sale Fiable, acierta…
 
-- **Salud** (15 personas del PGP con chip de 23andMe v3 y genoma completo; 1.289 hallazgos del chip; igual el 28-nov):
+- **Salud** (15 personas del PGP con chip de 23andMe v3 y genoma completo; 1.270 hallazgos del chip, medido el 28-nov sobre ab12883;
+  antes 1.289, ver «Fallos encontrados», 9):
   - hallazgos de enfermedad (patogénicos y probablemente patogénicos) **Fiables: 4 de 4 reales**; Con dudas: 1 de 1; **Poco fiables:
-    0 de 32** (dos sondas del chip que fallan en las 15 personas, más dos variantes raras sueltas). El nivel separa justo lo que debe;
-  - todos los hallazgos: Fiables 10 de 10 reales; Con dudas 133 de 134; Poco fiables 1.103 de 1.135 (los factores de riesgo, protectores y
-    «otros» salen Poco fiables por ClinVar, no por el chip: son reales casi siempre);
-  - lo que el chip **no ve**: de los 16 hallazgos de enfermedad del genoma en las posiciones del chip, el chip da 5; los otros 11 son
-    posiciones que el chip no leyó (8) o leyó como referencia (3), y varios de ellos son, con probabilidad, errores del propio genoma
-    (pseudogenes). Con un genoma GIAB, el chip del banco ya no ve ninguno de los 4 hallazgos de enfermedad (28-nov: la posición de
-    PLG ya no está en el chip del banco) y da **uno falso Fiable**, GBA1 L444P en dos copias, en HG001 y HG002 (ver «Fallos
-    encontrados», 9);
+    0 de 17** (una sonda del chip que falla en las 15 personas, ABCC6, más dos variantes raras sueltas; antes 0 de 32: la otra «sonda que
+    falla», VHL, era el fallo 9). El nivel separa justo lo que debe;
+  - todos los hallazgos: Fiables 10 de 10 reales; Con dudas 133 de 133 (antes 133 de 134); Poco fiables 1.103 de 1.120 (antes 1.103 de
+    1.135; los factores de riesgo, protectores y «otros» salen Poco fiables por ClinVar, no por el chip: son reales casi siempre);
+  - lo que el chip **no ve**: de los 9 hallazgos de enfermedad del genoma en las posiciones del chip, el chip da 5; los otros 4 son
+    posiciones que el chip no leyó (1) o leyó como referencia (3) (antes 16 y 11: los 7 de más eran GBA1 L444P leído en la posición de
+    GBAP1 que el chip da a rs421016, el fallo 9). Con un genoma GIAB, el chip del banco ve 1 de los 4 hallazgos de enfermedad (PLG; los
+    otros 3 no están en sus posiciones) y **no da ninguno falso** (183 de 183 reales; en la primera medida del 28-nov, GBA1 L444P falso
+    Fiable en HG001 y HG002, fallos 9 y 10);
   - genotipos chip frente a genoma: distintos en el **0,059 %** de 14 millones de posiciones leídas por los dos (sin las llamadas de
     calidad baja del genoma, VQLOW; con ellas, 0,064 %);
   - pruebas clásicas (APOE, F5 Leiden, HFE, SERPINA1, G6PD, BCHE, lactasa, HLA-DQ, ABO): **iguales en el chip y en el genoma siempre**;
-  - con el VCF entero de GIAB (solo trae variantes): se leen 13 de 15 pruebas (antes del 26-nov, 3) y salen como con el chip en las 9
-    que lee también el chip del banco (28-nov; antes 11: F2 G20210A y SERPINA1 Z ya no están en él); las dos de G6PD no, porque ese VCF
-    no trae el X.
+  - con el VCF entero de GIAB (solo trae variantes): se leen 13 de 15 pruebas (antes del 26-nov, 3) y salen como con el chip en las 11
+    que lee también el chip del banco (en la primera medida del 28-nov, 9: faltaban F2 G20210A y SERPINA1 Z, fallo 10); las dos de G6PD
+    no, porque ese VCF no trae el X.
 - **Fármacos** (173 muestras de GeT-RM en 1000 Genomes, 669 casos gen-muestra), con el nivel de CPIC (fuerza de la evidencia de la
   función de los alelos, desde el 26-nov por la noche):
   - **Fiable: 38 de 38** con el fenotipo de consenso (solo NAT2 sale Fiable: en los demás genes al chip le falta alguna posición y la
     lectura baja el nivel);
-  - Con dudas (28-nov): **91 de cada 100 con el chip** (antes 93) **y 97 con todas las posiciones**; Poco fiable (alelos con evidencia
-    «Limited» en CPIC): 69 y 76 de cada 100 (antes 75 y 76); **sin nivel** (CPIC no gradúa ninguno de los dos alelos: CYP2C9 y CYP2B6
-    \*1/\*1, DPYD sin variantes, todo UGT1A1 y CYP3A5): 80 y 82 de cada 100. Lo que baja con el chip no es del programa: el chip del
-    banco ha perdido las posiciones de TPMT\*2, DPYD\*2A, CYP2C9\*5 y CYP2C19\*9 (ver «Fallos encontrados», 10); con todas las
-    posiciones, nada cambia. Con el nivel de antes (el que ponía el programa según lo leído, medida del 26-nov): Con dudas 93 y 96,
+  - Con dudas (28-nov sobre ab12883, igual que el 26-nov): **93 de cada 100 con el chip y 97 con todas las posiciones**; Poco fiable
+    (alelos con evidencia «Limited» en CPIC): 75 y 76 de cada 100; **sin nivel** (CPIC no gradúa ninguno de los dos alelos: CYP2C9 y
+    CYP2B6 \*1/\*1, DPYD sin variantes, todo UGT1A1 y CYP3A5): 81 y 82 de cada 100. En la primera medida del 28-nov el chip daba 91,
+    69 y 80: le faltaban las posiciones de TPMT\*2, DPYD\*2A, CYP2C9\*5 y CYP2C19\*9 (fallo 10 del banco, ya arreglado). Con el nivel de antes (el que ponía el programa según lo leído, medida del 26-nov): Con dudas 93 y 96,
     Poco fiable 12 y 15;
-  - por gen, con el chip (28-nov): **CYP2C19 96** (26-nov, 100; por la mañana, 65), CYP2C9 94, TPMT 86, CYP3A5 92, SLCO1B1 94,
-    **CYP2B6 96**, DPYD 81, NAT2 95, UGT1A1 40; con todas las posiciones, **NUDT15 73**: los 3 que fallan son \*6 y \*9, que solo se
+  - por gen, con el chip (28-nov sobre ab12883, igual que el 26-nov): **CYP2C19 100** (el 26-nov por la mañana, 65), CYP2C9 97, TPMT
+    88, CYP3A5 92, SLCO1B1 94, **CYP2B6 96**, DPYD 83, NAT2 95, UGT1A1 40; con todas las posiciones, **NUDT15 73**: los 3 que fallan son \*6 y \*9, que solo se
     definen por una repetición que no se lee (y el programa lo dice). CYP2D6 no se da (bien: el chip no lo puede leer); VKORC1 −1639: 60
     de 60;
   - CYP2C19\*2 ya sale (arreglado el 26-nov): los 24 portadores de GeT-RM, con chip y con todas las posiciones;
@@ -85,7 +94,9 @@ la medida anterior»; dos cosas nuevas en «Fallos encontrados» (9 y 10).
   de la mitocondria, que no trae).
 - Encontrado: CYP2C19\*2 y otros alelos definidos con códigos IUPAC no se llamaban nunca; NUDT15\*3 tampoco; con un VCF que solo trae
   variantes, Fármacos y las pruebas clásicas casi no leían nada; Salud no avisaba de los genes con pseudogén; y un fallo de la herramienta
-  de medida (tramos de tabix cortos). Todo eso, arreglado el 26-nov. Los niveles de los ojos y del pelo se quedan como
+  de medida (tramos de tabix cortos). Todo eso, arreglado el 26-nov. El 28-nov: Salud tomaba la línea del rsid de ClinVar aunque
+  estuviera en otra posición (GBA1 L444P falso y Fiable, y dos falsos más del chip real) y el banco había perdido posiciones del chip;
+  arreglado el mismo día. Los niveles de los ojos y del pelo se quedan como
   los da el modelo, con los aciertos medidos aparte en cada tarjeta (ver «Fallos encontrados», 5 y 6).
 
 ## Cómo se ha medido
@@ -128,20 +139,21 @@ nivel cuando la fuente no clasifica).
 
 ### 1.1 Lo que da el chip: ¿es real? (PGP, 15 personas)
 
-Medido el 28-nov sobre main 5876ce5: la misma tabla que el 26-nov, casilla a casilla. Unos 86 hallazgos por persona (Fiable 10 en
-total, Con dudas 141, Poco fiable 1.138).
+Medido el 28-nov sobre ab12883, con el fallo 9 arreglado. Unos 85 hallazgos por persona (Fiable 10 en total, Con dudas 137, Poco
+fiable 1.123). Frente al 26-nov (y a la primera medida del 28-nov, igual) se van 19 hallazgos, todos falsos o sin cubrir, que el chip
+daba por el rsid de otra posición: VHL rs5030814 en las 15 personas y CYP21A2 rs9378252 en 4 (abajo y «Fallos encontrados», 9).
 
 | Categoría | Fiable | Con dudas | Poco fiable | Todos |
 |---|---|---|---|---|
 | Patogénico | **4/4** | 1/1 | **0 % (0/16)** | 24 % (5/21) |
-| Probablemente patogénico | — | — | **0 % (0/16)** | 0 % (0/16) |
+| Probablemente patogénico | — | — | **0/1** | 0/1 |
 | Factor de riesgo | — | 4/4 | 100 % (453/453) | 100 % (457/457) |
-| Clasificaciones en conflicto | — | 99 % (71/72) | 4/4 | 99 % (75/76) |
+| Clasificaciones en conflicto | — | 100 % (71/71) | 4/4 | 100 % (75/75) |
 | Protector | — | — | 100 % (20/20) | 100 % (20/20) |
 | Otros | 6/6 | 100 % (57/57) | 100 % (626/626) | 100 % (689/689) |
-| **Todos** | **100 % (10/10)** | 99 % (133/134) | 97 % (1.103/1.135) | 97 % (1.246/1.279) |
+| **Todos** | **100 % (10/10)** | 100 % (133/133) | 98 % (1.103/1.120) | 99 % (1.246/1.263) |
 
-Reales de los que el genoma lee (los «sin cubrir», 10, no cuentan). Todos los reales lo son con el mismo número de copias.
+Reales de los que el genoma lee (los «sin cubrir», 7, no cuentan). Todos los reales lo son con el mismo número de copias.
 
 Los hallazgos de enfermedad, por frecuencia del alelo:
 
@@ -150,56 +162,64 @@ Los hallazgos de enfermedad, por frecuencia del alelo:
 | 0,1-1 % | Fiable | 4 | 4 | 0 |
 | 0,01-0,1 % | Con dudas | 1 | 1 | 0 |
 | < 0,01 % | Poco fiable | 1 | 0 | 1 |
-| sin frecuencia | Poco fiable | 31 | 0 | 31 |
+| sin frecuencia | Poco fiable | 16 | 0 | 16 |
 
-Los 32 falsos son cuatro variantes, todas Poco fiables por «variante rara leída con chip» (`chip_rare`):
+Los 17 falsos son tres variantes, todas Poco fiables por «variante rara leída con chip» (`chip_rare`):
 
 - **ABCC6 rs61731973** (G>C): el chip lee CC en las 15 personas; el genoma, referencia en las 15. Es un cambio G/C, que no se puede
   distinguir de la otra hebra: con probabilidad la sonda da la hebra contraria.
-- **VHL rs5030814** (T>G): el chip lee GG en las 15; el genoma, referencia. Una sonda que falla siempre.
 - SDHA rs1061517 (1 persona) y GUCY2D rs61749668 (1 persona): errores sueltos del chip en variantes raras.
 
+Hasta la primera medida del 28-nov salía además **VHL rs5030814** (T>G), GG en las 15 personas, como otra «sonda que falla siempre».
+No lo era: el chip (build 36) pone esa línea en 3:10.163.321, que en GRCh37 es 10.188.321, una base antes de la posición de ClinVar
+(10.188.322); el «GG» es de la otra posición. Era el fallo 9, y ya no se toma.
+
 Es lo que se esperaba (Weedon et al., BMJ 2021, cita de memoria sin comprobar aquí, ya vieron que las variantes muy raras de un chip son falsas casi siempre) y el programa ya
-las baja a Poco fiable: con chip, **lo Fiable de enfermedad era real y lo Poco fiable, falso**. El único falso Con dudas es una
-clasificación en conflicto de CYP21A2 (gen con pseudogén, donde el genoma tampoco es seguro).
+las baja a Poco fiable: con chip, **lo Fiable de enfermedad era real y lo Poco fiable, falso**. Ya no hay ningún falso Con dudas: el
+que había, una clasificación en conflicto de CYP21A2 (rs9378252, falso en una persona y sin cubrir en 3), lo pone el chip en
+6:31.973.653 de GRCh37, 32.734 bases antes de la posición de ClinVar (32.006.387): la otra copia del tramo repetido donde está el
+pseudogén CYP21A1P. También era el fallo 9.
 
 ### 1.2 Lo que da el genoma: ¿lo ve el chip?
 
-**PGP** (hallazgos que da el genoma en las posiciones del chip de la persona; nivel del genoma; medido el 28-nov sobre main 5876ce5,
-con el genoma ya sin las llamadas VQLOW: igual que el 26-nov):
+**PGP** (hallazgos que da el genoma en las posiciones del chip de la persona; nivel del genoma; medido el 28-nov sobre ab12883, con
+el genoma sin las llamadas VQLOW y el fallo 9 arreglado):
 
 | Categoría | Nivel | Del genoma | También en el chip | El chip no la lee | El chip lee la referencia |
 |---|---|---|---|---|---|
-| Enfermedad | Fiable | 12 | 4 | 8 | 0 |
+| Enfermedad | Fiable | 5 | 4 | 1 | 0 |
 | Enfermedad | Con dudas | 3 | 1 | 0 | 2 |
 | Enfermedad | Poco fiable | 1 | 0 | 0 | 1 |
-| Todos | Fiable | 18 | 10 | 8 | 0 |
-| Todos | Con dudas | 142 | 136 | 4 | 2 |
+| Todos | Fiable | 11 | 10 | 1 | 0 |
+| Todos | Con dudas | 139 | 133 | 4 | 2 |
 | Todos | Poco fiable | 1.123 | 1.101 | 21 | 1 |
 
-De los 11 hallazgos de enfermedad que el chip no da, 6 son el mismo: **GBA1 rs421016** (L444P), que el genoma da en dos copias a 6 de las
-15 personas. Dos copias de L444P son enfermedad de Gaucher; en 6 de 15 personas sanas no puede ser: es, con mucha probabilidad, el
-pseudogén GBAP1 mal alineado en el genoma (el chip, con razón, no lo lee). Los otros: MUTYH rs34612342 (el chip no lo lee), CBS
-rs5742905 en dos personas (el chip lee la referencia; la región tiene la duplicación 844ins68, donde el genoma también puede fallar) y
-VWF rs2363337 (gen con pseudogén). Ninguno se puede dar por un fallo del chip sin otra prueba.
+Los 4 hallazgos de enfermedad que el chip no da: MUTYH rs34612342 (el chip no lo lee), CBS rs5742905 en dos personas (el chip lee la
+referencia; la región tiene la duplicación 844ins68, donde el genoma también puede fallar) y VWF rs2363337 (gen con pseudogén). Ninguno
+se puede dar por un fallo del chip sin otra prueba.
+
+Hasta la primera medida del 28-nov salían además 7 **GBA1 rs421016** (L444P) en dos copias «del genoma», en 7 de las 15 personas (6 en
+el texto del 26-nov), y se tomaron por el pseudogén GBAP1 mal alineado en el genoma. Era el fallo 9: el genoma se lee aquí en las
+líneas del chip, el 23andMe de build 36 pone rs421016 en 1:153.451.040, que está en GBAP1 (en GRCh37, 155.184.416; L444P está en
+155.205.043), y allí la referencia es G, el alelo de L444P: el genoma da GG porque lee la referencia de GBAP1.
 
 Desde el 26-nov, un hallazgo así en un fichero de secuenciación (VCF, BAM o CRAM) en GBA1 y en los otros genes con pseudogén de la lista
 del programa sale **Poco fiable** con el motivo «pseudogén» y el aviso de la tarjeta (ClinVar lo clasifica Fiable y la lectura lo baja).
 Esta tabla no lo muestra porque el genoma se lee aquí en las posiciones del chip, con el formato de 23andMe; lo comprueba una prueba del
 programa con un VCF que trae L444P en dos copias.
 
-**GIAB** (el chip del banco, sin errores, frente al VCF entero; medido el 28-nov sobre main 5876ce5): el chip da 183 hallazgos; 181
-también en el genoma (mismas copias) y **2 falsos, los dos Fiables**: GBA1 rs421016 (L444P, enfermedad de Gaucher) en dos copias, en
-HG001 y en HG002, donde el genoma es la referencia (ver «Fallos encontrados», 9; el resumen de la medida los cuenta como «sin cubrir»
-porque el genoma no da nada en esa posición). El genoma da 247; los 66 que faltan **no están en las posiciones del chip**. De
-enfermedad, el chip no ve ninguno de los 4: PLG rs73015965 (HG001), que el 26-nov sí veía, ya no está en el chip del banco (ver
-«Fallos encontrados», 10), y PAH rs5030860, TPP1 rs56144125 (HG001) y F11 rs121965063 (HG002) no lo estaban. El chip del banco es un
+**GIAB** (el chip del banco, sin errores, frente al VCF entero; medido el 28-nov sobre ab12883, con los fallos 9 y 10 arreglados): el
+chip da 183 hallazgos, **los 183 también en el genoma** (mismas copias), ninguno falso. El genoma da 247; los 64 que faltan **no están
+en las posiciones del chip**. De enfermedad, el chip ve 1 de los 4, PLG rs73015965 (HG001, Fiable, real); PAH rs5030860, TPP1
+rs56144125 (HG001) y F11 rs121965063 (HG002) no están en sus posiciones. En la primera medida del 28-nov el chip del banco no tenía la
+posición de PLG ni la buena de L444P (fallo 10) y daba **2 falsos Fiables**, GBA1 L444P en dos copias en HG001 y HG002 (fallo 9). El chip del banco es un
 23andMe antiguo con las posiciones que conoce 1000 Genomes; los chips nuevos llevan sondas de variantes raras de ClinVar que verían más
 (y fallarían más, como en 1.1).
 
 ### 1.3 Pruebas clásicas
 
-Medido el 28-nov sobre main 5876ce5 (cambia solo HLA-DQ2.5: el genoma sin las llamadas VQLOW deja de leerla en una persona).
+Medido el 28-nov sobre main 5876ce5 (cambia solo HLA-DQ2.5: el genoma sin las llamadas VQLOW deja de leerla en una persona) y sobre
+ab12883, con los fallos 9 y 10 arreglados: igual en el PGP; en GIAB, ver abajo.
 
 | Prueba | PGP: leída en los dos | Igual | Nivel del chip |
 |---|---|---|---|
@@ -213,8 +233,8 @@ Medido el 28-nov sobre main 5876ce5 (cambia solo HLA-DQ2.5: el genoma sin las ll
 
 Con GIAB, el VCF entero solo trae las variantes. Antes del 26-nov las pruebas que dependen de leer la referencia salían «sin probar» (12
 de 15 en HG002); ahora el programa sabe que es un genoma entero y da por referencia lo que no trae (ver «Fallos encontrados», 3): se leen
-13 de 15 en HG001 y en HG002, y coinciden con el chip en las 9 de cada persona que lee también el chip (28-nov; el 26-nov, 11: F2
-G20210A y SERPINA1 Z ya no están en el chip del banco, ver «Fallos encontrados», 10). Quedan sin probar las dos de G6PD (ese VCF no trae el X).
+13 de 15 en HG001 y en HG002, y coinciden con el chip en las 11 de cada persona que lee también el chip (28-nov sobre ab12883, como el
+26-nov; en la primera medida del 28-nov, 9: faltaban F2 G20210A y SERPINA1 Z en el chip del banco, fallo 10). Quedan sin probar las dos de G6PD (ese VCF no trae el X).
 
 ### 1.4 Genotipos del chip frente al genoma
 
@@ -231,29 +251,29 @@ pasarlos por el programa está en 1.2, 1.3, 2.2 y 3.2.
 
 Fenotipo igual al de consenso, por gen y nivel (muestras con fenotipo de consenso). **Con el nivel de CPIC** (26-nov por la noche: la
 fuerza de la evidencia de la función de los alelos que CPIC gradúa, bajada por la lectura; un alelo sin grado es neutral; «sin nivel»
-cuando no gradúa ninguno de los dos). Medido el 28-nov sobre main 5876ce5, con los ficheros de GeT-RM escritos otra vez; entre
-paréntesis en la fila de cada gen, lo del 26-nov por la noche cuando cambia:
+cuando no gradúa ninguno de los dos). Medido el 28-nov sobre ab12883, con los ficheros de GeT-RM escritos otra vez y todas las
+posiciones del chip (fallo 10 arreglado): igual que el 26-nov por la noche, casilla a casilla.
 
 | Gen | Chip: Fiable | Chip: Con dudas | Chip: Poco fiable | Chip: sin nivel | Completo: Con dudas | Completo: Poco fiable | Completo: sin nivel |
 |---|---|---|---|---|---|---|---|
 | CYP2B6 | — | 97 % (32/33) | 1/2 | 100 % (18/18) | 97 % (32/33) | 1/3 | 100 % (17/17) |
-| CYP2C19 | — | **95 % (63/66)** (100 %, 62/62) | 6/6 (10/10) | — | 100 % (62/62) | 10/10 | — |
-| CYP2C9 | — | 100 % (20/20) (22/22) | — | 92 % (47/51) (96 %, 47/49) | 100 % (21/21) | 1/1 | 96 % (47/49) |
+| CYP2C19 | — | **100 % (62/62)** | 10/10 | — | 100 % (62/62) | 10/10 | — |
+| CYP2C9 | — | 100 % (22/22) | — | 96 % (47/49) | 100 % (21/21) | 1/1 | 96 % (47/49) |
 | CYP2D6 | — | — | — | sin diplotipo (91) | — | — | sin diplotipo (91) |
 | CYP3A5 | — | — | — | 92 % (54/59) | — | — | 92 % (54/59) |
-| DPYD | — | 79 % (33/42) (81 %, 34/42) | 0/1 | 88 % (21/24) (91 %, 20/22) | 97 % (34/35) | 7/7 | 100 % (18/18) |
+| DPYD | — | 81 % (34/42) | 0/1 | 91 % (20/22) | 97 % (34/35) | 7/7 | 100 % (18/18) |
 | NAT2 | **100 % (38/38)** | 4/6 | — | — | 4/6 | — | — |
 | NUDT15 | — | — | — | sin diplotipo (11) | 73 % (8/11) | — | — |
 | SLCO1B1 | — | 100 % (47/47) | 3/6 | — | 95 % (42/44) | 2/8 | — |
-| TPMT | — | 85 % (58/68) (88 %, 60/68) | 1/1 | — | 100 % (64/64) | 5/5 | — |
+| TPMT | — | 88 % (60/68) | 1/1 | — | 100 % (64/64) | 5/5 | — |
 | UGT1A1 | — | — | — | 40 % (18/45) | — | — | 40 % (18/45) |
-| **Todos** | **100 % (38/38)** | **91 % (257/282)** (93 %, 261/280) | 69 % (11/16) (75 %, 15/20) | 80 % (158/197) (81 %, 157/193) | 97 % (267/276) | 76 % (26/34) | 82 % (154/188) |
+| **Todos** | **100 % (38/38)** | **93 % (261/280)** | 75 % (15/20) | 81 % (157/193) | 97 % (267/276) | 76 % (26/34) | 82 % (154/188) |
 
-Con todas las posiciones, todo igual que el 26-nov. Con el chip hay 7 aciertos menos en neto (471 → 464 de 531-533); los que se
-pierden son por posiciones que el chip del banco ya no tiene (ver «Fallos encontrados», 10): TPMT\*2 (rs1800462; HG00133 y HG01083, \*1/\*2 → \*1/\*1), DPYD\*2A (rs3918290; HG00185 y
+Con todas las posiciones y con el chip, todo igual que el 26-nov. En la primera medida del 28-nov al chip del banco le faltaban 152
+posiciones de estos genes (fallo 10, ya arreglado: vuelven a ser 2.100) y salían 7 aciertos menos en neto (464 de 533): TPMT\*2 (rs1800462; HG00133 y HG01083, \*1/\*2 → \*1/\*1), DPYD\*2A (rs3918290; HG00185 y
 NA20901, Intermedio → Normal), CYP2C9\*5 (rs28371686; NA18519 y NA19908, \*1/\*5 → \*1/\*1, sin nivel) y CYP2C19\*9 y \*39 (NA19466,
-NA19143 y NA19213, que antes salían Poco fiables y ahora \*1/\*1 Con dudas). Las tarjetas avisan de las posiciones que faltan, como
-con cualquier chip que no las tenga.
+NA19143 y NA19213, que salían Poco fiables y pasaban a \*1/\*1 Con dudas). Con las posiciones de vuelta, esas muestras dan otra vez el
+diplotipo de GeT-RM.
 
 Con el alelo sin grado neutral, 148 casos gen-muestra de GeT-RM ganan nivel (74 con el chip y 74 con todas las posiciones: CYP2B6,
 CYP2C9 y DPYD con un alelo graduado frente al de referencia; casi todos Con dudas) y ninguno cambia de nivel. Con la regla estricta de
@@ -261,8 +281,8 @@ antes (sin nivel si un alelo no tenía grado): chip Con dudas 94 % (198/211), Po
 completo 97 % (205/212), 77 % (23/30) y 86 % (219/256).
 
 Con todas las posiciones, Fiable es también NAT2, 38 de 38. Los totales por gen no cambian con el nivel (completo 90 %, 485 de 536;
-chip 89 %, 471 de 531, el 26-nov, y 87 %, 464 de 533, el 28-nov, por las posiciones que ha perdido el chip del banco). El diplotipo
-exacto con el chip, 72 de cada 100 (345 de 479; el 26-nov, 74). Poco fiable es ahora lo que CPIC da con evidencia «Limited»: CYP2C19 \*35, \*39, \*4, \*9, \*13 y \*15; SLCO1B1 \*20, \*24,
+chip 89 %, 471 de 531, el 26-nov y el 28-nov sobre ab12883; 87 %, 464 de 533, en la primera medida del 28-nov, sin las posiciones del
+fallo 10). El diplotipo exacto con el chip, 74 de cada 100 (353 de 479; 72 en la primera medida del 28-nov). Poco fiable es ahora lo que CPIC da con evidencia «Limited»: CYP2C19 \*35, \*39, \*4, \*9, \*13 y \*15; SLCO1B1 \*20, \*24,
 \*32…; TPMT \*24, \*40, \*46; CYP2B6 \*22; CYP2C9 y DPYD raros. Lo que no se lee (UGT1A1 \*28, CYP2D6, NUDT15 con chip), que antes
 llenaba Poco fiable, va ahora sin nivel o sin diplotipo. Por qué casi nada sale Fiable: CPIC da «Definitive» o «Strong» a los alelos
 de siempre (CYP2C19 \*1, \*2, \*17; TPMT \*1, \*3; SLCO1B1 \*1, \*5, \*15, \*37), pero al chip le falta alguna posición del gen y la
@@ -309,7 +329,7 @@ nomenclatura antigua; NAT2 \*16 por \*5…).
 
 ### 2.2 Chip frente a genoma de la misma persona (PGP)
 
-Medido el 28-nov sobre main 5876ce5, con el genoma ya sin las llamadas VQLOW: igual que el 26-nov salvo un diplotipo Poco fiable
+Medido el 28-nov sobre main 5876ce5 y sobre ab12883 (igual), con el genoma ya sin las llamadas VQLOW: igual que el 26-nov salvo un diplotipo Poco fiable
 (hu448C4B, SLCO1B1 \*15/\*20 en el chip y \*15/\*37 en el genoma, con la misma función).
 
 | Nivel del chip | Genes con fenotipo en el genoma | Diplotipo igual | Fenotipo igual | Con el nivel de antes |
@@ -366,25 +386,25 @@ Normal).
 
 En las 15 parejas del PGP y las 2 de GIAB, los 17 rasgos con resultado en los dos (ojos, pelo, cafeína, alcohol, oreja, sabor amargo,
 lactasa, ACTN3, EDAR, pelo rizado, calvicie, pecas, piel SLC24A5 y SLC45A2) y los 14 grupos sanguíneos salen **iguales siempre**. Vuelto a
-medir el 26-nov por la tarde y el 28-nov sobre main 5876ce5 (443 resultados del PGP y 55 de GIAB con resultado en los dos): igual; con el VCF entero de HG001 el color de piel ya no sale (ver «Fallos encontrados», 3), y el chip del
+medir el 26-nov por la tarde y el 28-nov sobre main 5876ce5 y sobre ab12883 (443 resultados del PGP y 55 de GIAB con resultado en los dos): igual; con el VCF entero de HG001 el color de piel ya no sale (ver «Fallos encontrados», 3), y el chip del
 banco tampoco lo da.
 
 ## Formatos de fichero
 
-Los 12 ficheros del banco en cada formato frente a su 23andMe (medido el 28-nov sobre main 5876ce5, con los ficheros escritos otra vez):
+Los 12 ficheros del banco en cada formato frente a su 23andMe (medido el 28-nov sobre ab12883, con los ficheros escritos otra vez):
 
 | Formato | Hallazgos de Salud iguales | De más | Con otro nivel | Genes de Fármacos iguales | Rasgos iguales |
 |---|---|---|---|---|---|
-| AncestryDNA | 100 % (1.015/1.015) | 0 | 0 | 100 % (240/240) | 100 % (216/216) |
+| AncestryDNA | 100 % (1.003/1.003) | 0 | 0 | 100 % (240/240) | 100 % (216/216) |
 | MyHeritage | 100 % | 0 | 0 | 100 % | 100 % |
 | LivingDNA | 100 % | 0 | 0 | 100 % | 100 % |
-| VCF GRCh37 | 100 % | 0 | 12 | 100 % | 100 % |
-| VCF GRCh38 | 100 % | 0 | 12 | 100 % | 100 % |
-| FamilyTreeDNA | 99 % (1.007/1.015) | 0 | 0 | 100 % | 100 % |
+| VCF GRCh37 | 100 % | 0 | 0 | 100 % | 100 % |
+| VCF GRCh38 | 100 % | 0 | 0 | 100 % | 100 % |
+| FamilyTreeDNA | 99 % (995/1.003) | 0 | 0 | 100 % | 100 % |
 
-Los 8 que faltan con FamilyTreeDNA son de la mitocondria, que ese formato no trae. Los 12 hallazgos de más frente al 26-nov (1.015 en
-vez de 1.003) son el mismo, uno por persona: **GBA1 L444P en dos copias, falso**, en las 12 personas y los 7 formatos (ver «Fallos
-encontrados», 9); en los chips sale Fiable y en los dos VCF, Poco fiable por el motivo «pseudogén» (los 12 «con otro nivel»). Igual que en la parte 1: el banco escribe en cada formato
+Los 8 que faltan con FamilyTreeDNA son de la mitocondria, que ese formato no trae. Son 1.003 hallazgos, como el 26-nov; en la primera
+medida del 28-nov salían 1.015: **GBA1 L444P en dos copias, falso**, en las 12 personas y los 7 formatos (fallo 9; Fiable en los chips
+y Poco fiable por «pseudogén» en los dos VCF, los 12 «con otro nivel» de entonces). Igual que en la parte 1: el banco escribe en cada formato
 las posiciones del mismo 23andMe, así que lo que se mide es la lectura del fichero, no otro chip. Los 120 chips reales del PGP son todos de
 23andMe (v3, v4 y v5).
 
@@ -439,6 +459,8 @@ arreglos están en la rama `worktree-agent-ab4a2f5c435487850` (un commit por fal
    que no se da por referencia (antes sí).
 4. **Sondas de 23andMe v3 que fallan siempre**: ABCC6 rs61731973 y VHL rs5030814 dan el alelo raro en las 15 personas. El programa ya los
    pone Poco fiables; una lista de sondas malas conocidas los podría quitar.
+   **28-nov**: VHL no era una sonda que falla, sino el fallo 9 (el chip da esa línea una base antes de la posición de ClinVar); con el
+   arreglo ya no sale. Queda ABCC6.
 5. **Ojos intermedios dados como Fiables** (para revisar umbrales): 25 de las 81 predicciones Fiables de ojos son ojos verdes o avellana
    predichos azules o marrones. El nivel mira la probabilidad de la clase ganadora, pero el modelo casi nunca da «intermedio».
 6. **Pelo**: el nivel no separa (Fiable 67 %, Poco fiable 62 %).
@@ -474,6 +496,9 @@ arreglos están en la rama `worktree-agent-ab4a2f5c435487850` (un commit por fal
    (STRC), citas de memoria sin comprobar aquí (la web de las revistas pide suscripción). Fuera de la lista, los genes con solo algunos
    exones parecidos (PKD1, VWF, CHEK2), donde el aviso caería sobre muchas variantes que se leen bien. Con GIAB no sale ningún hallazgo en
    esos genes; con el genoma del PGP no se ve porque se lee en el formato de 23andMe (ver 1.2).
+   **28-nov**: los «6 de 15 genomas» con L444P eran el fallo 9 (el genoma leído en la posición de GBAP1 que el chip de build 36 da a
+   rs421016), no un mal alineamiento del genoma. El aviso «pseudogén» sigue siendo para lo que dice la fuente de cada gen: una lectura
+   corta de la otra copia puede caer en el gen (lo comprueba la prueba del programa con un VCF).
 8. En la herramienta de medida (arreglado): `tabix::fetch_region` (`crates/dna-testbench/src/tabix.rs`) calculaba el final del tramo con el
    índice lineal, que en los VCF de 1000 Genomes queda corto (las variantes estructurales largas hacen que una ventana posterior apunte a un
    registro anterior). En el cromosoma 10 faltaban 2.654 de 8.563 registros, entre ellos CYP2C9\*2 y \*3; ahora pide el doble hasta pasar
@@ -481,30 +506,16 @@ arreglos están en la rama `worktree-agent-ab4a2f5c435487850` (un commit por fal
    del X (no se ha rehecho `prepare`, para no cambiar los datos de la parte 1). También: `accuracy files` no admitía columnas detrás de la
    ruta y la descarga del PGP fallaba con nombres que ya traían escapes (`%5B`).
 
-Encontrado en la medida del 28-nov (sin arreglar):
+Encontrado en la medida del 28-nov y arreglado el mismo día (rama `worktree-agent-a5a768447e990e281`):
 
-9. **GBA1 L444P en dos copias, Fiable, por el rsid de otra posición** (error, grave: un hallazgo de Gaucher falso y Fiable). En
-   `crates/dna-health/src/findings.rs`, `match_rows` (el cálculo de `candidates`, hacia la línea 336): con un fichero del mismo
-   ensamblaje que ClinVar, si no hay nada en la posición de ClinVar se toma la fila del fichero con el mismo rsid, esté donde esté. El
-   chip del banco lleva rs421016 en 1:155.184.416 (GRCh37), la posición que da `liftover_grch36` a la de build 36 del 23andMe
-   (153.451.040), unos 20 kb antes de L444P (1:155.205.043, en GBA1; los chips reales de build 37 del PGP lo ponen ahí): cae en la
-   zona del pseudogén GBAP1, donde la referencia es G, el alelo de L444P. Hasta el 26-nov el banco tenía además la posición buena
-   (i5007558, referencia) y no pasaba; `prepare` ya no la escribe (ver 10), no hay nada en 155.205.043 y el programa coge rs421016 de
-   155.184.416 con «GG»: **GBA1 L444P en dos copias, Fiable**, en las 12 personas del banco (los 7 formatos; en los VCF, Poco fiable por
-   «pseudogén») y en GIAB HG001 y HG002 como de chip, que son la referencia en GBA1. Con un fichero real hace falta que traiga el rsid en
-   otra posición y no la buena (los 15 chips del PGP de build 36 y los de build 37 no lo leen: «--»). Arreglo posible: en un fichero del
-   mismo ensamblaje, no usar el rsid si su posición en el fichero no es la de ClinVar (o solo si la posición no está en el fichero y la
-   del rsid está a pocas bases). Aparte, merece una mirada que `liftover_grch36` lleve la posición de build 36 de rs421016 a GBAP1 y no a
-   GBA1 (zona de duplicación segmentaria).
-10. **El chip del banco ha perdido posiciones con sonda** (en el banco, no en el programa). `prepare` ya no escribe las 8.927 posiciones
-    del chip cuyo genotipo no sabe para las 12 personas (arreglo del 26-nov por la noche, bien hecho para ellas), pero otras medidas
-    toman de `truth/` las posiciones del chip, no solo los genotipos: `accuracy getrm-files` (`crates/dna-testbench/src/accuracy/getrm.rs`,
-    las filas de `truth::read` de la primera persona), `tools/accuracy/giab_chip.py` (`chip_rows`) y `accuracy kgfam build`
-    (`kgfam.rs`, la plantilla `truth/HG00096.tsv`). Así el chip de GeT-RM ya no tiene TPMT\*2 (rs1800462), DPYD\*2A (rs3918290),
-    CYP2C9\*5 (rs28371686) ni CYP2C19\*9 (rs17884712), con genotipo conocido en la fase 3 para esas muestras: 152 posiciones menos en los
-    genes de Fármacos (de 2.100 a 1.948), y GeT-RM con chip baja de 89 a 87 de cada 100 sin que el programa haya cambiado; el GIAB como de
-    chip pierde PLG rs73015965, F2 G20210A (i3002432) y SERPINA1 Z (rs28929474). Arreglo posible: que esas medidas tomen las posiciones
-    del fichero del chip (o que `prepare` guarde aparte las posiciones que no escribe) y pongan el genotipo de su propia verdad.
+9. **GBA1 L444P en dos copias, Fiable, por el rsid de otra posición** (error grave del programa). Arreglado en a2f64fd: una línea cuyo
+   rsid es el de ClinVar solo vale si está en la posición de ClinVar (en otro ensamblaje, movida con las cadenas de UCSC), salvo las I/D
+   del chip, que solo se cuentan, y la mitocondria (2 bases como mucho); la misma regla en Salud, Fármacos, las novedades de ClinVar,
+   los portadores y Familia (`findings::file_lines`). `liftover_grch36` no fallaba: es el 23andMe de build 36 el que pone rs421016 en
+   GBAP1.
+10. **El chip del banco había perdido posiciones con sonda** (en el banco). Arreglado en ab12883: `getrm-files`, `giab_chip.py` y
+    `kgfam build` toman las posiciones del chip de `chip_sites_grch37.tsv` (`accuracy bench-chip-sites`: las 911.234 autosómicas del
+    23andMe que tiene 1000 Genomes), no de `truth/`.
 
 ## Niveles normalizados (revisión de los crates, 26-nov por la noche)
 
@@ -584,6 +595,7 @@ Rehecho todo lo que estaba pendiente tras los arreglos de las herramientas del 2
 - **GIAB como de chip (1.2, 1.3)**: **peor**. El chip da un hallazgo falso Fiable, GBA1 L444P en dos copias (HG001 y HG002), y ya no ve
   PLG (de 1 de 4 a 0 de 4 hallazgos de enfermedad); las pruebas clásicas que lee pasan de 11 a 9 por persona (sin F2 G20210A ni
   SERPINA1 Z). Lo primero es un fallo del programa que destapan los ficheros nuevos («Fallos encontrados», 9); lo segundo, del banco (10).
+  Los dos, arreglados el mismo día (abajo).
   El VCF entero de GIAB, igual (13 de 15 pruebas, 26 de 26 genes de Fármacos como el chip).
 - **GeT-RM (2.1)**: con todas las posiciones, igual en todo. Con el chip, **peor**: Con dudas 93 → 91, Poco fiable 75 → 69, sin nivel
   81 → 80, Fiable 38 de 38 igual; por gen, CYP2C19 100 → 96, CYP2C9 97 → 94, TPMT 88 → 86, DPYD 83 → 81. Todo por las posiciones que el
@@ -593,6 +605,26 @@ Rehecho todo lo que estaba pendiente tras los arreglos de las herramientas del 2
   de 1.003).
 - «Rapid» de CYP2C19 y la función desconocida de NAT2 (arreglos del 26-nov por la noche) no cambian ninguna cifra de GeT-RM: con NAT2
   siguen 38 de 38 Fiables y 4 de 6 Con dudas, y los CYP2C19 \*1/\*17 de GeT-RM aciertan como antes.
+
+### Tras arreglar los fallos 9 y 10 (28-nov, ab12883)
+
+Vuelto a medir lo que cambia con los dos arreglos (lo de la primera medida del 28-nov, en `accuracy/antes-arreglo-gba1/`). Antes →
+ahora:
+
+- **PGP, chip real (1.1)**: 1.289 → 1.270 hallazgos. Patogénicos: Fiable 4/4 → 4/4, Con dudas 1/1 → 1/1, Poco fiable 0/16 → 0/16;
+  probablemente patogénicos Poco fiables 0/16 → 0/1 (se va VHL rs5030814 de las 15 personas); en conflicto Con dudas 71/72 → 71/71
+  (se va CYP21A2 rs9378252, falso en una y sin cubrir en 3); todos: Fiable 10/10 → 10/10, Con dudas 133/134 → 133/133, Poco fiable
+  1.103/1.135 → 1.103/1.120. No se va ningún hallazgo real.
+- **PGP, genoma en las posiciones del chip (1.2)**: los de enfermedad Fiables pasan de 12 a 5 (se van los 7 GBA1 L444P); Fármacos,
+  pruebas clásicas y Rasgos, iguales.
+- **GIAB como de chip (1.2, 1.3, 2)**: 183 hallazgos; reales 181 → 183 y falsos Fiables 2 → 0 (GBA1 L444P de HG001 y HG002); de
+  enfermedad, 0 → 1 de 4 (vuelve PLG, Fiable, real); pruebas clásicas iguales que el VCF entero, 9 → 11 por persona (vuelven F2
+  G20210A y SERPINA1 Z, Fiables); Fármacos, igual.
+- **GeT-RM con chip (2.1)**: posiciones del chip en los genes, 1.948 → 2.100; Fiable 38/38 → 38/38; Con dudas 91 % (257/282) → 93 %
+  (261/280); Poco fiable 69 % (11/16) → 75 % (15/20); sin nivel 80 % (158/197) → 81 % (157/193); todos 87 % (464/533) → 89 %
+  (471/531); por gen, CYP2C19 96 → 100, CYP2C9 94 → 97, TPMT 86 → 88, DPYD 81 → 83. Igual que el 26-nov.
+- **Formatos**: 1.015 → 1.003 hallazgos por formato (se va el GBA1 falso de las 12 personas); los «con otro nivel» de los VCF, 12 → 0;
+  Fármacos y Rasgos, iguales.
 
 ## Tiempo y descargas
 
@@ -611,6 +643,9 @@ Unas 2 horas de reloj en el mismo equipo, con varias medidas a la vez; lo que m�
   1,5 min; Salud, Fármacos y Rasgos de GIAB, 1 min; `pgp_wgs_at_chip.py --jobs 2`, 13 min; las 30 del PGP, 6 min (12-13 s cada una);
   `getrm-files` y GeT-RM con chip y completo, 22 min (4 s por fichero); formatos, 18 min (12-13 s por fichero); `health_compare.py`,
   1 min.
+- **28-nov, tras arreglar los fallos 9 y 10** (una tras otra, `CARGO_BUILD_JOBS=2`): 40 min. `bench-chip-sites`, 5 s;
+  `giab_chip.py` de los cuatro, 1,5 min; GIAB, 1 min; las 30 del PGP, 6 min; `getrm-files` y GeT-RM con chip, 12 min; formatos, 18 min;
+  las tablas, 1 min.
 
 ## Cómo repetirlo
 
@@ -631,6 +666,8 @@ python -I tools/accuracy/pgp_wgs_at_chip.py %B% --jobs 6
 dna-testbench accuracy files --list %B%\pgp\pairs.tsv --out pgp_chip
 dna-testbench accuracy files --list %B%\pgp\wgs_at_chip.tsv --out pgp_wgs
 dna-testbench accuracy files --list %B%\pgp\traits.tsv --out pgp_traits --sections traits
+rem Las posiciones del chip en GRCh37 (para giab_chip.py; getrm-files y kgfam build las escriben si no están)
+dna-testbench accuracy bench-chip-sites
 rem GIAB (VCF y regiones de v4.2.1 en %B%\giab), con listas «HG001.chip / HG001.full» de los ficheros
 python -I tools/accuracy/giab_chip.py %B% HG001 HG002
 dna-testbench accuracy files --list lista_giab.tsv --out giab
@@ -666,6 +703,9 @@ La medida del 28-nov, en el banco principal (los resultados de antes, en `accura
 HG001 a HG004, `accuracy files` de GIAB con `giab/lista_giab_28nov.tsv` (`HG001.chip`, `HG002.chip`, `HG001.full`, `HG002.full`),
 `pgp_wgs_at_chip.py --jobs 2`, `accuracy files` de `pairs.tsv` (`pgp_chip`) y `wgs_at_chip.tsv` (`pgp_wgs`), `cpic-export`,
 `getrm-files`, `accuracy files` de GeT-RM y de los formatos, y luego `health_compare.py`, `getrm_compare.py` y `resumen_salud.py`.
+Tras los arreglos de los fallos 9 y 10 (ab12883), en el mismo banco (lo de antes, en `accuracy/antes-arreglo-gba1/`; el registro, en
+`accuracy/arreglo-gba1-28nov.log`): `bench-chip-sites`, `giab_chip.py` con HG001 a HG004 y, con `--fresh`, `accuracy files` de GIAB,
+`pairs.tsv`, `wgs_at_chip.tsv`, `getrm_chip.tsv` (`--sections drugs`) y los formatos, `getrm-files` antes de GeT-RM y las tres tablas.
 
 Cada `accuracy files` salta los ficheros ya hechos (`--fresh` los rehace); las descargas siguen donde se quedaron. El código está en
 `crates/dna-testbench/src/accuracy/files.rs` y `getrm.rs` y en `tools/accuracy/`.

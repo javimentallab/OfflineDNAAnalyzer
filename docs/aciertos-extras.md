@@ -24,6 +24,12 @@ otra vez (`prepare`), caché de 1000 Genomes (`kgfam build`, con el X ya guardad
 chip, genomas del PGP sin las llamadas VQLOW, y con ellos todo lo de esta página. Lo de antes está en `accuracy/antes-28nov/`. Las
 cifras de las tablas son ya las del 28-nov donde lo dice; lo que cambia, en «Cambios frente a la medida anterior».
 
+**Arreglados el 28-nov los fallos 9 y 10 de `docs/aciertos-salud.md`** (rama `worktree-agent-a5a768447e990e281`: a2f64fd en el
+programa, ab12883 en el banco) y vuelto a medir lo que cambia, **medido el 28-nov sobre ab12883**: la caché de 1000 Genomes (`kgfam
+build`, ya con todas las posiciones del chip), Familia de 1000 Genomes y el trío, las parejas y Extras de GIAB como de chip. Ya no
+salen los orígenes falsos de GBA1 L444P y GIAB como de chip da otra vez lo del 26-nov. Lo de la primera medida del 28-nov está en
+`accuracy/antes-arreglo-gba1/`.
+
 ## Resumen: cuando sale Fiable, acierta…
 
 - **Sexo**: Fiable acierta **siempre** (2.531 de 2.531 personas de 1000 Genomes; 112 de 113 chips reales del PGP, y el que no, una
@@ -57,8 +63,8 @@ cifras de las tablas son ya las del 28-nov donde lo dice; lo que cambia, en «Ca
   falsos se detectan siempre (Poco fiable). No se detecta un padre y una madre cambiados de papel, ni el hijo marcado como padre.
   **Arreglado el 26-nov**: por el sexo de cada fichero, padre y madre cambiados se detectan y se corrigen (4 de 4) y la hija marcada
   como padre se detecta (4 de 4, Poco fiable); con los padres en VCF de genoma se separa el 81 % (antes el 42 %). **28-nov**: lo
-  separado, 893.294 de 893.294 bien; pero salen **12 orígenes falsos** de GBA1 L444P («de los dos padres», Con dudas), por el fallo de
-  Salud del rsid de otra posición (ver «Cambios frente a la medida anterior»).
+  separado, 893.294 de 893.294 bien; los **12 orígenes falsos** de GBA1 L444P («de los dos padres», Con dudas) de la primera medida del
+  28-nov, por el fallo de Salud del rsid de otra posición, ya no salen (arreglado el mismo día, medido sobre ab12883).
 - **Riesgo poligénico** (sin verdad): chip frente a genoma, el percentil de las puntuaciones Fiables cambia 0,6 puntos de mediana (98
   de cada 100 a 5 puntos o menos; como mucho 10, en celiaquía y diabetes tipo 1); el nivel es el mismo siempre. **Revisado el
   26-nov**: lo de celiaquía y diabetes tipo 1 viene de la región HLA, difícil de leer; esas puntuaciones lo avisan y bajan a Con
@@ -325,11 +331,12 @@ referencia donde el VCF no trae nada:
 | Persona | Como de chip | VCF entero, antes | VCF entero, ahora | VCF recortado a lo común, ahora |
 |---|---|---|---|---|
 | HG002 | 21 / 25 / 0,58 % | 4 / 13 / 0,37 % | **27 / 27 / 0,78 %** | 28 / 28 / 0,68 % |
-| HG003 | 39 / 52 / 1,10 % (28-nov: 38 / 50 / 1,10 %) | 14 / 37 / 0,74 % | **49 / 58 / 1,30 %** | 51 / 59 / 1,25 % |
-| HG004 | 22 / 23 / 0,52 % (28-nov: 23 / 24 / 0,52 %) | 4 / 15 / 0,41 % | **34 / 34 / 0,89 %** | 32 / 32 / 0,82 % |
+| HG003 | 39 / 52 / 1,10 % (primera medida del 28-nov: 38 / 50 / 1,10 %) | 14 / 37 / 0,74 % | **49 / 58 / 1,30 %** | 51 / 59 / 1,25 % |
+| HG004 | 22 / 23 / 0,52 % (primera medida del 28-nov: 23 / 24 / 0,52 %) | 4 / 15 / 0,41 % | **34 / 34 / 0,89 %** | 32 / 32 / 0,82 % |
 
 (Medido otra vez el 28-nov sobre main 5876ce5: los VCF dan lo mismo; los ficheros como de chip, escritos de nuevo con unas 8.900
-posiciones menos, mueven 1-2 tramos y 1-2 cM en HG003 y HG004.)
+posiciones menos, mueven 1-2 tramos y 1-2 cM en HG003 y HG004. Medido el 28-nov sobre ab12883, con esas posiciones de vuelta
+(fallo 10 de Salud arreglado): otra vez las cifras del 26-nov.)
 
 (Tramos / total cM / FROH.) Ahora sale algo **por encima** del chip (+2 a +11 cM) en vez de la mitad, con la misma estimación
 («sin parentesco cercano», Fiable) y el mismo tramo más largo (4,8, 6,2 y 10,3 cM). Aquí las regiones de GIAB apenas importan. Con una posición cada 5.000 bases (520.000) salía más (HG002, 32 cM): por eso
@@ -418,7 +425,7 @@ de los tríos de 1000 Genomes son mujeres; medido el 28-nov sobre main 5876ce5, 
   padre»); en las dos variantes que tienen los dos padres, eso es medio cierto. **28-nov**: las mismas 12 bien y **12 falsas más**, una
   por trío y formato: GBA1 L444P en dos copias «de los dos padres», Con dudas, que no lleva nadie. Es el hallazgo falso de Salud por el
   rsid de otra posición (`docs/aciertos-salud.md`, «Fallos encontrados», 9), que Familia hereda: los ficheros nuevos del banco ya no tienen
-  la posición buena de L444P.
+  la posición buena de L444P. Arreglado el mismo día (medido sobre ab12883): otra vez 12 de 12, sin ninguna falsa.
 - Lados de la familia y triangulación: no se han podido medir (hace falta un tercer pariente con los padres; ninguna familia de 1000
   Genomes lo tiene).
 
@@ -447,7 +454,10 @@ mitad, porque las posiciones donde el padre es referencia/referencia no están e
 
 Medido otra vez el 28-nov sobre main 5876ce5 (ficheros como de chip escritos de nuevo): lo mismo en las cinco pruebas; con chip, 80 %
 (217.156 de 270.206) y 1 incoherente; hijo en VCF, 80 % (215.850 de 268.605) y 635; padres en VCF, 81 % (216.747 de 268.711) y 1.734;
-los tres VCF enteros y los recortados, idénticos.
+los tres VCF enteros y los recortados, idénticos. En esa medida salía además, con los tres como de chip, un origen falso de GBA1 L444P
+(«de los dos padres», Con dudas; con el hijo como de chip, «sin saber», Poco fiable), por el fallo 9 de Salud. Medido el 28-nov sobre
+ab12883, con los fallos 9 y 10 arreglados: con chip, 80 % (218.377 de 271.716) y 1 incoherente, como el 26-nov; hijo en VCF, 80 %
+(217.027 de 270.064) y 639; padres en VCF, 81 % (217.926 de 270.171) y 1.751; sin ningún origen de GBA1.
 
 Con los tres VCF de GIAB enteros sigue sin reconocer a los padres por lo de 1.2 (las regiones de GIAB, distintas en cada persona,
 dan un 1,5 % de incoherencias); recortados a las regiones comunes, como sería un genoma de una empresa, todo bien. Las incoherencias que
@@ -674,7 +684,7 @@ menos (las de genotipo desconocido; ver `docs/aciertos-origen.md`, «Cambios fre
 - **Familia**: todo lo separado sigue bien (893.294 de 893.294) y los papeles, padres falsos e hija como padre se detectan igual. **Peor**:
   12 orígenes de variante falsos (GBA1 L444P «de los dos padres», Con dudas), por el fallo de Salud del rsid de otra posición
   (`docs/aciertos-salud.md`, «Fallos encontrados», 9); los ficheros nuevos ya no tienen la posición buena de L444P y el programa toma la
-  de 23andMe en el pseudogén.
+  de 23andMe en el pseudogén. Arreglado el mismo día (abajo).
 - **Riesgo poligénico**: con el chip, el mismo percentil y el mismo nivel en las 480 puntuaciones del PGP y en las 384 de los formatos:
   el esquema 2 no cambia ninguna cifra. Frente al genoma, ahora sin las llamadas VQLOW, las Con dudas se separan más (máximo 18,1 puntos en
   vez de 10,0; 92 % a 5 puntos o menos en vez de 95 %), por el HLA de la celiaquía, que ya llevan el aviso; las Fiables, máximo 8,1.
@@ -683,6 +693,26 @@ menos (las de genotipo desconocido; ver `docs/aciertos-origen.md`, «Cambios fre
   puntuaciones; lo medido es chip frente a genoma y formatos.
 
 No se ha encontrado ningún fallo nuevo propio de Extras, Familia o Riesgo poligénico; el GBA1 falso de Familia viene de Salud.
+
+### Tras arreglar los fallos 9 y 10 de Salud (28-nov, ab12883)
+
+Familia busca ahora las variantes en los ficheros de los padres con la misma regla que Salud (una línea con el rsid solo vale en la
+posición de ClinVar), y `kgfam build` toma las posiciones del chip de su fuente. Antes → ahora:
+
+- **`kgfam build`**: 902.307 → 911.234 posiciones autosómicas del chip; las 8.927 de más van sin lectura en todas las personas (fuera
+  del panel y con frecuencias que no dicen el genotipo: no hay verdad); las del panel, las mismas.
+- **Familia** (los 40 casos de los 4 tríos): orígenes de variante 79 → 39; se van los 40 de GBA1 L444P (los 12 de los tríos con los
+  padres de verdad, «de los dos padres» Con dudas, y los de los casos con un solo padre o con padres falsos); los 39 que quedan,
+  iguales. Lo separado (4.683.015 de 4.683.015 heterocigotas comprobadas en los 40 casos), los papeles, los padres falsos y la hija
+  como padre, iguales casilla a casilla.
+- **Trío de GIAB**: se van los dos orígenes de GBA1; los tres como de chip separan 218.377 de 271.716 (primera medida del 28-nov,
+  217.156 de 270.206), como el 26-nov.
+- **Parejas de GIAB**: la misma relación y el mismo nivel en las 15; el coeficiente cambia en el cuarto decimal.
+- **Extras de GIAB como de chip**: tramos de homocigosis de HG003, 52 cM (primera medida, 50), y de HG004, 23 (24), como el 26-nov;
+  HG002, 25; las mismas estimaciones; sexo y novedades de ClinVar, iguales.
+- No se han repetido sexo, parentesco y tramos de homocigosis de 1000 Genomes (las posiciones que vuelven no tienen lectura en sus
+  ficheros), ni Extras, Riesgo poligénico e Historia del PGP y de los formatos, ni la imputación (lo que cambia en ellos con el arreglo 1
+  son las novedades de ClinVar, que no se miden aquí).
 
 ## Tiempo y descargas
 
@@ -708,6 +738,8 @@ Algo menos de 1 hora y 45 minutos de reloj en el mismo equipo, con varias medida
   en `bases-propias/`. `kgfam build` 2 min (el X, de la caché); sexo 2 min; Familia 6 min; parentesco 22 min; tramos de homocigosis 28
   min; Extras, parejas y tríos de GIAB y parejas del PGP, 11 min; PGP por Extras, Riesgo poligénico e Historia y sexo de los 120 chips,
   18 min; imputación y su comparación (`--jobs 2`), 14 min; formatos, 36 min (15-18 s por fichero).
+- **28-nov, tras arreglar los fallos 9 y 10 de Salud** (una tras otra): `kgfam build` 2,5 min; Familia 6,5 min; trío, parejas y
+  Extras de GIAB, 5 min, y sus casos con los VCF recortados, 1 min.
 - **26-nov por la tarde**: recortar los VCF de GIAB, 4 min; parejas de GIAB, 3 min (unos 20 s cada una con dos VCF: se comparan 4
   millones de posiciones); tríos de GIAB, 1,5 min; Extras de GIAB, 12-14 s por VCF (la rejilla de 1000 Genomes se lee entera);
   Familia de 1000 Genomes, 8 min; PGP por Extras y Riesgo poligénico, 8 min; parentesco de 1000 Genomes, 25 min; sexo de los 120
@@ -732,7 +764,9 @@ dna-testbench accuracy kgfam sex
 dna-testbench accuracy kgfam kinship
 dna-testbench accuracy kgfam roh
 dna-testbench accuracy kgfam family
-rem GIAB: HG003 y HG004 v4.2.1 GRCh37 (VCF y regiones) en %B%\giab; ficheros como de chip y listas
+rem GIAB: HG003 y HG004 v4.2.1 GRCh37 (VCF y regiones) en %B%\giab; ficheros como de chip (con las posiciones del chip de
+rem bench-chip-sites) y listas
+dna-testbench accuracy bench-chip-sites
 python -I tools/accuracy/giab_chip.py %B% HG002 HG003 HG004
 python -I tools/accuracy/listas_extras.py %B%
 dna-testbench accuracy files --list %B%\accuracy\listas3\giab_ext.tsv --out giab_ext --sections extras
@@ -781,6 +815,11 @@ La medida del 28-nov, en el banco principal (lo de antes, en `accuracy/antes-28n
 (`paths::store_view`) toma de `bases-propias/` lo que haya allí. El VCF entero del X no hace falta mientras esté
 `accuracy\kgfam\chrX.chip.tsv.gz`. `resumen_extras.py` se pasa con `python -I -X utf8` (sin él, en la consola de Windows falla al
 escribir «≥»).
+
+La medida tras arreglar los fallos 9 y 10 de Salud (ab12883), en el mismo banco (lo de antes, en `accuracy/antes-arreglo-gba1/`; el
+registro, en `accuracy/arreglo-gba1-28nov.log`): `kgfam build` y `kgfam family --fresh`, `giab_chip.py` con HG001 a HG004, y `trio`,
+`pairs` y `files --sections extras` de GIAB con `--fresh`. Con `--fresh`, `trio` y `pairs` reescriben su fichero solo con los casos
+de la lista: después hay que pasar sin `--fresh` `giab_trio_comun.tsv` y `giab_kin_comun.tsv` para que vuelvan los casos recortados.
 
 Cada orden salta lo ya hecho (`--fresh` lo rehace). El código está en
 `crates/dna-testbench/src/accuracy/kgfam.rs`, `filefam.rs` e `impute.rs` y en `tools/accuracy/` (`impute_compare.py`,
