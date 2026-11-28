@@ -5,10 +5,13 @@
 //! (GRCh37).
 //! A marker is looked up by its rsid and, when the file does not name it so, at its position
 //! with alleles that fit: 23andMe gives some clinical positions only with its own codes
-//! (`i3002432` for F2 G20210A) and a VCF may have no ids.
+//! (`i3002432` for F2 G20210A) and a VCF may have no ids. The line named by the rsid counts
+//! only where it is the marker's position, with the rule of Health
+//! (`findings::named_line_is_here`): a chip can give a gene's rsid to a probe somewhere else.
 //! The texts that explain each result live in the interface translations, keyed by `id`
 //! and `result`.
 
+use crate::findings::{named_line_is_here, ToDbBuild};
 use dna_core::{Allele, Build, Chrom, Genome, Genotype};
 use serde::Serialize;
 
@@ -169,10 +172,14 @@ type Read = (Genotype, Option<u8>, bool);
 
 /// The genotype of a marker and the copies of its allele of interest: by rsid (vendors
 /// report on the plus strand, as the table above; the other strand is tried, except for an
-/// A/T or C/G pair) or, when the file does not name the marker so, at its position on the
-/// file's build with alleles that fit and read, not deduced.
-fn observed(g: &Genome, s: &Site) -> Option<Read> {
-    if let Some(v) = g.by_rsid(s.rsid).filter(|v| v.genotype.is_called()) {
+/// A/T or C/G pair) when that line is at the marker's position (GRCh38 for a file on GRCh38,
+/// GRCh37 otherwise; `to37` moves a file on GRCh36 to GRCh37) or, when the file does not name
+/// the marker so, at its position on the file's build with alleles that fit and read, not
+/// deduced.
+fn observed(g: &Genome, s: &Site, to37: Option<&ToDbBuild>) -> Option<Read> {
+    let chrom = Chrom::autosome(s.chrom).or((s.chrom == 23).then_some(Chrom::X))?;
+    let (db_build, db_pos) = if g.build == Build::GRCh38 { (Build::GRCh38, s.pos38) } else { (Build::GRCh37, s.pos37) };
+    if let Some(v) = g.by_rsid(s.rsid).filter(|v| v.genotype.is_called() && named_line_is_here(g, v, chrom, db_pos, db_build, to37)) {
         return Some(match crate::findings::dosage(v, s.reference, s.alt) {
             Some((n, flipped, false)) => (v.genotype.clone(), Some(n), flipped),
             _ => (v.genotype.clone(), None, false),
@@ -183,7 +190,6 @@ fn observed(g: &Genome, s: &Site) -> Option<Read> {
         Build::GRCh38 => s.pos38,
         _ => return None,
     };
-    let chrom = Chrom::autosome(s.chrom).or((s.chrom == 23).then_some(Chrom::X))?;
     // Only what the file read: these results have no mark for a genotype deduced by
     // imputation (the deduced lines have no rsid, so they never came in by rsid either).
     let found = g.at(chrom, pos).iter().filter(|v| v.genotype.is_called() && v.imputed.is_none()).find_map(|v| match crate::findings::dosage(v, s.reference, s.alt) {
@@ -217,9 +223,11 @@ fn on_one_x(g: &Genome, s: &Site, gt: &Genotype, n: u8) -> Option<(Genotype, u8)
     }
 }
 
-pub fn analyse(g: &Genome) -> Vec<ClassicResult> {
+/// `to37`: the file's build to GRCh37, for a file on GRCh36 (`ToDbBuild::load`); without it
+/// the line named by a marker's rsid is not checked there.
+pub fn analyse(g: &Genome, to37: Option<&ToDbBuild>) -> Vec<ClassicResult> {
     let mut out = Vec::new();
-    out.push(apoe(g));
+    out.push(apoe(g, to37));
     for s in SIMPLE {
         let mut r = ClassicResult {
             id: s.id,
@@ -233,7 +241,7 @@ pub fn analyse(g: &Genome) -> Vec<ClassicResult> {
             missing: vec![],
             clinvar: vec![],
         };
-        match observed(g, &s.site) {
+        match observed(g, &s.site, to37) {
             None => r.missing.push(s.site.rsid),
             Some((gt, None, _)) => {
                 // Alleles that are not the marker's: not read, never "normal".
@@ -268,11 +276,11 @@ pub fn analyse(g: &Genome) -> Vec<ClassicResult> {
         }
         out.push(r);
     }
-    out.push(abo(g));
+    out.push(abo(g, to37));
     out
 }
 
-fn apoe(g: &Genome) -> ClassicResult {
+fn apoe(g: &Genome, to37: Option<&ToDbBuild>) -> ClassicResult {
     let mut r = ClassicResult {
         id: "apoe",
         gene: "APOE",
@@ -285,8 +293,8 @@ fn apoe(g: &Genome) -> ClassicResult {
         missing: vec![],
         clinvar: vec![],
     };
-    let a = observed(g, &APOE_E4);
-    let b = observed(g, &APOE_E2);
+    let a = observed(g, &APOE_E4, to37);
+    let b = observed(g, &APOE_E2, to37);
     for (rs, gt) in [(APOE_E4.rsid, &a), (APOE_E2.rsid, &b)] {
         match gt {
             Some((gt, ..)) => r.observed.push(Observed { rsid: rs, genotype: gt.display() }),
@@ -322,8 +330,8 @@ fn apoe(g: &Genome) -> ClassicResult {
 }
 
 /// ABO estimate: the same calculation as the blood groups of Traits (`crate::abo`).
-fn abo(g: &Genome) -> ClassicResult {
-    let c = crate::abo::call(g);
+fn abo(g: &Genome, to37: Option<&ToDbBuild>) -> ClassicResult {
+    let c = crate::abo::call(g, to37);
     ClassicResult {
         id: "abo",
         gene: "ABO",

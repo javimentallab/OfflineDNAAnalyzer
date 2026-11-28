@@ -32,7 +32,7 @@
 //! every group), so the usual reading is the one with them on different copies.
 
 use crate::classic::Reliability;
-use crate::cpic::{natural, read_location_flag, CallNote, CalledAllele, GeneCall, Location};
+use crate::cpic::{natural, read_location_flag, CallNote, CalledAllele, GeneCall, Lifts, Location};
 use crate::disease_refs::worse;
 use dna_core::{Chrom, Genome};
 use serde_json::Value;
@@ -113,7 +113,7 @@ struct Reading {
     imputed: bool,
 }
 
-fn read_panel(g: &Genome, lift: Option<&dna_db::liftover::Liftover>) -> Reading {
+fn read_panel(g: &Genome, lift: Lifts) -> Reading {
     let chrom = Chrom::autosome(8);
     let mut copies = [None; 5];
     let mut imputed = false;
@@ -192,7 +192,7 @@ pub(crate) struct Tables<'a> {
 /// pair of alleles.
 pub(crate) fn call(
     g: &Genome,
-    lift: Option<&dna_db::liftover::Liftover>,
+    lift: Lifts,
     t: &Tables,
     phenotype: &dyn Fn(&[CalledAllele]) -> (Option<String>, Option<String>),
 ) -> GeneCall {
@@ -360,7 +360,7 @@ mod tests {
             };
             (Some(p.to_string()), None)
         };
-        call(&genome(body), None, &t, &pheno)
+        call(&genome(body), Lifts::default(), &t, &pheno)
     }
 
     fn line(rs: &str, pos: u32, gt: &str) -> String {

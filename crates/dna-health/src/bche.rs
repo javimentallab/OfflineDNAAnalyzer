@@ -38,7 +38,7 @@
 //! exclude them.
 
 use crate::classic::Reliability;
-use crate::cpic::{read_location_flag, CallNote, CalledAllele, GeneCall, Location};
+use crate::cpic::{read_location_flag, CallNote, CalledAllele, GeneCall, Lifts, Location};
 use dna_core::{Chrom, Genome};
 use std::collections::HashSet;
 
@@ -59,7 +59,7 @@ const F1: Snp = Snp { rs: "rs28933389", pos: 165830222, reference: b'G', alt: b'
 const F2: Snp = Snp { rs: "rs28933390", pos: 165829781, reference: b'C', alt: b'A', name: "F-2" };
 
 /// Copies of the alternative allele, and whether it was deduced by imputation.
-fn read(g: &Genome, lift: Option<&dna_db::liftover::Liftover>, s: &Snp) -> Option<(u8, bool)> {
+fn read(g: &Genome, lift: Lifts, s: &Snp) -> Option<(u8, bool)> {
     // The reference base is the same in GRCh37 and GRCh38 at these four positions (ClinVar of
     // both builds, checked on 26-nov-2026).
     let loc = Location { rsid: Some(s.rs.to_string()), chrom: Chrom::autosome(3), pos: s.pos, reference: Some(s.reference), reference_here: Some(s.reference) };
@@ -67,7 +67,7 @@ fn read(g: &Genome, lift: Option<&dna_db::liftover::Liftover>, s: &Snp) -> Optio
     Some((bases.iter().filter(|b| **b == s.alt).count() as u8, imputed))
 }
 
-pub(crate) fn call(g: &Genome, lift: Option<&dna_db::liftover::Liftover>) -> GeneCall {
+pub(crate) fn call(g: &Genome, lift: Lifts) -> GeneCall {
     let snps = [&ATYPICAL, &F1, &F2, &K];
     let reads: Vec<Option<(u8, bool)>> = snps.iter().map(|s| read(g, lift, s)).collect();
     let positions_read = reads.iter().flatten().count() as u32;
@@ -168,7 +168,7 @@ mod tests {
     }
 
     fn run(b: &str) -> GeneCall {
-        call(&genome(b), None)
+        call(&genome(b), Lifts::default())
     }
 
     #[test]

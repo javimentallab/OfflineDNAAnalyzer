@@ -250,7 +250,8 @@ fn health_rest(
     let preds = extra::predictions(g, store, &inh, &namer, &clinvar_seen, &|_, moi, z| {
         findings::interpret(findings::Category::Pathogenic, moi, z)
     });
-    let mut classic = classic::analyse(g);
+    let to37 = findings::ToDbBuild::load(store, g.build, Build::GRCh37);
+    let mut classic = classic::analyse(g, to37.as_ref());
     for c in &mut classic {
         for o in &c.observed {
             let Some(allele) = classic::interest_allele(o.rsid) else { continue };

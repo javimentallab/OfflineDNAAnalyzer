@@ -35,7 +35,7 @@ fn table_is_consistent() {
 
 #[test]
 fn empty_file_reads_nothing() {
-    let r = blood::analyse(&genome(vec![]));
+    let r = blood::analyse(&genome(vec![]), None);
     assert!(r.results.is_empty());
     assert_eq!(r.missing.len(), IDS.len());
 }
@@ -49,7 +49,7 @@ fn pairs_read_both_strands() {
         v(28399653, 19, 45315445, "GG"),
         v(609320, 1, 25717365, "GG"),
     ]);
-    let r = blood::analyse(&g).results;
+    let r = blood::analyse(&g, None).results;
     let k = get(&r, "kel_k");
     assert_eq!((k.phenotype.as_str(), k.result, k.reliability), ("K+ k+", "both", None));
     assert_eq!(k.reads[0].copies, Some(1));
@@ -65,7 +65,7 @@ fn pairs_read_both_strands() {
 fn imputed_lowers_one_step() {
     let mut x = v(1058396, 18, 43319519, "GG");
     x.imputed = Some(0.97);
-    let r = blood::analyse(&genome(vec![x])).results;
+    let r = blood::analyse(&genome(vec![x]), None).results;
     let jk = get(&r, "jk");
     assert_eq!((jk.result, jk.reliability, jk.imputed), ("a_only", None, true));
     assert!(jk.reasons.contains(&"deduced"));
@@ -78,7 +78,7 @@ fn duffy_silencing_goes_to_fy_b() {
         if let Some(n) = null {
             vs.push(v(2814778, 1, 159174683, n));
         }
-        get(&blood::analyse(&genome(vs)).results, "fy").clone()
+        get(&blood::analyse(&genome(vs), None).results, "fy").clone()
     };
     let a = fy("AG", Some("TC"));
     assert_eq!((a.phenotype.as_str(), a.reliability), ("Fy(a+b−)", None));
@@ -101,7 +101,7 @@ fn secretor_status() {
         if let Some(w) = weak {
             vs.push(v(1047781, 19, 49206631, w));
         }
-        get(&blood::analyse(&genome(vs)).results, "secretor").clone()
+        get(&blood::analyse(&genome(vs), None).results, "secretor").clone()
     };
     assert_eq!(se("AA", Some("AA")).result, "non_secretor");
     let s = se("GG", None);
@@ -115,7 +115,7 @@ fn secretor_status() {
 
 #[test]
 fn p1_is_dominant() {
-    let p = |gt: &str| get(&blood::analyse(&genome(vec![v(5751348, 22, 43113793, gt)])).results, "p1").clone();
+    let p = |gt: &str| get(&blood::analyse(&genome(vec![v(5751348, 22, 43113793, gt)]), None).results, "p1").clone();
     assert_eq!((p("CA").result, p("CA").reliability), ("p1", None));
     assert_eq!(p("AA").result, "p2");
 }
@@ -124,8 +124,8 @@ fn p1_is_dominant() {
 fn abo_is_the_calculation_of_health() {
     let abo = |vs: Vec<Variant>| {
         let g = genome(vs);
-        let traits = blood::analyse(&g);
-        let health = dna_health::abo::call(&g);
+        let traits = blood::analyse(&g, None);
+        let health = dna_health::abo::call(&g, None);
         let t = get(&traits.results, "abo").clone();
         // Same reading as Health's ABO; here without a level (no database classifies it).
         assert_eq!((t.result, t.reliability), (health.result, None));
@@ -162,7 +162,7 @@ fn sites_cover_every_position() {
 fn public_genome() {
     let path = std::env::var("BLOOD_PUBLIC_GENOME").expect("BLOOD_PUBLIC_GENOME");
     let g = Genome::open(std::path::Path::new(&path)).unwrap();
-    let r = blood::analyse(&g);
+    let r = blood::analyse(&g, None);
     for x in &r.results {
         let reads: Vec<String> = x.reads.iter().map(|u| format!("rs{} {} ({}×{})", u.rsid, u.genotype, u.copies.map(|c| c.to_string()).unwrap_or("?".into()), u.counted)).collect();
         println!("{:<9} {:<10} {:<12} {:?} {:?} {}", x.id, x.result, x.phenotype, x.reliability, x.reasons, reads.join(", "));

@@ -40,6 +40,7 @@ use crate::table::{Ref, RefView};
 use crate::Reliability;
 use dna_core::Genome;
 use dna_health::abo;
+use dna_health::findings::ToDbBuild;
 use serde::Serialize;
 
 /// Date of the table.
@@ -536,8 +537,8 @@ fn p1(g: &Genome) -> Option<BloodResult> {
 }
 
 /// ABO, with the calculation of Health.
-fn abo_result(g: &Genome) -> Option<BloodResult> {
-    let c = abo::call(g);
+fn abo_result(g: &Genome, to37: Option<&ToDbBuild>) -> Option<BloodResult> {
+    let c = abo::call(g, to37);
     if c.result == "not_tested" {
         return None;
     }
@@ -581,11 +582,13 @@ fn abo_result(g: &Genome) -> Option<BloodResult> {
     })
 }
 
-pub fn analyse(g: &Genome) -> BloodReport {
+/// `to37`: the file's build to GRCh37, for a file on GRCh36 (`ToDbBuild::load`): where ABO
+/// checks the line named by a marker's rsid (`abo::call`).
+pub fn analyse(g: &Genome, to37: Option<&ToDbBuild>) -> BloodReport {
     let mut out = BloodReport::default();
     for id in IDS {
         let r = match *id {
-            "abo" => abo_result(g),
+            "abo" => abo_result(g, to37),
             "fy" => duffy(g),
             "secretor" => secretor(g),
             "p1" => p1(g),

@@ -123,7 +123,7 @@ fn classic_markers() {
         "{HEAD}rs429358\t19\t45411941\tCT\nrs7412\t19\t45412079\tCC\nrs6025\t1\t169519049\tCT\nrs4988235\t2\t136608646\tAA\n\
 rs8176719\t9\t136132909\tDI\nrs8176746\t9\t136131322\tGT\nrs1050828\tX\t153764217\tT\n"
     ));
-    let r = crate::classic::analyse(&g);
+    let r = crate::classic::analyse(&g, None);
     let get = |id: &str| r.iter().find(|c| c.id == id).unwrap();
     assert_eq!(get("apoe").result, "e3_e4");
     assert_eq!(get("f5_leiden").result, "heterozygous");
@@ -153,7 +153,7 @@ fn male(lines: &str) -> Genome {
 /// the X of a man has one copy.
 #[test]
 fn classic_markers_alleles_strand_and_x() {
-    let get = |g: &Genome, id: &str| crate::classic::analyse(g).into_iter().find(|c| c.id == id).unwrap();
+    let get = |g: &Genome, id: &str| crate::classic::analyse(g, None).into_iter().find(|c| c.id == id).unwrap();
     let g = genome(&format!("{HEAD}rs6025\t1\t169519049\tDD\nrs1800562\t6\t26093141\tTT\n"));
     let f5 = get(&g, "f5_leiden");
     assert_eq!((f5.result.as_str(), f5.reading), ("mismatch", Reliability::Poor));
@@ -188,7 +188,7 @@ fn classic_markers_by_position() {
     let g = genome(&format!(
         "{HEAD}rs429358\t19\t45411941\tTT\ni3002432\t11\t46761055\tGA\ni3000001\t6\t26093141\tAC\nrs4988235\t2\t136608646\tGG\n"
     ));
-    let r = crate::classic::analyse(&g);
+    let r = crate::classic::analyse(&g, None);
     let get = |id: &str| r.iter().find(|c| c.id == id).unwrap();
     let f2 = get("f2_g20210a");
     assert_eq!(f2.result, "heterozygous");
@@ -203,7 +203,7 @@ fn classic_markers_by_position() {
     f2.imputed = Some(0.9);
     vs.push(f2);
     let imp = Genome::from_variants(g.format, g.build, g.sex, vs);
-    let r = crate::classic::analyse(&imp);
+    let r = crate::classic::analyse(&imp, None);
     assert_eq!(r.iter().find(|c| c.id == "f2_g20210a").unwrap().result, "not_tested");
 }
 
@@ -223,7 +223,7 @@ fn rsid_found_at_its_position() {
 #[test]
 fn abo_incoherent_reads() {
     let g = genome(&format!("{HEAD}rs429358\t19\t45411941\tTT\nrs8176719\t9\t136132909\tDD\nrs8176746\t9\t136131322\tGT\n"));
-    let c = crate::abo::call(&g);
+    let c = crate::abo::call(&g, None);
     assert_eq!(c.result, "b");
     assert_eq!((c.o, c.a, c.b), (1, 0, 1));
     assert_eq!(c.reliability, Reliability::Poor);
@@ -239,7 +239,7 @@ fn abo_vcf_from_a_chip_does_not_assume_the_reference() {
     vcf.push_str("9\t136131322\trs8176746\tG\tT\t.\tPASS\t.\tGT\t0/1\n19\t45411941\trs429358\tT\tC\t.\tPASS\t.\tGT\t0/0\n");
     let dense = genome(&vcf);
     assert!(!dense.sparse);
-    let c = crate::abo::call(&dense);
+    let c = crate::abo::call(&dense, None);
     assert_eq!(c.result, "not_tested");
     assert!(c.missing.contains(&8176719));
     // The same with only the differences: the deletion is the reference (O), the B read
@@ -251,10 +251,10 @@ fn abo_vcf_from_a_chip_does_not_assume_the_reference() {
     assert!(only_diff.sparse);
     // Nothing says it is a whole genome: the deletion is not tested.
     assert_eq!(only_diff.listing, dna_core::Listing::VariantsOnly);
-    assert_eq!(crate::abo::call(&only_diff).result, "not_tested");
+    assert_eq!(crate::abo::call(&only_diff, None).result, "not_tested");
     // A whole genome (millions of variants in a real file): the reference is assumed.
     only_diff.listing = dna_core::Listing::WholeGenome;
-    let c = crate::abo::call(&only_diff);
+    let c = crate::abo::call(&only_diff, None);
     assert_eq!(c.result, "b");
     assert!(c.reasons.contains(&"incoherent") && c.reasons.contains(&"assumed_reference"));
 }
@@ -269,7 +269,7 @@ fn gvcf_blocks_are_the_reference() {
     vcf.push_str("19\t45411941\trs429358\tT\tC\t.\tPASS\t.\tGT\t0/1\n");
     let g = genome(&vcf);
     assert_eq!(g.listing, dna_core::Listing::ReferenceBlocks);
-    let classic = crate::classic::analyse(&g);
+    let classic = crate::classic::analyse(&g, None);
     let r = |id: &str| classic.iter().find(|c| c.id == id).unwrap().result.clone();
     // F5 Leiden (1:169519049) inside a 0/0 block; HFE H63D (6:26091179) in a ./. block.
     assert_eq!(r("f5_leiden"), "none");
@@ -377,4 +377,57 @@ fn other_build_checks_the_rsid_position_with_the_chain() {
     assert_eq!(r.coverage.pathogenic_tested, 0);
     let r = crate::analyse(&b36("rs421016\t1\t153471667\tAG\n"), &store, "en").unwrap();
     assert_eq!(r.findings.iter().map(|f| (f.pos, f.copies)).collect::<Vec<_>>(), vec![(155205043, 1)]);
+}
+
+/// A chain of build 36 for chromosome 1 around F5 (one block, 1,733,376 bases further on, as
+/// liftOver's around GBA1) in a store of its own.
+fn store_with_b36_chain() -> (tempfile::TempDir, dna_db::Store) {
+    use flate2::{write::GzEncoder, Compression};
+    let dir = tempfile::tempdir().unwrap();
+    let store = dna_db::Store::new(dir.path().join("data")).unwrap();
+    let p = dir.path().join("hg18ToHg19.over.chain.gz");
+    let mut e = GzEncoder::new(std::fs::File::create(&p).unwrap(), Compression::fast());
+    e.write_all(b"chain 1 chr1 247249719 + 167000000 170000000 chr1 249250621 + 168733376 171733376 1\n3000000\n\n").unwrap();
+    e.finish().unwrap();
+    dna_db::import::import(&store, dna_db::catalog::source("liftover_grch36").unwrap(), &[p], "test", &mut |_| {}, &|| false).unwrap();
+    (dir, store)
+}
+
+/// The classic tests take the line named by a marker's rsid only at the marker's position, as
+/// Health (`named_line_is_here`): F5 Leiden (rs6025, 1:169519049) named on a probe 49 bases
+/// before is not read; a line at the position is read whatever its name. On build 36 the
+/// rsid's line counts where the chain moves it to the marker's position (167785673 + 1733376).
+#[test]
+fn classic_rsid_at_another_position_is_not_the_marker() {
+    let f5 = |g: &Genome, to37: Option<&ToDbBuild>| crate::classic::analyse(g, to37).into_iter().find(|c| c.id == "f5_leiden").unwrap();
+    let elsewhere = genome(&format!("{HEAD}rs6025\t1\t169519000\tCT\n"));
+    let r = f5(&elsewhere, None);
+    assert_eq!((r.result.as_str(), r.missing.clone()), ("not_tested", vec![6025]));
+    let here = genome(&format!("{HEAD}rs6025\t1\t169519000\tTT\ni5000001\t1\t169519049\tCC\n"));
+    assert_eq!(f5(&here, None).result, "none");
+    assert_eq!(f5(&genome(&format!("{HEAD}rs6025\t1\t169519049\tCT\n")), None).result, "heterozygous");
+    let (_d, store) = store_with_b36_chain();
+    let to37 = ToDbBuild::load(&store, dna_core::Build::GRCh36, dna_core::Build::GRCh37);
+    assert!(to37.is_some());
+    let b36 = |line: &str| genome(&format!("# 23andMe\n# We are using reference human assembly build 36.\n{line}"));
+    assert_eq!(f5(&b36("rs6025\t1\t167785673\tCT\n"), to37.as_ref()).result, "heterozygous");
+    assert_eq!(f5(&b36("rs6025\t1\t167785600\tCT\n"), to37.as_ref()).result, "not_tested");
+    // Without the chain it cannot be checked: by the rsid, as before.
+    assert_eq!(f5(&b36("rs6025\t1\t167785600\tCT\n"), None).result, "heterozygous");
+}
+
+/// ABO, the same rule: the B marker (rs8176746, 9:136131322) named on a probe elsewhere is
+/// not read; the chip's insertion or deletion call of the O deletion is still read by its
+/// rsid (it is only counted, and chips put it at its base or the next one).
+#[test]
+fn abo_rsid_at_another_position_is_not_the_marker() {
+    let elsewhere = genome(&format!("{HEAD}rs8176719\t9\t136132909\tDI\nrs8176746\t9\t136131900\tGT\n"));
+    let c = crate::abo::call(&elsewhere, None);
+    assert_eq!(c.result, "not_o");
+    assert!(c.missing.contains(&8176746));
+    let here = genome(&format!("{HEAD}rs8176719\t9\t136132909\tDI\nrs8176746\t9\t136131322\tGT\n"));
+    assert_eq!(crate::abo::call(&here, None).result, "b");
+    let indel_elsewhere = genome(&format!("{HEAD}rs8176719\t9\t136132950\tDD\ni5000002\t9\t136131322\tGG\n"));
+    let c = crate::abo::call(&indel_elsewhere, None);
+    assert_eq!((c.result, c.o), ("o", 2));
 }

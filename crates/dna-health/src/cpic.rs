@@ -279,18 +279,28 @@ pub(crate) struct Location {
     pub(crate) reference_here: Option<u8>,
 }
 
+/// The chains to find the locations of the tables (GRCh38) in a file.
+#[derive(Clone, Copy, Default)]
+pub(crate) struct Lifts<'a> {
+    /// GRCh38 to GRCh37 (`liftover_grch38`): where a location is in a file on GRCh37.
+    pub(crate) to37: Option<&'a dna_db::liftover::Liftover>,
+    /// The file's build to GRCh38 (`findings::ToDbBuild`), to check that the line named by a
+    /// location's rsid is at the location (`findings::named_line_is_here`).
+    pub(crate) to38: Option<&'a crate::findings::ToDbBuild>,
+}
+
 /// Bases read at a location (two for autosomes), on the plus strand, and whether the variant
 /// was deduced by imputation instead of read.
-pub(crate) fn read_location_flag(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Liftover>, alts: &HashSet<u8>) -> Option<(Vec<u8>, bool)> {
+pub(crate) fn read_location_flag(g: &Genome, loc: &Location, lift: Lifts, alts: &HashSet<u8>) -> Option<(Vec<u8>, bool)> {
     read_location_full(g, loc, lift, alts).map(|(b, imputed, _)| (b, imputed))
 }
 
 /// Where a location is in the file's build.
-fn file_position(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Liftover>) -> Option<(Chrom, u32)> {
+fn file_position(g: &Genome, loc: &Location, lift: Lifts) -> Option<(Chrom, u32)> {
     let chrom = loc.chrom?;
     match g.build {
         Build::GRCh38 => Some((chrom, loc.pos)),
-        Build::GRCh37 => lift.and_then(|l| l.map(chrom.index(), loc.pos)).and_then(|(c, p)| (c == chrom.index()).then_some((chrom, p))),
+        Build::GRCh37 => lift.to37.and_then(|l| l.map(chrom.index(), loc.pos)).and_then(|(c, p)| (c == chrom.index()).then_some((chrom, p))),
         _ => None,
     }
 }
@@ -299,8 +309,15 @@ fn file_position(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Lif
 /// reference (`Genome::absent_is_reference`: a gVCF block or a whole genome), with the
 /// reference base of the file's build (`Location::reference_here`); when that base is not
 /// known, the position is not read.
-pub(crate) fn read_location_full(g: &Genome, loc: &Location, lift: Option<&dna_db::liftover::Liftover>, alts: &HashSet<u8>) -> Option<(Vec<u8>, bool, bool)> {
-    let by_rsid = loc.rsid.as_deref().and_then(dna_core::parse_rsid).and_then(|rs| g.by_rsid(rs));
+pub(crate) fn read_location_full(g: &Genome, loc: &Location, lift: Lifts, alts: &HashSet<u8>) -> Option<(Vec<u8>, bool, bool)> {
+    // The record named by the rsid, only where it is the location (moved to GRCh38): a chip can
+    // give a gene's rsid to a probe somewhere else (Health's rule, `named_line_is_here`).
+    let by_rsid = loc
+        .rsid
+        .as_deref()
+        .and_then(dna_core::parse_rsid)
+        .and_then(|rs| g.by_rsid(rs))
+        .filter(|v| loc.chrom.is_some_and(|c| crate::findings::named_line_is_here(g, v, c, loc.pos, Build::GRCh38, lift.to38)));
     let at = file_position(g, loc, lift);
     // The record named by the rsid; otherwise every record at the position (a VCF may list
     // one per alternative allele): of those whose alleles fit, the first with a variant.
@@ -364,6 +381,8 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
     let guidelines = table(&c, "guideline");
     let recs = table(&c, "recommendation");
     let lift = store.open("liftover_grch38").ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok());
+    let to38 = crate::findings::ToDbBuild::load(store, g.build, Build::GRCh38);
+    let lifts = Lifts { to37: lift.as_ref(), to38: to38.as_ref() };
 
     let gene_info: HashMap<String, &Value> = genes_t.iter().filter_map(|x| Some((s(x, "symbol")?, x))).collect();
     // A whole genome in GRCh37 that does not list a position has there the base of GRCh37,
@@ -463,7 +482,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
                 let r = phenotype_of(gene, false, called, &results, &lookups);
                 (r.and_then(|r| s(r, "result")), r.and_then(|r| s(r, "consultationtext")).map(|x| tr(&trs, &x)))
             };
-            calls.push(crate::nat2::call(g, lift.as_ref(), &tables, &pheno));
+            calls.push(crate::nat2::call(g, lifts, &tables, &pheno));
             continue;
         }
         // Every location used by the gene's alleles, read once.
@@ -499,9 +518,9 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             let mut loc = Location { rsid: s(l, "dbsnpid"), chrom, pos: i(l, "position").unwrap_or(0) as u32, reference, reference_here: None };
             loc.reference_here = match g.build {
                 Build::GRCh38 => reference,
-                _ => file_position(g, &loc, lift.as_ref()).and_then(|(c, p)| refs37.get(&(c.index(), p)).copied()),
+                _ => file_position(g, &loc, lifts).and_then(|(c, p)| refs37.get(&(c.index(), p)).copied()),
             };
-            if let Some((b, deduced, absent)) = read_location_full(g, &loc, lift.as_ref(), &alts) {
+            if let Some((b, deduced, absent)) = read_location_full(g, &loc, lifts, &alts) {
                 reads.insert(*lid, b);
                 assumed += u32::from(absent);
                 imputed |= deduced;
@@ -692,7 +711,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
         });
     }
     // Genes CPIC does not define: read with a short published panel.
-    calls.push(crate::bche::call(g, lift.as_ref()));
+    calls.push(crate::bche::call(g, lifts));
     // Genes read from the reads that no recommendation asks for (the FDA table does).
     for c in from_reads {
         if !calls.iter().any(|x| x.gene == c.gene) {
@@ -1148,9 +1167,27 @@ chrM\t1555\trs267606617\tA\tG\t50\tPASS\t.\tGT\t1\n";
         let mut g = Genome::from_parsed(read_text(Cursor::new(vcf.as_bytes().to_vec())).unwrap());
         g.build = Build::GRCh38;
         let loc = Location { rsid: None, chrom: Chrom::autosome(10), pos: 94781859, reference: Some(b'G'), reference_here: Some(b'G') };
-        assert_eq!(read_location_full(&g, &loc, None, &HashSet::from([b'A'])), Some((vec![b'G', b'A'], false, false)));
+        assert_eq!(read_location_full(&g, &loc, Lifts::default(), &HashSet::from([b'A'])), Some((vec![b'G', b'A'], false, false)));
         let mt = Location { rsid: Some("rs267606617".into()), chrom: Some(Chrom::MT), pos: 1555, reference: Some(b'A'), reference_here: Some(b'A') };
-        assert_eq!(read_location_full(&g, &mt, None, &HashSet::from([b'G'])), Some((vec![b'G', b'G'], false, false)));
+        assert_eq!(read_location_full(&g, &mt, Lifts::default(), &HashSet::from([b'G'])), Some((vec![b'G', b'G'], false, false)));
+    }
+
+    /// The line named by a location's rsid counts only at the location (Health's rule,
+    /// `findings::named_line_is_here`): CYP2C19*2 (rs4244285, GRCh38 10:94781859) named on a
+    /// probe 30 bases away is not read there; a line at the location is, whatever its name.
+    #[test]
+    fn rsid_at_another_position_is_not_the_location() {
+        let chip = |lines: &str| {
+            let mut g = Genome::from_parsed(read_text(Cursor::new(format!("# This data file generated by 23andMe\n{lines}").into_bytes())).unwrap());
+            g.build = Build::GRCh38;
+            g
+        };
+        let loc = Location { rsid: Some("rs4244285".into()), chrom: Chrom::autosome(10), pos: 94781859, reference: Some(b'G'), reference_here: Some(b'G') };
+        let alts = HashSet::from([b'A']);
+        assert_eq!(read_location_full(&chip("rs4244285\t10\t94781829\tAA\n"), &loc, Lifts::default(), &alts), None);
+        let g = chip("rs4244285\t10\t94781829\tAA\ni5000003\t10\t94781859\tGA\n");
+        assert_eq!(read_location_full(&g, &loc, Lifts::default(), &alts), Some((vec![b'G', b'A'], false, false)));
+        assert_eq!(read_location_full(&chip("rs4244285\t10\t94781859\tGA\n"), &loc, Lifts::default(), &alts), Some((vec![b'G', b'A'], false, false)));
     }
 
     #[test]

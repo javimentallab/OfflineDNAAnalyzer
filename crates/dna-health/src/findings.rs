@@ -305,24 +305,32 @@ pub fn file_lines<'a>(g: &'a Genome, chrom: Chrom, pos: u32, rsid: Option<i64>, 
             return at.iter().collect();
         }
     }
-    let Some(v) = rsid.and_then(|r| u32::try_from(r).ok()).and_then(|r| g.by_rsid(r)) else {
-        return Vec::new();
-    };
+    match rsid.and_then(|r| u32::try_from(r).ok()).and_then(|r| g.by_rsid(r)) {
+        Some(v) if named_line_is_here(g, v, chrom, pos, db_build, to_db) => vec![v],
+        _ => Vec::new(),
+    }
+}
+
+/// Whether `v`, the line a file names with a variant's rsid, is that variant, at `pos` on
+/// `db_build` (see `file_lines`). On the same build, only at that position; on another, where
+/// `to_db` (the file's build to `db_build`) moves it there, and anywhere when that chain is
+/// not installed. Always on the mitochondria within `MT_SHIFT`, and always for a chip's
+/// insertion or deletion call. The same rule for every reading that looks a variant up by its
+/// rsid: Health, Medicines (ClinVar and CPIC), the classic tests and ABO.
+pub fn named_line_is_here(g: &Genome, v: &Variant, chrom: Chrom, pos: u32, db_build: Build, to_db: Option<&ToDbBuild>) -> bool {
     let alleles = v.genotype.alleles();
     let chip_indel = !alleles.is_empty() && alleles.iter().all(|a| a.is_chip_indel());
-    let here = if v.chrom != chrom {
+    if v.chrom != chrom {
         false
     } else if chrom == Chrom::MT {
         v.pos.abs_diff(pos) <= MT_SHIFT
     } else if chip_indel {
         true
-    } else if same_build {
-        // Nothing at the row's position: the rsid's line is somewhere else.
-        false
+    } else if g.build == db_build {
+        v.pos == pos
     } else {
         to_db.is_none_or(|t| t.map(v.chrom.index(), v.pos) == Some((chrom.index(), pos)))
-    };
-    if here { vec![v] } else { Vec::new() }
+    }
 }
 
 /// How many copies of `alt` the genotype carries, or `None` if the alleles do not fit.

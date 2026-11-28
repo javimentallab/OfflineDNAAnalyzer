@@ -81,7 +81,8 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, Tr
     let hirisplex::Pigmentation { eye, hair, skin, blocked, coverage: hirisplex } = hirisplex::analyse(g);
     let (traits, traits_missing) = table::analyse(g);
     let gwas = gwas::analyse(g, store, lang)?;
-    let blood = blood::analyse(g);
+    let to37 = dna_health::findings::ToDbBuild::load(store, g.build, Build::GRCh37);
+    let blood = blood::analyse(g, to37.as_ref());
     let genes = gene_infos(g, store, [&eye, &hair, &skin], &traits, &gwas, &blood);
     let suffix = if g.build == Build::GRCh38 { "grch38" } else { "grch37" };
     let mut bases_used: Vec<BaseUse> = ["hirisplex_s", "traits_table"].iter().map(|id| BaseUse { id: id.to_string(), version: TABLES_VERSION.into() }).collect();

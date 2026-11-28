@@ -36,7 +36,7 @@
 //! the O count leaves no room for it (`incoherent`: the B read is kept).
 
 use crate::classic::{Observed, Reliability};
-use crate::findings::dosage;
+use crate::findings::{dosage, named_line_is_here, ToDbBuild};
 use dna_core::{Allele, Build, Chrom, Genome, Variant};
 use serde::Serialize;
 
@@ -127,14 +127,19 @@ fn position(g: &Genome, m: &Marker) -> Option<u32> {
 }
 
 /// The lines of the file for a marker: by rsid first, then at its position (and the next
-/// one for the deletion: some chips put an insertion after its anchor base).
-fn lines<'a>(g: &'a Genome, m: &Marker) -> Vec<(&'a Variant, bool)> {
+/// one for the deletion: some chips put an insertion after its anchor base). The line named by
+/// the rsid only where it is the marker's position (GRCh38 for a file on GRCh38, GRCh37
+/// otherwise; `to37` moves a file on GRCh36 to GRCh37), with the rule of Health
+/// (`findings::named_line_is_here`): a chip can give the rsid to a probe somewhere else.
+fn lines<'a>(g: &'a Genome, m: &Marker, to37: Option<&ToDbBuild>) -> Vec<(&'a Variant, bool)> {
     let chrom = Chrom::autosome(CHROM).expect("chromosome 9");
-    let mut out: Vec<(&Variant, bool)> = g.by_rsid(m.rsid).map(|v| (v, true)).into_iter().collect();
+    let extra = if m.rsid == DELETION.rsid { 1 } else { 0 };
+    let (db_build, db_pos) = if g.build == Build::GRCh38 { (Build::GRCh38, m.pos38) } else { (Build::GRCh37, m.pos37) };
+    let named = g.by_rsid(m.rsid).filter(|v| (db_pos..=db_pos + extra).any(|p| named_line_is_here(g, v, chrom, p, db_build, to37)));
+    let mut out: Vec<(&Variant, bool)> = named.map(|v| (v, true)).into_iter().collect();
     if let Some(p) = position(g, m) {
-        let extra = if m.rsid == DELETION.rsid { 1 } else { 0 };
         for p in p..=p + extra {
-            out.extend(g.at(chrom, p).iter().filter(|v| v.rsid != Some(m.rsid)).map(|v| (v, false)));
+            out.extend(g.at(chrom, p).iter().filter(|v| named.is_none() || v.rsid != Some(m.rsid)).map(|v| (v, false)));
         }
     }
     out.retain(|(v, _)| v.genotype.is_called());
@@ -151,8 +156,8 @@ fn assumed_reference(g: &Genome, m: &Marker) -> bool {
 }
 
 /// Copies of the O deletion.
-fn read_deletion(g: &Genome) -> Option<MarkerRead> {
-    for (v, by_rsid) in lines(g, &DELETION) {
+fn read_deletion(g: &Genome, to37: Option<&ToDbBuild>) -> Option<MarkerRead> {
+    for (v, by_rsid) in lines(g, &DELETION, to37) {
         let alleles = v.genotype.alleles();
         let copies = if alleles.iter().all(|a| a.is_chip_indel()) {
             Some(alleles.iter().filter(|a| ***a == Allele::Del).count() as u8)
@@ -177,8 +182,8 @@ fn read_deletion(g: &Genome) -> Option<MarkerRead> {
 
 /// Copies of the allele of a single-base marker; the other strand is read when the pair is
 /// not A/T or C/G.
-fn read_snp(g: &Genome, m: &Marker, assume: bool) -> Option<MarkerRead> {
-    for (v, _) in lines(g, m) {
+fn read_snp(g: &Genome, m: &Marker, assume: bool, to37: Option<&ToDbBuild>) -> Option<MarkerRead> {
+    for (v, _) in lines(g, m, to37) {
         let Some((alt, _, false)) = dosage(v, m.reference, m.alt) else { continue };
         let total = v.genotype.alleles().len() as u8;
         let copies = if m.allele == m.alt { alt } else { total - alt };
@@ -188,11 +193,13 @@ fn read_snp(g: &Genome, m: &Marker, assume: bool) -> Option<MarkerRead> {
     (assume && assumed_reference(g, m)).then(|| MarkerRead { rsid: m.rsid, genotype: String::new(), copies: Some(copies), imputed: false, assumed_reference: true })
 }
 
-pub fn call(g: &Genome) -> AboCall {
+/// `to37`: the file's build to GRCh37, for a file on GRCh36 (`ToDbBuild::load`); without it
+/// the line named by a marker's rsid is not checked there.
+pub fn call(g: &Genome, to37: Option<&ToDbBuild>) -> AboCall {
     let mut c = AboCall { result: "not_tested", reliability: Reliability::Fair, o: 0, a: 0, b: 0, reads: vec![], missing: vec![], reasons: vec![] };
     let mut used: Vec<MarkerRead> = Vec::new();
     // O copies, from the deletion or else from the tag.
-    let deletion = read_deletion(g);
+    let deletion = read_deletion(g, to37);
     if let Some(d) = &deletion {
         c.reads.push(d.clone());
     }
@@ -202,7 +209,7 @@ pub fn call(g: &Genome) -> AboCall {
         Some(_) => c.reasons.push("indel_unreadable"),
         None => c.missing.push(DELETION.rsid),
     }
-    let tag = read_snp(g, &TAG, false);
+    let tag = read_snp(g, &TAG, false, to37);
     let mut n_o = match (&from_deletion, &tag) {
         (Some(d), _) => {
             used.push(d.clone());
@@ -223,7 +230,7 @@ pub fn call(g: &Genome) -> AboCall {
     let deletion_o = n_o;
     // The O allele without the deletion, only next to the deletion itself.
     if from_deletion.is_some() {
-        match read_snp(g, &O2, true) {
+        match read_snp(g, &O2, true, to37) {
             Some(o2) => {
                 c.reads.push(o2.clone());
                 if o2.copies.unwrap_or(0) > 0 {
@@ -236,10 +243,10 @@ pub fn call(g: &Genome) -> AboCall {
         }
     }
     // B copies.
-    let b = match read_snp(g, &B_MAIN, true) {
+    let b = match read_snp(g, &B_MAIN, true, to37) {
         Some(b) => Some(b),
         None => {
-            let alt = read_snp(g, &B_ALT, false);
+            let alt = read_snp(g, &B_ALT, false, to37);
             if alt.is_some() {
                 c.reasons.push("b_alt");
             } else {

@@ -865,7 +865,8 @@ fn cancel_ancient(st: State<AppState>) {
 #[tauri::command]
 fn blood_abo(st: State<AppState>) -> R<Option<&'static str>> {
     let g = st.genome.lock().unwrap().clone().ok_or_else(|| UiError::new("no_file", ""))?;
-    Ok(dna_traits::blood::analyse(&g).results.into_iter().find(|r| r.id == "abo").map(|r| r.result))
+    let to37 = dna_health::findings::ToDbBuild::load(&st.store(), g.build, dna_core::Build::GRCh37);
+    Ok(dna_traits::blood::analyse(&g, to37.as_ref()).results.into_iter().find(|r| r.id == "abo").map(|r| r.result))
 }
 
 #[tauri::command]
