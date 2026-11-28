@@ -829,6 +829,11 @@ en `accuracy/antes-arreglo-rsid/`; el registro, en `accuracy/arreglo-rsid-28nov.
 `giab_kin_comun.tsv`) siguen en los ficheros. Lo demás de esta página no lee la mitocondria ni busca marcadores por su rsid fuera de
 `findings::file_lines` (que no cambia), y no se ha repetido.
 
+Con el arreglo del fallo 12 de `docs/aciertos-salud.md` (rama `worktree-agent-aeb1e2463a0038a0c`, fc6b9d4: la mitocondria ya no se
+lleva de un ensamblaje a otro con las cadenas de UCSC) cambia en esta página solo la mitocondria del genoma imputado de un fichero en
+GRCh38 o en build 36, que ahora queda en la rCRS. Nada de lo que se mide aquí la lee (Familia y el parentesco dejan fuera la
+mitocondria, la imputación se mide en los autosomas): no se ha repetido.
+
 Cada orden salta lo ya hecho (`--fresh` lo rehace). El código está en
 `crates/dna-testbench/src/accuracy/kgfam.rs`, `filefam.rs` e `impute.rs` y en `tools/accuracy/` (`impute_compare.py`,
 `listas_extras.py`, `resumen_extras.py`).

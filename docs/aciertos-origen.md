@@ -16,6 +16,11 @@ posición mitocondrial del chip se leía en otra, a una o dos bases. Vuelto a me
 e7f5b52**: Haplogrupos de 1000 Genomes y de los 84 ficheros del banco. El mt con chip mejora mucho (exacto 38 → 79 de cada 100 Fiables,
 otra rama 6 → 1); el Y, igual. Lo de antes, en `accuracy/antes-arreglo-rsid/`.
 
+El arreglo del fallo 12 de `docs/aciertos-salud.md` (rama `worktree-agent-aeb1e2463a0038a0c`, fc6b9d4: la mitocondria ya no se lleva
+de un ensamblaje a otro con las cadenas de UCSC) no cambia nada de esta página: Haplogrupos ya decidía la numeración de la mitocondria
+con lo leído (la función que pasa de la Yoruba a la rCRS solo cambia de crate, a `dna_core::mt`) y Ascendencia, Poblaciones antiguas y
+Neandertal no leen la mitocondria. No se ha repetido.
+
 Se mide, no se cambia nada del análisis. Cada persona se aparta de todas las referencias en las que está (si no, el resultado sale
 inflado: la persona se parece a sí misma). Las tablas completas, con los recuentos, se rehacen con el resumen del final («Cómo repetirlo»);
 los resultados crudos (una línea JSON por caso) están en `testdata/public/testbench/accuracy/` (fuera del git).

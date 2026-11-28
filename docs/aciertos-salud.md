@@ -51,6 +51,16 @@ de GeT-RM con chip y de los formatos, y Rasgos de los 120 chips del PGP. Todo ig
 del PGP que el chip también da (1.2), 40 genotipos distintos menos (1.4) y, en los formatos, un MT-RNR1 m.951G>A falso en los ficheros
 del banco en GRCh37 (Formatos y «Fallos encontrados», 12, sin arreglar). Lo de antes, en `accuracy/antes-arreglo-rsid/`.
 
+**Arreglado el 28-nov el fallo 12** (rama `worktree-agent-aeb1e2463a0038a0c`, fc6b9d4): la mitocondria ya no se lleva de un ensamblaje a
+otro con las cadenas de UCSC, que en GRCh37 la numeran sobre la secuencia Yoruba del `chrM` de hg19; con un fichero en GRCh37 se lee en la
+rCRS tal cual y con uno en build 36 se pasa de la Yoruba a la rCRS. Vuelto a medir lo que lee la mitocondria, **medido el 28-nov sobre
+fc6b9d4**: los formatos, Salud, Fármacos y Rasgos del PGP (chip y genoma), GeT-RM con chip y Fármacos de los 120 chips reales del PGP
+(nuevo, antes y después). Ya no sale el MT-RNR1 m.951G>A falso: los ficheros en GRCh37 dan lo mismo que el VCF GRCh38, con el m.663A>G
+real de HG01565 y NA18939, y en los 64 chips reales de build 37 del PGP MT-RNR1 pasa de mal leído en los 64 (m.951G>A o m.988G>A falsos,
+leídos dos bases más allá) a ninguno; con build 36 MT-RNR1 se lee ahora también por posición (de 2-3 posiciones de 22 a 8-10) y sale
+m.951G>A y m.930G>A en dos de las 15 parejas, que su genoma confirma. Salud, Rasgos y GeT-RM, iguales. Lo de antes, en
+`accuracy/antes-arreglo-mt/`.
+
 ## Resumen: cuando sale Fiable, acierta…
 
 - **Salud** (15 personas del PGP con chip de 23andMe v3 y genoma completo; 1.270 hallazgos del chip, medido el 28-nov sobre ab12883;
@@ -101,15 +111,19 @@ del banco en GRCh37 (Formatos y «Fallos encontrados», 12, sin arreglar). Lo de
   - desde el 26-nov por la noche, las tarjetas de ojos y pelo enseñan estas cifras aparte, como «Aciertos medidos» (sacadas de
     `traits_pgp.jsonl` con `tools/accuracy/aciertos_medidos.py`); el nivel sigue siendo el del modelo.
 - **Formatos**: dan lo mismo (AncestryDNA, MyHeritage, LivingDNA, VCF GRCh37 y GRCh38, iguales al 100 %; FamilyTreeDNA pierde los hallazgos
-  de la mitocondria, que no trae). 28-nov sobre e7f5b52: Fármacos da un MT-RNR1 m.951G>A falso, Poco fiable, en las 12 personas con
-  los ficheros en GRCh37 (23andMe, AncestryDNA, MyHeritage, LivingDNA y VCF GRCh37), y no con el VCF GRCh38 («Fallos encontrados», 12).
+  de la mitocondria y MT-RNR1, que no trae). En la medida de e7f5b52 Fármacos daba un MT-RNR1 m.951G>A falso, Poco fiable, en las 12
+  personas con los ficheros en GRCh37; arreglado en fc6b9d4 («Fallos encontrados», 12).
+- **MT-RNR1 en los 120 chips reales del PGP** (28-nov sobre fc6b9d4, sin genoma con que comparar salvo en las 15 parejas): en los 64 de
+  build 37, antes 13 m.951G>A en dos copias, 50 «ambiguos» (m.951G>A y m.988G>A a la vez, leídas en 953 y 990, donde la referencia es la
+  variante en la otra hebra) y 1 m.988G>A; ahora 56 Reference/Reference, 4 m.1189T>C, 3 m.930G>A y 1 m.961T>G, todos Poco fiables o sin
+  nivel como los da CPIC.
 - Encontrado: CYP2C19\*2 y otros alelos definidos con códigos IUPAC no se llamaban nunca; NUDT15\*3 tampoco; con un VCF que solo trae
   variantes, Fármacos y las pruebas clásicas casi no leían nada; Salud no avisaba de los genes con pseudogén; y un fallo de la herramienta
-  de medida (tramos de tabix cortos). Todo eso, arreglado el 26-nov. El 28-nov: Salud tomaba la línea del rsid de ClinVar aunque
-  estuviera en otra posición (GBA1 L444P falso y Fiable, y dos falsos más del chip real) y el banco había perdido posiciones del chip;
-  arreglado el mismo día, y por la tarde la misma regla en las pruebas clásicas, el ABO y Fármacos. Sin arreglar: con un fichero en
-  GRCh37, Fármacos lee MT-RNR1 en la numeración Yoruba y no en la rCRS (fallo 12). Los niveles de los ojos y del pelo se quedan como
-  los da el modelo, con los aciertos medidos aparte en cada tarjeta (ver «Fallos encontrados», 5 y 6).
+  de medida (tramos de tabix cortos). Todo eso, arreglado el 26-nov. El 28-nov: Salud tomaba la línea del rsid de ClinVar aunque estuviera
+  en otra posición (GBA1 L444P falso y Fiable, y dos falsos más del chip real) y el banco había perdido posiciones del chip; arreglado el
+  mismo día, y por la tarde la misma regla en las pruebas clásicas, el ABO y Fármacos. Con un fichero en GRCh37, Fármacos leía MT-RNR1 en
+  la numeración Yoruba y no en la rCRS (fallo 12): arreglado el mismo día. Los niveles de los ojos y del pelo se quedan como los da el
+  modelo, con los aciertos medidos aparte en cada tarjeta (ver «Fallos encontrados», 5 y 6).
 
 ## Cómo se ha medido
 
@@ -368,6 +382,12 @@ CYP2C9 \*1/\*3 en el genoma y \*1/\*1 en el chip (hu3CAB43) y CFTR R75Q, que el 
 26-nov chip y genoma coincidían también en el fallo de CYP2C19\*2 (no lo daba ninguno), así que esta comparación no lo veía; ahora 6 de las
 15 personas llevan \*2 en los dos (las mismas cifras de la tabla, medidas otra vez el 26-nov por la tarde).
 
+**MT-RNR1** (28-nov sobre fc6b9d4): con el build 36 del chip se lee ya por posición, pasada a la numeración Yoruba (antes solo por
+el rsid: 2-3 posiciones de 22; ahora 8-10). El chip da m.951G>A en huC92BC9 y m.930G>A en hu76CAA5, que el genoma de cada uno lleva
+(`wgs_at_chip/<huid>.raw.tsv`, A en 951 y en 930); m.1189T>C de hu868880, como antes (el genoma no lee esa posición); los otros 12,
+Reference/Reference. El fichero del genoma en las posiciones del chip no trae la referencia de la mitocondria (`--`, ver «Fallos
+encontrados», 12), así que MT-RNR1 no entra en la tabla (sin fenotipo en el genoma); CPIC no da fenotipo a MT-RNR1 en ninguno.
+
 **GIAB**, chip del banco frente al VCF entero (28-nov: igual): el mismo fenotipo en los 26 genes que leen los dos (antes del 26-nov,
 9, porque el VCF casi no se leía); el VCF no lee CYP2D6, G6PD, HLA-A, HLA-B ni MT-RNR1, y el chip del banco no lee CACNA1S ni NUDT15.
 HG001 (NA12878) tiene diplotipo en GeT-RM: el VCF entero da el mismo en CYP2B6 (\*1/\*1), CYP2C9 (\*1/\*2), CYP2C19 (\*1/\*2), CYP3A5
@@ -416,7 +436,7 @@ banco tampoco lo da.
 ## Formatos de fichero
 
 Los 12 ficheros del banco en cada formato frente a su 23andMe (medido el 28-nov sobre e7f5b52, con los ficheros escritos otra vez y la
-mitocondria en la rCRS):
+mitocondria en la rCRS; Fármacos, **medido el 28-nov sobre fc6b9d4**, con el fallo 12 arreglado; Salud y Rasgos, iguales):
 
 | Formato | Hallazgos de Salud iguales | De más | Con otro nivel | Genes de Fármacos iguales | Rasgos iguales |
 |---|---|---|---|---|---|
@@ -424,14 +444,19 @@ mitocondria en la rCRS):
 | MyHeritage | 100 % | 0 | 0 | 100 % | 100 % |
 | LivingDNA | 100 % | 0 | 0 | 100 % | 100 % |
 | VCF GRCh37 | 100 % | 0 | 0 | 100 % | 100 % |
-| VCF GRCh38 | 100 % | 0 | 0 | **95 % (228/240)**; sobre ab12883, 100 % | 100 % |
-| FamilyTreeDNA | 99 % (995/1.003) | 0 | 0 | **95 % (228/240)**; sobre ab12883, 100 % | 100 % |
+| VCF GRCh38 | 100 % | 0 | 0 | 100 % (sobre e7f5b52, 95 %: 228/240) | 100 % |
+| FamilyTreeDNA | 99 % (995/1.003) | 0 | 0 | 95 % (228/240) | 100 % |
 
-Los 12 genes de Fármacos que cambian con FamilyTreeDNA y el VCF GRCh38 (28-nov sobre e7f5b52) son MT-RNR1, uno por persona, y el que
-falla es el 23andMe (con AncestryDNA, MyHeritage, LivingDNA y el VCF GRCh37, que dan lo mismo): **m.951G>A en las 12 personas**, Poco
-fiable, cuando la fase 3 de 1000 Genomes da la referencia en 951 en las 12. El VCF GRCh38 da Reference/Reference en 10 y m.663A>G
-(el de los haplogrupos A) en HG01565 y NA18939; FamilyTreeDNA no trae la mitocondria. Es el fallo 12, del programa: antes de 3f25d12 los
-ficheros del banco tenían la mitocondria corrida una o dos bases, MT-RNR1 no salía con ningún formato en GRCh37 y no se veía.
+Con fc6b9d4 los cinco formatos en GRCh37 con mitocondria (23andMe, AncestryDNA, MyHeritage, LivingDNA y VCF GRCh37) dan MT-RNR1 como el
+VCF GRCh38: Reference/Reference en 10 personas y m.663A>G, Poco fiable, en HG01565 y NA18939 (9 posiciones leídas de 22 en todos). Los 12
+de FamilyTreeDNA son MT-RNR1, uno por persona: ese formato no trae la mitocondria («sin posiciones leídas»), como los 8 hallazgos de
+Salud de abajo; sobre ab12883 salía 100 % porque MT-RNR1 no salía con ningún formato en GRCh37.
+
+Antes del arreglo (28-nov sobre e7f5b52), los 12 genes de Fármacos que cambiaban con FamilyTreeDNA y el VCF GRCh38 eran MT-RNR1, uno por
+persona, y el que falla es el 23andMe (con AncestryDNA, MyHeritage, LivingDNA y el VCF GRCh37, que dan lo mismo): **m.951G>A en las 12
+personas**, Poco fiable, cuando la fase 3 de 1000 Genomes da la referencia en 951 en las 12. El VCF GRCh38 da Reference/Reference en 10 y
+m.663A>G (el de los haplogrupos A) en HG01565 y NA18939; FamilyTreeDNA no trae la mitocondria. Era el fallo 12, del programa: antes de
+3f25d12 los ficheros del banco tenían la mitocondria corrida una o dos bases, MT-RNR1 no salía con ningún formato en GRCh37 y no se veía.
 
 Los 8 que faltan con FamilyTreeDNA son de la mitocondria, que ese formato no trae. Son 1.003 hallazgos, como el 26-nov; en la primera
 medida del 28-nov salían 1.015: **GBA1 L444P en dos copias, falso**, en las 12 personas y los 7 formatos (fallo 9; Fiable en los chips
@@ -575,16 +600,33 @@ Encontrado al revisar el arreglo del fallo 9 y al volver a medir, 28-nov por la 
       chip cada una, tienen la línea en otro cromosoma.
     `findings::file_lines` se queda como está (lo dice su comentario). La misma regla llega en 4d79cb5 a las pruebas clásicas, el ABO
     (Salud, Rasgos y «Tu fichero») y Fármacos (CPIC, NAT2 y BCHE), con `findings::named_line_is_here`: no cambia ninguna cifra medida.
-12. **MT-RNR1 falso con un fichero en GRCh37** (error del programa, en Fármacos; **sin arreglar**). `cpic::file_position` lleva la
-    posición de CPIC (GRCh38, la rCRS) a GRCh37 con la cadena de UCSC (`liftover_grch38`), y en hg19 la mitocondria es la secuencia
-    Yoruba, corrida hasta dos bases; los ficheros en GRCh37 (23andMe de build 37, AncestryDNA, MyHeritage, LivingDNA, VCF) la numeran
-    en la rCRS. Para m.951G>A lee la línea 953: la referencia, T, que en la otra hebra es la A de la variante. Resultado: **m.951G>A en
-    dos copias, Poco fiable, en las 12 personas del banco** (con cinco formatos) y en los 23andMe reales de build 37 del PGP (probados
-    3 de 64; 63 de los 64 tienen esa línea con T); y m.663A>G, que tienen HG01565 y NA18939 (el VCF GRCh38 lo da), no sale con GRCh37.
-    Comprobado cambiando solo la línea MT 953 del 23andMe de HG00096 a C: MT-RNR1 pasa a Reference/Reference. Ya pasaba en main (no
-    viene de estos arreglos); no se veía porque los ficheros del banco tenían la mitocondria corrida (3f25d12). Con un 23andMe de build
-    36 MT-RNR1 no se lee por posición. El arreglo posible, que no se ha hecho: no pasar la mitocondria por la cadena con un fichero en
-    GRCh37 (o pasarla con `dna_haplo::mt` si el fichero numera en la Yoruba, como hace el apartado de Haplogrupos).
+12. **MT-RNR1 falso con un fichero en GRCh37** (error del programa, en Fármacos; **arreglado el 28-nov**, fc6b9d4). `cpic::file_position`
+    llevaba la posición de CPIC (GRCh38, la rCRS) a GRCh37 con la cadena de UCSC (`liftover_grch38`), y en hg19 la mitocondria es la
+    secuencia Yoruba, corrida hasta dos bases; los ficheros en GRCh37 (23andMe de build 37, AncestryDNA, MyHeritage, LivingDNA, VCF) la
+    numeran en la rCRS. Para m.951G>A lee la línea 953: la referencia, T, que en la otra hebra es la A de la variante. Resultado:
+    **m.951G>A en dos copias, Poco fiable, en las 12 personas del banco** (con cinco formatos) y en los 23andMe reales de build 37 del PGP
+    (probados 3 de 64; 63 de los 64 tienen esa línea con T); y m.663A>G, que tienen HG01565 y NA18939 (el VCF GRCh38 lo da), no sale con
+    GRCh37. Comprobado cambiando solo la línea MT 953 del 23andMe de HG00096 a C: MT-RNR1 pasa a Reference/Reference. Ya pasaba en main
+    (no viene de estos arreglos); no se veía porque los ficheros del banco tenían la mitocondria corrida (3f25d12). Con un 23andMe de
+    build 36 MT-RNR1 no se lee por posición. El arreglo posible, que no se ha hecho: no pasar la mitocondria por la cadena con un fichero
+    en GRCh37 (o pasarla con `dna_haplo::mt` si el fichero numera en la Yoruba, como hace el apartado de Haplogrupos).
+    **Arreglado el 28-nov** (fc6b9d4). Regla nueva, `dna_core::mt`: una posición de la mitocondria pasa de un ensamblaje a otro con
+    `mt::between`, nunca con una cadena: tal cual entre GRCh37 y GRCh38 (rCRS las dos) y con `yoruba_to_rcrs` o `rcrs_to_yoruba` con
+    GRCh36 (`yoruba_to_rcrs` era de `dna_haplo::mt`; Haplogrupos lo usa igual). Puesta en todos los sitios que llevaban la mitocondria por
+    una cadena: Fármacos (`cpic::file_position`; con build 36, MT-RNR1 se lee ya también por posición), las frecuencias de gnomAD y 1000
+    Genomes de las filas de ClinVar de GRCh38 y de las predicciones, las posiciones de un fichero en GRCh37 de las predicciones
+    (`extra::sites_on`), la imputación (`dna_impute::to_grch37`: el genoma imputado de un fichero en GRCh38 o en build 36 tenía la
+    mitocondria en la Yoruba y se leía luego como GRCh37), el GWAS Catalog de Rasgos y las posiciones de GRCh38 de un BAM o CRAM en GRCh37
+    (src-tauri). Salud y Familia no la llevaban por la cadena (en el mismo ensamblaje, en la posición; en otro, por el rsid) y la regla de
+    las 2 bases de la mitocondria se queda: hay ficheros en GRCh37 con el `chrM` de hg19 (Yoruba), y esos se leen como si fueran de la
+    rCRS en todo salvo en Haplogrupos, que decide la numeración con lo leído (sin cambiar). Antes → ahora (28-nov sobre fc6b9d4):
+    formatos, MT-RNR1 de los cinco en GRCh37 igual que el VCF GRCh38 (Fármacos del VCF GRCh38, 228/240 → 240/240); 64 chips reales de
+    build 37 del PGP, MT-RNR1 mal leído en 64 → 0; PGP con build 36, MT-RNR1 de 2-3 a 8-10 posiciones leídas, con m.951G>A y m.930G>A
+    reales en dos de las 15 parejas; Salud, Rasgos y GeT-RM, iguales caso a caso. Pruebas: m.951G>A y m.663A>G de un 23andMe en GRCh37 con
+    una cadena como la de UCSC, sin cadena y en build 36; `mt::between` y la ida y vuelta de las dos numeraciones; la imputación de la
+    mitocondria.
+    Visto al medir y sin arreglar (del banco, no del programa): `pgp_wgs_at_chip.py` escribe `--` en la mitocondria donde el genoma da la
+    referencia (`=` en `raw.tsv`), así que el genoma del PGP en las posiciones del chip casi no lee MT-RNR1 (0 o 1 posición de 22).
 
 ## Niveles normalizados (revisión de los crates, 26-nov por la noche)
 
@@ -712,6 +754,27 @@ Vuelto a medir lo que cambia con 3f25d12 (mitocondria del build 36 en la rCRS, e
 - **Formatos**: Salud y Rasgos, iguales; Fármacos con FamilyTreeDNA y el VCF GRCh38 frente al 23andMe, 240/240 → 228/240: con la
   mitocondria en la rCRS sale el MT-RNR1 m.951G>A falso de los ficheros en GRCh37 (fallo 12).
 
+### Tras arreglar el fallo 12 (28-nov, fc6b9d4)
+
+Vuelto a medir lo que lee la mitocondria con fc6b9d4; lo de antes, en `accuracy/antes-arreglo-mt/` y, para los 120 chips del PGP, en
+`accuracy/pgp_drugs_mt_antes/` (medido con el programa de antes, 393554e); el registro, en `accuracy/arreglo-mt-28nov.log`. Antes →
+ahora:
+
+- **Formatos**: Fármacos, VCF GRCh38 228/240 → 240/240; FamilyTreeDNA 228/240 → 228/240, pero ahora los 12 son MT-RNR1 que el 23andMe
+  lee y FamilyTreeDNA no trae (antes eran el m.951G>A falso del 23andMe). MT-RNR1 con los cinco formatos en GRCh37: m.951G>A falso en
+  las 12 personas → Reference/Reference en 10 y m.663A>G en HG01565 y NA18939, como el VCF GRCh38. Salud y Rasgos, iguales.
+- **Fármacos de los 120 chips reales del PGP** (cambia solo MT-RNR1; los demás genes y las otras fuentes, iguales): build 37 (64),
+  m.951G>A 13, «ambiguo» (m.951G>A y m.988G>A) 50 y m.988G>A 1, todos de leer dos bases más allá → Reference/Reference 56, m.1189T>C 4,
+  m.930G>A 3 y m.961T>G 1 (posiciones leídas, 3-5 → 9-11 de 22); build 36 (56), Reference/Reference 51, m.1189T>C 3, m.827A>G 1 y m.961T>G
+  1 → Reference/Reference 45, m.930G>A 5, m.1189T>C 3, m.951G>A 1, m.827A>G 1 y m.961T>G 1 (2-3 → 8-10 de 22).
+- **PGP, chip frente a genoma (2.2)**: igual en la tabla (MT-RNR1 no tiene fenotipo de CPIC ni lectura en el genoma); el chip da ahora
+  m.951G>A (huC92BC9) y m.930G>A (hu76CAA5), que el genoma confirma.
+- **Salud del PGP (chip y genoma), pruebas clásicas y Rasgos**: iguales, hallazgo a hallazgo (`health_findings.jsonl`,
+  `health_classic.jsonl` y `traits_pairs.jsonl`, idénticos).
+- **GeT-RM con chip (2.1)**: igual caso a caso (`getrm_compare.jsonl` idéntico; GeT-RM no tiene MT-RNR1).
+- No se han repetido: GIAB (sus ficheros no traen la mitocondria), Haplogrupos (no cambia: decide la numeración con lo leído) ni la
+  imputación (lo que se mide de ella no es la mitocondria).
+
 ## Tiempo y descargas
 
 Unas 2 horas de reloj en el mismo equipo, con varias medidas a la vez; lo que más pesa son las descargas:
@@ -735,6 +798,8 @@ Unas 2 horas de reloj en el mismo equipo, con varias medidas a la vez; lo que m�
 - **28-nov, tras los arreglos de la tarde** (una tras otra, con un apagado del equipo en medio): `prepare`, 1,5 min; formatos, 18 min;
   `chip-sites`, 20 s; `pgp_wgs_at_chip.py`, 14 min; las 30 del PGP, 6 min; GIAB, 1 min; GeT-RM con chip, 10 min; Rasgos de los 120
   chips, 2,5 min; las tablas, 1 min.
+- **28-nov, tras arreglar el fallo 12** (una tras otra): Fármacos de los 120 chips del PGP, 8 min (antes y después); formatos, 18 min;
+  las 30 del PGP, 6 min; GeT-RM con chip, 11 min; las tablas, 1 min.
 
 ## Cómo repetirlo
 
@@ -801,6 +866,10 @@ Tras los arreglos de la tarde (e7f5b52), en el mismo banco (lo de antes, en `acc
 traits`), y luego `health_compare.py`, `getrm_compare.py`, `traits_compare.py` y `resumen_salud.py`. La lista del fallo 11:
 `dna-testbench accuracy rsid-elsewhere --list %B%\pgp\traits.tsv --out rsid_elsewhere_pgp` (los 120 chips) y
 `python -I tools/accuracy/rsid_elsewhere.py %B% rsid_elsewhere_pgp`.
+Tras arreglar el fallo 12 (fc6b9d4), en el mismo banco (lo de antes, en `accuracy/antes-arreglo-mt/`; el registro, en
+`accuracy/arreglo-mt-28nov.log`): con `--fresh`, `accuracy files` de `traits2.tsv` con `--sections drugs` (`pgp_drugs_mt`; con el
+programa de antes, `pgp_drugs_mt_antes`), los formatos, `pairs.tsv`, `wgs_at_chip.tsv` y `getrm_chip.tsv` (`--sections drugs`), y luego
+`health_compare.py`, `getrm_compare.py` y `resumen_salud.py`.
 
 Cada `accuracy files` salta los ficheros ya hechos (`--fresh` los rehace); las descargas siguen donde se quedaron. El código está en
 `crates/dna-testbench/src/accuracy/files.rs` y `getrm.rs` y en `tools/accuracy/`.
