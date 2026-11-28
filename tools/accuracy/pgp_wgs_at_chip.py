@@ -9,7 +9,12 @@ escribe:
   posiciones, misma versión del genoma, mismos rsid) pero con los genotipos del genoma completo
   (`--` donde el genoma no leyó la posición, la leyó con calidad baja (VQLOW), tiene allí una
   inserción o una deleción, o no se conoce la base de referencia). Pasado por los apartados, las
-  diferencias con el chip son solo los errores del chip.
+  diferencias con el chip son solo los errores del chip. La base de referencia es la de la tabla
+  de 1000 Genomes (`ref37` de `pgp_sites`) o la que da el propio genoma en el alelo cambiado; en
+  la mitocondria, que esa tabla no trae, la de la rCRS en la posición de GRCh37 (`pos37`, ya en
+  la rCRS: `accuracy chip-sites`), la de la mitocondria de Complete Genomics en build 37. Así un
+  `=` del genoma (la referencia) se escribe como la base, igual que en los autosomas; antes
+  quedaba `--` y el genoma casi no leía MT-RNR1 (0 o 1 posición de 22).
 - `accuracy/pgp_concordance.jsonl`: chip frente a genoma en cada posición que leen los dos.
 
 Uso: python -I tools/accuracy/pgp_wgs_at_chip.py <banco> [--jobs 4]
@@ -26,6 +31,14 @@ import cg_lookup  # noqa: E402
 
 CHROM_NAME = {23: "X", 24: "Y", 25: "MT"}
 COMP = {"A": "T", "C": "G", "G": "C", "T": "A"}
+# La rCRS (NC_012920.1, la mitocondria de GRCh37 y de GRCh38), la misma que usa el programa.
+RCRS = (Path(__file__).resolve().parents[2] / "crates" / "dna-core" / "src" / "rcrs.txt").read_text(encoding="ascii").strip()
+
+
+def rcrs_base(pos):
+    """Base de la rCRS en una posición (base 1), o vacía fuera de ella o donde es `N` (3107)."""
+    b = RCRS[pos - 1] if 1 <= pos <= len(RCRS) else ""
+    return b if b in "ACGT" else ""
 
 
 def one(args):
@@ -36,7 +49,11 @@ def one(args):
         if line.startswith("#"):
             continue
         c, pos, p37, rs, gt, rf = line.rstrip("\n").split("\t")
-        sites.append((int(c), int(pos), int(p37) if p37 else None, rs, gt, rf))
+        c, p37 = int(c), int(p37) if p37 else None
+        # La mitocondria: la tabla de 1000 Genomes no da su referencia; la de la rCRS.
+        if c == 25 and not rf and p37:
+            rf = rcrs_base(p37)
+        sites.append((c, int(pos), p37, rs, gt, rf))
     wanted = {(c, p37) for c, _, p37, _, _, _ in sites if p37}
     wgs = cg_lookup.lookup(var, wanted)
     out = []
