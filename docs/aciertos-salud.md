@@ -61,6 +61,19 @@ leídos dos bases más allá) a ninguno; con build 36 MT-RNR1 se lee ahora tambi
 m.951G>A y m.930G>A en dos de las 15 parejas, que su genoma confirma. Salud, Rasgos y GeT-RM, iguales. Lo de antes, en
 `accuracy/antes-arreglo-mt/`.
 
+**Arreglados el 28-nov los fallos 13 y 14** (rama `worktree-agent-a8ed27a4ca869b932`: b4a4aed en el programa, 81183e8 en el banco).
+El 13, del programa: un fichero en GRCh37 con la mitocondria del `chrM` de hg19 (la secuencia Yoruba, 16.571 bases: BAM, CRAM y VCF
+alineados con hg19) se leía como si fuera de la rCRS en todo salvo Haplogrupos; ahora la numeración de la mitocondria es de cada
+fichero y se decide en un solo sitio (`dna_core::mt::decide`: las bases leídas, la longitud del contig en la cabecera y, si nada de eso
+lo dice, la versión, con aviso y nivel bajado cuando queda dudosa). El 14, del banco: el genoma del PGP en las posiciones del chip
+escribía `--` en la mitocondria donde da la referencia. Vuelto a medir, **medido el 28-nov sobre 81183e8**: los formatos (con 24
+ficheros nuevos con el `chrM` de hg19, hechos a partir de los del banco, que no tenía ninguno), el genoma del PGP en las posiciones del
+chip, Salud, Fármacos y Rasgos del PGP (chip y genoma), Fármacos de los 120 chips reales del PGP y Haplogrupos (formatos y 1000
+Genomes). Con el `chrM` de hg19, antes **77 hallazgos falsos de la mitocondria** (40 Fiables) y MT-RNR1 leído en otras bases (6
+posiciones de 22 en vez de 9) y sin el m.663A>G real de HG01565 y NA18939; ahora igual que con la rCRS en todo. El genoma del PGP lee ya MT-RNR1 (de 0-1 posiciones de 22 a 8-10) y da lo mismo que el
+chip en 14 de las 15 personas (la otra, una posición que el genoma no lee). Lo demás, igual. Lo de antes, en
+`accuracy/antes-arreglo-chrm-hg19/`.
+
 ## Resumen: cuando sale Fiable, acierta…
 
 - **Salud** (15 personas del PGP con chip de 23andMe v3 y genoma completo; 1.270 hallazgos del chip, medido el 28-nov sobre ab12883;
@@ -77,6 +90,8 @@ m.951G>A y m.930G>A en dos de las 15 parejas, que su genoma confirma. Salud, Ras
     Fiable en HG001 y HG002, fallos 9 y 10);
   - genotipos chip frente a genoma: distintos en el **0,059 %** de 14 millones de posiciones leídas por los dos (sin las llamadas de
     calidad baja del genoma, VQLOW; con ellas, 0,064 %); 28-nov sobre e7f5b52, con la mitocondria en su sitio: 8.241 de 13.956.430;
+    28-nov sobre 81183e8, con la mitocondria del genoma leída también donde es la referencia (fallo 14): 8.420 de 13.994.233 (0,060 %;
+    las diferencias de más, casi todas la otra hebra del chip en unas pocas posiciones de la mitocondria, 1.4);
   - pruebas clásicas (APOE, F5 Leiden, HFE, SERPINA1, G6PD, BCHE, lactasa, HLA-DQ, ABO): **iguales en el chip y en el genoma siempre**;
   - con el VCF entero de GIAB (solo trae variantes): se leen 13 de 15 pruebas (antes del 26-nov, 3) y salen como con el chip en las 11
     que lee también el chip del banco (en la primera medida del 28-nov, 9: faltaban F2 G20210A y SERPINA1 Z, fallo 10); las dos de G6PD
@@ -281,6 +296,17 @@ pasarlos por el programa está en 1.2, 1.3, 2.2 y 3.2.
 referencia/referencia (de 7.056.776); el genoma no leyó 484.892. Son 181 posiciones leídas más y 40 diferencias menos, todas de la
 mitocondria: antes el genoma se miraba en otra posición, a una o dos bases.
 
+**Medido el 28-nov sobre 81183e8**, con el genoma escribiendo la referencia de la mitocondria (fallo 14): **13.994.233 posiciones
+leídas por los dos y 8.420 distintas (0,060 %)**; 2.414 con el chip dando un alelo donde el genoma es referencia/referencia (de
+7.094.579); el genoma no leyó 447.089. Son 37.803 posiciones más, todas de la mitocondria (en las líneas de la mitocondria de los 15
+ficheros, `--` en 350 de 39.616; antes, en casi todas), y 179 diferencias más, también de la mitocondria: de 183 posiciones
+mitocondriales distintas, 136 son el chip dando la base complementaria de la del genoma (la otra hebra), y casi todas están en 12
+posiciones que salen distintas en 13-15 de las 15 personas (208, 300, 469, 5820, 5877, 10388, 14290, 14422, 15072, 16179, 16180 y
+16392; 16179 y 16180, en el tramo de C cerca de 16184). Este
+recuento solo da la vuelta a la hebra donde no conoce la referencia, que hasta ahora era toda la mitocondria; los apartados del programa
+sí la tienen en cuenta en un chip (Salud, `dosage`; Haplogrupos, `resolve_strand`). Lo que da pasarlos por el programa está en 1.2, 2.2 y
+3.2.
+
 ## 2. Fármacos
 
 ### 2.1 Frente al consenso de GeT-RM
@@ -387,6 +413,10 @@ el rsid: 2-3 posiciones de 22; ahora 8-10). El chip da m.951G>A en huC92BC9 y m.
 (`wgs_at_chip/<huid>.raw.tsv`, A en 951 y en 930); m.1189T>C de hu868880, como antes (el genoma no lee esa posición); los otros 12,
 Reference/Reference. El fichero del genoma en las posiciones del chip no trae la referencia de la mitocondria (`--`, ver «Fallos
 encontrados», 12), así que MT-RNR1 no entra en la tabla (sin fenotipo en el genoma); CPIC no da fenotipo a MT-RNR1 en ninguno.
+**Medido el 28-nov sobre 81183e8**, con el genoma escribiendo ya la referencia (fallo 14): el genoma lee MT-RNR1 en 8-10 posiciones de
+22 (antes 0-1) y da el mismo diplotipo que el chip en **14 de las 15 personas** (m.951G>A en huC92BC9, m.930G>A en hu76CAA5 y
+Reference/Reference en 12); en hu868880 el chip da m.1189T>C y el genoma no lee esa posición (`?`) y da Reference/Reference con 8. La
+tabla no cambia (CPIC sigue sin dar fenotipo a MT-RNR1).
 
 **GIAB**, chip del banco frente al VCF entero (28-nov: igual): el mismo fenotipo en los 26 genes que leen los dos (antes del 26-nov,
 9, porque el VCF casi no se leía); el VCF no lee CYP2D6, G6PD, HLA-A, HLA-B ni MT-RNR1, y el chip del banco no lee CACNA1S ni NUDT15.
@@ -436,7 +466,8 @@ banco tampoco lo da.
 ## Formatos de fichero
 
 Los 12 ficheros del banco en cada formato frente a su 23andMe (medido el 28-nov sobre e7f5b52, con los ficheros escritos otra vez y la
-mitocondria en la rCRS; Fármacos, **medido el 28-nov sobre fc6b9d4**, con el fallo 12 arreglado; Salud y Rasgos, iguales):
+mitocondria en la rCRS; Fármacos, medido el 28-nov sobre fc6b9d4, con el fallo 12 arreglado; todo otra vez, **medido el 28-nov sobre
+81183e8**, con los fallos 13 y 14 arreglados: igual fichero a fichero, y dos formatos más, los de la mitocondria del `chrM` de hg19):
 
 | Formato | Hallazgos de Salud iguales | De más | Con otro nivel | Genes de Fármacos iguales | Rasgos iguales |
 |---|---|---|---|---|---|
@@ -446,6 +477,19 @@ mitocondria en la rCRS; Fármacos, **medido el 28-nov sobre fc6b9d4**, con el fa
 | VCF GRCh37 | 100 % | 0 | 0 | 100 % | 100 % |
 | VCF GRCh38 | 100 % | 0 | 0 | 100 % (sobre e7f5b52, 95 %: 228/240) | 100 % |
 | FamilyTreeDNA | 99 % (995/1.003) | 0 | 0 | 95 % (228/240) | 100 % |
+| VCF GRCh37 con el `chrM` de hg19 (nuevo) | 100 % (antes, 100 %) | 0 (antes, 77) | 0 | 100 % (antes, 99 %: 238/240) | 100 % |
+| 23andMe de build 37 con la mitocondria de hg19 (nuevo) | 100 % (antes, 100 %) | 0 (antes, 77) | 0 | 100 % (antes, 99 %: 238/240) | 100 % |
+
+Los dos formatos nuevos (fallo 13) los escribe `tools/accuracy/chrm_hg19.py` a partir de los del banco, que no tenía ningún fichero
+así: el VCF GRCh37 de cada persona con la mitocondria como `chrM` de 16.571 bases en la cabecera y las posiciones en la numeración de
+la secuencia Yoruba, y su 23andMe con la mitocondria en esa numeración y nada en la cabecera que lo diga (el programa solo lo puede saber
+por las bases leídas). Con el programa de antes (9895bc8) salían en los dos, en las 12 personas, **77 hallazgos falsos de la
+mitocondria** (40 Fiables, 25 Con dudas y 12 Poco fiables; MT 7445A>G, 7275T>C, 9191T>C, 13514A>G, 5513G>A y 11232T>C en las 12,
+12706T>C en 4 y 3922G>T en 1: la base de la persona leída dos o una posición más allá) y MT-RNR1 en otras bases (6 posiciones de 22 en
+vez de 9), Reference/Reference en las 12, sin el m.663A>G de HG01565 y NA18939. Con 81183e8, lo mismo que su 23andMe de la rCRS en todo,
+también el haplogrupo mitocondrial (que ya salía igual antes). Lo dicen las bases leídas: en los dos, el programa decide la numeración
+Yoruba sin duda. La comparación, con `python -I tools/accuracy/chrm_hg19.py %B% compare formats_hdt` (y `compare
+antes-arreglo-chrm-hg19/formats_hg19` para lo de antes).
 
 Con fc6b9d4 los cinco formatos en GRCh37 con mitocondria (23andMe, AncestryDNA, MyHeritage, LivingDNA y VCF GRCh37) dan MT-RNR1 como el
 VCF GRCh38: Reference/Reference en 10 personas y m.663A>G, Poco fiable, en HG01565 y NA18939 (9 posiciones leídas de 22 en todos). Los 12
@@ -627,6 +671,39 @@ Encontrado al revisar el arreglo del fallo 9 y al volver a medir, 28-nov por la 
     mitocondria.
     Visto al medir y sin arreglar (del banco, no del programa): `pgp_wgs_at_chip.py` escribe `--` en la mitocondria donde el genoma da la
     referencia (`=` en `raw.tsv`), así que el genoma del PGP en las posiciones del chip casi no lee MT-RNR1 (0 o 1 posición de 22).
+    Lo de los ficheros en GRCh37 con el `chrM` de hg19 es el fallo 13 y lo del banco, el 14: **arreglados los dos el 28-nov**.
+13. **Mitocondria del `chrM` de hg19 en un fichero en GRCh37** (error del programa, en todos los apartados que leen la mitocondria salvo
+    Haplogrupos; **arreglado el 28-nov**, b4a4aed). Desde fc6b9d4 la mitocondria de un fichero se numeraba por su versión: GRCh37, la
+    rCRS. Un BAM, CRAM o VCF alineado con hg19 de UCSC tiene `chrM` de 16.571 bases (la secuencia Yoruba), corrida hasta dos bases;
+    Fármacos lo leía bien antes de fc6b9d4 por la cadena, y Haplogrupos lo decidía con lo leído. Con el programa de antes, los 24 ficheros
+    de prueba (VCF GRCh37 con `chrM` de 16.571 en la cabecera, y 23andMe de build 37 con la mitocondria en la Yoruba sin decirlo; el banco
+    no tenía ninguno) dan **77 hallazgos falsos de la mitocondria** (40 Fiables) y MT-RNR1 en otras bases, sin el m.663A>G real de dos
+    personas («Formatos de fichero»). Regla nueva, en un solo sitio (`dna_core::mt::decide`, en `Genome::mt` al abrir el fichero): la
+    numeración la dicen, por este orden, (1) las bases leídas, cuando lo dicen claro (la base de referencia de cada registro de un VCF o la
+    llamada de un chip, en las posiciones donde las dos numeraciones esperan bases de distinta pareja, A/T o C/G, así vale también para la
+    otra hebra de un chip: al menos 10, tres de cada cuatro con una y una de cada cinco o menos con la otra; es la idea con la que
+    Haplogrupos lo decidía con el árbol, ahora sobre toda la rCRS y para todos los apartados), (2) la longitud del contig en la cabecera
+    (VCF `##contig`, BAM o CRAM `@SQ`: 16.569 la rCRS, 16.571 la Yoruba) y (3) la versión (GRCh36 la Yoruba; GRCh37 y GRCh38 la rCRS), lo
+    prudente. Queda **dudosa** si las bases leídas contradicen la cabecera, o si sin ninguna de las dos el nombre del contig (`chrM` en
+    GRCh37, el de hg19) o las pocas bases leídas apuntan a la otra; entonces el programa no se inventa la numeración: lee en la de la
+    versión y lo leído en una posición que cambia entre las dos (pasada la 302) solo **baja** de nivel, con aviso: Fármacos (nota
+    `mt_numbering`, Poco fiable, con el nivel de CPIC en la tarjeta) y Salud (motivo `mt_numbering`, Poco fiable, con el nivel de ClinVar);
+    donde no hay nivel que bajar (la línea sin rsid de ClinPGx, DPWG y FDA, las predicciones, el GWAS Catalog) no se lee por posición.
+    Sitios: Fármacos (`cpic::file_position`), Salud (`findings::file_lines`), `rsid_sites`, `extra::sites_on`, Rasgos (GWAS Catalog),
+    la imputación (`dna_impute::to37`, que ahora pasa a la rCRS también la mitocondria de un fichero en GRCh37), la secuenciación
+    (`dna_seq::read_alignment`, con la longitud del `@SQ`) y Haplogrupos (toma la numeración de `Genome::mt`). Antes → ahora (28-nov sobre
+    81183e8): los 24 ficheros con el `chrM` de hg19, 77 hallazgos de más → 0 y Fármacos 238/240 → 240/240 genes iguales que su 23andMe;
+    los 84 de siempre, los 15 chips del PGP, los 120 de Fármacos y Haplogrupos, iguales. Pruebas: la decisión (bases, cabecera, versión,
+    nombre y dudas); un VCF GRCh37 con `chrM` de 16.571 y m.663/m.951 en 665/953, uno con `MT` de 16.569 y uno sin longitud (dudoso); un
+    chip sin cabecera en la Yoruba; MT-RNR1 de un VCF y de un BAM GRCh37 con el `chrM` de hg19; MT-RNR1 dudoso, Poco fiable con la nota;
+    m.3243A>G de Salud con el `chrM` de hg19, con `MT` y dudoso; la imputación.
+14. **El genoma del PGP en las posiciones del chip sin la referencia de la mitocondria** (error del banco; **arreglado el 28-nov**,
+    81183e8). `pgp_wgs_at_chip.py` solo escribe el `=` del genoma (la referencia) cuando conoce la base de referencia, y la tabla de 1000
+    Genomes de `pgp_sites` no la trae en la mitocondria: en las líneas de la mitocondria de los 15 ficheros, `--` en 2.437-2.902 de
+    2.459-2.912 por persona. Ahora toma la de la rCRS en la posición de GRCh37 (ya en la rCRS), con el mismo criterio que en los autosomas:
+    el `=` del genoma es una lectura de la referencia, no una posición que falta. El `chrM` de Complete Genomics en build 37 es la rCRS
+    (las 29 filas `snp` del `chrM` de hu034DB1 traen su base). Antes → ahora: `--` en 350 de 39.616 líneas; MT-RNR1 del genoma, 0-1 → 8-10
+    posiciones de 22 y el mismo diplotipo que el chip en 14 de 15 (2.2); genotipos chip frente a genoma, 37.803 posiciones más (1.4).
 
 ## Niveles normalizados (revisión de los crates, 26-nov por la noche)
 
@@ -775,6 +852,30 @@ ahora:
 - No se han repetido: GIAB (sus ficheros no traen la mitocondria), Haplogrupos (no cambia: decide la numeración con lo leído) ni la
   imputación (lo que se mide de ella no es la mitocondria).
 
+### Tras arreglar los fallos 13 y 14 (28-nov, 81183e8)
+
+Vuelto a medir lo que lee la mitocondria con b4a4aed (programa) y 81183e8 (banco); lo de antes, en `accuracy/antes-arreglo-chrm-hg19/`
+(con los 24 ficheros con el `chrM` de hg19 pasados por el programa de antes, 9895bc8, en `formats_hg19/`); el registro, en
+`accuracy/arreglo-chrm-hg19-28nov.log`. Antes → ahora:
+
+- **Formatos con el `chrM` de hg19** (nuevos, 24 ficheros): hallazgos de Salud de más 77 → 0; Fármacos 238/240 → 240/240 (MT-RNR1 de
+  HG01565 y NA18939, m.663A>G ahora como con la rCRS; MT-RNR1 de las 24, 6 → 9 posiciones de 22); Rasgos y haplogrupo mitocondrial,
+  iguales a su 23andMe antes y ahora.
+- **Formatos de siempre** (84): iguales fichero a fichero (Salud, Fármacos y Rasgos); Haplogrupos, iguales (mt, Y y lo leído).
+- **Genotipos chip frente a genoma (1.4)**: leídas por los dos 13.956.430 → 13.994.233, distintas 8.241 → 8.420 (0,059 % → 0,060 %),
+  genoma sin lectura 484.892 → 447.089: todo en la mitocondria, que el genoma lee ya (fallo 14); de las diferencias nuevas, la mayoría
+  son la otra hebra del chip en unas pocas posiciones fijas.
+- **PGP, genoma en las posiciones del chip**: Salud y Rasgos, iguales hallazgo a hallazgo (1.2 y 3.2 no cambian); Fármacos, MT-RNR1 0-1
+  → 8-10 posiciones de 22 (Reference/Reference en 12, m.951G>A en huC92BC9 y m.930G>A en hu76CAA5, los dos ya antes con 1 posición), el
+  resto de genes igual.
+- **PGP, chip (1.1, 2.2, 3.2)**: igual hallazgo a hallazgo, gen a gen y rasgo a rasgo; MT-RNR1 del chip y del genoma, el mismo
+  diplotipo en 14 de 15.
+- **Fármacos de los 120 chips reales del PGP**: iguales, informe a informe (la numeración de la mitocondria la dicen ahora las bases
+  leídas: la rCRS en los de build 37 y la Yoruba en los de build 36, como su versión).
+- **Haplogrupos de 1000 Genomes** (`accuracy haplo kg`, la parte 1): ver `docs/aciertos-origen.md`.
+- No se han repetido: GIAB (sus ficheros no traen la mitocondria), GeT-RM (no tiene MT-RNR1 ni ninguna posición de la mitocondria) y la
+  imputación (lo que se mide de ella son los autosomas).
+
 ## Tiempo y descargas
 
 Unas 2 horas de reloj en el mismo equipo, con varias medidas a la vez; lo que más pesa son las descargas:
@@ -800,6 +901,10 @@ Unas 2 horas de reloj en el mismo equipo, con varias medidas a la vez; lo que m�
   chips, 2,5 min; las tablas, 1 min.
 - **28-nov, tras arreglar el fallo 12** (una tras otra): Fármacos de los 120 chips del PGP, 8 min (antes y después); formatos, 18 min;
   las 30 del PGP, 6 min; GeT-RM con chip, 11 min; las tablas, 1 min.
+- **28-nov, tras arreglar los fallos 13 y 14** (una tras otra, `CARGO_BUILD_JOBS=2`): el banco con el programa de antes (9895bc8),
+  6 min de compilar; los 24 ficheros con el `chrM` de hg19, 5,5 min con cada programa (13-15 s cada uno); formatos, 18 min;
+  `pgp_wgs_at_chip.py --jobs 2`, 13 min; las 30 del PGP, 6 min; Fármacos de los 120 chips, 9 min; Haplogrupos de los 84 ficheros,
+  1,5 min, y de 1000 Genomes, 16 min; las tablas, 1 min.
 
 ## Cómo repetirlo
 
@@ -870,6 +975,14 @@ Tras arreglar el fallo 12 (fc6b9d4), en el mismo banco (lo de antes, en `accurac
 `accuracy/arreglo-mt-28nov.log`): con `--fresh`, `accuracy files` de `traits2.tsv` con `--sections drugs` (`pgp_drugs_mt`; con el
 programa de antes, `pgp_drugs_mt_antes`), los formatos, `pairs.tsv`, `wgs_at_chip.tsv` y `getrm_chip.tsv` (`--sections drugs`), y luego
 `health_compare.py`, `getrm_compare.py` y `resumen_salud.py`.
+Tras arreglar los fallos 13 y 14 (81183e8), en el mismo banco (lo de antes, en `accuracy/antes-arreglo-chrm-hg19/`; el registro, en
+`accuracy/arreglo-chrm-hg19-28nov.log`): los ficheros con el `chrM` de hg19 con `python -I tools/accuracy/chrm_hg19.py %B%` (en
+`%B%\files_chrm_hg19`, con su lista); con `--fresh`, `accuracy files --list %B%\files_chrm_hg19\lista.tsv --sections
+health,drugs,traits,haplogroups`, con el programa de antes (`--out antes-arreglo-chrm-hg19/formats_hg19`) y con el nuevo (`--out
+formats_hdt`), los formatos (`accuracy/formats_list.tsv`), `pgp_wgs_at_chip.py --jobs 2`, `pairs.tsv`, `wgs_at_chip.tsv` y `traits2.tsv`
+(`--sections drugs`, `pgp_drugs_mt`); `dna-testbench run --sections haplogroups` y `accuracy haplo kg --per-pop 20 --full-per-pop 2`; y
+luego `health_compare.py`, `resumen_salud.py` y `chrm_hg19.py %B% compare formats_hdt` (y `compare
+antes-arreglo-chrm-hg19/formats_hg19`; la orden `compare`, de c381202).
 
 Cada `accuracy files` salta los ficheros ya hechos (`--fresh` los rehace); las descargas siguen donde se quedaron. El código está en
 `crates/dna-testbench/src/accuracy/files.rs` y `getrm.rs` y en `tools/accuracy/`.

@@ -834,6 +834,12 @@ lleva de un ensamblaje a otro con las cadenas de UCSC) cambia en esta página so
 GRCh38 o en build 36, que ahora queda en la rCRS. Nada de lo que se mide aquí la lee (Familia y el parentesco dejan fuera la
 mitocondria, la imputación se mide en los autosomas): no se ha repetido.
 
+Con el arreglo de los fallos 13 y 14 de `docs/aciertos-salud.md` (rama `worktree-agent-a8ed27a4ca869b932`, b4a4aed y 81183e8: la
+numeración de la mitocondria es de cada fichero, también el `chrM` de hg19 en GRCh37, y el genoma del PGP escribe la referencia de la
+mitocondria) cambia en esta página solo la mitocondria del genoma imputado de un fichero en GRCh37 con el `chrM` de hg19, que ahora
+pasa también a la rCRS. Por lo mismo de arriba, no se ha repetido (comprobado el 28-nov sobre 81183e8 con los formatos, los 15 chips
+del PGP y los 120 de Fármacos: lo que no es la mitocondria sale igual).
+
 Cada orden salta lo ya hecho (`--fresh` lo rehace). El código está en
 `crates/dna-testbench/src/accuracy/kgfam.rs`, `filefam.rs` e `impute.rs` y en `tools/accuracy/` (`impute_compare.py`,
 `listas_extras.py`, `resumen_extras.py`).

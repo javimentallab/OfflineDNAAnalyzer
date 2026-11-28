@@ -21,6 +21,14 @@ de un ensamblaje a otro con las cadenas de UCSC) no cambia nada de esta página:
 con lo leído (la función que pasa de la Yoruba a la rCRS solo cambia de crate, a `dna_core::mt`) y Ascendencia, Poblaciones antiguas y
 Neandertal no leen la mitocondria. No se ha repetido.
 
+Con el arreglo del fallo 13 de `docs/aciertos-salud.md` (rama `worktree-agent-a8ed27a4ca869b932`, b4a4aed) Haplogrupos ya no decide
+él la numeración de la mitocondria con el árbol (`MtTree::renumber`, quitado): la toma de `Genome::mt`, que la decide una vez para todos
+los apartados con la misma idea (las bases leídas, ahora frente a toda la rCRS), y si no, con la longitud del contig en la cabecera y la
+versión. Vuelto a medir lo que lo usa, **medido el 28-nov sobre 81183e8**: Haplogrupos de los 84 ficheros del banco (mt, Y y lo leído)
+y de 1000 Genomes (`accuracy haplo kg --per-pop 20 --full-per-pop 2`, 520 personas), **iguales caso a caso**; los 24 ficheros nuevos
+con el `chrM` de hg19 dan el mismo haplogrupo mitocondrial que su 23andMe, con el programa de antes y con el de ahora. Lo de antes, en
+`accuracy/antes-arreglo-chrm-hg19/` (`out/` y `haplo_kg.jsonl`).
+
 Se mide, no se cambia nada del análisis. Cada persona se aparta de todas las referencias en las que está (si no, el resultado sale
 inflado: la persona se parece a sí misma). Las tablas completas, con los recuentos, se rehacen con el resumen del final («Cómo repetirlo»);
 los resultados crudos (una línea JSON por caso) están en `testdata/public/testbench/accuracy/` (fuera del git).
