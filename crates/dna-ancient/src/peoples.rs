@@ -134,9 +134,9 @@ pub const PEOPLES: &[PeopleDef] = &[
     // Hispano-Romans (by era only): the people of Roman and Late Antique Hispania, which the
     // papers describe as the Iron Age Iberians plus central and eastern Mediterranean
     // ancestry (Olalde et al. 2019, Science 363:1230: Granada and Tarragona in imperial times,
-    // Late Antique Catalonia and the early medieval people before the Islamic conquest;
-    // Roca-Rada et al. 2025, Genome Biology 26:248, and Antonio et al. 2024, eLife 13:e79714:
-    // Roman and Late Antique Portugal), and the Christian community of Las Gobas (Burgos, 6th to
+    // Late Antique Catalonia and Granada and the early medieval people before the Islamic
+    // conquest; Roca-Rada et al. 2025, Genome Biology 26:248, and Antonio et al. 2024, eLife
+    // 13:e79714: Roman and Late Antique Portugal), and the Christian community of Las Gobas (Burgos, 7th to
     // 11th centuries; Rodríguez-Varela et al. 2024, Science Advances 10:eadp8625), their
     // descendants under the Visigoths and after.
     pe(
@@ -346,8 +346,8 @@ pub const PEOPLES: &[PeopleDef] = &[
     ),
     // Vikings of their homeland (Margaryan et al. 2020).
     p("vikings", &["Denmark_Viking", "Sweden_Viking", "Norway_Viking"]),
-    // Norse before the Vikings (by era only): Denmark, Scania and Norway in the Roman Iron Age
-    // and the Migration Period, among them the defeated army of the bog of Alken Enge and the
+    // Norse before the Vikings (by era only): Denmark, Scania, Öland and Norway in the Roman
+    // Iron Age and the Migration Period, among them the defeated army of the bog of Alken Enge and the
     // fort of Sandby borg (McColl et al. 2026, Nature 659:1031; Margaryan et al. 2020, Nature
     // 585:390; Rodríguez-Varela et al. 2023, Cell 186:32).
     pe(
@@ -460,8 +460,9 @@ pub const PEOPLES: &[PeopleDef] = &[
         &["Kazakhstan_IA_Saka", "Kazakhstan_Saka", "Kyrgyzstan_BozBarmak_IA_Saka", "Kyrgyzstan_IA_Saka", "Kyrgyzstan_TianShan_Saka", "Russia_Aymyrlyg_IA_Saka"],
         &["China_Xinjiang_Hetian_Antiquity", "China_Xinjiang_ShanpulaSampula_Antiquity"],
     ),
-    // Kangju (by era only): the kingdom of the middle Syr Darya, at Konyrtobe (Damgaard et al.
-    // 2018, Nature 557:369; Gnecchi-Ruscone et al. 2021, Science Advances 7:eabe4414).
+    // Kangju (by era only): the kingdom of the middle Syr Darya, at Konyrtobe and Kok-Mardan
+    // (Otrar) (Damgaard et al. 2018, Nature 557:369; Gnecchi-Ruscone et al. 2021, Science
+    // Advances 7:eabe4414).
     pe("kangju", &["Kazakhstan_Kangju", "Kazakhstan_LIA"]),
     p("turks", &["Mongolia_Arkhangai_EarlyMedieval", "Mongolia_Khentii_EarlyMedieval_FirstTurkicKhaganatePeriod", "Kazakhstan_Turkic", "Kazakhstan_TurkicPeriod", "Kyrgyzstan_Turkic"]),
     p("steppe_medieval", &["Kazakhstan_Medieval_Nomad"]),
@@ -771,7 +772,9 @@ pub const ORIGINS: &[(&str, &[&str])] = &[
 /// Los pueblos sin personas suyas en su zona de origen: los grupos de la AADR de esa zona de
 /// los que viene su ADN, solo para pintarlos en el mapa (la mezcla usa sus propias personas).
 pub const ORIGIN_SITES: &[(&str, &[&str])] = &[
-    // La cultura de Karayakúpovo y Kushnarénkovo, con la que los relacionan esos artículos.
+    // De la región del Volga y los Urales: la cultura de Kushnarénkovo, con la que los
+    // relacionan esos artículos (Csáky et al. 2020; Szeifert et al. 2022), y la de
+    // Karayakúpovo, de la misma región.
     (
         "magyars",
         &[

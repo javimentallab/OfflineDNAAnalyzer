@@ -36,10 +36,13 @@
 //!   provisional;
 //! * fair: everything else.
 //!
-//! AUC of each category: eye (IrisPlex, Walsh et al. 2011): blue 0.94, intermediate 0.74,
-//! brown 0.95; hair (HIrisPlex, Walsh et al. 2014): blond 0.80, brown 0.72, red 0.92,
-//! black 0.83 (both as cited in "Exploring eye, hair, and skin pigmentation in a Spanish
-//! population: insights from HIrisPlex-S predictions", Genes 2024;15:1330, PMC11507238); skin (average of 1000
+//! AUC of each category: eye (IrisPlex, Walsh et al. 2011, Forensic Sci Int Genet 5:170-180,
+//! and Liu et al. 2009, Curr Biol 19:R192-R193): blue 0.94, intermediate 0.74, brown 0.95;
+//! hair (HIrisPlex, Walsh et al. 2014, Forensic Sci Int Genet 9:150-161): blond 0.80, brown
+//! 0.72, red 0.92, black 0.83 (both as cited in Navarro-López B et al., "Exploring eye, hair,
+//! and skin pigmentation in a Spanish population: insights from HIrisPlex-S predictions",
+//! Genes 2024;15:1330, PMC11507238; not checked in the original papers, paywalled, and their
+//! abstracts give no AUC by category); skin (average of 1000
 //! cross-validations, Walsh et al. 2017): very pale 0.74, pale 0.72, intermediate 0.73,
 //! dark 0.87, dark to black 0.97.
 //!
