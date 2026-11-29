@@ -29,6 +29,13 @@ y de 1000 Genomes (`accuracy haplo kg --per-pop 20 --full-per-pop 2`, 520 person
 con el `chrM` de hg19 dan el mismo haplogrupo mitocondrial que su 23andMe, con el programa de antes y con el de ahora. Lo de antes, en
 `accuracy/antes-arreglo-chrm-hg19/` (`out/` y `haplo_kg.jsonl`).
 
+Con el arreglo de los fallos 15 a 19 de `docs/aciertos-salud.md` (rama `worktree-agent-a973169a9bd673350`, a755161) Haplogrupos baja a
+Poco fiable, con `source_level` y aviso, las ramas leídas pasada la 302 y el haplogrupo cuando la numeración de la mitocondria queda
+dudosa, y el banco decide la numeración con `dna_core::mt::decide`. Vuelto a medir, **medido el 29-nov sobre a755161** con el programa
+de antes (180bb6c) al lado, en un banco propio del worktree: Haplogrupos de 1000 Genomes (`accuracy haplo kg --per-pop 20
+--full-per-pop 2`, 520 personas), de los 84 ficheros del banco, de los 24 con el `chrM` de hg19 y de las 15 parejas y los 120 chips del
+PGP, **iguales caso a caso** (ninguno tiene la numeración dudosa). Esta página no cambia.
+
 Se mide, no se cambia nada del análisis. Cada persona se aparta de todas las referencias en las que está (si no, el resultado sale
 inflado: la persona se parece a sí misma). Las tablas completas, con los recuentos, se rehacen con el resumen del final («Cómo repetirlo»);
 los resultados crudos (una línea JSON por caso) están en `testdata/public/testbench/accuracy/` (fuera del git).
