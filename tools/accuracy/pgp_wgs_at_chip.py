@@ -16,6 +16,9 @@ escribe:
   `=` del genoma (la referencia) se escribe como la base, igual que en los autosomas; antes
   quedaba `--` y el genoma casi no leía MT-RNR1 (0 o 1 posición de 22). En la mitocondria, el
   genotipo es siempre de una letra, como en el chip, también donde el chip no leyó (antes, `AA`).
+  En el X y el Y, donde el chip no leyó, tantas letras como alelos da el genoma (Complete Genomics
+  da una sola copia en el X de un hombre fuera de las regiones pseudoautosómicas y en su Y, y dos
+  en esas regiones y en el X de una mujer), como las escribe el chip donde lee (antes, `AA`).
 - `accuracy/pgp_concordance.jsonl`: chip frente a genoma en cada posición que leen los dos. El chip
   dando la otra hebra cuenta como igual donde no se conoce la referencia y en la mitocondria
   (`other_strand_mt`), como lo leen los apartados.
@@ -95,7 +98,11 @@ def one(args):
                     if len(letters) == 2 and letters[0] == letters[1]:
                         letters = letters[0]
                 else:
-                    if len(gt) == 2 and len(letters) == 1:
+                    # Con dos letras, como el chip; salvo en el X y el Y donde el chip no leyó (`--`,
+                    # de dos), que quedan con los alelos del genoma, como los da el chip donde lee: una
+                    # letra en un hombre (una sola copia) y dos en las regiones pseudoautosómicas
+                    # (dos copias) y en el X de una mujer. Antes salía la base doblada (`AA`).
+                    if len(gt) == 2 and len(letters) == 1 and not (c in (23, 24) and gt == "--"):
                         letters = letters * 2
                     if len(gt) == 1 and len(letters) == 2 and letters[0] == letters[1]:
                         letters = letters[0]
