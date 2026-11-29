@@ -14,7 +14,8 @@ escribe:
   la mitocondria, que esa tabla no trae, la de la rCRS en la posición de GRCh37 (`pos37`, ya en
   la rCRS: `accuracy chip-sites`), la de la mitocondria de Complete Genomics en build 37. Así un
   `=` del genoma (la referencia) se escribe como la base, igual que en los autosomas; antes
-  quedaba `--` y el genoma casi no leía MT-RNR1 (0 o 1 posición de 22).
+  quedaba `--` y el genoma casi no leía MT-RNR1 (0 o 1 posición de 22). En la mitocondria, el
+  genotipo es siempre de una letra, como en el chip, también donde el chip no leyó (antes, `AA`).
 - `accuracy/pgp_concordance.jsonl`: chip frente a genoma en cada posición que leen los dos. El chip
   dando la otra hebra cuenta como igual donde no se conoce la referencia y en la mitocondria
   (`other_strand_mt`), como lo leen los apartados.
@@ -88,10 +89,16 @@ def one(args):
                 conc["genoma_vqlow"] += 1
             elif all(a in "ACGT" or a == "=" for a in al) and (rf or "=" not in al):
                 letters = "".join(rf if a == "=" else a for a in al)
-                if len(gt) == 2 and len(letters) == 1:
-                    letters = letters * 2
-                if len(gt) == 1 and len(letters) == 2 and letters[0] == letters[1]:
-                    letters = letters[0]
+                if c == 25:
+                    # La mitocondria, siempre una letra, como la da el chip: también donde el chip
+                    # no leyó (`--`, de dos), que antes daba `AA`.
+                    if len(letters) == 2 and letters[0] == letters[1]:
+                        letters = letters[0]
+                else:
+                    if len(gt) == 2 and len(letters) == 1:
+                        letters = letters * 2
+                    if len(gt) == 1 and len(letters) == 2 and letters[0] == letters[1]:
+                        letters = letters[0]
         ident = f"rs{rs}" if rs else f"i9{k:07d}"
         out.append(f"{ident}\t{CHROM_NAME.get(c, str(c))}\t{pos}\t{letters or '--'}")
         # Concordancia donde los dos leen un genotipo simple.
