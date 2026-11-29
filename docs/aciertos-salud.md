@@ -91,6 +91,14 @@ frente a genoma, 8.285 → 8.240 distintas (la mitocondria, 48 → 3); Haplogrup
 entre las mutaciones sin explicar de 98 de los 120 chips; Salud, igual. Un fallo nuevo del banco, sin efecto y sin arreglar
 («Fallos encontrados», 21). Lo de antes, en `accuracy/antes/` del banco del worktree (`testdata/public/banco-f20`).
 
+**Arreglado el 29-nov el fallo 21** (rama `worktree-agent-a6d5c4a95fe2a7c76`, 97ad3a6), del banco: el genoma del PGP en las posiciones
+del chip escribe ya una sola letra en la mitocondria también donde el chip no leyó (antes, `AA`). Vuelto a medir, **medido el 29-nov
+sobre 97ad3a6** con el script de antes (4452856) al lado: cambian solo esas líneas (1.225 de la mitocondria en las 15 parejas); la
+concordancia chip frente a genoma (1.4) sale idéntica, byte a byte (8.240 distintas), y Salud y Haplogrupos del genoma en las
+posiciones del chip, iguales campo a campo (1.284 hallazgos, el mismo haplogrupo). Un fallo nuevo del banco, sin arreglar: lo mismo en
+el X y el Y de los hombres («Fallos encontrados», 22). Lo de antes, en `antes/` y `accuracy/antes/` del banco del worktree
+(`testdata/public/banco-f21`).
+
 ## Resumen: cuando sale Fiable, acierta…
 
 - **Salud** (15 personas del PGP con chip de 23andMe v3 y genoma completo; 1.270 hallazgos del chip, medido el 28-nov sobre ab12883;
@@ -343,6 +351,9 @@ y 456, 14470 y 16181 en una persona cada una. Lo demás, igual (las posiciones d
 distintas (0,059 %)**; 2.237 con el chip dando un alelo donde el genoma es referencia/referencia (de 7.094.534); el chip no leyó 112.828.
 Son las 45 líneas de esas sondas (3 en cada una de las 15 personas), que eran 45 diferencias: la mitocondria pasa de 48 distintas a 3
 (456, 14470 y 16181, una persona cada una). Lo demás, igual.
+
+**Medido el 29-nov sobre 97ad3a6**, con el genoma escribiendo una sola letra en la mitocondria donde el chip no leyó (fallo 21): igual,
+byte a byte (13.994.188 posiciones leídas por los dos y 8.240 distintas); este recuento solo mira donde leen los dos.
 
 ## 2. Fármacos
 
@@ -817,10 +828,30 @@ Encontrado al medir el arreglo de los fallos 15 a 19 (29-nov), sin arreglar:
 Encontrado al medir el arreglo del fallo 20 (29-nov), sin arreglar:
 
 21. **El genoma del PGP en las posiciones del chip escribe dos letras en la mitocondria donde el chip no leyó** (banco,
-    `pgp_wgs_at_chip.py`; sin arreglar y sin efecto). Copia el número de letras del chip, y la llamada sin leer del chip es `--`, de
-    dos: en esas líneas de la mitocondria el genoma sale `AA` en vez de `A` (con el arreglo del fallo 20, también en las 45 líneas de
-    las tres sondas; antes, en las 1.199 que el chip no leía). Haplogrupos lee `AA` como una sola base (`single_base`) y los informes
-    del genoma de las 15 parejas salen idénticos antes y después, aunque esas 45 líneas pasaran de `A` a `AA`; no se ha mirado más.
+    `pgp_wgs_at_chip.py`; sin efecto; **arreglado el 29-nov**, 97ad3a6). Copia el número de letras del chip, y la llamada sin leer del
+    chip es `--`, de dos: en esas líneas de la mitocondria el genoma sale `AA` en vez de `A` (con el arreglo del fallo 20, también en
+    las 45 líneas de las tres sondas; antes, en las 1.199 que el chip no leía). Haplogrupos lee `AA` como una sola base (`single_base`)
+    y los informes del genoma de las 15 parejas salen idénticos antes y después, aunque esas 45 líneas pasaran de `A` a `AA`; no se ha
+    mirado más.
+    **Arreglado el 29-nov.** En la mitocondria, `pgp_wgs_at_chip.py` escribe siempre una letra, como en las demás líneas de la
+    mitocondria (y como el chip), también donde el chip no leyó; fuera de la mitocondria, igual que antes. Ninguna posición de la
+    mitocondria del genoma de las 15 personas tiene dos alelos distintos, así que no se pierde nada. Antes → ahora (29-nov, script de
+    4452856 → 97ad3a6, con las posiciones del chip de 0d85c45): de las 1.235 líneas de la mitocondria que el chip no leyó en las 15
+    parejas, 1.225 pasan de `AA` a `A` (en las otras 10 tampoco lee el genoma: `--`, como antes); las líneas de la mitocondria del
+    genoma son ya todas de una letra o `--` (350). No cambia nada más: ni otra línea, ni los `raw.tsv`, ni la concordancia
+    (`pgp_concordance.jsonl`, idéntica byte a byte: 13.994.188 posiciones leídas por los dos y 8.240 distintas), ni Salud ni
+    Haplogrupos del genoma en las posiciones del chip (los 15 informes, iguales campo a campo salvo la ruta y los segundos: 1.284
+    hallazgos y el mismo haplogrupo).
+
+Encontrado al medir el arreglo del fallo 21 (29-nov), sin arreglar:
+
+22. **El genoma del PGP en las posiciones del chip escribe dos letras en el X y el Y de los hombres donde el chip no leyó** (banco,
+    `pgp_wgs_at_chip.py`; sin arreglar y sin medir su efecto). Es el fallo 21 fuera de la mitocondria: donde el genoma da un solo
+    alelo (ploidía 1 de Complete Genomics: el X fuera de las regiones pseudoautosómicas y el Y de un hombre) y el chip trae `--`, de
+    dos, la base del genoma sale doblada (`AA`), aunque donde el chip sí lee la línea del genoma es de una letra, como el chip. En los
+    10 hombres de las 15 parejas, 3.137 líneas del X (82-925 por persona) y 538 del Y (18-84). Las 2-16 líneas del X por persona donde el
+    chip no leyó y el genoma da dos alelos (las regiones pseudoautosómicas) están bien con dos letras. No se ha mirado si algún apartado lo lee distinto
+    (el sexo, Haplogrupos del Y, Salud o Fármacos del X); la concordancia no cambia, porque solo cuenta donde lee el chip.
 
 ## Niveles normalizados (revisión de los crates, 26-nov por la noche)
 
@@ -1040,6 +1071,21 @@ Haplogrupos de 1000 Genomes arma los chips sin pasar por el lector. Antes → ah
 - El genoma en las posiciones del chip (`wgs_at_chip/*.txt`) cambia solo en esas 45 líneas, de `A` a `AA` (fallo 21); sus informes,
   idénticos.
 
+### Tras arreglar el fallo 21 (29-nov, 97ad3a6)
+
+Vuelto a hacer el genoma del PGP en las posiciones del chip con el script de antes (4452856) y el nuevo (97ad3a6), sobre las mismas
+posiciones del chip (`chip-sites` con el programa de 0d85c45), en un banco propio del worktree (`testdata/public/banco-f21`); lo de
+antes, en `antes/pgp/` y `accuracy/antes/`, y lo nuevo, en `pgp/` y `accuracy/despues/`; los registros, en
+`accuracy/arreglo-f21-*.log`. Es del banco: el programa no cambia. Antes → ahora:
+
+- **El genoma en las posiciones del chip** (`wgs_at_chip/*.txt`): cambian solo 1.225 líneas de la mitocondria (16-148 por persona), de
+  `AA` a `A`; ninguna otra línea. Los `raw.tsv`, idénticos.
+- **Genotipos chip frente a genoma (1.4)**: idénticos, byte a byte: 13.994.188 posiciones leídas por los dos, 8.240 distintas (0,059 %),
+  2.237 con el chip dando un alelo donde el genoma es referencia/referencia; el chip no leyó 112.828 y el genoma 447.089. Es lo medido
+  sobre 0d85c45.
+- **Salud y Haplogrupos del genoma en las posiciones del chip** (`--sections health,haplogroups`, 15 parejas): iguales campo a campo
+  (solo cambian la ruta del fichero y los segundos): 1.284 hallazgos y el mismo haplogrupo, nivel y ramas en las 15.
+
 ## Tiempo y descargas
 
 Unas 2 horas de reloj en el mismo equipo, con varias medidas a la vez; lo que más pesa son las descargas:
@@ -1167,6 +1213,11 @@ Tras arreglar el fallo 20 (0d85c45), en un banco propio del worktree (`testdata\
 `pgp_wgs_at_chip.py --jobs 2` y, con `--fresh` y `--sections health,haplogroups`, `accuracy files` de `pairs.tsv`, `wgs_at_chip.tsv`,
 `traits2.tsv`, `accuracy\formats_list.tsv` y `files_chrm_hg19\lista.tsv`, cada uno con su `--out` (`antes/…` y `despues/…`); luego,
 informe a informe, las dos carpetas comparadas campo a campo.
+Tras arreglar el fallo 21 (97ad3a6), en otro banco propio del worktree (`testdata\public\banco-f21`, con enlaces y copias como el del
+fallo 20): `chip-sites` de `pairs.tsv` (`pgp_sites`, con el programa de 0d85c45), `pgp_wgs_at_chip.py --jobs 2` con el script de antes
+(4452856; su salida, pasada a `antes/pgp/` y `accuracy/antes/`) y con el nuevo, los `wgs_at_chip/*.txt` comparados línea a línea y, con
+`--fresh` y `--sections health,haplogroups`, `accuracy files` de los dos `wgs_at_chip.tsv` (`--out antes/pgp_wgs` y `despues/pgp_wgs`),
+comparados campo a campo.
 
 Cada `accuracy files` salta los ficheros ya hechos (`--fresh` los rehace); las descargas siguen donde se quedaron. El código está en
 `crates/dna-testbench/src/accuracy/files.rs` y `getrm.rs` y en `tools/accuracy/`.
