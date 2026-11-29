@@ -84,6 +84,13 @@ programa de antes (180bb6c) al lado: Salud del PGP, **9 hallazgos más, reales**
 48); Haplogrupos, Fármacos y los formatos, iguales. Un fallo nuevo, sin arreglar: tres líneas de la mitocondria del 23andMe de build 36
 que dan la base de la posición de al lado («Fallos encontrados», 20). Lo de antes, en `accuracy/antes/` del banco del worktree.
 
+**Arreglado el 29-nov el fallo 20** (rama `worktree-agent-a3ac77c8d5a0b3e64`, 0d85c45): no era la numeración de build 36, sino tres
+sondas de la mitocondria de 23andMe (i4001199, i4001351 e i4001352) que dan la base de la posición de antes también con build 37; el
+programa ya no las lee. Vuelto a medir, **medido el 29-nov sobre 0d85c45** con el programa de antes (994477e) al lado: genotipos chip
+frente a genoma, 8.285 → 8.240 distintas (la mitocondria, 48 → 3); Haplogrupos, el mismo haplogrupo en todos, sin el C16179T falso
+entre las mutaciones sin explicar de 98 de los 120 chips; Salud, igual. Un fallo nuevo del banco, sin efecto y sin arreglar
+(«Fallos encontrados», 21). Lo de antes, en `accuracy/antes/` del banco del worktree (`testdata/public/banco-f20`).
+
 ## Resumen: cuando sale Fiable, acierta…
 
 - **Salud** (15 personas del PGP con chip de 23andMe v3 y genoma completo; 1.270 hallazgos del chip, medido el 28-nov sobre ab12883;
@@ -331,6 +338,11 @@ dos y 8.285 distintas (0,059 %)**; 2.282 con el chip dando un alelo donde el gen
 diferencias menos, todas de la mitocondria: de 183 (en 18 posiciones) a 48 (en 6). Se van las de 208, 469, 5820, 5877, 10388, 14290,
 14422, 15072 y 16392 (13-15 personas cada una) y tres sueltas; quedan 300, 16179 y 16180 en las 15, que no son la otra hebra (fallo 20),
 y 456, 14470 y 16181 en una persona cada una. Lo demás, igual (las posiciones del chip, `chip-sites`, salen idénticas: fallo 19).
+
+**Medido el 29-nov sobre 0d85c45**, con las tres sondas del fallo 20 sin leer: **13.994.188 posiciones leídas por los dos y 8.240
+distintas (0,059 %)**; 2.237 con el chip dando un alelo donde el genoma es referencia/referencia (de 7.094.534); el chip no leyó 112.828.
+Son las 45 líneas de esas sondas (3 en cada una de las 15 personas), que eran 45 diferencias: la mitocondria pasa de 48 distintas a 3
+(456, 14470 y 16181, una persona cada una). Lo demás, igual.
 
 ## 2. Fármacos
 
@@ -768,15 +780,47 @@ Encontrado al revisar el arreglo del fallo 9 y al volver a medir, 28-nov por la 
 
 Encontrado al medir el arreglo de los fallos 15 a 19 (29-nov), sin arreglar:
 
-20. **Tres posiciones de la mitocondria del 23andMe de build 36 dan la base de la posición de al lado** (del chip o de su numeración;
-    sin arreglar). Ya estaban entre las 12 posiciones de 1.4 que salen distintas en casi todas las personas, y no son la otra hebra: las
-    líneas MT 300, 16180 y 16181 del chip (en la rCRS, 300, 16179 y 16180, donde la rCRS y el genoma de las 15 personas tienen A, C y A)
-    dan C, T y C en las 15, que son las bases de la rCRS en 299, 16178 y 16179. Están justo antes de los dos tramos de C (303-315 y
-    16184-16193), donde la Yoruba y la rCRS se corren y donde la longitud del tramo cambia de una persona a otra. Puede ser que esas tres
-    sondas lean la base de al lado o que la numeración de 23andMe ahí no sea la de la Yoruba que usa `yoruba_to_rcrs` (de 1 a 302, la
-    misma posición; de 3.109 a 16.183, una menos). No se ha mirado en los 23andMe de build 37 ni con otra fuente de la numeración de
-    23andMe. Ninguna de las tres está entre los marcadores de las ramas de la línea mitocondrial de las 15 personas ni da un hallazgo de
-    Salud en ellas.
+20. **Tres posiciones de la mitocondria del 23andMe de build 36 dan la base de la posición de al lado** (del chip, no de la numeración;
+    **arreglado el 29-nov**, 0d85c45). Ya estaban entre las 12 posiciones de 1.4 que salen distintas en casi todas las personas, y no
+    son la otra hebra: las líneas MT 300, 16180 y 16181 del chip (en la rCRS, 300, 16179 y 16180, donde la rCRS y el genoma de las 15
+    personas tienen A, C y A) dan C, T y C en las 15, que son las bases de la rCRS en 299, 16178 y 16179. Están justo antes de los dos
+    tramos de C (303-315 y 16184-16193), donde la Yoruba y la rCRS se corren y donde la longitud del tramo cambia de una persona a
+    otra. Puede ser que esas tres sondas lean la base de al lado o que la numeración de 23andMe ahí no sea la de la Yoruba que usa
+    `yoruba_to_rcrs` (de 1 a 302, la misma posición; de 3.109 a 16.183, una menos). No se ha mirado en los 23andMe de build 37 ni con
+    otra fuente de la numeración de 23andMe. Ninguna de las tres está entre los marcadores de las ramas de la línea mitocondrial de las
+    15 personas ni da un hallazgo de Salud en ellas.
+    **Arreglado el 29-nov.** La causa es del chip, no de la numeración de build 36: son tres sondas concretas, i4001199 (línea 300 en
+    build 36 y en build 37), i4001351 (16180 en build 36, 16179 en build 37) e i4001352 (16181 y 16180), y fallan igual en los 23andMe
+    de build 37, que numeran en la rCRS sin pasar por `yoruba_to_rcrs`: en los 120 chips del PGP (56 de build 36 y 64 de build 37) dan
+    siempre C, T y C (58, 98 y 58 llamadas; ninguna otra base), la base de la rCRS en 299, 16178 y 16179. 23andMe corre esas sondas de
+    build 36 a build 37 lo mismo que sus vecinas, que aciertan (i4001198 en 298 y i4001350 en 16178 de build 36, 16177 de build 37). El
+    genoma completo de las 15 personas tiene la base de la rCRS en 300, 16179 y 16180, y ninguna tiene otra base en 299, 16178 ni 16179
+    (variantes del `chrM` de Complete Genomics en 285-320 y 16165-16200: en las 15, el tramo de C de 310; en alguna, 295, 16172, 16183,
+    16189 y 16192). Si la sonda mira la base de al lado o 23andMe la apunta una posición más allá no se puede saber (nadie tiene otra
+    base en ninguna de las dos); en los dos casos la línea no dice lo que hay en su posición. Ninguna otra sonda de la mitocondria de
+    esos chips falla así: buscadas las que casi nunca (menos de 1 de cada 5) dan la base de la rCRS de su posición, solo salen estas
+    tres (con ninguna llamada buena) y las de las seis variantes que casi todo el mundo tiene frente a la rCRS (263, 750, 1438, 4769,
+    8860 y 15326), que el genoma confirma. Con las dos versiones, Haplogrupos leía un C16179T falso (i4001351), marcador de 13 ramas
+    del árbol (A25, D1f1, U4c1, X2j…); no estaba en la rama de nadie del banco, así que solo salía entre las mutaciones que el
+    haplogrupo no explica.
+    Arreglo (`dna_core::mt::MISREAD_PROBES`): el lector lee esas tres líneas como sin llamada, solo en la mitocondria y con cualquier
+    versión (`ReadReport::mt_misread` cuenta cuántas), así ningún apartado las usa; no se pasan a la posición de antes, porque no se
+    sabe que lean esa. Los ficheros del banco hechos a partir de 1000 Genomes (23andMe, AncestryDNA, LivingDNA y MyHeritage de `files/`
+    y el 23andMe de `files_chrm_hg19/`) llevan esas tres sondas con la base buena del genoma, y también dejan de leerse. Prueba:
+    `misread_mitochondrial_probes_are_not_read` (build 36 y 37). Antes → ahora (29-nov, 994477e → 0d85c45): genotipos chip frente a
+    genoma (1.4), 8.285 → 8.240 distintas, la mitocondria 48 → 3 (las 45 líneas de esas sondas en las 15 parejas); Haplogrupos, el
+    mismo haplogrupo, nivel y ramas en los 120 chips, los 15 genomas, los 84 formatos y los 24 con el `chrM` de hg19, pero el C16179T
+    falso deja de salir entre las mutaciones sin explicar en los 98 de los 120 chips que llevan i4001351 (las 15 parejas entre ellos);
+    Salud, los mismos hallazgos en todos (1.279 del chip y 1.284 del genoma de las parejas, 9.991 de los 120, 7.013 de los formatos y
+    2.006 con el `chrM` de hg19).
+
+Encontrado al medir el arreglo del fallo 20 (29-nov), sin arreglar:
+
+21. **El genoma del PGP en las posiciones del chip escribe dos letras en la mitocondria donde el chip no leyó** (banco,
+    `pgp_wgs_at_chip.py`; sin arreglar y sin efecto). Copia el número de letras del chip, y la llamada sin leer del chip es `--`, de
+    dos: en esas líneas de la mitocondria el genoma sale `AA` en vez de `A` (con el arreglo del fallo 20, también en las 45 líneas de
+    las tres sondas; antes, en las 1.199 que el chip no leía). Haplogrupos lee `AA` como una sola base (`single_base`) y los informes
+    del genoma de las 15 parejas salen idénticos antes y después, aunque esas 45 líneas pasaran de `A` a `AA`; no se ha mirado más.
 
 ## Niveles normalizados (revisión de los crates, 26-nov por la noche)
 
@@ -975,6 +1019,27 @@ worktree; lo de antes, en `accuracy/antes/`; el registro, en `accuracy/arreglo-m
   mitocondria), Familia (usa `file_lines` para las copias de los padres, pero los tríos del banco, `accuracy kgfam`, no llevan
   mitocondria) y la imputación. El apartado BAM/CRAM (fallo 17) no tiene ficheros en el banco; lo comprueban las pruebas.
 
+### Tras arreglar el fallo 20 (29-nov, 0d85c45)
+
+Vuelto a medir lo que lee la mitocondria de un chip, con el programa de antes (994477e) y el nuevo (0d85c45), en un banco propio del
+worktree (`testdata/public/banco-f20`); lo de antes, en `accuracy/antes/`, y lo nuevo, en `accuracy/despues/`; los registros, en
+`accuracy/arreglo-mt20-*.log`. Salud y Haplogrupos; Fármacos y Rasgos no leen esas posiciones (MT-RNR1 está en 648-1601) y
+Haplogrupos de 1000 Genomes arma los chips sin pasar por el lector. Antes → ahora:
+
+- **Genotipos chip frente a genoma (1.4)**: 13.994.233 → 13.994.188 posiciones leídas por los dos y 8.285 → 8.240 distintas (0,059 %
+  las dos), todo en la mitocondria (48 → 3: se van 300, 16179 y 16180, las 15 personas; quedan 456, 14470 y 16181, una cada una).
+  Antes es igual que lo medido sobre a755161.
+- **Salud del PGP** (chip y genoma en las posiciones del chip, 1.1 y 1.2): 1.279 y 1.284 hallazgos, iguales hallazgo a hallazgo; en
+  el chip solo cambia el número de posiciones leídas (3 menos).
+- **Salud de los 120 chips reales del PGP**: 9.991 hallazgos, iguales (los 98 que llevan las sondas, 3 posiciones leídas menos).
+- **Haplogrupos**: el mismo haplogrupo, nivel y ramas en las 15 parejas (chip y genoma), los 120 chips, los 84 formatos y los 24 con el
+  `chrM` de hg19. En los 98 chips reales que llevan i4001351 (las 15 parejas entre ellos) se va el C16179T falso de las mutaciones sin
+  explicar; en los 60 ficheros del banco que llevan las tres sondas (23andMe, AncestryDNA, LivingDNA y MyHeritage de 12 personas y los
+  12 23andMe con el `chrM` de hg19), con la base buena del genoma, solo se lee una posición del árbol menos.
+- **Formatos** (84) y **con el `chrM` de hg19** (24): Salud igual fichero a fichero (7.013 y 2.006 hallazgos).
+- El genoma en las posiciones del chip (`wgs_at_chip/*.txt`) cambia solo en esas 45 líneas, de `A` a `AA` (fallo 21); sus informes,
+  idénticos.
+
 ## Tiempo y descargas
 
 Unas 2 horas de reloj en el mismo equipo, con varias medidas a la vez; lo que más pesa son las descargas:
@@ -1095,6 +1160,13 @@ antes (180bb6c, `dna-testbench-180bb6c.exe`) y el nuevo, cada uno con su `--out`
 con `--sections drugs` los de `pairs.tsv`, `wgs_at_chip.tsv` y `traits2.tsv` (`--out pgp_chip_drugs`, `pgp_wgs_drugs` y
 `pgp120_drugs`); luego `accuracy haplo kg --per-pop 20 --full-per-pop 2` con los dos y `health_compare.py`. La concordancia de antes es la
 del banco principal (81183e8).
+Tras arreglar el fallo 20 (0d85c45), en un banco propio del worktree (`testdata\public\banco-f20`, con enlaces a `pgp/chips`, `pgp/cg`,
+`pgp/untap`, `files`, `files_chrm_hg19`, `kg`, `giab`, `getrm`, `truth` y `bases-propias` del banco principal, copias de `pairs.tsv`,
+`traits2.tsv`, `people.json`, `prepare.json`, `chip_sites_grch37.tsv`, `cpic_tables.json` y `formats_list.tsv`, y su propia
+`store-view`), con el programa de antes (994477e) y el nuevo, uno detrás de otro: `chip-sites` de `pairs.tsv` (`pgp_sites`),
+`pgp_wgs_at_chip.py --jobs 2` y, con `--fresh` y `--sections health,haplogroups`, `accuracy files` de `pairs.tsv`, `wgs_at_chip.tsv`,
+`traits2.tsv`, `accuracy\formats_list.tsv` y `files_chrm_hg19\lista.tsv`, cada uno con su `--out` (`antes/…` y `despues/…`); luego,
+informe a informe, las dos carpetas comparadas campo a campo.
 
 Cada `accuracy files` salta los ficheros ya hechos (`--fresh` los rehace); las descargas siguen donde se quedaron. El código está en
 `crates/dna-testbench/src/accuracy/files.rs` y `getrm.rs` y en `tools/accuracy/`.
