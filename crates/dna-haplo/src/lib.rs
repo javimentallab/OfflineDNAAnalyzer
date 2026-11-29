@@ -113,6 +113,10 @@ pub struct Branch {
     /// Mitochondria: every substitution of the branch; Y: only the ones your file reads.
     pub markers: Vec<Marker>,
     pub reliability: Reliability,
+    /// The level its markers gave, when the reading of the file lowered it (the numbering of
+    /// the mitochondria in doubt, `lower_for_mt_numbering`); absent otherwise.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<Reliability>,
     pub reasons: Vec<String>,
     /// YFull estimates: when the branch split from its sisters, and the common ancestor of
     /// the men who carry it today.
@@ -153,6 +157,10 @@ pub struct TreeResult {
     /// The deepest of your branches with a known origin (the "thick branch").
     pub major: String,
     pub reliability: Reliability,
+    /// The level the markers of the line gave, when the reading of the file lowered it (the
+    /// numbering of the mitochondria in doubt, `lower_for_mt_numbering`); absent otherwise.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_level: Option<Reliability>,
     pub reasons: Vec<String>,
     /// Why it stops there: `leaf`, `next_unread`, `next_ancestral`, `next_mixed`, `conflict`.
     pub stop: String,
@@ -180,6 +188,7 @@ impl TreeResult {
             haplogroup: String::new(),
             major: String::new(),
             reliability: Reliability::Poor,
+            source_level: None,
             reasons: Vec::new(),
             stop: String::new(),
             path: Vec::new(),
@@ -370,6 +379,8 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HaploReport, Hap
         coverage.mt_turned = mt_tree.resolve_strand(&mut mt_calls);
     }
     let mut mt = mt::analyse(&mt_tree, &mt_calls, &origins);
+    // Before the ancient people and 1000 Genomes, which take the level of your line.
+    lower_for_mt_numbering(&mut mt, &g.mt);
     mt.version = store.installed("phylotree").map(|i| i.version).unwrap_or_default();
     coverage.mt_in_tree = mt.positions_read;
 
@@ -401,6 +412,38 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<HaploReport, Hap
         bases_used.push(BaseUse { id: ancient::BASE.into(), version: aadr.as_ref().map(|a| a.version.clone()).unwrap_or_default() });
     }
     Ok(HaploReport { chip: g.format.is_chip(), sex: g.sex, build: g.build, lifted, mt, y, y_markers, coverage, bases_used, aadr, kg })
+}
+
+/// With the numbering of the file's mitochondria in doubt (`Genome::mt`,
+/// `dna_core::mt::decide`: the rCRS or the Yoruba sequence of UCSC hg19's `chrM`, two bases
+/// apart), a marker read past 302 may be another position's. Every branch that rests on one
+/// such marker, and the haplogroup, go down to Poco fiable, the level the markers gave kept in
+/// `source_level` (the card warns), with the reason `mt_numbering`: the same rule as
+/// Medicines (note `mt_numbering`) and Health (reason `mt_numbering`). The markers are on the
+/// rCRS; 1 to 302 are the same position in both numberings, so `unsure_at` tells them apart
+/// on either.
+pub(crate) fn lower_for_mt_numbering(t: &mut TreeResult, mt: &dna_core::mt::MtNumbering) {
+    if !mt.doubtful || t.status != "ok" {
+        return;
+    }
+    let lower = |r: &mut Reliability, s: &mut Option<Reliability>| {
+        if *r != Reliability::Poor {
+            *s = Some(*r);
+            *r = Reliability::Poor;
+        }
+    };
+    let mut any = false;
+    for b in &mut t.path {
+        if b.markers.iter().any(|m| matches!(m.state, State::Derived | State::Ancestral) && mt.unsure_at(m.pos)) {
+            any = true;
+            lower(&mut b.reliability, &mut b.source_level);
+            b.reasons.push("mt_numbering".into());
+        }
+    }
+    if any {
+        lower(&mut t.reliability, &mut t.source_level);
+        t.reasons.push("mt_numbering".into());
+    }
 }
 
 /// The rCRS at the positions of the tree a file of differences does not list (`listed`, on

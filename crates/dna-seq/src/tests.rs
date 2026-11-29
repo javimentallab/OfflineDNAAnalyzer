@@ -17,12 +17,13 @@ use std::path::Path;
 /// read as sorted.
 const CONTIGS: &[(&str, usize)] = &[("chr1", 248_956_422), ("chr2", 242_193_529), ("chrX", 156_040_895), ("chrY", 57_227_415), ("chrM", 16_569), ("chrUn_KI270302v1", 2_274)];
 
-fn header() -> sam::Header {
+fn header(mt_len: usize) -> sam::Header {
     use sam::header::record::value::map::header::{sort_order::COORDINATE, tag::SORT_ORDER};
     let hd = Map::<sam::header::record::value::map::Header>::builder().insert(SORT_ORDER, COORDINATE).build().unwrap();
     let mut b = sam::Header::builder().set_header(hd);
     for (n, l) in CONTIGS {
-        b = b.add_reference_sequence(*n, Map::<ReferenceSequence>::new(NonZeroUsize::new(*l).unwrap()));
+        let l = if *n == "chrM" { mt_len } else { *l };
+        b = b.add_reference_sequence(*n, Map::<ReferenceSequence>::new(NonZeroUsize::new(l).unwrap()));
     }
     b.build()
 }
@@ -52,7 +53,12 @@ fn read(contig: usize, start: usize, len: usize, base: u8, snp: Option<(usize, u
 /// all C (homozygous), 2 over 9000 (too few). chrX and chrY at half the depth
 /// (a man). chrM: 30 reads with 73G.
 fn write_bam(path: &Path, with_index: bool) {
-    let h = header();
+    write_bam_mt(path, with_index, 16_569);
+}
+
+/// The same BAM with a `chrM` of `mt_len` bases in the header.
+fn write_bam_mt(path: &Path, with_index: bool, mt_len: usize) {
+    let h = header(mt_len);
     let mut recs = Vec::new();
     for k in 0..20 {
         recs.push(read(0, 1000 + k, 100, b'A', (k % 2 == 0).then_some((1050, b'G'))));
@@ -148,6 +154,30 @@ fn bam_with_and_without_index() {
     let g2 = run(&b);
     assert!(!g2.info.indexed && g2.info.warnings.contains(&"no_index".to_string()));
     check(&g2);
+}
+
+/// The numbering of the mitochondria in "Your file" is the one every section reads
+/// (`dna_core::mt::decide`): a `chrM` of 16,571 bases is hg19's (the Yoruba sequence, with the
+/// warning); one of another length is not the Yoruba sequence for that (before, any length but
+/// 16,569 was "yoruba"): here, with nothing read past 302, the build's (rCRS).
+#[test]
+fn mt_numbering_is_the_decided_one() {
+    let dir = tempfile::tempdir().unwrap();
+    let yoruba = |w: &[String]| w.contains(&"mt_yoruba".to_string());
+    let a = dir.path().join("a.bam");
+    write_bam_mt(&a, true, 16_569);
+    let g = run(&a);
+    assert_eq!((g.info.mt_numbering.as_deref(), yoruba(&g.info.warnings)), (Some("rcrs"), false));
+    let b = dir.path().join("b.bam");
+    write_bam_mt(&b, true, 16_571);
+    let g = run(&b);
+    assert_eq!((g.info.mt_numbering.as_deref(), yoruba(&g.info.warnings)), (Some("yoruba"), true));
+    assert_eq!(g.genome.mt.numbering, Some(dna_core::mt::Numbering::Yoruba));
+    let c = dir.path().join("c.bam");
+    write_bam_mt(&c, true, 16_570);
+    let g = run(&c);
+    assert_eq!((g.info.mt_numbering.as_deref(), yoruba(&g.info.warnings)), (Some("rcrs"), false));
+    assert!(!g.info.warnings.contains(&"mt_doubtful".to_string()));
 }
 
 #[test]

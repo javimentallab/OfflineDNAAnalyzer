@@ -114,6 +114,36 @@ fn hg19_chrm_and_unsure_numbering_in_health() {
     assert_eq!((unsure.reliability, unsure.source_level), (Reliability::Poor, Some(Reliability::Good)));
 }
 
+/// A 23andMe of build 36 numbers the mitochondria on the Yoruba sequence: ClinVar's m.3243A>G
+/// (rCRS) is its 3244, read there by position like on the same build, also on a line whose
+/// name is not the variant's rsid (before, only by the rsid, at two bases at most). At 3243 of
+/// that file, another base: nothing. The rest of the chip's mitochondria (bases of the rCRS
+/// written on the Yoruba numbering, as a real build 36 file carries) tells the numbering; one
+/// line alone would not (the G at 3244 is also the rCRS's base there: doubtful).
+#[test]
+fn build_36_mitochondria_by_position() {
+    let cv = "MT\t3243\t9643\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=reviewed_by_expert_panel;CLNDN=MELAS;GENEINFO=MT-TL1:4567;RS=199474657\n";
+    let (_d, store) = store_with(cv, CG);
+    let rest: String = (400..16_000)
+        .step_by(97)
+        .filter(|r| !(3200..3300).contains(r))
+        .filter_map(|r| Some((dna_core::mt::rcrs_to_yoruba(r)?, dna_core::mt::rcrs_base(r).filter(|b| b"ACGT".contains(b))?)))
+        .enumerate()
+        .map(|(k, (y, b))| format!("i6{k:06}\tMT\t{y}\t{}\n", b as char))
+        .collect();
+    let b36 = |line: &str| genome(&format!("# 23andMe\n# We are using reference human assembly build 36.\nrs111\t7\t999\tGG\n{rest}{line}"));
+    let find = |g: &Genome| crate::analyse(g, &store, "en").unwrap().findings.into_iter().find(|f| f.pos == 3243);
+    let g = b36("i5000001\tMT\t3244\tG\n");
+    assert_eq!(g.build, dna_core::Build::GRCh36);
+    assert_eq!(g.mt.numbering, Some(dna_core::mt::Numbering::Yoruba));
+    assert!(!g.mt.doubtful);
+    let f = find(&g).expect("read at 3244 of the Yoruba numbering");
+    assert!(!f.reasons.contains(&Reason::MtNumbering));
+    assert!(find(&b36("i5000001\tMT\t3243\tG\n")).is_none());
+    // Named by the rsid, as before.
+    assert!(find(&b36("rs199474657\tMT\t3244\tG\n")).is_some());
+}
+
 #[test]
 fn other_build_matches_by_rsid() {
     let (_d, store) = store_with(CV, CG);

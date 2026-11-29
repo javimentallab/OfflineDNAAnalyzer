@@ -89,12 +89,13 @@ pub struct SeqInfo {
     pub reference: Option<String>,
     /// Main chromosomes in the file (1-22, X, Y, MT).
     pub chromosomes: Vec<String>,
-    /// `rcrs`, or `yoruba` for the hg19 `chrM`.
+    /// `rcrs`, or `yoruba` for the hg19 `chrM`: the numbering every section reads
+    /// (`Genome::mt`, `dna_core::mt::decide`); `None` without mitochondria or when nothing tells it.
     pub mt_numbering: Option<String>,
     pub sites_requested: u64,
     pub coverage: Option<Coverage>,
     pub mt: Option<mtfasta::MtSummary>,
-    /// `low_depth`, `partial`, `no_index`, `mt_yoruba`, `no_autosomes`, `no_mt`.
+    /// `low_depth`, `partial`, `no_index`, `mt_yoruba`, `mt_doubtful`, `no_autosomes`, `no_mt`.
     pub warnings: Vec<String>,
     pub seconds: f64,
     pub threads: usize,
@@ -189,10 +190,25 @@ pub fn read_alignment(
     if !file.is_indexed() {
         warnings.push("no_index".to_string());
     }
-    match mt {
-        Some(16_571) => warnings.push("mt_yoruba".to_string()),
-        None => warnings.push("no_mt".to_string()),
-        _ => {}
+    if mt.is_none() {
+        warnings.push("no_mt".to_string());
+    }
+    let format = if kind == SeqKind::Cram { Format::Cram } else { Format::Bam };
+    let mut genome = Genome::from_variants(format, build, g.sex, g.variants);
+    // The numbering of the mitochondria from the `@SQ` of the header (hg19's `chrM`, 16,571
+    // bases, on a BAM in GRCh37), the bases read and the build (`dna_core::mt::decide`): the
+    // same decision every section reads, for "Your file" too. A contig of another length is
+    // not the Yoruba sequence for that.
+    let contig = file.contig(dna_core::Chrom::MT).map(|(_, c)| dna_core::mt::Clues { length: Some(c.length), name: Some(c.name.clone()) });
+    genome.set_mt_contig(contig.unwrap_or_default());
+    let mt_numbering = mt.and(genome.mt.numbering).map(|n| match n {
+        dna_core::mt::Numbering::Rcrs => "rcrs".to_string(),
+        dna_core::mt::Numbering::Yoruba => "yoruba".to_string(),
+    });
+    if mt.is_some() && genome.mt.doubtful {
+        warnings.push("mt_doubtful".to_string());
+    } else if mt.is_some() && genome.mt.numbering == Some(dna_core::mt::Numbering::Yoruba) {
+        warnings.push("mt_yoruba".to_string());
     }
     let info = SeqInfo {
         kind,
@@ -200,7 +216,7 @@ pub fn read_alignment(
         indexed: file.is_indexed(),
         reference: file.reference_path.as_ref().and_then(|p| p.file_name()).map(|n| n.to_string_lossy().to_string()),
         chromosomes: file.contigs.iter().filter_map(|c| c.chrom).map(|c| c.to_string()).collect(),
-        mt_numbering: mt.map(|l| if l == rcrs::RCRS_LEN as u64 { "rcrs".to_string() } else { "yoruba".to_string() }),
+        mt_numbering,
         sites_requested: sites.len() as u64,
         coverage: Some(g.coverage),
         mt: None,
@@ -208,12 +224,6 @@ pub fn read_alignment(
         seconds: t0.elapsed().as_secs_f64(),
         threads: if file.is_indexed() { o.threads } else { 1 },
     };
-    let format = if kind == SeqKind::Cram { Format::Cram } else { Format::Bam };
-    let mut genome = Genome::from_variants(format, build, g.sex, g.variants);
-    // The numbering of the mitochondria from the `@SQ` of the header (hg19's `chrM`, 16,571
-    // bases, on a BAM in GRCh37) and the bases read (`dna_core::mt::decide`).
-    let contig = file.contig(dna_core::Chrom::MT).map(|(_, c)| dna_core::mt::Clues { length: Some(c.length), name: Some(c.name.clone()) });
-    genome.set_mt_contig(contig.unwrap_or_default());
     Ok(SeqGenome { genome, info })
 }
 

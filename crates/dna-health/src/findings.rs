@@ -293,7 +293,8 @@ impl ToDbBuild {
 const MT_SHIFT: u32 = 2;
 
 /// The lines of the file for a ClinVar row (`chrom`, `pos` on `db_build`): on the same build,
-/// those at the row's position. When the file has nothing there, or is on another build, the
+/// and on the mitochondria on any build (`Genome::mt_from`), those at the row's position. When
+/// the file has nothing there, or is on another build, the
 /// line it names with the row's rsid, but only if that line is at the row's position (moved to
 /// `db_build` with `to_db`; not checked without it): a chip can name with a gene's rsid a probe
 /// somewhere else, and the genotype is that place's. 23andMe puts rs421016 (GBA1 L444P) some
@@ -311,11 +312,13 @@ const MT_SHIFT: u32 = 2;
 /// rs63751664) or its complement (GLB1 rs72555393); the rest are on another chromosome.
 /// None can be shown to be ClinVar's variant from the file and the installed databases.
 pub fn file_lines<'a>(g: &'a Genome, chrom: Chrom, pos: u32, rsid: Option<i64>, db_build: Build, to_db: Option<&ToDbBuild>) -> Vec<&'a Variant> {
-    let same_build = g.build == db_build;
     // The mitochondria at the file's own numbering (`Genome::mt`): a file on GRCh37 can carry
-    // hg19's `chrM` (the Yoruba sequence), two bases away from ClinVar's rCRS.
+    // hg19's `chrM` (the Yoruba sequence), two bases away from ClinVar's rCRS. It is the same
+    // sequence on every build, so it is read by position on any build (a 23andMe of build 36
+    // too, on the Yoruba numbering), not by the rsid alone.
     let here = if chrom == Chrom::MT { g.mt_from(db_build, pos) } else { Some(pos) };
-    if same_build && let Some(pos) = here {
+    let by_position = g.build == db_build || chrom == Chrom::MT;
+    if by_position && let Some(pos) = here {
         let at = g.at(chrom, pos);
         if !at.is_empty() {
             return at.iter().collect();

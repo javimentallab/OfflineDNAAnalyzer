@@ -219,6 +219,40 @@ fn yoruba_numbering_is_detected() {
     assert_eq!(open(&plain).mt.numbering, Some(dna_core::mt::Numbering::Rcrs));
 }
 
+/// With the numbering of the mitochondria in doubt (`dna_core::mt::decide`), the branches read
+/// past 302 and the haplogroup go down to Poco fiable, the markers' level in `source_level`;
+/// the branches read only at 1-302 (the same position in both numberings) keep theirs. Sure of
+/// the numbering, nothing changes.
+#[test]
+fn unsure_mt_numbering_lowers_the_haplogroup() {
+    use dna_core::mt::{Evidence, MtNumbering, Numbering};
+    let t = mt_tree();
+    let c = padded(calls(&[(100, G), (200, T), (210, A), (250, C), (300, A), (400, C), (450, A)]));
+    let origins = Origins::load("en");
+    let sure = mt::analyse(&t, &c, &origins);
+    assert_eq!((sure.haplogroup.as_str(), sure.reliability), ("H1", Reliability::Good));
+    let mut same = sure.clone();
+    crate::lower_for_mt_numbering(&mut same, &MtNumbering { numbering: Some(Numbering::Rcrs), evidence: Evidence::Header, doubtful: false });
+    assert_eq!((same.reliability, same.source_level), (Reliability::Good, None));
+    assert!(same.path.iter().all(|b| b.source_level.is_none()));
+    let mut r = sure.clone();
+    crate::lower_for_mt_numbering(&mut r, &MtNumbering { numbering: Some(Numbering::Rcrs), evidence: Evidence::Build, doubtful: true });
+    assert_eq!((r.reliability, r.source_level), (Reliability::Poor, Some(Reliability::Good)));
+    assert!(r.reasons.contains(&"mt_numbering".to_string()));
+    let level = |n: &str| r.path.iter().find(|b| b.name == n).map(|b| (b.reliability, b.source_level)).unwrap();
+    // N (200, 210) and R (250): 1-302, as before. H (300, 400) and H1 (450): lowered.
+    let before = |n: &str| sure.path.iter().find(|b| b.name == n).map(|b| b.reliability).unwrap();
+    assert_eq!(level("N"), (before("N"), None));
+    assert_eq!(level("R"), (before("R"), None));
+    assert_eq!(level("H"), (Reliability::Poor, Some(before("H"))));
+    assert_eq!(level("H1"), (Reliability::Poor, Some(before("H1"))));
+    assert!(r.path.iter().find(|b| b.name == "H1").unwrap().reasons.contains(&"mt_numbering".to_string()));
+    // Not a result: nothing to lower.
+    let mut none = crate::TreeResult::empty("no_data");
+    crate::lower_for_mt_numbering(&mut none, &MtNumbering { numbering: Some(Numbering::Rcrs), evidence: Evidence::Build, doubtful: true });
+    assert!(none.reasons.is_empty());
+}
+
 #[test]
 fn strand_is_turned_only_when_unambiguous() {
     let t = mt_tree();
