@@ -65,6 +65,23 @@ pub fn same_in_both(pos: u32) -> bool {
     (1..=302).contains(&pos)
 }
 
+/// Mitochondrial lines of 23andMe that never give the base of the position they are written at
+/// (`docs/aciertos-salud.md`, fault 20): in the 120 chips of the Harvard PGP of the test bench
+/// (build 36 and build 37), every call of these three probes is the base of the rCRS one
+/// position before (299, 16178 and 16179), and the whole genome of the same person has the rCRS
+/// base at the written one (A, C and A) in the 15 pairs. Same probe, same fault, in both builds,
+/// so it is not the build 36 numbering: i4001199 at 300 (both builds), i4001351 at 16180 of
+/// build 36 and 16179 of build 37, i4001352 at 16181 and 16180. Whether the probe reads the base
+/// next to it or 23andMe writes it one position off cannot be told (no one has another base at
+/// either); either way the line does not say what its position has, so it is read as no call.
+/// No other probe of the mitochondria of those chips fails like this.
+pub const MISREAD_PROBES: [&str; 3] = ["i4001199", "i4001351", "i4001352"];
+
+/// Whether a line of a chip file (its name, the first column) is one of `MISREAD_PROBES`.
+pub fn misread_probe(name: &str) -> bool {
+    MISREAD_PROBES.contains(&name.trim())
+}
+
 /// A numbering of the mitochondria.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]

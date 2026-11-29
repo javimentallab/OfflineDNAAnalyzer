@@ -38,6 +38,10 @@ pub struct ReadReport {
     /// tell its numbering (`dna_core::mt::decide`).
     #[serde(skip)]
     pub mt_contig: crate::mt::Clues,
+    /// Mitochondrial chip lines read as no call because the probe never gives the base of its
+    /// position (`dna_core::mt::MISREAD_PROBES`).
+    #[serde(default)]
+    pub mt_misread: u64,
 }
 
 pub struct Parsed {
@@ -323,8 +327,13 @@ fn handle_chip_line(format: Format, line: &str, out: &mut Vec<Variant>, rep: &mu
         Some(Variant { chrom, pos, rsid, reference: None, genotype: gt, imputed: None })
     })();
     match parsed {
-        Some(v) => {
+        Some(mut v) => {
             note_mt_name(rep, v.chrom, cols.get(1).copied().unwrap_or_default());
+            if v.chrom == Chrom::MT && cols.first().is_some_and(|n| crate::mt::misread_probe(n)) {
+                // The line never says what its position has (fault 20): not read.
+                v.genotype = Genotype::NoCall;
+                rep.mt_misread += 1;
+            }
             out.push(v)
         }
         None => rep.skipped += 1,
