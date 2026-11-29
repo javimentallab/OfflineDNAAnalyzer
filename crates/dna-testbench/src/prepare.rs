@@ -89,19 +89,23 @@ pub fn rcrs(store: &Store) -> std::io::Result<Vec<u8>> {
 
 /// Si un fichero numera la mitocondria sobre la secuencia Yoruba (NC_001807, 16.571 bases: la
 /// de hg18 y del `chrM` de hg19, que usa el build 36 de 23andMe) y no sobre la rCRS (16.569: la
-/// de GRCh37, la de sus ficheros de build 37 y la de la fase 3). Se decide con lo leído, no con
-/// la versión que dice el fichero: casi todas las lecturas de una base de la mitocondria son la
-/// base de la rCRS, y con la otra numeración solo lo son las de los tramos que no se mueven (1
-/// a 302). Con el 23andMe del banco, 719 de 2.584 tal cual y 2.529 pasadas a la rCRS; con un
-/// 23andMe de build 37 del PGP, 2.985 de 3.020 tal cual y 896 pasadas. `calls`: posición y base
-/// de cada lectura de una base (o de dos bases iguales).
-pub fn mt_yoruba(calls: &[(u32, u8)], rcrs: &[u8]) -> bool {
-    let base = |p: u32| rcrs.get((p as usize).wrapping_sub(1)).copied();
-    let direct = calls.iter().filter(|(p, b)| base(*p) == Some(*b)).count();
-    let moved = calls.iter().filter(|(p, b)| dna_haplo::mt::yoruba_to_rcrs(*p).and_then(base) == Some(*b)).count();
-    // El mismo margen que usaba el apartado de Haplogrupos (`MtTree::renumber`, hasta que el
-    // programa pasó a decidirlo en un solo sitio, `dna_core::mt::decide`).
-    !calls.is_empty() && moved as f64 > direct as f64 + 0.1 * calls.len() as f64
+/// de GRCh37, la de sus ficheros de build 37 y la de la fase 3). Lo decide el programa, en un
+/// solo sitio (`dna_core::mt::decide`, lo mismo que lee cada apartado en `Genome::mt`): con las
+/// bases leídas cuando lo dicen claro y, si no, con la versión del fichero (`build`). Para un
+/// fichero abierto, `genome_mt_yoruba`. `calls`: posición y base de cada lectura de una base (o
+/// de dos bases iguales).
+pub fn mt_yoruba(build: dna_core::Build, calls: &[(u32, u8)]) -> bool {
+    let mut vote = dna_core::mt::Vote::default();
+    for &(p, b) in calls {
+        vote.add(p, b);
+    }
+    dna_core::mt::decide(build, &dna_core::mt::Clues::default(), vote).numbering == Some(dna_core::mt::Numbering::Yoruba)
+}
+
+/// La numeración de la mitocondria de un fichero abierto: la que decidió el programa al
+/// abrirlo (`Genome::mt`, con la cabecera, las bases leídas y la versión).
+pub fn genome_mt_yoruba(g: &dna_core::Genome) -> bool {
+    g.mt.numbering == Some(dna_core::mt::Numbering::Yoruba)
 }
 
 /// La posición en la rCRS de una posición mitocondrial del fichero (`None` en los tramos de la
@@ -502,7 +506,8 @@ pub fn prepare(log: &dyn Fn(&str)) -> std::io::Result<PrepareStats> {
     log("mitocondria");
     let rcrs = rcrs(&store)?;
     let calls: Vec<(u32, u8)> = chip.values().filter(|s| s.chrom36 == "MT").filter_map(|s| mt_call(&s.genotype).map(|b| (s.pos36, b))).collect();
-    st.mt_yoruba = mt_yoruba(&calls, &rcrs);
+    // El chip del banco es un 23andMe de build 36 (`chip_file`).
+    st.mt_yoruba = mt_yoruba(dna_core::Build::GRCh36, &calls);
     let mut mt_chip: BTreeMap<u32, u32> = BTreeMap::new();
     for (rs, s) in chip.iter().filter(|(_, s)| s.chrom36 == "MT") {
         if let Some(pos) = mt_on_rcrs(s.pos36, st.mt_yoruba) {
@@ -629,24 +634,21 @@ mod tests {
     }
 
     /// Un chip con la mitocondria en la numeración Yoruba (la de hg18: 11778 es la 11777 de la
-    /// rCRS) y otro en la de la rCRS; en la rCRS, 11777 es C y 11778, G.
+    /// rCRS) y otro en la de la rCRS, decidido como en el programa (`dna_core::mt::decide`): las
+    /// bases leídas mandan sobre la versión; sin bases que lo digan, la de la versión.
     #[test]
     fn mitochondria_on_the_yoruba_numbering() {
-        // Una rCRS de juguete: posiciones con su base, el resto A.
-        let mut rcrs = vec![b'A'; 16569];
-        for (p, b) in [(100, b'C'), (500, b'G'), (2000, b'T'), (11777, b'C'), (11778, b'G'), (16300, b'T')] {
-            rcrs[p - 1] = b;
-        }
-        // Lecturas de la rCRS escritas en la numeración Yoruba (+2 de 319 a 3108, +1 de 3109 a
-        // 16183, +2 desde 16196).
-        let yoruba = [(100, b'C'), (502, b'G'), (2002, b'T'), (11778, b'C'), (11779, b'G'), (16302, b'T')];
-        assert!(mt_yoruba(&yoruba, &rcrs));
+        use dna_core::Build::{GRCh36, GRCh37};
+        // Bases de la rCRS de 317 a 16000, escritas en la numeración Yoruba o en la suya.
+        let rcrs_calls: Vec<(u32, u8)> = (317..16_000).step_by(37).filter_map(|r| Some((r, dna_core::mt::rcrs_base(r).filter(|b| b"ACGT".contains(b))?))).collect();
+        let yoruba: Vec<(u32, u8)> = rcrs_calls.iter().filter_map(|&(r, b)| Some((dna_core::mt::rcrs_to_yoruba(r)?, b))).collect();
+        assert!(mt_yoruba(GRCh37, &yoruba));
+        assert!(!mt_yoruba(GRCh36, &rcrs_calls));
         assert_eq!(mt_on_rcrs(11778, true), Some(11777));
         assert_eq!(mt_on_rcrs(310, true), None);
-        let rcrs_calls = [(100, b'C'), (500, b'G'), (2000, b'T'), (11777, b'C'), (11778, b'G'), (16300, b'T')];
-        assert!(!mt_yoruba(&rcrs_calls, &rcrs));
         assert_eq!(mt_on_rcrs(11778, false), Some(11778));
-        assert!(!mt_yoruba(&[], &rcrs));
+        assert!(!mt_yoruba(GRCh37, &[]));
+        assert!(mt_yoruba(GRCh36, &[]));
         assert_eq!((mt_call("A"), mt_call("GG"), mt_call("AG"), mt_call("--"), mt_call("D")), (Some(b'A'), Some(b'G'), None, None, None));
     }
 }

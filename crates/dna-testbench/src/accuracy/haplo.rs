@@ -70,11 +70,10 @@ fn tree_json(t: &dna_haplo::TreeResult) -> Value {
 }
 
 /// Posiciones del Y del chip (build 36 → GRCh37) y mitocondriales (en la rCRS: el build 36 de
-/// 23andMe numera la mitocondria sobre la secuencia Yoruba, `prepare::mt_yoruba`).
+/// 23andMe numera la mitocondria sobre la secuencia Yoruba, `prepare::genome_mt_yoruba`).
 fn chip_y_mt(store: &Store) -> std::io::Result<(Vec<u32>, Vec<u32>)> {
     let g = super::chip_genome()?;
-    let calls: Vec<(u32, u8)> = g.variants.iter().filter(|v| v.chrom == Chrom::MT).filter_map(|v| crate::prepare::mt_call(&v.genotype.display()).map(|b| (v.pos, b))).collect();
-    let yoruba = crate::prepare::mt_yoruba(&calls, &crate::prepare::rcrs(store)?);
+    let yoruba = crate::prepare::genome_mt_yoruba(&g);
     let lift = dna_db::liftover::Liftover::load(&store.open("liftover_grch36").map_err(std::io::Error::other)?.ok_or_else(|| std::io::Error::other("liftover_grch36"))?).map_err(std::io::Error::other)?;
     let mut y = Vec::new();
     let mut mt = Vec::new();

@@ -15,7 +15,9 @@ escribe:
   la rCRS: `accuracy chip-sites`), la de la mitocondria de Complete Genomics en build 37. Así un
   `=` del genoma (la referencia) se escribe como la base, igual que en los autosomas; antes
   quedaba `--` y el genoma casi no leía MT-RNR1 (0 o 1 posición de 22).
-- `accuracy/pgp_concordance.jsonl`: chip frente a genoma en cada posición que leen los dos.
+- `accuracy/pgp_concordance.jsonl`: chip frente a genoma en cada posición que leen los dos. El chip
+  dando la otra hebra cuenta como igual donde no se conoce la referencia y en la mitocondria
+  (`other_strand_mt`), como lo leen los apartados.
 
 Uso: python -I tools/accuracy/pgp_wgs_at_chip.py <banco> [--jobs 4]
 """
@@ -39,6 +41,18 @@ def rcrs_base(pos):
     """Base de la rCRS en una posición (base 1), o vacía fuera de ella o donde es `N` (3107)."""
     b = RCRS[pos - 1] if 1 <= pos <= len(RCRS) else ""
     return b if b in "ACGT" else ""
+
+
+def other_strand_mt(c, rf, truth):
+    """Si en la mitocondria el chip puede estar dando la otra hebra donde da el complemento del
+    genoma. 23andMe da en la otra hebra parte de la mitocondria (unas pocas posiciones fijas;
+    en los autosomas, la hebra de la referencia), y el programa lo tiene en cuenta en todos los
+    apartados (Haplogrupos, `MtTree::resolve_strand`; Salud y Fármacos, la otra hebra del
+    alelo). La misma regla que Haplogrupos: el complemento del genoma solo es la otra hebra si
+    la referencia y el genoma no son una pareja complementaria (A/T, C/G), donde el chip leyendo
+    la referencia en su hebra y el chip dando la otra hebra no se distinguen; ahí queda como
+    distinto."""
+    return c == 25 and all(COMP.get(t) != rf for t in truth)
 
 
 def one(args):
@@ -89,9 +103,10 @@ def one(args):
             continue
         chip = "".join(sorted(gt))
         truth = "".join(sorted(letters))
-        if chip != truth and "".join(sorted(COMP[x] for x in gt)) == truth and not rf:
-            truth = chip  # la otra hebra, solo si no se conoce la referencia
+        # El tipo, del genoma (antes de tomar la otra hebra del chip por igual).
         kind = "hom_ref" if rf and set(truth) == {rf} else "otro"
+        if chip != truth and "".join(sorted(COMP[x] for x in gt)) == truth and (not rf or other_strand_mt(c, rf, truth)):
+            truth = chip  # la otra hebra: sin la referencia, o en la mitocondria
         conc["ambos"] += 1
         conc["ambos_" + kind] += 1
         if chip != truth:

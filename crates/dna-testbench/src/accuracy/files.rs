@@ -21,8 +21,8 @@ use std::time::Instant;
 /// las de GRCh38 con `liftover_grch38`) y la base de referencia de GRCh37 cuando la tabla de 1000
 /// Genomes la tiene, para compararlo posición a posición con un genoma completo:
 /// `accuracy/<nombre>/<identificador>.sites.tsv`. La mitocondria, en la rCRS: un fichero que la
-/// numera sobre la secuencia Yoruba (el build 36 de 23andMe) se pasa a la rCRS
-/// (`prepare::mt_yoruba`).
+/// numera sobre la secuencia Yoruba (el build 36 de 23andMe) se pasa a la rCRS, con la
+/// numeración que decidió el programa al abrirlo (`prepare::genome_mt_yoruba`).
 pub fn sites(store: &Store, args: &[String]) -> std::io::Result<()> {
     let list = opt(args, "--list").ok_or_else(|| std::io::Error::other("falta --list"))?;
     let name = opt(args, "--out").ok_or_else(|| std::io::Error::other("falta --out"))?;
@@ -30,7 +30,6 @@ pub fn sites(store: &Store, args: &[String]) -> std::io::Result<()> {
     std::fs::create_dir_all(&out)?;
     let lift = |id: &str| store.open(id).ok().flatten().and_then(|c| dna_db::liftover::Liftover::load(&c).ok());
     let (l36, l38) = (lift("liftover_grch36"), lift("liftover_grch38"));
-    let rcrs = crate::prepare::rcrs(store)?;
     // id -> (cromosoma, posición del fichero, posición en GRCh37, rsid, genotipo)
     let mut all: Vec<(String, Vec<(u8, u32, Option<u32>, Option<u32>, String)>)> = Vec::new();
     for line in std::fs::read_to_string(list)?.lines().filter(|l| !l.trim().is_empty()) {
@@ -48,8 +47,7 @@ pub fn sites(store: &Store, args: &[String]) -> std::io::Result<()> {
             dna_core::Build::GRCh38 => l38.as_ref(),
             _ => None,
         };
-        let calls: Vec<(u32, u8)> = g.variants.iter().filter(|v| v.chrom == dna_core::Chrom::MT).filter_map(|v| crate::prepare::mt_call(&v.genotype.display()).map(|b| (v.pos, b))).collect();
-        let yoruba = crate::prepare::mt_yoruba(&calls, &rcrs);
+        let yoruba = crate::prepare::genome_mt_yoruba(&g);
         let rows: Vec<_> = g
             .variants
             .iter()
