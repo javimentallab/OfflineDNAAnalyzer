@@ -4411,7 +4411,9 @@
       "branch_against": "As many markers against as in favour, or more.",
       "branch_not_read": "Your file does not read its markers: the branch is deduced from the branches below.",
       "branch_no_markers": "The tree gives this branch no markers.",
-      "branch_recurrent": "Some of its markers mutate in many branches of the tree and weigh less."
+      "branch_recurrent": "Some of its markers mutate in many branches of the tree and weigh less.",
+      "mt_numbering": "It cannot be told for sure whether your file numbers the mitochondria as the rCRS or as the sequence of hg19's chrM, two bases apart: the markers read may be of another position and the haplogroup is unreliable.",
+      "branch_mt_numbering": "Your file reads some of its markers on a mitochondria whose numbering is not sure (the rCRS or that of hg19's chrM, two bases apart): they may be of another position."
     },
     "unstable": "unstable, not counted",
     "reverted_later": "changes back further down your line, not counted",
@@ -4947,7 +4949,8 @@
       "low_depth": "Low depth (fewer than 10 reads on average): many positions stay unread, on purpose.",
       "partial": "The file does not cover the whole genome (only some regions or chromosomes): the sections only see that part.",
       "no_index": "There was no index (.bai, .csi or .crai) next to the file: it was read whole, from start to end, more slowly.",
-      "mt_yoruba": "The mitochondria is numbered on the old hg19 sequence (chrM of 16,571 bases); Haplogroups numbers it again.",
+      "mt_yoruba": "The mitochondria is numbered on the old sequence of hg19's chrM (16,571 bases): every section moves it to the rCRS numbering.",
+      "mt_doubtful": "It cannot be told for sure whether the file numbers its mitochondria as the rCRS or as the sequence of hg19's chrM, two bases apart: what is read on it by position comes out as unreliable.",
       "no_autosomes": "The file has no reads on chromosomes 1 to 22.",
       "no_mt": "The file has no mitochondria.",
       "needs_base": "Some positions are stored in the other reference genome: install “{{base}}” in Databases and open the file again to read them too."

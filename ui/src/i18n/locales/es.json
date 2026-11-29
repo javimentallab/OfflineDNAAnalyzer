@@ -4411,7 +4411,9 @@
       "branch_against": "Tantos marcadores en contra como a favor, o más.",
       "branch_not_read": "Tu fichero no lee sus marcadores: la rama se deduce de las de debajo.",
       "branch_no_markers": "El árbol no da marcadores para esta rama.",
-      "branch_recurrent": "Algunos de sus marcadores mutan en muchas ramas del árbol y pesan menos."
+      "branch_recurrent": "Algunos de sus marcadores mutan en muchas ramas del árbol y pesan menos.",
+      "mt_numbering": "No se puede saber con seguridad si tu fichero numera la mitocondria como la rCRS o como la secuencia del chrM de hg19, dos bases corrida: los marcadores leídos pueden ser de otra posición y el haplogrupo es poco fiable.",
+      "branch_mt_numbering": "Tu fichero lee algunos de sus marcadores en una mitocondria cuya numeración no es segura (la rCRS o la del chrM de hg19, dos bases corrida): pueden ser de otra posición."
     },
     "unstable": "inestable, no cuenta",
     "reverted_later": "vuelve a cambiar más abajo en tu línea, no cuenta",
@@ -4947,7 +4949,8 @@
       "low_depth": "Profundidad baja (menos de 10 lecturas de media): muchas posiciones quedan sin leer, a propósito.",
       "partial": "El fichero no cubre el genoma entero (solo algunas regiones o cromosomas): los apartados ven solo esa parte.",
       "no_index": "No había índice (.bai, .csi o .crai) al lado del fichero: se ha leído entero, de principio a fin, más despacio.",
-      "mt_yoruba": "La mitocondria viene numerada sobre la secuencia antigua de hg19 (chrM de 16 571 bases); Haplogrupos la vuelve a numerar.",
+      "mt_yoruba": "La mitocondria viene numerada sobre la secuencia antigua del chrM de hg19 (16 571 bases): todos los apartados la pasan a la numeración rCRS.",
+      "mt_doubtful": "No se puede saber con seguridad si la mitocondria del fichero está numerada como la rCRS o como la secuencia del chrM de hg19, dos bases corrida: lo que se lee en ella por su posición sale como poco fiable.",
       "no_autosomes": "El fichero no tiene lecturas en los cromosomas 1 a 22.",
       "no_mt": "El fichero no trae la mitocondria.",
       "needs_base": "Algunas posiciones están guardadas en el otro genoma de referencia: instala «{{base}}» en Bases de datos y vuelve a abrir el fichero para leerlas también."

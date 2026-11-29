@@ -544,6 +544,7 @@ function BranchCard({ b, kind, last, lifted, onMap }: { b: HaploBranch; kind: "m
           : t("haplo.branch_headline", { read: b.markers_read, total: b.markers_total, derived: b.derived, ancestral: b.ancestral })
       }
       rows={[]}
+      lowered={{ from: b.source_level, to: b.reliability }}
       details={
         <>
           <OriginBlock b={b} onMap={onMap} />
@@ -588,6 +589,7 @@ function ResultCardFor({ tree, kind, report }: { tree: HaploTree; kind: "mt" | "
       subtitle={major ? t("haplo.result_major", { branch: branchLabel(major, t, kind), place: major.origin!.place }) : undefined}
       headline={t("haplo.result_headline", { for: tree.path_for, against: tree.path_against, read: formatNumber(tree.positions_read, lng) })}
       rows={[]}
+      lowered={{ from: tree.source_level, to: tree.reliability }}
       details={
         <>
           <p className="text-xs">{t(`haplo.stop.${tree.stop}`, { hg: tree.haplogroup })}</p>

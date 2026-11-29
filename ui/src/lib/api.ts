@@ -36,7 +36,7 @@ export interface SeqInfo {
     y_ratio: number | null;
   } | null;
   mt: { name: string; length: number; read: number; unreadable: number; mixed: number; differences: string[]; identity: number } | null;
-  /// `low_depth`, `partial`, `no_index`, `mt_yoruba`, `no_autosomes`, `no_mt`, `mt_only`, `needs_base:<id>`.
+  /// `low_depth`, `partial`, `no_index`, `mt_yoruba`, `mt_doubtful`, `no_autosomes`, `no_mt`, `mt_only`, `needs_base:<id>`.
   warnings: string[];
   seconds: number;
   threads: number;
@@ -1595,6 +1595,8 @@ export interface HaploBranch {
   ancestral: number;
   markers: HaploMarker[];
   reliability: Reliability;
+  /** The level the markers gave, when the reading of the file lowered it (absent in older reports). */
+  source_level?: Reliability | null;
   reasons: string[];
   formed: HaploAge | null;
   tmrca: HaploAge | null;
@@ -1617,6 +1619,8 @@ export interface HaploTree {
   haplogroup: string;
   major: string;
   reliability: Reliability;
+  /** The level the markers gave, when the reading of the file lowered it (absent in older reports). */
+  source_level?: Reliability | null;
   reasons: string[];
   stop: string;
   path: HaploBranch[];
