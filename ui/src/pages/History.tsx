@@ -14,7 +14,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink, Globe2 } from "lucide-react";
 import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Level } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
-import { capitaliseLocale, formatNumber, formatPercent } from "@/lib/utils";
+import { capitaliseLocale, formatNumber, formatPercent, numberFormat } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { TipSelectField, type TipOption } from "@/components/TipSelect";
@@ -99,7 +99,7 @@ export function freqColour(f: number): string {
 
 /// Calendar year: "5500 a. C." / "711 d. C.".
 export function yearLabel(y: number, t: TFunction, lng: string): string {
-  const n = new Intl.NumberFormat(lng, { useGrouping: Math.abs(y) >= 10000 }).format(Math.abs(y));
+  const n = numberFormat(lng, { useGrouping: Math.abs(y) >= 10000 }).format(Math.abs(y));
   return y < 0 ? t("history.year_bc", { y: n }) : t("history.year_ad", { y: n });
 }
 
