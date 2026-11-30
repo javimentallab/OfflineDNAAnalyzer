@@ -234,8 +234,8 @@ function AnnotationLine({ a, r }: { a: HpoAnnotation; r: HpoReport }) {
   );
 }
 
-/// One disease of a card: the most frequent signs, and all of them on demand (and on paper),
-/// grouped by body system.
+/// One disease of a card: the most frequent signs in one list, and all of them on demand (and
+/// on paper) grouped by body system (with a few signs, one heading each was more text).
 function HpoDiseaseBlock({ d, r }: { d: HpoNamed; r: HpoReport }) {
   const { t, i18n } = useTranslation();
   const printing = usePrinting();
@@ -243,6 +243,7 @@ function HpoDiseaseBlock({ d, r }: { d: HpoNamed; r: HpoReport }) {
   const lang = i18n.language.split("-")[0];
   const sorted = byFrequency(d.annotations);
   const shown = all || printing ? sorted : sorted.slice(0, HPO_SIGNS_SHOWN);
+  const grouped = shown.length > HPO_SIGNS_SHOWN;
   const groups = new Map<string, HpoAnnotation[]>();
   for (const a of shown) {
     const s = r.terms[a.term]?.system ?? "";
@@ -264,16 +265,24 @@ function HpoDiseaseBlock({ d, r }: { d: HpoNamed; r: HpoReport }) {
           </span>
         </Tip>
       </div>
-      {systems.map((s) => (
-        <div key={s}>
-          <p className="text-xs font-medium text-muted-foreground">{s ? <Term id={s} r={r} /> : t("hpo.other_system")}</p>
-          <ul className="list-disc space-y-0.5 pl-5">
-            {groups.get(s)!.map((a, i) => (
-              <AnnotationLine key={`${a.term}-${i}`} a={a} r={r} />
-            ))}
-          </ul>
-        </div>
-      ))}
+      {grouped ? (
+        systems.map((s) => (
+          <div key={s}>
+            <p className="text-xs font-medium text-muted-foreground">{s ? <Term id={s} r={r} /> : t("hpo.other_system")}</p>
+            <ul className="list-disc space-y-0.5 pl-5">
+              {groups.get(s)!.map((a, i) => (
+                <AnnotationLine key={`${a.term}-${i}`} a={a} r={r} />
+              ))}
+            </ul>
+          </div>
+        ))
+      ) : (
+        <ul className="list-disc space-y-0.5 pl-5">
+          {shown.map((a, i) => (
+            <AnnotationLine key={`${a.term}-${i}`} a={a} r={r} />
+          ))}
+        </ul>
+      )}
       {sorted.length > HPO_SIGNS_SHOWN && !printing && (
         <button className="no-print text-xs text-primary hover:underline" onClick={() => setAll(!all)}>
           {all ? t("health.less") : t("hpo.see_all", { n: sorted.length })}
