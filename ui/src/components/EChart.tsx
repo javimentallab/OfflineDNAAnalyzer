@@ -105,14 +105,48 @@ function useScheme(): boolean {
 /// Width the printed charts are drawn at (they then scale to the page).
 const PRINT_WIDTH = 720;
 
+/// The nearest box that scrolls vertically (the page's `main`), or null for the window.
+function scrollParent(el: HTMLElement): HTMLElement | null {
+  for (let p = el.parentElement; p; p = p.parentElement) {
+    const o = getComputedStyle(p).overflowY;
+    if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight) return p;
+  }
+  return null;
+}
+
+/// True once the box is on screen or near it (and from then on). A page with a dozen charts,
+/// one per card, made them all at once when it opened: most of its opening time.
+function useNearScreen(ref: React.RefObject<HTMLDivElement | null>, enabled: boolean): boolean {
+  const [near, setNear] = React.useState(false);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!enabled || near || !el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setNear(true);
+      return;
+    }
+    // A screen ahead, so that scrolling down finds the chart already drawn.
+    const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && setNear(true), { root: scrollParent(el), rootMargin: "100% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, enabled, near]);
+  return near;
+}
+
 /// `build` turns the theme into the ECharts option; `height` in pixels.
 export function EChart({ build, height, label, className }: { build: (c: ChartTheme) => ChartOption; height: number; label: string; className?: string }) {
   const printing = usePrinting();
   const isDark = useScheme();
   const ref = React.useRef<HTMLDivElement>(null);
   const chart = React.useRef<echarts.ECharts | null>(null);
+  // On screen the chart is made when its box comes near the screen; its box keeps its height
+  // meanwhile, so nothing moves. On paper every chart is drawn (below).
+  const near = useNearScreen(ref, !printing);
 
-  const option = React.useMemo(() => (printing ? null : { animation: false, ...build(theme(false)) }), [build, printing, isDark]);
+  const option = React.useMemo(() => (printing || !near ? null : { animation: false, ...build(theme(false)) }), [build, printing, near, isDark]);
+  const optionRef = React.useRef(option);
+  optionRef.current = option;
+  const applied = React.useRef<ChartOption | null>(null);
   const svg = React.useMemo(() => {
     if (!printing) return "";
     const c = echarts.init(null, undefined, { renderer: "svg", ssr: true, width: PRINT_WIDTH, height });
@@ -123,20 +157,33 @@ export function EChart({ build, height, label, className }: { build: (c: ChartTh
   }, [build, printing, height]);
 
   React.useEffect(() => {
-    if (printing || !ref.current) return;
-    const c = echarts.init(ref.current, undefined, { renderer: "svg" });
+    const el = ref.current;
+    if (printing || !near || !el) return;
+    const c = echarts.init(el, undefined, { renderer: "svg" });
     chart.current = c;
-    const ro = new ResizeObserver(() => c.resize());
-    ro.observe(ref.current);
+    if (optionRef.current) c.setOption(optionRef.current, { notMerge: true });
+    applied.current = optionRef.current;
+    // Redrawn only when the box really changes size (the observer also calls once at the start,
+    // with the size the chart was just drawn at).
+    let size = `${el.clientWidth}x${el.clientHeight}`;
+    const ro = new ResizeObserver(() => {
+      const now = `${el.clientWidth}x${el.clientHeight}`;
+      if (now === size) return;
+      size = now;
+      c.resize();
+    });
+    ro.observe(el);
     return () => {
       ro.disconnect();
       c.dispose();
       chart.current = null;
     };
-  }, [printing]);
+  }, [printing, near]);
 
   React.useEffect(() => {
-    if (option && chart.current) chart.current.setOption(option, { notMerge: true });
+    // Not again the option the chart was just made with.
+    if (option && chart.current && applied.current !== option) chart.current.setOption(option, { notMerge: true });
+    applied.current = option;
   }, [option]);
 
   if (printing) {
