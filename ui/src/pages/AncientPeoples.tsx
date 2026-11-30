@@ -17,13 +17,13 @@ import type { AncientPeopleFit, AncientPeopleInfo, AncientPeoples, AncientPeriod
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import type { ReferenceRegion } from "@/lib/worldRegions";
 import { formatList, formatNumber, formatPercent, formatPValue } from "@/lib/utils";
-import { Badge, Button, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { Badge, Button, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Empty } from "@/components/Section";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArea } from "@/components/Globe";
 import { worldRegion } from "@/lib/worldRegions";
-import { ChoiceSelect, ChoiceTitle, WORLD, choiceOption, choiceTip } from "@/pages/AncientWorld";
+import { ChoiceRow, ChoiceSelect, ChoiceTitle, WORLD, choiceOption, choiceTip, fitReasons } from "@/pages/AncientWorld";
 import { useReferenceRegion } from "@/components/RegionSelect";
 
 /// Colours of the peoples of a model, largest share first.
@@ -112,13 +112,15 @@ function zone(info: AncientPeopleInfo): GeoJSON.Feature<GeoJSON.Polygon> | null 
 export function PeoplesTab({
   a,
   period,
+  periodPicker,
   zone,
   onZone,
   yours,
 }: {
   a: AncientReport;
-  /// The period chosen above the tabs ("all" or a key of the periods).
+  /// The period chosen ("all" or a key of the periods) and its selector, shown next to the zone.
   period: string;
+  periodPicker: React.ReactNode;
   zone: string;
   onZone: (z: string) => void;
   yours: ReferenceRegion | null;
@@ -133,9 +135,13 @@ export function PeoplesTab({
   const inPeriod = period !== "all" && at && typeof at !== "string" ? { period, count: at.count } : undefined;
   const [level, setLevel] = React.useState<Reliability>(shown ? shown.reliability : "good");
   // The level of what is shown opens, also when another part of the world or period is chosen.
-  React.useEffect(() => {
-    if (fit?.parts.length) setLevel(fit.reliability);
-  }, [fit]);
+  // During the render, not in an effect after it, which would first draw the level left open
+  // without the globe and the card (the scroll is kept by `keepScroll` in Ancient.tsx).
+  const [seenFit, setSeenFit] = React.useState(fit);
+  if (seenFit !== fit) {
+    setSeenFit(fit);
+    if (fit?.parts.length && fit.reliability !== level) setLevel(fit.reliability);
+  }
   const options = React.useMemo(
     () => [
       choiceOption(t, lng, { kind: "zone", value: WORLD, name: t("ancient.peoples.area.world"), paper: "", regions: [], auto: yours }),
@@ -146,7 +152,12 @@ export function PeoplesTab({
     ],
     [p, period, yours, t, lng],
   );
-  const picker = <ChoiceSelect label={t("ancient.peoples.zone_label")} value={shownZone} options={options} onChange={onZone} />;
+  const picker = (
+    <ChoiceRow>
+      <ChoiceSelect label={t("ancient.peoples.zone_label")} value={shownZone} options={options} onChange={onZone} />
+      {periodPicker}
+    </ChoiceRow>
+  );
   const withPeoples = (a.peoples?.by_period ?? []).map((e) => t(`ancient.period.${e.period}`));
   // The mixtures of every era, for the tooltips (not those of reports saved before the eras).
   const eras = a.peoples && peoplesAt(a.peoples, "roman") !== "old" ? a.peoples.by_period : undefined;
@@ -337,7 +348,7 @@ export function PeopleCard({
                 })}
               </p>
               <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
-                {f.reasons.map((r) => (
+                {fitReasons(f.reasons).map((r) => (
                   <li key={r}>{t(`ancient.reason.${r}`)}</li>
                 ))}
               </ul>
@@ -393,14 +404,16 @@ export function PeoplesGlobe({ f, infos, era }: { f: AncientPeopleFit; infos: An
   return (
     <figure className="space-y-2">
       <Globe areas={areas} selectedId={selected} onSelect={setSelected} height={440} center={center} />
-      <figcaption className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+      <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
         {f.parts.map((p, i) => (
           <span key={p.key} className="inline-flex items-center gap-1">
             <span className="inline-block size-2.5 rounded-sm" style={{ background: COLOURS[i % COLOURS.length], opacity: 0.4 + 0.6 * p.share }} />
             {peopleName(p.key, t, era)} {formatPercent(p.share, lng, 0)}
           </span>
         ))}
-        <span>{t("ancient.peoples.globe_help")}</span>
+        {/* What the zones and their colour mean: on hover; on paper, in full. */}
+        <InfoTip text={t("ancient.peoples.globe_help")} />
+        <span className="print-only">{t("ancient.peoples.globe_help")}</span>
       </figcaption>
     </figure>
   );

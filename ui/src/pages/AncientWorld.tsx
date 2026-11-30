@@ -12,7 +12,7 @@ import type { AncientPeopleShare, AncientWorldModel } from "@/lib/api";
 import type { ReferenceRegion } from "@/lib/worldRegions";
 import { formatList, formatPercent, formatPValue } from "@/lib/utils";
 import { Button, Tip } from "@/components/ui";
-import { TipSelect, type TipOption } from "@/components/TipSelect";
+import { TipSelectField, type TipOption } from "@/components/TipSelect";
 import { REFERENCE_NAMES } from "@/components/RegionSelect";
 
 /// The choice that is the whole world (also the id of the world model).
@@ -58,17 +58,20 @@ export function choiceOption(
   };
 }
 
-/// «Modelo»: a drop-down list with the explanation of each option as a tip.
+/// «Modelo», «Zona», «Época»: a drop-down list with the explanation of each option as a tip.
 export function ChoiceSelect({ label, value, options, onChange }: { label: string; value: string; options: TipOption[]; onChange: (v: string) => void }) {
-  const id = React.useId();
-  return (
-    <div className="no-print flex flex-wrap items-center gap-2">
-      <label htmlFor={id} className="text-sm font-medium">
-        {label}
-      </label>
-      <TipSelect id={id} value={value} options={options} onChange={onChange} />
-    </div>
-  );
+  return <TipSelectField className="no-print" label={label} value={value} options={options} onChange={onChange} />;
+}
+
+/// The selectors of a tab in one row, just under its globe.
+export function ChoiceRow({ children }: { children: React.ReactNode }) {
+  return <div className="no-print flex flex-wrap items-center gap-x-6 gap-y-2">{children}</div>;
+}
+
+/// The reasons of a fit as listed. When no mixture fits, «no mixture fits» already says that the
+/// one shown does not fit either: «the model does not fit» would repeat it.
+export function fitReasons(reasons: string[]): string[] {
+  return reasons.includes("no_model_fits") ? reasons.filter((r) => r !== "does_not_fit") : reasons;
 }
 
 /// The name of the model or the zone in its card, with the same explanation on hover.

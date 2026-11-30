@@ -18,9 +18,10 @@ import type { AncientComponent, AncientGroup, AncientModel, AncientPerson, Ancie
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { capitaliseLocale, formatList, formatNumber, formatPercent, formatPValue } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
-import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { Badge, Button, CardContent, CardDescription, CardHeader, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import type { TipOption } from "@/components/TipSelect";
 import { ReliabilityBadge, ResultCard } from "@/components/ResultCard";
-import { Count, Empty, Fold, FollowBanner, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useLevelTab, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
+import { Count, Empty, Fold, FollowBanner, PagedList, SearchBox, SectionHeader, SectionIntro, keepScroll, usePrinting, useLevelTab, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
 import { PRINT_CARDS, PrintRows, printSub } from "@/components/PrintRows";
 import { family } from "@/lib/tips";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
@@ -29,7 +30,7 @@ import { useReferenceRegion } from "@/components/RegionSelect";
 import { worldRegion } from "@/lib/worldRegions";
 import { Paragraphs, ShortNote } from "@/components/ShortNote";
 import { PeoplesCoverage, PeoplesPrint, PeoplesTab, chosenPeoples, peoplesCount, shownPeoples } from "@/pages/AncientPeoples";
-import { ChoiceSelect, ChoiceTitle, WORLD, WorldExtras, choiceOption, choiceTip, sourcePapers } from "@/pages/AncientWorld";
+import { ChoiceRow, ChoiceSelect, ChoiceTitle, WORLD, WorldExtras, choiceOption, choiceTip, fitReasons, sourcePapers } from "@/pages/AncientWorld";
 
 /// Periods oldest first: the European chronology, Antiquity for the rest of Asia and the
 /// divisions of the Holocene for the Americas, Africa south of the Sahara and Oceania (see
@@ -197,14 +198,6 @@ export default function AncientPage() {
     ],
     [models, auto, t, lng, ancient?.world?.stage],
   );
-  // The level of the model shown is opened (also when another model is chosen), if its card
-  // is there.
-  const shownId = model?.id ?? null;
-  React.useEffect(() => {
-    if (model && model.parts.length > 0 && count(model.reliability) > 0) setLevel(model.reliability);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shownId, ancient]);
-
   const q = query.trim().toLowerCase();
   const describe = React.useCallback(
     (x: { group_id: string; period: string; cultures: string[]; country: string; country_code: string | null; locality: string; region?: string | null }) =>
@@ -229,6 +222,36 @@ export default function AncientPage() {
   const count = (r: Reliability) => (card?.reliability === r ? 1 : 0) + groups.filter((g) => g.reliability === r).length + people.filter((p) => p.reliability === r).length;
   // AADR by level: the first one with results, or the one of the model shown.
   const [level, setLevel] = useLevelTab(RELIABILITY_LEVELS, count, card?.reliability);
+  // The level of the model shown is opened (also when another model is chosen), if its card is
+  // there. During the render, not in an effect after it, which would first draw the level left
+  // open without its card (the scroll is kept by `keepScroll` in the selectors).
+  const shownId = model?.id ?? null;
+  const [seenModel, setSeenModel] = React.useState<{ id: string | null; report: AncientReport | null }>({ id: null, report: null });
+  if (seenModel.id !== shownId || seenModel.report !== (ancient ?? null)) {
+    setSeenModel({ id: shownId, report: ancient ?? null });
+    if (model && model.parts.length > 0 && count(model.reliability) > 0 && level !== model.reliability) setLevel(model.reliability);
+  }
+  // The period: in Pueblos de la historia only those with peoples (and the one chosen).
+  const periodOptions: TipOption[] = [
+    { value: "all", label: t("ancient.all_periods"), tip: t("ancient.period_tip.all") },
+    ...PERIODS.filter((p) => tab === "aadr" || p === period || !ancient?.peoples?.by_period || ancient.peoples.by_period.some((e) => e.period === p)).map((p) => ({
+      value: p,
+      label: periodLabel(p, t),
+      tip: t(`ancient.period_tip.${p}`),
+    })),
+  ];
+  const periodPicker = (
+    <ChoiceSelect
+      label={t("ancient.period_filter")}
+      value={period}
+      options={periodOptions}
+      onChange={(v) => {
+        keepScroll();
+        setPeriod(v);
+        setSelected(null);
+      }}
+    />
+  );
   // The nearest and the farthest listed, for the bars of the cards.
   const near = Math.min(...(ancient?.individuals ?? []).map((p) => p.distance), Infinity);
   const far = Math.max(...(ancient?.individuals ?? []).map((p) => p.distance), 0);
@@ -272,26 +295,7 @@ export default function AncientPage() {
           <p className="print-only text-sm">
             {t("ancient.print_region", { region: t("world_region.world") })} {model ? t("ancient.print_model", { model: `${t(`ancient.model.${model.id}`)} (${shortPaper(model.paper)})` }) : ""}
           </p>
-          <div className="no-print flex flex-wrap items-center justify-end gap-2">
-            <select
-              className="h-9 rounded-md border bg-background px-2 text-sm"
-              value={period}
-              aria-label={t("ancient.period_filter")}
-              onChange={(e) => {
-                setPeriod(e.target.value);
-                setSelected(null);
-              }}
-            >
-              <option value="all">{t("ancient.all_periods")}</option>
-              {/* In Peoples of history, only the periods that have peoples (and the one chosen). */}
-              {PERIODS.filter((p) => tab === "aadr" || p === period || !ancient.peoples?.by_period || ancient.peoples.by_period.some((e) => e.period === p)).map((p) => (
-                <option key={p} value={p}>
-                  {periodLabel(p, t)}
-                </option>
-              ))}
-            </select>
-            {tab === "aadr" && <SearchBox value={query} onChange={setQuery} placeholder={t("ancient.search")} />}
-          </div>
+          {tab === "aadr" && <SearchBox value={query} onChange={setQuery} placeholder={t("ancient.search")} />}
           <FollowBanner gene={followed} text={followed ? t("ancient.following", { group: groupName(followed) }) : undefined} onStop={() => setFollowed(null)} />
 
           <Tabs value={tab} onValueChange={(v) => setTab(v as "aadr" | "peoples")} className="no-print">
@@ -304,7 +308,17 @@ export default function AncientPage() {
               </TabsTrigger>
             </TabsList>
             <TabsContent value="peoples">
-              <PeoplesTab a={ancient} period={period} zone={zone} onZone={setZone} yours={auto} />
+              <PeoplesTab
+                a={ancient}
+                period={period}
+                periodPicker={periodPicker}
+                zone={zone}
+                onZone={(z) => {
+                  keepScroll();
+                  setZone(z);
+                }}
+                yours={auto}
+              />
             </TabsContent>
             <TabsContent value="aadr" className="space-y-3">
               <Tabs value={level} onValueChange={setLevel}>
@@ -322,7 +336,18 @@ export default function AncientPage() {
                   return (
                     <TabsContent key={r} value={r} className="space-y-3">
                       {(ps.length > 0 || comp) && <AncientGlobe people={ps} groups={gs} model={comp} region={null} selected={selected} onSelect={setSelected} />}
-                      <ChoiceSelect label={t("ancient.model_label")} value={modelId} options={options} onChange={setModelId} />
+                      <ChoiceRow>
+                        <ChoiceSelect
+                          label={t("ancient.model_label")}
+                          value={modelId}
+                          options={options}
+                          onChange={(v) => {
+                            keepScroll();
+                            setModelId(v);
+                          }}
+                        />
+                        {periodPicker}
+                      </ChoiceRow>
                       {comp && <ModelCard m={comp} />}
                       {modelId === WORLD && !ancient.world && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.world_old_report")}</p>}
                       {model && model.parts.length === 0 && (
@@ -333,7 +358,6 @@ export default function AncientPage() {
                       )}
                       {count(r) === 0 && <Empty />}
                       {ps.length > 1 && <Timeline people={ps} />}
-                      {(ps.length > 0 || gs.length > 0) && <p className="text-xs text-muted-foreground">{t("ancient.method")}</p>}
                       {gs.length > 0 && (
                         <h3 className="pt-2 text-base font-semibold">
                           {t("ancient.groups_title")} <Count n={gs.length} />
@@ -466,16 +490,23 @@ function AncientGlobe({
   return (
     <figure className="no-print space-y-2">
       <Globe points={points} arcs={arcs} selectedId={selected} onSelect={onSelect} height={440} center={center} />
-      <figcaption className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+      <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
         {shown.map((p) => (
           <span key={p} className="inline-flex items-center gap-1">
             <span className="inline-block size-2.5 rounded-full" style={{ background: PERIOD_COLOURS[p] }} />
             {periodLabel(p, t)}
           </span>
         ))}
-        {arcs.length > 0 && <span>{t(region ? "ancient.globe_arcs_region" : "ancient.globe_arcs")}</span>}
-        {region && <span>{t("ancient.globe_region", { region: t(`world_region.${region}`) })}</span>}
-        <span>{t("ancient.globe_help")}</span>
+        {/* What the sizes and the arrows mean, on hover (the globe is not printed). */}
+        <InfoTip
+          text={[
+            arcs.length > 0 ? t(region ? "ancient.globe_arcs_region" : "ancient.globe_arcs") : null,
+            region ? t("ancient.globe_region", { region: t(`world_region.${region}`) }) : null,
+            t("ancient.globe_help"),
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        />
       </figcaption>
     </figure>
   );
@@ -551,7 +582,7 @@ function Reasons({ reasons }: { reasons: string[] }) {
   if (reasons.length === 0) return null;
   return (
     <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
-      {reasons.map((r) => (
+      {fitReasons(reasons).map((r) => (
         <li key={r}>{t(`ancient.reason.${r}`)}</li>
       ))}
     </ul>
@@ -768,7 +799,7 @@ function GroupCard({ g, region, total, onFollow }: { g: AncientGroup; region: st
       details={
         <>
           <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs sm:grid-cols-4">
-            <Field label={t("ancient.distance")}>{dist(g.distance, lng)}</Field>
+            <Field label={t("ancient.distance")} tip={t("ancient.method")}>{dist(g.distance, lng)}</Field>
             <Field label={t("ancient.people")}>{formatNumber(g.people, lng)}</Field>
             <Field label={t("ancient.snps")}>{formatNumber(g.snps, lng)}</Field>
             <Field label={t("ancient.aadr_label")}>
@@ -834,7 +865,7 @@ function PersonCard({
       details={
         <>
           <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs sm:grid-cols-4">
-            <Field label={t("ancient.distance")}>
+            <Field label={t("ancient.distance")} tip={t("ancient.method")}>
               <span className="mr-2">{dist(p.distance, lng)}</span>
               <NearnessBar value={p.distance} scale={scale} />
             </Field>
@@ -939,6 +970,8 @@ function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: S
       <section className="space-y-3 pt-4">
         <h2 className="border-b pb-1 text-xl font-semibold">AADR</h2>
         <p className="text-sm">{t("base_tab.aadr")}</p>
+        {/* On screen, on hover over «Distancia genética». */}
+        <p className="text-xs text-muted-foreground">{t("ancient.method")}</p>
         {RELIABILITY_LEVELS.map((r) => {
           const gs = a.groups.filter((g) => g.reliability === r);
           const ps = a.individuals.filter((p) => p.reliability === r);

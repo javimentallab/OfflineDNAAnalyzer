@@ -11,7 +11,7 @@ import { TreeChart } from "echarts/charts";
 import { Crosshair, MapPin } from "lucide-react";
 import type { HaploBranch, HaploMarker, HaploReport, HaploTree, HaploYMarker, Reliability } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
-import { formatNumber } from "@/lib/utils";
+import { cn, formatNumber } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, CardContent, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
@@ -163,7 +163,7 @@ export default function HaplogroupsPage() {
                   return (
                     <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${base}`)} className={followed && !n ? "opacity-50" : undefined}>
                       <Hl on={!!followed && n > 0}>{label(tab)}</Hl>
-                      {followed && <Count n={n} />}
+                      <Count n={n} />
                     </TabsTrigger>
                   );
                 })}
@@ -362,12 +362,14 @@ function LineChart({ tree, kind }: { tree: HaploTree; kind: "mt" | "y" }) {
       for (let i = tree.path.length - 1; i >= 0; i--) {
         const b = tree.path[i];
         const last = i === tree.path.length - 1;
+        // Your branch keeps the colour of its level and stands out by a ring and its size: a
+        // colour of its own would look like one more level.
         node = {
           name: branchLabel(b, t, kind),
           value: t("haplo.chart_branch", { derived: b.derived, ancestral: b.ancestral, total: b.markers_total }),
-          itemStyle: { color: last ? c.you : colour(b.reliability), borderColor: last ? c.you : colour(b.reliability) },
-          symbolSize: last ? 11 : 7,
-          label: last ? { fontWeight: 600, color: c.text } : undefined,
+          itemStyle: last ? { color: colour(b.reliability), borderColor: c.text, borderWidth: 2.5 } : { color: colour(b.reliability), borderColor: colour(b.reliability) },
+          symbolSize: last ? 14 : 7,
+          label: last ? { fontWeight: 700, color: c.text } : undefined,
           children: node ? [node] : last ? leaves : [],
         };
       }
@@ -407,8 +409,29 @@ function LineChart({ tree, kind }: { tree: HaploTree; kind: "mt" | "y" }) {
     <figure className="space-y-1">
       <FigureTitle title={t("haplo.chart_title")} tip={t("haplo.chart_caption")} />
       <EChart build={build} height={height} label={t("haplo.chart_label")} />
+      <ChartLegend />
       <p className="print-only text-xs text-muted-foreground">{t("haplo.chart_caption")}</p>
     </figure>
+  );
+}
+
+/// What the colours and the ring of the tree mean (also on paper).
+function ChartLegend() {
+  const { t } = useTranslation();
+  const dot = (cls: string, label: string) => (
+    <span className="inline-flex items-center gap-1">
+      <span className={cn("inline-block size-2.5 rounded-full", cls)} />
+      {label}
+    </span>
+  );
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+      {RELIABILITY_LEVELS.map((r) => (
+        <React.Fragment key={r}>{dot(r === "good" ? "bg-good" : r === "fair" ? "bg-fair" : "bg-poor", t(`reliability.${r}`))}</React.Fragment>
+      ))}
+      {dot("size-3 border-2 border-foreground bg-transparent", t("haplo.your_branch"))}
+      {dot("border border-muted-foreground bg-muted", t("haplo.chart_below"))}
+    </div>
   );
 }
 
@@ -639,7 +662,8 @@ function ResultCardFor({ tree, kind, report }: { tree: HaploTree; kind: "mt" | "
               </p>
             </div>
           )}
-          <Reasons reasons={tree.reasons} />
+          {/* «Almost none against» is only for a few: with none, it says none. */}
+          <Reasons reasons={tree.reasons.map((r) => (r === "consistent" && tree.path_against === 0 ? "consistent_none" : r))} />
           {/* On screen, on hover over the title. */}
           <p className="print-only text-xs text-muted-foreground">{lineNote}</p>
         </>
