@@ -182,8 +182,8 @@ export function PeoplesTab({
             <TabsContent key={r} value={r} className="space-y-3">
               {shown?.reliability === r ? (
                 <>
-                  <PeoplesGlobe f={shown} infos={p.peoples} era={inPeriod?.period} />
                   {picker}
+                  <PeoplesGlobe f={shown} infos={p.peoples} era={inPeriod?.period} />
                   <PeopleCard f={shown} infos={p.peoples} period={inPeriod} eras={eras} />
                 </>
               ) : (

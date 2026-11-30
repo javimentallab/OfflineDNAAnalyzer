@@ -1033,7 +1033,6 @@ function HistoryGlobe({
   return (
     <Card>
       <CardContent className="space-y-3 pt-5">
-        <Globe points={points} arcs={arcs} selectedId={selected} onSelect={setSelected} height={440} center={centre} />
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <TipSelectField
             label={t("history.variant_label")}
@@ -1065,6 +1064,7 @@ function HistoryGlobe({
             </button>
           ))}
         </div>
+        <Globe points={points} arcs={arcs} selectedId={selected} onSelect={setSelected} height={440} center={centre} />
         <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
           <span>{t("history.globe_scale")}</span>
           <span className="inline-flex items-center gap-1">

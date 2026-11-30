@@ -335,7 +335,6 @@ export default function AncientPage() {
                   const comp = card?.reliability === r ? card : null;
                   return (
                     <TabsContent key={r} value={r} className="space-y-3">
-                      {(ps.length > 0 || comp) && <AncientGlobe people={ps} groups={gs} model={comp} region={null} selected={selected} onSelect={setSelected} />}
                       <ChoiceRow>
                         <ChoiceSelect
                           label={t("ancient.model_label")}
@@ -348,6 +347,7 @@ export default function AncientPage() {
                         />
                         {periodPicker}
                       </ChoiceRow>
+                      {(ps.length > 0 || comp) && <AncientGlobe people={ps} groups={gs} model={comp} region={null} selected={selected} onSelect={setSelected} />}
                       {comp && <ModelCard m={comp} />}
                       {modelId === WORLD && !ancient.world && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.world_old_report")}</p>}
                       {model && model.parts.length === 0 && (
