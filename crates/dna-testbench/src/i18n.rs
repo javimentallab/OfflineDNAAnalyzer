@@ -54,7 +54,7 @@ pub fn reason_prefixes(section: &str) -> &'static [&'static str] {
         "ancient" => &["ancient.reason."],
         "history" => &["history.reason.", "history.aadr_", "history.studies_"],
         "archaic" => &["archaic.reason."],
-        "haplogroups" => &["haplo.reason.", "haplo.reason.branch_", "haplo_aadr.reason.", "kg_hg.level_"],
+        "haplogroups" => &["haplo.reason.", "haplo.reason.branch_"],
         "extras" => &["reason.", "extras.kin_reason.", "extras.roh_reason.", "extras.seg_reason."],
         _ => &["reason."],
     }

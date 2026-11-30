@@ -376,6 +376,13 @@ impl Store {
     pub fn list(&self) -> Vec<(&'static Source, Option<Installed>)> {
         catalog::SOURCES.iter().map(|s| (s, self.installed(s.id))).collect()
     }
+
+    /// Databases installed here that the catalogue no longer lists (`catalog::SOURCES`): the
+    /// program does not use them, and the Databases page offers to delete them. Nothing deletes
+    /// them by itself (`remove` does, when asked).
+    pub fn unused(&self) -> Vec<(String, Installed)> {
+        self.manifest().bases.into_iter().filter(|(id, _)| !catalog::SOURCES.iter().any(|s| s.id == id)).collect()
+    }
 }
 
 /// Name of a shared download (without extension): the end of its address, and a short hash
@@ -459,6 +466,24 @@ mod tests {
         // Back to the default folder.
         store.set_folder(id, None).unwrap();
         assert!(store.data_path(id).exists());
+    }
+
+    #[test]
+    fn databases_no_longer_listed_are_unused_until_removed() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path().join("data")).unwrap();
+        let info = Installed { version: "v1".into(), installed_at: "d".into(), disk_bytes: 5, rows: 1, schema: 1 };
+        for id in ["clingen_validity", "kg_haplogroups", "gone_long_ago"] {
+            std::fs::write(store.data_path(id), b"x").unwrap();
+            store.mark_installed(id, info.clone()).unwrap();
+        }
+        let ids = |s: &Store| s.unused().into_iter().map(|(id, _)| id).collect::<Vec<_>>();
+        assert_eq!(ids(&store), ["gone_long_ago", "kg_haplogroups"]);
+        store.remove("kg_haplogroups").unwrap();
+        store.remove("gone_long_ago").unwrap();
+        assert!(ids(&store).is_empty());
+        assert!(!store.data_path("kg_haplogroups").exists() && !store.data_path("gone_long_ago").exists());
+        assert!(store.installed("clingen_validity").is_some());
     }
 
     #[test]

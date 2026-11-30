@@ -163,6 +163,10 @@
     "do_update": "Actualizar",
     "download": "Descargar ({{size}})",
     "remove": "Borrar",
+    "unused_title": "Bases que el programa ya no usa",
+    "unused_desc": "Están instaladas en este equipo, pero ningún apartado las lee. Puedes borrarlas para liberar espacio.",
+    "unused_confirm_title": "¿Borrar {{name}}?",
+    "unused_confirm_body": "Se borrarán sus ficheros de {{folder}} ({{size}}). El programa no los necesita. No se puede deshacer.",
     "website": "Web",
     "installed_detail": "Instalada el {{date}} · {{size}} en disco · {{rows}} entradas",
     "downloading": "Descargando {{done}} de {{total}}",
@@ -224,8 +228,6 @@
     "hpo": "Los signos y síntomas descritos en cada una de unas 13 000 enfermedades (OMIM, Orphanet y DECIPHER), con la frecuencia con que aparece cada uno, cuándo empieza y lo bien documentado que está: un estudio clínico publicado (PCS), una afirmación de expertos (TAS) o una deducción automática (IEA). También los genes de cada enfermedad. Unos 68 MB de descarga y 20 MB una vez procesada.",
     "hpo_translation": "La traducción oficial a tu idioma de los nombres de los signos y síntomas de la HPO. Solo se usan los nombres marcados como oficiales; los que aún no están traducidos se quedan en inglés. Pequeña (de 1 a 7 MB según el idioma).",
     "fda_pgx": "La tabla de la FDA, la agencia del medicamento de Estados Unidos, con las asociaciones entre genes y medicamentos que recogen las fichas técnicas: para cada fármaco y gen, el grupo de personas afectado (metabolizadores lentos, portadores de un alelo…) y lo que supone para ellas. Es una sola página web de unos 80 kB; el programa lee sus tres secciones.",
-    "aadr_haplogroups": "Solo el fichero de anotaciones de la AADR (unos 13 MB de descarga): la fecha, el lugar, el grupo, la calidad y los haplogrupos mitocondrial y del cromosoma Y de miles de personas antiguas. No necesita la AADR completa (7 GB) ni depende de ella; ocupa unos 5 MB.",
-    "kg_haplogroups": "Los haplogrupos de las personas actuales de 1000 Genomes: el cromosoma Y de 1233 hombres (Poznik et al. 2016) y la secuencia mitocondrial completa de 2503 personas de 26 poblaciones de África, América, Asia oriental, Asia meridional y Europa, unas cien de cada una. Sirve para ver en qué poblaciones de hoy aparece tu haplogrupo y con qué frecuencia. Son unos 3 MB de descarga: al instalarla, el programa guarda solo las diferencias de cada secuencia con la de referencia; al analizar, clasifica las mitocondrias con PhyloTree y sitúa a cada hombre en el árbol de YFull.",
     "estonian_biocentre": "Los conjuntos de datos de pueblos actuales que publica el Estonian Biocentre (Universidad de Tartu), uno por artículo: unas 2100 personas de unas 200 poblaciones, genotipadas con chips de Illumina y dadas en GRCh37 (formato PLINK). Muchas son de pueblos que la AADR Human Origins no tiene o tiene pocos: Portugal, Alemania, Suecia, Eslovaquia, Eslovenia, los Balcanes, Grecia por regiones, los pueblos de Rusia, el Cáucaso, Asia central, Afganistán, la India, el Sudeste Asiático y Groenlandia. Son 22 conjuntos (unos 790 MB de descarga desde un servidor lento: cuenta con hasta una hora); el programa se queda con las personas que puede identificar y con las posiciones que leen casi todas, y ocupa unos 150 MB.",
     "imgt_hla": "Las secuencias de todos los alelos con nombre de los genes HLA. El programa se queda con los exones que distinguen unos alelos de otros (el 2 y el 3 de HLA-A, -B y -C; el 2 de HLA-DRB1, -DQA1 y -DQB1) para poder tipar tu HLA con las lecturas de un genoma completo. Es un alineamiento por gen, unos 80 MB en total, y solo se lee en este ordenador."
   },
@@ -654,8 +656,6 @@
     "hpo": "Consorcio de la Human Phenotype Ontology (Monarch Initiative)",
     "hpo_translation": "Consorcio de la Human Phenotype Ontology (Monarch Initiative)",
     "fda_pgx": "Administración de Alimentos y Medicamentos de Estados Unidos (FDA)",
-    "aadr_haplogroups": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse",
-    "kg_haplogroups": "International Genome Sample Resource (Poznik et al. 2016; Rodriguez-Flores y Cerezo 2016)",
     "estonian_biocentre": "Estonian Biocentre e Instituto de Genómica de la Universidad de Tartu",
     "imgt_hla": "Anthony Nolan Research Institute (IPD-IMGT/HLA Database)"
   },
@@ -693,8 +693,6 @@
     "hpo": "Licencia de la HPO: uso libre citando la HPO y su versión, sin alterar los datos",
     "hpo_translation": "Licencia de la HPO: uso libre citando la HPO y su versión, sin alterar los datos",
     "fda_pgx": "Dominio público (obra del Gobierno de Estados Unidos)",
-    "aadr_haplogroups": "CC0 1.0 (se pide citar la AADR y los artículos originales)",
-    "kg_haplogroups": "uso libre, sin restricciones",
     "estonian_biocentre": "Libre para la investigación académica, citando los artículos originales (sin licencia explícita)",
     "imgt_hla": "Creative Commons Reconocimiento-SinObraDerivada (CC BY-ND), citando la base IPD-IMGT/HLA"
   },
@@ -733,8 +731,6 @@
     "hpo": "signos y síntomas de las enfermedades de tus resultados, con lo bien documentado que está cada uno.",
     "hpo_translation": "nombres oficiales en tu idioma de los signos y síntomas de la HPO.",
     "fda_pgx": "las asociaciones entre genes y fármacos de la FDA en cuyo grupo estás.",
-    "aadr_haplogroups": "las personas antiguas que comparten tu haplogrupo mitocondrial o del cromosoma Y, con su lugar, su fecha y su cultura.",
-    "kg_haplogroups": "en qué poblaciones actuales de 1000 Genomes aparece tu haplogrupo y con qué frecuencia.",
     "estonian_biocentre": "añade sus pueblos a la referencia por países (junto con la AADR Human Origins si está instalada) para tu mezcla por países y las poblaciones más parecidas (pestaña Estonian Biocentre).",
     "imgt_hla": "los alelos HLA que lleva tu genoma, a partir de sus lecturas."
   },
@@ -781,8 +777,6 @@
     "hpo": "Salud (signos y síntomas de las enfermedades de tus resultados).",
     "hpo_translation": "Salud (nombres de los signos y síntomas de la HPO en tu idioma).",
     "fda_pgx": "Fármacos (pestaña FDA).",
-    "aadr_haplogroups": "Haplogrupos (personas antiguas que comparten tu línea materna o paterna; pestaña AADR).",
-    "kg_haplogroups": "Haplogrupos (en qué poblaciones de hoy aparecen tu haplogrupo mitocondrial y el del Y; pestaña 1000 Genomes).",
     "estonian_biocentre": "Ascendencia actual (tu mezcla por países y regiones en el mapa con más pueblos, y las poblaciones más parecidas; pestaña Estonian Biocentre).",
     "imgt_hla": "Fármacos (pestaña HLA)."
   },
@@ -820,8 +814,6 @@
     "hpo": "La Human Phenotype Ontology ofrece un vocabulario normalizado de las anomalías fenotípicas que aparecen en las enfermedades humanas, usado por médicos, laboratorios e investigadores de todo el mundo.",
     "hpo_translation": "El Consorcio de la HPO coordina la traducción de la ontología a otros idiomas, para que los médicos puedan usarla en el suyo.",
     "fda_pgx": "«Para las asociaciones farmacogenéticas de esta tabla, la FDA ha evaluado y considera que hay pruebas científicas suficientes para pensar que los subgrupos de pacientes con ciertas variantes genéticas, o con fenotipos deducidos de ellas […], probablemente metabolizan el fármaco de otra manera y, en ciertos casos, tienen efectos terapéuticos distintos, incluidas diferencias en el riesgo de efectos adversos.» (FDA, Table of Pharmacogenetic Associations; traducción del programa)",
-    "aadr_haplogroups": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural» (Mallick et al. 2024, Scientific Data 11:182; versión v66.p1 en Harvard Dataverse). De cada persona, su fichero de anotaciones da el «haplogrupo del Y en notación de mutación terminal, asignado automáticamente sobre YFull 12.03 con el programa descrito en Lazaridis et al., Science 2022» y el «haplogrupo mitocondrial si la cobertura supera 2× o está publicado» (cabeceras del fichero .anno de la versión v66.p1).",
-    "kg_haplogroups": "Del estudio del cromosoma Y: «Presentamos las secuencias de 1244 cromosomas Y humanos, seleccionados al azar en 26 poblaciones de todo el mundo por el Proyecto 1000 Genomes» (Poznik et al. 2016, Nature Genetics 48:593). De las llamadas mitocondriales: «llamadas de ADNmt revisadas para la fase 3 de 1000 Genomes», hechas con «secuencias FASTA revisadas a mano» (README de la versión de 2016).",
     "estonian_biocentre": "«Para la investigación académica, aquí están los datos de secuencias y genotipos de ADN humano de artículos recientes. […] Los datos de SNP se han obtenido con distintos chips de genotipado de Illumina desde 2008» (página de datos públicos del Estonian Biocentre, evolbio.ut.ee, que pide citar los artículos).",
     "imgt_hla": "«La base IPD-IMGT/HLA es una base especializada en secuencias del complejo mayor de histocompatibilidad humano (MHC) e incluye las secuencias oficiales para el Comité de Nomenclatura de la OMS para los Factores del Sistema HLA.» (IPD-IMGT/HLA Database, EMBL-EBI)"
   },
@@ -860,8 +852,6 @@
     "medlineplus": "Lo que MedlinePlus Genetics, de la Biblioteca Nacional de Medicina de EE. UU., explica en lenguaje sencillo sobre cada gen de tus resultados y las enfermedades ligadas a él. Solo en inglés.",
     "hpo": "Los signos y síntomas que la Human Phenotype Ontology describe en las enfermedades de cada gen de tus resultados. Describen la enfermedad tal como se ve en quienes la tienen, no a ti: tener una variante no significa tenerlos ni que vayas a tenerlos.",
     "fda_pgx": "Las asociaciones entre un gen y un fármaco que ha evaluado la FDA a partir de las fichas técnicas: para cada una, si estás en el grupo de personas afectado según lo que tu fichero dice del gen, y lo que supone. No es una recomendación de hacerse una prueba genética ni de cambiar un tratamiento.",
-    "aadr_haplogroups": "Personas antiguas de la AADR cuyo haplogrupo mitocondrial o del cromosoma Y comparte tu rama: dónde y cuándo vivieron, su época y su cultura, en el globo y en tarjetas. Cuanto más abajo en el árbol está la rama que compartís, más fiable.",
-    "kg_haplogroups": "En qué poblaciones de hoy aparece tu haplogrupo: las personas de 1000 Genomes en tu misma rama, en una rama vecina o que solo comparten tu rama principal, con su frecuencia en cada población y en el globo.",
     "estonian_biocentre": "Tu mezcla por países y regiones con los pueblos del Estonian Biocentre añadidos, y las poblaciones más parecidas.",
     "repeats": "Repeticiones cortas en tándem (STR) que, cuando se alargan por encima de cierto número de copias, se asocian a enfermedades. Solo con un genoma completo (BAM o CRAM). Las repeticiones y sus rangos son los de STRchive.",
     "imgt_hla": "Los alelos HLA tipados con las lecturas de tu fichero: de cada gen, los dos alelos que mejor explican las lecturas, cuánto fiarse de ellos y qué significan para los fármacos que dependen del HLA (abacavir, carbamazepina, alopurinol…)."
@@ -1184,16 +1174,6 @@
       "body": "Un antígeno es una marca en la superficie de una célula que el sistema inmunitario puede reconocer. Los glóbulos rojos llevan cientos, ordenados en sistemas: ABO, Rh, Kell, Duffy, Kidd… El grupo sanguíneo de una persona es la lista de antígenos que tiene.\n\nSi a alguien le llega sangre con un antígeno que no tiene, puede fabricar anticuerpos contra él; por eso las transfusiones se hacen con sangre compatible y se vigila a las embarazadas. Casi todos los antígenos dependen de un cambio en un gen, y algunos se pueden leer en un fichero de ADN. Se escriben así: Fy(a+b−) quiere decir que tienes Fy(a) y no Fy(b).",
       "example": "La pestaña «Grupos sanguíneos» de Rasgos, con tarjetas como «Kidd (Jk)» y su fenotipo, Jk(a+b+)."
     },
-    "ancient_haplogroups": {
-      "title": "Haplogrupos de personas antiguas",
-      "body": "Del ADN antiguo también se puede leer el haplogrupo: el mitocondrial casi siempre, y el del cromosoma Y en los hombres con datos suficientes. La AADR da el de miles de personas antiguas, y el programa lo sitúa en el mismo árbol que el tuyo para ver hasta qué rama compartís.\n\nCompartir rama no es ser pariente cercano: quiere decir que tu línea materna (o la paterna) y la suya descienden de la misma persona, que vivió cuando surgió esa rama, a veces hace miles de años. Cuanto más abajo en el árbol está la rama compartida, más reciente es ese antepasado común. Y que no aparezca nadie no quiere decir que tu linaje no estuviera allí: solo están los genomas antiguos que se han publicado.",
-      "example": "En Haplogrupos, pestaña AADR: «Su rama, R-Y50718, está por debajo de la tuya», con el lugar, la fecha y la cultura de esa persona."
-    },
-    "haplogroup_frequency": {
-      "title": "Frecuencia de un haplogrupo en las poblaciones de hoy",
-      "body": "Contando cuántas personas de una población llevan tu rama se ve dónde es común hoy tu línea materna o paterna. El programa lo hace con las personas de 1000 Genomes: unas cien por población en 26 poblaciones, y para el cromosoma Y solo los hombres, unos cincuenta por población.\n\nCon tan pocas personas, una rama rara puede faltar en una población donde existe, y una sola persona ya pesa un uno o un dos por ciento. Además, que una rama sea común hoy en un sitio no quiere decir que tu familia venga de allí: las líneas se han movido mucho, y cada una es solo un antepasado en cada generación.\n\nCuanto más cerca está la rama de una persona de la tuya, más dice: «Fiable» son las personas en tu misma rama o por debajo; «Con dudas», las de una rama vecina; «Poco fiable», las que solo comparten tu rama principal.",
-      "example": "La pestaña 1000 Genomes de Haplogrupos: «12 de las 91 personas de esta población (13,2 %)» en la tarjeta de cada población, y el globo."
-    },
     "analysis_changes": {
       "title": "Novedades desde el último análisis",
       "body": "Las bases de datos se actualizan: ClinVar, por ejemplo, cada mes. Con cada versión, algunas variantes cambian de clasificación (una de significado incierto pasa a patógena, o una patógena a benigna), cambia lo que se sabe de ellas y, con ello, lo que el programa dice de tu fichero.\n\nCuando actualizas una base, el programa no repite nada por su cuenta: el botón «Analizar» se resalta y tú decides cuándo. Al volver a analizar un apartado, compara el resultado nuevo con el anterior y te enseña solo lo que cambia para ti: los resultados reclasificados (con su fiabilidad, tipo de resultado o nivel de antes y de ahora), los nuevos y los que ya no salen, junto con la versión antigua y la nueva de cada base. Solo se comparan análisis del mismo tipo (con o sin imputación).",
@@ -1295,9 +1275,7 @@
       "sgdp": "Genomas de 142 poblaciones elegidas para abarcar la mayor diversidad humana.",
       "aadr": "Miles de genomas antiguos y actuales, con la fecha y el lugar de cada persona.",
       "aadr_ho": "Versión «Human Origins» de la AADR: personas actuales de un centenar de países.",
-      "aadr_haplogroups": "Fecha, lugar y haplogrupos de miles de personas antiguas de la AADR.",
       "estonian_biocentre": "Unas 2100 personas de 200 poblaciones actuales, de la Universidad de Tartu.",
-      "kg_haplogroups": "Haplogrupos de las personas de 1000 Genomes: en qué poblaciones actuales aparece cada linaje.",
       "phylotree": "Árbol de los linajes mitocondriales, que vienen de la madre.",
       "yfull_ytree": "Árbol de los linajes del cromosoma Y, de padre a hijo, con su edad.",
       "ybrowse_snps": "Dónde está cada SNP del cromosoma Y con nombre y qué letras tiene.",
@@ -1424,7 +1402,6 @@
     "ancient_approximate": "Modelo simplificado con pocas fuentes: las proporciones son aproximadas.",
     "ancient_source_approx": "Unos pocos genomas de una zona pequeña representan aquí a mucha más gente: esta parte es aproximada.",
     "archaic_approximate": "Estimación con los tramos de Sprime: sirve sobre todo para comparar poblaciones.",
-    "haplo_approximate": "Su haplogrupo solo se ha podido situar aproximadamente en el árbol.",
     "repeats_range": {
       "normal": "Número de repeticiones normal, según STRchive.",
       "unclassified": "Entre lo normal y la enfermedad, en una zona sin rango en STRchive.",
@@ -1503,8 +1480,6 @@
       "phylotree": "Tu línea materna, rama a rama, con los marcadores a favor y en contra.",
       "yfull_ytree": "Tu línea paterna, rama a rama, con sus marcadores y las edades de YFull.",
       "ybrowse_snps": "Cada SNP del Y de tu fichero que está en YBrowse y cómo encaja en tu línea.",
-      "aadr_haplogroups": "Personas antiguas de la AADR que comparten tu rama, con su lugar y su época.",
-      "kg_haplogroups": "En qué poblaciones actuales de 1000 Genomes aparece tu haplogrupo y con qué frecuencia.",
       "ancient_peoples": "Tu ADN como mezcla de pueblos de los últimos 3.000 años, de todo el mundo o de una parte del mundo a tu elección (de la Edad del Hierro a la Edad Media), calculada con qpAdm por rotación."
     },
     "rel": {
@@ -1639,16 +1614,6 @@
         "good": "Marcadores que encajan en el árbol y en tu línea.",
         "fair": "Marcadores que YFull no sitúa, o leídos con una letra inesperada.",
         "poor": "Marcadores en contra de tu línea: error del chip, SNP recurrente o señal que comprobar."
-      },
-      "haplo_aadr": {
-        "good": "Su rama es la tuya o está por debajo: llevan toda tu línea. Criterio del programa, no de la AADR.",
-        "fair": "La rama compartida está 3 niveles o menos por encima de la tuya en el árbol del Y (2 en el mitocondrial), o era Fiable y baja un nivel: muestra crítica en la AADR, haplogrupo situado de forma aproximada o tu haplogrupo poco fiable.",
-        "poor": "Solo compartís una rama más gruesa, hasta tu rama principal, o era Con dudas y baja un nivel por esas mismas causas."
-      },
-      "kg_hg": {
-        "good": "Personas en tu misma rama o en una rama por debajo de ella.",
-        "fair": "Personas en una rama vecina, que se separa de la tuya hasta dos ramas por encima en PhyloTree y tres en YFull.",
-        "poor": "Personas que solo comparten tu rama principal: su línea se separó mucho antes."
       },
       "roh": {
         "good": "Tramos de 5 cM o más con muchos marcadores: casi seguro de un antepasado común reciente.",
@@ -4378,9 +4343,7 @@
     "ybrowse_snps": "dónde está en GRCh38 cada SNP de YFull, para encontrarlo en tu fichero.",
     "chain_grch37_38": "traslada tu cromosoma Y de GRCh37 a GRCh38, el genoma de YBrowse.",
     "liftover_grch36": "traslada tu cromosoma Y de GRCh36 a GRCh37 (y de ahí a GRCh38).",
-    "origins": "dónde y cuándo surgieron o se extendieron las ramas principales, redactado para el programa a partir de los estudios que cita.",
-    "aadr_haplogroups": "las personas antiguas que comparten tu rama materna o paterna, con su lugar, su fecha y su cultura.",
-    "kg_haplogroups": "en qué poblaciones actuales de 1000 Genomes aparecen tus dos líneas y con qué frecuencia (mitocondrias clasificadas con PhyloTree, hombres situados en YFull)."
+    "origins": "dónde y cuándo surgieron o se extendieron las ramas principales, redactado para el programa a partir de los estudios que cita."
   },
   "haplo": {
     "subtitle": "Tu línea materna (mitocondrias) y, en los hombres, la paterna (cromosoma Y): desde la raíz de cada árbol hasta la rama más profunda que confirma tu fichero, con los marcadores a favor y en contra y dónde y cuándo surgió cada rama principal.",
@@ -4821,80 +4784,6 @@
       "rhd": "El factor Rh (RhD positivo o negativo) no se puede leer. Casi todas las personas RhD negativas no tienen el gen RHD: les falta un trozo de ADN de unas 60 000 bases. Un chip lee posiciones sueltas y no ve que falta un gen entero; además, sus sondas leen también RHCE, un gen casi igual. Un VCF tampoco lo dice, porque lista diferencias en posiciones, no los genes que faltan. Hace falta un análisis de sangre.",
       "others": "Tampoco se leen: Rh C y c (cuatro cambios que comparte con RHD), M y N (GYPA, GYPB y GYPE son casi iguales y las lecturas no coinciden con los análisis de sangre), Lewis (hacen falta varias posiciones de FUT3 en el mismo cromosoma, y sus antígenos se toman del plasma y cambian con la edad y el embarazo), Vel (una deleción de 17 bases), Knops y las variantes raras que anulan un antígeno (Kidd o Kell nulos, Fyx…). No encontrar un antígeno raro no quiere decir que no lo tengas."
     }
-  },
-  "haplo_aadr": {
-    "old_report": "Este análisis es anterior a esta pestaña o a la instalación de la base: pulsa «Analizar» para rellenarla.",
-    "provisional": "Criterio del programa, no de la AADR: Fiable, la misma rama que la tuya o una por debajo; Con dudas, la rama compartida está 3 niveles o menos por encima de la tuya en el árbol del cromosoma Y (2 en el mitocondrial); Poco fiable, solo compartís una rama más gruesa, hasta tu rama principal. Un nivel menos si la AADR marca la muestra como crítica, si su haplogrupo solo se ha podido situar de forma aproximada o si tu propio haplogrupo es poco fiable.",
-    "summary": "{{line}}: tu haplogrupo es {{hg}}. De {{with}} personas antiguas de la AADR con haplogrupo de esta línea, {{found}} comparten tu rama o una cercana, como mucho hasta {{limit}}.",
-    "unplaced_one": "{{count}} tiene un nombre de haplogrupo que el árbol instalado no tiene y no se ha podido comparar.",
-    "unplaced_other": "{{count}} tienen un nombre de haplogrupo que el árbol instalado no tiene y no se han podido comparar.",
-    "no_line": "{{line}}: tu fichero no da un haplogrupo de esta línea (mira su pestaña), así que no hay con quién comparar.",
-    "no_line_female": "{{line}}: las mujeres no tienen cromosoma Y; solo se compara la línea materna.",
-    "level_good": "Su rama es la tuya o está por debajo de ella: llevan toda tu línea hasta donde la lee tu fichero.",
-    "level_fair": "La rama que compartís está muy cerca de la tuya (3 niveles o menos en el árbol del Y, 2 en el mitocondrial), o sus datos se quedan poco por encima de tu rama.",
-    "level_poor": "Solo compartís una rama más gruesa, hasta tu rama principal: el antepasado común es mucho más antiguo.",
-    "cut": "{{line}}: se muestran las {{shown}} más cercanas de {{total}}.",
-    "globe_caption": "Cada punto, una persona antigua; cuanto más cerca está su rama de la tuya, más grande. Pulsa uno para ver su ficha.",
-    "approximate_tag": "Situado de forma aproximada",
-    "headline_same": "Su rama es la tuya: {{branch}}.",
-    "headline_below": "Su rama, {{branch}}, está por debajo de la tuya: lleva toda tu línea y algo más.",
-    "headline_above_one": "Sus datos llegan hasta {{branch}}, {{count}} nivel por encima de tu rama: puede que la compartáis, pero no se sabe.",
-    "headline_above_other": "Sus datos llegan hasta {{branch}}, {{count}} niveles por encima de tu rama: puede que la compartáis, pero no se sabe.",
-    "headline_sister_one": "Compartís {{shared}}, {{count}} nivel por encima de tu rama; luego su línea sigue por {{branch}}.",
-    "headline_sister_other": "Compartís {{shared}}, {{count}} niveles por encima de tu rama; luego su línea sigue por {{branch}}.",
-    "field_hg": "Haplogrupo en la AADR",
-    "field_manual": "Asignado a mano",
-    "field_branch": "Su rama en el árbol",
-    "field_shared": "Rama que compartís",
-    "field_mt_coverage": "Cobertura mitocondrial",
-    "col_line": "Línea",
-    "col_place": "Lugar",
-    "col_date": "Fecha",
-    "col_period": "Época y cultura",
-    "coverage": "Personas antiguas (AADR): tu haplogrupo se compara con el que la AADR da a cada persona antigua, una vez por persona, en el árbol que tienes instalado. Los haplogrupos de ADN antiguo suelen quedarse en ramas más altas que los actuales, porque se leen menos posiciones. Que no salga nadie no quiere decir que tu linaje no existiera: solo están los genomas antiguos publicados, y unas regiones del mundo tienen muchos más que otras.",
-    "reason": {
-      "same": "Su haplogrupo es exactamente tu rama.",
-      "below": "Su rama cuelga de la tuya: comparte toda tu línea.",
-      "above": "Sus datos solo llegan a una rama de tu línea por encima de la tuya: no se sabe si bajarían hasta tu rama.",
-      "sister": "Vuestras líneas se separan en {{shared}}.",
-      "shared_major": "Solo compartís una rama gruesa de tu línea.",
-      "quality_critical": "La AADR marca esta muestra con un aviso de calidad crítico: un nivel menos.",
-      "quality_questionable": "La AADR marca esta muestra como dudosa o provisional.",
-      "approximate": "Su haplogrupo solo se ha podido situar de forma aproximada en el árbol instalado (un nombre que no tiene o un SNP repetido en varias ramas): un nivel menos.",
-      "your_line_poor": "Tu propio haplogrupo de esta línea es poco fiable: un nivel menos.",
-      "manual_differs": "La AADR da también una asignación hecha a mano distinta de la automática."
-    }
-  },
-  "kg_hg": {
-    "error": "No se ha podido leer la base de 1000 Genomes: {{detail}}",
-    "press_analyse": "La base está instalada: pulsa «Analizar» para ver tu haplogrupo en las poblaciones de 1000 Genomes.",
-    "not_in_tree": "Tu rama {{hg}} no está en el árbol con el que se ha comparado la base.",
-    "y_female": "Tu fichero no tiene cromosoma Y: solo se compara tu línea materna.",
-    "mt_unknown": "Tu haplogrupo mitocondrial no se ha podido leer, así que no se compara con las mitocondrias de 1000 Genomes.",
-    "y_unknown": "Tu haplogrupo del cromosoma Y no se ha podido leer (mira la pestaña YFull), así que no se compara con los hombres de 1000 Genomes.",
-    "summary_mt": "Tu haplogrupo mitocondrial {{hg}}: de las {{people}} personas de 1000 Genomes, {{same}} están en tu rama o por debajo, {{near}} en una rama vecina (bajo {{near_branch}}) y {{major}} solo comparten tu rama principal {{major_branch}}.",
-    "summary_y": "Tu haplogrupo del Y {{hg}}: de los {{people}} hombres de 1000 Genomes, {{same}} están en tu rama o por debajo, {{near}} en una rama vecina (bajo {{near_branch}}) y {{major}} solo comparten tu rama principal {{major_branch}}.",
-    "short_mt": "mitocondria",
-    "short_y": "cromosoma Y",
-    "headline_mt": "{{n}} de las {{total}} personas de esta población ({{pct}})",
-    "headline_y": "{{n}} de los {{total}} hombres de esta población ({{pct}})",
-    "globe_caption": "Poblaciones de 1000 Genomes con personas en este nivel: en rosa, la línea materna; en azul, la paterna. Cuanto más grande el punto, más frecuente es allí. Los puntos están donde vivían los antepasados de cada población, no siempre donde se tomaron las muestras.",
-    "globe_tip": "Cuanto más grande el punto, más frecuente es allí. Los puntos están donde vivían los antepasados de cada población, no siempre donde se tomaron las muestras.",
-    "sub_same": "En tu misma rama {{branch}} o en una por debajo",
-    "sub_near": "En una rama vecina de la tuya: se separan de tu línea por debajo de {{branch}}",
-    "sub_major": "Solo comparten tu rama principal {{branch}}",
-    "cumulative": "Contando también las más cercanas a ti: {{n}} ({{pct}}).",
-    "their_branches": "Sus ramas",
-    "isogg_names": "Nombre en el estudio (ISOGG 2014)",
-    "source_mt": "Secuencias mitocondriales completas de 1000 Genomes (revisadas en 2016), clasificadas por el programa con PhyloTree.",
-    "source_y": "Haplogrupos del Y de Poznik et al. 2016, situados por el programa en el árbol de YFull por el SNP más derivado que vieron.",
-    "level_good": "Personas en tu misma rama o en una rama por debajo de ella.",
-    "level_fair": "Personas en una rama vecina: su línea se separa de la tuya pocas ramas por encima (o el estudio solo las situó en una rama justo por encima de la tuya).",
-    "level_poor": "Personas que solo comparten tu rama principal: su línea se separó de la tuya mucho antes.",
-    "provisional": "Reparto de la fiabilidad: Fiable, la misma rama o por debajo; Con dudas, hasta dos ramas por encima de la tuya en PhyloTree y tres en YFull; Poco fiable, hasta tu rama principal.",
-    "cov": "1000 Genomes: {{mt}} personas con secuencia mitocondrial y {{y}} hombres con haplogrupo del Y.",
-    "cov_y_placed": "Del cromosoma Y, {{coarse}} hombres solo se han podido situar por la letra de su haplogrupo y {{unplaced}} no se han podido situar en el árbol de YFull.",
-    "cov_limits": "Unas cien personas por población (unos cincuenta hombres para el Y): una rama rara puede faltar en una población donde existe."
   },
   "changes": {
     "title": "Novedades desde el último análisis",

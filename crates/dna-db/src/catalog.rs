@@ -108,9 +108,11 @@ pub enum Importer {
     HpoTranslation,
     /// FDA Table of Pharmacogenetic Associations: one web page with three tables (`fda`).
     FdaPgx,
-    /// AADR annotation file only: the haplogroups of the ancient people (`aadr_haplo`).
+    /// AADR annotation file only: the haplogroups of the ancient people (`aadr_haplo`; test
+    /// bench only, `DEV_SOURCES`).
     AadrHaplogroups,
-    /// Haplogroups of the present-day people of 1000 Genomes (see `kg_haplo`).
+    /// Haplogroups of the present-day people of 1000 Genomes (see `kg_haplo`; test bench
+    /// only, `DEV_SOURCES`).
     KgHaplogroups,
     /// Estonian Biocentre PLINK sets of present-day peoples (`ebc`).
     EstonianBiocentre,
@@ -807,27 +809,6 @@ pub const SOURCES: &[Source] = &[
         language: None,
         parts: AADR_HO_PARTS,
     },
-    Source {
-        id: "aadr_haplogroups",
-        kind: Kind::AncientGenomes,
-        used_in: &[Section::Haplogroups],
-        later_in: &[],
-        name: "AADR haplogroups of ancient people (annotations)",
-        publisher: "Swapan Mallick and David Reich (Harvard Medical School), via Harvard Dataverse",
-        url: AADR_HAPLO_PARTS[0],
-        md5_url: None,
-        homepage: "https://doi.org/10.7910/DVN/FFIDCW",
-        licence: "CC0 1.0 (cite the AADR and the original papers)",
-        licence_note: None,
-        approx_download_mb: 14,
-        approx_disk_mb: 5,
-        importer: Importer::AadrHaplogroups,
-        probe: VersionProbe::Dataverse,
-        required: false,
-        build: None,
-        language: None,
-        parts: AADR_HAPLO_PARTS,
-    },
     archaic_genome("archaic_vindija", "Vindija 33.19 Neanderthal genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", VINDIJA_PARTS, 50505),
     archaic_genome("archaic_denisova", "Denisova 3 genome", "https://cdna.eva.mpg.de/neandertal/Vindija/", DENISOVA_PARTS, 48494),
     Source {
@@ -887,8 +868,39 @@ pub const SOURCES: &[Source] = &[
     hpo_translation("hpo_nl", "nl", 6, hpo_babelon!("nl"), hpo_commits!("nl")),
     hpo_translation("hpo_ja", "ja", 4, hpo_babelon!("ja"), hpo_commits!("ja")),
     hpo_translation("hpo_zh", "zh", 2, hpo_babelon!("zh"), hpo_commits!("zh")),
-    crate::kg_haplo::SOURCE,
     crate::ebc::SOURCE,
+];
+
+/// Databases the program no longer uses (the user removed the AADR and 1000 Genomes tabs of
+/// Haplogroups, 30-nov) that the test bench (`dna-testbench`) still reads as the truth it
+/// measures against: the haplogroups of the AADR people (`aadr_haplo`) and of the 1000
+/// Genomes people with their mitochondrial sequences (`kg_haplo`). Not in `SOURCES`, so the
+/// Databases page neither lists nor offers them and an installed copy shows among the
+/// databases the program no longer uses (`Store::unused`); `source` still finds them, to
+/// install them with the examples (`fetch_bases`) and to open them.
+pub const DEV_SOURCES: &[Source] = &[
+    Source {
+        id: "aadr_haplogroups",
+        kind: Kind::AncientGenomes,
+        used_in: &[],
+        later_in: &[],
+        name: "AADR haplogroups of ancient people (annotations)",
+        publisher: "Swapan Mallick and David Reich (Harvard Medical School), via Harvard Dataverse",
+        url: AADR_HAPLO_PARTS[0],
+        md5_url: None,
+        homepage: "https://doi.org/10.7910/DVN/FFIDCW",
+        licence: "CC0 1.0 (cite the AADR and the original papers)",
+        licence_note: None,
+        approx_download_mb: 14,
+        approx_disk_mb: 5,
+        importer: Importer::AadrHaplogroups,
+        probe: VersionProbe::Dataverse,
+        required: false,
+        build: None,
+        language: None,
+        parts: AADR_HAPLO_PARTS,
+    },
+    crate::kg_haplo::SOURCE,
 ];
 
 /// ClinVar: each build's database is made from its own VCF, the other build's VCF and the
@@ -1365,7 +1377,7 @@ const DENISOVA_PARTS: &[&str] = &[
 ];
 
 pub fn source(id: &str) -> Option<&'static Source> {
-    SOURCES.iter().find(|s| s.id == id)
+    SOURCES.iter().chain(DEV_SOURCES).find(|s| s.id == id)
 }
 
 /// ACMG SF v3.3 genes (84): where a confirmed pathogenic variant is worth acting on.

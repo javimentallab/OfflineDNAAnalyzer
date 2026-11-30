@@ -1,17 +1,18 @@
-//! Haplogroups of the present-day people of 1000 Genomes (`kg_haplogroups`), to show in which
-//! populations of today a haplogroup appears.
+//! Haplogroups of the present-day people of 1000 Genomes (`kg_haplogroups`). The program no
+//! longer uses them (the 1000 Genomes tab of Haplogroups was removed): only the test bench
+//! reads them, as the truth for the mitochondria and the Y of those people
+//! (`catalog::DEV_SOURCES`).
 //!
 //! - Y chromosome: the calls of Poznik et al. 2016 (Nature Genetics 48:593), one per man, with
-//!   the most derived SNP observed. They are placed on the YFull tree by that SNP when the
-//!   Haplogroups section is analysed (`dna-haplo`, module `kg`), so a newer YFull tree
-//!   places them again without downloading anything.
+//!   the most derived SNP observed. They are placed on the YFull tree by that SNP when they are
+//!   read, so a newer YFull tree places them again without downloading anything.
 //! - Mitochondria: the 2,534 full sequences revised by Rodriguez-Flores and Cerezo (2016),
-//!   aligned on the rCRS. Only their differences from the rCRS are kept; the section
+//!   aligned on the rCRS. Only their differences from the rCRS are kept; the test bench
 //!   classifies them with the program's PhyloTree classifier.
 //! - The population of each person: the 1000 Genomes sample list (the same file the PGS
 //!   Catalog base uses). People outside it (relatives left out of phase 3) are dropped.
 
-use crate::catalog::{Importer, Kind, Section, Source, VersionProbe};
+use crate::catalog::{Importer, Kind, Source, VersionProbe};
 use crate::import::{record, remove_downloads, replace_file, ImportError};
 use crate::store::{Installed, Store};
 use flate2::read::MultiGzDecoder;
@@ -33,7 +34,7 @@ pub const PARTS: &[&str] = &[
 pub const SOURCE: Source = Source {
     id: "kg_haplogroups",
     kind: Kind::Populations,
-    used_in: &[Section::Haplogroups],
+    used_in: &[],
     later_in: &[],
     name: "1000 Genomes haplogroups (present-day people)",
     publisher: "International Genome Sample Resource (Poznik et al. 2016; Rodriguez-Flores and Cerezo 2016)",

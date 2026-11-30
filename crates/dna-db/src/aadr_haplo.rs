@@ -1,16 +1,16 @@
-//! The haplogroups of the ancient people of the Allen Ancient DNA Resource (AADR), for the
-//! Haplogroups section: only the annotation file of the 1240K release (`.anno`, 13 MB), the
-//! same file and version as the annotation part of the base `aadr`. Whoever only wants the
-//! ancient people with their own lineage downloads 13 MB instead of the 7 GB of the whole
-//! release, and the two bases do not depend on each other.
+//! The haplogroups of the ancient people of the Allen Ancient DNA Resource (AADR). The program
+//! no longer uses them (the AADR tab of Haplogroups was removed): only the test bench reads
+//! them, as the truth for the Y of ancient men (`catalog::DEV_SOURCES`). Only the annotation
+//! file of the 1240K release (`.anno`, 13 MB), the same file and version as the annotation
+//! part of the base `aadr`; the two bases do not depend on each other.
 //!
 //! AADR gives, for every record of an ancient person, the Y haplogroup called automatically
 //! on the YFull tree 12.03 in "terminal mutation" notation (`R-L151`, `I-V6473`, or a letter
 //! for the top branches: `CT`, `F`), the call made by hand when it differs (often in ISOGG
 //! notation), and the mitochondrial haplogroup in PhyloTree Build 17 names (`K1a`,
 //! `K1a+195` for K1a plus a mutation of its own) with the coverage of the mitochondria.
-//! The names are matched with the trees when the section is analysed, not here: the YFull
-//! tree is updated every month.
+//! The names are matched with the trees when they are read, not here: the YFull tree is
+//! updated every month.
 //!
 //! # Table `person` (one row per AADR record of an ancient person, date > 0)
 //!

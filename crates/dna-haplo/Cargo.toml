@@ -10,8 +10,6 @@ rust-version.workspace = true
 [dependencies]
 dna-core.workspace = true
 dna-db.workspace = true
-# Periods, cultures and the quality of the ancient people (AADR tab).
-dna-ancient.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 rusqlite.workspace = true

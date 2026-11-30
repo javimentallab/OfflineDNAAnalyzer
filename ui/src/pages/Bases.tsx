@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { openUrl, revealItemInDir } from "@tauri-apps/plugin-opener";
 import { Download, ExternalLink, FolderInput, FolderOpen, Link2, Loader2, RefreshCw, Trash2, X } from "lucide-react";
-import { api, isUiError, type BaseView } from "@/lib/api";
+import { api, isUiError, type BaseView, type UnusedBase } from "@/lib/api";
 import { cn, formatBytes, formatNumber } from "@/lib/utils";
 import { hasUpdate, useApp } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Dialog, Progress, Tip } from "@/components/ui";
@@ -115,6 +115,7 @@ export default function BasesPage() {
         </Dialog>
       )}
       {Object.keys(latest).length > 0 && !checkingUpdates && <p className="text-sm text-muted-foreground">{t("bases.checked")}</p>}
+      <UnusedBases />
       <div className="flex flex-wrap gap-1 border-b">
         {["all", ...FOLDERS].map((s) => {
           const on = s === "all" ? selected.length === 0 : selected.includes(s);
@@ -156,6 +157,69 @@ export default function BasesPage() {
         </section>
       ))}
     </div>
+  );
+}
+
+/// Databases installed that the program no longer uses (they left the catalogue): their size
+/// and a button to delete each one, after asking. Nothing is deleted without the user.
+function UnusedBases() {
+  const { t, i18n } = useTranslation();
+  const lng = i18n.language;
+  const [list, setList] = React.useState<UnusedBase[]>([]);
+  const [asking, setAsking] = React.useState<UnusedBase | null>(null);
+  const [error, setError] = React.useState<string | null>(null);
+  const load = React.useCallback(() => {
+    api.listUnusedBases().then(setList, () => setList([]));
+  }, []);
+  React.useEffect(load, [load]);
+  if (!list.length) return null;
+  const name = (u: UnusedBase) => t(`base_name.${u.id}`, { defaultValue: u.id });
+  const remove = async (u: UnusedBase) => {
+    setAsking(null);
+    setError(null);
+    try {
+      await api.removeBase(u.id);
+    } catch (e) {
+      setError(isUiError(e) ? t(`error.${e.code}`, { defaultValue: e.detail }) : String(e));
+    } finally {
+      load();
+    }
+  };
+  return (
+    <section className="space-y-2 rounded-lg border border-dashed p-4">
+      <h2 className="font-semibold">{t("bases.unused_title")}</h2>
+      <p className="text-sm text-muted-foreground">{t("bases.unused_desc")}</p>
+      {list.map((u) => (
+        <div key={u.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <span>
+            {name(u)} <span className="text-muted-foreground">· {formatBytes(u.installed.disk_bytes, lng)}</span>
+          </span>
+          <Button variant="ghost" size="sm" onClick={() => setAsking(u)}>
+            <Trash2 /> {t("bases.remove")}
+          </Button>
+        </div>
+      ))}
+      {error && <p className="text-sm text-destructive">{error}</p>}
+      {asking && (
+        <Dialog
+          open
+          onOpenChange={(o) => !o && setAsking(null)}
+          title={t("bases.unused_confirm_title", { name: name(asking) })}
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setAsking(null)}>
+                {t("vault.cancel")}
+              </Button>
+              <Button variant="destructive" onClick={() => void remove(asking)}>
+                <Trash2 /> {t("bases.remove")}
+              </Button>
+            </>
+          }
+        >
+          <p>{t("bases.unused_confirm_body", { size: formatBytes(asking.installed.disk_bytes, lng), folder: asking.folder })}</p>
+        </Dialog>
+      )}
+    </section>
   );
 }
 

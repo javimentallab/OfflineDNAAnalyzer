@@ -444,7 +444,8 @@ publicado.
 - Y antiguo: el haplogrupo terminal que da la AADR (`R-M417`…, base `aadr_haplogroups`), situado en YFull como el de Poznik. La AADR
   instalada no tiene posiciones mitocondriales: el mt antiguo no se puede medir con genotipos.
 
-El apartado compara tu haplogrupo con los de 1000 Genomes y la AADR, pero no los usa para decidirlo: no hace falta apartar a nadie.
+El apartado no usa esas personas para decidir tu haplogrupo (desde el 30-nov ni siquiera las enseña: se quitaron sus pestañas AADR y
+1000 Genomes; el banco sigue leyendo las dos bases, `kg_haplogroups` y `aadr_haplogroups`, solo como verdad): no hace falta apartar a nadie.
 
 **Posiciones.** Y de 1000 Genomes: las del Y del 23andMe que tiene el VCF del Y de la fase 3 (como `prepare`; mediana de 804
 marcadores del árbol leídos) o todo el VCF (mediana de 36.839). mt: las del chip pasadas a la rCRS (desde el 28-nov por la tarde; 1.875

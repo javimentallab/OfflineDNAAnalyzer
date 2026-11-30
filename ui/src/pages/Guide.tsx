@@ -68,7 +68,6 @@ export const TOPICS = [
   "effect_size",
   "haplogroup",
   "haplogroup_markers",
-  "ancient_haplogroups",
   "ancient_dna",
   "ancient_affinity",
   "three_components",
@@ -79,7 +78,6 @@ export const TOPICS = [
   "phenotype",
   "drug_label",
   "blood_group",
-  "haplogroup_frequency",
   "analysis_changes",
 ] as const;
 

@@ -501,6 +501,21 @@ fn connect_base(st: State<AppState>, id: String, path: String) -> R<()> {
     })
 }
 
+#[derive(Serialize)]
+struct UnusedBase {
+    id: String,
+    installed: dna_db::Installed,
+    folder: String,
+}
+
+/// Databases installed that the program no longer uses (`Store::unused`); `remove_base`
+/// deletes them when the user asks.
+#[tauri::command]
+fn list_unused_bases(st: State<AppState>) -> Vec<UnusedBase> {
+    let store = st.store();
+    store.unused().into_iter().map(|(id, installed)| UnusedBase { folder: store.base_dir(&id).display().to_string(), id, installed }).collect()
+}
+
 #[tauri::command]
 fn remove_base(st: State<AppState>, id: String) -> R<()> {
     if st.jobs.lock().unwrap().contains_key(&id) || st.store().background(&id).is_some_and(|b| b.active()) {
@@ -996,6 +1011,7 @@ pub fn run() {
             install_base,
             cancel_base,
             remove_base,
+            list_unused_bases,
             set_base_folder,
             connect_base,
             analyse_health,
