@@ -3,8 +3,8 @@
 // articles, how common it was in each world region and period in the ancient genomes of the
 // AADR, and how common it is today (1000 Genomes, HGDP, SGDP).
 // Everything is shown for the whole world, or for a reference region the user picks with the
-// selector just below the globe (your Ancestry region is marked there, never chosen on its
-// own): the report holds every region, so changing it does not analyse again. The page
+// selector just below the globe, next to the variant (your Ancestry region is marked there,
+// never chosen on its own): the report holds every region, so changing it does not analyse again. The page
 // follows the common skeleton (one tab per database, inside it Fiable / Con dudas / Poco
 // fiable) and adds a globe above the tabs.
 import * as React from "react";
@@ -16,7 +16,8 @@ import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { capitaliseLocale, formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { TipSelectField, type TipOption } from "@/components/TipSelect";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard, levelKey } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase, LevelTabs, ReliabilityTabs } from "@/components/Section";
 import { PrintLevels, printSection, printSub } from "@/components/PrintRows";
@@ -243,14 +244,18 @@ export default function HistoryPage() {
           <p className="print-only text-sm font-medium">{t("history.print_region", { region: regionName(region, t) })}</p>
           <SearchBox value={query} onChange={setQuery} placeholder={t("history.search")} />
           <FollowBanner gene={followed} onStop={() => setFollowed(null)} />
-          {!printing && (
-            <div ref={globeRef} className="no-print">
-              <HistoryGlobe report={history} region={region} variantId={globeVariant ?? withAadr[0]?.id ?? all.find((v) => v.aadr?.found)?.id ?? null} onVariant={setGlobeVariant} />
-            </div>
-          )}
-          {/* The reference region, chosen just below the globe: the whole world unless you pick one. */}
-          <div className="no-print">
-            <RegionSelect region={region} auto={auto} onChange={setRegion} />
+          {/* The reference region is chosen just below the globe, with the variant: the whole
+              world unless you pick one. */}
+          <div ref={globeRef} className="no-print">
+            {printing ? null : (
+              <HistoryGlobe
+                report={history}
+                region={region}
+                regionPicker={<RegionSelect region={region} auto={auto} onChange={setRegion} />}
+                variantId={globeVariant ?? withAadr[0]?.id ?? all.find((v) => v.aadr?.found)?.id ?? null}
+                onVariant={setGlobeVariant}
+              />
+            )}
           </div>
           <FollowContext.Provider value={followApi}>
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
@@ -267,7 +272,6 @@ export default function HistoryPage() {
               </TabsList>
 
               <TabsContent value="aadr" className="space-y-3">
-                <FirstRule variants={withAadr} region={region} />
                 <LevelTabs
                   levels={withAadr.map((v) => aadrReliability(v, region))}
                   followed={!!followed}
@@ -388,7 +392,7 @@ function FirstLines({ s, world, region }: { s: HistoryRegionSummary | null; worl
     if (first) lines.push(t("history.first_confirmed_line", { region: name, id: first.id, group: first.group, year: y(first), window, n: formatNumber(s?.first_carriers ?? 0, lng), carriers: formatNumber(s?.carriers ?? 0, lng) }));
     else if (oldest) lines.push(t("history.first_unconfirmed_line", { count: s?.carriers ?? 1, region: name, id: oldest.id, group: oldest.group, year: y(oldest), window }));
     if (first && oldest && oldest.id !== first.id) lines.push(t("history.first_isolated_line", { id: oldest.id, group: oldest.group, year: y(oldest), window }));
-    // The criterion itself is said once, above the cards (`FirstRule`).
+    // The criterion itself is on hover over the column (`firstRuleText`), and once on paper.
   }
   if (region !== WORLD && wFirst && wFirst.id !== first?.id) {
     lines.push(t(rule ? "history.first_any_confirmed_line" : "history.first_any_line", { id: wFirst.id, group: wFirst.group, year: y(wFirst) }));
@@ -404,13 +408,15 @@ function FirstLines({ s, world, region }: { s: HistoryRegionSummary | null; worl
   );
 }
 
-/// The criterion of "first genome with the allele", once above the AADR cards (it was repeated
-/// in every card). Only for reports that apply it.
+/// The criterion of "first genome with the allele": on screen, on hover over its column in each
+/// AADR card; on paper, once above the cards. Only for reports that apply it.
+function firstRuleText(t: TFunction, lng: string): string {
+  return t("history.first_rule", { snps: formatNumber(FIRST_MIN_SNPS, lng), window: formatNumber(FIRST_WINDOW_YEARS, lng) });
+}
 function FirstRule({ variants, region }: { variants: HistoryVariant[]; region: string }) {
   const { t, i18n } = useTranslation();
-  const lng = i18n.language;
   if (!variants.some((v) => firstOf(summaryOf(v, region)).rule)) return null;
-  return <p className="text-sm text-muted-foreground">{t("history.first_rule", { snps: formatNumber(FIRST_MIN_SNPS, lng), window: formatNumber(FIRST_WINDOW_YEARS, lng) })}</p>;
+  return <p className="text-sm text-muted-foreground">{firstRuleText(t, i18n.language)}</p>;
 }
 
 function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: HistoryReport; region: string; onGlobe: (id: string) => void }) {
@@ -452,6 +458,7 @@ function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: H
           variant: variantText(v, lng),
           scoreLabel: t("history.col_first", { region: name }),
           score: first ? `${first.group} · ${yearLabel(first.year, t, lng)}` : rule && s?.first ? t("history.no_confirmed") : t("history.no_carrier"),
+          scoreTip: rule ? firstRuleText(t, lng) : undefined,
         },
       ]}
       details={
@@ -602,13 +609,17 @@ function FrequencyChart({ v, report, region }: { v: HistoryVariant; report: Hist
     },
     [v, epochs, report.regions, region, inPrint, lng, t],
   );
+  // The same text on screen and on paper: without «click» or «hover» (asked by the author, 25-nov).
+  const legend = t(`history.chart_legend${region === WORLD ? "_world" : ""}_print`, { region: regionName(region, t) });
   return (
     <figure className="print-whole space-y-1">
-      <figcaption className="text-xs font-medium">{t("history.chart_title", { allele: v.allele })}</figcaption>
+      {/* What the lines mean: on screen on the «i» of the title, on paper in full under the chart. */}
+      <figcaption className="flex items-center gap-1.5 text-xs font-medium">
+        {t("history.chart_title", { allele: v.allele })}
+        {!inPrint && <InfoTip text={legend} />}
+      </figcaption>
       <EChart build={build} height={320} label={t("history.chart_title", { allele: v.allele })} className="max-w-3xl" />
-      <p className="text-xs text-muted-foreground">
-        {t(`history.chart_legend${region === WORLD ? "_world" : ""}${inPrint ? "_print" : ""}`, { region: regionName(region, t) })}
-      </p>
+      {inPrint && <p className="text-xs text-muted-foreground">{legend}</p>}
     </figure>
   );
 }
@@ -922,7 +933,20 @@ function GeneLocCard({ g, report }: { g: HistoryReport["genes"][number]; report:
 /// The globe: the chosen allele in every place of the world with ancient genomes in the chosen
 /// period, and the arrows of the peoples who brought it to the reference region according to the
 /// articles (to every region with an article, for the whole world). It flies to the region.
-function HistoryGlobe({ report, region, variantId, onVariant }: { report: HistoryReport; region: RegionChoice; variantId: string | null; onVariant: (id: string) => void }) {
+/// Under it, the selectors: the variant, the reference region (`regionPicker`) and the period.
+function HistoryGlobe({
+  report,
+  region,
+  regionPicker,
+  variantId,
+  onVariant,
+}: {
+  report: HistoryReport;
+  region: RegionChoice;
+  regionPicker: React.ReactNode;
+  variantId: string | null;
+  onVariant: (id: string) => void;
+}) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const variants = report.variants.filter((v) => v.aadr?.found);
@@ -985,31 +1009,40 @@ function HistoryGlobe({ report, region, variantId, onVariant }: { report: Histor
     const r = worldRegion(region);
     return r ? [r.lon, r.lat] : WORLD_VIEW;
   }, [region]);
-  if (!v) return null;
+  // Without a variant with ancient genomes there is no globe; the region is still chosen here.
+  if (!v) return <>{regionPicker}</>;
   const e = epochs.find((x) => x.id === ep);
   const cell = (v.aadr?.cells ?? []).find((c) => c.region === region && c.epoch === ep);
+  // Each variant explains itself on hover: its gene and rsID, and what it does.
+  const variantOptions: TipOption[] = variants.map((x) => ({
+    value: x.id,
+    label: `${x.title} · ${t("history.allele_short", { allele: x.allele })}`,
+    tip: (
+      <span className="block space-y-1">
+        <span className="block font-medium">
+          {x.gene} · rs{x.rsid}
+        </span>
+        {x.trait && <span className="block">{x.trait}</span>}
+      </span>
+    ),
+  }));
   return (
     <Card>
-      <CardHeader className="pb-2">
-        <CardDescription>{t("history.globe_intro")}</CardDescription>
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <select
-            className="h-9 rounded-md border bg-background px-2 text-sm"
+      <CardContent className="space-y-3 pt-5">
+        <Globe points={points} arcs={arcs} selectedId={selected} onSelect={setSelected} height={440} center={centre} />
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <TipSelectField
+            label={t("history.variant_label")}
             value={v.id}
-            onChange={(ev) => {
-              onVariant(ev.target.value);
+            options={variantOptions}
+            onChange={(id) => {
+              onVariant(id);
               setSelected(null);
             }}
-            aria-label={t("history.globe_variant")}
-          >
-            {variants.map((x) => (
-              <option key={x.id} value={x.id}>
-                {x.title} · {t("history.allele_short", { allele: x.allele })}
-              </option>
-            ))}
-          </select>
+          />
+          {regionPicker}
         </div>
-        <div className="flex flex-wrap items-center gap-1 pt-1" role="group" aria-label={t("history.globe_epoch")}>
+        <div className="flex flex-wrap items-center gap-1" role="group" aria-label={t("history.globe_epoch")}>
           <span className="mr-1 text-xs text-muted-foreground">{t("history.axis_years_ago")}:</span>
           {epochs.map((x) => (
             <button
@@ -1028,9 +1061,6 @@ function HistoryGlobe({ report, region, variantId, onVariant }: { report: Histor
             </button>
           ))}
         </div>
-      </CardHeader>
-      <CardContent className="space-y-2">
-        <Globe points={points} arcs={arcs} selectedId={selected} onSelect={setSelected} height={440} center={centre} />
         <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
           <span>{t("history.globe_scale")}</span>
           <span className="inline-flex items-center gap-1">
@@ -1043,6 +1073,8 @@ function HistoryGlobe({ report, region, variantId, onVariant }: { report: Histor
               <span className="inline-block h-0.5 w-5" style={{ background: a.color }} /> {a.label}
             </span>
           ))}
+          {/* What the circles are, on hover (the globe is not printed). */}
+          <InfoTip text={t("history.globe_intro")} />
         </div>
         {e && (
           <p className="text-xs">
