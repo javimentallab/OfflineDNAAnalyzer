@@ -105,7 +105,7 @@ export function FdaCoverage({ fda }: { fda: FdaResult | undefined }) {
         </p>
       )}
       {fda.unreadable.length > 0 && <p>{t("drugs.fda_unreadable", { genes: fda.unreadable.join(", ") })}</p>}
-      {fda.not_read.length > 0 && <p>{t("drugs.fda_not_read", { genes: fda.not_read.join(", ") })}</p>}
+      {(fda.not_read ?? []).length > 0 && <p>{t("drugs.fda_not_read", { genes: (fda.not_read ?? []).join(", ") })}</p>}
     </>
   );
 }

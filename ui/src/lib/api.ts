@@ -576,7 +576,8 @@ export interface DrugsReport {
   cpic: { calls: GeneCall[]; recommendations: DrugRecommendation[] };
   cpic_installed: boolean;
   clinpgx: { installed: boolean; findings: ClinPgxFinding[]; total: number };
-  dpwg: { installed: boolean; findings: DpwgFinding[]; no_change: string[]; unreadable: string[]; not_read: string[] };
+  /** `not_read`: absent in reports saved before 28-nov. */
+  dpwg: { installed: boolean; findings: DpwgFinding[]; no_change: string[]; unreadable: string[]; not_read?: string[] };
   /** Missing in reports saved before the FDA table was added. */
   fda?: FdaResult;
   /** Missing for a chip, a VCF and reports saved before CYP2D6 and HLA were read from the reads. */
@@ -611,7 +612,8 @@ export interface FdaResult {
   total: number;
   no_change: string[];
   unreadable: string[];
-  not_read: string[];
+  /** Absent in reports saved before 28-nov. */
+  not_read?: string[];
   url: string;
 }
 
