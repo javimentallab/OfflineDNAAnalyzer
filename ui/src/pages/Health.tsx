@@ -24,7 +24,7 @@ import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_GROUPS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, ReliabilityTabs, usePrinting, useLevelTab, useSectionRun, BaseUsedLine, OptionalMissing, LevelTabs, NeedBase } from "@/components/Section";
 import { ActionabilityTab, GeneBasesPrint, GenccTab, actionGenes, genccGenes } from "@/components/HealthGeneBases";
-import { DiseaseInfoPrint, HpoTab, MedlineTab, hpoShown, medlineShown } from "@/components/DiseaseInfo";
+import { DiseaseInfoPrint, HpoCoverage, HpoTab, MedlineTab, hpoShown, medlineShown } from "@/components/DiseaseInfo";
 import { RepeatsPrint, RepeatsTab, repeatsShown } from "@/components/RepeatsTab";
 import { useRepeats } from "@/lib/repeats";
 
@@ -155,7 +155,7 @@ export default function HealthPage() {
       if (tab === "gencc") return !!all.gencc?.genes.some((x) => x.symbol === g);
       if (tab === "actionability") return !!all.actionability?.genes.some((x) => x.symbol === g);
       if (tab === "medlineplus") return (all.medlineplus ?? []).some((x) => x.symbol === g);
-      if (tab === "hpo") return (all.hpo?.genes ?? []).some((x) => x.symbol === g);
+      if (tab === "hpo") return hpoShown(all, g, "").length > 0;
       if (tab === "archaic") return archaicShown(all, g, "").length > 0;
       if (tab === "repeats") return repeatsShown(repeats.report, repeats.shown, g, "").length > 0;
       return genesFor(tab as GeneTab, all.genes).some((x) => x.symbol === g);
@@ -429,6 +429,7 @@ export default function HealthPage() {
                 </p>
               )}
               <ArchaicCoverage a={health.archaic} />
+              <HpoCoverage health={health} />
             </CardContent>
           </Fold>
 

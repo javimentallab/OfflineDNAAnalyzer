@@ -1,0 +1,70 @@
+import { describe, expect, it } from "vitest";
+import type { Finding, HealthReport, HpoAnnotation, HpoDisease, Reliability } from "./api";
+import { byFrequency, frequencyOf, hpoNamed } from "./hpo";
+
+const name = (en: string, ids: string[] = []) => ({ en, local: null, origin: null, orpha_code: null, ids });
+
+function finding(gene: string, condition: ReturnType<typeof name>, reliability: Reliability, extra: Partial<Finding> = {}): Finding {
+  return { genes: [gene], conditions: [condition], reliability, imputed: null, ...extra } as Finding;
+}
+
+function sign(term: string, frequency: string | null = null, negated = false): HpoAnnotation {
+  return { term, evidence: "PCS", reliability: "good", negated, frequency, onset: null, sex: null };
+}
+
+function disease(id: string, en: string, in_results: boolean): HpoDisease {
+  return { id, name: name(en), in_results, annotations: [sign("HP:1")] };
+}
+
+function report(findings: Finding[], genes: { symbol: string; diseases: HpoDisease[]; more?: number }[]): HealthReport {
+  return { findings, hpo: { release: null, translation: null, terms: {}, genes: genes.map((g) => ({ more: 0, ...g })) } } as unknown as HealthReport;
+}
+
+describe("hpoNamed", () => {
+  it("keeps only the diseases a ClinVar result of the gene names, by code or by name", () => {
+    const r = report(
+      [finding("CFTR", name("Cystic fibrosis", ["OMIM:219700"]), "good"), finding("GJB2", name("Deafness, autosomal recessive 1A"), "fair")],
+      [
+        { symbol: "CFTR", diseases: [disease("OMIM:219700", "Cystic fibrosis", true), disease("ORPHA:1", "Something else", false)] },
+        { symbol: "GJB2", diseases: [disease("OMIM:220290", "DEAFNESS, AUTOSOMAL RECESSIVE 1A", false)] },
+        // Named only by a prediction or by ClinGen: no ClinVar result, out.
+        { symbol: "BRCA1", diseases: [disease("OMIM:604370", "Breast-ovarian cancer, familial, 1", true)], more: 3 },
+      ],
+    );
+    const { genes, hidden } = hpoNamed(r);
+    expect(genes.map((g) => [g.symbol, g.diseases.map((d) => [d.id, d.level])])).toEqual([
+      ["CFTR", [["OMIM:219700", "good"]]],
+      ["GJB2", [["OMIM:220290", "fair"]]],
+    ]);
+    expect(hidden).toBe(5);
+  });
+
+  it("takes the best level of the results, says ClinVar's when the reading lowered it, and marks the deduced", () => {
+    const c = name("Cystic fibrosis", ["Orphanet:586"]);
+    const r = report(
+      [finding("CFTR", c, "poor", { source_level: "good", imputed: 0.95 }), finding("CFTR", c, "poor", { imputed: 0.92 })],
+      [{ symbol: "CFTR", diseases: [disease("ORPHA:586", "Cystic fibrosis", true)] }],
+    );
+    const d = hpoNamed(r).genes[0].diseases[0];
+    expect([d.level, d.source, d.deduced]).toEqual(["poor", "good", true]);
+  });
+
+  it("does not take a result of another gene", () => {
+    const r = report([finding("BRCA2", name("Fanconi anemia"), "good")], [{ symbol: "FANCA", diseases: [disease("OMIM:227650", "Fanconi anemia", true)] }]);
+    expect(hpoNamed(r).genes).toEqual([]);
+  });
+});
+
+describe("byFrequency", () => {
+  it("reads HPO's terms, counts and percentages", () => {
+    expect(frequencyOf(sign("HP:1", "HP:0040281"))).toBe(0.9);
+    expect(frequencyOf(sign("HP:1", "3/4"))).toBe(0.75);
+    expect(frequencyOf(sign("HP:1", "12.5%"))).toBe(0.125);
+    expect(frequencyOf(sign("HP:1"))).toBeNull();
+  });
+
+  it("puts the most frequent first, those without frequency after in their order, and the absent last", () => {
+    const list = [sign("a"), sign("b", "HP:0040283"), sign("c", null, true), sign("d"), sign("e", "HP:0040280"), sign("f", "HP:0040285"), sign("g", "1/2")];
+    expect(byFrequency(list).map((a) => a.term)).toEqual(["e", "g", "b", "a", "d", "c", "f"]);
+  });
+});

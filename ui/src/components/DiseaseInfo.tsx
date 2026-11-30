@@ -4,8 +4,9 @@
 // reliability level.
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import type { HealthReport, HpoAnnotation, HpoGene, HpoReport, MedlineCondition, MedlineGene, MedlineText, Reliability } from "@/lib/api";
+import type { HealthReport, HpoAnnotation, HpoReport, MedlineCondition, MedlineGene, MedlineText, Reliability } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
+import { HPO_SIGNS_SHOWN, byFrequency, hpoNamed, type HpoNamed, type HpoNamedGene } from "@/lib/hpo";
 import { useApp } from "@/state";
 import { Badge, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
@@ -36,15 +37,14 @@ export function medlineAt(list: MedlineGene[], r: LevelKey): MedlineGene[] {
 
 /// A gene of the HPO tab; `also`: other genes with exactly the same diseases and signs at this
 /// level, shown in the same card (UGT1A6, UGT1A7, UGT1A8 and UGT1A9 share Gilbert syndrome).
-export type HpoEntry = HpoGene & { also?: string[] };
+export type HpoEntry = HpoNamedGene & { also?: string[] };
 
-export function hpoAt(list: HpoGene[], r: Reliability): HpoEntry[] {
+/// Genes with a disease at this level: the level of your ClinVar result that names it.
+export function hpoAt(list: HpoNamedGene[], r: Reliability): HpoEntry[] {
   const out: HpoEntry[] = [];
   const bySignature = new Map<string, HpoEntry>();
   for (const g of list) {
-    const at = g.diseases
-      .map((d) => ({ id: d.id, mine: d.in_results, terms: d.annotations.filter((a) => a.reliability === r).map((a) => a.term) }))
-      .filter((x) => x.terms.length > 0);
+    const at = g.diseases.filter((d) => d.level === r).map((d) => ({ id: d.id, terms: d.annotations.map((a) => a.term) }));
     if (at.length === 0) continue;
     const signature = JSON.stringify(at);
     const same = bySignature.get(signature);
@@ -57,6 +57,14 @@ export function hpoAt(list: HpoGene[], r: Reliability): HpoEntry[] {
     out.push(entry);
   }
   return out;
+}
+
+/// The genes of the HPO tab, computed once per report.
+const namedCache = new WeakMap<HealthReport, ReturnType<typeof hpoNamed>>();
+function named(health: HealthReport): ReturnType<typeof hpoNamed> {
+  let n = namedCache.get(health);
+  if (!n) namedCache.set(health, (n = hpoNamed(health)));
+  return n;
 }
 
 /// The paragraphs of a MedlinePlus text: the first one, and the rest on demand (all of them
@@ -226,71 +234,104 @@ function AnnotationLine({ a, r }: { a: HpoAnnotation; r: HpoReport }) {
   );
 }
 
+/// One disease of a card: the most frequent signs, and all of them on demand (and on paper),
+/// grouped by body system.
+function HpoDiseaseBlock({ d, r }: { d: HpoNamed; r: HpoReport }) {
+  const { t, i18n } = useTranslation();
+  const printing = usePrinting();
+  const [all, setAll] = React.useState(false);
+  const lang = i18n.language.split("-")[0];
+  const sorted = byFrequency(d.annotations);
+  const shown = all || printing ? sorted : sorted.slice(0, HPO_SIGNS_SHOWN);
+  const groups = new Map<string, HpoAnnotation[]>();
+  for (const a of shown) {
+    const s = r.terms[a.term]?.system ?? "";
+    groups.set(s, [...(groups.get(s) ?? []), a]);
+  }
+  // The system of the most frequent sign first; those with no system at the end.
+  const systems = [...groups.keys()].sort((a, b) => Number(a === "") - Number(b === ""));
+  const name = conditionLabel(d.name, t);
+  return (
+    <div className="space-y-1.5 border-l-2 pl-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="font-medium">{name.text}</span>
+        {name.kind === "english" && lang !== "en" && <span className="text-xs text-muted-foreground">({t("condition.english")})</span>}
+        {name.kind === "automatic" && <span className="text-xs text-muted-foreground">({t("condition.automatic")})</span>}
+        <span className="font-mono text-xs text-muted-foreground">{d.id}</span>
+        <Tip text={baseTip(t, d.id.split(":")[0])} cursor={false}>
+          <span>
+            <LinkButton url={diseaseUrl(d.id)} label={d.id.split(":")[0]} />
+          </span>
+        </Tip>
+      </div>
+      {systems.map((s) => (
+        <div key={s}>
+          <p className="text-xs font-medium text-muted-foreground">{s ? <Term id={s} r={r} /> : t("hpo.other_system")}</p>
+          <ul className="list-disc space-y-0.5 pl-5">
+            {groups.get(s)!.map((a, i) => (
+              <AnnotationLine key={`${a.term}-${i}`} a={a} r={r} />
+            ))}
+          </ul>
+        </div>
+      ))}
+      {sorted.length > HPO_SIGNS_SHOWN && !printing && (
+        <button className="no-print text-xs text-primary hover:underline" onClick={() => setAll(!all)}>
+          {all ? t("health.less") : t("hpo.see_all", { n: sorted.length })}
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function HpoCard({ g, level, r }: { g: HpoEntry; level: Reliability; r: HpoReport }) {
   const { t, i18n } = useTranslation();
-  // Only what HPO says, only at this level.
-  const diseases = g.diseases.map((d) => ({ d, list: d.annotations.filter((a) => a.reliability === level) })).filter((x) => x.list.length > 0);
-  const total = diseases.reduce((n, x) => n + x.list.length, 0);
+  // Only the diseases your ClinVar results name at this level.
+  const diseases = g.diseases.filter((d) => d.level === level);
+  const total = diseases.reduce((n, d) => n + d.annotations.length, 0);
   const lang = i18n.language.split("-")[0];
-  const untranslated = lang !== "en" && diseases.some((x) => x.list.some((a) => !r.terms[a.term]?.en));
+  const untranslated = lang !== "en" && diseases.some((d) => d.annotations.some((a) => !r.terms[a.term]?.en));
   const genes = [g.symbol, ...(g.also ?? [])];
-  const lowered = diseases.flatMap((x) => x.list).find((a) => a.source_level)?.source_level;
+  const lowered = diseases.find((d) => d.source)?.source;
   return (
     <ResultCard
       title={genes.join(" · ")}
       genes={genes}
       mono
       lowered={{ from: lowered, to: level }}
-      badges={<ReliabilityBadge r={level} />}
+      badges={
+        <>
+          <ReliabilityBadge r={level} />
+          {diseases.some((d) => d.deduced) && (
+            <Badge variant="poor" tip={t("tip.deduced")}>
+              {t("health.deduced")}
+            </Badge>
+          )}
+        </>
+      }
       // OMIM and Orphanet often name the same disease: once each in the subtitle.
-      subtitle={[...new Set(diseases.map((x) => conditionLabel(x.d.name, t).text))].join(" · ")}
+      subtitle={[...new Set(diseases.map((d) => conditionLabel(d.name, t).text))].join(" · ")}
       headline={t("hpo.headline", { count: total })}
       rows={[]}
       details={
         <>
-          {diseases.map(({ d, list }) => {
-            // Grouped by body system, in the order of their names.
-            const groups = new Map<string, HpoAnnotation[]>();
-            for (const a of list) {
-              const s = r.terms[a.term]?.system ?? "";
-              groups.set(s, [...(groups.get(s) ?? []), a]);
-            }
-            const systems = [...groups.keys()].sort((a, b) => (a === "" ? 1 : b === "" ? -1 : (r.terms[a]?.name ?? a).localeCompare(r.terms[b]?.name ?? b)));
-            const name = conditionLabel(d.name, t);
-            return (
-              <div key={d.id} className="space-y-1.5 border-l-2 pl-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-medium">{name.text}</span>
-                  {name.kind === "english" && lang !== "en" && <span className="text-xs text-muted-foreground">({t("condition.english")})</span>}
-                  {name.kind === "automatic" && <span className="text-xs text-muted-foreground">({t("condition.automatic")})</span>}
-                  <span className="font-mono text-xs text-muted-foreground">{d.id}</span>
-                  {!d.in_results && <Badge variant="outline">{t("hpo.gene_disease")}</Badge>}
-                  <Tip text={baseTip(t, d.id.split(":")[0])} cursor={false}>
-                    <span>
-                      <LinkButton url={diseaseUrl(d.id)} label={d.id.split(":")[0]} />
-                    </span>
-                  </Tip>
-                </div>
-                {systems.map((s) => (
-                  <div key={s}>
-                    <p className="text-xs font-medium text-muted-foreground">{s ? <Term id={s} r={r} /> : t("hpo.other_system")}</p>
-                    <ul className="list-disc space-y-0.5 pl-5">
-                      {groups.get(s)!.map((a, i) => (
-                        <AnnotationLine key={`${a.term}-${i}`} a={a} r={r} />
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            );
-          })}
-          {g.more > 0 && <p className="text-xs text-muted-foreground">{t("hpo.more", { count: g.more })}</p>}
+          {diseases.map((d) => (
+            <HpoDiseaseBlock key={d.id} d={d} r={r} />
+          ))}
           {untranslated && <p className="text-xs text-muted-foreground">{t("hpo.english_names")}</p>}
           <AlsoIn genes={[g.symbol]} current="hpo" />
         </>
       }
     />
   );
+}
+
+/// The line of the coverage fold: the diseases of your genes that HPO describes and no ClinVar
+/// result of yours names, left out of the tab.
+export function HpoCoverage({ health }: { health: HealthReport }) {
+  const { t } = useTranslation();
+  if (!health.hpo) return null;
+  const { hidden } = named(health);
+  return hidden > 0 ? <p className="text-muted-foreground">{t("hpo.not_named", { count: hidden })}</p> : null;
 }
 
 /// The intro of each level, the same for both databases.
@@ -351,8 +392,8 @@ export function medlineShown(health: HealthReport, followed: string | null, q: s
   return visible(health.medlineplus ?? [], followed, q);
 }
 
-export function hpoShown(health: HealthReport, followed: string | null, q: string): HpoGene[] {
-  return visible(health.hpo?.genes ?? [], followed, q);
+export function hpoShown(health: HealthReport, followed: string | null, q: string): HpoNamedGene[] {
+  return visible(named(health).genes, followed, q);
 }
 
 export function MedlineTab({ health, followed, q }: { health: HealthReport; followed: string | null; q: string }) {
@@ -396,7 +437,7 @@ export function HpoTab({ health, followed, q }: { health: HealthReport; followed
             </div>
           )}
           <LevelTabs
-            // Every HPO sign has its evidence code, so nothing here is unrated.
+            // Every disease shown is named by a ClinVar result, so nothing here is unrated.
             items={(lv) => (lv === "none" ? [] : hpoAt(list, lv))}
             followed={followed}
             intro={(lv) => t(`tip.rel.hpo.${lv}`, { defaultValue: "" })}
@@ -417,6 +458,7 @@ export function DiseaseInfoPrint({
   const { t } = useTranslation();
   const med = health.medlineplus;
   const hpo = health.hpo;
+  const hpoGenes = named(health).genes;
   return (
     <>
       {printSection(
@@ -461,7 +503,7 @@ export function DiseaseInfoPrint({
             <React.Fragment key={r}>
               {printSub(
                 t(`reliability.${r}`),
-                hpoAt(hpo.genes, r).length,
+                hpoAt(hpoGenes, r).length,
                 r === "poor" ? (
                   // Unreliable: one line each (chosen by the user, 25-nov); the full card is on screen.
                   <>
@@ -469,9 +511,9 @@ export function DiseaseInfoPrint({
                     <PrintRows
                       all
                       headers={[t("print.col_gene"), t("print.col_disease"), t("print.col_signs")]}
-                      rows={hpoAt(hpo.genes, r).map((g) => {
-                        const ds = g.diseases.filter((d) => d.annotations.some((a) => a.reliability === r));
-                        const signs = ds.reduce((n, d) => n + d.annotations.filter((a) => a.reliability === r).length, 0);
+                      rows={hpoAt(hpoGenes, r).map((g) => {
+                        const ds = g.diseases.filter((d) => d.level === r);
+                        const signs = ds.reduce((n, d) => n + d.annotations.length, 0);
                         return [
                           [g.symbol, ...(g.also ?? [])].join(", "),
                           <>
@@ -488,7 +530,7 @@ export function DiseaseInfoPrint({
                     />
                   </>
                 ) : (
-                  hpoAt(hpo.genes, r).map((g) => <HpoCard key={g.symbol} g={g} level={r} r={hpo} />)
+                  hpoAt(hpoGenes, r).map((g) => <HpoCard key={g.symbol} g={g} level={r} r={hpo} />)
                 ),
               )}
             </React.Fragment>
