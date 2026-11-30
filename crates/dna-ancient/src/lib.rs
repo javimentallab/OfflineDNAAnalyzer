@@ -761,9 +761,16 @@ pub fn analyse_excluding(g: &Genome, store: &Store, exclude: Option<&str>, cance
     let calls = Calls::new(g, &aadr, store).ok_or(AncientError::NoLiftover)?;
     let counted = count(&aadr, &calls, exclude, cancelled)?;
     let models = fit_models(&aadr, &calls, &counted);
-    let mut peoples = fit_peoples(&aadr, &calls, &counted, cancelled);
-    let world = fit_world(&aadr, &calls, &counted, cancelled);
-    peoples.by_period = fit_by_era(&aadr, &calls, &counted, cancelled);
+    // The peoples, the world model and the eras only read what was counted: at once, each on
+    // its own threads (each one on few threads: one after the other they left most cores idle).
+    // Every fit is the same as one after the other.
+    let (mut peoples, world, by_period) = std::thread::scope(|s| {
+        let world = s.spawn(|| fit_world(&aadr, &calls, &counted, cancelled));
+        let eras = s.spawn(|| fit_by_era(&aadr, &calls, &counted, cancelled));
+        let peoples = fit_peoples(&aadr, &calls, &counted, cancelled);
+        (peoples, world.join().expect("world model"), eras.join().expect("peoples by era"))
+    });
+    peoples.by_period = by_period;
     drop(counted);
     if cancelled() {
         return Err(AncientError::Cancelled);

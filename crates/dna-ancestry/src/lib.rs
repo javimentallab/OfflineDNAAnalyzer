@@ -794,7 +794,7 @@ pub fn analyse_cancellable(g: &Genome, store: &Store, _lang: &str, kept: Deduced
     let fill = assumed.as_ref();
     let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4).clamp(1, 8);
     let opts = ho::Options { cancel: cancel.clone(), reference: fill, ..Default::default() };
-    type Job<'a> = &'a dyn Fn() -> Result<Option<RefReport>, AncestryError>;
+    type Job<'a> = &'a (dyn Fn() -> Result<Option<RefReport>, AncestryError> + Sync);
     let jobs: [Job; 5] = [
         &|| analyse_kg(store, &user, kept, fill, threads, cancel),
         &|| analyse_ref(store, "hgdp", "hgdp", refs::HGDP, &user, kept, fill, threads, cancel),
@@ -802,16 +802,28 @@ pub fn analyse_cancellable(g: &Genome, store: &Store, _lang: &str, kept: Deduced
         &|| ho::analyse(store, &user, kept, threads, &opts),
         &|| ebc::analyse(store, &user, kept, threads, &opts),
     ];
+    // 1000 Genomes (the longest: its mixed people) on its own thread while the others go one
+    // after the other: each reference is analysed alone and gives the same as before, but the
+    // cores its few-threaded steps left idle are used. Results in the order of `jobs`.
+    let results: Vec<Result<Option<RefReport>, AncestryError>> = std::thread::scope(|s| {
+        let first = s.spawn(|| jobs[0]());
+        let mut rest = Vec::new();
+        for job in &jobs[1..] {
+            if cancel.is_set() {
+                break;
+            }
+            rest.push(job());
+        }
+        let mut all = vec![first.join().expect("1000 Genomes thread")];
+        all.extend(rest);
+        all
+    });
+    // What a reference gives once asked to stop (even an error) is the stop.
+    if cancel.is_set() || results.len() < jobs.len() {
+        return Err(AncestryError::Cancelled);
+    }
     let mut references = Vec::new();
-    for job in jobs {
-        if cancel.is_set() {
-            return Err(AncestryError::Cancelled);
-        }
-        let r = job();
-        // What a reference gives once asked to stop (even an error) is the stop.
-        if cancel.is_set() {
-            return Err(AncestryError::Cancelled);
-        }
+    for r in results {
         if let Some(r) = r? {
             references.push(r);
         }
