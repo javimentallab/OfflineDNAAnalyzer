@@ -13,7 +13,7 @@ export function formatBytes(n: number, locale: string): string {
     v /= 1000;
     i++;
   }
-  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: i ? 1 : 0 }).format(v)} ${units[i]}`;
+  return `${numberFormat(locale, { maximumFractionDigits: i ? 1 : 0 }).format(v)} ${units[i]}`;
 }
 
 /// The text with a capital letter (a medicine name, a sentence made of parts).
@@ -41,10 +41,24 @@ export function formatPValue(p: number, locale: string): string {
   return `p = ${new Intl.NumberFormat(locale, { maximumSignificantDigits: 2 }).format(p)}`;
 }
 
+/// One number format per language and options, made once: creating an Intl.NumberFormat costs
+/// far more than using it, and a page with a few hundred numbers spent a good part of its time
+/// opening making them.
+const numberFormats = new Map<string, Intl.NumberFormat>();
+export function numberFormat(locale: string, options?: Intl.NumberFormatOptions): Intl.NumberFormat {
+  const key = `${locale}|${options ? JSON.stringify(options) : ""}`;
+  let f = numberFormats.get(key);
+  if (!f) {
+    f = new Intl.NumberFormat(locale, options);
+    numberFormats.set(key, f);
+  }
+  return f;
+}
+
 export function formatNumber(n: number, locale: string): string {
-  return new Intl.NumberFormat(locale).format(n);
+  return numberFormat(locale).format(n);
 }
 
 export function formatPercent(x: number, locale: string, digits = 1): string {
-  return new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: digits }).format(x);
+  return numberFormat(locale, { style: "percent", maximumFractionDigits: digits }).format(x);
 }
