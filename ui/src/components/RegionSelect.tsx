@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useApp } from "@/state";
 import { regionFromAncestry, WORLD_REGIONS, type ReferenceRegion } from "@/lib/worldRegions";
 import { formatPercent } from "@/lib/utils";
-import { TipSelect, type TipOption } from "@/components/TipSelect";
+import { TipSelectField, type TipOption } from "@/components/TipSelect";
 
 export type RegionChoice = (typeof WORLD_REGIONS)[number]["id"] | "world";
 
@@ -33,7 +33,6 @@ export function useReferenceRegion(): { region: RegionChoice; auto: ReferenceReg
 
 export function RegionSelect({ region, auto, onChange }: { region: RegionChoice; auto: ReferenceRegion | null; onChange: (r: RegionChoice) => void }) {
   const { t, i18n } = useTranslation();
-  const id = React.useId();
   // What each choice means, as a tip on its option (no grey line under the selector).
   const options: TipOption[] = [
     { value: "world", label: t("world_region.world"), tip: auto ? t("world_region.tip_world") : t("world_region.no_ancestry") },
@@ -51,12 +50,5 @@ export function RegionSelect({ region, auto, onChange }: { region: RegionChoice;
           : t("world_region.tip_other", { region: t(`world_region.${r.id}`) }),
     })),
   ];
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <label htmlFor={id} className="text-sm font-medium">
-        {t("world_region.label")}
-      </label>
-      <TipSelect id={id} value={region} options={options} onChange={(v) => onChange(v as RegionChoice)} />
-    </div>
-  );
+  return <TipSelectField label={t("world_region.label")} value={region} options={options} onChange={(v) => onChange(v as RegionChoice)} />;
 }

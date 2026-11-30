@@ -386,6 +386,19 @@ export function useLevelTab<K extends string>(tabs: readonly K[], count: (k: K) 
   return [open, (v: string) => setState({ open: v as K, sig })];
 }
 
+/// Keeps the page where it is across a choice that may open another level sub-tab by itself (a
+/// zone, a model, a period under a globe). While the sub-tabs swap their content the page is
+/// shorter for a moment and the browser moves its scroll up, towards the top. Call it just before
+/// the change: it puts the scroll back once the page is drawn again, before it is painted.
+export function keepScroll() {
+  const main = document.querySelector("main");
+  if (!main) return;
+  const top = main.scrollTop;
+  requestAnimationFrame(() => {
+    if (main.scrollTop !== top) main.scrollTop = top;
+  });
+}
+
 /// One row of sub-tabs: Fiable / Con dudas / Poco fiable, with their counts, on the first
 /// level with results (see `useLevelTab`), or on `prefer` if it has results.
 export function ReliabilityTabs({

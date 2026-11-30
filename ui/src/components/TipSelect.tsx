@@ -70,6 +70,31 @@ export function TipSelect({
   );
 }
 
+/// The list with its name in front («Zona», «Época», «Variante»…), for the selectors under a globe.
+export function TipSelectField({
+  label,
+  value,
+  options,
+  onChange,
+  className,
+}: {
+  label: string;
+  value: string;
+  options: TipOption[];
+  onChange: (value: string) => void;
+  className?: string;
+}) {
+  const id = React.useId();
+  return (
+    <div className={cn("flex flex-wrap items-center gap-2", className)}>
+      <label htmlFor={id} className="text-sm font-medium">
+        {label}
+      </label>
+      <TipSelect id={id} value={value} options={options} onChange={onChange} />
+    </div>
+  );
+}
+
 function Option({ o }: { o: TipOption }) {
   const item = (
     <Sl.Item
