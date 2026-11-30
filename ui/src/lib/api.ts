@@ -425,9 +425,10 @@ export interface HpoTerm {
 }
 export interface HpoAnnotation {
   term: string;
+  /** PCS, TAS or IEA: how well the sign is documented (a label, not a level). */
   evidence: string;
-  reliability: Reliability;
-  /** The level without the reading of your file, only when it lowered it. */
+  /** Only in analyses saved before 30-nov (a level per sign); not used. */
+  reliability?: Reliability;
   source_level?: Reliability;
   negated: boolean;
   frequency: string | null;
@@ -437,12 +438,15 @@ export interface HpoAnnotation {
 export interface HpoDisease {
   id: string;
   name: ConditionName;
-  in_results: boolean;
+  /** Only in analyses saved before 30-nov, which also have diseases no result names; not used. */
+  in_results?: boolean;
   annotations: HpoAnnotation[];
 }
 export interface HpoGene {
   symbol: string;
+  /** The level of each one comes from the ClinVar findings that name it (`lib/hpo.ts`). */
   diseases: HpoDisease[];
+  /** Other diseases of the gene in HPO, not in the report (since 30-nov, counted by name). */
   more: number;
 }
 export interface HpoReport {

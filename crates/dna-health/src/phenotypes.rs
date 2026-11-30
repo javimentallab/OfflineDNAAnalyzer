@@ -1,18 +1,17 @@
 //! Human Phenotype Ontology in Health: for each gene of the results, the signs and symptoms
-//! HPO describes in its diseases, with the evidence of each one (PCS, TAS, IEA), its
-//! frequency, onset and sex. Term names in the interface language only when HPO publishes
-//! an official translation (`hpo_<language>`); otherwise in English.
+//! HPO describes in the diseases that a ClinVar result of yours names (same code or same
+//! name, as MedlinePlus), with the evidence of each one (PCS, TAS, IEA), its frequency, onset
+//! and sex. The level of each disease is that of the ClinVar result that names it; the
+//! interface takes it from the findings (decided by the author, 30-nov), so it is not here.
+//! Term names in the interface language only when HPO publishes an official translation
+//! (`hpo_<language>`); otherwise in English.
 
-use crate::classic::Reliability;
-use crate::disease_refs::{level_for, source_level_for, worse, ResultDisease};
-use crate::names::{ConditionName, Namer};
+use crate::disease_refs::ResultDisease;
+use crate::names::ConditionName;
 use dna_db::Store;
 use rusqlite::{params, Connection};
 use serde::Serialize;
-use std::collections::BTreeMap;
-
-/// Diseases shown for a gene when none of your results names one HPO describes.
-const OTHER_DISEASES: usize = 4;
+use std::collections::{BTreeMap, HashSet};
 
 #[derive(Clone, Debug, Serialize)]
 pub struct HpoTerm {
@@ -28,15 +27,8 @@ pub struct HpoTerm {
 pub struct HpoAnnotation {
     pub term: String,
     /// PCS (published clinical study), TAS (traceable author statement), IEA (inferred
-    /// from electronic annotation).
+    /// from electronic annotation): how well this sign is documented, not a level.
     pub evidence: String,
-    /// The evidence (PCS good, TAS fair, IEA poor), no better than the ClinVar level of the
-    /// disease when it has one (see `disease_refs::level_for`).
-    pub reliability: Reliability,
-    /// The level without the reading of your file (HPO's evidence and ClinVar's level of the
-    /// disease), only when the reading lowered it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub source_level: Option<Reliability>,
     /// HPO says the disease does NOT have it.
     pub negated: bool,
     /// An HPO term (`HP:0040281`), a count (`12/13`) or a percentage (`45%`).
@@ -50,17 +42,18 @@ pub struct HpoAnnotation {
 pub struct HpoDisease {
     /// `OMIM:219700`, `ORPHA:586`, `DECIPHER:1`.
     pub id: String,
+    /// The name of the disease of your results that names it.
     pub name: ConditionName,
-    /// One of your results names it (otherwise it is only a disease of the gene).
-    pub in_results: bool,
     pub annotations: Vec<HpoAnnotation>,
 }
 
 #[derive(Clone, Debug, Serialize)]
 pub struct HpoGene {
     pub symbol: String,
+    /// Those a ClinVar result of yours names; none when it names none (only `more`).
     pub diseases: Vec<HpoDisease>,
-    /// Diseases of the gene in HPO that are not shown.
+    /// Other diseases HPO links to the gene, not shown (by name: OMIM and Orphanet often
+    /// describe the same one).
     pub more: u32,
 }
 
@@ -74,71 +67,45 @@ pub struct HpoReport {
     pub genes: Vec<HpoGene>,
 }
 
-fn evidence_level(e: &str) -> Reliability {
-    match e {
-        "PCS" => Reliability::Good,
-        "TAS" => Reliability::Fair,
-        _ => Reliability::Poor,
-    }
-}
-
-/// Namer codes of an HPO disease id (`ORPHA:586` -> `Orphanet:586`).
-fn namer_ids(id: &str) -> String {
-    id.strip_prefix("ORPHA:").map(|c| format!("Orphanet:{c}")).unwrap_or_else(|| id.to_string())
-}
-
-#[allow(clippy::too_many_arguments)]
-pub fn annotate(
-    conn: &Connection,
-    store: &Store,
-    lang: &str,
-    genes: &[String],
-    diseases: &[ResultDisease],
-    namer: &Namer,
-) -> rusqlite::Result<HpoReport> {
+pub fn annotate(conn: &Connection, store: &Store, lang: &str, genes: &[String], diseases: &[ResultDisease]) -> rusqlite::Result<HpoReport> {
     let mut st_known = conn.prepare("SELECT name FROM disease WHERE id=?1")?;
     let mut st_gene = conn.prepare("SELECT d.id, d.name FROM gene_disease g JOIN disease d ON d.id = g.disease WHERE g.gene=?1 ORDER BY d.id")?;
     let mut st_ann = conn.prepare("SELECT term, negated, evidence, onset, frequency, sex FROM annotation WHERE disease=?1")?;
     let mut out = Vec::new();
     for g in genes {
-        // (HPO id, HPO name, the disease of your results)
-        let mut chosen: Vec<(String, String, Option<&ResultDisease>)> = Vec::new();
-        for d in diseases.iter().filter(|d| d.genes.contains(g)) {
+        // The diseases of your ClinVar results with this gene (the others have no level).
+        let mine: Vec<&ResultDisease> = diseases.iter().filter(|d| d.genes.contains(g) && d.reliability.is_some()).collect();
+        let of_gene: Vec<(String, String)> = st_gene.query_map(params![g], |r| Ok((r.get(0)?, r.get(1)?)))?.collect::<Result<_, _>>()?;
+        // (HPO id, HPO name, the disease of your results): by code, then by name.
+        let mut chosen: Vec<(String, String, &ResultDisease)> = Vec::new();
+        for d in &mine {
             for c in &d.codes {
                 if chosen.iter().any(|(id, _, _)| id == c) {
                     continue;
                 }
                 if let Some(name) = st_known.query_map(params![c], |r| r.get::<_, String>(0))?.flatten().next() {
-                    chosen.push((c.clone(), name, Some(d)));
+                    chosen.push((c.clone(), name, d));
                 }
             }
         }
-        let mut more = 0u32;
-        if chosen.is_empty() {
-            let all: Vec<(String, String)> = st_gene.query_map(params![g], |r| Ok((r.get(0)?, r.get(1)?)))?.collect::<Result<_, _>>()?;
-            more = all.len().saturating_sub(OTHER_DISEASES) as u32;
-            chosen.extend(all.into_iter().take(OTHER_DISEASES).map(|(id, name)| (id, name, None)));
+        for (id, name) in &of_gene {
+            if chosen.iter().any(|(c, _, _)| c == id) {
+                continue;
+            }
+            if let Some(d) = mine.iter().find(|d| d.name.en.eq_ignore_ascii_case(name)) {
+                chosen.push((id.clone(), name.clone(), d));
+            }
         }
+        let shown: HashSet<String> = chosen.iter().map(|(_, n, _)| n.to_lowercase()).collect();
+        let more = of_gene.iter().filter(|(id, _)| !chosen.iter().any(|(c, _, _)| c == id)).map(|(_, n)| n.to_lowercase()).filter(|n| !shown.contains(n)).collect::<HashSet<_>>().len() as u32;
         let mut list = Vec::new();
-        for (id, hpo_name, d) in chosen {
-            let level = level_for(d);
-            let source = source_level_for(d).or(level);
+        for (id, _, d) in chosen {
             let mut annotations: Vec<HpoAnnotation> = Vec::new();
             let rows = st_ann.query_map(params![id], |r| {
-                Ok((
-                    r.get::<_, String>(0)?,
-                    r.get::<_, bool>(1)?,
-                    r.get::<_, String>(2)?,
-                    r.get::<_, Option<String>>(3)?,
-                    r.get::<_, Option<String>>(4)?,
-                    r.get::<_, Option<String>>(5)?,
-                ))
+                Ok(HpoAnnotation { term: r.get(0)?, negated: r.get(1)?, evidence: r.get(2)?, onset: r.get(3)?, frequency: r.get(4)?, sex: r.get(5)? })
             })?;
             for row in rows {
-                let (term, negated, evidence, onset, frequency, sex) = row?;
-                let reliability = level.map_or(evidence_level(&evidence), |l| worse(evidence_level(&evidence), l));
-                let base = source.map_or(evidence_level(&evidence), |l| worse(evidence_level(&evidence), l));
-                let a = HpoAnnotation { reliability, source_level: (base != reliability).then_some(base), term, evidence, negated, frequency, onset, sex };
+                let a = row?;
                 let same = |b: &HpoAnnotation| {
                     (&b.term, &b.evidence, b.negated, &b.frequency, &b.onset, &b.sex) == (&a.term, &a.evidence, a.negated, &a.frequency, &a.onset, &a.sex)
                 };
@@ -146,16 +113,11 @@ pub fn annotate(
                     annotations.push(a);
                 }
             }
-            if annotations.is_empty() {
-                continue;
+            if !annotations.is_empty() {
+                list.push(HpoDisease { id, name: d.name.clone(), annotations });
             }
-            let name = match d {
-                Some(d) => d.name.clone(),
-                None => namer.name(&hpo_name, &namer_ids(&id)),
-            };
-            list.push(HpoDisease { id, name, in_results: d.is_some(), annotations });
         }
-        if !list.is_empty() {
+        if !list.is_empty() || more > 0 {
             out.push(HpoGene { symbol: g.clone(), diseases: list, more });
         }
     }

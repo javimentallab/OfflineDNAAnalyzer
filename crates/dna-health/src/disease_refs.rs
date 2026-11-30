@@ -9,8 +9,9 @@
 //! disease takes the level of ClinVar's review stars of the results that name it (the best of
 //! them), lowered as those results are by the reading of your file (`source_level` keeps
 //! ClinVar's); a disease that no ClinVar result names (only a prediction, or ClinGen through
-//! the gene) has no level, since no database classifies it. HPO also lowers each sign to its
-//! own evidence code (PCS good, TAS fair, IEA poor).
+//! the gene) has no level, since no database classifies it. HPO shows only the diseases that a
+//! ClinVar result names, at that result's level (decided by the author, 30-nov); the evidence
+//! code of each sign (PCS, TAS, IEA) is only a label, not a level.
 
 use crate::classic::Reliability;
 use crate::extra::Prediction;
@@ -148,7 +149,6 @@ pub fn source_level_for(d: Option<&ResultDisease>) -> Option<Reliability> {
 /// What MedlinePlus Genetics and HPO say about the genes and diseases of the results, each
 /// `None` when that database is not installed. A failure of one of them does not stop the
 /// analysis: its tab then says nothing.
-#[allow(clippy::too_many_arguments)]
 pub fn annotate(
     store: &dna_db::Store,
     lang: &str,
@@ -156,7 +156,6 @@ pub fn annotate(
     findings: &[Finding],
     predictions: &[Prediction],
     genes: &[GeneInfo],
-    namer: &crate::names::Namer,
 ) -> (Option<Vec<crate::medline::MedlineGene>>, Option<crate::phenotypes::HpoReport>) {
     let medline = store.open("medlineplus_genetics").ok().flatten();
     let hpo = store.open("hpo").ok().flatten();
@@ -167,7 +166,7 @@ pub fn annotate(
     let diseases = collect(findings, predictions, genes, orpha.as_ref());
     let symbols: Vec<String> = genes.iter().map(|g| g.symbol.clone()).collect();
     let m = medline.map(|c| crate::medline::annotate(&c, &symbols, &diseases).unwrap_or_default());
-    let h = hpo.and_then(|c| crate::phenotypes::annotate(&c, store, lang, &symbols, &diseases, namer).ok());
+    let h = hpo.and_then(|c| crate::phenotypes::annotate(&c, store, lang, &symbols, &diseases).ok());
     (m, h)
 }
 

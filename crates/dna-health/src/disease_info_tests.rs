@@ -52,11 +52,13 @@ database_id\tdisease_name\tqualifier\thpo_id\treference\tevidence\tonset\tfreque
 OMIM:219700\tCystic fibrosis\t\tHP:0006528\tPMID:1\tPCS\t\t12/13\t\t\tP\tx\n\
 OMIM:219700\tCystic fibrosis\t\tHP:0002110\tOMIM:219700\tTAS\t\tHP:0040281\t\t\tP\tx\n\
 ORPHA:586\tCystic fibrosis\t\tHP:0012236\tORPHA:586\tIEA\t\t\t\t\tP\tx\n\
-OMIM:604370\tBreast-ovarian cancer, familial, 1\t\tHP:0003002\tPMID:3\tPCS\t\t\tFEMALE\t\tP\tx\n";
+OMIM:604370\tBreast-ovarian cancer, familial, 1\t\tHP:0003002\tPMID:3\tPCS\t\t\tFEMALE\t\tP\tx\n\
+OMIM:999999\tHereditary cancer\t\tHP:0003002\tPMID:4\tTAS\t\t\tFEMALE\t\tP\tx\n";
 
 const G2P: &str = "ncbi_gene_id\tgene_symbol\thpo_id\thpo_name\tfrequency\tdisease_id\n\
 1080\tCFTR\tHP:0006528\tChronic lung disease\t-\tOMIM:219700\n\
-672\tBRCA1\tHP:0003002\tBreast carcinoma\t-\tOMIM:604370\n";
+672\tBRCA1\tHP:0003002\tBreast carcinoma\t-\tOMIM:604370\n\
+672\tBRCA1\tHP:0003002\tBreast carcinoma\t-\tOMIM:999999\n";
 
 const ES: &str = "source_language\ttranslation_language\tsubject_id\tsource_value\tpredicate_id\ttranslation_value\ttranslation_status\n\
 en\tes\tHP:0006528\tChronic lung disease\trdfs:label\tEnfermedad pulmonar crónica\tOFFICIAL\n";
@@ -97,27 +99,24 @@ fn medlineplus_and_hpo_tabs() {
     assert!(c[0].matches.is_some() && c[0].inheritance == vec!["Autosomal recessive".to_string()]);
     assert_eq!((c[1].reliability, c[1].matches.is_none()), (None, true));
 
-    // HPO: evidence PCS / TAS / IEA, for both codes of the disease.
+    // HPO: the disease of the finding by both its codes, each sign with its evidence code.
     let h = r.hpo.as_ref().unwrap();
     assert_eq!(h.translation.as_deref(), Some("hpo_es"));
     assert_eq!(h.release.as_deref(), Some("2099-01-02"));
     let cf = h.genes.iter().find(|g| g.symbol == "CFTR").unwrap();
-    let level = |term: &str| cf.diseases.iter().flat_map(|d| &d.annotations).find(|a| a.term == term).unwrap().reliability;
-    assert_eq!(level("HP:0006528"), Reliability::Good);
-    assert_eq!(level("HP:0002110"), Reliability::Fair);
-    assert_eq!(level("HP:0012236"), Reliability::Poor);
-    assert!(cf.diseases.iter().all(|d| d.in_results));
-    assert_eq!(cf.diseases.len(), 2, "OMIM:219700 and ORPHA:586");
+    let evidence = |term: &str| cf.diseases.iter().flat_map(|d| &d.annotations).find(|a| a.term == term).unwrap().evidence.clone();
+    assert_eq!([evidence("HP:0006528"), evidence("HP:0002110"), evidence("HP:0012236")], ["PCS", "TAS", "IEA"]);
+    assert_eq!(cf.diseases.iter().map(|d| d.id.as_str()).collect::<Vec<_>>(), ["OMIM:219700", "ORPHA:586"]);
+    assert_eq!(cf.more, 0);
     // Official translation, with the English kept; untranslated names stay in English.
     let t = &h.terms["HP:0006528"];
     assert_eq!((t.name.as_str(), t.en.as_deref(), t.system.as_deref()), ("Enfermedad pulmonar crónica", Some("Chronic lung disease"), Some("HP:0002086")));
     assert_eq!(h.terms["HP:0002110"].en, None);
     assert!(h.terms.contains_key("HP:0002086") && h.terms.contains_key("HP:0040281"));
-    // BRCA1: its finding names no HPO disease, so the gene's diseases are shown. No ClinVar
-    // result names them: each sign keeps only the level of its HPO evidence code.
+    // BRCA1: its finding has no code HPO knows, but HPO has a disease of the gene with its
+    // name; the other disease of the gene, which no result names, is only counted.
     let b = h.genes.iter().find(|g| g.symbol == "BRCA1").unwrap();
-    assert_eq!((b.diseases[0].id.as_str(), b.diseases[0].in_results), ("OMIM:604370", false));
-    let a0 = &b.diseases[0].annotations[0];
-    assert_eq!(a0.reliability, match a0.evidence.as_str() { "PCS" => Reliability::Good, "TAS" => Reliability::Fair, _ => Reliability::Poor });
+    assert_eq!((b.diseases.len(), b.diseases[0].id.as_str(), b.more), (1, "OMIM:999999", 1));
+    assert_eq!(b.diseases[0].name.en, "Hereditary cancer");
     assert_eq!(b.diseases[0].annotations[0].sex.as_deref(), Some("female"));
 }

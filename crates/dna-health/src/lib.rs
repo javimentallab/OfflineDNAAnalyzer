@@ -336,7 +336,7 @@ fn health_rest(
     let result_diseases = actionability::result_diseases(conn, &findings, &preds.items, &classic, &inh, &gencc);
     let actionability = actionability::section(store, &symbols, &result_diseases, &namer)?;
     let acmg_in_results = acmg::genes_in_results(&findings, &preds.items, &classic);
-    let (medlineplus, hpo) = disease_refs::annotate(store, lang, &orpha_id, &findings, &preds.items, &gene_list, &namer);
+    let (medlineplus, hpo) = disease_refs::annotate(store, lang, &orpha_id, &findings, &preds.items, &gene_list);
     Ok(HealthReport {
         clinvar_source: id.to_string(),
         clinvar_version: store.installed(id).map(|i| i.version).unwrap_or_default(),
