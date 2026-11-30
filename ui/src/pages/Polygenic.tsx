@@ -9,7 +9,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { Crosshair, ExternalLink } from "lucide-react";
 import type { PgsEvaluation, PgsMetric, PgsName, PgsScore, PolygenicReport } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
-import { formatNumber, formatPercent } from "@/lib/utils";
+import { formatNumber, formatPercent, numberFormat } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
@@ -36,7 +36,7 @@ function pct(x: number, lng: string) {
 
 /// Fixed decimals (z, agreement) or up to `digits` (published metrics, as written).
 function dec(x: number, lng: string, digits = 2, fixed = true) {
-  return new Intl.NumberFormat(lng, { maximumFractionDigits: digits, minimumFractionDigits: fixed ? digits : 0 }).format(x);
+  return numberFormat(lng, { maximumFractionDigits: digits, minimumFractionDigits: fixed ? digits : 0 }).format(x);
 }
 
 function metricText(m: PgsMetric, t: TFunction, lng: string) {
@@ -285,7 +285,9 @@ function Shares({ list }: { list: { code: string; pct: number }[] }) {
 }
 
 /// What the PGS Catalog says of the score, and where you fall with it.
-function ScoreCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; onFollow: (id: string) => void }) {
+/// (The cards are drawn again only when what they show changes: changing tab drew every card
+/// of the page again, those of the tab being left too.)
+const ScoreCard = React.memo(function ScoreCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; onFollow: (id: string) => void }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const single = singlePop(r);
@@ -394,10 +396,10 @@ function ScoreCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; onFoll
       }
     />
   );
-}
+});
 
 /// What 1000 Genomes says of the score: your place against your blend and in each population.
-function PopulationCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; onFollow: (id: string) => void }) {
+const PopulationCard = React.memo(function PopulationCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; onFollow: (id: string) => void }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const printing = usePrinting();
@@ -483,7 +485,7 @@ function PopulationCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; o
       }
     />
   );
-}
+});
 
 /// Your ancestry proportions: the blend every percentile and reliability level use.
 function AncestryCard({ r }: { r: PolygenicReport }) {
