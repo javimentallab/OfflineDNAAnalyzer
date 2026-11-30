@@ -32,11 +32,24 @@ describe("hpoNamed", () => {
       ],
     );
     const { genes, hidden } = hpoNamed(r);
-    expect(genes.map((g) => [g.symbol, g.diseases.map((d) => [d.id, d.level])])).toEqual([
-      ["CFTR", [["OMIM:219700", "good"]]],
-      ["GJB2", [["OMIM:220290", "fair"]]],
+    expect(genes.map((g) => [g.symbol, g.diseases.map((d) => [d.ids, d.level])])).toEqual([
+      ["CFTR", [[["OMIM:219700"], "good"]]],
+      ["GJB2", [[["OMIM:220290"], "fair"]]],
     ]);
     expect(hidden).toBe(5);
+  });
+
+  it("shows a disease once with all its entries and their signs without repeating any", () => {
+    const c = name("Familial adenomatous polyposis 2", ["OMIM:608456", "Orphanet:220460"]);
+    const omim = { ...disease("OMIM:608456", c.en, true), annotations: [sign("HP:1"), sign("HP:2", null, false)] };
+    const orpha = { ...disease("ORPHA:220460", c.en, true), annotations: [{ ...sign("HP:1", "HP:0040281"), evidence: "TAS" }, sign("HP:3")] };
+    const r = report([finding("MUTYH", c, "good")], [{ symbol: "MUTYH", diseases: [omim, orpha, disease("ORPHA:9", "Other", false), disease("OMIM:9", "OTHER", false)] }]);
+    const { genes, hidden } = hpoNamed(r);
+    const d = genes[0].diseases;
+    expect(d.map((x) => x.ids)).toEqual([["OMIM:608456", "ORPHA:220460"]]);
+    // The sign HPO gives a frequency keeps it; the others once each.
+    expect(d[0].annotations.map((a) => [a.term, a.frequency])).toEqual([["HP:1", "HP:0040281"], ["HP:2", null], ["HP:3", null]]);
+    expect(hidden).toBe(1);
   });
 
   it("takes the best level of the results, says ClinVar's when the reading lowered it, and marks the deduced", () => {

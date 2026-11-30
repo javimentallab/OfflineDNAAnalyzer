@@ -44,7 +44,7 @@ export function hpoAt(list: HpoNamedGene[], r: Reliability): HpoEntry[] {
   const out: HpoEntry[] = [];
   const bySignature = new Map<string, HpoEntry>();
   for (const g of list) {
-    const at = g.diseases.filter((d) => d.level === r).map((d) => ({ id: d.id, terms: d.annotations.map((a) => a.term) }));
+    const at = g.diseases.filter((d) => d.level === r).map((d) => ({ ids: d.ids, terms: d.annotations.map((a) => a.term) }));
     if (at.length === 0) continue;
     const signature = JSON.stringify(at);
     const same = bySignature.get(signature);
@@ -258,12 +258,15 @@ function HpoDiseaseBlock({ d, r }: { d: HpoNamed; r: HpoReport }) {
         <span className="font-medium">{name.text}</span>
         {name.kind === "english" && lang !== "en" && <span className="text-xs text-muted-foreground">({t("condition.english")})</span>}
         {name.kind === "automatic" && <span className="text-xs text-muted-foreground">({t("condition.automatic")})</span>}
-        <span className="font-mono text-xs text-muted-foreground">{d.id}</span>
-        <Tip text={baseTip(t, d.id.split(":")[0])} cursor={false}>
-          <span>
-            <LinkButton url={diseaseUrl(d.id)} label={d.id.split(":")[0]} />
-          </span>
-        </Tip>
+        {/* Each of its entries in OMIM and Orphanet: a link on screen, the code on paper. */}
+        {d.ids.map((id) => (
+          <Tip key={id} text={baseTip(t, id.split(":")[0])} cursor={false}>
+            <span>
+              <LinkButton url={diseaseUrl(id)} label={id} />
+            </span>
+          </Tip>
+        ))}
+        <span className="print-only font-mono text-xs text-muted-foreground">{d.ids.join(" · ")}</span>
       </div>
       {grouped ? (
         systems.map((s) => (
@@ -324,7 +327,7 @@ export function HpoCard({ g, level, r }: { g: HpoEntry; level: Reliability; r: H
       details={
         <>
           {diseases.map((d) => (
-            <HpoDiseaseBlock key={d.id} d={d} r={r} />
+            <HpoDiseaseBlock key={d.ids.join()} d={d} r={r} />
           ))}
           {untranslated && <p className="text-xs text-muted-foreground">{t("hpo.english_names")}</p>}
           <AlsoIn genes={[g.symbol]} current="hpo" />
@@ -527,7 +530,7 @@ export function DiseaseInfoPrint({
                           [g.symbol, ...(g.also ?? [])].join(", "),
                           <>
                             {ds.map((d, i) => (
-                              <React.Fragment key={d.id}>
+                              <React.Fragment key={d.ids.join()}>
                                 {i > 0 && " · "}
                                 <ConditionLabel c={d.name} />
                               </React.Fragment>
