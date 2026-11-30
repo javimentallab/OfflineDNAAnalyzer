@@ -5,6 +5,7 @@
 pub mod acmg;
 pub mod actionability;
 pub mod abo;
+pub mod archaic;
 pub mod classic;
 pub mod clinpgx;
 pub mod cpic;
@@ -85,6 +86,9 @@ pub struct HealthReport {
     pub medlineplus: Option<Vec<medline::MedlineGene>>,
     /// HPO signs and symptoms of the diseases of the results (None: not installed).
     pub hpo: Option<phenotypes::HpoReport>,
+    /// Variants inherited from Neanderthals or Denisovans with a studied effect on health
+    /// (tab «Archaic variants»).
+    pub archaic: archaic::ArchaicSection,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -357,6 +361,7 @@ fn health_rest(
         acmg_in_results,
         medlineplus,
         hpo,
+        archaic: archaic::section(g, store, lang),
     })
 }
 

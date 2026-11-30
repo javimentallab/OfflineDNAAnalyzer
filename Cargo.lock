@@ -1150,6 +1150,7 @@ dependencies = [
 name = "dna-health"
 version = "0.1.0"
 dependencies = [
+ "dna-archaic",
  "dna-core",
  "dna-db",
  "dna-impute",

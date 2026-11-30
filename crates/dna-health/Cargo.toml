@@ -13,6 +13,8 @@ dna-core.workspace = true
 dna-db.workspace = true
 dna-seq.workspace = true
 dna-pgxseq.workspace = true
+# The archaic variants about health (tab «Archaic variants»): their table and how they are read.
+dna-archaic.workspace = true
 serde.workspace = true
 rusqlite.workspace = true
 thiserror.workspace = true

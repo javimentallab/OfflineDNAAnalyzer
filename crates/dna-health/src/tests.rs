@@ -483,3 +483,29 @@ fn abo_rsid_at_another_position_is_not_the_marker() {
     let c = crate::abo::call(&indel_elsewhere, None);
     assert_eq!((c.result, c.o), ("o", 2));
 }
+
+#[test]
+fn archaic_variants_without_level() {
+    let (_d, store) = store_with(CV, CG);
+    // COVID-19 tag rs35044562 A>G (archaic G): AG = one copy. BNC2 is not about health.
+    let g = genome(&format!("{HEAD}rs111	7	1000	AG
+rs35044562	3	45909024	AG
+rs10962596	9	16792200	CG
+"));
+    let a = crate::analyse(&g, &store, "es").unwrap().archaic;
+    assert!(a.missing_base.is_none());
+    let ids: Vec<&str> = a.variants.iter().map(|v| v.id.as_str()).collect();
+    assert_eq!(ids, ["covid_chr3", "oas1", "slc16a11", "scn9a", "pgr", "tlr"]);
+    let covid = &a.variants[0];
+    assert_eq!((covid.copies, covid.reliability), (Some(1), None));
+    assert!(covid.reasons.is_empty() && !covid.references.is_empty());
+    assert!(a.variants[1..].iter().all(|v| v.copies.is_none()));
+    // A build 36 file without its liftOver chain: nothing read, and the base it needs.
+    let b36 = genome("# 23andMe
+# We are using reference human assembly build 36.
+rs111	7	999	GG
+");
+    let a = crate::analyse(&b36, &store, "es").unwrap().archaic;
+    assert_eq!(a.missing_base.as_deref(), Some("liftover_grch36"));
+    assert!(a.variants.is_empty());
+}

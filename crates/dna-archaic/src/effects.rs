@@ -1,6 +1,8 @@
 //! Archaic variants with a studied effect: a small table curated for the program from the
 //! scientific articles (`data/effects.tsv`), with its texts in each language
-//! (`data/effects/<lang>.tsv`; English when a language has none yet).
+//! (`data/effects/<lang>.tsv`; English when a language has none yet). The ones about health
+//! (column `section`) are shown in Health, tab «Archaic variants» (`dna-health`, module
+//! `archaic`); this section shows only the others, and names those in a note.
 
 use crate::geno::{dosage, genotype_text, Calls};
 use crate::Reliability;
@@ -39,6 +41,8 @@ pub struct Effect {
     pub evidence: Reliability,
     pub snps: Vec<Snp>,
     pub references: Vec<(String, String)>,
+    /// Shown in Health, not in this section.
+    pub health: bool,
 }
 
 pub fn table() -> Vec<Effect> {
@@ -79,9 +83,30 @@ pub fn table() -> Vec<Effect> {
             evidence,
             snps,
             references,
+            health: c.get(7) == Some(&"health"),
         });
     }
     out
+}
+
+/// An effect shown in another section, named in a note of this one.
+#[derive(Clone, Debug, Serialize)]
+pub struct Elsewhere {
+    pub id: String,
+    pub title: String,
+}
+
+/// The effects about health, shown in Health instead of here.
+pub fn in_health(lang: &str) -> Vec<Elsewhere> {
+    let (text, _) = texts(lang);
+    table()
+        .into_iter()
+        .filter(|e| e.health)
+        .map(|e| {
+            let title = text.lines().map(|l| l.split('\t').collect::<Vec<_>>()).find(|c| c[0] == e.id).and_then(|c| c.get(1).map(|t| t.to_string())).unwrap_or_default();
+            Elsewhere { id: e.id, title }
+        })
+        .collect()
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -128,7 +153,8 @@ pub struct EffectResult {
     pub references: Vec<Reference>,
 }
 
-pub fn evaluate(calls: &Calls, lang: &str) -> Vec<EffectResult> {
+/// The effects of one section: `health` true for Health, false for this one.
+pub fn evaluate(calls: &Calls, lang: &str, health: bool) -> Vec<EffectResult> {
     let (text, untranslated) = texts(lang);
     let text_of = |id: &str| -> [String; 4] {
         for line in text.lines() {
@@ -142,6 +168,7 @@ pub fn evaluate(calls: &Calls, lang: &str) -> Vec<EffectResult> {
     let code = dna_db::postable::code_base;
     table()
         .into_iter()
+        .filter(|e| e.health == health)
         .map(|e| {
             let snps: Vec<SnpCall> = e
                 .snps
@@ -226,7 +253,7 @@ mod tests {
     fn reads_archaic_copies() {
         // rs35044562 A>G, archaic G: AG = 1 copy. rs1131476 G>A with the archaic allele on the reference: AA = 0.
         let calls = Calls::from_list(&[(3, 45909024, 0, 2, false), (12, 113357209, 0, 0, false)]);
-        let r = evaluate(&calls, "es");
+        let r = evaluate(&calls, "es", true);
         let covid = r.iter().find(|e| e.id == "covid_chr3").unwrap();
         assert_eq!(covid.copies, Some(1));
         assert_eq!(covid.reliability, Reliability::Good);
@@ -235,6 +262,18 @@ mod tests {
         let oas = r.iter().find(|e| e.id == "oas1").unwrap();
         assert_eq!(oas.copies, Some(0));
         assert!(r.iter().find(|e| e.id == "pgr").unwrap().copies.is_none());
-        assert!(evaluate(&calls, "fr")[0].untranslated);
+        assert!(evaluate(&calls, "fr", true)[0].untranslated);
+    }
+
+    #[test]
+    fn health_effects_are_apart() {
+        let calls = Calls::from_list(&[]);
+        let here: Vec<String> = evaluate(&calls, "es", false).into_iter().map(|e| e.id).collect();
+        assert_eq!(here, ["bnc2"]);
+        let health: Vec<String> = evaluate(&calls, "es", true).into_iter().map(|e| e.id).collect();
+        assert_eq!(health, ["covid_chr3", "oas1", "slc16a11", "scn9a", "pgr", "tlr"]);
+        let named = in_health("es");
+        assert_eq!(named.iter().map(|e| e.id.as_str()).collect::<Vec<_>>(), health);
+        assert!(named.iter().all(|e| !e.title.is_empty()));
     }
 }

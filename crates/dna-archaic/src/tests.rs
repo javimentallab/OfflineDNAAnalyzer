@@ -46,7 +46,8 @@ fn analyse_small_file() {
     for i in 0..3u32 {
         text.push_str(&format!("rs{}\t2\t{}\tCC\n", 200 + i, 5000 + i * 100));
     }
-    // OAS1 tag on the reference strand (archaic G = reference): GG = two copies.
+    // BNC2 tag (C>G, archaic G): CG = one copy. OAS1 (health) is read but shown in Health.
+    text.push_str("rs10962596\t9\t16792200\tCG\n");
     text.push_str("rs1131476\t12\t113357209\tGG\n");
     for (rs, c, p, g) in [(429358, 19, 45411941, "TT"), (7412, 19, 45412079, "CC"), (6025, 1, 169519049, "CC")] {
         text.push_str(&format!("rs{rs}\t{c}\t{p}\t{g}\n"));
@@ -68,8 +69,8 @@ fn analyse_small_file() {
     assert_eq!(reg.reliability, Reliability::Good, "7 sites, 86 % archaic, attributed");
     assert_eq!((reg.your_start, reg.your_end), (1000, 1600));
     assert_eq!(reg.populations, vec!["IBS".to_string()]);
-    let oas = r.effects.iter().find(|e| e.id == "oas1").unwrap();
-    assert_eq!(oas.copies, Some(2));
+    assert_eq!(r.effects.iter().map(|e| (e.id.as_str(), e.copies)).collect::<Vec<_>>(), [("bnc2", Some(1))]);
+    assert!(r.in_health.iter().any(|e| e.id == "oas1"));
     assert!(!r.vindija.installed && !r.thousand_genomes_installed);
     assert_eq!(r.bases_used.iter().map(|b| b.id.as_str()).collect::<Vec<_>>(), vec!["sprime"]);
 }

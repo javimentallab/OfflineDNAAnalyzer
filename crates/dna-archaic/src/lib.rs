@@ -171,6 +171,9 @@ pub struct ArchaicReport {
     pub reference: Option<reference::Reference>,
     pub regions: Vec<RegionResult>,
     pub effects: Vec<effects::EffectResult>,
+    /// The studied effects about health: shown in Health (tab «Archaic variants»), only named
+    /// here.
+    pub in_health: Vec<effects::Elsewhere>,
     pub vindija: genomes::GenomeResult,
     pub denisova: genomes::GenomeResult,
     pub frequencies: Vec<FrequencyItem>,
@@ -398,7 +401,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<ArchaicReport, A
         });
     }
 
-    let effects = effects::evaluate(&calls, lang);
+    let effects = effects::evaluate(&calls, lang, false);
     coverage.effects_total = effects.len() as u32;
     coverage.effects_read = effects.iter().filter(|e| e.copies.is_some()).count() as u32;
     coverage.effects_unread = effects.iter().filter(|e| e.copies.is_none()).map(|e| e.id.clone()).collect();
@@ -436,6 +439,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<ArchaicReport, A
         reference,
         regions,
         effects,
+        in_health: effects::in_health(lang),
         vindija,
         denisova,
         frequencies,
