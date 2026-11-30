@@ -10,7 +10,6 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import {
   RELIABILITY_LEVELS,
-  type ArchaicEffect,
   type ArchaicEstimate,
   type ArchaicFrequency,
   type ArchaicGene,
@@ -28,6 +27,7 @@ import { baseTip, family } from "@/lib/tips";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase, ReliabilityTabs } from "@/components/Section";
 import { printSection, printSub } from "@/components/PrintRows";
+import { ArchaicClassBadge as ClassBadge, ArchaicEffectCard, ArchaicReasons as Reasons } from "@/components/ArchaicEffectCard";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 
 type Tab = "sprime" | "studies" | "vindija" | "denisova" | "thousand_genomes" | "genes";
@@ -191,13 +191,14 @@ export default function ArchaicPage() {
               </TabsContent>
 
               <TabsContent value="studies" className="space-y-3">
+                <InHealthNote list={archaic.in_health ?? []} />
                 <ReliabilityTabs
                   followed={!!followed}
                   count={(r) => effects.filter((e) => e.reliability === r).length}
                   tip={(r) => t(`tip.rel.archaic_studies.${r}`)}
                   render={(r) => (
                     <>
-                      <PagedList items={effects.filter((e) => e.reliability === r)} render={(e) => <EffectCard key={e.id} e={e} />} />
+                      <PagedList items={effects.filter((e) => e.reliability === r)} render={(e) => <ArchaicEffectCard key={e.id} e={e} current="studies" />} />
                     </>
                   )}
                 />
@@ -277,23 +278,6 @@ export default function ArchaicPage() {
 /// What a database that is not installed would add here (shown by NeedBase).
 function addsText(t: TFunction, id: string): string {
   return t("archaic.adds", { what: t(`base_role_archaic.${family(id)}`, { defaultValue: t(`base_role.${family(id)}`) }) });
-}
-
-function ClassBadge({ c }: { c: string }) {
-  const { t } = useTranslation();
-  return <Badge variant="secondary">{t(`archaic.class.${c}`)}</Badge>;
-}
-
-function Reasons({ reasons }: { reasons: string[] }) {
-  const { t } = useTranslation();
-  if (reasons.length === 0) return null;
-  return (
-    <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
-      {reasons.map((r) => (
-        <li key={r}>{t(`archaic.reason.${r}`)}</li>
-      ))}
-    </ul>
-  );
 }
 
 function EstimateCard({ e, reference }: { e: ArchaicEstimate; reference: ArchaicReference | null }) {
@@ -531,56 +515,21 @@ function SiteList({ r }: { r: ArchaicRegion }) {
   );
 }
 
-function EffectCard({ e }: { e: ArchaicEffect }) {
-  const { t, i18n } = useTranslation();
-  const lng = i18n.language;
-  const headline = e.copies === 0 ? t("archaic.effect_none") : e.copies === 2 ? t("archaic.effect_two") : t("archaic.effect_one");
+/// The studied variants about health: shown in Health, tab «Archaic variants»; here only named,
+/// with the way there.
+function InHealthNote({ list }: { list: { id: string; title: string }[] }) {
+  const { t } = useTranslation();
+  const { setPage } = useApp();
+  if (list.length === 0) return null;
   return (
-    <ResultCard
-      title={e.title}
-      genes={e.genes.slice(0, 1)}
-      badges={
-        <>
-          <ReliabilityBadge r={e.reliability} />
-          <ClassBadge c={e.archaic} />
-          {e.categories.map((c) => (
-            <Badge key={c} variant="outline">
-              {t(`archaic.category.${c}`)}
-            </Badge>
-          ))}
-          {e.imputed && <Badge variant="poor" tip={t("tip.deduced")}>{t("health.deduced")}</Badge>}
-          {e.untranslated && <Badge variant="outline">{t("condition.english")}</Badge>}
-        </>
-      }
-      subtitle={e.effect}
-      headline={headline}
-      rows={e.snps
-        .filter((s) => s.genotype)
-        .map((s) => ({
-          genotype: s.genotype!,
-          zygosity: t(s.copies === 2 ? "archaic.copies_two" : s.copies === 1 ? "archaic.copies_one" : "archaic.copies_none").toLowerCase(),
-          variant: `${s.rsid} · ${s.chrom}:${formatNumber(s.pos, lng)} ${s.reference}>${s.alt}`,
-          scoreLabel: t("archaic.col_archaic"),
-          score: s.archaic_allele,
-        }))}
-      details={
-        <>
-          <p className="text-xs">{e.detail}</p>
-          <p className="text-xs text-muted-foreground">{e.note}</p>
-          {e.genes.length > 1 && <p className="text-xs text-muted-foreground">{t("archaic.genes_nearby", { list: e.genes.join(", ") })}</p>}
-          <Reasons reasons={e.reasons} />
-          <div className="no-print flex flex-wrap gap-x-3">
-            {e.references.map((r) => (
-              <Button key={r.url} variant="link" size="sm" className="h-auto px-0" onClick={() => void openUrl(r.url)}>
-                <ExternalLink /> {r.label}
-              </Button>
-            ))}
-          </div>
-          <p className="print-only text-xs">{e.references.map((r) => `${r.label} (${r.url})`).join("; ")}</p>
-          <AlsoIn genes={e.genes} current="studies" />
-        </>
-      }
-    />
+    <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+      <span>{t("follow.also_in")}:</span>
+      <button className="no-print rounded border px-1.5 py-0.5 hover:border-primary hover:text-primary" onClick={() => setPage("health")}>
+        {t("section.health")}
+      </button>
+      <span className="print-only">{t("section.health")}</span>
+      <span>{t("archaic.in_health", { list: list.map((e) => e.title).join("; ") })}</span>
+    </p>
   );
 }
 
@@ -798,18 +747,21 @@ function ArchaicPrint({ a, label }: { a: ArchaicReport; label: (t: Tab) => strin
       {printSection(
         label("studies"),
         t("base_tab.archaic_studies"),
-        RELIABILITY_LEVELS.map((r) => {
-          const list = effects.filter((e) => e.reliability === r);
-          return (
-            <React.Fragment key={r}>
-              {printSub(
-                t(`reliability.${r}`),
-                list.length,
-                list.map((e) => <EffectCard key={e.id} e={e} />),
-              )}
-            </React.Fragment>
-          );
-        }),
+        <>
+          <InHealthNote list={a.in_health ?? []} />
+          {RELIABILITY_LEVELS.map((r) => {
+            const list = effects.filter((e) => e.reliability === r);
+            return (
+              <React.Fragment key={r}>
+                {printSub(
+                  t(`reliability.${r}`),
+                  list.length,
+                  list.map((e) => <ArchaicEffectCard key={e.id} e={e} current="studies" />),
+                )}
+              </React.Fragment>
+            );
+          })}
+        </>,
       )}
       {(["vindija", "denisova"] as const).map((tab) => {
         const g = tab === "vindija" ? a.vindija : a.denisova;

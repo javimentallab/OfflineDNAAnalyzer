@@ -259,6 +259,12 @@
     "chip_indels_one": "{{count}} disease position is reported by the chip only as an insertion or deletion (I/D). Each company uses those letters its own way, so it is not interpreted. Genes:",
     "chip_indels_other": "{{count}} disease positions are reported by the chip only as insertions or deletions (I/D). Each company uses those letters its own way, so they are not interpreted. Genes:",
     "tab_classic": "Classic markers",
+    "tab_archaic": "Archaic variants",
+    "archaic_intro": "Variants inherited from Neanderthals or Denisovans whose effect on health has been studied. Table made for the program from the cited articles; no database rates them, so they have no level.",
+    "archaic_old_report": "This analysis was saved before this tab existed. Press “Analyse” to see your archaic variants.",
+    "archaic_needs_lift": "Your file is not on GRCh37: these variants are read with the liftOver chain of its build.",
+    "archaic_coverage": "Archaic variants: your file reads {{read}} of {{total}}.",
+    "archaic_base_role": "built into the program: archaic variants with a studied effect on health, their positions and the articles that study them.",
     "search": "Search gene or condition",
     "poor_intro": "Results that are probably false alarms or cannot be read with confidence. They are shown so nothing is hidden; do not rely on them without a clinical test.",
     "stars_one": "ClinVar review status: {{count}} star of 4",
@@ -596,6 +602,7 @@
     "sgdp": "SGDP (Simons Genome Diversity Project)",
     "aadr": "Allen Ancient DNA Resource (AADR)",
     "history_table": "variants with a history",
+    "archaic_effects": "Archaic variants",
     "phylotree": "PhyloTree (mitochondrial tree)",
     "yfull_ytree": "YFull YTree (Y-chromosome tree)",
     "ybrowse_snps": "YBrowse Y SNPs (GRCh38)",
@@ -829,7 +836,7 @@
     "pgs_catalog": "Each polygenic score of the PGS Catalog applied to your file: how it was made, how it was evaluated and where you fall.",
     "genetic_map": "Turns the positions of each stretch into centimorgans.",
     "sprime": "Archaic stretches found by Sprime that you carry, and your approximate percentage of Neanderthal and Denisovan ancestry.",
-    "archaic_studies": "Archaic variants whose effect has been studied (COVID-19, diabetes, pain, skin…), with what your file reads. Table made for the program from the cited articles.",
+    "archaic_studies": "Archaic variants whose effect has been studied (skin), with what your file reads. Those about health are in Health. Table made for the program from the cited articles.",
     "archaic_vindija": "What the Vindija 33.19 Neanderthal genome carries at your archaic alleles and at the studied variants.",
     "archaic_denisova": "What the Denisova 3 genome carries at your archaic alleles and at the studied variants.",
     "archaic_thousand_genomes": "How common the archaic alleles of the studied variants and of your archaic regions are on each continent (1000 Genomes).",
@@ -1076,7 +1083,7 @@
     },
     "archaic_genomes": {
       "title": "Archaic genomes",
-      "body": "From a few bones of Neanderthals and Denisovans, the Max Planck Institute in Leipzig has read their whole genome many times over. The Vindija 33.19 Neanderthal (Croatia, about 50,000 years old) belongs to the group closest to the one that mixed with our ancestors; the Denisova 3 girl (Siberia) is almost all we know of the Denisovans: a finger bone and a few teeth.\n\nComparing your archaic alleles with these genomes confirms where a stretch comes from. A stretch that matches neither well can come from another archaic group that has not been sequenced.\n\nNot every archaic version is harmful or useful: most have no visible effect. Some studied ones change the risk of severe COVID-19, of type 2 diabetes, pain sensitivity or skin colour, and they are in the «Studied variants» tab with their references.",
+      "body": "From a few bones of Neanderthals and Denisovans, the Max Planck Institute in Leipzig has read their whole genome many times over. The Vindija 33.19 Neanderthal (Croatia, about 50,000 years old) belongs to the group closest to the one that mixed with our ancestors; the Denisova 3 girl (Siberia) is almost all we know of the Denisovans: a finger bone and a few teeth.\n\nComparing your archaic alleles with these genomes confirms where a stretch comes from. A stretch that matches neither well can come from another archaic group that has not been sequenced.\n\nNot every archaic version is harmful or useful: most have no visible effect. Some studied ones change the risk of severe COVID-19, of type 2 diabetes, pain sensitivity or skin colour, with their references: those about health in Health (“Archaic variants” tab), and the skin one in the «Studied variants» tab.",
       "example": "The Vindija 33.19 tab: «Vindija 33.19 carries 5 of your 5 archaic alleles in this region»."
     },
     "measured_accuracy": {
@@ -1238,6 +1245,11 @@
       "title": "World model",
       "body": "Each published model is for one part of the world: the one of Europe for people with European ancestors, the one of the Americas for people with Indigenous ones… and for someone from several parts, none fits well. The program’s world model puts in one bag the sources of the 11 models (hunter-gatherers and farmers of Europe, steppe herders, East Asians, Africans, Indigenous Caribbeans…), adds ancient Indigenous people of Mesoamerica and the Andes and people of southern Europe of the Iron Age and Roman times, and looks, with the same method (rotating qpAdm, Harney et al. 2021), for the simplest mixture of two to four of them that explains your DNA. First the 16 that look most like you are kept; in each trial, those that are left out serve as references to reject the wrong mixtures.\n\nIt is not a published model: the program makes it. The method is published, and each source cites the paper of the model it comes from (or, for those the program adds, its own). The level comes only from whether the model fits (p), as in the others.\n\nIt tries first with the deep sources only; those of the Iron Age and Roman times come in only if nothing fits with the deep ones.",
       "example": "In Ancient populations, AADR tab, the card “The program’s world model”: “Your DNA is explained as 70 % Iron Age Iberians and 30 % Romans of Imperial Rome”."
+    },
+    "archaic_variant": {
+      "title": "Variant inherited from Neanderthals or Denisovans",
+      "body": "A version of a gene that came into modern humans when they mixed with Neanderthals or Denisovans, and that some people still carry today. Most have no visible effect; for a few, studies have measured one, such as a higher risk of severe COVID-19.",
+      "example": "In Health, “Archaic variants” tab: «You carry one copy of the archaic version», on the card of each variant."
     }
   },
   "crash": {
@@ -1447,6 +1459,7 @@
       "genes": "Where each gene of your results lies in the genome.",
       "medlineplus": "What MedlinePlus explains in plain language about each gene and its diseases. English only.",
       "hpo": "Signs and symptoms of each gene's diseases. They describe the disease, not you.",
+      "archaic": "Variants inherited from Neanderthals or Denisovans with a studied effect on health.",
       "repeats": "DNA repeats that cause disease when they grow. Only with a BAM or CRAM.",
       "cpic": "Your diplotype and phenotype in each gene, and CPIC's recommendation for each medicine.",
       "drugs_clinvar": "Variants ClinVar classifies as medicine response that you carry.",
@@ -1472,7 +1485,7 @@
       "history_hgdp": "How common those alleles are today in the 54 HGDP peoples.",
       "history_sgdp": "How common those alleles are today in the 130 SGDP peoples.",
       "sprime": "Archaic stretches you carry, per Sprime, and your approximate Neanderthal and Denisovan share.",
-      "archaic_studies": "Archaic variants with a studied effect (COVID-19, diabetes, skin…) and what your file reads.",
+      "archaic_studies": "Archaic variants with a studied effect (skin) and what your file reads.",
       "archaic_vindija": "What the Vindija 33.19 Neanderthal genome carries at your archaic alleles.",
       "archaic_denisova": "What the Denisova 3 genome carries at your archaic alleles.",
       "archaic_thousand_genomes": "Frequency of the archaic alleles on each continent, according to 1000 Genomes.",
@@ -2482,6 +2495,7 @@
     "subtitle": "Roughly how much of your DNA comes from Neanderthals and Denisovans, the archaic stretches you carry and studied archaic variants with their effect.",
     "search": "Search a gene, rsID or effect",
     "tab_studies": "Studied variants",
+    "in_health": "“Archaic variants” tab: {{list}}.",
     "sprime_good": "Results with many positions read that agree with each other.",
     "sprime_fair": "Results with few positions read, or that agree only in part.",
     "sprime_poor": "One position, inconsistent readings or deduced: take them as a hint, not as a result.",

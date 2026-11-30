@@ -111,6 +111,16 @@ function health(r: HealthReport): Entry[] {
         detail: cond(a.disease),
         cls: { reliability: a.reliability, value: a.assertion, valueKey: `actionability.assertion.${a.assertion}` },
       });
+  // Archaic variants: no level (null), or Poco fiable when deduced; the copies you carry.
+  for (const v of arr(r.archaic?.variants))
+    if (v.copies !== null)
+      out.push({
+        base: "archaic_effects",
+        key: `archaic:${v.id}`,
+        title: v.genes[0] ?? v.id,
+        detail: v.title,
+        cls: { reliability: v.reliability ?? undefined, value: String(v.copies), valueKey: `archaic.copies_${["none", "one", "two"][v.copies]}` },
+      });
   return out;
 }
 
@@ -202,6 +212,9 @@ export function compareReports(section: string, before: unknown, after: unknown,
   try {
     if (imputedOf(before) !== imputedOf(after)) return null;
     const old = new Map(extract(before as never).map((e) => [e.key, e]));
+    // The archaic variants about health went to Health (30-nov): in an older analysis of
+    // Neanderthal and Denisovan they are not results that went away.
+    if (section === "archaic") for (const x of arr((after as ArchaicReport).in_health)) old.delete(`archaic:${x.id}`);
     const neu = new Map(extract(after as never).map((e) => [e.key, e]));
     const changed: ChangeItem[] = [];
     const added: ChangeItem[] = [];

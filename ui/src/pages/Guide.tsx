@@ -62,6 +62,7 @@ export const TOPICS = [
   "archaic_ancestry",
   "introgression",
   "archaic_genomes",
+  "archaic_variant",
   "trait_models",
   "measured_accuracy",
   "gwas",

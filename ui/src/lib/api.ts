@@ -322,6 +322,22 @@ export interface HealthReport {
   /** Missing in analyses saved before MedlinePlus and HPO; null when not installed. */
   medlineplus?: MedlineGene[] | null;
   hpo?: HpoReport | null;
+  /** Archaic variants about health (tab «Archaic variants»); missing in analyses saved before
+   *  30-nov. */
+  archaic?: HealthArchaic;
+}
+
+/// An archaic variant with a studied effect on health: as `ArchaicEffect`, without the level of
+/// the table (no database gives one): `null`, or Poco fiable when deduced by imputation.
+export interface HealthArchaicVariant extends Omit<ArchaicEffect, "evidence" | "reliability"> {
+  reliability: Level;
+}
+
+export interface HealthArchaic {
+  /** The liftOver chain the file's build needs and that is not installed: nothing was read. */
+  missing_base: string | null;
+  /** Every variant of the table, read or not (`copies` null). */
+  variants: HealthArchaicVariant[];
 }
 
 /// GenCC: one submission about a gene and a disease.
@@ -1427,6 +1443,9 @@ export interface ArchaicReport {
   reference: ArchaicReference | null;
   regions: ArchaicRegion[];
   effects: ArchaicEffect[];
+  /** The studied variants about health, shown in Health; absent in reports saved before 30-nov
+   *  (those still have them in `effects`). */
+  in_health?: { id: string; title: string }[];
   vindija: ArchaicGenomeResult;
   denisova: ArchaicGenomeResult;
   frequencies: ArchaicFrequency[];

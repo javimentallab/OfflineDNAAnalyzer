@@ -104,3 +104,20 @@ describe("compareReports", () => {
     expect(c.totals.added).toBe(MAX_ITEMS + 20);
   });
 });
+
+describe("archaic variants moved to Health", () => {
+  const effect = (id: string, copies: number | null) => ({ id, title: id, genes: [id.toUpperCase()], reliability: "good", copies });
+  const variant = (id: string, copies: number | null, reliability: "poor" | null = null) => ({ id, title: id, genes: [id.toUpperCase()], reliability, copies });
+
+  it("lists the ones read in Health, by the copies you carry", () => {
+    const after = health([], "2026-10", { archaic: { missing_base: null, variants: [variant("oas1", 2), variant("pgr", null)] } } as unknown as Partial<HealthReport>);
+    const c = compareReports("health", health([]), after)!;
+    expect(c.added.map((x) => [x.key, x.after?.value, x.after?.reliability])).toEqual([["archaic:oas1", "2", undefined]]);
+  });
+
+  it("does not count them as gone from Neanderthal and Denisovan", () => {
+    const before = { effects: [effect("oas1", 2), effect("bnc2", 1)], bases_used: [], imputed_positions: 0 };
+    const after = { effects: [effect("bnc2", 1)], in_health: [{ id: "oas1", title: "OAS1" }], bases_used: [], imputed_positions: 0 };
+    expect(compareReports("archaic", before, after)).toBeNull();
+  });
+});

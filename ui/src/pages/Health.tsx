@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { RELIABILITY_LEVELS, type ClassicResult, type Finding, type GeneInfo, type HealthReport, type Opened, type Prediction, type Reliability } from "@/lib/api";
+import { RELIABILITY_LEVELS, type ClassicResult, type Finding, type GeneInfo, type HealthArchaic, type HealthArchaicVariant, type HealthReport, type Opened, type Prediction, type Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import {
@@ -16,12 +16,13 @@ import {
   Tip,
 } from "@/components/ui";
 import { baseTip, family } from "@/lib/tips";
-import { ConditionLabel, ConditionList, ReliabilityBadge, ResultCard, conditionLabel } from "@/components/ResultCard";
-import { PrintRows, printSection, printSub } from "@/components/PrintRows";
+import { ConditionLabel, ConditionList, ReliabilityBadge, ResultCard, conditionLabel, levelKey } from "@/components/ResultCard";
+import { PrintLevels, PrintRows, printSection, printSub } from "@/components/PrintRows";
+import { ArchaicEffectCard } from "@/components/ArchaicEffectCard";
 import { BaseCard } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_GROUPS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
-import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, ReliabilityTabs, usePrinting, useLevelTab, useSectionRun, BaseUsedLine, OptionalMissing } from "@/components/Section";
+import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, ReliabilityTabs, usePrinting, useLevelTab, useSectionRun, BaseUsedLine, OptionalMissing, LevelTabs, NeedBase } from "@/components/Section";
 import { ActionabilityTab, GeneBasesPrint, GenccTab, actionGenes, genccGenes } from "@/components/HealthGeneBases";
 import { DiseaseInfoPrint, HpoTab, MedlineTab, hpoShown, medlineShown } from "@/components/DiseaseInfo";
 import { RepeatsPrint, RepeatsTab, repeatsShown } from "@/components/RepeatsTab";
@@ -141,6 +142,7 @@ export default function HealthPage() {
     if (tab) setTopTab(tab);
   }, []);
   const repeatsList = repeatsShown(repeats.report, repeats.shown, followed, q);
+  const archaicList = archaicShown(health, followed, q);
   const CLINVAR_TABS = ["good", "fair", "poor", "classic"] as const;
   const [clinvarTab, setClinvarTab] = useLevelTab(CLINVAR_TABS, (k) => ({ good, fair, poor, classic })[k].length);
   const followApi = React.useMemo(() => {
@@ -154,6 +156,7 @@ export default function HealthPage() {
       if (tab === "actionability") return !!all.actionability?.genes.some((x) => x.symbol === g);
       if (tab === "medlineplus") return (all.medlineplus ?? []).some((x) => x.symbol === g);
       if (tab === "hpo") return (all.hpo?.genes ?? []).some((x) => x.symbol === g);
+      if (tab === "archaic") return archaicShown(all, g, "").length > 0;
       if (tab === "repeats") return repeatsShown(repeats.report, repeats.shown, g, "").length > 0;
       return genesFor(tab as GeneTab, all.genes).some((x) => x.symbol === g);
     };
@@ -167,6 +170,7 @@ export default function HealthPage() {
       ...GENE_TABS.slice(1).map((g) => ({ tab: g.tab as string, label: g.label })),
       { tab: "medlineplus", label: "MedlinePlus" },
       { tab: "hpo", label: "HPO" },
+      { tab: "archaic", label: t("health.tab_archaic") },
       { tab: "repeats", label: t("repeats.tab") },
     ];
     return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
@@ -255,6 +259,7 @@ export default function HealthPage() {
                 ...GENE_TABS.slice(1).map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
                 ["medlineplus", "MedlinePlus", medlineShown(health, followed, q).length],
                 ["hpo", "HPO", hpoShown(health, followed, q).length],
+                ["archaic", t("health.tab_archaic"), archaicList.length],
                 ["repeats", t("repeats.tab"), repeatsList.length],
               ].map(([tab, label, n]) => (
                 <TabsTrigger key={tab} value={tab as string} tip={t(`tip.tab.${tab}`)} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
@@ -388,6 +393,9 @@ export default function HealthPage() {
             <TabsContent value="hpo" className="space-y-3">
               <HpoTab health={health} followed={followed} q={q} />
             </TabsContent>
+            <TabsContent value="archaic" className="space-y-3">
+              <ArchaicTab a={health.archaic} list={archaicList} followed={!!followed} />
+            </TabsContent>
             <TabsContent value="repeats" className="space-y-3">
               <RepeatsTab opened={opened} followed={followed} q={q} />
             </TabsContent>
@@ -420,6 +428,7 @@ export default function HealthPage() {
                   <span className="break-words font-mono text-xs">{health.coverage.chip_indel_genes.join(", ")}</span>
                 </p>
               )}
+              <ArchaicCoverage a={health.archaic} />
             </CardContent>
           </Fold>
 
@@ -442,6 +451,13 @@ export default function HealthPage() {
                 {": "}
                 {t("repeats.base_role")}
               </p>
+              {health.archaic && (
+                <p>
+                  <span className="font-medium">{t("health.tab_archaic")}</span>
+                  {": "}
+                  {t("health.archaic_base_role")}
+                </p>
+              )}
               <OptionalMissing ids={optionalMissing.map((b) => b.source.id)} />
               {unusedInstalled.map((b) => (
                 <p key={b.source.id} className="text-muted-foreground">
@@ -564,6 +580,59 @@ function ClassicCard({ c }: { c: ClassicResult }) {
       }
       clinvarIds={c.clinvar.map((x) => x.variation_id).filter((x): x is number => x !== null)}
     />
+  );
+}
+
+/// The archaic variants read in your file, with the gene followed and the search.
+function archaicShown(health: HealthReport | null, followed: string | null, q: string): HealthArchaicVariant[] {
+  return (health?.archaic?.variants ?? []).filter(
+    (v) =>
+      v.copies !== null &&
+      (!followed || v.genes.includes(followed)) &&
+      (!q || v.genes.some((g) => g.toLowerCase().includes(q)) || v.title.toLowerCase().includes(q) || v.snps.some((s) => s.rsid === q)),
+  );
+}
+
+/// Tab «Archaic variants»: no database gives them a level, so one list «Unrated» (sub-tabs only
+/// when one was deduced by imputation: Poco fiable).
+function ArchaicTab({ a, list, followed }: { a: HealthArchaic | undefined; list: HealthArchaicVariant[]; followed: boolean }) {
+  const { t } = useTranslation();
+  if (!a) return <p className="text-sm">{t("health.archaic_old_report")}</p>;
+  if (a.missing_base) return <NeedBase id={a.missing_base} adds={t("health.archaic_needs_lift")} />;
+  return (
+    <>
+      <p className="text-sm text-muted-foreground">{t("health.archaic_intro")}</p>
+      <LevelTabs
+        levels={list.map((v) => v.reliability)}
+        followed={followed}
+        render={(k) => <PagedList items={list.filter((v) => levelKey(v.reliability) === k)} render={(v) => <ArchaicEffectCard key={v.id} e={v} health current="archaic" />} />}
+      />
+    </>
+  );
+}
+
+function ArchaicPrint({ a }: { a: HealthArchaic | undefined }) {
+  const { t } = useTranslation();
+  if (!a) return <p className="text-sm text-muted-foreground">{t("health.archaic_old_report")}</p>;
+  if (a.missing_base) return <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>;
+  const list = a.variants.filter((v) => v.copies !== null);
+  return (
+    <PrintLevels levels={list.map((v) => v.reliability)}>
+      {(k) => list.filter((v) => levelKey(v.reliability) === k).map((v) => <ArchaicEffectCard key={v.id} e={v} health current="archaic" />)}
+    </PrintLevels>
+  );
+}
+
+/// What the file reads of the archaic variants.
+function ArchaicCoverage({ a }: { a: HealthArchaic | undefined }) {
+  const { t } = useTranslation();
+  if (!a || a.missing_base) return null;
+  const unread = a.variants.filter((v) => v.copies === null);
+  return (
+    <>
+      <p>{t("health.archaic_coverage", { read: a.variants.length - unread.length, total: a.variants.length })}</p>
+      {unread.length > 0 && <p className="text-muted-foreground">{t("archaic.coverage_unread", { list: unread.map((v) => v.title).join("; ") })}</p>}
+    </>
   );
 }
 
@@ -729,6 +798,7 @@ function PrintReport({
       />
       {geneTabs.slice(1).map(geneSection)}
       <DiseaseInfoPrint health={health} />
+      {printSection(t("health.tab_archaic"), t("health.archaic_intro"), <ArchaicPrint a={health.archaic} />)}
       <RepeatsPrint opened={opened} />
     </div>
   );

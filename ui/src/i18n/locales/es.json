@@ -259,6 +259,12 @@
     "chip_indels_one": "El chip da {{count}} posición de enfermedad solo como inserción o deleción (I/D). Cada empresa usa esas letras a su manera, así que no se interpreta. Genes:",
     "chip_indels_other": "El chip da {{count}} posiciones de enfermedad solo como inserción o deleción (I/D). Cada empresa usa esas letras a su manera, así que no se interpretan. Genes:",
     "tab_classic": "Marcadores clásicos",
+    "tab_archaic": "Variantes arcaicas",
+    "archaic_intro": "Variantes heredadas de neandertales o denisovanos cuyo efecto en la salud se ha estudiado. Tabla hecha para el programa a partir de los artículos citados; ninguna base las clasifica, así que no llevan nivel.",
+    "archaic_old_report": "Este análisis se guardó antes de que existiera esta pestaña. Pulsa «Analizar» para ver tus variantes arcaicas.",
+    "archaic_needs_lift": "Tu fichero no está en GRCh37: estas variantes se leen con la cadena de liftOver de su versión.",
+    "archaic_coverage": "Variantes arcaicas: tu fichero lee {{read}} de {{total}}.",
+    "archaic_base_role": "incluida en el programa: variantes arcaicas con un efecto estudiado en la salud, sus posiciones y los artículos que las estudian.",
     "search": "Buscar gen o enfermedad",
     "poor_intro": "Resultados que probablemente son falsas alarmas o que no se pueden leer con seguridad. Se enseñan para no ocultar nada; no te fíes de ellos sin una prueba clínica.",
     "stars_one": "Revisión en ClinVar: {{count}} estrella de 4",
@@ -596,6 +602,7 @@
     "sgdp": "SGDP (Simons Genome Diversity Project)",
     "aadr": "Allen Ancient DNA Resource (AADR)",
     "history_table": "variantes con historia",
+    "archaic_effects": "Variantes arcaicas",
     "phylotree": "PhyloTree (árbol mitocondrial)",
     "yfull_ytree": "YFull YTree (árbol del cromosoma Y)",
     "ybrowse_snps": "SNP del Y de YBrowse (GRCh38)",
@@ -829,7 +836,7 @@
     "pgs_catalog": "Cada puntuación poligénica del PGS Catalog aplicada a tu fichero: cómo se hizo, cómo se evaluó y dónde quedas.",
     "genetic_map": "Convierte las posiciones de cada tramo en centimorgans.",
     "sprime": "Tramos arcaicos encontrados por Sprime que llevas, y tu porcentaje aproximado de ascendencia neandertal y denisovana.",
-    "archaic_studies": "Variantes arcaicas cuyo efecto se ha estudiado (COVID-19, diabetes, dolor, piel…), con lo que lee tu fichero. Tabla hecha para el programa a partir de los artículos citados.",
+    "archaic_studies": "Variantes arcaicas cuyo efecto se ha estudiado (piel), con lo que lee tu fichero. Las de la salud están en Salud. Tabla hecha para el programa a partir de los artículos citados.",
     "archaic_vindija": "Qué lleva el genoma neandertal Vindija 33.19 en tus alelos arcaicos y en las variantes estudiadas.",
     "archaic_denisova": "Qué lleva el genoma Denisova 3 en tus alelos arcaicos y en las variantes estudiadas.",
     "archaic_thousand_genomes": "Frecuencia en cada continente de los alelos arcaicos de las variantes estudiadas y de tus regiones arcaicas (1000 Genomes).",
@@ -1076,7 +1083,7 @@
     },
     "archaic_genomes": {
       "title": "Genomas arcaicos",
-      "body": "A partir de unos pocos huesos de neandertales y denisovanos, el Instituto Max Planck de Leipzig ha leído su genoma completo muchas veces. La neandertal Vindija 33.19 (Croacia, de unos 50.000 años) pertenece al grupo más cercano al que se mezcló con nuestros antepasados; la niña Denisova 3 (Siberia) es casi todo lo que sabemos de los denisovanos: un hueso de un dedo y unos pocos dientes.\n\nComparar tus alelos arcaicos con estos genomas confirma de dónde viene un tramo. Un tramo que no coincide bien con ninguno puede venir de otro grupo arcaico que no se ha secuenciado.\n\nNo todas las versiones arcaicas son perjudiciales ni útiles: la mayoría no tienen un efecto visible. Algunas estudiadas cambian el riesgo de COVID-19 grave o de diabetes de tipo 2, la sensibilidad al dolor o el color de la piel, y están en la pestaña «Variantes estudiadas» con sus referencias.",
+      "body": "A partir de unos pocos huesos de neandertales y denisovanos, el Instituto Max Planck de Leipzig ha leído su genoma completo muchas veces. La neandertal Vindija 33.19 (Croacia, de unos 50.000 años) pertenece al grupo más cercano al que se mezcló con nuestros antepasados; la niña Denisova 3 (Siberia) es casi todo lo que sabemos de los denisovanos: un hueso de un dedo y unos pocos dientes.\n\nComparar tus alelos arcaicos con estos genomas confirma de dónde viene un tramo. Un tramo que no coincide bien con ninguno puede venir de otro grupo arcaico que no se ha secuenciado.\n\nNo todas las versiones arcaicas son perjudiciales ni útiles: la mayoría no tienen un efecto visible. Algunas estudiadas cambian el riesgo de COVID-19 grave o de diabetes de tipo 2, la sensibilidad al dolor o el color de la piel, con sus referencias: las de la salud, en Salud (pestaña «Variantes arcaicas»), y la de la piel, en la pestaña «Variantes estudiadas».",
       "example": "La pestaña Vindija 33.19: «Vindija 33.19 lleva 5 de tus 5 alelos arcaicos de esta región»."
     },
     "measured_accuracy": {
@@ -1238,6 +1245,11 @@
       "title": "Modelo mundial",
       "body": "Cada modelo publicado sirve para una parte del mundo: el de Europa, para quien tiene antepasados europeos; el de América, para quien los tiene indígenas… y a quien es de varias partes, ninguno le encaja bien. El modelo mundial del programa junta en una bolsa las fuentes de los 11 modelos (cazadores-recolectores y agricultores de Europa, pastores de la estepa, asiáticos orientales, africanos, indígenas del Caribe…), les suma indígenas antiguos de Mesoamérica y los Andes y gente del sur de Europa de la Edad del Hierro y de época romana, y busca, con el mismo método (qpAdm por rotación, Harney et al. 2021), la mezcla más sencilla de dos a cuatro de ellas que explica tu ADN. Primero se quedan las 16 que más se parecen a ti; en cada prueba, las que no entran sirven de referencia para rechazar las mezclas equivocadas.\n\nNo es un modelo publicado: lo hace el programa. El método sí lo es, y cada fuente cita el artículo de su modelo (o, las que añade el programa, los suyos). El nivel sale solo de si el modelo encaja (p), como en los demás.\n\nPrueba primero solo con las fuentes profundas; las de la Edad del Hierro y de época romana entran solo si con las profundas no encaja nada.",
       "example": "En Poblaciones antiguas, pestaña AADR, la tarjeta «Modelo mundial del programa»: «Tu ADN se explica como un 70 % de íberos de la Edad del Hierro y un 30 % de romanos de la Roma imperial»."
+    },
+    "archaic_variant": {
+      "title": "Variante heredada de neandertales o denisovanos",
+      "body": "Una versión de un gen que entró en los humanos modernos al mezclarse con neandertales o denisovanos y que hoy siguen llevando algunas personas. La mayoría no tiene un efecto visible; en unas pocas, los estudios han medido alguno, como un mayor riesgo de COVID-19 grave.",
+      "example": "En Salud, pestaña «Variantes arcaicas»: «Llevas una copia de la versión arcaica», en la tarjeta de cada variante."
     }
   },
   "crash": {
@@ -1447,6 +1459,7 @@
       "genes": "Dónde está en el genoma cada gen de tus resultados.",
       "medlineplus": "Lo que MedlinePlus explica en lenguaje sencillo de cada gen y sus enfermedades. Solo en inglés.",
       "hpo": "Signos y síntomas de las enfermedades de cada gen. Describen la enfermedad, no a ti.",
+      "archaic": "Variantes heredadas de neandertales o denisovanos con un efecto estudiado en la salud.",
       "repeats": "Repeticiones de ADN que, si se alargan, causan enfermedades. Solo con un BAM o CRAM.",
       "cpic": "Tu diplotipo y tu fenotipo en cada gen, y la recomendación de CPIC para cada fármaco.",
       "drugs_clinvar": "Variantes que ClinVar clasifica como de respuesta a fármacos y que llevas.",
@@ -1472,7 +1485,7 @@
       "history_hgdp": "Lo comunes que son hoy esos alelos en los 54 pueblos de HGDP.",
       "history_sgdp": "Lo comunes que son hoy esos alelos en los 130 pueblos de SGDP.",
       "sprime": "Tramos arcaicos que llevas, según Sprime, y tu porcentaje aproximado de neandertal y denisovano.",
-      "archaic_studies": "Variantes arcaicas con efecto estudiado (COVID-19, diabetes, piel…) y lo que lee tu fichero.",
+      "archaic_studies": "Variantes arcaicas con efecto estudiado (piel) y lo que lee tu fichero.",
       "archaic_vindija": "Qué lleva el genoma neandertal Vindija 33.19 en tus alelos arcaicos.",
       "archaic_denisova": "Qué lleva el genoma Denisova 3 en tus alelos arcaicos.",
       "archaic_thousand_genomes": "Frecuencia de los alelos arcaicos en cada continente, según 1000 Genomes.",
@@ -2482,6 +2495,7 @@
     "subtitle": "Cuánto de tu ADN procede, aproximadamente, de neandertales y denisovanos, los tramos arcaicos que llevas y variantes arcaicas estudiadas con su efecto.",
     "search": "Buscar un gen, rsID o efecto",
     "tab_studies": "Variantes estudiadas",
+    "in_health": "pestaña «Variantes arcaicas»: {{list}}.",
     "sprime_good": "Resultados con muchas posiciones leídas que coinciden entre sí.",
     "sprime_fair": "Resultados con pocas posiciones leídas o que coinciden solo en parte.",
     "sprime_poor": "Una sola posición, lecturas que no coinciden o deducidas: tómalos como una pista, no como un resultado.",

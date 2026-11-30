@@ -46,7 +46,8 @@ crates/dna-traits/testdata/hirisplex_s_cases_1kg.tsv
 crates/dna-archaic/data/effects.tsv and effects/<language>.tsv
   Archaic variants with a studied effect, selected and written for this project. Each
   row cites the articles it is based on (DOI in the table). The positions and alleles
-  were checked against dbSNP, 1000 Genomes and the Sprime results.
+  were checked against dbSNP, 1000 Genomes and the Sprime results. Those about health are
+  shown in the Health section.
 
 crates/dna-archaic/data/kg_sample_populations.txt
   The population of each of the 2 504 people of 1000 Genomes phase 3 (International
