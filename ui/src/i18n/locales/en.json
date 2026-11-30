@@ -3741,9 +3741,9 @@
     "more_groups_other": "and {{count}} more groups",
     "ebc": {
       "joint_title": "Who this reference is made of",
-      "joint_both": "{{aadr}} people of the AADR Human Origins set ({{version}}) and {{ebc}} of the Estonian Biocentre.",
-      "duplicates_one": "{{n}} person of the Estonian Biocentre was already in the AADR and counts once.",
-      "duplicates_other": "{{n}} people of the Estonian Biocentre were already in the AADR and count once.",
+      "joint_both": "{{total}} people: {{aadr}} of the AADR Human Origins set ({{version}}) and {{ebc}} more of the Estonian Biocentre.",
+      "duplicates_one": "{{n}} more person of the Estonian Biocentre was already in the AADR and is not added: they count once, among the AADR people.",
+      "duplicates_other": "Another {{n}} people of the Estonian Biocentre were already in the AADR and are not added: they count once, among the AADR people.",
       "no_duplicates": "Nobody is in both.",
       "joint_alone": "Only the {{ebc}} people of the Estonian Biocentre: the AADR Human Origins set is not installed. Without it, nearly all of Western Europe, Africa and the Americas are missing; download it so that this tab joins both.",
       "positions_note": "Only the positions both bases read, and where every component has someone with data, are compared: that is why there are fewer than in the AADR Human Origins tab.",

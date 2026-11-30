@@ -3741,9 +3741,9 @@
     "more_groups_other": "y {{count}} grupos más",
     "ebc": {
       "joint_title": "Con qué personas está hecha esta referencia",
-      "joint_both": "{{aadr}} personas de la AADR Human Origins ({{version}}) y {{ebc}} del Estonian Biocentre.",
-      "duplicates_one": "{{n}} persona del Estonian Biocentre ya estaba en la AADR y cuenta una sola vez.",
-      "duplicates_other": "{{n}} personas del Estonian Biocentre ya estaban en la AADR y cuentan una sola vez.",
+      "joint_both": "{{total}} personas: {{aadr}} de la AADR Human Origins ({{version}}) y {{ebc}} más del Estonian Biocentre.",
+      "duplicates_one": "Además, {{n}} persona del Estonian Biocentre ya estaba en la AADR y no se suma: cuenta una sola vez, entre las de la AADR.",
+      "duplicates_other": "Otras {{n}} personas del Estonian Biocentre ya estaban en la AADR y no se suman: cuentan una sola vez, entre las de la AADR.",
       "no_duplicates": "Nadie está en las dos.",
       "joint_alone": "Solo las {{ebc}} personas del Estonian Biocentre: la AADR Human Origins no está instalada. Sin ella falta casi toda Europa occidental, África y América; descárgala para que esta pestaña junte las dos.",
       "positions_note": "Solo se comparan las posiciones que leen las dos bases y en las que todos los componentes tienen a alguien con datos: por eso son menos que en la pestaña AADR Human Origins.",
