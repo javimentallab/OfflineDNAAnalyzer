@@ -86,6 +86,8 @@ for (const lang of langs) {
       const sub = page.locator('[role="tabpanel"][data-state="active"] [role="tablist"]').first().locator('[role="tab"]');
       if ((await sub.count()) === 0) {
         await page.evaluate(() => document.querySelectorAll("main details").forEach((d) => d.setAttribute("open", "")));
+        // The tables of the cards are made when their box opens.
+        await page.waitForTimeout(150);
         await collect();
         await shot(`${prefix}-${i}`);
       }
@@ -93,6 +95,8 @@ for (const lang of langs) {
         await sub.nth(j).click();
         // Open the details of the cards for the text check.
         await page.evaluate(() => document.querySelectorAll("main details").forEach((d) => d.setAttribute("open", "")));
+        // The tables of the cards are made when their box opens.
+        await page.waitForTimeout(150);
         await collect();
         await shot(`${prefix}-${i}-${j}`);
       }

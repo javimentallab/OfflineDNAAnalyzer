@@ -16,7 +16,7 @@ import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { capitaliseLocale, formatNumber, formatPercent, numberFormat } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, InfoTip, LazyDetails, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { TipSelectField, type TipOption } from "@/components/TipSelect";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard, levelKey } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase, LevelTabs, ReliabilityTabs } from "@/components/Section";
@@ -419,7 +419,9 @@ function FirstRule({ variants, region }: { variants: HistoryVariant[]; region: s
   return <p className="text-sm text-muted-foreground">{firstRuleText(t, i18n.language)}</p>;
 }
 
-function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: HistoryReport; region: string; onGlobe: (id: string) => void }) {
+/// The cards are drawn again only when what they show changes: changing tab or region used to
+/// draw every card of the page again (the tab being left once more, too).
+const AadrCard = React.memo(function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: HistoryReport; region: string; onGlobe: (id: string) => void }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const a = v.aadr!;
@@ -479,7 +481,7 @@ function AadrCard({ v, report, region, onGlobe }: { v: HistoryVariant; report: H
       }
     />
   );
-}
+});
 
 /// Frequency of the allele by period: one line per region with data. The reference region is
 /// drawn thick in the accent colour and the world in grey; the other regions are in the legend,
@@ -633,39 +635,40 @@ function RegionTable({ v, report, region }: { v: HistoryVariant; report: History
   const name = regionName(region, t);
   if (cells.length === 0) return <p className="text-xs text-muted-foreground">{t("history.no_region", { region: name })}</p>;
   return (
-    <details className="rounded-md border p-2 text-xs" open={printing || undefined}>
-      <summary className="cursor-pointer">{t("history.table_title", { region: name })}</summary>
-      <div className="mt-1 overflow-x-auto">
-        <table className="w-full">
-          <thead>
-            <tr className="text-left text-muted-foreground">
-              <th className="py-0.5 pr-3 font-normal">{t("history.col_epoch")}</th>
-              <th className="py-0.5 pr-3 font-normal">{t("history.col_freq")}</th>
-              <th className="py-0.5 pr-3 font-normal">{t("history.chart_interval")}</th>
-              <th className="py-0.5 pr-3 font-normal">{t("chart.people")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {report.epochs.map((e) => {
-              const c = cells.find((x) => x.epoch === e.id);
-              if (!c) return null;
-              return (
-                <tr key={e.id} className="border-t">
-                  <td className="py-0.5 pr-3">
-                    {capitaliseLocale(epochName(e, t, lng))} <span className="text-muted-foreground">({epochCalendar(e, t, lng)})</span>
-                  </td>
-                  <td className="py-0.5 pr-3">{formatPercent(c.freq, lng, 0)}</td>
-                  <td className="py-0.5 pr-3">
-                    {formatPercent(c.low, lng, 0)} – {formatPercent(c.high, lng, 0)}
-                  </td>
-                  <td className="py-0.5 pr-3">{formatNumber(c.n, lng)}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </details>
+    <LazyDetails className="rounded-md border p-2 text-xs" open={printing} summary={t("history.table_title", { region: name })}>
+      {() => (
+        <div className="mt-1 overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="text-left text-muted-foreground">
+                <th className="py-0.5 pr-3 font-normal">{t("history.col_epoch")}</th>
+                <th className="py-0.5 pr-3 font-normal">{t("history.col_freq")}</th>
+                <th className="py-0.5 pr-3 font-normal">{t("history.chart_interval")}</th>
+                <th className="py-0.5 pr-3 font-normal">{t("chart.people")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {report.epochs.map((e) => {
+                const c = cells.find((x) => x.epoch === e.id);
+                if (!c) return null;
+                return (
+                  <tr key={e.id} className="border-t">
+                    <td className="py-0.5 pr-3">
+                      {capitaliseLocale(epochName(e, t, lng))} <span className="text-muted-foreground">({epochCalendar(e, t, lng)})</span>
+                    </td>
+                    <td className="py-0.5 pr-3">{formatPercent(c.freq, lng, 0)}</td>
+                    <td className="py-0.5 pr-3">
+                      {formatPercent(c.low, lng, 0)} – {formatPercent(c.high, lng, 0)}
+                    </td>
+                    <td className="py-0.5 pr-3">{formatNumber(c.n, lng)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </LazyDetails>
   );
 }
 
@@ -680,7 +683,7 @@ function arrivalSentence(a: HistoryArrival, t: TFunction, lng: string): string {
   return a.year !== null ? t("history.arrival_line", { ...base, year: yearLabel(a.year, t, lng) }) : t("history.arrival_line_undated", base);
 }
 
-function StudyCard({ v, region, onGlobe }: { v: HistoryVariant; region: string; onGlobe?: (id: string) => void }) {
+const StudyCard = React.memo(function StudyCard({ v, region, onGlobe }: { v: HistoryVariant; region: string; onGlobe?: (id: string) => void }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const name = regionName(region, t);
@@ -775,7 +778,7 @@ function StudyCard({ v, region, onGlobe }: { v: HistoryVariant; region: string; 
       }
     />
   );
-}
+});
 
 /// Frequency of a group of populations, weighted by their people.
 function pooled(pops: HistoryTodayPop[]): { freq: number; people: number } | null {
@@ -804,7 +807,7 @@ const CONTINENT: Record<string, string> = {
 };
 
 /// Today, in one present-day base (1000 Genomes, HGDP or SGDP): the chosen region first.
-function TodayCard({ v, tab, region, label }: { v: HistoryVariant; tab: "thousand_genomes" | "hgdp" | "sgdp"; region: string; label: string }) {
+const TodayCard = React.memo(function TodayCard({ v, tab, region, label }: { v: HistoryVariant; tab: "thousand_genomes" | "hgdp" | "sgdp"; region: string; label: string }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const printing = React.useContext(InPrint);
@@ -865,42 +868,43 @@ function TodayCard({ v, tab, region, label }: { v: HistoryVariant; tab: "thousan
             </div>
           )}
           {sorted.length > 0 && (
-            <details className="rounded-md border p-2 text-xs" open={printing || undefined}>
-              <summary className="cursor-pointer">{t("history.today_all", { base: label, n: sorted.length })}</summary>
-              <div className="mt-1 overflow-x-auto">
-                <table className="w-full">
-                  <thead>
-                    <tr className="text-left text-muted-foreground">
-                      <th className="py-0.5 pr-3 font-normal">{t("history.col_population")}</th>
-                      <th className="py-0.5 pr-3 font-normal">{t("history.col_region")}</th>
-                      <th className="py-0.5 pr-3 font-normal">{t("history.col_freq")}</th>
-                      <th className="py-0.5 pr-3 font-normal">{t("chart.people")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sorted.map((p) => (
-                      <tr key={p.code} className={`border-t ${p.region === region ? "font-medium" : ""}`}>
-                        <td className="py-0.5 pr-3">
-                          {popName(p.code)} <span className="text-muted-foreground">({p.code})</span>
-                        </td>
-                        <td className="py-0.5 pr-3">{p.region ? regionName(p.region, t) : t("history.region_mixed")}</td>
-                        <td className="py-0.5 pr-3">{formatPercent(p.freq, lng, 0)}</td>
-                        <td className="py-0.5 pr-3">{formatNumber(p.people, lng)}</td>
+            <LazyDetails className="rounded-md border p-2 text-xs" open={printing} summary={t("history.today_all", { base: label, n: sorted.length })}>
+              {() => (
+                <div className="mt-1 overflow-x-auto">
+                  <table className="w-full">
+                    <thead>
+                      <tr className="text-left text-muted-foreground">
+                        <th className="py-0.5 pr-3 font-normal">{t("history.col_population")}</th>
+                        <th className="py-0.5 pr-3 font-normal">{t("history.col_region")}</th>
+                        <th className="py-0.5 pr-3 font-normal">{t("history.col_freq")}</th>
+                        <th className="py-0.5 pr-3 font-normal">{t("chart.people")}</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </details>
+                    </thead>
+                    <tbody>
+                      {sorted.map((p) => (
+                        <tr key={p.code} className={`border-t ${p.region === region ? "font-medium" : ""}`}>
+                          <td className="py-0.5 pr-3">
+                            {popName(p.code)} <span className="text-muted-foreground">({p.code})</span>
+                          </td>
+                          <td className="py-0.5 pr-3">{p.region ? regionName(p.region, t) : t("history.region_mixed")}</td>
+                          <td className="py-0.5 pr-3">{formatPercent(p.freq, lng, 0)}</td>
+                          <td className="py-0.5 pr-3">{formatNumber(p.people, lng)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </LazyDetails>
           )}
           <AlsoIn genes={[v.gene]} current={tab} />
         </>
       }
     />
   );
-}
+});
 
-function GeneLocCard({ g, report }: { g: HistoryReport["genes"][number]; report: HistoryReport }) {
+const GeneLocCard = React.memo(function GeneLocCard({ g, report }: { g: HistoryReport["genes"][number]; report: HistoryReport }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   return (
@@ -928,7 +932,7 @@ function GeneLocCard({ g, report }: { g: HistoryReport["genes"][number]; report:
       }
     />
   );
-}
+});
 
 /// The globe: the chosen allele in every place of the world with ancient genomes in the chosen
 /// period, and the arrows of the peoples who brought it to the reference region according to the

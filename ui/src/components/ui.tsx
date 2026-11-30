@@ -58,6 +58,22 @@ export function InfoTip({ text }: { text: React.ReactNode }) {
   );
 }
 
+/// A closed box (`<details>`) whose content is made only the first time it is opened: a page
+/// with a long table closed in every card spent most of its time making tables nobody had
+/// opened. `open` opens it from the start, with its content (on paper). The content is made in
+/// the same click that opens it, so it never shows empty.
+export function LazyDetails({ open, summary, className, children }: { open?: boolean; summary: React.ReactNode; className?: string; children: () => React.ReactNode }) {
+  const [opened, setOpened] = React.useState(false);
+  return (
+    <details className={className} open={open || undefined} onToggle={(e) => e.currentTarget.open && setOpened(true)}>
+      <summary className="cursor-pointer" onClick={() => setOpened(true)}>
+        {summary}
+      </summary>
+      {(open || opened) && children()}
+    </details>
+  );
+}
+
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
   {
