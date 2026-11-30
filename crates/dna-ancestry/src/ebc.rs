@@ -51,7 +51,8 @@ pub struct Joint {
     /// people alone.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub aadr_version: Option<String>,
-    /// People of each base used in the components.
+    /// People used in the components: of the AADR, and of the Estonian Biocentre not already in
+    /// the AADR (each person once: the total is their sum).
     pub aadr_people: u32,
     pub ebc_people: u32,
     /// Estonian Biocentre people who are also in the AADR set (counted there).

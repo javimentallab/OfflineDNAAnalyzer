@@ -30,9 +30,10 @@ export function JointNote({ r, aadrAlone }: { r: AncestryReference; aadrAlone?: 
       </p>
       {j.aadr_version !== undefined ? (
         <p>
-          {t("ancestry.ebc.joint_both", { aadr: n(j.aadr_people), ebc: n(j.ebc_people), version: j.aadr_version })}{" "}
-          {more > 0 && `${t("ancestry.ebc.more_aadr", { count: more, n: n(more) })} `}
+          {/* `ebc_people` are those not already in the AADR: the total adds both without repeating anyone. */}
+          {t("ancestry.ebc.joint_both", { total: n(j.aadr_people + j.ebc_people), aadr: n(j.aadr_people), ebc: n(j.ebc_people), version: j.aadr_version })}{" "}
           {j.duplicates > 0 ? t("ancestry.ebc.duplicates", { count: j.duplicates, n: n(j.duplicates) }) : t("ancestry.ebc.no_duplicates")}
+          {more > 0 && ` ${t("ancestry.ebc.more_aadr", { count: more, n: n(more) })}`}
         </p>
       ) : (
         <p>{t("ancestry.ebc.joint_alone", { ebc: n(j.ebc_people) })}</p>

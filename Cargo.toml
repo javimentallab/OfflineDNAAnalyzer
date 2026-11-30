@@ -59,3 +59,19 @@ opt-level = 3
 # Fits mixtures of 15-30 components on 100,000 positions, dozens of times (jackknife).
 [profile.dev.package.dna-ancestry]
 opt-level = 3
+
+# `package."*"` above only covers the crates of crates.io, not those of this workspace.
+# Ancient populations: thousands of qpAdm fits on 600,000 positions (models, peoples, eras).
+[profile.dev.package.dna-ancient]
+opt-level = 3
+
+# Reads the references (1000 Genomes panel, AADR) for every section.
+[profile.dev.package.dna-db]
+opt-level = 3
+
+[profile.dev.package.dna-core]
+opt-level = 3
+
+# Imputation: the 1000 Genomes panel on every chromosome.
+[profile.dev.package.dna-impute]
+opt-level = 3
