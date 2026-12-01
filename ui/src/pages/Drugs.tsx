@@ -77,7 +77,7 @@ export default function DrugsPage() {
   const printing = usePrinting();
   const [query, setQuery] = React.useState("");
   const [followed, setFollowed] = React.useState<string | null>(null);
-  const [topTab, setTopTab] = React.useState("cpic");
+  const [topTab, setTopTab] = React.useState("clinvar");
 
   const build = opened?.summary.build;
   const suffix = build === "GRCh38" ? "grch38" : "grch37";
@@ -121,7 +121,7 @@ export default function DrugsPage() {
       if (tab === "hla") return !!drugs.from_reads?.hla.some((h) => h.gene === g);
       return genesFor(tab as GeneTab, drugs.genes).some((x) => x.symbol === g);
     };
-    const tabs = [{ tab: "cpic", label: "CPIC" }, { tab: "dpwg", label: "DPWG" }, { tab: "fda", label: "FDA" }, { tab: "hla", label: "HLA" }, { tab: "clinpgx", label: "ClinPGx" }, { tab: "clinvar", label: "ClinVar" }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
+    const tabs = [{ tab: "clinvar", label: "ClinVar" }, { tab: "clinpgx", label: "ClinPGx" }, { tab: "cpic", label: "CPIC" }, { tab: "dpwg", label: "DPWG" }, { tab: "fda", label: "FDA" }, { tab: "hla", label: "HLA" }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
     return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [drugs, follow, suffix]);
@@ -139,13 +139,14 @@ export default function DrugsPage() {
       )
     : [];
 
+  // ClinVar and ClinPGx first, then the rest (decided by the author, 1-dic).
   const tabsTop: [string, string, number][] = [
+    ["clinvar", "ClinVar", findings.length],
+    ["clinpgx", "ClinPGx", pgx.length],
     ["cpic", "CPIC", recs.length],
     ["dpwg", "DPWG", dpwg.length],
     ["fda", "FDA", fda.length],
     ["hla", "HLA", hla.length],
-    ["clinpgx", "ClinPGx", pgx.length],
-    ["clinvar", "ClinVar", findings.length],
     // None while the database is not installed: the tab shows its download.
     ...GENE_TABS.map((g) => [g.tab, g.label, bases.some((b) => b.source.id === g.base && !b.current) ? 0 : genesFor(g.tab, geneList).length] as [string, string, number]),
   ];
@@ -425,31 +426,21 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
   return (
     <div className="print-only space-y-4">
       {printSection(
-        "CPIC",
-        t("drugs.cpic_intro"),
-        !drugs.cpic_installed ? (
-          <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
-        ) : (
-          <PrintLevels levels={recs.map((r) => r.reliability)}>{(rel) => <CpicList recs={recs} reliability={rel} calls={drugs.cpic.calls} />}</PrintLevels>
-        ),
+        "ClinVar",
+        t("drugs.clinvar_intro"),
+        RELIABILITY_LEVELS.map((r) => {
+          const list = drugs.findings.filter((f) => f.reliability === r);
+          return (
+            <React.Fragment key={r}>
+              {printSub(
+                t(`reliability.${r}`),
+                list.length,
+                list.map((f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />),
+              )}
+            </React.Fragment>
+          );
+        }),
       )}
-      {printSection(
-        "DPWG",
-        t("drugs.dpwg_intro"),
-        !drugs.dpwg.installed ? (
-          <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
-        ) : (
-          <PrintLevels levels={drugs.dpwg.findings.map((f) => f.reliability)}>
-            {(rel) =>
-              drugs.dpwg.findings
-                .filter((f) => levelKey(f.reliability) === rel)
-                .map((f, i) => <DpwgCard key={`${f.guideline}-${i}`} f={f} />)
-            }
-          </PrintLevels>
-        ),
-      )}
-      <FdaPrint fda={drugs.fda} />
-      <HlaPrint reads={drugs.from_reads} calls={drugs.cpic.calls} />
       {printSection(
         "ClinPGx",
         t("drugs.clinpgx_intro"),
@@ -479,21 +470,31 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
         ),
       )}
       {printSection(
-        "ClinVar",
-        t("drugs.clinvar_intro"),
-        RELIABILITY_LEVELS.map((r) => {
-          const list = drugs.findings.filter((f) => f.reliability === r);
-          return (
-            <React.Fragment key={r}>
-              {printSub(
-                t(`reliability.${r}`),
-                list.length,
-                list.map((f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />),
-              )}
-            </React.Fragment>
-          );
-        }),
+        "CPIC",
+        t("drugs.cpic_intro"),
+        !drugs.cpic_installed ? (
+          <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+        ) : (
+          <PrintLevels levels={recs.map((r) => r.reliability)}>{(rel) => <CpicList recs={recs} reliability={rel} calls={drugs.cpic.calls} />}</PrintLevels>
+        ),
       )}
+      {printSection(
+        "DPWG",
+        t("drugs.dpwg_intro"),
+        !drugs.dpwg.installed ? (
+          <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
+        ) : (
+          <PrintLevels levels={drugs.dpwg.findings.map((f) => f.reliability)}>
+            {(rel) =>
+              drugs.dpwg.findings
+                .filter((f) => levelKey(f.reliability) === rel)
+                .map((f, i) => <DpwgCard key={`${f.guideline}-${i}`} f={f} />)
+            }
+          </PrintLevels>
+        ),
+      )}
+      <FdaPrint fda={drugs.fda} />
+      <HlaPrint reads={drugs.from_reads} calls={drugs.cpic.calls} />
       {geneTabs.map(({ tab, label, base }) => {
         const list = genesFor(tab, drugs.genes);
         // Not used by the analysis: not installed then (as Health says it).
