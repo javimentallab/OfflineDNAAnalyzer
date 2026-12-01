@@ -305,7 +305,8 @@
     "poor": "Poco fiable",
     "none": "Sin clasificar",
     "none_help": "Ninguna base de datos clasifica este resultado, así que no lleva Fiable, Con dudas ni Poco fiable.",
-    "lowered": "Tu fichero no se puede leer bien aquí, por el propio fichero o por otro motivo, así que el resultado pasa a ser menos fiable: la base lo clasifica como «{{from}}» y aquí baja a «{{to}}»."
+    "lowered": "Tu fichero no se puede leer bien aquí, por el propio fichero o por otro motivo, así que el resultado pasa a ser menos fiable: la base lo clasifica como «{{from}}» y aquí baja a «{{to}}».",
+    "lowered_because": "La base lo clasifica como «{{from}}» y aquí baja a «{{to}}» por la lectura de tu fichero:"
   },
   "category": {
     "pathogenic": "Patógena",

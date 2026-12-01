@@ -6,7 +6,7 @@ import type { FdaFinding, FdaResult } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { capitalise, formatNumber } from "@/lib/utils";
 import { Badge, Button } from "@/components/ui";
-import { AlsoIn, ReliabilityBadge, ResultCard, type VariantRow } from "@/components/ResultCard";
+import { AlsoIn, ReliabilityBadge, ResultCard, useReadingReasons, type VariantRow } from "@/components/ResultCard";
 import { PagedList, NeedBase, ReliabilityTabs } from "@/components/Section";
 
 const FDA_URL = "https://www.fda.gov/medical-devices/precision-medicine/table-pharmacogenetic-associations";
@@ -57,11 +57,12 @@ function readingRows(f: FdaFinding, t: (k: string, o?: Record<string, unknown>) 
 
 export function FdaCard({ f, url }: { f: FdaFinding; url?: string }) {
   const { t } = useTranslation();
+  const reasons = useReadingReasons(f.genes);
   return (
     <ResultCard
       title={capitalise(f.drug)}
       genes={f.genes}
-      lowered={{ from: f.source_level, to: f.reliability }}
+      lowered={{ from: f.source_level, to: f.reliability, reasons: f.imputed && reasons.length === 0 ? [t("tip.deduced")] : reasons }}
       badges={
         <>
           <ReliabilityBadge r={f.reliability} />

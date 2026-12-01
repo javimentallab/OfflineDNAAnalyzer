@@ -5,7 +5,7 @@ import type { TFunction } from "i18next";
 import i18n from "@/i18n";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink, Star, TriangleAlert } from "lucide-react";
-import type { ConditionName, Level, Reliability } from "@/lib/api";
+import type { ConditionName, GeneCall, Level, Reliability } from "@/lib/api";
 import { formatPercent } from "@/lib/utils";
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Tip } from "@/components/ui";
 import { GeneTitle } from "@/components/GeneTabs";
@@ -162,15 +162,48 @@ export function AlsoIn({ genes, current }: { genes: string[]; current: string })
 
 /** Warning of a card whose level the reading of the file lowered (decided by the author,
  *  25-nov: the level is the database's, lowered when the file cannot be read well, and said). */
-export function LoweredNotice({ from, to }: { from?: Reliability | null; to: Level }) {
+export function LoweredNotice({ from, to, reasons }: { from?: Reliability | null; to: Level; reasons?: string[] }) {
   const { t } = useTranslation();
   if (!from || !to || from === to) return null;
+  const levels = { from: t(`reliability.${from}`), to: t(`reliability.${to}`) };
+  // With the exact reasons (the notes of the genes it rests on), they are said instead of
+  // the general sentence (decided by the author, 1-dic).
+  if (reasons && reasons.length > 0) {
+    return (
+      <div className="flex items-start gap-1.5 rounded-md border border-amber-500/50 bg-amber-500/10 px-2 py-1.5 text-xs">
+        <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-amber-600" />
+        <div className="space-y-1">
+          <p>{t("reliability.lowered_because", levels)}</p>
+          {reasons.map((r) => (
+            <p key={r}>{r}</p>
+          ))}
+        </div>
+      </div>
+    );
+  }
   return (
     <p className="flex items-start gap-1.5 rounded-md border border-amber-500/50 bg-amber-500/10 px-2 py-1.5 text-xs">
       <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-amber-600" />
-      <span>{t("reliability.lowered", { from: t(`reliability.${from}`), to: t(`reliability.${to}`) })}</span>
+      <span>{t("reliability.lowered", levels)}</span>
     </p>
   );
+}
+
+/** The gene readings of the Drugs section, so its cards can say why their level went down. */
+export const GeneCallsContext = React.createContext<GeneCall[]>([]);
+
+/** Notes that do not lower the reading of a gene: they are said in the gene's card only. */
+const HARMLESS_NOTES = new Set(["from_reads", "repeat_not_read", "same_typed_exons"]);
+
+/** Why the reading of these genes is not complete, one sentence per gene and reason. */
+export function useReadingReasons(genes: string[]): string[] {
+  const { t } = useTranslation();
+  const calls = React.useContext(GeneCallsContext);
+  return genes.flatMap((g) => {
+    const call = calls.find((c) => c.gene === g);
+    if (!call) return [];
+    return call.notes.filter((n) => !HARMLESS_NOTES.has(n)).map((n) => `${g}: ${t(`call_note.${n}`)}`);
+  });
 }
 
 export function ResultCard({
@@ -187,7 +220,7 @@ export function ResultCard({
   lowered,
 }: {
   /** The database's level and the result's: when the reading of the file lowered it, the card warns. */
-  lowered?: { from?: Reliability | null; to: Level };
+  lowered?: { from?: Reliability | null; to: Level; reasons?: string[] };
   /** Long card (chart, tables): on paper it may continue on the next page instead of leaving
    *  half a page blank; its header and its chart stay whole. */
   printLoose?: boolean;
@@ -229,7 +262,7 @@ export function ResultCard({
       </CardHeader>
       <CardContent className="space-y-2 text-sm">
         <p className="font-medium">{headline}</p>
-        {lowered && <LoweredNotice from={lowered.from} to={lowered.to} />}
+        {lowered && <LoweredNotice from={lowered.from} to={lowered.to} reasons={lowered.reasons} />}
         {rows.map((r, i) => (
           <dl key={i} className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs sm:grid-cols-4">
             <div>

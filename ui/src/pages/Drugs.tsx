@@ -6,7 +6,7 @@ import { RELIABILITY_LEVELS, type ClinPgxFinding, type DpwgFinding, type DrugRec
 import { capitalise, formatNumber } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
-import { AlsoIn, FollowContext, LoweredNotice, ReliabilityBadge, ResultCard, levelKey } from "@/components/ResultCard";
+import { AlsoIn, FollowContext, GeneCallsContext, LoweredNotice, ReliabilityBadge, ResultCard, levelKey, useReadingReasons } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, LevelTabs, ReliabilityTabs, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, useSectionRun, BaseUsedLine, NeedBase } from "@/components/Section";
 import { family } from "@/lib/tips";
@@ -165,7 +165,7 @@ export default function DrugsPage() {
       <SectionIntro hasResults={!!drugs} newBases={newBases} ready={ready} needed={needed} busy={busy} imputing={imputing} panelReady={panelReady} error={error} />
 
       {drugs && (
-        <>
+        <GeneCallsContext.Provider value={drugs.cpic.calls}>
           <SearchBox value={query} onChange={setQuery} placeholder={t("drugs.search")} />
           {drugs.listing === "variants_only" && <p className="rounded-lg border border-amber-500/50 bg-amber-500/10 p-3 text-sm">{t("drugs.listing_variants_only")}</p>}
           {(drugs.listing === "whole_genome" || drugs.listing === "reference_blocks") && <p className="text-sm text-muted-foreground">{t("drugs.listing_absent_reference")}</p>}
@@ -291,7 +291,7 @@ export default function DrugsPage() {
               </Button>
             </CardContent>
           </Fold>
-        </>
+        </GeneCallsContext.Provider>
       )}
     </div>
   );
@@ -528,11 +528,12 @@ function dpwgRelevance(s: string, t: (k: string) => string): string {
 
 function DpwgCard({ f }: { f: DpwgFinding }) {
   const { t } = useTranslation();
+  const reasons = useReadingReasons([f.gene]);
   return (
     <ResultCard
       title={capitalise(f.drug)}
       genes={[f.gene]}
-      lowered={{ from: f.source_level, to: f.reliability }}
+      lowered={{ from: f.source_level, to: f.reliability, reasons }}
       badges={
         <>
           <ReliabilityBadge r={f.reliability} />
@@ -584,11 +585,14 @@ function DpwgCard({ f }: { f: DpwgFinding }) {
 function ClinPgxCard({ f }: { f: ClinPgxFinding }) {
   const { t } = useTranslation();
   const star = f.variant.includes("*");
+  // A star allele rests on the reading of the gene; a single position, only on imputation.
+  const geneReasons = useReadingReasons(star ? genesOf(f.gene) : []);
+  const reasons = star ? geneReasons : f.imputed ? [t("tip.deduced")] : [];
   return (
     <ResultCard
       title={f.drugs.map(capitalise).join(", ")}
       genes={genesOf(f.gene)}
-      lowered={{ from: f.source_level, to: f.reliability }}
+      lowered={{ from: f.source_level, to: f.reliability, reasons }}
       badges={
         <>
           <ReliabilityBadge r={f.reliability} />
@@ -641,11 +645,12 @@ function ClinPgxCard({ f }: { f: ClinPgxFinding }) {
 function RecommendationCard({ r, calls }: { r: DrugRecommendation; calls: GeneCall[] }) {
   const { t } = useTranslation();
   const readings = r.genes.map((g) => calls.find((c) => c.gene === g)).filter((c): c is GeneCall => !!c && !!c.diplotype);
+  const reasons = useReadingReasons(r.genes);
   return (
     <ResultCard
       title={r.drug.charAt(0).toUpperCase() + r.drug.slice(1)}
       genes={r.genes}
-      lowered={{ from: r.source_level, to: r.reliability }}
+      lowered={{ from: r.source_level, to: r.reliability, reasons }}
       badges={
         <>
           <ReliabilityBadge r={r.reliability} />
