@@ -303,18 +303,21 @@ export function ActionabilityTab({
 }
 
 /// Both databases in the printed report: every reliability level, whatever tab is open.
+/// `only`: just one of them (the report puts each where its tab goes).
 export function GeneBasesPrint({
   gencc,
   actionability,
   geneInfos,
   interpretations,
   acmg,
+  only,
 }: {
   gencc: GenccSection | undefined;
   actionability: ActionabilitySection | undefined;
   geneInfos: GeneInfo[];
   interpretations: Interpretations;
   acmg: Set<string>;
+  only?: "gencc" | "actionability";
 }) {
   const { t } = useTranslation();
   const levels = <G,>(genes: G[], items: (g: G) => { reliability: Reliability }[], card: (g: G, lv: Reliability) => React.ReactNode) =>
@@ -331,7 +334,7 @@ export function GeneBasesPrint({
     });
   return (
     <>
-      {printSection(
+      {only !== "actionability" && printSection(
         "GenCC",
         t("base_tab.gencc"),
         !gencc?.installed ? (
@@ -342,7 +345,7 @@ export function GeneBasesPrint({
           ))
         ),
       )}
-      {printSection(
+      {only !== "gencc" && printSection(
         "ClinGen Actionability",
         t("base_tab.actionability"),
         !actionability?.installed ? (

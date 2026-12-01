@@ -475,11 +475,14 @@ export function HpoTab({ health, followed, q }: { health: HealthReport; followed
   );
 }
 
-/// Both databases in the printed report, level by level.
+/// Both databases in the printed report, level by level. `only`: just one of them (the report
+/// puts each where its tab goes).
 export function DiseaseInfoPrint({
   health,
+  only,
 }: {
   health: HealthReport;
+  only?: "medlineplus" | "hpo";
 }) {
   const { t } = useTranslation();
   const med = health.medlineplus;
@@ -487,7 +490,7 @@ export function DiseaseInfoPrint({
   const hpoGenes = named(health).genes;
   return (
     <>
-      {printSection(
+      {only !== "hpo" && printSection(
         "MedlinePlus Genetics",
         t("base_tab.medlineplus"),
         !med ? (
@@ -519,7 +522,7 @@ export function DiseaseInfoPrint({
           ))
         ),
       )}
-      {printSection(
+      {only !== "medlineplus" && printSection(
         "Human Phenotype Ontology (HPO)",
         t("base_tab.hpo"),
         !hpo ? (

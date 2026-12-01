@@ -2,7 +2,8 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
-import { RELIABILITY_LEVELS, type ClinPgxFinding, type DpwgFinding, type DrugRecommendation, type DrugsReport, type GeneCall } from "@/lib/api";
+import { RELIABILITY_LEVELS, type ClinPgxFinding, type DpwgFinding, type DrugRecommendation, type DrugsReport, type GeneCall, type Level } from "@/lib/api";
+import { byReliable, useFirstTab } from "@/lib/tabOrder";
 import { capitalise, formatNumber } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
@@ -69,6 +70,28 @@ function readingOf(c: GeneCall, t: (k: string, o?: Record<string, unknown>) => s
   return c.notes.includes("from_reads") ? t("drugs.positions_reads") : t("drugs.positions", { read: c.positions_read, total: c.positions_total });
 }
 
+/// The database tabs in their written order (the order of a tie: see `byReliable`).
+const DRUGS_TABS = ["clinvar", "clinpgx", "cpic", "dpwg", "fda", "hla", "thousand_genomes", "gnomad", "genes"];
+/// Population data, not yours: always last, in their written order (decided by the author, 1-dic).
+const POPULATION_TABS = ["thousand_genomes", "gnomad"];
+/// Where a tab goes: by its «Fiable» results, the population tabs after every other one.
+const rankOf = (reliable: Record<string, number>, tab: string) => (POPULATION_TABS.includes(tab) ? -1 : (reliable[tab] ?? 0));
+
+/// The results of each tab in its «Fiable» sub-tab, on the whole analysis; 0 while its database
+/// is not installed (the tab shows its download). The gene tabs have no levels: 0.
+function drugsReliable(drugs: DrugsReport | null | undefined): Record<string, number> {
+  if (!drugs) return {};
+  const good = (xs: { reliability: Level }[]) => xs.filter((x) => x.reliability === "good").length;
+  return {
+    clinvar: good(drugs.findings),
+    clinpgx: drugs.clinpgx.installed ? good(drugs.clinpgx.findings) : 0,
+    cpic: drugs.cpic_installed ? good(drugs.cpic.recommendations) : 0,
+    dpwg: drugs.dpwg.installed ? good(drugs.dpwg.findings) : 0,
+    fda: drugs.fda?.installed ? good(drugs.fda.findings) : 0,
+    hla: drugs.from_reads && !drugs.from_reads.hla_base_missing ? good(drugs.from_reads.hla) : 0,
+  };
+}
+
 export default function DrugsPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
@@ -77,7 +100,12 @@ export default function DrugsPage() {
   const printing = usePrinting();
   const [query, setQuery] = React.useState("");
   const [followed, setFollowed] = React.useState<string | null>(null);
-  const [topTab, setTopTab] = React.useState("clinvar");
+  // What each tab shows in its «Fiable» sub-tab, on the whole analysis (not the search nor the
+  // followed gene): the tabs go by it, most first (decided by the author, 1-dic). A tab without
+  // levels (frequencies, positions) or whose database is not installed counts 0.
+  const reliable = React.useMemo(() => drugsReliable(drugs), [drugs]);
+  const goodIn = (tab: string) => rankOf(reliable, tab);
+  const [topTab, setTopTab] = useFirstTab(byReliable(DRUGS_TABS, goodIn));
 
   const build = opened?.summary.build;
   const suffix = build === "GRCh38" ? "grch38" : "grch37";
@@ -122,9 +150,11 @@ export default function DrugsPage() {
       return genesFor(tab as GeneTab, drugs.genes).some((x) => x.symbol === g);
     };
     const tabs = [{ tab: "clinvar", label: "ClinVar" }, { tab: "clinpgx", label: "ClinPGx" }, { tab: "cpic", label: "CPIC" }, { tab: "dpwg", label: "DPWG" }, { tab: "fda", label: "FDA" }, { tab: "hla", label: "HLA" }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
-    return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
+    // In the order of the tabs: the most «Fiable» results first.
+    const inOrder = byReliable(tabs, (x) => rankOf(reliable, x.tab));
+    return { follow, tabsFor: (g: string) => inOrder.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [drugs, follow, suffix]);
+  }, [drugs, follow, suffix, reliable]);
   const optionalIds = ["thousand_genomes", "gnomad_exomes", `genes_${suffix}`, "imputation_panel", "fda_pgx", "imgt_hla"];
   // Not the imputation panel: only "Analyse with imputation" uses it (crates/dna-health drugs.rs).
   const newBases = drugs
@@ -139,8 +169,9 @@ export default function DrugsPage() {
       )
     : [];
 
-  // ClinVar and ClinPGx first, then the rest (decided by the author, 1-dic).
-  const tabsTop: [string, string, number][] = [
+  // The database with the most «Fiable» results first, the population ones last; a tie keeps
+  // this order.
+  const tabsTop: [string, string, number][] = byReliable<[string, string, number]>([
     ["clinvar", "ClinVar", findings.length],
     ["clinpgx", "ClinPGx", pgx.length],
     ["cpic", "CPIC", recs.length],
@@ -149,7 +180,7 @@ export default function DrugsPage() {
     ["hla", "HLA", hla.length],
     // None while the database is not installed: the tab shows its download.
     ...GENE_TABS.map((g) => [g.tab, g.label, bases.some((b) => b.source.id === g.base && !b.current) ? 0 : genesFor(g.tab, geneList).length] as [string, string, number]),
-  ];
+  ], ([tab]) => goodIn(tab));
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-8">
@@ -258,7 +289,7 @@ export default function DrugsPage() {
               })}
             </Tabs>
           </FollowContext.Provider>
-          {printing && <DrugsPrint drugs={drugs} geneTabs={GENE_TABS} />}
+          {printing && <DrugsPrint drugs={drugs} geneTabs={GENE_TABS} good={goodIn} />}
 
           <Fold title={t("drugs.coverage_title")}>
             <CardHeader>
@@ -420,12 +451,13 @@ function GeneReading({ c }: { c: GeneCall }) {
 }
 
 /// The whole analysis, base by base, for printing or saving as PDF.
-function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: GeneTab; base: string; label: string }[] }) {
+/// The databases go in the order of the tabs (`good`: where each tab goes, see `rankOf`).
+function DrugsPrint({ drugs, geneTabs, good }: { drugs: DrugsReport; geneTabs: { tab: GeneTab; base: string; label: string }[]; good: (tab: string) => number }) {
   const { t } = useTranslation();
   const recs = drugs.cpic.recommendations;
-  return (
-    <div className="print-only space-y-4">
-      {printSection(
+  // Each database with its tab, in the written order of the tabs.
+  const sections: [string, React.ReactNode][] = [
+      ["clinvar", printSection(
         "ClinVar",
         t("drugs.clinvar_intro"),
         RELIABILITY_LEVELS.map((r) => {
@@ -440,8 +472,8 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
             </React.Fragment>
           );
         }),
-      )}
-      {printSection(
+      )],
+      ["clinpgx", printSection(
         "ClinPGx",
         t("drugs.clinpgx_intro"),
         !drugs.clinpgx.installed ? (
@@ -468,8 +500,8 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
             }}
           </PrintLevels>
         ),
-      )}
-      {printSection(
+      )],
+      ["cpic", printSection(
         "CPIC",
         t("drugs.cpic_intro"),
         !drugs.cpic_installed ? (
@@ -477,8 +509,8 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
         ) : (
           <PrintLevels levels={recs.map((r) => r.reliability)}>{(rel) => <CpicList recs={recs} reliability={rel} calls={drugs.cpic.calls} />}</PrintLevels>
         ),
-      )}
-      {printSection(
+      )],
+      ["dpwg", printSection(
         "DPWG",
         t("drugs.dpwg_intro"),
         !drugs.dpwg.installed ? (
@@ -492,14 +524,14 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
             }
           </PrintLevels>
         ),
-      )}
-      <FdaPrint fda={drugs.fda} />
-      <HlaPrint reads={drugs.from_reads} calls={drugs.cpic.calls} />
-      {geneTabs.map(({ tab, label, base }) => {
+      )],
+      ["fda", <FdaPrint fda={drugs.fda} />],
+      ["hla", <HlaPrint reads={drugs.from_reads} calls={drugs.cpic.calls} />],
+      ...geneTabs.map(({ tab, label, base }): [string, React.ReactNode] => {
         const list = genesFor(tab, drugs.genes);
         // Not used by the analysis: not installed then (as Health says it).
         const used = drugs.bases_used.some((b) => family(b.id) === family(base));
-        return (
+        return [tab, (
           <React.Fragment key={tab}>
             {printSection(
               label,
@@ -513,8 +545,14 @@ function DrugsPrint({ drugs, geneTabs }: { drugs: DrugsReport; geneTabs: { tab: 
               ),
             )}
           </React.Fragment>
-        );
-      })}
+        )];
+      }),
+  ];
+  return (
+    <div className="print-only space-y-4">
+      {byReliable(sections, ([tab]) => good(tab)).map(([tab, node]) => (
+        <React.Fragment key={tab}>{node}</React.Fragment>
+      ))}
     </div>
   );
 }
