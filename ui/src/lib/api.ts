@@ -328,6 +328,53 @@ export interface HealthReport {
   /** Variants of the host that make the person more resistant or vulnerable to infections (tab
    *  «Defences against infections»); missing in analyses saved before 1-dic. */
   defences?: HealthDefences;
+  /** GTEx: your variants that make a gene work more or less in some organ (tab «Activity by
+   *  organ»); missing in analyses saved before 1-dic. */
+  organ_activity?: OrganSection;
+}
+
+/// «Activity by organ» (GTEx): what one variant changes in one tissue.
+export interface OrganTissueEffect {
+  /** GTEx's name (`Brain_Cerebellum`), translated with `organ.tissue.*`. */
+  tissue: string;
+  /** Activity with your copies, relative to someone without the allele (1 = the same). */
+  fold: number;
+  afc: number;
+  afc_se: number | null;
+  /** GTEx's posterior inclusion probability: a number, not a level. */
+  pip: number;
+}
+
+export interface OrganVariant {
+  rsid: number | null;
+  chrom: string;
+  pos: number;
+  reference: string;
+  alternate: string;
+  genotype: string;
+  copies: number;
+  imputed: boolean;
+  tissues: OrganTissueEffect[];
+}
+
+export interface OrganGene {
+  symbol: string;
+  ensembl: string;
+  /** Always null: GTEx gives no classification. */
+  reliability: Level;
+  reasons: string[];
+  variants: OrganVariant[];
+  medlineplus: { name: string; url: string } | null;
+}
+
+export interface OrganSection {
+  /** GTEx, or the chain the file's build needs, not installed: nothing was read. */
+  missing_base: string | null;
+  genes: OrganGene[];
+  /** Other genes your variants change, less or with less certainty (not shown). */
+  other_genes: number;
+  min_pip: number;
+  min_fold: number;
 }
 
 /// An archaic variant with a studied effect on health: as `ArchaicEffect`, without the level of

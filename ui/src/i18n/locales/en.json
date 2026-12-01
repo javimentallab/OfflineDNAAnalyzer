@@ -229,7 +229,8 @@
     "hpo_translation": "The official translation into your language of the names of the HPO signs and symptoms. Only the names marked as official are used; the ones not translated yet stay in English. Small (1 to 7 MB depending on the language).",
     "fda_pgx": "The table of the U.S. Food and Drug Administration (FDA) with the gene-medicine associations found in drug labels: for each medicine and gene, the group of people affected (poor metabolizers, carriers of an allele…) and what it means for them. It is a single web page of about 80 KB; the program reads its three sections.",
     "estonian_biocentre": "The data sets of present-day peoples that the Estonian Biocentre (University of Tartu) publishes, one per paper: about 2,100 people from some 200 populations, genotyped with Illumina chips and given on GRCh37 (PLINK format). Many are peoples the AADR Human Origins set lacks or has few of: Portugal, Germany, Sweden, Slovakia, Slovenia, the Balkans, Greece by region, the peoples of Russia, the Caucasus, Central Asia, Afghanistan, India, Southeast Asia and Greenland. There are 22 sets (about 790 MB to download from a slow server: allow up to an hour); the program keeps the people it can identify and the positions nearly all of them read, and takes about 150 MB.",
-    "imgt_hla": "The sequences of every named allele of the HLA genes. The program keeps the exons that tell the alleles apart (2 and 3 of HLA-A, -B and -C; 2 of HLA-DRB1, -DQA1 and -DQB1) so that it can type your HLA from the reads of a whole genome. It is one alignment per gene, about 80 MB in all, and it is only read on this computer."
+    "imgt_hla": "The sequences of every named allele of the HLA genes. The program keeps the exons that tell the alleles apart (2 and 3 of HLA-A, -B and -C; 2 of HLA-DRB1, -DQA1 and -DQB1) so that it can type your HLA from the reads of a whole genome. It is one alignment per gene, about 80 MB in all, and it is only read on this computer.",
+    "gtex_eqtl": "Which variants make a gene work more or less in each of 50 organs and tissues, measured in nearly a thousand donors. The program keeps the lead variant of each fine-mapping set (SuSiE), with how much it changes the gene's activity. About 184 MB to download and 9 MB once processed."
   },
   "settings": {
     "check_manual": "New versions are only looked for when you click “Check for new versions” in Databases, and only downloaded when you ask.",
@@ -314,6 +315,7 @@
       "hpo": "Symptoms",
       "archaic": "Archaic variants",
       "repeats": "Repeats",
+      "organ_activity": "Activity by organ",
       "defences": "Defences against infections"
     },
     "defences_base_role": "the program's own table: common variants that change resistance to particular infections, with their positions and the articles that study them.",
@@ -648,7 +650,8 @@
     "blood_groups": "Blood group table",
     "hirisplex_s": "HIrisPlex-S",
     "traits_table": "Single-gene traits table",
-    "imgt_hla": "IPD-IMGT/HLA"
+    "imgt_hla": "IPD-IMGT/HLA",
+    "gtex_eqtl": "GTEx eQTL fine-mapping (v11)"
   },
   "base_publisher": {
     "clinvar": "NCBI, U.S. National Library of Medicine",
@@ -685,7 +688,8 @@
     "hpo_translation": "Human Phenotype Ontology Consortium (Monarch Initiative)",
     "fda_pgx": "U.S. Food and Drug Administration (FDA)",
     "estonian_biocentre": "Estonian Biocentre and Institute of Genomics, University of Tartu",
-    "imgt_hla": "Anthony Nolan Research Institute (IPD-IMGT/HLA Database)"
+    "imgt_hla": "Anthony Nolan Research Institute (IPD-IMGT/HLA Database)",
+    "gtex_eqtl": "GTEx Consortium (Broad Institute), GTEx Portal"
   },
   "base_licence": {
     "clinvar": "public domain",
@@ -722,7 +726,8 @@
     "hpo_translation": "HPO licence: free use, citing the HPO and its version, without altering the data",
     "fda_pgx": "Public domain (U.S. Government work)",
     "estonian_biocentre": "Free for academic research, citing the original papers (no explicit licence)",
-    "imgt_hla": "Creative Commons Attribution-NoDerivs (CC BY-ND), citing the IPD-IMGT/HLA Database"
+    "imgt_hla": "Creative Commons Attribution-NoDerivs (CC BY-ND), citing the IPD-IMGT/HLA Database",
+    "gtex_eqtl": "GTEx Portal data licence: free use citing the GTEx Portal, without implying that it endorses the program"
   },
   "base_role": {
     "clingen_validity": "how each gene is inherited and how strong the gene-disease evidence is (shown in every result).",
@@ -760,7 +765,8 @@
     "hpo_translation": "official names in your language of the HPO signs and symptoms.",
     "fda_pgx": "the FDA gene-medicine associations whose group you are in.",
     "estonian_biocentre": "adds its peoples to the reference by country (together with the AADR Human Origins set if it is installed) for your mixture by country and the closest populations (Estonian Biocentre tab).",
-    "imgt_hla": "the HLA alleles your genome carries, from its reads."
+    "imgt_hla": "the HLA alleles your genome carries, from its reads.",
+    "gtex_eqtl": "which of your variants make a gene work more or less in each organ (own tab)."
   },
   "clingen": {
     "Definitive": "definitive evidence",
@@ -806,7 +812,8 @@
     "hpo_translation": "Health (names of the HPO signs and symptoms in your language).",
     "fda_pgx": "Medicines (FDA tab).",
     "estonian_biocentre": "Present-day ancestry (your mixture by country and region on the map with more peoples, and the closest populations; Estonian Biocentre tab).",
-    "imgt_hla": "Medicines (HLA tab)."
+    "imgt_hla": "Medicines (HLA tab).",
+    "gtex_eqtl": "Health (tab “Activity by organ”)."
   },
   "base_about": {
     "clinvar": "ClinVar gathers information about human genetic variation and how it relates to health.",
@@ -843,7 +850,8 @@
     "hpo_translation": "The HPO Consortium coordinates the translation of the ontology into other languages, so that clinicians can use it in their own language.",
     "fda_pgx": "“For the pharmacogenetic associations listed in this table, the FDA has evaluated and believes there is sufficient scientific evidence to suggest that subgroups of patients with certain genetic variants, or genetic variant-inferred phenotypes […], are likely to have altered drug metabolism, and in certain cases, differential therapeutic effects, including differences in risks of adverse events.” (FDA, Table of Pharmacogenetic Associations)",
     "estonian_biocentre": "“For academic research, please find here human DNA sequence and genotype data from recent papers. […] SNP data has been generated with different Illumina genotyping arrays since 2008” (public data page of the Estonian Biocentre, evolbio.ut.ee, which asks to cite the papers).",
-    "imgt_hla": "“The IPD-IMGT/HLA Database provides a specialist database for sequences of the human major histocompatibility complex (MHC) and includes the official sequences for the WHO Nomenclature Committee For Factors of the HLA System.” (IPD-IMGT/HLA Database, EMBL-EBI)"
+    "imgt_hla": "“The IPD-IMGT/HLA Database provides a specialist database for sequences of the human major histocompatibility complex (MHC) and includes the official sequences for the WHO Nomenclature Committee For Factors of the HLA System.” (IPD-IMGT/HLA Database, EMBL-EBI)",
+    "gtex_eqtl": "“The Adult Genotype-Tissue Expression (GTEx) project is a comprehensive public resource for the study of tissue-specific gene expression and regulation. Samples were collected from 54 non-diseased tissue sites across nearly 1000 individuals” (gtexportal.org, About Adult GTEx)."
   },
   "base_tab": {
     "clinvar": "Variants that laboratories and expert panels have classified, compared one by one with your file.",
@@ -882,7 +890,8 @@
     "fda_pgx": "The associations between a gene and a medicine that the FDA has evaluated from drug labels: for each one, whether you are in the group of people affected according to what your file says of the gene, and what it means. It is not a recommendation to take a genetic test or to change a treatment.",
     "estonian_biocentre": "Your mixture by country and region with the peoples of the Estonian Biocentre added, and the populations most like you.",
     "repeats": "Short tandem repeats (STR) that, when they grow beyond a certain number of copies, are linked to diseases. Only with a whole genome (BAM or CRAM). The loci and their ranges are those of STRchive.",
-    "imgt_hla": "The HLA alleles typed from the reads of your file: for each gene, the two alleles that explain the reads best, how far to trust them and what they mean for the medicines that depend on HLA (abacavir, carbamazepine, allopurinol…)."
+    "imgt_hla": "The HLA alleles typed from the reads of your file: for each gene, the two alleles that explain the reads best, how far to trust them and what they mean for the medicines that depend on HLA (abacavir, carbamazepine, allopurinol…).",
+    "organ_activity": "The variants of your file that, according to GTEx, make a gene work more or less in some organ or tissue, and how much. It describes the gene's activity, not a disease or a diagnosis."
   },
   "prediction": {
     "summary": "{{sites}} of your variants checked; {{flagged}} predicted as harmful; {{discarded}} dropped as impossible chip readings; {{shown}} shown (disease genes, not common).",
@@ -1267,6 +1276,11 @@
       "body": "A version of a gene that came into modern humans when they mixed with Neanderthals or Denisovans, and that some people still carry today. Most have no visible effect; for a few, studies have measured one, such as a higher risk of severe COVID-19.",
       "example": "In Health, “Archaic variants” tab: «You carry one copy of the archaic version», on the card of each variant."
     },
+    "eqtl": {
+      "title": "Activity of a gene by organ (eQTL)",
+      "body": "A gene does not work the same throughout the body. Some variants make it work more or less in a particular organ: they are called eQTLs. The GTEx project measured this in 50 organs and tissues of nearly a thousand donors.\n\nThe change is for someone who carries the variant compared with someone who does not. With one copy the change is smaller than with two. “×2” means twice the activity; “−50 %”, half.\n\nThis describes how much a gene works, not a disease. A gene working more or less rarely has consequences on its own.",
+      "example": "“Skeletal muscle: −96 % (less)”: with your two copies, the gene hardly works in muscle."
+    },
     "host_defences": {
       "title": "Genetics of the defences against infections",
       "body": "Some common versions of a person's genes make it harder, or easier, for certain microbes to infect them. They do not change the microbe, but the door it enters by or the response of the defences. Many have been kept in populations where that infection was common, and that is why some have a trade-off, such as a blood disease. They are group tendencies: having the variant does not make you immune, or make you ill.",
@@ -1322,7 +1336,8 @@
       "blood_groups": "Program table of the blood groups read from one or two positions.",
       "studies": "Program table built from scientific papers on these variants.",
       "omim": "Johns Hopkins University catalogue of genes and inherited diseases.",
-      "decipher": "Database of patients with rare genomic changes and their signs."
+      "decipher": "Database of patients with rare genomic changes and their signs.",
+      "gtex_eqtl": "Variants that change the activity of genes in 50 organs and tissues."
     },
     "level": {
       "good": "The strongest grade of this section's scale.",
@@ -1515,6 +1530,7 @@
       "yfull_ytree": "Your paternal line, branch by branch, with its markers and YFull's ages.",
       "ybrowse_snps": "Each Y SNP of your file found in YBrowse and how it fits your line.",
       "ancient_peoples": "Your DNA as a mixture of peoples of the last 3,000 years (Iron Age to Middle Ages), of the whole world or of a part of it of your choice, computed with rotating qpAdm.",
+      "organ_activity": "Your variants that make a gene work more or less in some organ or tissue. It describes the gene's activity, not a disease.",
       "defences": "Common, well-studied variants that make a person more resistant or more vulnerable to particular infections: norovirus, malaria, HIV, hepatitis C."
     },
     "rel": {
@@ -5231,6 +5247,95 @@
   "tab_base": {
     "program_table": "the program's table, with its articles",
     "isbt": "ISBT tables"
+  },
+  "organ": {
+    "intro": "Your variants that, according to GTEx, make a gene work more or less in some organ or tissue. Each card says in which organs it changes and by how much, compared with someone who does not carry the variant.",
+    "kept": "Only large and sure changes are shown: genes that make a protein, variants GTEx points to with a probability of at least {{pip}}, and genes whose activity at least doubles or halves in some organ.",
+    "other_genes_one": "Your variants also change {{n}} more gene, less or with less certainty. It is not shown.",
+    "other_genes_other": "Your variants also change {{n}} other genes, less or with less certainty. They are not shown.",
+    "old_report": "This analysis was saved before this tab existed. Press “Analyse” to see it.",
+    "needs_gtex": "This tab needs the GTEx database.",
+    "needs_lift": "Your file is not on GRCh37 or GRCh38: these variants are read with the liftOver chain of its build.",
+    "badge": "Gene activity",
+    "badge_tip": "How much the gene works in each organ. It is not a disease or a diagnosis.",
+    "headline_more_one": "With your variant, this gene works a lot more in: {{list}}.",
+    "headline_more_other": "With your variants, this gene works a lot more in: {{list}}.",
+    "headline_less_one": "With your variant, this gene works a lot less in: {{list}}.",
+    "headline_less_other": "With your variants, this gene works a lot less in: {{list}}.",
+    "headline_both_one": "With your variant, this gene works a lot more in {{more}} and a lot less in {{less}}.",
+    "headline_both_other": "With your variants, this gene works a lot more in {{more}} and a lot less in {{less}}.",
+    "list_more_one": "{{list}} and {{count}} more",
+    "list_more_other": "{{list}} and {{count}} more",
+    "copies_one": "{{count}} copy of {{allele}}",
+    "copies_other": "{{count}} copies of {{allele}}",
+    "col_organs": "Organs",
+    "col_organs_tip": "In how many organs or tissues GTEx sees with certainty that this variant changes the gene.",
+    "col_tissue": "Organ or tissue",
+    "col_change": "Activity",
+    "col_change_tip": "How much the gene works with your copies, compared with someone who does not carry the variant. “×2” is twice; “−50 %”, half.",
+    "col_pip": "GTEx certainty",
+    "col_pip_tip": "Probability, according to GTEx, that this variant is the one that changes the gene. It is a number, not a classification: it gives no level.",
+    "more": "more",
+    "less": "less",
+    "all_tissues": "See the {{count}} organs",
+    "not_disease": "This describes how much the gene works, not a disease or a diagnosis.",
+    "how_much": "Measured by GTEx in healthy tissue of adult donors. In another person the change may differ.",
+    "what_gene_medline": "What this gene does: MedlinePlus Genetics explains it.",
+    "open_medline": "Open in MedlinePlus",
+    "open_gtex": "Open in GTEx Portal",
+    "credit": "The data of “Activity by organ” were obtained from the GTEx Portal (version {{version}}). GTEx does not endorse this program.",
+    "tissue": {
+      "Adipose_Subcutaneous": "Fat under the skin",
+      "Adipose_Visceral_Omentum": "Abdominal fat (omentum)",
+      "Adrenal_Gland": "Adrenal gland",
+      "Artery_Aorta": "Aorta",
+      "Artery_Coronary": "Coronary artery",
+      "Artery_Tibial": "Leg artery",
+      "Bladder": "Bladder",
+      "Brain_Amygdala": "Brain: amygdala",
+      "Brain_Anterior_cingulate_cortex_BA24": "Brain: anterior cingulate cortex",
+      "Brain_Caudate_basal_ganglia": "Brain: caudate nucleus",
+      "Brain_Cerebellar_Hemisphere": "Cerebellum: hemisphere",
+      "Brain_Cerebellum": "Cerebellum",
+      "Brain_Cortex": "Brain: cortex",
+      "Brain_Frontal_Cortex_BA9": "Brain: frontal cortex",
+      "Brain_Hippocampus": "Brain: hippocampus",
+      "Brain_Hypothalamus": "Brain: hypothalamus",
+      "Brain_Nucleus_accumbens_basal_ganglia": "Brain: nucleus accumbens",
+      "Brain_Putamen_basal_ganglia": "Brain: putamen",
+      "Brain_Spinal_cord_cervical_c-1": "Spinal cord (neck)",
+      "Brain_Substantia_nigra": "Brain: substantia nigra",
+      "Breast_Mammary_Tissue": "Breast",
+      "Cells_Cultured_fibroblasts": "Cultured skin fibroblasts",
+      "Cells_EBV-transformed_lymphocytes": "Cultured lymphocytes",
+      "Colon_Sigmoid": "Sigmoid colon",
+      "Colon_Transverse": "Transverse colon",
+      "Esophagus_Gastroesophageal_Junction": "Junction of oesophagus and stomach",
+      "Esophagus_Mucosa": "Oesophagus: mucosa",
+      "Esophagus_Muscularis": "Oesophagus: muscle layer",
+      "Heart_Atrial_Appendage": "Heart: atrium",
+      "Heart_Left_Ventricle": "Heart: left ventricle",
+      "Kidney_Cortex": "Kidney",
+      "Liver": "Liver",
+      "Lung": "Lung",
+      "Minor_Salivary_Gland": "Salivary gland",
+      "Muscle_Skeletal": "Skeletal muscle",
+      "Nerve_Tibial": "Leg nerve",
+      "Ovary": "Ovary",
+      "Pancreas": "Pancreas",
+      "Pituitary": "Pituitary gland",
+      "Prostate": "Prostate",
+      "Skin_Not_Sun_Exposed_Suprapubic": "Skin not exposed to sun (lower belly)",
+      "Skin_Sun_Exposed_Lower_leg": "Sun-exposed skin (leg)",
+      "Small_Intestine_Terminal_Ileum": "Small intestine",
+      "Spleen": "Spleen",
+      "Stomach": "Stomach",
+      "Testis": "Testis",
+      "Thyroid": "Thyroid",
+      "Uterus": "Uterus",
+      "Vagina": "Vagina",
+      "Whole_Blood": "Blood"
+    }
   },
   "defences": {
     "intro": "Common, well-studied human variants linked to more resistance or more vulnerability to particular infections. It is a table made for the program from the cited articles, and it includes only effects repeated in several studies. No database classifies these effects: only the variants whose ClinVar entry is about the same effect have a level. Other defences are in other tabs: G6PD deficiency and the ABO blood group, in Clinical variants (classic markers); the COVID-19 region of chromosome 3 and OAS1, in Archaic variants. It is a group tendency, not a diagnosis.",

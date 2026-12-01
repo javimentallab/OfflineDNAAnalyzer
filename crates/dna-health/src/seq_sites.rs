@@ -1,6 +1,7 @@
 //! The positions Health and Medicines read, for genotyping a sequencing file (crate
 //! `dna-seq`): the single-base variants of ClinVar (with their dbSNP number, so the
-//! sections that look variants up by it find them) and the positions of the CPIC alleles.
+//! sections that look variants up by it find them), the positions of the CPIC alleles and
+//! the GTEx eQTLs that «Activity by organ» can show.
 
 use dna_core::{Build, Chrom};
 use dna_db::Store;
@@ -27,6 +28,10 @@ pub fn sequencing_sites(store: &Store, build: Build) -> Vec<(Build, Vec<SeqSite>
             }
         }
         out.push((db_build, v));
+    }
+    // GTEx eQTLs of the tab «Activity by organ», on the file's build.
+    if let Some(gtex) = crate::organ_activity::sequencing_sites(store, build) {
+        out.push(gtex);
     }
     let cpic = cpic_sites(store);
     if !cpic.is_empty() {

@@ -281,6 +281,15 @@ YBrowse Y-SNP list (GRCh38) - Thomas Krahn, YSEQ
   https://ybrowse.org/
   CC BY-SA (version NOT STATED).
 
+GTEx eQTL fine-mapping, release v11 (SuSiE) - GTEx Consortium, Broad Institute, via the
+GTEx Portal
+  https://gtexportal.org/home/downloads/adult-gtex/qtl
+  GTEx Portal data licence (https://gtexportal.org/home/license): free use, no fees;
+  acknowledge the GTEx Portal as the source and the date of the data; do not imply that
+  the GTEx Portal endorses the program. NOT a licence such as CC. The tab that uses it
+  says where the data came from and its version. The Parquet files are read by the
+  program's own code (crates/dna-db/src/parquet.rs); no Parquet library is used.
+
 
 3. Software
 ===========

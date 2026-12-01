@@ -20,6 +20,7 @@ pub mod names;
 pub mod disease_refs;
 pub mod disease_variants;
 pub mod medline;
+pub mod organ_activity;
 pub mod phenotypes;
 pub mod fda;
 pub mod pgx_seq;
@@ -93,6 +94,9 @@ pub struct HealthReport {
     /// Variants of the host that make the person more resistant or more vulnerable to particular
     /// infections (tab «Defences against infections»).
     pub defences: defences::DefencesSection,
+    /// GTEx: your variants that make a gene work more or less in some organ (tab «Activity by
+    /// organ»).
+    pub organ_activity: organ_activity::OrganSection,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -315,6 +319,7 @@ fn health_rest(
     ];
     let mut extras = extras.to_vec();
     extras.extend(["medlineplus_genetics".to_string(), "hpo".into(), format!("hpo_{}", lang.split('-').next().unwrap_or(lang))]);
+    extras.push(organ_activity::ID.into());
     if g.imputed_count() > 0 {
         extras.push("imputation_panel".into());
     }
@@ -367,6 +372,7 @@ fn health_rest(
         hpo,
         archaic: archaic::section(g, store, lang),
         defences: defences::section(g, conn, to37.as_ref(), lang),
+        organ_activity: organ_activity::section(g, store),
     })
 }
 

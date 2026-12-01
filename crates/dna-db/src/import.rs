@@ -230,6 +230,7 @@ fn import_sqlite(
         Importer::HpoTranslation => crate::hpo::import_translation(&mut conn, downloaded)?,
         Importer::AadrHaplogroups => crate::aadr_haplo::import(&mut conn, downloaded, cancelled)?,
         Importer::ImgtHla => crate::imgt_hla::import(&mut conn, all_parts, cancelled)?,
+        Importer::GtexEqtl => crate::gtex::import(&mut conn, all_parts, on_progress, cancelled)?,
         _ => unreachable!("the other importers are handled by `import`"),
     };
     // A source whose version comes from its own content (MedlinePlus: the date of its newest

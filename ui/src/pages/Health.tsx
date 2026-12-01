@@ -30,11 +30,12 @@ import { RepeatsPrint, RepeatsTab, repeatsShown } from "@/components/RepeatsTab"
 import { useRepeats } from "@/lib/repeats";
 import { byReliable, useFirstTab } from "@/lib/tabOrder";
 import { tabTipOf, tabTitle } from "@/lib/tabTip";
+import { OrganActivityPrint, OrganActivityTab, organShown } from "@/components/OrganActivity";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
 /// The database tabs in their written order (the order of a tie: see `byReliable`).
-const HEALTH_TABS = ["clinvar", "alphamissense", "cadd", "clingen", "gencc", "actionability", "orphanet", "thousand_genomes", "gnomad", "genes", "medlineplus", "hpo", "archaic", "defences", "repeats"];
+const HEALTH_TABS = ["clinvar", "alphamissense", "cadd", "clingen", "gencc", "actionability", "orphanet", "thousand_genomes", "gnomad", "genes", "medlineplus", "hpo", "archaic", "defences", "organ_activity", "repeats"];
 /// Population data, not yours: always last, in their written order (decided by the author, 1-dic).
 const POPULATION_TABS = ["thousand_genomes", "gnomad"];
 /// Databases of genes, not of your variants: their «Fiable» says the link between the gene and
@@ -187,6 +188,8 @@ export default function HealthPage() {
       hpo: health.hpo ? hpoAt(hpoShown(health, null, ""), "good").length : 0,
       archaic: health.archaic && !health.archaic.missing_base ? archaicShown(health, null, "").filter((v) => good(v.reliability)).length : 0,
       defences: health.defences ? defencesShown(health, null, "").filter((v) => good(v.reliability)).length : 0,
+      // GTEx gives no classification: never «Fiable».
+      organ_activity: organShown(health, null, "", t).filter((g) => good(g.reliability)).length,
       repeats: repeatsShown(repeats.report, repeats.shown, null, "").filter((x) => good(x.reliability)).length,
     };
   }, [health, clingenReady, repeats.report, repeats.shown]);
@@ -199,6 +202,7 @@ export default function HealthPage() {
   const repeatsList = repeatsShown(repeats.report, repeats.shown, followed, q);
   const archaicList = archaicShown(health, followed, q);
   const defencesList = defencesShown(health, followed, q);
+  const organList = organShown(health, followed, q, t);
   const CLINVAR_TABS = ["good", "fair", "poor", "classic"] as const;
   const [clinvarTab, setClinvarTab] = useLevelTab(CLINVAR_TABS, (k) => ({ good, fair, poor, classic })[k].length);
   const followApi = React.useMemo(() => {
@@ -214,6 +218,7 @@ export default function HealthPage() {
       if (tab === "hpo") return hpoShown(all, g, "").length > 0;
       if (tab === "archaic") return archaicShown(all, g, "").length > 0;
       if (tab === "defences") return defencesShown(all, g, "").length > 0;
+      if (tab === "organ_activity") return organShown(all, g, "", t).length > 0;
       if (tab === "repeats") return repeatsShown(repeats.report, repeats.shown, g, "").length > 0;
       return genesFor(tab as GeneTab, all.genes).some((x) => x.symbol === g);
     };
@@ -229,6 +234,7 @@ export default function HealthPage() {
       { tab: "hpo", label: t("health.tab_name.hpo") },
       { tab: "archaic", label: t("health.tab_name.archaic") },
       { tab: "defences", label: t("health.tab_name.defences") },
+      { tab: "organ_activity", label: t("health.tab_name.organ_activity") },
       { tab: "repeats", label: t("health.tab_name.repeats") },
     ];
     // In the order of the tabs: the most «Fiable» results first.
@@ -257,7 +263,7 @@ export default function HealthPage() {
   const orphanetBase = health?.orphanet_available ? bases.find((b) => b.source.id === health.orphanet_available) : undefined;
   const suffix = build === "GRCh38" ? "grch38" : "grch37";
   const optionalIds = ["gencc", "clingen_actionability", "thousand_genomes", "gnomad_exomes", `alphamissense_${suffix}`, `cadd_${suffix}`, `genes_${suffix}`, "imputation_panel"];
-  optionalIds.push("medlineplus_genetics", "hpo", `hpo_${lng.split("-")[0]}`);
+  optionalIds.push("medlineplus_genetics", "hpo", `hpo_${lng.split("-")[0]}`, "gtex_eqtl");
   // Files on another build need the position equivalences to use the GRCh37 databases.
   if (build === "GRCh36") optionalIds.push("liftover_grch36");
   if (build === "GRCh38") optionalIds.push("liftover_grch38");
@@ -323,6 +329,7 @@ export default function HealthPage() {
                 ["hpo", t("health.tab_name.hpo"), hpoShown(health, followed, q).length],
                 ["archaic", t("health.tab_name.archaic"), health.archaic && !health.archaic.missing_base ? archaicList.length : 0],
                 ["defences", t("health.tab_name.defences"), health.defences ? defencesList.length : 0],
+                ["organ_activity", t("health.tab_name.organ_activity"), organList.length],
                 ["repeats", t("health.tab_name.repeats"), repeatsList.length],
               ], ([tab]) => goodIn(tab as string)).map(([tab, label, n]) => (
                 <TabsTrigger key={tab} value={tab as string} tip={tabTipOf(t, tab as string, t(`tip.tab.${tab}`))} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
@@ -468,6 +475,9 @@ export default function HealthPage() {
             </TabsContent>
             <TabsContent value="defences" className="space-y-3">
               <DefencesTab d={health.defences} list={defencesList} followed={!!followed} />
+            </TabsContent>
+            <TabsContent value="organ_activity" className="space-y-3">
+              <OrganActivityTab health={health} list={organList} followed={!!followed} />
             </TabsContent>
             <TabsContent value="repeats" className="space-y-3">
               <RepeatsTab opened={opened} followed={followed} q={q} />
@@ -884,6 +894,7 @@ function PrintReport({
       ["hpo", <DiseaseInfoPrint health={health} only="hpo" />],
       ["archaic", printSection(tabTitle(t, "archaic", t("health.tab_name.archaic")), t("health.archaic_intro"), <ArchaicPrint a={health.archaic} />)],
       ["defences", printSection(tabTitle(t, "defences", t("health.tab_name.defences")), t("defences.intro"), <DefencesPrint d={health.defences} />)],
+      ["organ_activity", printSection(tabTitle(t, "organ_activity", t("health.tab_name.organ_activity")), t("base_tab.organ_activity"), <OrganActivityPrint health={health} />)],
       ["repeats", <RepeatsPrint opened={opened} />],
   ];
   return (
