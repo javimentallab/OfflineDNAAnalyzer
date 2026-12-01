@@ -2726,11 +2726,6 @@
   "traits": {
     "subtitle": "Rasgos que dependen de pocos genes: el color de ojos, de pelo y de piel, el café, el alcohol, el sabor amargo, el cerumen… y otros rasgos de estudios publicados. Cada resultado dice hasta qué punto puedes fiarte de él.",
     "search": "Buscar rasgo, gen o rsID",
-    "tab": {
-      "hirisplex_s": "HIrisPlex-S (ojos, pelo y piel)",
-      "traits_table": "Rasgos de un gen",
-      "gwas_catalog": "GWAS Catalog"
-    },
     "base": {
       "hirisplex_s": "HIrisPlex-S, modelos de color de ojos, pelo y piel del Erasmus MC (incluidos en el programa)",
       "traits_table": "Tabla de rasgos de un gen (incluida en el programa)",
@@ -5129,7 +5124,6 @@
   },
   "repeats": {
     "warning_short": "es una estimación que puede equivocarse; un resultado anómalo hay que confirmarlo en un servicio de genética clínica.",
-    "tab": "Repeticiones (STRchive)",
     "base_role": "incluida en el programa: las repeticiones, sus rangos y las fuentes de cada rango, para la pestaña Repeticiones (solo con un BAM o CRAM y solo si lo pides).",
     "warning_title": "Esto no es un diagnóstico",
     "warning": "Las repeticiones expandidas se asocian a enfermedades graves, y algunas no tienen tratamiento. Esta estimación sale de lecturas cortas de secuenciación y puede equivocarse, sobre todo en las repeticiones largas, que no caben en una lectura.\n\nUn resultado en un rango anómalo (intermedio, premutación o expansión) NO es un diagnóstico. Los laboratorios clínicos miden estas repeticiones con métodos específicos (PCR, PCR con cebador en la repetición, Southern blot o lecturas largas). Antes de sacar ninguna conclusión o de tomar ninguna decisión, consulta con un servicio de genética clínica y pide consejo genético.\n\nNo tienes por qué mirar estos resultados: el programa no los analiza ni los enseña si no lo pides.",

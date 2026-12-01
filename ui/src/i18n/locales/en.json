@@ -2726,11 +2726,6 @@
   "traits": {
     "subtitle": "Traits that depend on a few genes: eye, hair and skin colour, coffee, alcohol, bitter taste, earwax… and other traits from published studies. Every result says how far it can be trusted.",
     "search": "Search trait, gene or rsID",
-    "tab": {
-      "hirisplex_s": "HIrisPlex-S (eyes, hair and skin)",
-      "traits_table": "Single-gene traits",
-      "gwas_catalog": "GWAS Catalog"
-    },
     "base": {
       "hirisplex_s": "HIrisPlex-S eye, hair and skin colour models of Erasmus MC (included in the program)",
       "traits_table": "Single-gene traits table (included in the program)",
@@ -5129,7 +5124,6 @@
   },
   "repeats": {
     "warning_short": "it is an estimate that can be wrong; an abnormal result must be confirmed by a clinical genetics service.",
-    "tab": "Repeats (STRchive)",
     "base_role": "built into the program: the repeat loci, their ranges and the sources of each range, for the Repeats tab (only with a BAM or CRAM and only if you ask).",
     "warning_title": "This is not a diagnosis",
     "warning": "Repeat expansions are linked to serious diseases, and some of them have no treatment. This estimate comes from short sequencing reads and can be wrong, above all for long repeats, which do not fit in one read.\n\nA result in an abnormal range (intermediate, premutation or expansion) is NOT a diagnosis. Clinical laboratories size these repeats with specific methods (PCR, repeat-primed PCR, Southern blot or long reads). Before drawing any conclusion or taking any decision, talk to a clinical genetics service and ask for genetic counselling.\n\nYou do not have to look at these results: the program neither analyses nor shows them unless you ask.",
