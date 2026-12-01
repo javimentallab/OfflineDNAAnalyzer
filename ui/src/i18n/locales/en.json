@@ -1181,11 +1181,6 @@
       "body": "An antigen is a mark on the surface of a cell that the immune system can recognise. Red cells carry hundreds of them, grouped into systems: ABO, Rh, Kell, Duffy, Kidd… A person's blood group is the list of antigens they have.\n\nIf someone receives blood with an antigen they lack, they can make antibodies against it; that is why transfusions use compatible blood and pregnant women are monitored. Almost every antigen depends on a change in a gene, and some can be read from a DNA file. They are written like this: Fy(a+b−) means you have Fy(a) and not Fy(b).",
       "example": "The “Blood groups” tab of Traits, with cards such as “Kidd (Jk)” and its phenotype, Jk(a+b+)."
     },
-    "analysis_changes": {
-      "title": "What's new since the last analysis",
-      "body": "Databases are updated: ClinVar, for instance, every month. With each version some variants change classification (one of uncertain significance becomes pathogenic, or a pathogenic one becomes benign), what is known about them changes and, with it, what the program says about your file.\n\nWhen you update a database, the program does not repeat anything by itself: the «Analyse» button stands out and you decide when. When you analyse a section again, it compares the new result with the previous one and shows only what changes for you: reclassified results (with their reliability, type of result or level before and now), new ones and those that no longer appear, together with the old and the new version of each database. Only analyses of the same kind (with or without imputation) are compared.",
-      "example": "In Health, under the title, after updating ClinVar and pressing «Analyse»: «Reclassified: BRCA2 · Some doubt · Pathogenic · 1 star → Reliable · Pathogenic · 2 stars»."
-    },
     "sequencing_files": {
       "title": "Sequencing files: BAM, CRAM and FASTA",
       "body": "A chip reads a set of fixed positions. Sequencing reads the whole DNA in pieces of about 150 letters, called reads, and then a program places each read where it belongs on the reference genome. The result is a BAM; a CRAM is the same, more compressed, and stores only how the reads differ from the reference, which is why it needs that same reference genome (a FASTA file) to be read.\n\nThe program does not look for every variant in these files: at the positions its sections use, it looks at what the reads passing there say, and calls the genotype only when it is clear. A FASTA of the mitochondria is its full sequence, letter by letter; the program compares it with the reference sequence of the mitochondria (rCRS), and it is only useful for the mitochondrial results.",
@@ -4800,23 +4795,7 @@
     }
   },
   "changes": {
-    "title": "What's new since the last analysis",
-    "when": "This analysis ({{date}}) compared with the previous one. It stays here until you press «Got it» or analyse again.",
-    "dismiss": "Got it",
     "version": "{{before}} → {{after}}",
-    "version_new": "new in this analysis (version {{version}})",
-    "version_gone": "no longer used (it was version {{version}})",
-    "same_versions": "The databases have the same versions as in the previous analysis: the differences come from a new version of the program.",
-    "nothing": "Nothing changes for you: the results are the same as in the previous analysis.",
-    "changed": "Reclassified (before → now)",
-    "added": "New results",
-    "removed": "No longer shown",
-    "removed_help": "The database no longer gives them as before: it may have reclassified them (for instance as benign or of uncertain significance) or withdrawn them, or the program no longer counts them.",
-    "trimmed_one": "And {{count}} more, not kept in the list.",
-    "trimmed_other": "And {{count}} more, not kept in the list.",
-    "stars_one": "{{count}} star",
-    "stars_other": "{{count}} stars",
-    "level": "Level {{level}}",
     "updated_bases": "Updated since the last analysis: {{list}}. Press «Analyse» to see what changes for you."
   },
   "analyse_all": {

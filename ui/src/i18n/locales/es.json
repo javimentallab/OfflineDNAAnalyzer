@@ -1181,11 +1181,6 @@
       "body": "Un antígeno es una marca en la superficie de una célula que el sistema inmunitario puede reconocer. Los glóbulos rojos llevan cientos, ordenados en sistemas: ABO, Rh, Kell, Duffy, Kidd… El grupo sanguíneo de una persona es la lista de antígenos que tiene.\n\nSi a alguien le llega sangre con un antígeno que no tiene, puede fabricar anticuerpos contra él; por eso las transfusiones se hacen con sangre compatible y se vigila a las embarazadas. Casi todos los antígenos dependen de un cambio en un gen, y algunos se pueden leer en un fichero de ADN. Se escriben así: Fy(a+b−) quiere decir que tienes Fy(a) y no Fy(b).",
       "example": "La pestaña «Grupos sanguíneos» de Rasgos, con tarjetas como «Kidd (Jk)» y su fenotipo, Jk(a+b+)."
     },
-    "analysis_changes": {
-      "title": "Novedades desde el último análisis",
-      "body": "Las bases de datos se actualizan: ClinVar, por ejemplo, cada mes. Con cada versión, algunas variantes cambian de clasificación (una de significado incierto pasa a patógena, o una patógena a benigna), cambia lo que se sabe de ellas y, con ello, lo que el programa dice de tu fichero.\n\nCuando actualizas una base, el programa no repite nada por su cuenta: el botón «Analizar» se resalta y tú decides cuándo. Al volver a analizar un apartado, compara el resultado nuevo con el anterior y te enseña solo lo que cambia para ti: los resultados reclasificados (con su fiabilidad, tipo de resultado o nivel de antes y de ahora), los nuevos y los que ya no salen, junto con la versión antigua y la nueva de cada base. Solo se comparan análisis del mismo tipo (con o sin imputación).",
-      "example": "En Salud, debajo del título, tras actualizar ClinVar y pulsar «Analizar»: «Reclasificados: BRCA2 · Con dudas · Patógena · 1 estrella → Fiable · Patógena · 2 estrellas»."
-    },
     "sequencing_files": {
       "title": "Ficheros de secuenciación: BAM, CRAM y FASTA",
       "body": "Un chip lee unas cuantas posiciones fijas. La secuenciación lee el ADN entero en trocitos de unas 150 letras, llamados lecturas, y luego un programa coloca cada lectura en su sitio del genoma de referencia. El resultado es un BAM; un CRAM es lo mismo, más comprimido, y guarda solo en qué se diferencian las lecturas de la referencia, por eso necesita ese mismo genoma de referencia (un fichero FASTA) para leerse.\n\nEl programa no busca todas las variantes de esos ficheros: mira en las posiciones que usan sus apartados qué dicen las lecturas que pasan por ellas, y decide el genotipo solo cuando está claro. Un FASTA de la mitocondria es su secuencia completa, letra a letra; el programa la compara con la secuencia de referencia de la mitocondria (rCRS) y solo sirve para lo mitocondrial.",
@@ -4800,23 +4795,7 @@
     }
   },
   "changes": {
-    "title": "Novedades desde el último análisis",
-    "when": "Este análisis ({{date}}) comparado con el anterior. Sigue aquí hasta que pulses «Entendido» o vuelvas a analizar.",
-    "dismiss": "Entendido",
     "version": "{{before}} → {{after}}",
-    "version_new": "nueva en este análisis (versión {{version}})",
-    "version_gone": "ya no se usa (era la versión {{version}})",
-    "same_versions": "Las bases de datos tienen la misma versión que en el análisis anterior: las diferencias vienen de una versión nueva del programa.",
-    "nothing": "Para ti no cambia nada: los resultados son los mismos que en el análisis anterior.",
-    "changed": "Reclasificados (antes → ahora)",
-    "added": "Resultados nuevos",
-    "removed": "Ya no salen",
-    "removed_help": "La base ya no los da como antes: puede haberlos reclasificado (por ejemplo, como benignos o de significado incierto) o retirado, o el programa ya no los cuenta.",
-    "trimmed_one": "Y {{count}} más, que no se guardan en la lista.",
-    "trimmed_other": "Y {{count}} más, que no se guardan en la lista.",
-    "stars_one": "{{count}} estrella",
-    "stars_other": "{{count}} estrellas",
-    "level": "Nivel {{level}}",
     "updated_bases": "Actualizadas desde el último análisis: {{list}}. Pulsa «Analizar» para ver qué cambia para ti."
   },
   "analyse_all": {

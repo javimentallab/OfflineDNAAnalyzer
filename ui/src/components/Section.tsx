@@ -13,7 +13,7 @@ import { Button, Card, CardContent, Input, Progress, Tabs, TabsContent, TabsList
 import { baseTip } from "@/lib/tips";
 import { NoticeBanner, NoticeText } from "@/components/Notice";
 import { BaseCard } from "@/pages/Bases";
-import { AnalysisChanges, UpdatedBasesNote, useUpdatedBases } from "@/components/AnalysisChanges";
+import { UpdatedBasesNote, useUpdatedBases } from "@/components/AnalysisChanges";
 import { SectionDataNotice } from "@/components/SeqFile";
 import { sectionData } from "@/lib/coverage";
 import { ShortNote } from "@/components/ShortNote";
@@ -319,12 +319,6 @@ export function SectionIntro({
       )}
       {error && <p className="text-destructive">{error}</p>}
       {hasResults && !busy && <UpdatedBasesNote />}
-      {/* What changed since the last analysis is a notice for the screen, not part of the report. */}
-      {hasResults && !busy && (
-        <div className="no-print">
-          <AnalysisChanges />
-        </div>
-      )}
     </>
   );
 }

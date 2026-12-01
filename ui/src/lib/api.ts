@@ -106,8 +106,8 @@ export interface SavedAnalysis {
   ancestryMode?: "normal" | "imputed";
   /// Missing in the analyses saved before "Your traits in history".
   history?: HistoryReport | null;
-  /// What changed since the previous analysis of each section, until dismissed. Missing in older saves.
-  changes?: Partial<Record<string, import("@/lib/changes").SectionChanges>>;
+  // Saves made before 1-dic may also carry `changes` (the «What's new since the last
+  // analysis» block, removed by the author): it is ignored.
   /// Reference region chosen in History and Ancient populations (missing: none chosen).
   region?: { region: string; base: string | null } | null;
   /// Family and partner: the other people's files (where they are) and the results. Missing in older saves.
