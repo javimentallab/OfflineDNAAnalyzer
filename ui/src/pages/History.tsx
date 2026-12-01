@@ -15,6 +15,7 @@ import { ExternalLink, Globe2 } from "lucide-react";
 import type { HistoryArrival, HistoryCarrier, HistoryEpoch, HistoryRegionSummary, HistoryReport, HistoryTodayPop, HistoryVariant, Level } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { capitaliseLocale, formatNumber, formatPercent, numberFormat } from "@/lib/utils";
+import { byShownName } from "@/lib/popOrder";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, InfoTip, LazyDetails, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { TipSelectField, type TipOption } from "@/components/TipSelect";
@@ -25,7 +26,7 @@ import { family } from "@/lib/tips";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
 import { RegionSelect, useReferenceRegion, type RegionChoice } from "@/components/RegionSelect";
-import { WORLD_REGIONS, worldRegion } from "@/lib/worldRegions";
+import { worldRegion } from "@/lib/worldRegions";
 
 type Tab = "aadr" | "studies" | "thousand_genomes" | "hgdp" | "sgdp" | "genes";
 const TABS: Tab[] = ["aadr", "studies", "thousand_genomes", "hgdp", "sgdp", "genes"];
@@ -186,7 +187,9 @@ export default function HistoryPage() {
     (tab: Tab) => (tab === "aadr" ? "AADR" : tab === "studies" ? t("history.tab_studies") : tab === "thousand_genomes" ? "1000 Genomes" : tab === "hgdp" ? "HGDP" : tab === "sgdp" ? "SGDP" : "RefSeq"),
     [t],
   );
-  const count = (tab: Tab): number => (tab === "aadr" ? withAadr.length : tab === "studies" ? list.length : tab === "genes" ? genes.length : todayOf(tab).length);
+  // What each tab shows: none while its database is not installed (it shows its download).
+  const count = (tab: Tab): number =>
+    tab === "aadr" ? withAadr.length : tab === "studies" ? list.length : !installed[tab] ? 0 : tab === "genes" ? genes.length : todayOf(tab).length;
 
   const follow = React.useCallback((g: string, tab?: string) => {
     setFollowed(g);
@@ -265,7 +268,7 @@ export default function HistoryPage() {
                   return (
                     <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${HISTORY_TIP[tab]}`)} className={followed && !n ? "opacity-50" : undefined}>
                       <Hl on={!!followed && n > 0}>{label(tab)}</Hl>
-                      {followed && <Count n={n} />}
+                      <Count n={n} />
                     </TabsTrigger>
                   );
                 })}
@@ -824,9 +827,11 @@ const TodayCard = React.memo(function TodayCard({ v, tab, region, label }: { v: 
     : contHere
       ? t("history.today_headline_continent", { region: name, allele: v.allele, pct: formatPercent(contHere[1], lng, 0), continent: t(`pop.${contHere[0].toLowerCase()}`) })
       : t("history.today_none", { region: name, base: label });
-  // Every population of the base, the chosen region's first, then in the order of the regions.
-  const order = (p: HistoryTodayPop) => (p.region === region ? -1 : p.region ? WORLD_REGIONS.findIndex((r) => r.id === p.region) : 99);
-  const sorted = [...pops].sort((a, b) => order(a) - order(b) || a.code.localeCompare(b.code));
+  // Every population of the base: the chosen region's first, then by region and population,
+  // alphabetically by the names shown (no place first because of where the reader is); the
+  // mixed ones, without a region, last.
+  const first = (p: HistoryTodayPop) => (p.region === region ? 0 : p.region ? 1 : 2);
+  const sorted = byShownName(pops, lng, (p) => popName(p.code), (p) => (p.region ? regionName(p.region, t) : "")).sort((a, b) => first(a) - first(b));
   return (
     <ResultCard
       title={v.title}
@@ -1080,11 +1085,13 @@ function HistoryGlobe({
           {/* What the circles are, on hover (the globe is not printed). */}
           <InfoTip text={t("history.globe_intro")} />
         </div>
+        {/* The region first, as a name it keeps its capital ("Todo el mundo", "Asia meridional");
+            the period after it, in lower case. */}
         {e && (
           <p className="text-xs">
             {cell
-              ? t("history.globe_summary", { epoch: capitaliseLocale(epochName(e, t, lng)), range: epochCalendar(e, t, lng), region: name, pct: formatPercent(cell.freq, lng, 0), n: formatNumber(cell.n, lng), allele: v.allele })
-              : t("history.globe_no_region", { epoch: capitaliseLocale(epochName(e, t, lng)), region: name })}
+              ? t("history.globe_summary", { epoch: epochName(e, t, lng), range: epochCalendar(e, t, lng), region: name, pct: formatPercent(cell.freq, lng, 0), n: formatNumber(cell.n, lng), allele: v.allele })
+              : t("history.globe_no_region", { epoch: epochName(e, t, lng), region: name })}
           </p>
         )}
       </CardContent>

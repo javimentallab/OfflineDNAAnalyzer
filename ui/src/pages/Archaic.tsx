@@ -21,6 +21,7 @@ import {
   type ArchaicReport,
 } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
+import { byShownName, superpopOf } from "@/lib/popOrder";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip, family } from "@/lib/tips";
@@ -93,15 +94,16 @@ export default function ArchaicPage() {
         return estimates.length + regions.length;
       case "studies":
         return effects.length;
+      // None while the database is not installed: the tab shows its download.
       case "vindija":
       case "denisova": {
         const g = genomeOf(tab);
-        return genomeRegions(g).length + genomeEffects(g).length;
+        return g?.installed ? genomeRegions(g).length + genomeEffects(g).length : 0;
       }
       case "thousand_genomes":
-        return freqs.length;
+        return archaic?.thousand_genomes_installed ? freqs.length : 0;
       case "genes":
-        return genes.length;
+        return archaic?.genes_installed ? genes.length : 0;
     }
   };
 
@@ -165,7 +167,7 @@ export default function ArchaicPage() {
                   return (
                     <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab === "sprime" ? tab : `archaic_${tab}`}`)} className={followed && !n ? "opacity-50" : undefined}>
                       <Hl on={!!followed && n > 0}>{label(tab)}</Hl>
-                      {followed && <Count n={n} />}
+                      <Count n={n} />
                     </TabsTrigger>
                   );
                 })}
@@ -327,7 +329,11 @@ function PopulationChart({ e, reference }: { e: ArchaicEstimate; reference: Arch
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const key = e.class === "denisovan" ? "denisovan" : "neanderthal";
-  const pops = reference.pops;
+  // By continent, then by population, alphabetically by the names shown (not the source order).
+  const pops = React.useMemo(
+    () => byShownName(reference.pops, lng, (p) => t(`archaic.pop.${p.pop}`), (p) => t(`pop.${p.superpop.toLowerCase()}`)),
+    [reference, lng, t],
+  );
   const build = React.useCallback(
     (c: ChartTheme) => {
       const lo = Math.min(e.percent, ...pops.map((p) => p[key].p10));
@@ -409,6 +415,15 @@ function PopulationChart({ e, reference }: { e: ArchaicEstimate; reference: Arch
   );
 }
 
+/// The Sprime populations of a region, by continent and name (as the chart), with their names.
+function foundIn(pops: string[], t: TFunction, lng: string): string[] {
+  const group = (p: string) => {
+    const s = superpopOf(p);
+    return s === "OCE" ? t("world_region.oceania") : s ? t(`pop.${s.toLowerCase()}`) : "";
+  };
+  return byShownName(pops, lng, (p) => t(`archaic.pop.${p}`), group).map((p) => t(`archaic.pop.${p}`));
+}
+
 function regionTitle(r: { genes: string[]; chrom: number; your_start: number; your_end: number }, lng: string) {
   return r.genes.length > 0 ? r.genes.slice(0, 6).join(", ") + (r.genes.length > 6 ? "…" : "") : span(r.chrom, r.your_start, r.your_end, lng);
 }
@@ -450,7 +465,7 @@ function RegionCard({ r }: { r: ArchaicRegion }) {
         <>
           {r.genes.length > 6 && <p className="text-xs text-muted-foreground">{t("archaic.more_genes", { list: r.genes.slice(6).join(", ") })}</p>}
           {r.sites_imputed > 0 && !r.imputed && <p className="text-xs text-muted-foreground">{t("archaic.region_imputed", { count: r.sites_imputed })}</p>}
-          <p className="text-xs">{t("archaic.found_in", { list: r.populations.map((p) => t(`archaic.pop.${p}`)).join(", ") })}</p>
+          <p className="text-xs">{t("archaic.found_in", { list: foundIn(r.populations, t, lng).join(", ") })}</p>
           <p className="text-xs text-muted-foreground">{t("archaic.sprime_score_line", { score: formatNumber(r.max_score, lng) })}</p>
           <p className="text-xs text-muted-foreground">
             {t("archaic.altai_match", {
@@ -521,14 +536,16 @@ function InHealthNote({ list }: { list: { id: string; title: string }[] }) {
   const { t } = useTranslation();
   const { setPage } = useApp();
   if (list.length === 0) return null;
+  // One sentence with the button to Health in its place: the text around it flows as one paragraph.
+  const [before, after = ""] = t("archaic.in_health", { section: "\u0001", list: list.map((e) => e.title).join("; ") }).split("\u0001");
   return (
-    <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-      <span>{t("follow.also_in")}:</span>
-      <button className="no-print rounded border px-1.5 py-0.5 hover:border-primary hover:text-primary" onClick={() => setPage("health")}>
+    <p className="text-xs leading-6 text-muted-foreground">
+      {before}
+      {/* The tabs are not printed (ArchaicPrint is), so a button alone is enough. */}
+      <button className="rounded border px-1.5 py-0.5 hover:border-primary hover:text-primary" onClick={() => setPage("health")}>
         {t("section.health")}
       </button>
-      <span className="print-only">{t("section.health")}</span>
-      <span>{t("archaic.in_health", { list: list.map((e) => e.title).join("; ") })}</span>
+      {after}
     </p>
   );
 }

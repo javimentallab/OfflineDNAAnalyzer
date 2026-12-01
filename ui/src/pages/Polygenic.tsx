@@ -10,6 +10,7 @@ import { Crosshair, ExternalLink } from "lucide-react";
 import type { PgsEvaluation, PgsMetric, PgsName, PgsScore, PolygenicReport } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { formatNumber, formatPercent, numberFormat } from "@/lib/utils";
+import { byShownName } from "@/lib/popOrder";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
@@ -153,12 +154,16 @@ export default function PolygenicPage() {
           <FollowContext.Provider value={followApi}>
             <Tabs value={topTab} onValueChange={(v) => setTopTab(v as Tab)} className="no-print">
               <TabsList className="no-print">
-                {(["pgs", "kg"] as Tab[]).map((tab) => (
-                  <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab === "kg" ? "polygenic_kg" : "pgs"}`)} className={followed && scores.length === 0 ? "opacity-50" : undefined}>
-                    <Hl on={!!followed && scores.length > 0}>{tab === "pgs" ? "PGS Catalog" : "1000 Genomes"}</Hl>
-                    {followed && <Count n={scores.length} />}
-                  </TabsTrigger>
-                ))}
+                {(["pgs", "kg"] as Tab[]).map((tab) => {
+                  // Every score is in both tabs; none while the tab's database is not installed.
+                  const n = bases.some((b) => b.source.id === TAB_BASE[tab] && !b.current) ? 0 : scores.length;
+                  return (
+                    <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab === "kg" ? "polygenic_kg" : "pgs"}`)} className={followed && n === 0 ? "opacity-50" : undefined}>
+                      <Hl on={!!followed && n > 0}>{tab === "pgs" ? "PGS Catalog" : "1000 Genomes"}</Hl>
+                      <Count n={n} />
+                    </TabsTrigger>
+                  );
+                })}
               </TabsList>
               {(["pgs", "kg"] as Tab[]).map((tab) => {
                 const base = bases.find((b) => b.source.id === TAB_BASE[tab]);
@@ -407,6 +412,8 @@ const PopulationCard = React.memo(function PopulationCard({ s, r, onFollow }: { 
   const [curve, setCurve] = React.useState<string>("mix");
   const shown = curve === "mix" ? null : s.by_population.find((p) => p.code === curve);
   const top = [...r.ancestry.components].sort((a, b) => b.share - a.share)[0]?.code;
+  // Continents alphabetically by the names shown (the analysis gives them Europe first).
+  const byPop = byShownName(s.by_population, lng, (p) => t(`pop.${p.code.toLowerCase()}`));
   return (
     <ResultCard
       lowered={{ from: s.source_level, to: s.reliability }}
@@ -427,7 +434,7 @@ const PopulationCard = React.memo(function PopulationCard({ s, r, onFollow }: { 
           {!printing && (
             <div className="no-print flex flex-wrap items-center gap-1 text-xs">
               <span className="mr-1 text-muted-foreground">{t("polygenic.curve_of")}:</span>
-              {["mix", ...s.by_population.filter((p) => p.density.length).map((p) => p.code)].map((c) => (
+              {["mix", ...byPop.filter((p) => p.density.length).map((p) => p.code)].map((c) => (
                 <Button key={c} size="sm" variant={curve === c ? "secondary" : "ghost"} className="h-6 px-2 text-xs" onClick={() => setCurve(c)}>
                   {c === "mix" ? t("polygenic.your_mix") : t(`pop.${c.toLowerCase()}`)}
                 </Button>
@@ -465,7 +472,7 @@ const PopulationCard = React.memo(function PopulationCard({ s, r, onFollow }: { 
                   <td className="py-1 pr-3">{s.density.length ? (s.z > 0 ? "+" : "") + dec(s.z, lng) : "—"}</td>
                   <td className="py-1 pr-3">{s.density.length ? dec(s.agreement, lng) : "—"}</td>
                 </tr>
-                {s.by_population.map((p) => (
+                {byPop.map((p) => (
                   <tr key={p.code} className={p.code === top ? "border-t font-medium" : "border-t"}>
                     <td className="py-1 pr-3">{t(`pop.${p.code.toLowerCase()}`)}</td>
                     <td className="py-1 pr-3">{formatPercent(shareOf(r, p.code.toLowerCase()), lng, 0)}</td>
@@ -497,7 +504,8 @@ function AncestryCard({ r }: { r: PolygenicReport }) {
   const share = (x: number) => formatPercent(x, lng, x > 0 && x < 0.1 ? 1 : 0);
   const build = React.useCallback(
     (c: ChartTheme) => {
-      const comps = a.components;
+      // Alphabetically by the names shown (the analysis gives them Europe first).
+      const comps = byShownName(a.components, lng, (x) => name(x.code));
       type Api = { value: (i: number) => number; coord: (v: number[]) => number[]; size: (v: number[]) => number[] };
       return {
         grid: { left: 150, right: 120, top: 8, bottom: 24 },
