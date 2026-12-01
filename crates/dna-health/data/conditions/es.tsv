@@ -192,6 +192,7 @@ acenocoumarol response - Dosage	Respuesta a acenocumarol - dosis
 Acetabular dysplasia	Displasia acetabular
 acetyl-CoA acetyltransferase-2 deficiency	Deficiencia de acetil-CoA acetiltransferasa 2
 Acetyl-CoA: carboxylase deficiency	Déficit de acetil-CoA carboxilasa
+acetylation, slow	Acetilación lenta
 Achalasia-alacrima syndrome	Síndrome de acalasia-alacrimia
 Achalasia-progeroid syndrome	Síndrome de acalasia-progeroide
 Achilles tendon contracture	Contractura del tendón de Aquiles
@@ -337,6 +338,7 @@ Almond-shaped palpebral fissure	Fisura palpebral almendrada
 Alopecia areata	Alopecia areata
 Alopecia of scalp	Alopecia del cuero cabelludo
 Alopecia, androgenetic, 1	Alopecia androgenética 1
+alopecia-intellectual disability syndrome 1	Síndrome de alopecia-discapacidad intelectual tipo 1
 Alpers-like hepatocerebral syndrome	Síndrome hepatocerebral similar al de Alpers
 Alpha trait thalassemia	Talasemia alfa, rasgo
 Alpha-actinopathy	Alfa-actinopatía
@@ -356,6 +358,7 @@ altered red cell phenotype	Fenotipo eritrocitario alterado
 altered RhC expression	Expresión alterada de RhC
 Alzahrani-Kuwahara syndrome	Síndrome de Alzahrani-Kuwahara
 Alzheimer disease 18	Enfermedad de Alzheimer 18
+Alzheimer disease 2	Enfermedad de Alzheimer tipo 2
 Alzheimer disease 9	Enfermedad de Alzheimer 9
 Alzheimer disease familial 3, with spastic paraparesis	Enfermedad de Alzheimer familiar 3, con paraparesia espástica
 Alzheimer disease, familial, 3, with spastic paraparesis and apraxia	Enfermedad de Alzheimer familiar 3, con paraparesia espástica y apraxia
@@ -366,6 +369,8 @@ Alzheimer disease, protection against	Protección frente a la enfermedad de Alzh
 Ambiguous genitalia	Genitales ambiguos
 Amblyopia	Ambliopía
 amegakaryocytic thrombocytopenia, congenital, 2	Trombocitopenia amegacariocítica congénita tipo 2
+amelogenesis imperfecta hypomaturation type 2A5	Amelogénesis imperfecta hipomadurativa tipo 2A5
+amelogenesis imperfecta, type 3A	Amelogénesis imperfecta tipo 3A
 Amenorrhea	Amenorrea
 amikacin response - Toxicity	Respuesta a amikacina - toxicidad
 aminoglycoside antibacterials response - Toxicity	Respuesta a antibacterianos aminoglucósidos - toxicidad
@@ -514,7 +519,9 @@ ARRHYTHMOGENIC RIGHT VENTRICULAR DYSPLASIA, FAMILIAL, 11, WITH OR WITHOUT MILD P
 Arrhythmogenic right ventricular dysplasia, familial, 15	Displasia arritmogénica del ventrículo derecho familiar 15
 Arrhythmogenic ventricular cardiomyopathy	Miocardiopatía ventricular arritmogénica
 ARSE-related disorders	Trastornos relacionados con ARSE
+ART4-related disorder	Trastorno relacionado con ART4
 arterial calcification, generalized, of infancy, 1	Calcificación arterial generalizada de la infancia tipo 1
+arterial calcification, generalized, of infancy, 2	Calcificación arterial generalizada de la infancia tipo 2
 Arterial thrombosis	Trombosis arterial
 Arterial tortuosity	Tortuosidad arterial
 Arterial tortuosity-bone fragility syndrome	Síndrome de tortuosidad arterial y fragilidad ósea
@@ -556,6 +563,7 @@ Associated with severe COVID-19 disease	Asociado a COVID-19 grave
 Asthma	Asma
 Asthma, aspirin-induced, susceptibility to	Susceptibilidad al asma inducida por ácido acetilsalicílico
 Asthma, diminished response to antileukotriene treatment in	Asma, respuesta disminuida al tratamiento con antileucotrienos
+asthma, nasal polyps, and aspirin intolerance	Asma, pólipos nasales e intolerancia al ácido acetilsalicílico
 Asthma-related traits, susceptibility to, 5	Susceptibilidad a rasgos relacionados con el asma 5
 Asthma-related traits, susceptibility to, 7	Susceptibilidad a rasgos relacionados con el asma 7
 Astigmatism	Astigmatismo
@@ -762,6 +770,7 @@ autosomal dominant nebulin-related myopathy	Miopatía autosómica dominante rela
 Autosomal dominant NF1-related disorders	Trastornos autosómicos dominantes relacionados con NF1
 Autosomal dominant NKX2-1-related disorders	Trastornos autosómicos dominantes relacionados con NKX2-1
 Autosomal dominant nonsyndromic hearing impairment	Hipoacusia no sindrómica autosómica dominante
+autosomal dominant nonsyndromic hearing loss 69	Hipoacusia no sindrómica autosómica dominante tipo 69
 Autosomal dominant NOTCH1-related disorders	Trastornos autosómicos dominantes relacionados con NOTCH1
 Autosomal dominant NR5A1-related disorders	Trastornos autosómicos dominantes relacionados con NR5A1
 Autosomal dominant PAFAH1B1-related disorders	Trastornos autosómicos dominantes relacionados con PAFAH1B1
@@ -849,6 +858,7 @@ Autosomal recessive DOK7-related disorders	Trastornos autosómicos recesivos rel
 Autosomal recessive DOPA responsive dystonia	Distonía autosómica recesiva sensible a la dopa
 Autosomal recessive DYSF-related disorders	Trastornos autosómicos recesivos relacionados con DYSF
 Autosomal recessive dyskeratosis congenita 4	Disqueratosis congénita autosómica recesiva 4
+autosomal recessive early-onset Parkinson disease 6	Enfermedad de Parkinson autosómica recesiva de inicio precoz tipo 6
 Autosomal recessive EFEMP2-related disorders	Trastornos autosómicos recesivos relacionados con EFEMP2
 Autosomal recessive ENPP1-related disorders	Trastornos autosómicos recesivos relacionados con ENPP1
 Autosomal recessive EPG5-related disorders	Trastornos autosómicos recesivos relacionados con EPG5
@@ -1221,6 +1231,7 @@ BRSK2-associated neurodevelopmental disorder	Trastorno del neurodesarrollo asoci
 BRSK2-related neurodevelopmental disorder	Trastorno del neurodesarrollo relacionado con BRSK2
 Brugada syndrome (shorter-than-normal QT interval)	Síndrome de Brugada (intervalo QT más corto de lo normal)
 Brugada syndrome 1	Síndrome de Brugada tipo 1
+Brugada syndrome 3	Síndrome de Brugada tipo 3
 Bruising susceptibility	Susceptibilidad a los hematomas
 Brunet-Wagner neurodevelopmental syndrome	Síndrome del neurodesarrollo de Brunet-Wagner
 Bruxism	Bruxismo
@@ -1563,6 +1574,7 @@ Chronic obstructive pulmonary disease, biomass related	Enfermedad pulmonar obstr
 Chronic osteomyelitis	Osteomielitis crónica
 Chronic pancreatitis	Pancreatitis crónica
 Chronic progressive multiple sclerosis	Esclerosis múltiple progresiva crónica
+chronic recurrent multifocal osteomyelitis 3	Osteomielitis multifocal crónica recurrente tipo 3
 Chronic sinusitis	Sinusitis crónica
 CIAO1-related condition	Afección relacionada con CIAO1
 CIB2-related disorders	Trastornos relacionados con CIB2
@@ -1590,6 +1602,7 @@ Cirrhosis, cryptogenic	Cirrosis criptogénica
 Cirrhosis, noncryptogenic, susceptibility to	Cirrosis no criptogénica, susceptibilidad a
 CITRIN DEFICIENCY, NEONATAL ONSET	Déficit de citrina, de inicio neonatal
 Citrullinemia, mild	Citrulinemia leve
+class I glucose-6-phosphate dehydrogenase deficiency	Deficiencia de glucosa-6-fosfato deshidrogenasa de clase I
 Classic or attenuated familial adenomatous polyposis	Poliposis adenomatosa familiar clásica o atenuada
 CLCN1-related myotonia congenita	Miotonía congénita relacionada con CLCN1
 CLCNKB-related condition	Afección relacionada con CLCNKB
@@ -1691,6 +1704,7 @@ Colorectal polyposis	Poliposis colorrectal
 Colpocephaly	Colpocefalia
 Colton-null phenotype	Fenotipo Colton nulo
 combined immunodeficiency	Inmunodeficiencia combinada
+combined immunodeficiency due to dimerization defective IKAROS mutation	Inmunodeficiencia combinada por mutación de IKAROS que impide la dimerización
 combined immunodeficiency due to POLE2 deficiency	Inmunodeficiencia combinada por deficiencia de POLE2
 Combined immunodeficiency, X-linked	Inmunodeficiencia combinada ligada al cromosoma X
 Combined low LDL and fibrinogen	Descenso combinado de LDL y fibrinógeno
@@ -2157,6 +2171,7 @@ developmental and epileptic encephalopathy, 55	Encefalopatía epiléptica y del 
 Developmental and epileptic encephalopathy, 61	Encefalopatía epiléptica y del desarrollo 61
 Developmental and epileptic encephalopathy, 6A	Encefalopatía epiléptica y del desarrollo 6A
 developmental and epileptic encephalopathy, 77	Encefalopatía epiléptica y del desarrollo tipo 77
+developmental and epileptic encephalopathy, 78	Encefalopatía epiléptica y del desarrollo tipo 78
 Developmental and epileptic encephalopathy, 80	Encefalopatía epiléptica y del desarrollo 80
 Developmental and epileptic encephalopathy, 82	Encefalopatía epiléptica y del desarrollo 82
 Developmental and epileptic encephalopathy, 83	Encefalopatía epiléptica y del desarrollo 83
@@ -2464,6 +2479,7 @@ Early onset severe obesity	Obesidad grave de inicio precoz
 Early T cell progenitor acute lymphoblastic leukemia	Leucemia linfoblástica aguda de progenitores T precoces
 Early-childhood-onset neurodegeneration with retinitis pigmentosa, sensorineural hearing loss, and demyelinating peripheral neuropathy	Neurodegeneración de inicio en la primera infancia con retinosis pigmentaria, hipoacusia neurosensorial y neuropatía periférica desmielinizante
 Early-infantile developmental and epileptic encephalopathy	Encefalopatía epiléptica y del desarrollo infantil precoz
+early-onset combined immunodeficiency with low ig due to dominant negative IKAROS mutation	Inmunodeficiencia combinada de inicio precoz con inmunoglobulinas bajas por mutación dominante negativa de IKAROS
 Early-onset coronary artery disease	Enfermedad de las arterias coronarias de inicio precoz
 Early-onset retinal dystrophy	Distrofia retiniana de inicio precoz
 Early-onset retinitis pigmentosa	Retinosis pigmentaria de inicio precoz
@@ -2737,6 +2753,8 @@ Facial palsy, congenital, with ptosis and velopharyngeal dysfunction	Parálisis 
 Facial shape deformation	Deformación de la forma facial
 factor 5 and Factor VIII, combined deficiency of, 2	Deficiencia combinada de factor V y factor VIII tipo 2
 factor V and factor VIII, combined deficiency of, type 1	Deficiencia combinada de factor V y factor VIII tipo 1
+Factor V Leiden, Heterozygous	Factor V Leiden, heterocigoto
+Factor V Leiden, Homozygous (also includes  compound heterozygous FVL + prothrombin G20210A)	Factor V Leiden, homocigoto (incluye también la heterocigosis compuesta FVL + protrombina G20210A)
 Factor VII deficiency	Deficiencia de factor VII
 Factor VII Padua	Factor VII Padua
 FACTOR VIII (EAST HARTFORD)	Factor VIII (East Hartford)
@@ -3002,6 +3020,7 @@ FRONTOTEMPORAL DEMENTIA WITHOUT AMYOTROPHIC LATERAL SCLEROSIS 6, WITH NEUROFIBRI
 FRONTOTEMPORAL LOBAR DEGENERATION WITH TDP43 INCLUSIONS, TARDBP-RELATED	Degeneración lobular frontotemporal con inclusiones de TDP43, relacionada con TARDBP
 FRYL-associated neurodevelopmental disorder	Trastorno del neurodesarrollo asociado a FRYL
 FRYL-related developmental disorder	Trastorno del desarrollo relacionado con FRYL
+FRZB-related disorder	Trastorno relacionado con FRZB
 FTCD-related disorders	Trastornos relacionados con FTCD
 FTL-related disorders	Trastornos relacionados con FTL
 FTSJ1-related disorders	Trastornos relacionados con FTSJ1
@@ -3231,6 +3250,7 @@ GLUCOCORTICOID DEFICIENCY 4 WITH MINERALOCORTICOID DEFICIENCY	Deficiencia de glu
 GLUCOCORTICOID RESISTANCE, ATYPICAL	Resistencia a glucocorticoides atípica
 GLUCOCORTICOID RESISTANCE, CELLULAR	Resistencia a glucocorticoides celular
 Glucose intolerance	Intolerancia a la glucosa
+Glucose-6-phosphate dehydrogenase deficiency	Deficiencia de glucosa-6-fosfato deshidrogenasa
 GLUD1-related disorders	Trastornos relacionados con GLUD1
 GLUT1 deficiency syndrome	Síndrome de deficiencia de GLUT1
 GLUT1 deficiency syndrome 1, autosomal recessive	Síndrome de deficiencia de GLUT1 1 autosómico recesivo
@@ -3858,6 +3878,7 @@ Hyperphenylalaninemia, bh4-deficient, a, due to partial pts deficiency	Hiperfeni
 hyperphosphatasia with impaired intellectual development syndrome 1	Síndrome de hiperfosfatasia con deterioro del desarrollo intelectual tipo 1
 hyperphosphatasia with impaired intellectual development syndrome 4	Síndrome de hiperfosfatasia con deterioro del desarrollo intelectual tipo 4
 hyperphosphatasia with impaired intellectual development syndrome 6	Síndrome de hiperfosfatasia con deterioro del desarrollo intelectual tipo 6
+hyperpigmentation with or without hypopigmentation, familial progressive	Hiperpigmentación progresiva familiar con o sin hipopigmentación
 Hyperplasia of midface	Hiperplasia del tercio medio facial
 Hyperplastic colonic polyposis	Poliposis colónica hiperplásica
 Hyperproinsulinemia	Hiperproinsulinemia
@@ -3975,6 +3996,7 @@ hypotonia, infantile, with psychomotor retardation and characteristic facies 2	H
 Hypotonic infant	Lactante hipotónico
 Hypotrichosis	Hipotricosis
 Hypotrichosis with juvenile macular dystrophy	Hipotricosis con distrofia macular juvenil
+hypouricemia, renal, 2	Hipouricemia renal tipo 2
 Hypoventilation	Hipoventilación
 IARS-related disorders	Trastornos relacionados con IARS
 ichthyosiform erythroderma, corneal involvement, and hearing loss	Eritrodermia ictiosiforme, afectación corneal e hipoacusia
@@ -4023,6 +4045,7 @@ IL11RA-related disorders	Trastornos relacionados con IL11RA
 IL12B-related disorders	Trastornos relacionados con IL12B
 IL12RB1-related disorders	Trastornos relacionados con IL12RB1
 IL17RA-related disorders	Trastornos relacionados con IL17RA
+IL1B-related disorder	Trastorno relacionado con IL1B
 IL1RN-related disorders	Trastornos relacionados con IL1RN
 IL2RG-related disorders	Trastornos relacionados con IL2RG
 IL36RN-related disorders	Trastornos relacionados con IL36RN
@@ -4030,6 +4053,7 @@ IL7R-related disorders	Trastornos relacionados con IL7R
 ILDR1-related disorders	Trastornos relacionados con ILDR1
 Immune dysregulation, autoimmunity, and autoinflammation	Disregulación inmunitaria, autoinmunidad y autoinflamación
 Immune dysregulation, neurodevelopmental defects, and colitis	Disregulación inmunitaria, defectos del neurodesarrollo y colitis
+immune system disorder	Trastorno del sistema inmunitario
 Immunodeficiency	Inmunodeficiencia
 Immunodeficiency 101 (varicella zoster virus-specific)	Inmunodeficiencia 101 (específica del virus de la varicela zóster)
 immunodeficiency 104	Inmunodeficiencia tipo 104
@@ -4663,6 +4687,7 @@ Long QT syndrome 1/2, digenic	Síndrome de QT largo 1/2 digénico
 Long QT syndrome 2/3, digenic	Síndrome de QT largo 2/3 digénico
 Long QT syndrome 3/6, digenic	Síndrome de QT largo 3/6 digénico
 long QT syndrome 5	Síndrome de QT largo tipo 5
+long QT syndrome 8	Síndrome de QT largo tipo 8
 Long QT syndrome 9, acquired, susceptibility to	Susceptibilidad al síndrome de QT largo 9 adquirido
 Long QT syndrome, bradycardia-induced	Síndrome de QT largo inducido por bradicardia
 Long telomere syndrome	Síndrome de telómeros largos
@@ -4711,6 +4736,7 @@ LRRC7-associated disorder	Trastorno asociado a LRRC7
 LRRC7-associated obesity and neurodevelopmental disorder	Obesidad y trastorno del neurodesarrollo asociados a LRRC7
 LRTOMT-related disorders	Trastornos relacionados con LRTOMT
 LSM7-related leukodystrophy and cerebellar atrophy	Leucodistrofia y atrofia cerebelosa relacionadas con LSM7
+LTA-related disorder	Trastorno relacionado con LTA
 Lui-Jee-Baron syndrome	Síndrome de Lui-Jee-Baron
 Lumbar disc disease, susceptibility to	Susceptibilidad a la enfermedad del disco lumbar
 Lumbar disk herniation, susceptibility to	Susceptibilidad a la hernia de disco lumbar
@@ -4913,6 +4939,7 @@ Meier-Gorlin syndrome 9	Síndrome de Meier-Gorlin tipo 9
 MELANESIAN BLOND HAIR	Cabello rubio melanesio
 Melanoma	Melanoma
 melanoma, cutaneous malignant, susceptibility to, 3	Susceptibilidad al melanoma cutáneo maligno tipo 3
+melanoma, cutaneous malignant, susceptibility to, 9	Susceptibilidad al melanoma cutáneo maligno tipo 9
 melanoma-pancreatic cancer syndrome	Síndrome de melanoma y cáncer de páncreas
 Melioidosis, resistance to	Resistencia a la melioidosis
 membranoproliferative glomerulonephritis	Glomerulonefritis membranoproliferativa
@@ -4978,6 +5005,7 @@ MHC class II deficiency 4	Deficiencia de MHC de clase II 4
 MHC class II deficiency 5	Deficiencia de MHC de clase II 5
 Microcephalic Primordial Dwarfism with immunodeficiency	Enanismo primordial microcefálico con inmunodeficiencia
 Microcephaly	Microcefalia
+microcephaly 12, primary, autosomal recessive	Microcefalia primaria autosómica recesiva tipo 12
 microcephaly 2, primary, autosomal recessive, with or without cortical malformations	Microcefalia primaria autosómica recesiva tipo 2, con o sin malformaciones corticales
 microcephaly 26, primary, autosomal dominant	Microcefalia primaria autosómica dominante tipo 26
 Microcephaly 31, primary, autosomal recessive	Microcefalia primaria autosómica recesiva tipo 31
@@ -5172,6 +5200,7 @@ Mucopolysacchariduria	Mucopolisacaridurea
 Mullegama-Klein-Martinez syndrome	Síndrome de Mullegama-Klein-Martinez
 Multi-minicore disease and atypical periodic paralysis	Enfermedad de multiminicores y parálisis periódica atípica
 Multi-system disorder with neonatal progeroid appearance, lipodystrophy and adrenal insufficiency	Trastorno multisistémico con aspecto progeroide neonatal, lipodistrofia e insuficiencia suprarrenal
+multicentric osteolysis, nodulosis, and arthropathy	Osteólisis multicéntrica, nodulosis y artropatía
 Multifocal epileptiform discharges	Descargas epileptiformes multifocales
 Multifocal seizures	Convulsiones multifocales
 multilineage dysplasia	Displasia multilineal
@@ -5220,6 +5249,7 @@ Muscular ventricular septal defect	Comunicación interventricular muscular
 MUT-related disorders	Trastornos relacionados con MUT
 Mutism	Mutismo
 MUTYH-related Breast Cancer	Cáncer de mama relacionado con MUTYH
+MUTYH-related disorder	Trastorno relacionado con MUTYH
 Myalgia	Mialgia
 myasthenic syndrome, congenital, 1B, fast-channel	Síndrome miasténico congénito tipo 1B, de canal rápido
 MYBPC3-related cardiomyopathies	Miocardiopatías relacionadas con MYBPC3
@@ -5320,6 +5350,7 @@ Narrow forehead	Frente estrecha
 Narrow mouth	Boca estrecha
 Narrow nasal bridge	Puente nasal estrecho
 Nasopharyngeal neoplasm	Neoplasia nasofaríngea
+NAT2-related disorder	Trastorno relacionado con NAT2
 NAV3-associated neurodevelopmental disorder	Trastorno del neurodesarrollo asociado a NAV3
 NBEA-related complex neurodevelopmental disorder	Trastorno complejo del neurodesarrollo relacionado con NBEA
 NBEA-related developmental delay and generalized epilepsy	Retraso del desarrollo y epilepsia generalizada relacionados con NBEA
@@ -5470,6 +5501,7 @@ neurodevelopmental disorder with hypotonia, epilepsy, and absent speech	Trastorn
 Neurodevelopmental disorder with hypotonia, facial dysmorphism, and brain abnormalities	Trastorno del neurodesarrollo con hipotonía, dismorfia facial y anomalías cerebrales
 Neurodevelopmental disorder with hypotonia, feeding difficulties, facial dysmorphism, and brain abnormalities	Trastorno del neurodesarrollo con hipotonía, dificultades de alimentación, dismorfia facial y anomalías cerebrales
 Neurodevelopmental disorder with hypotonia, impaired speech, and behavioral abnormalities	Trastorno del neurodesarrollo con hipotonía, alteración del habla y anomalías conductuales
+neurodevelopmental disorder with hypotonia, language delay, and skeletal defects with or without seizures	Trastorno del neurodesarrollo con hipotonía, retraso del lenguaje y defectos esqueléticos, con o sin convulsiones
 Neurodevelopmental disorder with hypotonia, microcephaly, and seizures	Trastorno del neurodesarrollo con hipotonía, microcefalia y convulsiones
 Neurodevelopmental disorder with hypotonia, neonatal respiratory insufficiency, and thermodysregulation	Trastorno del neurodesarrollo con hipotonía, insuficiencia respiratoria neonatal y termodisregulación
 Neurodevelopmental disorder with hypotonia, neuropathy, and deafness	Trastorno del neurodesarrollo con hipotonía, neuropatía y sordera
@@ -5724,6 +5756,7 @@ Oligodontia	Oligodoncia
 Oligohydramnios	Oligohidramnios
 Oligospermia	Oligospermia
 Olivopontocerebellar hypoplasia	Hipoplasia olivopontocerebelosa
+OLR1-related disorder	Trastorno relacionado con OLR1
 OMIM: 606604	OMIM: 606604
 OMIM:607463	OMIM:607463
 Oocyte maturation defect 11	Defecto de maduración del ovocito tipo 11
@@ -6369,6 +6402,7 @@ Pseudohermaphroditism	Seudohermafroditismo
 PSEUDOHYPOPARATHYROIDISM, TYPE IA, WITH TESTOTOXICOSIS	Seudohipoparatiroidismo de tipo IA con testotoxicosis
 Pseudomonas aeruginosa, susceptibility to chronic infection by, in cystic fibrosis	Susceptibilidad a la infección crónica por Pseudomonas aeruginosa en la fibrosis quística
 Pseudoxanthoma elasticum	Seudoxantoma elástico
+PSMA6-related disorder	Trastorno relacionado con PSMA6
 PSMC3-related disorders	Trastornos relacionados con PSMC3
 PSMC3-Related Neurodevelopmental Delay	Retraso del neurodesarrollo relacionado con PSMC3
 PSMC5-related neurodevelopmental condition	Afección del neurodesarrollo relacionada con PSMC5
@@ -6405,6 +6439,7 @@ Pulmonary fibrosis	Fibrosis pulmonar
 Pulmonary fibrosis and/or bone marrow failure syndrome, telomere-related, 7	Síndrome de fibrosis pulmonar y/o insuficiencia medular ósea relacionado con los telómeros tipo 7
 Pulmonary fibrosis and/or bone marrow failure syndrome, telomere-related, 8	Síndrome de fibrosis pulmonar y/o insuficiencia medular ósea relacionado con los telómeros tipo 8
 Pulmonary fibrosis and/or bone marrow failure syndrome, telomere-related, 9	Síndrome de fibrosis pulmonar y/o insuficiencia medular ósea relacionado con los telómeros tipo 9
+pulmonary fibrosis and/or bone marrow failure, Telomere-related, 1	Fibrosis pulmonar y/o insuficiencia medular ósea relacionada con los telómeros tipo 1
 pulmonary fibrosis and/or bone marrow failure, Telomere-related, 3	Fibrosis pulmonar y/o insuficiencia medular relacionada con los telómeros tipo 3
 pulmonary fibrosis and/or bone marrow failure, Telomere-related, 4	Fibrosis pulmonar y/o insuficiencia medular relacionada con los telómeros tipo 4
 Pulmonary fibrosis and/or bone marrow failure, telomere-related, 5	Fibrosis pulmonar y/o insuficiencia medular ósea relacionadas con los telómeros tipo 5
@@ -6716,6 +6751,7 @@ Scoliosis	Escoliosis
 Scoliosis, isolated, susceptibility to, 1	Susceptibilidad a la escoliosis aislada 1
 Scoliosis, isolated, susceptibility to, 3	Susceptibilidad a la escoliosis aislada 3
 Scoliosis, isolated, susceptibility to, 6	Susceptibilidad a la escoliosis aislada 6
+sea-blue histiocyte syndrome	Síndrome del histiocito azul marino
 Seborrheic keratosis	Queratosis seborreica
 SEC61A1 deficiency	Deficiencia de SEC61A1
 SEC61B-related polycystic liver disease	Enfermedad hepática poliquística relacionada con SEC61B
@@ -6831,6 +6867,7 @@ Short stature with nonspecific skeletal abnormalities 1	Talla baja con anomalía
 Short stature, amelogenesis imperfecta, and skeletal dysplasia with scoliosis	Talla baja, amelogénesis imperfecta y displasia esquelética con escoliosis
 Short stature, Dauber-Argente type	Talla baja de tipo Dauber-Argente
 Short stature, facial dysmorphism, and skeletal anomalies with or without cardiac anomalies	Talla baja, dismorfia facial y anomalías esqueléticas con o sin anomalías cardíacas
+short stature, facial dysmorphism, and skeletal anomalies with or without cardiac anomalies 1	Talla baja, dismorfia facial y anomalías esqueléticas con o sin anomalías cardíacas tipo 1
 Short stature, facial dysmorphism, and skeletal anomalies with or without cardiac anomalies 2	Talla baja, dismorfia facial y anomalías esqueléticas con o sin anomalías cardíacas 2
 Short stature, impaired intellectual development, microcephaly, hypotonia, and ocular anomalies	Talla baja, alteración del desarrollo intelectual, microcefalia, hipotonía y anomalías oculares
 Short stature, oligodontia, dysmorphic facies, and motor delay	Talla baja, oligodoncia, facies dismórfica y retraso motor
@@ -6907,6 +6944,7 @@ SLC25A42-related mitochondrial disorder	Trastorno mitocondrial relacionado con S
 SLC25A42-related mitochondrial encephalomyopathy	Encefalomiopatía mitocondrial relacionada con SLC25A42
 SLC25A46-associated optic atrophy spectrum disorder	Trastorno del espectro de atrofia óptica asociado a SLC25A46
 SLC26A2-related skeletal dysplasia	Displasia esquelética relacionada con SLC26A2
+SLC30A8-related disorder	Trastorno relacionado con SLC30A8
 SLC4A10-related neurodevelopmental disorder	Trastorno del neurodesarrollo relacionado con SLC4A10
 SLC5A1-related glucose/galactose malabsorption	Malabsorción de glucosa y galactosa relacionada con SLC5A1
 SLC6A1-related neurodevelopmental condition	Trastorno del neurodesarrollo relacionado con SLC6A1
@@ -7269,6 +7307,7 @@ TGFB3-related connective tissue disorders	Trastornos del tejido conjuntivo relac
 TH-related disorders	Trastornos relacionados con TH
 Thalassemia	Talasemia
 Thalidomide response	Respuesta a talidomida
+THBS2-related disorder	Trastorno relacionado con THBS2
 THECOMA, SOMATIC	Tecoma somático
 Thiamine metabolism dysfunction syndrome 2 (biotin/thiamine-responsive basal ganglia disease type)	Síndrome de disfunción del metabolismo de la tiamina 2 (tipo enfermedad de los ganglios basales sensible a biotina y tiamina)
 Thick corpus callosum	Cuerpo calloso grueso
@@ -7340,6 +7379,7 @@ Tip-toe gait	Marcha de puntillas
 Titinopathy	Titinopatía
 TKFC deficiency	Deficiencia de TKFC
 TLK2-related neurodevelopmental disorder	Trastorno del neurodesarrollo relacionado con TLK2
+TLR1-related disorder	Trastorno relacionado con TLR1
 TMEM127-related tumor predisposition	Predisposición tumoral relacionada con TMEM127
 TMEM173-related disorders	Trastornos relacionados con TMEM173
 TMEM5-related disorders	Trastornos relacionados con TMEM5
@@ -7599,6 +7639,7 @@ VPS11-related neurological disorder	Trastorno neurológico relacionado con VPS11
 VPS16-associated disorder	Trastorno asociado a VPS16
 VPS25-related neurodevelopmental delay	Retraso del neurodesarrollo relacionado con VPS25
 VSX2-related Microphthalmia	Microftalmía relacionada con VSX2
+Waardenburg syndrome 2F	Síndrome de Waardenburg tipo 2F
 Waardenburg syndrome type 2E, with neurologic involvement	Síndrome de Waardenburg de tipo 2E con afectación neurológica
 Waardenburg syndrome type 2E, without neurologic involvement	Síndrome de Waardenburg de tipo 2E sin afectación neurológica
 Waardenburg syndrome type 4A	Síndrome de Waardenburg tipo 4A
@@ -7623,6 +7664,7 @@ WDR60-related disorders	Trastornos relacionados con WDR60
 WDR83OS-related condition	Trastorno relacionado con WDR83OS
 weakened D expression by serology	Expresión débil de D por serología
 Weakened expression of D antigen	Expresión debilitada del antígeno D
+Webb-Dattani syndrome	Síndrome de Webb-Dattani
 Webbed neck	Cuello alado
 Wee1 Inhibitor response	Respuesta a inhibidores de Wee1
 Weiss-Kruszka syndrome	Síndrome de Weiss-Kruszka
