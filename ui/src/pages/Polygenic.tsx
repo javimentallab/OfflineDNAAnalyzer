@@ -13,6 +13,7 @@ import { formatNumber, formatPercent, numberFormat } from "@/lib/utils";
 import { byShownName } from "@/lib/popOrder";
 import { byReliable, useFirstTab } from "@/lib/tabOrder";
 import { tabTipOf, tabTitle } from "@/lib/tabTip";
+import { withTab } from "@/lib/pgsTabs";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
@@ -80,7 +81,9 @@ function refText(r: PolygenicReport, t: TFunction, lng: string): string {
 export default function PolygenicPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const { opened, setPage, bases, polygenic, analyse: run } = useApp();
+  const { opened, setPage, bases, polygenic: whole, analyse: run } = useApp();
+  // Only its own scores: those of Mind and behaviour and of Blood tests go in Traits and Health.
+  const polygenic = React.useMemo(() => withTab(whole, "polygenic"), [whole]);
   const { busy, imputing, error, panelReady } = useSectionRun("polygenic");
   const printing = usePrinting();
   const [query, setQuery] = React.useState("");
@@ -312,7 +315,21 @@ function Shares({ list }: { list: { code: string; pct: number }[] }) {
 /// What the PGS Catalog says of the score, and where you fall with it.
 /// (The cards are drawn again only when what they show changes: changing tab drew every card
 /// of the page again, those of the tab being left too.)
-const ScoreCard = React.memo(function ScoreCard({ s, r, onFollow }: { s: PgsScore; r: PolygenicReport; onFollow: (id: string) => void }) {
+/// Also the card of Mind and behaviour (Traits) and Blood tests (Health): `about` goes first in
+/// its details, and `current` is its tab for «Also in».
+export const ScoreCard = React.memo(function ScoreCard({
+  s,
+  r,
+  onFollow,
+  about,
+  current = "pgs",
+}: {
+  s: PgsScore;
+  r: PolygenicReport;
+  onFollow: (id: string) => void;
+  about?: React.ReactNode;
+  current?: string;
+}) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const single = singlePop(r);
@@ -340,6 +357,7 @@ const ScoreCard = React.memo(function ScoreCard({ s, r, onFollow }: { s: PgsScor
       rows={[]}
       details={
         <>
+          {about}
           <PercentileChart
             density={s.density}
             z={s.z}
@@ -417,7 +435,7 @@ const ScoreCard = React.memo(function ScoreCard({ s, r, onFollow }: { s: PgsScor
               </Button>
             )}
           </div>
-          <AlsoIn genes={[s.id]} current="pgs" />
+          <AlsoIn genes={[s.id]} current={current} />
         </>
       }
     />

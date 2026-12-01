@@ -5,8 +5,17 @@
 //! one with the most published evaluations, preferring large recent genome-wide methods
 //! (LDpred2, PRS-CS, SBayesC) and, for cancers, the established scores used in clinical
 //! research (breast PRS313, prostate PRS269, colorectal PRS140).
+//!
+//! Two more groups shown elsewhere (decided by the author, 1-dic): mind and behaviour (Traits)
+//! and blood tests (Health). Choice (December 2026), one per trait, the best evaluated among the
+//! scores harmonised to GRCh37 (see `TAB_TRAITS`); psychiatric diseases are not among them.
 
 use serde::Serialize;
+
+/// The tab that shows a score: Polygenic risk, Traits → Mind and behaviour, Health → Blood tests.
+pub const TAB_POLYGENIC: &str = "polygenic";
+pub const TAB_MIND: &str = "mind";
+pub const TAB_BLOOD_TESTS: &str = "blood_tests";
 
 #[derive(Clone, Copy, Debug)]
 pub struct Trait {
@@ -19,10 +28,23 @@ pub struct Trait {
     pub measure: bool,
     /// Only meaningful for one sex.
     pub sex: Option<&'static str>,
+    /// `TAB_POLYGENIC`, `TAB_MIND` or `TAB_BLOOD_TESTS`.
+    pub tab: &'static str,
+    /// Share (0-1) of the differences between people the score explains in its published
+    /// evaluation (R², or the square of the correlation), for the cards of `TAB_MIND` and
+    /// `TAB_BLOOD_TESTS`.
+    pub r2: Option<f32>,
+    /// That figure is of a model with other factors besides the score (age, sex…).
+    pub r2_with_others: bool,
 }
 
 const fn t(pgs: &'static str, key: &'static str, name: &'static str, category: &'static str, measure: bool, sex: Option<&'static str>) -> Trait {
-    Trait { pgs, key, name, category, measure, sex }
+    Trait { pgs, key, name, category, measure, sex, tab: TAB_POLYGENIC, r2: None, r2_with_others: false }
+}
+
+/// A measured trait of another tab, with the R² of its evaluation.
+const fn x(pgs: &'static str, key: &'static str, name: &'static str, category: &'static str, tab: &'static str, r2: f32, r2_with_others: bool) -> Trait {
+    Trait { pgs, key, name, category, measure: true, sex: None, tab, r2: Some(r2), r2_with_others }
 }
 
 pub const TRAITS: &[Trait] = &[
@@ -58,6 +80,39 @@ pub const TRAITS: &[Trait] = &[
     t("PGS000137", "glaucoma", "Glaucoma", "eye", false, None),
     t("PGS002041", "amd", "Age-related macular degeneration", "eye", false, None),
     t("PGS002095", "osteoporosis", "Osteoporosis", "bone", false, None),
+    // Mind and behaviour. No cognitive or personality score of the PGS Catalog has an evaluation
+    // by others: these are Privé et al. (AJHG 2022), LDpred2 on the UK Biobank, evaluated in
+    // people of the UK Biobank left out of training, in nine ancestry groups; R² = the square of
+    // the partial correlation in the British test group (PPM011931, PPM012694, PPM012551). Their
+    // penalised-regression versions are smaller but predict less (r 0.16-0.18 against 0.20).
+    // No extraversion score; chronotype was left out because the direction of its UK Biobank
+    // coding is not stated.
+    x("PGS002135", "cognitive_ability", "Cognitive ability (fluid intelligence)", "cognition", TAB_MIND, 0.040, false),
+    x("PGS002231", "education", "Years of education", "education", TAB_MIND, 0.040, false),
+    x("PGS002213", "neuroticism", "Neuroticism", "personality", TAB_MIND, 0.042, false),
+    // Blood tests. Mostly Sinnott-Armstrong et al. (Nat Genet 2021), sparse scores of 1,000-21,000
+    // variants evaluated again by Tanigawa et al. (PLoS Genet 2022): R² of the score alone in
+    // 51,000-64,000 Europeans (PPM007439, 7429, 7354, 7314, 7374, 7414, 7269, 7344, 7304, 7309,
+    // 7319). Blood cells: Vuckovic et al. (Cell 2020), R² in 39,260 Europeans (PPM000524, 540,
+    // 545). Ferritin: the only one, Toivonen et al. (Vox Sang 2024); its R² (PPM017081) is of a
+    // model with age, sex and donations besides. No vitamin B12 score predicts anything
+    // (R² < 0.003), no serum iron or transferrin saturation one; glucose was left for HbA1c
+    // (R² 0.014 against 0.069); LDL, HDL and triglycerides are in Polygenic risk.
+    x("PGS000702", "vitamin_d", "Vitamin D (25-hydroxyvitamin D)", "vitamins", TAB_BLOOD_TESTS, 0.048, false),
+    x("PGS003426", "ferritin", "Ferritin", "iron", TAB_BLOOD_TESTS, 0.17, true),
+    x("PGS000685", "hba1c", "Glycated haemoglobin (HbA1c)", "metabolic", TAB_BLOOD_TESTS, 0.069, false),
+    x("PGS000700", "urate", "Uric acid", "metabolic", TAB_BLOOD_TESTS, 0.10, false),
+    x("PGS000677", "total_cholesterol", "Total cholesterol", "lipids", TAB_BLOOD_TESTS, 0.099, false),
+    x("PGS000689", "lpa", "Lipoprotein(a)", "lipids", TAB_BLOOD_TESTS, 0.53, false),
+    x("PGS000697", "bilirubin", "Total bilirubin", "liver", TAB_BLOOD_TESTS, 0.31, false),
+    x("PGS000668", "alt", "Alanine aminotransferase (ALT)", "liver", TAB_BLOOD_TESTS, 0.040, false),
+    x("PGS000683", "ggt", "Gamma-glutamyl transferase (GGT)", "liver", TAB_BLOOD_TESTS, 0.050, false),
+    x("PGS000675", "crp", "C-reactive protein", "inflammation", TAB_BLOOD_TESTS, 0.034, false),
+    x("PGS000676", "calcium", "Calcium", "minerals", TAB_BLOOD_TESTS, 0.062, false),
+    x("PGS000678", "creatinine", "Creatinine", "kidney", TAB_BLOOD_TESTS, 0.046, false),
+    x("PGS000168", "haemoglobin", "Haemoglobin", "blood_cells", TAB_BLOOD_TESTS, 0.057, false),
+    x("PGS000186", "platelets", "Platelet count", "blood_cells", TAB_BLOOD_TESTS, 0.19, false),
+    x("PGS000191", "white_cells", "White blood cell count", "blood_cells", TAB_BLOOD_TESTS, 0.087, false),
 ];
 
 pub fn by_pgs(id: &str) -> Option<&'static Trait> {
@@ -147,6 +202,19 @@ mod tests {
         }
         assert!(name("Coeliac disease", "es").origin == Some(NameOrigin::Official));
         assert!(name("Height", "en").local.is_none());
+    }
+
+    #[test]
+    fn every_score_has_one_tab_and_the_other_tabs_their_r2() {
+        for t in TRAITS {
+            assert!([TAB_POLYGENIC, TAB_MIND, TAB_BLOOD_TESTS].contains(&t.tab), "{}", t.pgs);
+            assert_eq!(t.r2.is_some(), t.tab != TAB_POLYGENIC, "{}", t.pgs);
+            assert!(t.r2.is_none_or(|r| r > 0.0 && r < 1.0), "{}", t.pgs);
+        }
+        let mut keys: Vec<&str> = TRAITS.iter().map(|t| t.key).collect();
+        keys.sort();
+        keys.dedup();
+        assert_eq!(keys.len(), TRAITS.len());
     }
 
     #[test]

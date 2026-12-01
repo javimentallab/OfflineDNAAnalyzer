@@ -208,7 +208,7 @@
     "cpic": "Los alelos de cada gen que interviene en los medicamentos, qué función tienen, qué fenotipo da cada combinación y la recomendación de dosis o de alternativa para cada fármaco.",
     "clinpgx_clinical": "Asociaciones entre variantes y fármacos sacadas de la literatura científica, con un nivel de evidencia de 1A (en una guía clínica) a 4 (un caso aislado) y un texto para cada genotipo.",
     "dpwg": "Las recomendaciones del grupo neerlandés de farmacogenética: para cada gen y fármaco, qué hacer según el fenotipo o el genotipo. Se descargan de ClinPGx, que las recoge y anota.",
-    "pgs_catalog": "Las 32 puntuaciones poligénicas que usa el programa (una por enfermedad o rasgo, armonizadas a GRCh37), con sus metadatos y su rendimiento publicado, y la lista de las personas de 1000 Genomes con su población. Unos 320 MB de descarga y 120 MB ya procesada. Necesita el panel de imputación, que guarda los genomas de esas personas.",
+    "pgs_catalog": "Las 50 puntuaciones poligénicas que usa el programa (una por enfermedad o rasgo, armonizadas a GRCh37), con sus metadatos y su rendimiento publicado, y la lista de las personas de 1000 Genomes con su población. Unos 430 MB de descarga y 160 MB ya procesada. Necesita el panel de imputación, que guarda los genomas de esas personas.",
     "genetic_map": "Cuánta recombinación hay a lo largo de cada cromosoma: convierte posiciones en centimorgans (cM), la unidad en la que se miden los tramos de homocigosis y los segmentos compartidos con un familiar. Es pequeño (38 MB).",
     "sprime": "Tramos de ADN de origen arcaico encontrados en personas actuales de 19 poblaciones no africanas de 1000 Genomes y en papúes, con cada alelo arcaico y si lo llevan los genomas neandertal y denisovano de Altái. Unas 860.000 posiciones.",
     "archaic_vindija": "El genoma de una mujer neandertal de la cueva de Vindija (Croacia), de unos 50.000 años, leído 30 veces. Pertenece al grupo neandertal más cercano al que se mezcló con los humanos modernos. 50 GB de descarga; el programa guarda solo las posiciones en las que difiere de la referencia y los tramos que se pueden leer (unos 200 MB).",
@@ -315,6 +315,7 @@
       "hpo": "Síntomas",
       "archaic": "Variantes arcaicas",
       "repeats": "Repeticiones",
+      "blood_tests": "Análisis de sangre",
       "organ_activity": "Actividad por órgano",
       "defences": "Defensas frente a infecciones"
     },
@@ -1276,6 +1277,11 @@
       "body": "Una versión de un gen que entró en los humanos modernos al mezclarse con neandertales o denisovanos y que hoy siguen llevando algunas personas. La mayoría no tiene un efecto visible; en unas pocas, los estudios han medido alguno, como un mayor riesgo de COVID-19 grave.",
       "example": "En Salud, pestaña «Variantes arcaicas»: «Llevas una copia de la versión arcaica», en la tarjeta de cada variante."
     },
+    "variance_explained": {
+      "title": "Cuánto explica una puntuación",
+      "body": "Las personas tienen valores distintos de vitamina D, de estudios o de cualquier rasgo. Una puntuación poligénica explica solo una parte de esas diferencias: es su R², la cifra que da su evaluación publicada.\n\nSi explica el 5 %, el 95 % restante depende de otras cosas: el ambiente, la edad, la dieta, otros genes y el azar. Con una cifra así, dos personas con el mismo percentil pueden tener valores muy distintos.",
+      "example": "En Análisis de sangre y en Mente y conducta, cada tarjeta dice cuánto explica su puntuación."
+    },
     "eqtl": {
       "title": "Actividad de un gen por órgano (eQTL)",
       "body": "Un gen no trabaja igual en todo el cuerpo. Algunas variantes hacen que trabaje más o menos en un órgano concreto: se llaman eQTL. El proyecto GTEx lo midió en 50 órganos y tejidos de casi mil donantes.\n\nEl cambio se da para quien lleva la variante frente a quien no la lleva. Con una copia el cambio es menor que con dos. «×2» quiere decir el doble de actividad; «−50 %», la mitad.\n\nEsto describe cuánto trabaja un gen, no una enfermedad. Que un gen trabaje más o menos casi nunca tiene consecuencias por sí solo.",
@@ -1530,6 +1536,8 @@
       "yfull_ytree": "Tu línea paterna, rama a rama, con sus marcadores y las edades de YFull.",
       "ybrowse_snps": "Cada SNP del Y de tu fichero que está en YBrowse y cómo encaja en tu línea.",
       "ancient_peoples": "Tu ADN como mezcla de pueblos de los últimos 3.000 años, de todo el mundo o de una parte del mundo a tu elección (de la Edad del Hierro a la Edad Media), calculada con qpAdm por rotación.",
+      "blood_tests": "Tu tendencia genética a valores más altos o más bajos en análisis de sangre comunes. No es tu valor real.",
+      "mind": "Tu tendencia genética en capacidad cognitiva, años de estudios y neuroticismo. Predice poco en una persona.",
       "organ_activity": "Tus variantes que hacen que un gen trabaje más o menos en algún órgano o tejido. Describe la actividad del gen, no una enfermedad.",
       "defences": "Variantes frecuentes y muy estudiadas que hacen a una persona más resistente o más vulnerable frente a infecciones concretas: norovirus, malaria, VIH, hepatitis C."
     },
@@ -2189,7 +2197,16 @@
       "endocrine": "Hormonas",
       "neurological": "Sistema nervioso",
       "eye": "Ojos",
-      "bone": "Huesos"
+      "bone": "Huesos",
+      "cognition": "Capacidad cognitiva",
+      "education": "Estudios",
+      "personality": "Personalidad",
+      "vitamins": "Vitaminas",
+      "iron": "Hierro",
+      "liver": "Hígado",
+      "inflammation": "Inflamación",
+      "minerals": "Minerales",
+      "blood_cells": "Células de la sangre"
     },
     "kind": {
       "disease": "Enfermedad",
@@ -3047,7 +3064,8 @@
       "gwas_catalog": "Otros rasgos",
       "blood_groups": "Grupos sanguíneos",
       "thousand_genomes": "Frecuencia por continente",
-      "genes": "Posición de los genes"
+      "genes": "Posición de los genes",
+      "mind": "Mente y conducta"
     }
   },
   "history": {
@@ -5247,6 +5265,42 @@
   "tab_base": {
     "program_table": "tabla del programa, con sus artículos",
     "isbt": "tablas de la ISBT"
+  },
+  "pgs_tabs": {
+    "intro": {
+      "blood_tests": "Puntuaciones poligénicas de valores que se miden en un análisis de sangre. Dicen si tus genes empujan hacia valores más altos o más bajos que los de la mayoría, no cuál es tu valor.",
+      "mind": "Puntuaciones poligénicas de capacidad cognitiva, años de estudios y personalidad. Son tendencias de grupo: en una persona concreta aciertan poco."
+    },
+    "what": {
+      "cognitive_ability": "Mide la tendencia genética a puntuar más alto o más bajo en una prueba de razonamiento: la de inteligencia fluida del UK Biobank, que pide resolver problemas nuevos con lógica.",
+      "education": "Mide la tendencia genética a estudiar más o menos años. Recoge mucho más que la inteligencia: también rasgos de personalidad, la salud y el entorno de las familias.",
+      "neuroticism": "Mide la tendencia genética al neuroticismo: preocuparse, ponerse nervioso o sentirse mal con facilidad. Es un rasgo de personalidad, no una enfermedad.",
+      "vitamin_d": "Mide la tendencia genética a tener más o menos vitamina D en sangre (25-hidroxivitamina D). El sol, la estación del año y los suplementos pesan mucho más.",
+      "ferritin": "Mide la tendencia genética a tener más o menos ferritina, la reserva de hierro del cuerpo. Las reglas, las donaciones de sangre y la dieta pesan mucho.",
+      "hba1c": "Mide la tendencia genética a una hemoglobina glucosilada (HbA1c) más alta o más baja. La HbA1c refleja el azúcar en sangre de los últimos dos o tres meses.",
+      "urate": "Mide la tendencia genética a tener el ácido úrico más alto o más bajo. Un ácido úrico alto durante años puede causar gota.",
+      "total_cholesterol": "Mide la tendencia genética a tener el colesterol total más alto o más bajo. El colesterol LDL y el HDL están en Riesgo poligénico.",
+      "lpa": "Mide la tendencia genética a tener más o menos lipoproteína(a), una partícula de colesterol que depende casi solo de los genes. Por eso esta puntuación predice mucho más que las demás.",
+      "bilirubin": "Mide la tendencia genética a tener la bilirrubina más alta o más baja. Una bilirrubina algo alta de familia (síndrome de Gilbert) suele ser inofensiva.",
+      "alt": "Mide la tendencia genética a tener más alta o más baja la ALT (GPT), una enzima del hígado.",
+      "ggt": "Mide la tendencia genética a tener más alta o más baja la GGT, una enzima del hígado que también sube con el alcohol.",
+      "crp": "Mide la tendencia genética a tener la proteína C reactiva más alta o más baja. Sube mucho con cualquier infección o inflamación.",
+      "calcium": "Mide la tendencia genética a tener el calcio en sangre más alto o más bajo.",
+      "creatinine": "Mide la tendencia genética a tener la creatinina más alta o más baja. Depende también de la masa muscular y de lo bien que filtran los riñones.",
+      "haemoglobin": "Mide la tendencia genética a tener la hemoglobina más alta o más baja.",
+      "platelets": "Mide la tendencia genética a tener más o menos plaquetas.",
+      "white_cells": "Mide la tendencia genética a tener más o menos leucocitos (glóbulos blancos)."
+    },
+    "explains": "En su evaluación publicada, explica en torno al {{pct}} de las diferencias entre personas de ascendencia europea.",
+    "explains_with_others": "En su evaluación publicada, la puntuación junto con la edad, el sexo y otros datos explica en torno al {{pct}} de las diferencias entre personas. La puntuación sola explica menos.",
+    "caution": {
+      "blood_tests": "Un percentil alto o bajo no es un valor de laboratorio ni un diagnóstico. Tu valor real solo lo da un análisis de sangre.",
+      "mind": "Predice poco en una persona: el ambiente (la familia, la escuela, las circunstancias) pesa mucho. Un percentil alto o bajo no mide cómo eres ni es un diagnóstico."
+    },
+    "not_analysed": "Estas puntuaciones se calculan con el análisis de Riesgo poligénico. Puedes analizar aquí o en esa sección.",
+    "old_report": "Tu último análisis de Riesgo poligénico es anterior a estas puntuaciones. Vuelve a analizar para verlas.",
+    "running": "Calculando las puntuaciones poligénicas…",
+    "from_polygenic": "Salen del análisis de Riesgo poligénico: el mismo cálculo frente a 1000 Genomes con tu mezcla de ascendencias y las mismas reglas de fiabilidad."
   },
   "organ": {
     "intro": "Tus variantes que, según GTEx, hacen que un gen trabaje más o menos en algún órgano o tejido. Cada tarjeta dice en qué órganos cambia y cuánto, frente a quien no lleva la variante.",

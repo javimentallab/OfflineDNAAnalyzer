@@ -140,7 +140,8 @@ impl Importer {
             Importer::ClinPgxClinical => 1,
             Importer::Dpwg => 1,
             // 2: an evaluation's sample set keeps every row (size and ancestry of all its samples).
-            Importer::PgsCatalog => 2,
+            // 3: 18 more scores, for Mind and behaviour (Traits) and Blood tests (Health).
+            Importer::PgsCatalog => 3,
             Importer::GeneticMap => 1,
             Importer::Sprime => 1,
             Importer::ArchaicGenome => 1,
@@ -569,8 +570,8 @@ pub const SOURCES: &[Source] = &[
         homepage: "https://www.pgscatalog.org/",
         licence: "EMBL-EBI terms of use; each score keeps its authors' licence",
         licence_note: None,
-        approx_download_mb: 323,
-        approx_disk_mb: 120,
+        approx_download_mb: 430,
+        approx_disk_mb: 160,
         importer: Importer::PgsCatalog,
         probe: VersionProbe::LastModified,
         required: true,
@@ -1278,12 +1279,15 @@ const CPIC_PARTS: &[&str] = &[
 ];
 
 /// The polygenic scores the program uses, one per disease or trait, chosen for their
-/// published evaluation (see `dna-polygenic`). Same order as their files in `PGS_PARTS`.
+/// published evaluation (see `dna-polygenic`, which says the tab of each). Same order as their files in `PGS_PARTS`.
 pub const PGS_SCORES: &[&str] = &[
     "PGS003725", "PGS005168", "PGS002026", "PGS002724", "PGS000043", "PGS000889", "PGS002172", "PGS002197",
     "PGS002228", "PGS002237", "PGS002030", "PGS002161", "PGS002802", "PGS000004", "PGS000662", "PGS002265",
     "PGS000430", "PGS002061", "PGS002025", "PGS000040", "PGS002088", "PGS002083", "PGS002038", "PGS004023",
     "PGS002024", "PGS002280", "PGS000902", "PGS000137", "PGS002041", "PGS002095", "PGS002072", "PGS000803",
+    // Mind and behaviour (Traits) and blood tests (Health): see `dna_polygenic::traits`.
+    "PGS002135", "PGS002231", "PGS002213", "PGS000702", "PGS003426", "PGS000685", "PGS000700", "PGS000677",
+    "PGS000689", "PGS000697", "PGS000668", "PGS000683", "PGS000675", "PGS000676", "PGS000678", "PGS000168", "PGS000186", "PGS000191",
 ];
 
 /// PGS Catalog metadata, the 1000 Genomes sample list (the population of each haplotype of
@@ -1326,6 +1330,24 @@ const PGS_PARTS: &[&str] = &[
     "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002095/ScoringFiles/Harmonized/PGS002095_hmPOS_GRCh37.txt.gz",
     "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002072/ScoringFiles/Harmonized/PGS002072_hmPOS_GRCh37.txt.gz",
     "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000803/ScoringFiles/Harmonized/PGS000803_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002135/ScoringFiles/Harmonized/PGS002135_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002231/ScoringFiles/Harmonized/PGS002231_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS002213/ScoringFiles/Harmonized/PGS002213_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000702/ScoringFiles/Harmonized/PGS000702_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS003426/ScoringFiles/Harmonized/PGS003426_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000685/ScoringFiles/Harmonized/PGS000685_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000700/ScoringFiles/Harmonized/PGS000700_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000677/ScoringFiles/Harmonized/PGS000677_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000689/ScoringFiles/Harmonized/PGS000689_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000697/ScoringFiles/Harmonized/PGS000697_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000668/ScoringFiles/Harmonized/PGS000668_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000683/ScoringFiles/Harmonized/PGS000683_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000675/ScoringFiles/Harmonized/PGS000675_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000676/ScoringFiles/Harmonized/PGS000676_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000678/ScoringFiles/Harmonized/PGS000678_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000168/ScoringFiles/Harmonized/PGS000168_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000186/ScoringFiles/Harmonized/PGS000186_hmPOS_GRCh37.txt.gz",
+    "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000191/ScoringFiles/Harmonized/PGS000191_hmPOS_GRCh37.txt.gz",
 ];
 
 /// VINDIJA_PARTS: chromosomes 1-22 (mapping quality 25, unique mappability).

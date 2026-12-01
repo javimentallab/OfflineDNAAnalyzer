@@ -42,6 +42,7 @@ export const TOPICS = [
   "evidence_levels",
   "polygenic_score",
   "percentile",
+  "variance_explained",
   "reference_population",
   "admixed_ancestry",
   "reference_populations",

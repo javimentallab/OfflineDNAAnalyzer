@@ -860,6 +860,12 @@ export interface PgsScore {
   category: string;
   measure: boolean;
   sex: "female" | "male" | null;
+  /** The tab that shows it: Polygenic risk (absent before 1-dic), Traits → Mind and behaviour,
+   *  Health → Blood tests. For the last two, the share (0-1) of the differences between people
+   *  it explains in its published evaluation, and whether that is with other factors too. */
+  tab?: "polygenic" | "mind" | "blood_tests";
+  r2?: number | null;
+  r2_with_others?: boolean;
   method: string;
   citation: string;
   pmid: string;

@@ -221,7 +221,7 @@ DPWG guidelines - Royal Dutch Pharmacists Association (KNMP), via ClinPGx
 PGS Catalog - EMBL-EBI and University of Cambridge
   https://www.pgscatalog.org/
   EMBL-EBI terms of use; each score keeps the licence its authors chose. NOT a single
-  licence: check each of the 32 scores the program uses (listed in
+  licence: check each of the 50 scores the program uses (listed in
   crates/dna-db/src/catalog.rs, PGS_SCORES).
 
 NHGRI-EBI GWAS Catalog - EMBL-EBI and the U.S. National Human Genome Research Institute

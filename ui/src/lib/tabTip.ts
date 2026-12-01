@@ -34,6 +34,8 @@ const TAB_BASES: Record<string, string> = {
   kg: "1000 Genomes",
   hirisplex_s: "HIrisPlex-S",
   gwas_catalog: "GWAS Catalog",
+  mind: "PGS Catalog",
+  blood_tests: "PGS Catalog",
 };
 /// Tabs whose database is a table of the program: its name is a text (`tab_base.*`).
 const TAB_BASE_TEXTS: Record<string, string> = {
