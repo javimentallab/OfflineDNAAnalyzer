@@ -1,5 +1,6 @@
 //! Polygenic risk: PGS Catalog scores applied to the file, each one placed against the
-//! people of 1000 Genomes.
+//! people of 1000 Genomes. The same analysis gives the scores of Traits → Mind and behaviour and
+//! Health → Blood tests, each one marked with its tab (`traits::Trait::tab`).
 //!
 //! A polygenic score adds up many variants, each with a small weight. Its raw value means
 //! nothing by itself: it is compared with the same score computed, on this computer, for
@@ -146,6 +147,11 @@ pub struct ScoreResult {
     pub category: &'static str,
     pub measure: bool,
     pub sex: Option<&'static str>,
+    /// The tab that shows it (`traits::TAB_*`), and for the tabs other than Polygenic risk how
+    /// much it explains (see `traits::Trait`).
+    pub tab: &'static str,
+    pub r2: Option<f32>,
+    pub r2_with_others: bool,
     pub method: &'static str,
     pub citation: String,
     pub pmid: String,
@@ -935,6 +941,9 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
             category: t.category,
             measure: t.measure,
             sex: t.sex,
+            tab: t.tab,
+            r2: t.r2,
+            r2_with_others: t.r2_with_others,
             method: traits::method_family(&m.method),
             citation: m.citation.clone(),
             pmid: m.pmid.clone(),

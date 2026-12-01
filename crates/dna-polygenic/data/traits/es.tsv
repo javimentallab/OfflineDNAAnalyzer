@@ -30,3 +30,21 @@ Age-related macular degeneration	Degeneración macular asociada a la edad	offici
 Osteoporosis	Osteoporosis	automatic
 Gallstones	Cálculos biliares (colelitiasis)	automatic
 Systemic lupus erythematosus	Lupus eritematoso sistémico	official	536
+Cognitive ability (fluid intelligence)	Capacidad cognitiva (inteligencia fluida)	automatic
+Years of education	Años de estudios	automatic
+Neuroticism	Neuroticismo	automatic
+Vitamin D (25-hydroxyvitamin D)	Vitamina D (25-hidroxivitamina D)	automatic
+Ferritin	Ferritina	automatic
+Glycated haemoglobin (HbA1c)	Hemoglobina glucosilada (HbA1c)	automatic
+Uric acid	Ácido úrico	automatic
+Total cholesterol	Colesterol total	automatic
+Lipoprotein(a)	Lipoproteína(a)	automatic
+Total bilirubin	Bilirrubina total	automatic
+Alanine aminotransferase (ALT)	Alanina aminotransferasa (ALT o GPT)	automatic
+Gamma-glutamyl transferase (GGT)	Gamma-glutamil transferasa (GGT)	automatic
+C-reactive protein	Proteína C reactiva	automatic
+Calcium	Calcio	automatic
+Creatinine	Creatinina	automatic
+Haemoglobin	Hemoglobina	automatic
+Platelet count	Plaquetas	automatic
+White blood cell count	Leucocitos	automatic

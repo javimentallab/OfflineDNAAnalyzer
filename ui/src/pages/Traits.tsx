@@ -17,6 +17,7 @@ import { tabTipOf, tabTitle } from "@/lib/tabTip";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { BLOOD_TAB, BloodCoverage, BloodPrint, BloodTab, bloodCount, bloodGenes, bloodResults } from "@/pages/BloodGroups";
 import measured from "@/assets/measured-accuracy.json";
+import { PgsTraitPrint, PgsTraitTab, pgsTabReady, pgsTabScores } from "@/components/PgsTraitTab";
 
 
 /// Colours of the categories in the probability bars, by model and category.
@@ -68,7 +69,7 @@ function effectLabel(s: { effect: number | null; beta: boolean }, lng: string, t
 export default function TraitsPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const { opened, setPage, bases, traits, analyse: run } = useApp();
+  const { opened, setPage, bases, traits, polygenic, analyse: run } = useApp();
   const { busy, imputing, error, panelReady } = useSectionRun("traits");
   const printing = usePrinting();
   const [query, setQuery] = React.useState("");
@@ -114,12 +115,13 @@ export default function TraitsPage() {
       if (tab === "traits_table") return traits.traits.some((x) => x.gene === g);
       if (tab === "gwas_catalog") return traits.gwas.findings.some((f) => f.genes.includes(g));
       if (tab === BLOOD_TAB) return bloodGenes(traits.blood).includes(g);
+      if (tab === "mind") return pgsTabScores(polygenic, "mind", g, "").length > 0;
       return genesFor(tab as GeneTab, traits.genes).some((x) => x.symbol === g);
     };
-    const tabs = [...MODEL_TABS.map((x) => ({ tab: x as string, label: t(`traits.tab_name.${x}`) })), { tab: BLOOD_TAB, label: t(`traits.tab_name.${BLOOD_TAB}`) }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
+    const tabs = [...MODEL_TABS.map((x) => ({ tab: x as string, label: t(`traits.tab_name.${x}`) })), { tab: BLOOD_TAB, label: t(`traits.tab_name.${BLOOD_TAB}`) }, { tab: "mind", label: t("traits.tab_name.mind") }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
     return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [traits, follow, suffix, lng]);
+  }, [traits, follow, suffix, lng, polygenic]);
   // Bases that would change this analysis if installed now (the chain only for the file's build).
   const optionalIds = ["gwas_catalog", "thousand_genomes", `genes_${suffix}`, build === "GRCh36" ? "liftover_grch36" : "liftover_grch38"];
   if (traits && traits.imputed_positions > 0) optionalIds.push("imputation_panel");
@@ -128,6 +130,8 @@ export default function TraitsPage() {
   const tabsTop: [string, string, number][] = [
     ...MODEL_TABS.map((x) => [x, t(`traits.tab_name.${x}`), count(x)] as [string, string, number]),
     [BLOOD_TAB, t(`traits.tab_name.${BLOOD_TAB}`), bloodCount(blood)] as [string, string, number],
+    // Mind and behaviour: polygenic scores, from the Polygenic risk analysis (components/PgsTraitTab).
+    ["mind", t("traits.tab_name.mind"), pgsTabReady(bases, build, lng) ? pgsTabScores(polygenic, "mind", followed, q).length : 0] as [string, string, number],
     // None while the database is not installed: the tab shows its download.
     ...GENE_TABS.map((g) => [g.tab, g.label, bases.some((b) => b.source.id === g.base && !b.current) ? 0 : genesFor(g.tab, geneList).length] as [string, string, number]),
   ];
@@ -177,6 +181,9 @@ export default function TraitsPage() {
               ))}
               <TabsContent value={BLOOD_TAB} className="space-y-3">
                 <BloodTab blood={traits.blood} list={blood} followed={followed} />
+              </TabsContent>
+              <TabsContent value="mind" className="space-y-3">
+                <PgsTraitTab tab="mind" followed={followed} q={q} onFollow={(id) => follow(id)} />
               </TabsContent>
               {GENE_TABS.map(({ tab, base: baseId }) => {
                 const base = bases.find((b) => b.source.id === baseId);
@@ -695,6 +702,7 @@ function TraitsPrint({ traits, geneTabs }: { traits: TraitsReport; geneTabs: { t
         </React.Fragment>
       ))}
       <BloodPrint blood={traits.blood} />
+      <PgsTraitPrint tab="mind" name={t("traits.tab_name.mind")} />
       {geneTabs.map(({ tab, label, base }) => {
         const list = genesFor(tab, traits.genes);
         // Not used by the analysis: not installed then (as Health says it).

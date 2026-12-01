@@ -29,11 +29,12 @@ import { RepeatsPrint, RepeatsTab, repeatsShown } from "@/components/RepeatsTab"
 import { useRepeats } from "@/lib/repeats";
 import { byReliable, useFirstTab } from "@/lib/tabOrder";
 import { tabTipOf, tabTitle } from "@/lib/tabTip";
+import { PgsTraitPrint, PgsTraitTab, pgsTabReady, pgsTabReliable, pgsTabScores } from "@/components/PgsTraitTab";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
 /// The database tabs in their written order (the order of a tie: see `byReliable`).
-const HEALTH_TABS = ["clinvar", "alphamissense", "cadd", "clingen", "gencc", "actionability", "orphanet", "thousand_genomes", "gnomad", "genes", "medlineplus", "hpo", "archaic", "repeats"];
+const HEALTH_TABS = ["clinvar", "alphamissense", "cadd", "clingen", "gencc", "actionability", "orphanet", "thousand_genomes", "gnomad", "genes", "medlineplus", "hpo", "archaic", "repeats", "blood_tests"];
 /// Population data, not yours: always last, in their written order (decided by the author, 1-dic).
 const POPULATION_TABS = ["thousand_genomes", "gnomad"];
 /// Databases of genes, not of your variants: their «Fiable» says the link between the gene and
@@ -87,7 +88,7 @@ function AlphaMissenseLevels({ fairP, poorP, followed }: { fairP: Prediction[]; 
 
 export default function HealthPage() {
   const { t, i18n } = useTranslation();
-  const { opened, bases, health, analyse: run } = useApp();
+  const { opened, bases, health, polygenic, analyse: run } = useApp();
   const lng = i18n.language;
   const { busy, imputing, error, panelReady } = useSectionRun("health");
   const printing = usePrinting();
@@ -173,6 +174,8 @@ export default function HealthPage() {
   // 1-dic). A tab without that sub-tab (CADD, AlphaMissense, frequencies, positions…) or whose
   // database is not installed counts 0.
   const clingenReady = !bases.some((b) => b.source.id === "clingen_validity" && !b.current);
+  // Blood tests: polygenic scores, from the Polygenic risk analysis (components/PgsTraitTab).
+  const pgsReady = pgsTabReady(bases, build, lng);
   const reliable = React.useMemo((): Record<string, number> => {
     if (!health) return {};
     const good = (r: Level) => r === "good";
@@ -186,8 +189,9 @@ export default function HealthPage() {
       hpo: health.hpo ? hpoAt(hpoShown(health, null, ""), "good").length : 0,
       archaic: health.archaic && !health.archaic.missing_base ? archaicShown(health, null, "").filter((v) => good(v.reliability)).length : 0,
       repeats: repeatsShown(repeats.report, repeats.shown, null, "").filter((x) => good(x.reliability)).length,
+      blood_tests: pgsTabReliable(polygenic, "blood_tests", pgsReady),
     };
-  }, [health, clingenReady, repeats.report, repeats.shown]);
+  }, [health, clingenReady, repeats.report, repeats.shown, polygenic, pgsReady]);
   const goodIn = (tab: string) => rankOf(reliable, tab);
   const [topTab, setTopTab] = useFirstTab(byReliable(HEALTH_TABS, goodIn));
   const follow = React.useCallback((g: string, tab?: string) => {
@@ -211,6 +215,7 @@ export default function HealthPage() {
       if (tab === "hpo") return hpoShown(all, g, "").length > 0;
       if (tab === "archaic") return archaicShown(all, g, "").length > 0;
       if (tab === "repeats") return repeatsShown(repeats.report, repeats.shown, g, "").length > 0;
+      if (tab === "blood_tests") return pgsTabScores(polygenic, "blood_tests", g, "").length > 0;
       return genesFor(tab as GeneTab, all.genes).some((x) => x.symbol === g);
     };
     const tabs = [
@@ -225,12 +230,13 @@ export default function HealthPage() {
       { tab: "hpo", label: t("health.tab_name.hpo") },
       { tab: "archaic", label: t("health.tab_name.archaic") },
       { tab: "repeats", label: t("health.tab_name.repeats") },
+      { tab: "blood_tests", label: t("health.tab_name.blood_tests") },
     ];
     // In the order of the tabs: the most «Fiable» results first.
     const inOrder = byReliable(tabs, (x) => rankOf(reliable, x.tab));
     return { follow, tabsFor: (g: string) => inOrder.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [health, follow, lng, build, repeats.report, repeats.shown, reliable]);
+  }, [health, follow, lng, build, repeats.report, repeats.shown, reliable, polygenic]);
   // Interpretation of each of your variants (it comes from ClinGen's inheritance).
   const interpretations = React.useMemo(() => {
     const m = new Map<string, { interpretation: string; zygosity: string; label: string }>();
@@ -318,6 +324,7 @@ export default function HealthPage() {
                 ["hpo", t("health.tab_name.hpo"), hpoShown(health, followed, q).length],
                 ["archaic", t("health.tab_name.archaic"), health.archaic && !health.archaic.missing_base ? archaicList.length : 0],
                 ["repeats", t("health.tab_name.repeats"), repeatsList.length],
+                ["blood_tests", t("health.tab_name.blood_tests"), pgsReady ? pgsTabScores(polygenic, "blood_tests", followed, q).length : 0],
               ], ([tab]) => goodIn(tab as string)).map(([tab, label, n]) => (
                 <TabsTrigger key={tab} value={tab as string} tip={tabTipOf(t, tab as string, t(`tip.tab.${tab}`))} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
                   <Hl on={!!followed && Number(n) > 0}>{label}</Hl>
@@ -462,6 +469,9 @@ export default function HealthPage() {
             </TabsContent>
             <TabsContent value="repeats" className="space-y-3">
               <RepeatsTab opened={opened} followed={followed} q={q} />
+            </TabsContent>
+            <TabsContent value="blood_tests" className="space-y-3">
+              <PgsTraitTab tab="blood_tests" followed={followed} q={q} onFollow={(id) => follow(id)} />
             </TabsContent>
           </Tabs>
           {/* The printed report: the whole analysis, database by database, whatever tab is open. */}
@@ -867,6 +877,7 @@ function PrintReport({
       ["hpo", <DiseaseInfoPrint health={health} only="hpo" />],
       ["archaic", printSection(tabTitle(t, "archaic", t("health.tab_name.archaic")), t("health.archaic_intro"), <ArchaicPrint a={health.archaic} />)],
       ["repeats", <RepeatsPrint opened={opened} />],
+      ["blood_tests", <PgsTraitPrint tab="blood_tests" name={t("health.tab_name.blood_tests")} />],
   ];
   return (
     <div className="print-only space-y-4">
