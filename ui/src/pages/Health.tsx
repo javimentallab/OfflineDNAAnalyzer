@@ -28,6 +28,7 @@ import { DiseaseInfoPrint, HpoCoverage, HpoTab, MedlineTab, hpoAt, hpoShown, med
 import { RepeatsPrint, RepeatsTab, repeatsShown } from "@/components/RepeatsTab";
 import { useRepeats } from "@/lib/repeats";
 import { byReliable, useFirstTab } from "@/lib/tabOrder";
+import { tabTipOf, tabTitle } from "@/lib/tabTip";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
@@ -154,11 +155,11 @@ export default function HealthPage() {
   const genccShown = genccGenes(health?.gencc, keepGene);
   const actionShown = actionGenes(health?.actionability, keepGene);
   const GENE_TABS: { tab: GeneTab; base: string; label: string }[] = [
-    { tab: "clingen", base: "clingen_validity", label: "ClinGen" },
-    { tab: "orphanet", base: `orphanet_${lng.split("-")[0]}`, label: "Orphanet" },
-    { tab: "thousand_genomes", base: "thousand_genomes", label: "1000 Genomes" },
-    { tab: "gnomad", base: "gnomad_exomes", label: "gnomAD" },
-    { tab: "genes", base: `genes_${build === "GRCh38" ? "grch38" : "grch37"}`, label: "RefSeq" },
+    { tab: "clingen", base: "clingen_validity", label: t("health.tab_name.clingen") },
+    { tab: "orphanet", base: `orphanet_${lng.split("-")[0]}`, label: t("health.tab_name.orphanet") },
+    { tab: "thousand_genomes", base: "thousand_genomes", label: t("health.tab_name.thousand_genomes") },
+    { tab: "gnomad", base: "gnomad_exomes", label: t("health.tab_name.gnomad") },
+    { tab: "genes", base: `genes_${build === "GRCh38" ? "grch38" : "grch37"}`, label: t("health.tab_name.genes") },
   ];
   // The cards of a gene tab: none while its database is not installed (it shows its download).
   const geneTabCount = (tab: GeneTab, baseId: string): number => {
@@ -213,17 +214,17 @@ export default function HealthPage() {
       return genesFor(tab as GeneTab, all.genes).some((x) => x.symbol === g);
     };
     const tabs = [
-      { tab: "clinvar", label: "ClinVar" },
-      { tab: "alphamissense", label: "AlphaMissense" },
-      { tab: "cadd", label: "CADD" },
+      { tab: "clinvar", label: t("health.tab_name.clinvar") },
+      { tab: "alphamissense", label: t("health.tab_name.alphamissense") },
+      { tab: "cadd", label: t("health.tab_name.cadd") },
       ...GENE_TABS.slice(0, 1).map((g) => ({ tab: g.tab as string, label: g.label })),
-      { tab: "gencc", label: "GenCC" },
-      { tab: "actionability", label: "ClinGen Actionability" },
+      { tab: "gencc", label: t("health.tab_name.gencc") },
+      { tab: "actionability", label: t("health.tab_name.actionability") },
       ...GENE_TABS.slice(1).map((g) => ({ tab: g.tab as string, label: g.label })),
-      { tab: "medlineplus", label: "MedlinePlus" },
-      { tab: "hpo", label: "HPO" },
-      { tab: "archaic", label: t("health.tab_archaic") },
-      { tab: "repeats", label: t("repeats.tab") },
+      { tab: "medlineplus", label: t("health.tab_name.medlineplus") },
+      { tab: "hpo", label: t("health.tab_name.hpo") },
+      { tab: "archaic", label: t("health.tab_name.archaic") },
+      { tab: "repeats", label: t("health.tab_name.repeats") },
     ];
     // In the order of the tabs: the most «Fiable» results first.
     const inOrder = byReliable(tabs, (x) => rankOf(reliable, x.tab));
@@ -306,19 +307,19 @@ export default function HealthPage() {
                   where a gene has items at two levels, it counts once per sub-tab, so the number
                   is the sum of its sub-tabs. */}
               {byReliable([
-                ["clinvar", "ClinVar", findings.length + classic.length],
-                ["alphamissense", "AlphaMissense", health.alphamissense.installed ? predictionsShown.filter((p) => p.source === "alpha_missense" && matchPrediction(p)).length : 0],
-                ["cadd", "CADD", health.cadd.installed ? predictionsShown.filter((p) => p.source === "cadd" && matchPrediction(p)).length : 0],
+                ["clinvar", t("health.tab_name.clinvar"), findings.length + classic.length],
+                ["alphamissense", t("health.tab_name.alphamissense"), health.alphamissense.installed ? predictionsShown.filter((p) => p.source === "alpha_missense" && matchPrediction(p)).length : 0],
+                ["cadd", t("health.tab_name.cadd"), health.cadd.installed ? predictionsShown.filter((p) => p.source === "cadd" && matchPrediction(p)).length : 0],
                 ...GENE_TABS.slice(0, 1).map((g) => [g.tab, g.label, geneTabCount(g.tab, g.base)] as const),
-                ["gencc", "GenCC", health.gencc?.installed ? perLevel(genccShown, (g) => g.diseases) : 0],
-                ["actionability", "ClinGen Actionability", health.actionability?.installed ? perLevel(actionShown, (g) => g.items) : 0],
+                ["gencc", t("health.tab_name.gencc"), health.gencc?.installed ? perLevel(genccShown, (g) => g.diseases) : 0],
+                ["actionability", t("health.tab_name.actionability"), health.actionability?.installed ? perLevel(actionShown, (g) => g.items) : 0],
                 ...GENE_TABS.slice(1).map((g) => [g.tab, g.label, geneTabCount(g.tab, g.base)] as const),
-                ["medlineplus", "MedlinePlus", medlineShown(health, followed, q).length],
-                ["hpo", "HPO", hpoShown(health, followed, q).length],
-                ["archaic", t("health.tab_archaic"), health.archaic && !health.archaic.missing_base ? archaicList.length : 0],
-                ["repeats", t("repeats.tab"), repeatsList.length],
+                ["medlineplus", t("health.tab_name.medlineplus"), medlineShown(health, followed, q).length],
+                ["hpo", t("health.tab_name.hpo"), hpoShown(health, followed, q).length],
+                ["archaic", t("health.tab_name.archaic"), health.archaic && !health.archaic.missing_base ? archaicList.length : 0],
+                ["repeats", t("health.tab_name.repeats"), repeatsList.length],
               ], ([tab]) => goodIn(tab as string)).map(([tab, label, n]) => (
-                <TabsTrigger key={tab} value={tab as string} tip={t(`tip.tab.${tab}`)} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
+                <TabsTrigger key={tab} value={tab as string} tip={tabTipOf(t, tab as string, t(`tip.tab.${tab}`))} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
                   <Hl on={!!followed && Number(n) > 0}>{label}</Hl>
                   <Count n={Number(n)} />
                 </TabsTrigger>
@@ -789,7 +790,7 @@ function PrintReport({
   // Each database with its tab, in the written order of the tabs.
   const sections: [string, React.ReactNode][] = [
       ["clinvar", printSection(
-        "ClinVar",
+        tabTitle(t, "clinvar", t("health.tab_name.clinvar")),
         t("base_tab.clinvar"),
         <>
           {RELIABILITY_LEVELS.map((r) =>
@@ -831,7 +832,7 @@ function PrintReport({
         return [key, (
           <React.Fragment key={src}>
             {printSection(
-              src === "cadd" ? "CADD" : "AlphaMissense",
+              tabTitle(t, key, t(`health.tab_name.${key}`)),
               t(`base_tab.${key}`),
               !summary.installed ? (
                 <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
@@ -864,7 +865,7 @@ function PrintReport({
       ...geneTabs.slice(1).map((g): [string, React.ReactNode] => [g.tab, geneSection(g)]),
       ["medlineplus", <DiseaseInfoPrint health={health} only="medlineplus" />],
       ["hpo", <DiseaseInfoPrint health={health} only="hpo" />],
-      ["archaic", printSection(t("health.tab_archaic"), t("health.archaic_intro"), <ArchaicPrint a={health.archaic} />)],
+      ["archaic", printSection(tabTitle(t, "archaic", t("health.tab_name.archaic")), t("health.archaic_intro"), <ArchaicPrint a={health.archaic} />)],
       ["repeats", <RepeatsPrint opened={opened} />],
   ];
   return (
@@ -881,7 +882,7 @@ function PrintReport({
     return (
       <React.Fragment key={tab}>
         {printSection(
-          label,
+          tabTitle(t, tab, label),
           t(`base_tab.${tab}`),
           !used ? (
             <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>

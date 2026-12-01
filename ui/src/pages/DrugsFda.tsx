@@ -6,6 +6,7 @@ import type { FdaFinding, FdaResult } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { capitalise, formatNumber } from "@/lib/utils";
 import { Badge, Button } from "@/components/ui";
+import { tabTitle } from "@/lib/tabTip";
 import { AlsoIn, ReliabilityBadge, ResultCard, useReadingReasons, type VariantRow } from "@/components/ResultCard";
 import { PagedList, NeedBase, ReliabilityTabs } from "@/components/Section";
 
@@ -116,7 +117,7 @@ export function FdaPrint({ fda }: { fda: FdaResult | undefined }) {
   const { t } = useTranslation();
   return (
     <section className="space-y-3 pt-4">
-      <h2 className="border-b pb-1 text-xl font-semibold">FDA</h2>
+      <h2 className="border-b pb-1 text-xl font-semibold">{tabTitle(t, "fda", t("drugs.tab_name.fda"))}</h2>
       <p className="text-sm">{t("base_tab.fda_pgx")}</p>
       {!fda?.installed ? (
         <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>

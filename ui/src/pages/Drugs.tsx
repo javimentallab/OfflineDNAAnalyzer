@@ -4,6 +4,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import { RELIABILITY_LEVELS, type ClinPgxFinding, type DpwgFinding, type DrugRecommendation, type DrugsReport, type GeneCall, type Level } from "@/lib/api";
 import { byReliable, useFirstTab } from "@/lib/tabOrder";
+import { tabTipOf, tabTitle } from "@/lib/tabTip";
 import { capitalise, formatNumber } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
@@ -130,9 +131,9 @@ export default function DrugsPage() {
   );
   const geneList = (drugs?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q)));
   const GENE_TABS: { tab: GeneTab; base: string; label: string }[] = [
-    { tab: "thousand_genomes", base: "thousand_genomes", label: "1000 Genomes" },
-    { tab: "gnomad", base: "gnomad_exomes", label: "gnomAD" },
-    { tab: "genes", base: `genes_${suffix}`, label: "RefSeq" },
+    { tab: "thousand_genomes", base: "thousand_genomes", label: t("drugs.tab_name.thousand_genomes") },
+    { tab: "gnomad", base: "gnomad_exomes", label: t("drugs.tab_name.gnomad") },
+    { tab: "genes", base: `genes_${suffix}`, label: t("drugs.tab_name.genes") },
   ];
   const follow = React.useCallback((g: string, tab?: string) => {
     setFollowed(g);
@@ -149,12 +150,12 @@ export default function DrugsPage() {
       if (tab === "hla") return !!drugs.from_reads?.hla.some((h) => h.gene === g);
       return genesFor(tab as GeneTab, drugs.genes).some((x) => x.symbol === g);
     };
-    const tabs = [{ tab: "clinvar", label: "ClinVar" }, { tab: "clinpgx", label: "ClinPGx" }, { tab: "cpic", label: "CPIC" }, { tab: "dpwg", label: "DPWG" }, { tab: "fda", label: "FDA" }, { tab: "hla", label: "HLA" }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
+    const tabs = [...["clinvar", "clinpgx", "cpic", "dpwg", "fda", "hla"].map((tab) => ({ tab, label: t(`drugs.tab_name.${tab}`) })), ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
     // In the order of the tabs: the most «Fiable» results first.
     const inOrder = byReliable(tabs, (x) => rankOf(reliable, x.tab));
     return { follow, tabsFor: (g: string) => inOrder.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [drugs, follow, suffix, reliable]);
+  }, [drugs, follow, suffix, reliable, t]);
   const optionalIds = ["thousand_genomes", "gnomad_exomes", `genes_${suffix}`, "imputation_panel", "fda_pgx", "imgt_hla"];
   // Not the imputation panel: only "Analyse with imputation" uses it (crates/dna-health drugs.rs).
   const newBases = drugs
@@ -172,12 +173,12 @@ export default function DrugsPage() {
   // The database with the most «Fiable» results first, the population ones last; a tie keeps
   // this order.
   const tabsTop: [string, string, number][] = byReliable<[string, string, number]>([
-    ["clinvar", "ClinVar", findings.length],
-    ["clinpgx", "ClinPGx", pgx.length],
-    ["cpic", "CPIC", recs.length],
-    ["dpwg", "DPWG", dpwg.length],
-    ["fda", "FDA", fda.length],
-    ["hla", "HLA", hla.length],
+    ["clinvar", t("drugs.tab_name.clinvar"), findings.length],
+    ["clinpgx", t("drugs.tab_name.clinpgx"), pgx.length],
+    ["cpic", t("drugs.tab_name.cpic"), recs.length],
+    ["dpwg", t("drugs.tab_name.dpwg"), dpwg.length],
+    ["fda", t("drugs.tab_name.fda"), fda.length],
+    ["hla", t("drugs.tab_name.hla"), hla.length],
     // None while the database is not installed: the tab shows its download.
     ...GENE_TABS.map((g) => [g.tab, g.label, bases.some((b) => b.source.id === g.base && !b.current) ? 0 : genesFor(g.tab, geneList).length] as [string, string, number]),
   ], ([tab]) => goodIn(tab));
@@ -206,7 +207,7 @@ export default function DrugsPage() {
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
               <TabsList className="no-print">
                 {tabsTop.map(([tab, label, n]) => (
-                  <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab === "clinvar" ? "drugs_clinvar" : tab}`)} className={followed && !n ? "opacity-50" : undefined}>
+                  <TabsTrigger key={tab} value={tab} tip={tabTipOf(t, tab, t(`tip.tab.${tab === "clinvar" ? "drugs_clinvar" : tab}`))} className={followed && !n ? "opacity-50" : undefined}>
                     <Hl on={!!followed && n > 0}>{label}</Hl>
                     <Count n={n} />
                   </TabsTrigger>
@@ -458,7 +459,7 @@ function DrugsPrint({ drugs, geneTabs, good }: { drugs: DrugsReport; geneTabs: {
   // Each database with its tab, in the written order of the tabs.
   const sections: [string, React.ReactNode][] = [
       ["clinvar", printSection(
-        "ClinVar",
+        tabTitle(t, "clinvar", t("drugs.tab_name.clinvar")),
         t("drugs.clinvar_intro"),
         RELIABILITY_LEVELS.map((r) => {
           const list = drugs.findings.filter((f) => f.reliability === r);
@@ -474,7 +475,7 @@ function DrugsPrint({ drugs, geneTabs, good }: { drugs: DrugsReport; geneTabs: {
         }),
       )],
       ["clinpgx", printSection(
-        "ClinPGx",
+        tabTitle(t, "clinpgx", t("drugs.tab_name.clinpgx")),
         t("drugs.clinpgx_intro"),
         !drugs.clinpgx.installed ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
@@ -502,7 +503,7 @@ function DrugsPrint({ drugs, geneTabs, good }: { drugs: DrugsReport; geneTabs: {
         ),
       )],
       ["cpic", printSection(
-        "CPIC",
+        tabTitle(t, "cpic", t("drugs.tab_name.cpic")),
         t("drugs.cpic_intro"),
         !drugs.cpic_installed ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
@@ -511,7 +512,7 @@ function DrugsPrint({ drugs, geneTabs, good }: { drugs: DrugsReport; geneTabs: {
         ),
       )],
       ["dpwg", printSection(
-        "DPWG",
+        tabTitle(t, "dpwg", t("drugs.tab_name.dpwg")),
         t("drugs.dpwg_intro"),
         !drugs.dpwg.installed ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
@@ -534,7 +535,7 @@ function DrugsPrint({ drugs, geneTabs, good }: { drugs: DrugsReport; geneTabs: {
         return [tab, (
           <React.Fragment key={tab}>
             {printSection(
-              label,
+              tabTitle(t, tab, label),
               t(`base_tab.${tab}`),
               !used ? (
                 <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>

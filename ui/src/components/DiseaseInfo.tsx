@@ -12,6 +12,7 @@ import { HPO_SIGNS_SHOWN, byFrequency, hpoNamed, recessiveCarrier, sameDisease, 
 import { useApp } from "@/state";
 import { Badge, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
+import { tabTitle } from "@/lib/tabTip";
 import { AlsoIn, ConditionLabel, LinkButton, ReliabilityBadge, ResultCard, conditionLabel, levelKey, type LevelKey } from "@/components/ResultCard";
 import { PrintRows, printSection, printSub } from "@/components/PrintRows";
 import { Count, Hl, PagedList, useLevelTab, usePrinting } from "@/components/Section";
@@ -491,7 +492,7 @@ export function DiseaseInfoPrint({
   return (
     <>
       {only !== "hpo" && printSection(
-        "MedlinePlus Genetics",
+        tabTitle(t, "medlineplus", t("health.tab_name.medlineplus")),
         t("base_tab.medlineplus"),
         !med ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
@@ -523,7 +524,7 @@ export function DiseaseInfoPrint({
         ),
       )}
       {only !== "medlineplus" && printSection(
-        "Human Phenotype Ontology (HPO)",
+        tabTitle(t, "hpo", t("health.tab_name.hpo")),
         t("base_tab.hpo"),
         !hpo ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>

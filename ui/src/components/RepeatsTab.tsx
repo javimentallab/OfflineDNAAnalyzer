@@ -12,6 +12,7 @@ import { formatNumber } from "@/lib/utils";
 import { Badge, Button, Progress, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { printSection, printSub } from "@/components/PrintRows";
+import { tabTitle } from "@/lib/tabTip";
 import { Count, Hl, PagedList } from "@/components/Section";
 import { RANGE_ORDER, refLabel, refUrl, strchiveUrl, useRepeats, type RepeatAllele, type RepeatResult, type RepeatsReport } from "@/lib/repeats";
 import { Paragraphs, ShortNote } from "@/components/ShortNote";
@@ -289,7 +290,7 @@ export function RepeatsPrint({
   const r = useRepeats(opened?.path ?? null);
   const items = repeatsShown(r.report, r.shown, null, "");
   return printSection(
-    t("repeats.tab"),
+    tabTitle(t, "repeats", t("health.tab_name.repeats")),
     t("base_tab.repeats"),
     !r.report ? (
       <p className="text-sm text-muted-foreground">{t("repeats.print_not_run")}</p>

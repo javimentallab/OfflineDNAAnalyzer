@@ -298,7 +298,23 @@
     "mode_imputed_other": "Analysis with imputation: {{n}} positions deduced, marked “deduced”; where the database gives a level, they go down to “Unreliable”.",
     "deduced": "Deduced",
     "acmg_only": "Only ACMG SF genes",
-    "acmg_only_help": "Only the genes of the ACMG SF v3.3 list in your results, in every tab. In its recessive genes only two copies count: a carrier of one copy is left out."
+    "acmg_only_help": "Only the genes of the ACMG SF v3.3 list in your results, in every tab. In its recessive genes only two copies count: a carrier of one copy is left out.",
+    "tab_name": {
+      "clinvar": "Clinical variants",
+      "alphamissense": "Protein changes",
+      "cadd": "Predicted harm",
+      "clingen": "Gene–disease strength",
+      "gencc": "Genes and diseases",
+      "actionability": "Possible measures",
+      "orphanet": "Rare diseases",
+      "thousand_genomes": "Frequency by continent",
+      "gnomad": "Frequency by population",
+      "genes": "Gene positions",
+      "medlineplus": "What each gene does",
+      "hpo": "Symptoms",
+      "archaic": "Archaic variants",
+      "repeats": "Repeats"
+    }
   },
   "reliability": {
     "good": "Reliable",
@@ -1925,7 +1941,18 @@
     "hla_experimental_tag": "Experimental",
     "hla_experimental_title": "Experimental: HLA typing from the reads",
     "hla_experimental_body": "This typing is experimental. Compared with the reference HLA typing of the 1000 Genomes people, it got right only about 6 of every 10 alleles (two fields), and it can miss an allele that is there. That is why it always appears as unreliable. If it says you carry a risk allele (for example HLA-B*57:01) or that you do not, confirm it with a clinical HLA typing test before making any decision about a medicine. The medicine recommendations that use these alleles are unreliable too.",
-    "hla_experimental_card": "Experimental and unreliable: confirm any HLA allele with a clinical HLA typing test before making any decision about a medicine."
+    "hla_experimental_card": "Experimental and unreliable: confirm any HLA allele with a clinical HLA typing test before making any decision about a medicine.",
+    "tab_name": {
+      "clinvar": "Drug-response variants",
+      "clinpgx": "Drug studies",
+      "cpic": "International guidelines",
+      "dpwg": "Dutch guidelines",
+      "fda": "US official notices",
+      "hla": "HLA typing",
+      "thousand_genomes": "Frequency by continent",
+      "gnomad": "Frequency by population",
+      "genes": "Gene positions"
+    }
   },
   "strength": {
     "Strong": "Strong",
@@ -2210,6 +2237,10 @@
       "amr": "America (Native American)",
       "eas": "East Asia",
       "sas": "South Asia"
+    },
+    "tab_name": {
+      "pgs": "Your scores",
+      "kg": "By population"
     }
   },
   "base_role_polygenic": {
@@ -2984,6 +3015,14 @@
         "c2": "Two copies of T: higher risk of male-pattern baldness.",
         "about": "A region of chromosome 20, near PAX1 and FOXA2, weighs most in male baldness after the androgen receptor on the X chromosome. It was repeated in several large studies, but baldness depends on hundreds of variants: one alone does not predict it."
       }
+    },
+    "tab_name": {
+      "hirisplex_s": "Eyes, hair and skin",
+      "traits_table": "Single-gene traits",
+      "gwas_catalog": "Other traits",
+      "blood_groups": "Blood groups",
+      "thousand_genomes": "Frequency by continent",
+      "genes": "Gene positions"
     }
   },
   "history": {
@@ -5179,5 +5218,9 @@
       "HPE5_ZIC2": "Holoprosencephaly 5"
     }
   },
-  "tab_tip": "Database: {{base}}. {{text}}"
+  "tab_tip": "Database: {{base}}. {{text}}",
+  "tab_base": {
+    "program_table": "the program's table, with its articles",
+    "isbt": "ISBT tables"
+  }
 }

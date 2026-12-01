@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard, type VariantRow } from "@/components/ResultCard";
 import { PagedList, NeedBase, ReliabilityTabs } from "@/components/Section";
 import { ShortNote } from "@/components/ShortNote";
+import { tabTitle } from "@/lib/tabTip";
 
 
 /// HLA genes for the followed gene and the search.
@@ -130,7 +131,7 @@ export function HlaPrint({ reads, calls }: { reads: SeqPgx | undefined; calls: G
   const { t } = useTranslation();
   return (
     <section className="space-y-3 pt-4">
-      <h2 className="border-b pb-1 text-xl font-semibold">HLA</h2>
+      <h2 className="border-b pb-1 text-xl font-semibold">{tabTitle(t, "hla", t("drugs.tab_name.hla"))}</h2>
       <p className="text-sm">{t("base_tab.imgt_hla")}</p>
       {reads && <ExperimentalNotice />}
       {!reads ? (

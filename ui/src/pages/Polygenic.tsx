@@ -12,6 +12,7 @@ import { RELIABILITY_LEVELS } from "@/lib/api";
 import { formatNumber, formatPercent, numberFormat } from "@/lib/utils";
 import { byShownName } from "@/lib/popOrder";
 import { byReliable, useFirstTab } from "@/lib/tabOrder";
+import { tabTipOf, tabTitle } from "@/lib/tabTip";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
@@ -127,10 +128,10 @@ export default function PolygenicPage() {
       follow,
       tabsFor: (id: string) =>
         polygenic?.scores.some((s) => s.id === id)
-          ? (orderKey.split(",") as Tab[]).map((tab) => ({ tab, label: tab === "pgs" ? "PGS Catalog" : "1000 Genomes" }))
+          ? (orderKey.split(",") as Tab[]).map((tab) => ({ tab, label: t(`polygenic.tab_name.${tab}`) }))
           : [],
     }),
-    [polygenic, follow, orderKey],
+    [polygenic, follow, orderKey, t],
   );
   const followedScore = polygenic?.scores.find((s) => s.id === followed);
   const newBases = polygenic
@@ -166,8 +167,8 @@ export default function PolygenicPage() {
                   // Every score is in both tabs; none while the tab's database is not installed.
                   const n = bases.some((b) => b.source.id === TAB_BASE[tab] && !b.current) ? 0 : scores.length;
                   return (
-                    <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab === "kg" ? "polygenic_kg" : "pgs"}`)} className={followed && n === 0 ? "opacity-50" : undefined}>
-                      <Hl on={!!followed && n > 0}>{tab === "pgs" ? "PGS Catalog" : "1000 Genomes"}</Hl>
+                    <TabsTrigger key={tab} value={tab} tip={tabTipOf(t, tab, t(`tip.tab.${tab === "kg" ? "polygenic_kg" : "pgs"}`))} className={followed && n === 0 ? "opacity-50" : undefined}>
+                      <Hl on={!!followed && n > 0}>{t(`polygenic.tab_name.${tab}`)}</Hl>
                       <Count n={n} />
                     </TabsTrigger>
                   );
@@ -558,7 +559,7 @@ function PolygenicPrint({ r, tabs }: { r: PolygenicReport; tabs: Tab[] }) {
     <div className="print-only space-y-4">
       {tabs.map((tab) => (
         <section key={tab} className="space-y-3 pt-4">
-          <h2 className="border-b pb-1 text-xl font-semibold">{tab === "pgs" ? "PGS Catalog" : "1000 Genomes"}</h2>
+          <h2 className="border-b pb-1 text-xl font-semibold">{tabTitle(t, tab, t(`polygenic.tab_name.${tab}`))}</h2>
           <p className="text-sm">{t(`polygenic.tab.${tab}`)}</p>
           {RELIABILITY_LEVELS.map((rel) => {
             const list = r.scores.filter((s) => s.reliability === rel);

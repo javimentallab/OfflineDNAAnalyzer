@@ -13,6 +13,7 @@ import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, ReliabilityTabs, useSectionRun, BaseUsedLine, NeedBase } from "@/components/Section";
 import { printSection, printSub } from "@/components/PrintRows";
 import { family } from "@/lib/tips";
+import { tabTipOf, tabTitle } from "@/lib/tabTip";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { BLOOD_TAB, BloodCoverage, BloodPrint, BloodTab, bloodCount, bloodGenes, bloodResults } from "@/pages/BloodGroups";
 import measured from "@/assets/measured-accuracy.json";
@@ -92,8 +93,8 @@ export default function TraitsPage() {
   const blood = bloodResults(traits?.blood, followed, matches, t);
   const geneList = (traits?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && matches([g.symbol]));
   const GENE_TABS: { tab: GeneTab; base: string; label: string }[] = [
-    { tab: "thousand_genomes", base: "thousand_genomes", label: "1000 Genomes" },
-    { tab: "genes", base: `genes_${suffix}`, label: "RefSeq" },
+    { tab: "thousand_genomes", base: "thousand_genomes", label: t("traits.tab_name.thousand_genomes") },
+    { tab: "genes", base: `genes_${suffix}`, label: t("traits.tab_name.genes") },
   ];
   const count = (tab: ModelTab, rel?: Reliability): number => {
     const ok = (r: Reliability) => !rel || r === rel;
@@ -115,7 +116,7 @@ export default function TraitsPage() {
       if (tab === BLOOD_TAB) return bloodGenes(traits.blood).includes(g);
       return genesFor(tab as GeneTab, traits.genes).some((x) => x.symbol === g);
     };
-    const tabs = [...MODEL_TABS.map((x) => ({ tab: x as string, label: t(`traits.tab.${x}`) })), { tab: BLOOD_TAB, label: t("blood.tab") }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
+    const tabs = [...MODEL_TABS.map((x) => ({ tab: x as string, label: t(`traits.tab_name.${x}`) })), { tab: BLOOD_TAB, label: t(`traits.tab_name.${BLOOD_TAB}`) }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
     return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [traits, follow, suffix, lng]);
@@ -125,8 +126,8 @@ export default function TraitsPage() {
   const newBases = traits ? bases.filter((b) => b.current && optionalIds.includes(b.source.id) && !traits.bases_used.some((u) => u.id === b.source.id)) : [];
 
   const tabsTop: [string, string, number][] = [
-    ...MODEL_TABS.map((x) => [x, t(`traits.tab.${x}`), count(x)] as [string, string, number]),
-    [BLOOD_TAB, t("blood.tab"), bloodCount(blood)] as [string, string, number],
+    ...MODEL_TABS.map((x) => [x, t(`traits.tab_name.${x}`), count(x)] as [string, string, number]),
+    [BLOOD_TAB, t(`traits.tab_name.${BLOOD_TAB}`), bloodCount(blood)] as [string, string, number],
     // None while the database is not installed: the tab shows its download.
     ...GENE_TABS.map((g) => [g.tab, g.label, bases.some((b) => b.source.id === g.base && !b.current) ? 0 : genesFor(g.tab, geneList).length] as [string, string, number]),
   ];
@@ -153,7 +154,7 @@ export default function TraitsPage() {
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
               <TabsList className="no-print">
                 {tabsTop.map(([tab, label, n]) => (
-                  <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab}`)} className={followed && !n ? "opacity-50" : undefined}>
+                  <TabsTrigger key={tab} value={tab} tip={tabTipOf(t, tab, t(`tip.tab.${tab}`))} className={followed && !n ? "opacity-50" : undefined}>
                     <Hl on={!!followed && n > 0}>{label}</Hl>
                     <Count n={n} />
                   </TabsTrigger>
@@ -668,7 +669,7 @@ function TraitsPrint({ traits, geneTabs }: { traits: TraitsReport; geneTabs: { t
       {MODEL_TABS.map((tab) => (
         <React.Fragment key={tab}>
           {printSection(
-            t(`traits.tab.${tab}`),
+            tabTitle(t, tab, t(`traits.tab_name.${tab}`)),
             t(`traits.intro.${tab}`),
             tab === "gwas_catalog" && !traits.gwas.installed ? (
               <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
@@ -701,7 +702,7 @@ function TraitsPrint({ traits, geneTabs }: { traits: TraitsReport; geneTabs: { t
         return (
           <React.Fragment key={tab}>
             {printSection(
-              label,
+              tabTitle(t, tab, label),
               t(`traits.intro.${tab}`),
               !used ? (
                 <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>

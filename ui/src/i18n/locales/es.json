@@ -298,7 +298,23 @@
     "mode_imputed_other": "Análisis con imputación: {{n}} posiciones deducidas, marcadas «deducido»; donde la base da un nivel, bajan a «Poco fiable».",
     "deduced": "Deducido",
     "acmg_only": "Solo genes ACMG SF",
-    "acmg_only_help": "Solo los genes de la lista ACMG SF v3.3 de tus resultados, en todas las pestañas. En sus genes recesivos solo cuentan dos copias: quien lleva una sola copia (portador) queda fuera."
+    "acmg_only_help": "Solo los genes de la lista ACMG SF v3.3 de tus resultados, en todas las pestañas. En sus genes recesivos solo cuentan dos copias: quien lleva una sola copia (portador) queda fuera.",
+    "tab_name": {
+      "clinvar": "Variantes clínicas",
+      "alphamissense": "Cambios de proteína",
+      "cadd": "Daño previsto",
+      "clingen": "Solidez gen-enfermedad",
+      "gencc": "Genes y enfermedades",
+      "actionability": "Medidas posibles",
+      "orphanet": "Enfermedades raras",
+      "thousand_genomes": "Frecuencia por continente",
+      "gnomad": "Frecuencia por población",
+      "genes": "Posición de los genes",
+      "medlineplus": "Qué hace cada gen",
+      "hpo": "Síntomas",
+      "archaic": "Variantes arcaicas",
+      "repeats": "Repeticiones"
+    }
   },
   "reliability": {
     "good": "Fiable",
@@ -1925,7 +1941,18 @@
     "hla_experimental_tag": "Experimental",
     "hla_experimental_title": "Experimental: tipado del HLA con las lecturas",
     "hla_experimental_body": "Este tipado es experimental. Comparado con el tipado HLA de referencia de las personas de 1000 Genomes, acertó solo unos 6 de cada 10 alelos (a dos campos), y puede pasar por alto un alelo que sí está. Por eso aparece siempre como poco fiable. Si indica que llevas un alelo de riesgo (por ejemplo HLA-B*57:01) o que no lo llevas, confírmalo con una prueba clínica de tipado HLA antes de tomar ninguna decisión sobre un fármaco. Las recomendaciones de fármacos que usan estos alelos también son poco fiables.",
-    "hla_experimental_card": "Experimental y poco fiable: confirma cualquier alelo HLA con una prueba clínica de tipado HLA antes de tomar ninguna decisión sobre un fármaco."
+    "hla_experimental_card": "Experimental y poco fiable: confirma cualquier alelo HLA con una prueba clínica de tipado HLA antes de tomar ninguna decisión sobre un fármaco.",
+    "tab_name": {
+      "clinvar": "Variantes y fármacos",
+      "clinpgx": "Estudios de fármacos",
+      "cpic": "Guías internacionales",
+      "dpwg": "Guías de Países Bajos",
+      "fda": "Avisos oficiales de EE. UU.",
+      "hla": "Tipado HLA",
+      "thousand_genomes": "Frecuencia por continente",
+      "gnomad": "Frecuencia por población",
+      "genes": "Posición de los genes"
+    }
   },
   "strength": {
     "Strong": "fuerte",
@@ -2210,6 +2237,10 @@
       "amr": "América (nativa)",
       "eas": "Asia oriental",
       "sas": "Asia meridional"
+    },
+    "tab_name": {
+      "pgs": "Tus puntuaciones",
+      "kg": "Por población"
     }
   },
   "base_role_polygenic": {
@@ -2984,6 +3015,14 @@
         "c2": "Dos copias de T: más riesgo de calvicie de patrón masculino.",
         "about": "Una región del cromosoma 20, cerca de PAX1 y FOXA2, es la que más pesa en la calvicie masculina después del receptor de andrógenos del cromosoma X. Se ha repetido en varios estudios grandes, pero la calvicie depende de cientos de variantes: una sola no la predice."
       }
+    },
+    "tab_name": {
+      "hirisplex_s": "Ojos, pelo y piel",
+      "traits_table": "Rasgos de un gen",
+      "gwas_catalog": "Otros rasgos",
+      "blood_groups": "Grupos sanguíneos",
+      "thousand_genomes": "Frecuencia por continente",
+      "genes": "Posición de los genes"
     }
   },
   "history": {
@@ -5179,5 +5218,9 @@
       "HPE5_ZIC2": "Holoprosencefalia de tipo 5"
     }
   },
-  "tab_tip": "Base: {{base}}. {{text}}"
+  "tab_tip": "Base: {{base}}. {{text}}",
+  "tab_base": {
+    "program_table": "tabla del programa, con sus artículos",
+    "isbt": "tablas de la ISBT"
+  }
 }

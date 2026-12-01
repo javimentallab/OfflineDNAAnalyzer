@@ -10,6 +10,7 @@ import { useApp } from "@/state";
 import { Badge, Tip } from "@/components/ui";
 import { AlsoIn, ConditionLabel, ConditionList, LinkButton, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { printSection } from "@/components/PrintRows";
+import { tabTitle } from "@/lib/tabTip";
 import { YourVariants } from "@/components/GeneTabs";
 import { PagedList, ReliabilityTabs } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
@@ -335,7 +336,7 @@ export function GeneBasesPrint({
   return (
     <>
       {only !== "actionability" && printSection(
-        "GenCC",
+        tabTitle(t, "gencc", t("health.tab_name.gencc")),
         t("base_tab.gencc"),
         !gencc?.installed ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
@@ -346,7 +347,7 @@ export function GeneBasesPrint({
         ),
       )}
       {only !== "gencc" && printSection(
-        "ClinGen Actionability",
+        tabTitle(t, "actionability", t("health.tab_name.actionability")),
         t("base_tab.actionability"),
         !actionability?.installed ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>

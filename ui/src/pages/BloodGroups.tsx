@@ -9,6 +9,7 @@ import type { BloodRead, BloodReport, BloodResult } from "@/lib/api";
 import { Badge, Button } from "@/components/ui";
 import { AlsoIn, ReliabilityBadge, ResultCard, levelKey, levelTabs, type LevelKey } from "@/components/ResultCard";
 import { Empty, LevelTabs } from "@/components/Section";
+import { tabTitle } from "@/lib/tabTip";
 
 export const BLOOD_TAB = "blood_groups";
 
@@ -175,7 +176,7 @@ export function BloodPrint({ blood }: { blood: BloodReport | null | undefined })
   const { t } = useTranslation();
   return (
     <section className="space-y-3 pt-4">
-      <h2 className="border-b pb-1 text-xl font-semibold">{t("blood.tab")}</h2>
+      <h2 className="border-b pb-1 text-xl font-semibold">{tabTitle(t, BLOOD_TAB, t(`traits.tab_name.${BLOOD_TAB}`))}</h2>
       <p className="text-sm">{t("blood.intro")}</p>
       {!blood ? (
         <p className="text-sm text-muted-foreground">{t("blood.reanalyse")}</p>

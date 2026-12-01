@@ -7,3 +7,53 @@ import type { TFunction } from "i18next";
 export function tabTip(t: TFunction, base: string, text: string): string {
   return t("tab_tip", { base, text });
 }
+
+/// The database of each tab of Health, Drugs, Polygenic risk and Traits, by tab id (an id is the
+/// same database in every section). 🛑 Add here the database of every new tab of those sections.
+const TAB_BASES: Record<string, string> = {
+  clinvar: "ClinVar",
+  alphamissense: "AlphaMissense",
+  cadd: "CADD",
+  clingen: "ClinGen",
+  gencc: "GenCC",
+  actionability: "ClinGen Actionability",
+  orphanet: "Orphanet",
+  thousand_genomes: "1000 Genomes",
+  gnomad: "gnomAD",
+  genes: "RefSeq",
+  medlineplus: "MedlinePlus Genetics",
+  hpo: "HPO",
+  repeats: "STRchive",
+  clinpgx: "ClinPGx",
+  cpic: "CPIC",
+  dpwg: "DPWG",
+  fda: "FDA",
+  hla: "IPD-IMGT/HLA",
+  pgs: "PGS Catalog",
+  kg: "1000 Genomes",
+  hirisplex_s: "HIrisPlex-S",
+  gwas_catalog: "GWAS Catalog",
+};
+/// Tabs whose database is a table of the program: its name is a text (`tab_base.*`).
+const TAB_BASE_TEXTS: Record<string, string> = {
+  archaic: "tab_base.program_table",
+  traits_table: "tab_base.program_table",
+  blood_groups: "tab_base.isbt",
+};
+
+/** The database of a tab; "" when it has none listed. */
+export function tabBase(t: TFunction, tab: string): string {
+  return TAB_BASE_TEXTS[tab] ? t(TAB_BASE_TEXTS[tab]) : (TAB_BASES[tab] ?? "");
+}
+
+/** The tooltip of a tab by its id: «Base: X. text», or the text alone if it has no database listed. */
+export function tabTipOf(t: TFunction, tab: string, text: string): string {
+  const base = tabBase(t, tab);
+  return base ? tabTip(t, base, text) : text;
+}
+
+/** A tab's title in the printed report, where there is no tooltip: «Variantes clínicas (ClinVar)». */
+export function tabTitle(t: TFunction, tab: string, name: string): string {
+  const base = tabBase(t, tab);
+  return base ? `${name} (${base})` : name;
+}
