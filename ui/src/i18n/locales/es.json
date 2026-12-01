@@ -4800,7 +4800,7 @@
   },
   "changes": {
     "version": "{{before}} → {{after}}",
-    "updated_bases": "Actualizadas desde el último análisis: {{list}}. Pulsa «Analizar» para ver qué cambia para ti."
+    "updated_bases": "Actualizadas desde el último análisis: {{list}}. Pulsa «Analizar» para usarlas en tus resultados."
   },
   "analyse_all": {
     "title": "Analizar todo",

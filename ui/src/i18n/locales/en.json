@@ -4800,7 +4800,7 @@
   },
   "changes": {
     "version": "{{before}} → {{after}}",
-    "updated_bases": "Updated since the last analysis: {{list}}. Press «Analyse» to see what changes for you."
+    "updated_bases": "Updated since the last analysis: {{list}}. Press «Analyse» to use them in your results."
   },
   "analyse_all": {
     "title": "Analyse everything",
