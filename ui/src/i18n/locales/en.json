@@ -4596,6 +4596,7 @@
     "matches": "(in your results: {{name}})",
     "gene_condition": "Condition of the gene, not named in your results",
     "inheritance": "Inheritance (MedlinePlus)",
+    "carrier": "You carry one copy: in this disease, which is recessive, that makes you a carrier, usually without symptoms. What is described here is what people with both copies have.",
     "inh_autosomal_recessive": "autosomal recessive",
     "inh_autosomal_dominant": "autosomal dominant",
     "inh_autosomal_codominant": "autosomal codominant",
@@ -4618,6 +4619,9 @@
   },
   "hpo": {
     "frequency": "frequency",
+    "frequency_count": "{{n}} of {{m}} cases",
+    "frequency_percent": "{{pct}} of cases",
+    "carrier": "You carry one copy: in this disease, which is recessive, that makes you a carrier, usually without symptoms. The signs below are those of people with both copies.",
     "onset": "onset",
     "sex_male": "only in males",
     "sex_female": "only in females",

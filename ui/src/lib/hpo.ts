@@ -19,6 +19,9 @@ export interface HpoNamed {
   level: Reliability;
   source?: Reliability;
   deduced: boolean;
+  /// You carry one copy and the disease is recessive (`recessiveCarrier`): the card says that
+  /// this makes you a carrier and that its signs are those of people with both copies.
+  carrier: boolean;
 }
 
 export interface HpoNamedGene {
@@ -47,6 +50,42 @@ export function namedLevel(findings: Finding[], d: HpoDisease): Pick<HpoNamed, "
   const level = mine.map((f) => f.reliability).reduce(better);
   const source = mine.map((f) => f.source_level ?? f.reliability).reduce(better);
   return { level, source: source !== level ? source : undefined, deduced: mine.every((f) => f.imputed !== null) };
+}
+
+/// What identifies a disease name across the databases of the report: its codes (`MONDO:…`,
+/// `OMIM:…`, `Orphanet:…`) and its English name.
+function diseaseKeys(c: ConditionName): string[] {
+  const out = [...(c.ids ?? []), `name:${c.en.toLowerCase()}`];
+  if (c.orpha_code) out.push(`Orphanet:${c.orpha_code}`);
+  return out;
+}
+
+/// Two names of the same disease (same code or same English name).
+export function sameDisease(a: ConditionName, b: ConditionName): boolean {
+  const keys = new Set(diseaseKeys(a));
+  return diseaseKeys(b).some((k) => keys.has(k));
+}
+
+/// ClinGen curations of a gene and a disease that count for its inheritance: from Moderate up.
+const CLINGEN_VALID = new Set(["Definitive", "Strong", "Moderate"]);
+
+/// You carry one copy of a disease variant of this gene and the disease is recessive, so that
+/// copy makes you a carrier. Your copies: the reading of your ClinVar results that name the
+/// disease (`carrier`: one copy, gene with recessive inheritance and no second variant of
+/// yours in it; any other reading, nothing). The disease: whatever ClinGen (curations from
+/// Moderate up) and MedlinePlus say of its inheritance must be autosomal recessive, and at
+/// least one of them must say it; otherwise it is not known well enough and nothing is said.
+/// It never changes a level.
+export function recessiveCarrier(health: HealthReport, symbol: string, named: (c: ConditionName) => boolean): boolean {
+  const mine = (health.findings ?? []).filter((f) => f.genes.includes(symbol) && f.interpretation !== "informational" && f.conditions.some(named));
+  if (mine.length === 0 || mine.some((f) => f.interpretation !== "carrier")) return false;
+  const names = mine.flatMap((f) => f.conditions.filter(named));
+  const same = (c: ConditionName | null | undefined) => !!c && names.some((n) => sameDisease(n, c));
+  const modes: boolean[] = [];
+  for (const f of mine) for (const v of f.gene_validity ?? []) if (CLINGEN_VALID.has(v.classification) && same(v.disease)) modes.push(v.moi === "AR");
+  for (const g of health.medlineplus ?? [])
+    if (g.symbol === symbol) for (const c of g.conditions) if (same(c.matches)) for (const h of c.inheritance) modes.push(h === "Autosomal recessive");
+  return modes.length > 0 && modes.every(Boolean);
 }
 
 const EVIDENCE: Record<string, number> = { PCS: 2, TAS: 1 };
@@ -87,7 +126,7 @@ export function hpoNamed(health: HealthReport): { genes: HpoNamedGene[]; hidden:
       }
       const key = `${lv.level}\t${name}`;
       const same = byName.get(key);
-      if (!same) byName.set(key, { ids: [d.id], name: d.name, annotations: d.annotations, ...lv });
+      if (!same) byName.set(key, { ids: [d.id], name: d.name, annotations: d.annotations, ...lv, carrier: false });
       else {
         same.ids.push(d.id);
         same.annotations = mergeSigns(same.annotations, d.annotations);
@@ -96,6 +135,10 @@ export function hpoNamed(health: HealthReport): { genes: HpoNamedGene[]; hidden:
       }
     }
     const diseases = [...byName.values()];
+    for (const d of diseases) {
+      const name = d.name.en.toLowerCase();
+      d.carrier = recessiveCarrier(health, g.symbol, (c) => c.en.toLowerCase() === name || codes(c).some((x) => d.ids.includes(x)));
+    }
     const shown = new Set(diseases.map((d) => d.name.en.toLowerCase()));
     hidden += [...left].filter((n) => !shown.has(n)).length + g.more;
     if (diseases.length > 0) genes.push({ symbol: g.symbol, diseases });

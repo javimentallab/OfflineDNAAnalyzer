@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Finding, HealthReport, HpoAnnotation, HpoDisease, Reliability } from "./api";
-import { byFrequency, frequencyOf, hpoNamed } from "./hpo";
+import { byFrequency, frequencyOf, hpoNamed, recessiveCarrier } from "./hpo";
 
 const name = (en: string, ids: string[] = []) => ({ en, local: null, origin: null, orpha_code: null, ids });
 
@@ -79,5 +79,40 @@ describe("byFrequency", () => {
   it("puts the most frequent first, those without frequency after in their order, and the absent last", () => {
     const list = [sign("a"), sign("b", "HP:0040283"), sign("c", null, true), sign("d"), sign("e", "HP:0040280"), sign("f", "HP:0040285"), sign("g", "1/2")];
     expect(byFrequency(list).map((a) => a.term)).toEqual(["e", "g", "b", "a", "d", "c", "f"]);
+  });
+});
+
+describe("recessiveCarrier", () => {
+  const map = name("Familial adenomatous polyposis 2", ["MONDO:0012041", "OMIM:608456"]);
+  const breast = name("Familial cancer of breast", ["MONDO:0016419"]);
+  const validity = (disease: ReturnType<typeof name>, moi: string, classification: string) => ({ gene: "MUTYH", disease, moi, classification, report: "" });
+  const carrier = (extra: Partial<Finding> = {}) =>
+    ({
+      ...finding("MUTYH", map, "good"),
+      conditions: [map, breast],
+      interpretation: "carrier",
+      gene_validity: [validity(map, "AR", "Definitive"), validity(breast, "AR", "Disputed"), validity(breast, "AD", "Refuted")],
+      ...extra,
+    }) as Finding;
+  const medline = (inheritance: string[], matches = map) => [{ symbol: "MUTYH", summary: null, reliability: "good", conditions: [{ inheritance, matches, reliability: "good", summary: {} }] }];
+  const r = (f: Finding[], med: unknown = null) => ({ ...report(f, []), medlineplus: med }) as HealthReport;
+  const isMap = (c: { en: string }) => c.en === map.en;
+  const isBreast = (c: { en: string }) => c.en === breast.en;
+
+  it("says it for a recessive disease (ClinGen and MedlinePlus agree) and one copy", () => {
+    expect(recessiveCarrier(r([carrier()], medline(["Autosomal recessive"])), "MUTYH", isMap)).toBe(true);
+    expect(recessiveCarrier(r([carrier()]), "MUTYH", isMap)).toBe(true);
+  });
+
+  it("says nothing when the inheritance of the disease is not known or not only recessive", () => {
+    // Only disputed or refuted curations, and no MedlinePlus: not known.
+    expect(recessiveCarrier(r([carrier()]), "MUTYH", isBreast)).toBe(false);
+    expect(recessiveCarrier(r([carrier()], medline(["Autosomal dominant", "Pattern unknown"], breast)), "MUTYH", isBreast)).toBe(false);
+    expect(recessiveCarrier(r([carrier()], medline(["Autosomal recessive", "Autosomal dominant"])), "MUTYH", isMap)).toBe(false);
+  });
+
+  it("says nothing with two copies, two variants or a dominant reading", () => {
+    for (const interpretation of ["both_copies", "possible_compound_heterozygous", "at_risk"] as const)
+      expect(recessiveCarrier(r([carrier({ interpretation })]), "MUTYH", isMap)).toBe(false);
   });
 });

@@ -4596,6 +4596,7 @@
     "matches": "(en tus resultados: {{name}})",
     "gene_condition": "Enfermedad del gen, no nombrada en tus resultados",
     "inheritance": "Herencia (MedlinePlus)",
+    "carrier": "Llevas una copia: en esta enfermedad, que es recesiva, eso te hace portador, normalmente sin síntomas. Lo que se describe aquí es lo que tiene quien lleva las dos copias.",
     "inh_autosomal_recessive": "autosómica recesiva",
     "inh_autosomal_dominant": "autosómica dominante",
     "inh_autosomal_codominant": "autosómica codominante",
@@ -4618,6 +4619,9 @@
   },
   "hpo": {
     "frequency": "frecuencia",
+    "frequency_count": "{{n}} de {{m}} casos",
+    "frequency_percent": "{{pct}} de los casos",
+    "carrier": "Llevas una copia: en esta enfermedad, que es recesiva, eso te hace portador, normalmente sin síntomas. Los signos de abajo son los de quien tiene las dos copias.",
     "onset": "inicio",
     "sex_male": "solo en varones",
     "sex_female": "solo en mujeres",

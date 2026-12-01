@@ -4,9 +4,11 @@
 // reliability level.
 import * as React from "react";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
+import { formatNumber, formatPercent } from "@/lib/utils";
 import type { HealthReport, HpoAnnotation, HpoReport, MedlineCondition, MedlineGene, MedlineText, Reliability } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
-import { HPO_SIGNS_SHOWN, byFrequency, hpoNamed, type HpoNamed, type HpoNamedGene } from "@/lib/hpo";
+import { HPO_SIGNS_SHOWN, byFrequency, hpoNamed, recessiveCarrier, sameDisease, type HpoNamed, type HpoNamedGene } from "@/lib/hpo";
 import { useApp } from "@/state";
 import { Badge, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
@@ -44,7 +46,7 @@ export function hpoAt(list: HpoNamedGene[], r: Reliability): HpoEntry[] {
   const out: HpoEntry[] = [];
   const bySignature = new Map<string, HpoEntry>();
   for (const g of list) {
-    const at = g.diseases.filter((d) => d.level === r).map((d) => ({ ids: d.ids, terms: d.annotations.map((a) => a.term) }));
+    const at = g.diseases.filter((d) => d.level === r).map((d) => ({ ids: d.ids, terms: d.annotations.map((a) => a.term), carrier: d.carrier }));
     if (at.length === 0) continue;
     const signature = JSON.stringify(at);
     const same = bySignature.get(signature);
@@ -101,7 +103,7 @@ function Reviewed({ s }: { s: MedlineText }) {
   );
 }
 
-function ConditionBlock({ c }: { c: MedlineCondition }) {
+function ConditionBlock({ c, carrier }: { c: MedlineCondition; carrier: boolean }) {
   const { t } = useTranslation();
   return (
     <div className="space-y-1 border-l-2 pl-3">
@@ -122,13 +124,14 @@ function ConditionBlock({ c }: { c: MedlineCondition }) {
           <span className="text-muted-foreground">{t("medlineplus.inheritance")}:</span> {c.inheritance.map((h) => inheritanceText(h, t)).join(", ")}
         </p>
       )}
+      {carrier && <p className="text-sm">{t("medlineplus.carrier")}</p>}
       <Paragraphs text={c.summary.text} />
       <Reviewed s={c.summary} />
     </div>
   );
 }
 
-export function MedlineCard({ g, level }: { g: MedlineGene; level: LevelKey }) {
+export function MedlineCard({ g, level, health }: { g: MedlineGene; level: LevelKey; health: HealthReport }) {
   const { t } = useTranslation();
   // Only what MedlinePlus says.
   const conditions = g.conditions.filter((c) => levelKey(c.reliability) === level);
@@ -160,7 +163,7 @@ export function MedlineCard({ g, level }: { g: MedlineGene; level: LevelKey }) {
             </div>
           )}
           {conditions.map((c) => (
-            <ConditionBlock key={c.summary.url} c={c} />
+            <ConditionBlock key={c.summary.url} c={c} carrier={!!c.matches && recessiveCarrier(health, g.symbol, (x) => sameDisease(x, c.matches!))} />
           ))}
           <p className="text-xs text-muted-foreground">{t("medlineplus.credit")}</p>
           <AlsoIn genes={[g.symbol]} current="medlineplus" />
@@ -189,13 +192,23 @@ function diseaseUrl(id: string): string {
   return `https://hpo.jax.org/browse/disease/${id}`;
 }
 
+/// A frequency HPO gives as a count or a percentage, in words like its frequency terms:
+/// «5/12» is «5 de 12 casos», «45%» is «45 % de los casos»; anything else, as HPO writes it.
+function frequencyWords(f: string, t: TFunction, lng: string): string {
+  const count = /^(\d+)\/(\d+)$/.exec(f);
+  if (count) return t("hpo.frequency_count", { n: formatNumber(Number(count[1]), lng), m: formatNumber(Number(count[2]), lng) });
+  const pct = /^(\d+(?:\.\d+)?)%$/.exec(f);
+  if (pct) return t("hpo.frequency_percent", { pct: formatPercent(Number(pct[1]) / 100, lng) });
+  return f;
+}
+
 function AnnotationLine({ a, r }: { a: HpoAnnotation; r: HpoReport }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const extra: React.ReactNode[] = [];
   if (a.frequency)
     extra.push(
       <span key="f">
-        {t("hpo.frequency")}: {a.frequency.startsWith("HP:") ? <Term id={a.frequency} r={r} /> : a.frequency}
+        {t("hpo.frequency")}: {a.frequency.startsWith("HP:") ? <Term id={a.frequency} r={r} /> : frequencyWords(a.frequency, t, i18n.language)}
       </span>,
     );
   if (a.onset)
@@ -268,6 +281,7 @@ function HpoDiseaseBlock({ d, r }: { d: HpoNamed; r: HpoReport }) {
         ))}
         <span className="print-only font-mono text-xs text-muted-foreground">{d.ids.join(" · ")}</span>
       </div>
+      {d.carrier && <p className="text-sm">{t("hpo.carrier")}</p>}
       {grouped ? (
         systems.map((s) => (
           <div key={s}>
@@ -420,7 +434,7 @@ export function MedlineTab({ health, followed, q }: { health: HealthReport; foll
           items={(r) => medlineAt(list, r)}
           followed={followed}
           intro={(r) => t(`tip.rel.medlineplus.${r}`)}
-          render={(g, r) => <MedlineCard key={g.symbol} g={g} level={r} />}
+          render={(g, r) => <MedlineCard key={g.symbol} g={g} level={r} health={health} />}
         />
       )}
     </>
@@ -498,7 +512,7 @@ export function DiseaseInfoPrint({
                     />
                   </>
                 ) : (
-                  medlineAt(med, r).map((g) => <MedlineCard key={g.symbol} g={g} level={r} />)
+                  medlineAt(med, r).map((g) => <MedlineCard key={g.symbol} g={g} level={r} health={health} />)
                 ),
               )}
             </React.Fragment>
