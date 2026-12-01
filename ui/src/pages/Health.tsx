@@ -35,8 +35,14 @@ const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
 const HEALTH_TABS = ["clinvar", "alphamissense", "cadd", "clingen", "gencc", "actionability", "orphanet", "thousand_genomes", "gnomad", "genes", "medlineplus", "hpo", "archaic", "repeats"];
 /// Population data, not yours: always last, in their written order (decided by the author, 1-dic).
 const POPULATION_TABS = ["thousand_genomes", "gnomad"];
-/// Where a tab goes: by its «Fiable» results, the population tabs after every other one.
-const rankOf = (reliable: Record<string, number>, tab: string) => (POPULATION_TABS.includes(tab) ? -1 : (reliable[tab] ?? 0));
+/// Databases of genes, not of your variants: their «Fiable» says the link between the gene and
+/// the disease is well proven, not that you have it. They go after the tabs of your variants,
+/// in their written order, whatever they count (decided by the author, 1-dic).
+const GENE_CATALOGUE_TABS = ["clingen", "gencc", "actionability", "orphanet", "genes", "medlineplus", "hpo"];
+/// Where a tab goes: first the tabs of your variants by their «Fiable» results, then the gene
+/// databases, then the population ones.
+const rankOf = (reliable: Record<string, number>, tab: string) =>
+  POPULATION_TABS.includes(tab) ? -2 : GENE_CATALOGUE_TABS.includes(tab) ? -1 : (reliable[tab] ?? 0);
 
 /// The ClinGen classes of a level (Fiable / Con dudas / Poco fiable, as GenCC).
 const clingenClasses = (r: Reliability) => CLINGEN_GROUPS.find((x) => x.rel === r)?.classes ?? [];
