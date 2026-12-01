@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { RELIABILITY_LEVELS, type ClassicResult, type Finding, type GeneInfo, type HealthArchaic, type HealthArchaicVariant, type HealthReport, type Opened, type Prediction, type Reliability } from "@/lib/api";
+import { RELIABILITY_LEVELS, type ClassicResult, type Finding, type GeneInfo, type HealthArchaic, type HealthArchaicVariant, type HealthReport, type Level, type Opened, type Prediction, type Reliability } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import {
@@ -24,12 +24,15 @@ import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_GROUPS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, ReliabilityTabs, usePrinting, useLevelTab, useSectionRun, BaseUsedLine, OptionalMissing, LevelTabs, NeedBase } from "@/components/Section";
 import { ActionabilityTab, GeneBasesPrint, GenccTab, actionGenes, genccGenes } from "@/components/HealthGeneBases";
-import { DiseaseInfoPrint, HpoCoverage, HpoTab, MedlineTab, hpoShown, medlineShown } from "@/components/DiseaseInfo";
+import { DiseaseInfoPrint, HpoCoverage, HpoTab, MedlineTab, hpoAt, hpoShown, medlineAt, medlineShown } from "@/components/DiseaseInfo";
 import { RepeatsPrint, RepeatsTab, repeatsShown } from "@/components/RepeatsTab";
 import { useRepeats } from "@/lib/repeats";
+import { byReliable, useFirstTab } from "@/lib/tabOrder";
 
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
+/// The database tabs in their written order (the order of a tie: see `byReliable`).
+const HEALTH_TABS = ["clinvar", "alphamissense", "cadd", "clingen", "gencc", "actionability", "orphanet", "thousand_genomes", "gnomad", "genes", "medlineplus", "hpo", "archaic", "repeats"];
 
 /// The ClinGen classes of a level (Fiable / Con dudas / Poco fiable, as GenCC).
 const clingenClasses = (r: Reliability) => CLINGEN_GROUPS.find((x) => x.rel === r)?.classes ?? [];
@@ -73,7 +76,6 @@ export default function HealthPage() {
   const [query, setQuery] = React.useState("");
   // A gene followed across every database tab.
   const [followed, setFollowed] = React.useState<string | null>(null);
-  const [topTab, setTopTab] = React.useState("clinvar");
   // Only the ACMG SF genes of the results (in its recessive genes, only two copies).
   const [acmgOnly, setAcmgOnly] = React.useState(false);
   // Repeat expansions: their own analysis, asked for apart and hidden until the person chooses.
@@ -148,6 +150,28 @@ export default function HealthPage() {
     const list = genesFor(tab, geneList);
     return tab === "clingen" ? RELIABILITY_LEVELS.reduce((n, r) => n + clingenAt(list, r).length, 0) : list.length;
   };
+  // What each tab shows in its «Fiable» sub-tab, on the whole analysis (not the search, the
+  // followed gene nor the ACMG switch): the tabs go by it, most first (decided by the author,
+  // 1-dic). A tab without that sub-tab (CADD, AlphaMissense, frequencies, positions…) or whose
+  // database is not installed counts 0.
+  const clingenReady = !bases.some((b) => b.source.id === "clingen_validity" && !b.current);
+  const reliable = React.useMemo((): Record<string, number> => {
+    if (!health) return {};
+    const good = (r: Level) => r === "good";
+    return {
+      // Its «Fiable» sub-tab: the ClinVar results; the classics have a sub-tab of their own.
+      clinvar: health.findings.filter((f) => good(f.reliability)).length,
+      clingen: clingenReady ? clingenAt(genesFor("clingen", health.genes), "good").length : 0,
+      gencc: health.gencc?.installed ? health.gencc.genes.filter((g) => g.diseases.some((d) => good(d.reliability))).length : 0,
+      actionability: health.actionability?.installed ? health.actionability.genes.filter((g) => g.items.some((x) => good(x.reliability))).length : 0,
+      medlineplus: health.medlineplus ? medlineAt(health.medlineplus, "good").length : 0,
+      hpo: health.hpo ? hpoAt(hpoShown(health, null, ""), "good").length : 0,
+      archaic: health.archaic && !health.archaic.missing_base ? archaicShown(health, null, "").filter((v) => good(v.reliability)).length : 0,
+      repeats: repeatsShown(repeats.report, repeats.shown, null, "").filter((x) => good(x.reliability)).length,
+    };
+  }, [health, clingenReady, repeats.report, repeats.shown]);
+  const goodIn = (tab: string) => reliable[tab] ?? 0;
+  const [topTab, setTopTab] = useFirstTab(byReliable(HEALTH_TABS, goodIn));
   const follow = React.useCallback((g: string, tab?: string) => {
     setFollowed(g);
     if (tab) setTopTab(tab);
@@ -184,9 +208,11 @@ export default function HealthPage() {
       { tab: "archaic", label: t("health.tab_archaic") },
       { tab: "repeats", label: t("repeats.tab") },
     ];
-    return { follow, tabsFor: (g: string) => tabs.filter((x) => has(g, x.tab)) };
+    // In the order of the tabs: the most «Fiable» results first.
+    const inOrder = byReliable(tabs, (x) => reliable[x.tab] ?? 0);
+    return { follow, tabsFor: (g: string) => inOrder.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [health, follow, lng, build, repeats.report, repeats.shown]);
+  }, [health, follow, lng, build, repeats.report, repeats.shown, reliable]);
   // Interpretation of each of your variants (it comes from ClinGen's inheritance).
   const interpretations = React.useMemo(() => {
     const m = new Map<string, { interpretation: string; zygosity: string; label: string }>();
@@ -262,7 +288,7 @@ export default function HealthPage() {
               {/* Each database tab with the cards it shows (0 when its database is not installed);
                   where a gene has items at two levels, it counts once per sub-tab, so the number
                   is the sum of its sub-tabs. */}
-              {[
+              {byReliable([
                 ["clinvar", "ClinVar", findings.length + classic.length],
                 ["alphamissense", "AlphaMissense", health.alphamissense.installed ? predictionsShown.filter((p) => p.source === "alpha_missense" && matchPrediction(p)).length : 0],
                 ["cadd", "CADD", health.cadd.installed ? predictionsShown.filter((p) => p.source === "cadd" && matchPrediction(p)).length : 0],
@@ -274,7 +300,7 @@ export default function HealthPage() {
                 ["hpo", "HPO", hpoShown(health, followed, q).length],
                 ["archaic", t("health.tab_archaic"), health.archaic && !health.archaic.missing_base ? archaicList.length : 0],
                 ["repeats", t("repeats.tab"), repeatsList.length],
-              ].map(([tab, label, n]) => (
+              ], ([tab]) => goodIn(tab as string)).map(([tab, label, n]) => (
                 <TabsTrigger key={tab} value={tab as string} tip={t(`tip.tab.${tab}`)} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
                   <Hl on={!!followed && Number(n) > 0}>{label}</Hl>
                   <Count n={Number(n)} />
@@ -414,7 +440,7 @@ export default function HealthPage() {
             </TabsContent>
           </Tabs>
           {/* The printed report: the whole analysis, database by database, whatever tab is open. */}
-          {printing && <PrintReport health={health} interpretations={interpretations} geneTabs={GENE_TABS} acmg={acmgSet} opened={opened} />}
+          {printing && <PrintReport health={health} interpretations={interpretations} geneTabs={GENE_TABS} acmg={acmgSet} opened={opened} good={goodIn} />}
           </FollowContext.Provider>
           <Fold title={t("health.coverage_title")}>
             <CardHeader>
@@ -719,20 +745,26 @@ function PrintReport({
   geneTabs,
   acmg,
   opened,
+  good,
 }: {
   opened: Opened | null;
   health: HealthReport;
   interpretations: Map<string, { interpretation: string; zygosity: string; label: string }>;
   geneTabs: { tab: GeneTab; base: string; label: string }[];
   acmg: Set<string>;
+  /** The «Fiable» results of each tab: the databases go in the order of the tabs. */
+  good: (tab: string) => number;
 }) {
   const { t } = useTranslation();
   const order = (f: Finding) => (DISEASE.includes(f.category) ? 0 : 10) + INTERPRETATION_ORDER.indexOf(f.interpretation);
   const level = (r: string) => health.findings.filter((f) => f.reliability === r).sort((a, b) => order(a) - order(b));
   const preds = (src: "alpha_missense" | "cadd") => health.predictions.filter((p) => p.source === src);
-  return (
-    <div className="print-only space-y-4">
-      {printSection(
+  const geneBases = (only: "gencc" | "actionability") => (
+    <GeneBasesPrint gencc={health.gencc} actionability={health.actionability} geneInfos={health.genes} interpretations={interpretations} acmg={acmg} only={only} />
+  );
+  // Each database with its tab, in the written order of the tabs.
+  const sections: [string, React.ReactNode][] = [
+      ["clinvar", printSection(
         "ClinVar",
         t("base_tab.clinvar"),
         <>
@@ -767,12 +799,12 @@ function PrintReport({
             health.classic.map((c) => <ClassicCard key={c.id} c={c} />),
           )}
         </>,
-      )}
-      {(["alpha_missense", "cadd"] as const).map((src) => {
+      )],
+      ...(["alpha_missense", "cadd"] as const).map((src): [string, React.ReactNode] => {
         const key = src === "cadd" ? "cadd" : "alphamissense";
         const summary = health[key];
         const items = preds(src);
-        return (
+        return [key, (
           <React.Fragment key={src}>
             {printSection(
               src === "cadd" ? "CADD" : "AlphaMissense",
@@ -800,20 +832,22 @@ function PrintReport({
               ),
             )}
           </React.Fragment>
-        );
-      })}
-      {geneTabs.slice(0, 1).map(geneSection)}
-      <GeneBasesPrint
-        gencc={health.gencc}
-        actionability={health.actionability}
-        geneInfos={health.genes}
-        interpretations={interpretations}
-        acmg={acmg}
-      />
-      {geneTabs.slice(1).map(geneSection)}
-      <DiseaseInfoPrint health={health} />
-      {printSection(t("health.tab_archaic"), t("health.archaic_intro"), <ArchaicPrint a={health.archaic} />)}
-      <RepeatsPrint opened={opened} />
+        )];
+      }),
+      ...geneTabs.slice(0, 1).map((g): [string, React.ReactNode] => [g.tab, geneSection(g)]),
+      ["gencc", geneBases("gencc")],
+      ["actionability", geneBases("actionability")],
+      ...geneTabs.slice(1).map((g): [string, React.ReactNode] => [g.tab, geneSection(g)]),
+      ["medlineplus", <DiseaseInfoPrint health={health} only="medlineplus" />],
+      ["hpo", <DiseaseInfoPrint health={health} only="hpo" />],
+      ["archaic", printSection(t("health.tab_archaic"), t("health.archaic_intro"), <ArchaicPrint a={health.archaic} />)],
+      ["repeats", <RepeatsPrint opened={opened} />],
+  ];
+  return (
+    <div className="print-only space-y-4">
+      {byReliable(sections, ([tab]) => good(tab)).map(([tab, node]) => (
+        <React.Fragment key={tab}>{node}</React.Fragment>
+      ))}
     </div>
   );
   // One database that describes genes (ClinGen, Orphanet, frequencies, positions).

@@ -11,6 +11,7 @@ import type { PgsEvaluation, PgsMetric, PgsName, PgsScore, PolygenicReport } fro
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { formatNumber, formatPercent, numberFormat } from "@/lib/utils";
 import { byShownName } from "@/lib/popOrder";
+import { byReliable, useFirstTab } from "@/lib/tabOrder";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
@@ -20,6 +21,8 @@ import { family } from "@/lib/tips";
 import { BaseCard } from "@/pages/Bases";
 
 type Tab = "pgs" | "kg";
+/// The tabs in their written order (the order of a tie: see `byReliable`).
+const TABS: Tab[] = ["pgs", "kg"];
 const TAB_BASE: Record<Tab, string> = { pgs: "pgs_catalog", kg: "imputation_panel" };
 
 /// Name in the interface language, and whether it is an automatic translation.
@@ -81,7 +84,13 @@ export default function PolygenicPage() {
   const printing = usePrinting();
   const [query, setQuery] = React.useState("");
   const [followed, setFollowed] = React.useState<string | null>(null);
-  const [topTab, setTopTab] = React.useState<Tab>("pgs");
+  // What each tab shows in its «Fiable» sub-tab, on the whole analysis (not the search nor the
+  // followed score): the tabs go by it, most first (decided by the author, 1-dic). Both show
+  // every score; 0 while the tab's database is not installed (it shows its download).
+  const reliableIn = (tab: Tab) =>
+    !polygenic || bases.some((b) => b.source.id === TAB_BASE[tab] && !b.current) ? 0 : polygenic.scores.filter((s) => s.reliability === "good").length;
+  const tabOrder = byReliable(TABS, reliableIn);
+  const [topTab, setTopTab] = useFirstTab(tabOrder);
 
   const build = opened?.summary.build;
   const liftId = build === "GRCh36" ? "liftover_grch36" : build === "GRCh38" ? "liftover_grch38" : null;
@@ -106,21 +115,20 @@ export default function PolygenicPage() {
   );
   const follow = React.useCallback((id: string, tab?: string) => {
     setFollowed(id);
-    if (tab) setTopTab(tab as Tab);
-  }, []);
-  // Every score is in both tabs: the PGS Catalog gives it, 1000 Genomes places it.
+    if (tab) setTopTab(tab);
+  }, [setTopTab]);
+  // Every score is in both tabs: the PGS Catalog gives it, 1000 Genomes places it; in the order
+  // of the tabs.
+  const orderKey = tabOrder.join();
   const followApi = React.useMemo(
     () => ({
       follow,
       tabsFor: (id: string) =>
         polygenic?.scores.some((s) => s.id === id)
-          ? [
-              { tab: "pgs", label: "PGS Catalog" },
-              { tab: "kg", label: "1000 Genomes" },
-            ]
+          ? (orderKey.split(",") as Tab[]).map((tab) => ({ tab, label: tab === "pgs" ? "PGS Catalog" : "1000 Genomes" }))
           : [],
     }),
-    [polygenic, follow],
+    [polygenic, follow, orderKey],
   );
   const followedScore = polygenic?.scores.find((s) => s.id === followed);
   const newBases = polygenic
@@ -150,9 +158,9 @@ export default function PolygenicPage() {
             onStop={() => setFollowed(null)}
           />
           <FollowContext.Provider value={followApi}>
-            <Tabs value={topTab} onValueChange={(v) => setTopTab(v as Tab)} className="no-print">
+            <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
               <TabsList className="no-print">
-                {(["pgs", "kg"] as Tab[]).map((tab) => {
+                {tabOrder.map((tab) => {
                   // Every score is in both tabs; none while the tab's database is not installed.
                   const n = bases.some((b) => b.source.id === TAB_BASE[tab] && !b.current) ? 0 : scores.length;
                   return (
@@ -163,7 +171,7 @@ export default function PolygenicPage() {
                   );
                 })}
               </TabsList>
-              {(["pgs", "kg"] as Tab[]).map((tab) => {
+              {TABS.map((tab) => {
                 const base = bases.find((b) => b.source.id === TAB_BASE[tab]);
                 return (
                   <TabsContent key={tab} value={tab} className="space-y-3">
@@ -194,7 +202,7 @@ export default function PolygenicPage() {
               })}
             </Tabs>
           </FollowContext.Provider>
-          {printing && <PolygenicPrint r={polygenic} />}
+          {printing && <PolygenicPrint r={polygenic} tabs={tabOrder} />}
 
           <Fold title={t("polygenic.coverage_title")}>
             <CardHeader>
@@ -526,10 +534,10 @@ function CoverageTable({ r }: { r: PolygenicReport }) {
   );
 }
 
-/// The whole analysis, base by base and level by level, for printing or saving as PDF.
-function PolygenicPrint({ r }: { r: PolygenicReport }) {
+/// The whole analysis, base by base and level by level, for printing or saving as PDF; the
+/// databases in the order of the tabs.
+function PolygenicPrint({ r, tabs }: { r: PolygenicReport; tabs: Tab[] }) {
   const { t } = useTranslation();
-  const tabs: Tab[] = ["pgs", "kg"];
   return (
     <div className="print-only space-y-4">
       {tabs.map((tab) => (
