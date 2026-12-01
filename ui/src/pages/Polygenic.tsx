@@ -12,14 +12,12 @@ import { RELIABILITY_LEVELS } from "@/lib/api";
 import { formatNumber, formatPercent, numberFormat } from "@/lib/utils";
 import { byShownName } from "@/lib/popOrder";
 import { useApp, type Mode } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
+import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { Count, Fold, FollowBanner, Hl, PagedList, ReliabilityTabs, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine } from "@/components/Section";
 import { PercentileChart } from "@/components/PercentileChart";
-import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { family } from "@/lib/tips";
 import { BaseCard } from "@/pages/Bases";
-import { ShortNote } from "@/components/ShortNote";
 
 type Tab = "pgs" | "kg";
 const TAB_BASE: Record<Tab, string> = { pgs: "pgs_catalog", kg: "imputation_panel" };
@@ -176,7 +174,6 @@ export default function PolygenicPage() {
                       </>
                     ) : (
                       <>
-                        {tab === "kg" && <AncestryCard r={polygenic} />}
                         <ReliabilityTabs
                           followed={!!followed}
                           count={(rel) => scores.filter((s) => s.reliability === rel).length}
@@ -494,125 +491,6 @@ const PopulationCard = React.memo(function PopulationCard({ s, r, onFollow }: { 
   );
 });
 
-/// Your ancestry proportions: the blend every percentile and reliability level use.
-function AncestryCard({ r }: { r: PolygenicReport }) {
-  const { t, i18n } = useTranslation();
-  const lng = i18n.language;
-  const a = r.ancestry;
-  const top = [...a.components].sort((x, y) => y.share - x.share)[0];
-  const name = (code: string) => t(`polygenic.component.${code.toLowerCase()}`);
-  const share = (x: number) => formatPercent(x, lng, x > 0 && x < 0.1 ? 1 : 0);
-  const build = React.useCallback(
-    (c: ChartTheme) => {
-      // Alphabetically by the names shown (the analysis gives them Europe first).
-      const comps = byShownName(a.components, lng, (x) => name(x.code));
-      type Api = { value: (i: number) => number; coord: (v: number[]) => number[]; size: (v: number[]) => number[] };
-      return {
-        grid: { left: 150, right: 120, top: 8, bottom: 24 },
-        tooltip: c.print ? undefined : { trigger: "item", confine: true, ...c.tooltip },
-        xAxis: {
-          type: "value",
-          min: 0,
-          max: 1,
-          interval: 0.25,
-          axisLabel: { color: c.muted, fontSize: 10, formatter: (v: number) => formatPercent(v, lng, 0) },
-          axisLine: { show: false },
-          axisTick: { show: false },
-          splitLine: { lineStyle: { color: c.axis } },
-        },
-        yAxis: [
-          {
-            type: "category",
-            inverse: true,
-            data: comps.map((x) => name(x.code)),
-            axisLabel: { color: c.text, fontSize: 11 },
-            axisLine: { show: false },
-            axisTick: { show: false },
-          },
-          {
-            // On the right, the share and its interval, clear of the bars.
-            type: "category",
-            inverse: true,
-            position: "right",
-            // "47 %  (43–51 %)": the lower end without its own % sign.
-            data: comps.map((x) => (x.high > 0 ? `${share(x.share)}  (${share(x.low).replace(/\s*%$/, "")}–${share(x.high)})` : share(x.share))),
-            axisLabel: { color: c.muted, fontSize: 10 },
-            axisLine: { show: false },
-            axisTick: { show: false },
-          },
-        ],
-        series: [
-          {
-            type: "bar",
-            barWidth: 14,
-            data: comps.map((x) => ({ value: x.share, itemStyle: { color: x.code === top?.code ? c.primary : alpha(c.primary, 0.55) } })),
-            tooltip: {
-              formatter: (x: { dataIndex: number }) => {
-                const p = comps[x.dataIndex];
-                return tooltipHtml(name(p.code), [
-                  [t("polygenic.chart_share"), formatPercent(p.share, lng, 1)],
-                  [t("polygenic.chart_interval"), `${formatPercent(p.low, lng, 1)} – ${formatPercent(p.high, lng, 1)}`],
-                  [t("polygenic.chart_people"), formatNumber(p.samples, lng)],
-                ]);
-              },
-            },
-          },
-          {
-            // 95 % interval: a thin line with end ticks.
-            type: "custom",
-            silent: true,
-            data: comps.map((x, i) => [i, x.low, x.high]),
-            renderItem: (_: unknown, api: Api) => {
-              const y = api.value(0);
-              const p0 = api.coord([api.value(1), y]);
-              const p1 = api.coord([api.value(2), y]);
-              const h = 5;
-              const style = { stroke: c.text, lineWidth: 1.2 };
-              return {
-                type: "group",
-                children: [
-                  { type: "line", shape: { x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1] }, style },
-                  { type: "line", shape: { x1: p0[0], y1: p0[1] - h, x2: p0[0], y2: p0[1] + h }, style },
-                  { type: "line", shape: { x1: p1[0], y1: p1[1] - h, x2: p1[0], y2: p1[1] + h }, style },
-                ],
-              };
-            },
-          },
-        ],
-      };
-    },
-    [a, top, lng, t],
-  );
-  return (
-    <Card>
-      <CardHeader className="pb-2">
-        <CardTitle className="flex flex-wrap items-center gap-2">
-          {t("polygenic.ancestry_title")}
-          {a.estimated && top && <Badge variant={a.mixed ? "default" : "secondary"}>{a.mixed ? t("polygenic.mixed_tag") : t("polygenic.mostly_tag", { pop: name(top.code) })}</Badge>}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-2 text-sm">
-        {a.estimated ? (
-          <>
-            <p>{t("polygenic.ancestry_desc", { n: formatNumber(a.sites, lng), kb: formatNumber(a.spacing / 1000, lng) })}</p>
-            <EChart build={build} height={a.components.length * 28 + 32} label={t("polygenic.chart_label")} className="max-w-2xl" />
-            <p className="text-xs text-muted-foreground">{t("polygenic.ancestry_interval", { chromosomes: a.chromosomes })}</p>
-            <p>
-              {a.mixed
-                ? t("polygenic.ancestry_mixed", { threshold: formatPercent(a.threshold, lng, 0) })
-                : t("polygenic.ancestry_single", { pop: name(top.code), pct: formatPercent(top.share, lng, 0) })}
-            </p>
-          </>
-        ) : (
-          <p>{t("polygenic.ancestry_none")}</p>
-        )}
-        <ShortNote plain short={t("polygenic.ancestry_notes_short")} more={t("note.detail")} detail={t("polygenic.ancestry_notes")} />
-        <p className="text-xs text-muted-foreground">{t("polygenic.not_ancestry")}</p>
-      </CardContent>
-    </Card>
-  );
-}
-
 function CoverageTable({ r }: { r: PolygenicReport }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
@@ -658,7 +536,6 @@ function PolygenicPrint({ r }: { r: PolygenicReport }) {
         <section key={tab} className="space-y-3 pt-4">
           <h2 className="border-b pb-1 text-xl font-semibold">{tab === "pgs" ? "PGS Catalog" : "1000 Genomes"}</h2>
           <p className="text-sm">{t(`polygenic.tab.${tab}`)}</p>
-          {tab === "kg" && <AncestryCard r={r} />}
           {RELIABILITY_LEVELS.map((rel) => {
             const list = r.scores.filter((s) => s.reliability === rel);
             return (

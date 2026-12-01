@@ -1029,12 +1029,12 @@
     "reference_population": {
       "title": "Population compared",
       "body": "Variant frequencies change between populations, so the same score has different averages in Europe, Africa or Asia. That is why your percentile is worked out against the people of 1000 Genomes with your ancestry: if you resemble Europeans, against Europeans; if you are a mixture, against a reference combined in your proportions (see “Mixed ancestry”).\n\nBesides, most scores were developed with people of European ancestry and predict less well in other populations. The bigger the part of your ancestry that was barely among the people a score was developed with, the lower its reliability: from 20 % it comes out as “Doubtful” and, from 80 %, as “Unreliable” if it was not evaluated in those populations either.",
-      "example": "The “Your ancestry according to 1000 Genomes” card in the 1000 Genomes tab."
+      "example": "The percentile sentence of each card, which says which people of 1000 Genomes you are compared with."
     },
     "admixed_ancestry": {
       "title": "Mixed ancestry",
-      "body": "Many people descend from more than one large population: an African American is, on average, about four fifths African and one fifth European; a Mexican, a mixture of Native American and European ancestry. Their genome is a mosaic of pieces from each one.\n\nThe program estimates what share of your genome resembles each of the five large populations of 1000 Genomes (Europe, Africa, America, East Asia and South Asia). It compares tens of thousands of positions of your file, spread out so as not to count twice those inherited together, with the frequencies of each population, and finds the mixture that explains them best. The interval says how sure it is.\n\nIf no population reaches 90 %, the result is labelled “Mixed”. A polygenic score is then compared with a reference combined in your proportions: half European and half South Asian, against the average of both. Assigning you to a single population would move your percentile, and judging a score developed in Europeans as if you had nothing European would undervalue it.",
-      "example": "The ancestry chart in the 1000 Genomes tab of Polygenic risk, with the “Mixed” label."
+      "body": "Many people descend from more than one large population: an African American is, on average, about four fifths African and one fifth European; a Mexican, a mixture of Native American and European ancestry. Their genome is a mosaic of pieces from each one.\n\nThe program estimates what share of your genome resembles each of the five large populations of 1000 Genomes (Europe, Africa, America, East Asia and South Asia). It compares tens of thousands of positions of your file, spread out so as not to count twice those inherited together, with the frequencies of each population, and finds the mixture that explains them best.\n\nIf no population reaches 90 %, a polygenic score is compared with a reference combined in your proportions: half European and half South Asian, against the average of both. Assigning you to a single population would move your percentile, and judging a score developed in Europeans as if you had nothing European would undervalue it.",
+      "example": "In Polygenic risk, the percentile sentence: “out of every 100 people of 1000 Genomes with your mix of ancestries (…)”."
     },
     "score_agreement": {
       "title": "Agreement with the complete score",
@@ -2057,7 +2057,6 @@
     "Pediatric": "Children"
   },
   "polygenic": {
-    "ancestry_notes_short": "“America” is deduced from Latin American people of mixed ancestry, and “Africa” is only the populations sampled in Africa.",
     "subtitle": "Common diseases and traits such as heart disease, type 2 diabetes, some cancers or height depend on thousands of variants, each with a very small effect. For 32 of them, the program adds up yours and tells you where you would rank among 100 people of your ancestry in the 1000 Genomes project: a tendency, not a diagnosis.",
     "search": "Search disease or trait",
     "following": "Following “{{name}}” in every database",
@@ -2189,7 +2188,6 @@
       "deduced": "Deduced",
       "share": "Your share"
     },
-    "not_ancestry": "It is an estimate at the scale of continents, only to choose whom to compare you with; it does not tell regions or countries apart.",
     "coverage_title": "What your file can say",
     "coverage_intro": "How much of each score your file reads. A percentile in the middle does not mean you are free of risk: most of the risk of these diseases is not genetic, and the scores capture only part of the genetic one.",
     "calibration_note": "Most scores were developed with people of European ancestry; in other populations they predict less well. That is why each percentile uses a reference with your ancestry proportions and why the part of you missing from the people a score was developed with lowers its reliability.",
@@ -2204,19 +2202,6 @@
     "curve_of": "Curve shown",
     "your_mix": "Your mix",
     "kg_pops_note": "Africa: without the African Americans (ASW) and Afro-Caribbeans (ACB), who are mixed. Americas: the Latin American people of 1000 Genomes, themselves a mixture of Native American, European and African ancestry.",
-    "ancestry_title": "Your ancestry according to 1000 Genomes",
-    "mixed_tag": "Mixed",
-    "mostly_tag": "Mostly {{pop}}",
-    "ancestry_desc": "Proportions of the five large populations of 1000 Genomes that best explain your genotypes, worked out with {{n}} positions of your file at least {{kb}} kb apart (so that neighbours inherited together are not counted twice).",
-    "ancestry_interval": "The thin bars are the 95 % interval: the calculation is repeated {{chromosomes}} times, each time without one chromosome, and how much it moves gives the uncertainty.",
-    "ancestry_mixed": "None reaches {{threshold}}: your file is a mixture. Every percentile is worked out against a reference combined in your same proportions, not against a single population.",
-    "ancestry_single": "With {{pop}} at {{pct}}, the reference combined in your proportions is almost that of {{pop}}.",
-    "ancestry_none": "Your file has no positions to compare: Europe is used, the population most scores were developed in.",
-    "ancestry_notes": "“America” is Native American ancestry: 1000 Genomes has no unmixed Native Americans, so its frequencies are deduced from its 347 Latin American people, who are a mixture of Native American, European and African ancestry. “Africa” is the five populations sampled in Africa; the African Americans (ASW) and Afro-Caribbeans (ACB), who are mixed, are not used as a reference.",
-    "chart_share": "Share",
-    "chart_interval": "95 % interval",
-    "chart_people": "Reference people",
-    "chart_label": "Ancestry proportions",
     "component": {
       "eur": "Europe",
       "afr": "Africa",
