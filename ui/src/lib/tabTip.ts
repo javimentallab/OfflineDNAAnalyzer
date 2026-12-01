@@ -23,6 +23,7 @@ const TAB_BASES: Record<string, string> = {
   genes: "RefSeq",
   medlineplus: "MedlinePlus Genetics",
   hpo: "HPO",
+  organ_activity: "GTEx",
   repeats: "STRchive",
   clinpgx: "ClinPGx",
   cpic: "CPIC",

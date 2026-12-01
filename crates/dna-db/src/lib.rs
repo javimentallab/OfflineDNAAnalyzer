@@ -35,6 +35,8 @@ pub mod medlineplus;
 pub mod kg_haplo;
 pub mod ebc;
 pub mod imgt_hla;
+pub mod gtex;
+mod parquet;
 #[cfg(test)]
 mod testserver;
 

@@ -229,7 +229,8 @@
     "hpo_translation": "La traducción oficial a tu idioma de los nombres de los signos y síntomas de la HPO. Solo se usan los nombres marcados como oficiales; los que aún no están traducidos se quedan en inglés. Pequeña (de 1 a 7 MB según el idioma).",
     "fda_pgx": "La tabla de la FDA, la agencia del medicamento de Estados Unidos, con las asociaciones entre genes y medicamentos que recogen las fichas técnicas: para cada fármaco y gen, el grupo de personas afectado (metabolizadores lentos, portadores de un alelo…) y lo que supone para ellas. Es una sola página web de unos 80 kB; el programa lee sus tres secciones.",
     "estonian_biocentre": "Los conjuntos de datos de pueblos actuales que publica el Estonian Biocentre (Universidad de Tartu), uno por artículo: unas 2100 personas de unas 200 poblaciones, genotipadas con chips de Illumina y dadas en GRCh37 (formato PLINK). Muchas son de pueblos que la AADR Human Origins no tiene o tiene pocos: Portugal, Alemania, Suecia, Eslovaquia, Eslovenia, los Balcanes, Grecia por regiones, los pueblos de Rusia, el Cáucaso, Asia central, Afganistán, la India, el Sudeste Asiático y Groenlandia. Son 22 conjuntos (unos 790 MB de descarga desde un servidor lento: cuenta con hasta una hora); el programa se queda con las personas que puede identificar y con las posiciones que leen casi todas, y ocupa unos 150 MB.",
-    "imgt_hla": "Las secuencias de todos los alelos con nombre de los genes HLA. El programa se queda con los exones que distinguen unos alelos de otros (el 2 y el 3 de HLA-A, -B y -C; el 2 de HLA-DRB1, -DQA1 y -DQB1) para poder tipar tu HLA con las lecturas de un genoma completo. Es un alineamiento por gen, unos 80 MB en total, y solo se lee en este ordenador."
+    "imgt_hla": "Las secuencias de todos los alelos con nombre de los genes HLA. El programa se queda con los exones que distinguen unos alelos de otros (el 2 y el 3 de HLA-A, -B y -C; el 2 de HLA-DRB1, -DQA1 y -DQB1) para poder tipar tu HLA con las lecturas de un genoma completo. Es un alineamiento por gen, unos 80 MB en total, y solo se lee en este ordenador.",
+    "gtex_eqtl": "Qué variantes hacen que un gen trabaje más o menos en cada uno de 50 órganos y tejidos, medido en casi mil donantes. El programa guarda la variante principal de cada conjunto del mapeo fino (SuSiE), con cuánto cambia la actividad del gen. Unos 184 MB de descarga y 9 MB una vez procesada."
   },
   "settings": {
     "check_manual": "Las versiones nuevas solo se buscan cuando pulsas «Buscar versiones nuevas» en Bases de datos, y solo se descargan cuando tú lo pides.",
@@ -313,7 +314,8 @@
       "medlineplus": "Qué hace cada gen",
       "hpo": "Síntomas",
       "archaic": "Variantes arcaicas",
-      "repeats": "Repeticiones"
+      "repeats": "Repeticiones",
+      "organ_activity": "Actividad por órgano"
     }
   },
   "reliability": {
@@ -645,7 +647,8 @@
     "blood_groups": "Tabla de grupos sanguíneos",
     "hirisplex_s": "HIrisPlex-S",
     "traits_table": "Tabla de rasgos de un gen",
-    "imgt_hla": "IPD-IMGT/HLA"
+    "imgt_hla": "IPD-IMGT/HLA",
+    "gtex_eqtl": "GTEx, mapeo fino de eQTL (v11)"
   },
   "base_publisher": {
     "clinvar": "NCBI, Biblioteca Nacional de Medicina de EE. UU.",
@@ -682,7 +685,8 @@
     "hpo_translation": "Consorcio de la Human Phenotype Ontology (Monarch Initiative)",
     "fda_pgx": "Administración de Alimentos y Medicamentos de Estados Unidos (FDA)",
     "estonian_biocentre": "Estonian Biocentre e Instituto de Genómica de la Universidad de Tartu",
-    "imgt_hla": "Anthony Nolan Research Institute (IPD-IMGT/HLA Database)"
+    "imgt_hla": "Anthony Nolan Research Institute (IPD-IMGT/HLA Database)",
+    "gtex_eqtl": "Consorcio GTEx (Broad Institute), GTEx Portal"
   },
   "base_licence": {
     "clinvar": "dominio público",
@@ -719,7 +723,8 @@
     "hpo_translation": "Licencia de la HPO: uso libre citando la HPO y su versión, sin alterar los datos",
     "fda_pgx": "Dominio público (obra del Gobierno de Estados Unidos)",
     "estonian_biocentre": "Libre para la investigación académica, citando los artículos originales (sin licencia explícita)",
-    "imgt_hla": "Creative Commons Reconocimiento-SinObraDerivada (CC BY-ND), citando la base IPD-IMGT/HLA"
+    "imgt_hla": "Creative Commons Reconocimiento-SinObraDerivada (CC BY-ND), citando la base IPD-IMGT/HLA",
+    "gtex_eqtl": "Licencia de datos del GTEx Portal: uso libre citando el GTEx Portal, sin dar a entender que respalda el programa"
   },
   "base_role": {
     "clingen_validity": "cómo se hereda cada gen y qué solidez tiene su relación con cada enfermedad (aparece en cada resultado).",
@@ -757,7 +762,8 @@
     "hpo_translation": "nombres oficiales en tu idioma de los signos y síntomas de la HPO.",
     "fda_pgx": "las asociaciones entre genes y fármacos de la FDA en cuyo grupo estás.",
     "estonian_biocentre": "añade sus pueblos a la referencia por países (junto con la AADR Human Origins si está instalada) para tu mezcla por países y las poblaciones más parecidas (pestaña Estonian Biocentre).",
-    "imgt_hla": "los alelos HLA que lleva tu genoma, a partir de sus lecturas."
+    "imgt_hla": "los alelos HLA que lleva tu genoma, a partir de sus lecturas.",
+    "gtex_eqtl": "qué variantes tuyas hacen que un gen trabaje más o menos en cada órgano (pestaña propia)."
   },
   "clingen": {
     "Definitive": "pruebas definitivas",
@@ -803,7 +809,8 @@
     "hpo_translation": "Salud (nombres de los signos y síntomas de la HPO en tu idioma).",
     "fda_pgx": "Fármacos (pestaña FDA).",
     "estonian_biocentre": "Ascendencia actual (tu mezcla por países y regiones en el mapa con más pueblos, y las poblaciones más parecidas; pestaña Estonian Biocentre).",
-    "imgt_hla": "Fármacos (pestaña HLA)."
+    "imgt_hla": "Fármacos (pestaña HLA).",
+    "gtex_eqtl": "Salud (pestaña «Actividad por órgano»)."
   },
   "base_about": {
     "clinvar": "ClinVar reúne información sobre la variación genética humana y su relación con la salud.",
@@ -840,7 +847,8 @@
     "hpo_translation": "El Consorcio de la HPO coordina la traducción de la ontología a otros idiomas, para que los médicos puedan usarla en el suyo.",
     "fda_pgx": "«Para las asociaciones farmacogenéticas de esta tabla, la FDA ha evaluado y considera que hay pruebas científicas suficientes para pensar que los subgrupos de pacientes con ciertas variantes genéticas, o con fenotipos deducidos de ellas […], probablemente metabolizan el fármaco de otra manera y, en ciertos casos, tienen efectos terapéuticos distintos, incluidas diferencias en el riesgo de efectos adversos.» (FDA, Table of Pharmacogenetic Associations; traducción del programa)",
     "estonian_biocentre": "«Para la investigación académica, aquí están los datos de secuencias y genotipos de ADN humano de artículos recientes. […] Los datos de SNP se han obtenido con distintos chips de genotipado de Illumina desde 2008» (página de datos públicos del Estonian Biocentre, evolbio.ut.ee, que pide citar los artículos).",
-    "imgt_hla": "«La base IPD-IMGT/HLA es una base especializada en secuencias del complejo mayor de histocompatibilidad humano (MHC) e incluye las secuencias oficiales para el Comité de Nomenclatura de la OMS para los Factores del Sistema HLA.» (IPD-IMGT/HLA Database, EMBL-EBI)"
+    "imgt_hla": "«La base IPD-IMGT/HLA es una base especializada en secuencias del complejo mayor de histocompatibilidad humano (MHC) e incluye las secuencias oficiales para el Comité de Nomenclatura de la OMS para los Factores del Sistema HLA.» (IPD-IMGT/HLA Database, EMBL-EBI)",
+    "gtex_eqtl": "«El proyecto Adult Genotype-Tissue Expression (GTEx) es un recurso público completo para estudiar la expresión de los genes en cada tejido y cómo se regula. Las muestras se tomaron de 54 lugares de tejido sano de casi 1000 personas» (gtexportal.org, About Adult GTEx)."
   },
   "base_tab": {
     "clinvar": "Variantes que han clasificado laboratorios y comités de expertos, comparadas una a una con tu fichero.",
@@ -879,7 +887,8 @@
     "fda_pgx": "Las asociaciones entre un gen y un fármaco que ha evaluado la FDA a partir de las fichas técnicas: para cada una, si estás en el grupo de personas afectado según lo que tu fichero dice del gen, y lo que supone. No es una recomendación de hacerse una prueba genética ni de cambiar un tratamiento.",
     "estonian_biocentre": "Tu mezcla por países y regiones con los pueblos del Estonian Biocentre añadidos, y las poblaciones más parecidas.",
     "repeats": "Repeticiones cortas en tándem (STR) que, cuando se alargan por encima de cierto número de copias, se asocian a enfermedades. Solo con un genoma completo (BAM o CRAM). Las repeticiones y sus rangos son los de STRchive.",
-    "imgt_hla": "Los alelos HLA tipados con las lecturas de tu fichero: de cada gen, los dos alelos que mejor explican las lecturas, cuánto fiarse de ellos y qué significan para los fármacos que dependen del HLA (abacavir, carbamazepina, alopurinol…)."
+    "imgt_hla": "Los alelos HLA tipados con las lecturas de tu fichero: de cada gen, los dos alelos que mejor explican las lecturas, cuánto fiarse de ellos y qué significan para los fármacos que dependen del HLA (abacavir, carbamazepina, alopurinol…).",
+    "organ_activity": "Las variantes de tu fichero que, según GTEx, hacen que un gen trabaje más o menos en algún órgano o tejido, y cuánto. Describe la actividad del gen, no una enfermedad ni un diagnóstico."
   },
   "prediction": {
     "summary": "{{sites}} variantes tuyas comprobadas; {{flagged}} predichas como dañinas; {{discarded}} descartadas por ser lecturas imposibles del chip; se muestran {{shown}} (genes de enfermedad, no comunes).",
@@ -1263,6 +1272,11 @@
       "title": "Variante heredada de neandertales o denisovanos",
       "body": "Una versión de un gen que entró en los humanos modernos al mezclarse con neandertales o denisovanos y que hoy siguen llevando algunas personas. La mayoría no tiene un efecto visible; en unas pocas, los estudios han medido alguno, como un mayor riesgo de COVID-19 grave.",
       "example": "En Salud, pestaña «Variantes arcaicas»: «Llevas una copia de la versión arcaica», en la tarjeta de cada variante."
+    },
+    "eqtl": {
+      "title": "Actividad de un gen por órgano (eQTL)",
+      "body": "Un gen no trabaja igual en todo el cuerpo. Algunas variantes hacen que trabaje más o menos en un órgano concreto: se llaman eQTL. El proyecto GTEx lo midió en 50 órganos y tejidos de casi mil donantes.\n\nEl cambio se da para quien lleva la variante frente a quien no la lleva. Con una copia el cambio es menor que con dos. «×2» quiere decir el doble de actividad; «−50 %», la mitad.\n\nEsto describe cuánto trabaja un gen, no una enfermedad. Que un gen trabaje más o menos casi nunca tiene consecuencias por sí solo.",
+      "example": "«Músculo esquelético: −96 % (menos)»: con tus dos copias, el gen casi no trabaja en el músculo."
     }
   },
   "crash": {
@@ -1314,7 +1328,8 @@
       "blood_groups": "Tabla del programa con los grupos sanguíneos que se leen en una o dos posiciones.",
       "studies": "Tabla del programa hecha con artículos científicos sobre estas variantes.",
       "omim": "Catálogo de genes y enfermedades hereditarias de la Universidad Johns Hopkins.",
-      "decipher": "Base de pacientes con cambios genómicos raros y sus signos."
+      "decipher": "Base de pacientes con cambios genómicos raros y sus signos.",
+      "gtex_eqtl": "Variantes que cambian la actividad de los genes en 50 órganos y tejidos."
     },
     "level": {
       "good": "El grado más sólido del baremo de este apartado.",
@@ -1506,7 +1521,8 @@
       "phylotree": "Tu línea materna, rama a rama, con los marcadores a favor y en contra.",
       "yfull_ytree": "Tu línea paterna, rama a rama, con sus marcadores y las edades de YFull.",
       "ybrowse_snps": "Cada SNP del Y de tu fichero que está en YBrowse y cómo encaja en tu línea.",
-      "ancient_peoples": "Tu ADN como mezcla de pueblos de los últimos 3.000 años, de todo el mundo o de una parte del mundo a tu elección (de la Edad del Hierro a la Edad Media), calculada con qpAdm por rotación."
+      "ancient_peoples": "Tu ADN como mezcla de pueblos de los últimos 3.000 años, de todo el mundo o de una parte del mundo a tu elección (de la Edad del Hierro a la Edad Media), calculada con qpAdm por rotación.",
+      "organ_activity": "Tus variantes que hacen que un gen trabaje más o menos en algún órgano o tejido. Describe la actividad del gen, no una enfermedad."
     },
     "rel": {
       "clingen": {
@@ -5222,5 +5238,94 @@
   "tab_base": {
     "program_table": "tabla del programa, con sus artículos",
     "isbt": "tablas de la ISBT"
+  },
+  "organ": {
+    "intro": "Tus variantes que, según GTEx, hacen que un gen trabaje más o menos en algún órgano o tejido. Cada tarjeta dice en qué órganos cambia y cuánto, frente a quien no lleva la variante.",
+    "kept": "Solo se muestran los cambios grandes y seguros: genes que fabrican una proteína, variantes que GTEx señala con una probabilidad de al menos el {{pip}} y genes cuya actividad al menos se duplica o se reduce a la mitad en algún órgano.",
+    "other_genes_one": "Tus variantes cambian además {{n}} gen más, menos o con menos seguridad. No se muestra.",
+    "other_genes_other": "Tus variantes cambian además otros {{n}} genes, menos o con menos seguridad. No se muestran.",
+    "old_report": "Este análisis se guardó antes de que existiera esta pestaña. Pulsa «Analizar» para verla.",
+    "needs_gtex": "Esta pestaña necesita la base de GTEx.",
+    "needs_lift": "Tu fichero no está en GRCh37 ni en GRCh38: estas variantes se leen con la cadena de liftOver de su versión.",
+    "badge": "Actividad del gen",
+    "badge_tip": "Cuánto trabaja el gen en cada órgano. No es una enfermedad ni un diagnóstico.",
+    "headline_more_one": "Con tu variante, este gen trabaja mucho más en: {{list}}.",
+    "headline_more_other": "Con tus variantes, este gen trabaja mucho más en: {{list}}.",
+    "headline_less_one": "Con tu variante, este gen trabaja mucho menos en: {{list}}.",
+    "headline_less_other": "Con tus variantes, este gen trabaja mucho menos en: {{list}}.",
+    "headline_both_one": "Con tu variante, este gen trabaja mucho más en {{more}} y mucho menos en {{less}}.",
+    "headline_both_other": "Con tus variantes, este gen trabaja mucho más en {{more}} y mucho menos en {{less}}.",
+    "list_more_one": "{{list}} y {{count}} más",
+    "list_more_other": "{{list}} y {{count}} más",
+    "copies_one": "{{count}} copia de {{allele}}",
+    "copies_other": "{{count}} copias de {{allele}}",
+    "col_organs": "Órganos",
+    "col_organs_tip": "En cuántos órganos o tejidos GTEx ve con seguridad que esta variante cambia el gen.",
+    "col_tissue": "Órgano o tejido",
+    "col_change": "Actividad",
+    "col_change_tip": "Cuánto trabaja el gen con tus copias, frente a quien no lleva la variante. «×2» es el doble; «−50 %», la mitad.",
+    "col_pip": "Seguridad de GTEx",
+    "col_pip_tip": "Probabilidad, según GTEx, de que sea esta variante la que cambia el gen. Es un número, no una clasificación: no da nivel.",
+    "more": "más",
+    "less": "menos",
+    "all_tissues": "Ver los {{count}} órganos",
+    "not_disease": "Esto describe cuánto trabaja el gen, no una enfermedad ni un diagnóstico.",
+    "how_much": "Medido por GTEx en tejido sano de donantes adultos. En otra persona el cambio puede ser distinto.",
+    "what_gene_medline": "Qué hace este gen: lo explica MedlinePlus Genetics (en inglés).",
+    "open_medline": "Abrir en MedlinePlus",
+    "open_gtex": "Abrir en GTEx Portal",
+    "credit": "Los datos de «Actividad por órgano» se obtuvieron del GTEx Portal (versión {{version}}). GTEx no respalda este programa.",
+    "tissue": {
+      "Adipose_Subcutaneous": "Grasa bajo la piel",
+      "Adipose_Visceral_Omentum": "Grasa del abdomen (epiplón)",
+      "Adrenal_Gland": "Glándula suprarrenal",
+      "Artery_Aorta": "Arteria aorta",
+      "Artery_Coronary": "Arteria coronaria",
+      "Artery_Tibial": "Arteria de la pierna",
+      "Bladder": "Vejiga",
+      "Brain_Amygdala": "Cerebro: amígdala",
+      "Brain_Anterior_cingulate_cortex_BA24": "Cerebro: corteza cingulada anterior",
+      "Brain_Caudate_basal_ganglia": "Cerebro: núcleo caudado",
+      "Brain_Cerebellar_Hemisphere": "Cerebelo: hemisferio",
+      "Brain_Cerebellum": "Cerebelo",
+      "Brain_Cortex": "Cerebro: corteza",
+      "Brain_Frontal_Cortex_BA9": "Cerebro: corteza frontal",
+      "Brain_Hippocampus": "Cerebro: hipocampo",
+      "Brain_Hypothalamus": "Cerebro: hipotálamo",
+      "Brain_Nucleus_accumbens_basal_ganglia": "Cerebro: núcleo accumbens",
+      "Brain_Putamen_basal_ganglia": "Cerebro: putamen",
+      "Brain_Spinal_cord_cervical_c-1": "Médula espinal (cuello)",
+      "Brain_Substantia_nigra": "Cerebro: sustancia negra",
+      "Breast_Mammary_Tissue": "Mama",
+      "Cells_Cultured_fibroblasts": "Fibroblastos de piel cultivados",
+      "Cells_EBV-transformed_lymphocytes": "Linfocitos cultivados",
+      "Colon_Sigmoid": "Colon sigmoide",
+      "Colon_Transverse": "Colon transverso",
+      "Esophagus_Gastroesophageal_Junction": "Unión del esófago y el estómago",
+      "Esophagus_Mucosa": "Esófago: mucosa",
+      "Esophagus_Muscularis": "Esófago: capa muscular",
+      "Heart_Atrial_Appendage": "Corazón: aurícula",
+      "Heart_Left_Ventricle": "Corazón: ventrículo izquierdo",
+      "Kidney_Cortex": "Riñón",
+      "Liver": "Hígado",
+      "Lung": "Pulmón",
+      "Minor_Salivary_Gland": "Glándula salival",
+      "Muscle_Skeletal": "Músculo esquelético",
+      "Nerve_Tibial": "Nervio de la pierna",
+      "Ovary": "Ovario",
+      "Pancreas": "Páncreas",
+      "Pituitary": "Hipófisis",
+      "Prostate": "Próstata",
+      "Skin_Not_Sun_Exposed_Suprapubic": "Piel sin sol (bajo vientre)",
+      "Skin_Sun_Exposed_Lower_leg": "Piel al sol (pierna)",
+      "Small_Intestine_Terminal_Ileum": "Intestino delgado",
+      "Spleen": "Bazo",
+      "Stomach": "Estómago",
+      "Testis": "Testículo",
+      "Thyroid": "Tiroides",
+      "Uterus": "Útero",
+      "Vagina": "Vagina",
+      "Whole_Blood": "Sangre"
+    }
   }
 }

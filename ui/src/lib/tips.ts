@@ -17,6 +17,7 @@ const ALIAS: Record<string, string> = {
   gnomad: "gnomad_exomes",
   refseq: "genes",
   medlineplus: "medlineplus_genetics",
+  organ_activity: "gtex_eqtl",
   repeats: "strchive",
   fda: "fda_pgx",
   hla: "imgt_hla",

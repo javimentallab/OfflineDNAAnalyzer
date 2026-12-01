@@ -67,6 +67,7 @@ export const TOPICS = [
   "measured_accuracy",
   "gwas",
   "effect_size",
+  "eqtl",
   "haplogroup",
   "haplogroup_markers",
   "ancient_dna",

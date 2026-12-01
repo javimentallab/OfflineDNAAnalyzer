@@ -118,6 +118,8 @@ pub enum Importer {
     EstonianBiocentre,
     /// IPD-IMGT/HLA allele sequences: one alignment per HLA gene (`imgt_hla`).
     ImgtHla,
+    /// GTEx eQTL fine-mapping: which variants change a gene's activity in each tissue (`gtex`).
+    GtexEqtl,
 }
 
 impl Importer {
@@ -154,6 +156,7 @@ impl Importer {
             Importer::KgHaplogroups => 1,
             Importer::EstonianBiocentre => 1,
             Importer::ImgtHla => 1,
+            Importer::GtexEqtl => 1,
         }
     }
 
@@ -860,6 +863,7 @@ pub const SOURCES: &[Source] = &[
         language: None,
         parts: HPO_PARTS,
     },
+    crate::gtex::SOURCE,
     hpo_translation("hpo_es", "es", 2, hpo_babelon!("es"), hpo_commits!("es")),
     hpo_translation("hpo_pt", "pt", 1, hpo_babelon!("pt"), hpo_commits!("pt")),
     hpo_translation("hpo_fr", "fr", 7, hpo_babelon!("fr"), hpo_commits!("fr")),

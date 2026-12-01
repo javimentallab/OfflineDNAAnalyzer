@@ -19,6 +19,7 @@ pub mod names;
 pub mod disease_refs;
 pub mod disease_variants;
 pub mod medline;
+pub mod organ_activity;
 pub mod phenotypes;
 pub mod fda;
 pub mod pgx_seq;
@@ -89,6 +90,9 @@ pub struct HealthReport {
     /// Variants inherited from Neanderthals or Denisovans with a studied effect on health
     /// (tab «Archaic variants»).
     pub archaic: archaic::ArchaicSection,
+    /// GTEx: your variants that make a gene work more or less in some organ (tab «Activity by
+    /// organ»).
+    pub organ_activity: organ_activity::OrganSection,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -311,6 +315,7 @@ fn health_rest(
     ];
     let mut extras = extras.to_vec();
     extras.extend(["medlineplus_genetics".to_string(), "hpo".into(), format!("hpo_{}", lang.split('-').next().unwrap_or(lang))]);
+    extras.push(organ_activity::ID.into());
     if g.imputed_count() > 0 {
         extras.push("imputation_panel".into());
     }
@@ -362,6 +367,7 @@ fn health_rest(
         medlineplus,
         hpo,
         archaic: archaic::section(g, store, lang),
+        organ_activity: organ_activity::section(g, store),
     })
 }
 
