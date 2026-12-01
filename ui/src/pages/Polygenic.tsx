@@ -86,7 +86,9 @@ export default function PolygenicPage() {
   const [followed, setFollowed] = React.useState<string | null>(null);
   // What each tab shows in its «Fiable» sub-tab, on the whole analysis (not the search nor the
   // followed score): the tabs go by it, most first (decided by the author, 1-dic). Both show
-  // every score; 0 while the tab's database is not installed (it shows its download).
+  // every score; 0 while the tab's database is not installed (it shows its download). The
+  // 1000 Genomes tab is not population data apart from you: it shows your scores placed among
+  // its people, so it goes in this order too.
   const reliableIn = (tab: Tab) =>
     !polygenic || bases.some((b) => b.source.id === TAB_BASE[tab] && !b.current) ? 0 : polygenic.scores.filter((s) => s.reliability === "good").length;
   const tabOrder = byReliable(TABS, reliableIn);

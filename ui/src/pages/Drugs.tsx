@@ -72,6 +72,10 @@ function readingOf(c: GeneCall, t: (k: string, o?: Record<string, unknown>) => s
 
 /// The database tabs in their written order (the order of a tie: see `byReliable`).
 const DRUGS_TABS = ["clinvar", "clinpgx", "cpic", "dpwg", "fda", "hla", "thousand_genomes", "gnomad", "genes"];
+/// Population data, not yours: always last, in their written order (decided by the author, 1-dic).
+const POPULATION_TABS = ["thousand_genomes", "gnomad"];
+/// Where a tab goes: by its «Fiable» results, the population tabs after every other one.
+const rankOf = (reliable: Record<string, number>, tab: string) => (POPULATION_TABS.includes(tab) ? -1 : (reliable[tab] ?? 0));
 
 /// The results of each tab in its «Fiable» sub-tab, on the whole analysis; 0 while its database
 /// is not installed (the tab shows its download). The gene tabs have no levels: 0.
@@ -100,7 +104,7 @@ export default function DrugsPage() {
   // followed gene): the tabs go by it, most first (decided by the author, 1-dic). A tab without
   // levels (frequencies, positions) or whose database is not installed counts 0.
   const reliable = React.useMemo(() => drugsReliable(drugs), [drugs]);
-  const goodIn = (tab: string) => reliable[tab] ?? 0;
+  const goodIn = (tab: string) => rankOf(reliable, tab);
   const [topTab, setTopTab] = useFirstTab(byReliable(DRUGS_TABS, goodIn));
 
   const build = opened?.summary.build;
@@ -147,7 +151,7 @@ export default function DrugsPage() {
     };
     const tabs = [{ tab: "clinvar", label: "ClinVar" }, { tab: "clinpgx", label: "ClinPGx" }, { tab: "cpic", label: "CPIC" }, { tab: "dpwg", label: "DPWG" }, { tab: "fda", label: "FDA" }, { tab: "hla", label: "HLA" }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
     // In the order of the tabs: the most «Fiable» results first.
-    const inOrder = byReliable(tabs, (x) => reliable[x.tab] ?? 0);
+    const inOrder = byReliable(tabs, (x) => rankOf(reliable, x.tab));
     return { follow, tabsFor: (g: string) => inOrder.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [drugs, follow, suffix, reliable]);
@@ -165,7 +169,8 @@ export default function DrugsPage() {
       )
     : [];
 
-  // The database with the most «Fiable» results first; a tie keeps this order.
+  // The database with the most «Fiable» results first, the population ones last; a tie keeps
+  // this order.
   const tabsTop: [string, string, number][] = byReliable<[string, string, number]>([
     ["clinvar", "ClinVar", findings.length],
     ["clinpgx", "ClinPGx", pgx.length],
@@ -446,7 +451,7 @@ function GeneReading({ c }: { c: GeneCall }) {
 }
 
 /// The whole analysis, base by base, for printing or saving as PDF.
-/// The databases go in the order of the tabs (`good`: the «Fiable» results of each tab).
+/// The databases go in the order of the tabs (`good`: where each tab goes, see `rankOf`).
 function DrugsPrint({ drugs, geneTabs, good }: { drugs: DrugsReport; geneTabs: { tab: GeneTab; base: string; label: string }[]; good: (tab: string) => number }) {
   const { t } = useTranslation();
   const recs = drugs.cpic.recommendations;

@@ -33,6 +33,10 @@ const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heter
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
 /// The database tabs in their written order (the order of a tie: see `byReliable`).
 const HEALTH_TABS = ["clinvar", "alphamissense", "cadd", "clingen", "gencc", "actionability", "orphanet", "thousand_genomes", "gnomad", "genes", "medlineplus", "hpo", "archaic", "repeats"];
+/// Population data, not yours: always last, in their written order (decided by the author, 1-dic).
+const POPULATION_TABS = ["thousand_genomes", "gnomad"];
+/// Where a tab goes: by its «Fiable» results, the population tabs after every other one.
+const rankOf = (reliable: Record<string, number>, tab: string) => (POPULATION_TABS.includes(tab) ? -1 : (reliable[tab] ?? 0));
 
 /// The ClinGen classes of a level (Fiable / Con dudas / Poco fiable, as GenCC).
 const clingenClasses = (r: Reliability) => CLINGEN_GROUPS.find((x) => x.rel === r)?.classes ?? [];
@@ -170,7 +174,7 @@ export default function HealthPage() {
       repeats: repeatsShown(repeats.report, repeats.shown, null, "").filter((x) => good(x.reliability)).length,
     };
   }, [health, clingenReady, repeats.report, repeats.shown]);
-  const goodIn = (tab: string) => reliable[tab] ?? 0;
+  const goodIn = (tab: string) => rankOf(reliable, tab);
   const [topTab, setTopTab] = useFirstTab(byReliable(HEALTH_TABS, goodIn));
   const follow = React.useCallback((g: string, tab?: string) => {
     setFollowed(g);
@@ -209,7 +213,7 @@ export default function HealthPage() {
       { tab: "repeats", label: t("repeats.tab") },
     ];
     // In the order of the tabs: the most «Fiable» results first.
-    const inOrder = byReliable(tabs, (x) => reliable[x.tab] ?? 0);
+    const inOrder = byReliable(tabs, (x) => rankOf(reliable, x.tab));
     return { follow, tabsFor: (g: string) => inOrder.filter((x) => has(g, x.tab)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [health, follow, lng, build, repeats.report, repeats.shown, reliable]);
@@ -752,7 +756,7 @@ function PrintReport({
   interpretations: Map<string, { interpretation: string; zygosity: string; label: string }>;
   geneTabs: { tab: GeneTab; base: string; label: string }[];
   acmg: Set<string>;
-  /** The «Fiable» results of each tab: the databases go in the order of the tabs. */
+  /** Where each tab goes (see `rankOf`): the databases go in the order of the tabs. */
   good: (tab: string) => number;
 }) {
   const { t } = useTranslation();
