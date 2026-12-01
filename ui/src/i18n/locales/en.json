@@ -292,6 +292,7 @@
     "fair_intro": "Results with some doubt: only one laboratory has classified them, laboratories disagree, or the variant is uncommon for a chip.",
     "optional_missing": "You can add more databases to the analysis: {{list}}.",
     "tab_needs_base": "This tab fills in when this database is downloaded and processed, after pressing “Analyse”.",
+    "gene_level_note": "In this tab, “Reliable” only says that the gene is well linked to these diseases, not that you have them.",
     "mode_normal": "Normal analysis: only what your file reads.",
     "mode_imputed_one": "Analysis with imputation: {{n}} position deduced, marked “deduced”; where the database gives a level, it goes down to “Unreliable”.",
     "mode_imputed_other": "Analysis with imputation: {{n}} positions deduced, marked “deduced”; where the database gives a level, they go down to “Unreliable”.",

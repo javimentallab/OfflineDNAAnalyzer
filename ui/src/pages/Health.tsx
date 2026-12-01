@@ -44,6 +44,13 @@ const GENE_CATALOGUE_TABS = ["clingen", "gencc", "actionability", "orphanet", "g
 const rankOf = (reliable: Record<string, number>, tab: string) =>
   POPULATION_TABS.includes(tab) ? -2 : GENE_CATALOGUE_TABS.includes(tab) ? -1 : (reliable[tab] ?? 0);
 
+/** Above the tabs of the gene databases with levels: their «Fiable» is the link between the
+ *  gene and the disease, not that you have it (decided by the author, 1-dic). */
+function GeneLevelNote() {
+  const { t } = useTranslation();
+  return <p className="text-sm text-muted-foreground">{t("health.gene_level_note")}</p>;
+}
+
 /// The ClinGen classes of a level (Fiable / Con dudas / Poco fiable, as GenCC).
 const clingenClasses = (r: Reliability) => CLINGEN_GROUPS.find((x) => x.rel === r)?.classes ?? [];
 /// The genes with a ClinGen class of that level.
@@ -391,6 +398,7 @@ export default function HealthPage() {
               );
             })}
             <TabsContent value="gencc" className="space-y-3">
+              {health.gencc?.installed && <GeneLevelNote />}
               <GenccTab
                 section={health.gencc}
                 genes={genccShown}
@@ -401,6 +409,7 @@ export default function HealthPage() {
               />
             </TabsContent>
             <TabsContent value="actionability" className="space-y-3">
+              {health.actionability?.installed && <GeneLevelNote />}
               <ActionabilityTab section={health.actionability} genes={actionShown} acmg={acmgSet} followed={followed} />
             </TabsContent>
             {GENE_TABS.map(({ tab, base: baseId }) => {
@@ -415,18 +424,21 @@ export default function HealthPage() {
                     </>
                   ) : (
                     tab === "clingen" ? (
-                      // Fiable / Con dudas / Poco fiable from ClinGen's classes, as GenCC.
-                      <ReliabilityTabs
-                        followed={!!followed}
-                        count={(r) => clingenAt(list, r).length}
-                        tip={(r) => t(`tip.rel.clingen.${r}`)}
-                        render={(r) => (
-                          <PagedList
-                            items={clingenAt(list, r)}
-                            render={(g) => <GeneCard key={g.symbol} g={g} tab={tab} level={clingenClasses(r)} onFollow={(y) => follow(y)} interpretations={interpretations} />}
-                          />
-                        )}
-                      />
+                      <>
+                        <GeneLevelNote />
+                        {/* Fiable / Con dudas / Poco fiable from ClinGen's classes, as GenCC. */}
+                        <ReliabilityTabs
+                          followed={!!followed}
+                          count={(r) => clingenAt(list, r).length}
+                          tip={(r) => t(`tip.rel.clingen.${r}`)}
+                          render={(r) => (
+                            <PagedList
+                              items={clingenAt(list, r)}
+                              render={(g) => <GeneCard key={g.symbol} g={g} tab={tab} level={clingenClasses(r)} onFollow={(y) => follow(y)} interpretations={interpretations} />}
+                            />
+                          )}
+                        />
+                      </>
                     ) : (
                       <>
                         <PagedList items={list} render={(g) => <GeneCard key={g.symbol} g={g} tab={tab} onFollow={(x) => follow(x)} interpretations={interpretations} />} />
@@ -437,9 +449,11 @@ export default function HealthPage() {
               );
             })}
             <TabsContent value="medlineplus" className="space-y-3">
+              {health.medlineplus && <GeneLevelNote />}
               <MedlineTab health={health} followed={followed} q={q} />
             </TabsContent>
             <TabsContent value="hpo" className="space-y-3">
+              {health.hpo && <GeneLevelNote />}
               <HpoTab health={health} followed={followed} q={q} />
             </TabsContent>
             <TabsContent value="archaic" className="space-y-3">

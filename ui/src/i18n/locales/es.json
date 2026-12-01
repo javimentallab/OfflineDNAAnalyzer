@@ -292,6 +292,7 @@
     "fair_intro": "Resultados con dudas: solo los ha clasificado un laboratorio, los laboratorios no se ponen de acuerdo o la variante es poco común para un chip.",
     "optional_missing": "Puedes añadir más bases al análisis: {{list}}.",
     "tab_needs_base": "Esta pestaña se rellena cuando la base esté descargada y procesada, al pulsar «Analizar».",
+    "gene_level_note": "En esta pestaña, «Fiable» solo dice que el gen está bien relacionado con esas enfermedades, no que tú las tengas.",
     "mode_normal": "Análisis normal: solo lo que lee tu fichero.",
     "mode_imputed_one": "Análisis con imputación: {{n}} posición deducida, marcada «deducido»; donde la base da un nivel, baja a «Poco fiable».",
     "mode_imputed_other": "Análisis con imputación: {{n}} posiciones deducidas, marcadas «deducido»; donde la base da un nivel, bajan a «Poco fiable».",
