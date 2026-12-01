@@ -313,8 +313,11 @@
       "medlineplus": "Qué hace cada gen",
       "hpo": "Síntomas",
       "archaic": "Variantes arcaicas",
-      "repeats": "Repeticiones"
-    }
+      "repeats": "Repeticiones",
+      "defences": "Defensas frente a infecciones"
+    },
+    "defences_base_role": "tabla propia del programa: variantes frecuentes que cambian la resistencia a infecciones concretas, con sus posiciones y los artículos que las estudian.",
+    "defences_coverage": "Defensas frente a infecciones: tu fichero lee {{read}} de {{total}} variantes."
   },
   "reliability": {
     "good": "Fiable",
@@ -1263,6 +1266,11 @@
       "title": "Variante heredada de neandertales o denisovanos",
       "body": "Una versión de un gen que entró en los humanos modernos al mezclarse con neandertales o denisovanos y que hoy siguen llevando algunas personas. La mayoría no tiene un efecto visible; en unas pocas, los estudios han medido alguno, como un mayor riesgo de COVID-19 grave.",
       "example": "En Salud, pestaña «Variantes arcaicas»: «Llevas una copia de la versión arcaica», en la tarjeta de cada variante."
+    },
+    "host_defences": {
+      "title": "Genética de las defensas frente a infecciones",
+      "body": "Algunas versiones frecuentes de los genes de una persona hacen más difícil, o más fácil, que ciertos microbios la infecten. No cambian el microbio, sino la puerta por la que entra o la respuesta de las defensas. Muchas se han mantenido en poblaciones donde esa infección era común, y por eso algunas tienen una contrapartida, como una enfermedad de la sangre. Son tendencias de grupo: tener la variante no te hace inmune, ni te hace enfermar.",
+      "example": "En Salud, pestaña «Defensas frente a infecciones»: «Dos copias: eres no secretor; es mucho menos probable que te infectes con el norovirus GII.4»."
     }
   },
   "crash": {
@@ -1506,7 +1514,8 @@
       "phylotree": "Tu línea materna, rama a rama, con los marcadores a favor y en contra.",
       "yfull_ytree": "Tu línea paterna, rama a rama, con sus marcadores y las edades de YFull.",
       "ybrowse_snps": "Cada SNP del Y de tu fichero que está en YBrowse y cómo encaja en tu línea.",
-      "ancient_peoples": "Tu ADN como mezcla de pueblos de los últimos 3.000 años, de todo el mundo o de una parte del mundo a tu elección (de la Edad del Hierro a la Edad Media), calculada con qpAdm por rotación."
+      "ancient_peoples": "Tu ADN como mezcla de pueblos de los últimos 3.000 años, de todo el mundo o de una parte del mundo a tu elección (de la Edad del Hierro a la Edad Media), calculada con qpAdm por rotación.",
+      "defences": "Variantes frecuentes y muy estudiadas que hacen a una persona más resistente o más vulnerable frente a infecciones concretas: norovirus, malaria, VIH, hepatitis C."
     },
     "rel": {
       "clingen": {
@@ -5222,5 +5231,27 @@
   "tab_base": {
     "program_table": "tabla del programa, con sus artículos",
     "isbt": "tablas de la ISBT"
+  },
+  "defences": {
+    "intro": "Variantes humanas frecuentes y muy estudiadas que se asocian a más resistencia o a más vulnerabilidad frente a infecciones concretas. Es una tabla hecha para el programa con los artículos citados, y solo incluye efectos que se repiten en varios estudios. Ninguna base de datos clasifica estos efectos: solo llevan nivel las variantes cuyo registro de ClinVar trata del mismo efecto. Otras defensas están en otras pestañas: la deficiencia de G6PD y el grupo sanguíneo ABO, en Variantes clínicas (marcadores clásicos); la región de COVID-19 del cromosoma 3 y OAS1, en Variantes arcaicas. Es una tendencia de grupo, no un diagnóstico.",
+    "old_report": "Este análisis se guardó antes de que existiera esta pestaña. Pulsa «Analizar» para ver tus defensas frente a infecciones.",
+    "unreadable": "Tu fichero da otras letras en esta posición: no se puede leer.",
+    "col_allele": "Alelo contado",
+    "col_allele_tip": "La letra de la variante cuyas copias se cuentan en tu genotipo. En los chips, D es la deleción.",
+    "copies_none": "Ninguna copia",
+    "copies_one": "Una copia",
+    "copies_two": "Dos copias",
+    "all_copies": "Qué significa cada número de copias",
+    "level_clinvar": "Nivel: revisión de ClinVar de esta variante ({{stars}} de 4 estrellas).",
+    "coverage_unread": "Sin leer: {{list}}.",
+    "reason": {
+      "imputed": "La posición se dedujo por imputación: no se leyó en tu fichero.",
+      "unreadable": "Tu fichero da otras letras en esta posición y no se puede leer.",
+      "unreadable_indel": "Los chips dan esta deleción como I (sin deleción) o D (con ella). Tu fichero da otras letras en esta posición y no se puede leer.",
+      "strand_flipped": "Tu fichero da las letras de la otra hebra: se ha ajustado la lectura.",
+      "strand_pair": "Es un par de letras complementarias (A/T): no se puede comprobar la hebra y se da por hecho que tu fichero usa la hebra positiva, como casi todos.",
+      "assumed_reference": "Tu fichero no lista esta posición: se da por la de referencia (dos copias de la letra común), como en los ficheros que solo enseñan diferencias.",
+      "tag": "Esta variante no causa el efecto: es una señal que casi siempre lo acompaña, y puede fallar en algunos orígenes."
+    }
   }
 }

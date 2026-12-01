@@ -1,0 +1,22 @@
+# Defences against infections: common, well-studied variants of the person that make them more
+# resistant or more vulnerable to particular infections. Curated by hand for OfflineDNAAnalyzer on
+# 1-dec-2026 from the articles cited here (DOIs checked against Crossref). Positions: GRCh37 and
+# GRCh38 checked against dbSNP (NCBI Variation Services) and the ClinVar tables of the program;
+# alleles on the plus strand of GRCh37. Texts (title, what it does, none, one and two copies,
+# trade-off, population, infections, note on the level) are in defences/<language>.tsv.
+# Only effects replicated in several studies. Left out: the 3p21.31 region of COVID-19 and OAS1
+# (Archaic variants), G6PD and ABO (classics of Clinical variants), APOL1 G1/G2 (one case-control
+# study, opposite effects on the two trypanosomes) and IFITM3 rs12252 (studies disagree).
+# Columns: id, genes (;), rsid, chromosome, pos37, pos38, reference, alternative (the allele
+#   counted, or `-` for the deletion), kind (snv|deletion), tag (yes: the marker is a tag SNP of the
+#   variant that has the effect), clinvar_level (yes: ClinVar's entry for the rsid is about this
+#   same effect and its review stars give the level; no: ClinVar says something else or nothing),
+#   references (label|doi;).
+fut2_nonsecretor	FUT2	601338	19	49206674	48703417	G	A	snv	no	no	Lindesmith et al. 2003, Nature Medicine|10.1038/nm860;Thorven et al. 2005, Journal of Virology|10.1128/jvi.79.24.15351-15355.2005;Carlsson et al. 2009, PLoS ONE|10.1371/journal.pone.0005593;Imbert-Marcille et al. 2014, Journal of Infectious Diseases|10.1093/infdis/jit655;Franke et al. 2010, Nature Genetics|10.1038/ng.717;McGovern et al. 2010, Human Molecular Genetics|10.1093/hmg/ddq248;Hazra et al. 2008, Nature Genetics|10.1038/ng.210
+ackr1_duffy_null	ACKR1	2814778	1	159174683	159204893	T	C	snv	no	yes	Miller et al. 1976, New England Journal of Medicine|10.1056/NEJM197608052950602;Tournamille et al. 1995, Nature Genetics|10.1038/ng0695-224;Howes et al. 2011, Nature Communications|10.1038/ncomms1265;Menard et al. 2010, PNAS|10.1073/pnas.0912496107;Reich et al. 2009, PLoS Genetics|10.1371/journal.pgen.1000360
+hbb_hbs	HBB	334	11	5248232	5227002	T	A	snv	no	no	Allison 1954, British Medical Journal|10.1136/bmj.1.4857.290;Taylor et al. 2012, Lancet Infectious Diseases|10.1016/s1473-3099(12)70055-5;Malaria Genomic Epidemiology Network 2014, Nature Genetics|10.1038/ng.3107
+hbb_hbc	HBB	33930165	11	5248233	5227003	C	T	snv	no	no	Agarwal et al. 2000, Blood|10.1182/blood.V96.7.2358;Modiano et al. 2001, Nature|10.1038/35104556;Taylor et al. 2012, Lancet Infectious Diseases|10.1016/s1473-3099(12)70055-5;Malaria Genomic Epidemiology Network 2014, Nature Genetics|10.1038/ng.3107
+ccr5_delta32	CCR5	333	3	46414947	46373456	GTCAGTATCAATTCTGGAAGAATTTCCAGACA	-	deletion	no	no	Samson et al. 1996, Nature|10.1038/382722a0;Dean et al. 1996, Science|10.1126/science.273.5283.1856;Liu et al. 1996, Cell|10.1016/S0092-8674(00)80110-5;Glass et al. 2006, Journal of Experimental Medicine|10.1084/jem.20051970
+ifnl3_hcv	IFNL3;IFNL4	12979860	19	39738787	39248147	C	T	snv	no	yes	Thomas et al. 2009, Nature|10.1038/nature08463;Ge et al. 2009, Nature|10.1038/nature08309;Tanaka et al. 2009, Nature Genetics|10.1038/ng.449;Prokunina-Olsson et al. 2013, Nature Genetics|10.1038/ng.2521
+hla_b5701_tag	HCP5;HLA-B	2395029	6	31431780	31464003	T	G	snv	yes	no	Fellay et al. 2007, Science|10.1126/science.1143767;International HIV Controllers Study 2010, Science|10.1126/science.1195271;Mallal et al. 2008, New England Journal of Medicine|10.1056/NEJMoa0706135;Daly et al. 2009, Nature Genetics|10.1038/ng.379
+hla_c_35	HLA-C	9264942	6	31274380	31306603	T	C	snv	no	yes	Fellay et al. 2007, Science|10.1126/science.1143767;Thomas et al. 2009, Nature Genetics|10.1038/ng.486;Fellay et al. 2009, PLoS Genetics|10.1371/journal.pgen.1000791;International HIV Controllers Study 2010, Science|10.1126/science.1195271

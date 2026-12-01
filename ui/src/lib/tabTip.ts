@@ -37,6 +37,7 @@ const TAB_BASES: Record<string, string> = {
 /// Tabs whose database is a table of the program: its name is a text (`tab_base.*`).
 const TAB_BASE_TEXTS: Record<string, string> = {
   archaic: "tab_base.program_table",
+  defences: "tab_base.program_table",
   traits_table: "tab_base.program_table",
   blood_groups: "tab_base.isbt",
 };

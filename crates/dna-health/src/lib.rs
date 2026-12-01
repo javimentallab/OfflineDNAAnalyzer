@@ -7,6 +7,7 @@ pub mod actionability;
 pub mod abo;
 pub mod archaic;
 pub mod classic;
+pub mod defences;
 pub mod clinpgx;
 pub mod cpic;
 pub mod dpwg;
@@ -89,6 +90,9 @@ pub struct HealthReport {
     /// Variants inherited from Neanderthals or Denisovans with a studied effect on health
     /// (tab «Archaic variants»).
     pub archaic: archaic::ArchaicSection,
+    /// Variants of the host that make the person more resistant or more vulnerable to particular
+    /// infections (tab «Defences against infections»).
+    pub defences: defences::DefencesSection,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -362,6 +366,7 @@ fn health_rest(
         medlineplus,
         hpo,
         archaic: archaic::section(g, store, lang),
+        defences: defences::section(g, conn, to37.as_ref(), lang),
     })
 }
 

@@ -16,5 +16,6 @@ fn main() {
     for f in r.findings.iter().filter(|f| f.category.is_disease()).take(15) {
         println!("{:?} {:?} {:?} {} {} {} stars={} af={:?} {:?} {:?} acmg={} {:?}", f.category, f.reliability, f.interpretation, f.genes.join(","), f.genotype, f.conditions.first().map(|c| format!("{} | {:?} {:?}", c.en, c.local, c.origin)).unwrap_or_default(), f.stars, f.allele_frequency, f.inheritance, f.zygosity, f.acmg, f.reasons);
     }
+    for v in &r.defences.variants { println!("defences {} copies={:?} genotype={:?} level={:?} from={:?} reasons={:?}", v.id, v.copies, v.genotype, v.reliability, v.source_level, v.reasons); }
     for c in &r.classic { println!("{} {} {:?} {:?} missing={:?}", c.id, c.result, c.reliability, c.observed.iter().map(|o| o.genotype.clone()).collect::<Vec<_>>(), c.missing); }
 }

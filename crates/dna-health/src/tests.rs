@@ -509,3 +509,87 @@ rs111	7	999	GG
     assert_eq!(a.missing_base.as_deref(), Some("liftover_grch36"));
     assert!(a.variants.is_empty());
 }
+
+const CV_DEFENCES: &str = "\
+1\t159174683\t10\tT\tC\t.\t.\tCLNSIG=association;CLNREVSTAT=no_assertion_criteria_provided;CLNDN=Resistance_to_Plasmodium_vivax_infection;GENEINFO=ACKR1:2532;RS=2814778\n\
+19\t39738787\t11\tC\tT\t.\t.\tCLNSIG=drug_response;CLNREVSTAT=reviewed_by_expert_panel;CLNDN=Interferon_response;GENEINFO=IFNL3:282617;RS=12979860\n\
+11\t5248232\t12\tT\tA\t.\t.\tCLNSIG=Pathogenic;CLNREVSTAT=criteria_provided,_multiple_submitters,_no_conflicts;CLNDN=Sickle_cell_anemia;GENEINFO=HBB:3043;RS=334\n";
+
+#[test]
+fn defences_against_infections() {
+    let (_d, store) = store_with(CV_DEFENCES, CG);
+    let g = genome(&format!(
+        "{HEAD}rs601338\t19\t49206674\tAA\nrs2814778\t1\t159174683\tGG\nrs334\t11\t5248232\tAT\nrs333\t3\t46414947\tDI\nrs12979860\t19\t39738787\tCC\nrs2395029\t6\t31431780\tGT\n"
+    ));
+    let d = crate::analyse(&g, &store, "es").unwrap().defences;
+    let ids: Vec<&str> = d.variants.iter().map(|v| v.id.as_str()).collect();
+    assert_eq!(ids, crate::defences::ids());
+    let v = |id: &str| d.variants.iter().find(|v| v.id == id).unwrap();
+    // No database classifies it: no level. Two copies of the non-secretor allele.
+    let fut2 = v("fut2_nonsecretor");
+    assert_eq!((fut2.copies, fut2.reliability, fut2.genotype.as_deref()), (Some(2), None, Some("AA")));
+    assert!(fut2.reasons.is_empty() && !fut2.references.is_empty() && !fut2.untranslated);
+    assert!(fut2.references.iter().all(|r| r.url.starts_with("https://doi.org/10.")));
+    // The Duffy null read on the other strand (GG is CC): ClinVar's zero stars (Unreliable) stay.
+    let duffy = v("ackr1_duffy_null");
+    assert_eq!((duffy.copies, duffy.reliability, duffy.stars), (Some(2), Some(Reliability::Poor), Some(0)));
+    assert_eq!(duffy.reasons, ["strand_flipped"]);
+    assert!(duffy.source_level.is_none());
+    // HbS is a pair A/T on a chip: noted, but ClinVar's entry is about the disease, so no level.
+    let hbs = v("hbb_hbs");
+    assert_eq!((hbs.copies, hbs.reliability, hbs.stars), (Some(1), None, None));
+    assert_eq!(hbs.reasons, ["strand_pair"]);
+    assert!(hbs.clinvar_id.is_some());
+    // The deletion of CCR5, as a chip writes it: one copy.
+    let ccr5 = v("ccr5_delta32");
+    assert_eq!((ccr5.copies, ccr5.genotype.as_deref(), ccr5.reliability), (Some(1), Some("DI"), None));
+    // Expert panel in ClinVar: Fiable.
+    let ifnl3 = v("ifnl3_hcv");
+    assert_eq!((ifnl3.copies, ifnl3.reliability, ifnl3.stars), (Some(0), Some(Reliability::Good), Some(3)));
+    assert!(!ifnl3.level_note.is_empty());
+    // A tag SNP.
+    let b57 = v("hla_b5701_tag");
+    assert_eq!((b57.copies, b57.reliability), (Some(1), None));
+    assert_eq!(b57.reasons, ["tag"]);
+    // Not in the file: not read, nothing invented.
+    let hlac = v("hla_c_35");
+    assert!(hlac.copies.is_none() && hlac.genotype.is_none());
+    assert!(v("hbb_hbc").copies.is_none());
+    // A base call under the rsid of the deletion cannot be read.
+    let g = genome(&format!("{HEAD}rs333\t3\t46414947\tAG\nrs12979860\t19\t39738787\tCT\n"));
+    let d = crate::analyse(&g, &store, "en").unwrap().defences;
+    let ccr5 = d.variants.iter().find(|v| v.id == "ccr5_delta32").unwrap();
+    assert!(ccr5.copies.is_none() && ccr5.genotype.is_some());
+    assert_eq!(ccr5.reasons, ["unreadable_indel"]);
+    assert_eq!(ccr5.reliability, None);
+    // ClinVar's level lowered by the reading: here the strand of a CT read as GA (Fiable -> Con dudas).
+    let g = genome(&format!("{HEAD}rs12979860\t19\t39738787\tGA\n"));
+    let ifnl3 = crate::analyse(&g, &store, "en").unwrap().defences.variants.into_iter().find(|v| v.id == "ifnl3_hcv").unwrap();
+    assert_eq!((ifnl3.copies, ifnl3.reliability, ifnl3.source_level), (Some(1), Some(Reliability::Fair), Some(Reliability::Good)));
+    assert_eq!(ifnl3.reasons, ["strand_flipped"]);
+    // The English texts of a language without a table.
+    let fr = crate::analyse(&g, &store, "fr").unwrap().defences;
+    assert!(fr.variants.iter().all(|v| v.untranslated && !v.title.is_empty()));
+}
+
+#[test]
+fn ccr5_deletion_in_a_vcf() {
+    let (_d, store) = store_with(CV_DEFENCES, CG);
+    let del = "GTCAGTATCAATTCTGGAAGAATTTCCAGACA";
+    // Left-aligned by a variant caller: the anchor base, the 32 bases, one copy.
+    let vcf = |pos: u32, reference: &str, alt: &str, gt: &str| {
+        let text = format!("##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS\n3\t{pos}\t.\t{reference}\t{alt}\t50\tPASS\t.\tGT\t{gt}\n");
+        let mut g = genome(&text);
+        g.build = dna_core::Build::GRCh37;
+        g
+    };
+    let read = |g: &Genome| crate::analyse(g, &store, "en").unwrap().defences.variants.into_iter().find(|v| v.id == "ccr5_delta32").unwrap();
+    for (pos, anchor) in [(46414943u32, "A"), (46414946, "A"), (46414947, "G")] {
+        let c = read(&vcf(pos, &format!("{anchor}{del}"), anchor, "0/1"));
+        assert_eq!(c.copies, Some(1), "{pos}");
+        let c = read(&vcf(pos, &format!("{anchor}{del}"), anchor, "1/1"));
+        assert_eq!(c.copies, Some(2), "{pos}");
+    }
+    // Another change near the deletion is not the deletion.
+    assert!(read(&vcf(46414948, "A", "G", "0/1")).copies.is_none());
+}

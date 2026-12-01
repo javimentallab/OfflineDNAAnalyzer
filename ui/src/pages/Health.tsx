@@ -19,6 +19,7 @@ import { baseTip, family } from "@/lib/tips";
 import { ConditionLabel, ConditionList, ReliabilityBadge, ResultCard, conditionLabel, levelKey } from "@/components/ResultCard";
 import { PrintLevels, PrintRows, printSection, printSub } from "@/components/PrintRows";
 import { ArchaicEffectCard } from "@/components/ArchaicEffectCard";
+import { DefencesCoverage, DefencesPrint, DefencesTab, defencesShown } from "@/components/DefencesCard";
 import { BaseCard } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_GROUPS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
@@ -33,7 +34,7 @@ import { tabTipOf, tabTitle } from "@/lib/tabTip";
 const INTERPRETATION_ORDER = ["at_risk", "both_copies", "possible_compound_heterozygous", "carrier", "unknown_inheritance", "informational"];
 const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
 /// The database tabs in their written order (the order of a tie: see `byReliable`).
-const HEALTH_TABS = ["clinvar", "alphamissense", "cadd", "clingen", "gencc", "actionability", "orphanet", "thousand_genomes", "gnomad", "genes", "medlineplus", "hpo", "archaic", "repeats"];
+const HEALTH_TABS = ["clinvar", "alphamissense", "cadd", "clingen", "gencc", "actionability", "orphanet", "thousand_genomes", "gnomad", "genes", "medlineplus", "hpo", "archaic", "defences", "repeats"];
 /// Population data, not yours: always last, in their written order (decided by the author, 1-dic).
 const POPULATION_TABS = ["thousand_genomes", "gnomad"];
 /// Databases of genes, not of your variants: their «Fiable» says the link between the gene and
@@ -185,6 +186,7 @@ export default function HealthPage() {
       medlineplus: health.medlineplus ? medlineAt(health.medlineplus, "good").length : 0,
       hpo: health.hpo ? hpoAt(hpoShown(health, null, ""), "good").length : 0,
       archaic: health.archaic && !health.archaic.missing_base ? archaicShown(health, null, "").filter((v) => good(v.reliability)).length : 0,
+      defences: health.defences ? defencesShown(health, null, "").filter((v) => good(v.reliability)).length : 0,
       repeats: repeatsShown(repeats.report, repeats.shown, null, "").filter((x) => good(x.reliability)).length,
     };
   }, [health, clingenReady, repeats.report, repeats.shown]);
@@ -196,6 +198,7 @@ export default function HealthPage() {
   }, []);
   const repeatsList = repeatsShown(repeats.report, repeats.shown, followed, q);
   const archaicList = archaicShown(health, followed, q);
+  const defencesList = defencesShown(health, followed, q);
   const CLINVAR_TABS = ["good", "fair", "poor", "classic"] as const;
   const [clinvarTab, setClinvarTab] = useLevelTab(CLINVAR_TABS, (k) => ({ good, fair, poor, classic })[k].length);
   const followApi = React.useMemo(() => {
@@ -210,6 +213,7 @@ export default function HealthPage() {
       if (tab === "medlineplus") return (all.medlineplus ?? []).some((x) => x.symbol === g);
       if (tab === "hpo") return hpoShown(all, g, "").length > 0;
       if (tab === "archaic") return archaicShown(all, g, "").length > 0;
+      if (tab === "defences") return defencesShown(all, g, "").length > 0;
       if (tab === "repeats") return repeatsShown(repeats.report, repeats.shown, g, "").length > 0;
       return genesFor(tab as GeneTab, all.genes).some((x) => x.symbol === g);
     };
@@ -224,6 +228,7 @@ export default function HealthPage() {
       { tab: "medlineplus", label: t("health.tab_name.medlineplus") },
       { tab: "hpo", label: t("health.tab_name.hpo") },
       { tab: "archaic", label: t("health.tab_name.archaic") },
+      { tab: "defences", label: t("health.tab_name.defences") },
       { tab: "repeats", label: t("health.tab_name.repeats") },
     ];
     // In the order of the tabs: the most «Fiable» results first.
@@ -317,6 +322,7 @@ export default function HealthPage() {
                 ["medlineplus", t("health.tab_name.medlineplus"), medlineShown(health, followed, q).length],
                 ["hpo", t("health.tab_name.hpo"), hpoShown(health, followed, q).length],
                 ["archaic", t("health.tab_name.archaic"), health.archaic && !health.archaic.missing_base ? archaicList.length : 0],
+                ["defences", t("health.tab_name.defences"), health.defences ? defencesList.length : 0],
                 ["repeats", t("health.tab_name.repeats"), repeatsList.length],
               ], ([tab]) => goodIn(tab as string)).map(([tab, label, n]) => (
                 <TabsTrigger key={tab} value={tab as string} tip={tabTipOf(t, tab as string, t(`tip.tab.${tab}`))} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
@@ -460,6 +466,9 @@ export default function HealthPage() {
             <TabsContent value="archaic" className="space-y-3">
               <ArchaicTab a={health.archaic} list={archaicList} followed={!!followed} />
             </TabsContent>
+            <TabsContent value="defences" className="space-y-3">
+              <DefencesTab d={health.defences} list={defencesList} followed={!!followed} />
+            </TabsContent>
             <TabsContent value="repeats" className="space-y-3">
               <RepeatsTab opened={opened} followed={followed} q={q} />
             </TabsContent>
@@ -493,6 +502,7 @@ export default function HealthPage() {
                 </p>
               )}
               <ArchaicCoverage a={health.archaic} />
+              <DefencesCoverage d={health.defences} />
               <HpoCoverage health={health} />
             </CardContent>
           </Fold>
@@ -521,6 +531,13 @@ export default function HealthPage() {
                   <span className="font-medium">{t("health.tab_archaic")}</span>
                   {": "}
                   {t("health.archaic_base_role")}
+                </p>
+              )}
+              {health.defences && (
+                <p>
+                  <span className="font-medium">{t("health.tab_name.defences")}</span>
+                  {": "}
+                  {t("health.defences_base_role")}
                 </p>
               )}
               <OptionalMissing ids={optionalMissing.map((b) => b.source.id)} />
@@ -866,6 +883,7 @@ function PrintReport({
       ["medlineplus", <DiseaseInfoPrint health={health} only="medlineplus" />],
       ["hpo", <DiseaseInfoPrint health={health} only="hpo" />],
       ["archaic", printSection(tabTitle(t, "archaic", t("health.tab_name.archaic")), t("health.archaic_intro"), <ArchaicPrint a={health.archaic} />)],
+      ["defences", printSection(tabTitle(t, "defences", t("health.tab_name.defences")), t("defences.intro"), <DefencesPrint d={health.defences} />)],
       ["repeats", <RepeatsPrint opened={opened} />],
   ];
   return (

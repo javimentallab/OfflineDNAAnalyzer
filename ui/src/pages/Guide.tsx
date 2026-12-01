@@ -79,6 +79,7 @@ export const TOPICS = [
   "phenotype",
   "drug_label",
   "blood_group",
+  "host_defences",
 ] as const;
 
 /// The letter a title is filed under: its first letter, without accents (Ñ stays Ñ).

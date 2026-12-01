@@ -325,6 +325,9 @@ export interface HealthReport {
   /** Archaic variants about health (tab «Archaic variants»); missing in analyses saved before
    *  30-nov. */
   archaic?: HealthArchaic;
+  /** Variants of the host that make the person more resistant or vulnerable to infections (tab
+   *  «Defences against infections»); missing in analyses saved before 1-dic. */
+  defences?: HealthDefences;
 }
 
 /// An archaic variant with a studied effect on health: as `ArchaicEffect`, without the level of
@@ -338,6 +341,49 @@ export interface HealthArchaic {
   missing_base: string | null;
   /** Every variant of the table, read or not (`copies` null). */
   variants: HealthArchaicVariant[];
+}
+
+/// A variant of «Defences against infections»: what it does, what each number of copies means, and
+/// how the file reads it. The level is ClinVar's when its entry is about the same effect, lowered by
+/// the reading; `null` when no database gives one (Poco fiable if deduced by imputation).
+export interface HealthDefence {
+  id: string;
+  genes: string[];
+  reliability: Level;
+  /** ClinVar's level, only when the reading of the file lowered it. */
+  source_level: Reliability | null;
+  /** Codes of `defences.reason.*`. */
+  reasons: string[];
+  title: string;
+  what: string;
+  none: string;
+  one: string;
+  two: string;
+  tradeoff: string;
+  population: string;
+  infections: string;
+  level_note: string;
+  untranslated: boolean;
+  rsid: number;
+  chrom: number;
+  pos: number;
+  /** `G>A`, or `del32` for the deletion of CCR5. */
+  change: string;
+  /** The allele whose copies are counted. */
+  allele: string;
+  /** As written in the file; null = not in the file. */
+  genotype: string | null;
+  /** Copies of the allele; null = not read. */
+  copies: number | null;
+  imputed: boolean;
+  stars: number | null;
+  clinvar_id: number | null;
+  references: { label: string; url: string }[];
+}
+
+export interface HealthDefences {
+  /** Every variant of the table, read or not. */
+  variants: HealthDefence[];
 }
 
 /// GenCC: one submission about a gene and a disease.

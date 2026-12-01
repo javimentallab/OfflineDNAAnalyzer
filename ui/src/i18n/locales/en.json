@@ -313,8 +313,11 @@
       "medlineplus": "What each gene does",
       "hpo": "Symptoms",
       "archaic": "Archaic variants",
-      "repeats": "Repeats"
-    }
+      "repeats": "Repeats",
+      "defences": "Defences against infections"
+    },
+    "defences_base_role": "the program's own table: common variants that change resistance to particular infections, with their positions and the articles that study them.",
+    "defences_coverage": "Defences against infections: your file reads {{read}} of {{total}} variants."
   },
   "reliability": {
     "good": "Reliable",
@@ -1263,6 +1266,11 @@
       "title": "Variant inherited from Neanderthals or Denisovans",
       "body": "A version of a gene that came into modern humans when they mixed with Neanderthals or Denisovans, and that some people still carry today. Most have no visible effect; for a few, studies have measured one, such as a higher risk of severe COVID-19.",
       "example": "In Health, “Archaic variants” tab: «You carry one copy of the archaic version», on the card of each variant."
+    },
+    "host_defences": {
+      "title": "Genetics of the defences against infections",
+      "body": "Some common versions of a person's genes make it harder, or easier, for certain microbes to infect them. They do not change the microbe, but the door it enters by or the response of the defences. Many have been kept in populations where that infection was common, and that is why some have a trade-off, such as a blood disease. They are group tendencies: having the variant does not make you immune, or make you ill.",
+      "example": "In Health, tab “Defences against infections”: “Two copies: you are a non-secretor; you are much less likely to be infected with norovirus GII.4”."
     }
   },
   "crash": {
@@ -1506,7 +1514,8 @@
       "phylotree": "Your maternal line, branch by branch, with the markers for and against.",
       "yfull_ytree": "Your paternal line, branch by branch, with its markers and YFull's ages.",
       "ybrowse_snps": "Each Y SNP of your file found in YBrowse and how it fits your line.",
-      "ancient_peoples": "Your DNA as a mixture of peoples of the last 3,000 years (Iron Age to Middle Ages), of the whole world or of a part of it of your choice, computed with rotating qpAdm."
+      "ancient_peoples": "Your DNA as a mixture of peoples of the last 3,000 years (Iron Age to Middle Ages), of the whole world or of a part of it of your choice, computed with rotating qpAdm.",
+      "defences": "Common, well-studied variants that make a person more resistant or more vulnerable to particular infections: norovirus, malaria, HIV, hepatitis C."
     },
     "rel": {
       "clingen": {
@@ -5222,5 +5231,27 @@
   "tab_base": {
     "program_table": "the program's table, with its articles",
     "isbt": "ISBT tables"
+  },
+  "defences": {
+    "intro": "Common, well-studied human variants linked to more resistance or more vulnerability to particular infections. It is a table made for the program from the cited articles, and it includes only effects repeated in several studies. No database classifies these effects: only the variants whose ClinVar entry is about the same effect have a level. Other defences are in other tabs: G6PD deficiency and the ABO blood group, in Clinical variants (classic markers); the COVID-19 region of chromosome 3 and OAS1, in Archaic variants. It is a group tendency, not a diagnosis.",
+    "old_report": "This analysis was saved before this tab existed. Press “Analyse” to see your defences against infections.",
+    "unreadable": "Your file gives other letters at this position: it cannot be read.",
+    "col_allele": "Allele counted",
+    "col_allele_tip": "The letter of the variant whose copies are counted in your genotype. In chips, D is the deletion.",
+    "copies_none": "No copies",
+    "copies_one": "One copy",
+    "copies_two": "Two copies",
+    "all_copies": "What each number of copies means",
+    "level_clinvar": "Level: ClinVar's review of this variant ({{stars}} of 4 stars).",
+    "coverage_unread": "Not read: {{list}}.",
+    "reason": {
+      "imputed": "The position was deduced by imputation: it was not read in your file.",
+      "unreadable": "Your file gives other letters at this position and it cannot be read.",
+      "unreadable_indel": "Chips give this deletion as I (no deletion) or D (with it). Your file gives other letters at this position and it cannot be read.",
+      "strand_flipped": "Your file gives the letters of the other strand: the reading was adjusted.",
+      "strand_pair": "It is a pair of complementary letters (A/T): the strand cannot be checked and your file is assumed to use the plus strand, as almost all do.",
+      "assumed_reference": "Your file does not list this position: it is taken as the reference (two copies of the common letter), as in files that show only differences.",
+      "tag": "This variant does not cause the effect: it is a signal that almost always goes with it, and it can fail in some origins."
+    }
   }
 }
