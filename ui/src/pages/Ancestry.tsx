@@ -28,8 +28,10 @@ import { populationName } from "@/i18n/populations";
 import { Paragraphs, ShortNote } from "@/components/ShortNote";
 
 type Tab = "ho" | "ebc" | "kg" | "hgdp" | "sgdp";
-/// The references by country first: they are the most detailed.
-const TABS: Tab[] = ["ho", "ebc", "kg", "hgdp", "sgdp"];
+/// The most complete reference first (decided by the author, 1-dic): the Estonian Biocentre
+/// joined to the AADR Human Origins (some 8900 people, over 200 populations), then the AADR on
+/// its own, 1000 Genomes, HGDP and SGDP (two people per population, a rough guide only).
+const TABS: Tab[] = ["ebc", "ho", "kg", "hgdp", "sgdp"];
 /// Database behind each tab.
 const TAB_BASE: Record<Tab, string> = { ho: "aadr_ho", ebc: "estonian_biocentre", kg: "imputation_panel", hgdp: "hgdp", sgdp: "sgdp" };
 const TAB_NAME: Record<Tab, string> = { ho: "AADR Human Origins", ebc: "Estonian Biocentre", kg: "1000 Genomes", hgdp: "HGDP", sgdp: "SGDP" };
