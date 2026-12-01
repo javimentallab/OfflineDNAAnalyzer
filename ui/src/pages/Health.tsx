@@ -35,6 +35,10 @@ const DISEASE = ["pathogenic", "likely_pathogenic", "conflicting"];
 const clingenClasses = (r: Reliability) => CLINGEN_GROUPS.find((x) => x.rel === r)?.classes ?? [];
 /// The genes with a ClinGen class of that level.
 const clingenAt = (list: GeneInfo[], r: Reliability) => list.filter((g) => g.clingen.some((c) => clingenClasses(r).includes(c.classification)));
+/// The cards of a tab with level sub-tabs: one per gene and level it has items at (the sum of its
+/// sub-tabs).
+const perLevel = <G,>(genes: G[], items: (g: G) => { reliability: Reliability }[]) =>
+  RELIABILITY_LEVELS.reduce((n, r) => n + genes.filter((g) => items(g).some((x) => x.reliability === r)).length, 0);
 
 /// AlphaMissense by level: it rates its predictions likely pathogenic at most (Con dudas).
 function AlphaMissenseLevels({ fairP, poorP, followed }: { fairP: Prediction[]; poorP: Prediction[]; followed: string | null }) {
@@ -137,6 +141,13 @@ export default function HealthPage() {
     { tab: "gnomad", base: "gnomad_exomes", label: "gnomAD" },
     { tab: "genes", base: `genes_${build === "GRCh38" ? "grch38" : "grch37"}`, label: "RefSeq" },
   ];
+  // The cards of a gene tab: none while its database is not installed (it shows its download).
+  const geneTabCount = (tab: GeneTab, baseId: string): number => {
+    const base = bases.find((b) => b.source.id === baseId);
+    if (base && !base.current) return 0;
+    const list = genesFor(tab, geneList);
+    return tab === "clingen" ? RELIABILITY_LEVELS.reduce((n, r) => n + clingenAt(list, r).length, 0) : list.length;
+  };
   const follow = React.useCallback((g: string, tab?: string) => {
     setFollowed(g);
     if (tab) setTopTab(tab);
@@ -248,23 +259,25 @@ export default function HealthPage() {
           <FollowContext.Provider value={followApi}>
           <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
             <TabsList className="no-print">
-              {/* While a gene is followed, each database tab shows how much it says about it. */}
+              {/* Each database tab with the cards it shows (0 when its database is not installed);
+                  where a gene has items at two levels, it counts once per sub-tab, so the number
+                  is the sum of its sub-tabs. */}
               {[
                 ["clinvar", "ClinVar", findings.length + classic.length],
-                ["alphamissense", "AlphaMissense", predictionsShown.filter((p) => p.source === "alpha_missense" && matchPrediction(p)).length],
-                ["cadd", "CADD", predictionsShown.filter((p) => p.source === "cadd" && matchPrediction(p)).length],
-                ...GENE_TABS.slice(0, 1).map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
-                ["gencc", "GenCC", genccShown.length],
-                ["actionability", "ClinGen Actionability", actionShown.length],
-                ...GENE_TABS.slice(1).map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as const),
+                ["alphamissense", "AlphaMissense", health.alphamissense.installed ? predictionsShown.filter((p) => p.source === "alpha_missense" && matchPrediction(p)).length : 0],
+                ["cadd", "CADD", health.cadd.installed ? predictionsShown.filter((p) => p.source === "cadd" && matchPrediction(p)).length : 0],
+                ...GENE_TABS.slice(0, 1).map((g) => [g.tab, g.label, geneTabCount(g.tab, g.base)] as const),
+                ["gencc", "GenCC", health.gencc?.installed ? perLevel(genccShown, (g) => g.diseases) : 0],
+                ["actionability", "ClinGen Actionability", health.actionability?.installed ? perLevel(actionShown, (g) => g.items) : 0],
+                ...GENE_TABS.slice(1).map((g) => [g.tab, g.label, geneTabCount(g.tab, g.base)] as const),
                 ["medlineplus", "MedlinePlus", medlineShown(health, followed, q).length],
                 ["hpo", "HPO", hpoShown(health, followed, q).length],
-                ["archaic", t("health.tab_archaic"), archaicList.length],
+                ["archaic", t("health.tab_archaic"), health.archaic && !health.archaic.missing_base ? archaicList.length : 0],
                 ["repeats", t("repeats.tab"), repeatsList.length],
               ].map(([tab, label, n]) => (
                 <TabsTrigger key={tab} value={tab as string} tip={t(`tip.tab.${tab}`)} className={(followed || acmgOnly) && !n ? "opacity-50" : undefined}>
                   <Hl on={!!followed && Number(n) > 0}>{label}</Hl>
-                  {(followed || acmgOnly) && <Count n={Number(n)} />}
+                  <Count n={Number(n)} />
                 </TabsTrigger>
               ))}
             </TabsList>

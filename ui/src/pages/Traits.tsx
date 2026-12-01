@@ -127,7 +127,8 @@ export default function TraitsPage() {
   const tabsTop: [string, string, number][] = [
     ...MODEL_TABS.map((x) => [x, t(`traits.tab.${x}`), count(x)] as [string, string, number]),
     [BLOOD_TAB, t("blood.tab"), bloodCount(blood)] as [string, string, number],
-    ...GENE_TABS.map((g) => [g.tab, g.label, genesFor(g.tab, geneList).length] as [string, string, number]),
+    // None while the database is not installed: the tab shows its download.
+    ...GENE_TABS.map((g) => [g.tab, g.label, bases.some((b) => b.source.id === g.base && !b.current) ? 0 : genesFor(g.tab, geneList).length] as [string, string, number]),
   ];
 
   return (
@@ -154,7 +155,7 @@ export default function TraitsPage() {
                 {tabsTop.map(([tab, label, n]) => (
                   <TabsTrigger key={tab} value={tab} tip={t(`tip.tab.${tab}`)} className={followed && !n ? "opacity-50" : undefined}>
                     <Hl on={!!followed && n > 0}>{label}</Hl>
-                    {followed && <Count n={n} />}
+                    <Count n={n} />
                   </TabsTrigger>
                 ))}
               </TabsList>

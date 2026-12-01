@@ -139,7 +139,9 @@ export default function App() {
           {opened ? opened.file_name : t("nav.no_file")}
         </div>
       </aside>
-      <main ref={mainRef} className="min-w-0 flex-1 overflow-y-auto">
+      {/* The scrollbar's room always kept: the page does not move sideways when a tab makes it
+          longer or shorter than the window. */}
+      <main ref={mainRef} className="min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
         {saveError && (
           <p className="no-print mx-8 mt-6 rounded-lg border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive">
             {t("app.save_failed", { error: errorText(saveError) })}
