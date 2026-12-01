@@ -5178,5 +5178,6 @@
       "SCA4_ZFHX3": "Spinocerebellar ataxia 4",
       "HPE5_ZIC2": "Holoprosencephaly 5"
     }
-  }
+  },
+  "tab_tip": "Database: {{base}}. {{text}}"
 }

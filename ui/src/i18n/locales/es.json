@@ -5178,5 +5178,6 @@
       "SCA4_ZFHX3": "Ataxia espinocerebelosa 4",
       "HPE5_ZIC2": "Holoprosencefalia de tipo 5"
     }
-  }
+  },
+  "tab_tip": "Base: {{base}}. {{text}}"
 }
