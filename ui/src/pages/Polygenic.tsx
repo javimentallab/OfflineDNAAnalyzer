@@ -261,6 +261,24 @@ function NameNote({ s }: { s: PgsScore }) {
   return traitLabel(s.trait_name).automatic ? <span className="ml-1.5 text-xs font-normal text-muted-foreground">({t("condition.automatic")})</span> : null;
 }
 
+function reasonText(x: PgsScore["reasons"][number], t: (k: string, o?: Record<string, unknown>) => string, lng: string): string {
+  return t(`polygenic.reason.${x.code}`, {
+    r: x.value === null ? "" : dec(x.value, lng),
+    // Shares 0-1 (panel coverage, part of your ancestry).
+    pct: x.value === null ? "" : formatPercent(x.value, lng, 0),
+  });
+}
+
+/// The reasons that come from the reading of the file (crates/dna-polygenic `cap` and the HLA
+/// region), not from what the PGS Catalog says of the score: they are what lowers its level.
+const READING_REASONS = new Set(["nothing_read", "agreement_very_low", "agreement_low", "panel_low", "panel_partial", "hla_heavy"]);
+
+/** Why the reading lowered the score, for the card's warning (decided by the author, 1-dic). */
+function useLoweredReasons(s: PgsScore): string[] {
+  const { t, i18n } = useTranslation();
+  return s.reasons.filter((x) => READING_REASONS.has(x.code)).map((x) => reasonText(x, t, i18n.language));
+}
+
 function Reasons({ s }: { s: PgsScore }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
@@ -268,13 +286,7 @@ function Reasons({ s }: { s: PgsScore }) {
   return (
     <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
       {s.reasons.map((x) => (
-        <li key={x.code}>
-          {t(`polygenic.reason.${x.code}`, {
-            r: x.value === null ? "" : dec(x.value, lng),
-            // Shares 0-1 (panel coverage, part of your ancestry).
-            pct: x.value === null ? "" : formatPercent(x.value, lng, 0),
-          })}
-        </li>
+        <li key={x.code}>{reasonText(x, t, lng)}</li>
       ))}
     </ul>
   );
@@ -297,9 +309,10 @@ const ScoreCard = React.memo(function ScoreCard({ s, r, onFollow }: { s: PgsScor
   const evals = bestEvaluations(s, r);
   const used = s.read + s.deduced;
   const headline = single ? t("polygenic.headline", { pct: pct(s.percentile, lng), pop }) : t("polygenic.headline_mix", { pct: pct(s.percentile, lng), ref: refText(r, t, lng) });
+  const loweredReasons = useLoweredReasons(s);
   return (
     <ResultCard
-      lowered={{ from: s.source_level, to: s.reliability }}
+      lowered={{ from: s.source_level, to: s.reliability, reasons: loweredReasons }}
       title={
         <>
           <FollowTitle s={s} onFollow={onFollow} />
@@ -411,9 +424,10 @@ const PopulationCard = React.memo(function PopulationCard({ s, r, onFollow }: { 
   const top = [...r.ancestry.components].sort((a, b) => b.share - a.share)[0]?.code;
   // Continents alphabetically by the names shown (the analysis gives them Europe first).
   const byPop = byShownName(s.by_population, lng, (p) => t(`pop.${p.code.toLowerCase()}`));
+  const loweredReasons = useLoweredReasons(s);
   return (
     <ResultCard
-      lowered={{ from: s.source_level, to: s.reliability }}
+      lowered={{ from: s.source_level, to: s.reliability, reasons: loweredReasons }}
       title={
         <>
           <FollowTitle s={s} onFollow={onFollow} />
