@@ -165,7 +165,7 @@ pub fn annotate(
     let orpha = store.open(orpha_id).ok().flatten();
     let diseases = collect(findings, predictions, genes, orpha.as_ref());
     let symbols: Vec<String> = genes.iter().map(|g| g.symbol.clone()).collect();
-    let m = medline.map(|c| crate::medline::annotate(&c, &symbols, &diseases).unwrap_or_default());
+    let m = medline.map(|c| crate::medline::annotate(&c, lang, &symbols, &diseases).unwrap_or_default());
     let h = hpo.and_then(|c| crate::phenotypes::annotate(&c, store, lang, &symbols, &diseases).ok());
     (m, h)
 }

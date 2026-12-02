@@ -4,6 +4,7 @@
 // original of a text of Medicines, the codes of a disease, the HPO term) and the Rust side
 // (src-tauri/src/localize.rs) gives them in the new language from the same tables and databases
 // an analysis in that language uses. The interface asks for each text table once per change.
+// MedlinePlus keeps its English text, and the beginning of it in the language of the texts.
 
 import {
   api,
@@ -18,13 +19,14 @@ import {
   type HistoryReport,
   type LocalText,
   type Localized,
+  type MedlineText,
   type PolygenicReport,
   type TraitsReport,
 } from "@/lib/api";
 import type { FamilyReport } from "@/lib/familyApi";
 
 /// The calls this file makes (a stand-in in the tests).
-export type LocalizeApi = Pick<typeof api, "localizedTexts" | "conditionNames" | "hpoNames">;
+export type LocalizeApi = Pick<typeof api, "localizedTexts" | "conditionNames" | "hpoNames" | "medlineLeads">;
 
 /// Sections whose results have texts that follow the language. Ancestry and Ancient
 /// populations have none (their texts are the interface's).
@@ -38,7 +40,29 @@ export const baseLang = (l: string) => l.split("-")[0];
 /// not known for sure).
 export function needsRelocalize(r: Localized | null | undefined, lang: string): boolean {
   const now = r ? (r.text_lang ?? r.lang) : undefined;
-  return now !== undefined && baseLang(now) !== baseLang(lang);
+  if (now === undefined) return false;
+  // Health saved before the beginnings of MedlinePlus were translated: they are put once.
+  const leadsMissing = baseLang(lang) !== "en" && medlineTexts(r).some((t) => t.lead === undefined);
+  return baseLang(now) !== baseLang(lang) || leadsMissing;
+}
+
+/// Every MedlinePlus text of a Health result (genes and conditions; none in other results).
+export function medlineTexts(r: unknown): MedlineText[] {
+  const list = (r as HealthReport | null)?.medlineplus;
+  if (!Array.isArray(list)) return [];
+  return list.flatMap((g) => [...(g.summary ? [g.summary] : []), ...g.conditions.map((c) => c.summary)]);
+}
+
+/// The MedlinePlus texts with their first two sentences in `lang` (in English: none), each page
+/// asked once.
+async function medlineLeads(a: LocalizeApi, lang: string, r: HealthReport) {
+  const texts = medlineTexts(r);
+  if (texts.length === 0) return;
+  const byUrl = new Map(texts.map((t) => [t.url, t.text]));
+  const urls = [...byUrl.keys()];
+  const res = baseLang(lang) === "en" ? [] : await a.medlineLeads(baseLang(lang), urls.map((url) => ({ url, text: byUrl.get(url)! })));
+  const got = new Map(urls.map((u, i) => [u, res[i] ?? null]));
+  for (const t of texts) t.lead = got.get(t.url) ?? null;
 }
 
 /// Medicines saved before 2-dic in a language other than English keep their texts (CPIC,
@@ -166,6 +190,7 @@ async function health(a: LocalizeApi, lang: string, r: HealthReport) {
     }
     r.hpo.translation = res.translation;
   }
+  await medlineLeads(a, lang, r);
 }
 
 const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);

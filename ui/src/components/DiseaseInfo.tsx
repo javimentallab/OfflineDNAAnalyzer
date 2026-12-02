@@ -8,7 +8,6 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import type { HealthReport, HpoAnnotation, HpoReport, MedlineCondition, MedlineGene, MedlineLead, MedlineText, Reliability } from "@/lib/api";
-import { useMedlineLeads } from "@/lib/medlineLeads";
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { HPO_SIGNS_SHOWN, byFrequency, hpoNamed, recessiveCarrier, sameDisease, type HpoNamed, type HpoNamedGene } from "@/lib/hpo";
 import { useApp } from "@/state";
@@ -84,7 +83,7 @@ function named(health: HealthReport): ReturnType<typeof hpoNamed> {
 }
 
 /// The paragraphs of a MedlinePlus text: the first one, and the rest on demand (all of them
-/// when printing). With `lead` (another language, `lib/medlineLeads.ts`): its first two
+/// when printing). With `lead` (another language, `lib/relocalize.ts`): its first two
 /// sentences translated automatically, and the rest on demand in English, marked as such.
 /// `untranslated`: in English in a card whose other texts are translated, and said so.
 function Paragraphs({ text, lead, untranslated }: { text: string; lead?: MedlineLead | null; untranslated?: boolean }) {
@@ -178,13 +177,13 @@ function ConditionBlock({ c, carrier, lead, untranslated }: { c: MedlineConditio
 }
 
 export function MedlineCard({ g, level, health }: { g: MedlineGene; level: LevelKey; health: HealthReport }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   // Only what MedlinePlus says.
   const conditions = g.conditions.filter((c) => levelKey(c.reliability) === level);
   const lowered = conditions.find((c) => c.source_level)?.source_level;
-  const leadOf = useMedlineLeads(health, i18n.language);
-  const geneLead = g.summary ? leadOf(g.summary.url) : null;
-  const translated = !!geneLead || conditions.some((c) => leadOf(c.summary.url));
+  // Its first two sentences in the language of the texts (lib/relocalize.ts).
+  const geneLead = g.summary?.lead ?? null;
+  const translated = !!geneLead || conditions.some((c) => c.summary.lead);
   return (
     <ResultCard
       title={g.symbol}
@@ -221,8 +220,8 @@ export function MedlineCard({ g, level, health }: { g: MedlineGene; level: Level
             <ConditionBlock
               key={c.summary.url}
               c={c}
-              lead={leadOf(c.summary.url)}
-              untranslated={translated && !leadOf(c.summary.url)}
+              lead={c.summary.lead ?? null}
+              untranslated={translated && !c.summary.lead}
               carrier={!!c.matches && recessiveCarrier(health, g.symbol, (x) => sameDisease(x, c.matches!))}
             />
           ))}

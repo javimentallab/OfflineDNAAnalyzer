@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ConditionName, DrugsReport, HealthReport, HistoryReport, LocalText } from "./api";
-import { drugsLangStuck, needsRelocalize, relocalize, type LocalizeApi } from "./relocalize";
+import { drugsLangStuck, medlineTexts, needsRelocalize, relocalize, type LocalizeApi } from "./relocalize";
 
 // The program's tables in two languages, as the Rust side gives them.
 const TABLES: Record<string, Record<string, Record<string, string[]>>> = {
@@ -37,6 +37,9 @@ const fake: LocalizeApi = {
     orphanet_available: null,
   }),
   hpoNames: async (lang, ids) => ({ translation: lang === "es" ? "hpo_es" : null, names: lang === "es" ? Object.fromEntries(ids.map((id) => [id, `ES ${id}`])) : {} }),
+  // Only the beginning of the CFTR gene is translated; the Rust side cuts the text.
+  medlineLeads: async (lang, items) =>
+    items.map((i) => (lang === "es" && i.url.endsWith("/gene/cftr") ? { lead: "El gen CFTR da instrucciones.", rest: i.text.split(". ").slice(1).join(". ") } : null)),
 };
 
 const cf = { en: "Cystic fibrosis", local: "Fibrosis quística", origin: "official" as const, orpha_code: "586", ids: ["Orphanet:586"] };
@@ -226,5 +229,39 @@ describe("relocalize", () => {
     const r = { lang: "es", variants: [], unread: ["irf4"], unread_titles: ["Pigmentación (IRF4)"] } as unknown as HistoryReport;
     const en = await relocalize("history", r, "en", fake);
     expect(en.unread_titles).toEqual(["Pigmentation (IRF4)"]);
+  });
+  it("MedlinePlus: the beginning follows the language, and saved results get it once", async () => {
+    const text = (url: string, t: string, lead?: null) => ({ name: url, url, text: t, reviewed: null, ...(lead === null ? { lead } : {}) });
+    // Saved before the beginnings were translated: no `lead` at all.
+    const old = {
+      ...health(),
+      text_lang: "es",
+      medlineplus: [
+        {
+          symbol: "CFTR",
+          summary: text("https://medlineplus.gov/genetics/gene/cftr", "The CFTR gene gives instructions. It makes a channel."),
+          conditions: [{ summary: text("https://medlineplus.gov/genetics/condition/cf", "Cystic fibrosis. More.") }],
+        },
+        { symbol: "X", summary: null, conditions: [{ summary: text("https://medlineplus.gov/genetics/condition/cf", "Cystic fibrosis. More.") }] },
+      ],
+    } as unknown as HealthReport;
+    expect(needsRelocalize(old, "es")).toBe(true);
+    // In English they are shown as they are: nothing to ask.
+    expect(needsRelocalize(old, "en")).toBe(true);
+    expect(needsRelocalize({ ...old, text_lang: "en" }, "en")).toBe(false);
+
+    const es = await relocalize("health", old, "es", fake);
+    expect(es.medlineplus![0].summary!.lead).toEqual({ lead: "El gen CFTR da instrucciones.", rest: "It makes a channel." });
+    expect(medlineTexts(es).filter((t) => t.url.endsWith("/cf")).map((t) => t.lead)).toEqual([null, null]);
+    // The English text stays as MedlinePlus wrote it.
+    expect(es.medlineplus![0].summary!.text).toBe("The CFTR gene gives instructions. It makes a channel.");
+    expect(needsRelocalize(es, "es")).toBe(false);
+
+    const en = await relocalize("health", es, "en", fake);
+    expect(medlineTexts(en).map((t) => t.lead)).toEqual([null, null, null]);
+    expect(needsRelocalize(en, "en")).toBe(false);
+    // Results with no MedlinePlus texts: nothing.
+    expect(medlineTexts({ medlineplus: null })).toEqual([]);
+    expect(medlineTexts({ findings: [] })).toEqual([]);
   });
 });

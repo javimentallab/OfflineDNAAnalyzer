@@ -13,7 +13,7 @@
 //! The beginnings to translate are written by the test `write_leads_to_translate` (ignored), with
 //! the same `split_lead` the program uses, so that both cut each text in the same place.
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// Translations shipped with the program.
@@ -152,7 +152,7 @@ pub fn key(url: &str) -> Option<String> {
 }
 
 /// A text with its beginning in another language.
-#[derive(Clone, Debug, Serialize, PartialEq, Eq)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub struct Lead {
     /// The first two sentences, translated automatically.
     pub lead: String,

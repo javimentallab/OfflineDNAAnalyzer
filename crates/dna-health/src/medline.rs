@@ -1,9 +1,11 @@
 //! MedlinePlus Genetics in Health: for each gene of the results, its plain-language summary
-//! and the conditions MedlinePlus links to it, with their description and inheritance. Only
-//! in English, as MedlinePlus publishes them.
+//! and the conditions MedlinePlus links to it, with their description and inheritance, in
+//! English as MedlinePlus publishes them; in another language, with their first two sentences
+//! translated automatically when the program has them (`medline_lead`).
 
 use crate::classic::Reliability;
 use crate::disease_refs::{best_known, level_for, source_level_for, ResultDisease};
+use crate::medline_lead::{Lead, Leads};
 use crate::names::ConditionName;
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Serialize;
@@ -16,6 +18,10 @@ pub struct MedlineText {
     pub text: String,
     /// Month of the last review (`2023-02`).
     pub reviewed: Option<String>,
+    /// `text` with its first two sentences in the language of the analysis (`None`: in English,
+    /// or no translation of them). Missing in results saved before 2-dic; the interface puts
+    /// it in the language chosen (lib/relocalize.ts).
+    pub lead: Option<Lead>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -45,9 +51,10 @@ fn opt(s: Option<String>) -> Option<String> {
     s.filter(|x| !x.is_empty())
 }
 
-/// `genes`: every gene of the results, in order.
-pub fn annotate(conn: &Connection, genes: &[String], diseases: &[ResultDisease]) -> rusqlite::Result<Vec<MedlineGene>> {
+/// `genes`: every gene of the results, in order; `lang`: that of the analysis.
+pub fn annotate(conn: &Connection, lang: &str, genes: &[String], diseases: &[ResultDisease]) -> rusqlite::Result<Vec<MedlineGene>> {
     let mut out = Vec::new();
+    let leads = Leads::load(lang);
     let mut st_gene = conn.prepare("SELECT name, url, function, reviewed FROM gene WHERE symbol=?1")?;
     let mut st_linked = conn.prepare("SELECT condition FROM condition_gene WHERE gene=?1")?;
     let mut st_by_ref = conn.prepare("SELECT condition FROM condition_ref WHERE ref=?1")?;
@@ -57,7 +64,8 @@ pub fn annotate(conn: &Connection, genes: &[String], diseases: &[ResultDisease])
     for g in genes {
         let summary = st_gene
             .query_row(params![g], |r| {
-                Ok(MedlineText { name: r.get(0)?, url: r.get(1)?, text: r.get(2)?, reviewed: opt(r.get(3)?) })
+                let (url, text): (String, String) = (r.get(1)?, r.get(2)?);
+                Ok(MedlineText { name: r.get(0)?, lead: leads.get(&url, &text), url, text, reviewed: opt(r.get(3)?) })
             })
             .optional()?;
         // The conditions MedlinePlus links to the gene, and those of your results with this
@@ -82,7 +90,7 @@ pub fn annotate(conn: &Connection, genes: &[String], diseases: &[ResultDisease])
                 .find(|d| d.codes.iter().any(|c| refs.contains(c)) || d.name.en.eq_ignore_ascii_case(&name))
                 .copied();
             conditions.push(MedlineCondition {
-                summary: MedlineText { name, url, text, reviewed: opt(reviewed) },
+                summary: MedlineText { name, lead: leads.get(&url, &text), url, text, reviewed: opt(reviewed) },
                 inheritance: inheritance.split('|').filter(|x| !x.is_empty()).map(str::to_string).collect(),
                 reliability: level_for(matched),
                 source_level: source_level_for(matched),

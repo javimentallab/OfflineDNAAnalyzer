@@ -154,3 +154,19 @@ pub async fn hpo_names(st: State<'_, AppState>, lang: String, ids: Vec<String>) 
         .map(|(translation, names)| HpoNames { translation, names })
         .map_err(|e| UiError::new("analysis", e))
 }
+
+/// A MedlinePlus text of a Health result: its page and its English text.
+#[derive(Deserialize)]
+pub struct MedlineAsked {
+    url: String,
+    text: String,
+}
+
+/// The MedlinePlus texts of a Health result with their first two sentences in `lang`, as an
+/// analysis in that language gives them (`dna_health::medline_lead`), one per text asked; `None`
+/// when the program has no translation of that beginning.
+#[tauri::command]
+pub fn medline_leads(lang: String, items: Vec<MedlineAsked>) -> Vec<Option<dna_health::medline_lead::Lead>> {
+    let leads = dna_health::medline_lead::Leads::load(&lang);
+    items.iter().map(|i| leads.get(&i.url, &i.text)).collect()
+}

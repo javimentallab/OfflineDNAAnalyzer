@@ -509,8 +509,12 @@ export interface ActionabilitySection {
 export interface MedlineText {
   name: string;
   url: string;
+  /** In English, as MedlinePlus publishes it. */
   text: string;
   reviewed: string | null;
+  /** `text` with its first two sentences in the language of the texts (`text_lang`), translated
+   *  automatically; null: in English. Missing in results saved before 2-dic (lib/relocalize.ts). */
+  lead?: MedlineLead | null;
 }
 /// A MedlinePlus text with its first two sentences translated automatically (`medline_leads`).
 export interface MedlineLead {
@@ -992,9 +996,9 @@ export const api = {
   conditionNames: (lang: string, items: { en: string; ids: string[]; orpha_code: string | null }[]) =>
     invoke<{ names: ConditionName[]; orphanet_available: string | null }>("condition_names", { lang, items }),
   hpoNames: (lang: string, ids: string[]) => invoke<{ translation: string | null; names: Record<string, string> }>("hpo_names", { lang, ids }),
-  analyseHealth: (lang: string, imputed: boolean) => invoke<HealthReport>("analyse_health", { lang, imputed }),
-  /// The MedlinePlus texts of a Health result with their beginning in `lang` (`lib/medlineLeads.ts`).
+  /// The MedlinePlus texts of a Health result with their beginning in `lang` (`lib/relocalize.ts`).
   medlineLeads: (lang: string, items: { url: string; text: string }[]) => invoke<(MedlineLead | null)[]>("medline_leads", { lang, items }),
+  analyseHealth: (lang: string, imputed: boolean) => invoke<HealthReport>("analyse_health", { lang, imputed }),
   analyseDrugs: (lang: string, imputed: boolean) => invoke<DrugsReport>("analyse_drugs", { lang, imputed }),
   analysePolygenic: (lang: string, imputed: boolean) => invoke<PolygenicReport>("analyse_polygenic", { lang, imputed }),
   savePdf: (path: string) => invoke<void>("save_pdf", { path }),

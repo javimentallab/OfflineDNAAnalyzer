@@ -26,7 +26,6 @@ import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_GROUPS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, ReliabilityTabs, usePrinting, useLevelTab, useSectionRun, BaseUsedLine, OptionalMissing, LevelTabs, NeedBase } from "@/components/Section";
 import { ActionabilityTab, GeneBasesPrint, GenccTab, actionGenes, genccGenes } from "@/components/HealthGeneBases";
-import { useLoadMedlineLeads } from "@/lib/medlineLeads";
 import { DiseaseInfoPrint, HpoCoverage, HpoTab, MedlineTab, hpoAt, hpoCount, hpoShown, medlineAt, medlineCount, medlineShown } from "@/components/DiseaseInfo";
 import { RepeatsPrint, RepeatsTab, repeatsShown } from "@/components/RepeatsTab";
 import { useRepeats } from "@/lib/repeats";
@@ -95,8 +94,6 @@ export default function HealthPage() {
   const { opened, bases, health, polygenic, analyse: run } = useApp();
   const lng = i18n.language;
   const { busy, imputing, error, panelReady } = useSectionRun("health");
-  // The beginning of the MedlinePlus texts in the interface language, for the tab and the print.
-  useLoadMedlineLeads(health, lng);
   const printing = usePrinting();
   const [query, setQuery] = React.useState("");
   // A gene followed across every database tab.
