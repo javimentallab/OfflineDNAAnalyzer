@@ -62,6 +62,17 @@ export function hpoAt(list: HpoNamedGene[], r: Reliability): HpoEntry[] {
   return out;
 }
 
+/// The number of a tab is the sum of its sub-tabs (decided by the author, 1-dic): a MedlinePlus
+/// gene with conditions at two levels counts once in each, and «Unrated» counts too.
+export function medlineCount(list: MedlineGene[]): number {
+  return ([...RELIABILITY_LEVELS, "none"] as LevelKey[]).reduce((n, r) => n + medlineAt(list, r).length, 0);
+}
+
+/// The cards of the HPO tab, level by level: genes that share a card count once (see `hpoAt`).
+export function hpoCount(list: HpoNamedGene[]): number {
+  return RELIABILITY_LEVELS.reduce((n, r) => n + hpoAt(list, r).length, 0);
+}
+
 /// The genes of the HPO tab, computed once per report.
 const namedCache = new WeakMap<HealthReport, ReturnType<typeof hpoNamed>>();
 function named(health: HealthReport): ReturnType<typeof hpoNamed> {
