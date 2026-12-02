@@ -1,16 +1,17 @@
 // Traits → Mind and behaviour and Health → Blood tests: PGS Catalog scores computed by the
 // Polygenic risk analysis, with the same percentile against 1000 Genomes and your ancestry mix
-// and the same reliability; each tab shows only its own (decided by the author, 1-dic).
+// and the same reliability; each tab shows only its own (decided by the author, 1-dic). A tab
+// may add results of another database without a level (`UnratedPart`): Mind and behaviour
+// shows there the Big Five variants of the GWAS Catalog (2-dic).
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshCw, Sparkles } from "lucide-react";
-import type { BaseView, Build, PgsScore, PolygenicReport } from "@/lib/api";
-import { RELIABILITY_LEVELS } from "@/lib/api";
+import type { BaseView, Build, Level, PgsScore, PolygenicReport } from "@/lib/api";
 import { formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Button } from "@/components/ui";
-import { PagedList, ReliabilityTabs, useSectionRun } from "@/components/Section";
-import { printSection, printSub } from "@/components/PrintRows";
+import { Empty, LevelTabs, PagedList, useSectionRun } from "@/components/Section";
+import { PrintLevels, printSection } from "@/components/PrintRows";
 import { sectionNeeds } from "@/lib/sectionNeeds";
 import { tabTitle } from "@/lib/tabTip";
 import { withTab, type PgsTab } from "@/lib/pgsTabs";
@@ -52,12 +53,24 @@ function About({ s, tab }: { s: PgsScore; tab: OtherPgsTab }) {
   );
 }
 
-export function PgsTraitTab({ tab, followed, q, onFollow }: { tab: OtherPgsTab; followed: string | null; q: string; onFollow: (id: string) => void }) {
-  const { t, i18n } = useTranslation();
+/** Results of another database shown in the same tab, without a level («Unrated»): the Big
+ *  Five variants of the GWAS Catalog in Mind and behaviour. */
+export interface UnratedPart {
+  /** Above the levels: why there are none, what the file does not read. */
+  head: React.ReactNode;
+  /** How many cards. */
+  count: number;
+  /** The cards (screen and paper). */
+  cards: React.ReactNode;
+  /** Below, where the results come from. */
+  foot: React.ReactNode;
+}
+
+/** What the tab says while the scores cannot be shown: the databases they need, or analyse. */
+function PgsStatus({ needs }: { needs: ReturnType<typeof sectionNeeds> }) {
+  const { t } = useTranslation();
   const { opened, bases, polygenic, analyse } = useApp();
   const { busy, error, panelReady } = useSectionRun("polygenic");
-  const needs = sectionNeeds("polygenic", bases, opened?.summary.build, i18n.language);
-  const report = React.useMemo(() => withTab(polygenic, tab), [polygenic, tab]);
   if (needs) {
     return (
       <>
@@ -69,77 +82,107 @@ export function PgsTraitTab({ tab, followed, q, onFollow }: { tab: OtherPgsTab; 
       </>
     );
   }
-  if (!report || report.scores.length === 0) {
-    // Not analysed yet, or analysed before these scores: Polygenic risk computes them.
-    return (
-      <div className="space-y-3 rounded-lg border border-dashed p-4 text-sm">
-        <p>{t(polygenic ? "pgs_tabs.old_report" : "pgs_tabs.not_analysed")}</p>
-        {busy ? (
-          <p className="text-muted-foreground">{t("pgs_tabs.running")}</p>
-        ) : (
-          <div className="no-print flex flex-wrap gap-2">
-            <Button disabled={!opened} onClick={() => void analyse("polygenic", "normal")}>
-              <RefreshCw /> {t("analysis.analyse")}
-            </Button>
-            <Button
-              variant="outline"
-              disabled={!opened || !panelReady}
-              title={panelReady ? t("analysis.analyse_imputed_help") : t("analysis.need_panel")}
-              onClick={() => void analyse("polygenic", "imputed")}
-            >
-              <Sparkles /> {t("analysis.analyse_imputed")}
-            </Button>
-          </div>
-        )}
-        {error && <p className="text-destructive">{error}</p>}
-      </div>
-    );
-  }
-  const items = pgsTabScores(polygenic, tab, followed, q);
+  // Not analysed yet, or analysed before these scores: Polygenic risk computes them.
+  return (
+    <div className="space-y-3 rounded-lg border border-dashed p-4 text-sm">
+      <p>{t(polygenic ? "pgs_tabs.old_report" : "pgs_tabs.not_analysed")}</p>
+      {busy ? (
+        <p className="text-muted-foreground">{t("pgs_tabs.running")}</p>
+      ) : (
+        <div className="no-print flex flex-wrap gap-2">
+          <Button disabled={!opened} onClick={() => void analyse("polygenic", "normal")}>
+            <RefreshCw /> {t("analysis.analyse")}
+          </Button>
+          <Button
+            variant="outline"
+            disabled={!opened || !panelReady}
+            title={panelReady ? t("analysis.analyse_imputed_help") : t("analysis.need_panel")}
+            onClick={() => void analyse("polygenic", "imputed")}
+          >
+            <Sparkles /> {t("analysis.analyse_imputed")}
+          </Button>
+        </div>
+      )}
+      {error && <p className="text-destructive">{error}</p>}
+    </div>
+  );
+}
+
+export function PgsTraitTab({
+  tab,
+  followed,
+  q,
+  onFollow,
+  unrated,
+}: {
+  tab: OtherPgsTab;
+  followed: string | null;
+  q: string;
+  onFollow: (id: string) => void;
+  unrated?: UnratedPart;
+}) {
+  const { t, i18n } = useTranslation();
+  const { opened, bases, polygenic } = useApp();
+  const needs = sectionNeeds("polygenic", bases, opened?.summary.build, i18n.language);
+  const report = React.useMemo(() => withTab(polygenic, tab), [polygenic, tab]);
+  const ready = !needs && !!report && report.scores.length > 0;
+  const items = ready ? pgsTabScores(polygenic, tab, followed, q) : [];
+  const unratedCount = unrated?.count ?? 0;
+  // The scores by their level, and the other database's results in «Unrated»; without scores,
+  // those alone, in one list.
+  const levels: Level[] = [...items.map((s) => s.reliability), ...Array<Level>(unratedCount).fill(null)];
   return (
     <>
-      <p className="text-sm text-muted-foreground">{t(`pgs_tabs.intro.${tab}`)}</p>
-      <ReliabilityTabs
-        followed={!!followed}
-        count={(rel) => items.filter((s) => s.reliability === rel).length}
-        tip={(rel) => t(`tip.rel.polygenic.${rel}`)}
-        render={(rel) => (
-          <PagedList
-            items={items.filter((s) => s.reliability === rel)}
-            render={(s) => <ScoreCard key={s.id} s={s} r={report} onFollow={onFollow} about={<About s={s} tab={tab} />} current={tab} />}
-          />
-        )}
-      />
-      <p className="text-xs text-muted-foreground">{t("pgs_tabs.from_polygenic")}</p>
+      {(ready || unrated) && <p className="text-sm text-muted-foreground">{t(`pgs_tabs.intro.${tab}`)}</p>}
+      {!ready && <PgsStatus needs={needs} />}
+      {unrated?.head}
+      {(ready || unratedCount > 0) && (
+        <LevelTabs
+          levels={levels}
+          followed={!!followed}
+          tip={(k) => (k === "none" ? t(`tip.rel.${tab}.none`) : t(`tip.rel.polygenic.${k}`))}
+          render={(k) =>
+            k === "none" ? (
+              unratedCount === 0 ? <Empty /> : unrated?.cards
+            ) : (
+              <PagedList
+                items={items.filter((s) => s.reliability === k)}
+                render={(s) => <ScoreCard key={s.id} s={s} r={report!} onFollow={onFollow} about={<About s={s} tab={tab} />} current={tab} />}
+              />
+            )
+          }
+        />
+      )}
+      {ready && <p className="text-xs text-muted-foreground">{t("pgs_tabs.from_polygenic")}</p>}
+      {unrated?.foot}
     </>
   );
 }
 
 /** The whole tab in the printed report: «Name (PGS Catalog)», level by level. */
-export function PgsTraitPrint({ tab, name }: { tab: OtherPgsTab; name: string }) {
+export function PgsTraitPrint({ tab, name, unrated }: { tab: OtherPgsTab; name: string; unrated?: UnratedPart }) {
   const { t } = useTranslation();
   const { polygenic } = useApp();
   const report = withTab(polygenic, tab);
+  const scores = report?.scores ?? [];
+  const n = unrated?.count ?? 0;
+  const levels: Level[] = [...scores.map((s) => s.reliability), ...Array<Level>(n).fill(null)];
   return printSection(
     tabTitle(t, tab, name),
     t(`pgs_tabs.intro.${tab}`),
-    !report || report.scores.length === 0 ? (
-      <p className="text-sm text-muted-foreground">{t(polygenic ? "pgs_tabs.old_report" : "pgs_tabs.not_analysed")}</p>
-    ) : (
-      <>
-        {RELIABILITY_LEVELS.map((rel) => {
-          const list = report.scores.filter((s) => s.reliability === rel);
-          return (
-            <React.Fragment key={rel}>
-              {printSub(
-                t(`reliability.${rel}`),
-                list.length,
-                list.map((s) => <ScoreCard key={s.id} s={s} r={report} onFollow={() => {}} about={<About s={s} tab={tab} />} current={tab} />),
-              )}
-            </React.Fragment>
-          );
-        })}
-      </>
-    ),
+    <>
+      {scores.length === 0 && <p className="text-sm text-muted-foreground">{t(polygenic ? "pgs_tabs.old_report" : "pgs_tabs.not_analysed")}</p>}
+      {unrated?.head}
+      {(scores.length > 0 || n > 0) && (
+        <PrintLevels levels={levels}>
+          {(k) =>
+            k === "none"
+              ? unrated?.cards
+              : scores.filter((s) => s.reliability === k).map((s) => <ScoreCard key={s.id} s={s} r={report!} onFollow={() => {}} about={<About s={s} tab={tab} />} current={tab} />)
+          }
+        </PrintLevels>
+      )}
+      {unrated?.foot}
+    </>,
   );
 }

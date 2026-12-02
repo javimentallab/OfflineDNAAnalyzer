@@ -1742,6 +1742,56 @@ export interface TraitsReport extends Localized {
   bases_used: { id: string; version: string }[];
   /** Blood groups; missing in reports saved before the tab existed. */
   blood?: BloodReport | null;
+  /** Big Five variants of Mind and behaviour; missing in reports saved before 2-dic. */
+  personality?: PersonalityReport | null;
+}
+
+/// Traits → Mind and behaviour: GWAS Catalog variants of four Big Five traits (no level: the
+/// catalogue does not rate them). Names and texts come from the interface by `key`.
+export type BigFiveKey = "extraversion" | "openness" | "agreeableness" | "conscientiousness";
+
+export interface BigFiveStudy {
+  pubmed: number | null;
+  author: string;
+  year: number | null;
+  accession: string;
+  journal: string | null;
+  n: number | null;
+  ancestry: string[];
+  /** The study's allele on the file's strand, and your copies of it. */
+  allele: string | null;
+  copies: number | null;
+  /** p-value as −log10(p). */
+  mlog: number;
+  /** +1 more of the trait per copy, −1 less, null not said. */
+  direction: 1 | -1 | null;
+  effect: number | null;
+  unit: "sd" | "unit" | null;
+}
+
+export interface BigFiveVariant {
+  rsid: number;
+  genes: string[];
+  genotype: string;
+  allele: string;
+  copies: number;
+  /** `ambiguous`: A/T or C/G site; `unchecked`: not checked with 1000 Genomes. */
+  strand: "checked" | "ambiguous" | "unchecked";
+  imputed: boolean;
+  studies: BigFiveStudy[];
+}
+
+export interface BigFiveTrait {
+  key: BigFiveKey;
+  /** Distinct variants of the trait in the catalogue. */
+  catalogue: number;
+  variants: BigFiveVariant[];
+  unread: { rsid: number; genes: string[] }[];
+}
+
+export interface PersonalityReport {
+  installed: boolean;
+  traits: BigFiveTrait[];
 }
 
 // Haplogroups (mitochondria with PhyloTree, Y with YFull YTree and YBrowse). Every field a

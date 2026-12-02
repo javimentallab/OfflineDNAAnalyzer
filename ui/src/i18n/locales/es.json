@@ -1537,7 +1537,7 @@
       "ybrowse_snps": "Cada SNP del Y de tu fichero que está en YBrowse y cómo encaja en tu línea.",
       "ancient_peoples": "Tu ADN como mezcla de pueblos de los últimos 3.000 años, de todo el mundo o de una parte del mundo a tu elección (de la Edad del Hierro a la Edad Media), calculada con qpAdm por rotación.",
       "blood_tests": "Tu tendencia genética a valores más altos o más bajos en análisis de sangre comunes. No es tu valor real.",
-      "mind": "Tu tendencia genética en capacidad cognitiva, años de estudios y neuroticismo. Predice poco en una persona.",
+      "mind": "Tu tendencia genética en capacidad cognitiva, años de estudios y neuroticismo, y las variantes de otros cuatro rasgos de personalidad. Predice poco en una persona.",
       "organ_activity": "Tus variantes que hacen que un gen trabaje más o menos en algún órgano o tejido. Describe la actividad del gen, no una enfermedad.",
       "defences": "Variantes frecuentes y muy estudiadas que hacen a una persona más resistente o más vulnerable frente a infecciones concretas: norovirus, malaria, VIH, hepatitis C."
     },
@@ -1713,6 +1713,9 @@
         "good": "La mezcla encaja con tu ADN (p ≥ 0,05).",
         "fair": "La mezcla encaja por poco (p entre 0,01 y 0,05).",
         "poor": "Ninguna mezcla encaja (p < 0,01): se muestra la que más se acerca."
+      },
+      "mind": {
+        "none": "Variantes sueltas del GWAS Catalog, que no clasifica la fiabilidad de sus asociaciones."
       }
     },
     "ancient_peoples_approximate": "Pueblos muy parecidos entre sí y una sola persona: los porcentajes son aproximados.",
@@ -2736,7 +2739,7 @@
     "role": {
       "hirisplex_s": "el color de ojos, de pelo (con su tono) y de piel, con la probabilidad de cada color (pestaña propia).",
       "traits_table": "rasgos que dependen de una sola variante, con sus artículos (pestaña propia).",
-      "gwas_catalog": "otros rasgos de estudios publicados (pestaña propia).",
+      "gwas_catalog": "otros rasgos de estudios publicados (pestaña propia) y las variantes de cuatro rasgos de personalidad (pestaña Mente y conducta).",
       "thousand_genomes": "lo comunes que son tus variantes en cada continente (pestaña propia).",
       "genes": "dónde está cada gen (pestaña propia).",
       "liftover": "sitúa tu fichero en GRCh37 y encuentra en él las variantes del GWAS Catalog.",
@@ -2931,6 +2934,7 @@
       "table": "Tu fichero lee {{read}} de las {{total}} variantes de la tabla.",
       "table_missing": "Sin leer:",
       "gwas": "{{assoc}} asociaciones de los rasgos elegidos, en {{variants}} variantes; tu fichero lee {{read}}. Solo se muestran aquellas en las que llevas el alelo asociado.",
+      "big_five": "Variantes de personalidad (Mente y conducta): {{variants}} en el catálogo para extraversión, apertura, amabilidad y responsabilidad; tu fichero lee {{read}}.",
       "not_found": "Un rasgo tiene muchas causas: estas variantes cambian probabilidades, no deciden cómo eres. Además, los modelos y los estudios se hicieron sobre todo con europeos.",
       "imputed": "Análisis con imputación: {{n}} posiciones deducidas."
     },
@@ -5286,14 +5290,16 @@
     }
   },
   "tab_tip": "Base: {{base}}. {{text}}",
+  "tab_tip_several": "Bases: {{base}}. {{text}}",
   "tab_base": {
     "program_table": "tabla del programa, con sus artículos",
-    "isbt": "tablas de la ISBT"
+    "isbt": "tablas de la ISBT",
+    "pgs_gwas": "PGS Catalog y GWAS Catalog"
   },
   "pgs_tabs": {
     "intro": {
       "blood_tests": "Puntuaciones poligénicas de valores que se miden en un análisis de sangre. Dicen si tus genes empujan hacia valores más altos o más bajos que los de la mayoría, no cuál es tu valor.",
-      "mind": "Puntuaciones poligénicas de capacidad cognitiva, años de estudios y personalidad. Son tendencias de grupo: en una persona concreta aciertan poco."
+      "mind": "Puntuaciones poligénicas de capacidad cognitiva, años de estudios y neuroticismo, y las variantes sueltas que se asocian con los otros cuatro grandes rasgos de personalidad (extraversión, apertura a la experiencia, amabilidad y responsabilidad). Son tendencias de grupo: en una persona concreta aciertan poco."
     },
     "what": {
       "cognitive_ability": "Mide la tendencia genética a puntuar más alto o más bajo en una prueba de razonamiento: la de inteligencia fluida del UK Biobank, que pide resolver problemas nuevos con lógica.",
@@ -5325,6 +5331,48 @@
     "old_report": "Tu último análisis de Riesgo poligénico es anterior a estas puntuaciones. Vuelve a analizar para verlas.",
     "running": "Calculando las puntuaciones poligénicas…",
     "from_polygenic": "Salen del análisis de Riesgo poligénico: el mismo cálculo frente a 1000 Genomes con tu mezcla de ascendencias y las mismas reglas de fiabilidad."
+  },
+  "big_five": {
+    "trait": {
+      "extraversion": "Extraversión",
+      "openness": "Apertura a la experiencia",
+      "agreeableness": "Amabilidad",
+      "conscientiousness": "Responsabilidad"
+    },
+    "noun": {
+      "extraversion": "extraversión",
+      "openness": "apertura a la experiencia",
+      "agreeableness": "amabilidad",
+      "conscientiousness": "responsabilidad"
+    },
+    "what": {
+      "extraversion": "Gusto por la compañía, la conversación y la actividad. Su contrario es la introversión.",
+      "openness": "Curiosidad e interés por las ideas, el arte y las experiencias nuevas.",
+      "agreeableness": "Tendencia a ser amable, a confiar en los demás y a cooperar.",
+      "conscientiousness": "Tendencia a ser ordenado, constante y cumplidor."
+    },
+    "read_one": "El GWAS Catalog asocia {{count}} variante con este rasgo; tu fichero lee {{read}}.",
+    "read_other": "El GWAS Catalog asocia {{count}} variantes con este rasgo; tu fichero lee {{read}}.",
+    "carried": "Llevas el alelo asociado en {{count}} de las que lee.",
+    "effect_col": "Efecto de cada copia",
+    "study_col": "Estudio",
+    "more": "más {{trait}}",
+    "less": "menos {{trait}}",
+    "no_direction": "el estudio no dice en qué sentido",
+    "size": {
+      "sd": "β {{value}} desviaciones típicas",
+      "unit": "β {{value}} en la escala del estudio",
+      "other": "β {{value}}"
+    },
+    "author": "{{author}} et al.",
+    "caution": "Cada variante explica una parte mínima de las diferencias entre personas: el GWAS Catalog no da la cifra de cada una, y la puntuación de neuroticismo de esta pestaña, que suma casi un millón de variantes, explica en torno al 4 %. La personalidad depende sobre todo del ambiente y de miles de variantes a la vez, así que esto no describe cómo eres.",
+    "how_read": "De media, cada copia del alelo va unida a un poco más o un poco menos del rasgo entre las personas del estudio; la β es esa diferencia por copia.",
+    "ambiguous": "† Variante A/T o C/G: la otra hebra tiene las mismas letras, así que no se puede comprobar en cuál dio el estudio su alelo. Si lo dio en la otra, tus copias serían las contrarias.",
+    "unchecked": "Sin la base 1000 Genomes no se ha podido comprobar que el estudio y tu fichero den las letras en la misma hebra. Si no coinciden, tus copias serían otras.",
+    "old_report": "Este análisis de Rasgos se guardó antes de las variantes de personalidad. Vuelve a pulsar «Analizar» arriba para verlas.",
+    "needs_gwas": "Las variantes de extraversión, apertura, amabilidad y responsabilidad necesitan la base del GWAS Catalog.",
+    "none_in_catalogue": "Sin variantes en el GWAS Catalog, y por eso sin tarjeta: {{list}}.",
+    "from_gwas": "Las variantes de extraversión, apertura, amabilidad y responsabilidad salen del análisis de Rasgos, con el GWAS Catalog (versión {{version}})."
   },
   "organ": {
     "intro": "Tus variantes que, según GTEx, hacen que un gen trabaje más o menos en algún órgano o tejido. Cada tarjeta dice en qué órganos cambia y cuánto, frente a quien no lleva la variante.",

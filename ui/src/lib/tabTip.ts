@@ -3,9 +3,9 @@
 // Variants classified by laboratories…».
 import type { TFunction } from "i18next";
 
-/** The tooltip of a tab: its database, then what it shows. */
-export function tabTip(t: TFunction, base: string, text: string): string {
-  return t("tab_tip", { base, text });
+/** The tooltip of a tab: its database (or databases), then what it shows. */
+export function tabTip(t: TFunction, base: string, text: string, several = false): string {
+  return t(several ? "tab_tip_several" : "tab_tip", { base, text });
 }
 
 /// The database of each tab of Health, Drugs, Polygenic risk and Traits, by tab id (an id is the
@@ -34,7 +34,6 @@ const TAB_BASES: Record<string, string> = {
   kg: "1000 Genomes",
   hirisplex_s: "HIrisPlex-S",
   gwas_catalog: "GWAS Catalog",
-  mind: "PGS Catalog",
   blood_tests: "PGS Catalog",
 };
 /// Tabs whose database is a table of the program: its name is a text (`tab_base.*`).
@@ -43,7 +42,11 @@ const TAB_BASE_TEXTS: Record<string, string> = {
   defences: "tab_base.program_table",
   traits_table: "tab_base.program_table",
   blood_groups: "tab_base.isbt",
+  // Polygenic scores and, in «Unrated», the Big Five variants of the GWAS Catalog (2-dic).
+  mind: "tab_base.pgs_gwas",
 };
+/// Tabs with more than one database: «Bases: …».
+const SEVERAL_BASES = new Set(["mind"]);
 
 /** The database of a tab; "" when it has none listed. */
 export function tabBase(t: TFunction, tab: string): string {
@@ -53,7 +56,7 @@ export function tabBase(t: TFunction, tab: string): string {
 /** The tooltip of a tab by its id: «Base: X. text», or the text alone if it has no database listed. */
 export function tabTipOf(t: TFunction, tab: string, text: string): string {
   const base = tabBase(t, tab);
-  return base ? tabTip(t, base, text) : text;
+  return base ? tabTip(t, base, text, SEVERAL_BASES.has(tab)) : text;
 }
 
 /** A tab's title in the printed report, where there is no tooltip: «Variantes clínicas (ClinVar)». */

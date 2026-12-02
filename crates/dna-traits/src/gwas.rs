@@ -140,7 +140,7 @@ struct Row {
     raf: Option<f64>,
 }
 
-fn genes_of(s: &str) -> Vec<String> {
+pub(crate) fn genes_of(s: &str) -> Vec<String> {
     // Protein-coding genes only: no RNA genes, pseudogenes (`RNU6-366P`) or uncharacterised loci.
     let noise = |x: &str| {
         ["LOC", "LINC", "RNU", "RNA5", "RNY", "MIR", "SNOR", "Y_RNA", "Metazoa"].iter().any(|p| x.starts_with(p))
@@ -156,13 +156,18 @@ fn genes_of(s: &str) -> Vec<String> {
 /// The genotype of a catalogue variant: by rsid, or by position (GRCh38 directly, or moved
 /// to GRCh37 for GRCh37 files and imputed genomes).
 fn genotype_of<'a>(g: &'a Genome, r: &Row, lift: Option<&dna_db::liftover::Liftover>) -> Option<&'a dna_core::Variant> {
-    if let Ok(rs) = u32::try_from(r.rsid)
+    genotype_at(g, r.rsid, &r.chrom, r.pos, lift)
+}
+
+/// The same from the rsid and the GRCh38 position of a catalogue row.
+pub(crate) fn genotype_at<'a>(g: &'a Genome, rsid: i64, chrom: &str, pos38: Option<u32>, lift: Option<&dna_db::liftover::Liftover>) -> Option<&'a dna_core::Variant> {
+    if let Ok(rs) = u32::try_from(rsid)
         && let Some(v) = g.by_rsid(rs).filter(|v| v.genotype.is_called())
     {
         return Some(v);
     }
-    let chrom = Chrom::parse(&r.chrom)?;
-    let pos38 = r.pos?;
+    let chrom = Chrom::parse(chrom)?;
+    let pos38 = pos38?;
     let pos = match g.build {
         // Not with the chain (its GRCh37 side is hg19's `chrM`, on the Yoruba sequence): at the
         // file's own numbering, and not where it is not sure (`Genome::mt`).

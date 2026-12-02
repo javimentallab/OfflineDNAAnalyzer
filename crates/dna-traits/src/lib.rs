@@ -6,6 +6,7 @@
 pub mod blood;
 pub mod gwas;
 pub mod hirisplex;
+pub mod personality;
 pub mod snp;
 pub mod table;
 #[cfg(test)]
@@ -60,6 +61,9 @@ pub struct TraitsReport {
     pub bases_used: Vec<BaseUse>,
     /// Blood groups (tab of their own; absent in reports saved before it).
     pub blood: blood::BloodReport,
+    /// Variants of four Big Five personality traits, for Mind and behaviour (absent in reports
+    /// saved before 2-dic).
+    pub personality: personality::PersonalityReport,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -85,6 +89,7 @@ pub fn imputation_sites(store: &Store) -> dna_impute::Sites {
         .map(|x| (x.chrom, x.pos37))
         .chain(table::TRAITS.iter().map(|t| (t.snp.chrom, t.snp.pos37)))
         .chain(gwas::sites37(store))
+        .chain(personality::sites37(store))
         .chain(blood::sites())
         .collect()
 }
@@ -94,9 +99,12 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, Tr
     let (traits, traits_missing) = table::analyse(g);
     let traits_missing_snps = missing_snps(&traits_missing);
     let gwas = gwas::analyse(g, store, lang)?;
+    let mut personality = personality::analyse(g, store)?;
     let to37 = dna_health::findings::ToDbBuild::load(store, g.build, Build::GRCh37);
     let blood = blood::analyse(g, to37.as_ref());
-    let genes = gene_infos(g, store, [&eye, &hair, &skin], &traits, &gwas, &blood);
+    // One pass over 1000 Genomes for the genes and for the strand of the personality variants.
+    let (genes, sites) = gene_infos(g, store, [&eye, &hair, &skin], &traits, &gwas, &blood, &personality::wanted(&personality));
+    personality::check_strand(&mut personality, &sites);
     let suffix = if g.build == Build::GRCh38 { "grch38" } else { "grch37" };
     let mut bases_used: Vec<BaseUse> = ["hirisplex_s", "traits_table"].iter().map(|id| BaseUse { id: id.to_string(), version: TABLES_VERSION.into() }).collect();
     bases_used.push(BaseUse { id: "blood_groups".into(), version: blood::VERSION.into() });
@@ -132,6 +140,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, Tr
         genes,
         bases_used,
         blood,
+        personality,
     })
 }
 
@@ -158,7 +167,8 @@ fn variant(chrom: u8, pos37: Option<u32>, rsid: i64, reference: String, alternat
 }
 
 /// One card per gene for the 1000 Genomes and RefSeq tabs: the variants of the results
-/// with their frequency in each population, and where the gene is.
+/// with their frequency in each population, and where the gene is. Also the 1000 Genomes
+/// records of the GRCh37 sites `extra`, read in the same pass.
 fn gene_infos(
     g: &Genome,
     store: &Store,
@@ -166,7 +176,8 @@ fn gene_infos(
     traits: &[table::TraitResult],
     gw: &gwas::GwasResult,
     blood: &blood::BloodReport,
-) -> Vec<GeneInfo> {
+    extra: &[(u8, u32)],
+) -> (Vec<GeneInfo>, Vec<dna_db::postable::Record>) {
     let mut genes: BTreeMap<String, GeneInfo> = BTreeMap::new();
     let mut add = |gene: &str, v: GeneVariant| {
         genes
@@ -215,10 +226,13 @@ fn gene_infos(
         .filter(|v| v.pos > 0)
         .filter_map(|v| dna_core::Chrom::parse(&v.chrom).map(|c| (c.index(), v.pos)))
         .collect();
+    wanted.extend_from_slice(extra);
     wanted.sort();
     wanted.dedup();
+    let mut extra_recs = vec![];
     if let Ok(Some(t)) = store.table("thousand_genomes") {
         let recs = t.lookup(&wanted).unwrap_or_default();
+        extra_recs = recs.iter().filter(|r| extra.contains(&(r.chrom, r.pos))).cloned().collect();
         for gi in genes.values_mut() {
             for v in &mut gi.variants {
                 let Some(c) = dna_core::Chrom::parse(&v.chrom) else { continue };
@@ -240,5 +254,5 @@ fn gene_infos(
             gi.location = idx.locate(&gi.symbol).map(|(c, s, e)| (chrom_name(c), s, e));
         }
     }
-    genes.into_values().collect()
+    (genes.into_values().collect(), extra_recs)
 }

@@ -41,6 +41,15 @@ export function formatPValue(p: number, locale: string): string {
   return `p = ${new Intl.NumberFormat(locale, { maximumSignificantDigits: 2 }).format(p)}`;
 }
 
+/// p-values, given as −log10(p), written 3 × 10⁻⁸ (GWAS Catalog).
+export function formatP(mlog: number, lng: string): string {
+  if (mlog <= 3) return formatNumber(10 ** -mlog, lng);
+  const e = Math.floor(-mlog);
+  const m = Math.min(9.9, 10 ** (-mlog - e));
+  const sup = String(e).replace(/-/g, "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(d)]);
+  return `${new Intl.NumberFormat(lng, { maximumFractionDigits: 1 }).format(m)} × 10${sup}`;
+}
+
 /// One number format per language and options, made once: creating an Intl.NumberFormat costs
 /// far more than using it, and a page with a few hundred numbers spent a good part of its time
 /// opening making them.

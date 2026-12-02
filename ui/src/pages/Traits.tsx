@@ -3,22 +3,24 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
-import type { GwasFinding, PigmentPrediction, Reliability, TraitResult, TraitsReport } from "@/lib/api";
+import type { BigFiveTrait, GwasFinding, PigmentPrediction, Reliability, TraitResult, TraitsReport } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
-import { formatNumber, formatPercent } from "@/lib/utils";
+import { formatNumber, formatP, formatPercent } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, ReliabilityTabs, useSectionRun, BaseUsedLine, NeedBase } from "@/components/Section";
 import { printSection, printSub } from "@/components/PrintRows";
-import { UnreadNote, unreadHit, unreadOfSnps } from "@/components/UnreadNote";
+import { UnreadNote, unreadHit, unreadOfSnps, type UnreadItem } from "@/components/UnreadNote";
 import { family } from "@/lib/tips";
 import { tabTipOf, tabTitle } from "@/lib/tabTip";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { BLOOD_TAB, BloodCoverage, BloodPrint, BloodTab, bloodCount, bloodGenes, bloodResults } from "@/pages/BloodGroups";
 import measured from "@/assets/measured-accuracy.json";
-import { PgsTraitPrint, PgsTraitTab, pgsTabReady, pgsTabScores } from "@/components/PgsTraitTab";
+import { PgsTraitPrint, PgsTraitTab, pgsTabReady, pgsTabScores, type UnratedPart } from "@/components/PgsTraitTab";
+import { BigFiveCard, BigFiveNotes } from "@/components/BigFive";
+import { bigFiveCards, bigFiveGenes, bigFiveUnread } from "@/lib/bigFive";
 
 
 /// Colours of the categories in the probability bars, by model and category.
@@ -50,15 +52,6 @@ function genesOfPrediction(p: PigmentPrediction): string[] {
 /// The HIrisPlex-S predictions of a report, in display order.
 function pigmentsOf(r: { eye: PigmentPrediction | null; hair: PigmentPrediction | null; skin: PigmentPrediction | null }): PigmentPrediction[] {
   return [r.eye, r.hair, r.skin].filter((p): p is PigmentPrediction => !!p);
-}
-
-/// p-values, given as −log10(p), written 3 × 10⁻⁸.
-function formatP(mlog: number, lng: string): string {
-  if (mlog <= 3) return formatNumber(10 ** -mlog, lng);
-  const e = Math.floor(-mlog);
-  const m = Math.min(9.9, 10 ** (-mlog - e));
-  const sup = String(e).replace(/-/g, "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(d)]);
-  return `${new Intl.NumberFormat(lng, { maximumFractionDigits: 1 }).format(m)} × 10${sup}`;
 }
 
 function effectLabel(s: { effect: number | null; beta: boolean }, lng: string, t: TFunction): string {
@@ -95,6 +88,9 @@ export default function TraitsPage() {
   const tableUnread = traits ? unreadHit(unreadTraits(traits, t), followed, q) : [];
   const gwas = (traits?.gwas.findings ?? []).filter((f) => hasGene(f.genes) && matches([f.name, `rs${f.rsid}`, ...f.genes]));
   const blood = bloodResults(traits?.blood, followed, matches, t);
+  // Mind and behaviour: the Big Five variants of the GWAS Catalog, besides the polygenic scores.
+  const bigFive = bigFiveCards(traits, followed, q, t);
+  const mindUnrated = traits ? unratedMind(traits, bigFive, unreadHit(bigFiveUnread(traits, t), followed, q), t) : undefined;
   const geneList = (traits?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && matches([g.symbol]));
   const GENE_TABS: { tab: GeneTab; base: string; label: string }[] = [
     { tab: "thousand_genomes", base: "thousand_genomes", label: t("traits.tab_name.thousand_genomes") },
@@ -118,7 +114,7 @@ export default function TraitsPage() {
       if (tab === "traits_table") return traits.traits.some((x) => x.gene === g);
       if (tab === "gwas_catalog") return traits.gwas.findings.some((f) => f.genes.includes(g));
       if (tab === BLOOD_TAB) return bloodGenes(traits.blood).includes(g);
-      if (tab === "mind") return pgsTabScores(polygenic, "mind", g, "").length > 0;
+      if (tab === "mind") return pgsTabScores(polygenic, "mind", g, "").length > 0 || bigFiveGenes(traits).includes(g);
       return genesFor(tab as GeneTab, traits.genes).some((x) => x.symbol === g);
     };
     const tabs = [...MODEL_TABS.map((x) => ({ tab: x as string, label: t(`traits.tab_name.${x}`) })), { tab: BLOOD_TAB, label: t(`traits.tab_name.${BLOOD_TAB}`) }, { tab: "mind", label: t("traits.tab_name.mind") }, ...GENE_TABS.map((x) => ({ tab: x.tab as string, label: x.label }))];
@@ -133,8 +129,9 @@ export default function TraitsPage() {
   const tabsTop: [string, string, number][] = [
     ...MODEL_TABS.map((x) => [x, t(`traits.tab_name.${x}`), count(x)] as [string, string, number]),
     [BLOOD_TAB, t(`traits.tab_name.${BLOOD_TAB}`), bloodCount(blood)] as [string, string, number],
-    // Mind and behaviour: polygenic scores, from the Polygenic risk analysis (components/PgsTraitTab).
-    ["mind", t("traits.tab_name.mind"), pgsTabReady(bases, build, lng) ? pgsTabScores(polygenic, "mind", followed, q).length : 0] as [string, string, number],
+    // Mind and behaviour: polygenic scores, from the Polygenic risk analysis (components/PgsTraitTab),
+    // and the Big Five variants of this analysis («Unrated»); the sum of its sub-tabs.
+    ["mind", t("traits.tab_name.mind"), (pgsTabReady(bases, build, lng) ? pgsTabScores(polygenic, "mind", followed, q).length : 0) + bigFive.length] as [string, string, number],
     // None while the database is not installed: the tab shows its download.
     ...GENE_TABS.map((g) => [g.tab, g.label, bases.some((b) => b.source.id === g.base && !b.current) ? 0 : genesFor(g.tab, geneList).length] as [string, string, number]),
   ];
@@ -187,7 +184,7 @@ export default function TraitsPage() {
                 <BloodTab blood={traits.blood} list={blood} followed={followed} />
               </TabsContent>
               <TabsContent value="mind" className="space-y-3">
-                <PgsTraitTab tab="mind" followed={followed} q={q} onFollow={(id) => follow(id)} />
+                <PgsTraitTab tab="mind" followed={followed} q={q} onFollow={(id) => follow(id)} unrated={mindUnrated} />
               </TabsContent>
               {GENE_TABS.map(({ tab, base: baseId }) => {
                 const base = bases.find((b) => b.source.id === baseId);
@@ -256,6 +253,23 @@ function TabResults({
     return list.length === 0 ? <Empty /> : <>{list.map((x) => <TraitCard key={x.id} x={x} sex={sex} />)}</>;
   }
   return <PagedList items={gwas.filter((f) => f.reliability === rel)} render={(f) => <GwasCard key={`${f.rsid}-${f.group}-${f.allele}`} f={f} />} />;
+}
+
+/// The Big Five part of Mind and behaviour (components/BigFive): its notes and the variants
+/// the file does not read above the levels, its cards in «Unrated», its source below.
+function unratedMind(traits: TraitsReport, cards: BigFiveTrait[], unread: UnreadItem[], t: TFunction): UnratedPart {
+  const used = traits.bases_used.find((b) => b.id === "gwas_catalog");
+  return {
+    head: (
+      <>
+        <BigFiveNotes traits={traits} />
+        <UnreadNote items={unread} />
+      </>
+    ),
+    count: cards.length,
+    cards: cards.map((x) => <BigFiveCard key={x.key} x={x} />),
+    foot: traits.personality?.installed ? <p className="text-xs text-muted-foreground">{t("big_five.from_gwas", { version: used?.version ?? "" })}</p> : null,
+  };
 }
 
 /// The single-gene traits the file does not read; their names are the interface's, so they
@@ -670,6 +684,14 @@ function Coverage({ traits }: { traits: TraitsReport }) {
         ) : (
           <p className="text-muted-foreground">{t("traits.gwas_missing")}</p>
         )}
+        {traits.personality?.installed && (
+          <p>
+            {t("traits.cov.big_five", {
+              variants: formatNumber(traits.personality.traits.reduce((n, x) => n + x.catalogue, 0), lng),
+              read: formatNumber(traits.personality.traits.reduce((n, x) => n + x.variants.length, 0), lng),
+            })}
+          </p>
+        )}
       </div>
       <BloodCoverage blood={traits.blood} />
       <p>{t("traits.cov.not_found")}</p>
@@ -713,7 +735,7 @@ function TraitsPrint({ traits, geneTabs }: { traits: TraitsReport; geneTabs: { t
         </React.Fragment>
       ))}
       <BloodPrint blood={traits.blood} />
-      <PgsTraitPrint tab="mind" name={t("traits.tab_name.mind")} />
+      <PgsTraitPrint tab="mind" name={t("traits.tab_name.mind")} unrated={unratedMind(traits, bigFiveCards(traits, null, "", t), bigFiveUnread(traits, t), t)} />
       {geneTabs.map(({ tab, label, base }) => {
         const list = genesFor(tab, traits.genes);
         // Not used by the analysis: not installed then (as Health says it).

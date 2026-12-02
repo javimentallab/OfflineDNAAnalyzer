@@ -1537,7 +1537,7 @@
       "ybrowse_snps": "Each Y SNP of your file found in YBrowse and how it fits your line.",
       "ancient_peoples": "Your DNA as a mixture of peoples of the last 3,000 years (Iron Age to Middle Ages), of the whole world or of a part of it of your choice, computed with rotating qpAdm.",
       "blood_tests": "Your genetic tendency to higher or lower values in common blood tests. It is not your actual value.",
-      "mind": "Your genetic tendency in cognitive ability, years of education and neuroticism. It predicts little in one person.",
+      "mind": "Your genetic tendency in cognitive ability, years of education and neuroticism, and the variants of four other personality traits. It predicts little in one person.",
       "organ_activity": "Your variants that make a gene work more or less in some organ or tissue. It describes the gene's activity, not a disease.",
       "defences": "Common, well-studied variants that make a person more resistant or more vulnerable to particular infections: norovirus, malaria, HIV, hepatitis C."
     },
@@ -1713,6 +1713,9 @@
         "good": "The mixture fits your DNA (p ≥ 0.05).",
         "fair": "The mixture barely fits (p between 0.01 and 0.05).",
         "poor": "No mixture fits (p < 0.01): the closest one is shown."
+      },
+      "mind": {
+        "none": "Single variants of the GWAS Catalog, which does not rate how reliable its associations are."
       }
     },
     "ancient_peoples_approximate": "Very alike peoples and a single person: the percentages are approximate.",
@@ -2736,7 +2739,7 @@
     "role": {
       "hirisplex_s": "eye colour, hair colour (with its shade) and skin colour, with the probability of each colour (own tab).",
       "traits_table": "traits that depend on a single variant, with their articles (own tab).",
-      "gwas_catalog": "other traits from published studies (own tab).",
+      "gwas_catalog": "other traits from published studies (own tab) and the variants of four personality traits (Mind and behaviour tab).",
       "thousand_genomes": "how common your variants are on each continent (own tab).",
       "genes": "where each gene is (own tab).",
       "liftover": "places your file on GRCh37 and finds the GWAS Catalog variants in it.",
@@ -2931,6 +2934,7 @@
       "table": "Your file reads {{read}} of the {{total}} variants of the table.",
       "table_missing": "Not read:",
       "gwas": "{{assoc}} associations of the chosen traits, in {{variants}} variants; your file reads {{read}}. Only those where you carry the associated allele are shown.",
+      "big_five": "Personality variants (Mind and behaviour): {{variants}} in the catalogue for extraversion, openness, agreeableness and conscientiousness; your file reads {{read}}.",
       "not_found": "A trait has many causes: these variants change probabilities, they do not decide what you are like. And the models and studies were made mostly with Europeans.",
       "imputed": "Analysis with imputation: {{n}} positions deduced."
     },
@@ -5286,14 +5290,16 @@
     }
   },
   "tab_tip": "Database: {{base}}. {{text}}",
+  "tab_tip_several": "Databases: {{base}}. {{text}}",
   "tab_base": {
     "program_table": "the program's table, with its articles",
-    "isbt": "ISBT tables"
+    "isbt": "ISBT tables",
+    "pgs_gwas": "PGS Catalog and GWAS Catalog"
   },
   "pgs_tabs": {
     "intro": {
       "blood_tests": "Polygenic scores of values measured in a blood test. They say whether your genes push towards higher or lower values than most people's, not what your value is.",
-      "mind": "Polygenic scores of cognitive ability, years of education and personality. They are group tendencies: for one person they are seldom right."
+      "mind": "Polygenic scores of cognitive ability, years of education and neuroticism, and the single variants associated with the other four major personality traits (extraversion, openness to experience, agreeableness and conscientiousness). They are group tendencies: for one person they are seldom right."
     },
     "what": {
       "cognitive_ability": "It measures the genetic tendency to score higher or lower in a reasoning test: the UK Biobank fluid intelligence test, which asks to solve new problems with logic.",
@@ -5325,6 +5331,48 @@
     "old_report": "Your last Polygenic risk analysis predates these scores. Analyse again to see them.",
     "running": "Computing the polygenic scores…",
     "from_polygenic": "They come from the Polygenic risk analysis: the same comparison with 1000 Genomes and your ancestry mix, and the same reliability rules."
+  },
+  "big_five": {
+    "trait": {
+      "extraversion": "Extraversion",
+      "openness": "Openness to experience",
+      "agreeableness": "Agreeableness",
+      "conscientiousness": "Conscientiousness"
+    },
+    "noun": {
+      "extraversion": "extraversion",
+      "openness": "openness",
+      "agreeableness": "agreeableness",
+      "conscientiousness": "conscientiousness"
+    },
+    "what": {
+      "extraversion": "Enjoying company, conversation and activity. Its opposite is introversion.",
+      "openness": "Curiosity and interest in ideas, art and new experiences.",
+      "agreeableness": "A tendency to be kind, to trust others and to cooperate.",
+      "conscientiousness": "A tendency to be orderly, persistent and dependable."
+    },
+    "read_one": "The GWAS Catalog associates {{count}} variant with this trait; your file reads {{read}}.",
+    "read_other": "The GWAS Catalog associates {{count}} variants with this trait; your file reads {{read}}.",
+    "carried": "You carry the associated allele in {{count}} of those it reads.",
+    "effect_col": "Effect of each copy",
+    "study_col": "Study",
+    "more": "more {{trait}}",
+    "less": "less {{trait}}",
+    "no_direction": "the study does not say which way",
+    "size": {
+      "sd": "β {{value}} standard deviations",
+      "unit": "β {{value}} on the study's scale",
+      "other": "β {{value}}"
+    },
+    "author": "{{author}} et al.",
+    "caution": "Each variant explains a tiny part of the differences between people: the GWAS Catalog does not give the figure for each one, and the neuroticism score in this tab, which adds up almost a million variants, explains about 4%. Personality depends above all on the environment and on thousands of variants at once, so this does not describe who you are.",
+    "how_read": "On average, each copy of the allele goes with a little more or a little less of the trait among the people of the study; β is that difference per copy.",
+    "ambiguous": "† A/T or C/G variant: the other strand has the same letters, so it cannot be checked on which one the study gave its allele. If it was the other one, your copies would be the opposite.",
+    "unchecked": "Without the 1000 Genomes database it could not be checked that the study and your file give the letters on the same strand. If they do not, your copies would be different.",
+    "old_report": "This Traits analysis was saved before the personality variants. Press “Analyse” above again to see them.",
+    "needs_gwas": "The variants of extraversion, openness, agreeableness and conscientiousness need the GWAS Catalog database.",
+    "none_in_catalogue": "No variants in the GWAS Catalog, so no card: {{list}}.",
+    "from_gwas": "The variants of extraversion, openness, agreeableness and conscientiousness come from the Traits analysis, with the GWAS Catalog (version {{version}})."
   },
   "organ": {
     "intro": "Your variants that, according to GTEx, make a gene work more or less in some organ or tissue. Each card says in which organs it changes and by how much, compared with someone who does not carry the variant.",

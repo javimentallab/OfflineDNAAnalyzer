@@ -57,4 +57,10 @@ fn main() {
     );
     println!("genes: {}, with 1000G: {}", r.genes.len(), r.genes.iter().filter(|g| g.variants.iter().any(|v| v.kg.is_some())).count());
     println!("hirisplex read: {}/{}", r.hirisplex.iter().filter(|c| c.genotype.is_some()).count(), r.hirisplex.len());
+    for t in &r.personality.traits {
+        println!("big five {}: {} in the catalogue, {} read, unread {:?}", t.key, t.catalogue, t.variants.len(), t.unread.iter().map(|u| u.rsid).collect::<Vec<_>>());
+        for v in &t.variants {
+            println!("  rs{} {:?} {} copies={} of {} {:?} studies {:?}", v.rsid, v.genes, v.genotype, v.copies, v.allele, v.strand, v.studies.iter().map(|s| (&s.author, s.year, s.direction, s.effect, s.unit)).collect::<Vec<_>>());
+        }
+    }
 }
