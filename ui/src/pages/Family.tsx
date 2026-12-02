@@ -95,6 +95,13 @@ export default function FamilyPage() {
   const q = query.trim().toLowerCase().replace(/^chr/, "");
   const textOk = (s: string) => !q || s.toLowerCase().includes(q);
   const chromOk = (c: string) => !q || c.toLowerCase() === q;
+  const name = useNames(report);
+  const filters: Filters = { textOk, chromOk, name };
+  // The person chosen in «Shared DNA» holds for one report: a new one opens on you again (its
+  // people may differ). Here, so the number of the tab counts their pairs.
+  const [shareChoice, setShareChoice] = React.useState({ report, focus: 0 });
+  const focus = report ? shownFocus(report, shareChoice.report === report ? shareChoice.focus : 0) : 0;
+  const setFocus = (id: number) => setShareChoice({ report, focus: id });
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-8">
@@ -119,7 +126,7 @@ export default function FamilyPage() {
             <TabsList className="no-print">
               {TABS.map((x) => (
                 <TabsTrigger key={x} value={x} tip={t(`tip.family_tab.${x}`)}>
-                  {t(`family.tab.${x}`)} <Count n={tabCount(report, x)} />
+                  {t(`family.tab.${x}`)} <Count n={tabCount(report, x, filters, focus)} />
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -130,7 +137,7 @@ export default function FamilyPage() {
               <PhaseTab report={report} textOk={textOk} chromOk={chromOk} />
             </TabsContent>
             <TabsContent value="shared" className="space-y-3">
-              <SharedTab report={report} chromOk={chromOk} textOk={textOk} />
+              <SharedTab report={report} filters={filters} focus={focus} setFocus={setFocus} />
             </TabsContent>
             <TabsContent value="triangles" className="space-y-3">
               <TrianglesTab report={report} chromOk={chromOk} textOk={textOk} />
@@ -171,16 +178,44 @@ export default function FamilyPage() {
   );
 }
 
-function tabCount(r: FamilyReport, tab: Tab): number {
+/// The search of the page: by text (genes, diseases, people) or by chromosome.
+interface Filters {
+  textOk: (s: string) => boolean;
+  chromOk: (c: string) => boolean;
+  name: (id: number) => string;
+}
+
+/// What each tab shows with the search, the same lists its sub-tabs count (the number of a tab
+/// is the sum of its sub-tabs, decided by the author, 1-dic).
+function carrierGenes(c: CoupleReport, f: Filters): CarrierGene[] {
+  return c.genes.filter((g) => f.textOk(g.gene) || g.conditions.some((n) => f.textOk(n.en) || f.textOk(n.local ?? "")) || [...g.you, ...g.partner].some((v) => f.chromOk(v.chrom)));
+}
+type PhaseItem = { o: VariantOrigin } | { c: PhaseChrom };
+function phaseItems(ph: PhaseReport, f: Filters): PhaseItem[] {
+  return [...ph.origins.filter((o) => f.textOk(o.genes.join(" ")) || f.chromOk(o.chrom)).map((o) => ({ o })), ...ph.chroms.filter((c) => f.chromOk(c.chrom)).map((c) => ({ c }))];
+}
+/// The pairs of the person chosen in «Shared DNA».
+function sharedPairs(r: FamilyReport, focus: number, f: Filters): Pair[] {
+  return r.pairs.filter((p) => (p.a === focus || p.b === focus) && (f.textOk(f.name(p.a)) || f.textOk(f.name(p.b)) || !!p.kinship?.segments.some((s) => f.chromOk(s.chrom))));
+}
+function trianglesShown(r: FamilyReport, f: Filters): Triangle[] {
+  return r.triangles.filter((x) => f.chromOk(x.chrom) || x.people.some((id) => f.textOk(f.name(id))));
+}
+/// The person whose pairs «Shared DNA» shows: the one chosen, while they are in the report.
+function shownFocus(r: FamilyReport, chosen: number): number {
+  return r.people.some((p) => p.id === chosen) ? chosen : (r.people[0]?.id ?? 0);
+}
+
+function tabCount(r: FamilyReport, tab: Tab, f: Filters, focus: number): number {
   switch (tab) {
     case "carriers":
-      return r.carriers.reduce((n, c) => n + c.genes.length, 0);
+      return r.carriers.reduce((n, c) => n + carrierGenes(c, f).length, 0);
     case "phase":
-      return r.phase ? r.phase.origins.length + r.phase.chroms.length : 0;
+      return r.phase ? phaseItems(r.phase, f).length : 0;
     case "shared":
-      return r.pairs.filter((p) => p.kinship).length;
+      return sharedPairs(r, focus, f).filter((p) => p.kinship).length;
     case "triangles":
-      return r.triangles.length;
+      return r.people.length < 3 ? 0 : trianglesShown(r, f).length;
   }
 }
 
@@ -304,7 +339,7 @@ function CarriersTab({ report, textOk, chromOk }: { report: FamilyReport; textOk
         </Card>
       )}
       {report.carriers.map((c) => {
-        const genes = c.genes.filter((g) => textOk(g.gene) || g.conditions.some((n) => textOk(n.en) || textOk(n.local ?? "")) || [...g.you, ...g.partner].some((v) => chromOk(v.chrom)));
+        const genes = carrierGenes(c, { textOk, chromOk, name });
         return (
           <div key={c.partner} className="space-y-3">
             <Card>
@@ -500,11 +535,7 @@ function PhaseTab({ report, textOk, chromOk }: { report: FamilyReport; textOk: (
       setNote(isUiError(e) ? t(`error.${e.code}`, { defaultValue: e.detail }) : String(e));
     }
   };
-  type Item = { o: VariantOrigin } | { c: PhaseChrom };
-  const items: Item[] = [
-    ...ph.origins.filter((o) => textOk(o.genes.join(" ")) || chromOk(o.chrom)).map((o) => ({ o })),
-    ...ph.chroms.filter((c) => chromOk(c.chrom)).map((c) => ({ c })),
-  ];
+  const items = phaseItems(ph, { textOk, chromOk, name });
   return (
     <>
       <PhaseSummary ph={ph} name={name} />
@@ -743,15 +774,11 @@ function ShareMap({ report, focus, chromOk }: { report: FamilyReport; focus: num
   return <EChart build={build} height={rows.length * laneRow + 56} label={t("family.sh.map")} />;
 }
 
-function SharedTab({ report, chromOk, textOk }: { report: FamilyReport; chromOk: (c: string) => boolean; textOk: (s: string) => boolean }) {
+function SharedTab({ report, filters, focus, setFocus }: { report: FamilyReport; filters: Filters; focus: number; setFocus: (id: number) => void }) {
   const { t } = useTranslation();
-  const name = useNames(report);
-  // The person chosen holds for one report: a new one opens on you again (its people may differ).
-  const [choice, setChoice] = React.useState({ report, focus: 0 });
-  const chosen = choice.report === report ? choice.focus : 0;
-  const focus = report.people.some((p) => p.id === chosen) ? chosen : (report.people[0]?.id ?? 0);
-  const setFocus = (id: number) => setChoice({ report, focus: id });
-  const pairs = report.pairs.filter((p) => (p.a === focus || p.b === focus) && (textOk(name(p.a)) || textOk(name(p.b)) || !!p.kinship?.segments.some((s) => chromOk(s.chrom))));
+  const name = filters.name;
+  const chromOk = filters.chromOk;
+  const pairs = sharedPairs(report, focus, filters);
   const ok = pairs.filter((p) => p.kinship);
   const failed = pairs.filter((p) => !p.kinship);
   return (
@@ -877,7 +904,7 @@ function TrianglesTab({ report, chromOk, textOk }: { report: FamilyReport; chrom
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const name = useNames(report);
-  const list = report.triangles.filter((x) => chromOk(x.chrom) || x.people.some((id) => textOk(name(id))));
+  const list = trianglesShown(report, { textOk, chromOk, name });
   if (report.people.length < 3) {
     return (
       <>

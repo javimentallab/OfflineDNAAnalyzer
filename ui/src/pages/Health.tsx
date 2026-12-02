@@ -25,7 +25,7 @@ import { AlsoIn, FollowContext } from "@/components/ResultCard";
 import { CLINGEN_GROUPS, GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Fold, FollowBanner, Hl, SearchBox, SectionHeader, SectionIntro, PagedList, ReliabilityTabs, usePrinting, useLevelTab, useSectionRun, BaseUsedLine, OptionalMissing, LevelTabs, NeedBase } from "@/components/Section";
 import { ActionabilityTab, GeneBasesPrint, GenccTab, actionGenes, genccGenes } from "@/components/HealthGeneBases";
-import { DiseaseInfoPrint, HpoCoverage, HpoTab, MedlineTab, hpoAt, hpoShown, medlineAt, medlineShown } from "@/components/DiseaseInfo";
+import { DiseaseInfoPrint, HpoCoverage, HpoTab, MedlineTab, hpoAt, hpoCount, hpoShown, medlineAt, medlineCount, medlineShown } from "@/components/DiseaseInfo";
 import { RepeatsPrint, RepeatsTab, repeatsShown } from "@/components/RepeatsTab";
 import { useRepeats } from "@/lib/repeats";
 import { byReliable, useFirstTab } from "@/lib/tabOrder";
@@ -331,8 +331,8 @@ export default function HealthPage() {
                 ["gencc", t("health.tab_name.gencc"), health.gencc?.installed ? perLevel(genccShown, (g) => g.diseases) : 0],
                 ["actionability", t("health.tab_name.actionability"), health.actionability?.installed ? perLevel(actionShown, (g) => g.items) : 0],
                 ...GENE_TABS.slice(1).map((g) => [g.tab, g.label, geneTabCount(g.tab, g.base)] as const),
-                ["medlineplus", t("health.tab_name.medlineplus"), medlineShown(health, followed, q).length],
-                ["hpo", t("health.tab_name.hpo"), hpoShown(health, followed, q).length],
+                ["medlineplus", t("health.tab_name.medlineplus"), medlineCount(medlineShown(health, followed, q))],
+                ["hpo", t("health.tab_name.hpo"), hpoCount(hpoShown(health, followed, q))],
                 ["archaic", t("health.tab_name.archaic"), health.archaic && !health.archaic.missing_base ? archaicList.length : 0],
                 ["defences", t("health.tab_name.defences"), health.defences ? defencesList.length : 0],
                 ["organ_activity", t("health.tab_name.organ_activity"), organList.length],
