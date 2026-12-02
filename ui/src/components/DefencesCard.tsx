@@ -9,13 +9,15 @@ import { Badge } from "@/components/ui";
 import { AlsoIn, LinkButton, ReliabilityBadge, ResultCard, levelKey } from "@/components/ResultCard";
 import { LevelTabs, PagedList } from "@/components/Section";
 import { PrintLevels } from "@/components/PrintRows";
+import { UnreadNote, type UnreadItem } from "@/components/UnreadNote";
 
 /// The variants the file reads (a line of it, or a reference it assumes), with the gene followed
 /// and the search.
-export function defencesShown(health: Pick<HealthReport, "defences"> | null, followed: string | null, q: string): HealthDefence[] {
+/// `read` false: those it does not read, left out of the sub-tabs and said above them.
+export function defencesShown(health: Pick<HealthReport, "defences"> | null, followed: string | null, q: string, read = true): HealthDefence[] {
   return (health?.defences?.variants ?? []).filter(
     (v) =>
-      (v.copies !== null || v.genotype !== null) &&
+      (v.copies !== null || v.genotype !== null) === read &&
       (!followed || v.genes.includes(followed)) &&
       (!q || v.genes.some((g) => g.toLowerCase().includes(q)) || v.title.toLowerCase().includes(q) || v.infections.toLowerCase().includes(q) || `rs${v.rsid}` === q),
   );
@@ -102,12 +104,13 @@ export function DefenceCard({ v, current = "defences" }: { v: HealthDefence; cur
 
 /// Tab «Defences against infections»: the sub-tabs are the levels (Unrated when no database
 /// classifies the variant).
-export function DefencesTab({ d, list, followed }: { d: HealthDefences | undefined; list: HealthDefence[]; followed: boolean }) {
+export function DefencesTab({ d, list, unread, followed }: { d: HealthDefences | undefined; list: HealthDefence[]; unread: HealthDefence[]; followed: boolean }) {
   const { t } = useTranslation();
   if (!d) return <p className="text-sm">{t("defences.old_report")}</p>;
   return (
     <>
       <p className="text-sm text-muted-foreground">{t("defences.intro")}</p>
+      <UnreadNote items={unreadDefences(unread)} />
       <LevelTabs
         levels={list.map((v) => v.reliability)}
         followed={followed}
@@ -122,11 +125,20 @@ export function DefencesPrint({ d }: { d: HealthDefences | undefined }) {
   const { t } = useTranslation();
   if (!d) return <p className="text-sm text-muted-foreground">{t("defences.old_report")}</p>;
   const list = d.variants.filter((v) => v.copies !== null || v.genotype !== null);
+  const unread = d.variants.filter((v) => v.copies === null && v.genotype === null);
   return (
-    <PrintLevels levels={list.map((v) => v.reliability)}>
-      {(k) => list.filter((v) => levelKey(v.reliability) === k).map((v) => <DefenceCard key={v.id} v={v} />)}
-    </PrintLevels>
+    <>
+      <UnreadNote items={unreadDefences(unread)} />
+      <PrintLevels levels={list.map((v) => v.reliability)}>
+        {(k) => list.filter((v) => levelKey(v.reliability) === k).map((v) => <DefenceCard key={v.id} v={v} />)}
+      </PrintLevels>
+    </>
   );
+}
+
+/// The variants of the tab the file does not read, with their rsID.
+function unreadDefences(list: HealthDefence[]): UnreadItem[] {
+  return list.map((v) => ({ title: v.title, genes: v.genes, rsids: [`rs${v.rsid}`] }));
 }
 
 /// What the file reads of the variants (in the coverage fold of Health).

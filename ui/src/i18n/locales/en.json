@@ -1864,6 +1864,7 @@
     "col_signs": "Signs and symptoms"
   },
   "analysis": {
+    "unread_in_tab": "Not read, because your file has no readable genotype at their positions: {{list}}.",
     "choose_imputed_short": "Why use it: it deduces positions your chip did not read by comparing it with thousands of genomes; very accurate for common variants, poor for rare ones.",
     "analyse": "Analyse",
     "analyse_imputed": "Analyse with imputation",

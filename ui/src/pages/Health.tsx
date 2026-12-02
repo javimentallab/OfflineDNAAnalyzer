@@ -19,6 +19,7 @@ import { baseTip, family } from "@/lib/tips";
 import { ConditionLabel, ConditionList, ReliabilityBadge, ResultCard, conditionLabel, levelKey } from "@/components/ResultCard";
 import { PrintLevels, PrintRows, printSection, printSub } from "@/components/PrintRows";
 import { ArchaicEffectCard } from "@/components/ArchaicEffectCard";
+import { UnreadNote, unreadOf } from "@/components/UnreadNote";
 import { DefencesCoverage, DefencesPrint, DefencesTab, defencesShown } from "@/components/DefencesCard";
 import { BaseCard } from "@/pages/Bases";
 import { AlsoIn, FollowContext } from "@/components/ResultCard";
@@ -478,10 +479,10 @@ export default function HealthPage() {
               <HpoTab health={health} followed={followed} q={q} />
             </TabsContent>
             <TabsContent value="archaic" className="space-y-3">
-              <ArchaicTab a={health.archaic} list={archaicList} followed={!!followed} />
+              <ArchaicTab a={health.archaic} list={archaicList} unread={archaicShown(health, followed, q, false)} followed={!!followed} />
             </TabsContent>
             <TabsContent value="defences" className="space-y-3">
-              <DefencesTab d={health.defences} list={defencesList} followed={!!followed} />
+              <DefencesTab d={health.defences} list={defencesList} unread={defencesShown(health, followed, q, false)} followed={!!followed} />
             </TabsContent>
             <TabsContent value="organ_activity" className="space-y-3">
               <OrganActivityTab health={health} list={organList} followed={!!followed} />
@@ -686,10 +687,10 @@ function ClassicCard({ c }: { c: ClassicResult }) {
 }
 
 /// The archaic variants read in your file, with the gene followed and the search.
-function archaicShown(health: HealthReport | null, followed: string | null, q: string): HealthArchaicVariant[] {
+function archaicShown(health: HealthReport | null, followed: string | null, q: string, read = true): HealthArchaicVariant[] {
   return (health?.archaic?.variants ?? []).filter(
     (v) =>
-      v.copies !== null &&
+      v.copies !== null === read &&
       (!followed || v.genes.includes(followed)) &&
       (!q || v.genes.some((g) => g.toLowerCase().includes(q)) || v.title.toLowerCase().includes(q) || v.snps.some((s) => s.rsid === q)),
   );
@@ -697,13 +698,14 @@ function archaicShown(health: HealthReport | null, followed: string | null, q: s
 
 /// Tab «Archaic variants»: no database gives them a level, so one list «Unrated» (sub-tabs only
 /// when one was deduced by imputation: Poco fiable).
-function ArchaicTab({ a, list, followed }: { a: HealthArchaic | undefined; list: HealthArchaicVariant[]; followed: boolean }) {
+function ArchaicTab({ a, list, unread, followed }: { a: HealthArchaic | undefined; list: HealthArchaicVariant[]; unread: HealthArchaicVariant[]; followed: boolean }) {
   const { t } = useTranslation();
   if (!a) return <p className="text-sm">{t("health.archaic_old_report")}</p>;
   if (a.missing_base) return <NeedBase id={a.missing_base} adds={t("health.archaic_needs_lift")} />;
   return (
     <>
       <p className="text-sm text-muted-foreground">{t("health.archaic_intro")}</p>
+      <UnreadNote items={unreadOf(unread)} />
       <LevelTabs
         levels={list.map((v) => v.reliability)}
         followed={followed}
@@ -719,9 +721,12 @@ function ArchaicPrint({ a }: { a: HealthArchaic | undefined }) {
   if (a.missing_base) return <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>;
   const list = a.variants.filter((v) => v.copies !== null);
   return (
-    <PrintLevels levels={list.map((v) => v.reliability)}>
-      {(k) => list.filter((v) => levelKey(v.reliability) === k).map((v) => <ArchaicEffectCard key={v.id} e={v} health current="archaic" />)}
-    </PrintLevels>
+    <>
+      <UnreadNote items={unreadOf(a.variants.filter((v) => v.copies === null))} />
+      <PrintLevels levels={list.map((v) => v.reliability)}>
+        {(k) => list.filter((v) => levelKey(v.reliability) === k).map((v) => <ArchaicEffectCard key={v.id} e={v} health current="archaic" />)}
+      </PrintLevels>
+    </>
   );
 }
 

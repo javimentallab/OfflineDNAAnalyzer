@@ -1864,6 +1864,7 @@
     "col_signs": "Signos y síntomas"
   },
   "analysis": {
+    "unread_in_tab": "Sin leer, porque tu fichero no trae en sus posiciones un genotipo que se pueda leer: {{list}}.",
     "choose_imputed_short": "Por qué usarlo: deduce posiciones que tu chip no leyó comparándolo con miles de genomas; acierta mucho con las variantes comunes y poco con las raras.",
     "analyse": "Analizar",
     "analyse_imputed": "Analizar con imputación",

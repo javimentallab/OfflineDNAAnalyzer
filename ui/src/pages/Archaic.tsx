@@ -10,6 +10,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import {
   RELIABILITY_LEVELS,
+  type ArchaicEffect,
   type ArchaicEstimate,
   type ArchaicFrequency,
   type ArchaicGene,
@@ -30,6 +31,7 @@ import { Count, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, Sec
 import { printSection, printSub } from "@/components/PrintRows";
 import { ArchaicClassBadge as ClassBadge, ArchaicEffectCard, ArchaicReasons as Reasons } from "@/components/ArchaicEffectCard";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
+import { UnreadNote, unreadOf } from "@/components/UnreadNote";
 
 type Tab = "sprime" | "studies" | "vindija" | "denisova" | "thousand_genomes" | "genes";
 const TABS: { tab: Tab; base: string | null; label: string }[] = [
@@ -77,9 +79,11 @@ export default function ArchaicPage() {
     (r) => (!followed || r.genes.includes(followed)) && (!q || r.genes.some((g) => g.toLowerCase().includes(q)) || r.sites.some((s) => `rs${s.rsid}` === q)),
   );
   const estimates = !followed && !q ? (archaic?.estimates ?? []) : [];
-  const effects = (archaic?.effects ?? []).filter(
-    (e) => e.copies !== null && (!followed || e.genes.includes(followed)) && (!q || e.genes.some((g) => g.toLowerCase().includes(q)) || e.title.toLowerCase().includes(q) || e.snps.some((s) => s.rsid === q)),
-  );
+  const effectHit = (e: ArchaicEffect) =>
+    (!followed || e.genes.includes(followed)) && (!q || e.genes.some((g) => g.toLowerCase().includes(q)) || e.title.toLowerCase().includes(q) || e.snps.some((s) => s.rsid === q));
+  const effects = (archaic?.effects ?? []).filter((e) => e.copies !== null && effectHit(e));
+  // Those the file does not read: left out of the sub-tabs, said above them.
+  const unreadEffects = (archaic?.effects ?? []).filter((e) => e.copies === null && effectHit(e));
   const genomeOf = (tab: Tab): ArchaicGenomeResult | null => (tab === "vindija" ? archaic?.vindija ?? null : tab === "denisova" ? archaic?.denisova ?? null : null);
   const genomeRegions = (g: ArchaicGenomeResult | null) => (g?.regions ?? []).filter((r) => geneHit(r.genes));
   const genomeEffects = (g: ArchaicGenomeResult | null) => (g?.effects ?? []).filter((e) => geneHit(e.genes));
@@ -194,6 +198,7 @@ export default function ArchaicPage() {
 
               <TabsContent value="studies" className="space-y-3">
                 <InHealthNote list={archaic.in_health ?? []} />
+                <UnreadNote items={unreadOf(unreadEffects)} />
                 <ReliabilityTabs
                   followed={!!followed}
                   count={(r) => effects.filter((e) => e.reliability === r).length}
@@ -766,6 +771,7 @@ function ArchaicPrint({ a, label }: { a: ArchaicReport; label: (t: Tab) => strin
         t("base_tab.archaic_studies"),
         <>
           <InHealthNote list={a.in_health ?? []} />
+          <UnreadNote items={unreadOf(a.effects.filter((e) => e.copies === null))} />
           {RELIABILITY_LEVELS.map((r) => {
             const list = effects.filter((e) => e.reliability === r);
             return (
