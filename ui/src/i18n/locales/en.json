@@ -4893,6 +4893,12 @@
       "poor": "Level of the table: unreliable."
     },
     "marks_col": "Marks",
+    "mark_word": {
+      "weak_secretor": "weak secretor",
+      "tag": "tag",
+      "intron": "intron",
+      "null": "null"
+    },
     "deletion": "deletion",
     "unreadable": "cannot be read",
     "not_for_transfusion": "It does not replace a laboratory test: never use it for a transfusion or a pregnancy without confirming it.",

@@ -252,7 +252,19 @@ function TabResults({
     const list = table.filter((x) => x.reliability === rel);
     return list.length === 0 ? <Empty /> : <>{list.map((x) => <TraitCard key={x.id} x={x} sex={sex} />)}</>;
   }
-  return <PagedList items={gwas.filter((f) => f.reliability === rel)} render={(f) => <GwasCard key={`${f.rsid}-${f.group}-${f.allele}`} f={f} />} />;
+  const list = gwas.filter((f) => f.reliability === rel);
+  // How to read an OR or a β, once above the cards (it was in each of the ~850, 2-dic).
+  return (
+    <>
+      {list.length > 0 && <GwasDirectionNote />}
+      <PagedList items={list} render={(f) => <GwasCard key={`${f.rsid}-${f.group}-${f.allele}`} f={f} />} />
+    </>
+  );
+}
+
+function GwasDirectionNote() {
+  const { t } = useTranslation();
+  return <p className="text-xs text-muted-foreground">{t("traits.gwas.direction_note")}</p>;
 }
 
 /// The Big Five part of Mind and behaviour (components/BigFive): its notes and the variants
@@ -626,7 +638,6 @@ function GwasCard({ f }: { f: GwasFinding }) {
               </li>
             ))}
           </ul>
-          <p className="text-xs text-muted-foreground">{t("traits.gwas.direction_note")}</p>
           <Button variant="link" size="sm" className="no-print h-auto" onClick={() => void openUrl(`https://www.ebi.ac.uk/gwas/variants/rs${f.rsid}`)}>
             <ExternalLink /> {t("traits.gwas.link")}
           </Button>

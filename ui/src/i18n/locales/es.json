@@ -4893,6 +4893,12 @@
       "poor": "Nivel de la tabla: poco fiable."
     },
     "marks_col": "Marca",
+    "mark_word": {
+      "weak_secretor": "secretor débil",
+      "tag": "marcador",
+      "intron": "intrón",
+      "null": "nulo"
+    },
     "deletion": "deleción",
     "unreadable": "no se puede leer",
     "not_for_transfusion": "No sustituye a una prueba de laboratorio: no lo uses nunca para una transfusión ni para un embarazo sin confirmarlo.",

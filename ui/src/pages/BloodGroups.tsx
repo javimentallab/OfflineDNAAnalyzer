@@ -66,6 +66,13 @@ function subtitle(x: BloodResult, t: TFunction): string {
   return t(`blood.${x.id}.short.${x.result}`);
 }
 
+/// The marks and changes come from the analysis in English («O (tag)», «intron 1», «FY null»,
+/// «weak secretor»): those words in the interface language; names and HGVS stay as they are.
+const MARK_WORDS = ["weak secretor", "tag", "intron", "null"] as const;
+function markText(s: string, t: TFunction): string {
+  return MARK_WORDS.reduce((acc, w) => acc.replace(new RegExp(`\\b${w}\\b`, "g"), t(`blood.mark_word.${w.replace(" ", "_")}`)), s);
+}
+
 function readRow(r: BloodRead, t: TFunction) {
   const allele = r.counted === "D" ? t("blood.deletion") : r.counted;
   const genotype = [r.genotype || "—", r.imputed ? t("health.deduced").toLowerCase() : "", r.assumed_reference ? t("traits.assumed_reference") : ""].filter(Boolean).join(" · ");
@@ -74,7 +81,7 @@ function readRow(r: BloodRead, t: TFunction) {
     zygosity: r.copies === null ? t("blood.unreadable") : t("traits.copies_of", { count: r.copies, allele }),
     variant: r.reference === "-" ? `rs${r.rsid} · ${t("blood.deletion")}` : `rs${r.rsid} · ${r.reference}>${r.alt}`,
     scoreLabel: t("blood.marks_col"),
-    score: `${r.marks} · ${r.change}`,
+    score: `${markText(r.marks, t)} · ${markText(r.change, t)}`,
   };
 }
 
