@@ -214,6 +214,10 @@ fn whole_analysis_with_a_fake_aadr() {
     let skin = r.variants.iter().find(|x| x.id == "slc24a5_skin").unwrap();
     assert_eq!((skin.copies, skin.genotype.as_str()), (2, "AA"));
     assert_eq!(r.unread.len(), crate::variants::table().len() - 3);
+    // The gene and rsID of each one not read, in the same order, for the line above the tabs.
+    assert_eq!(r.unread_snps.iter().map(|s| s.id.clone()).collect::<Vec<_>>(), r.unread);
+    let irf4 = r.unread_snps.iter().find(|s| s.id == "irf4_pigment").unwrap();
+    assert_eq!((irf4.gene.as_str(), irf4.rsid), ("IRF4", 12203592));
     assert_eq!(r.regions.len(), 21);
     assert_eq!(r.epochs.len(), ancient::EPOCHS.len());
     assert_eq!((r.epochs[0].start, r.epochs[0].older, r.epochs[0].younger), (None, None, 10000));

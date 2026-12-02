@@ -294,6 +294,11 @@ fn unfit_alleles_are_not_read() {
     let (r, missing) = table::analyse(&genome(vec![v(17822931, 16, 48258198, "AT")]));
     assert!(r.iter().all(|t| t.id != "earwax_abcc11"));
     assert!(missing.contains(&"earwax_abcc11"));
+    // Each trait not read keeps its gene and rsID, in the same order, for the line above its tab.
+    let snps = crate::missing_snps(&missing);
+    assert_eq!(snps.iter().map(|s| s.id).collect::<Vec<_>>(), missing);
+    let earwax = snps.iter().find(|s| s.id == "earwax_abcc11").unwrap();
+    assert_eq!((earwax.gene, earwax.rsid), ("ABCC11", 17822931));
 }
 
 /// A VCF of the differences of a whole genome: a position not listed is the reference. The
