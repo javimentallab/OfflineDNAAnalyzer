@@ -3119,6 +3119,7 @@
     "today_pop_item": "{{pop}} {{pct}} ({{n}} personas)",
     "gene_variant": "{{title}} (rs{{rsid}})",
     "globe_point": "{{pct}} con el alelo · {{n}} personas · {{region}}",
+    "globe_groups": "Grupos de la AADR: {{list}}",
     "globe_arc": "{{people}} → {{region}}, hacia {{year}}",
     "globe_arc_undated": "{{people}} → {{region}}, sin fecha segura",
     "globe_intro": "Cada círculo es un lugar con genomas antiguos de la AADR en la época elegida: el color dice lo común que era el alelo, y el tamaño, cuántas personas hay.",

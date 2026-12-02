@@ -13,11 +13,11 @@ dna-db.workspace = true
 dna-health.workspace = true
 dna-traits.workspace = true
 dna-archaic.workspace = true
+dna-ancient.workspace = true
 serde.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
-dna-ancient.workspace = true
 dna-impute.workspace = true
 dna-polygenic.workspace = true
 serde_json.workspace = true

@@ -571,7 +571,7 @@ export default function GlobeLive(props: GlobeProps) {
       </div>
       {hover && (
         <div
-          className="pointer-events-none absolute z-10 max-w-[260px] rounded-md border bg-popover px-2 py-1 text-xs font-semibold text-popover-foreground shadow-md"
+          className="pointer-events-none absolute z-10 max-w-[260px] rounded-md border bg-popover px-2 py-1 text-xs font-semibold [overflow-wrap:anywhere] text-popover-foreground shadow-md"
           style={{ top: Math.max(4, hover.y - 30), ...(hover.x > view.current.w - 240 ? { right: view.current.w - hover.x + 14 } : { left: hover.x + 14 }) }}
         >
           {hover.label}
@@ -593,8 +593,8 @@ export default function GlobeLive(props: GlobeProps) {
             >
               <X className="size-3.5" />
             </button>
-            <div className="pr-6 text-[13px] font-semibold">{selected.label}</div>
-            {selected.detail && <div className="mt-0.5 text-xs whitespace-pre-line text-muted-foreground">{selected.detail}</div>}
+            <div className="pr-6 text-[13px] font-semibold [overflow-wrap:anywhere]">{selected.label}</div>
+            {selected.detail && <div className="mt-0.5 text-xs whitespace-pre-line text-muted-foreground [overflow-wrap:anywhere]">{selected.detail}</div>}
           </>
         )}
       </div>

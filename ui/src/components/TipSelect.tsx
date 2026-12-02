@@ -26,6 +26,22 @@ export function TipSelect({
   className?: string;
 }) {
   const chosen = options.find((o) => o.value === value);
+  // When the list closes, Radix gives the focus back to the button, and a tip opens on focus: it
+  // would stay open over the globe until the focus moved (2-dic). The focus given back right after
+  // closing does not open it; the pointer and the keyboard later on still do.
+  const [tipOpen, setTipOpen] = React.useState(false);
+  const justClosed = React.useRef(false);
+  const onListOpen = (open: boolean) => {
+    setTipOpen(false);
+    if (!open) {
+      justClosed.current = true;
+      window.setTimeout(() => (justClosed.current = false), 300);
+    }
+  };
+  const onTipOpen = (open: boolean) => {
+    if (open && justClosed.current) return;
+    setTipOpen(open);
+  };
   const trigger = (
     <Sl.Trigger
       id={id}
@@ -44,9 +60,9 @@ export function TipSelect({
     </Sl.Trigger>
   );
   return (
-    <Sl.Root value={value} onValueChange={onChange}>
+    <Sl.Root value={value} onValueChange={onChange} onOpenChange={onListOpen}>
       {chosen?.tip ? (
-        <Tt.Root>
+        <Tt.Root open={tipOpen} onOpenChange={onTipOpen}>
           <Tt.Trigger asChild>{trigger}</Tt.Trigger>
           <TipContent>{chosen.tip}</TipContent>
         </Tt.Root>

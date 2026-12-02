@@ -105,6 +105,9 @@ pub struct Place {
     pub epoch: String,
     /// AADR groups found there (at most three).
     pub groups: Vec<String>,
+    /// ISO code of the present-day country of the first person there, for the place's name on
+    /// the globe (the groups are the AADR's own labels, not names to show as a title).
+    pub country_code: Option<String>,
 }
 
 /// A place of [`Layout::places`] for one variant: its index, the people with data and the
@@ -201,8 +204,8 @@ impl Layout {
         let ids = region_ids();
         let mut slots = Vec::with_capacity(samples.len());
         let mut keys: HashMap<(i32, i32, usize), u32> = HashMap::new();
-        // Sum of coordinates, people, region, period, groups.
-        let mut acc: Vec<(f64, f64, u32, usize, usize, Vec<String>)> = Vec::new();
+        // Sum of coordinates, people, region, period, groups, country.
+        let mut acc: Vec<(f64, f64, u32, usize, usize, Vec<String>, Option<String>)> = Vec::new();
         for s in samples {
             let slot = (|| {
                 if s.date_bp <= 0.0 {
@@ -217,7 +220,7 @@ impl Layout {
                         // Places within about half a degree are drawn as one.
                         let key = ((lat * 2.0).round() as i32, (lon * 2.0).round() as i32, ei);
                         let k = *keys.entry(key).or_insert_with(|| {
-                            acc.push((0.0, 0.0, 0, ri, ei, Vec::new()));
+                            acc.push((0.0, 0.0, 0, ri, ei, Vec::new(), dna_ancient::countries::code(&s.country).map(String::from)));
                             (acc.len() - 1) as u32
                         });
                         let p = &mut acc[k as usize];
@@ -237,7 +240,14 @@ impl Layout {
         }
         let places = acc
             .into_iter()
-            .map(|(lat, lon, n, ri, ei, groups)| Place { lat: lat / n as f64, lon: lon / n as f64, region: ids[ri].into(), epoch: EPOCHS[ei].0.into(), groups })
+            .map(|(lat, lon, n, ri, ei, groups, country_code)| Place {
+                lat: lat / n as f64,
+                lon: lon / n as f64,
+                region: ids[ri].into(),
+                epoch: EPOCHS[ei].0.into(),
+                groups,
+                country_code,
+            })
             .collect();
         Layout { slots, places }
     }

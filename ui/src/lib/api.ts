@@ -2044,6 +2044,8 @@ export interface HistoryPlace {
   region: string;
   epoch: string;
   groups: string[];
+  /** Present-day country of the place (absent in a report saved before 2-dic). */
+  country_code?: string | null;
 }
 
 export interface HistoryCarrier {

@@ -28,6 +28,7 @@ import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
 import { RegionSelect, useReferenceRegion, type RegionChoice } from "@/components/RegionSelect";
 import { worldRegion } from "@/lib/worldRegions";
+import { countryName } from "@/lib/countryShares";
 
 type Tab = "aadr" | "studies" | "thousand_genomes" | "hgdp" | "sgdp" | "genes";
 const TABS: Tab[] = ["aadr", "studies", "thousand_genomes", "hgdp", "sgdp", "genes"];
@@ -1001,8 +1002,14 @@ function HistoryGlobe({
           id: `p${p}`,
           lat: place.lat,
           lon: place.lon,
-          label: place.groups.join(", "),
-          detail: t("history.globe_point", { pct: formatPercent(freq, lng, 0), n: formatNumber(n, lng), region: regionName(place.region, t) }),
+          // The country as the title; the AADR's group labels (long codes) below, in small type.
+          label: place.country_code ? countryName(place.country_code, lng) : regionName(place.region, t),
+          detail: [
+            t("history.globe_point", { pct: formatPercent(freq, lng, 0), n: formatNumber(n, lng), region: regionName(place.region, t) }),
+            place.groups.length > 0 ? t("history.globe_groups", { list: place.groups.join(", ") }) : null,
+          ]
+            .filter(Boolean)
+            .join("\n"),
           color: freqColour(freq),
           size: 4 + Math.min(10, Math.sqrt(n) * 2.2),
         };

@@ -3119,6 +3119,7 @@
     "today_pop_item": "{{pop}} {{pct}} ({{n}} people)",
     "gene_variant": "{{title}} (rs{{rsid}})",
     "globe_point": "{{pct}} with the allele · {{n}} people · {{region}}",
+    "globe_groups": "AADR groups: {{list}}",
     "globe_arc": "{{people}} → {{region}}, around {{year}}",
     "globe_arc_undated": "{{people}} → {{region}}, date not known for sure",
     "globe_intro": "Each circle is a place with ancient genomes of the AADR in the period chosen: its colour shows how common the allele was, and its size, how many people there are.",
