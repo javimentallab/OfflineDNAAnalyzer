@@ -552,7 +552,7 @@ prueba, cerca de un corte o varias respuestas posibles; Poco fiable: las pruebas
 
 | Resultado | Etiqueta o criterio de la fuente o del método | Nivel | La lectura lo baja con |
 |---|---|---|---|
-| Riesgo poligénico | PGS Catalog: desarrollada y evaluada en tu ascendencia, con evaluación publicada | Fiable | concordancia de lo leído con la puntuación entera < 0,9 (Con dudas) o < 0,75 (Poco fiable); variantes en el panel < 80 % / < 50 %; nada leído (Poco fiable); la mitad o más de la variación en el HLA (un nivel) |
+| Riesgo poligénico | PGS Catalog: desarrollada y evaluada en tu ascendencia, con evaluación publicada | Fiable | margen del percentil (en 9 de cada 10 personas de referencia, lo que se aparta el percentil con lo leído del de la puntuación entera) desde 23 puntos (Con dudas) o desde 36 (Poco fiable); variantes en el panel < 80 % / < 50 %; nada leído (Poco fiable); la mitad o más de la variación en el HLA (un nivel) |
 | | PGS Catalog: 20 % o más de tu ascendencia en grupos con menos del 10 % de las personas de desarrollo; o sin evaluación publicada; o 80 % o más pero evaluada en ellos | Con dudas | |
 | | PGS Catalog: 80 % o más de tu ascendencia sin representar y sin evaluar; o la puntuación es del otro sexo | Poco fiable | |
 | Sexo | X e Y de acuerdo (XX sin Y, XY con el Y leído) | Fiable | menos de 2.000 posiciones del X (Con dudas) |
@@ -643,6 +643,15 @@ Lo encontrado por la mañana, con lo que se ha hecho el 26-nov por la tarde (los
    desde la mitad, lo explica (`hla_heavy`) y baja un nivel como problema de lectura, con el aviso de bajada: el nivel de la puntuación
    es el de lo que dice el PGS Catalog (ver «Niveles»). Lo llevan celiaquía, esclerosis múltiple, diabetes tipo 1, psoriasis y artritis
    reumatoide. Ver 3.
+   **Revisado el 2-dic** (bilirrubina, PGS000697, de las del 1-dic): Fiable y 12,8 puntos entre el chip y el genoma de hu3C0611.
+   Los genotipos leídos coinciden; el chip no leyó rs11045819 (SLCO1B1, la tercera de más peso) y el genoma da una copia del alelo
+   que la baja. El nivel ya no lo pone la concordancia sino el margen del percentil (`percentile_shift`): en las personas de
+   referencia, los puntos que se aparta el percentil con tus variantes del de la entera, en 9 de cada 10. Límites 23 y 36, lo que
+   da una puntuación en campana con concordancia 0,9 y 0,75 (simulado con 503 personas: 22,9 y 35,6), así que en las puntuaciones
+   normales nada cambia. La bilirrubina da 13,5 con chip: los 12,8 de hu3C0611 son el 1 de cada 10 que más se mueve, y sigue Fiable.
+   15 chips del PGP y sus genomas, 50 puntuaciones: calcio (37 puntos) y lipoproteína(a) (42) pasan de Con dudas a Poco fiable;
+   PGS002030 (20) de Con dudas a Fiable en 12 de 15; ictus (GIGASTROKE, 24) de Fiable a Con dudas en los 3 de 15 que salían Fiable.
+   Mayor diferencia chip-genoma: Fiable 12,8 (bilirrubina), Con dudas 18,1, Poco fiable 33,6.
 7. **Sexo con un genoma pasado a chip**: con el Y poco leído (22-28 %) sale «no está claro» Poco fiable (`crates/dna-extras/src/sex.rs`,
    `y_on` pide más del 35 %). No es un error (no da el sexo contrario), pero un hombre con un genoma así no sabe que es hombre.
    **Arreglado el 26-nov**: con el Y a medio leer (15-35 %), 2.000 posiciones del X o más y casi sin heterocigotas, decide el X y sale

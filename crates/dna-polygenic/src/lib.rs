@@ -19,8 +19,13 @@
 //! Reliability of each score: the level of the score by what the PGS Catalog says of it
 //! (ancestry of development and evaluation, sex), lowered by what can be read of it (agreement,
 //! panel, nothing read, the HLA region; then `source_level` keeps the first). The worst of these:
-//! - Agreement between the partial and the complete score (in each population, weighted by
-//!   your proportions): r >= 0.9 reliable; 0.75-0.9 doubtful; below 0.75 unreliable.
+//! - What the missing variants do to the percentile: among the reference people (in each
+//!   population, weighted by your proportions), the percentile points that 9 in 10 of them
+//!   stay within between the score with your variants and the complete one. Below 23
+//!   reliable; 23-36 doubtful; from 36 unreliable. For a score shaped like a bell these are
+//!   the old limits on the correlation between the two (0.9 and 0.75), which it replaced
+//!   (2-dic): a score carried by one gene (bilirubin, UGT1A1) splits people into clusters,
+//!   and the correlation said nothing about how far the percentile moves inside them.
 //! - Variants of the score present in the reference panel: below 80 % doubtful, below
 //!   50 % unreliable (the rest, mostly insertions, deletions and very rare variants, cannot
 //!   be compared).
@@ -175,6 +180,10 @@ pub struct ScoreResult {
     pub percentile: f64,
     /// Agreement in each population, weighted by your proportions.
     pub agreement: f64,
+    /// Percentile points that 9 in 10 reference people stay within, between the score with
+    /// your variants and the complete one (`percentile_shift`), weighted the same way. What
+    /// sets the level of the reading.
+    pub percentile_shift: f64,
     /// Distribution of the blended reference (density at z = -4, -3.9 … 4).
     pub density: Vec<f32>,
     /// Share of the people the score was developed with that matches your ancestry
@@ -647,6 +656,48 @@ fn variance_share(part: &[f64], whole: &[f64]) -> f64 {
     (part.iter().zip(whole).map(|(x, y)| (x - mp) * (y - mw)).sum::<f64>() / n / (sw * sw)).clamp(0.0, 1.0)
 }
 
+/// From these percentile points (`percentile_shift`), doubtful and unreliable: what a bell
+/// shaped score gives with a correlation of 0.9 and 0.75 between the partial and the
+/// complete score, the limits used before (simulated with 503 people, the Europeans of the
+/// panel: 22.9 and 35.6).
+const SHIFT_DOUBTFUL: f64 = 23.0;
+const SHIFT_UNRELIABLE: f64 = 36.0;
+
+/// Percentile (0-100) of each value among all of them, ties sharing their average place.
+fn ranks(v: &[f64]) -> Vec<f64> {
+    let n = v.len();
+    let mut order: Vec<usize> = (0..n).collect();
+    order.sort_by(|&a, &b| v[a].total_cmp(&v[b]));
+    let mut out = vec![0.0; n];
+    let mut i = 0;
+    while i < n {
+        let mut j = i;
+        while j + 1 < n && (v[order[j + 1]] - v[order[i]]).abs() <= 1e-12 {
+            j += 1;
+        }
+        // Places i..=j (0-based) share their middle, as `below + half of equal`.
+        let p = 100.0 * (i as f64 + (j - i + 1) as f64 / 2.0) / n as f64;
+        for &k in &order[i..=j] {
+            out[k] = p;
+        }
+        i = j + 1;
+    }
+    out
+}
+
+/// How far the percentile with only your variants strays from the one with the complete
+/// score, among the reference people: the distance, in percentile points, that 9 in 10 of
+/// them stay within.
+fn percentile_shift(part: &[f64], whole: &[f64]) -> f64 {
+    if part.len() != whole.len() || part.is_empty() {
+        return 100.0;
+    }
+    let (a, b) = (ranks(part), ranks(whole));
+    let mut d: Vec<f64> = a.iter().zip(&b).map(|(x, y)| (x - y).abs()).collect();
+    d.sort_by(f64::total_cmp);
+    d[((0.9 * d.len() as f64) as usize).min(d.len() - 1)]
+}
+
 fn correlation(a: &[f64], b: &[f64]) -> f64 {
     let (ma, sa) = mean_sd(a);
     let (mb, sb) = mean_sd(b);
@@ -696,6 +747,7 @@ struct Blend {
     z: f64,
     percentile: f64,
     agreement: f64,
+    shift: f64,
     density: Vec<f32>,
 }
 
@@ -761,12 +813,13 @@ fn blend(q: &[f64; admix::K], members: &[Vec<usize>], amr_q: &[[f64; admix::K]],
     let m: f64 = (0..K).map(|k| q[k] * mean[k]).sum();
     let v: f64 = (0..K).map(|k| q[k] * var[k]).sum();
     if weight <= 0.0 || v <= 0.0 {
-        return Blend { z: 0.0, percentile: 50.0, agreement: 0.0, density: vec![] };
+        return Blend { z: 0.0, percentile: 50.0, agreement: 0.0, shift: 100.0, density: vec![] };
     }
     let z = (user - m) / v.sqrt();
     let mut percentile = 0.0;
     let mut dens = vec![0f32; 81];
     let mut agreement = 0.0;
+    let mut shift = 0.0;
     for k in (0..K).filter(|&k| !standardised[k].is_empty() && q[k] > 0.0) {
         let s = &standardised[k];
         let below = s.iter().filter(|&&x| x < z - 1e-12).count() as f64;
@@ -779,8 +832,9 @@ fn blend(q: &[f64; admix::K], members: &[Vec<usize>], amr_q: &[[f64; admix::K]],
         let part: Vec<f64> = members[k].iter().map(|&i| has[i]).collect();
         let whole: Vec<f64> = members[k].iter().map(|&i| full[i]).collect();
         agreement += w * correlation(&part, &whole);
+        shift += w * percentile_shift(&part, &whole);
     }
-    Blend { z, percentile, agreement, density: dens }
+    Blend { z, percentile, agreement, shift, density: dens }
 }
 
 /// Analyse `g` (already imputed, if that was asked for) with every score.
@@ -877,10 +931,10 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
         };
         if read[s] + deduced[s] == 0 {
             cap(Reliability::Poor, Reason { code: "nothing_read", value: None }, &mut reasons);
-        } else if mine.agreement < 0.75 {
-            cap(Reliability::Poor, Reason { code: "agreement_very_low", value: Some(mine.agreement) }, &mut reasons);
-        } else if mine.agreement < 0.9 {
-            cap(Reliability::Fair, Reason { code: "agreement_low", value: Some(mine.agreement) }, &mut reasons);
+        } else if mine.shift >= SHIFT_UNRELIABLE {
+            cap(Reliability::Poor, Reason { code: "shift_very_high", value: Some(mine.shift) }, &mut reasons);
+        } else if mine.shift >= SHIFT_DOUBTFUL {
+            cap(Reliability::Fair, Reason { code: "shift_high", value: Some(mine.shift) }, &mut reasons);
         }
         let panel_share = if m.variants > 0 { in_panel[s] as f64 / m.variants as f64 } else { 0.0 };
         if panel_share < 0.5 {
@@ -962,6 +1016,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<PolygenicReport,
             z: mine.z,
             percentile: mine.percentile,
             agreement: mine.agreement,
+            percentile_shift: mine.shift,
             density: mine.density,
             dev_share,
             unrepresented,

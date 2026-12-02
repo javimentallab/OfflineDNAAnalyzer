@@ -1075,8 +1075,8 @@
     },
     "score_agreement": {
       "title": "Agreement with the complete score",
-      "body": "A chip does not read every variant of a score. So that the comparison is fair, the reference people are counted only the variants your file has.\n\nTo know how much is lost, the program computes in those people the correlation between the score with your variants and the complete one: 1 is identical; below 0.9 the score is “Doubtful” and below 0.75 “Unreliable”. “Analyse with imputation” deduces many of the missing variants and usually raises it.",
-      "example": "“Agreement with the complete score: 0.94” on a card."
+      "body": "A chip does not read every variant of a score. To compare fairly, the reference people are only counted the variants your file has.\n\nTo know how much is lost, the program looks at two things in those people. The agreement is the correlation between the score with your variants and the complete one: 1 is identical. The percentile margin is how many points the percentile with your variants strays from that of the complete score, in 9 in 10 of them. The margin is what decides: from 23 points the score is «Doubtful» and from 36, «Unreliable». «Analyse with imputation» deduces many of the missing variants and usually reduces it.",
+      "example": "«Percentile margin from the missing variants: up to 9 points in 9 in 10 people» on a card."
     },
     "roh": {
       "title": "Runs of homozygosity and consanguinity",
@@ -2191,6 +2191,8 @@
     "variants_used": "Variants used",
     "used_of": "{{used}} of {{total}} ({{pct}})",
     "agreement": "Agreement with the complete score",
+    "shift": "Percentile margin from the missing variants",
+    "shift_value": "up to {{points}} points in 9 in 10 people",
     "method_label": "How it was built",
     "developed_in": "Ancestry of the people it was developed with",
     "not_reported": "not reported",
@@ -2275,6 +2277,8 @@
       "nothing_read": "Your file does not read any variant of this score.",
       "agreement_very_low": "What your file reads agrees only {{r}} with the complete score (below 0.75).",
       "agreement_low": "What your file reads agrees {{r}} with the complete score (below 0.9).",
+      "shift_very_high": "With what your file reads, the percentile can stray up to {{points}} points from that of the complete score (in 9 in 10 reference people; from 36 it is «Unreliable»).",
+      "shift_high": "With what your file reads, the percentile can stray up to {{points}} points from that of the complete score (in 9 in 10 reference people; from 23 it is «Doubtful»).",
       "panel_low": "Only {{pct}} of its variants are in the reference panel (below 50 %); the rest cannot be compared.",
       "panel_partial": "{{pct}} of its variants are in the reference panel (below 80 %).",
       "ancestry_dev": "{{pct}} of your ancestry is from populations that were barely among the people it was developed with; it has been evaluated in them, though.",

@@ -1075,8 +1075,8 @@
     },
     "score_agreement": {
       "title": "Concordancia con la puntuación completa",
-      "body": "Un chip no lee todas las variantes de una puntuación. Para que la comparación sea justa, a las personas de referencia solo se les cuentan las variantes que tiene tu fichero.\n\nPara saber cuánto se pierde, el programa calcula en esas personas la correlación entre la puntuación con tus variantes y la completa: 1 es idéntica; por debajo de 0,9 la puntuación sale «Con dudas» y por debajo de 0,75, «Poco fiable». «Analizar con imputación» deduce muchas de las variantes que faltan y suele subirla.",
-      "example": "«Concordancia con la puntuación completa: 0,94» en una tarjeta."
+      "body": "Un chip no lee todas las variantes de una puntuación. Para que la comparación sea justa, a las personas de referencia solo se les cuentan las variantes que tiene tu fichero.\n\nPara saber cuánto se pierde, el programa mira en esas personas dos cosas. La concordancia es la correlación entre la puntuación con tus variantes y la completa: 1 es idéntica. El margen del percentil son los puntos que se aparta el percentil con tus variantes del de la puntuación completa, en 9 de cada 10 de ellas. El que decide es el margen: desde 23 puntos la puntuación sale «Con dudas» y desde 36, «Poco fiable». «Analizar con imputación» deduce muchas de las variantes que faltan y suele reducirlo.",
+      "example": "«Margen del percentil por las variantes que faltan: hasta 9 puntos en 9 de cada 10 personas» en una tarjeta."
     },
     "roh": {
       "title": "Tramos de homocigosis y consanguinidad",
@@ -2191,6 +2191,8 @@
     "variants_used": "Variantes usadas",
     "used_of": "{{used}} de {{total}} ({{pct}})",
     "agreement": "Concordancia con la puntuación completa",
+    "shift": "Margen del percentil por las variantes que faltan",
+    "shift_value": "hasta {{points}} puntos en 9 de cada 10 personas",
     "method_label": "Cómo se construyó",
     "developed_in": "Ascendencia de las personas con que se desarrolló",
     "not_reported": "no consta",
@@ -2275,6 +2277,8 @@
       "nothing_read": "Tu fichero no lee ninguna variante de esta puntuación.",
       "agreement_very_low": "Lo que lee tu fichero concuerda solo {{r}} con la puntuación completa (menos de 0,75).",
       "agreement_low": "Lo que lee tu fichero concuerda {{r}} con la puntuación completa (menos de 0,9).",
+      "shift_very_high": "Con lo que lee tu fichero, el percentil puede apartarse hasta {{points}} puntos del de la puntuación completa (en 9 de cada 10 personas de referencia; desde 36 sale «Poco fiable»).",
+      "shift_high": "Con lo que lee tu fichero, el percentil puede apartarse hasta {{points}} puntos del de la puntuación completa (en 9 de cada 10 personas de referencia; desde 23 sale «Con dudas»).",
       "panel_low": "Solo el {{pct}} de sus variantes están en el panel de referencia (menos del 50 %); el resto no se puede comparar.",
       "panel_partial": "El {{pct}} de sus variantes están en el panel de referencia (menos del 80 %).",
       "ancestry_dev": "El {{pct}} de tu ascendencia es de poblaciones que apenas estaban entre las personas con que se desarrolló; eso sí, se ha evaluado en ellas.",

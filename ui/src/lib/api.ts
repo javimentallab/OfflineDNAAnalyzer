@@ -929,6 +929,10 @@ export interface PgsScore {
   z: number;
   percentile: number;
   agreement: number;
+  /// Percentile points that 9 in 10 reference people stay within between the score with your
+  /// variants and the complete one; what sets the level of the reading. Missing in analyses
+  /// saved before 2-dic.
+  percentile_shift?: number;
   density: number[];
   /// % of the development cohort matching your ancestry, and the part of you (0-1) in
   /// groups under 10 % of it.

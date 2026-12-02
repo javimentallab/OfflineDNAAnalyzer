@@ -293,7 +293,24 @@ fn blended_reference() {
     assert!((half.percentile - 50.0).abs() < 6.0, "{}", half.percentile);
     assert!(half.z.abs() < 0.15, "{}", half.z);
     assert!((half.agreement - 1.0).abs() < 1e-9);
+    assert!(half.shift.abs() < 1e-9, "the same score: the percentile does not move");
     assert_eq!(half.density.len(), 81);
+}
+
+/// The percentile margin: none when the order of the reference people is kept, whatever the
+/// scale; with ties sharing their place; large when a missing variant reorders them.
+#[test]
+fn percentile_margin() {
+    let whole: Vec<f64> = (0..100).map(|i| i as f64).collect();
+    let scaled: Vec<f64> = whole.iter().map(|x| 3.0 * x - 7.0).collect();
+    assert_eq!(percentile_shift(&scaled, &whole), 0.0);
+    assert_eq!(ranks(&[1.0, 1.0, 2.0, 0.0]), vec![50.0, 50.0, 87.5, 12.5]);
+    // Two clusters (one gene) read, a variant inside each cluster missing: nobody leaves
+    // their cluster, but inside it the order is lost.
+    let whole: Vec<f64> = (0..100).map(|i| if i < 50 { 0.0 } else { 10.0 } + (i % 50) as f64 * 0.01).collect();
+    let part: Vec<f64> = (0..100).map(|i| if i < 50 { 0.0 } else { 10.0 } + ((i * 37) % 50) as f64 * 0.01).collect();
+    assert!(correlation(&part, &whole) > 0.99);
+    assert!(percentile_shift(&part, &whole) > 20.0, "{}", percentile_shift(&part, &whole));
 }
 
 /// A GWAS "multi-ancestry (including European)": for an East Asian person, not missing, only

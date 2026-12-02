@@ -280,12 +280,15 @@ function reasonText(x: PgsScore["reasons"][number], t: (k: string, o?: Record<st
     r: x.value === null ? "" : dec(x.value, lng),
     // Shares 0-1 (panel coverage, part of your ancestry).
     pct: x.value === null ? "" : formatPercent(x.value, lng, 0),
+    // Percentile points (the percentile margin).
+    points: x.value === null ? "" : formatNumber(Math.round(x.value), lng),
   });
 }
 
 /// The reasons that come from the reading of the file (crates/dna-polygenic `cap` and the HLA
 /// region), not from what the PGS Catalog says of the score: they are what lowers its level.
-const READING_REASONS = new Set(["nothing_read", "agreement_very_low", "agreement_low", "panel_low", "panel_partial", "hla_heavy"]);
+// agreement_*: analyses saved before 2-dic, when the agreement set the level.
+const READING_REASONS = new Set(["nothing_read", "shift_very_high", "shift_high", "agreement_very_low", "agreement_low", "panel_low", "panel_partial", "hla_heavy"]);
 
 /** Why the reading lowered the score, for the card's warning (decided by the author, 1-dic). */
 function useLoweredReasons(s: PgsScore): string[] {
@@ -383,6 +386,12 @@ export const ScoreCard = React.memo(function ScoreCard({
               <dt className="text-muted-foreground">{t("polygenic.agreement")}</dt>
               <dd>{dec(s.agreement, lng)}</dd>
             </div>
+            {s.percentile_shift !== undefined && (
+              <div className="col-span-2">
+                <dt className="text-muted-foreground">{t("polygenic.shift")}</dt>
+                <dd>{t("polygenic.shift_value", { points: formatNumber(Math.round(s.percentile_shift), lng) })}</dd>
+              </div>
+            )}
             <div className="col-span-2">
               <dt className="text-muted-foreground">{t("polygenic.method_label")}</dt>
               <dd>{t(`polygenic.method.${s.method}`)}</dd>
