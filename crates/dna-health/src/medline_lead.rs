@@ -300,6 +300,23 @@ mod tests {
         }
     }
 
+    /// Every text of the MedlinePlus database `MEDLINE_DB` (read only) finds its translation in
+    /// the table of `LEADS_LANG` the way the program looks for it:
+    /// `MEDLINE_DB=… LEADS_LANG=es cargo test -p dna-health every_text_has_its_translation -- --ignored`
+    #[test]
+    #[ignore]
+    fn every_text_has_its_translation() {
+        let db = std::env::var("MEDLINE_DB").expect("MEDLINE_DB");
+        let lang = std::env::var("LEADS_LANG").unwrap_or_else(|_| "es".into());
+        let c = rusqlite::Connection::open_with_flags(&db, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY).unwrap();
+        let mut st = c.prepare("SELECT url, description FROM condition UNION ALL SELECT url, function FROM gene").unwrap();
+        let rows: Vec<(String, String)> = st.query_map([], |r| Ok((r.get(0)?, r.get(1)?))).unwrap().map(Result::unwrap).collect();
+        let leads = Leads::load(&lang);
+        let missing: Vec<&str> = rows.iter().filter(|(u, t)| leads.get(u, t).is_none()).map(|(u, _)| u.as_str()).collect();
+        eprintln!("{lang}: {} of {} texts translated", rows.len() - missing.len(), rows.len());
+        assert!(missing.is_empty(), "{lang}: {} without translation: {:?}", missing.len(), &missing[..missing.len().min(20)]);
+    }
+
     /// Writes the English beginnings of the MedlinePlus database `MEDLINE_DB` (read only) to
     /// `LEADS_OUT`, one `key<TAB>fingerprint<TAB>english` line each, to translate them:
     /// `MEDLINE_DB=… LEADS_OUT=… cargo test -p dna-health write_leads_to_translate -- --ignored`
