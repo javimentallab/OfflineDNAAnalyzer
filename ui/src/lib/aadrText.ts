@@ -196,13 +196,19 @@ export function aadrPublication(raw: string, t: TFunction): string {
 }
 
 /// The place of the AADR, «site (region, district…)»: the site, and what is in brackets apart.
-/// The country, when the brackets repeat it, goes (it is in its own field).
+/// The country, when the brackets repeat it, goes (it is in its own field). A bare «unknown» (the
+/// AADR's word for a site with no name: «unknown, Alagirsky») goes too.
 export function aadrPlace(locality: string, country: string): { site: string; area: string } {
   const s = locality.trim().replace(/^"|"$/g, "").trim();
   const m = /^(.+?)\s*\(([^()]*)\)\s*$/.exec(s);
-  if (!m) return { site: s, area: "" };
+  if (!m) return { site: known(s), area: "" };
   const parts = m[2].split(",").map((x) => x.trim()).filter(Boolean);
   const c = country.trim().toLowerCase();
-  const area = parts.filter((x, i) => !(i === parts.length - 1 && c && x.toLowerCase() === c)).join(", ");
-  return { site: m[1].trim(), area };
+  const area = parts.filter((x, i) => !(i === parts.length - 1 && c && x.toLowerCase() === c));
+  return { site: known(m[1]), area: known(area.join(", ")) };
+}
+
+/// A list of names without the ones that are only «unknown».
+function known(s: string): string {
+  return s.split(",").map((x) => x.trim()).filter((x) => x && !/^unknown$/i.test(x)).join(", ");
 }

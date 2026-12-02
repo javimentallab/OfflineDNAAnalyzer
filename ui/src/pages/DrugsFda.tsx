@@ -9,6 +9,7 @@ import { Badge, Button } from "@/components/ui";
 import { tabTitle } from "@/lib/tabTip";
 import { AlsoIn, ReliabilityBadge, ResultCard, useReadingReasons, type VariantRow } from "@/components/ResultCard";
 import { PagedList, NeedBase, ReliabilityTabs } from "@/components/Section";
+import { alleleName } from "@/lib/alleleName";
 
 const FDA_URL = "https://www.fda.gov/medical-devices/precision-medicine/table-pharmacogenetic-associations";
 
@@ -47,7 +48,7 @@ function readingRows(f: FdaFinding, t: (k: string, o?: Record<string, unknown>) 
     const parts = r.value.split(" · ").map((x) => x.trim());
     const byRsid = parts.every((x) => /^rs\d+ /.test(x));
     return {
-      genotype: byRsid ? parts.map((x) => x.split(" ")[1]).join(" · ") : r.value.split("Reference").join(t("drugs.reference_allele")),
+      genotype: byRsid ? parts.map((x) => x.split(" ")[1]).join(" · ") : alleleName(r.value, t),
       variant: byRsid ? parts.map((x) => x.split(" ")[0]).join(" · ") : r.gene,
       variantLabel: byRsid ? undefined : t("drugs.gene_col"),
       scoreLabel: t("drugs.fda_phenotype"),

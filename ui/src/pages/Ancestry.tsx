@@ -357,7 +357,7 @@ function countryMap(r: AncestryReference, t: TFunction, lng: string): GlobeChoro
         .filter((x): x is AncestryComponent => !!x && x.share >= PART_MIN && c.components.length > 1)
         .sort((a, b) => b.share - a.share)
         .map((x) => `${x.kind === "country" ? t("ancestry.ho_rest_short") : compName(x.code, t)}: ${pct(x.share, lng)}`);
-      return [t("ancestry.map_share", { pct: shareText(c, lng) }), t("ancestry.people", { count: c.samples, n: formatNumber(c.samples, lng) }), ...parts].join("\n");
+      return [t("ancestry.map_share", { pct: shareText(c, lng) }), t("ancestry.map_country_people", { count: c.samples, n: formatNumber(c.samples, lng) }), ...parts].join("\n");
     },
   };
 }

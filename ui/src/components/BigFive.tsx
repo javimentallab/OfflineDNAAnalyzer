@@ -29,6 +29,17 @@ export function BigFiveNotes({ traits }: { traits: TraitsReport }) {
   return <p className="text-sm text-muted-foreground">{t("big_five.none_in_catalogue", { list: none.join(", ") })}</p>;
 }
 
+/** Above the cards, once for all of them: how little each variant explains, and what the β is. */
+export function BigFiveIntro() {
+  const { t } = useTranslation();
+  return (
+    <div className="space-y-1">
+      <p className="rounded-md border px-2 py-1.5 text-xs">{t("big_five.caution")}</p>
+      <p className="text-xs text-muted-foreground">{t("big_five.how_read")}</p>
+    </div>
+  );
+}
+
 /** «más extraversión», «menos amabilidad», or that the study does not say. */
 function effectText(s: BigFiveStudy, key: string, lng: string, t: TFunction): string {
   const noun = t(`big_five.noun.${key}`);
@@ -117,7 +128,6 @@ export function BigFiveCard({ x }: { x: BigFiveTrait }) {
       rows={[]}
       details={
         <>
-          <p className="rounded-md border px-2 py-1.5 text-xs">{t("big_five.caution")}</p>
           <table className="w-full text-xs">
             <thead>
               <tr className="text-left text-muted-foreground">
@@ -135,7 +145,6 @@ export function BigFiveCard({ x }: { x: BigFiveTrait }) {
           </table>
           {x.variants.some((v) => v.strand === "ambiguous") && <p className="text-xs text-muted-foreground">{t("big_five.ambiguous")}</p>}
           {x.variants.some((v) => v.strand === "unchecked") && <p className="text-xs text-muted-foreground">{t("big_five.unchecked")}</p>}
-          <p className="text-xs text-muted-foreground">{t("big_five.how_read")}</p>
           <AlsoIn genes={genes} current="mind" />
         </>
       }

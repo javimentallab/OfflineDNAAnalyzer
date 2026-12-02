@@ -19,7 +19,7 @@ import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { BLOOD_TAB, BloodCoverage, BloodPrint, BloodTab, bloodCount, bloodGenes, bloodResults } from "@/pages/BloodGroups";
 import measured from "@/assets/measured-accuracy.json";
 import { PgsTraitPrint, PgsTraitTab, pgsTabReady, pgsTabScores, type UnratedPart } from "@/components/PgsTraitTab";
-import { BigFiveCard, BigFiveNotes } from "@/components/BigFive";
+import { BigFiveCard, BigFiveIntro, BigFiveNotes } from "@/components/BigFive";
 import { bigFiveCards, bigFiveGenes, bigFiveUnread } from "@/lib/bigFive";
 
 
@@ -267,7 +267,14 @@ function unratedMind(traits: TraitsReport, cards: BigFiveTrait[], unread: Unread
       </>
     ),
     count: cards.length,
-    cards: cards.map((x) => <BigFiveCard key={x.key} x={x} />),
+    cards: cards.length > 0 && (
+      <>
+        <BigFiveIntro />
+        {cards.map((x) => (
+          <BigFiveCard key={x.key} x={x} />
+        ))}
+      </>
+    ),
     foot: traits.personality?.installed ? <p className="text-xs text-muted-foreground">{t("big_five.from_gwas", { version: used?.version ?? "" })}</p> : null,
   };
 }

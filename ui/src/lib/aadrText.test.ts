@@ -116,4 +116,9 @@ describe("aadrPlace", () => {
     expect(aadrPlace("Medellin", "Colombia")).toEqual({ site: "Medellin", area: "" });
     expect(aadrPlace("Leiria - Cova das Lapas (Largo das Catacumbas)", "Portugal")).toEqual({ site: "Leiria - Cova das Lapas", area: "Largo das Catacumbas" });
   });
+  it("leaves out a bare «unknown»", () => {
+    expect(aadrPlace("unknown, Alagirsky (North Ossetia - Alania Republic of, Alagirsky District)", "Russia").site).toBe("Alagirsky");
+    expect(aadrPlace("Unknown", "Bahamas")).toEqual({ site: "", area: "" });
+    expect(aadrPlace("Bac-Topole-unknown-site-2 (South Bačka District)", "Serbia").site).toBe("Bac-Topole-unknown-site-2");
+  });
 });

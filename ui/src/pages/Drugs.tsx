@@ -15,6 +15,7 @@ import { Count, Empty, Fold, FollowBanner, Hl, LevelTabs, ReliabilityTabs, Searc
 import { family } from "@/lib/tips";
 import { PrintLevels, PrintRows, printSection, printSub } from "@/components/PrintRows";
 import { FindingCard } from "@/pages/Health";
+import { alleleName } from "@/lib/alleleName";
 import { FdaCoverage, FdaPrint, FdaTab, fdaFilter } from "@/pages/DrugsFda";
 import { HlaPrint, HlaTab, ReadsCoverage, hlaFilter, hlaPhenotypeText } from "@/pages/DrugsReads";
 
@@ -53,8 +54,8 @@ function tidy(s: string): string {
 }
 
 /// Allele names, with "Reference" (no change from the reference sequence) translated.
-function alleleLabel(n: string | null, t: (k: string) => string): string {
-  return (n ?? "").split("Reference").join(t("drugs.reference_allele"));
+function alleleLabel(n: string | null, t: (k: string, o?: Record<string, unknown>) => string): string {
+  return alleleName(n, t);
 }
 
 function phenotypeLabel(p: string | null, t: (k: string, o?: Record<string, unknown>) => string): string {

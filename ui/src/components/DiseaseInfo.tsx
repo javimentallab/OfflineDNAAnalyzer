@@ -18,20 +18,8 @@ import { AlsoIn, ConditionLabel, LinkButton, ReliabilityBadge, ResultCard, condi
 import { PrintRows, printSection, printSub } from "@/components/PrintRows";
 import { Count, Hl, PagedList, useLevelTab, usePrinting } from "@/components/Section";
 import { BaseCard } from "@/pages/Bases";
+import { inheritanceList } from "@/lib/inheritance";
 
-
-/// A MedlinePlus inheritance pattern ("Autosomal dominant", "Autosomal dominant+New variant")
-/// in the interface language; one it does not know stays as MedlinePlus writes it.
-function inheritanceText(h: string, t: (k: string, o?: Record<string, unknown>) => string): string {
-  return h
-    .split("+")
-    .map((part) => {
-      const p = part.trim();
-      const key = p.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
-      return t(`medlineplus.inh_${key}`, { defaultValue: p });
-    })
-    .join(" + ");
-}
 
 /// Genes with something at this level: a condition (MedlinePlus), or the gene itself when
 /// MedlinePlus links no condition to it.
@@ -95,7 +83,10 @@ function Paragraphs({ text, lead, untranslated }: { text: string; lead?: Medline
     return (
       <div className="space-y-1.5">
         <p>
-          {lead.lead} <span className="text-xs italic text-muted-foreground">({t("condition.automatic")})</span>
+          {lead.lead}{" "}
+          <Tip text={t("medlineplus.automatic_help")}>
+            <span className="text-xs italic text-muted-foreground">({t("condition.automatic")})</span>
+          </Tip>
         </p>
         {rest.length > 0 && (all || printing) && (
           <div className="space-y-1.5 border-l pl-2">
@@ -149,7 +140,7 @@ function Reviewed({ s }: { s: MedlineText }) {
 }
 
 function ConditionBlock({ c, carrier, lead, untranslated }: { c: MedlineCondition; carrier: boolean; lead: MedlineLead | null; untranslated: boolean }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <div className="space-y-1 border-l-2 pl-3">
       <p className="font-medium">
@@ -166,7 +157,7 @@ function ConditionBlock({ c, carrier, lead, untranslated }: { c: MedlineConditio
       </p>
       {c.inheritance.length > 0 && (
         <p className="text-xs">
-          <span className="text-muted-foreground">{t("medlineplus.inheritance")}:</span> {c.inheritance.map((h) => inheritanceText(h, t)).join(", ")}
+          <span className="text-muted-foreground">{t("medlineplus.inheritance")}:</span> {inheritanceList(c.inheritance, t, i18n.language)}
         </p>
       )}
       {carrier && <p className="text-sm">{t("medlineplus.carrier")}</p>}
@@ -193,11 +184,8 @@ export function MedlineCard({ g, level, health }: { g: MedlineGene; level: Level
       badges={
         <>
           <ReliabilityBadge r={level === "none" ? null : level} />
-          {translated ? (
-            <Badge variant="outline" tip={t("medlineplus.automatic_help")}>
-              {t("condition.automatic")}
-            </Badge>
-          ) : (
+          {/* A translated text says so right after it, and the source line below: no badge too. */}
+          {!translated && (
             <Badge variant="outline" tip={t("medlineplus.english_help")}>
               {t("condition.english")}
             </Badge>
