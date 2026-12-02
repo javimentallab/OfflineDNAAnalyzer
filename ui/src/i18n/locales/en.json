@@ -1025,7 +1025,7 @@
     "pharmacogenomics": {
       "title": "Pharmacogenetics",
       "body": "Pharmacogenetics studies how your genes change the response to medicines: whether they work, what dose you need and how likely side effects are.\n\nMany medicines are transformed in the liver by enzymes, such as those of the CYP family. If your genes make an enzyme that works slower or faster than usual, the medicine builds up or is cleared sooner, and the usual dose may not suit you.",
-      "example": "The CPIC tab in Medicines gives, for each medicine, the dose recommendation according to your genes."
+      "example": "The “International guidelines” tab in Medicines gives, for each medicine, the dose recommendation according to your genes."
     },
     "star_alleles": {
       "title": "Star alleles and diplotype",
@@ -1090,7 +1090,7 @@
     "ibd": {
       "title": "Shared segments (IBD)",
       "body": "Two relatives have identical stretches of DNA because they inherited them from the same ancestor: identical-by-descent (IBD) segments. The closer the relationship, the more centimorgans they share and the longer the segments.\n\nIn a «half-identical» segment you share one of the two copies; in an «identical» one, both (typical of siblings). By chance, two people of the same origin share short segments: segments under 7 cM are treated with great caution.",
-      "example": "Extras, «Kinship» tab: «You share one copy along 34 cM»."
+      "example": "Family and partner, «Kinship and shared DNA» tab: «You share one copy along 34 cM»."
     },
     "kinship_coefficient": {
       "title": "Kinship coefficient",
@@ -1125,7 +1125,7 @@
     "trait_models": {
       "title": "Prediction models: probabilities and AUC",
       "body": "For traits such as eye colour, researchers fit a model on thousands of people whose DNA and colour are known. For each genotype the model gives a probability for each colour (for example, 80% brown, 15% intermediate and 5% blue); the predicted colour is the most likely one. For hair and skin, the authors also give a reading guide that looks at the shade or at the second category: “brown or dark brown”, “pale, leaning darker”.\n\nAccuracy is measured with the AUC: 1 is always right and 0.5 is no better than tossing a coin. HIrisPlex-S tells apart blue and brown eyes very well (0.94 and 0.95), red hair (0.92) and dark skins (0.87 and 0.97), and less well intermediate eyes and light skins (0.72 to 0.74).\n\nIn the program, the level of each prediction is the probability the model itself gives to the predicted colour: Reliable from 70%, Some doubt from 50 to 70% and Unreliable below. The AUC and what was deduced are said on the card but do not change the level. What was measured with real people goes apart, under “Measured accuracy”.",
-      "example": "The “Eye colour” card in the HIrisPlex-S tab, with one bar per colour."
+      "example": "The “Eye colour” card in the “Eyes, hair and skin” tab of Traits, with one bar per colour."
     },
     "gwas": {
       "title": "Association studies (GWAS) and p-values",
@@ -1190,22 +1190,22 @@
     "gene_validity": {
       "title": "Gene-disease validity",
       "body": "Before reading a variant, you need to know whether its gene really causes the disease. Expert groups review the published studies and grade each gene-disease pair: definitive, strong, moderate, limited, disputed or refuted. ClinGen does it with its own experts; GenCC gathers what some twenty groups say, ClinGen among them.\n\nSome sources, such as Orphanet, do not grade the evidence: GenCC calls what they contribute “supportive”. When sources disagree, the program says so and trusts that pair less.",
-      "example": "The GenCC tab: “Strong · Labcorp Genetics · 2023-01-02” under each disease, and the “Sources disagree” tag."
+      "example": "The “Genes and diseases” tab of Health: “Strong · Labcorp Genetics · 2023-01-02” under each disease, and the “Sources disagree” tag."
     },
     "actionability": {
       "title": "Clinical actionability",
       "body": "A gene-disease pair is “actionable” when knowing the risk lets you do something useful: prevent the disease, detect it early or treat it better. ClinGen's Actionability group scores, separately for adults and for children, how serious the disease is, how likely it is with the variant, how well the measures work and how burdensome they are.\n\nActionability is about the disease, not about you: it says what could be done if a clinical test confirmed a variant that causes it.",
-      "example": "The ClinGen Actionability tab: “Strong actionability · Adults”."
+      "example": "The “Possible measures” tab of Health: “Strong actionability · Adults”."
     },
     "phenotype": {
       "title": "Phenotype and HPO",
       "body": "The phenotype is what can be observed in a person: height, eye colour, or the signs and symptoms of a disease. The Human Phenotype Ontology (HPO) gives each sign or symptom a name and a code (such as HP:0001250, seizure) and lists the ones described in each disease.\n\nThose lists describe the disease as seen in the people who have it, not you: a variant in a gene does not mean having them or going to have them, and many signs appear only in some patients (the frequency says how many). Each one says how well it is documented: PCS (a published clinical study), TAS (a statement by experts, without individual patients) or IEA (an automatic inference).",
-      "example": "The HPO tab of Health, with the signs grouped by body system."
+      "example": "The “Symptoms” tab of Health, with the signs grouped by body system."
     },
     "drug_label": {
       "title": "Drug label and the FDA table",
       "body": "Every medicine comes with a label (the prescribing information), written by the company and approved by the health authority of each country. Some labels say that people with a certain genetic result should take another dose, avoid the medicine or be watched more closely.\n\nThe FDA, the medicines agency of the United States, gathers those statements in a table and sorts them into three sections by how far the data go: 1, enough to recommend something about the treatment; 2, a possible effect on safety or response; 3, an effect only on how the body handles the medicine. Labels in other countries may say something different.",
-      "example": "The tag “FDA section 1” on the cards of the FDA tab."
+      "example": "The tag “FDA section 1” on the cards of the “US official notices” tab in Medicines."
     },
     "blood_group": {
       "title": "Blood group and antigen",
