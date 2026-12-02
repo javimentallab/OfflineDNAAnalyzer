@@ -74,7 +74,11 @@ fn ficheros_iguales_a_1000_genomes() {
                 continue;
             }
             let mut wrong = 0;
-            for r in rows.iter().filter(|r| (f.has_y_mt() || r.chrom <= 23) && !r.gt.is_empty()) {
+            // In chips, the three mitochondrial probes that read the base next to them
+            // (`dna_core::mt::MISREAD_PROBES`, at 300, 16179 and 16180 of build 37) are read as
+            // no call on purpose: 1000 Genomes' base is not expected there.
+            let misread = |r: &truth::Row| f != Fmt::Vcf37 && r.chrom == 25 && [300, 16179, 16180].contains(&r.pos);
+            for r in rows.iter().filter(|r| (f.has_y_mt() || r.chrom <= 23) && !r.gt.is_empty() && !misread(r)) {
                 let chrom = match r.chrom {
                     23 => Chrom::X,
                     24 => Chrom::Y,

@@ -127,6 +127,12 @@ pub fn store_view() -> Option<Store> {
     if let Some(m) = std::fs::read(extra.join("manifest.json")).ok().and_then(|b| serde_json::from_slice::<serde_json::Value>(&b).ok()) {
         let extra_folders = m.get("folders").and_then(|f| f.as_object()).cloned().unwrap_or_default();
         for (id, info) in m.get("bases").and_then(|b| b.as_object()).cloned().unwrap_or_default() {
+            // Una base propia más vieja (esquema menor) que la instalada ya no manda: la carpeta
+            // real se puso al día (2-dic: un PGS Catalog de esquema 2 tapaba al de esquema 3).
+            let schema = |v: &serde_json::Value| v.get("schema").and_then(|s| s.as_u64()).unwrap_or(0);
+            if bases.get(&id).is_some_and(|real| schema(real) > schema(&info)) {
+                continue;
+            }
             let dir = extra_folders.get(&id).and_then(|v| v.as_str()).map(PathBuf::from).unwrap_or_else(|| extra.join("bases"));
             folders.insert(id.clone(), serde_json::Value::String(dir.display().to_string()));
             bases.insert(id, info);

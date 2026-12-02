@@ -534,7 +534,7 @@ struct ImputeProgress {
 /// Databases that decide which deduced "same as the reference" genotypes the imputation
 /// keeps, with their versions: installing or updating one of them imputes again.
 fn imputation_key(store: &Store) -> String {
-    ["imputation_panel", "pgs_catalog", "gwas_catalog", "liftover_grch38", dna_ancient::AADR]
+    ["imputation_panel", "pgs_catalog", "gwas_catalog", "liftover_grch36", "liftover_grch38", dna_ancient::AADR]
         .iter()
         .map(|id| format!("{id}={}", store.installed(id).filter(|_| store.is_current(id)).map(|i| i.version).unwrap_or_default()))
         .collect::<Vec<_>>()
