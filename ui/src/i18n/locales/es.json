@@ -2702,7 +2702,7 @@
       "GIH": "Guyaratíes (Houston)",
       "ITU": "Telugu (Reino Unido)",
       "PJL": "Panyabíes (Pakistán)",
-      "STU": "Tamiles de Sri Lanka (R. U.)",
+      "STU": "Tamiles de Sri Lanka (Reino Unido)",
       "MXL": "Mexicanos (Los Ángeles)",
       "PUR": "Puertorriqueños",
       "CLM": "Colombianos (Medellín)",
@@ -5017,6 +5017,7 @@
       "role": "Quién es",
       "missing": "ya no está donde estaba",
       "add": "Añadir un fichero",
+      "same_as_yours": "Es tu mismo fichero",
       "private": "Úsalos solo con su permiso: son sus datos de salud. Se quedan en memoria; si guardas el análisis (cifrado), se guarda con él dónde están y sus nombres."
     },
     "cov": {
@@ -5034,7 +5035,8 @@
       "warning_nothing": "No encontrar nada no descarta nada: un chip lee muy pocas de las variantes de enfermedad que existen.",
       "need_clinvar": "Para comparar portadores hace falta ClinVar:",
       "no_partner": "Añade el fichero de tu pareja, márcalo como «Pareja» y pulsa «Analizar».",
-      "summary": "Con {{partner}}: {{n}} genes de enfermedades recesivas en los que los dos lleváis una variante de enfermedad (o, en el cromosoma X, en los que importa para vuestros hijos).",
+      "summary_one": "Con {{partner}}: {{n}} gen de una enfermedad recesiva en el que los dos lleváis una variante de enfermedad (o, en el cromosoma X, en el que importa para vuestros hijos).",
+      "summary_other": "Con {{partner}}: {{n}} genes de enfermedades recesivas en los que los dos lleváis una variante de enfermedad (o, en el cromosoma X, en los que importa para vuestros hijos).",
       "tested": "Posiciones de enfermedad de ClinVar leídas: {{you}} en tu fichero y {{partner}} en el de {{name}}, de {{total}}.",
       "only_one": "Genes recesivos en los que solo uno de los dos lleva algo: {{you}} tuyos y {{partner}} de {{name}}. Con un solo portador ningún hijo estaría afectado (hasta donde leen los ficheros).",
       "intro_good": "Las dos lecturas son fiables. Aun así, confírmalo con una prueba clínica.",
@@ -5134,6 +5136,7 @@
       "focus": "Visto desde:",
       "map": "Tramos compartidos con cada persona, por cromosoma",
       "map_intro": "Tramos de una copia que {{name}} comparte con cada una de las demás personas (una línea por persona en cada cromosoma).",
+      "map_intro_you": "Tramos de una copia que compartes con cada una de las demás personas (una línea por persona en cada cromosoma).",
       "pair_title": "{{a}} y {{b}}",
       "sides": "De lo que compartís: {{paternal}} cM por el lado de tu padre, {{maternal}} cM por el de tu madre, {{both}} cM en las dos copias y {{unknown}} cM sin lado conocido.",
       "side": {

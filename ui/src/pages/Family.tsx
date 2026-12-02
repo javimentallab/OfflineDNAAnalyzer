@@ -223,7 +223,10 @@ function tabCount(r: FamilyReport, tab: Tab, f: Filters, focus: number): number 
 
 function FilesCard() {
   const { t } = useTranslation();
-  const { familyFiles: family, setFamilyFiles: setFamily } = useApp();
+  const { familyFiles: family, setFamilyFiles: setFamily, opened } = useApp();
+  // The same file as your own (a slip when choosing): said next to it.
+  const norm = (p: string) => p.split("\\").join("/").toLowerCase();
+  const samePath = (p: string) => !!opened && norm(p) === norm(opened.path);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [role, setRole] = React.useState<Role>("partner");
@@ -282,6 +285,7 @@ function FilesCard() {
               {f.file_name}
               {f.missing ? ` · ${t("family.files.missing")}` : ` · ${t(`family.sex.${f.summary.sex}`)} · ${f.summary.build}`}
             </span>
+            {samePath(f.path) && <span className="shrink-0 text-xs text-amber-600 dark:text-amber-400">{t("family.files.same_as_yours")}</span>}
             <Button variant="ghost" size="sm" onClick={() => void remove(f.id)}>
               <X /> {t("extras.kin.forget")}
             </Button>
@@ -344,7 +348,7 @@ function CarriersTab({ report, textOk, chromOk }: { report: FamilyReport; textOk
           <div key={c.partner} className="space-y-3">
             <Card>
               <CardContent className="space-y-1 p-5 text-sm">
-                <p>{t("family.car.summary", { partner: name(c.partner), n: c.genes.length })}</p>
+                <p>{t("family.car.summary", { partner: name(c.partner), n: c.genes.length, count: c.genes.length })}</p>
                 <p className="text-xs text-muted-foreground">
                   {t("family.car.tested", {
                     you: formatNumber(c.tested_you, lng),
@@ -461,7 +465,7 @@ function CarrierCard({ g, c, report }: { g: CarrierGene; c: CoupleReport; report
             })}
           </p>
           <Reasons list={g.reasons} prefix="family.car.reason" />
-          <p className="text-xs text-muted-foreground">{t("family.car.inheritance", { list: g.inheritance.join(", ") })}</p>
+          <p className="text-xs text-muted-foreground">{t("family.car.inheritance", { list: g.inheritance.map((m) => t(`moi.${m}`, { defaultValue: m })).join(", ") })}</p>
         </>
       }
       clinvarIds={ids}
@@ -794,7 +798,7 @@ function SharedTab({ report, filters, focus, setFocus }: { report: FamilyReport;
       </div>
       <Card>
         <CardContent className="space-y-2 p-5 text-sm">
-          <p>{t("family.sh.map_intro", { name: name(focus) })}</p>
+          <p>{focus === 0 ? t("family.sh.map_intro_you") : t("family.sh.map_intro", { name: name(focus) })}</p>
           <ShareMap report={report} focus={focus} chromOk={chromOk} />
         </CardContent>
       </Card>
@@ -980,7 +984,7 @@ function FamilyPrint({ report }: { report: FamilyReport }) {
           {report.carriers.length === 0 && <p className="text-sm text-muted-foreground">{t("family.car.no_partner")}</p>}
           {report.carriers.map((c) => (
             <div key={c.partner} className="space-y-2">
-              <p className="text-sm">{t("family.car.summary", { partner: name(c.partner), n: c.genes.length })}</p>
+              <p className="text-sm">{t("family.car.summary", { partner: name(c.partner), n: c.genes.length, count: c.genes.length })}</p>
               {levels(c.genes, (g) => g.reliability, (g) => <CarrierCard key={g.gene} g={g} c={c} report={report} />)}
             </div>
           ))}

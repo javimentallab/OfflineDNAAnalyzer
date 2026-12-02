@@ -72,7 +72,14 @@ function TissueTable({ tissues }: { tissues: OrganTissueEffect[] }) {
   const shown = all || printing ? tissues : tissues.slice(0, FIRST);
   return (
     <div className="space-y-1">
-      <table className="w-full text-xs">
+      {/* Fixed column widths: the columns stay put when the list opens and line up with the
+          other variants' tables in the same card. */}
+      <table className="w-full table-fixed text-xs">
+        <colgroup>
+          <col className="w-[55%]" />
+          <col className="w-[25%]" />
+          <col className="w-[20%]" />
+        </colgroup>
         <thead>
           <tr className="text-left text-muted-foreground">
             <th className="font-normal">{t("organ.col_tissue")}</th>

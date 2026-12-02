@@ -5017,6 +5017,7 @@
       "role": "Who it is",
       "missing": "no longer where it was",
       "add": "Add a file",
+      "same_as_yours": "It is your own file",
       "private": "Use them only with their permission: they are their health data. They stay in memory; if you keep the analysis (encrypted), where they are and their names are kept with it."
     },
     "cov": {
@@ -5034,7 +5035,8 @@
       "warning_nothing": "Finding nothing does not rule anything out: a chip reads very few of the disease variants that exist.",
       "need_clinvar": "Comparing carriers needs ClinVar:",
       "no_partner": "Add your partner's file and mark it as \"Partner\", then press \"Analyse\".",
-      "summary": "With {{partner}}: {{n}} genes of recessive diseases where you both carry a disease variant (or, on the X chromosome, where it matters for your children).",
+      "summary_one": "With {{partner}}: {{n}} gene of a recessive disease where you both carry a disease variant (or, on the X chromosome, where it matters for your children).",
+      "summary_other": "With {{partner}}: {{n}} genes of recessive diseases where you both carry a disease variant (or, on the X chromosome, where it matters for your children).",
       "tested": "Disease positions of ClinVar read: {{you}} in your file and {{partner}} in that of {{name}}, of {{total}}.",
       "only_one": "Recessive genes where only one of you carries something: {{you}} yours and {{partner}} of {{name}}. With one carrier only, no child would be affected (as far as the files read).",
       "intro_good": "Both readings are reliable. Even so, confirm it with a clinical test.",
@@ -5134,6 +5136,7 @@
       "focus": "Seen from:",
       "map": "Stretches shared with each person, by chromosome",
       "map_intro": "Stretches of one copy that {{name}} shares with each of the others (one line per person in each chromosome).",
+      "map_intro_you": "Stretches of one copy that you share with each of the others (one line per person in each chromosome).",
       "pair_title": "{{a}} and {{b}}",
       "sides": "Of what you share: {{paternal}} cM on your father's side, {{maternal}} cM on your mother's, {{both}} cM on both copies and {{unknown}} cM without a known side.",
       "side": {
