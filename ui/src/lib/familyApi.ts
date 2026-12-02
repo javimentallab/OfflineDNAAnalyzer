@@ -1,7 +1,7 @@
 // Family and partner: the files of other people loaded besides yours (one list, shared with
 // the kinship tab of Extras) and the report of the section. Mirrors crates/dna-family.
 import { invoke } from "@tauri-apps/api/core";
-import type { Build, Category, ConditionName, KinshipReport, Reliability, Sex, Summary } from "@/lib/api";
+import type { Build, Category, ConditionName, KinshipReport, Localized, Reliability, Sex, Summary } from "@/lib/api";
 
 export type Role = "partner" | "father" | "mother" | "sibling" | "child" | "other";
 export const ROLES: readonly Role[] = ["partner", "father", "mother", "sibling", "child", "other"];
@@ -195,7 +195,7 @@ export interface SegmentSide {
   reliability: Reliability;
 }
 
-export interface FamilyReport {
+export interface FamilyReport extends Localized {
   people: PersonInfo[];
   carriers: CoupleReport[];
   clinvar_missing: boolean;

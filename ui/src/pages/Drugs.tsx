@@ -4,6 +4,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink } from "lucide-react";
 import { RELIABILITY_LEVELS, type ClinPgxFinding, type DpwgFinding, type DrugRecommendation, type DrugsReport, type GeneCall, type Level } from "@/lib/api";
 import { byReliable, useFirstTab } from "@/lib/tabOrder";
+import { drugsLangStuck } from "@/lib/relocalize";
 import { tabTipOf, tabTitle } from "@/lib/tabTip";
 import { capitalise, formatNumber } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
@@ -101,6 +102,8 @@ export default function DrugsPage() {
   const printing = usePrinting();
   const [query, setQuery] = React.useState("");
   const [followed, setFollowed] = React.useState<string | null>(null);
+  // Saved before 2-dic in another language: those texts cannot change language (lib/relocalize.ts).
+  const stuckLang = drugsLangStuck(drugs, lng);
   // What each tab shows in its «Fiable» sub-tab, on the whole analysis (not the search nor the
   // followed gene): the tabs go by it, most first (decided by the author, 1-dic). A tab without
   // levels (frequencies, positions) or whose database is not installed counts 0.
@@ -202,6 +205,11 @@ export default function DrugsPage() {
           <SearchBox value={query} onChange={setQuery} placeholder={t("drugs.search")} />
           {drugs.listing === "variants_only" && <p className="rounded-lg border border-amber-500/50 bg-amber-500/10 p-3 text-sm">{t("drugs.listing_variants_only")}</p>}
           {(drugs.listing === "whole_genome" || drugs.listing === "reference_blocks") && <p className="text-sm text-muted-foreground">{t("drugs.listing_absent_reference")}</p>}
+          {stuckLang && (
+            <p className="rounded-lg border border-amber-500/50 bg-amber-500/10 p-3 text-sm">
+              {t("drugs.legacy_language", { lang: new Intl.DisplayNames([i18n.language], { type: "language" }).of(stuckLang) ?? stuckLang })}
+            </p>
+          )}
           <FollowBanner gene={followed} onStop={() => setFollowed(null)} />
           <FollowContext.Provider value={followApi}>
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">

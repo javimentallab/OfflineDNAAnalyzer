@@ -148,17 +148,34 @@ pub struct DrugRecommendation {
     /// warns that the result is less reliable because the file cannot be read well).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_level: Option<Reliability>,
+    /// The English originals of the translated texts, to show the result in another language
+    /// without analysing it again (none when nothing was translated).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub en: Option<RecommendationEn>,
+}
+
+/// The English originals of a recommendation's texts.
+#[derive(Clone, Debug, Default, Serialize)]
+pub struct RecommendationEn {
+    pub drug: String,
+    pub implications: BTreeMap<String, String>,
+    pub recommendation: String,
+    pub comments: Option<String>,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct CpicResult {
     pub calls: Vec<GeneCall>,
     pub recommendations: Vec<DrugRecommendation>,
+    /// Gene -> English original of its `consultation`, only for those translated (to show the
+    /// result in another language without analysing it again).
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub consultation_en: BTreeMap<String, String>,
 }
 
 /// Translations of CPIC texts and medicine names shipped with the program:
 /// `english<TAB>translation` lines.
-fn translations(lang: &str) -> HashMap<String, &'static str> {
+pub(crate) fn translations(lang: &str) -> HashMap<String, &'static str> {
     let t = match lang {
         "es" => include_str!("../data/cpic/es.tsv"),
         _ => "",
@@ -167,7 +184,7 @@ fn translations(lang: &str) -> HashMap<String, &'static str> {
 }
 
 /// The text in the chosen language, or the original when there is no translation.
-fn tr(map: &HashMap<String, &'static str>, text: &str) -> String {
+pub(crate) fn tr(map: &HashMap<String, &'static str>, text: &str) -> String {
     let key: String = text.replace(['\t', '\r', '\n'], " ").trim().to_string();
     map.get(&key).map(|x| x.to_string()).unwrap_or_else(|| text.to_string())
 }
@@ -490,7 +507,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             lookup_values: vec![],
         };
         if let Some(c) = from_reads.iter().find(|c| c.gene == *gene) {
-            calls.push(GeneCall { consultation: c.consultation.as_ref().map(|x| tr(&trs, x)), ..c.clone() });
+            calls.push(c.clone());
             continue;
         }
         if gene == "CYP2D6" || gene.starts_with("HLA-") || method == "ALLELE_STATUS" || chr == "chrX" {
@@ -508,7 +525,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             let tables = crate::nat2::Tables { defs: &gene_defs, variants_of: &variants_of, loc_by_id: &loc_by_id, function_of: &func_of, alleles: &alleles };
             let pheno = |called: &[CalledAllele]| {
                 let r = phenotype_of(gene, false, called, &results, &lookups);
-                (r.and_then(|r| s(r, "result")), r.and_then(|r| s(r, "consultationtext")).map(|x| tr(&trs, &x)))
+                (r.and_then(|r| s(r, "result")), r.and_then(|r| s(r, "consultationtext")))
             };
             calls.push(crate::nat2::call(g, lifts, &tables, &pheno));
             continue;
@@ -731,7 +748,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
             alleles: called,
             phenotype,
             activity_score,
-            consultation: result.and_then(|r| s(r, "consultationtext")).map(|x| tr(&trs, &x)),
+            consultation: result.and_then(|r| s(r, "consultationtext")),
             reliability: None,
             source_level: None,
             reading,
@@ -792,30 +809,52 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, from_reads: &[GeneCal
         if !ok {
             continue;
         }
-        let implications: BTreeMap<String, String> = r
-            .get("implications")
-            .and_then(|o| o.as_object())
-            .map(|o| o.iter().filter(|(_, v)| v.as_str().is_some_and(|x| !x.is_empty() && x != "n/a")).map(|(k, v)| (k.clone(), tr(&trs, v.as_str().unwrap_or_default()))).collect())
-            .unwrap_or_default();
+        // In English first: the translations below, and the originals kept with them.
+        let en = RecommendationEn {
+            drug: s(r, "drugid").and_then(|d| drug_name.get(&d).cloned()).unwrap_or_default(),
+            implications: r
+                .get("implications")
+                .and_then(|o| o.as_object())
+                .map(|o| o.iter().filter_map(|(k, v)| v.as_str().filter(|x| !x.is_empty() && *x != "n/a").map(|x| (k.clone(), x.to_string()))).collect())
+                .unwrap_or_default(),
+            recommendation: s(r, "drugrecommendation").unwrap_or_default(),
+            comments: s(r, "comments").filter(|c| c != "n/a"),
+        };
+        let implications: BTreeMap<String, String> = en.implications.iter().map(|(k, v)| (k.clone(), tr(&trs, v))).collect();
         let gid = i(r, "guidelineid");
         let strength = strength_level(&s(r, "classification").unwrap_or_default());
+        let drug = if en.drug.is_empty() { String::new() } else { tr(&trs, &en.drug) };
+        let recommendation = tr(&trs, &en.recommendation);
+        let comments = en.comments.as_ref().map(|c| tr(&trs, c));
+        let translated = drug != en.drug || implications != en.implications || recommendation != en.recommendation || comments != en.comments;
         out.push(DrugRecommendation {
-            drug: s(r, "drugid").and_then(|d| drug_name.get(&d).cloned()).map(|d| tr(&trs, &d)).unwrap_or_default(),
+            drug,
             genes: key.keys().cloned().collect(),
             applies_to,
             implications,
-            recommendation: tr(&trs, &s(r, "drugrecommendation").unwrap_or_default()),
+            recommendation,
             classification: s(r, "classification").unwrap_or_default(),
             population: s(r, "population").unwrap_or_default(),
-            comments: s(r, "comments").filter(|c| c != "n/a").map(|c| tr(&trs, &c)),
+            comments,
             guideline: gid.and_then(|g| guideline.get(&g).map(|x| x.0.clone())),
             guideline_url: gid.and_then(|g| guideline.get(&g).map(|x| x.1.clone())).filter(|u| !u.is_empty()),
             reliability: strength.map(|st| worse(st, worst)),
             source_level: strength.filter(|st| worse(*st, worst) != *st),
+            en: translated.then_some(en),
         });
     }
     out.sort_by(|a, b| (&a.drug, &a.population).cmp(&(&b.drug, &b.population)));
-    CpicResult { calls, recommendations: out }
+    // The consultation texts, translated last so that their originals can be kept.
+    let mut consultation_en = BTreeMap::new();
+    for c in &mut calls {
+        if let Some(text) = c.consultation.as_mut() {
+            let local = tr(&trs, text);
+            if local != *text {
+                consultation_en.insert(c.gene.clone(), std::mem::replace(text, local));
+            }
+        }
+    }
+    CpicResult { calls, recommendations: out, consultation_en }
 }
 
 /// The reference base of GRCh37 at these GRCh37 positions (chromosome, position), from the

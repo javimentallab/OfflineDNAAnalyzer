@@ -98,8 +98,9 @@ fn table() -> &'static [Def] {
 }
 
 /// The texts of a variant in a language: title, what it does, none, one, two copies, trade-off,
-/// population, infections, note on the level; and whether they are the English ones.
-fn texts(lang: &str, id: &str) -> ([String; 9], bool) {
+/// population, infections, note on the level; and whether they are the English ones. Also used
+/// to show a saved result in another language without analysing it again.
+pub fn texts(lang: &str, id: &str) -> ([String; 9], bool) {
     let (text, untranslated) = match lang.split('-').next().unwrap_or("en") {
         "es" => (ES, false),
         "en" => (EN, false),

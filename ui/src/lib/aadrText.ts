@@ -29,6 +29,12 @@ export function aadrSex(raw: string, t: TFunction): string | null {
   return m[2] ? `${sex} (${m[2]})` : sex;
 }
 
+/// The Y haplogroup of a woman (`n/a (female)`): she has no Y chromosome, so the field is not
+/// shown at all (chosen by the user, 2-dic).
+export function aadrNoY(raw: string): boolean {
+  return /^n\/?a\b[.\s]*\(\s*female\s*\)$/i.test(raw.trim());
+}
+
 /// A haplogroup; the AADR writes «n/a» with the reason when it has none: `n/a (female)`,
 /// `n/a (sex unknown)`, `n/a (<2x)` (mitochondrial coverage below 2×), also with dots for spaces.
 export function aadrHaplogroup(raw: string, t: TFunction): string {

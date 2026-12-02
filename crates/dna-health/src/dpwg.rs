@@ -11,7 +11,7 @@ use crate::rsid_sites::RsidSites;
 use dna_core::{Genome, Genotype};
 use dna_db::Store;
 use serde::Serialize;
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 #[derive(Clone, Debug, Serialize)]
 pub struct DpwgFinding {
@@ -41,6 +41,22 @@ pub struct DpwgFinding {
     /// warns that the result is less reliable because the file cannot be read well).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_level: Option<Reliability>,
+    /// The English originals of the translated texts, to show the result in another language
+    /// without analysing it again (none when nothing was translated).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub en: Option<DpwgEn>,
+}
+
+/// The English originals of a DPWG finding's texts.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct DpwgEn {
+    /// Each medicine of `drug`.
+    pub drugs: Vec<String>,
+    pub description: String,
+    pub recommendation: String,
+    pub alt: Option<(String, String)>,
+    pub evidence: Option<String>,
+    pub relevance: Option<String>,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -50,6 +66,9 @@ pub struct DpwgResult {
     /// Medicines whose genes were read and for which DPWG gives no row for your result
     /// (no change needed).
     pub no_change: Vec<String>,
+    /// The English originals of `no_change` (same order), only when some is a translation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub no_change_en: Option<Vec<String>>,
     /// Genes in DPWG guidelines that a chip cannot read (CYP2D6, HLA…).
     pub unreadable: Vec<String>,
     /// Genes of the guidelines that could not be read from your file (positions missing, a
@@ -149,7 +168,7 @@ fn specific_geno(label: &str, gene: &str) -> bool {
     matches!(parse(label, gene), Cond::Geno(..))
 }
 
-fn translations(lang: &str) -> HashMap<String, &'static str> {
+pub(crate) fn translations(lang: &str) -> HashMap<String, &'static str> {
     let mut map = crate::clinpgx::translations(lang);
     let t = match lang {
         "es" => include_str!("../data/dpwg/es.tsv"),
@@ -170,7 +189,7 @@ fn same_genotype(mine: &str, want: &str) -> bool {
     !palindromic(want) && !palindromic(mine) && sorted(&comp(mine)) == sorted(want)
 }
 
-fn tr(map: &HashMap<String, &'static str>, s: &str) -> String {
+pub(crate) fn tr(map: &HashMap<String, &'static str>, s: &str) -> String {
     let s: String = s.split_whitespace().collect::<Vec<_>>().join(" ");
     map.get(&s).map(|x| x.to_string()).unwrap_or(s)
 }
@@ -207,7 +226,9 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Dpw
 fn compare(g: &Genome, sites: &RsidSites, trs: &HashMap<String, &'static str>, calls: &[GeneCall], guidelines: Vec<(String, String, String, String)>, rows: &HashMap<String, Vec<Row>>) -> DpwgResult {
     let by_gene: HashMap<&str, &GeneCall> = calls.iter().map(|c| (c.gene.as_str(), c)).collect();
     let mut findings = Vec::new();
-    let mut no_change = BTreeSet::new();
+    // Medicine in your language -> its English name.
+    let mut no_change: BTreeMap<String, String> = BTreeMap::new();
+    let clean = |s: &str| s.split_whitespace().collect::<Vec<_>>().join(" ");
     let mut unreadable = BTreeSet::new();
     let mut not_read = BTreeSet::new();
     let mut with_finding: BTreeSet<String> = BTreeSet::new();
@@ -283,7 +304,7 @@ fn compare(g: &Genome, sites: &RsidSites, trs: &HashMap<String, &'static str>, c
         }
         if matched.is_empty() {
             for d in drugs.split(';').filter(|d| !d.is_empty()) {
-                no_change.insert(tr(trs, d));
+                no_change.insert(tr(trs, d), clean(d));
             }
             continue;
         }
@@ -298,23 +319,34 @@ fn compare(g: &Genome, sites: &RsidSites, trs: &HashMap<String, &'static str>, c
             let rec = row.recommendation.trim_start().to_lowercase();
             let action = !(rec.starts_with("no action") || rec.starts_with("none") || rec.is_empty());
             let phenotype = if specific_geno(&row.label, &gene) { None } else { call.and_then(|c| c.phenotype.clone()) };
-            let opt = |s: &str| Some(tr(trs, s)).filter(|x| !x.is_empty());
+            // In English first: the translations below, and the originals kept with them.
+            let opt = |s: &str| Some(clean(s)).filter(|x| !x.is_empty());
+            let en = DpwgEn {
+                drugs: row.drug.split(';').map(clean).filter(|d| !d.is_empty()).collect(),
+                description: clean(&row.description),
+                recommendation: clean(&row.recommendation),
+                alt: (!row.alt_header.is_empty()).then(|| (clean(&row.alt_header), clean(&row.alt_recommendation))),
+                evidence: opt(&row.evidence),
+                relevance: opt(&row.relevance),
+            };
+            let local = translate_dpwg(trs, &en);
             findings.push(DpwgFinding {
                 guideline: id.clone(),
                 gene: gene.clone(),
-                drug: row.drug.split(';').map(|d| tr(trs, d)).filter(|d| !d.is_empty()).collect::<Vec<_>>().join(", "),
+                drug: local.drugs.join(", "),
                 label: row.label.clone(),
                 yours,
-                description: tr(trs, &row.description),
-                recommendation: tr(trs, &row.recommendation),
-                alt: (!row.alt_header.is_empty()).then(|| (tr(trs, &row.alt_header), tr(trs, &row.alt_recommendation))),
-                evidence: opt(&row.evidence),
-                relevance: opt(&row.relevance),
+                description: local.description.clone(),
+                recommendation: local.recommendation.clone(),
+                alt: local.alt.clone(),
+                evidence: local.evidence.clone(),
+                relevance: local.relevance.clone(),
                 phenotype,
                 action,
                 url: url.clone(),
                 reliability,
                 source_level,
+                en: (local != en).then_some(en),
             });
         }
     }
@@ -323,8 +355,28 @@ fn compare(g: &Genome, sites: &RsidSites, trs: &HashMap<String, &'static str>, c
     for f in &findings {
         with_finding.extend(f.drug.split(", ").map(str::to_string));
     }
-    let no_change = no_change.into_iter().filter(|d| !with_finding.contains(d)).collect();
-    DpwgResult { installed: true, findings, no_change, unreadable: unreadable.into_iter().collect(), not_read: not_read.into_iter().collect() }
+    let (no_change, en): (Vec<String>, Vec<String>) = no_change.into_iter().filter(|(d, _)| !with_finding.contains(d)).unzip();
+    DpwgResult {
+        installed: true,
+        findings,
+        no_change_en: crate::clinpgx::originals(&no_change, en),
+        no_change,
+        unreadable: unreadable.into_iter().collect(),
+        not_read: not_read.into_iter().collect(),
+    }
+}
+
+/// The texts of a finding in the language of `trs`.
+fn translate_dpwg(trs: &HashMap<String, &'static str>, en: &DpwgEn) -> DpwgEn {
+    let opt = |s: &Option<String>| s.as_ref().map(|x| tr(trs, x)).filter(|x| !x.is_empty());
+    DpwgEn {
+        drugs: en.drugs.iter().map(|d| tr(trs, d)).filter(|d| !d.is_empty()).collect(),
+        description: tr(trs, &en.description),
+        recommendation: tr(trs, &en.recommendation),
+        alt: en.alt.as_ref().map(|(h, r)| (tr(trs, h), tr(trs, r))),
+        evidence: opt(&en.evidence),
+        relevance: opt(&en.relevance),
+    }
 }
 
 #[cfg(test)]
@@ -403,6 +455,34 @@ mod tests {
         assert!(same_genotype("TC", "CT") && same_genotype("AG", "TC") && !same_genotype("CC", "TT"));
         // A/T reads the same on both strands: only as read.
         assert!(same_genotype("AT", "TA") && !same_genotype("AT", "CG"));
+    }
+
+    /// In another language the result keeps the English originals of what was translated, to
+    /// change language without analysing again; untranslated, nothing more.
+    #[test]
+    fn keeps_the_english_originals() {
+        let trs = translations("es");
+        let guidelines = vec![
+            ("g1".to_string(), String::new(), "SLCO1B1".to_string(), "simvastatin".to_string()),
+            ("g2".to_string(), String::new(), "CYP2C19".to_string(), "clopidogrel".to_string()),
+        ];
+        let rows = HashMap::from([
+            ("g1".to_string(), vec![row("SLCO1B1 521 CC", "simvastatin", "Avoid")]),
+            ("g2".to_string(), vec![row("CYP2C19 PM", "clopidogrel", "Choose another")]),
+        ]);
+        let g = genome("rs4149056\t12\t21331549\tCC\n");
+        let r = compare(&g, &RsidSites::default(), &trs, &[call("CYP2C19", "Normal Metabolizer")], guidelines, &rows);
+        let f = &r.findings[0];
+        assert_eq!((f.drug.as_str(), f.recommendation.as_str()), ("simvastatina", "Evitar"));
+        let en = f.en.as_ref().expect("originals");
+        assert_eq!((en.drugs.clone(), en.recommendation.as_str()), (vec!["simvastatin".to_string()], "Avoid"));
+        assert_eq!(r.no_change, vec!["clopidogrel"]);
+        // «clopidogrel» is the same in both: no originals.
+        assert!(r.no_change_en.is_none());
+        // In English nothing is translated, nothing is kept twice.
+        let g = genome("rs4149056\t12\t21331549\tCC\n");
+        let r = run(&g, &[call("CYP2C19", "Normal Metabolizer")]);
+        assert!(r.findings.iter().all(|f| f.en.is_none()) && r.no_change_en.is_none());
     }
 }
 

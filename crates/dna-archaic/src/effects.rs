@@ -22,6 +22,17 @@ fn texts(lang: &str) -> (&'static str, bool) {
     }
 }
 
+/// Title, effect, detail and note of an effect in a language, and whether they are the English
+/// ones; `None` for an id the table does not have. To show a saved result in another language
+/// without analysing it again.
+pub fn text_of(lang: &str, id: &str) -> Option<([String; 4], bool)> {
+    let (text, untranslated) = texts(lang);
+    text.lines()
+        .map(|l| l.split('\t').collect::<Vec<_>>())
+        .find(|c| c.first() == Some(&id) && c.len() >= 5)
+        .map(|c| ([c[1].into(), c[2].into(), c[3].into(), c[4].into()], untranslated))
+}
+
 #[derive(Clone, Debug)]
 pub struct Snp {
     pub rsid: String,

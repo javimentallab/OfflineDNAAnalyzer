@@ -164,6 +164,27 @@ pub fn annotate(conn: &Connection, store: &Store, lang: &str, genes: &[String], 
     Ok(HpoReport { release, translation, terms, genes: out })
 }
 
+/// The official names of these HPO terms in `lang`, as an analysis in that language gives them:
+/// the translation used (`hpo_es`; `None` in English or when it is not installed) and term ->
+/// name for the terms it has. To show a saved result in another language without analysing it
+/// again.
+pub fn translated_names(store: &Store, lang: &str, ids: &[String]) -> rusqlite::Result<(Option<String>, BTreeMap<String, String>)> {
+    let base = lang.split('-').next().unwrap_or(lang);
+    let tr_id = format!("hpo_{base}");
+    let mut names = BTreeMap::new();
+    if base == "en" || !store.is_current(&tr_id) {
+        return Ok((None, names));
+    }
+    let Some(tc) = store.open(&tr_id)? else { return Ok((None, names)) };
+    let mut st = tc.prepare("SELECT name FROM label WHERE id=?1")?;
+    for id in ids {
+        if let Some(local) = st.query_map(params![id], |r| r.get::<_, String>(0))?.flatten().next() {
+            names.insert(id.clone(), local);
+        }
+    }
+    Ok((Some(tr_id), names))
+}
+
 #[cfg(test)]
 #[path = "disease_info_tests.rs"]
 mod tests;
