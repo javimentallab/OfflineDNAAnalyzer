@@ -45,6 +45,9 @@
     "offline_short": "Tu fichero se lee en este ordenador y nunca se sube a ningún sitio."
   },
   "home": {
+    "forget_title": "¿Borrar los resultados?",
+    "forget_body": "Se borran los resultados de este fichero, en pantalla y en este ordenador. El fichero sigue abierto: puedes analizarlo de nuevo.",
+    "forget_yes": "Borrar los resultados",
     "title": "Abre tu fichero de ADN en bruto",
     "subtitle": "El fichero que descargaste de la empresa de tu test de ADN, tal cual: no hace falta descomprimirlo.",
     "drop": "Suelta el fichero aquí",
@@ -85,6 +88,9 @@
     "reference_blocks": "Un gVCF: sus bloques de referencia dicen qué posiciones se leyeron como la referencia."
   },
   "vault": {
+    "remove": "Quitar la contraseña",
+    "remove_title": "Quitar la contraseña",
+    "remove_body": "Los resultados se vuelven a guardar en este ordenador, ahora sin cifrar, y el programa deja de pedir la contraseña.",
     "setup_title": "Proteger el análisis guardado con contraseña",
     "setup_intro": "Los resultados son datos de salud: se guardan cifrados con una contraseña que eliges tú y que se pide cada vez que abres el programa.",
     "forget_warning": "Si olvidas la contraseña, no hay ninguna forma de recuperar los resultados guardados, ni siquiera para quien ha hecho el programa: tendrías que volver a analizar el fichero.",

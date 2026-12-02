@@ -6,7 +6,7 @@ import { FileUp, Loader2, Trash2, X } from "lucide-react";
 import { api, isUiError } from "@/lib/api";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tip } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Dialog, Tip } from "@/components/ui";
 import { OfflineNote } from "@/components/Notice";
 import { AnalyseAllCard } from "@/components/AnalyseAll";
 import { KeepAnalysisControl } from "@/components/Vault";
@@ -20,6 +20,7 @@ export default function HomePage() {
   // Any section analysed can be forgotten.
   const analysed = [app.health, app.drugs, app.polygenic, app.extras, app.archaic, app.traits, app.haplogroups, app.ancient, app.ancestry, app.history, app.family].some((r) => r !== null);
   const [forgotten, setForgotten] = React.useState(false);
+  const [confirmForget, setConfirmForget] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [dragging, setDragging] = React.useState(false);
@@ -162,13 +163,37 @@ export default function HomePage() {
                   variant="outline"
                   size="sm"
                   disabled={!analysed && !keep}
-                  onClick={async () => {
-                    await forgetAnalysis();
-                    setForgotten(true);
-                  }}
+                  onClick={() => setConfirmForget(true)}
                 >
                   <Trash2 /> {t("home.forget")}
                 </Button>
+                {/* It deletes the results, on screen and kept: asked first, as switching keeping off is. */}
+                {confirmForget && (
+                  <Dialog
+                    open
+                    onOpenChange={(o) => !o && setConfirmForget(false)}
+                    title={t("home.forget_title")}
+                    footer={
+                      <>
+                        <Button variant="ghost" onClick={() => setConfirmForget(false)}>
+                          {t("vault.cancel")}
+                        </Button>
+                        <Button
+                          variant="destructive"
+                          onClick={async () => {
+                            setConfirmForget(false);
+                            await forgetAnalysis();
+                            setForgotten(true);
+                          }}
+                        >
+                          {t("home.forget_yes")}
+                        </Button>
+                      </>
+                    }
+                  >
+                    <p>{t("home.forget_body")}</p>
+                  </Dialog>
+                )}
                 {forgotten && <span className="text-xs text-muted-foreground">{t("home.forgotten")}</span>}
               </div>
             </div>

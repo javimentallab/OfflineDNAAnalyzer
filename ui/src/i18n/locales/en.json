@@ -45,6 +45,9 @@
     "offline_short": "Your file is read on this computer and never uploaded."
   },
   "home": {
+    "forget_title": "Delete the results?",
+    "forget_body": "The results of this file are deleted, on screen and on this computer. The file stays open: you can analyse it again.",
+    "forget_yes": "Delete the results",
     "title": "Open your raw DNA file",
     "subtitle": "The file you downloaded from your DNA test company, as it is: no need to unzip it.",
     "drop": "Drop the file here",
@@ -85,6 +88,9 @@
     "reference_blocks": "A gVCF: its reference blocks say which positions were read as the reference."
   },
   "vault": {
+    "remove": "Remove the password",
+    "remove_title": "Remove the password",
+    "remove_body": "The results are kept again on this computer, now without encryption, and the program stops asking for the password.",
     "setup_title": "Protect the saved analysis with a password",
     "setup_intro": "The results are health data: they are saved encrypted with a password you choose, which is asked for every time you open the program.",
     "forget_warning": "If you forget the password, there is no way to recover the saved results, not even for whoever made the program: you would have to analyse the file again.",

@@ -21,6 +21,18 @@ export function vaultChanged() {
   window.dispatchEvent(new Event(CHANGED));
 }
 
+/** A number that changes each time the saved analysis changes its protection (password set or
+ *  removed): the app saves again then, so the file on disk follows at once. */
+export function useVaultTick(): number {
+  const [tick, setTick] = React.useState(0);
+  React.useEffect(() => {
+    const f = () => setTick((x) => x + 1);
+    window.addEventListener(CHANGED, f);
+    return () => window.removeEventListener(CHANGED, f);
+  }, []);
+  return tick;
+}
+
 export const vaultApi = {
   status: () => invoke<VaultStatus>("vault_status"),
   unlock: (password: string) => invoke<void>("vault_unlock", { password }),

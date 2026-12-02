@@ -41,7 +41,8 @@ function NewPassword({ min, onChange, label }: { min: number; onChange: (v: stri
         <span className="text-xs font-medium">{t("vault.repeat")}</span>
         <Input type="password" autoComplete="new-password" value={b} onChange={(e) => setB(e.target.value)} />
       </label>
-      <p className="text-xs text-muted-foreground">
+      {/* Too short or not the same: in the colour of an error, not as a quiet hint. */}
+      <p className={(a && short) || (b && differ) ? "text-xs text-destructive" : "text-xs text-muted-foreground"}>
         {a && short ? t("vault.too_short", { n: min }) : b && differ ? t("vault.mismatch") : t("vault.min_length", { n: min })}
       </p>
     </div>
@@ -89,6 +90,7 @@ function SetupDialog({
     <Dialog
       open={open}
       onOpenChange={(o) => !o && !busy && onClose()}
+      outsideCloses={false}
       title={migrate === "legacy" ? t("vault.migrate_title") : t("vault.setup_title")}
       footer={
         <>
@@ -102,10 +104,12 @@ function SetupDialog({
               {t("vault.cancel")}
             </Button>
           )}
-          <Button disabled={!password || busy} onClick={() => password && void enable(password)}>
-            {busy ? <Loader2 className="animate-spin" /> : <Lock />}
-            {busy ? t("vault.working") : t("vault.save_encrypted")}
-          </Button>
+          {!plainOpen && (
+            <Button disabled={!password || busy} onClick={() => password && void enable(password)}>
+              {busy ? <Loader2 className="animate-spin" /> : <Lock />}
+              {busy ? t("vault.working") : t("vault.save_encrypted")}
+            </Button>
+          )}
         </>
       }
     >
@@ -117,14 +121,18 @@ function SetupDialog({
         }}
       >
         <p>{migrate === "legacy" ? t("vault.migrate_intro") : t("vault.setup_intro")}</p>
-        <ForgetWarning />
-        <NewPassword min={min} onChange={setPassword} />
+        {/* Choosing «without a password», the password fields go: the dialog did not fit. */}
+        {!plainOpen && <ForgetWarning />}
+        {!plainOpen && <NewPassword min={min} onChange={setPassword} />}
         {error && <p className="text-destructive">{error}</p>}
         <button type="submit" hidden />
         {migrate !== "plain" && (
           <div className="space-y-2 border-t pt-3">
             {!plainOpen ? (
-              <button type="button" className="text-xs text-muted-foreground underline" onClick={() => setPlainOpen(true)}>
+              <button type="button" className="text-xs text-muted-foreground underline" onClick={() => {
+                  setPlainOpen(true);
+                  setPassword(null);
+                }}>
                 {migrate === "legacy" ? t("vault.migrate_plain") : t("vault.plain_show")}
               </button>
             ) : (
@@ -167,6 +175,7 @@ function ChangeDialog({ open, onClose, min }: { open: boolean; onClose: () => vo
     <Dialog
       open={open}
       onOpenChange={(o) => !o && !busy && onClose()}
+      outsideCloses={false}
       title={t("vault.change_title")}
       footer={
         <>
@@ -204,8 +213,22 @@ function ChangeDialog({ open, onClose, min }: { open: boolean; onClose: () => vo
 export function KeepAnalysisControl({ keep, onChanged }: { keep: boolean; onChanged: () => Promise<void> | void }) {
   const { t } = useTranslation();
   const [status, refresh] = useVaultStatus();
-  const [dialog, setDialog] = React.useState<"setup" | "change" | "off" | null>(null);
+  const [dialog, setDialog] = React.useState<"setup" | "change" | "off" | "plain" | null>(null);
   const mode = status ? vaultMode(status) : "off";
+  // Without the password: what is kept is deleted with its key and kept again, from what is on
+  // screen, without encryption (there was no way back but switching the option off and on).
+  const removePassword = async () => {
+    setDialog(null);
+    await api.setKeepAnalysis(false);
+    // The settings are reloaded with keeping off, so that switching it on again below is a
+    // change the app sees and it saves what is on screen at once (without this, nothing was
+    // written until the next result).
+    await onChanged();
+    await vaultApi.enable(null);
+    vaultChanged();
+    refresh();
+    await onChanged();
+  };
   const turnOff = async () => {
     setDialog(null);
     await api.setKeepAnalysis(false);
@@ -261,6 +284,11 @@ export function KeepAnalysisControl({ keep, onChanged }: { keep: boolean; onChan
               <KeyRound /> {t("vault.change")}
             </Button>
           )}
+          {mode === "encrypted" && status?.unlocked && (
+            <Button variant="ghost" size="sm" onClick={() => setDialog("plain")}>
+              <LockOpen /> {t("vault.remove")}
+            </Button>
+          )}
           {mode !== "encrypted" && (
             <Button variant="outline" size="sm" onClick={() => setDialog("setup")}>
               <Lock /> {mode === "needs_password" ? t("vault.create_password") : t("vault.set_password")}
@@ -279,6 +307,28 @@ export function KeepAnalysisControl({ keep, onChanged }: { keep: boolean; onChan
         />
       )}
       {dialog === "change" && <ChangeDialog open onClose={() => setDialog(null)} min={min} />}
+      {dialog === "plain" && (
+        <Dialog
+          open
+          onOpenChange={(o) => !o && setDialog(null)}
+          title={t("vault.remove_title")}
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setDialog(null)}>
+                {t("vault.cancel")}
+              </Button>
+              <Button variant="outline" onClick={() => void removePassword()}>
+                <LockOpen /> {t("vault.plain_confirm")}
+              </Button>
+            </>
+          }
+        >
+          <div className="space-y-2">
+            <p>{t("vault.remove_body")}</p>
+            <p className="text-xs">{t("vault.plain_warning")}</p>
+          </div>
+        </Dialog>
+      )}
     </>
   );
 }

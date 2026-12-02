@@ -23,6 +23,7 @@ import {
 } from "@/lib/api";
 import { familyApi, type FamilyFile, type FamilyReport } from "@/lib/familyApi";
 import { needsRelocalize, relocalize, type RelocalizedSection } from "@/lib/relocalize";
+import { useVaultTick } from "@/lib/vault";
 
 export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
 export type Section = "health" | "drugs" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
@@ -390,6 +391,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   // The kept analysis is restored once, before anything is saved again.
   const restored = React.useRef(false);
+  const vaultTick = useVaultTick();
   React.useEffect(() => {
     void (async () => {
       const s = await api.getSettings();
@@ -507,7 +509,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         .catch((e) => setSaveError(isUiError(e) ? { code: e.code, detail: e.detail } : { code: "unknown", detail: String(e) }));
     }, 800);
     return () => window.clearTimeout(id);
-  }, [settings?.keep_analysis, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history, regionChoice, familyFiles, family, familyMode]);
+  }, [settings?.keep_analysis, vaultTick, opened, health, healthMode, drugs, polygenic, extras, extrasMode, archaic, traits, haplogroups, ancient, ancestry, ancestryMode, history, regionChoice, familyFiles, family, familyMode]);
 
   const forgetAnalysis = React.useCallback(async () => {
     await api.clearAnalysis();
