@@ -24,6 +24,15 @@ use std::collections::BTreeMap;
 /// Date of the embedded tables (models, single-gene traits, chosen GWAS traits).
 pub const TABLES_VERSION: &str = "2026-11-17";
 
+/// A single-gene trait whose variant the file does not read: which, in what gene and at what
+/// rsID (said above the levels of its tab, which leave it out).
+#[derive(Clone, Debug, Serialize)]
+pub struct MissingSnp {
+    pub id: &'static str,
+    pub gene: &'static str,
+    pub rsid: u32,
+}
+
 #[derive(Clone, Debug, Serialize)]
 pub struct TraitsReport {
     pub chip: bool,
@@ -42,6 +51,9 @@ pub struct TraitsReport {
     pub traits: Vec<table::TraitResult>,
     /// Traits of the table whose variant the file does not have.
     pub traits_missing: Vec<&'static str>,
+    /// The gene and rsID of each of `traits_missing`, in the same order (absent in reports
+    /// saved before 2-dic).
+    pub traits_missing_snps: Vec<MissingSnp>,
     pub gwas: gwas::GwasResult,
     /// Every gene in the results, with its position and the 1000 Genomes frequencies.
     pub genes: Vec<GeneInfo>,
@@ -80,6 +92,7 @@ pub fn imputation_sites(store: &Store) -> dna_impute::Sites {
 pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, TraitsError> {
     let hirisplex::Pigmentation { eye, hair, skin, blocked, coverage: hirisplex } = hirisplex::analyse(g);
     let (traits, traits_missing) = table::analyse(g);
+    let traits_missing_snps = missing_snps(&traits_missing);
     let gwas = gwas::analyse(g, store, lang)?;
     let to37 = dna_health::findings::ToDbBuild::load(store, g.build, Build::GRCh37);
     let blood = blood::analyse(g, to37.as_ref());
@@ -114,11 +127,20 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, Tr
         hirisplex,
         traits,
         traits_missing,
+        traits_missing_snps,
         gwas,
         genes,
         bases_used,
         blood,
     })
+}
+
+/// The gene and rsID of the single-gene traits `ids`, in the same order.
+pub(crate) fn missing_snps(ids: &[&'static str]) -> Vec<MissingSnp> {
+    ids.iter()
+        .filter_map(|id| table::TRAITS.iter().find(|t| t.id == *id))
+        .map(|t| MissingSnp { id: t.id, gene: t.snp.gene, rsid: t.snp.rsid })
+        .collect()
 }
 
 fn variant(chrom: u8, pos37: Option<u32>, rsid: i64, reference: String, alternate: String, genotype: String, from: &str) -> GeneVariant {

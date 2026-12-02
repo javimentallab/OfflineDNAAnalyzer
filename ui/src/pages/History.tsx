@@ -22,6 +22,7 @@ import { TipSelectField, type TipOption } from "@/components/TipSelect";
 import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard, levelKey } from "@/components/ResultCard";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, useSectionRun, BaseUsedLine, OptionalMissing, NeedBase, LevelTabs, ReliabilityTabs } from "@/components/Section";
 import { PrintLevels, printSection, printSub } from "@/components/PrintRows";
+import { UnreadNote, unreadHit, unreadOfSnps } from "@/components/UnreadNote";
 import { family } from "@/lib/tips";
 import { EChart, alpha, tooltipHtml, type ChartTheme } from "@/components/EChart";
 import { Globe, type GlobeArc, type GlobePoint } from "@/components/Globe";
@@ -182,6 +183,8 @@ export default function HistoryPage() {
   const withAadr = list.filter((v) => v.aadr?.found);
   const todayOf = (tab: Tab) => (tab === "thousand_genomes" ? list.filter((v) => v.today && (v.today.continents || v.today.pops.some((p) => p.source === "imputation_panel"))) : list.filter((v) => v.today?.pops.some((p) => p.source === TODAY_SOURCE[tab])));
   const genes = (history?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q)));
+  // Those the file does not read: left out of every tab, said once above them.
+  const unread = history ? unreadHit(unreadOfHistory(history), followed, q) : [];
 
   const label = React.useCallback(
     (tab: Tab) => (tab === "aadr" ? "AADR" : tab === "studies" ? t("history.tab_studies") : tab === "thousand_genomes" ? "1000 Genomes" : tab === "hgdp" ? "HGDP" : tab === "sgdp" ? "SGDP" : "RefSeq"),
@@ -261,6 +264,11 @@ export default function HistoryPage() {
             )}
           </div>
           <FollowContext.Provider value={followApi}>
+            {unread.length > 0 && (
+              <div className="no-print">
+                <UnreadNote items={unread} />
+              </div>
+            )}
             <Tabs value={topTab} onValueChange={setTopTab} className="no-print">
               <TabsList className="no-print">
                 {TABS.map((tab) => {
@@ -333,6 +341,12 @@ export default function HistoryPage() {
       )}
     </div>
   );
+}
+
+/// The variants of the table the file does not read, with the titles of the report (they follow
+/// the language: `lib/relocalize.ts`).
+function unreadOfHistory(r: HistoryReport) {
+  return unreadOfSnps(r.unread, (id, i) => r.unread_titles[i] ?? id, r.unread_snps);
 }
 
 /// What a database that is not installed would add here (shown by NeedBase).
@@ -1133,6 +1147,7 @@ function HistoryPrint({ r, region, label }: { r: HistoryReport; region: string; 
   return (
     <InPrint.Provider value={true}>
       <div className="print-only space-y-4">
+        <UnreadNote items={unreadOfHistory(r)} />
         {printSection(
           label("aadr"),
           `${t("base_tab.aadr_history")} ${t("history.print_region", { region: regionName(region, t) })}`,

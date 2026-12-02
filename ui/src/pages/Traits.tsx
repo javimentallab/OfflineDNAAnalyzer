@@ -12,6 +12,7 @@ import { AlsoIn, FollowContext, ReliabilityBadge, ResultCard } from "@/component
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, PagedList, SearchBox, SectionHeader, SectionIntro, usePrinting, ReliabilityTabs, useSectionRun, BaseUsedLine, NeedBase } from "@/components/Section";
 import { printSection, printSub } from "@/components/PrintRows";
+import { UnreadNote, unreadHit, unreadOfSnps } from "@/components/UnreadNote";
 import { family } from "@/lib/tips";
 import { tabTipOf, tabTitle } from "@/lib/tabTip";
 import { EChart, tooltipHtml, type ChartTheme } from "@/components/EChart";
@@ -90,6 +91,8 @@ export default function TraitsPage() {
     (p) => hasGene(genesOfPrediction(p)) && matches([t(`traits.${p.model}.title`), "HIrisPlex-S", ...genesOfPrediction(p), ...p.snps.map((s) => `rs${s.rsid}`)]),
   );
   const table = (traits?.traits ?? []).filter((x) => hasGene([x.gene]) && matches([x.gene, `rs${x.rsid}`, t(`traits.trait.${x.id}.name`)]));
+  // Single-gene traits the file does not read: left out of the levels, said above them.
+  const tableUnread = traits ? unreadHit(unreadTraits(traits, t), followed, q) : [];
   const gwas = (traits?.gwas.findings ?? []).filter((f) => hasGene(f.genes) && matches([f.name, `rs${f.rsid}`, ...f.genes]));
   const blood = bloodResults(traits?.blood, followed, matches, t);
   const geneList = (traits?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && matches([g.symbol]));
@@ -167,6 +170,7 @@ export default function TraitsPage() {
               {MODEL_TABS.map((tab) => (
                 <TabsContent key={tab} value={tab} className="space-y-3">
                   {tab === "hirisplex_s" && <Blocked traits={traits} />}
+                  {tab === "traits_table" && <UnreadNote items={tableUnread} />}
                   {tab === "gwas_catalog" && !traits.gwas.installed ? (
                     <NeedBase id="gwas_catalog" />
                   ) : (
@@ -252,6 +256,12 @@ function TabResults({
     return list.length === 0 ? <Empty /> : <>{list.map((x) => <TraitCard key={x.id} x={x} sex={sex} />)}</>;
   }
   return <PagedList items={gwas.filter((f) => f.reliability === rel)} render={(f) => <GwasCard key={`${f.rsid}-${f.group}-${f.allele}`} f={f} />} />;
+}
+
+/// The single-gene traits the file does not read; their names are the interface's, so they
+/// follow its language.
+function unreadTraits(traits: TraitsReport, t: TFunction) {
+  return unreadOfSnps(traits.traits_missing, (id) => t(`traits.trait.${id}.name`), traits.traits_missing_snps);
 }
 
 /// The HIrisPlex-S models that could not be computed, and what is missing.
@@ -683,6 +693,7 @@ function TraitsPrint({ traits, geneTabs }: { traits: TraitsReport; geneTabs: { t
             ) : (
               <>
                 {tab === "hirisplex_s" && <Blocked traits={traits} />}
+                {tab === "traits_table" && <UnreadNote items={unreadTraits(traits, t)} />}
                 {RELIABILITY_LEVELS.map((rel) => {
                   const n =
                     tab === "hirisplex_s"

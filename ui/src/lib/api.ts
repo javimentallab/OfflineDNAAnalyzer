@@ -1703,6 +1703,13 @@ export interface GwasFinding {
   imputed: boolean;
 }
 
+/// A variant a section leaves out because the file does not read it (`id`: the row of its table).
+export interface UnreadSnp {
+  id: string;
+  gene: string;
+  rsid: number;
+}
+
 export interface TraitsReport extends Localized {
   chip: boolean;
   build: Build;
@@ -1716,6 +1723,8 @@ export interface TraitsReport extends Localized {
   hirisplex: { rsid: number; gene: string; used_by: string[]; genotype: string | null; imputed: boolean; rare: boolean }[];
   traits: TraitResult[];
   traits_missing: string[];
+  /// Gene and rsID of each of `traits_missing` (absent in reports saved before 2-dic).
+  traits_missing_snps?: UnreadSnp[];
   gwas: { installed: boolean; findings: GwasFinding[]; associations: number; variants: number; variants_read: number };
   genes: GeneInfo[];
   bases_used: { id: string; version: string }[];
@@ -2101,6 +2110,8 @@ export interface HistoryReport extends Localized {
   variants: HistoryVariant[];
   unread: string[];
   unread_titles: string[];
+  /// Gene and rsID of each of `unread` (absent in reports saved before 2-dic).
+  unread_snps?: UnreadSnp[];
   thousand_genomes_installed: boolean;
   panel_installed: boolean;
   hgdp_installed: boolean;

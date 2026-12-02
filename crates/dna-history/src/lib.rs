@@ -124,6 +124,15 @@ pub struct GeneLoc {
     pub variants: Vec<String>,
 }
 
+/// A variant of the table that the file does not read: which, in what gene and at what rsID
+/// (said above the tabs, which leave it out).
+#[derive(Clone, Debug, Serialize)]
+pub struct UnreadSnp {
+    pub id: String,
+    pub gene: String,
+    pub rsid: u32,
+}
+
 #[derive(Clone, Debug, Serialize)]
 pub struct HistoryReport {
     /// [`REPORT_FORMAT`].
@@ -144,6 +153,9 @@ pub struct HistoryReport {
     /// Variants of the table that the file does not read.
     pub unread: Vec<String>,
     pub unread_titles: Vec<String>,
+    /// The gene and rsID of each of `unread`, in the same order (absent in reports saved
+    /// before 2-dic).
+    pub unread_snps: Vec<UnreadSnp>,
     pub thousand_genomes_installed: bool,
     pub panel_installed: bool,
     pub hgdp_installed: bool,
@@ -206,12 +218,14 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, aadr: &dyn AncientGen
     let mut read = Vec::new();
     let mut unread = Vec::new();
     let mut unread_titles = Vec::new();
+    let mut unread_snps = Vec::new();
     for v in table {
         match dna_traits::snp::read(g, &v.snp) {
             Some(c) if c.genotype.chars().count() == 2 => read.push((v, c)),
             _ => {
                 unread.push(v.id.clone());
                 unread_titles.push(variants::text_of(lang, &v.id).0[0].clone());
+                unread_snps.push(UnreadSnp { id: v.id.clone(), gene: v.snp.gene.to_string(), rsid: v.snp.rsid });
             }
         }
     }
@@ -313,6 +327,7 @@ pub fn analyse_with(g: &Genome, store: &Store, lang: &str, aadr: &dyn AncientGen
         variants: out,
         unread,
         unread_titles,
+        unread_snps,
         thousand_genomes_installed: kg.is_some(),
         panel_installed: store.is_current("imputation_panel"),
         hgdp_installed: store.is_current("hgdp"),
