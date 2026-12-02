@@ -15,12 +15,14 @@ import {
   type HealthReport,
   type HistoryReport,
   type Latest,
+  type Localized,
   type Opened,
   type PolygenicReport,
   type Settings,
   type TraitsReport,
 } from "@/lib/api";
 import { familyApi, type FamilyFile, type FamilyReport } from "@/lib/familyApi";
+import { needsRelocalize, relocalize, type RelocalizedSection } from "@/lib/relocalize";
 
 export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
 export type Section = "health" | "drugs" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
@@ -332,6 +334,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const outcome: Promise<Outcome> = job
       .then((res): Outcome => {
         if (stale()) return "cancelled";
+        // The language of the analysis: its texts follow the language chosen later
+        // (lib/relocalize.ts), also when it was changed while this analysis ran.
+        if (res && typeof res === "object") (res as Localized).lang = lang;
         // Sections analysed next (History, Ancient) must see it before the next render.
         if (section === "ancestry") ancestryRef.current = res as AncestryReport;
         if (section === "health") setHealthMode(mode);
@@ -402,19 +407,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           // What was analysed stays analysed, whatever the language or the program version:
           // it only goes when the person deletes it or opens another file (decided by the
           // author). Reports must therefore stay readable when they gain fields.
-          setHealth(saved.health ?? null);
-          setDrugs(saved.drugs ?? null);
-          setPolygenic(saved.polygenic ?? null);
-          setArchaic(saved.archaic ?? null);
-          setTraits(saved.traits ?? null);
-          setHaplogroups(saved.haplogroups ?? null);
+          // Saved before each result knew its language: that of the saved analysis, which may
+          // be the one chosen after analysing; its texts are put once in the language of now
+          // (`text_lang` empty: unknown).
+          const old = <T extends Localized>(r: T | null | undefined): T | null =>
+            !r ? null : r.lang ? r : { ...r, lang: saved.lang, text_lang: "", legacy: true };
+          setHealth(old(saved.health));
+          setDrugs(old(saved.drugs));
+          setPolygenic(old(saved.polygenic));
+          setArchaic(old(saved.archaic));
+          setTraits(old(saved.traits));
+          setHaplogroups(old(saved.haplogroups));
           setAncient(saved.ancient ?? null);
           setAncestry(saved.ancestry ?? null);
           setAncestryMode(saved.ancestryMode ?? "normal");
-          setHistory(saved.history ?? null);
+          setHistory(old(saved.history));
           setRegionChoice(saved.region ?? null);
           setHealthMode(saved.healthMode ?? "normal");
-          setExtras(saved.extras ?? null);
+          setExtras(old(saved.extras));
           setExtrasMode(saved.extrasMode ?? "normal");
           // The other people's files are opened again from where they were, with the same ids
           // (their results point to them); one that is no longer there stays listed as missing.
@@ -428,7 +438,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
               }
             }
             setFamilyFiles(files);
-            setFamily(saved.family.report ?? null);
+            setFamily(old(saved.family.report));
             setFamilyMode(saved.family.mode ?? "normal");
           }
         }
@@ -452,6 +462,38 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       void un.then((f) => f());
     };
   }, [reloadBases]);
+
+  // The results in the language chosen: what was analysed stays analysed (decided by the
+  // author); only its texts change language, from what each result keeps (lib/relocalize.ts).
+  // Also for a result that ends after the language was changed, and for the saved ones.
+  const [uiLang, setUiLang] = React.useState(i18n.language);
+  React.useEffect(() => {
+    const changed = (l: string) => setUiLang(l);
+    i18n.on("languageChanged", changed);
+    return () => i18n.off("languageChanged", changed);
+  }, []);
+  // Each result object being put into a language, with that language: asked only once.
+  const relocalizing = React.useRef(new WeakMap<object, string>());
+  React.useEffect(() => {
+    const put = <T extends Localized>(section: RelocalizedSection, r: T | null, set: React.Dispatch<React.SetStateAction<T | null>>) => {
+      if (!r || !needsRelocalize(r, uiLang) || relocalizing.current.get(r) === uiLang) return;
+      relocalizing.current.set(r, uiLang);
+      relocalize(section, r, uiLang).then(
+        // Only over the same result, and if the language is still that one.
+        (next) => i18n.language === uiLang && set((prev) => (prev === r ? next : prev)),
+        (e) => console.error(`relocalize ${section}`, e),
+      );
+    };
+    put("health", health, setHealth);
+    put("drugs", drugs, setDrugs);
+    put("polygenic", polygenic, setPolygenic);
+    put("extras", extras, setExtras);
+    put("archaic", archaic, setArchaic);
+    put("traits", traits, setTraits);
+    put("haplogroups", haplogroups, setHaplogroups);
+    put("history", history, setHistory);
+    put("family", family, setFamily);
+  }, [uiLang, health, drugs, polygenic, extras, archaic, traits, haplogroups, history, family]);
 
   // Keep the analysis on disk while the person wants it, a moment after each change.
   React.useEffect(() => {

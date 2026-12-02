@@ -1905,6 +1905,7 @@
     "coverage": "ClinVar has {{total}} drug-response entries; your file carries {{found}}.",
     "listing_variants_only": "Your file lists only the variants, and nothing in it says that it is a whole genome: the positions it does not list were not tested, so many genes come out without positions read or with alleles that could not be ruled out. With a whole genome or a gVCF they would be taken as the reference.",
     "listing_absent_reference": "Your file lists only the differences of a whole genome (or it is a gVCF): the positions of the genes it does not list have been taken as the reference (each gene says so).",
+    "legacy_language": "This analysis was saved by an earlier version of the program: the texts of CPIC, ClinPGx, DPWG and the FDA stay in {{lang}}, the language it was analysed in. Press “Analyse” again to see them in the current language.",
     "chip_limits": "A chip cannot tell: CYP2D6 (it depends on how many copies of the gene you have), HLA types and X-chromosome genes such as G6PD. These need a dedicated test.",
     "diplotype": "Diplotype {{diplotype}}",
     "activity": "activity score {{score}}",

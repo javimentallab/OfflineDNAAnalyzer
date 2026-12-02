@@ -1905,6 +1905,7 @@
     "coverage": "ClinVar tiene {{total}} entradas de respuesta a fármacos; tu fichero lleva {{found}}.",
     "listing_variants_only": "Tu fichero solo trae las variantes, y nada en él dice que sea un genoma entero: las posiciones que no trae no se han probado, así que muchos genes salen sin posiciones leídas o con alelos que no se han podido descartar. Con un genoma entero o un gVCF se tomarían por la referencia.",
     "listing_absent_reference": "Tu fichero trae lo que difiere en un genoma entero (o es un gVCF): las posiciones de los genes que no trae se han tomado por la referencia (cada gen lo dice).",
+    "legacy_language": "Este análisis se guardó con una versión anterior del programa: los textos de CPIC, ClinPGx, DPWG y la FDA siguen en {{lang}}, el idioma en que se analizó. Vuelve a pulsar «Analizar» para verlos en el idioma actual.",
     "chip_limits": "Con un chip no se puede saber: CYP2D6 (depende de cuántas copias del gen tienes), los tipos de HLA y los genes del cromosoma X como G6PD. Para ellos hace falta una prueba específica.",
     "diplotype": "Diplotipo {{diplotype}}",
     "activity": "puntuación de actividad {{score}}",

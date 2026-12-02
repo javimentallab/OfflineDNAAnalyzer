@@ -80,6 +80,25 @@ export interface Opened {
 /// results kept on disk with another number are dropped instead of breaking the pages.
 export const REPORT_VERSION = 6;
 
+/// The language of a result (fields set by the interface, `lib/relocalize.ts`): what was
+/// analysed stays analysed, and its texts follow the language chosen without analysing again.
+export interface Localized {
+  /** Language of the analysis; missing in results saved before 2-dic. */
+  lang?: string;
+  /** Language its texts are in now (missing: `lang`). */
+  text_lang?: string;
+  /** Saved before 2-dic: `lang` is the language of the saved analysis, and some texts (those of
+   *  Medicines) cannot change language without analysing again. */
+  legacy?: boolean;
+}
+
+/// Texts of the program's own tables in one language (`localized_texts`).
+export interface LocalText {
+  texts: string[];
+  /// The program has no table in that language yet: they are the English ones.
+  untranslated: boolean;
+}
+
 /// What is kept on disk when the person chooses to keep the analysis.
 export interface SavedAnalysis {
   version: 1;
@@ -294,7 +313,7 @@ export interface Coverage {
   chip_indel_genes: string[];
 }
 
-export interface HealthReport {
+export interface HealthReport extends Localized {
   clinvar_source: string;
   clinvar_version: string;
   clingen_version: string | null;
@@ -608,6 +627,8 @@ export interface DrugRecommendation {
   reliability: Level;
   /** The database's level, only when the reading of your file lowered it (the card warns). */
   source_level?: Reliability;
+  /** English originals of the translated texts (missing when none was, and before 2-dic). */
+  en?: { drug: string; implications: Record<string, string>; recommendation: string; comments: string | null };
 }
 
 export interface ClinPgxFinding {
@@ -620,7 +641,11 @@ export interface ClinPgxFinding {
   categories: string[];
   drugs: string[];
   phenotypes: string[];
-  texts: { allele: string; text: string; function: string | null }[];
+  /** English originals of `drugs` and `phenotypes` (missing when none was translated). */
+  drugs_en?: string[];
+  phenotypes_en?: string[];
+  /** `text_en`: the English original, when `text` is a translation. */
+  texts: { allele: string; text: string; text_en?: string; function: string | null }[];
   url: string;
   population: string | null;
   /** Nivel de evidencia de ClinPGx (1A-4) como nivel; `null` si no trae uno de sus niveles. */
@@ -647,6 +672,9 @@ export interface DpwgFinding {
   reliability: Level;
   /** The database's level, only when the reading of your file lowered it (the card warns). */
   source_level?: Reliability;
+  /** English originals of the translated texts (missing when none was, and before 2-dic);
+   *  `drugs`: each medicine of `drug`. */
+  en?: { drugs: string[]; description: string; recommendation: string; alt: [string, string] | null; evidence: string | null; relevance: string | null };
 }
 
 /** CYP2D6 as the reads of a BAM or CRAM show it. */
@@ -683,7 +711,7 @@ export interface SeqPgx {
   error: string | null;
 }
 
-export interface DrugsReport {
+export interface DrugsReport extends Localized {
   clinvar_version: string;
   matched_by_rsid: boolean;
   chip: boolean;
@@ -693,11 +721,13 @@ export interface DrugsReport {
   genes: GeneInfo[];
   bases_used: { id: string; version: string }[];
   imputed_positions: number;
-  cpic: { calls: GeneCall[]; recommendations: DrugRecommendation[] };
+  /** `consultation_en`: gene -> English original of its translated `consultation`. */
+  cpic: { calls: GeneCall[]; recommendations: DrugRecommendation[]; consultation_en?: Record<string, string> };
   cpic_installed: boolean;
   clinpgx: { installed: boolean; findings: ClinPgxFinding[]; total: number };
-  /** `not_read`: absent in reports saved before 28-nov. */
-  dpwg: { installed: boolean; findings: DpwgFinding[]; no_change: string[]; unreadable: string[]; not_read?: string[] };
+  /** `not_read`: absent in reports saved before 28-nov. `no_change_en`: English originals of
+   *  `no_change`, when some is a translation. */
+  dpwg: { installed: boolean; findings: DpwgFinding[]; no_change: string[]; no_change_en?: string[]; unreadable: string[]; not_read?: string[] };
   /** Missing in reports saved before the FDA table was added. */
   fda?: FdaResult;
   /** Missing for a chip, a VCF and reports saved before CYP2D6 and HLA were read from the reads. */
@@ -724,6 +754,8 @@ export interface FdaFinding {
   source_level?: Reliability;
   imputed: boolean;
   translated?: boolean;
+  /** English originals of the translated texts (missing when none was, and before 2-dic). */
+  en?: { drug: string; subgroup: string; description: string };
 }
 
 export interface FdaResult {
@@ -731,6 +763,8 @@ export interface FdaResult {
   findings: FdaFinding[];
   total: number;
   no_change: string[];
+  /** English originals of `no_change`, when some is a translation. */
+  no_change_en?: string[];
   unreadable: string[];
   /** Absent in reports saved before 28-nov. */
   not_read?: string[];
@@ -896,7 +930,7 @@ export interface PgsScore {
   reasons: { code: string; value: number | null }[];
 }
 
-export interface PolygenicReport {
+export interface PolygenicReport extends Localized {
   pgs_version: string;
   panel_version: string;
   bases_used: { id: string; version: string }[];
@@ -946,6 +980,12 @@ export const api = {
   listUnusedBases: () => invoke<UnusedBase[]>("list_unused_bases"),
   setBaseFolder: (id: string, path: string) => invoke<void>("set_base_folder", { id, path }),
   connectBase: (id: string, path: string) => invoke<void>("connect_base", { id, path }),
+  /// A saved result in another language, without analysing it again (`lib/relocalize.ts`):
+  /// texts of the program's own tables and of Medicines, disease names and HPO terms.
+  localizedTexts: (lang: string, table: string, keys: string[]) => invoke<(LocalText | null)[]>("localized_texts", { lang, table, keys }),
+  conditionNames: (lang: string, items: { en: string; ids: string[]; orpha_code: string | null }[]) =>
+    invoke<{ names: ConditionName[]; orphanet_available: string | null }>("condition_names", { lang, items }),
+  hpoNames: (lang: string, ids: string[]) => invoke<{ translation: string | null; names: Record<string, string> }>("hpo_names", { lang, ids }),
   analyseHealth: (lang: string, imputed: boolean) => invoke<HealthReport>("analyse_health", { lang, imputed }),
   analyseDrugs: (lang: string, imputed: boolean) => invoke<DrugsReport>("analyse_drugs", { lang, imputed }),
   analysePolygenic: (lang: string, imputed: boolean) => invoke<PolygenicReport>("analyse_polygenic", { lang, imputed }),
@@ -1367,7 +1407,7 @@ export interface ClinvarChanges {
   changes: ClinvarChange[];
 }
 
-export interface ExtrasReport {
+export interface ExtrasReport extends Localized {
   build: Build;
   chip: boolean;
   on_grch37: boolean;
@@ -1537,7 +1577,7 @@ export interface ArchaicGene {
   effects: [string, string][];
 }
 
-export interface ArchaicReport {
+export interface ArchaicReport extends Localized {
   sprime_version: string;
   chip: boolean;
   lifted: boolean;
@@ -1663,7 +1703,7 @@ export interface GwasFinding {
   imputed: boolean;
 }
 
-export interface TraitsReport {
+export interface TraitsReport extends Localized {
   chip: boolean;
   build: Build;
   sex: Sex;
@@ -1776,7 +1816,7 @@ export interface HaploYMarker {
   reliability: Reliability;
 }
 
-export interface HaploReport {
+export interface HaploReport extends Localized {
   chip: boolean;
   sex: "Female" | "Male" | "Unknown";
   build: string;
@@ -2047,7 +2087,7 @@ export interface HistoryEpoch {
   younger: number;
 }
 
-export interface HistoryReport {
+export interface HistoryReport extends Localized {
   /// 2 = world regions and equal periods; missing in the reports saved before.
   format?: number;
   chip: boolean;

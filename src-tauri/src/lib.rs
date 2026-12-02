@@ -15,6 +15,7 @@ mod vault;
 mod repeats;
 mod seq;
 mod family;
+mod localize;
 
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(default)]
@@ -1036,6 +1037,9 @@ pub fn run() {
             family::family_remove,
             family::analyse_family,
             family::family_export_phase,
+            localize::localized_texts,
+            localize::condition_names,
+            localize::hpo_names,
         ])
         .build(tauri::generate_context!())
         .expect("error while running OfflineDNAAnalyzer")

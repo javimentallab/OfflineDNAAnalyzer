@@ -21,6 +21,10 @@ pub struct AlleleText {
     /// The genotype or allele the text is about (yours).
     pub allele: String,
     pub text: String,
+    /// The English original of `text`, only when `text` is a translation (to show the result
+    /// in another language without analysing it again).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub text_en: Option<String>,
     pub function: Option<String>,
 }
 
@@ -38,6 +42,12 @@ pub struct ClinPgxFinding {
     pub categories: Vec<String>,
     pub drugs: Vec<String>,
     pub phenotypes: Vec<String>,
+    /// The English originals of `drugs` and `phenotypes` (same order), only when some item is
+    /// a translation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub drugs_en: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phenotypes_en: Option<Vec<String>>,
     pub texts: Vec<AlleleText>,
     pub url: String,
     pub population: Option<String>,
@@ -71,8 +81,19 @@ fn clean(s: &str) -> String {
     s.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
+/// The English original of a translated text, only when it changed.
+pub(crate) fn original(local: &str, en: &str) -> Option<String> {
+    let en = clean(en);
+    (local != en).then_some(en)
+}
+
+/// The English originals of a list, only when some item was translated.
+pub(crate) fn originals(local: &[String], en: Vec<String>) -> Option<Vec<String>> {
+    (local != en.as_slice()).then_some(en)
+}
+
 /// Sentence by sentence, the same way the texts were split for translation.
-fn tr_text(map: &HashMap<String, &'static str>, text: &str) -> String {
+pub(crate) fn tr_text(map: &HashMap<String, &'static str>, text: &str) -> String {
     let text = clean(text);
     if map.is_empty() {
         return text;
@@ -85,7 +106,7 @@ fn tr_text(map: &HashMap<String, &'static str>, text: &str) -> String {
     out.join(" ")
 }
 
-fn tr_word(map: &HashMap<String, &'static str>, s: &str) -> String {
+pub(crate) fn tr_word(map: &HashMap<String, &'static str>, s: &str) -> String {
     let s = clean(s);
     map.get(&s).map(|x| x.to_string()).unwrap_or(s)
 }
@@ -203,7 +224,8 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Cli
             let Some(row) = hit else { continue };
             genotype = row.genotype.clone();
             imputed = v.imputed.is_some();
-            matched.push(AlleleText { allele: row.genotype.clone(), text: tr_text(&trs, &row.text), function: row.function.clone() });
+            let text = tr_text(&trs, &row.text);
+            matched.push(AlleleText { allele: row.genotype.clone(), text_en: original(&text, &row.text), text, function: row.function.clone() });
         } else if variant.contains('*') {
             let Some(call) = readable.get(gene.as_str()) else { continue };
             let names: Vec<String> = call.alleles.iter().map(|a| a.name.clone()).collect();
@@ -219,7 +241,8 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Cli
                     gt.starts_with('*') && names.iter().any(|n| n == gt)
                 };
                 if ok && !matched.iter().any(|m| m.allele == gt) {
-                    matched.push(AlleleText { allele: gt.to_string(), text: tr_text(&trs, &r.text), function: r.function.clone() });
+                    let text = tr_text(&trs, &r.text);
+                    matched.push(AlleleText { allele: gt.to_string(), text_en: original(&text, &r.text), text, function: r.function.clone() });
                 }
             }
             if matched.is_empty() {
@@ -233,7 +256,9 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Cli
         if imputed {
             reading = Reliability::Poor;
         }
-        let split = |s: &str| s.split(';').map(|x| x.trim()).filter(|x| !x.is_empty()).map(|x| tr_word(&trs, x)).collect::<Vec<_>>();
+        let split_en = |s: &str| s.split(';').map(|x| x.trim()).filter(|x| !x.is_empty()).map(clean).collect::<Vec<_>>();
+        let split = |s: &str| split_en(s).iter().map(|x| tr_word(&trs, x)).collect::<Vec<_>>();
+        let (drugs_local, phenotypes_local) = (split(&drugs), split(&phenotypes));
         let source = level_reliability(&level);
         let reliability = source.map(|s| worse(s, reading));
         let source_level = source.filter(|s| Some(*s) != reliability);
@@ -245,8 +270,10 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Cli
             level,
             score,
             categories: category.split(';').map(|x| x.trim().to_string()).filter(|x| !x.is_empty()).collect(),
-            drugs: split(&drugs),
-            phenotypes: split(&phenotypes),
+            drugs_en: originals(&drugs_local, split_en(&drugs)),
+            phenotypes_en: originals(&phenotypes_local, split_en(&phenotypes)),
+            drugs: drugs_local,
+            phenotypes: phenotypes_local,
             texts: matched,
             url,
             population: Some(population).filter(|p| !p.is_empty()),

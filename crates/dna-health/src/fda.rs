@@ -19,7 +19,7 @@ use crate::rsid_sites::RsidSites;
 use dna_core::{Genome, Genotype};
 use dna_db::Store;
 use serde::Serialize;
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// What your file says of one gene of the row.
 #[derive(Clone, Debug, Serialize)]
@@ -49,6 +49,18 @@ pub struct FdaFinding {
     pub imputed: bool,
     /// The texts come from the program's automatic translation, not from the FDA.
     pub translated: bool,
+    /// The English originals of `drug`, `subgroup` and `description`, to show the result in
+    /// another language without analysing it again (none when nothing was translated).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub en: Option<FdaEn>,
+}
+
+/// The English originals of an FDA finding's texts.
+#[derive(Clone, Debug, Serialize)]
+pub struct FdaEn {
+    pub drug: String,
+    pub subgroup: String,
+    pub description: String,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -59,6 +71,9 @@ pub struct FdaResult {
     pub total: u64,
     /// Medicines whose genes were read and whose group you are not in.
     pub no_change: Vec<String>,
+    /// The English originals of `no_change` (same order), only when some is a translation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub no_change_en: Option<Vec<String>>,
     /// Genes of the table a chip cannot read (CYP2D6, HLA, G6PD…).
     pub unreadable: Vec<String>,
     /// Genes the program could not read from your file (positions missing, or genes it
@@ -303,7 +318,7 @@ fn gene_outcome(g: &Genome, sites: &RsidSites, gene: &str, subgroup: &str, call:
     GeneOutcome::Read(hit, reading, rel, false)
 }
 
-fn translations(lang: &str) -> HashMap<String, &'static str> {
+pub(crate) fn translations(lang: &str) -> HashMap<String, &'static str> {
     let t = match lang {
         "es" => include_str!("../data/fda/es.tsv"),
         _ => "",
@@ -315,13 +330,13 @@ fn clean(s: &str) -> String {
     s.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-fn tr(map: &HashMap<String, &'static str>, s: &str) -> String {
+pub(crate) fn tr(map: &HashMap<String, &'static str>, s: &str) -> String {
     let s = clean(s);
     map.get(&s).map(|x| x.to_string()).unwrap_or(s)
 }
 
 /// Sentence by sentence, the same way the texts were split for translation.
-fn tr_text(map: &HashMap<String, &'static str>, text: &str) -> String {
+pub(crate) fn tr_text(map: &HashMap<String, &'static str>, text: &str) -> String {
     let text = clean(text);
     if map.is_empty() {
         return text;
@@ -339,7 +354,8 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Fda
         .and_then(|mut st| st.query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))).map(|it| it.flatten().collect()))
         .unwrap_or_default();
     let mut findings = Vec::new();
-    let mut no_change = BTreeSet::new();
+    // Medicine in your language -> its English name.
+    let mut no_change: BTreeMap<String, String> = BTreeMap::new();
     let mut unreadable = BTreeSet::new();
     let mut not_read = BTreeSet::new();
     for (section, drug, gene_field, subgroup, description) in &rows {
@@ -368,31 +384,35 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str, calls: &[GeneCall]) -> Fda
         }
         if hit_readings.is_empty() {
             if all_read {
-                no_change.insert(tr(&trs, drug));
+                no_change.insert(tr(&trs, drug), clean(drug));
             }
             continue;
         }
-        let text = tr_text(&trs, description);
+        let en = FdaEn { drug: clean(drug), subgroup: clean(subgroup), description: clean(description) };
+        let (drug, subgroup, text) = (tr(&trs, drug), tr(&trs, subgroup), tr_text(&trs, description));
+        let changed = drug != en.drug || subgroup != en.subgroup || text != en.description;
         findings.push(FdaFinding {
             section: *section,
-            drug: tr(&trs, drug),
+            drug,
             genes,
-            subgroup: tr(&trs, subgroup),
-            translated: text != clean(description),
+            subgroup,
+            translated: text != en.description,
             description: text,
             readings: hit_readings,
             reliability: rel,
             source_level: Some(section_reliability(*section)).filter(|s| *s != rel),
             imputed,
+            en: changed.then_some(en),
         });
     }
     findings.sort_by(|a, b| a.section.cmp(&b.section).then(a.drug.cmp(&b.drug)));
     // A medicine with a finding in one row is not "no change" because of another row.
-    let no_change: Vec<String> = no_change.into_iter().filter(|d| !findings.iter().any(|f| &f.drug == d)).collect();
+    let (no_change, en): (Vec<String>, Vec<String>) = no_change.into_iter().filter(|(d, _)| !findings.iter().any(|f| &f.drug == d)).unzip();
     FdaResult {
         installed: true,
         findings,
         total: rows.len() as u64,
+        no_change_en: crate::clinpgx::originals(&no_change, en),
         no_change,
         unreadable: unreadable.into_iter().collect(),
         not_read: not_read.into_iter().collect(),

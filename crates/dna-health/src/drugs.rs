@@ -38,6 +38,35 @@ pub struct DrugsReport {
     pub from_reads: Option<crate::pgx_seq::SeqPgx>,
 }
 
+/// Texts of the Medicines section in `lang`, from their English originals, as an analysis in
+/// that language writes them: to show a saved result in another language without analysing it
+/// again. `kind` says which texts they are (each source translates in its own way):
+/// `cpic`, `clinpgx` (annotation texts), `clinpgx_name` (medicines and diseases of ClinPGx),
+/// `dpwg`, `fda` (medicines and groups) and `fda_text` (descriptions). An unknown kind gives the
+/// texts back unchanged.
+pub fn translate(lang: &str, kind: &str, texts: &[String]) -> Vec<String> {
+    let lang = lang.split('-').next().unwrap_or(lang);
+    match kind {
+        "cpic" => {
+            let m = crate::cpic::translations(lang);
+            texts.iter().map(|t| crate::cpic::tr(&m, t)).collect()
+        }
+        "clinpgx" | "clinpgx_name" => {
+            let m = crate::clinpgx::translations(lang);
+            texts.iter().map(|t| if kind == "clinpgx" { crate::clinpgx::tr_text(&m, t) } else { crate::clinpgx::tr_word(&m, t) }).collect()
+        }
+        "dpwg" => {
+            let m = crate::dpwg::translations(lang);
+            texts.iter().map(|t| crate::dpwg::tr(&m, t)).collect()
+        }
+        "fda" | "fda_text" => {
+            let m = crate::fda::translations(lang);
+            texts.iter().map(|t| if kind == "fda" { crate::fda::tr(&m, t) } else { crate::fda::tr_text(&m, t) }).collect()
+        }
+        _ => texts.to_vec(),
+    }
+}
+
 pub fn analyse_drugs(g: &Genome, store: &Store, lang: &str) -> Result<DrugsReport, HealthError> {
     analyse_drugs_reads(g, store, lang, None)
 }
@@ -86,4 +115,113 @@ pub fn analyse_drugs_reads(g: &Genome, store: &Store, lang: &str, alignment: Opt
         cpic_installed: store.is_current("cpic"),
         from_reads,
     })
+}
+
+#[cfg(test)]
+mod translate_tests {
+    use super::translate;
+
+    fn one(lang: &str, kind: &str, text: &str) -> String {
+        translate(lang, kind, &[text.to_string()]).remove(0)
+    }
+
+    /// The same texts an analysis in that language writes, from the English originals.
+    #[test]
+    fn translates_from_the_english_originals() {
+        assert_eq!(one("es", "cpic", "Typical myopathy risk and statin exposure."), "Riesgo de miopatía y exposición a estatinas habituales.");
+        assert_eq!(one("es", "clinpgx_name", "Asthma"), "Asma");
+        assert_eq!(
+            one("es", "fda_text", "Results in higher systemic concentrations.  Refer to FDA labeling for specific dosing recommendations."),
+            "Aumenta las concentraciones sistémicas. Las recomendaciones de dosis concretas están en la ficha técnica de la FDA."
+        );
+        assert_eq!(one("es", "fda", "Warfarin"), "Warfarina");
+        assert_eq!(one("es-ES", "fda", "Warfarin"), "Warfarina");
+        // DPWG also knows the names of ClinPGx and CPIC.
+        assert_eq!(one("es", "dpwg", "(R)-methadone"), "(R)-metadona");
+        // In English, or with no table, the original.
+        assert_eq!(one("en", "fda", "Warfarin"), "Warfarin");
+        assert_eq!(one("fr", "cpic", "Typical myopathy risk and statin exposure."), "Typical myopathy risk and statin exposure.");
+        assert_eq!(one("es", "unknown", "Warfarin"), "Warfarin");
+    }
+
+    /// With real databases: the English originals a Spanish analysis keeps are the texts of an
+    /// English analysis, and translating them gives the Spanish texts back. `DNA_DATA_DIR` (a
+    /// folder with CPIC, ClinPGx and DPWG) and `DNA_FILE` (a raw file):
+    /// `cargo test -p dna-health originals_are_the_english_analysis -- --ignored`.
+    #[test]
+    #[ignore]
+    fn originals_are_the_english_analysis() {
+        let store = dna_db::Store::new(std::env::var("DNA_DATA_DIR").expect("DNA_DATA_DIR")).unwrap();
+        let parsed = dna_core::reader::read_path(std::path::Path::new(&std::env::var("DNA_FILE").expect("DNA_FILE"))).unwrap();
+        let g = dna_core::Genome::from_parsed(parsed);
+        // As analyse_drugs, without ClinVar (not needed here).
+        struct Part {
+            cpic: crate::cpic::CpicResult,
+            clinpgx: crate::clinpgx::ClinPgxResult,
+            dpwg: crate::dpwg::DpwgResult,
+        }
+        let run = |lang: &str| {
+            let cpic = crate::cpic::analyse(&g, &store, lang);
+            Part { clinpgx: crate::clinpgx::analyse(&g, &store, lang, &cpic.calls), dpwg: crate::dpwg::analyse(&g, &store, lang, &cpic.calls), cpic }
+        };
+        let (es, en) = (run("es"), run("en"));
+        eprintln!("CPIC {} recommendations, ClinPGx {}, DPWG {}", es.cpic.recommendations.len(), es.clinpgx.findings.len(), es.dpwg.findings.len());
+        let back = |kind: &str, en: &str| one("es", kind, en);
+        let mut checked = 0;
+
+        // CPIC: the recommendations in both, by their English medicine and population.
+        assert_eq!(es.cpic.recommendations.len(), en.cpic.recommendations.len());
+        for r in &es.cpic.recommendations {
+            let o = r.en.clone().unwrap_or_else(|| crate::cpic::RecommendationEn { drug: r.drug.clone(), implications: r.implications.clone(), recommendation: r.recommendation.clone(), comments: r.comments.clone() });
+            let e = en.cpic.recommendations.iter().find(|x| x.drug == o.drug && x.population == r.population && x.applies_to == r.applies_to).expect("same recommendation");
+            assert_eq!((&e.implications, &e.recommendation, &e.comments), (&o.implications, &o.recommendation, &o.comments));
+            assert_eq!(back("cpic", &o.recommendation), r.recommendation);
+            assert_eq!(back("cpic", &o.drug), r.drug);
+            checked += 1;
+        }
+        for (c, e) in es.cpic.calls.iter().zip(&en.cpic.calls) {
+            let o = es.cpic.consultation_en.get(&c.gene).cloned().or(c.consultation.clone());
+            assert_eq!(o, e.consultation, "{}", c.gene);
+            if let Some(o) = o {
+                assert_eq!(Some(back("cpic", &o)), c.consultation);
+                checked += 1;
+            }
+        }
+        assert!(en.cpic.consultation_en.is_empty() && en.cpic.recommendations.iter().all(|r| r.en.is_none()));
+
+        // ClinPGx.
+        for (f, e) in es.clinpgx.findings.iter().zip(&en.clinpgx.findings) {
+            assert_eq!(f.id, e.id);
+            assert_eq!(f.phenotypes_en.as_ref().unwrap_or(&f.phenotypes), &e.phenotypes);
+            assert_eq!(f.drugs_en.as_ref().unwrap_or(&f.drugs), &e.drugs);
+            for (t, te) in f.texts.iter().zip(&e.texts) {
+                let o = t.text_en.clone().unwrap_or(t.text.clone());
+                assert_eq!(o, te.text);
+                assert_eq!(back("clinpgx", &o), t.text);
+                checked += 1;
+            }
+        }
+
+        // DPWG.
+        for f in &es.dpwg.findings {
+            let o = f.en.clone().unwrap_or(crate::dpwg::DpwgEn {
+                drugs: f.drug.split(", ").map(str::to_string).collect(),
+                description: f.description.clone(),
+                recommendation: f.recommendation.clone(),
+                alt: f.alt.clone(),
+                evidence: f.evidence.clone(),
+                relevance: f.relevance.clone(),
+            });
+            let e = en.dpwg.findings.iter().find(|x| x.guideline == f.guideline && x.label == f.label && x.recommendation == o.recommendation).expect("same finding");
+            assert_eq!((o.drugs.join(", "), &o.recommendation, &o.evidence), (e.drug.clone(), &e.recommendation, &e.evidence));
+            assert_eq!(back("dpwg", &o.recommendation), f.recommendation);
+            checked += 1;
+        }
+        let no_change = es.dpwg.no_change_en.clone().unwrap_or(es.dpwg.no_change.clone());
+        let mut sorted = no_change.clone();
+        sorted.sort();
+        assert_eq!(sorted, en.dpwg.no_change);
+        eprintln!("checked {checked} texts");
+        assert!(checked > 0);
+    }
 }
