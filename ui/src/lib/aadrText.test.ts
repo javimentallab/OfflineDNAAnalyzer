@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import i18next, { type TFunction } from "i18next";
 import es from "@/i18n/locales/es.json";
 import en from "@/i18n/locales/en.json";
-import { aadrDate, aadrHaplogroup, aadrPlace, aadrPublication, aadrQuality, aadrSex } from "@/lib/aadrText";
+import { aadrDate, aadrHaplogroup, aadrNoY, aadrPlace, aadrPublication, aadrQuality, aadrSex } from "@/lib/aadrText";
 
 let t: TFunction;
 let tEn: TFunction;
@@ -39,6 +39,15 @@ describe("aadrSex", () => {
     expect(aadrSex("U (XXY)", t)).toBe("Sin determinar (XXY)");
     expect(aadrSex("M (XYY)", t)).toBe("Hombre (XYY)");
     expect(aadrSex("", t)).toBeNull();
+  });
+});
+
+describe("aadrNoY", () => {
+  it("hides the Y haplogroup of women only", () => {
+    expect(aadrNoY("n/a (female)")).toBe(true);
+    expect(aadrNoY("n/a..(female)")).toBe(true);
+    expect(aadrNoY("n/a (sex unknown)")).toBe(false);
+    expect(aadrNoY("R1b1a1b")).toBe(false);
   });
 });
 

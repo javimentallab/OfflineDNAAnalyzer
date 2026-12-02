@@ -16,7 +16,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { Crosshair, ExternalLink, MapPin } from "lucide-react";
 import type { AncientComponent, AncientGroup, AncientModel, AncientPerson, AncientReport, AncientWorldModel, Reliability } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
-import { aadrDate, aadrHaplogroup, aadrPlace, aadrPublication, aadrQuality, aadrSex } from "@/lib/aadrText";
+import { aadrDate, aadrHaplogroup, aadrNoY, aadrPlace, aadrPublication, aadrQuality, aadrSex } from "@/lib/aadrText";
 import { capitaliseLocale, formatList, formatNumber, formatPercent, formatPValue } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
@@ -895,7 +895,7 @@ function PersonCard({
             </Field>
             {area && <Field label={t("ancient.area")}>{area}</Field>}
             {sex && <Field label={t("ancient.sex")}>{sex}</Field>}
-            {p.y_haplogroup && <Field label={t("ancient.y")}>{aadrHaplogroup(p.y_haplogroup, t)}</Field>}
+            {p.y_haplogroup && !aadrNoY(p.y_haplogroup) && <Field label={t("ancient.y")}>{aadrHaplogroup(p.y_haplogroup, t)}</Field>}
             {p.mt_haplogroup && <Field label={t("ancient.mt")}>{aadrHaplogroup(p.mt_haplogroup, t)}</Field>}
             <Field label={t("ancient.sample")}>
               <span className="break-all font-mono">{p.genetic_id}</span>
