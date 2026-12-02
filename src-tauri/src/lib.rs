@@ -772,6 +772,22 @@ async fn analyse_health(app: AppHandle, st: State<'_, AppState>, lang: String, i
         })
 }
 
+/// A MedlinePlus text of a Health result: its page and its English text.
+#[derive(Deserialize)]
+struct MedlineAsked {
+    url: String,
+    text: String,
+}
+
+/// The MedlinePlus texts of a Health result with their beginning in `lang`
+/// (`dna_health::medline_lead`), one per text asked; `None` when the program has no translation
+/// of that beginning. It analyses nothing: the interface asks again when the language changes.
+#[tauri::command]
+async fn medline_leads(lang: String, items: Vec<MedlineAsked>) -> R<Vec<Option<dna_health::medline_lead::Lead>>> {
+    let leads = dna_health::medline_lead::Leads::load(&lang);
+    Ok(items.iter().map(|i| leads.get(&i.url, &i.text)).collect())
+}
+
 #[tauri::command]
 async fn analyse_polygenic(app: AppHandle, st: State<'_, AppState>, lang: String, imputed: bool) -> R<dna_polygenic::PolygenicReport> {
     let g = if imputed {
@@ -1015,6 +1031,7 @@ pub fn run() {
             set_base_folder,
             connect_base,
             analyse_health,
+            medline_leads,
             analyse_drugs,
             save_pdf,
             print_page,

@@ -20,6 +20,7 @@ pub mod names;
 pub mod disease_refs;
 pub mod disease_variants;
 pub mod medline;
+pub mod medline_lead;
 pub mod organ_activity;
 pub mod phenotypes;
 pub mod fda;

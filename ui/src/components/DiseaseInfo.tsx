@@ -1,12 +1,14 @@
 // Tabs of the databases that describe the genes and diseases of the Health results:
-// MedlinePlus Genetics (plain-language summaries, English only) and the Human Phenotype
+// MedlinePlus Genetics (plain-language summaries in English, their first two sentences
+// translated automatically in other languages) and the Human Phenotype
 // Ontology (signs and symptoms of each disease). One card per gene, one sub-tab per
 // reliability level.
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { formatNumber, formatPercent } from "@/lib/utils";
-import type { HealthReport, HpoAnnotation, HpoReport, MedlineCondition, MedlineGene, MedlineText, Reliability } from "@/lib/api";
+import type { HealthReport, HpoAnnotation, HpoReport, MedlineCondition, MedlineGene, MedlineLead, MedlineText, Reliability } from "@/lib/api";
+import { useMedlineLeads } from "@/lib/medlineLeads";
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { HPO_SIGNS_SHOWN, byFrequency, hpoNamed, recessiveCarrier, sameDisease, type HpoNamed, type HpoNamedGene } from "@/lib/hpo";
 import { useApp } from "@/state";
@@ -82,11 +84,38 @@ function named(health: HealthReport): ReturnType<typeof hpoNamed> {
 }
 
 /// The paragraphs of a MedlinePlus text: the first one, and the rest on demand (all of them
-/// when printing).
-function Paragraphs({ text }: { text: string }) {
-  const { t } = useTranslation();
+/// when printing). With `lead` (another language, `lib/medlineLeads.ts`): its first two
+/// sentences translated automatically, and the rest on demand in English, marked as such.
+/// `untranslated`: in English in a card whose other texts are translated, and said so.
+function Paragraphs({ text, lead, untranslated }: { text: string; lead?: MedlineLead | null; untranslated?: boolean }) {
+  const { t, i18n } = useTranslation();
   const printing = usePrinting();
   const [all, setAll] = React.useState(false);
+  if (lead) {
+    const rest = lead.rest.split(/\n\n+/).filter(Boolean);
+    return (
+      <div className="space-y-1.5">
+        <p>
+          {lead.lead} <span className="text-xs italic text-muted-foreground">({t("condition.automatic")})</span>
+        </p>
+        {rest.length > 0 && (all || printing) && (
+          <div className="space-y-1.5 border-l pl-2">
+            <p className="text-xs text-muted-foreground">{t("medlineplus.rest_english")}</p>
+            {rest.map((p, i) => (
+              <p key={i} className="whitespace-pre-line" lang="en">
+                {p}
+              </p>
+            ))}
+          </div>
+        )}
+        {rest.length > 0 && !printing && (
+          <button className="no-print text-xs text-primary hover:underline" onClick={() => setAll(!all)}>
+            {all ? t("health.less") : t("medlineplus.read_more_english")}
+          </button>
+        )}
+      </div>
+    );
+  }
   const ps = text.split(/\n\n+/).filter(Boolean);
   const shown = all || printing ? ps : ps.slice(0, 1);
   return (
@@ -94,6 +123,11 @@ function Paragraphs({ text }: { text: string }) {
       {shown.map((p, i) => (
         <p key={i} className="whitespace-pre-line">
           {p}
+          {i === 0 && untranslated && (
+            <span className="text-xs italic text-muted-foreground" lang={i18n.language}>
+              {" "}({t("condition.english")})
+            </span>
+          )}
         </p>
       ))}
       {ps.length > 1 && !printing && (
@@ -115,7 +149,7 @@ function Reviewed({ s }: { s: MedlineText }) {
   );
 }
 
-function ConditionBlock({ c, carrier }: { c: MedlineCondition; carrier: boolean }) {
+function ConditionBlock({ c, carrier, lead, untranslated }: { c: MedlineCondition; carrier: boolean; lead: MedlineLead | null; untranslated: boolean }) {
   const { t } = useTranslation();
   return (
     <div className="space-y-1 border-l-2 pl-3">
@@ -137,17 +171,20 @@ function ConditionBlock({ c, carrier }: { c: MedlineCondition; carrier: boolean 
         </p>
       )}
       {carrier && <p className="text-sm">{t("medlineplus.carrier")}</p>}
-      <Paragraphs text={c.summary.text} />
+      <Paragraphs text={c.summary.text} lead={lead} untranslated={untranslated} />
       <Reviewed s={c.summary} />
     </div>
   );
 }
 
 export function MedlineCard({ g, level, health }: { g: MedlineGene; level: LevelKey; health: HealthReport }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // Only what MedlinePlus says.
   const conditions = g.conditions.filter((c) => levelKey(c.reliability) === level);
   const lowered = conditions.find((c) => c.source_level)?.source_level;
+  const leadOf = useMedlineLeads(health, i18n.language);
+  const geneLead = g.summary ? leadOf(g.summary.url) : null;
+  const translated = !!geneLead || conditions.some((c) => leadOf(c.summary.url));
   return (
     <ResultCard
       title={g.symbol}
@@ -157,9 +194,15 @@ export function MedlineCard({ g, level, health }: { g: MedlineGene; level: Level
       badges={
         <>
           <ReliabilityBadge r={level === "none" ? null : level} />
-          <Badge variant="outline" tip={t("medlineplus.english_help")}>
-            {t("condition.english")}
-          </Badge>
+          {translated ? (
+            <Badge variant="outline" tip={t("medlineplus.automatic_help")}>
+              {t("condition.automatic")}
+            </Badge>
+          ) : (
+            <Badge variant="outline" tip={t("medlineplus.english_help")}>
+              {t("condition.english")}
+            </Badge>
+          )}
         </>
       }
       subtitle={g.summary ? <span lang="en">{g.summary.name}</span> : undefined}
@@ -170,14 +213,23 @@ export function MedlineCard({ g, level, health }: { g: MedlineGene; level: Level
           {g.summary && (
             <div className="space-y-1">
               <p className="font-medium">{t("medlineplus.function")}</p>
-              <Paragraphs text={g.summary.text} />
+              <Paragraphs text={g.summary.text} lead={geneLead} untranslated={translated && !geneLead} />
               <Reviewed s={g.summary} />
             </div>
           )}
           {conditions.map((c) => (
-            <ConditionBlock key={c.summary.url} c={c} carrier={!!c.matches && recessiveCarrier(health, g.symbol, (x) => sameDisease(x, c.matches!))} />
+            <ConditionBlock
+              key={c.summary.url}
+              c={c}
+              lead={leadOf(c.summary.url)}
+              untranslated={translated && !leadOf(c.summary.url)}
+              carrier={!!c.matches && recessiveCarrier(health, g.symbol, (x) => sameDisease(x, c.matches!))}
+            />
           ))}
-          <p className="text-xs text-muted-foreground">{t("medlineplus.credit")}</p>
+          <p className="text-xs text-muted-foreground">
+            {t("medlineplus.credit")}
+            {translated && ` ${t("medlineplus.translation_credit")}`}
+          </p>
           <AlsoIn genes={[g.symbol]} current="medlineplus" />
         </>
       }

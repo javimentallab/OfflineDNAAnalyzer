@@ -493,6 +493,12 @@ export interface MedlineText {
   text: string;
   reviewed: string | null;
 }
+/// A MedlinePlus text with its first two sentences translated automatically (`medline_leads`).
+export interface MedlineLead {
+  lead: string;
+  /// The rest, in English as MedlinePlus publishes it (empty: there is no more).
+  rest: string;
+}
 export interface MedlineCondition {
   summary: MedlineText;
   inheritance: string[];
@@ -947,6 +953,8 @@ export const api = {
   setBaseFolder: (id: string, path: string) => invoke<void>("set_base_folder", { id, path }),
   connectBase: (id: string, path: string) => invoke<void>("connect_base", { id, path }),
   analyseHealth: (lang: string, imputed: boolean) => invoke<HealthReport>("analyse_health", { lang, imputed }),
+  /// The MedlinePlus texts of a Health result with their beginning in `lang` (`lib/medlineLeads.ts`).
+  medlineLeads: (lang: string, items: { url: string; text: string }[]) => invoke<(MedlineLead | null)[]>("medline_leads", { lang, items }),
   analyseDrugs: (lang: string, imputed: boolean) => invoke<DrugsReport>("analyse_drugs", { lang, imputed }),
   analysePolygenic: (lang: string, imputed: boolean) => invoke<PolygenicReport>("analyse_polygenic", { lang, imputed }),
   savePdf: (path: string) => invoke<void>("save_pdf", { path }),
