@@ -2934,7 +2934,7 @@
       "table": "Tu fichero lee {{read}} de las {{total}} variantes de la tabla.",
       "table_missing": "Sin leer:",
       "gwas": "{{assoc}} asociaciones de los rasgos elegidos, en {{variants}} variantes; tu fichero lee {{read}}. Solo se muestran aquellas en las que llevas el alelo asociado.",
-      "big_five": "Variantes de personalidad (Mente y conducta): {{variants}} en el catálogo para extraversión, apertura, amabilidad y responsabilidad; tu fichero lee {{read}}.",
+      "big_five": "Variantes de personalidad (Mente y conducta): {{variants}} en el catálogo para extraversión, apertura a la experiencia, amabilidad y responsabilidad; tu fichero lee {{read}}.",
       "not_found": "Un rasgo tiene muchas causas: estas variantes cambian probabilidades, no deciden cómo eres. Además, los modelos y los estudios se hicieron sobre todo con europeos.",
       "imputed": "Análisis con imputación: {{n}} posiciones deducidas."
     },
@@ -5370,9 +5370,9 @@
     "ambiguous": "† Variante A/T o C/G: la otra hebra tiene las mismas letras, así que no se puede comprobar en cuál dio el estudio su alelo. Si lo dio en la otra, tus copias serían las contrarias.",
     "unchecked": "Sin la base 1000 Genomes no se ha podido comprobar que el estudio y tu fichero den las letras en la misma hebra. Si no coinciden, tus copias serían otras.",
     "old_report": "Este análisis de Rasgos se guardó antes de las variantes de personalidad. Vuelve a pulsar «Analizar» arriba para verlas.",
-    "needs_gwas": "Las variantes de extraversión, apertura, amabilidad y responsabilidad necesitan la base del GWAS Catalog.",
+    "needs_gwas": "Las variantes de extraversión, apertura a la experiencia, amabilidad y responsabilidad necesitan la base del GWAS Catalog.",
     "none_in_catalogue": "Sin variantes en el GWAS Catalog, y por eso sin tarjeta: {{list}}.",
-    "from_gwas": "Las variantes de extraversión, apertura, amabilidad y responsabilidad salen del análisis de Rasgos, con el GWAS Catalog (versión {{version}})."
+    "from_gwas": "Las variantes de extraversión, apertura a la experiencia, amabilidad y responsabilidad salen del análisis de Rasgos, con el GWAS Catalog (versión {{version}})."
   },
   "organ": {
     "intro": "Tus variantes que, según GTEx, hacen que un gen trabaje más o menos en algún órgano o tejido. Cada tarjeta dice en qué órganos cambia y cuánto, frente a quien no lleva la variante.",

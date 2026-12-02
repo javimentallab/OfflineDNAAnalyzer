@@ -2934,7 +2934,7 @@
       "table": "Your file reads {{read}} of the {{total}} variants of the table.",
       "table_missing": "Not read:",
       "gwas": "{{assoc}} associations of the chosen traits, in {{variants}} variants; your file reads {{read}}. Only those where you carry the associated allele are shown.",
-      "big_five": "Personality variants (Mind and behaviour): {{variants}} in the catalogue for extraversion, openness, agreeableness and conscientiousness; your file reads {{read}}.",
+      "big_five": "Personality variants (Mind and behaviour): {{variants}} in the catalogue for extraversion, openness to experience, agreeableness and conscientiousness; your file reads {{read}}.",
       "not_found": "A trait has many causes: these variants change probabilities, they do not decide what you are like. And the models and studies were made mostly with Europeans.",
       "imputed": "Analysis with imputation: {{n}} positions deduced."
     },
@@ -5341,7 +5341,7 @@
     },
     "noun": {
       "extraversion": "extraversion",
-      "openness": "openness",
+      "openness": "openness to experience",
       "agreeableness": "agreeableness",
       "conscientiousness": "conscientiousness"
     },
@@ -5370,9 +5370,9 @@
     "ambiguous": "† A/T or C/G variant: the other strand has the same letters, so it cannot be checked on which one the study gave its allele. If it was the other one, your copies would be the opposite.",
     "unchecked": "Without the 1000 Genomes database it could not be checked that the study and your file give the letters on the same strand. If they do not, your copies would be different.",
     "old_report": "This Traits analysis was saved before the personality variants. Press “Analyse” above again to see them.",
-    "needs_gwas": "The variants of extraversion, openness, agreeableness and conscientiousness need the GWAS Catalog database.",
+    "needs_gwas": "The variants of extraversion, openness to experience, agreeableness and conscientiousness need the GWAS Catalog database.",
     "none_in_catalogue": "No variants in the GWAS Catalog, so no card: {{list}}.",
-    "from_gwas": "The variants of extraversion, openness, agreeableness and conscientiousness come from the Traits analysis, with the GWAS Catalog (version {{version}})."
+    "from_gwas": "The variants of extraversion, openness to experience, agreeableness and conscientiousness come from the Traits analysis, with the GWAS Catalog (version {{version}})."
   },
   "organ": {
     "intro": "Your variants that, according to GTEx, make a gene work more or less in some organ or tissue. Each card says in which organs it changes and by how much, compared with someone who does not carry the variant.",
