@@ -2545,6 +2545,7 @@
       "approx_map": "Approximate length in cM (no genetic map)."
     },
     "imp": {
+      "running": "Deducing the positions your file does not read: the progress is shown above. When it ends, here you will see how many were deduced and how reliably.",
       "not_done": "You analysed without imputation. Press «Analyse with imputation» to see how many positions it deduces and how sure it is; it needs the imputation panel.",
       "summary": "Your file read {{read}} autosomal positions; imputation deduced {{deduced}} more.",
       "where_used": "Deduced positions are used in the ClinVar changes (always «Unreliable · deduced», as in Health); consanguinity and kinship use only what was read.",

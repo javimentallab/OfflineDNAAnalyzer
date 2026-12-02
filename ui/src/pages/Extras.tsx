@@ -84,7 +84,7 @@ export default function ExtrasPage() {
               <SexTab s={extras.sex} textOk={textOk} />
             </TabsContent>
             <TabsContent value="imputation" className="space-y-3">
-              <ImputationTab extras={extras} chromOk={chromOk} onImpute={() => analyse("imputed")} panelReady={panelReady} busy={busy} />
+              <ImputationTab extras={extras} chromOk={chromOk} onImpute={() => analyse("imputed")} panelReady={panelReady} busy={busy} imputing={imputing !== null} />
             </TabsContent>
             <TabsContent value="clinvar" className="space-y-3">
               <ClinvarTab extras={extras} textOk={textOk} />
@@ -283,10 +283,19 @@ function SexCard({ f, s }: { f: SexFinding; s: SexReport }) {
 
 // ---------- Imputation ----------
 
-function ImputationTab({ extras, chromOk, onImpute, panelReady, busy }: { extras: ExtrasReport; chromOk: (c: string) => boolean; onImpute: () => void; panelReady: boolean; busy: boolean }) {
+function ImputationTab({ extras, chromOk, onImpute, panelReady, busy, imputing }: { extras: ExtrasReport; chromOk: (c: string) => boolean; onImpute: () => void; panelReady: boolean; busy: boolean; imputing: boolean }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const im = extras.imputation;
+  // While it imputes, the tab says so (it said «you analysed without imputation, press…»,
+  // with the progress only at the top of the page, 2-dic).
+  if (imputing) {
+    return (
+      <Card className="no-print">
+        <CardContent className="p-6 text-sm">{t("extras.imp.running")}</CardContent>
+      </Card>
+    );
+  }
   if (!im.done) {
     return (
       <>

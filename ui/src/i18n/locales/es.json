@@ -2545,6 +2545,7 @@
       "approx_map": "Longitud en cM aproximada (sin el mapa genético)."
     },
     "imp": {
+      "running": "Deduciendo las posiciones que tu fichero no lee: el avance sale arriba. Al acabar, aquí verás cuántas se han deducido y con qué seguridad.",
       "not_done": "Has analizado sin imputación. Pulsa «Analizar con imputación» para ver cuántas posiciones deduce y con qué seguridad; necesita el panel de imputación.",
       "summary": "Tu fichero leyó {{read}} posiciones de los autosomas; la imputación ha deducido {{deduced}} más.",
       "where_used": "Lo deducido se usa en las novedades de ClinVar (siempre «Poco fiable · deducido», como en Salud); la consanguinidad y el parentesco usan solo lo leído.",
