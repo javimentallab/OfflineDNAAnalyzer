@@ -17,8 +17,17 @@ describe("variants not read (History, Traits)", () => {
   it("says the gene and rsID of each, without repeating the gene of the title", () => {
     const items = unreadOfSnps(ids, (id) => titles[id], snps);
     expect(unreadText(items)).toBe(
-      "Pigmentación (IRF4: rs12203592); Leche en la edad adulta (lactasa) (MCM6: rs4988235); Cantidad de café que se toma (CYP1A1: rs2472297)",
+      "Pigmentación (IRF4: rs12203592); Leche en la edad adulta (lactasa; MCM6: rs4988235); Cantidad de café que se toma (CYP1A1: rs2472297)",
     );
+  });
+
+  it("puts the gene and rsID in the parentheses the title already has", () => {
+    expect(unreadText([{ title: "Leche en la edad adulta (lactasa)", genes: ["MCM6"], rsids: ["rs4988235"] }])).toBe(
+      "Leche en la edad adulta (lactasa; MCM6: rs4988235)",
+    );
+    // A parenthesis in the middle of the title is not its end.
+    expect(unreadText([{ title: "Grupo (A) de sangre", genes: ["ABO"], rsids: ["rs1"] }])).toBe("Grupo (A) de sangre (ABO: rs1)");
+    expect(unreadText([{ title: "Altura (talla)", genes: [], rsids: [] }])).toBe("Altura (talla)");
   });
 
   it("says only the titles of a report saved before the genes and rsIDs were kept", () => {

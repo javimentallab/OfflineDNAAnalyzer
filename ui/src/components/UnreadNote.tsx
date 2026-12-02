@@ -41,12 +41,16 @@ export function unreadHit(items: UnreadItem[], followed: string | null, q: strin
   );
 }
 
-/// «title (GENE: rs1, rs2)»; only the title when the report does not keep the rest.
+/// «title (GENE: rs1, rs2)»; only the title when the report does not keep the rest. A title
+/// that already ends in parentheses shares them (decided by the author, 2-dic): «Leche en la
+/// edad adulta (lactasa; MCM6: rs4988235)», never two in a row.
 export function unreadText(items: UnreadItem[]): string {
   return items
     .map((x) => {
       const detail = [x.genes.join(", "), x.rsids.join(", ")].filter(Boolean).join(": ");
-      return detail ? `${x.title} (${detail})` : x.title;
+      if (!detail) return x.title;
+      const own = / \(([^()]*)\)$/.exec(x.title);
+      return own ? `${x.title.slice(0, own.index)} (${own[1]}; ${detail})` : `${x.title} (${detail})`;
     })
     .join("; ");
 }
