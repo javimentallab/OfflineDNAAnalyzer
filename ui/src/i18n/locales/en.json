@@ -797,7 +797,7 @@
     "sprime": "Neanderthal and Denisovan (percentage and archaic regions).",
     "archaic_vindija": "Neanderthal and Denisovan (whether your archaic alleles are Neanderthal).",
     "archaic_denisova": "Neanderthal and Denisovan (whether your archaic alleles are Denisovan).",
-    "gwas_catalog": "Traits (“GWAS Catalog” tab: other traits linked to your variants).",
+    "gwas_catalog": "Traits (“Other traits” tab: traits from published studies linked to your variants).",
     "hgdp": "Present-day ancestry (your mixture and the most similar populations, HGDP tab) and Your traits in history (today's frequency of each allele in its peoples).",
     "sgdp": "Present-day ancestry (your mixture and the most similar populations, SGDP tab) and Your traits in history (today's frequency of each allele in its peoples).",
     "aadr": "Ancient populations (the world model, the mixture models of each region, the peoples of history and the ancient people most like you) and Your traits in history (frequency of each allele by world region and period).",
