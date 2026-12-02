@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import i18next, { type TFunction } from "i18next";
 import es from "@/i18n/locales/es.json";
 import en from "@/i18n/locales/en.json";
+import placesEs from "@/i18n/places/es.json";
 import { aadrDate, aadrHaplogroup, aadrNoY, aadrPlace, aadrPublication, aadrQuality, aadrSex } from "@/lib/aadrText";
 
 let t: TFunction;
@@ -120,5 +121,46 @@ describe("aadrPlace", () => {
     expect(aadrPlace("unknown, Alagirsky (North Ossetia - Alania Republic of, Alagirsky District)", "Russia").site).toBe("Alagirsky");
     expect(aadrPlace("Unknown", "Bahamas")).toEqual({ site: "", area: "" });
     expect(aadrPlace("Bac-Topole-unknown-site-2 (South Bačka District)", "Serbia").site).toBe("Bac-Topole-unknown-site-2");
+  });
+});
+
+describe("aadrPlace in Spanish", () => {
+  const place = (locality: string, country: string) => aadrPlace(locality, country, placesEs);
+  it("translates the generic words and keeps the proper names", () => {
+    expect(place("Buran-Kaya III (Belogorsk Region, middle basin of the Burulcha River)", "Ukraine")).toEqual({
+      site: "Buran-Kaya III",
+      area: "Región de Belogorsk, cuenca media del río Burulcha",
+    });
+    expect(place("Boz-Barmak (Issyk-Kul Lake, 4 km southeast of Balykchi town)", "Kyrgyzstan").area).toBe("Lago Issyk-Kul, a 4 km al sudeste de la ciudad de Balykchi");
+    expect(place("West Heslerton (England, North Yorkshire, Vale of Pickering)", "United Kingdom")).toEqual({
+      site: "West Heslerton",
+      area: "Inglaterra, Yorkshire del Norte, valle de Pickering",
+    });
+    expect(place("Furta-Toulskes (Hajdú-Bihar County, Berettyóújfalu)", "Hungary").area).toBe("Condado de Hajdú-Bihar, Berettyóújfalu");
+    expect(place("Mödling-An der Goldenen Stiege (Lower Austria, Mödling District)", "Austria").area).toBe("Baja Austria, distrito de Mödling");
+    expect(place("Gough's Cave (England, Somerset, Cheddar)", "United Kingdom").site).toBe("Cueva de Gough");
+  });
+  it("leaves out the country and a bare «unknown» as in English", () => {
+    expect(place("Ḥou Amieva (Llanes, Spain)", "Spain")).toEqual({ site: "Ḥou Amieva", area: "Llanes" });
+    expect(place("unknown, Alagirsky (North Ossetia - Alania Republic of, Alagirsky District)", "Russia")).toEqual({
+      site: "Alagirsky",
+      area: "República de Osetia del Norte-Alania, distrito de Alagirsky",
+    });
+    expect(place("Bac-Topole-unknown-site-2 (South Bačka District, Bač Municipality, Topole)", "Serbia")).toEqual({
+      site: "Bac-Topole-unknown-site-2",
+      area: "Distrito de Bačka del Sur, municipio de Bač, Topole",
+    });
+  });
+  it("shows in English what the table does not have, or would split otherwise", () => {
+    expect(place("Somewhere Cave (Nowhere Region)", "Spain")).toEqual({ site: "Somewhere Cave", area: "Nowhere Region" });
+    expect(aadrPlace("X Cave (A Region, B District)", "Spain", { "X Cave (A Region, B District)": "cueva de X (región de A)" })).toEqual({
+      site: "X Cave",
+      area: "A Region, B District",
+    });
+    expect(aadrPlace("Gough's Cave (England, Somerset, Cheddar)", "United Kingdom", null).site).toBe("Gough's Cave");
+  });
+  it("splits every translation as its English", () => {
+    const parts = (s: string) => /^(.+?)\s*\(([^()]*)\)\s*$/.exec(s.trim())?.[2].split(",").filter((x) => x.trim()).length ?? null;
+    for (const [en, es] of Object.entries(placesEs)) expect([en, parts(es)]).toEqual([en, parts(en)]);
   });
 });

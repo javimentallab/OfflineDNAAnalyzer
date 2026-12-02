@@ -1,11 +1,11 @@
 // The fields of an ancient person as the AADR writes them (in English, with its own codes), in
 // the interface language (asked by the author, 2-dic). Only the closed vocabularies are
-// translated (quality, sex, «n/a» haplogroups, «BCE»/«CE» dates, the publication key); names of
-// places are proper names and stay as the AADR writes them. Whatever does not follow the known
-// forms is shown as it comes, never guessed. Done in the interface, so the analyses saved before
-// show it too without analysing again.
+// translated (quality, sex, «n/a» haplogroups, «BCE»/«CE» dates, the publication key), and the
+// places with the program's table of them (ui/src/i18n/places.ts): proper names stay as the AADR
+// writes them. Whatever does not follow the known forms is shown as it comes, never guessed. Done
+// in the interface, so the analyses saved before show it too without analysing again.
 import type { TFunction } from "i18next";
-import { formatNumber } from "@/lib/utils";
+import { capitaliseLocale, formatNumber } from "@/lib/utils";
 
 /// The quality assessment of the AADR: `Pass`, `Questionable`, `CRITICAL`, `FAIL`, with the
 /// prefixes `PROVISIONAL_` and `MERGE_` (v66: `PROVISIONAL_PASS`, `MERGE_QUESTIONABLE`…).
@@ -197,15 +197,31 @@ export function aadrPublication(raw: string, t: TFunction): string {
 
 /// The place of the AADR, «site (region, district…)»: the site, and what is in brackets apart.
 /// The country, when the brackets repeat it, goes (it is in its own field). A bare «unknown» (the
-/// AADR's word for a site with no name: «unknown, Alagirsky») goes too.
-export function aadrPlace(locality: string, country: string): { site: string; area: string } {
-  const s = locality.trim().replace(/^"|"$/g, "").trim();
-  const m = /^(.+?)\s*\(([^()]*)\)\s*$/.exec(s);
-  if (!m) return { site: known(s), area: "" };
-  const parts = m[2].split(",").map((x) => x.trim()).filter(Boolean);
+/// AADR's word for a site with no name: «unknown, Alagirsky») goes too. With `names`, the places
+/// in the interface language (ui/src/i18n/places.ts): the translation splits as the English,
+/// so the part left out as the country is the same; a text not in the table, or whose translation
+/// would split otherwise, is shown in English.
+export function aadrPlace(locality: string, country: string, names?: Record<string, string> | null): { site: string; area: string } {
+  const en = splitPlace(locality);
+  const tr = names?.[locality];
+  const t = tr ? splitPlace(tr) : null;
+  const same = t && (t.parts === null) === (en.parts === null) && (t.parts?.length ?? 0) === (en.parts?.length ?? 0);
+  const shown = same && t ? t : en;
+  const up = (s: string) => (same ? capitaliseLocale(s) : s);
+  if (!shown.parts) return { site: up(known(shown.site)), area: "" };
   const c = country.trim().toLowerCase();
-  const area = parts.filter((x, i) => !(i === parts.length - 1 && c && x.toLowerCase() === c));
-  return { site: known(m[1]), area: known(area.join(", ")) };
+  const last = en.parts!.length - 1;
+  const area = shown.parts.filter((_, i) => !(i === last && c && en.parts![i].toLowerCase() === c));
+  return { site: up(known(shown.site)), area: up(known(area.join(", "))) };
+}
+
+/// «site (a, b, c)» → the site and the parts in brackets (none when the text has no brackets at
+/// the end, or brackets inside them: then all of it is the site).
+function splitPlace(text: string): { site: string; parts: string[] | null } {
+  const s = text.trim().replace(/^"|"$/g, "").trim();
+  const m = /^(.+?)\s*\(([^()]*)\)\s*$/.exec(s);
+  if (!m) return { site: s, parts: null };
+  return { site: m[1], parts: m[2].split(",").map((x) => x.trim()).filter(Boolean) };
 }
 
 /// A list of names without the ones that are only «unknown».

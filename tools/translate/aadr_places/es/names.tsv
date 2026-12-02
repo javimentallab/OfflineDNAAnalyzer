@@ -1,0 +1,434 @@
+# Proper names with an established Spanish name (exonyms), as the AADR writes them. Only the
+# settled ones: a name not listed stays as the AADR writes it. Also the names of the countries
+# (taken from the language data of the system, see translate.py) and the regions of a country
+# said with a cardinal point («Northern China» → «norte de China»), which translate.py builds.
+# Regions of the United Kingdom and Ireland
+England	Inglaterra
+Scotland	Escocia
+Wales	Gales
+Northern Ireland	Irlanda del Norte
+Orkney	Orcadas
+Cornwall	Cornualles
+London	Londres
+Greater London	Gran Londres
+North Yorkshire	Yorkshire del Norte
+South Yorkshire	Yorkshire del Sur
+West Yorkshire	Yorkshire del Oeste
+East Yorkshire	Yorkshire del Este
+East Sussex	Sussex Oriental
+West Sussex	Sussex Occidental
+West Midlands	Midlands Occidentales
+East Midlands	Midlands Orientales
+Outer Hebrides	Hébridas Exteriores
+Inner Hebrides	Hébridas Interiores
+Hebrides	Hébridas
+Edinburgh	Edimburgo
+Channel Islands	islas del Canal
+Dublin	Dublín
+Cornwall and Devon	Cornualles y Devon
+# Denmark, Sweden, Norway, Iceland, Finland
+Zealand	Selandia
+Sjælland	Selandia
+Jutland	Jutlandia
+Funen	Fionia
+North Jutland	Jutlandia Septentrional
+Central Jutland	Jutlandia Central
+South Jutland	Jutlandia Meridional
+Copenhagen	Copenhague
+Skåne	Escania
+Scania	Escania
+Gothenburg	Gotemburgo
+Lapland	Laponia
+Westfjords	Fiordos del Oeste
+# Germany, Austria, Switzerland
+Bavaria	Baviera
+Bayern	Baviera
+Upper Bavaria	Alta Baviera
+Oberbayern	Alta Baviera
+Lower Bavaria	Baja Baviera
+Niederbayern	Baja Baviera
+Upper Palatinate	Alto Palatinado
+Oberpfalz	Alto Palatinado
+Swabia	Suabia
+Schwaben	Suabia
+Franconia	Franconia
+Saxony	Sajonia
+Sachsen	Sajonia
+Saxony-Anhalt	Sajonia-Anhalt
+Sachsen-Anhalt	Sajonia-Anhalt
+Lower Saxony	Baja Sajonia
+Niedersachsen	Baja Sajonia
+Thuringia	Turingia
+Thüringen	Turingia
+Brandenburg	Brandeburgo
+North Rhine-Westphalia	Renania del Norte-Westfalia
+Nordrhein-Westfalen	Renania del Norte-Westfalia
+Rhineland-Palatinate	Renania-Palatinado
+Rheinland-Pfalz	Renania-Palatinado
+Mecklenburg-Western Pomerania	Mecklemburgo-Pomerania Occidental
+Mecklenburg-Vorpommern	Mecklemburgo-Pomerania Occidental
+Hesse	Hesse
+Hessen	Hesse
+Saarland	Sarre
+Berlin	Berlín
+Hamburg	Hamburgo
+Munich	Múnich
+Cologne	Colonia
+Lower Austria	Baja Austria
+Niederösterreich	Baja Austria
+Upper Austria	Alta Austria
+Oberösterreich	Alta Austria
+Styria	Estiria
+Carinthia	Carintia
+Tyrol	Tirol
+Vienna	Viena
+Salzburg	Salzburgo
+Bern	Berna
+Geneva	Ginebra
+Zurich	Zúrich
+Basel	Basilea
+Lucerne	Lucerna
+Grisons	Grisones
+Luzern	Lucerna
+Aargau	Argovia
+Basel-Landschaft	Basilea-Campiña
+St  Gallen	San Galo
+Sankt Gallen	San Galo
+# Low countries and France
+West Flanders	Flandes Occidental
+East Flanders	Flandes Oriental
+Wallonia	Valonia
+Wallonne Gewest	Región Valona
+Vlaams Gewest	Región Flamenca
+Flanders	Flandes
+Flemish	Flamenca
+Antwerp	Amberes
+Brussels	Bruselas
+Ghent	Gante
+Bruges	Brujas
+Liège	Lieja
+Luik	Lieja
+Namen	Namur
+Limburg	Limburgo
+Noord-Holland	Holanda Septentrional
+North Holland	Holanda Septentrional
+Zuid-Holland	Holanda Meridional
+South Holland	Holanda Meridional
+Gelderland	Güeldres
+Friesland	Frisia
+Zeeland	Zelanda
+North Brabant	Brabante Septentrional
+Noord-Brabant	Brabante Septentrional
+The Hague	La Haya
+Île-de-France	Isla de Francia
+Occitanie	Occitania
+Nouvelle-Aquitaine	Nueva Aquitania
+Bretagne	Bretaña
+Brittany	Bretaña
+Normandie	Normandía
+Normandy	Normandía
+Provence-Alpes-Côte d'Azur	Provenza-Alpes-Costa Azul
+Provence-Alpes-Cote d'Azur	Provenza-Alpes-Costa Azul
+Provence	Provenza
+Bourgogne-Franche-Comté	Borgoña-Franco Condado
+Burgundy	Borgoña
+Pays de la Loire	País del Loira
+Auvergne-Rhône-Alpes	Auvernia-Ródano-Alpes
+Centre-Val de Loire	Centro-Valle de Loira
+Corsica	Córcega
+Corse	Córcega
+Rhone-Alpes	Ródano-Alpes
+Rhône-Alpes	Ródano-Alpes
+Bas-Rhin	Bajo Rin
+Haut-Rhin	Alto Rin
+Moselle	Mosela
+Bouches-du-Rhône	Bocas del Ródano
+Alpes-Maritimes	Alpes Marítimos
+Alpes-de-Haute-Provence	Alpes de Alta Provenza
+Pas-de-Calais	Paso de Calais
+Paris	París
+Marseille	Marsella
+Strasbourg	Estrasburgo
+Nice	Niza
+Alsace	Alsacia
+Lyon	Lyon
+# Italy and Malta
+Lombardy	Lombardía
+Piedmont	Piamonte
+Veneto	Véneto
+Abruzzo	Abruzos
+Friuli-Venezia Giulia	Friuli-Venecia Julia
+Sardinia	Cerdeña
+Sardegna	Cerdeña
+South Sardinia	Cerdeña del Sur
+SouthSardinia	Cerdeña del Sur
+Sicily	Sicilia
+Tuscany	Toscana
+Trentino-Alto Adige	Trentino-Alto Adigio
+South Tyrol	Tirol del Sur
+Aosta Valley	Valle de Aosta
+Apulia	Apulia
+Puglia	Apulia
+Marche	Marcas
+Lazio	Lacio
+Rome	Roma
+Naples	Nápoles
+Napoli	Nápoles
+Florence	Florencia
+Venice	Venecia
+Milan	Milán
+Turin	Turín
+Genoa	Génova
+Padua	Padua
+Syracuse	Siracusa
+Mantua	Mantua
+Pompeii	Pompeya
+Messina	Mesina
+Metropolitan City of Rome	ciudad metropolitana de Roma
+# Iberia
+Andalusia	Andalucía
+Catalonia	Cataluña
+Aragon	Aragón
+Navarre	Navarra
+Castile and León	Castilla y León
+Castile-La Mancha	Castilla-La Mancha
+Castilla-La Mancha	Castilla-La Mancha
+Basque Country	País Vasco
+Valencian Community	Comunidad Valenciana
+Valencian community	Comunidad Valenciana
+Balearic Islands	Islas Baleares
+Canary Islands	Canarias
+Canary Islands Islands	Canarias
+Community of Madrid	Comunidad de Madrid
+Murcia Region	Región de Murcia
+Region of Murcia	Región de Murcia
+Seville	Sevilla
+Saragossa	Zaragoza
+Majorca	Mallorca
+Minorca	Menorca
+Lisbon	Lisboa
+# Central Europe
+Prague	Praga
+Prague-West	Praga-Oeste
+Prague-East	Praga-Este
+Prague-5	Praga-5
+Bohemia	Bohemia
+Central Bohemian	Bohemia Central
+Central Bohemia	Bohemia Central
+South Bohemian	Bohemia Meridional
+South Moravian	Moravia Meridional
+Moravian-Silesian	Moravia-Silesia
+Pilsen	Pilsen
+Greater Poland	Gran Polonia
+Lesser Poland	Pequeña Polonia
+Lower Silesian	Baja Silesia
+Lower Silesia	Baja Silesia
+Silesian	Silesia
+Opole Silesia	Silesia de Opole
+Kuyavian-Pomeranian	Cuyavia y Pomerania
+Pomeranian	Pomerania
+West Pomeranian	Pomerania Occidental
+Subcarpathian	Subcarpacia
+Masovian	Mazovia
+Warmian-Masurian	Varmia y Masuria
+Kraków	Cracovia
+Krakow	Cracovia
+Warsaw	Varsovia
+# Balkans, Greece, Romania, Moldova
+Split-Dalmatia	Split-Dalmacia
+Vukovar-Syrmia	Vukovar-Sirmia
+Dalmatia	Dalmacia
+Slavonia	Eslavonia
+Požega-Slavonia	Požega-Eslavonia
+Belgrade	Belgrado
+Ljubljana	Liubliana
+Banat	Banato
+North Banat	Banato del Norte
+South Banat	Banato del Sur
+West Bačka	Bačka Occidental
+South Bačka	Bačka del Sur
+Vojvodina	Voivodina
+Transylvania	Transilvania
+Wallachia	Valaquia
+Bucharest	Bucarest
+Crete	Creta
+Attica	Ática
+Thessaly	Tesalia
+Thessalia-Central Greece	Tesalia-Grecia Central
+Stereas Elladas	Grecia Central
+Central Greece	Grecia Central
+Epirus	Epiro
+Thrace	Tracia
+Peloponnese	Peloponeso
+Cyclades	Cícladas
+Dodecanese	Dodecaneso
+Corinthia	Corintia
+Athens	Atenas
+Euboea	Eubea
+Boeotia	Beocia
+Messenia	Mesenia
+Achaea	Acaya
+Thessaloniki	Tesalónica
+Chios	Quíos
+Aegina	Egina
+Ephesos	Éfeso
+Ephesus	Éfeso
+Delphi	Delfos
+Tiryns	Tirinto
+Pylos	Pilos
+East Attica	Ática Oriental
+West Attica	Ática Occidental
+Aegean	Egeo
+North Aegean	Egeo Septentrional
+South Aegean	Egeo Meridional
+Central Macedonia	Macedonia Central
+Western Macedonia	Macedonia Occidental
+Eastern Macedonia and Thrace	Macedonia Oriental y Tracia
+Ionian Islands	islas Jónicas
+# Eastern Europe, Caucasus, Russia, Central Asia
+Kharkiv	Járkov
+Kyiv	Kiev
+Dnipro	Dniéper
+Dniprо	Dniéper
+Dnieper	Dniéper
+Dniester	Dniéster
+Lower Dniester	bajo Dniéster
+Moscow	Moscú
+Saint Petersburg	San Petersburgo
+Leningrad	Leningrado
+Arkhangelsk	Arcángel
+Siberia	Siberia
+Western Siberia	Siberia Occidental
+Caucasus	Cáucaso
+Kalmykia	Kalmukia
+Bashkortostan	Baskortostán
+Tatarstan	Tartaristán
+Khakassia	Jakasia
+Sakha	Sajá
+Adygea	Adigea
+Dagestan	Daguestán
+Ingushetia	Ingusetia
+Chechnya	Chechenia
+Chechen	Chechenia
+Buryatia	Buriatia
+Tuva	Tuvá
+Karelia	Carelia
+North Ossetia - Alania	Osetia del Norte-Alania
+North Ossetia – Alania	Osetia del Norte-Alania
+North Ossetia Alania	Osetia del Norte-Alania
+North Ossetia	Osetia del Norte
+South Ossetia	Osetia del Sur
+Kabardino-Balkarian	Kabardino-Balkaria
+Altai	Altái
+Zabaykalsky	Zabaikalie
+Primorsky	Primorie
+East Kazakhstan	Kazajistán Oriental
+West Kazakhstan	Kazajistán Occidental
+South Kazakhstan	Kazajistán Meridional
+North Kazakhstan	Kazajistán Septentrional
+Yerevan	Ereván
+Bishkek	Biskek
+Turkestan	Turquestán
+Tbilisi	Tiflis
+West Azerbaijan	Azerbaiyán Occidental
+East Azerbaijan	Azerbaiyán Oriental
+Tian Shan	Tian Shan
+# Asia
+Beijing	Pekín
+Tibet	Tíbet
+Inner Mongolia	Mongolia Interior
+Ulaanbaatar	Ulán Bator
+Kathmandu	Katmandú
+Honshu	Honshu
+Northeast Borneo	nordeste de Borneo
+Borneo	Borneo
+North Moluccas	Molucas Septentrionales
+Moluccas	Molucas
+East Nusa Tenggara	Nusa Tenggara Oriental
+West Nusa Tenggara	Nusa Tenggara Occidental
+Southeast Sulawesi	Célebes Suroriental
+South Sulawesi	Célebes Meridional
+Central Sulawesi	Célebes Central
+North Sulawesi	Célebes Septentrional
+Sulawesi	Célebes
+Luzon	Luzón
+Upper Galilee	Alta Galilea
+Galilee	Galilea
+Jerusalem	Jerusalén
+Sidon	Sidón
+Ashkelon	Ascalón
+Megiddo	Meguido
+Tokyo	Tokio
+Bukhara	Bujará
+Iraqi Kurdistan	Kurdistán iraquí
+Mount Lebanon	Monte Líbano
+Andaman and Nicobar Islands	islas Andamán y Nicobar
+Sistan and Baluchestan	Sistán y Baluchistán
+Mazandaran	Mazandarán
+Hamadan	Hamadán
+Semnan	Semnán
+Kermanshah	Kermanshah
+Luristan	Luristán
+# Africa
+Western Cape	Cabo Occidental
+Eastern Cape	Cabo Oriental
+Northern Cape	Cabo Septentrional
+Cape Town	Ciudad del Cabo
+Nubia	Nubia
+Carthage	Cartago
+Tunis	Túnez
+Kabylie	Cabilia
+Free State	Estado Libre
+# The Americas and Oceania
+New Mexico	Nuevo México
+New York	Nueva York
+New Jersey	Nueva Jersey
+North Carolina	Carolina del Norte
+South Carolina	Carolina del Sur
+North Dakota	Dakota del Norte
+South Dakota	Dakota del Sur
+West Virginia	Virginia Occidental
+Pennsylvania	Pensilvania
+Louisiana	Luisiana
+Hawaii	Hawái
+British Columbia	Columbia Británica
+Newfoundland	Terranova
+Northwest Territories	Territorios del Noroeste
+Baja California	Baja California
+Mexico City	Ciudad de México
+Panama City	Ciudad de Panamá
+Ho Chi Minh City	Ciudad Ho Chi Minh
+Caribbean	Caribe
+Dutch Caribbean	Caribe neerlandés
+Society Islands	islas de la Sociedad
+Egadi Islands	islas Égadas
+Maya Mountains	montes Mayas
+Pannonia	Panonia
+New South Wales	Nueva Gales del Sur
+North Queensland	Queensland Septentrional
+Queensland	Queensland
+Caroline Islands	islas Carolinas
+Strait of Magellan	estrecho de Magallanes
+Atacama Desert	desierto de Atacama
+Mitre Peninusula	península Mitre
+# Regions said with a cardinal point in the AADR («South Minas Gerais» → «sur de Minas Gerais»), as they are
+Xinjiang	Xinjiang
+Ontario	Ontario
+Bahia	Bahia
+Minas Gerais	Minas Gerais
+Santa Catarina	Santa Catarina
+Piaui	Piaui
+Espírito Santo	Espírito Santo
+Aceh	Aceh
+Quang Ninh	Quang Ninh
+Thanh Hoa	Thanh Hoa
+Mae Hong Son	Mae Hong Son
+Lai Châu	Lai Châu
+Bolikhamsay	Bolikhamsay
+Cagayan	Cagayan
+Huapan	Huapan
+Sao Paulo	Sao Paulo
+Sumatra	Sumatra
+Prague-6	Praga-6
+Prague-8	Praga-8
+Dhaka	Daca

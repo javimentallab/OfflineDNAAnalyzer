@@ -1,0 +1,147 @@
+# What kind of place a segment is, by its first or last words, and how it is said in Spanish.
+# `suffix<TAB>English<TAB>Spanish`: «Hajdú-Bihar County» → «condado de Hajdú-Bihar»; `prefix`:
+# «Isle of Man» → «isla de Man». {n} is the name, translated when it has an established name.
+# The longest English form is tried first; the case of the English form matters.
+suffix	Autonomous Region	región autónoma de {n}
+suffix	Autonomous Prefecture	prefectura autónoma de {n}
+suffix	Autonomous County	condado autónomo de {n}
+suffix	Autonomous Okrug	distrito autónomo de {n}
+suffix	Autonomous Oblast	óblast autónomo de {n}
+suffix	Autonomous Republic	República Autónoma de {n}
+suffix	Republic of	República de {n}
+suffix	Republic	República de {n}
+suffix	Regional Unit	unidad periférica de {n}
+suffix	Municipal District	distrito municipal de {n}
+suffix	City Municipality	municipio de la ciudad de {n}
+suffix	city Municipality	municipio de la ciudad de {n}
+suffix	district District	distrito de {n}
+suffix	County	condado de {n}
+suffix	county	condado de {n}
+suffix	Region	región de {n}
+suffix	region	región de {n}
+suffix	District	distrito de {n}
+suffix	district	distrito de {n}
+suffix	Province	provincia de {n}
+suffix	province	provincia de {n}
+suffix	Municipality	municipio de {n}
+suffix	Muncipality	municipio de {n}
+suffix	Regency	regencia de {n}
+suffix	municipality	municipio de {n}
+suffix	Oblast	óblast de {n}
+suffix	oblast	óblast de {n}
+suffix	Krai	krai de {n}
+suffix	Raion	raión de {n}
+suffix	Rayon	raión de {n}
+suffix	Department	departamento de {n}
+suffix	Dpto.	departamento de {n}
+suffix	Arrondissement	distrito de {n}
+suffix	Prefecture	prefectura de {n}
+suffix	Governorate	gobernación de {n}
+suffix	Ulus	ulus de {n}
+suffix	Village	pueblo de {n}
+suffix	village	pueblo de {n}
+suffix	town	ciudad de {n}
+suffix	Town	ciudad de {n}
+suffix	City	ciudad de {n}
+suffix	city	ciudad de {n}
+suffix	commune	comuna de {n}
+suffix	Commune	comuna de {n}
+suffix	parish	parroquia de {n}
+suffix	Parish	parroquia de {n}
+suffix	State	estado de {n}
+suffix	Islands	islas {n}
+suffix	Island	isla de {n}
+suffix	island	isla de {n}
+suffix	Rock Shelter	abrigo de {n}
+suffix	Rockshelter	abrigo de {n}
+suffix	rock shelter	abrigo de {n}
+suffix	rockshelter	abrigo de {n}
+suffix	Shell Midden	conchero de {n}
+suffix	shell midden	conchero de {n}
+suffix	Midden	conchero de {n}
+suffix	Caves	cuevas de {n}
+suffix	Cave	cueva de {n}
+suffix	cave	cueva de {n}
+suffix	Cavern	caverna de {n}
+suffix	River	río {n}
+suffix	river	río {n}
+suffix	Lake	lago {n}
+suffix	Valley	valle de {n}
+suffix	valley	valle de {n}
+suffix	Bay	bahía de {n}
+suffix	Hills	colinas de {n}
+suffix	Hill	colina de {n}
+suffix	Mountains	montes {n}
+suffix	Mountain	monte {n}
+suffix	mountain	monte {n}
+suffix	Peninsula	península de {n}
+suffix	peninsula	península de {n}
+suffix	Plain	llanura de {n}
+suffix	Plateau	meseta de {n}
+suffix	Desert	desierto de {n}
+suffix	Coast	costa de {n}
+suffix	coast	costa de {n}
+suffix	Basin	cuenca de {n}
+suffix	basin	cuenca de {n}
+suffix	Site	yacimiento de {n}
+suffix	site	yacimiento de {n}
+suffix	Cemetery	cementerio de {n}
+suffix	cemetery	cementerio de {n}
+suffix	Necropolis	necrópolis de {n}
+suffix	necropolis	necrópolis de {n}
+suffix	Quarry	cantera de {n}
+suffix	quarry	cantera de {n}
+suffix	Settlement	asentamiento de {n}
+suffix	settlement	asentamiento de {n}
+suffix	Hillfort	castro de {n}
+suffix	hillfort	castro de {n}
+suffix	Reservoir	embalse de {n}
+suffix	National Park	parque nacional de {n}
+suffix	Nature Reserve	reserva natural de {n}
+suffix	Burial Ground	necrópolis de {n}
+suffix	Tomb	tumba de {n}
+suffix	tomb	tumba de {n}
+suffix	Barrow	túmulo de {n}
+suffix	Shell Mound	conchero de {n}
+suffix	Mounds	túmulos de {n}
+suffix	Cairns	cairns de {n}
+suffix	Cairn	cairn de {n}
+suffix	Cist	cista de {n}
+suffix	Mound	montículo de {n}
+suffix	Kurgan	kurgán de {n}
+suffix	kurgan	kurgán de {n}
+suffix	Farm	granja {n}
+suffix	farm	granja {n}
+suffix	Church	iglesia de {n}
+suffix	Abbey	abadía de {n}
+suffix	Castle	castillo de {n}
+suffix	Monastery	monasterio de {n}
+suffix	Fort	fuerte de {n}
+suffix	Steppe	estepa de {n}
+prefix	Republic of	República de {n}
+prefix	Isle of	isla de {n}
+prefix	Island of	isla de {n}
+prefix	Province of	provincia de {n}
+prefix	Region of	región de {n}
+prefix	Lake	lago {n}
+prefix	Mount	monte {n}
+prefix	Cape	cabo {n}
+prefix	village of	pueblo de {n}
+prefix	village	pueblo de {n}
+prefix	Village	pueblo de {n}
+prefix	Vale of	valle de {n}
+prefix	Valley of	valle de {n}
+prefix	Cave of	cueva de {n}
+prefix	Necropolis of	necrópolis de {n}
+prefix	Gulf of	golfo de {n}
+prefix	Strait of	estrecho de {n}
+prefix	Bay of	bahía de {n}
+prefix	Abbey of	abadía de {n}
+prefix	Palace of	palacio de {n}
+prefix	Church of	iglesia de {n}
+prefix	cemetery	cementerio {n}
+prefix	Cemetery	cementerio {n}
+prefix	site	yacimiento {n}
+prefix	field	campo {n}
+prefix	church	iglesia {n}
+prefix	modern	actual {n}

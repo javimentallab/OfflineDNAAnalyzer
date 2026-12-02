@@ -17,6 +17,7 @@ import { Crosshair, ExternalLink, MapPin } from "lucide-react";
 import type { AncientComponent, AncientGroup, AncientModel, AncientPerson, AncientReport, AncientWorldModel, Reliability } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
 import { aadrDate, aadrHaplogroup, aadrNoY, aadrPlace, aadrPublication, aadrQuality, aadrSex } from "@/lib/aadrText";
+import { hasPlaceNames, usePlaceNames } from "@/i18n/places";
 import { capitaliseLocale, formatList, formatNumber, formatPercent, formatPValue } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
@@ -131,10 +132,24 @@ function calendar(bp: number, t: (k: string, o?: Record<string, unknown>) => str
   return t(year <= 0 ? "ancient.bce" : "ancient.ce", { year: formatNumber(rounded, lng) });
 }
 
-/// Where a person lies: the site as the AADR names it (what it writes in brackets goes in the
-/// card) and the country in the interface language.
-function placeLabel(x: { locality: string; country: string; country_code: string | null }, country: (code: string | null, fallback: string) => string): string {
-  return [aadrPlace(x.locality, x.country).site, country(x.country_code, x.country)].filter(Boolean).join(", ");
+type Located = { locality: string; country: string; country_code: string | null };
+
+/// Where a person or a group lies, in the interface language: the site (`site`), what the AADR
+/// writes in brackets (`area`, in the card) and «site, country» (`label`). The names of the
+/// places come translated when the program has them in the language (ui/src/i18n/places.ts).
+function usePlace() {
+  const country = useCountryName();
+  const names = usePlaceNames();
+  return React.useCallback(
+    (x: Located) => {
+      const { site, area } = aadrPlace(x.locality, x.country, names);
+      const c = country(x.country_code, x.country);
+      // «Unknown, Finland» in Finland: the country once.
+      const repeated = [c, x.country].some((n) => n.toLowerCase() === site.toLowerCase());
+      return { site, area, label: [repeated ? "" : site, c].filter(Boolean).join(", ") };
+    },
+    [country, names],
+  );
 }
 
 function useCountryName() {
@@ -171,6 +186,7 @@ export default function AncientPage() {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const country = useCountryName();
+  const place = usePlace();
   const { opened, bases, ancient, analyse: run, waitingAncestry } = useApp();
   const { busy, imputing, error, panelReady } = useSectionRun("ancient");
   const printing = usePrinting();
@@ -211,6 +227,8 @@ export default function AncientPage() {
       [
         x.group_id,
         x.locality,
+        place(x).label,
+        place(x).area,
         x.country,
         country(x.country_code, x.country),
         periodLabel(x.period, t),
@@ -219,7 +237,7 @@ export default function AncientPage() {
       ]
         .join(" ")
         .toLowerCase(),
-    [country, t],
+    [country, place, t],
   );
   const keep = (x: AncientGroup | AncientPerson) =>
     (period === "all" || x.period === period) && (!followed || x.group_id === followed) && (!q || describe(x).includes(q));
@@ -407,6 +425,7 @@ export default function AncientPage() {
               {ancient.bases_used.map((u) => (
                 <BaseUsedLine key={u.id} id={u.id} version={u.version} role={t(`base_role_ancient.${family(u.id)}`, { defaultValue: t(`base_role.${family(u.id)}`) })} />
               ))}
+              {hasPlaceNames(lng) && <p className="text-muted-foreground">{t("ancient.places_translated")}</p>}
               <p className="text-muted-foreground">{t("ancient.models_papers")}</p>
               <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
                 {ancient.world && <li>{t("ancient.world_papers", { paper: ancient.world.paper, doi: ancient.world.doi })}</li>}
@@ -455,7 +474,7 @@ function AncientGlobe({
 }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const country = useCountryName();
+  const place = usePlace();
   const points: GlobePoint[] = React.useMemo(
     () =>
       people
@@ -467,13 +486,13 @@ function AncientGlobe({
             id: p.genetic_id,
             lat: p.lat!,
             lon: p.lon!,
-            label: placeLabel(p, country),
+            label: place(p).label,
             detail: `${periodLabel(p.period, t)} · ${calendar(p.date_bp, t, lng)} · ${t("ancient.rank_short", { rank: formatNumber(p.rank, lng) })}`,
             color: away ? alpha(PERIOD_COLOURS[p.period] ?? "#64748b", 0.55) : (PERIOD_COLOURS[p.period] ?? "#64748b"),
             size: away ? Math.min(size, 4) : size,
           };
         }),
-    [people, region, country, t, lng],
+    [people, region, place, t, lng],
   );
   const centre = region ? worldRegion(region) : undefined;
   const arcs: GlobeArc[] = React.useMemo(() => {
@@ -523,7 +542,7 @@ function AncientGlobe({
 function Timeline({ people }: { people: AncientPerson[] }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const country = useCountryName();
+  const place = usePlace();
   const build = React.useCallback(
     (c: ChartTheme) => {
       const byPeriod = PERIODS.filter((p) => people.some((x) => x.period === p));
@@ -564,7 +583,7 @@ function Timeline({ people }: { people: AncientPerson[] }) {
           tooltip: {
             formatter: (d: { data: { person: AncientPerson } }) => {
               const x = d.data.person;
-              return tooltipHtml(placeLabel(x, country), [
+              return tooltipHtml(place(x).label, [
                 [t("ancient.date"), calendar(x.date_bp, t, lng)],
                 [t("ancient.distance"), dist(x.distance, lng)],
                 [t("ancient.rank"), formatNumber(x.rank, lng)],
@@ -574,7 +593,7 @@ function Timeline({ people }: { people: AncientPerson[] }) {
         })),
       };
     },
-    [people, t, lng, country],
+    [people, t, lng, place],
   );
   return (
     <figure className="space-y-1">
@@ -784,6 +803,7 @@ function GroupCard({ g, region, total, onFollow }: { g: AncientGroup; region: st
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const country = useCountryName();
+  const where = usePlace()(g);
   const dates = g.date_from === g.date_to ? calendar(g.date_bp, t, lng) : `${calendar(g.date_from, t, lng)} – ${calendar(g.date_to, t, lng)}`;
   return (
     <ResultCard
@@ -800,7 +820,7 @@ function GroupCard({ g, region, total, onFollow }: { g: AncientGroup; region: st
           )}
         </>
       }
-      subtitle={[g.locality, dates].filter(Boolean).join(" · ")}
+      subtitle={[where.site && where.area ? `${where.site} (${where.area})` : where.site || where.area, dates].filter(Boolean).join(" · ")}
       headline={t("ancient.group_headline", { rank: formatNumber(g.rank, lng), total: formatNumber(total, lng), count: g.people })}
       rows={[]}
       details={
@@ -842,9 +862,7 @@ function PersonCard({
 }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
-  const country = useCountryName();
-  const { area } = aadrPlace(p.locality, p.country);
-  const place = placeLabel(p, country);
+  const { area, label: place } = usePlace()(p);
   const sex = aadrSex(p.sex, t);
   const doi = p.doi && /^10\.|doi\.org/.test(p.doi) ? (p.doi.startsWith("http") ? p.doi : `https://doi.org/${p.doi}`) : null;
   // The range of the AADR in the interface language; its full text (measurement, laboratory) on
@@ -981,6 +999,7 @@ function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: S
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const country = useCountryName();
+  const place = usePlace();
   const shown = model && model.parts.length > 0 ? model : null;
   const others: ShownModel[] = [...(a.world ? [a.world] : []), ...models].filter((m) => m.id !== shown?.id);
   const line = (m: ShownModel) => {
@@ -1033,7 +1052,7 @@ function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: S
                     headers={[t("ancient.col_rank"), t("ancient.col_place"), t("ancient.col_dates"), t("ancient.distance"), t("ancient.snps"), t("ancient.sample"), t("ancient.aadr_label")]}
                     rows={ps.slice(PRINT_CARDS).map((p) => [
                       formatNumber(p.rank, lng),
-                      placeLabel(p, country) || "—",
+                      place(p).label || "—",
                       calendar(p.date_bp, t, lng),
                       dist(p.distance, lng),
                       formatNumber(p.snps, lng),

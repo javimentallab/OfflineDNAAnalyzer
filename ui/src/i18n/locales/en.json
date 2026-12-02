@@ -4103,6 +4103,7 @@
     "col_group": "Group",
     "col_place": "Place",
     "col_dates": "Date",
+    "places_translated": "The names of the places of the AADR are translated by the program; in English they appear as the AADR publishes them.",
     "models_papers": "Papers of the mixture models:",
     "globe_arcs_region": "The arrows go from the place of each source of the model to your reference region.",
     "globe_region": "The points of your reference region ({{region}}) are larger; those of other regions, smaller and paler.",

@@ -1,0 +1,360 @@
+# Parts of the places of the AADR translated by hand (English part, as the AADR writes it, and
+# the translation), for what the kinds of place and the names do not cover. A part is what is
+# between brackets and commas; a part that starts a text is written with a capital letter by
+# translate.py.
+modern	actual
+modern 1	actual 1
+modern 2	actual 2
+modern 3	actual 3
+modern 4	actual 4
+modern 5	actual 5
+modern 6	actual 6
+modern 7	actual 7
+modern 10	actual 10
+modern 11	actual 11
+modern 12	actual 12
+modern 20	actual 20
+Mountain Province	provincia de La Montaña
+migrants sampled in Houston Texas	emigrantes con muestras tomadas en la ciudad texana de Houston
+Forest-steppe	estepa boscosa
+Steppe	estepa
+Central Steppe	estepa central
+Nor South	sur de Noruega
+Northern	norte
+Southern	sur
+Eastern	este
+Western	oeste
+Central	centro
+North	norte
+South	sur
+Southeast	sudeste
+Northwest	noroeste
+Southwest	sudoeste
+Eastern Region	región Oriental
+Western Region	región Occidental
+Southern Region	región del Sur
+Northern Region	región del Norte
+Northern District	distrito del Norte
+Northern Disctrict	distrito del Norte
+Southern District	distrito del Sur
+Central District	distrito Central
+Northern Governorate	gobernación del Norte
+Central Province	provincia Central
+Eastern Province	provincia Oriental
+Western Province	provincia Occidental
+Northern Province	provincia del Norte
+Southern Province	provincia del Sur
+Eastern Settlement	asentamiento Oriental
+Western Settlement	asentamiento Occidental
+North Coast	costa norte
+South Coast	costa sur
+West Coast	costa oeste
+Southeast Coast	costa sudeste
+West Coast Peninsula	península de la costa oeste
+NW coast	costa noroeste
+Coast Provincei	provincia Costera
+Coast of Madang	costa de Madang
+KwaZulu-Natal coast	costa de KwaZulu-Natal
+Mediterranean coast	costa mediterránea
+Atlantic shore	costa atlántica
+shore of Okhotsk Sea	orilla del mar de Ojotsk
+Northern Great Plain	Gran Llanura Septentrional
+Southern Great Plain	Gran Llanura Meridional
+Southern Transdanubian Region	región de Transdanubia Meridional
+Northern Black Sea Region	región del norte del mar Negro
+Central Rift Valley	valle del Rift central
+northeast shore of Lake Nakuru	orilla nordeste del lago Nakuru
+North part of Island	norte de la isla
+Central part of Island	centro de la isla
+Southern Continent	continente austral
+Western Divisions	divisiones occidentales
+Somogy County County	condado de Somogy
+Minya Governorate Region	gobernación de Minya
+Beni Hasan Town	Beni Hasan
+Cairo City	El Cairo
+of Murcia Region	Región de Murcia
+of Hasselt Arrondissement	distrito de Hasselt
+of Edinburgh City	ciudad de Edimburgo
+New Aquitaine Region	región de Nueva Aquitania
+Middle Sepik River Region	región del curso medio del río Sepik
+Garden Route District	distrito de Garden Route
+Garden Route District Municipality	municipio del distrito de Garden Route
+George Local Municipality	municipio local de George
+Bitou Municipality	municipio de Bitou
+Homa Bay County	condado de Homa Bay
+Kongo Central Province	provincia de Kongo Central
+Upper Rock Nature Reserve	reserva natural de Upper Rock
+Chongoni Forest Reserve	reserva forestal de Chongoni
+Great Barrier Reef Marine Park	parque marino de la Gran Barrera de Coral
+Bunyoro sub- Region	subregión de Bunyoro
+Amur River Basin	cuenca del río Amur
+Cauto River Basin	cuenca del río Cauto
+Don River Valley	valle del río Don
+Ural River Valley	valle del río Ural
+Tugela River valley	valle del río Tugela
+Siversky Donets basin	cuenca del Siversky Donets
+southwest Heilongjiang Province	sudoeste de la provincia de Heilongjiang
+Songnen Plain	llanura de Songnen
+Shiraki Plain	llanura de Shiraki
+Southern bank of Songhua River	orilla sur del río Songhua
+Zhaodong on the northern bank of the Songhua River	Zhaodong, en la orilla norte del río Songhua
+Left bank of Dnipro	orilla izquierda del Dniéper
+Left bank of Dniprо	orilla izquierda del Dniéper
+Right bank of Dnipro	orilla derecha del Dniéper
+right bank of Dnipro	orilla derecha del Dniéper
+Left bank of Ingul	orilla izquierda del Ingul
+left bank of the Lower Dniester	orilla izquierda del bajo Dniéster
+left bank of Narym River	orilla izquierda del río Narym
+left bank of stream flowing into Nadăș River	orilla izquierda de un arroyo que desemboca en el río Nadăș
+bank of Kali Gandaki river	orilla del río Kali Gandaki
+middle basin of the Burulcha River	cuenca media del río Burulcha
+Dnipro Rapids Region	región de los rápidos del Dniéper
+Belaya River Mouth of the	desembocadura del río Belaya
+Yuma River Mouth of the	desembocadura del río Yuma
+Upper Kuskokwim River	alto río Kuskokwim
+Okavango River Panhandle	franja del río Okavango
+95m from Andeilu River	a 95 m del río Andeilu
+Ituri rainforest	selva de Ituri
+Upper Volga	alto Volga
+Upper Nubia	Alta Nubia
+Lower Danube	bajo Danubio
+Lower Desna	bajo Desna
+Lower Carniola	Baja Carniola
+Middle Egypt	Medio Egipto
+Syrian Middle Euphrates	Éufrates medio sirio
+Upper Galilee	Alta Galilea
+Northern Iberia	norte de la península ibérica
+Eastern Georgia	este de Georgia
+East Anglia	Anglia Oriental
+East New Britain	Nueva Bretaña Oriental
+New Guinea	Nueva Guinea
+New Brunswick	Nuevo Brunswick
+Epirus-Western Macedonia	Epiro-Macedonia Occidental
+Federation of Bosnia and Herzegovina	Federación de Bosnia y Herzegovina
+Una-Sana Canton	cantón de Una-Sana
+Trentino-South Tyrol	Trentino-Tirol del Sur
+Province South-Holland	provincia de Holanda Meridional
+Sogn and Fjordane	Sogn og Fjordane
+West Peninsular Kelantan	Kelantan en el oeste de la península de Malaca
+West Peninsular Northern Perak	norte de Perak en el oeste de la península de Malaca
+Western Uganda	oeste de Uganda
+Western Cuba	oeste de Cuba
+Western Sahara	Sáhara Occidental
+Close to the Algerian border	cerca de la frontera con Argelia
+between Mechrouha and Yarrhite	entre Mechrouha y Yarrhite
+ancestors from Kars	antepasados de Kars
+born in Akhuzyan	nacido en Akhuzyan
+north of Chalkis	al norte de Calcis
+south of Jyllinge	al sur de Jyllinge
+northeast Amazonia	nordeste de la Amazonia
+southern Kenya	sur de Kenia
+western Kenya	oeste de Kenia
+eastern Botswana	este de Botsuana
+northwestern Botswana	noroeste de Botsuana
+northwestern Syria	noroeste de Siria
+western Azerbaijan	oeste de Azerbaiyán
+western interior	interior occidental
+North of Tierra del Fuego	norte de Tierra del Fuego
+North Tierra del Fuego	norte de Tierra del Fuego
+Northwest of Egerág Village	al noroeste del pueblo de Egerág
+east of Xishuidi Village	al este del pueblo de Xishuidi
+south of Sitaimengguying Village	al sur del pueblo de Sitaimengguying
+southwest of village Baciu	al sudoeste del pueblo de Baciu
+southeast of Lake Victoria	al sudeste del lago Victoria
+4 km southeast of Balykchi town	a 4 km al sudeste de la ciudad de Balykchi
+30 km southwest Rabat	a 30 km al sudoeste de Rabat
+50km west of the Okavango Delta	a 50 km al oeste del delta del Okavango
+40km northwest of Nqoma	a 40 km al noroeste de Nqoma
+95km southwest of Kinshasa and 10km northwest of Kisantu	a 95 km al sudoeste de Kinshasa y a 10 km al noroeste de Kisantu
+14 km north-east of Kimpangu and some 8 km from the Angolan border	a 14 km al nordeste de Kimpangu y a unos 8 km de la frontera con Angola
+700km crow-fly km southeast of Nqoma	a 700 km en línea recta al sudeste de Nqoma
+10 km northeast of Ben Slimane	a 10 km al nordeste de Ben Slimane
+near village of Chinār-i Gunjus Khān	cerca del pueblo de Chinār-i Gunjus Khān
+Chelelemuk Hills south of Mount Elgon	colinas de Chelelemuk al sur del monte Elgon
+summer dachas of GORONO	dachas de verano del GORONO
+well shaft	pozo
+mass grave	fosa común
+Devoll area	zona de Devoll
+Tofta area	zona de Tofta
+Angara bank find	hallazgo en la orilla del Angara
+Blue Hole burial	enterramiento del Blue Hole
+Burial Kashkarchi	enterramiento de Kashkarchi
+Burial Cave #1	cueva funeraria n.º 1
+Cole's Burial	enterramiento de Cole
+Chilpek Burial Grounds	necrópolis de Chilpek
+Oglakhty Burial Complex	complejo funerario de Oglakhty
+Laikipia District Burial Site	enterramiento del distrito de Laikipia
+Gordon Hill Cave Chamber #1	cueva de Gordon Hill, cámara n.º 1
+Iwade horizontal Cave tombs	tumbas en cueva horizontales de Iwade
+Cave near Clarence Town	cueva cerca de Clarence Town
+Garden Cave	cueva Garden
+Kagamil Island Warm Cave	cueva cálida de la isla Kagamil
+On Your Knees Cave	cueva On Your Knees
+Great Andaman Island	isla de Gran Andamán
+Ship Rock Island	isla Ship Rock
+Prince of Wales Island	isla del Príncipe de Gales
+North Devon Island	isla de Devon del Norte
+East Frisian Islands	islas de Frisia Oriental
+Aleutian Islands	islas Aleutianas
+Kamchatka Peninsula	península de Kamchatka
+Kamchatka Krai	krai de Kamchatka
+Perm Krai	krai de Perm
+Gower Peninsula	península de Gower
+East Necropolis	necrópolis Oriental
+Spring Road cemetery	cementerio de Spring Road
+Cemetery for Enslaved at Catoctin Furnace	cementerio de esclavos de Catoctin Furnace
+Bratskiye 1-ye Kurgany barrow cemetery	cementerio de túmulos de Bratskiye 1-ye Kurgany
+San José de los Naturales Royal Hospital mass burial	fosa común del Hospital Real de San José de los Naturales
+Ridgeway Hill Mass Grave	fosa común de Ridgeway Hill
+Kara-Djigach Christian cemetery	cementerio cristiano de Kara-Djigach
+Genaba family cemetery	cementerio familiar de Genaba
+Iatmul and Kwoma societies	pueblos iatmul y kwoma
+Artybash and Kebezen	Artybash y Kebezen
+Camandras-and-Dalagöz	Camandras y Dalagöz
+Stratonikeia-and-Lagina	Stratonikeia y Lagina
+Stratonikeia-West-Church	Stratonikeia, iglesia oeste
+Botswana or Namibia	Botsuana o Namibia
+- or 263	- o 263
+Kurgan ""37-warriors""	kurgán «37 guerreros»
+Museums garden	jardín de los museos
+Sandeødegården on Nedre Hov	Sandeødegården en Nedre Hov
+Lechlade on Thames	Lechlade on Thames
+River Thames	río Támesis
+River Thames Skulls-Mortlake	cráneos del río Támesis, Mortlake
+River Thames Skulls-Syon Reach	cráneos del río Támesis, Syon Reach
+Shamanka cape	cabo Shamanka
+Sant'Elia Cape	cabo Sant'Elia
+Great Brak River	río Great Brak
+Gr. Brak Riv. Cave	cueva del río Great Brak
+First sampling location	primer lugar de muestreo
+Second sampling location	segundo lugar de muestreo
+site Red Field	yacimiento Red Field
+Wuqi farm site	yacimiento de la granja Wuqi
+Elati-Logkas site	yacimiento de Elati-Logkas
+Alentejo region	región del Alentejo
+Mirăslău commune	comuna de Mirăslău
+Malmal village	pueblo de Malmal
+village Iclod	pueblo de Iclod
+village Decea Mureșului	pueblo de Decea Mureșului
+Pica-Matilla oasis	oasis de Pica-Matilla
+Banla mountain	monte Banla
+Les Cottés cave	cueva de Les Cottés
+El Espinoso cave	cueva de El Espinoso
+La Fragua cave	cueva de La Fragua
+Ucheliungs cave	cueva de Ucheliungs
+Tham Lod cave	cueva de Tham Lod
+Kalmakareh cave	cueva de Kalmakareh
+Pointe de Chateaux peninsula	península de la Pointe des Châteaux
+Tugela River	río Tugela
+Abbey of Saint Idesbald	abadía de San Idesbaldo
+Palace of Nestor	palacio de Néstor
+Cave of Skulls	cueva de las Calaveras
+Castelo Branco - Church of São Miguel	Castelo Branco, iglesia de São Miguel
+Church 2	iglesia 2
+Vale of Pickering	valle de Pickering
+prehistoric Tjigog	Tjigog prehistórico
+Strait of Magellan	estrecho de Magallanes
+Lahaul & Spiti district District	distrito de Lahaul y Spiti
+Kinnaur district District	distrito de Kinnaur
+Andaman and Nicobar Islands	islas Andamán y Nicobar
+Sistan and Baluchestan Province	provincia de Sistán y Baluchistán
+Castile and León	Castilla y León
+Cornwall and Devon	Cornualles y Devon
+North Ossetia - Alania Republic of	República de Osetia del Norte-Alania
+North Ossetia – Alania Republic of	República de Osetia del Norte-Alania
+North Ossetia Alania Republic of	República de Osetia del Norte-Alania
+Kemerovo Oblast–Kuzbass	óblast de Kemerovo-Kuzbass
+Khanty-Mansiysk Autonomous Okrug – Ugra	distrito autónomo de Janti-Mansi-Yugrá
+Chukotka Autonomous Okrug	distrito autónomo de Chukotka
+Raion Chiatura	raión de Chiatura
+Region Hovedstaden	Región Capital
+Zealand/ Region Hovedstaden	Selandia/ Región Capital
+Issyk-City	ciudad de Issyk
+Black Sea	mar Negro
+North Sea	mar del Norte
+Okhotsk Sea	mar de Ojotsk
+Yellow River	río Amarillo
+Indus Valley	valle del Indo
+Nile Valley	valle del Nilo
+Tarim Basin	cuenca del Tarim
+Lake Baikal	lago Baikal
+Baikal	Baikal
+Central Aichi	centro de Aichi
+Central Sava	Sava Central
+Unknown Site - Bahamas	yacimiento desconocido - Bahamas
+New Chaplino	Nuevo Chaplino
+3 Barrow Sites	3 yacimientos de túmulos
+Agarak Town Stadium	estadio de la ciudad de Agarak
+Skate Park	parque de patinaje
+Øgarde boat III	barco III de Øgarde
+de Huy Arrondissement	distrito de Huy
+Flemish Region	Región Flamenca
+Capital Region	región de la capital
+Centro Region	región Centro
+Northeastern Region	región del Nordeste
+Northwestern Region	región del Noroeste
+Southeastern Region	región del Sudeste
+Southwestern Region	región del Sudoeste
+Indian Himalayan Region	región del Himalaya indio
+Mountainous Shirvan Economic Region	región económica de Shirván Montañoso
+Vologda Administrative Region	región administrativa de Vologda
+Willandra Lakes Region	región de los lagos Willandra
+Pampas Region	región pampeana
+Soya Sub Prefecture	subprefectura de Soya
+Beijing Town	ciudad de Beijing
+Clarence Town	Clarence Town
+Hope Town	Hope Town
+James Town	James Town
+Thomas Town	Thomas Town
+Bannerman Town Cave	cueva de Bannerman Town
+Long Island	Long Island
+Green Island	isla Green
+Crooked Island	isla Crooked
+Victoria Island	isla Victoria
+Southampton Island	isla Southampton
+Canada Farm	granja Canada
+Dairy Farm	Dairy Farm
+Champagne Castle	Champagne Castle
+Upward Sun River	Upward Sun River
+Red Deer Cave	cueva del Ciervo Rojo
+Brillenhöhle-Ach-Valley	Brillenhöhle, valle del Ach
+Hohle-Fels-Ach-Valley	Hohle Fels, valle del Ach
+Iroco Titicaca Basin	Iroco, cuenca del Titicaca
+Miraflores Titicaca Basin	Miraflores, cuenca del Titicaca
+Donets Basin	cuenca del Donets
+Rio Ilave Basin	cuenca del río Ilave
+Eyasi Basin	cuenca del Eyasi
+Oued Beth Basin	cuenca del uadi Beth
+Public Library Site	yacimiento de la biblioteca pública
+Zhalainuoer Mining Site	yacimiento minero de Zhalainuoer
+Santarém - Islamic Necropolis	Santarém, necrópolis islámica
+Segorbe Islamic Necropolis	necrópolis islámica de Segorbe
+Nepluyevsky Barrow Necropolis	necrópolis de túmulos de Nepluyevsky
+Chogray Water Reservoir	embalse de Chogray
+R Cemetery	cementerio R
+S Cemetery	cementerio S
+Unstan Chamber Tomb	tumba de cámara de Unstan
+Beagle Channel	canal Beagle
+Paracas Penisula	península de Paracas
+Octagon	Octógono
+Xaghra Circle	círculo de Xaghra
+St. Isidor Cathedral	catedral de San Isidoro
+Hajdú-Bihar Couny	condado de Hajdú-Bihar
+Jász-Nagykun-Szolnok Coiunty	condado de Jász-Nagykun-Szolnok
+Cahul Distict	distrito de Cahul
+African Americans	afroamericanos
+Han	han
+Dai	dai
+Bengali	bengalí
+Bengalis	bengalíes
+Punjabi	panyabí
+Brahmins	brahmanes
+Prague Distric	distrito de Praga
+Proletár trail	camino Proletár
+Tamils	tamiles
+Noordhinder trenches	zanjas de Noordhinder
+Okunevo burials	enterramientos de Okunevo
+Gamo Highlands	tierras altas de Gamo
+Highlands	tierras altas
+Babozai tahsil	tahsil de Babozai
+Cañada Verde Dunes	dunas de Cañada Verde

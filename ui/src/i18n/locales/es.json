@@ -4103,6 +4103,7 @@
     "col_group": "Grupo",
     "col_place": "Lugar",
     "col_dates": "Fecha",
+    "places_translated": "Los nombres de lugar de la AADR los ha traducido el programa; en inglés salen como los publica la AADR.",
     "models_papers": "Artículos de los modelos de mezcla:",
     "globe_arcs_region": "Las flechas van desde el lugar de cada fuente del modelo hasta tu región de referencia.",
     "globe_region": "Los puntos de tu región de referencia ({{region}}) se ven más grandes; los de otras regiones, más pequeños y pálidos.",
