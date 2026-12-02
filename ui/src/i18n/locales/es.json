@@ -680,8 +680,8 @@
     "archaic_vindija": "Instituto Max Planck de Antropología Evolutiva (Leipzig)",
     "archaic_denisova": "Instituto Max Planck de Antropología Evolutiva (Leipzig)",
     "gwas_catalog": "EMBL-EBI y el Instituto Nacional de Investigación del Genoma Humano de EE. UU. (NHGRI)",
-    "hgdp": "Wellcome Sanger Institute (Bergström y otros, 2020), con la colección HGDP-CEPH",
-    "sgdp": "Laboratorio Reich, Facultad de Medicina de Harvard (Mallick y otros, 2016)",
+    "hgdp": "Wellcome Sanger Institute (Bergström et al., 2020), con la colección HGDP-CEPH",
+    "sgdp": "Laboratorio Reich, Facultad de Medicina de Harvard (Mallick et al., 2016)",
     "aadr": "Swapan Mallick y David Reich (Facultad de Medicina de Harvard), Harvard Dataverse",
     "phylotree": "Mannis van Oven y Manfred Kayser (PhyloTree.org)",
     "yfull_ytree": "YFull",
@@ -718,8 +718,8 @@
     "archaic_vindija": "Uso libre (principios de Fort Lauderdale)",
     "archaic_denisova": "Uso libre (principios de Fort Lauderdale)",
     "gwas_catalog": "Condiciones de uso de los servicios de EMBL-EBI",
-    "hgdp": "uso libre, sin restricciones (citar a Bergström y otros, 2020)",
-    "sgdp": "datos públicos: solo los 279 genomas publicados sin restricciones (citar a Mallick y otros, 2016)",
+    "hgdp": "uso libre, sin restricciones (citar a Bergström et al., 2020)",
+    "sgdp": "datos públicos: solo los 279 genomas publicados sin restricciones (citar a Mallick et al., 2016)",
     "aadr": "CC0 1.0 (se pide citar la AADR y los artículos originales)",
     "phylotree": "sin licencia publicada (acceso libre; piden que se cite)",
     "yfull_ytree": "CC BY 4.0",
@@ -791,14 +791,14 @@
     "genes": "Salud, Fármacos y Rasgos (en qué gen cae cada variante), Neandertal y denisovano (genes de tus tramos arcaicos) y Tus rasgos en la historia (dónde está cada gen).",
     "thousand_genomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad y situar ficheros de otro genoma de referencia), Rasgos (frecuencias de tus variantes en cada población), Tus rasgos en la historia (frecuencia actual de cada alelo), Neandertal y denisovano (frecuencia de los alelos arcaicos y corrección del porcentaje) y Extras (frecuencias para puntuar los tramos de homocigosis y los segmentos compartidos con un familiar).",
     "gnomad_exomes": "Salud y Fármacos (frecuencias para el semáforo de fiabilidad).",
-    "alphamissense": "Salud (pestaña AlphaMissense y su puntuación en cada resultado).",
-    "cadd": "Salud (pestaña CADD y su puntuación en cada resultado).",
+    "alphamissense": "Salud (pestaña «Cambios de proteína» y su puntuación en cada resultado).",
+    "cadd": "Salud (pestaña «Daño previsto» y su puntuación en cada resultado).",
     "liftover": "Salud, Fármacos, Riesgo poligénico, Rasgos, Ascendencia, Poblaciones antiguas, Neandertal y denisovano, Haplogrupos (el cromosoma Y de los ficheros GRCh36) y Extras (situar tu fichero en GRCh37, el genoma de referencia de 1000 Genomes, gnomAD, AlphaMissense, CADD, las puntuaciones poligénicas, el GWAS Catalog, las poblaciones de referencia, la AADR, las bases arcaicas y el mapa genético).",
     "imputation_panel": "Salud, Fármacos, Rasgos, Poblaciones antiguas y Extras («Analizar con imputación»), Riesgo poligénico (las personas de referencia de cada puntuación y la imputación), Neandertal y denisovano (comparación con las personas de 1000 Genomes en tus posiciones), Ascendencia actual (las 26 poblaciones de 1000 Genomes) y Tus rasgos en la historia (frecuencia actual en las 26 poblaciones y deducción de posiciones). Haplogrupos no la usa: solo deduce los cromosomas 1 a 22.",
     "cpic": "Fármacos (tus genes, tu fenotipo y las recomendaciones para cada fármaco).",
-    "clinpgx_clinical": "Fármacos (pestaña ClinPGx).",
-    "dpwg": "Fármacos (pestaña DPWG).",
-    "pgs_catalog": "Riesgo poligénico (las puntuaciones y su pestaña PGS Catalog).",
+    "clinpgx_clinical": "Fármacos (pestaña «Estudios de fármacos»).",
+    "dpwg": "Fármacos (pestaña «Guías de Países Bajos»).",
+    "pgs_catalog": "Riesgo poligénico (las puntuaciones y su pestaña «Tus puntuaciones»).",
     "genetic_map": "Extras (longitud en cM de los tramos de homocigosis y de los segmentos compartidos con un familiar).",
     "sprime": "Neandertal y denisovano (porcentaje y regiones arcaicas).",
     "archaic_vindija": "Neandertal y denisovano (si tus alelos arcaicos son neandertales).",
@@ -812,14 +812,14 @@
     "ybrowse_snps": "Haplogrupos (encontrar en tu fichero los SNP de YFull).",
     "chain_grch37_38": "Haplogrupos (situar en GRCh38 el cromosoma Y de los ficheros GRCh36 y GRCh37).",
     "aadr_ho": "Ascendencia actual (tu mezcla por países y regiones en el mapa, y las poblaciones más parecidas; pestaña AADR Human Origins).",
-    "gencc": "Salud (pestaña GenCC; herencia de los genes que ClinGen no ha revisado, con la que AlphaMissense y CADD también los miran).",
-    "clingen_actionability": "Salud (pestaña ClinGen Actionability).",
+    "gencc": "Salud (pestaña «Genes y enfermedades»; herencia de los genes que ClinGen no ha revisado, con la que AlphaMissense y CADD también los miran).",
+    "clingen_actionability": "Salud (pestaña «Medidas posibles»).",
     "medlineplus_genetics": "Salud (qué hace cada gen de tus resultados y las enfermedades ligadas a él).",
     "hpo": "Salud (signos y síntomas de las enfermedades que nombran tus resultados de ClinVar).",
     "hpo_translation": "Salud (nombres de los signos y síntomas de la HPO en tu idioma).",
-    "fda_pgx": "Fármacos (pestaña FDA).",
+    "fda_pgx": "Fármacos (pestaña «Avisos oficiales de EE. UU.»).",
     "estonian_biocentre": "Ascendencia actual (tu mezcla por países y regiones en el mapa con más pueblos, y las poblaciones más parecidas; pestaña Estonian Biocentre).",
-    "imgt_hla": "Fármacos (pestaña HLA).",
+    "imgt_hla": "Fármacos (pestaña «Tipado HLA»).",
     "gtex_eqtl": "Salud (pestaña «Actividad por órgano»)."
   },
   "base_about": {
@@ -842,8 +842,8 @@
     "archaic_vindija": "«Un genoma neandertal de alta cobertura de la cueva de Vindija, en Croacia» (Prüfer et al. 2017, Science 358:655). Todos los datos son de libre acceso.",
     "archaic_denisova": "«Secuencia genómica de alta cobertura de un individuo denisovano arcaico» (Meyer et al. 2012, Science 338:222), procesada de nuevo junto con el genoma de Vindija.",
     "gwas_catalog": "Una colección revisada a mano de todos los estudios de asociación de genoma completo publicados que analizan al menos 100 000 SNP, con todas las asociaciones entre un SNP y un rasgo con un p-valor menor que 1,0 × 10⁻⁵.",
-    "hgdp": "«Insights into human genetic variation and population history from 929 diverse genomes»: secuenciación completa de la colección HGDP-CEPH, que reúne 54 poblaciones de todo el mundo, muchas de ellas indígenas y poco estudiadas (Bergström y otros, Science 2020).",
-    "sgdp": "«The Simons Genome Diversity Project: 300 genomes from 142 diverse populations»: genomas completos de alta calidad de poblaciones elegidas para abarcar la mayor diversidad lingüística, cultural e histórica posible (Mallick y otros, Nature 2016).",
+    "hgdp": "«Información sobre la variación genética humana y la historia de las poblaciones a partir de 929 genomas diversos»: secuenciación completa de la colección HGDP-CEPH, que reúne 54 poblaciones de todo el mundo, muchas de ellas indígenas y poco estudiadas (Bergström et al., Science 2020).",
+    "sgdp": "«El Simons Genome Diversity Project: 300 genomas de 142 poblaciones diversas»: genomas completos de alta calidad de poblaciones elegidas para abarcar la mayor diversidad lingüística, cultural e histórica posible (Mallick et al., Nature 2016).",
     "aadr": "«La Allen Ancient DNA Resource (AADR) pretende ofrecer un conjunto de datos público y curado de manera uniforme, lo más útil posible para los científicos que estudian la historia de las poblaciones y la selección natural. Reúne miles de individuos antiguos y actuales genotipados en hasta 2 millones de posiciones del genoma» (Mallick et al. 2024, Scientific Data 11:182; versión v66.p1 en Harvard Dataverse).",
     "phylotree": "«Árbol filogenético completo y actualizado de la variación global del ADN mitocondrial humano» (van Oven y Kayser 2009, Hum Mutat 30:E386). La versión 17, del 18 de febrero de 2016, se construyó con 24 275 secuencias mitocondriales completas.",
     "yfull_ytree": "«YTree es un árbol de la empresa YFull creado en 2013 a partir del árbol del ISOGG»; crece con ramas nuevas de las muestras de secuenciación completa de los clientes de YFull y de artículos científicos, se actualiza cada mes y da una estimación de edad para casi todas sus subramas (Adamov et al. 2015).",
@@ -890,7 +890,7 @@
     "history_hgdp": "Lo comunes que son hoy esos alelos en los 54 pueblos de HGDP (solo guarda variantes comunes).",
     "history_sgdp": "Lo comunes que son hoy esos alelos en los 130 pueblos de SGDP (solo guarda variantes comunes).",
     "aadr_ho": "Tu mezcla por países y regiones, y las poblaciones de la AADR más parecidas.",
-    "gencc": "Cada gen de tus resultados con las enfermedades que le atribuyen los grupos de curación de GenCC, cada fuente con su clasificación y su fecha. Las curaciones de ClinGen están en la pestaña ClinGen.",
+    "gencc": "Cada gen de tus resultados con las enfermedades que le atribuyen los grupos de curación de GenCC, cada fuente con su clasificación y su fecha. Las curaciones de ClinGen están en la pestaña «Solidez gen-enfermedad».",
     "actionability": "Cada gen de tus resultados que ClinGen ha evaluado por su accionabilidad: si, confirmada una variante que causa la enfermedad, hay medidas probadas para prevenirla, detectarla pronto o tratarla. No dice nada de si tienes una variante así.",
     "medlineplus": "Lo que MedlinePlus Genetics, de la Biblioteca Nacional de Medicina de EE. UU., explica en lenguaje sencillo sobre cada gen de tus resultados y las enfermedades ligadas a él. Se publica solo en inglés: las dos primeras frases de cada texto van con una traducción automática y el resto, en inglés.",
     "hpo": "Los signos y síntomas que la Human Phenotype Ontology describe en las enfermedades que nombran tus resultados de ClinVar, con el nivel de ese resultado. Describen la enfermedad tal como se ve en quienes la tienen, no a ti: tener una variante no significa tenerlos ni que vayas a tenerlos.",
@@ -1902,6 +1902,10 @@
     "ancestry_first": "Paso 1 de 2: primero se analiza tu Ascendencia, porque de ella sale tu región de referencia. Después, este apartado."
   },
   "drugs": {
+    "allele_name": {
+      "B (reference)": "B (referencia)",
+      "ivacaftor non-responsive CFTR sequence": "secuencia de CFTR sin respuesta a ivacaftor"
+    },
     "hla_experimental_short": "acierta unos 6 de cada 10 alelos y sale siempre como poco fiable; confirma cualquier alelo de riesgo con una prueba clínica.",
     "subtitle": "Cómo pueden cambiar tus variantes la respuesta a los medicamentos: eficacia, dosis y efectos adversos.",
     "search": "Buscar fármaco o gen",
@@ -1981,7 +1985,8 @@
     "reads_limits": "CYP2D6 (copias del gen, híbridos con CYP2D7) y el HLA se han leído en las lecturas de tu fichero. Necesitan suficiente profundidad (unas 20 lecturas o más en el gen) y la lectura puede ser errónea: confírmala con una prueba clínica antes de decidir nada. Un borrado completo de CYP2D6 (*5) junto a una duplicación puede parecer dos copias normales.",
     "reads_needs_base": "No se ha tipado el HLA porque no está instalada la base IPD-IMGT/HLA.",
     "positions_reads": "Leído en las lecturas del fichero.",
-    "reads_cyp2d6_alt": "El programa encontró también otros {{count}} conjuntos de alelos que explican las mismas variantes.",
+    "reads_cyp2d6_alt_one": "El programa encontró también {{count}} conjunto más de alelos que explica las mismas variantes.",
+    "reads_cyp2d6_alt_other": "El programa encontró también otros {{count}} conjuntos de alelos que explican las mismas variantes.",
     "hla_same_exons_label": "Mismos exones tipados",
     "reads_error": "La lectura con las lecturas se ha detenido: {{error}}.",
     "hla_experimental_tag": "Experimental",
@@ -2071,6 +2076,29 @@
     "no_evidence": "ninguna"
   },
   "allele_function": {
+    "I/Deficient with CNSHA": "Deficiente con anemia hemolítica crónica (clase I)",
+    "I-II/Deficient with CNSHA-Deficient": "Deficiente, a veces con anemia hemolítica crónica (clase I-II)",
+    "II/Deficient": "Deficiente (clase II)",
+    "II-III/Deficient": "Deficiente (clase II-III)",
+    "III/Deficient": "Deficiente (clase III)",
+    "IV/Normal": "Normal (clase IV)",
+    "Variant of uncertain significance": "Variante de significado incierto",
+    "Pathogenic": "Patógena",
+    "Likely Pathogenic": "Probablemente patógena",
+    "Likely pathogenic": "Probablemente patógena",
+    "Benign": "Benigna",
+    "Likely Benign": "Probablemente benigna",
+    "Uncertain": "Incierta",
+    "Slow": "Acetilación lenta",
+    "Rapid": "Acetilación rápida",
+    "Decreased or no function": "Función disminuida o nula",
+    "No or decreased function": "Función nula o disminuida",
+    "Normal or increased function": "Función normal o aumentada",
+    "Conformational change to the mitochondrial 12s rRNA leading to binding of aminoglycoside antibiotics": "Cambio de forma del ARN ribosómico 12S mitocondrial que hace que se le unan los antibióticos aminoglucósidos",
+    "Normal risk of aminoglycoside-induced hearing loss": "Riesgo normal de sordera por aminoglucósidos",
+    "normal risk of aminoglycoside-induced hearing loss": "Riesgo normal de sordera por aminoglucósidos",
+    "increased risk of aminoglycoside-induced hearing loss": "Riesgo aumentado de sordera por aminoglucósidos",
+    "uncertain risk of aminoglycoside-induced hearing loss": "Riesgo incierto de sordera por aminoglucósidos",
     "Normal function": "Función normal",
     "Decreased function": "Función disminuida",
     "Slightly decreased function": "Función algo disminuida",
@@ -2344,7 +2372,7 @@
       "thousand_genomes": "frecuencias para puntuar (LOD) los tramos de homocigosis y para contar los marcadores informativos de cada segmento compartido.",
       "genetic_map": "la longitud en centimorgans de cada tramo y de cada segmento.",
       "liftover": "sitúa tu fichero en GRCh37, el genoma del mapa genético y de 1000 Genomes.",
-      "imputation_panel": "deduce las posiciones que tu fichero no lee (pestaña Imputación y novedades de ClinVar).",
+      "imputation_panel": "deduce las posiciones que tu fichero no lee (pestañas «Imputación» y «Novedades de ClinVar»).",
       "gnomad_exomes": "frecuencias para la fiabilidad de las novedades de ClinVar, igual que en Salud.",
       "orphanet": "los nombres oficiales de las enfermedades en las novedades de ClinVar."
     },
@@ -2445,14 +2473,16 @@
       "relative": "el fichero de tu familiar",
       "other": "Otro fichero",
       "forget": "Quitar",
-      "summary": "Compartís {{total}} cM en {{n}} segmentos de 7 cM o más; el más largo, {{longest}} cM.",
+      "summary_one": "Compartís {{total}} cM en {{n}} segmento de 7 cM o más; el más largo, {{longest}} cM.",
+      "summary_other": "Compartís {{total}} cM en {{n}} segmentos de 7 cM o más; el más largo, {{longest}} cM.",
       "ideogram_note": "Barra completa: segmentos medio idénticos (compartís una de las dos copias). Barra fina por dentro: idénticos (compartís las dos copias, propio de hermanos).",
       "intro_good": "Segmentos de 12 cM o más con muchos marcadores informativos: casi seguro que vienen de un antepasado común. La estimación del parentesco sale aquí si es de tercer grado o más cercano.",
       "intro_fair": "Segmentos de 7 a 12 cM: casi siempre reales, pero a veces de antepasados muy lejanos. Aquí salen también las estimaciones de primos segundos o con una generación de diferencia.",
       "intro_poor": "Segmentos de 5 a 7 cM o con pocos marcadores: muchos son coincidencias entre personas del mismo origen. Aquí salen también las estimaciones de parientes lejanos.",
       "estimate_tag": "Estimación",
       "total": "Total compartido (7 cM o más)",
-      "total_value": "{{cm}} cM en {{n}} segmentos",
+      "total_value_one": "{{cm}} cM en {{n}} segmento",
+      "total_value_other": "{{cm}} cM en {{n}} segmentos",
       "longest": "Segmento más largo",
       "full": "Idénticos (las dos copias)",
       "coefficient": "Coeficiente de parentesco (KING)",
@@ -2460,7 +2490,7 @@
       "markers": "Posiciones comparadas",
       "average": "Media de esta relación",
       "alternatives": "También encajan",
-      "methods": "Coeficiente KING-robust (Manichaikul y otros, 2010) para los parentescos cercanos; número y longitud de los segmentos al estilo de ERSA (Huff y otros, 2011) para los lejanos. Medias del Shared cM Project (Bettinger, 2020).",
+      "methods": "Coeficiente KING-robust (Manichaikul et al., 2010) para los parentescos cercanos; número y longitud de los segmentos al estilo de ERSA (Huff et al., 2011) para los lejanos. Medias del Shared cM Project (Bettinger, 2020).",
       "kind": {
         "half": "Medio idéntico",
         "full": "Idéntico (dos copias)"
@@ -2526,7 +2556,8 @@
     "cv": {
       "no_previous": "Todavía no hay una versión anterior de ClinVar con la que comparar (tienes la del {{version}}). Las novedades aparecerán la próxima vez que actualices ClinVar en Bases de datos.",
       "no_clinvar": "Descarga ClinVar para ver sus novedades cuando lo actualices.",
-      "summary": "ClinVar del {{before}} frente al del {{after}}: {{n}} cambios en tus variantes.",
+      "summary_one": "ClinVar del {{before}} frente al del {{after}}: {{n}} cambio en tus variantes.",
+      "summary_other": "ClinVar del {{before}} frente al del {{after}}: {{n}} cambios en tus variantes.",
       "headline": "Antes: {{before}}. Ahora: {{after}}.",
       "not_listed": "no figuraba",
       "stars_col": "Estrellas de ClinVar (antes → ahora)",
@@ -2576,7 +2607,8 @@
     "genome_partial": "De este genoma solo están instalados estos cromosomas: {{list}}.",
     "genome_summary": "{{name}} lleva {{matched}} de los {{compared}} alelos arcaicos tuyos que puede leer ({{pct}}).",
     "genome_region_headline": "{{name}} lleva {{matched}} de tus {{compared}} alelos arcaicos de esta región.",
-    "genome_no_data": "{{count}} de tus alelos arcaicos caen donde {{name}} no se puede leer.",
+    "genome_no_data_one": "{{count}} de tus alelos arcaicos cae donde {{name}} no se puede leer.",
+    "genome_no_data_other": "{{count}} de tus alelos arcaicos caen donde {{name}} no se puede leer.",
     "genome_effect_has": "{{name}} lleva la versión arcaica.",
     "genome_effect_not": "{{name}} no lleva aquí la versión arcaica.",
     "genome_col": "En {{name}}",
@@ -2624,7 +2656,8 @@
     "copies_two": "Dos copias",
     "copies_none": "Ninguna copia",
     "region_where": "Tu tramo: {{span}} · Región de Sprime: {{region}}",
-    "region_headline": "Llevas el alelo arcaico en {{archaic}} de las {{read}} posiciones leídas de esta región {{cls}}.",
+    "region_headline_one": "Llevas el alelo arcaico en {{archaic}} de {{read}} posición leída de esta región {{cls}}.",
+    "region_headline_other": "Llevas el alelo arcaico en {{archaic}} de las {{read}} posiciones leídas de esta región {{cls}}.",
     "archaic_allele": "alelo arcaico {{allele}}",
     "sprime_score": "Puntuación de Sprime",
     "more_genes": "Más genes en tu tramo: {{list}}",
@@ -2692,7 +2725,8 @@
     "coverage_unreadable": "Algunas variantes arcaicas conocidas no se pueden leer con un chip: el haplotipo denisovano de EPAS1 de los tibetanos (demasiado raro en 1000 Genomes para que Sprime lo marque) y los genes inmunitarios HLA de origen arcaico (Abi-Rached et al. 2011), cuyos alelos necesitan un tipado especial.",
     "coverage_chip": "Los chips leen sobre todo variantes comunes: el porcentaje se corrige por ello, y los tramos arcaicos con solo alelos raros no se ven.",
     "coverage_lifted": "Tu fichero está en otra versión del genoma de referencia: sus posiciones se han trasladado a GRCh37 ({{placed}} colocadas).",
-    "coverage_imputed": "{{count}} posiciones arcaicas proceden de la imputación (deducidas).",
+    "coverage_imputed_one": "{{count}} posición arcaica procede de la imputación (deducida).",
+    "coverage_imputed_other": "{{count}} posiciones arcaicas proceden de la imputación (deducidas).",
     "pop": {
       "CEU": "Utah (Europa del N y O)",
       "GBR": "Británicos",
@@ -2793,7 +2827,7 @@
         "brown": "Según tu ADN, lo más probable son unos ojos marrones."
       },
       "guide": "Lectura: el color más probable, como indican los autores.",
-      "model": "Modelo de color de ojos de HIrisPlex-S: 6 variantes, entrenado con 9466 personas, sobre todo europeas (la base de datos de la herramienta web HIrisPlex-S; el modelo es de Walsh S. y otros, Forensic Sci Int Genet 2014, y Chaitanya L. y otros, Forensic Sci Int Genet 2018). Exactitud (AUC): azules 0,94, intermedios 0,74 y marrones 0,95 (Walsh S. y otros, Forensic Sci Int Genet 2011). En otras poblaciones acierta menos."
+      "model": "Modelo de color de ojos de HIrisPlex-S: 6 variantes, entrenado con 9466 personas, sobre todo europeas (la base de datos de la herramienta web HIrisPlex-S; el modelo es de Walsh S. et al., Forensic Sci Int Genet 2014, y Chaitanya L. et al., Forensic Sci Int Genet 2018). Exactitud (AUC): azules 0,94, intermedios 0,74 y marrones 0,95 (Walsh S. et al., Forensic Sci Int Genet 2011). En otras poblaciones acierta menos."
     },
     "hair": {
       "title": "Color de pelo",
@@ -2808,8 +2842,8 @@
         "black": "Según tu ADN, lo más probable es un pelo negro.",
         "red": "Según tu ADN, lo más probable es un pelo pelirrojo."
       },
-      "guide": "Lectura según la guía de los autores, que junta el color con su tono claro u oscuro (Walsh S. y otros, Forensic Sci Int Genet 2013 y 2014).",
-      "model": "Modelos de color y de tono del pelo de HIrisPlex-S: 22 y 20 variantes, entrenados con 1878 y 854 personas, sobre todo europeas (la base de datos de la herramienta web HIrisPlex-S; los modelos son de Walsh S. y otros, Forensic Sci Int Genet 2014, y Chaitanya L. y otros, 2018). Exactitud (AUC): rubio 0,80, castaño 0,72, pelirrojo 0,92 y negro 0,83 (Walsh S. y otros, 2014). En otras poblaciones acierta menos."
+      "guide": "Lectura según la guía de los autores, que junta el color con su tono claro u oscuro (Walsh S. et al., Forensic Sci Int Genet 2013 y 2014).",
+      "model": "Modelos de color y de tono del pelo de HIrisPlex-S: 22 y 20 variantes, entrenados con 1878 y 854 personas, sobre todo europeas (la base de datos de la herramienta web HIrisPlex-S; los modelos son de Walsh S. et al., Forensic Sci Int Genet 2014, y Chaitanya L. et al., 2018). Exactitud (AUC): rubio 0,80, castaño 0,72, pelirrojo 0,92 y negro 0,83 (Walsh S. et al., 2014). En otras poblaciones acierta menos."
     },
     "skin": {
       "title": "Color de piel",
@@ -2827,8 +2861,8 @@
         "dark_black_dark": "Según tu ADN, lo más probable es una piel entre oscura y oscura a negra.",
         "dark_black": "Según tu ADN, lo más probable es una piel oscura a negra."
       },
-      "guide": "Lectura según la guía de los autores, que mira también la segunda categoría más probable: si pasa del 15 %, la piel tira hacia ella (Chaitanya L. y otros, 2018, tabla 2).",
-      "model": "Modelo de color de piel de HIrisPlex-S: 36 variantes de 16 genes, entrenado con 1423 personas de 31 poblaciones de todo el mundo (Walsh S. y otros, Hum Genet 2017; Chaitanya L. y otros, 2018). Exactitud (AUC media de 1000 validaciones cruzadas): muy pálida 0,74, pálida 0,72, intermedia 0,73, oscura 0,87 y oscura a negra 0,97 (Walsh S. y otros, 2017). El sol también cambia el color de la piel."
+      "guide": "Lectura según la guía de los autores, que mira también la segunda categoría más probable: si pasa del 15 %, la piel tira hacia ella (Chaitanya L. et al., 2018, tabla 2).",
+      "model": "Modelo de color de piel de HIrisPlex-S: 36 variantes de 16 genes, entrenado con 1423 personas de 31 poblaciones de todo el mundo (Walsh S. et al., Hum Genet 2017; Chaitanya L. et al., 2018). Exactitud (AUC media de 1000 validaciones cruzadas): muy pálida 0,74, pálida 0,72, intermedia 0,73, oscura 0,87 y oscura a negra 0,97 (Walsh S. et al., 2017). El sol también cambia el color de la piel."
     },
     "cat": {
       "eye": {
@@ -2854,7 +2888,7 @@
         "dark_black": "Oscura a negra"
       }
     },
-    "hirisplex_source": "Parámetros: los de la página web de HIrisPlex-S (hirisplex.erasmusmc.nl), reconstruidos a partir de sus resultados, publicados por Maróti Z. y otros, Sci Rep 2026 (CC BY 4.0). Con ellos, el programa da lo mismo que la web en 93 genomas de 1000 Genomes. Solo es provisional el coeficiente de Y152OCH (rs201326893) en el color de pelo.",
+    "hirisplex_source": "Parámetros: los de la página web de HIrisPlex-S (hirisplex.erasmusmc.nl), reconstruidos a partir de sus resultados, publicados por Maróti Z. et al., Sci Rep 2026 (CC BY 4.0). Con ellos, el programa da lo mismo que la web en 93 genomas de 1000 Genomes. Solo es provisional el coeficiente de Y152OCH (rs201326893) en el color de pelo.",
     "predicted": "Previsto: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3109,7 +3143,8 @@
     "first_isolated_line": "Hay uno más antiguo, {{id}} ({{group}}, hacia {{year}}), que no cuenta: ningún otro de la región y de otro grupo lleva el alelo en los {{window}} años siguientes, o tiene pocas posiciones leídas. Un genoma suelto puede ser un error de lectura del ADN antiguo.",
     "first_rule": "Criterio del programa: solo cuentan los genomas con al menos {{snps}} posiciones leídas, y el primero necesita que otro de la misma región y de otro grupo de la AADR (no un pariente enterrado en el mismo sitio) lleve el alelo en los {{window}} años siguientes. Para todo el mundo se toma el más antiguo de las regiones.",
     "no_confirmed": "ninguno confirmado",
-    "people_line": "{{region}}: {{n}} personas antiguas con datos en esta posición; en todo el mundo, {{total}}.",
+    "people_line_one": "{{region}}: {{n}} persona antigua con datos en esta posición; en todo el mundo, {{total}}.",
+    "people_line_other": "{{region}}: {{n}} personas antiguas con datos en esta posición; en todo el mundo, {{total}}.",
     "see_globe": "Ver en el globo",
     "chart_freq": "Frecuencia",
     "chart_interval": "Intervalo del 95 %",
@@ -3124,7 +3159,8 @@
     "today_pops": "{{region}}: {{list}}.",
     "today_pop_item": "{{pop}} {{pct}} ({{n}} personas)",
     "gene_variant": "{{title}} (rs{{rsid}})",
-    "globe_point": "{{pct}} con el alelo · {{n}} personas · {{region}}",
+    "globe_point_one": "{{pct}} con el alelo · {{n}} persona · {{region}}",
+    "globe_point_other": "{{pct}} con el alelo · {{n}} personas · {{region}}",
     "globe_groups": "Grupos de la AADR: {{list}}",
     "globe_arc": "{{people}} → {{region}}, hacia {{year}}",
     "globe_arc_undated": "{{people}} → {{region}}, sin fecha segura",
@@ -3133,7 +3169,8 @@
     "variant_label": "Variante",
     "globe_epoch": "Época del globo",
     "globe_scale": "Frecuencia del alelo:",
-    "globe_summary": "{{region}}, {{epoch}} ({{range}}): el alelo {{allele}} era el {{pct}} de los alelos de {{n}} personas con datos.",
+    "globe_summary_one": "{{region}}, {{epoch}} ({{range}}): el alelo {{allele}} era el {{pct}} de los alelos de {{n}} persona con datos.",
+    "globe_summary_other": "{{region}}, {{epoch}} ({{range}}): el alelo {{allele}} era el {{pct}} de los alelos de {{n}} personas con datos.",
     "coverage_title": "Lo que tu fichero puede decir",
     "coverage": "Tu fichero lee {{read}} de las {{total}} variantes de este apartado.",
     "coverage_unread": "No se pueden leer en tu fichero: {{list}}.",
@@ -3171,7 +3208,8 @@
       "evidence_poor": "Ningún artículo de los citados lo fecha.",
       "region_large": "{{region}}: {{n}} personas con datos, en {{epochs}} épocas con 5 o más.",
       "region_medium": "{{region}}: {{n}} personas con datos.",
-      "region_small": "{{region}}: solo {{n}} personas con datos.",
+      "region_small_one": "{{region}}: solo {{n}} persona con datos.",
+      "region_small_other": "{{region}}: solo {{n}} personas con datos.",
       "region_none": "{{region}}: ninguna persona antigua con datos en esta posición."
     },
     "base": {
@@ -3240,7 +3278,7 @@
       "kg": "1000 Genomes: 2504 personas de 26 poblaciones de África, América, Asia oriental, Asia meridional y Europa, unas cien de cada una. La ascendencia nativa americana se deduce de las cuatro poblaciones latinoamericanas, que son mezclas.",
       "hgdp": "HGDP (Human Genome Diversity Project): 929 genomas completos de 54 poblaciones de todo el mundo, muchas indígenas y raras en otras referencias (vascos, sardos, mozabitas, kalash, pueblos de Siberia y de América). Cada una tiene entre 6 y 46 personas.",
       "sgdp": "SGDP (Simons Genome Diversity Project): 279 genomas públicos de 130 poblaciones, casi siempre dos personas de cada una. Mucha variedad y poca gente por población: los grupos de la mezcla juntan poblaciones vecinas, y el parecido con cada población por separado es solo orientativo.",
-      "ho": "AADR Human Origins: unas 6800 personas actuales de un centenar de países, la mayoría genotipadas con el chip Human Origins y el resto con genomas completos (entre ellas, las de 1000 Genomes, HGDP y SGDP). Cada componente de la mezcla es un país o, donde la anotación lo distingue y hay personas suficientes, una región o un pueblo dentro de él. No hay nadie de Portugal, Alemania, Países Bajos, Suecia y otros países: mira la lista en «Lo que tu fichero puede decir».",
+      "ho": "AADR Human Origins: unas 6800 personas actuales de un centenar de países, la mayoría genotipadas con el chip Human Origins y el resto con genomas completos (entre ellas, las de 1000 Genomes, HGDP y SGDP). Cada componente de la mezcla es un país o, donde la anotación lo distingue y hay personas suficientes, una región o un pueblo dentro de él. No hay nadie de Portugal, Alemania, Países Bajos, Suecia et al. países: mira la lista en «Lo que tu fichero puede decir».",
       "ebc": "Estonian Biocentre: unas 2100 personas actuales de unas 200 poblaciones, publicadas por el Estonian Biocentre (Universidad de Tartu) con los artículos de sus investigadores; muchas son de pueblos que la AADR Human Origins no tiene o tiene pocos (Portugal, Alemania, Suecia, los Balcanes, Grecia por regiones, Rusia, el Cáucaso, Asia central y del sur). Si la AADR Human Origins está instalada, esta pestaña usa las dos juntas (una persona publicada en ambas cuenta una vez), en las posiciones que leen las dos; si no, solo estas personas, que dejan sin referencia buena parte del mundo. Cada componente de la mezcla es un país o, con personas suficientes, una región o un pueblo dentro de él."
     },
     "rel_intro": {
@@ -3297,7 +3335,7 @@
     "region_no_parts": "Ninguna de sus regiones tiene personas suficientes para separarla.",
     "region_part": "{{name}} ({{people}})",
     "country_note": {
-      "ES": "En España, las mayores diferencias están en Galicia, el País Vasco y el este peninsular (Bycroft y otros, Nature Communications 2019)."
+      "ES": "En España, las mayores diferencias están en Galicia, el País Vasco y el este peninsular (Bycroft et al., Nature Communications 2019)."
     },
     "coverage_title": "Lo que tu fichero puede decir",
     "coverage_intro": "Cuántas posiciones de tu fichero se han podido comparar con cada referencia.",
@@ -3305,7 +3343,7 @@
     "imputation_hint": "«Analizar con imputación» puede rellenar los huecos entre posiciones leídas con posiciones deducidas; aquí aporta poco, porque las posiciones leídas ya bastan.",
     "imputed_note": "Análisis con imputación: las posiciones deducidas solo rellenan los huecos entre las leídas, y solo donde la imputación guarda todos los genotipos (también «igual que la referencia»), para no inclinar la mezcla.",
     "missing_base": "{{name}}: sin descargar; su pestaña se rellena al descargarla y pulsar «Analizar».",
-    "sources_note": "Referencias: Consorcio del Proyecto 1000 Genomes, Nature 2015; Bergström y otros, Science 2020 (HGDP); Mallick y otros, Nature 2016 (SGDP); Mallick y otros, Scientific Data 2024 (AADR) y el artículo de cada grupo; datos públicos del Estonian Biocentre (Universidad de Tartu, evolbio.ut.ee) y el artículo de cada conjunto. Mezcla con frecuencias fijas, como en ADMIXTURE (Alexander y otros, Genome Research 2009). Mapa de países: Natural Earth.",
+    "sources_note": "Referencias: Consorcio del Proyecto 1000 Genomes, Nature 2015; Bergström et al., Science 2020 (HGDP); Mallick et al., Nature 2016 (SGDP); Mallick et al., Scientific Data 2024 (AADR) y el artículo de cada grupo; datos públicos del Estonian Biocentre (Universidad de Tartu, evolbio.ut.ee) y el artículo de cada conjunto. Mezcla con frecuencias fijas, como en ADMIXTURE (Alexander et al., Genome Research 2009). Mapa de países: Natural Earth.",
     "all_populations": "Todas las poblaciones, de más a menos parecida",
     "reason": {
       "very_few_sites": "Muy pocas posiciones en común con esta referencia (menos de 3000).",
@@ -4744,8 +4782,8 @@
     "headline_other": "{{count}} signos y síntomas descritos en sus enfermedades.",
     "other_system": "Otros",
     "see_all": "Ver todos ({{n}})",
-    "not_named_one": "La HPO describe al menos {{count}} enfermedad más de los genes de tus resultados que ningún resultado tuyo de ClinVar nombra; no sale en la pestaña HPO.",
-    "not_named_other": "La HPO describe al menos {{count}} enfermedades más de los genes de tus resultados que ningún resultado tuyo de ClinVar nombra; no salen en la pestaña HPO.",
+    "not_named_one": "La HPO describe al menos {{count}} enfermedad más de los genes de tus resultados que ningún resultado tuyo de ClinVar nombra; no sale en la pestaña «Síntomas».",
+    "not_named_other": "La HPO describe al menos {{count}} enfermedades más de los genes de tus resultados que ningún resultado tuyo de ClinVar nombra; no salen en la pestaña «Síntomas».",
     "english_names": "Los nombres en cursiva aún no tienen traducción oficial de la HPO a tu idioma y se muestran en inglés.",
     "version": "Versión de la HPO: {{version}}.",
     "translation_offer": "La HPO tiene una traducción oficial de sus nombres a tu idioma. Descárgala para verlos en tu idioma:",
@@ -4900,6 +4938,7 @@
     },
     "marks_col": "Marca",
     "mark_word": {
+      "non_secretor": "no secretor",
       "weak_secretor": "secretor débil",
       "tag": "marcador",
       "intron": "intrón",
@@ -5042,7 +5081,7 @@
     },
     "car": {
       "warning_title": "Lee esto antes de los resultados",
-      "warning_chip": "Con un chip, la mayoría de las variantes «patógenas» muy raras son falsas: errores de lectura de la sonda (Weedon y otros, BMJ 2021).",
+      "warning_chip": "Con un chip, la mayoría de las variantes «patógenas» muy raras son falsas: errores de lectura de la sonda (Weedon et al., BMJ 2021).",
       "warning_confirm": "Todo lo que salga aquí hay que confirmarlo con una prueba clínica (secuenciación del gen) y hablarlo en una consulta de consejo genético antes de tomar cualquier decisión.",
       "warning_nothing": "No encontrar nada no descarta nada: un chip lee muy pocas de las variantes de enfermedad que existen.",
       "need_clinvar": "Para comparar portadores hace falta ClinVar:",
@@ -5050,7 +5089,7 @@
       "summary_one": "Con {{partner}}: {{n}} gen de una enfermedad recesiva en el que los dos lleváis una variante de enfermedad (o, en el cromosoma X, en el que importa para vuestros hijos).",
       "summary_other": "Con {{partner}}: {{n}} genes de enfermedades recesivas en los que los dos lleváis una variante de enfermedad (o, en el cromosoma X, en los que importa para vuestros hijos).",
       "tested": "Posiciones de enfermedad de ClinVar leídas: {{you}} en tu fichero y {{partner}} en el de {{name}}, de {{total}}.",
-      "only_one": "Genes recesivos en los que solo uno de los dos lleva algo: {{you}} tuyos y {{partner}} de {{name}}. Con un solo portador ningún hijo estaría afectado (hasta donde leen los ficheros).",
+      "only_one": "Genes recesivos en los que solo uno de los dos lleva algo: tuyos, {{you}}; de {{name}}, {{partner}}. Con un solo portador ningún hijo estaría afectado (hasta donde leen los ficheros).",
       "intro_good": "Las dos lecturas son fiables. Aun así, confírmalo con una prueba clínica.",
       "intro_fair": "Al menos una de las dos lecturas tiene dudas (un solo laboratorio, clasificaciones que no coinciden, rara en un chip…).",
       "intro_poor": "Al menos una de las dos lecturas es poco fiable: con un chip, la mayoría de estas son errores de lectura. Manda la peor de las dos.",
@@ -5164,6 +5203,7 @@
       "sides_title": "Lado de la familia de cada tramo que compartís (con tus copias separadas):"
     },
     "tr": {
+      "headline_others": "{{a}}, {{b}} y {{c}} comparten aquí {{cm}} cM: lo más probable es que los heredaran del mismo antepasado.",
       "need_three": "La triangulación necesita al menos dos ficheros además del tuyo.",
       "summary": "{{n}} tramos compartidos a la vez por tres personas.",
       "tag": "Triangulado",

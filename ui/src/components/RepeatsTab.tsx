@@ -184,8 +184,8 @@ export function RepeatCard({ r }: { r: RepeatResult }) {
             {t(`repeats.range.${r.status}`)}
           </Badge>
           {r.inheritance.map((h) => (
-            <Badge key={h} variant="outline" title={t(`repeats.inheritance.${h}`, { defaultValue: h })}>
-              {h}
+            <Badge key={h} variant="outline" title={h}>
+              {t(`repeats.inheritance.${h}`, { defaultValue: h })}
             </Badge>
           ))}
           {r.alleles.some((a) => a.source !== "spanning") && (

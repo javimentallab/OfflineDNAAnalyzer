@@ -842,7 +842,7 @@ function PairCard({ p, report, chromOk }: { p: Pair; report: FamilyReport; chrom
         <>
           <Facts
             items={[
-              [t("extras.kin.total"), t("extras.kin.total_value", { cm: cm(k.total_cm, lng), n: k.count })],
+              [t("extras.kin.total"), t("extras.kin.total_value", { cm: cm(k.total_cm, lng), n: k.count, count: k.count })],
               [t("extras.kin.longest"), `${cm(k.longest_cm, lng)} cM`],
               [t("extras.kin.full"), `${cm(k.full_cm, lng)} cM`],
               [t("extras.kin.coefficient"), new Intl.NumberFormat(lng, { maximumFractionDigits: 3 }).format(k.kinship)],
@@ -945,7 +945,7 @@ function TriangleCard({ x, report }: { x: Triangle; report: FamilyReport }) {
         </>
       }
       subtitle={<span className="font-mono text-xs">{place(x.chrom, x.start, x.end, lng)}</span>}
-      headline={t("family.tr.headline", { a: name(x.people[0]), b: name(x.people[1]), c: name(x.people[2]), cm: cm(x.length_cm, lng) })}
+      headline={t(x.people.includes(0) ? "family.tr.headline" : "family.tr.headline_others", { a: name(x.people[0]), b: name(x.people[1]), c: name(x.people[2]), cm: cm(x.length_cm, lng) })}
       rows={[]}
       details={<Reasons list={x.reasons} prefix="family.tr.reason" />}
     />

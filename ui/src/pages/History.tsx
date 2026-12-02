@@ -361,7 +361,7 @@ function Reasons({ reasons, s, region }: { reasons: string[]; s?: HistoryRegionS
   return (
     <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
       {reasons.map((r) => (
-        <li key={r}>{t(`history.reason.${r}`, { n: formatNumber(s?.n ?? 0, i18n.language), epochs: s?.epochs ?? 0, region: region ? regionName(region, t) : "" })}</li>
+        <li key={r}>{t(`history.reason.${r}`, { count: s?.n ?? 0, n: formatNumber(s?.n ?? 0, i18n.language), epochs: s?.epochs ?? 0, region: region ? regionName(region, t) : "" })}</li>
       ))}
     </ul>
   );
@@ -488,7 +488,7 @@ const AadrCard = React.memo(function AadrCard({ v, report, region, onGlobe }: { 
           {s?.common_from && <p className="text-xs">{t("history.common_from", { region: name, epoch: ep(s.common_from) })}</p>}
           <FirstLines s={s} world={world} region={region} />
           <p className="text-xs text-muted-foreground">
-            {region === WORLD ? t("history.people_line_world", { total: formatNumber(a.total_n, lng) }) : t("history.people_line", { region: name, n: formatNumber(s?.n ?? 0, lng), total: formatNumber(a.total_n, lng) })}
+            {region === WORLD ? t("history.people_line_world", { total: formatNumber(a.total_n, lng) }) : t("history.people_line", { count: s?.n ?? 0, region: name, n: formatNumber(s?.n ?? 0, lng), total: formatNumber(a.total_n, lng) })}
           </p>
           <Reasons reasons={s?.reasons ?? []} s={s} region={region} />
           <Button variant="link" size="sm" className="no-print h-auto px-0" onClick={() => onGlobe(v.id)}>
@@ -1005,7 +1005,7 @@ function HistoryGlobe({
           // The country as the title; the AADR's group labels (long codes) below, in small type.
           label: place.country_code ? countryName(place.country_code, lng) : regionName(place.region, t),
           detail: [
-            t("history.globe_point", { pct: formatPercent(freq, lng, 0), n: formatNumber(n, lng), region: regionName(place.region, t) }),
+            t("history.globe_point", { count: n, pct: formatPercent(freq, lng, 0), n: formatNumber(n, lng), region: regionName(place.region, t) }),
             place.groups.length > 0 ? t("history.globe_groups", { list: place.groups.join(", ") }) : null,
           ]
             .filter(Boolean)
@@ -1111,7 +1111,7 @@ function HistoryGlobe({
         {e && (
           <p className="text-xs">
             {cell
-              ? t("history.globe_summary", { epoch: epochName(e, t, lng), range: epochCalendar(e, t, lng), region: name, pct: formatPercent(cell.freq, lng, 0), n: formatNumber(cell.n, lng), allele: v.allele })
+              ? t("history.globe_summary", { epoch: epochName(e, t, lng), range: epochCalendar(e, t, lng), region: name, pct: formatPercent(cell.freq, lng, 0), n: formatNumber(cell.n, lng), count: cell.n, allele: v.allele })
               : t("history.globe_no_region", { epoch: epochName(e, t, lng), region: name })}
           </p>
         )}

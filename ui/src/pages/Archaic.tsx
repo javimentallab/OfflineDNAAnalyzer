@@ -452,7 +452,7 @@ function RegionCard({ r }: { r: ArchaicRegion }) {
         </>
       }
       subtitle={t("archaic.region_where", { span: span(r.chrom, r.your_start, r.your_end, lng), region: span(r.chrom, r.start, r.end, lng) })}
-      headline={t("archaic.region_headline", { archaic: r.sites_archaic, read: r.sites_read, cls: t(`archaic.class_of.${r.class}`) })}
+      headline={t("archaic.region_headline", { count: r.sites_read, archaic: r.sites_archaic, read: r.sites_read, cls: t(`archaic.class_of.${r.class}`) })}
       rows={
         top
           ? [

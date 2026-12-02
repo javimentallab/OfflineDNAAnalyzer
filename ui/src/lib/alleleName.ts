@@ -6,7 +6,14 @@ type T = (k: string, o?: Record<string, unknown>) => string;
 const BY_RSID = /\b(rs\d+) (reference|variant) \(([^)]+)\)/gi;
 
 export function alleleName(name: string | null | undefined, t: T): string {
-  return (name ?? "")
+  // Whole names CPIC writes in English (ivacaftor non-responsive CFTR sequence, B (reference)).
+  const named = (name ?? "")
+    .split("/")
+    // Only names with words (a space): star and HLA names (*1.001, *31:01) are left alone, and
+    // their «.» and «:» would read as key and namespace separators.
+    .map((part) => (part.includes(" ") ? t(`drugs.allele_name.${part}`, { defaultValue: part }) : part))
+    .join("/");
+  return named
     .replace(BY_RSID, (_m, rs: string, kind: string, base: string) =>
       t(kind.toLowerCase() === "reference" ? "drugs.rsid_reference" : "drugs.rsid_variant", { rs, base }),
     )

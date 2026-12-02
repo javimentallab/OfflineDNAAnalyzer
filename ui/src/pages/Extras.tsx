@@ -371,7 +371,7 @@ function ClinvarTab({ extras, textOk }: { extras: ExtrasReport; textOk: (x: stri
   );
   return (
     <>
-      <p className="text-sm">{t("extras.cv.summary", { before: c.previous_version, after: c.current_version, n: c.changes.length })}</p>
+      <p className="text-sm">{t("extras.cv.summary", { before: c.previous_version, after: c.current_version, n: c.changes.length, count: c.changes.length })}</p>
       <ItemReliabilityTabs items={items} rel={(x) => x.reliability} render={(x) => <ChangeCard key={`${x.variation_id}-${x.pos}-${x.alternate}-${x.kind}`} x={x} />} intro={(rel) => t(`tip.rel.cv.${rel}`)} />
     </>
   );

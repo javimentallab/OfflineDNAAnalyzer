@@ -47,7 +47,7 @@ pub fn locales_dir() -> std::path::PathBuf {
 /// Prefijos con que la página de cada apartado traduce los motivos (`reasons`).
 pub fn reason_prefixes(section: &str) -> &'static [&'static str] {
     match section {
-        "health" => &["reason.", "archaic.reason."],
+        "health" => &["reason.", "archaic.reason.", "defences.reason."],
         "drugs" => &["reason."],
         "polygenic" => &["polygenic.reason."],
         "traits" => &["traits.reason.", "blood.reason.", "reason."],

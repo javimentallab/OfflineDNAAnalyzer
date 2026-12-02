@@ -68,9 +68,9 @@ function subtitle(x: BloodResult, t: TFunction): string {
 
 /// The marks and changes come from the analysis in English («O (tag)», «intron 1», «FY null»,
 /// «weak secretor»): those words in the interface language; names and HGVS stay as they are.
-const MARK_WORDS = ["weak secretor", "tag", "intron", "null"] as const;
+const MARK_WORDS = ["non-secretor", "weak secretor", "tag", "intron", "null"] as const;
 function markText(s: string, t: TFunction): string {
-  return MARK_WORDS.reduce((acc, w) => acc.replace(new RegExp(`\\b${w}\\b`, "g"), t(`blood.mark_word.${w.replace(" ", "_")}`)), s);
+  return MARK_WORDS.reduce((acc, w) => acc.replace(new RegExp(`\\b${w}\\b`, "g"), t(`blood.mark_word.${w.replace(/[ -]/g, "_")}`)), s);
 }
 
 function readRow(r: BloodRead, t: TFunction) {
