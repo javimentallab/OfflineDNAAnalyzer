@@ -16,6 +16,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { Crosshair, ExternalLink, MapPin } from "lucide-react";
 import type { AncientComponent, AncientGroup, AncientModel, AncientPerson, AncientReport, AncientWorldModel, Reliability } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
+import { aadrDate, aadrHaplogroup, aadrPlace, aadrPublication, aadrQuality, aadrSex } from "@/lib/aadrText";
 import { capitaliseLocale, formatList, formatNumber, formatPercent, formatPValue } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, InfoTip, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
@@ -128,6 +129,12 @@ function calendar(bp: number, t: (k: string, o?: Record<string, unknown>) => str
   const step = Math.abs(year) > 3000 ? 50 : 10;
   const rounded = Math.max(1, Math.round(Math.abs(year <= 0 ? 1 - year : year) / step) * step);
   return t(year <= 0 ? "ancient.bce" : "ancient.ce", { year: formatNumber(rounded, lng) });
+}
+
+/// Where a person lies: the site as the AADR names it (what it writes in brackets goes in the
+/// card) and the country in the interface language.
+function placeLabel(x: { locality: string; country: string; country_code: string | null }, country: (code: string | null, fallback: string) => string): string {
+  return [aadrPlace(x.locality, x.country).site, country(x.country_code, x.country)].filter(Boolean).join(", ");
 }
 
 function useCountryName() {
@@ -460,7 +467,7 @@ function AncientGlobe({
             id: p.genetic_id,
             lat: p.lat!,
             lon: p.lon!,
-            label: [p.locality, country(p.country_code, p.country)].filter(Boolean).join(", "),
+            label: placeLabel(p, country),
             detail: `${periodLabel(p.period, t)} · ${calendar(p.date_bp, t, lng)} · ${t("ancient.rank_short", { rank: formatNumber(p.rank, lng) })}`,
             color: away ? alpha(PERIOD_COLOURS[p.period] ?? "#64748b", 0.55) : (PERIOD_COLOURS[p.period] ?? "#64748b"),
             size: away ? Math.min(size, 4) : size,
@@ -557,7 +564,7 @@ function Timeline({ people }: { people: AncientPerson[] }) {
           tooltip: {
             formatter: (d: { data: { person: AncientPerson } }) => {
               const x = d.data.person;
-              return tooltipHtml([x.locality, country(x.country_code, x.country)].filter(Boolean).join(", "), [
+              return tooltipHtml(placeLabel(x, country), [
                 [t("ancient.date"), calendar(x.date_bp, t, lng)],
                 [t("ancient.distance"), dist(x.distance, lng)],
                 [t("ancient.rank"), formatNumber(x.rank, lng)],
@@ -836,9 +843,14 @@ function PersonCard({
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
   const country = useCountryName();
-  const place = [p.locality, country(p.country_code, p.country)].filter(Boolean).join(", ");
-  const sex = p.sex === "M" ? t("ancient.sex_m") : p.sex === "F" ? t("ancient.sex_f") : null;
+  const { area } = aadrPlace(p.locality, p.country);
+  const place = placeLabel(p, country);
+  const sex = aadrSex(p.sex, t);
   const doi = p.doi && /^10\.|doi\.org/.test(p.doi) ? (p.doi.startsWith("http") ? p.doi : `https://doi.org/${p.doi}`) : null;
+  // The range of the AADR in the interface language; its full text (measurement, laboratory) on
+  // hover. A text in another form, as it comes.
+  const date = p.date_text ? aadrDate(p.date_text, t, lng) : null;
+  const dateDetail = date ? (date.how ? t("ancient.date_detail", { range: date.range, how: date.how }) : date.range) : p.date_text;
   return (
     <ResultCard
       title={place || p.genetic_id}
@@ -859,7 +871,12 @@ function PersonCard({
           )}
         </>
       }
-      subtitle={`${calendar(p.date_bp, t, lng)}${p.date_text ? ` (${p.date_text})` : ""}`}
+      subtitle={
+        <span title={date ? p.date_text : undefined}>
+          {calendar(p.date_bp, t, lng)}
+          {dateDetail ? ` (${dateDetail})` : ""}
+        </span>
+      }
       headline={t("ancient.person_headline", { rank: formatNumber(p.rank, lng), total: formatNumber(total, lng) })}
       rows={[]}
       details={
@@ -871,19 +888,26 @@ function PersonCard({
             </Field>
             <Field label={t("ancient.snps")}>{formatNumber(p.snps, lng)}</Field>
             <Field label={t("ancient.quality")} tip={t("tip.aadr_quality")}>
-              {p.assessment || "—"}
+              {p.assessment ? aadrQuality(p.assessment, t) : "—"}
             </Field>
             <Field label={t("ancient.aadr_label")}>
               <span className="break-all font-mono">{p.group_id}</span>
             </Field>
+            {area && <Field label={t("ancient.area")}>{area}</Field>}
             {sex && <Field label={t("ancient.sex")}>{sex}</Field>}
-            {p.y_haplogroup && <Field label={t("ancient.y")}>{p.y_haplogroup}</Field>}
-            {p.mt_haplogroup && <Field label={t("ancient.mt")}>{p.mt_haplogroup}</Field>}
+            {p.y_haplogroup && <Field label={t("ancient.y")}>{aadrHaplogroup(p.y_haplogroup, t)}</Field>}
+            {p.mt_haplogroup && <Field label={t("ancient.mt")}>{aadrHaplogroup(p.mt_haplogroup, t)}</Field>}
             <Field label={t("ancient.sample")}>
               <span className="break-all font-mono">{p.genetic_id}</span>
             </Field>
           </dl>
-          {p.publication && <p className="text-xs text-muted-foreground">{t("ancient.published", { pub: p.publication })}</p>}
+          {p.publication && (
+            <p className="text-xs text-muted-foreground">
+              {t("ancient.published", { pub: aadrPublication(p.publication, t) })}
+              {/* On paper, where the link cannot be opened, its address. */}
+              {doi && <span className="print-only"> · {doi}</span>}
+            </p>
+          )}
           <Reasons reasons={p.reasons} />
           <div className="no-print flex flex-wrap gap-x-3">
             {onShow && (
@@ -1009,7 +1033,7 @@ function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: S
                     headers={[t("ancient.col_rank"), t("ancient.col_place"), t("ancient.col_dates"), t("ancient.distance"), t("ancient.snps"), t("ancient.sample"), t("ancient.aadr_label")]}
                     rows={ps.slice(PRINT_CARDS).map((p) => [
                       formatNumber(p.rank, lng),
-                      [p.locality, country(p.country_code, p.country)].filter(Boolean).join(", ") || "—",
+                      placeLabel(p, country) || "—",
                       calendar(p.date_bp, t, lng),
                       dist(p.distance, lng),
                       formatNumber(p.snps, lng),
