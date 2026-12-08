@@ -381,7 +381,7 @@ pub const SOURCES: &[Source] = &[
     Source {
         id: "gnomad_exomes",
         kind: Kind::Frequencies,
-        used_in: &[Section::Health, Section::Drugs],
+        used_in: &[Section::Health, Section::Drugs, Section::Family],
         later_in: &[Section::Archaic],
         name: "gnomAD exomes v2.1.1",
         publisher: "Broad Institute",
@@ -1168,7 +1168,7 @@ const fn orphanet(id: &'static str, lang: &'static str, url: &'static str) -> So
     Source {
         id,
         kind: Kind::GenesDiseases,
-        used_in: &[Section::Health],
+        used_in: &[Section::Health, Section::Family],
         later_in: &[],
         name: "Orphanet",
         publisher: "Orphanet (INSERM)",

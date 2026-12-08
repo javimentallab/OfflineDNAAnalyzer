@@ -9,7 +9,7 @@ import { tabTipOf, tabTitle } from "@/lib/tabTip";
 import { capitalise, formatNumber } from "@/lib/utils";
 import { useApp, type Mode } from "@/state";
 import { Badge, Button, CardContent, CardDescription, CardHeader, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
-import { AlsoIn, FollowContext, GeneCallsContext, LoweredNotice, ReliabilityBadge, ResultCard, levelKey, useReadingReasons } from "@/components/ResultCard";
+import { AlsoIn, FollowContext, GeneCallsContext, LoweredNotice, ReliabilityBadge, ResultCard, conditionLabel, levelKey, useReadingReasons } from "@/components/ResultCard";
 import { GeneCard, genesFor, type GeneTab } from "@/components/GeneTabs";
 import { Count, Empty, Fold, FollowBanner, Hl, LevelTabs, ReliabilityTabs, SearchBox, SectionHeader, SectionIntro, PagedList, usePrinting, useSectionRun, BaseUsedLine, NeedBase } from "@/components/Section";
 import { family } from "@/lib/tips";
@@ -125,7 +125,7 @@ export default function DrugsPage() {
 
   const q = query.trim().toLowerCase();
   const hasGene = (genes: string[]) => !followed || genes.includes(followed);
-  const findings = (drugs?.findings ?? []).filter((f) => hasGene(f.genes) && (!q || f.genes.some((g) => g.toLowerCase().includes(q)) || f.conditions.some((c) => c.en.toLowerCase().includes(q))));
+  const findings = (drugs?.findings ?? []).filter((f) => hasGene(f.genes) && (!q || f.genes.some((g) => g.toLowerCase().includes(q)) || f.conditions.some((c) => c.en.toLowerCase().includes(q) || conditionLabel(c, t).text.toLowerCase().includes(q))));
   const recs = (drugs?.cpic.recommendations ?? []).filter((r) => hasGene(r.genes) && (!q || r.drug.toLowerCase().includes(q) || r.genes.some((g) => g.toLowerCase().includes(q))));
   const dpwg = (drugs?.dpwg.findings ?? []).filter((f) => hasGene([f.gene]) && (!q || f.gene.toLowerCase().includes(q) || f.drug.toLowerCase().includes(q)));
   const fda = fdaFilter(drugs?.fda, followed, q);

@@ -825,6 +825,14 @@ const CONTINENT: Record<string, string> = {
 };
 
 /// Today, in one present-day base (1000 Genomes, HGDP or SGDP): the chosen region first.
+/// The base's own name of a population, after the one shown: words split ("PapuanHighlands" →
+/// "Papuan Highlands"), and left out when it says the same as the name shown ("Dai (Dai)").
+function codeShown(code: string, shown: string): string | null {
+  const words = code.replace(/([a-z])([A-Z])/g, "$1 $2");
+  const plain = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  return plain(words) === plain(shown) ? null : words;
+}
+
 const TodayCard = React.memo(function TodayCard({ v, tab, region, label }: { v: HistoryVariant; tab: "thousand_genomes" | "hgdp" | "sgdp"; region: string; label: string }) {
   const { t, i18n } = useTranslation();
   const lng = i18n.language;
@@ -904,7 +912,8 @@ const TodayCard = React.memo(function TodayCard({ v, tab, region, label }: { v: 
                       {sorted.map((p) => (
                         <tr key={p.code} className={`border-t ${p.region === region ? "font-medium" : ""}`}>
                           <td className="py-0.5 pr-3">
-                            {popName(p.code)} <span className="text-muted-foreground">({p.code})</span>
+                            {popName(p.code)}
+                            {codeShown(p.code, popName(p.code)) && <span className="text-muted-foreground"> ({codeShown(p.code, popName(p.code))})</span>}
                           </td>
                           <td className="py-0.5 pr-3">{p.region ? regionName(p.region, t) : t("history.region_mixed")}</td>
                           <td className="py-0.5 pr-3">{formatPercent(p.freq, lng, 0)}</td>

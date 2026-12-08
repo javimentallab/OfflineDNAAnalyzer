@@ -5,7 +5,7 @@
 // reliability level.
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import type { TFunction } from "i18next";
+import i18n, { type TFunction } from "i18next";
 import { formatNumber, formatPercent } from "@/lib/utils";
 import type { HealthReport, HpoAnnotation, HpoReport, MedlineCondition, MedlineGene, MedlineLead, MedlineText, Reliability } from "@/lib/api";
 import { RELIABILITY_LEVELS } from "@/lib/api";
@@ -461,16 +461,22 @@ function Missing({ id }: { id: string }) {
 }
 
 /// The genes of a report shown in a tab: the followed one, or those matching the search.
-function visible<T extends { symbol: string }>(list: T[], followed: string | null, q: string): T[] {
-  return list.filter((g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q)));
+/// The genes followed and searched: by symbol, or by the name of one of its diseases (as shown,
+/// in English or translated), as in the other tabs of Health.
+function visible<T extends { symbol: string }>(list: T[], followed: string | null, q: string, names: (g: T) => string[]): T[] {
+  return list.filter(
+    (g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q) || names(g).some((n) => n.toLowerCase().includes(q))),
+  );
 }
 
 export function medlineShown(health: HealthReport, followed: string | null, q: string): MedlineGene[] {
-  return visible(health.medlineplus ?? [], followed, q);
+  return visible(health.medlineplus ?? [], followed, q, (g) =>
+    g.conditions.flatMap((c) => [c.summary.name, ...(c.matches ? [c.matches.en, conditionLabel(c.matches, i18n.t).text] : [])]),
+  );
 }
 
 export function hpoShown(health: HealthReport, followed: string | null, q: string): HpoNamedGene[] {
-  return visible(named(health).genes, followed, q);
+  return visible(named(health).genes, followed, q, (g) => g.diseases.flatMap((d) => [d.name.en, conditionLabel(d.name, i18n.t).text]));
 }
 
 export function MedlineTab({ health, followed, q }: { health: HealthReport; followed: string | null; q: string }) {

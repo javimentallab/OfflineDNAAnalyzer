@@ -148,7 +148,14 @@ export default function HealthPage() {
     .filter((c) => !followed || c.gene.split("/").includes(followed))
     .filter((c) => c.gene.split("/").some(acmgGene));
   const geneList = (health?.genes ?? []).filter(
-    (g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q)) && acmgGene(g.symbol),
+    (g) =>
+      (!followed || g.symbol === followed) &&
+      // By gene, or by the name of one of its ClinGen or Orphanet diseases (as GenCC and Actionability).
+      (!q ||
+        g.symbol.toLowerCase().includes(q) ||
+        g.clingen.some((c) => c.disease.en.toLowerCase().includes(q) || conditionLabel(c.disease, t).text.toLowerCase().includes(q)) ||
+        g.orphanet.some((o) => o.name.toLowerCase().includes(q))) &&
+      acmgGene(g.symbol),
   );
   const predictionsShown = (health?.predictions ?? []).filter((p) => (!followed || p.genes.includes(followed)) && p.genes.some(acmgGene));
   // GenCC and ClinGen Actionability: by gene, or by the name of one of its diseases.
