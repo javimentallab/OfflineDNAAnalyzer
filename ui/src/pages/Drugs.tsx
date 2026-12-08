@@ -503,7 +503,9 @@ function DrugsPrint({ drugs, geneTabs, good }: { drugs: DrugsReport; geneTabs: {
                     all
                     headers={[t("print.col_gene"), t("print.col_variant"), t("print.col_genotype"), t("print.col_drugs"), t("drugs.evidence_col")]}
                     // Genes come as «UGT1A1;UGT1A10;…»: with spaces they can wrap.
-                    rows={list.map((f) => [genesOf(f.gene).join(", "), f.variant, f.genotype || "—", f.drugs.join(", ") || "—", f.level])}
+                    // Drug names in lower case, as most come («Antiinflamatorios…» among «warfarina, …»);
+                    // acronyms («TNF», «ACE») stay as they are.
+                    rows={list.map((f) => [genesOf(f.gene).join(", "), f.variant, f.genotype || "—", f.drugs.map((d) => (/^\p{Lu}\p{Ll}/u.test(d) ? d[0].toLocaleLowerCase() + d.slice(1) : d)).join(", ") || "—", f.level])}
                   />
                 </>
               ) : (
