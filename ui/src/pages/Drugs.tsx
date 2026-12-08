@@ -584,6 +584,8 @@ function DpwgCard({ f }: { f: DpwgFinding }) {
   const reasons = useReadingReasons([f.gene]);
   return (
     <ResultCard
+      // Long cards may continue on the next page of the PDF (decided by the author, as History).
+      printLoose
       title={capitalise(f.drug)}
       genes={[f.gene]}
       lowered={{ from: f.source_level, to: f.reliability, reasons }}
@@ -643,6 +645,7 @@ function ClinPgxCard({ f }: { f: ClinPgxFinding }) {
   const reasons = star ? geneReasons : f.imputed ? [t("tip.deduced")] : [];
   return (
     <ResultCard
+      printLoose
       title={f.drugs.map(capitalise).join(", ")}
       genes={genesOf(f.gene)}
       lowered={{ from: f.source_level, to: f.reliability, reasons }}
@@ -701,6 +704,7 @@ function RecommendationCard({ r, calls }: { r: DrugRecommendation; calls: GeneCa
   const reasons = useReadingReasons(r.genes);
   return (
     <ResultCard
+      printLoose
       title={r.drug.charAt(0).toUpperCase() + r.drug.slice(1)}
       genes={r.genes}
       lowered={{ from: r.source_level, to: r.reliability, reasons }}

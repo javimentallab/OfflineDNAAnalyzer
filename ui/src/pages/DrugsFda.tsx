@@ -62,6 +62,7 @@ export function FdaCard({ f, url }: { f: FdaFinding; url?: string }) {
   const reasons = useReadingReasons(f.genes);
   return (
     <ResultCard
+      printLoose
       title={capitalise(f.drug)}
       genes={f.genes}
       lowered={{ from: f.source_level, to: f.reliability, reasons: f.imputed && reasons.length === 0 ? [t("tip.deduced")] : reasons }}

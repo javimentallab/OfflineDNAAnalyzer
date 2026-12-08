@@ -148,6 +148,20 @@
   .print-break-loose {
     break-inside: auto;
   }
+  .print-break-loose dl,
+  .print-break-loose li {
+    break-inside: avoid;
+  }
+  /* No empty frame of a card at the foot of a page: the header is a flex box, which Chromium
+     breaks before its first item (leaving only the frame and the header's padding); as a whole
+     block it goes to the next page with the card. */
+  .print-break-loose > :first-child {
+    display: block;
+    break-inside: avoid;
+  }
+  .print-break-loose > :first-child > * + * {
+    margin-top: 0.375rem;
+  }
   tr,
   .print-whole {
     break-inside: avoid;

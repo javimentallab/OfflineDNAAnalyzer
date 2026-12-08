@@ -64,6 +64,7 @@ function HlaCard({ h, call }: { h: HlaDetail; call: GeneCall | undefined }) {
   const withAlso = h.alleles.filter((a) => a.also.length > 0);
   return (
     <ResultCard
+      printLoose
       title={h.gene}
       genes={[h.gene]}
       mono
