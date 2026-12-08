@@ -396,12 +396,32 @@ export const ScoreCard = React.memo(function ScoreCard({
               <dt className="text-muted-foreground">{t("polygenic.method_label")}</dt>
               <dd>{t(`polygenic.method.${s.method}`)}</dd>
             </div>
-            <div className="col-span-2">
-              <dt className="text-muted-foreground">{t("polygenic.developed_in")}</dt>
-              <dd>
-                <Shares list={s.dev_ancestry.length ? s.dev_ancestry : s.gwas_ancestry} />
-              </dd>
-            </div>
+            {/* The PGS Catalog gives two cohorts: the study the variants come from (GWAS) and the
+                people the score was fitted with. When they differ both are shown, since the level
+                weighs both (e.g. a European fit of a multi-ancestry GWAS). */}
+            {s.dev_ancestry.length > 0 && s.gwas_ancestry.length > 0 && JSON.stringify(s.dev_ancestry) !== JSON.stringify(s.gwas_ancestry) ? (
+              <>
+                <div className="col-span-2">
+                  <dt className="text-muted-foreground">{t("polygenic.gwas_in")}</dt>
+                  <dd>
+                    <Shares list={s.gwas_ancestry} />
+                  </dd>
+                </div>
+                <div className="col-span-2">
+                  <dt className="text-muted-foreground">{t("polygenic.fitted_in")}</dt>
+                  <dd>
+                    <Shares list={s.dev_ancestry} />
+                  </dd>
+                </div>
+              </>
+            ) : (
+              <div className="col-span-2">
+                <dt className="text-muted-foreground">{t("polygenic.developed_in")}</dt>
+                <dd>
+                  <Shares list={s.dev_ancestry.length ? s.dev_ancestry : s.gwas_ancestry} />
+                </dd>
+              </div>
+            )}
             <div className="col-span-2">
               <dt className="text-muted-foreground">{t("polygenic.dev_match")}</dt>
               <dd>{formatPercent(s.dev_share / 100, lng, 0)}</dd>

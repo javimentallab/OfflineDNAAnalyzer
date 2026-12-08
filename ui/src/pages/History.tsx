@@ -1006,12 +1006,15 @@ function HistoryGlobe({
           label: place.country_code ? countryName(place.country_code, lng) : regionName(place.region, t),
           detail: [
             t("history.globe_point", { count: n, pct: formatPercent(freq, lng, 0), n: formatNumber(n, lng), region: regionName(place.region, t) }),
+            n === 1 ? t("history.globe_single") : null,
             place.groups.length > 0 ? t("history.globe_groups", { list: place.groups.join(", ") }) : null,
           ]
             .filter(Boolean)
             .join("\n"),
           color: freqColour(freq),
           size: 4 + Math.min(10, Math.sqrt(n) * 2.2),
+          // A single ancient genome may be a reading error (decided by the author): a ring.
+          hollow: n === 1,
         };
       });
   }, [v, ep, report.places, t, lng]);
@@ -1097,6 +1100,9 @@ function HistoryGlobe({
             0 %
             <span className="inline-block h-2.5 w-28 rounded" style={{ background: `linear-gradient(to right, ${freqColour(0)}, ${freqColour(0.5)}, ${freqColour(1)})` }} />
             100 %
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="inline-block size-3 rounded-full border-2" style={{ borderColor: freqColour(0.5) }} /> {t("history.globe_single_legend")}
           </span>
           {arcs.map((a) => (
             <span key={a.id} className="inline-flex items-center gap-1">

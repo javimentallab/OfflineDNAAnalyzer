@@ -287,6 +287,25 @@ export default function GlobeLive(props: GlobeProps) {
         ctx.fillStyle = col.halo;
         ctx.fill();
       }
+      if (pt.hollow) {
+        // A ring in the point's colour between two thin outlines, so that it shows on any ground.
+        ctx.beginPath();
+        ctx.arc(xy[0], xy[1], r, 0, 2 * Math.PI);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = col.stroke;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(xy[0], xy[1], r - 2, 0, 2 * Math.PI);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = pt.color ?? col.point;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(xy[0], xy[1], Math.max(1, r - 4), 0, 2 * Math.PI);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = col.stroke;
+        ctx.stroke();
+        continue;
+      }
       ctx.beginPath();
       ctx.arc(xy[0], xy[1], r, 0, 2 * Math.PI);
       ctx.fillStyle = pt.color ?? col.point;

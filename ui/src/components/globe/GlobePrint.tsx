@@ -131,6 +131,13 @@ export function GlobePrint(p: GlobeProps) {
       {points.map((pt) => {
         const [x, y] = project(pt.lon, pt.lat);
         const r = Math.max(2, Math.min(14, (pt.size ?? 6) * 0.7));
+        if (pt.hollow)
+          return (
+            <g key={pt.id}>
+              <circle cx={x} cy={y} r={r} fill="none" stroke={pt.id === p.selectedId ? "#000" : "#fff"} strokeWidth={0.6} />
+              <circle cx={x} cy={y} r={Math.max(1, r - 1.2)} fill="none" stroke={pt.color ?? "#ca8a04"} strokeWidth={1.8} />
+            </g>
+          );
         return (
           <circle
             key={pt.id}

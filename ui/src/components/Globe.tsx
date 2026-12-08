@@ -23,6 +23,8 @@ export interface GlobePoint {
   detail?: string;
   color?: string;
   size?: number;
+  /** Drawn as a ring in its colour, without fill: weak evidence (e.g. a single person). */
+  hollow?: boolean;
 }
 export interface GlobeArea {
   id: string;

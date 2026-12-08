@@ -28,6 +28,10 @@ import { useVaultTick } from "@/lib/vault";
 export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
 export type Section = "health" | "drugs" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
 
+/// When the analysis of each section now running started: the "Analysing… N s" counter counts
+/// from here, not from when its page was opened (it may start while another page is shown).
+export const analysisStarted: Partial<Record<Section, number>> = {};
+
 export type Mode = "normal" | "imputed";
 
 /// A reference region chosen by the person, and the region of their Ancestry it was chosen
@@ -291,6 +295,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const imputed = mode === "imputed";
     const lang = i18n.language;
     runningRef.current = { ...runningRef.current, [section]: mode };
+    analysisStarted[section] = Date.now();
     setRunning(runningRef.current);
     setAnalysisErrors((e) => ({ ...e, [section]: undefined }));
     // The previous result stays on screen while the section is analysed again, and stays if the

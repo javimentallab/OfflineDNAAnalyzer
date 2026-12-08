@@ -8,7 +8,7 @@ import { save } from "@tauri-apps/plugin-dialog";
 import { api, isUiError, RELIABILITY_LEVELS, type BaseView, type Level, type Reliability } from "@/lib/api";
 import { levelTabAfter } from "@/lib/levels";
 import { levelKey, levelTabs, type LevelKey } from "@/components/ResultCard";
-import { useApp, type Mode, type Section } from "@/state";
+import { analysisStarted, useApp, type Mode, type Section } from "@/state";
 import { Button, Card, CardContent, Input, Progress, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "@/components/ui";
 import { baseTip } from "@/lib/tips";
 import { NoticeBanner, NoticeText } from "@/components/Notice";
@@ -313,7 +313,7 @@ export function SectionIntro({
       )}
       {busy && !imputing && (
         <div className="no-print flex items-center gap-2 text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" /> {t("analysis.analysing")} <Elapsed />
+          <Loader2 className="size-4 animate-spin" /> {t("analysis.analysing")} <Elapsed since={analysisStarted[page as Section]} />
           {hasResults && <span>· {t("analysis.previous_meanwhile")}</span>}
         </div>
       )}
@@ -324,8 +324,8 @@ export function SectionIntro({
 }
 
 /// Time since it appeared ("45 s", "3 min 05 s"), so a long analysis does not look stuck.
-function Elapsed() {
-  const [start] = React.useState(() => Date.now());
+function Elapsed({ since }: { since?: number }) {
+  const [start] = React.useState(() => since ?? Date.now());
   const [, tick] = React.useState(0);
   React.useEffect(() => {
     const id = window.setInterval(() => tick((n) => n + 1), 1000);
