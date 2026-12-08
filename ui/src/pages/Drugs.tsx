@@ -133,7 +133,9 @@ export default function DrugsPage() {
   const pgx = (drugs?.clinpgx.findings ?? []).filter(
     (f) => hasGene(genesOf(f.gene)) && (!q || f.gene.toLowerCase().includes(q) || f.drugs.some((d) => d.toLowerCase().includes(q)) || f.phenotypes.some((p) => p.toLowerCase().includes(q))),
   );
-  const geneList = (drugs?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q)));
+  // The gene tabs: by gene, or the genes of what the search found in the other tabs ("warfarina").
+  const foundGenes = new Set([...findings.flatMap((f) => f.genes), ...recs.flatMap((r) => r.genes), ...dpwg.map((f) => f.gene), ...pgx.flatMap((f) => genesOf(f.gene))]);
+  const geneList = (drugs?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q) || foundGenes.has(g.symbol)));
   const GENE_TABS: { tab: GeneTab; base: string; label: string }[] = [
     { tab: "thousand_genomes", base: "thousand_genomes", label: t("drugs.tab_name.thousand_genomes") },
     { tab: "gnomad", base: "gnomad_exomes", label: t("drugs.tab_name.gnomad") },

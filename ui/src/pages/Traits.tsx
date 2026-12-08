@@ -91,7 +91,9 @@ export default function TraitsPage() {
   // Mind and behaviour: the Big Five variants of the GWAS Catalog, besides the polygenic scores.
   const bigFive = bigFiveCards(traits, followed, q, t);
   const mindUnrated = traits ? unratedMind(traits, bigFive, unreadHit(bigFiveUnread(traits, t), followed, q), t) : undefined;
-  const geneList = (traits?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && matches([g.symbol]));
+  // The gene tabs: by gene, or the genes of what the search found in the other tabs ("café").
+  const foundGenes = new Set([...pigments.flatMap((p) => genesOfPrediction(p)), ...table.map((x) => x.gene), ...gwas.flatMap((f) => f.genes)]);
+  const geneList = (traits?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && (!q || matches([g.symbol]) || foundGenes.has(g.symbol)));
   const GENE_TABS: { tab: GeneTab; base: string; label: string }[] = [
     { tab: "thousand_genomes", base: "thousand_genomes", label: t("traits.tab_name.thousand_genomes") },
     { tab: "genes", base: `genes_${suffix}`, label: t("traits.tab_name.genes") },

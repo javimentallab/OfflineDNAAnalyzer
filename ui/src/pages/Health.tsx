@@ -154,7 +154,8 @@ export default function HealthPage() {
       (!q ||
         g.symbol.toLowerCase().includes(q) ||
         g.clingen.some((c) => c.disease.en.toLowerCase().includes(q) || conditionLabel(c.disease, t).text.toLowerCase().includes(q)) ||
-        g.orphanet.some((o) => o.name.toLowerCase().includes(q))) &&
+        g.orphanet.some((o) => o.name.toLowerCase().includes(q)) ||
+        findings.some((f) => f.genes.includes(g.symbol))) &&
       acmgGene(g.symbol),
   );
   const predictionsShown = (health?.predictions ?? []).filter((p) => (!followed || p.genes.includes(followed)) && p.genes.some(acmgGene));
