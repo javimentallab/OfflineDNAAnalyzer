@@ -572,7 +572,11 @@ function GenomeRegionCard({ g, region, name, tab }: { g: ArchaicGenomeRegion; re
         </>
       }
       subtitle={region ? span(region.chrom, region.your_start, region.your_end, lng) : undefined}
-      headline={t("archaic.genome_region_headline", { matched: g.matched, compared: g.compared, name })}
+      headline={
+        g.compared === 1
+          ? t(g.matched > 0 ? "archaic.genome_region_single_yes" : "archaic.genome_region_single_no", { name })
+          : t("archaic.genome_region_headline", { matched: g.matched, compared: g.compared, name })
+      }
       rows={[]}
       details={
         <>

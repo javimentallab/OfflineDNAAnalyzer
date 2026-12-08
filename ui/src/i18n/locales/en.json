@@ -2614,6 +2614,8 @@
     "genome_partial": "Only these chromosomes of this genome are installed: {{list}}.",
     "genome_summary": "{{name}} carries {{matched}} of the {{compared}} archaic alleles of yours it can call ({{pct}}).",
     "genome_region_headline": "{{name}} carries {{matched}} of your {{compared}} archaic alleles in this region.",
+    "genome_region_single_yes": "{{name}} carries your only archaic allele in this region.",
+    "genome_region_single_no": "{{name}} does not carry your only archaic allele in this region.",
     "genome_no_data_one": "{{count}} of your archaic alleles falls where {{name}} cannot be read.",
     "genome_no_data_other": "{{count}} of your archaic alleles fall where {{name}} cannot be read.",
     "genome_effect_has": "{{name}} carries the archaic version.",
@@ -4589,6 +4591,9 @@
     "branch_sub": "Level {{depth}} of the tree · {{children}} branches below",
     "branch_no_markers": "The tree gives this branch no markers.",
     "branch_unread": "Your file reads none of its {{total}} markers.",
+    "branch_unread_single": "Your file does not read its only marker.",
+    "branch_single_derived": "Your file reads its only marker: in favour.",
+    "branch_single_ancestral": "Your file reads its only marker: against.",
     "branch_headline": "Your file reads {{read}} of its {{total}} markers: {{derived}} in favour and {{ancestral}} against.",
     "written": "Mutations as written in PhyloTree",
     "y_markers_unread_one": "{{count}} more SNP of this branch is not in your file.",
@@ -5078,7 +5083,7 @@
       "missing": "no longer where it was",
       "add": "Add a file",
       "same_as_yours": "It is your own file",
-      "private": "Use them only with their permission: they are their health data. They stay in memory; if you keep the analysis (encrypted), where they are and their names are kept with it."
+      "private": "Use them only with their permission: they are their health data. They stay in memory; if you keep the analysis, where they are and their names are kept with it (encrypted only if you have set a password)."
     },
     "cov": {
       "files": "Files compared besides yours: {{n}}.",

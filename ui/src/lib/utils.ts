@@ -58,7 +58,8 @@ export function numberFormat(locale: string, options?: Intl.NumberFormatOptions)
   const key = `${locale}|${options ? JSON.stringify(options) : ""}`;
   let f = numberFormats.get(key);
   if (!f) {
-    f = new Intl.NumberFormat(locale, options);
+    // No sign for a value that rounds to zero ("-0,00" in a table of averages): only real negatives.
+    f = new Intl.NumberFormat(locale, { signDisplay: "negative", ...options } as Intl.NumberFormatOptions);
     numberFormats.set(key, f);
   }
   return f;

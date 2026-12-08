@@ -2614,6 +2614,8 @@
     "genome_partial": "De este genoma solo están instalados estos cromosomas: {{list}}.",
     "genome_summary": "{{name}} lleva {{matched}} de los {{compared}} alelos arcaicos tuyos que puede leer ({{pct}}).",
     "genome_region_headline": "{{name}} lleva {{matched}} de tus {{compared}} alelos arcaicos de esta región.",
+    "genome_region_single_yes": "{{name}} lleva tu único alelo arcaico de esta región.",
+    "genome_region_single_no": "{{name}} no lleva tu único alelo arcaico de esta región.",
     "genome_no_data_one": "{{count}} de tus alelos arcaicos cae donde {{name}} no se puede leer.",
     "genome_no_data_other": "{{count}} de tus alelos arcaicos caen donde {{name}} no se puede leer.",
     "genome_effect_has": "{{name}} lleva la versión arcaica.",
@@ -4589,6 +4591,9 @@
     "branch_sub": "Nivel {{depth}} del árbol · {{children}} ramas debajo",
     "branch_no_markers": "El árbol no da marcadores para esta rama.",
     "branch_unread": "Tu fichero no lee ninguno de sus {{total}} marcadores.",
+    "branch_unread_single": "Tu fichero no lee su único marcador.",
+    "branch_single_derived": "Tu fichero lee su único marcador: a favor.",
+    "branch_single_ancestral": "Tu fichero lee su único marcador: en contra.",
     "branch_headline": "Tu fichero lee {{read}} de sus {{total}} marcadores: {{derived}} a favor y {{ancestral}} en contra.",
     "written": "Mutaciones tal como las escribe PhyloTree",
     "y_markers_unread_one": "{{count}} SNP más de esta rama no está en tu fichero.",
@@ -5078,7 +5083,7 @@
       "missing": "ya no está donde estaba",
       "add": "Añadir un fichero",
       "same_as_yours": "Es tu mismo fichero",
-      "private": "Úsalos solo con su permiso: son sus datos de salud. Se quedan en memoria; si guardas el análisis (cifrado), se guarda con él dónde están y sus nombres."
+      "private": "Úsalos solo con su permiso: son sus datos de salud. Se quedan en memoria; si guardas el análisis, se guarda con él dónde están y sus nombres (cifrado solo si le has puesto contraseña)."
     },
     "cov": {
       "files": "Ficheros comparados además del tuyo: {{n}}.",

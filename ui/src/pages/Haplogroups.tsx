@@ -335,7 +335,18 @@ function LineChart({ tree, kind }: { tree: HaploTree; kind: "mt" | "y" }) {
         const b = tree.path[i];
         const last = i === tree.path.length - 1;
         // Your branch keeps the colour of its level and stands out by a ring and its size: a
-        // colour of its own would look like one more level.
+        // colour of its own would look like one more level. The root is no result (everyone
+        // descends from it and it has no markers of its own): neutral, not "unreliable".
+        if (i === 0 && !last) {
+          node = {
+            name: branchLabel(b, t, kind),
+            value: t("haplo.chart_branch", { derived: b.derived, ancestral: b.ancestral, total: b.markers_total }),
+            itemStyle: { color: c.muted, borderColor: c.muted },
+            symbolSize: 7,
+            children: node ? [node] : [],
+          };
+          continue;
+        }
         node = {
           name: branchLabel(b, t, kind),
           value: t("haplo.chart_branch", { derived: b.derived, ancestral: b.ancestral, total: b.markers_total }),
@@ -535,8 +546,10 @@ function BranchCard({ b, kind, last, lifted, onMap }: { b: HaploBranch; kind: "m
       subtitle={t("haplo.branch_sub", { depth: b.depth, children: b.children })}
       headline={
         b.markers_read === 0
-          ? t(b.markers_total === 0 ? "haplo.branch_no_markers" : "haplo.branch_unread", { total: b.markers_total })
-          : t("haplo.branch_headline", { read: b.markers_read, total: b.markers_total, derived: b.derived, ancestral: b.ancestral })
+          ? t(b.markers_total === 0 ? "haplo.branch_no_markers" : b.markers_total === 1 ? "haplo.branch_unread_single" : "haplo.branch_unread", { total: b.markers_total })
+          : b.markers_total === 1
+            ? t(b.derived > 0 ? "haplo.branch_single_derived" : "haplo.branch_single_ancestral")
+            : t("haplo.branch_headline", { read: b.markers_read, total: b.markers_total, derived: b.derived, ancestral: b.ancestral })
       }
       rows={[]}
       lowered={{ from: b.source_level, to: b.reliability }}
