@@ -183,7 +183,10 @@ export default function HistoryPage() {
   const list = all.filter(hit);
   const withAadr = list.filter((v) => v.aadr?.found);
   const todayOf = (tab: Tab) => (tab === "thousand_genomes" ? list.filter((v) => v.today && (v.today.continents || v.today.pops.some((p) => p.source === "imputation_panel"))) : list.filter((v) => v.today?.pops.some((p) => p.source === TODAY_SOURCE[tab])));
-  const genes = (history?.genes ?? []).filter((g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q)));
+  // By gene, or by a variant of the gene found by the search ("lactasa", "ojos azules"), as the other tabs.
+  const genes = (history?.genes ?? []).filter(
+    (g) => (!followed || g.symbol === followed) && (!q || g.symbol.toLowerCase().includes(q) || list.some((v) => v.gene === g.symbol)),
+  );
   // Those the file does not read: left out of every tab, said once above them.
   const unread = history ? unreadHit(unreadOfHistory(history), followed, q) : [];
 

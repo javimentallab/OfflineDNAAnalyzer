@@ -543,7 +543,7 @@ function BranchCard({ b, kind, last, lifted, onMap }: { b: HaploBranch; kind: "m
           {b.origin && <Badge variant="outline">{t("haplo.major_branch")}</Badge>}
         </>
       }
-      subtitle={t("haplo.branch_sub", { depth: b.depth, children: b.children })}
+      subtitle={t("haplo.branch_sub", { depth: b.depth, children: b.children, count: b.children })}
       headline={
         b.markers_read === 0
           ? t(b.markers_total === 0 ? "haplo.branch_no_markers" : b.markers_total === 1 ? "haplo.branch_unread_single" : "haplo.branch_unread", { total: b.markers_total })
