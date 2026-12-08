@@ -348,7 +348,8 @@ function PopulationChart({ e, reference }: { e: ArchaicEstimate; reference: Arch
       const breaks = pops.flatMap((p, i) => (i > 0 && pops[i - 1].superpop !== p.superpop ? [[i]] : []));
       type Api = { value: (i: number) => number; coord: (v: number[]) => number[]; size: (v: number[]) => number[]; getWidth: () => number };
       return {
-        grid: { left: 170, right: 16, top: 24, bottom: 28 },
+        // Room for the longest population name ("Tamiles de Sri Lanka (Reino Unido)") uncut.
+        grid: { left: 210, right: 16, top: 24, bottom: 28 },
         tooltip: c.print ? undefined : { trigger: "item", confine: true, ...c.tooltip },
         xAxis: {
           type: "value",
@@ -362,7 +363,7 @@ function PopulationChart({ e, reference }: { e: ArchaicEstimate; reference: Arch
           type: "category",
           inverse: true,
           data: pops.map((p) => t(`archaic.pop.${p.pop}`)),
-          axisLabel: { color: c.text, fontSize: 10, width: 160, overflow: "truncate" },
+          axisLabel: { color: c.text, fontSize: 10, width: 200, overflow: "truncate" },
           axisLine: { show: false },
           axisTick: { show: false },
         },
