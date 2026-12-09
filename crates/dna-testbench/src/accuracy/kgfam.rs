@@ -870,6 +870,21 @@ fn family(store: &Store, args: &[String]) -> std::io::Result<()> {
     Ok(())
 }
 
+/// `kgfam export <persona> <formato> <fichero>`: una persona de la caché escrita como fichero, para
+/// probar a mano en la app (Familia y pareja con un trío de verdad, 9-dic).
+fn export(store: &Store, args: &[String]) -> std::io::Result<()> {
+    let (Some(s), Some(fk), Some(out)) = (args.get(2), args.get(3), args.get(4)) else {
+        return Err(std::io::Error::other("uso: accuracy kgfam export <persona> <formato> <fichero>"));
+    };
+    let f = formats::ALL.into_iter().find(|f| f.key() == fk).ok_or_else(|| std::io::Error::other(format!("formato desconocido: {fk}")))?;
+    let bank = Bank::load(store)?;
+    let smp = bank.sample(s).ok_or_else(|| std::io::Error::other(format!("{s} no está en 1000 Genomes")))?;
+    let rows = bank.rows(s, bank.has_autosomes(s))?;
+    std::fs::write(out, formats::render(&smp.person(), f, &rows, Some(&bank.chain)))?;
+    eprintln!("{s}: {} posiciones → {out}", rows.len());
+    Ok(())
+}
+
 pub fn run(store: &Store, args: &[String]) -> std::io::Result<()> {
     match args.get(1).map(String::as_str) {
         Some("build") => build(store, args),
@@ -877,6 +892,7 @@ pub fn run(store: &Store, args: &[String]) -> std::io::Result<()> {
         Some("roh") => roh(store, args),
         Some("kinship") => kinship(store, args),
         Some("family") => family(store, args),
-        _ => Err(std::io::Error::other("uso: accuracy kgfam build | sex | roh | kinship | family")),
+        Some("export") => export(store, args),
+        _ => Err(std::io::Error::other("uso: accuracy kgfam build | sex | roh | kinship | family | export")),
     }
 }
