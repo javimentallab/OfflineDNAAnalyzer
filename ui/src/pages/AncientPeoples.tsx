@@ -169,6 +169,13 @@ export function PeoplesTab({
         <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.period_none", { period: t(`ancient.period.${period}`), list: formatList(withPeoples, lng) })}</p>
       )}
       {p && !fit && <p className="rounded-lg border p-3 text-sm text-muted-foreground">{t("ancient.peoples.world_old_report")}</p>}
+      {/* The zone chosen has no peoples in this era: the world is shown, and said (it changed
+          silently, 9-dic); the zone comes back with another era. */}
+      {p && shownZone !== zone && (
+        <p className="no-print rounded-lg border border-amber-500/50 bg-amber-500/10 p-3 text-sm">
+          {t("ancient.peoples.zone_not_in_period", { zone: t(`ancient.peoples.area.${zone}`), period: t(`ancient.period.${period}`) })}
+        </p>
+      )}
       {p && (
         <Tabs value={level} onValueChange={(v) => setLevel(v as Reliability)}>
           <TabsList>

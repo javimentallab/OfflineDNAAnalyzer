@@ -4461,6 +4461,7 @@
       "method_world": "Cálculo: qpAdm por rotación (Harney et al. 2021). De los {{pool}} pueblos con suficientes personas en la AADR se eligen los {{cand}} que más se parecen a ti; se prueban {{tried}} mezclas de uno a tres pueblos (cuatro solo si no encaja ninguna) y, en cada una, los pueblos que no entran se suman a las {{count}} poblaciones profundas fijas ({{right}}) y sirven para rechazar las mezclas equivocadas. Se elige la mezcla más sencilla que no se rechaza (p ≥ 0,01, todos los porcentajes entre 0 y 100 y cada pueblo con al menos un 5 %) y, entre las del mismo tamaño, la de mayor p. El margen de error sale de repetir el cálculo dejando fuera cada vez uno de los {{blocks}} trozos del genoma.",
       "coverage_world": "Mezcla mundial de pueblos: se prueban los {{cand}} que más se parecen a ti de los {{pool}} con suficientes personas.",
       "period_none": "Las mezclas de pueblos de la historia se hacen para cuatro épocas: {{list}}. Elige una de ellas o «Todas las épocas».",
+      "zone_not_in_period": "No hay pueblos de {{zone}} con genomas de esta época ({{period}}), así que se muestra la zona «Mundial (todos los pueblos)». {{zone}} vuelve con «Todas las épocas» o con otra época.",
       "period_old_report": "Este análisis se guardó antes de las mezclas por épocas actuales. Pulsa «Volver a analizar» para obtenerlas, o elige «Todas las épocas».",
       "by_period": "Pueblos de la historia por épocas",
       "headline_period": "{{period}} · {{text}}",

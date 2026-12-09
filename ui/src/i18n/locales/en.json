@@ -4461,6 +4461,7 @@
       "method_world": "Calculation: rotating qpAdm (Harney et al. 2021). Of the {{pool}} peoples with enough people in the AADR, the {{cand}} that look most like you are chosen; {{tried}} mixtures of one to three peoples are tried (four only if none fits) and, in each one, the peoples left out join the {{count}} fixed deep populations ({{right}}) and serve to reject the wrong mixtures. The simplest mixture that is not rejected is kept (p ≥ 0.01, all the percentages between 0 and 100 and each people at least 5 %) and, among those of the same size, the one with the highest p. The margin of error comes from repeating the calculation leaving out one of the {{blocks}} pieces of the genome at a time.",
       "coverage_world": "World mixture of peoples: the {{cand}} that look most like you are tried, out of the {{pool}} with enough people.",
       "period_none": "The mixtures of peoples of history are made for four eras: {{list}}. Choose one of them or «All periods».",
+      "zone_not_in_period": "There are no peoples of {{zone}} with genomes from this era ({{period}}), so the zone «World (all the peoples)» is shown. {{zone}} comes back with «All periods» or another era.",
       "period_old_report": "This analysis was saved before the current mixtures by era. Press «Analyse again» to get them, or choose «All periods».",
       "by_period": "Peoples of history by period",
       "headline_period": "{{period}} · {{text}}",
