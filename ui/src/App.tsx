@@ -89,7 +89,9 @@ export default function App() {
       key={p}
       onClick={() => setPage(p)}
       className={cn(
-        "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors",
+        // Compact (9-dic): the whole menu fits a laptop or a maximised window without scrolling,
+        // so «Databases» and its notice of new versions stay in sight.
+        "flex w-full items-center gap-3 rounded-md px-3 py-1 text-left text-sm transition-colors",
         page === p ? "bg-sidebar-accent font-medium" : "hover:bg-sidebar-accent/60",
       )}
     >
@@ -114,18 +116,18 @@ export default function App() {
         </div>
         <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-2">
           {nav("home", t("nav.home"), Home)}
-          <div className="mt-3 mb-1 px-3 text-[11px] font-semibold uppercase tracking-wide opacity-60">{t("nav.sections")}</div>
+          <div className="mt-2 mb-0.5 px-3 text-[11px] font-semibold uppercase tracking-wide opacity-60">{t("nav.sections")}</div>
           {SECTIONS.map((s) =>
             s.page ? (
               nav(s.page, t(`section.${s.key}`), s.icon)
             ) : (
-              <div key={s.key} className="flex items-center gap-3 px-3 py-2 text-sm opacity-45" title={t("nav.soon")}>
+              <div key={s.key} className="flex items-center gap-3 px-3 py-1 text-sm opacity-45" title={t("nav.soon")}>
                 <s.icon className="size-4 shrink-0" />
                 <span className="min-w-0 flex-1 truncate">{t(`section.${s.key}`)}</span>
               </div>
             ),
           )}
-          <div className="mt-3 mb-1 px-3 text-[11px] font-semibold uppercase tracking-wide opacity-60">{t("nav.program")}</div>
+          <div className="mt-2 mb-0.5 px-3 text-[11px] font-semibold uppercase tracking-wide opacity-60">{t("nav.program")}</div>
           {nav(
             "bases",
             t("nav.bases"),
