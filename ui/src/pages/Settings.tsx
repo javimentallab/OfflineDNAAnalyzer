@@ -39,6 +39,7 @@ export default function SettingsPage() {
         </CardHeader>
         <CardContent>
           <Select
+            aria-label={t("settings.language")}
             value={settings.language}
             onChange={async (e) => {
               await api.setLanguage(e.target.value);

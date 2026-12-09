@@ -195,7 +195,8 @@ export function TabsTrigger({ className, tip, children, ...props }: React.Compon
   );
 }
 export function TabsContent({ className, ...props }: React.ComponentProps<typeof T.Content>) {
-  return <T.Content className={cn("mt-4 outline-none", className)} {...props} />;
+  // With the keyboard (Tab) the panel takes the focus: a ring says where it is (9-dic); not with the mouse.
+  return <T.Content className={cn("mt-4 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background", className)} {...props} />;
 }
 
 export function Dialog({
