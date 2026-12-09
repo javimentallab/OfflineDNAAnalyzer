@@ -205,13 +205,19 @@ export default function HaplogroupsPage() {
   );
 }
 
+/// Too few positions for a tree; with none at all, the file does not have that part (9-dic:
+/// «solo lee 0 posiciones» with a FamilyTreeDNA file, which has neither the Y nor the mitochondria).
+function noData(t: (k: string, o?: Record<string, unknown>) => string, kind: "mt" | "y", n: number): string {
+  return n === 0 ? t(`haplo.${kind}_none`) : t(`haplo.${kind}_no_data`, { n });
+}
+
 /// What a tree tab shows when there is no result: woman, missing bases, too few positions.
 function YStatus({ tree }: { tree: HaploTree }) {
   const { t } = useTranslation();
   const { bases } = useApp();
   if (tree.status === "female") return <p className="rounded-lg border border-dashed p-6 text-sm">{t("haplo.y_female")}</p>;
   if (tree.status === "unknown_build") return <p className="rounded-lg border border-dashed p-6 text-sm">{t("haplo.y_unknown_build")}</p>;
-  if (tree.status === "no_data") return <p className="rounded-lg border border-dashed p-6 text-sm">{t("haplo.y_no_data", { n: tree.positions_read })}</p>;
+  if (tree.status === "no_data") return <p className="rounded-lg border border-dashed p-6 text-sm">{noData(t, "y", tree.positions_read)}</p>;
   if (tree.status === "missing_bases") {
     return (
       <div className="space-y-3">
@@ -231,7 +237,7 @@ function TreeTab({ tree, kind, report, path, showResult }: { tree: HaploTree; ki
   const { t } = useTranslation();
   const [selected, setSelected] = React.useState<string | null>(null);
   if (kind === "y" && tree.status !== "ok") return <YStatus tree={tree} />;
-  if (tree.status !== "ok") return <p className="rounded-lg border border-dashed p-6 text-sm">{t("haplo.mt_no_data", { n: tree.positions_read })}</p>;
+  if (tree.status !== "ok") return <p className="rounded-lg border border-dashed p-6 text-sm">{noData(t, "mt", tree.positions_read)}</p>;
   return (
     <>
       <LineGlobe tree={tree} kind={kind} selected={selected} onSelect={setSelected} />
@@ -746,7 +752,7 @@ function HaploPrint({ r }: { r: HaploReport }) {
       title,
       intro,
       tree.status !== "ok" ? (
-        kind === "y" ? <YStatus tree={tree} /> : <p className="text-sm">{t("haplo.mt_no_data", { n: tree.positions_read })}</p>
+        kind === "y" ? <YStatus tree={tree} /> : <p className="text-sm">{noData(t, "mt", tree.positions_read)}</p>
       ) : (
         <>
           <LineChart tree={tree} kind={kind} />

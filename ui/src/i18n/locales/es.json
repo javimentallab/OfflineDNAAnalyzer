@@ -4530,6 +4530,8 @@
     "y_female": "Tu fichero no tiene cromosoma Y (sexo cromosómico XX): la línea paterna no se puede leer en tu ADN. Un hermano, tu padre o un tío paterno podrían encontrarla en el suyo.",
     "y_unknown_build": "El programa no sabe en qué genoma de referencia está tu fichero, así que no puede situar su cromosoma Y.",
     "y_no_data": "Tu fichero solo lee {{n}} SNP del árbol de YFull: son muy pocos para un haplogrupo del Y.",
+    "y_none": "Tu fichero no trae ninguna posición del cromosoma Y. Algunos ficheros de empresas no lo incluyen (por ejemplo, el de Family Finder de FamilyTreeDNA, que tiene una prueba aparte para el Y).",
+    "mt_none": "Tu fichero no trae ninguna posición de la mitocondria. Algunos ficheros de empresas no la incluyen (por ejemplo, el de Family Finder de FamilyTreeDNA, que tiene una prueba aparte para la mitocondria).",
     "y_missing": "Para leer la línea paterna el programa necesita estas bases.",
     "mt_no_data": "Tu fichero solo lee {{n}} posiciones del árbol mitocondrial: son muy pocas para un haplogrupo.",
     "source": "Fuente",

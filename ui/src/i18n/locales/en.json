@@ -4530,6 +4530,8 @@
     "y_female": "Your file has no Y chromosome (chromosomal sex XX): the father's line cannot be read in your DNA. A brother, your father or a paternal uncle could find it in theirs.",
     "y_unknown_build": "The program cannot tell which reference build your file is on, so it cannot place its Y chromosome.",
     "y_no_data": "Your file reads only {{n}} SNPs of the YFull tree: too few for a Y haplogroup.",
+    "y_none": "Your file has no positions on the Y chromosome. Some company files leave it out (for example FamilyTreeDNA's Family Finder file, which has a separate test for the Y).",
+    "mt_none": "Your file has no positions in the mitochondria. Some company files leave them out (for example FamilyTreeDNA's Family Finder file, which has a separate test for the mitochondria).",
     "y_missing": "To read the father's line the program needs these databases.",
     "mt_no_data": "Your file reads only {{n}} positions of the mitochondrial tree: too few for a haplogroup.",
     "source": "Source",
