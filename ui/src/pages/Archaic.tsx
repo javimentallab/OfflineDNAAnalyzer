@@ -441,6 +441,9 @@ function RegionCard({ r }: { r: ArchaicRegion }) {
   const genes = r.genes.slice(0, 6);
   return (
     <ResultCard
+      // With its table of positions it is half a page or more: on paper it may go on in the next
+      // page instead of leaving the rest blank (9-dic).
+      printLoose={r.sites.length > 1}
       title={genes.length ? "" : span(r.chrom, r.your_start, r.your_end, lng)}
       genes={genes}
       mono
@@ -617,6 +620,8 @@ function FrequencyCard({ f, region }: { f: ArchaicFrequency; region?: ArchaicReg
   const title = f.kind === "effect" ? f.title : region ? regionTitle(region, lng) : f.genes.join(", ");
   return (
     <ResultCard
+      // A table of populations: on paper it may go on in the next page (9-dic).
+      printLoose
       title={f.kind === "effect" ? title : f.genes.length ? "" : title}
       genes={f.genes.slice(0, f.kind === "effect" ? 1 : 6)}
       mono={f.kind !== "effect"}
