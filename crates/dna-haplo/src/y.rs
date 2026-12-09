@@ -390,6 +390,10 @@ fn marker_items(t: &YTree, calls: &[YCall], r: &TreeResult, lifted: bool) -> Vec
             YMarkerItem { marker: c.marker(lifted), branch, fit: fit.into(), reliability }
         })
         .collect();
+    // YBrowse has a few SNPs twice (M167, M182, M6, M72…): one row each (9-dic). The judgement
+    // above already counts each position once (`per_node`).
+    let mut seen = HashSet::new();
+    items.retain(|i| seen.insert((i.marker.pos, i.marker.name.clone(), i.marker.derived.clone(), i.branch.clone())));
     items.sort_by_key(|i| (i.reliability, i.fit != "on_path", i.marker.pos));
     items
 }
