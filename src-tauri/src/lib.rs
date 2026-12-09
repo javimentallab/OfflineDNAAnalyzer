@@ -240,7 +240,7 @@ struct Opened {
 
 /// `reference`: the FASTA a CRAM was made with, when it asks for it.
 #[tauri::command]
-async fn open_dna(app: AppHandle, st: State<'_, AppState>, sq: State<'_, seq::SeqState>, path: String, reference: Option<String>) -> R<Opened> {
+async fn open_dna(app: AppHandle, st: State<'_, AppState>, sq: State<'_, seq::SeqState>, fam: State<'_, family::FamilyState>, path: String, reference: Option<String>) -> R<Opened> {
     let p = PathBuf::from(&path);
     let (g, sequencing) = match seq::open(&app, &sq, st.store(), &p, reference.as_ref().map(PathBuf::from)).await? {
         Some((g, info)) => (g, Some(info)),
@@ -259,6 +259,11 @@ async fn open_dna(app: AppHandle, st: State<'_, AppState>, sq: State<'_, seq::Se
     };
     let summary = g.summary();
     let file_name = Path::new(&path).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    // Another file: the other people's files were the relatives of the previous one ("Father",
+    // "Mother"…), so they go too, as when the file is closed (decided by the author, 9-dic). Only
+    // once the new file has been read: a file that fails keeps everything as it was. The kept
+    // analysis adds them back after this when the program starts.
+    fam.clear();
     *st.genome.lock().unwrap() = Some(Arc::new(g));
     *st.imputed.lock().unwrap() = None;
     *st.imputed_found.lock().unwrap() = None;

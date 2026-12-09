@@ -271,8 +271,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const setOpened = React.useCallback((o: Opened | null) => {
     setOpenedRaw(o);
     clearResults();
-    // The other people's files stay loaded for the next file; closing it forgets them too.
-    if (!o) setFamilyFiles([]);
+    // Another file or none: the other people's files were the relatives of the previous one, so
+    // they go too (decided by the author, 9-dic; `open_dna` forgets them on the Rust side).
+    setFamilyFiles([]);
   }, []);
 
   // Sections whose reference region comes from your Ancestry: if there is no Ancestry result,
