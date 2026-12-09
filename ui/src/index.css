@@ -166,6 +166,11 @@
   .print-whole {
     break-inside: avoid;
   }
+  /* A wide table scrolls sideways on screen; on paper the scrollbar was printed (9-dic): there
+     it shows whole, its columns as narrow as they can go. */
+  .overflow-x-auto {
+    overflow-x: visible !important;
+  }
 }
 .print-only {
   display: none;

@@ -118,6 +118,8 @@ export function OrganGeneCard({ g, minFold }: { g: OrganGene; minFold: number })
   const lng = i18n.language;
   return (
     <ResultCard
+      // Long tables (up to 27 organs a variant): on paper it may go on in the next page (9-dic).
+      printLoose={g.variants.length > 1 || g.variants.reduce((n, v) => n + v.tissues.length, 0) > 8}
       title={g.symbol}
       genes={[g.symbol]}
       mono

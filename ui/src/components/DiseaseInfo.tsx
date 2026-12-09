@@ -177,6 +177,8 @@ export function MedlineCard({ g, level, health }: { g: MedlineGene; level: Level
   const translated = !!geneLead || conditions.some((c) => c.summary.lead);
   return (
     <ResultCard
+      // On paper every text goes whole (also the rest in English): it may go on in the next page (9-dic).
+      printLoose
       title={g.symbol}
       genes={[g.symbol]}
       mono
@@ -371,6 +373,8 @@ export function HpoCard({ g, level, r }: { g: HpoEntry; level: Reliability; r: H
       title={genes.join(" · ")}
       genes={genes}
       mono
+      // Several diseases or many signs: on paper it may go on in the next page (9-dic).
+      printLoose={diseases.length >= 2 || total > 8}
       lowered={{ from: lowered, to: level }}
       badges={
         <>

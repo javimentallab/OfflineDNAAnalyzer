@@ -97,6 +97,8 @@ export function GenccCard({
   const diseases = g.diseases.filter((d) => d.reliability === level);
   return (
     <ResultCard
+      // Three diseases or more: on paper it may go on in the next page (9-dic).
+      printLoose={diseases.length >= 3}
       title={g.symbol}
       genes={[g.symbol]}
       mono

@@ -55,5 +55,10 @@ export function PercentileChart({ density, z, label, axisLabel }: { density: num
     [density, z, label, axisLabel],
   );
   if (density.length === 0) return null;
-  return <EChart build={build} height={144} label={label} />;
+  // Whole on paper, also inside a card that may go on in the next page.
+  return (
+    <div className="print-whole">
+      <EChart build={build} height={144} label={label} />
+    </div>
+  );
 }

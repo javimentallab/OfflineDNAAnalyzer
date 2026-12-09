@@ -344,6 +344,9 @@ export const ScoreCard = React.memo(function ScoreCard({
   const loweredReasons = useLoweredReasons(s);
   return (
     <ResultCard
+      // Chart, figures and tables: more than half a page, so on paper it may go on in the next
+      // page instead of leaving the rest blank (9-dic); the chart stays whole.
+      printLoose
       lowered={{ from: s.source_level, to: s.reliability, reasons: loweredReasons }}
       title={
         <>
@@ -485,6 +488,9 @@ const PopulationCard = React.memo(function PopulationCard({ s, r, onFollow }: { 
   const loweredReasons = useLoweredReasons(s);
   return (
     <ResultCard
+      // Chart, figures and tables: more than half a page, so on paper it may go on in the next
+      // page instead of leaving the rest blank (9-dic); the chart stays whole.
+      printLoose
       lowered={{ from: s.source_level, to: s.reliability, reasons: loweredReasons }}
       title={
         <>
