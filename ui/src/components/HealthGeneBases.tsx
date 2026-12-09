@@ -187,7 +187,9 @@ export function ActionCard({ g, level, acmg }: { g: ActionGene; level: Reliabili
         <>
           <ul className="space-y-2">
             {items.map((a) => (
-              <ActionItemBlock key={`${a.url}-${a.disease.en}`} a={a} />
+              // The OMIM in the key too: one report can name the same disease under two OMIM
+              // numbers (SMAD4, juvenile polyposis: 175050 and 174900).
+              <ActionItemBlock key={`${a.url}-${a.disease.en}-${a.omim ?? ""}`} a={a} />
             ))}
           </ul>
           <AlsoIn genes={[g.symbol]} current="actionability" />

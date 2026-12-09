@@ -46,10 +46,18 @@ function genesOf(g: string): string[] {
 
 /// Guideline texts come from HTML lists and paragraphs: no leading dashes, and a space
 /// after each full stop.
+/// The list items of DPWG come glued too (9-dic), in English and in the translations:
+/// «desmethylvenlafaxine2. if necessary», «(… ezetimiba)3. indicar», «alternativeConsider»:
+/// «; 2. if», «); 3. indicar», «alternative. Consider». Gene names («CYP2D6. ») are left alone:
+/// only a single digit after a lower-case letter or «)» and before a lower-case word. Only for
+/// DPWG: in ClinPGx it would split names like «PharmVar».
 function tidy(s: string): string {
   return s
     .replace(/(^|[.:])\s*-\s+/g, "$1 ")
     .replace(/\.(?=[A-ZÁÉÍÓÚÑ¿¡])/g, ". ")
+    .replace(/:(\d)\. (?=[A-Za-zÁÉÍÓÚÑáéíóúñü])/g, ": $1. ")
+    .replace(/([a-záéíóúñü)])(\d)\. (?=[a-záéíóúñü])/g, "$1; $2. ")
+    .replace(/([a-záéíóúñü])([A-ZÁÉÍÓÚÑ][a-záéíóúñü])/g, "$1. $2")
     .trim();
 }
 
