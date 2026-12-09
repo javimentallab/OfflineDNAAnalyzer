@@ -188,6 +188,7 @@ export default function PolygenicPage() {
                       </>
                     ) : (
                       <>
+                        {scores.length > 0 && <TabNote tab={tab} />}
                         <ReliabilityTabs
                           followed={!!followed}
                           count={(rel) => scores.filter((s) => s.reliability === rel).length}
@@ -447,7 +448,6 @@ export const ScoreCard = React.memo(function ScoreCard({
                   </li>
                 ))}
               </ul>
-              <p className="text-muted-foreground">{t("polygenic.metrics_help")}</p>
             </div>
           ) : (
             <p className="text-xs">{t("polygenic.no_performance")}</p>
@@ -554,7 +554,6 @@ const PopulationCard = React.memo(function PopulationCard({ s, r, onFollow }: { 
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-muted-foreground">{t("polygenic.kg_pops_note")}</p>
           <p className="text-xs text-muted-foreground">{t("polygenic.kg_note", { panel: formatNumber(s.in_panel, lng), total: formatNumber(s.variants, lng) })}</p>
           <AlsoIn genes={[s.id]} current="kg" />
         </>
@@ -562,6 +561,14 @@ const PopulationCard = React.memo(function PopulationCard({ s, r, onFollow }: { 
     />
   );
 });
+
+/// What is the same for every card of a tab, once above its levels (it was in each card, 9-dic):
+/// how to read OR, HR, AUC… («pgs», and the tabs of Traits and Health with these scores), and
+/// which 1000 Genomes people make each population («kg»).
+export function TabNote({ tab }: { tab: Tab }) {
+  const { t } = useTranslation();
+  return <p className="text-xs text-muted-foreground">{t(tab === "pgs" ? "polygenic.metrics_help" : "polygenic.kg_pops_note")}</p>;
+}
 
 function CoverageTable({ r }: { r: PolygenicReport }) {
   const { t, i18n } = useTranslation();
@@ -608,6 +615,7 @@ function PolygenicPrint({ r, tabs }: { r: PolygenicReport; tabs: Tab[] }) {
         <section key={tab} className="space-y-3 pt-4">
           <h2 className="border-b pb-1 text-xl font-semibold">{tabTitle(t, tab, t(`polygenic.tab_name.${tab}`))}</h2>
           <p className="text-sm">{t(`polygenic.tab.${tab}`)}</p>
+          {r.scores.length > 0 && <TabNote tab={tab} />}
           {RELIABILITY_LEVELS.map((rel) => {
             const list = r.scores.filter((s) => s.reliability === rel);
             return (

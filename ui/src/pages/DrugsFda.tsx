@@ -31,12 +31,15 @@ export function FdaTab({ fda, list, followed }: { fda: FdaResult | undefined; li
       {!fda?.installed ? (
         <NeedBase id="fda_pgx" />
       ) : (
-        <ReliabilityTabs
-          followed={!!followed}
-          count={(rel) => list.filter((f) => f.reliability === rel).length}
-          tip={(rel) => t(`tip.rel.fda.${rel}`)}
-          render={(rel) => <PagedList items={list.filter((f) => f.reliability === rel)} render={(f) => <FdaCard key={`${f.section}-${f.drug}-${f.genes.join()}`} f={f} url={fda.url} />} />}
-        />
+        <>
+          <TranslatedNote list={list} />
+          <ReliabilityTabs
+            followed={!!followed}
+            count={(rel) => list.filter((f) => f.reliability === rel).length}
+            tip={(rel) => t(`tip.rel.fda.${rel}`)}
+            render={(rel) => <PagedList items={list.filter((f) => f.reliability === rel)} render={(f) => <FdaCard key={`${f.section}-${f.drug}-${f.genes.join()}`} f={f} url={fda.url} />} />}
+          />
+        </>
       )}
     </>
   );
@@ -85,7 +88,6 @@ export function FdaCard({ f, url }: { f: FdaFinding; url?: string }) {
       details={
         <>
           <p className="text-xs text-muted-foreground">{t(`fda_section.${f.section}`, { defaultValue: "" })}</p>
-          {f.translated && <p className="text-xs text-muted-foreground">{t("drugs.fda_translated")}</p>}
           <Button variant="link" size="sm" className="no-print h-auto" onClick={() => void openUrl(url || FDA_URL)}>
             <ExternalLink /> {t("drugs.fda_link")}
           </Button>
@@ -94,6 +96,12 @@ export function FdaCard({ f, url }: { f: FdaFinding; url?: string }) {
       }
     />
   );
+}
+
+/// The FDA texts translated by the program: said once above the levels (it was in each card, 9-dic).
+function TranslatedNote({ list }: { list: FdaFinding[] }) {
+  const { t } = useTranslation();
+  return list.some((f) => f.translated) ? <p className="text-xs text-muted-foreground">{t("drugs.fda_translated")}</p> : null;
 }
 
 /// Coverage: what the table has, what your file could not say.
@@ -124,7 +132,9 @@ export function FdaPrint({ fda }: { fda: FdaResult | undefined }) {
       {!fda?.installed ? (
         <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
       ) : (
-        RELIABILITY_LEVELS.map((rel) => {
+        <>
+        <TranslatedNote list={fda.findings} />
+        {RELIABILITY_LEVELS.map((rel) => {
           const list = fda.findings.filter((f) => f.reliability === rel);
           return (
             <div key={rel} className="space-y-2">
@@ -139,7 +149,8 @@ export function FdaPrint({ fda }: { fda: FdaResult | undefined }) {
               )}
             </div>
           );
-        })
+        })}
+        </>
       )}
     </section>
   );

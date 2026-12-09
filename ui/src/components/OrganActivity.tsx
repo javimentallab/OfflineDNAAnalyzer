@@ -151,13 +151,14 @@ export function OrganGeneCard({ g, minFold }: { g: OrganGene; minFold: number })
               <TissueTable tissues={v.tissues} />
             </div>
           ))}
-          <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
-            <li>{t("organ.not_disease")}</li>
-            <li>{t("organ.how_much")}</li>
-            {g.reasons.map((r) => (
-              <li key={r}>{t(`reason.${r}`)}</li>
-            ))}
-          </ul>
+          {/* «Not a disease» and «measured by GTEx» go once, in the intro (they were in each card, 9-dic). */}
+          {g.reasons.length > 0 && (
+            <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+              {g.reasons.map((r) => (
+                <li key={r}>{t(`reason.${r}`)}</li>
+              ))}
+            </ul>
+          )}
           {g.medlineplus && <p className="text-xs">{t("organ.what_gene_medline")}</p>}
           <div className="no-print flex flex-wrap gap-x-3">
             {g.medlineplus && <LinkButton url={g.medlineplus.url} label={t("organ.open_medline")} />}
@@ -179,6 +180,9 @@ function Intro({ s }: { s: OrganSection }) {
       <p className="text-muted-foreground">{t("organ.intro")}</p>
       <p className="text-muted-foreground">{t("organ.kept", { pip: formatPercent(s.min_pip, lng, 0), fold: formatNumber(s.min_fold, lng) })}</p>
       {s.other_genes > 0 && <p className="text-muted-foreground">{t("organ.other_genes", { count: s.other_genes, n: formatNumber(s.other_genes, lng) })}</p>}
+      <p className="text-xs text-muted-foreground">
+        {t("organ.not_disease")} {t("organ.how_much")}
+      </p>
     </div>
   );
 }

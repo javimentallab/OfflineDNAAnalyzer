@@ -1962,7 +1962,7 @@
     "fda_section_tag": "FDA section {{n}}",
     "fda_group": "Group affected according to the FDA: {{group}}",
     "fda_phenotype": "Phenotype",
-    "fda_translated": "Text of the FDA table, machine-translated by the program.",
+    "fda_translated": "The texts of the FDA table are machine-translated by the program.",
     "fda_link": "See the table on fda.gov",
     "fda_coverage": "The FDA table has {{total}} gene-medicine associations; according to your file you are in the group of {{found}}.",
     "fda_no_change": "Medicines of the FDA table whose genes were read and whose group you are not in:",

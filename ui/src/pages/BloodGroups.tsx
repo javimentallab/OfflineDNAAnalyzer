@@ -36,13 +36,16 @@ export function BloodTab({ blood, list, followed }: { blood: BloodReport | null 
       {!blood ? (
         <p className="text-sm">{t("blood.reanalyse")}</p>
       ) : (
-        // When no database classifies these readings, one list (decided by the author, 25-nov).
-        <LevelTabs
-          levels={list.map((x) => x.reliability)}
-          followed={!!followed}
-          tip={(rel) => t(rel === "none" ? "tip.level_tab.none" : `tip.rel.blood.${rel}`)}
-          render={(rel) => <BloodList list={list} rel={rel} />}
-        />
+        <>
+          {list.length > 0 && <p className="text-xs text-muted-foreground">{t("blood.not_for_transfusion")}</p>}
+          {/* When no database classifies these readings, one list (decided by the author, 25-nov). */}
+          <LevelTabs
+            levels={list.map((x) => x.reliability)}
+            followed={!!followed}
+            tip={(rel) => t(rel === "none" ? "tip.level_tab.none" : `tip.rel.blood.${rel}`)}
+            render={(rel) => <BloodList list={list} rel={rel} />}
+          />
+        </>
       )}
     </>
   );
@@ -146,7 +149,7 @@ function BloodCard({ x }: { x: BloodResult }) {
               </li>
             </ul>
           </div>
-          <p className="text-xs text-muted-foreground">{t("blood.not_for_transfusion")}</p>
+          {/* «It does not replace a laboratory test» goes once above the list (it was in each card, 9-dic). */}
           <AlsoIn genes={[x.gene]} current={BLOOD_TAB} />
         </>
       }
@@ -185,6 +188,7 @@ export function BloodPrint({ blood }: { blood: BloodReport | null | undefined })
     <section className="space-y-3 pt-4">
       <h2 className="border-b pb-1 text-xl font-semibold">{tabTitle(t, BLOOD_TAB, t(`traits.tab_name.${BLOOD_TAB}`))}</h2>
       <p className="text-sm">{t("blood.intro")}</p>
+      {blood && blood.results.length > 0 && <p className="text-xs text-muted-foreground">{t("blood.not_for_transfusion")}</p>}
       {!blood ? (
         <p className="text-sm text-muted-foreground">{t("blood.reanalyse")}</p>
       ) : levelTabs(blood.results.map((x) => x.reliability)).length === 0 ? (

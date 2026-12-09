@@ -213,10 +213,7 @@ export function MedlineCard({ g, level, health }: { g: MedlineGene; level: Level
               carrier={!!c.matches && recessiveCarrier(health, g.symbol, (x) => sameDisease(x, c.matches!))}
             />
           ))}
-          <p className="text-xs text-muted-foreground">
-            {t("medlineplus.credit")}
-            {translated && ` ${t("medlineplus.translation_credit")}`}
-          </p>
+          {/* The source and the translation notice go once above the levels (`MedlineCredit`, 9-dic). */}
           <AlsoIn genes={[g.symbol]} current="medlineplus" />
         </>
       }
@@ -479,11 +476,25 @@ export function hpoShown(health: HealthReport, followed: string | null, q: strin
   return visible(named(health).genes, followed, q, (g) => g.diseases.flatMap((d) => [d.name.en, conditionLabel(d.name, i18n.t).text]));
 }
 
+/// Where the texts come from and who translated their beginning: once per tab (it was in each
+/// card, 9-dic). Each translated text still says «automatic translation» right after it.
+function MedlineCredit({ list }: { list: MedlineGene[] }) {
+  const { t } = useTranslation();
+  const translated = list.some((g) => !!g.summary?.lead || g.conditions.some((c) => !!c.summary.lead));
+  return (
+    <p className="text-xs text-muted-foreground">
+      {t("medlineplus.credit")}
+      {translated && ` ${t("medlineplus.translation_credit")}`}
+    </p>
+  );
+}
+
 export function MedlineTab({ health, followed, q }: { health: HealthReport; followed: string | null; q: string }) {
   const { t } = useTranslation();
   const list = medlineShown(health, followed, q);
   return (
     <>
+      {health.medlineplus && list.length > 0 && <MedlineCredit list={list} />}
       {!health.medlineplus ? (
         <Missing id="medlineplus_genetics" />
       ) : (
@@ -553,7 +564,9 @@ export function DiseaseInfoPrint({
         !med ? (
           <p className="text-sm text-muted-foreground">{t("print.not_installed")}</p>
         ) : (
-          (medlineAt(med, "none").length > 0 ? ([...RELIABILITY_LEVELS, "none"] as LevelKey[]) : (RELIABILITY_LEVELS as LevelKey[])).map((r) => (
+          <>
+          {med.length > 0 && <MedlineCredit list={med} />}
+          {(medlineAt(med, "none").length > 0 ? ([...RELIABILITY_LEVELS, "none"] as LevelKey[]) : (RELIABILITY_LEVELS as LevelKey[])).map((r) => (
             <React.Fragment key={r}>
               {printSub(
                 t(`reliability.${r}`),
@@ -576,7 +589,8 @@ export function DiseaseInfoPrint({
                 ),
               )}
             </React.Fragment>
-          ))
+          ))}
+          </>
         ),
       )}
       {only !== "medlineplus" && printSection(

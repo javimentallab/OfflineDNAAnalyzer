@@ -1962,7 +1962,7 @@
     "fda_section_tag": "Sección {{n}} de la FDA",
     "fda_group": "Grupo afectado según la FDA: {{group}}",
     "fda_phenotype": "Fenotipo",
-    "fda_translated": "Texto de la tabla de la FDA, traducido automáticamente por el programa.",
+    "fda_translated": "Los textos de la tabla de la FDA los traduce automáticamente el programa.",
     "fda_link": "Ver la tabla en fda.gov (en inglés)",
     "fda_coverage": "La tabla de la FDA tiene {{total}} asociaciones entre genes y fármacos; según tu fichero, estás en el grupo de {{found}}.",
     "fda_no_change": "Fármacos de la tabla de la FDA cuyos genes se han leído y en cuyo grupo no estás:",

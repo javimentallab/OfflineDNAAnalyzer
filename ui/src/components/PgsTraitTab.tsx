@@ -15,7 +15,7 @@ import { PrintLevels, printSection } from "@/components/PrintRows";
 import { sectionNeeds } from "@/lib/sectionNeeds";
 import { tabTitle } from "@/lib/tabTip";
 import { withTab, type PgsTab } from "@/lib/pgsTabs";
-import { ScoreCard, traitLabel } from "@/pages/Polygenic";
+import { ScoreCard, TabNote, traitLabel } from "@/pages/Polygenic";
 import { BaseCard } from "@/pages/Bases";
 
 /** The two tabs, by their id in Traits and Health (`traits.tab_name.mind`, `health.tab_name.blood_tests`). */
@@ -40,15 +40,26 @@ export function pgsTabReliable(r: PolygenicReport | null, tab: OtherPgsTab, read
   return ready ? pgsTabScores(r, tab, null, "").filter((s) => s.reliability === "good").length : 0;
 }
 
-/** First in each card: what the score measures, how much it predicts and what it is not. */
-function About({ s, tab }: { s: PgsScore; tab: OtherPgsTab }) {
+/** First in each card: what the score measures and how much it predicts. */
+function About({ s }: { s: PgsScore }) {
   const { t, i18n } = useTranslation();
   const r2 = s.r2 ?? null;
   return (
     <div className="space-y-1 text-sm">
       <p>{t(`pgs_tabs.what.${s.trait_key}`, { defaultValue: "" })}</p>
       {r2 !== null && <p>{t(s.r2_with_others ? "pgs_tabs.explains_with_others" : "pgs_tabs.explains", { pct: formatPercent(r2, i18n.language, 0) })}</p>}
-      <p className="text-muted-foreground">{t(`pgs_tabs.caution.${tab}`)}</p>
+    </div>
+  );
+}
+
+/** What is the same for every score of the tab, once above its levels (it was in each card,
+ *  9-dic): what a percentile is not, and how to read OR, HR, AUC… */
+function TabNotes({ tab }: { tab: OtherPgsTab }) {
+  const { t } = useTranslation();
+  return (
+    <div className="space-y-1">
+      <p className="text-sm text-muted-foreground">{t(`pgs_tabs.caution.${tab}`)}</p>
+      <TabNote tab="pgs" />
     </div>
   );
 }
@@ -135,6 +146,7 @@ export function PgsTraitTab({
     <>
       {(ready || unrated) && <p className="text-sm text-muted-foreground">{t(`pgs_tabs.intro.${tab}`)}</p>}
       {!ready && <PgsStatus needs={needs} />}
+      {ready && items.length > 0 && <TabNotes tab={tab} />}
       {unrated?.head}
       {(ready || unratedCount > 0) && (
         <LevelTabs
@@ -147,7 +159,7 @@ export function PgsTraitTab({
             ) : (
               <PagedList
                 items={items.filter((s) => s.reliability === k)}
-                render={(s) => <ScoreCard key={s.id} s={s} r={report!} onFollow={onFollow} about={<About s={s} tab={tab} />} current={tab} />}
+                render={(s) => <ScoreCard key={s.id} s={s} r={report!} onFollow={onFollow} about={<About s={s} />} current={tab} />}
               />
             )
           }
@@ -172,13 +184,14 @@ export function PgsTraitPrint({ tab, name, unrated }: { tab: OtherPgsTab; name: 
     t(`pgs_tabs.intro.${tab}`),
     <>
       {scores.length === 0 && <p className="text-sm text-muted-foreground">{t(polygenic ? "pgs_tabs.old_report" : "pgs_tabs.not_analysed")}</p>}
+      {scores.length > 0 && <TabNotes tab={tab} />}
       {unrated?.head}
       {(scores.length > 0 || n > 0) && (
         <PrintLevels levels={levels}>
           {(k) =>
             k === "none"
               ? unrated?.cards
-              : scores.filter((s) => s.reliability === k).map((s) => <ScoreCard key={s.id} s={s} r={report!} onFollow={() => {}} about={<About s={s} tab={tab} />} current={tab} />)
+              : scores.filter((s) => s.reliability === k).map((s) => <ScoreCard key={s.id} s={s} r={report!} onFollow={() => {}} about={<About s={s} />} current={tab} />)
           }
         </PrintLevels>
       )}
