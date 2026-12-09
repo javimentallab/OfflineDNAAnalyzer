@@ -843,8 +843,8 @@ function PrintReport({
         tabTitle(t, "clinvar", t("health.tab_name.clinvar")),
         t("base_tab.clinvar"),
         <>
-          {RELIABILITY_LEVELS.map((r) =>
-            printSub(
+          {RELIABILITY_LEVELS.map((r) => (
+            <React.Fragment key={r}>{printSub(
               t(`reliability.${r}`),
               level(r).length,
               r === "poor" ? (
@@ -866,8 +866,8 @@ function PrintReport({
               ) : (
                 level(r).map((f) => <FindingCard key={`${f.variation_id}-${f.pos}-${f.alternate}`} f={f} />)
               ),
-            ),
-          )}
+            )}</React.Fragment>
+          ))}
           {printSub(
             t("health.tab_classic"),
             health.classic.length,
@@ -895,13 +895,13 @@ function PrintReport({
                   </>
                 ) : (
                 <>
-                  {(["fair", "poor"] as const).map((r) =>
-                    printSub(
+                  {(["fair", "poor"] as const).map((r) => (
+                    <React.Fragment key={r}>{printSub(
                       t(`reliability.${r}`),
                       items.filter((p) => p.reliability === r).length,
                       items.filter((p) => p.reliability === r).map((p) => <PredictionCard key={`${p.chrom}-${p.pos}-${p.alternate}`} p={p} />),
-                    ),
-                  )}
+                    )}</React.Fragment>
+                  ))}
                 </>
                 )
               ),
@@ -943,10 +943,14 @@ function PrintReport({
             <>
               {CLINGEN_GROUPS.map((x) => {
                 const genes = list.filter((g) => g.clingen.some((c) => x.classes.includes(c.classification)));
-                return printSub(
-                  t(`reliability.${x.rel}`),
-                  genes.length,
-                  genes.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} level={x.classes} onFollow={() => {}} interpretations={interpretations} />),
+                return (
+                  <React.Fragment key={x.rel}>
+                    {printSub(
+                      t(`reliability.${x.rel}`),
+                      genes.length,
+                      genes.map((g) => <GeneCard key={g.symbol} g={g} tab={tab} level={x.classes} onFollow={() => {}} interpretations={interpretations} />),
+                    )}
+                  </React.Fragment>
                 );
               })}
             </>
