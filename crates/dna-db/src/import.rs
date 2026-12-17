@@ -554,6 +554,13 @@ fn clinvar(
 
 /// Orphanet nomenclature: official disease names in one language, and their links to
 /// OMIM and MONDO so ClinVar and ClinGen names can be matched.
+///
+/// Two layouts are read. Up to 2026 the root is `JDBOR` and each link is an
+/// `ExternalReference` with `Source` and `Reference` inside. Since December 2026 the root
+/// is `NJDBOR`, each link is a `DisorderExternalReferenceSourceAssociation` with
+/// `Reference` inside, and its `Source` is one level deeper, in `ExternalReferenceSource`.
+/// In both, only the disorders of the main `DisorderList` count, so a disorder named
+/// inside another one never gives its name or links to it.
 fn orphanet(conn: &mut Connection, path: &Path, cancelled: &dyn Fn() -> bool) -> Result<u64, ImportError> {
     use quick_xml::events::Event;
     conn.execute_batch(
@@ -580,10 +587,10 @@ fn orphanet(conn: &mut Connection, path: &Path, cancelled: &dyn Fn() -> bool) ->
                 Ok(Event::Start(e)) => {
                     let qname = e.name();
                     let tag: &str = qname.as_ref();
-                    if tag == "JDBOR" {
+                    if path.is_empty() && (tag == "JDBOR" || tag == "NJDBOR") {
                         seen_root = true;
                     }
-                    if tag == "Disorder" {
+                    if tag == "Disorder" && path.last().map(String::as_str) == Some("DisorderList") {
                         code.clear();
                         name.clear();
                         refs.clear();
@@ -610,12 +617,16 @@ fn orphanet(conn: &mut Connection, path: &Path, cancelled: &dyn Fn() -> bool) ->
                 Ok(Event::End(_)) => {
                     let tag = path.pop().unwrap_or_default();
                     let parent = path.last().map(String::as_str);
+                    // The disorder being read is one of the main list (not one inside another).
+                    let main = |depth: usize| path.len() >= depth && path[path.len() - depth] == "DisorderList";
                     match (tag.as_str(), parent) {
-                        ("OrphaCode", Some("Disorder")) => code = text.trim().to_string(),
-                        ("Name", Some("Disorder")) => name = text.trim().to_string(),
-                        ("Source", Some("ExternalReference")) => src = text.trim().to_string(),
-                        ("Reference", Some("ExternalReference")) => reference = text.trim().to_string(),
-                        ("ExternalReference", _) => {
+                        ("OrphaCode", Some("Disorder")) if main(2) => code = text.trim().to_string(),
+                        ("Name", Some("Disorder")) if main(2) => name = text.trim().to_string(),
+                        ("Source", Some("ExternalReference" | "ExternalReferenceSource")) => src = text.trim().to_string(),
+                        ("Reference", Some("ExternalReference" | "DisorderExternalReferenceSourceAssociation")) => {
+                            reference = text.trim().to_string()
+                        }
+                        ("ExternalReference" | "DisorderExternalReferenceSourceAssociation", _) => {
                             match src.as_str() {
                                 "OMIM" => refs.push(format!("OMIM:{reference}")),
                                 "MONDO" if reference.starts_with("MONDO:") => refs.push(reference.clone()),
@@ -625,7 +636,7 @@ fn orphanet(conn: &mut Connection, path: &Path, cancelled: &dyn Fn() -> bool) ->
                             src.clear();
                             reference.clear();
                         }
-                        ("Disorder", _) if !code.is_empty() && !name.is_empty() => {
+                        ("Disorder", Some("DisorderList")) if !code.is_empty() && !name.is_empty() => {
                             ins_o.execute(params![code, name])?;
                             for r in &refs {
                                 ins_x.execute(params![r, code])?;
@@ -720,6 +731,87 @@ mod tests {
         assert!(!clinvar_keep("Likely_benign", ""));
         assert!(clinvar_keep("Conflicting_classifications_of_pathogenicity", "Pathogenic(1)|Uncertain_significance(2)"));
         assert!(!clinvar_keep("Conflicting_classifications_of_pathogenicity", "Benign(1)|Uncertain_significance(2)"));
+    }
+
+    #[test]
+    fn reads_both_orphanet_layouts() {
+        // Up to 2026 (JDBOR) and since December 2026 (NJDBOR, links one level deeper). The
+        // second disorder of each has another disorder inside, which must not count.
+        let old = r#"<?xml version="1.0" encoding="UTF-8"?>
+<JDBOR><DisorderList count="2">
+  <Disorder id="1"><OrphaCode>58</OrphaCode><Name lang="es">Enfermedad de Alexander</Name>
+    <ExternalReferenceList count="2">
+      <ExternalReference id="2"><Source>OMIM</Source><Reference>203450</Reference></ExternalReference>
+      <ExternalReference id="3"><Source>MONDO</Source><Reference>MONDO:0008752</Reference></ExternalReference>
+    </ExternalReferenceList>
+  </Disorder>
+  <Disorder id="4"><OrphaCode>15</OrphaCode><Name lang="es">Acondroplasia</Name>
+    <DisorderDisorderAssociationList count="1"><DisorderDisorderAssociation>
+      <TargetDisorder><Disorder id="5"><OrphaCode>99</OrphaCode><Name lang="es">Otra</Name></Disorder></TargetDisorder>
+    </DisorderDisorderAssociation></DisorderDisorderAssociationList>
+  </Disorder>
+</DisorderList></JDBOR>"#;
+        let new = r#"<?xml version="1.0" encoding="UTF-8"?>
+<NJDBOR><DisorderList count="2">
+  <Disorder id=":1" class="Disorder"><Name lang="es">Enfermedad de Alexander</Name>
+    <DisorderType id=":2" class="DisorderType"><Name lang="es">Enfermedad</Name><OrphaNumber>377788</OrphaNumber></DisorderType>
+    <DisorderExternalReferenceSourceAssociationList count="3">
+      <DisorderExternalReferenceSourceAssociation id=":3">
+        <DisorderMappingProximityRelationship id=":4"><Name lang="es">correspondencia exacta</Name></DisorderMappingProximityRelationship>
+        <Reference>203450</Reference>
+        <ExternalReferenceSource id=":5"><Source>OMIM</Source></ExternalReferenceSource>
+      </DisorderExternalReferenceSourceAssociation>
+      <DisorderExternalReferenceSourceAssociation id=":6">
+        <Reference>G93.8</Reference>
+        <ExternalReferenceSource id=":7"><Source>ICD-10</Source></ExternalReferenceSource>
+      </DisorderExternalReferenceSourceAssociation>
+      <DisorderExternalReferenceSourceAssociation id=":8">
+        <Reference>0008752</Reference>
+        <ExternalReferenceSource id=":9"><Source>MONDO</Source></ExternalReferenceSource>
+      </DisorderExternalReferenceSourceAssociation>
+    </DisorderExternalReferenceSourceAssociationList>
+    <OrphaCode>58</OrphaCode>
+  </Disorder>
+  <Disorder id=":10" class="Disorder"><Name lang="es">Acondroplasia</Name>
+    <DisorderDisorderAssociationList count="1"><DisorderDisorderAssociation id=":11">
+      <TargetDisorder><Disorder id=":12"><Name lang="es">Otra</Name><OrphaCode>99</OrphaCode></Disorder></TargetDisorder>
+    </DisorderDisorderAssociation></DisorderDisorderAssociationList>
+    <OrphaCode>15</OrphaCode>
+  </Disorder>
+</DisorderList></NJDBOR>"#;
+        for (label, xml) in [("JDBOR", old), ("NJDBOR", new)] {
+            let dir = tempfile::tempdir().unwrap();
+            let store = Store::new(dir.path()).unwrap();
+            let file = dir.path().join("orpha.xml");
+            std::fs::write(&file, xml).unwrap();
+            let src = crate::catalog::source("orphanet_es").unwrap();
+            let info = import(&store, src, std::slice::from_ref(&file), "v", &mut |_| {}, &|| false).unwrap();
+            assert_eq!(info.rows, 2, "{label}");
+            let c = store.open("orphanet_es").unwrap().unwrap();
+            let names: Vec<(String, String)> = c
+                .prepare("SELECT code, name FROM orpha ORDER BY code")
+                .unwrap()
+                .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
+                .unwrap()
+                .map(Result::unwrap)
+                .collect();
+            assert_eq!(names, [("15".into(), "Acondroplasia".into()), ("58".into(), "Enfermedad de Alexander".into())], "{label}");
+            let refs: Vec<(String, String)> = c
+                .prepare("SELECT ref, code FROM xref ORDER BY ref")
+                .unwrap()
+                .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
+                .unwrap()
+                .map(Result::unwrap)
+                .collect();
+            assert_eq!(refs, [("MONDO:0008752".into(), "58".into()), ("OMIM:203450".into(), "58".into())], "{label}");
+        }
+        // Another root is not Orphanet.
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path()).unwrap();
+        let file = dir.path().join("x.xml");
+        std::fs::write(&file, "<OTHER><DisorderList/></OTHER>").unwrap();
+        let src = crate::catalog::source("orphanet_es").unwrap();
+        assert!(import(&store, src, std::slice::from_ref(&file), "v", &mut |_| {}, &|| false).is_err());
     }
 
     #[test]

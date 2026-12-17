@@ -696,7 +696,55 @@ async fn save_pdf(window: tauri::WebviewWindow, path: String) -> R<()> {
             Err(e) => Err(UiError::new("pdf", e)),
         }
     }
-    #[cfg(not(windows))]
+    #[cfg(target_os = "linux")]
+    {
+        let (tx, rx) = std::sync::mpsc::channel::<Result<(), String>>();
+        let target = PathBuf::from(&path);
+        let _ = std::fs::remove_file(&target);
+        window
+            .with_webview(move |wv| {
+                use gtk::glib;
+                use webkit2gtk::{PrintOperation, PrintOperationExt};
+                let settings = gtk::PrintSettings::new();
+                // GTK's printer that writes a file: its name is translated into the language
+                // of the system, so it is looked up the same way GTK names it.
+                settings.set_printer(&glib::dgettext(Some("gtk30"), "Print to File"));
+                settings.set(gtk::PRINT_SETTINGS_OUTPUT_FILE_FORMAT, Some("pdf"));
+                let uri = glib::filename_to_uri(&path, None).map(|u| u.to_string()).unwrap_or_else(|_| format!("file://{path}"));
+                settings.set(gtk::PRINT_SETTINGS_OUTPUT_URI, Some(&uri));
+                // The paper of the user's region (A4, or US Letter where that is the norm).
+                let setup = gtk::PageSetup::new();
+                setup.set_paper_size_and_default_margins(&gtk::PaperSize::new(None));
+                let op = PrintOperation::new(&wv.inner());
+                op.set_print_settings(&settings);
+                op.set_page_setup(&setup);
+                // The operation must live until it ends: the handlers keep it and let it go then.
+                let keep = std::rc::Rc::new(std::cell::RefCell::new(Some(op.clone())));
+                let (done, fail) = (tx.clone(), tx);
+                let (k1, k2) = (keep.clone(), keep);
+                op.connect_finished(move |_| {
+                    let _ = done.send(Ok(()));
+                    k1.borrow_mut().take();
+                });
+                op.connect_failed(move |_, e| {
+                    let _ = fail.send(Err(e.to_string()));
+                    k2.borrow_mut().take();
+                });
+                op.print();
+            })
+            .map_err(|e| UiError::new("pdf", e))?;
+        // A failure comes before the end; after the end, the file must be there.
+        let result = tauri::async_runtime::spawn_blocking(move || rx.recv_timeout(std::time::Duration::from_secs(180)))
+            .await
+            .map_err(|e| UiError::new("pdf", e))?
+            .map_err(|e| UiError::new("pdf", e))?;
+        match result {
+            Ok(()) if target.is_file() => Ok(()),
+            Ok(()) => Err(UiError::new("pdf", "not written")),
+            Err(e) => Err(UiError::new("pdf", e)),
+        }
+    }
+    #[cfg(not(any(windows, target_os = "linux")))]
     {
         let _ = (window, path);
         Err(UiError::new("unsupported", ""))
@@ -963,6 +1011,13 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
+            // On Linux the file dialogs open in the working folder, and the AppImage starts
+            // inside its own read-only mount: start them in Downloads (where the DNA file
+            // usually is) or, without it, in the home folder. Nothing else uses this folder.
+            #[cfg(target_os = "linux")]
+            if let Some(dir) = app.path().download_dir().ok().filter(|d| d.is_dir()).or_else(|| app.path().home_dir().ok()) {
+                let _ = std::env::set_current_dir(dir);
+            }
             let config = app.path().app_config_dir()?;
             let default_data_dir = app.path().app_local_data_dir()?.join("data");
             let settings_path = config.join("settings.json");

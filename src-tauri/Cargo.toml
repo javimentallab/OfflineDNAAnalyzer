@@ -52,3 +52,9 @@ tempfile.workspace = true
 webview2-com = "=0.39.1"
 # Win32_Globalization: the paper size of the user's region (A4 or US Letter) for the PDF.
 windows = { version = "=0.62.2", features = ["Win32_Globalization"] }
+
+# Saving the report as PDF on Linux, through WebKitGTK and GTK's "Print to File" printer
+# (the same versions Tauri uses), without the print dialog.
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = "=2.0.2"
+gtk = "=0.18.2"
