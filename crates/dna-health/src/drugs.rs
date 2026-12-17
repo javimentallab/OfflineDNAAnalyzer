@@ -140,7 +140,12 @@ mod translate_tests {
         assert_eq!(one("es", "dpwg", "(R)-methadone"), "(R)-metadona");
         // In English, or with no table, the original.
         assert_eq!(one("en", "fda", "Warfarin"), "Warfarin");
-        assert_eq!(one("fr", "cpic", "Typical myopathy risk and statin exposure."), "Typical myopathy risk and statin exposure.");
+        assert_eq!(one("xx", "cpic", "Typical myopathy risk and statin exposure."), "Typical myopathy risk and statin exposure.");
+        // Every language of the program has its CPIC and DPWG tables.
+        for lang in dna_core::LANGUAGES.iter().filter(|l| **l != "en") {
+            assert_ne!(one(lang, "cpic", "Typical myopathy risk and statin exposure."), "Typical myopathy risk and statin exposure.", "{lang}");
+            assert_ne!(one(lang, "dpwg", "[texto de la KNMP retirado]"), "[texto de la KNMP retirado]", "{lang}");
+        }
         assert_eq!(one("es", "unknown", "Warfarin"), "Warfarin");
     }
 

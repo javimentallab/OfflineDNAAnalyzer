@@ -1,0 +1,1 @@
+Fase2 DPWG (ru): hecho. dpwg.tsv 466 filas generado con mk_dpwg.py a partir de fase2-dpwg1/t1-t8.tsv (918 segmentos de frase, traducidos una vez y recompuestos). Validado: claves y orden iguales, sin vacios, numeros iguales (salvo 'once daily' -> '1 раз в сутки').

@@ -1,0 +1,112 @@
+# Revisión fase 2 (fr): seguridad de recomendaciones CPIC y DPWG
+
+Filas revisadas: 348 (145 CPIC, 203 DPWG), según `revisar-fase2.tsv`. Cambios por fila: tabla, fila, motivo, antes -> después (solo las palabras cambiadas).
+Filas corregidas: 103 (motivo A: 101).
+
+Motivo A: fuerza cambiada. «should» (recomendación) traducido con «doit/doivent» (obligación); pasa a «devrait/devraient». Los «must» se dejan en «doit».
+Motivo B: fuerza cambiada. «Further caution should be taken» como «s'impose» (obligación).
+Motivo C: sentido. «risk ... is increased by gene variation» traducido como «le gène variant augmente...».
+
+- cpic fila 1, motivo A: `doivent -> devraient`; `doivent -> devraient`
+- cpic fila 16, motivo A: `doit -> devrait`
+- cpic fila 21, motivo A: `doivent -> devraient`
+- cpic fila 22, motivo A: `doit -> devrait`
+- cpic fila 23, motivo A: `doit -> devrait`
+- cpic fila 43, motivo A: `doivent -> devraient`
+- cpic fila 57, motivo A: `doit -> devrait`; `doit -> devrait`
+- cpic fila 73, motivo A: `doit -> devrait`
+- cpic fila 100, motivo A: `doit -> devrait`
+- cpic fila 101, motivo A: `doit -> devrait`
+- cpic fila 104, motivo A: `doit -> devrait`
+- cpic fila 123, motivo A: `doit -> devrait`
+- cpic fila 144, motivo A: `doit -> devrait`
+- cpic fila 150, motivo A: `doivent -> devraient`
+- cpic fila 152, motivo A: `doivent -> devraient`; `doivent -> devraient`
+- cpic fila 173, motivo A: `doit -> devrait`
+- cpic fila 174, motivo A: `doit -> devrait`
+- cpic fila 177, motivo A: `doit -> devrait`
+- cpic fila 178, motivo A: `doit -> devrait`
+- cpic fila 179, motivo A: `doivent -> devraient`
+- cpic fila 193, motivo A: `doivent -> devraient`
+- cpic fila 194, motivo A: `doivent -> devraient`
+- cpic fila 197, motivo A: `doivent -> devraient`; `doivent -> devraient`
+- cpic fila 198, motivo A: `doit -> devrait`
+- cpic fila 224, motivo A: `doit -> devrait`
+- cpic fila 248, motivo A: `doit -> devrait`
+- cpic fila 251, motivo A: `doit -> devrait`
+- cpic fila 254, motivo A: `doit -> devrait`
+- cpic fila 273, motivo A: `doivent -> devraient`
+- cpic fila 294, motivo A: `doivent -> devraient`
+- cpic fila 301, motivo A: `doivent -> devraient`
+- cpic fila 303, motivo A: `doivent -> devraient`; `doivent -> devraient`
+- cpic fila 324, motivo A: `doit -> devrait`
+- cpic fila 328, motivo A: `doivent -> devraient`
+- cpic fila 344, motivo A: `doivent -> devraient`
+- cpic fila 345, motivo A: `doivent -> devraient`
+- cpic fila 348, motivo A: `doivent -> devraient`; `doivent -> devraient`
+- cpic fila 349, motivo A: `doit -> devrait`
+- cpic fila 355, motivo A: `doivent -> devraient`
+- cpic fila 359, motivo A: `doit -> devrait`
+- cpic fila 361, motivo A: `doit -> devrait`
+- cpic fila 363, motivo A: `doit -> devrait`
+- cpic fila 387, motivo A: `doivent -> devraient`
+- cpic fila 388, motivo A: `doivent -> devraient`; `doivent -> devraient`
+- cpic fila 405, motivo A: `doit -> devrait`
+- cpic fila 406, motivo A: `doit -> devrait`
+- cpic fila 420, motivo A: `doivent -> devraient`
+- cpic fila 424, motivo A: `doit -> devrait`
+- cpic fila 470, motivo A: `doivent -> devraient`
+- cpic fila 479, motivo A: `doivent -> devraient`
+- cpic fila 480, motivo A: `doit -> devrait`
+- cpic fila 495, motivo A: `doivent -> devraient`
+- cpic fila 496, motivo A: `doivent -> devraient`
+- cpic fila 509, motivo B: `Une -> Il convient de faire preuve d'une`; `s'impose -> `
+- cpic fila 538, motivo A: `doivent -> devraient`
+- cpic fila 539, motivo A: `doivent -> devraient`; `doivent -> devraient`
+- cpic fila 548, motivo A: `doit -> devrait`
+- cpic fila 553, motivo A: `doit -> devrait`
+- cpic fila 570, motivo A: `doit -> devrait`
+- cpic fila 572, motivo A: `doivent -> devraient`
+- cpic fila 573, motivo A: `doivent -> devraient`
+- cpic fila 575, motivo A: `doit -> devrait`
+- dpwg fila 1, motivo A: `doit -> devrait`; `doit -> devrait`
+- dpwg fila 10, motivo A: `doit -> devrait`; `doit -> devrait`; `doit -> devrait`; `doit -> devrait`
+- dpwg fila 11, motivo A: `doit -> devrait`; `doit -> devrait`; `doit -> devrait`; `doit -> devrait`
+- dpwg fila 12, motivo A: `doit -> devrait`; `doit -> devrait`
+- dpwg fila 13, motivo A: `doit -> devrait`; `doit -> devrait`; `doit -> devrait`; `doit -> devrait`
+- dpwg fila 14, motivo A: `doit -> devrait`; `doit -> devrait`
+- dpwg fila 15, motivo A: `doit -> devrait`; `doit -> devrait`; `doit -> devrait`
+- dpwg fila 16, motivo A: `doit -> devrait`
+- dpwg fila 28, motivo A: `doit -> devrait`
+- dpwg fila 29, motivo A: `doit -> devrait`; `doit -> devrait`
+- dpwg fila 31, motivo A: `doit -> devrait`; `doit -> devrait`
+- dpwg fila 35, motivo A: `doit -> devrait`; `doit -> devrait`
+- dpwg fila 36, motivo A: `doit -> devrait`; `doit -> devrait`; `doit -> devrait`; `doit -> devrait`
+- dpwg fila 37, motivo A: `doit -> devrait`; `doit -> devrait`
+- dpwg fila 43, motivo A: `doit -> devrait`; `doit -> devrait`
+- dpwg fila 44, motivo A: `doit -> devrait`; `doit -> devrait`
+- dpwg fila 45, motivo A: `doit -> devrait`; `doit -> devrait`
+- dpwg fila 46, motivo A: `doit -> devrait`; `doit -> devrait`
+- dpwg fila 50, motivo A: `doit -> devrait`
+- dpwg fila 58, motivo A: `doit -> devrait`
+- dpwg fila 68, motivo C: `Le gène variant augmente le -> Un`; `mortelle. -> mortelle est augmenté par la variation génétique.`
+- dpwg fila 91, motivo A: `doit -> devrait`
+- dpwg fila 96, motivo A: `doit -> devrait`
+- dpwg fila 98, motivo A: `doit -> devrait`
+- dpwg fila 99, motivo A: `doit -> devrait`
+- dpwg fila 170, motivo A: `doit -> devrait`
+- dpwg fila 171, motivo A: `doit -> devrait`
+- dpwg fila 245, motivo A: `doit -> devrait`
+- dpwg fila 251, motivo A: `doit -> devrait`
+- dpwg fila 252, motivo A: `doit -> devrait`
+- dpwg fila 253, motivo A: `doit -> devrait`; `doit -> devrait`
+- dpwg fila 254, motivo A: `doit -> devrait`
+- dpwg fila 255, motivo A: `doit -> devrait`
+- dpwg fila 256, motivo A: `doit -> devrait`
+- dpwg fila 257, motivo A: `doit -> devrait`; `doit -> devrait`
+- dpwg fila 260, motivo A: `doit -> devrait`
+- dpwg fila 261, motivo A: `doit -> devrait`; `doit -> devrait`
+- dpwg fila 393, motivo A: `doit -> devrait`
+- dpwg fila 399, motivo A: `doit -> devrait`
+- dpwg fila 450, motivo A: `doit -> devrait`
+- dpwg fila 451, motivo A: `doit -> devrait`

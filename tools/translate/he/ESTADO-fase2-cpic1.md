@@ -1,0 +1,1 @@
+Fase 2 CPIC parte 1 (filas 1-464): hecho. cpic_part1.tsv generado con merge_cpic1.py (464 filas, claves y orden como es.tsv). 3 avisos de numeros: "1 copy" escrito como "עותק אחד" (filas 141, 292, 443), correcto.
