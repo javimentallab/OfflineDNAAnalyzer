@@ -1,6 +1,6 @@
 # Encargo: traducir OfflineDNAAnalyzer a un idioma (fase 1)
 
-Repo: `<repo>` (rama `main`). El programa ya está entero en inglés
+Trabajas en la raíz del repo (rama `main`). El programa ya está entero en inglés
 y castellano. Cada subagente hace UN idioma y crea SOLO ficheros nuevos de ese idioma. Hay otros 23 subagentes
 trabajando a la vez en el mismo árbol con otros idiomas.
 

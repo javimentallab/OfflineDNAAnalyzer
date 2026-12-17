@@ -1,5 +1,5 @@
 import json, re, collections, os
-root = r'<repo>'
+root = r'.'
 d = json.load(open(root + r'\ui\src\i18n\locales\en.json', encoding='utf-8'))
 
 def walk(o, p=''):

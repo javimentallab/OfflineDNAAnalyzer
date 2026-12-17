@@ -1,6 +1,6 @@
 # Encargo: las dos tablas grandes de un idioma (lugares de la AADR y nombres de enfermedad)
 
-Repo: `<repo>`. Lee antes `tools/translate/ENCARGO-IDIOMAS.md` (reglas,
+Trabajas en la raíz del repo. Lee antes `tools/translate/ENCARGO-IDIOMAS.md` (reglas,
 tono, «solo crear ficheros de tu idioma», nada de git ni de cargo/npm/tauri, sin más subagentes). Mira también
 `tools/translate/<código>/ESTADO.md`: otro subagente ya tradujo la interfaz de ese idioma y ahí están sus decisiones
 de vocabulario.

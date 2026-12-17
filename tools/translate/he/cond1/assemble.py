@@ -1,5 +1,5 @@
 import glob, re, sys
-base = r'<repo>'
+base = r'.'
 rows = [l.rstrip('\n') for l in open(base + r'\crates\dna-health\data\conditions\es.tsv', encoding='utf-8') if not l.startswith('#') and l.strip()][:2600]
 keys = [r.split('\t')[0] for r in rows]
 tr = {}

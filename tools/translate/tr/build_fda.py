@@ -1,5 +1,5 @@
 import re
-root='<repo>/'
+root=''
 es=[l.rstrip('\n').split('\t') for l in open(root+'crates/dna-health/data/fda/es.tsv',encoding='utf-8') if l.strip()]
 tr={}
 for l in open(root+'tools/translate/tr/fda_tr.txt',encoding='utf-8'):

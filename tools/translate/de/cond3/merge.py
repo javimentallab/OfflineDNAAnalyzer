@@ -1,5 +1,5 @@
 import glob
-root='<repo>/'
+root=''
 rows=[l.rstrip('\n').split('\t') for l in open(root+'crates/dna-health/data/conditions/es.tsv',encoding='utf-8') if not l.startswith('#') and l.strip()][5200:]
 keys=[r[0] for r in rows]
 out={}

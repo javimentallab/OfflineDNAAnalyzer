@@ -48,7 +48,7 @@ Bazı veri tabanları yalnızca ticari olmayan kullanıma izin verir (CADD) ya d
 
 ## Diller
 
-Arayüz İngilizce ve İspanyolcadır. Daha fazla dil hazırlanıyor.
+Arayüz 26 dilde kullanılabilir. Sistem dilini kullanır ve ilk sayfadan değiştirilebilir. Veritabanlarındaki bazı metinler İngilizce gösterilir.
 
 ## Kaynaktan derleme
 

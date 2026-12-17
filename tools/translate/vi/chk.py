@@ -1,5 +1,5 @@
 import sys
-b=r'<repo>'
+b=r'.'
 def rows(p):
     t=open(p,encoding='utf8').read()
     return [l.split('\t') for l in t.split('\n') if l and not l.startswith('#')], t

@@ -1,4 +1,4 @@
-root='<repo>/'
+root=''
 R='''mt-MRCA|Itä- tai Etelä-Afrikka|Kaikkien nykyään elävien ihmisen mitokondriolinjojen viimeisin yhteinen esi-isä (”mitokondriaalinen Eeva”). Hän ei ollut ainoa aikansa nainen: vain hänen linjansa säilyi katkeamattomana.|noin 150 000–200 000 vuotta sitten
 L0|Etelä- ja Itä-Afrikka|Puun syvin haara. Nykyään se on yleisin Etelä-Afrikan khoisan-kansoilla.|noin 150 000 vuotta sitten
 L1|Keski- ja Länsi-Afrikka|Nykyään yleinen Keski-Afrikan sademetsien metsästäjä-keräilijöillä ja Länsi-Afrikassa.|yli 100 000 vuotta sitten

@@ -48,7 +48,7 @@ Jotkin tietokannat sallivat vain ei-kaupallisen käytön (CADD) tai kieltävät 
 
 ## Kielet
 
-Käyttöliittymä on englanniksi ja espanjaksi. Lisää kieliä on valmisteilla.
+Käyttöliittymä on saatavilla 26 kielellä. Se käyttää järjestelmän kieltä, ja kielen voi vaihtaa ensimmäisellä sivulla. Osa tietokantojen teksteistä näytetään englanniksi.
 
 ## Kääntäminen lähdekoodista
 

@@ -1,5 +1,5 @@
 import os
-root='<repo>/'
+root=''
 H='# Tiedoston effects.tsv tekstit suomeksi. Sarakkeet: id, otsikko, vaikutus (yksi virke), tarkemmin, huomautus.'
 R=[
 ('covid_chr3','COVID-19-riskihaplotyyppi kromosomissa 3','Noin 50 000 emäksen jakso, joka on peritty neandertalinihmisiltä ja joka on vakavan COVID-19:n vahvin tunnettu geneettinen riskitekijä.','Ensimmäisissä tutkimuksissa kukin kopio suunnilleen kaksinkertaisti hengitysvajauksen tai COVID-19:n vuoksi sairaalaan joutumisen todennäköisyyden. Sitä kantaa noin 16 % eurooppalaisista ja puolet eteläaasialaisista, ja se on lähes poissa Itä-Aasiassa ja Afrikassa.','Riski mitattiin ihmisillä, jotka saivat tartunnan ennen rokotteita; rokotuksella ja myöhemmillä varianteilla absoluuttinen riski on paljon pienempi.'),

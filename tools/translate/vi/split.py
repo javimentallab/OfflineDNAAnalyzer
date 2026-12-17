@@ -1,5 +1,5 @@
 import json,re,os
-b=r'<repo>'
+b=r'.'
 d=json.load(open(b+r'\ui\src\i18n\locales\en.json',encoding='utf8'))
 fl=[]
 def w(o,p):

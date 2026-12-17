@@ -48,7 +48,7 @@ Alcuni database consentono solo l'uso non commerciale (CADD) o vietano di vender
 
 ## Lingue
 
-L'interfaccia è in inglese, spagnolo e italiano. Altre lingue sono in preparazione.
+L'interfaccia è disponibile in 26 lingue. Segue la lingua del sistema e si può cambiare nella prima pagina. Alcuni testi delle banche dati sono mostrati in inglese.
 
 ## Compilare dal codice sorgente
 

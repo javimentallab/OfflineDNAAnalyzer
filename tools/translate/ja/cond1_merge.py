@@ -1,5 +1,5 @@
 import glob,sys,re
-base='<repo>/tools/translate/ja/'
+base='tools/translate/ja/'
 src=[l.rstrip('\n').split('\t') for l in open(base+'cond1/src.tsv',encoding='utf-8')]
 vals={}
 for f in sorted(glob.glob(base+'cond1/out_*.txt')):

@@ -1,5 +1,5 @@
 import re
-root='<repo>'
+root='.'
 src=[l.rstrip('\n').split('\t') for l in open(root+'/crates/dna-health/data/conditions/es.tsv',encoding='utf8') if l.strip() and not l.startswith('#')][:2600]
 out=[l.rstrip('\n').split('\t') for l in open(root+'/tools/translate/hu/conditions_part1.tsv',encoding='utf8')]
 assert len(out)==2600

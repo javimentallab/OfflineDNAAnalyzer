@@ -48,7 +48,7 @@ Certaines bases de données n’autorisent qu’un usage non commercial (CADD) o
 
 ## Langues
 
-L’interface est en anglais, en espagnol et en français. D’autres langues sont en préparation.
+L’interface est disponible en 26 langues. Elle suit la langue du système et peut être changée sur la première page. Certains textes des bases de données s’affichent en anglais.
 
 ## Compiler à partir des sources
 

@@ -48,7 +48,7 @@ Noen databaser tillater bare ikke-kommersiell bruk (CADD) eller forbyr salg av d
 
 ## Språk
 
-Grensesnittet finnes på engelsk, spansk og norsk bokmål. Flere språk er under arbeid.
+Grensesnittet finnes på 26 språk. Det følger systemspråket og kan endres på den første siden. Noen tekster fra databasene vises på engelsk.
 
 ## Bygge fra kildekoden
 

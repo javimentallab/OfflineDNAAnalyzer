@@ -48,7 +48,7 @@ Some databases allow only non-commercial use (CADD) or forbid selling their data
 
 ## Languages
 
-The interface is in English and Spanish. More languages are in preparation.
+The interface is available in 26 languages. It uses your system language, and you can change it on the first page. Some texts from the databases are shown in English.
 
 ## Building from source
 

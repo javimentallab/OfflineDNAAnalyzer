@@ -48,7 +48,7 @@ Vissa databaser tillåter bara icke-kommersiellt bruk (CADD) eller förbjuder f�
 
 ## Språk
 
-Gränssnittet finns på engelska, spanska och svenska. Fler språk är under förberedelse.
+Gränssnittet finns på 26 språk. Det följer systemets språk och kan ändras på första sidan. Vissa texter från databaserna visas på engelska.
 
 ## Bygga från källkod
 

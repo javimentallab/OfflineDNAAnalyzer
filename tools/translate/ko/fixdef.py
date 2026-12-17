@@ -1,4 +1,4 @@
-p = r'<repo>\crates\dna-health\data\defences\ko.tsv'
+p = r'crates\dna-health\data\defences\ko.tsv'
 lines = open(p, encoding='utf-8').read().split('\n')
 out = []
 for l in lines:

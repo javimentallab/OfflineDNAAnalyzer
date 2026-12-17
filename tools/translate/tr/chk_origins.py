@@ -1,5 +1,5 @@
 import sys
-root='<repo>/'
+root=''
 src=[]
 for k,f in (('mt','origins_mt.tsv'),('y','origins_y.tsv')):
     for l in open(root+'crates/dna-haplo/data/'+f,encoding='utf-8'):

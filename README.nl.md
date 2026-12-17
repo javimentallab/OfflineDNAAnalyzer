@@ -48,7 +48,7 @@ Sommige databases staan alleen niet-commercieel gebruik toe (CADD) of verbieden 
 
 ## Talen
 
-De interface is beschikbaar in het Engels, Spaans en Nederlands. Er komen meer talen.
+De interface is beschikbaar in 26 talen. Ze volgt de systeemtaal en is op de eerste pagina te wijzigen. Sommige teksten uit de databanken worden in het Engels getoond.
 
 ## Zelf bouwen
 

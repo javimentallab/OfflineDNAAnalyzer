@@ -1,4 +1,4 @@
-b=r'<repo>'
+b=r'.'
 tr={}
 for l in open(b+r'\tools\translate\vi\fda_tr.tsv',encoding='utf8'):
     l=l.rstrip('\n')

@@ -1,5 +1,5 @@
 import json,glob,re
-root='<repo>/'
+root=''
 NL=chr(10);ESC=chr(92)+'n'
 flat=json.load(open('ui/flat.json',encoding='utf-8'))
 tr={}

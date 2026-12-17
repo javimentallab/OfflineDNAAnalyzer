@@ -48,7 +48,7 @@ Nogle databaser tillader kun ikke-kommerciel brug (CADD) eller forbyder salg af 
 
 ## Sprog
 
-Brugerfladen findes på engelsk, spansk og dansk. Flere sprog er under forberedelse.
+Brugerfladen findes på 26 sprog. Den følger systemets sprog og kan ændres på den første side. Nogle tekster fra databaserne vises på engelsk.
 
 ## Bygning fra kildekoden
 

@@ -48,7 +48,7 @@ Manche Datenbanken erlauben nur die nichtkommerzielle Nutzung (CADD) oder verbie
 
 ## Sprachen
 
-Die Oberfläche gibt es auf Englisch, Spanisch und Deutsch. Weitere Sprachen sind in Vorbereitung.
+Die Oberfläche gibt es in 26 Sprachen. Sie folgt der Systemsprache und lässt sich auf der ersten Seite ändern. Einige Texte aus den Datenbanken erscheinen auf Englisch.
 
 ## Aus dem Quellcode bauen
 

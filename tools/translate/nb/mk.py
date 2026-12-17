@@ -1,5 +1,5 @@
 import sys
-R='<repo>/'
+R=''
 def load(f):
     m={}
     for l in open(f,encoding='utf8'):

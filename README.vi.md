@@ -48,7 +48,7 @@ Một số cơ sở dữ liệu chỉ cho phép dùng phi thương mại (CADD) 
 
 ## Ngôn ngữ
 
-Giao diện có bằng tiếng Anh, tiếng Tây Ban Nha và tiếng Việt. Các ngôn ngữ khác đang được chuẩn bị.
+Giao diện có 26 ngôn ngữ. Giao diện dùng ngôn ngữ của hệ thống và có thể đổi ở trang đầu tiên. Một số nội dung từ cơ sở dữ liệu được hiển thị bằng tiếng Anh.
 
 ## Biên dịch từ mã nguồn
 

@@ -48,7 +48,7 @@ Algumas bases de dados permitem apenas uso não comercial (CADD) ou proíbem ven
 
 ## Idiomas
 
-A interface está em inglês, espanhol e português. Mais idiomas estão em preparação.
+A interface está disponível em 26 idiomas. Usa o idioma do sistema e pode ser alterada na primeira página. Alguns textos dos bancos de dados aparecem em inglês.
 
 ## Compilar a partir do código-fonte
 

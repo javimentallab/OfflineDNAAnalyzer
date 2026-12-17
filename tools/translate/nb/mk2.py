@@ -1,4 +1,4 @@
-R='<repo>/'
+R=''
 for src,dst in [('effects_nb.txt','crates/dna-archaic/data/effects/'),('defences_nb.txt','crates/dna-health/data/defences/'),('texts_nb.txt','crates/dna-history/data/texts/')]:
     es=[l.rstrip('\n').split('\t') for l in open(R+dst+'es.tsv',encoding='utf8')]
     nb=[]

@@ -48,7 +48,7 @@ Niektóre bazy danych zezwalają tylko na użytek niekomercyjny (CADD) lub zabra
 
 ## Języki
 
-Interfejs jest dostępny po angielsku, hiszpańsku i polsku. Kolejne języki są w przygotowaniu.
+Interfejs jest dostępny w 26 językach. Korzysta z języka systemu, a zmienić go można na pierwszej stronie. Niektóre teksty z baz danych są wyświetlane po angielsku.
 
 ## Budowanie ze źródeł
 

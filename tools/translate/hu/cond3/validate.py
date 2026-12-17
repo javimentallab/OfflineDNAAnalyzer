@@ -1,5 +1,5 @@
 import re
-root='<repo>'
+root='.'
 src=[l.rstrip('\n').split('\t') for l in open(root+'/crates/dna-health/data/conditions/es.tsv',encoding='utf8') if l.strip() and not l.startswith('#')][5200:]
 raw=open(root+'/tools/translate/hu/conditions_part3.tsv','rb').read()
 assert not raw.startswith(b'\xef\xbb\xbf') and b'\r' not in raw

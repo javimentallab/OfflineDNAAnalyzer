@@ -1,5 +1,5 @@
 import json,re,collections
-root='<repo>/'
+root=''
 es=json.load(open(root+'ui/src/i18n/places/es.json',encoding='utf-8'))
 sp=re.compile(r'([(),])')
 pairs=collections.Counter();bad=0

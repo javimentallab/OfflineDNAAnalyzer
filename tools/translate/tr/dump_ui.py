@@ -1,5 +1,5 @@
 import json
-root='<repo>/'
+root=''
 d=json.load(open(root+'ui/src/i18n/locales/en.json',encoding='utf-8'))
 flat=[]
 def walk(o,p=''):

@@ -1,5 +1,5 @@
 import sys
-R='<repo>/'
+R=''
 m={}
 for l in open('fda_names.txt',encoding='utf8'):
     l=l.rstrip('\n')

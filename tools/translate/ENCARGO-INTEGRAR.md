@@ -1,6 +1,6 @@
 # Encargo: conectar los 24 idiomas nuevos en OfflineDNAAnalyzer
 
-Repo `<repo>` (rama `main`, cambios sin commitear de la sesión
+Trabajas en la raíz del repo (rama `main`, cambios sin commitear de la sesión
 principal: selector de idioma, créditos, casilla de permiso; NO deshacerlos). Los textos ya están traducidos en
 ficheros por idioma; falta que el programa los cargue.
 

@@ -1,5 +1,5 @@
 import glob, re, sys
-base = r'<repo>/tools/translate/ko/'
+base = r'tools/translate/ko/'
 keys = open(base+'cond1/keys.txt', encoding='utf-8').read().split('\n')
 if keys[-1] == '': keys.pop()
 vals = {}

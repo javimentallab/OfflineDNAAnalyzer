@@ -1,5 +1,5 @@
 import json, os, glob, re, collections
-root = r'<repo>'
+root = r'.'
 here = os.path.join(root, 'tools', 'translate', 'ko')
 
 # populations

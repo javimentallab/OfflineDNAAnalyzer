@@ -48,7 +48,7 @@ Některé databáze povolují jen nekomerční použití (CADD) nebo zakazují p
 
 ## Jazyky
 
-Rozhraní je v angličtině, španělštině a češtině. Další jazyky se připravují.
+Rozhraní je k dispozici v 26 jazycích. Řídí se jazykem systému a změnit ho lze na první stránce. Některé texty z databází se zobrazují anglicky.
 
 ## Sestavení ze zdrojového kódu
 

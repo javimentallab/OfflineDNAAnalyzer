@@ -1,5 +1,5 @@
 import re
-root='<repo>/'
+root=''
 keys=[l.rstrip('\n') for l in open(root+'tools/translate/de/cond2/keys.txt',encoding='utf-8')]
 rows=[l.rstrip('\n').split('\t') for l in open(root+'crates/dna-health/data/conditions/es.tsv',encoding='utf-8') if not l.startswith('#') and l.strip()][2600:5200]
 assert [r[0] for r in rows]==keys

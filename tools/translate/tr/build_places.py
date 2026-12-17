@@ -1,5 +1,5 @@
 import json,re,glob
-root='<repo>/'
+root=''
 lst=json.load(open('pl/parts.json',encoding='utf-8'))
 m={}
 for f in sorted(glob.glob('pl/p_*.txt')):

@@ -3,7 +3,7 @@ Usage: python -I -X utf8 build_ui.py [--strict]
 """
 import json, re, os, glob, sys, collections
 
-root = r'<repo>'
+root = r'.'
 here = os.path.join(root, r'tools\translate\ko')
 en = json.load(open(root + r'\ui\src\i18n\locales\en.json', encoding='utf-8'), object_pairs_hook=collections.OrderedDict)
 needs = json.load(open(os.path.join(here, 'ui_needs.json'), encoding='utf-8'))

@@ -1,6 +1,6 @@
 import glob, re
-base = r'<repo>/tools/translate/ko/'
-src = r'<repo>/crates/dna-health/data/conditions/es.tsv'
+base = r'tools/translate/ko/'
+src = r'crates/dna-health/data/conditions/es.tsv'
 rows = [l for l in open(src, encoding='utf-8').read().split('\n') if l and not l.startswith('#')]
 rows = rows[5200:]
 keys = [r.split('\t')[0] for r in rows]

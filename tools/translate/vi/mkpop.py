@@ -1,5 +1,5 @@
 import json, os
-base = r'<repo>'
+base = r'.'
 es = json.load(open(base + r'\ui\src\i18n\populations\es.json', encoding='utf8'))
 tr = {}
 for l in open(base + r'\tools\translate\vi\pop.txt', encoding='utf8'):

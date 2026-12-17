@@ -1,5 +1,5 @@
 import re,sys
-root='<repo>/'
+root=''
 rows=[l.rstrip('\n').split('\t') for l in open(root+'crates/dna-health/data/conditions/es.tsv',encoding='utf-8') if not l.startswith('#') and l.strip()][:2600]
 out={}
 for i in range(7):

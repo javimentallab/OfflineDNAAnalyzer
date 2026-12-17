@@ -48,7 +48,7 @@ Algunas bases solo permiten el uso no comercial (CADD) o prohíben vender sus da
 
 ## Idiomas
 
-La interfaz está en inglés y en castellano. Hay más idiomas en preparación.
+La interfaz está en 26 idiomas. Usa el idioma del sistema y se puede cambiar en la primera página. Algunos textos de las bases de datos salen en inglés.
 
 ## Compilar desde el código fuente
 

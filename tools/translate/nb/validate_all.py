@@ -1,5 +1,5 @@
 import json
-R = '<repo>/'
+R = ''
 
 
 def tsv(p):

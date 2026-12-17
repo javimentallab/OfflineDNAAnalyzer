@@ -1,4 +1,4 @@
-p = r'<repo>\README.ko.md'
+p = r'README.ko.md'
 t = open(p, encoding='utf-8', newline='').read()
 bad = 'ui\node_modules\\.bin\tauri.cmd'
 good = 'ui\\node_modules\\.bin\\tauri.cmd'

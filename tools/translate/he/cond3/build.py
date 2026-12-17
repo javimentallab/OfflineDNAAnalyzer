@@ -1,5 +1,5 @@
 import glob, re, sys
-base = r'<repo>'
+base = r'.'
 d = base + r'\tools\translate\he\cond3'
 src = [l for l in open(base + r'\crates\dna-health\data\conditions\es.tsv', encoding='utf-8').read().split('\n') if l and not l.startswith('#')]
 src = src[5200:]

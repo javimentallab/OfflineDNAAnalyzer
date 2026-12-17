@@ -1,4 +1,4 @@
-base='<repo>/'
+base=''
 rows=[l.rstrip('\n') for l in open(base+'crates/dna-health/data/conditions/es.tsv',encoding='utf-8') if l.strip() and not l.startswith('#')]
 rows=rows[5200:]
 print(len(rows))

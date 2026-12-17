@@ -48,7 +48,7 @@ Egyes adatbázisok csak nem kereskedelmi használatot engedélyeznek (CADD), vag
 
 ## Nyelvek
 
-A felület angolul és spanyolul van, további nyelvek készülőben.
+A felület 26 nyelven érhető el. A rendszer nyelvét használja, és az első oldalon módosítható. Az adatbázisok egyes szövegei angolul jelennek meg.
 
 ## Fordítás forráskódból
 

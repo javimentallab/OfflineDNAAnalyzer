@@ -48,7 +48,7 @@ Beberapa basis data hanya mengizinkan penggunaan nonkomersial (CADD) atau melara
 
 ## Bahasa
 
-Antarmuka tersedia dalam bahasa Inggris, Spanyol, dan Indonesia. Bahasa lain sedang disiapkan.
+Antarmuka tersedia dalam 26 bahasa. Antarmuka mengikuti bahasa sistem dan dapat diubah di halaman pertama. Sebagian teks dari basis data ditampilkan dalam bahasa Inggris.
 
 ## Membangun dari kode sumber
 

@@ -1,5 +1,5 @@
 import json
-root='<repo>/'
+root=''
 old=json.load(open('ui/flat.json',encoding='utf-8'))
 d=json.load(open(root+'ui/src/i18n/locales/en.json',encoding='utf-8'))
 new=[]
