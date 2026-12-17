@@ -8,6 +8,7 @@ import { formatNumber, formatPercent } from "@/lib/utils";
 import { useApp } from "@/state";
 import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Dialog, Tip } from "@/components/ui";
 import { OfflineNote } from "@/components/Notice";
+import { LanguageSelect } from "@/components/LanguageSelect";
 import { AnalyseAllCard } from "@/components/AnalyseAll";
 import { KeepAnalysisControl } from "@/components/Vault";
 import { NeedsReference, SeqInfoBlock, SeqProgress } from "@/components/SeqFile";
@@ -108,7 +109,10 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-8">
       <div className="space-y-2">
-        <h1 className="text-2xl font-semibold">{t("home.title")}</h1>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <h1 className="text-2xl font-semibold">{t("home.title")}</h1>
+          <LanguageSelect icon />
+        </div>
         <p className="text-muted-foreground">{t("home.subtitle")}</p>
         <OfflineNote />
       </div>

@@ -65,11 +65,11 @@ function FreqTable({ g, kind }: { g: GeneInfo; kind: "kg" | "gnomad" }) {
     <div className="overflow-x-auto">
       <table className="w-full text-xs">
         <thead>
-          <tr className="text-left text-muted-foreground">
-            <th className="py-1 pr-3 font-normal">{t("health.variant")}</th>
-            <th className="py-1 pr-3 font-normal">{t("health.your_genotype")}</th>
+          <tr className="text-start text-muted-foreground">
+            <th className="py-1 pe-3 font-normal">{t("health.variant")}</th>
+            <th className="py-1 pe-3 font-normal">{t("health.your_genotype")}</th>
             {pops.map((p) => (
-              <th key={p} className="py-1 pr-3 font-normal">
+              <th key={p} className="py-1 pe-3 font-normal">
                 {t(`pop.${p}`)}
               </th>
             ))}
@@ -78,12 +78,12 @@ function FreqTable({ g, kind }: { g: GeneInfo; kind: "kg" | "gnomad" }) {
         <tbody>
           {rows.map((v) => (
             <tr key={`${v.pos}-${v.alternate}-${v.from}`} className="border-t">
-              <td className="py-1 pr-3 font-mono">
+              <td className="py-1 pe-3 font-mono">
                 {variantLabel(v)} <span className="text-muted-foreground">({t(`gene_from.${v.from}`)})</span>
               </td>
-              <td className="py-1 pr-3 font-mono">{v.genotype}</td>
+              <td className="py-1 pe-3 font-mono">{v.genotype}</td>
               {(v[kind] ?? []).map((f, i) => (
-                <td key={i} className="py-1 pr-3">
+                <td key={i} className="py-1 pe-3">
                   {Number.isFinite(f) ? formatPercent(f, lng, 2) : "—"}
                 </td>
               ))}
@@ -124,7 +124,7 @@ export function YourVariants({
   return (
     <div>
       <p className="font-medium">{t("gene.your_variants")}</p>
-      <ul className="list-disc space-y-1 pl-5">
+      <ul className="list-disc space-y-1 ps-5">
         {yours.map(({ v, i, sources }) => (
           <li key={`${v.pos}-${v.alternate}`}>
             <span className="font-mono text-xs">

@@ -1,0 +1,2470 @@
+modern
+1
+Forest-steppe
+2
+Central
+Eastern
+Nor South
+Kachugskiy
+Kirovsky
+Kostolac
+Northeastern
+Northern
+Predgorny
+Punilla
+San Javier
+Antofagasta de la Sierra
+Bokhanskiy
+Braničevo
+County
+Dnieperpetrovsk
+Ischilín
+Litoměřice
+Ongudaysky
+Remontnensky
+Southeast
+Sremska Mitrovica
+Bårse
+Enbekshikazakh
+Krasnoyarsky
+Mustang
+Mönkhkhairkhan
+Olkhonskiy
+Prague-5
+Seulo
+Southern
+Subcarpathian
+Wallonne Gewest
+3
+4
+Akhuryan
+Aqtoğay
+Askizsky
+Berettyóújfalu
+Bor
+Cegléd
+Cochinoca
+Delgerkhaan
+Habahe
+Jõelähtme
+Kalocsa
+Kinel
+Kurgan
+Laramate
+Lucanas
+Mae Hong Son
+Myasnikovsky
+Neftegorsky
+North Tierra del Fuego
+Nova Zagora
+Otyrar
+Püspökladány
+Río Primero
+San Fernando
+Santa María
+Vasylivka
+Xinyuan
+Yatağan
+10
+11
+Baise
+Banda
+Belén
+Bohodukhiv
+Brześć Kujawski
+Calamuchita
+Caroline
+Centro
+Dahua Yao
+Derecske
+Dnieper
+Elo
+Hajdúszoboszló
+Horodło
+Ingavi
+Ipatovsky
+Kunszentmiklós
+Kyffhäuserkreis
+Landkreis Harz
+Maykopsky
+Mór
+Nogent-sur-Seine
+Odžaci
+Oktyabrsky
+Pingguo
+Shet
+Smørum
+Tekesi
+Thornholme
+Volzhsky
+Yashkulsky
+Zhigalovskiy
+5
+6
+7
+9
+Altanbulag
+Ambato
+Arroyito
+Balatonkeresztúr
+Battsengel
+Bayinguoleng
+Baymaksky
+Beimbet Mylin
+Bogradsky
+Boljetin
+Bratislava I
+Buerjin
+Central Minas Gerais
+Chogray Water
+Chüy
+Crooked
+Dabas
+Dariganga
+Drechterland
+Fleskum
+Füzesabony
+Gavrilovo-Posadsky
+Glina
+Gyomaendrőd
+Hajdúböszörmény
+IKh-Uul
+Iki-Burulsky
+Kabardino-Balkarian
+Kata
+Katonkaragay
+Ken-Su
+Ketchenerovsky
+Khotont
+Khutag-Öndor
+Khvalynsk
+Kilwa
+Końskie
+Krasnogvardeysky
+Krasnoshchyokovsky
+La Clape
+Laguardia
+Lahaul & Spiti
+Lieurary
+Lihu Yaozu
+Lääne-Viru
+Lüganuse
+Marcali
+Martök
+Mezőkövesd
+Muuksi
+Nandan
+Northern Black Sea
+Northern Great
+Northwestern
+Pervomaysky
+Region
+Rio Ilave
+Sakhtysh
+San Alberto
+Sergiyevsky
+Sherabod
+South Santa Catarina
+Southeast Turkey
+Spassky
+Suzdalsky
+Svilengrad
+Talin
+Temwen
+Tulumba
+Törökszentmiklós
+Ulaankhus
+Ust-Abakansky
+Utyovka
+West
+Western
+Yaroslavsky
+Yizre'el
+southern Kenya
+Ölziit
+Żórawina
+12
+8
+97
+Aginsky
+Agisnkoe
+Akko
+Aksaysky
+Alagirsky
+Alai
+Alexeyevsky
+Alghero
+Alsted
+Altagracia
+Andalgalá
+Apanasenkovsky
+Aqsu
+Ardu
+Aszód
+Auliekol
+Baksan
+Baksanyonok
+Balmazújváros
+Bartym
+Batn El Hajar
+Bayanaul
+Bayanovo
+Bañados de Añatuya
+Bicske
+Bladen
+Blaydon
+Bogolubovka
+Bolsherechensky
+Borovyanka
+Boyanovo
+Boysun
+Broskov
+Brusyany
+Buqar Jıraw
+Burgenlandkreis
+Busko
+Bustanayevo
+Bykovo
+Bóly
+Cabras
+Campana
+Caraș-Severin
+Carbonia
+Castelvetrano
+Cedynia
+Central Rift
+Chemalsky
+Chiatura
+Chortkiv
+Chukchi
+Chukotsky
+Churapchinsky
+Chłopice
+Cimișlia
+Colón
+Corlăteni
+Cotahuasi
+Covesea
+Csorna
+DE
+Dalmatovsky
+Dalnegorsk
+Dashintshilen
+Dinggong
+Dingolfing-Landau
+Donets
+Dubrovsky
+Dugopolje
+Dunaújváros
+Duroi
+Egiin-gol
+Elhovo
+Epi
+Erdenemandal
+Erdenetsogt
+Erfurt
+Farkhor
+Firsovo
+Flatanger M
+Fofonovo
+Gavar
+Giggleswick Scar
+Glăvănești
+Gnezdovo
+Goluzinovo
+Gorna Oryahovitsa
+Gornovo
+Grachevka
+Grodzisk
+Gulyukovo
+Gurvan tes
+Gurvanzagal
+Han
+Harlyn
+Heraklion
+Herxheim
+Hornum
+Huaqiao
+Huatu
+Hvalba
+IKh-Tamir
+Ilishevsky
+Ilyinsky
+Ipkul'
+Ishimsky
+Izmeri
+Jalilabad
+Jászapáti
+Kachug
+Kamenka
+Kapan
+Karakulinsky
+Karanayevo
+Karavaikha
+Kargopolsky
+Katanov
+Kazimierza
+Kazimierza Wielka
+Kerbulaq
+Kerstovo
+Ketovsky
+Khairkhan
+Khanevo
+Khaybullinsky
+Khvalynsky
+Khölonbuir
+Kingiseppsky
+Kipchakovo
+Kirillovsky
+Kistelek
+Kladovo
+Klepp
+Knjaževac
+Koksijde
+Kolomak
+Koror
+Krasnoarmeysky
+Krasnochikoysky
+Krasnogorsky
+Krasnoturansky
+Kudachurt
+Kurevere
+Kurmanayevsky
+Kyshtovsky
+Kytmanovo
+La Font de la Figuera
+La Para
+Labazy
+Laguna
+Lajia
+Land
+Landau an der Isar
+Lauricocha
+Lebyazhinka
+Left bank of Ingul
+Lejre
+Lincoln
+Long
+Longniddry
+Lopatino
+Luik
+Luopu
+Lyaskovets
+Lün
+Magellan
+Malokarachayevsky
+Man
+Mankhan
+Mansfeld-Südharz
+Marina
+Marull
+Maya
+Mayaky
+Medijana
+Medvyn
+Megino-Kangalassky
+Menzelinsky
+Mezőcsát
+Mezőkovácsháza
+Mezőtúr
+Michalovce
+Milicz
+Miloslavka
+Minino
+Minusinsky
+Miracatu
+Mitre Peninusula
+Mlambalasi
+Mokrin
+Morotai
+Mtwapa
+Mullovka
+Mäletjärve
+Mönkhkhaan
+Mörön
+Múlaþing
+Nadezhdinka
+Nalchik
+Namsos M
+Naqadeh
+Narok
+Necropoli Salaria
+Niemcza
+Nikolo-Perevoz
+Nizhne-Khozyatovo
+Nizhnetavdinsky
+Nišava
+Nomgon
+North part of
+Northwest
+Norton
+Norwich
+Norður-Múlasýsla
+Norðurþing
+Novinki
+Novoalexandrovsky
+Novosergiyevsky
+Novosyolki
+Nuštar
+Obukhiv
+Ocnița
+Omedokel
+Omišalj
+Orak
+Orlandet M
+Ossi
+Ostojicevo
+Palpa
+Pampacolca
+Perdasdefogu
+Pervomayskoye
+Petro-Mykhailivka
+Podlokanj
+Pokrov
+Popovo
+Potrero de Garay
+Pravoberezhny
+Priargunsky
+Priego de Córdoba
+Primero de Mayo
+Promyshlennovsky
+Provence-Alpes-Cote d'Azur
+Pruszcz Gdański
+Punta Rucia
+Purtse
+Qarğaly
+Qinghe
+Radymno
+Raion Chiatura
+Rashaant
+Rasputino
+Ravna
+Rebun
+Rio Doce
+Rostovka
+Rovantsi
+S'yezzheye
+Saint-Martin-la-Garenne
+Saint-Pierre Quiberon
+Sainte Croix en Plaine
+Salavina
+Salkhit
+San Miguel
+San Sebastián
+Santok
+Sargatsky
+Scorton
+Sergiyevo-Posadsky
+Serinyà
+Shamakhi
+Sharypovsky
+Shebekinsky
+Sheksnovo
+Shmakovo
+Shyshaky
+Sidon
+Sireniki
+Smyadovo
+Soloneshensky
+Songo Mnara
+Sosnovy
+South Cadbury
+South Sao Paulo
+SouthSardinia
+Southeast Sao Paulo
+Southeastern
+Spiridonovka
+Srednekolymsky
+St  Gallen
+St Helena
+Stambolovo
+Starokirgizovo
+Stavropolsky
+Stereas Elladas
+Stockton-on-Tees
+Sukhoy-Log
+Sveitarfélagið Skagafjörðu
+Szeghalom
+Szigetszentmiklós
+Sárospatak
+Tafea
+Talgar
+Tankeevka
+Taraclia
+Tarasovo
+Tarquinia
+Teykovsky
+Timofeyevka
+Tiszavasvári
+Tiszaújváros
+Tocopilla
+Tsatsa
+Tsengel
+Tumanyan
+Tüvshinshiree
+Ucheliungs
+Uchtepe
+Ulaangom
+Ulica Polačišća
+Ulva
+Urziceni
+Ust'-Isha
+Ust-Ilimsky
+Ust-Ishimsky
+Vaabina
+Vaarst
+Varbitsa
+Varni
+Vasylivska
+Velika
+Velsen
+Verkhny-Askiz
+Vershinino
+Vesturbyggð
+Veydelevsky
+Vikulovo
+Viru-Nigula
+Vlaams Gewest
+Wanggou
+Westray
+Wick
+Xiaowu
+Yazykovo
+Yeröo
+Yushu
+Zapleskino
+Zhigalovo
+Zolsky
+Zonalny
+southwest Heilongjiang
+Åmot
+Üyench
+Čoka
+Łubowo
+Șoldănești
+-
+- or 263
+02
+10 km northeast of Ben Slimane
+13
+14
+14 km north-east of Kimpangu and some 8 km from the Angolan border
+16
+20
+24
+25
+262
+30 km southwest Rabat
+4 km southeast of Balykchi
+40A
+40km northwest of Nqoma
+50km west of the Okavango Delta
+7-lh
+700km crow-fly km southeast of Nqoma
+95km southwest of Kinshasa and 10km northwest of Kisantu
+95m from Andeilu
+A7271
+ALA-565
+ARC05
+Aasukalda
+Abasár
+Abington
+Abinsky
+Abzelilovsky
+Acilia
+Ackerhof
+Aeropuerto Puerto Plata
+African Americans
+Agde
+Agris
+Agryzsky
+Aguirre
+Ahai
+Ainan
+Aix-en-Provence
+Aiyrtau
+Aksay
+Al Qamisil
+Al-Hasakah
+Alag-Erdene sum
+Alba
+Alberdi
+Alcalá de Xivert
+Alcalá del Río
+Alcoi
+Alcover
+Aldansky
+Aleksandrovsk
+Aleksandrów
+Alentejo
+Alexandrovsk
+Alhama de Granada
+Alitub
+Almería
+Almuñécar
+Alta Gracia
+Altkirch
+Alugod
+Alğa
+Amboy
+Amginsky
+Amlash
+Amtya Usta
+Amur
+Anadyrsky
+Anapa
+Andahuaylas
+Andaman and Nicobar
+Anenii Noi
+Angara
+Angeren
+Angers
+Angoulême
+Anina
+Annecy
+Anosovo
+Antacolpa
+Antofagasta
+Antsla
+Antwerpen
+Apsheronsky
+Apurímac
+Araks
+Aralar
+Ararat
+Ardino
+Arenas del Rey
+Areni
+Ares del Maestre
+Argyll
+Armavir
+Arran
+Artik
+Arzaan
+Arzgirsky
+Asgat
+Ashnavieh
+Ashotsk
+Askizskiy
+Aspe
+Asperup sogn sb nr 56
+Astana
+Athi-Kapiti Plains
+Atholville
+Atlantic shore
+Attermire Scar
+Attichy-Bitry
+Atyrau
+Aurgazinsky
+Aurich
+Aurès
+Auvergne-Rhône-Alpes
+Auxerre
+Avebury
+Avinyonet del Penedés
+Ayagöz
+Ayayema
+Babati
+Babeldaob
+Babol
+Babozai tahsil
+Babraham Research Campus
+Baciu
+Bacău
+Badakhshan
+Baden
+Bafang
+Baia de Fier
+Baida
+Baja
+Bajč
+Balaganskiy
+Balassagyarmat
+Balatonalmádi
+Balkan
+Ballinacarrow
+BanLaShan
+Barcelonnette
+Barinovka
+Barrasford
+Barsovo
+Baruunbüren
+Basel-Landschaft
+Batman
+Batshireet
+Baugebiet-110
+Bayan Khairkhan
+Bayan-Adraga
+Bayan-Ovoo
+Bayandayevskiy
+Bayankhairkhan
+Bayannuur
+Bayantes
+Bayingolin
+Bač
+Beanfield
+Beasain
+Beaurieux
+Behshahr
+Beigan
+Belaya River Mouth of the
+Belgrano
+Beli Manastir
+Belluna
+Belogorsk
+Belozersky
+Bely Ugol'
+Bengalis
+Beni Hasan
+Beni Suef
+Benkovac
+Bensinst
+Berezhnovka
+Berezivka
+Bergheim
+Berici
+Berkaber
+Beroun
+Besançon
+Beskaragay
+Bessan
+Betxí
+Beysky
+Bezenchuksky
+Bezhetsky
+Bezirk Mödling
+Beška
+Białopole
+Big Delta
+Bila Tserkva
+Bilche-Zolote
+Bilina
+Bill Johnson's
+Bilshivtsi
+Bilyaivs'kyi
+Bindal M
+Binder
+Birsk
+Birsky
+Bishop's Cleeve
+Bishops Mill
+Bishopstone
+Bislev
+Bitou
+Bjeliš
+Black Isle
+Blue Hole burial
+Boca Chica
+Bocairent
+Bodrum
+Bogatovsky
+Bogdanovo
+Bogense sb 21
+Boguchansky
+Bohuslän
+Bolsheglushitsky
+Bolshie Tigany
+Bolshnevo
+Bolshoy Tolgoyok
+Bolshoy-Mys
+Bolshoye Davydovskoye
+Bolshoye Ozero
+Bolyarovo
+Bolzano
+Bonnanaro
+Bostondeh
+Botoșani
+Bourton-on-the-water
+Boyarka
+Bozroodpey Tepe
+Brahmins
+Branicevo
+Brassington
+Bratislava IV
+Brechnockshire
+Bredinsky
+Bremen
+Brescia
+Briceni
+Brignoles
+Brunn am Gebirge
+Bréviandes
+Buchach
+Buchères
+Buckland Dinham
+Budakeszi
+Buinsky
+Buje
+Bunyoro sub-
+Burabay
+Burayevsky
+Burqin
+Burrington Combe
+Burtnieki
+Burton
+Burzyansky
+Busan
+Busia
+Buskerud
+Busko-Zdrój
+Bykovsky
+Bytca
+Byzovsky
+Bácsalmás
+Båg
+Båg Herred
+Béjaïa
+Békéscsaba
+Büregkhangai
+Bürentogtokh
+Băile Herculane
+Březno u Loun
+C-0004
+C-0021
+Cabanes
+Cabo Rojo
+Cachuma
+Caen
+Cahul
+Cahul Distict
+Cajati
+Calais
+Caldey
+Caltanissetta
+Calvados
+Camenca
+Campo Marzio
+Capilla del Carmen
+Capital
+Caravaca De La Cruz
+Cardiff
+Carnaúba dos Dantas
+Cascais
+Casimcea
+Castellví de la Marca
+Castelnaudary
+Castile and León
+Cauto River
+Cañada Verde Dunes
+Cañada de Álvarez
+Cederberg
+Central Aichi
+Central Albania
+Central Bohemia
+Central Greece
+Central Sava
+Central Sulawesi
+Central part of
+Cercle d'Aklim
+Cerro Aconcagua
+Chabuchaer
+Chacabuco
+Chagangole
+Chahardangeh
+Chambarak
+Champigny
+Chandman Uul
+Changji
+Changshan
+Chanovsky
+Chaoyang
+Chapelfield Shopping Center
+Charente
+Charente-Maritime
+Chatham Sound
+Chaumes-en-Retz
+Chebarkulsky
+Chechnya
+Chekalino
+Chelelemuk Hills south of Mount Elgon
+Chelno-Vershinskiy
+Cheltenham
+Chemal'sky
+Cherbourg-en-Cotentin
+Cherchen
+Cherek
+Chernigiv
+Chernivtsi
+Chernoozerye
+Chernyshevsky
+Chełm
+Chiba-shi
+Chichester
+Chiclana de la Frontera
+Chihuahua
+Chilpek
+Chios
+Chippenham
+Chipping Norton
+Chishminsky
+Chita
+Chitral
+Chmielnik
+Chongoni Forest Reserve
+Chongzuo
+Chouf
+Choya
+Christianshøj
+Christon
+Chygyryn
+Châlons-en-Champagne
+Château-Thierry
+Cigánd
+Ciry Salsogne
+Cisek
+Ciutadella
+Civitavecchia
+Civljane
+Clapdale
+Clarence
+Clermont
+Cloppenburg
+Clwyd
+Coast Provincei
+Coast of Madang
+Cockerham
+Coldean Lane
+Coll
+Collepardo
+Compiègne
+Condado de Treviño
+Conwy
+Cootehill
+Corconne
+Coronel Dorrego
+Costa Paraná Medio
+Courçon
+Crasnoe
+Cruz del Eje
+Cuevas del Almazora
+Cumbria
+Cumledge
+Cura Brochero
+Cyclodrome
+Czarnków–Trzcianka
+Cârlomănești
+Cërrik
+Căușeni
+Dai
+Dalvíkurbyggð
+Damghan
+Danilovsky
+Dargeçit
+Darkhan-Uul
+Debyossky
+Dedza
+Delen Tolgoi
+Delta del Paraná
+Dengfeng
+Derbentsky
+Desfina
+Devoll area
+Diamante
+Dillingen a d  Donau
+Diros
+Djursland
+Dneboh
+Dnipro Rapids
+Dnipropetrovsk
+Dnistrovskyi
+Dobrovsky
+Domaniów
+Don River
+Dondușeni
+Dongcheng
+Dongola Reach
+Donja Voća
+Donore
+Donori
+Dordogne
+Dos Aguas
+Doune
+Dpto Santa María
+Drobeta-Turnu Severin
+Duhok
+Dulan
+Dunakeszi
+Dunbar
+Dundgovi
+Dunfermline
+Durrës
+Dutch Caribbean
+Duut
+Dvorac
+Dzhangar
+Działoszyce
+Dzierżoniów
+Döbritz
+Düren
+East Attica
+East Espírito Santo
+East Frisian
+East New Britain
+Eastern Georgia
+Eastern Jutland
+Eastern Taiwan
+Edineț
+Egadi
+Eger
+Ehime
+Eisleben
+Ekaterinovka
+Eksta
+El Hierra
+Elanda
+Elati
+Elbasan
+Elbow Cay
+Elekmonar
+Elva
+Elvillar
+Emin
+Encs
+Epano Koufonisi
+Ephesos
+Epirus-Western Macedonia
+Erbil
+Erdenetsagaan
+Erding
+Ergeninskiy
+Erstein
+Escalles
+Essonne
+Esztergom
+Eurogeul
+Evdyk
+Eyasi
+Ezkio-Itsaso
+Fairford
+Falu
+Favignana
+Federation of Bosnia and Herzegovina
+Felsődobsza
+Ferghana
+Fife
+Flintshire
+Flores
+Florești
+Foggia
+Folkebibliotekstomten
+Folkestone
+Font-rubí
+Fontanka
+Fontenay-le-Comte
+Fonyód
+Forcalquier
+Formentera
+Formosa
+Fort-Liberté
+Free
+Fukien
+Fukuoka
+Fukushima
+Funabashi
+Gaillhan
+Galatas
+Gamo Highlands
+Gandia
+Gaocheng
+Garapan
+Garden Route District
+Gata
+Gavrilov-Yamsky
+Gaziantep
+Gelendzhik
+Genaba family
+General Obligado
+General San Martín
+General Taboada
+George Local
+Gerlev Sogn
+Gesves
+Gilan
+Giurgiu
+Gniewkowo
+GoJi3
+Golestan
+Goleta
+Golubaya Krinitsa
+Gordinești
+Gorgan
+Gorj
+Gorkovsky
+Gornești
+Gornji Kosinj
+Gorno-Altaisk
+Gorodovikovsky
+Gorokhovets
+Gorokhovetsky
+Gorzów Wielkopolski
+Gospić
+Gosposvetska Road
+Gostagayevskaya
+Gostimë
+Gothem
+Gower
+Gozo
+GqJc13
+GrJj25
+Gradac
+Gran
+Granma
+Grasse
+Grassington
+Great Abaco
+Great Barrier Reef Marine Park
+Great Brak
+Green
+Grigoriopol
+Grivița
+Gualeguay
+Guiyang
+GvJm 202
+Gyula
+Gyulagarak
+Gyumri
+Gyál
+Győr
+Gárdony
+Gävleborgs län
+Gümüşlük
+Günzburg
+Güçlükonak
+Gąsawa
+H
+HT 156
+Hagen-Kreisfreie Stadt
+Haguenau
+Hajdučka
+Hajdú-Bihar Couny
+Haljala
+Hampnett
+Hamun
+Hanben
+Hardinxveld-Giessendam
+Harku
+Harris
+Hasawiyah Fawgani
+Hatchet
+Hatvan
+Haute-Marne
+Haute-Savoie
+Hautes-Alpes
+Hay-on-Wye
+Heerenlogement
+Hellum
+Henegouwen
+Henne
+Herm
+Hexigten
+Highland
+Highlands
+Higüey
+Hillerslev
+Hinkley Point
+Hinova
+Hitra
+Hlavné námestie 7
+Hobardzi
+Holbæk
+Holger_Friis_kaelder
+Homa Bay
+Horqin
+Hotan
+Hrtkovci
+Huade
+Huaiyang
+Huancaraylla
+Huaraz
+Huccorgne
+Hudiksvall
+Hutton
+Huzhu
+Huánuco
+Huéscar
+Hvar
+HwJf02
+Hörgársveit
+Húnavatnshreppur
+II
+III kerület
+Ialoveni
+Ibrány
+Idanha-a-Nova
+Idanha-a-Velha
+Idlib
+Idzhil
+Ierapetra
+Ijevan
+Iki-Burul'sky
+Ilansky
+Ilava
+Ileksky
+Illi
+Ilmandu
+Ilısu
+Imerka
+Indian Cabin Ridge
+Indian Himalayan
+Ingleborough
+Ingleby Barwick
+Ingleton
+Ingushetia
+Innen Stadt
+Innerwick
+Inđija
+Ipeiroy
+Iqlim el-Kharrub
+Iraqi Kurdistan
+Iringa
+Iroco
+Isfahan
+Ishikawa
+Islas del Ibicuy
+Istres
+Ituri rainforest
+Ivanivskyi
+Izbica
+Izmail
+JLU15
+Jabara
+Jagodnjak
+Jaguaruna
+Jakovo
+Jambyl
+James
+Jarczów
+Jargaltkhaan
+Jebal Gharghez
+Jeju
+Jeminay
+Jezreel
+Jiazuo
+Jimunai
+Jiménez
+Jinan
+Jinchengjiang
+Jirzankal
+Joinville
+Josipdol
+Journet
+Juan Felipe Ibarra
+Jánoshalma
+Jász-Nagykun-Szolnok Coiunty
+Jászberény
+Jõgeva
+Jędrzejów
+Kabansky
+Kabelimetsa
+Kachugkiy
+Kadogdo
+Kakheti
+Kalarsky
+Kalininsky
+Kalundborg
+Kalvarija
+Kambja
+Kamensky
+Kamianka-Dniepervska
+Kamieniec
+Kamiukena
+Kanazawa
+Kangavar
+Kanobaba'a 1
+Kansk
+Kanzafarovo
+Kaposvár
+Kapuvár
+Karachay-Cherkessia
+Karaidelsky
+Karatu
+Kardzhali
+Kargil
+Karsunsky
+Kartalinsky
+Kartaly
+Kashgar
+Kashi
+Kastre
+Katari
+Katav-Ivanovsky
+Katonkaragai
+Kayoa
+Keles
+Kelmentsi
+Kenai
+Kennewick
+Keriya
+Kezhemskiy
+Kezhemsky
+Khalilovo
+Khan-Uul
+Khankh
+Khanty-Mansiysk Autonomous Okrug – Ugra
+Khar Sairiin Am
+Kharkhorin
+Khasansky
+Khashaat
+Kherlen
+Khongor
+Khotan
+Khujirt
+Khyargas
+Kiasar
+Kikinda
+Kilis
+Kinel-Cherkassky
+Kirovohrad
+Kiskunfélegyháza
+Kiskunhalas
+Kiskőrös
+Kissonerga
+Kisumu
+Kitikmeot
+Kiyasovsky
+Kizilsky
+Klady
+Klakar
+Klimontów
+Kobierzyce
+Koblenz
+Kochubeyevsky
+Kokcha
+Kokuletovica
+Kolonjë
+Komarów-Osada
+Kondoa
+Koněprusy
+Konin
+Konstantinovsky
+Koondrook-Perricoota
+Kopanong
+Kose
+Koszyce
+Kotayk
+Kotor
+Kouga
+Koçtepe köyü
+Kościan
+Košice
+Krasnosamarskoe
+Krasnystaw
+Kremenets
+Krems an der Donau
+Krivyanskaya
+Kruszwica
+Kruševlje
+Krško
+Kugarchinsky
+Kugran Liubasha
+Kukorica-dűlő
+Kulm
+Kunashaksky
+Kunda
+Kunhegyes
+Kupianskyi
+Kurashiki
+Kurdistan Regional Government
+Kureha
+Kurmanaevka
+Kusini
+Kuyurgazinsky
+Kuyus
+Kvemo Kartli
+KwaDukuza
+Kyakhtinsky
+Kyjinka
+Kyryk-Oba
+Kytmanovsky
+Kållandet
+Kålsängen
+Kópavogsbær
+Köln
+Kürşim
+Kėdainių rajono savivaldybė
+Kędzierzyn-Koźle
+L'Aquila
+La Capital
+La Franca
+La Isabela
+La Rigola
+La Rochelle
+La Unión
+La Zubia
+Laasme
+Ladakh
+Lagg
+Lagoa Santa
+Lakonia
+Lalli
+Lamu
+Langres
+Lanzarote
+Lapaha
+Lara
+Las
+Las Llagas No 1
+Latina
+Latino
+Laufen
+Laure
+Laño
+Le Lauzet-Ubaye
+Le Vigan
+Lea Lea
+Lebyazhye
+Lechena
+Lechlade on Thames
+Lecrín
+Leka
+Leova
+Les Bossats
+Les Fontinettes
+Levashinsky
+Liban-Sud
+Liddle
+Lienchiang
+Liming
+Liming Township
+Lindbak
+Lines
+Lingbao
+Liskinsky
+Little Ormes Head
+Liège
+Llanes
+Llanferres
+Llantwit Major
+Lleida
+Lobería
+Lokomotiv
+Lokroi
+Long Bredy
+Longbridge Deverill
+Longzhou
+Loona
+Lop Ness
+Lori Berd
+Los Andes
+Lotissement Riyad Al Istiyaf
+Lourinhã
+Lovech
+Lovozersky
+Lower Carniola
+Lower Danube
+Lower Desna
+Lubusz
+Luhansk
+Luohe
+Lurestan
+Luristan
+Lurøy
+Luts'kyi
+Luzern
+Luzhki
+Lätkalu
+Lääneranna
+Løve
+Lüneburg
+Lądek
+Lębork
+M3-12
+Macomer
+Magallanes
+Magas
+Magong
+Magtymguly
+Maine-et-Loire
+Maksimovka
+Malacky
+Malagueño
+Malaia
+Malampa
+Malataverne
+Malaya Ryazan'
+Mali Bukovec
+Malines
+Maliq
+Mallorca
+Malmal
+Maloderbetovsky
+Maludong
+Malësi e Madhe
+Manacor
+Manang
+Manche
+Mangystau
+Mani
+Mankivka
+Manyara
+Mar Chiquita
+Mara
+Marathonas
+Mardin
+Marija Gorica
+Marijampole
+Marlens
+Maros
+Marsabit
+Martuni
+Mary
+Masis
+Matije Gupca 15
+Matozinhos
+Mau Escarpment
+Mayemer
+Małogoszcz
+Mechelen
+Mechetlinsky
+Mecklenburgische Seenplatte
+Medeu
+Medvezhyegorsky
+Meghri
+Melby Sb 19
+Melekessky
+Melitopol
+Mellergaard
+Mellya-Tamak
+Mendeleevsky
+Mendip
+Menorca
+Menzelinsk
+Mergasur
+Merichleri
+Merki
+Merrilees Close
+Mescalitan
+Messina
+Metula
+Meurthe-et-Moselle
+Mezam
+Michałowice
+Middle Egypt
+Middle Sepik River
+Middle Wallop
+Miechów
+Mikiw
+Milkovsky
+Millin
+Milna
+Min
+Minas
+Minhe
+Minhou
+Minya Governorate
+Mirăslău
+Miyako
+Mliiv
+Moa Mussur
+Moclín
+Modave
+Mogilno
+Mogod
+Mohács
+Mokrye Kurnali
+Molsheim
+Monachil
+Mondelange
+Mondújar
+Mont-ral
+Montefrío
+Montmorillon
+Montreuil
+Moore's
+Moray
+Mordovia
+Morowali
+Morschwiller le Bas
+Mortlake
+Mosina
+Mossel
+Mostovsky
+Mountainous Shirvan Economic
+Moutier
+Mozhaysky
+Mozia
+Mulgrave
+Muradym
+Murcia
+Mureș
+Muromtsevsky
+Murowana Goślina
+Muslyumovsky
+Muzrabot
+Muć
+Muğaljar
+Mykolaivskyi
+Myrhorod
+Myrnenska
+Mzimba
+Mön
+Möst
+Møn
+München-Kreisfreie Stadt
+Măgura
+NW
+Nagykőrös
+Nahavand
+Nasca
+Nauyrzym
+Navès
+Needingworth
+Neftekumskiy
+Negoi
+Nepluyevka
+Nesna M
+Nether Wallop
+Netheravon
+Neuburg-Schrobenhausen
+New Aquitaine
+Ngaraard
+Nice
+Niederergheim
+Nienburg
+Nijmegen
+Nikolaevka
+Nikolayevsky
+Nikšić
+Nilka
+Ninh Binh
+Nizhnaya-Orlyanka
+Nizhnekolymsky
+Nizhny Tagil
+Nonga
+Noordhinder trenches
+Nor Hachn
+Norfolk
+Norovlin
+North
+North Ablington
+North Berwick
+North Devon
+North Ferriby
+North Perrott
+North Santa Catarina
+North Teso
+North Wales
+North of Tierra del Fuego
+Northampton
+Northeast Huapan
+Northeast Quang Ninh
+Northern Albania
+Northern Bolikhamsay
+Northern Cagayan
+Northern China
+Northern Disctrict
+Northern Iberia
+Northern Mae Hong Son
+Northern Mariana
+Northern Thanh Hoa
+Northwest Aceh
+Northwest Lai Châu
+Northwest Xinjiang
+Northwest of Egerág
+Northwestern Cuba
+Novo Naselje
+Novo Selo
+Novoaltaysk
+Novohryhorivka
+Novolybayevo
+Novotroitsk
+Novotroitskoye
+Novy Kachug
+Nowa Wieś Lęborska
+Noyon
+Nunnnan
+Nura I
+Nyandarua
+Nyanza
+Nyika
+Nymburk
+När
+Nõo
+Oberaargau
+Oborniki
+Odense Amt
+Ods
+Odsherred
+Oeste e Vale do Tejo
+Ohrid
+Oiyl
+Okavango River Panhandle
+Okunev
+Okunevo
+Oleksandriia
+Olhava
+Oliviershoek
+Olomouc
+Olonki
+Olt
+Oltenia
+Olyokminsky
+Omsky
+Ongamira
+Ongon
+Onufriivka
+Orce
+Ordynskoe
+Ordynsky
+Oriental
+Orikum
+Oronsay
+Orosháza
+Orzysz
+Osakarov
+Osh
+Osięciny
+Otok Cres
+Otrar
+Otrarskiy
+Oue sogn
+Oued Beth
+Oxford
+Oğuzeli
+Pacanów
+Pacs del Penedès
+Padstow
+Paington
+Pains
+Paks
+Pallasca
+Palmas
+Pambak
+Pampas
+Panevezys
+Panevėžio
+Panevėžio rajono savivaldybė
+Panitskaya
+Pannonia
+Pantar Timur
+Pantikapaion
+Paphos
+Paracas Penisula
+Paris
+Paros
+Partanna
+Partizansky
+Pará
+Pasičine
+Pate
+Paterna
+Patras
+Pawłosiów
+Pedernales
+Pemba
+Pembrokeshire
+Penghu
+Pereyaslavl-Zalesskiy
+Perm
+Perušić
+Petah Tiqwa
+Petras
+Petropavlovka
+Petrovirivka
+Petukhovskoye
+Peñacerrada-Urizaharra
+Pfaffenhofen an der Ilm
+Phaeton
+Phlious
+Phokis
+Phthiotis
+Pica 8
+Pica-Matilla oasis
+Pickering
+Pietrowice Wielkie
+Pinar Del Rio
+Pingan
+Pingdingshan
+Pisa
+Pisz
+Piy-Khemsky
+Piñar
+Planes
+Playa Nueva Romana
+Plitvine
+Ploiești
+Poanse
+Pobiedziska
+Podgoria
+Podilsk
+Podunavlje
+Pointe de Chateaux
+Pokrovka
+Pol-e Dokhtar
+Polohy
+Polski Tyrambesh
+Poltakov
+Pons Saravi
+Pont-sur-Seine
+Pontarlier
+Pontós
+Poprad
+Porcupine
+Pordenone
+Port Eynon
+Porto Conte
+Porto Torres
+Potapovka
+Potroshilovo
+Potterne
+Potworów
+Prague Distric
+Prague-6
+Prague-8
+Presjeka
+Prešov
+Prigorodny
+Prince of Wales
+Priyutnensky
+Proletár trail
+Province South-Holland
+Przecław
+Przysucha
+Pucuncho
+Pugachyovsky
+Puglia
+Punta Ostiones
+Pylos
+Pärnu
+Pärsama
+Pécs
+Pétervására
+Põltsamaa
+Qabodiyon
+Qahar Youyi Qianqi
+Qapqal
+Qaragoll
+Qarasay
+Qarqan
+Qiemo
+Qiemo Count
+Qitai
+Qobda
+Quiberon
+Quíbor
+R
+Radley
+Radziejów
+Ragusa
+Rajivka
+Ramales de la Victoria
+Ramón Lista
+Ramón Santana
+Randers
+Rangárþing eystra
+Rangárþing ytra
+Rauch
+Rebala
+Recanati
+Red Field
+Redruth
+Reims
+Reni
+Reshui
+Resistencia
+Restigouche
+Rhein-Lahn-Kreis
+Rheinhessen-Pfalz
+Rhone-Alpes
+Ribadedeva
+Ribblesdale
+Rio Grande Norte
+Rivadavia
+River Thames
+Rixheim
+Robles
+Rocha
+Roda de Ter
+Rodinkovka vilage
+Rogland
+Roosisaare
+Rosario de Lerma
+Rosheim
+Roskilde
+Rossoshansky
+Rostovsky
+Rotterdam
+Rousay
+Rovinj
+Rozhdestveno
+Rumphi
+Ruperts
+Rushen
+Ruzsky
+Rybnitsa
+Ryukyu
+Ráckeve
+Río Salado
+Río Segundo
+Røstofte
+S
+Sa Jose de los Molinos
+Saale-Orla-Kreis
+Saarland
+Sabadell
+Sadki
+Saida
+Saikhan-Ovoo
+Saint Antoni de Portmany
+Saint Idesbald
+Saint-Maximin-La-Sainte-Baume
+Saipan
+Salaparuta
+Salaspils
+Saldanha
+Salonnes
+Salzmünde
+Sampula
+San Cayetano
+San Francisco
+San Pantaleo
+San Vito Lo Capo
+Sandoy
+Sandur
+Sankt Gallen
+Sankt Pölten
+Sant
+Sant'Elia Cape
+Santa
+Santa Cruz de Tenerife
+Santo Domingo
+Santoña
+Sarah Baartman
+Saraorci
+Sarapulsky
+Saratovo
+Sari
+Sarlat-la-Canéda
+Sarma
+Sarpinsky
+Sarqan
+Sarrià de Ter
+Satu Mare
+Saverne
+Savran
+Sayram
+Schinokapsala
+Schipluiden
+Schweinfurt-Landkreis
+Schwindratzheim
+Scillato
+Scottish Borders
+See-Gaster
+Seeland
+Segorbe
+Seine-et-Marne
+Selo
+Semirom
+Senec
+Sennori
+Sergushkin
+Sernovodsky
+Serra
+Serra da Capivara Guaribas
+Sevan
+Shabla Municpality
+Shalinsky
+Shamanka cape
+Shamilsky
+Shanadar
+Shangyi
+Shannxi
+Sharshara
+Shatoysky
+Shebalinsky
+Shefa
+Shemonaikha
+Sheppey
+Shetland
+Shicaozhao
+Shiraki
+Shkodër
+Shnogh
+Shpakovsky
+Shtrazë
+Shugur
+Sidel'kino
+Siechnice
+Sierra Tarahumara
+Sievierodonetsk
+Siklós
+Silistra
+Simele
+Sisian
+Sistan and Baluchestan
+Sitges
+Sittingbourne
+Sixpenny Handley
+Skate Park
+Skeiða- og Gnúpverjahreppur
+Skopje
+Skull Gulch
+Skupi
+Skurup
+Skútustaðahreppur
+Slavonski Brod
+Slyudyansky
+Smederevo
+Smolensk
+Smolensky
+Snydebro
+Snåsa M
+Snæfellsbær
+Sobótka
+Society
+Soest
+Sogn and Fjordane
+Sokkelund
+Sol-Iletsky
+Sola
+Solone
+Solrød
+Sombor
+Somogy County
+Son Blanc
+Son Oleo
+Songino Khairkhan
+Sonnino
+Sorø
+Sotenäs
+South
+South Cyprus
+South Derbyshire
+South Lanarkshire
+South Minas Gerais
+South Piaui
+South Ronaldsay
+South Somerset
+South Sulawesi
+South Uist
+Southeast Bahia
+Southeast Fairbanks
+Southeast Sulawesi
+Southern Continent
+Southern Transdanubian
+Southwest Ontario
+Southwestern
+Southwest Germany
+Sovetskoye Runo
+Soya Sub
+Spata-Artemida
+Sredninskoe
+St  Gertrud
+St  Lars
+St. Mawes
+St. Polten
+Sta. Maria Vitória
+Stade
+Stadt
+Stallavena di Grezzana
+Stanton Harcourt
+Stara Syniava
+Starčevo
+Stare Miasto
+Starokhvorostanskoye
+Starčevo
+Staxton
+Stendal
+Stepnoy
+Sterlitamaksky
+Stirling
+Stockbridge
+Stogursey
+Store_Lyng
+Strasbourg
+Straubing-Bogen
+Strzelno
+Strøby Egede
+Sud
+Suffolk
+Sulaimaniyah
+Sumatra
+Sunderland
+Surgutsky
+Surroj
+Sursee
+Survey Point
+Surčin
+Sutherland
+Sućuraj
+Svetloyarsky
+Synelnykove
+Syon Reach
+Syrian Middle Euphrates
+Syumsinsky
+Syzran
+Szerencs
+Sziv-Utca
+Sárbogárd
+Sárvár
+Sîngerei
+Sömmerda
+Sømna M
+Sønderholm
+Südliche Weinstraße
+Sümber
+Słaboszów
+Słupca
+Słupsk
+T21061:2
+T21061:3 A7272
+T28126: 11
+Tacheng
+Tafoughalt
+Tafí del Valle
+Taiping
+Talne
+Tamiryn Ulaan Khoshuu
+Tamuning
+Tamuning-Tumon-Harmon
+Tarbagataysky
+Tarbağatay
+Tarsky
+Tashikuergan
+Tashlinsky
+Tashtypsky
+Taskala
+Tata
+Tatev
+Tauatonga
+Tauca
+Taushyk
+Tavush
+Taxkorgan
+Tecolote Point
+Teeside
+Tehumardi
+Teikovo
+Teishebaini
+Tejen
+Telemark
+Telenești
+Teleorman
+Tell Mardikh
+Temryuksky
+Tequepis Creek
+Teramo
+Tercero Arriba
+Terekti
+Terengkol
+Termini Imerese
+Terrasa
+Tevrizsky
+Tewkesbury
+Thanh Hoa
+Thanh Hóa
+Thankerton
+Thann
+Thessalias
+Thomas
+Tickenham
+Tigre
+Timashevsk
+Tofta area
+Toguchinsky
+Tohoku
+Toila
+Tomaszów
+Tong
+Topole
+Torquay
+Torrenueva
+Totoral
+Toul
+Tovuz
+Toyama
+Trentino-South Tyrol
+Trenčín
+Tres Arroyos
+Trethellan Water
+Trg B  Josipa Jelačića
+Trg B Josipa Jelačića
+Troisième caverne
+Trondheim
+Trottiscliffe
+Trumpington
+Trunovsky
+Tryfilia
+Trzeszczany
+Tsaidam Bag
+Tsar Samuil
+Tsenkhermandal
+Tsodilo
+Tugela River
+Tulcea
+Tulln
+Tundzha
+Turaevo
+Turin
+Turkestan
+Turkmensky
+Tutong
+Tutrakan
+Tuvshinshiree
+Tuyserkan
+Tuyuk II
+Tver
+Târgșoru Vechi
+Tét
+Tørslev Hage
+Tüpqarağan
+UVS40
+Ufimsky
+Ugarchin
+Ulaan uul
+Ulan
+Ulanqab
+Uliastai
+Ullastret
+Ulstrup sogn
+Ulverston
+Umag
+Uman
+Umnak
+Una-Sana Canton
+Unst
+Unterfranken
+Upavon
+Uporovsky
+Upper Kuskokwim
+Upper Nubia
+Upper Rock
+Upper Volga
+Uraharura
+Ural River
+Urvan
+Urzhar
+Usini
+Usmanovo
+Usol
+Usolskiy
+Usolsky
+Ust'-Ilimskiy
+Ust'-Ilimsky
+Ust'-Kyakhta
+Ust-Aldansky
+Ust-Donetskiy
+Ust-Kansky
+Ust-Koksinsky
+Ust-Udinskiy
+Ust-Yansky
+Ustyuzhensky
+Uttarakhand
+Uval'naya Bitiya
+Uvarovka
+Uzun
+Vale
+Valencina de la Concepción
+Valga
+Valkiv
+Valle de Hualfín
+Vallirana
+Valros
+Vanadzor
+Var
+Vardenis
+Varnensky
+Varshavka
+Vasilați
+Vasino-5
+Vaslui
+Vayots Dzor
+Vecates
+Vecsés
+Vedbæk
+Vehendi
+Vela Luka
+Velaux
+Velesnica
+Velika Gorica
+Velikaya Guba
+Vendée
+Vengerovsky
+Venneberg
+Ventas de Zafarraya
+Verdal M
+Verkh-Kezhma
+Verkhneuralsky
+Vernești
+Verona
+Vestfold
+Vestfold og Telemark
+Vesyolovsky
+Vialonga
+Vicenza
+Vidzeme
+Vikulovsky
+Vilafamés
+Villa de Las Rosas
+Villa de Soto
+Villedubert
+Vilniansk
+Vindinge
+Vinča
+Vlaardingen
+Vladivostok
+Vladovići
+Vlaidmir
+Vojlovica
+Volosovo
+Volyn
+Volyns'ka
+Vonyarcvashegy
+Vornospilia
+Voskryesyensky
+Vrgorac
+Vrhovine
+Vukovar-Srijem
+Vâlcea
+Västra Götaland
+Västra Götalands län
+Vízművek
+Võhma
+Výčapy-Opatovce
+Walandwe
+Wangen
+Wanze
+Waterland
+West Coast
+West Glamorgan
+West Lothian
+West Peninsular Kelantan
+West Pomeranian
+West Sussex
+Westbourne
+Western Cuba
+Western Macedonia
+Western Sweden
+Western Uganda
+Weston-super-Mare
+Wetzendorf
+Weymouth
+Whittlesey
+Wiederstedt
+Wiener Neustadt
+Wilczyce
+Willemstad
+Willington
+Winchester
+Winterbourne Monkton
+Worms-Kreisfreie Stadt
+Wuyi-Nanling
+Wągrowiec
+XI kerület
+XXI kerület
+Xhariep
+Xi'an
+Xibet
+Xingyang
+Yalutorovsky
+Yaminovo
+Yangyuan
+Yantan
+Yaroslav
+Ye
+Yeongnam
+Yingyang
+Yonne
+York
+Ysyk-Ata
+Yuli
+Yuma River Mouth of the
+Yupash
+Yustinsky
+Yutian
+Yuzhne
+Yuzhno-Stepnoe
+Yuzhou
+Yên Mô
+ZAC des collines I IKEA
+Zabalj
+Zadonsky
+Zaghunluq
+Zakros
+Zakrzewo
+Zalesovsky
+Zambratija
+Zamość
+Zamyn Khashat
+Zarau
+Zarechnoe
+Zemmour
+Zhangdian
+Zhangqiu
+Zhaosu
+Zheleznovodsk
+Zhengzhou
+Zhuravlikha
+Zhylyoi
+Zianchurinsky
+Ziaïda
+Zibo
+Zielonki
+Zlatc Moravce
+Zoelen
+Zouping
+Zubovo-Polyansky
+Zuheros
+Zurzach
+Zuyevy Klyuchi
+Zvenyhorodka
+Zwierzyniec
+Züunkhangai
+Złota
+ancestors from Kars
+bank of Kali Gandaki
+between Mechrouha and Yarrhite
+born in Akhuzyan
+de Huy
+eThekwini
+east of Xishuidi
+eastern Botswana
+iLembe
+left bank of Narym
+left bank of stream flowing into Nadăș
+left bank of the Lower Dniester
+mass grave
+middle basin of the Burulcha
+migrants sampled in Houston Texas
+near Behshahr
+near Delphi
+near Khemisset
+near village of Chinār-i Gunjus Khān
+north of Chalkis
+northeast Amazonia
+northeast shore of Lake Nakuru
+northwestern Botswana
+northwestern Syria
+of Edinburgh
+of Hasselt
+of Murcia
+prehistoric Tjigog
+shore of Okhotsk Sea
+south of Jyllinge
+south of Sitaimengguying
+southeast of Lake Victoria
+southwest of village Baciu
+summer dachas of GORONO
+t 1
+well shaft
+western Azerbaijan
+western Kenya
+western interior
+Érd
+Étampes
+Ögiinuur
+Öndor-Ulaan
+Øgarde boat III
+Ørland M
+Østrup Homo II
+Þingeyjarsveit
+Čepin
+Đakovo
+Łoniów
+Şalqar
+Şanlıurfa
+Şırnak
+Švenčionių rajono savivaldybė
+Žabalj
+Žilina
+Воска

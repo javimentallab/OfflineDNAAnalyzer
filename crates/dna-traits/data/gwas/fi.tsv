@@ -1,0 +1,45 @@
+# Suomenkieliset nimet GWAS Catalogin ominaisuusryhmille (gwas_traits.tsv). Luettelo antaa ne vain englanniksi:
+# ohjelmaa varten tehty automaattinen käännös (16.12.2026), merkitty näin käyttöliittymässä.
+hair_color	Hiusten väri
+skin_pigmentation	Ihon pigmentaatio
+eye_color	Silmien väri
+tanning	Rusketus
+sunburn	Auringonpolttama
+sun_sensitivity	Ihon herkkyys auringolle
+freckles	Pisamat
+facial_pigmentation	Kasvojen pigmenttiläiskät
+nevus_count	Luomien määrä
+balding	Kaljuuntuminen
+hair_shape	Hiusten muoto (suorat tai kiharat)
+facial_hair	Parran tiheys
+earlobe	Kiinni kasvanut korvalehti
+lobe_size	Korvalehden koko
+ear_protrusion	Ulkonevat korvat
+ear_shape	Korvan muoto
+nose_shape	Nenän muoto
+chin_shape	Leuan muoto
+lip_shape	Huulten muoto
+wrinkles	Kasvojen ryppyjä
+handedness	Vasen- tai oikeakätisyys
+grip_strength	Käden puristusvoima
+endurance	Fyysinen kestävyys
+voice_drop	Äänenmurroksen ikä
+coffee	Kahvin kulutus
+caffeine_level	Kofeiini veressä
+tea	Teen kulutus
+alcohol	Alkoholin kulutus
+bitter_drinks	Karvaiden juomien (kahvi, tee, olut…) kulutus
+sweet_drinks	Makeiden juomien (mehut, limsat…) kulutus
+flushing	Kasvojen punoitus
+sweet_liking	Makean mieltymys
+bitter_taste	Karvaan maun aistiminen
+sweet_taste	Makean maun aistiminen
+taste	Makuaisti
+smell	Hajuaisti
+motion_sickness	Matkapahoinvointi
+chronotype	Kronotyyppi (aamu- tai iltaihminen)
+sleep_duration	Unen kesto
+sleep_latency	Nukahtamisaika
+daytime_sleepiness	Päiväaikainen uneliaisuus
+short_sleep	Lyhyt uni
+snoring	Kuorsaus

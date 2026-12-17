@@ -1,0 +1,146 @@
+# What kind of place a segment is, by its first or last words, and how it is said in Danish.
+# `suffix<TAB>English<TAB>Danish`: «Hajdú-Bihar County» → «Hajdú-Bihar-amt»; `prefix`: «Isle of Man» → «øen Man».
+# {n} is the name, translated when it has an established name. The longest English form is tried first; the case matters.
+suffix	Autonomous Region	{n} autonome region
+suffix	Autonomous Prefecture	{n} autonome præfektur
+suffix	Autonomous County	{n} autonome amt
+suffix	Autonomous Okrug	{n} autonome okrug
+suffix	Autonomous Oblast	{n} autonome oblast
+suffix	Autonomous Republic	{n} autonome republik
+suffix	Republic of	Republikken {n}
+suffix	Republic	Republikken {n}
+suffix	Regional Unit	{n} regionalenhed
+suffix	Municipal District	{n} kommunale distrikt
+suffix	City Municipality	{n} bykommune
+suffix	city Municipality	{n} bykommune
+suffix	district District	{n}-distriktet
+suffix	County	{n}-amt
+suffix	county	{n}-amt
+suffix	Region	{n}-regionen
+suffix	region	{n}-regionen
+suffix	District	{n}-distriktet
+suffix	district	{n}-distriktet
+suffix	Province	{n}-provinsen
+suffix	province	{n}-provinsen
+suffix	Municipality	{n} kommune
+suffix	Muncipality	{n} kommune
+suffix	Regency	{n}-regentskab
+suffix	municipality	{n} kommune
+suffix	Oblast	{n}-oblast
+suffix	oblast	{n}-oblast
+suffix	Krai	{n}-krai
+suffix	Raion	{n}-rajon
+suffix	Rayon	{n}-rajon
+suffix	Department	{n}-departementet
+suffix	Dpto.	{n}-departementet
+suffix	Arrondissement	{n}-arrondissementet
+suffix	Prefecture	{n}-præfekturet
+suffix	Governorate	{n}-guvernementet
+suffix	Ulus	{n}-ulus
+suffix	Village	landsbyen {n}
+suffix	village	landsbyen {n}
+suffix	town	byen {n}
+suffix	Town	byen {n}
+suffix	City	byen {n}
+suffix	city	byen {n}
+suffix	commune	kommunen {n}
+suffix	Commune	kommunen {n}
+suffix	parish	sognet {n}
+suffix	Parish	sognet {n}
+suffix	State	delstaten {n}
+suffix	Islands	{n}-øerne
+suffix	Island	{n}-øen
+suffix	island	{n}-øen
+suffix	Rock Shelter	klippeoverhænget {n}
+suffix	Rockshelter	klippeoverhænget {n}
+suffix	rock shelter	klippeoverhænget {n}
+suffix	rockshelter	klippeoverhænget {n}
+suffix	Shell Midden	køkkenmøddingen {n}
+suffix	shell midden	køkkenmøddingen {n}
+suffix	Midden	køkkenmøddingen {n}
+suffix	Caves	{n}-hulerne
+suffix	Cave	{n}-hulen
+suffix	cave	{n}-hulen
+suffix	Cavern	{n}-grotten
+suffix	River	{n}-floden
+suffix	river	{n}-floden
+suffix	Lake	{n}-søen
+suffix	Valley	{n}-dalen
+suffix	valley	{n}-dalen
+suffix	Bay	{n}-bugten
+suffix	Hills	{n}-bakkerne
+suffix	Hill	{n}-bakken
+suffix	Mountains	{n}-bjergene
+suffix	Mountain	{n}-bjerget
+suffix	mountain	{n}-bjerget
+suffix	Peninsula	{n}-halvøen
+suffix	peninsula	{n}-halvøen
+suffix	Plain	{n}-sletten
+suffix	Plateau	{n}-plateauet
+suffix	Desert	{n}-ørkenen
+suffix	Coast	{n}-kysten
+suffix	coast	{n}-kysten
+suffix	Basin	{n}-bassinet
+suffix	basin	{n}-bassinet
+suffix	Site	udgravningsstedet {n}
+suffix	site	udgravningsstedet {n}
+suffix	Cemetery	gravpladsen {n}
+suffix	cemetery	gravpladsen {n}
+suffix	Necropolis	nekropolen {n}
+suffix	necropolis	nekropolen {n}
+suffix	Quarry	stenbruddet {n}
+suffix	quarry	stenbruddet {n}
+suffix	Settlement	bosættelsen {n}
+suffix	settlement	bosættelsen {n}
+suffix	Hillfort	bjergfæstningen {n}
+suffix	hillfort	bjergfæstningen {n}
+suffix	Reservoir	{n}-reservoiret
+suffix	National Park	{n} Nationalpark
+suffix	Nature Reserve	{n}-naturreservatet
+suffix	Burial Ground	gravpladsen {n}
+suffix	Tomb	graven {n}
+suffix	tomb	graven {n}
+suffix	Barrow	gravhøjen {n}
+suffix	Shell Mound	køkkenmøddingen {n}
+suffix	Mounds	højene {n}
+suffix	Cairns	stendyngerne {n}
+suffix	Cairn	stendyngen {n}
+suffix	Cist	stenkisten {n}
+suffix	Mound	højen {n}
+suffix	Kurgan	kurganen {n}
+suffix	kurgan	kurganen {n}
+suffix	Farm	gården {n}
+suffix	farm	gården {n}
+suffix	Church	{n} Kirke
+suffix	Abbey	{n} Kloster
+suffix	Castle	{n} Slot
+suffix	Monastery	{n}-klosteret
+suffix	Fort	{n}-fortet
+suffix	Steppe	{n}-stepperne
+prefix	Republic of	Republikken {n}
+prefix	Isle of	øen {n}
+prefix	Island of	øen {n}
+prefix	Province of	provinsen {n}
+prefix	Region of	regionen {n}
+prefix	Lake	{n}-søen
+prefix	Mount	bjerget {n}
+prefix	Cape	Kap {n}
+prefix	village of	landsbyen {n}
+prefix	village	landsbyen {n}
+prefix	Village	landsbyen {n}
+prefix	Vale of	{n}-dalen
+prefix	Valley of	{n}-dalen
+prefix	Cave of	{n}-hulen
+prefix	Necropolis of	{n}-nekropolen
+prefix	Gulf of	{n}-golfen
+prefix	Strait of	{n}-strædet
+prefix	Bay of	{n}-bugten
+prefix	Abbey of	{n} Kloster
+prefix	Palace of	{n}-paladset
+prefix	Church of	{n} Kirke
+prefix	cemetery	gravpladsen {n}
+prefix	Cemetery	gravpladsen {n}
+prefix	site	udgravningsstedet {n}
+prefix	field	marken {n}
+prefix	church	kirken {n}
+prefix	modern	moderne {n}

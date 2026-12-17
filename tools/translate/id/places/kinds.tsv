@@ -1,0 +1,153 @@
+# What kind of place a segment is, by its first or last words, and how it is said in Indonesian (generic word first).
+# `suffix<TAB>English<TAB>Indonesian`; {n} is the name.
+suffix	Autonomous Region	Daerah Otonom {n}
+suffix	Autonomous Prefecture	Prefektur Otonom {n}
+suffix	Autonomous County	Kabupaten Otonom {n}
+suffix	Autonomous Okrug	Okrug Otonom {n}
+suffix	Autonomous Oblast	Oblast Otonom {n}
+suffix	Autonomous Republic	Republik Otonom {n}
+suffix	Republic of	Republik {n}
+suffix	Republic	Republik {n}
+suffix	Regional Unit	Unit Regional {n}
+suffix	Municipal District	Distrik Kota {n}
+suffix	City Municipality	Munisipalitas Kota {n}
+suffix	city Municipality	Munisipalitas Kota {n}
+suffix	district District	Distrik {n}
+suffix	County	Kabupaten {n}
+suffix	county	Kabupaten {n}
+suffix	Region	Wilayah {n}
+suffix	region	Wilayah {n}
+suffix	District	Distrik {n}
+suffix	district	Distrik {n}
+suffix	Province	Provinsi {n}
+suffix	province	Provinsi {n}
+suffix	Municipality	Munisipalitas {n}
+suffix	Muncipality	Munisipalitas {n}
+suffix	municipality	Munisipalitas {n}
+suffix	Regency	Kabupaten {n}
+suffix	Oblast	Oblast {n}
+suffix	oblast	Oblast {n}
+suffix	Krai	Krai {n}
+suffix	Raion	Rayon {n}
+suffix	Rayon	Rayon {n}
+suffix	Department	Departemen {n}
+suffix	Dpto.	Departemen {n}
+suffix	Arrondissement	Arondisemen {n}
+suffix	Prefecture	Prefektur {n}
+suffix	Governorate	Kegubernuran {n}
+suffix	Ulus	Ulus {n}
+suffix	Village	Desa {n}
+suffix	village	Desa {n}
+suffix	town	Kota {n}
+suffix	Town	Kota {n}
+suffix	City	Kota {n}
+suffix	city	Kota {n}
+suffix	commune	Komune {n}
+suffix	Commune	Komune {n}
+suffix	parish	Paroki {n}
+suffix	Parish	Paroki {n}
+suffix	State	Negara Bagian {n}
+suffix	Islands	Kepulauan {n}
+suffix	Island	Pulau {n}
+suffix	island	Pulau {n}
+suffix	Rock Shelter	Ceruk batu {n}
+suffix	Rockshelter	Ceruk batu {n}
+suffix	rock shelter	Ceruk batu {n}
+suffix	rockshelter	Ceruk batu {n}
+suffix	Shell Midden	Timbunan kerang {n}
+suffix	shell midden	Timbunan kerang {n}
+suffix	Midden	Timbunan sampah {n}
+suffix	Caves	Gua-gua {n}
+suffix	Cave	Gua {n}
+suffix	cave	Gua {n}
+suffix	Cavern	Gua {n}
+suffix	River	Sungai {n}
+suffix	river	Sungai {n}
+suffix	Lake	Danau {n}
+suffix	Valley	Lembah {n}
+suffix	valley	Lembah {n}
+suffix	Bay	Teluk {n}
+suffix	Hills	Perbukitan {n}
+suffix	Hill	Bukit {n}
+suffix	Mountains	Pegunungan {n}
+suffix	Mountain	Gunung {n}
+suffix	mountain	Gunung {n}
+suffix	Peninsula	Semenanjung {n}
+suffix	peninsula	Semenanjung {n}
+suffix	Plain	Dataran {n}
+suffix	Plateau	Dataran Tinggi {n}
+suffix	Desert	Gurun {n}
+suffix	Coast	Pantai {n}
+suffix	coast	Pantai {n}
+suffix	Basin	Cekungan {n}
+suffix	basin	Cekungan {n}
+suffix	Site	Situs {n}
+suffix	site	Situs {n}
+suffix	Cemetery	Pemakaman {n}
+suffix	cemetery	Pemakaman {n}
+suffix	Necropolis	Nekropolis {n}
+suffix	necropolis	Nekropolis {n}
+suffix	Quarry	Tambang batu {n}
+suffix	quarry	Tambang batu {n}
+suffix	Settlement	Permukiman {n}
+suffix	settlement	Permukiman {n}
+suffix	Hillfort	Benteng bukit {n}
+suffix	hillfort	Benteng bukit {n}
+suffix	Reservoir	Waduk {n}
+suffix	National Park	Taman Nasional {n}
+suffix	Nature Reserve	Cagar Alam {n}
+suffix	Burial Ground	Pemakaman {n}
+suffix	Tomb	Makam {n}
+suffix	tomb	Makam {n}
+suffix	Barrow	Gundukan makam {n}
+suffix	Shell Mound	Gundukan kerang {n}
+suffix	Mounds	Gundukan {n}
+suffix	Cairns	Cairn {n}
+suffix	Cairn	Cairn {n}
+suffix	Cist	Peti batu {n}
+suffix	Mound	Gundukan {n}
+suffix	Kurgan	Kurgan {n}
+suffix	kurgan	Kurgan {n}
+suffix	Farm	Pertanian {n}
+suffix	farm	Pertanian {n}
+suffix	Church	Gereja {n}
+suffix	Abbey	Biara {n}
+suffix	Castle	Kastil {n}
+suffix	Monastery	Biara {n}
+suffix	Fort	Benteng {n}
+suffix	Steppe	Stepa {n}
+prefix	Republic of	Republik {n}
+prefix	Isle of	Pulau {n}
+prefix	Island of	Pulau {n}
+prefix	Province of	Provinsi {n}
+prefix	Region of	Wilayah {n}
+prefix	Lake	Danau {n}
+prefix	Mount	Gunung {n}
+prefix	Cape	Tanjung {n}
+prefix	village of	Desa {n}
+prefix	village	Desa {n}
+prefix	Village	Desa {n}
+prefix	Vale of	Lembah {n}
+prefix	Valley of	Lembah {n}
+prefix	Cave of	Gua {n}
+prefix	Necropolis of	Nekropolis {n}
+prefix	Gulf of	Teluk {n}
+prefix	Strait of	Selat {n}
+prefix	Bay of	Teluk {n}
+prefix	Abbey of	Biara {n}
+prefix	Palace of	Istana {n}
+prefix	Church of	Gereja {n}
+prefix	cemetery	Pemakaman {n}
+prefix	Cemetery	Pemakaman {n}
+prefix	site	Situs {n}
+prefix	field	Ladang {n}
+prefix	church	Gereja {n}
+prefix	modern	modern {n}
+prefix	Grad	Kota {n}
+prefix	Općina	Munisipalitas {n}
+prefix	Gmina	Gmina {n}
+prefix	Provincia de	Provinsi {n}
+prefix	Ptdo. de	Partido {n}
+prefix	Ptdo.	Partido {n}
+prefix	Bashkia	Munisipalitas {n}
+prefix	Kreis	Kreis {n}

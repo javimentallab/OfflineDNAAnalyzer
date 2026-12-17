@@ -1,0 +1,45 @@
+# Deutsche Namen der Merkmalsgruppen des GWAS Catalog (gwas_traits.tsv). Der Katalog gibt sie nur auf Englisch an:
+# für das Programm erstellte automatische Übersetzung (16. Dez. 2026), in der Oberfläche entsprechend gekennzeichnet.
+hair_color	Haarfarbe
+skin_pigmentation	Hautpigmentierung
+eye_color	Augenfarbe
+tanning	Bräunung
+sunburn	Sonnenbrand
+sun_sensitivity	Sonnenempfindlichkeit der Haut
+freckles	Sommersprossen
+facial_pigmentation	Pigmentflecken im Gesicht
+nevus_count	Anzahl der Muttermale
+balding	Haarausfall (Glatzenbildung)
+hair_shape	Haarform (glatt oder lockig)
+facial_hair	Bartdichte
+earlobe	Angewachsene Ohrläppchen
+lobe_size	Größe des Ohrläppchens
+ear_protrusion	Abstehende Ohren
+ear_shape	Form des Ohrs
+nose_shape	Form der Nase
+chin_shape	Form des Kinns
+lip_shape	Form der Lippen
+wrinkles	Falten im Gesicht
+handedness	Links- oder Rechtshändigkeit
+grip_strength	Handgriffkraft
+endurance	Körperliche Ausdauer
+voice_drop	Alter des Stimmbruchs
+coffee	Kaffeekonsum
+caffeine_level	Koffein im Blut
+tea	Teekonsum
+alcohol	Alkoholkonsum
+bitter_drinks	Konsum bitterer Getränke (Kaffee, Tee, Bier…)
+sweet_drinks	Konsum süßer Getränke (Säfte, Limonaden…)
+flushing	Gesichtsröte
+sweet_liking	Vorliebe für Süßes
+bitter_taste	Wahrnehmung des bitteren Geschmacks
+sweet_taste	Wahrnehmung des süßen Geschmacks
+taste	Geschmackswahrnehmung
+smell	Geruchssinn
+motion_sickness	Reisekrankheit
+chronotype	Chronotyp (Frühaufsteher oder Nachteule)
+sleep_duration	Schlafdauer
+sleep_latency	Einschlafzeit
+daytime_sleepiness	Tagesschläfrigkeit
+short_sleep	Kurzer Schlaf
+snoring	Schnarchen

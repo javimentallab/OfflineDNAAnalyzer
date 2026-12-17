@@ -1,0 +1,153 @@
+# What kind of place a segment is, by its first or last words, and how it is said in Japanese.
+# `suffix<TAB>English<TAB>Japanese`; {n} is the name.
+suffix	Autonomous Region	{n}自治区
+suffix	Autonomous Prefecture	{n}自治州
+suffix	Autonomous County	{n}自治県
+suffix	Autonomous Okrug	{n}自治管区
+suffix	Autonomous Oblast	{n}自治州
+suffix	Autonomous Republic	{n}自治共和国
+suffix	Republic of	{n}共和国
+suffix	Republic	{n}共和国
+suffix	Regional Unit	{n}地域単位
+suffix	Municipal District	{n}市轄区
+suffix	City Municipality	{n}市
+suffix	city Municipality	{n}市
+suffix	district District	{n}地区
+suffix	County	{n}郡
+suffix	county	{n}郡
+suffix	Region	{n}地域
+suffix	region	{n}地域
+suffix	District	{n}地区
+suffix	district	{n}地区
+suffix	Province	{n}州
+suffix	province	{n}州
+suffix	Municipality	{n}自治体
+suffix	Muncipality	{n}自治体
+suffix	municipality	{n}自治体
+suffix	Regency	{n}県
+suffix	Oblast	{n}州
+suffix	oblast	{n}州
+suffix	Krai	{n}地方
+suffix	Raion	{n}地区
+suffix	Rayon	{n}地区
+suffix	Department	{n}県
+suffix	Dpto.	{n}県
+suffix	Arrondissement	{n}郡
+suffix	Prefecture	{n}県
+suffix	Governorate	{n}県
+suffix	Ulus	{n}ウルス
+suffix	Village	{n}村
+suffix	village	{n}村
+suffix	town	{n}町
+suffix	Town	{n}町
+suffix	City	{n}市
+suffix	city	{n}市
+suffix	commune	{n}コミューン
+suffix	Commune	{n}コミューン
+suffix	parish	{n}教区
+suffix	Parish	{n}教区
+suffix	State	{n}州
+suffix	Islands	{n}諸島
+suffix	Island	{n}島
+suffix	island	{n}島
+suffix	Rock Shelter	{n}岩陰遺跡
+suffix	Rockshelter	{n}岩陰遺跡
+suffix	rock shelter	{n}岩陰遺跡
+suffix	rockshelter	{n}岩陰遺跡
+suffix	Shell Midden	{n}貝塚
+suffix	shell midden	{n}貝塚
+suffix	Midden	{n}貝塚
+suffix	Caves	{n}洞窟群
+suffix	Cave	{n}洞窟
+suffix	cave	{n}洞窟
+suffix	Cavern	{n}洞窟
+suffix	River	{n}川
+suffix	river	{n}川
+suffix	Lake	{n}湖
+suffix	Valley	{n}谷
+suffix	valley	{n}谷
+suffix	Bay	{n}湾
+suffix	Hills	{n}丘陵
+suffix	Hill	{n}丘
+suffix	Mountains	{n}山脈
+suffix	Mountain	{n}山
+suffix	mountain	{n}山
+suffix	Peninsula	{n}半島
+suffix	peninsula	{n}半島
+suffix	Plain	{n}平原
+suffix	Plateau	{n}高原
+suffix	Desert	{n}砂漠
+suffix	Coast	{n}海岸
+suffix	coast	{n}海岸
+suffix	Basin	{n}盆地
+suffix	basin	{n}盆地
+suffix	Site	{n}遺跡
+suffix	site	{n}遺跡
+suffix	Cemetery	{n}墓地
+suffix	cemetery	{n}墓地
+suffix	Necropolis	{n}ネクロポリス
+suffix	necropolis	{n}ネクロポリス
+suffix	Quarry	{n}採石場
+suffix	quarry	{n}採石場
+suffix	Settlement	{n}集落
+suffix	settlement	{n}集落
+suffix	Hillfort	{n}丘陵砦
+suffix	hillfort	{n}丘陵砦
+suffix	Reservoir	{n}貯水池
+suffix	National Park	{n}国立公園
+suffix	Nature Reserve	{n}自然保護区
+suffix	Burial Ground	{n}埋葬地
+suffix	Tomb	{n}墓
+suffix	tomb	{n}墓
+suffix	Barrow	{n}墳丘墓
+suffix	Shell Mound	{n}貝塚
+suffix	Mounds	{n}墳丘群
+suffix	Cairns	{n}ケアン群
+suffix	Cairn	{n}ケアン
+suffix	Cist	{n}石棺墓
+suffix	Mound	{n}墳丘
+suffix	Kurgan	{n}クルガン
+suffix	kurgan	{n}クルガン
+suffix	Farm	{n}農場
+suffix	farm	{n}農場
+suffix	Church	{n}教会
+suffix	Abbey	{n}修道院
+suffix	Castle	{n}城
+suffix	Monastery	{n}修道院
+suffix	Fort	{n}砦
+suffix	Steppe	{n}ステップ
+prefix	Republic of	{n}共和国
+prefix	Isle of	{n}島
+prefix	Island of	{n}島
+prefix	Province of	{n}州
+prefix	Region of	{n}地域
+prefix	Lake	{n}湖
+prefix	Mount	{n}山
+prefix	Cape	{n}岬
+prefix	village of	{n}村
+prefix	village	{n}村
+prefix	Village	{n}村
+prefix	Vale of	{n}谷
+prefix	Valley of	{n}谷
+prefix	Cave of	{n}洞窟
+prefix	Necropolis of	{n}ネクロポリス
+prefix	Gulf of	{n}湾
+prefix	Strait of	{n}海峡
+prefix	Bay of	{n}湾
+prefix	Abbey of	{n}修道院
+prefix	Palace of	{n}宮殿
+prefix	Church of	{n}教会
+prefix	cemetery	{n}墓地
+prefix	Cemetery	{n}墓地
+prefix	site	{n}遺跡
+prefix	field	{n}畑
+prefix	church	{n}教会
+prefix	modern	現代{n}
+prefix	Grad	{n}市
+prefix	Općina	{n}自治体
+prefix	Gmina	{n}自治体
+prefix	Provincia de	{n}州
+prefix	Ptdo. de	{n}パルティード
+prefix	Ptdo.	{n}パルティード
+prefix	Bashkia	{n}自治体
+prefix	Kreis	{n}郡

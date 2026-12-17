@@ -142,6 +142,30 @@ pub struct Name {
 fn table(lang: &str) -> &'static str {
     match lang {
         "es" => include_str!("../data/traits/es.tsv"),
+        "pt" => include_str!("../data/traits/pt.tsv"),
+        "fr" => include_str!("../data/traits/fr.tsv"),
+        "de" => include_str!("../data/traits/de.tsv"),
+        "it" => include_str!("../data/traits/it.tsv"),
+        "nl" => include_str!("../data/traits/nl.tsv"),
+        "pl" => include_str!("../data/traits/pl.tsv"),
+        "ru" => include_str!("../data/traits/ru.tsv"),
+        "uk" => include_str!("../data/traits/uk.tsv"),
+        "ja" => include_str!("../data/traits/ja.tsv"),
+        "ko" => include_str!("../data/traits/ko.tsv"),
+        "th" => include_str!("../data/traits/th.tsv"),
+        "hi" => include_str!("../data/traits/hi.tsv"),
+        "nb" => include_str!("../data/traits/nb.tsv"),
+        "sv" => include_str!("../data/traits/sv.tsv"),
+        "da" => include_str!("../data/traits/da.tsv"),
+        "fi" => include_str!("../data/traits/fi.tsv"),
+        "cs" => include_str!("../data/traits/cs.tsv"),
+        "hu" => include_str!("../data/traits/hu.tsv"),
+        "tr" => include_str!("../data/traits/tr.tsv"),
+        "vi" => include_str!("../data/traits/vi.tsv"),
+        "id" => include_str!("../data/traits/id.tsv"),
+        "ar" => include_str!("../data/traits/ar.tsv"),
+        "he" => include_str!("../data/traits/he.tsv"),
+        "zh" | "zh-CN" => include_str!("../data/traits/zh-CN.tsv"),
         _ => "",
     }
 }
@@ -202,6 +226,30 @@ mod tests {
         }
         assert!(name("Coeliac disease", "es").origin == Some(NameOrigin::Official));
         assert!(name("Height", "en").local.is_none());
+    }
+
+    /// Every language names the same traits as the Spanish table; `zh-CN` and `zh` reach it.
+    #[test]
+    fn every_language_has_the_spanish_keys() {
+        let keys = |lang: &str| -> Vec<&'static str> {
+            let mut k: Vec<&str> = table(lang)
+                .lines()
+                .map(|l| {
+                    let f: Vec<&str> = l.split('\t').collect();
+                    assert!(f.len() >= 3 && !f[1].trim().is_empty() && ["official", "automatic"].contains(&f[2]), "{lang}: {l}");
+                    f[0]
+                })
+                .collect();
+            k.sort();
+            k
+        };
+        let es = keys("es");
+        for &lang in dna_core::LANGUAGES.iter().filter(|l| **l != "en") {
+            assert_eq!(keys(lang), es, "{lang}");
+        }
+        for t in TRAITS {
+            assert!(name(t.name, "zh-CN").local.is_some() && name(t.name, "he").local.is_some(), "{}", t.name);
+        }
     }
 
     #[test]

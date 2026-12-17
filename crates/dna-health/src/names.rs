@@ -54,6 +54,30 @@ pub fn strip_orphanet_prefix(name: &str) -> &str {
 fn table(lang: &str) -> &'static str {
     match lang {
         "es" => include_str!("../data/conditions/es.tsv"),
+        "pt" => include_str!("../data/conditions/pt.tsv"),
+        "fr" => include_str!("../data/conditions/fr.tsv"),
+        "de" => include_str!("../data/conditions/de.tsv"),
+        "it" => include_str!("../data/conditions/it.tsv"),
+        "nl" => include_str!("../data/conditions/nl.tsv"),
+        "pl" => include_str!("../data/conditions/pl.tsv"),
+        "ru" => include_str!("../data/conditions/ru.tsv"),
+        "uk" => include_str!("../data/conditions/uk.tsv"),
+        "ja" => include_str!("../data/conditions/ja.tsv"),
+        "ko" => include_str!("../data/conditions/ko.tsv"),
+        "th" => include_str!("../data/conditions/th.tsv"),
+        "hi" => include_str!("../data/conditions/hi.tsv"),
+        "nb" => include_str!("../data/conditions/nb.tsv"),
+        "sv" => include_str!("../data/conditions/sv.tsv"),
+        "da" => include_str!("../data/conditions/da.tsv"),
+        "fi" => include_str!("../data/conditions/fi.tsv"),
+        "cs" => include_str!("../data/conditions/cs.tsv"),
+        "hu" => include_str!("../data/conditions/hu.tsv"),
+        "tr" => include_str!("../data/conditions/tr.tsv"),
+        "vi" => include_str!("../data/conditions/vi.tsv"),
+        "id" => include_str!("../data/conditions/id.tsv"),
+        "ar" => include_str!("../data/conditions/ar.tsv"),
+        "he" => include_str!("../data/conditions/he.tsv"),
+        "zh" | "zh-CN" => include_str!("../data/conditions/zh-CN.tsv"),
         _ => "",
     }
 }
@@ -145,5 +169,27 @@ mod tests {
         let n = super::Namer::new("es", None).name("Warfarin response - Dosage", "");
         assert_eq!(n.local.as_deref(), Some("Respuesta a warfarina - dosis"));
         assert_eq!(n.origin, Some(super::NameOrigin::Automatic));
+    }
+
+    /// Every language has the same diseases as the Spanish table, and `zh` reaches `zh-CN`.
+    #[test]
+    fn every_language_has_the_spanish_keys() {
+        let keys = |lang: &str| -> std::collections::BTreeSet<String> {
+            super::table(lang)
+                .lines()
+                .map(|l| {
+                    let (en, tr) = l.split_once('\t').unwrap_or_else(|| panic!("{lang}: {l}"));
+                    assert!(!tr.trim().is_empty() && !tr.contains('\t'), "{lang}: {l}");
+                    en.to_lowercase()
+                })
+                .collect()
+        };
+        let es = keys("es");
+        for &lang in dna_core::LANGUAGES.iter().filter(|l| **l != "en") {
+            assert_eq!(keys(lang), es, "{lang}");
+            assert_eq!(super::table(lang).lines().count(), es.len(), "repeated in {lang}");
+        }
+        assert_eq!(super::table("zh"), super::table("zh-CN"));
+        assert!(super::table("en").is_empty() && super::table("ca").is_empty());
     }
 }

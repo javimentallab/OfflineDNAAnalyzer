@@ -1,0 +1,274 @@
+# Countries: English name, name in Finnish (CLDR data of Node and the forms of the AADR).
+Abkhazia	Abhasia
+Afghanistan	Afganistan
+Albania	Albania
+Algeria	Algeria
+American Samoa	Amerikan Samoa
+Andorra	Andorra
+Angola	Angola
+Anguilla	Anguilla
+Antarctica	Antarktis
+Antigua & Barbuda	Antigua ja Barbuda
+Argentina	Argentiina
+Armenia	Armenia
+Aruba	Aruba
+Ascension Island	Ascension-saari
+Australia	Australia
+Austria	Itävalta
+Azerbaijan	Azerbaidžan
+Bahamas	Bahama
+Bahrain	Bahrain
+Bangladesh	Bangladesh
+Barbados	Barbados
+Belarus	Valko-Venäjä
+Belgium	Belgia
+Belize	Belize
+Benin	Benin
+Bermuda	Bermuda
+Bhutan	Bhutan
+Bolivia	Bolivia
+Bosnia & Herzegovina	Bosnia ja Hertsegovina
+Bosnia-Herzegovina	Bosnia ja Hertsegovina
+Botswana	Botswana
+Bouvet Island	Bouvet’nsaari
+Brazil	Brasilia
+British Indian Ocean Territory	Brittiläinen Intian valtameren alue
+British Virgin Islands	Brittiläiset Neitsytsaaret
+Brunei	Brunei
+Bulgaria	Bulgaria
+Burkina Faso	Burkina Faso
+Burundi	Burundi
+Cambodia	Kambodža
+Cameroon	Kamerun
+Canada	Kanada
+Canary Islands	Kanariansaaret
+Cape Verde	Kap Verde
+Caribbean Netherlands	Karibian Alankomaat
+Cayman Islands	Caymansaaret
+Central African Republic	Keski-Afrikan tasavalta
+Ceuta & Melilla	Ceuta ja Melilla
+Chad	Tšad
+Chile	Chile
+China	Kiina
+Christmas Island	Joulusaari
+Clipperton Island	Clippertoninsaari
+Cocos (Keeling) Islands	Kookossaaret (Keelingsaaret)
+Colombia	Kolumbia
+Comoros	Komorit
+Congo - Brazzaville	Kongon tasavalta
+Congo - Kinshasa	Kongon demokraattinen tasavalta
+Cook Islands	Cookinsaaret
+Costa Rica	Costa Rica
+Croatia	Kroatia
+Cuba	Kuuba
+Curacao	Curaçao
+Curaçao	Curaçao
+Cyprus	Kypros
+Czech Republic	Tšekki
+Czechia	Tšekki
+Côte d’Ivoire	Norsunluurannikko
+Democratic Republic of the Congo	Kongon demokraattinen tasavalta
+Denmark	Tanska
+Diego Garcia	Diego Garcia
+Djibouti	Djibouti
+Dominica	Dominica
+Dominican Republic	Dominikaaninen tasavalta
+Ecuador	Ecuador
+Egypt	Egypti
+El Salvador	El Salvador
+Equatorial Guinea	Päiväntasaajan Guinea
+Eritrea	Eritrea
+Estonia	Viro
+Eswatini	Eswatini
+Ethiopia	Etiopia
+European Union	Euroopan unioni
+Eurozone	euroalue
+Falkland Islands	Falklandinsaaret
+Faroe Islands	Färsaaret
+Federated States of Micronesia	Mikronesian liittovaltio
+Fiji	Fidži
+Finland	Suomi
+France	Ranska
+French Guiana	Ranskan Guayana
+French Polynesia	Ranskan Polynesia
+French Southern Territories	Ranskan eteläiset ja antarktiset alueet
+Gabon	Gabon
+Gambia	Gambia
+Georgia	Georgia
+Germany	Saksa
+Ghana	Ghana
+Gibraltar	Gibraltar
+Greece	Kreikka
+Greenland	Grönlanti
+Grenada	Grenada
+Guadeloupe	Guadeloupe
+Guam	Guam
+Guatemala	Guatemala
+Guernsey	Guernsey
+Guinea	Guinea
+Guinea-Bissau	Guinea-Bissau
+Guyana	Guyana
+Haiti	Haiti
+Heard & McDonald Islands	Heard ja McDonaldinsaaret
+Honduras	Honduras
+Hong Kong SAR China	Hongkong – Kiinan erityishallintoalue
+Hungary	Unkari
+Iceland	Islanti
+India	Intia
+Indonesia	Indonesia
+Iran	Iran
+Iraq	Irak
+Ireland	Irlanti
+Isle of Man	Mansaari
+Israel	Israel
+Italy	Italia
+Jamaica	Jamaika
+Japan	Japani
+Jersey	Jersey
+Jordan	Jordania
+Kazakhstan	Kazakstan
+Kenya	Kenia
+Kiribati	Kiribati
+Kosovo	Kosovo
+Kuwait	Kuwait
+Kyrgyzstan	Kirgisia
+Laos	Laos
+Latvia	Latvia
+Lebanon	Libanon
+Lesotho	Lesotho
+Liberia	Liberia
+Libya	Libya
+Liechtenstein	Liechtenstein
+Lithuania	Liettua
+Luxembourg	Luxemburg
+Macao SAR China	Macao – Kiinan erityishallintoalue
+Madagascar	Madagaskar
+Malawi	Malawi
+Malaysia	Malesia
+Maldives	Malediivit
+Mali	Mali
+Malta	Malta
+Marshall Islands	Marshallinsaaret
+Martinique	Martinique
+Mauritania	Mauritania
+Mauritius	Mauritius
+Mayotte	Mayotte
+Mexico	Meksiko
+Micronesia	Mikronesia
+Moldova	Moldova
+Monaco	Monaco
+Mongolia	Mongolia
+Montenegro	Montenegro
+Montserrat	Montserrat
+Morocco	Marokko
+Mozambique	Mosambik
+Myanmar (Burma)	Myanmar (Burma)
+Namibia	Namibia
+Nauru	Nauru
+Nepal	Nepal
+Netherlands	Alankomaat
+New Caledonia	Uusi-Kaledonia
+New Zealand	Uusi-Seelanti
+Nicaragua	Nicaragua
+Niger	Niger
+Nigeria	Nigeria
+Niue	Niue
+Norfolk Island	Norfolkinsaari
+North Korea	Pohjois-Korea
+North Macedonia	Pohjois-Makedonia
+Northern Mariana Islands	Pohjois-Mariaanit
+Norway	Norja
+Oman	Oman
+Outlying Oceania	Oseanian erillissaaret
+Pakistan	Pakistan
+Palau	Palau
+Palestinian Territories	Palestiinalaisalue
+Panama	Panama
+Papua New Guinea	Papua-Uusi-Guinea
+Paraguay	Paraguay
+Peru	Peru
+Philippines	Filippiinit
+Pitcairn Islands	Pitcairn
+Poland	Puola
+Portugal	Portugali
+Pseudo-Accents	pseudoaksentit
+Pseudo-Bidi	kaksisuuntainen pseudo
+Puerto Rico	Puerto Rico
+Qatar	Qatar
+Republic of Korea	Etelä-Korea
+Romania	Romania
+Russia	Venäjä
+Rwanda	Ruanda
+Réunion	Réunion
+Samoa	Samoa
+San Marino	San Marino
+Sark	Sark
+Saudi Arabia	Saudi-Arabia
+Senegal	Senegal
+Serbia	Serbia
+Seychelles	Seychellit
+Sierra Leone	Sierra Leone
+Singapore	Singapore
+Sint Maarten	Sint Maarten
+Slovakia	Slovakia
+Slovenia	Slovenia
+Solomon Islands	Salomonsaaret
+Somalia	Somalia
+South Africa	Etelä-Afrikka
+South Georgia & South Sandwich Islands	Etelä-Georgia ja Eteläiset Sandwichinsaaret
+South Korea	Etelä-Korea
+South Sudan	Etelä-Sudan
+Spain	Espanja
+Sri Lanka	Sri Lanka
+St. Barthélemy	Saint-Barthélemy
+St. Helena	Saint Helena
+St. Kitts & Nevis	Saint Kitts ja Nevis
+St. Lucia	Saint Lucia
+St. Martin	Saint-Martin
+St. Pierre & Miquelon	Saint-Pierre ja Miquelon
+St. Vincent & Grenadines	Saint Vincent ja Grenadiinit
+Sudan	Sudan
+Suriname	Suriname
+Svalbard & Jan Mayen	Huippuvuoret ja Jan Mayen
+Sweden	Ruotsi
+Switzerland	Sveitsi
+Syria	Syyria
+São Tomé & Príncipe	São Tomé ja Príncipe
+Taiwan	Taiwan
+Tajikistan	Tadžikistan
+Tanzania	Tansania
+Thailand	Thaimaa
+Timor-Leste	Itä-Timor
+Togo	Togo
+Tokelau	Tokelau
+Tonga	Tonga
+Trinidad & Tobago	Trinidad ja Tobago
+Tristan da Cunha	Tristan da Cunha
+Tunisia	Tunisia
+Turkey	Turkki
+Turkmenistan	Turkmenistan
+Turks & Caicos Islands	Turks- ja Caicossaaret
+Tuvalu	Tuvalu
+Türkiye	Turkki
+U.S. Outlying Islands	Yhdysvaltain erillissaaret
+U.S. Virgin Islands	Yhdysvaltain Neitsytsaaret
+USA	Yhdysvallat
+Uganda	Uganda
+Ukraine	Ukraina
+United Arab Emirates	Arabiemiirikunnat
+United Kingdom	Iso-Britannia
+United Nations	Yhdistyneet kansakunnat
+United States	Yhdysvallat
+Unknown Region	tuntematon alue
+Uruguay	Uruguay
+Uzbekistan	Uzbekistan
+Vanuatu	Vanuatu
+Vatican City	Vatikaani
+Venezuela	Venezuela
+Vietnam	Vietnam
+Wallis & Futuna	Wallis ja Futuna
+Western Sahara	Länsi-Sahara
+Yemen	Jemen
+Zambia	Sambia
+Zimbabwe	Zimbabwe
+Åland Islands	Ahvenanmaa

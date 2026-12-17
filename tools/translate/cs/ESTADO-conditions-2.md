@@ -1,0 +1,1 @@
+Parte 2 de conditions (filas 2601-5200) HECHA: 8 tandas (t_00..t_07 en cond2/), unidas en conditions_part2.tsv y validadas. cond2/final.py regenera; pat.py = reglas de patrones (G6PD, HEMOGLOBIN, HPRT, series numeradas). %3B decodificado a ';' como en la parte 1.

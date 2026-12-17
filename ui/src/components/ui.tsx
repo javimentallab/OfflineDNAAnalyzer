@@ -2,17 +2,23 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Info } from "lucide-react";
-import { Dialog as D, Progress as P, Switch as S, Tabs as T, Tooltip as Tt } from "radix-ui";
+import { useTranslation } from "react-i18next";
+import { Dialog as D, Direction, Progress as P, Switch as S, Tabs as T, Tooltip as Tt } from "radix-ui";
+import { direction } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 /// Once at the root of the app: how long the pointer rests before a tip opens. A tip closes as
 /// soon as the pointer leaves what opens it, even onto the tip itself: an open tip over a tab or
-/// a button must not catch the click meant for them (asked by the author, 25-nov).
+/// a button must not catch the click meant for them (asked by the author, 25-nov). Also the
+/// direction of the writing for every Radix component (Arabic and Hebrew, right to left).
 export function TipProvider({ children }: { children: React.ReactNode }) {
+  const { i18n } = useTranslation();
   return (
-    <Tt.Provider delayDuration={300} skipDelayDuration={300} disableHoverableContent>
-      {children}
-    </Tt.Provider>
+    <Direction.Provider dir={direction(i18n.language)}>
+      <Tt.Provider delayDuration={300} skipDelayDuration={300} disableHoverableContent>
+        {children}
+      </Tt.Provider>
+    </Direction.Provider>
   );
 }
 
@@ -24,7 +30,7 @@ export function TipContent({ children, side = "top" }: { children: React.ReactNo
         side={side}
         sideOffset={6}
         collisionPadding={8}
-        className="no-print z-50 max-w-xs rounded-md border bg-popover px-3 py-2 text-left text-sm font-normal leading-snug text-popover-foreground shadow-md data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0"
+        className="no-print z-50 max-w-xs rounded-md border bg-popover px-3 py-2 text-start text-sm font-normal leading-snug text-popover-foreground shadow-md data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0"
       >
         {children}
       </Tt.Content>
@@ -163,7 +169,7 @@ export function Switch({ className, ...props }: React.ComponentProps<typeof S.Ro
       )}
       {...props}
     >
-      <S.Thumb className="pointer-events-none block size-4 rounded-full bg-background shadow transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0" />
+      <S.Thumb className="pointer-events-none block size-4 rounded-full bg-background shadow transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0 rtl:data-[state=checked]:-translate-x-4" />
     </S.Root>
   );
 }

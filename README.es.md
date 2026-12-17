@@ -1,6 +1,6 @@
 # OfflineDNAAnalyzer
 
-[English](README.md) · **Español**
+[English](README.md) · **Español** · [Português](README.pt.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [ไทย](README.th.md) · [हिन्दी](README.hi.md) · [Norsk bokmål](README.nb.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Suomi](README.fi.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Türkçe](README.tr.md) · [Tiếng Việt](README.vi.md) · [Bahasa Indonesia](README.id.md) · [العربية](README.ar.md) · [עברית](README.he.md)
 
 OfflineDNAAnalyzer lee el fichero de datos en bruto que descargas de un test de ADN comercial (23andMe, AncestryDNA, MyHeritage y otros) y lo interpreta en tu propio ordenador. Tu fichero no se sube a ningún sitio: el programa solo se conecta a internet para descargar las bases de datos científicas públicas que elijas, desde sus fuentes originales, y para comprobar si hay versiones nuevas de ellas.
 
@@ -80,6 +80,10 @@ Para generar el instalador (los formatos están en `src-tauri/tauri.conf.json`):
 ui\node_modules\.bin\tauri.cmd build
 ```
 
+## Contribuir y seguridad
+
+Fallos, ideas y cambios: ver [CONTRIBUTING.md](CONTRIBUTING.md) (en inglés). No adjuntes nunca tu fichero de ADN ni tus resultados en una incidencia: las incidencias son públicas. Los problemas de seguridad se comunican en privado, como explica [SECURITY.md](SECURITY.md).
+
 ## Licencia
 
-El código fuente de OfflineDNAAnalyzer está disponible bajo la [PolyForm Noncommercial License 1.0.0](LICENSE): puedes usarlo, modificarlo y compartirlo para cualquier fin no comercial. Las licencias de las bibliotecas, los datos y las bases que usa figuran en [NOTICE](NOTICE).
+El código fuente de OfflineDNAAnalyzer está disponible bajo la [PolyForm Noncommercial License 1.0.0](LICENSE): puedes usarlo, modificarlo y compartirlo para cualquier fin no comercial. Las licencias de las bibliotecas, los datos y las bases que usa figuran en [NOTICE](NOTICE), y los textos de las licencias de las bibliotecas que van dentro del programa, en [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt), que acompaña a los instaladores.

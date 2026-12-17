@@ -42,7 +42,7 @@ function Warning() {
       className="border-2 border-amber-500/60 bg-amber-500/10"
       short={
         <>
-          <TriangleAlert className="mr-1 inline size-4 align-text-bottom text-amber-600 dark:text-amber-400" />
+          <TriangleAlert className="me-1 inline size-4 align-text-bottom text-amber-600 dark:text-amber-400" />
           <span className="font-semibold">{t("repeats.warning_title")}:</span> {t("repeats.warning_short")}
         </>
       }
@@ -262,7 +262,7 @@ export function RepeatCard({ r }: { r: RepeatResult }) {
             {r.spanning_counts.length > 0 && <> {t("repeats.counts", { list: r.spanning_counts.map(([c, k]) => `${c}×${k}`).join(", ") })}</>}
           </p>
           {r.reasons.length > 0 && (
-            <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+            <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
               {r.reasons.map((x) => (
                 <li key={x}>{t(`repeats.reason.${x}`)}</li>
               ))}

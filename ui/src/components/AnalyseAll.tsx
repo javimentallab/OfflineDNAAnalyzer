@@ -159,7 +159,7 @@ export function AnalyseAllCard() {
               const err = x.step === "error" ? analysisErrors[x.section] : undefined;
               return (
                 <li key={x.section}>
-                  <button className="flex w-full items-start gap-2 rounded-md px-2 py-1 text-left hover:bg-accent" onClick={() => setPage(x.section)}>
+                  <button className="flex w-full items-start gap-2 rounded-md px-2 py-1 text-start hover:bg-accent" onClick={() => setPage(x.section)}>
                     <Icon
                       className={
                         "mt-0.5 size-4 shrink-0 " +

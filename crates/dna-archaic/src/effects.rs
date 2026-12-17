@@ -18,6 +18,30 @@ fn texts(lang: &str) -> (&'static str, bool) {
     match lang.split('-').next().unwrap_or("en") {
         "en" => (EN, false),
         "es" => (ES, false),
+        "pt" => (include_str!("../data/effects/pt.tsv"), false),
+        "fr" => (include_str!("../data/effects/fr.tsv"), false),
+        "de" => (include_str!("../data/effects/de.tsv"), false),
+        "it" => (include_str!("../data/effects/it.tsv"), false),
+        "nl" => (include_str!("../data/effects/nl.tsv"), false),
+        "pl" => (include_str!("../data/effects/pl.tsv"), false),
+        "ru" => (include_str!("../data/effects/ru.tsv"), false),
+        "uk" => (include_str!("../data/effects/uk.tsv"), false),
+        "ja" => (include_str!("../data/effects/ja.tsv"), false),
+        "ko" => (include_str!("../data/effects/ko.tsv"), false),
+        "th" => (include_str!("../data/effects/th.tsv"), false),
+        "hi" => (include_str!("../data/effects/hi.tsv"), false),
+        "nb" => (include_str!("../data/effects/nb.tsv"), false),
+        "sv" => (include_str!("../data/effects/sv.tsv"), false),
+        "da" => (include_str!("../data/effects/da.tsv"), false),
+        "fi" => (include_str!("../data/effects/fi.tsv"), false),
+        "cs" => (include_str!("../data/effects/cs.tsv"), false),
+        "hu" => (include_str!("../data/effects/hu.tsv"), false),
+        "tr" => (include_str!("../data/effects/tr.tsv"), false),
+        "vi" => (include_str!("../data/effects/vi.tsv"), false),
+        "id" => (include_str!("../data/effects/id.tsv"), false),
+        "ar" => (include_str!("../data/effects/ar.tsv"), false),
+        "he" => (include_str!("../data/effects/he.tsv"), false),
+        "zh" | "zh-CN" => (include_str!("../data/effects/zh-CN.tsv"), false),
         _ => (EN, true),
     }
 }
@@ -253,11 +277,22 @@ mod tests {
                 assert!((1..=22).contains(&s.chrom) && s.pos > 0);
             }
             assert!(!e.references.is_empty());
-            for lang in [EN, ES] {
-                let line = lang.lines().find(|l| l.split('\t').next() == Some(e.id.as_str())).unwrap_or_else(|| panic!("{} has no text", e.id));
-                assert_eq!(line.split('\t').count(), 5, "{}", e.id);
+            for &lang in dna_core::LANGUAGES {
+                let (text, untranslated) = texts(lang);
+                assert!(!untranslated, "{lang}");
+                let line = text.lines().find(|l| l.split('\t').next() == Some(e.id.as_str())).unwrap_or_else(|| panic!("{} has no text in {lang}", e.id));
+                assert_eq!(line.split('\t').count(), 5, "{} {lang}", e.id);
+                assert!(line.split('\t').take(4).all(|x| !x.is_empty()), "{} {lang}", e.id);
             }
         }
+        // Every text line belongs to an effect.
+        for &lang in dna_core::LANGUAGES {
+            for line in texts(lang).0.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()) {
+                let id = line.split('\t').next().unwrap();
+                assert!(t.iter().any(|e| e.id == id), "{id} {lang}");
+            }
+        }
+        assert!(!texts("zh").1 && texts("ca").1);
     }
 
     #[test]
@@ -273,7 +308,8 @@ mod tests {
         let oas = r.iter().find(|e| e.id == "oas1").unwrap();
         assert_eq!(oas.copies, Some(0));
         assert!(r.iter().find(|e| e.id == "pgr").unwrap().copies.is_none());
-        assert!(evaluate(&calls, "fr", true)[0].untranslated);
+        assert!(!evaluate(&calls, "fr", true)[0].untranslated);
+        assert!(evaluate(&calls, "ca", true)[0].untranslated);
     }
 
     #[test]

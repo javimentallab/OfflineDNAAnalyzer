@@ -1,0 +1,45 @@
+# Danske navne på grupperne af træk i GWAS Catalog (gwas_traits.tsv). Kataloget angiver dem kun på engelsk:
+# automatisk oversættelse lavet til programmet (16-dec-2026), markeret som sådan i brugerfladen.
+hair_color	Hårfarve
+skin_pigmentation	Hudpigmentering
+eye_color	Øjenfarve
+tanning	Solbrunhed
+sunburn	Solskoldning
+sun_sensitivity	Hudens følsomhed over for sol
+freckles	Fregner
+facial_pigmentation	Pigmentpletter i ansigtet
+nevus_count	Antal modermærker
+balding	Skaldethed
+hair_shape	Hårets form (glat eller krøllet)
+facial_hair	Skægvækst
+earlobe	Fastsiddende ørelap
+lobe_size	Ørelappens størrelse
+ear_protrusion	Udstående ører
+ear_shape	Ørets form
+nose_shape	Næsens form
+chin_shape	Hagens form
+lip_shape	Læbernes form
+wrinkles	Rynker i ansigtet
+handedness	At være venstre- eller højrehåndet
+grip_strength	Håndtrykkets styrke
+endurance	Fysisk udholdenhed
+voice_drop	Alder ved stemmeskift
+coffee	Kaffeforbrug
+caffeine_level	Koffein i blodet
+tea	Teforbrug
+alcohol	Alkoholforbrug
+bitter_drinks	Forbrug af bitre drikke (kaffe, te, øl…)
+sweet_drinks	Forbrug af søde drikke (juice, sodavand…)
+flushing	Rødmen i ansigtet
+sweet_liking	Præference for sødt
+bitter_taste	Opfattelse af bitter smag
+sweet_taste	Opfattelse af sød smag
+taste	Smagssans
+smell	Lugtesans
+motion_sickness	Transportsyge
+chronotype	Kronotype (morgen- eller aftenmenneske)
+sleep_duration	Timers søvn
+sleep_latency	Tid til at falde i søvn
+daytime_sleepiness	Søvnighed om dagen
+short_sleep	Kort søvn
+snoring	Snorken

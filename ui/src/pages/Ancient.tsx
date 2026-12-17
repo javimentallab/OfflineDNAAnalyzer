@@ -427,7 +427,7 @@ export default function AncientPage() {
               ))}
               {hasPlaceNames(lng) && <p className="text-muted-foreground">{t("ancient.places_translated")}</p>}
               <p className="text-muted-foreground">{t("ancient.models_papers")}</p>
-              <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+              <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
                 {ancient.world && <li>{t("ancient.world_papers", { paper: ancient.world.paper, doi: ancient.world.doi })}</li>}
                 {models.map((m) => (
                   <li key={m.id}>
@@ -607,7 +607,7 @@ function Reasons({ reasons }: { reasons: string[] }) {
   const { t } = useTranslation();
   if (reasons.length === 0) return null;
   return (
-    <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+    <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
       {fitReasons(reasons).map((r) => (
         <li key={r}>{t(`ancient.reason.${r}`)}</li>
       ))}
@@ -901,7 +901,7 @@ function PersonCard({
         <>
           <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs sm:grid-cols-4">
             <Field label={t("ancient.distance")} tip={t("ancient.method")}>
-              <span className="mr-2">{dist(p.distance, lng)}</span>
+              <span className="me-2">{dist(p.distance, lng)}</span>
               <NearnessBar value={p.distance} scale={scale} />
             </Field>
             <Field label={t("ancient.snps")}>{formatNumber(p.snps, lng)}</Field>
@@ -963,7 +963,7 @@ function Coverage({ a, models }: { a: AncientReport; models: ShownModel[] }) {
         <CardDescription>{t("ancient.coverage", { used: n(c.snps_used), total: n(c.aadr_snps), pct: formatPercent(c.snps_used / Math.max(1, c.aadr_snps), lng, 1) })}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-2 text-sm">
-        <ul className="list-disc space-y-0.5 pl-5">
+        <ul className="list-disc space-y-0.5 ps-5">
           <li>{t("ancient.coverage_compared", { count: c.snps_compared, n: n(c.snps_compared) })}</li>
           <li>{t("ancient.coverage_people", { people: n(c.people), groups: n(c.groups) })}</li>
           {c.people_too_few > 0 && <li>{t("ancient.coverage_too_few", { n: n(c.people_too_few) })}</li>}
@@ -1068,7 +1068,7 @@ function AncientPrint({ a, models, model, scale }: { a: AncientReport; models: S
         {others.length > 0 && (
           <div className="space-y-2">
             <h3 className="text-base font-semibold">{t("ancient.other_models")}</h3>
-            <ul className="list-disc space-y-0.5 pl-5 text-xs">
+            <ul className="list-disc space-y-0.5 ps-5 text-xs">
               {others.map((m) => (
                 <li key={m.id}>
                   <span className="font-medium">{t(`ancient.model.${m.id}`)}</span>: {line(m)}

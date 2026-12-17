@@ -1,0 +1,45 @@
+# Nama dalam bahasa Indonesia untuk kelompok sifat GWAS Catalog (gwas_traits.tsv). Katalog hanya menyediakannya dalam bahasa Inggris:
+# terjemahan otomatis yang dibuat untuk program (17-nov-2026), ditandai demikian pada antarmuka.
+hair_color	Warna rambut
+skin_pigmentation	Pigmentasi kulit
+eye_color	Warna mata
+tanning	Penggelapan kulit saat berjemur
+sunburn	Sengatan matahari
+sun_sensitivity	Kepekaan kulit terhadap matahari
+freckles	Bintik wajah
+facial_pigmentation	Bercak pigmen di wajah
+nevus_count	Jumlah tahi lalat
+balding	Kebotakan
+hair_shape	Bentuk rambut (lurus atau keriting)
+facial_hair	Kepadatan jenggot
+earlobe	Cuping telinga menempel
+lobe_size	Ukuran cuping telinga
+ear_protrusion	Telinga menonjol
+ear_shape	Bentuk telinga
+nose_shape	Bentuk hidung
+chin_shape	Bentuk dagu
+lip_shape	Bentuk bibir
+wrinkles	Kerutan di wajah
+handedness	Kidal atau tidak
+grip_strength	Kekuatan genggaman tangan
+endurance	Daya tahan fisik
+voice_drop	Usia perubahan suara
+coffee	Konsumsi kopi
+caffeine_level	Kafein dalam darah
+tea	Konsumsi teh
+alcohol	Konsumsi alkohol
+bitter_drinks	Konsumsi minuman pahit (kopi, teh, bir…)
+sweet_drinks	Konsumsi minuman manis (jus, minuman bersoda…)
+flushing	Wajah memerah
+sweet_liking	Kesukaan pada rasa manis
+bitter_taste	Persepsi rasa pahit
+sweet_taste	Persepsi rasa manis
+taste	Persepsi rasa
+smell	Penciuman
+motion_sickness	Mabuk perjalanan
+chronotype	Kronotipe (orang pagi atau malam)
+sleep_duration	Lama tidur
+sleep_latency	Waktu untuk tertidur
+daytime_sleepiness	Kantuk di siang hari
+short_sleep	Tidur singkat
+snoring	Mendengkur

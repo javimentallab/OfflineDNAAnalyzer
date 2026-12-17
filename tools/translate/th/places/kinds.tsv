@@ -1,0 +1,152 @@
+# Tipo de lugar por su primera o última palabra, en tailandés (genérico delante). `suffix|prefix<TAB>inglés<TAB>tailandés`; {n} = nombre.
+suffix	Autonomous Region	เขตปกครองตนเอง{n}
+suffix	Autonomous Prefecture	เขตปกครองตนเองระดับจังหวัด{n}
+suffix	Autonomous County	เทศมณฑลปกครองตนเอง{n}
+suffix	Autonomous Okrug	เขตปกครองตนเอง{n}
+suffix	Autonomous Oblast	แคว้นปกครองตนเอง{n}
+suffix	Autonomous Republic	สาธารณรัฐปกครองตนเอง{n}
+suffix	Republic of	สาธารณรัฐ{n}
+suffix	Republic	สาธารณรัฐ{n}
+suffix	Regional Unit	เขตภูมิภาค{n}
+suffix	Municipal District	เขตเทศบาล{n}
+suffix	City Municipality	เทศบาลนคร{n}
+suffix	city Municipality	เทศบาลนคร{n}
+suffix	district District	อำเภอ{n}
+suffix	County	เทศมณฑล{n}
+suffix	county	เทศมณฑล{n}
+suffix	Region	ภูมิภาค{n}
+suffix	region	ภูมิภาค{n}
+suffix	District	เขต{n}
+suffix	district	เขต{n}
+suffix	Province	จังหวัด{n}
+suffix	province	จังหวัด{n}
+suffix	Municipality	เทศบาล{n}
+suffix	Muncipality	เทศบาล{n}
+suffix	municipality	เทศบาล{n}
+suffix	Regency	เขตการปกครอง{n}
+suffix	Oblast	แคว้น{n}
+suffix	oblast	แคว้น{n}
+suffix	Krai	ไกร{n}
+suffix	Raion	เขต{n}
+suffix	Rayon	เขต{n}
+suffix	Department	จังหวัด{n}
+suffix	Dpto.	จังหวัด{n}
+suffix	Arrondissement	อาร์ร็องดิสมอง{n}
+suffix	Prefecture	จังหวัด{n}
+suffix	Governorate	เขตผู้ว่าการ{n}
+suffix	Ulus	อูลุส{n}
+suffix	Village	หมู่บ้าน{n}
+suffix	village	หมู่บ้าน{n}
+suffix	town	เมือง{n}
+suffix	Town	เมือง{n}
+suffix	City	เมือง{n}
+suffix	city	เมือง{n}
+suffix	commune	คอมมูน{n}
+suffix	Commune	คอมมูน{n}
+suffix	parish	ตำบล{n}
+suffix	Parish	ตำบล{n}
+suffix	State	รัฐ{n}
+suffix	Islands	หมู่เกาะ{n}
+suffix	Island	เกาะ{n}
+suffix	island	เกาะ{n}
+suffix	Rock Shelter	เพิงผา{n}
+suffix	Rockshelter	เพิงผา{n}
+suffix	rock shelter	เพิงผา{n}
+suffix	rockshelter	เพิงผา{n}
+suffix	Shell Midden	กองเปลือกหอย{n}
+suffix	shell midden	กองเปลือกหอย{n}
+suffix	Midden	กองขยะโบราณ{n}
+suffix	Caves	กลุ่มถ้ำ{n}
+suffix	Cave	ถ้ำ{n}
+suffix	cave	ถ้ำ{n}
+suffix	Cavern	ถ้ำ{n}
+suffix	River	แม่น้ำ{n}
+suffix	river	แม่น้ำ{n}
+suffix	Lake	ทะเลสาบ{n}
+suffix	Valley	หุบเขา{n}
+suffix	valley	หุบเขา{n}
+suffix	Bay	อ่าว{n}
+suffix	Hills	เนินเขา{n}
+suffix	Hill	เนิน{n}
+suffix	Mountains	เทือกเขา{n}
+suffix	Mountain	ภูเขา{n}
+suffix	mountain	ภูเขา{n}
+suffix	Peninsula	คาบสมุทร{n}
+suffix	peninsula	คาบสมุทร{n}
+suffix	Plain	ที่ราบ{n}
+suffix	Plateau	ที่ราบสูง{n}
+suffix	Desert	ทะเลทราย{n}
+suffix	Coast	ชายฝั่ง{n}
+suffix	coast	ชายฝั่ง{n}
+suffix	Basin	แอ่ง{n}
+suffix	basin	แอ่ง{n}
+suffix	Site	แหล่งโบราณคดี{n}
+suffix	site	แหล่งโบราณคดี{n}
+suffix	Cemetery	สุสาน{n}
+suffix	cemetery	สุสาน{n}
+suffix	Necropolis	สุสานโบราณ{n}
+suffix	necropolis	สุสานโบราณ{n}
+suffix	Quarry	เหมืองหิน{n}
+suffix	quarry	เหมืองหิน{n}
+suffix	Settlement	ชุมชน{n}
+suffix	settlement	ชุมชน{n}
+suffix	Hillfort	ป้อมบนเนิน{n}
+suffix	hillfort	ป้อมบนเนิน{n}
+suffix	Reservoir	อ่างเก็บน้ำ{n}
+suffix	National Park	อุทยานแห่งชาติ{n}
+suffix	Nature Reserve	เขตอนุรักษ์ธรรมชาติ{n}
+suffix	Burial Ground	ที่ฝังศพ{n}
+suffix	Tomb	สุสาน{n}
+suffix	tomb	สุสาน{n}
+suffix	Barrow	เนินฝังศพ{n}
+suffix	Shell Mound	เนินเปลือกหอย{n}
+suffix	Mounds	กลุ่มเนินดิน{n}
+suffix	Cairns	กลุ่มหินกอง{n}
+suffix	Cairn	หินกอง{n}
+suffix	Cist	หลุมฝังศพหิน{n}
+suffix	Mound	เนินดิน{n}
+suffix	Kurgan	คูร์กาน{n}
+suffix	kurgan	คูร์กาน{n}
+suffix	Farm	ฟาร์ม{n}
+suffix	farm	ฟาร์ม{n}
+suffix	Church	โบสถ์{n}
+suffix	Abbey	อาราม{n}
+suffix	Castle	ปราสาท{n}
+suffix	Monastery	อาราม{n}
+suffix	Fort	ป้อม{n}
+suffix	Steppe	ทุ่งหญ้าสเตปป์{n}
+prefix	Republic of	สาธารณรัฐ{n}
+prefix	Isle of	เกาะ{n}
+prefix	Island of	เกาะ{n}
+prefix	Province of	จังหวัด{n}
+prefix	Region of	ภูมิภาค{n}
+prefix	Lake	ทะเลสาบ{n}
+prefix	Mount	ภูเขา{n}
+prefix	Cape	แหลม{n}
+prefix	village of	หมู่บ้าน{n}
+prefix	village	หมู่บ้าน{n}
+prefix	Village	หมู่บ้าน{n}
+prefix	Vale of	หุบเขา{n}
+prefix	Valley of	หุบเขา{n}
+prefix	Cave of	ถ้ำ{n}
+prefix	Necropolis of	สุสานโบราณ{n}
+prefix	Gulf of	อ่าว{n}
+prefix	Strait of	ช่องแคบ{n}
+prefix	Bay of	อ่าว{n}
+prefix	Abbey of	อาราม{n}
+prefix	Palace of	พระราชวัง{n}
+prefix	Church of	โบสถ์{n}
+prefix	cemetery	สุสาน{n}
+prefix	Cemetery	สุสาน{n}
+prefix	site	แหล่งโบราณคดี{n}
+prefix	field	ทุ่ง{n}
+prefix	church	โบสถ์{n}
+prefix	modern	สมัยใหม่{n}
+prefix	Grad	เมือง{n}
+prefix	Općina	เทศบาล{n}
+prefix	Gmina	เทศบาล{n}
+prefix	Provincia de	จังหวัด{n}
+prefix	Ptdo. de	ปาร์ตีโด{n}
+prefix	Ptdo.	ปาร์ตีโด{n}
+prefix	Bashkia	เทศบาล{n}
+prefix	Kreis	เขต{n}

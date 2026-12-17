@@ -60,7 +60,7 @@ function GenccDiseaseBlock({ d }: { d: GenccDisease }) {
         )}
         {d.moi.length > 0 && <span className="text-xs text-muted-foreground">{d.moi.map((m) => t(`moi.${m}`, { defaultValue: m })).join(", ")}</span>}
       </div>
-      <ul className="space-y-0.5 pl-4 text-xs text-muted-foreground">
+      <ul className="space-y-0.5 ps-4 text-xs text-muted-foreground">
         {d.sources.map((s, i) => (
           <li key={i}>
             {s.submitter} ·{" "}
@@ -68,7 +68,7 @@ function GenccDiseaseBlock({ d }: { d: GenccDisease }) {
             {s.moi && s.moi !== "UD" ? ` · ${t(`moi.${s.moi}`, { defaultValue: s.moi })}` : ""}
             {s.date ? ` · ${s.date}` : ""}
             {s.url && (
-              <button className="no-print ml-2 text-primary hover:underline" onClick={() => void openUrl(s.url!)}>
+              <button className="no-print ms-2 text-primary hover:underline" onClick={() => void openUrl(s.url!)}>
                 {t("gencc.report")}
               </button>
             )}
@@ -158,7 +158,7 @@ function ActionItemBlock({ a }: { a: ActionItem }) {
       <p className="text-xs text-muted-foreground">
         {[a.mondo, a.omim].filter(Boolean).join(" · ")}
         {a.updated ? `${a.mondo || a.omim ? " · " : ""}${t("actionability.updated", { date: a.updated })}` : ""}
-        <button className="no-print ml-2 text-primary hover:underline" onClick={() => void openUrl(a.url)}>
+        <button className="no-print ms-2 text-primary hover:underline" onClick={() => void openUrl(a.url)}>
           {t("actionability.report")}
         </button>
       </p>

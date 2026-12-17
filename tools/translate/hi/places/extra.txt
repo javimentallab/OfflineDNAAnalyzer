@@ -1,0 +1,141 @@
+Kachugskiy	काचुग्स्की
+Kirovsky	किरोव्स्की
+Kostolac	कोस्तोलाच
+Predgorny	प्रेदगोर्नी
+Punilla	पुनिया
+San Javier	सान ख़ाविएर
+Antofagasta de la Sierra	अंतोफ़ागास्ता दे ला सिएरा
+Bokhanskiy	बोख़ान्स्की
+Braničevo	ब्रानिचेवो
+Dnieperpetrovsk	दनिप्रोपेत्रोव्स्क
+Ischilín	इस्चिलिन
+Litoměřice	लितोमेरज़ित्से
+Ongudaysky	ओन्गुदाय्स्की
+Remontnensky	रेमोन्तनेन्स्की
+Sremska Mitrovica	स्रेम्सका मित्रोविका
+Bårse	बोर्से
+Enbekshikazakh	एनबेकशिकज़ाख़
+Krasnoyarsky	क्रास्नोयार्स्की
+Mönkhkhairkhan	मोनख़ख़ैरख़ान
+Olkhonskiy	ओल्ख़ोन्स्की
+Seulo	सेउलो
+Sigtuna	सिग्तुना
+Subcarpathian	उप-कार्पेथियन
+Wallonne Gewest	वालोन क्षेत्र
+Akhuryan	अख़ुर्यान
+Aqtoğay	अकतोगाय
+Askizsky	अस्किज़्स्की
+Cochinoca	कोचिनोका
+Delgerkhaan	देलगेरख़ान
+Jõelähtme	योएलेहत्मे
+Kinel	किनेल
+Kurgan	कुर्गन
+Laramate	लारामाते
+Lucanas	लुकानास
+Myasnikovsky	म्यास्निकोव्स्की
+Neftegorsky	नेफ़्तेगोर्स्की
+North Tierra del Fuego	उत्तरी तिएरा देल फ़ुएगो
+Otyrar	ओत्रार
+Püspökladány	पुश्पोकलादान्य
+Río Primero	रियो प्रिमेरो
+San Fernando	सान फ़र्नांदो
+Santa María	सांता मारिया
+Vasylivka	वासिलिव्का
+Xinyuan	शिनयुआन
+Yatağan	यातागान
+Banda	बांडा
+Belén	बेलेन
+Brześć Kujawski	ब्रजेस्च कुयावस्की
+Calamuchita	कालामुचिता
+Caroline	कैरोलीन
+Dahua Yao	दाहुआ याओ
+Derecske	देरेचके
+Elo	एलो
+Hajdúszoboszló	हायदूसोबोस्लो
+Horodło	होरोद्वो
+Ingavi	इंगावी
+Ipatovsky	इपातोव्स्की
+Kunszentmiklós	कुनसेंतमिक्लोश
+Maykopsky	मायकोप्स्की
+Mór	मोर
+Nogent-sur-Seine	नोज़ों-सुर-सेन
+Odžaci	ओजाची
+Oktyabrsky	ओक्त्याब्र्स्की
+Shet	शेत
+Smørum	स्मोरुम
+Tekesi	तेकेसी
+Thornholme	थॉर्नहोम
+Volzhsky	वोल्ज़्स्की
+Yashkulsky	याशकुल्स्की
+Zhigalovskiy	झिगालोव्स्की
+Altanbulag	अल्तानबुलाग
+Ambato	अंबातो
+Arroyito	अरोयीतो
+Balatonkeresztúr	बालातोनकेरेस्तूर
+Battsengel	बात्सेंगेल
+Bayinguoleng	बायिंगुओलेंग
+Baymaksky	बायमाक्स्की
+Beimbet Mylin	बेइमबेत मिलिन
+Bogradsky	बोग्राद्स्की
+Boljetin	बोलेतिन
+Central Minas Gerais	मध्य मिनास गेरैस
+Chüy	चुई
+Crooked	क्रुक्ड
+Dabas	दाबास
+Dariganga	दरिगंगा
+Drechterland	द्रेख़्टरलैंड
+Fleskum	फ़्लेस्कुम
+Füzesabony	फ़ुज़ेशाबोन्य
+Gavrilovo-Posadsky	गावरिलोवो-पोसाद्स्की
+Glina	ग्लीना
+Gyomaendrőd	ज्योमाएन्ड्रोद
+Hajdúböszörmény	हायदूबोसोर्मेन्य
+Iki-Burulsky	इकि-बुरुल्स्की
+Kabardino-Balkarian	काबार्दिनो-बल्कार
+Kata	काता
+Katonkaragay	कातोन-करागाय
+Ken-Su	केन-सू
+Ketchenerovsky	केतचेनेरोव्स्की
+Khotont	खोतोंत
+Khutag-Öndor	खुताग-ओंदोर
+Khvalynsk	ख़्वालिन्स्क
+Kilwa	किलवा
+Końskie	कोन्स्किए
+Krasnogvardeysky	क्रास्नोग्वार्देय्स्की
+Krasnoshchyokovsky	क्रास्नोश्चोकोव्स्की
+La Clape	ला क्लैप
+Laguardia	लागुआर्दिया
+Lahaul & Spiti	लाहौल और स्पीति
+Lieurary	ल्यूराय
+Lihu Yaozu	लिहू याओ
+Lääne-Viru	लेने-विरु
+Lüganuse	ल्यूगानुसे
+Marcali	मार्चाली
+Martök	मार्तोक
+Mezőkövesd	मेज़ोकोवेश्द
+Muuksi	मूक्सी
+Northern Black Sea	उत्तरी काला सागर
+Northern Great	उत्तरी विशाल
+Pervomaysky	पेरवोमाय्स्की
+Rio Ilave	रियो इलावे
+Sakhtysh	साख़्तिश
+San Alberto	सान आल्बेर्तो
+Sergiyevsky	सेर्गिएव्स्की
+Sherabod	शेराबाद
+South Santa Catarina	दक्षिणी सांता कातारीना
+Southeast Turkey	दक्षिण-पूर्वी तुर्किये
+Spassky	स्पास्की
+Suzdalsky	सुज़दाल्स्की
+Svilengrad	स्विलेनग्राद
+Talin	तालिन
+Temwen	तेमवेन
+Tulumba	तुलुम्बा
+Törökszentmiklós	तोरोकसेंतमिक्लोश
+Ulaankhus	उलानख़ुस
+Ust-Abakansky	उस्त-अबाकान्स्की
+Utyovka	उत्योव्का
+Yaroslavsky	यारोस्लाव्स्की
+Yizre'el	यिज़्रेल
+southern Kenya	दक्षिणी केन्या
+Ölziit	ओल्ज़ीत
+Żórawina	ज़ुरावीना

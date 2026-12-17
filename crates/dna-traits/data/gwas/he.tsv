@@ -1,0 +1,45 @@
+# שמות בעברית של קבוצות התכונות של GWAS Catalog (gwas_traits.tsv). הקטלוג נותן אותן באנגלית בלבד:
+# תרגום אוטומטי שנעשה עבור התוכנה (17 בדצמבר 2026), מסומן כך בממשק.
+hair_color	צבע שיער
+skin_pigmentation	פיגמנטציה של העור
+eye_color	צבע עיניים
+tanning	שיזוף
+sunburn	כוויות שמש
+sun_sensitivity	רגישות העור לשמש
+freckles	נמשים
+facial_pigmentation	כתמי פיגמנט בפנים
+nevus_count	מספר שומות
+balding	קרחת
+hair_shape	צורת השיער (חלק או מתולתל)
+facial_hair	צפיפות הזקן
+earlobe	תנוך אוזן צמוד
+lobe_size	גודל תנוך האוזן
+ear_protrusion	אוזניים בולטות
+ear_shape	צורת האוזן
+nose_shape	צורת האף
+chin_shape	צורת הסנטר
+lip_shape	צורת השפתיים
+wrinkles	קמטים בפנים
+handedness	שמאליות או ימניות
+grip_strength	כוח האחיזה של היד
+endurance	סיבולת גופנית
+voice_drop	גיל שבירת הקול
+coffee	צריכת קפה
+caffeine_level	קפאין בדם
+tea	צריכת תה
+alcohol	צריכת אלכוהול
+bitter_drinks	צריכת משקאות מרים (קפה, תה, בירה…)
+sweet_drinks	צריכת משקאות מתוקים (מיצים, משקאות קלים…)
+flushing	הסמקה בפנים
+sweet_liking	חיבה למתוק
+bitter_taste	תפיסת הטעם המר
+sweet_taste	תפיסת הטעם המתוק
+taste	תפיסת טעם
+smell	חוש הריח
+motion_sickness	בחילת תנועה בנסיעות
+chronotype	כרונוטיפ (בוקר או ערב)
+sleep_duration	שעות שינה
+sleep_latency	זמן ההירדמות
+daytime_sleepiness	ישנוניות במהלך היום
+short_sleep	שינה קצרה
+snoring	נחירות

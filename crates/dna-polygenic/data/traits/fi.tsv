@@ -1,0 +1,50 @@
+Coronary artery disease	Sepelvaltimotauti	automatic
+Atrial fibrillation	Eteisvärinä	automatic
+Type 2 diabetes	Tyypin 2 diabetes	automatic
+Ischemic stroke	Aivoinfarkti	automatic
+Venous thromboembolism	Laskimotromboembolia	automatic
+LDL cholesterol	LDL-kolesteroli	automatic
+HDL cholesterol	HDL-kolesteroli	automatic
+Triglycerides	Triglyseridit	automatic
+Systolic blood pressure	Systolinen verenpaine	automatic
+Chronic kidney disease	Krooninen munuaissairaus	automatic
+Gout	Kihti	automatic
+Body mass index	Painoindeksi	automatic
+Height	Pituus	automatic
+Breast cancer	Rintasyöpä	automatic
+Prostate cancer	Eturauhassyöpä	automatic
+Colorectal cancer	Paksusuolen ja peräsuolen syöpä	automatic
+Melanoma	Melanooma	automatic
+Asthma	Astma	automatic
+Type 1 diabetes	Tyypin 1 diabetes	official	243377
+Coeliac disease	Keliakia	official	555
+Rheumatoid arthritis	Nivelreuma	official	284130
+Psoriasis	Psoriasis	automatic
+Multiple sclerosis	MS-tauti	official	802
+Inflammatory bowel disease	Tulehduksellinen suolistosairaus	automatic
+Hypothyroidism	Kilpirauhasen vajaatoiminta	automatic
+Alzheimer disease	Alzheimerin tauti	official	238616
+Parkinson disease	Parkinsonin tauti	automatic
+Glaucoma	Glaukooma	automatic
+Age-related macular degeneration	Ikääntymiseen liittyvä silmänpohjan rappeuma	official	279
+Osteoporosis	Osteoporoosi	automatic
+Gallstones	Sappikivet	automatic
+Systemic lupus erythematosus	Systeeminen lupus erythematosus	official	536
+Cognitive ability (fluid intelligence)	Kognitiivinen kyky (fluidi älykkyys)	automatic
+Years of education	Koulutusvuodet	automatic
+Neuroticism	Neuroottisuus	automatic
+Vitamin D (25-hydroxyvitamin D)	D-vitamiini (25-hydroksivitamiini D)	automatic
+Ferritin	Ferritiini	automatic
+Glycated haemoglobin (HbA1c)	Glykosyloitu hemoglobiini (HbA1c)	automatic
+Uric acid	Virtsahappo	automatic
+Total cholesterol	Kokonaiskolesteroli	automatic
+Lipoprotein(a)	Lipoproteiini(a)	automatic
+Total bilirubin	Kokonaisbilirubiini	automatic
+Alanine aminotransferase (ALT)	Alaniiniaminotransferaasi (ALAT)	automatic
+Gamma-glutamyl transferase (GGT)	Gammaglutamyylitransferaasi (GT)	automatic
+C-reactive protein	C-reaktiivinen proteiini	automatic
+Calcium	Kalsium	automatic
+Creatinine	Kreatiniini	automatic
+Haemoglobin	Hemoglobiini	automatic
+Platelet count	Verihiutaleet	automatic
+White blood cell count	Valkosolut	automatic

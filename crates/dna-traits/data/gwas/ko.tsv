@@ -1,0 +1,45 @@
+# GWAS Catalog 형질 그룹(gwas_traits.tsv)의 한국어 이름. 카탈로그는 영어로만 제공합니다:
+# 프로그램을 위해 만든 자동 번역(2026-11-17)이며, 화면에도 그렇게 표시됩니다.
+hair_color	머리카락 색
+skin_pigmentation	피부 색소 침착
+eye_color	눈 색
+tanning	선탠(피부가 그을림)
+sunburn	햇볕에 의한 화상
+sun_sensitivity	햇볕에 대한 피부 민감도
+freckles	주근깨
+facial_pigmentation	얼굴의 색소 반점
+nevus_count	점의 개수
+balding	대머리
+hair_shape	머리카락 모양(직모 또는 곱슬)
+facial_hair	수염의 밀도
+earlobe	붙은 귓불
+lobe_size	귓불 크기
+ear_protrusion	튀어나온 귀
+ear_shape	귀 모양
+nose_shape	코 모양
+chin_shape	턱 모양
+lip_shape	입술 모양
+wrinkles	얼굴 주름
+handedness	왼손잡이 또는 오른손잡이
+grip_strength	손아귀 힘
+endurance	지구력
+voice_drop	변성기 나이
+coffee	커피 섭취량
+caffeine_level	혈중 카페인 농도
+tea	차 섭취량
+alcohol	술 섭취량
+bitter_drinks	쓴 음료(커피, 차, 맥주 등) 섭취량
+sweet_drinks	단 음료(주스, 청량음료 등) 섭취량
+flushing	얼굴 홍조
+sweet_liking	단맛 선호
+bitter_taste	쓴맛 인지
+sweet_taste	단맛 인지
+taste	맛 인지
+smell	후각
+motion_sickness	멀미
+chronotype	크로노타입(아침형 또는 저녁형)
+sleep_duration	수면 시간
+sleep_latency	잠들기까지 걸리는 시간
+daytime_sleepiness	낮 졸림
+short_sleep	짧은 수면
+snoring	코골이

@@ -1,0 +1,144 @@
+# Rodzaje miejsc po polsku: typ, forma angielska, forma polska ({n} to nazwa).
+suffix	Autonomous Region	region autonomiczny {n}
+suffix	Autonomous Prefecture	prefektura autonomiczna {n}
+suffix	Autonomous County	hrabstwo autonomiczne {n}
+suffix	Autonomous Okrug	okręg autonomiczny {n}
+suffix	Autonomous Oblast	obwód autonomiczny {n}
+suffix	Autonomous Republic	republika autonomiczna {n}
+suffix	Republic of	Republika {n}
+suffix	Republic	Republika {n}
+suffix	Regional Unit	jednostka regionalna {n}
+suffix	Municipal District	dzielnica miejska {n}
+suffix	City Municipality	gmina miejska {n}
+suffix	city Municipality	gmina miejska {n}
+suffix	district District	dystrykt {n}
+suffix	County	hrabstwo {n}
+suffix	county	hrabstwo {n}
+suffix	Region	region {n}
+suffix	region	region {n}
+suffix	District	dystrykt {n}
+suffix	district	dystrykt {n}
+suffix	Province	prowincja {n}
+suffix	province	prowincja {n}
+suffix	Municipality	gmina {n}
+suffix	Muncipality	gmina {n}
+suffix	Regency	regencja {n}
+suffix	municipality	gmina {n}
+suffix	Oblast	obwód {n}
+suffix	oblast	obwód {n}
+suffix	Krai	kraj {n}
+suffix	Raion	rejon {n}
+suffix	Rayon	rejon {n}
+suffix	Department	departament {n}
+suffix	Dpto.	departament {n}
+suffix	Arrondissement	okręg {n}
+suffix	Prefecture	prefektura {n}
+suffix	Governorate	muhafaza {n}
+suffix	Ulus	ułus {n}
+suffix	Village	wieś {n}
+suffix	village	wieś {n}
+suffix	town	miasto {n}
+suffix	Town	miasto {n}
+suffix	City	miasto {n}
+suffix	city	miasto {n}
+suffix	commune	gmina {n}
+suffix	Commune	gmina {n}
+suffix	parish	parafia {n}
+suffix	Parish	parafia {n}
+suffix	State	stan {n}
+suffix	Islands	wyspy {n}
+suffix	Island	wyspa {n}
+suffix	island	wyspa {n}
+suffix	Rock Shelter	schronisko skalne {n}
+suffix	Rockshelter	schronisko skalne {n}
+suffix	rock shelter	schronisko skalne {n}
+suffix	rockshelter	schronisko skalne {n}
+suffix	Shell Midden	kopiec muszlowy {n}
+suffix	shell midden	kopiec muszlowy {n}
+suffix	Midden	kopiec śmietniskowy {n}
+suffix	Caves	jaskinie {n}
+suffix	Cave	jaskinia {n}
+suffix	cave	jaskinia {n}
+suffix	Cavern	pieczara {n}
+suffix	River	rzeka {n}
+suffix	river	rzeka {n}
+suffix	Lake	jezioro {n}
+suffix	Valley	dolina {n}
+suffix	valley	dolina {n}
+suffix	Bay	zatoka {n}
+suffix	Hills	wzgórza {n}
+suffix	Hill	wzgórze {n}
+suffix	Mountains	góry {n}
+suffix	Mountain	góra {n}
+suffix	mountain	góra {n}
+suffix	Peninsula	półwysep {n}
+suffix	peninsula	półwysep {n}
+suffix	Plain	równina {n}
+suffix	Plateau	płaskowyż {n}
+suffix	Desert	pustynia {n}
+suffix	Coast	wybrzeże {n}
+suffix	coast	wybrzeże {n}
+suffix	Basin	dorzecze {n}
+suffix	basin	dorzecze {n}
+suffix	Site	stanowisko {n}
+suffix	site	stanowisko {n}
+suffix	Cemetery	cmentarzysko {n}
+suffix	cemetery	cmentarzysko {n}
+suffix	Necropolis	nekropolia {n}
+suffix	necropolis	nekropolia {n}
+suffix	Quarry	kamieniołom {n}
+suffix	quarry	kamieniołom {n}
+suffix	Settlement	osada {n}
+suffix	settlement	osada {n}
+suffix	Hillfort	gród {n}
+suffix	hillfort	gród {n}
+suffix	Reservoir	zbiornik {n}
+suffix	National Park	park narodowy {n}
+suffix	Nature Reserve	rezerwat przyrody {n}
+suffix	Burial Ground	cmentarzysko {n}
+suffix	Tomb	grobowiec {n}
+suffix	tomb	grobowiec {n}
+suffix	Barrow	kurhan {n}
+suffix	Shell Mound	kopiec muszlowy {n}
+suffix	Mounds	kopce {n}
+suffix	Cairns	kamienne kopce {n}
+suffix	Cairn	kamienny kopiec {n}
+suffix	Cist	grób skrzynkowy {n}
+suffix	Mound	kopiec {n}
+suffix	Kurgan	kurhan {n}
+suffix	kurgan	kurhan {n}
+suffix	Farm	gospodarstwo {n}
+suffix	farm	gospodarstwo {n}
+suffix	Church	kościół {n}
+suffix	Abbey	opactwo {n}
+suffix	Castle	zamek {n}
+suffix	Monastery	klasztor {n}
+suffix	Fort	fort {n}
+suffix	Steppe	step {n}
+prefix	Republic of	Republika {n}
+prefix	Isle of	wyspa {n}
+prefix	Island of	wyspa {n}
+prefix	Province of	prowincja {n}
+prefix	Region of	region {n}
+prefix	Lake	jezioro {n}
+prefix	Mount	góra {n}
+prefix	Cape	przylądek {n}
+prefix	village of	wieś {n}
+prefix	village	wieś {n}
+prefix	Village	wieś {n}
+prefix	Vale of	dolina {n}
+prefix	Valley of	dolina {n}
+prefix	Cave of	jaskinia {n}
+prefix	Necropolis of	nekropolia {n}
+prefix	Gulf of	zatoka {n}
+prefix	Strait of	cieśnina {n}
+prefix	Bay of	zatoka {n}
+prefix	Abbey of	opactwo {n}
+prefix	Palace of	pałac {n}
+prefix	Church of	kościół {n}
+prefix	cemetery	cmentarzysko {n}
+prefix	Cemetery	cmentarzysko {n}
+prefix	site	stanowisko {n}
+prefix	field	pole {n}
+prefix	church	kościół {n}
+prefix	modern	współczesny {n}

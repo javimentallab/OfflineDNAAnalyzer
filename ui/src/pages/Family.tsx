@@ -230,7 +230,11 @@ function FilesCard() {
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [role, setRole] = React.useState<Role>("partner");
+  // Another person's file only with their permission (condiciones de uso, cláusula 6): a box to
+  // tick before each file, unticked again once the file is added (asked by the author, 16-dic).
+  const [consent, setConsent] = React.useState(false);
   const add = async () => {
+    if (!consent) return;
     const path = await openDialog({
       multiple: false,
       directory: false,
@@ -246,6 +250,7 @@ function FilesCard() {
     try {
       const f = await familyApi.add(path, role, "");
       setFamily([...family.filter((x) => x.id !== f.id && x.path !== f.path), f]);
+      setConsent(false);
     } catch (e) {
       setError(isUiError(e) ? t(`error.${e.code}`, { defaultValue: e.detail }) : String(e));
     } finally {
@@ -299,11 +304,15 @@ function FilesCard() {
               </option>
             ))}
           </Select>
-          <Button disabled={busy} onClick={() => void add()}>
+          <Button disabled={busy || !consent} title={consent ? undefined : t("family.files.consent_first")} onClick={() => void add()}>
             {busy ? <Loader2 className="animate-spin" /> : <FileUp />} {t("family.files.add")}
           </Button>
           {error && <span className="text-destructive">{error}</span>}
         </div>
+        <label className="flex items-start gap-2">
+          <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-primary" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+          <span>{t("family.files.consent_check")}</span>
+        </label>
         <p className="text-xs text-muted-foreground">{t("family.files.private")}</p>
       </CardContent>
     </Card>
@@ -420,7 +429,7 @@ function VariantList({ who, list }: { who: string; list: CarrierVariant[] }) {
             </dd>
           </div>
           {v.reasons.length > 0 && (
-            <ul className="col-span-full list-disc pl-5 text-muted-foreground">
+            <ul className="col-span-full list-disc ps-5 text-muted-foreground">
               {v.reasons.map((r) => (
                 <li key={r}>{t(`reason.${r}`)}</li>
               ))}

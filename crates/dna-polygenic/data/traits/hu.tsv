@@ -1,0 +1,50 @@
+Coronary artery disease	Koszorúér-betegség	automatic
+Atrial fibrillation	Pitvarfibrilláció	automatic
+Type 2 diabetes	2-es típusú cukorbetegség	automatic
+Ischemic stroke	Ischaemiás agyi infarktus	automatic
+Venous thromboembolism	Vénás tromboembólia	automatic
+LDL cholesterol	LDL-koleszterin	automatic
+HDL cholesterol	HDL-koleszterin	automatic
+Triglycerides	Trigliceridek	automatic
+Systolic blood pressure	Szisztolés vérnyomás	automatic
+Chronic kidney disease	Krónikus vesebetegség	automatic
+Gout	Köszvény	automatic
+Body mass index	Testtömegindex	automatic
+Height	Testmagasság	automatic
+Breast cancer	Emlőrák	automatic
+Prostate cancer	Prosztatarák	automatic
+Colorectal cancer	Vastag- és végbélrák	automatic
+Melanoma	Melanóma	automatic
+Asthma	Asztma	automatic
+Type 1 diabetes	1-es típusú cukorbetegség	official	243377
+Coeliac disease	Cöliákia	official	555
+Rheumatoid arthritis	Reumatoid artritisz	official	284130
+Psoriasis	Pikkelysömör	automatic
+Multiple sclerosis	Sclerosis multiplex	official	802
+Inflammatory bowel disease	Gyulladásos bélbetegség	automatic
+Hypothyroidism	Pajzsmirigy-alulműködés	automatic
+Alzheimer disease	Alzheimer-kór	official	238616
+Parkinson disease	Parkinson-kór	automatic
+Glaucoma	Glaukóma	automatic
+Age-related macular degeneration	Időskori makuladegeneráció	official	279
+Osteoporosis	Csontritkulás	automatic
+Gallstones	Epekő	automatic
+Systemic lupus erythematosus	Szisztémás lupus erythematosus	official	536
+Cognitive ability (fluid intelligence)	Kognitív képesség (fluid intelligencia)	automatic
+Years of education	Iskolázottság évei	automatic
+Neuroticism	Neuroticizmus	automatic
+Vitamin D (25-hydroxyvitamin D)	D-vitamin (25-hidroxi-D-vitamin)	automatic
+Ferritin	Ferritin	automatic
+Glycated haemoglobin (HbA1c)	Glikált hemoglobin (HbA1c)	automatic
+Uric acid	Húgysav	automatic
+Total cholesterol	Összkoleszterin	automatic
+Lipoprotein(a)	Lipoprotein(a)	automatic
+Total bilirubin	Összbilirubin	automatic
+Alanine aminotransferase (ALT)	Alanin-aminotranszferáz (ALT)	automatic
+Gamma-glutamyl transferase (GGT)	Gamma-glutamil-transzferáz (GGT)	automatic
+C-reactive protein	C-reaktív protein	automatic
+Calcium	Kalcium	automatic
+Creatinine	Kreatinin	automatic
+Haemoglobin	Hemoglobin	automatic
+Platelet count	Vérlemezkeszám	automatic
+White blood cell count	Fehérvérsejtszám	automatic

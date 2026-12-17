@@ -101,11 +101,7 @@ fn table() -> &'static [Def] {
 /// population, infections, note on the level; and whether they are the English ones. Also used
 /// to show a saved result in another language without analysing it again.
 pub fn texts(lang: &str, id: &str) -> ([String; 9], bool) {
-    let (text, untranslated) = match lang.split('-').next().unwrap_or("en") {
-        "es" => (ES, false),
-        "en" => (EN, false),
-        _ => (EN, true),
-    };
+    let (text, untranslated) = texts_of(lang);
     for line in text.lines() {
         let c: Vec<&str> = line.split('\t').collect();
         if c.first() == Some(&id) && c.len() >= 10 {
@@ -113,6 +109,39 @@ pub fn texts(lang: &str, id: &str) -> ([String; 9], bool) {
         }
     }
     (Default::default(), untranslated)
+}
+
+/// The text table of a language, and whether it is the English one.
+fn texts_of(lang: &str) -> (&'static str, bool) {
+    match lang.split('-').next().unwrap_or("en") {
+        "es" => (ES, false),
+        "pt" => (include_str!("../data/defences/pt.tsv"), false),
+        "fr" => (include_str!("../data/defences/fr.tsv"), false),
+        "de" => (include_str!("../data/defences/de.tsv"), false),
+        "it" => (include_str!("../data/defences/it.tsv"), false),
+        "nl" => (include_str!("../data/defences/nl.tsv"), false),
+        "pl" => (include_str!("../data/defences/pl.tsv"), false),
+        "ru" => (include_str!("../data/defences/ru.tsv"), false),
+        "uk" => (include_str!("../data/defences/uk.tsv"), false),
+        "ja" => (include_str!("../data/defences/ja.tsv"), false),
+        "ko" => (include_str!("../data/defences/ko.tsv"), false),
+        "th" => (include_str!("../data/defences/th.tsv"), false),
+        "hi" => (include_str!("../data/defences/hi.tsv"), false),
+        "nb" => (include_str!("../data/defences/nb.tsv"), false),
+        "sv" => (include_str!("../data/defences/sv.tsv"), false),
+        "da" => (include_str!("../data/defences/da.tsv"), false),
+        "fi" => (include_str!("../data/defences/fi.tsv"), false),
+        "cs" => (include_str!("../data/defences/cs.tsv"), false),
+        "hu" => (include_str!("../data/defences/hu.tsv"), false),
+        "tr" => (include_str!("../data/defences/tr.tsv"), false),
+        "vi" => (include_str!("../data/defences/vi.tsv"), false),
+        "id" => (include_str!("../data/defences/id.tsv"), false),
+        "ar" => (include_str!("../data/defences/ar.tsv"), false),
+        "he" => (include_str!("../data/defences/he.tsv"), false),
+        "zh" | "zh-CN" => (include_str!("../data/defences/zh-CN.tsv"), false),
+        "en" => (EN, false),
+        _ => (EN, true),
+    }
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -384,7 +413,7 @@ mod table_tests {
             for (label, doi) in &d.references {
                 assert!(doi.starts_with("10.") && label.is_ascii(), "{} {label} {doi}", d.id);
             }
-            for lang in ["en", "es"] {
+            for &lang in dna_core::LANGUAGES {
                 let (t, untranslated) = texts(lang, &d.id);
                 assert!(!untranslated && t[..8].iter().all(|x| !x.is_empty()), "{} {lang}", d.id);
                 // The note on the level only where ClinVar gives it, and always there when ClinVar
@@ -392,10 +421,11 @@ mod table_tests {
                 assert!(d.clinvar_level || t[8].is_empty(), "{} {lang}", d.id);
             }
         }
-        assert!(texts("fr", "fut2_nonsecretor").1);
+        assert!(!texts("fr", "fut2_nonsecretor").1 && !texts("zh-CN", "fut2_nonsecretor").1);
+        assert!(texts("ca", "fut2_nonsecretor").1);
         // Every text line belongs to a variant.
-        for text in [EN, ES] {
-            for line in text.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()) {
+        for &lang in dna_core::LANGUAGES {
+            for line in texts_of(lang).0.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()) {
                 let id = line.split('\t').next().unwrap();
                 assert!(super::ids().contains(&id), "{id}");
             }

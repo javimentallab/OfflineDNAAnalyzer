@@ -1,0 +1,6741 @@
+164	England
+99	Zealand
+60	Córdoba Province
+57	Scotland
+55	modern
+51	Zealand Region
+45	Jutland
+42	Grand Est Region
+40	Xinjiang
+39	Irkutsk Oblast
+36	Hajdú-Bihar County
+35	Andalusia
+34	Csongrád-Csanád County
+33	Lazio
+32	Bayern
+32	Stavropol Krai
+31	Sardinia
+31	Tibet
+30	Samara Oblast
+28	Khövsgöl Province
+25	Central Bohemian Region
+25	Pest County
+25	Sicily
+24	Catalonia
+24	Jutland Region
+23	Ústecký Region
+22	Karaganda Region
+22	Rome
+21	Santiago del Estero Province
+21	Unknown
+21	Yili Region
+20	Arbulag District
+20	Borsod-Abaúj-Zemplén County
+19	Bashkortostan
+19	Bács-Kiskun County
+19	Central Norway
+19	Forest-steppe
+19	Occitanie Region
+19	Trøndelag
+18	Canary Islands Islands
+18	Rostov Oblast
+17	California
+17	Kuyavian-Pomeranian Province
+17	Orkney
+16	Granada
+16	Greater Poland Province
+16	Pavlodar Region
+16	Split-Dalmatia County
+16	Valencian Community
+15	Altai Krai
+15	Arkhangai Province
+15	Funen
+15	Kalmykia Republic of
+15	Khakassia Republic of
+15	Kharkiv
+15	Khovd Province
+15	Krasnoyarsk Krai
+15	Schwaben
+15	Sussex
+15	Trapani
+15	Wales
+14	Altai Republic
+14	Catamarca Province
+14	China
+14	Fejér County
+14	Guangxi
+14	Jász-Nagykun-Szolnok County
+14	Omsk Oblast
+14	Sakha Republic
+14	Siversky Donets basin
+14	Wiltshire
+14	Świętokrzyskie Province
+13	Cambridgeshire
+13	Harju County
+13	Khentii Province
+13	San Justo Dpto.
+13	Somerset
+13	Swat Valley
+12	Almaty Region
+12	Aqtöbe Region
+12	Békés County
+12	Hauts-de-France Region
+12	Lower Silesian Province
+12	Lublin Province
+12	North Yorkshire
+12	Saxony-Anhalt
+12	Szeged
+12	Wrocław County
+12	modern 1
+11	1
+11	Barcelona
+11	Brighton
+11	Buenos Aires Province
+11	Funen Region
+11	Hajdúnánás
+11	Haut-Rhin Department
+11	Kent
+11	Khyber Pakhtunkwa
+11	Noord-Holland
+11	Orenburg Oblast
+11	Sassari
+11	Sükhbaatar Province
+11	Tuscany
+10	Aletai Region
+10	Avellaneda Dpto.
+10	Heves County
+10	Lesser Poland Province
+10	Marsala
+10	Nakuru County
+10	Nor South
+10	Northern Norway
+10	Prague Region
+10	Qarqaralı District
+10	Zaporizhia Oblast
+9	Aude Department
+9	Balearic Islands
+9	Bas-Rhin Department
+9	Chelyabinsk Oblast
+9	Girona
+9	Gloucestershire
+9	Hódmezővásárhely
+9	Marche
+9	Nileke County
+9	Odesa Oblast
+9	Prague District
+9	Tatarstan Republic of
+9	Zabaykalsky Krai
+8	Aisne Department
+8	Alicante
+8	Aube Department
+8	Basque Country
+8	Bulgan Province
+8	Castellón
+8	Doggerland
+8	East Kazakhstan Region
+8	Hechi City
+8	Henan
+8	Inner Mongolia
+8	Kachugskiy District
+8	Kostolac
+8	Langeland Region
+8	Niederbayern
+8	Niedersachsen
+8	Nitra Region
+8	Pakistan
+8	Požarevac Municipality
+8	Predgorny District
+8	Russia
+8	South Sardinia
+8	Tolna County
+8	modern 2
+7	Alaska
+7	Augsburg-Kreisfreie Stadt
+7	Baranya County
+7	Bokhanskiy District
+7	Braničevo District
+7	Central Steppe
+7	Cornwall
+7	County
+7	Crete
+7	Dnieperpetrovsk Oblast
+7	Dorset
+7	Győr-Moson-Sopron County
+7	Hrubieszów County
+7	Ivanovo Oblast
+7	Krasnodar Krai
+7	La Paz Department
+7	Litoměřice District
+7	Lori Province
+7	Moselle Department
+7	Nordland
+7	Ongudaysky District
+7	Osijek-Baranja County
+7	Punilla Dpto.
+7	Remontnensky District
+7	Sachsen-Anhalt
+7	San Javier Dpto.
+7	Saratov Oblast
+7	Shigatse
+7	Shirak Province
+7	Thüringen
+7	Tian Shan
+7	Tierra del Fuego
+7	Turkistan Region
+7	Tyumen Oblast
+7	Valencian community
+7	Ömnögovi Province
+6	Aalborg
+6	Argyll and Bute
+6	Augsburg-Landkreis
+6	Ayacucho Region
+6	Beagle Channel
+6	Bratislava Region
+6	Bårse
+6	Cádiz
+6	Dornod Province
+6	East Riding of Yorkshire
+6	Enbekshikazakh District
+6	Entre Ríos Province
+6	Gegharkunik Province
+6	Gran Canaria Region
+6	Haskovo Province
+6	Ischilín Dpto.
+6	Issyk-Kul Region
+6	Kirovsky Municipality
+6	Kolín District
+6	Kostanay Region
+6	Krasnoyarsky District
+6	Lisbon
+6	Lower Austria
+6	Mustang District
+6	Mönkhkhairkhan District
+6	Ngari Prefecture
+6	Niederösterreich
+6	Northeastern Region
+6	Novosibirsk Oblast
+6	Olkhonskiy District
+6	Palermo
+6	Panama City
+6	Pavlodar District
+6	Prague-5
+6	Prague-West District
+6	Santa Fe Province
+6	Seulo
+6	Sigtuna
+6	Somogy County
+6	Subcarpathian Province
+6	Surxondaryo Region
+6	Töv Province
+6	Udmurtia
+6	Valencia
+6	Vladimir Oblast
+6	Wallonne Gewest
+6	Yaroslavl Oblast
+6	Zuid-Holland
+5	2
+5	Adygea Republic of
+5	Aqtoğay District
+5	Askizsky District
+5	Bayan-Ölgii Province
+5	Berettyóújfalu
+5	Bor District
+5	Bulgan District
+5	Cegléd
+5	Colmar Arrondissement
+5	Córdoba
+5	Delgerkhaan District
+5	East Lothian
+5	Eastern Region
+5	France
+5	Gelderland
+5	Grosseto
+5	Hampshire
+5	Himachal Pradesh Region
+5	Honshu
+5	Ida-Viru County
+5	Jetisu Region
+5	Kalocsa
+5	Kinel District
+5	Kurgan Oblast
+5	KwaZulu-Natal Province
+5	Laramate District
+5	Lucanas Province
+5	Mae Hong Son Province
+5	Marne Department
+5	Muğla
+5	Myasnikovsky District
+5	Málaga
+5	Narbonne Arrondissement
+5	Neftegorsky District
+5	North Sea
+5	North Tierra del Fuego
+5	Nouvelle-Aquitaine Region
+5	Oppland
+5	Otyrar District
+5	Oxfordshire
+5	Primorsky Krai
+5	Provence-Alpes-Côte d'Azur Region
+5	Püspökladány
+5	Qinghai
+5	Sandomierz County
+5	Santa María Dpto.
+5	Sjælland
+5	Sliven Province
+5	Soissons Arrondissement
+5	Srem District
+5	Szekszárd
+5	Szentes
+5	Sélestat Arrondissement
+5	Tartu County
+5	Teplice District
+5	Tiwanaku
+5	Villena
+5	Vologda Oblast
+5	Vukovar-Syrmia County
+5	Western Cape
+5	Xinyuan County
+5	Yatağan
+5	Zadar County
+5	Zala County
+5	Álava
+4	Abay Region
+4	Akhuryan Municipality
+4	Baise City
+4	Belén Dpto.
+4	Bern
+4	Brandenburg
+4	Brześć Kujawski
+4	Calamuchita Dpto.
+4	Carcassonne Arrondissement
+4	Caroline Islands
+4	Cherkasy Oblast
+4	Cochinoca Dpto.
+4	Dahua Yao Autonomous County
+4	Derecske
+4	Eivissa
+4	Ekibastuz Municipality
+4	Eleuthera
+4	Elo Village
+4	Falster Region
+4	Gard Department
+4	Gniezno
+4	Grad Zadar
+4	Habahe County
+4	Hajdúszoboszló
+4	Hedmark
+4	Horodło
+4	Ingavi Province
+4	Innlandet
+4	Inowrocław
+4	Ipatovsky Municipality
+4	Jarosław County
+4	Jujuy Province
+4	Kabardino-Balkaria
+4	Kecskemét
+4	Kharkiv Oblast
+4	Korçë County
+4	Kraków
+4	Krasnoyarsk Municipality
+4	Kunszentmiklós
+4	Kyffhäuserkreis
+4	La Gomera Region
+4	Landkreis Harz
+4	Lasnamäe Town
+4	Left bank of Dnipro
+4	Makó
+4	Maykopsky District
+4	Mecklenburg-Vorpommern
+4	Metz Arrondissement
+4	Moscow Oblast
+4	Mór
+4	Mělník District
+4	Nagqu
+4	Namur Province
+4	Naryn
+4	Nitra District
+4	Nogent-sur-Seine Arrondissement
+4	Northern
+4	Nova Zagora Municipality
+4	Oberbayern
+4	Oberpfalz
+4	Oktyabrsky District
+4	Oristano
+4	Pančevo Municipality
+4	Peloponnese
+4	Pingguo County
+4	Pohnpei
+4	Poznań
+4	Puerto Plata
+4	Río Primero Dpto.
+4	Saalekreis
+4	Saare County
+4	Saaremaa Municipality
+4	Santa Rosa Island
+4	Selenge Province
+4	Shandong
+4	Shannan
+4	Shet District
+4	Siena
+4	Sisak-Moslavina County
+4	Smørum
+4	Southeast Coast
+4	Southern Norway
+4	Sremska Mitrovica Municipality
+4	Syunik Province
+4	Szentendre
+4	Székesfehérvár
+4	Tallinn
+4	Tekesi County
+4	Tenerife Region
+4	Thornholme
+4	Transnistria
+4	Vasylivka District
+4	Veliko Tarnovo Province
+4	Viken
+4	Volgograd Oblast
+4	Volzhsky District
+4	Wallonia Region
+4	Weser-Ems
+4	Western Norway
+4	Yambol Province
+4	Yashkulsky District
+4	Zhigalovskiy District
+4	Île-de-France
+3	Abaco Islands
+3	Aegean
+3	Aleutian Islands
+3	Altanbulag District
+3	Ambato Dpto.
+3	Antofagasta de la Sierra Dpto.
+3	Arequipa Region
+3	Arroyito
+3	Ashkelon
+3	Attica
+3	Balatonkeresztúr Village
+3	Banda Dpto.
+3	Battsengel District
+3	Bayankhongor Province
+3	Baymaksky District
+3	Beimbet Mylin District
+3	Bogradsky District
+3	Bohodukhiv District
+3	Boljetin
+3	Bourgogne-Franche-Comté Region
+3	Bratislava I District
+3	Bretagne Region
+3	Burgos
+3	Buryatia
+3	Buzău County
+3	Béziers Arrondissement
+3	Břeclav District
+3	Caithness
+3	Canary Islands
+3	Central Minas Gerais
+3	Chaco Province
+3	Chechen Republic
+3	Chogray Water Reservoir
+3	Chomutov District
+3	Chukotka Autonomous Okrug
+3	Cluj County
+3	Crooked Island
+3	Călărași County
+3	Dabas
+3	Dariganga District
+3	Debrecen
+3	Dimitrovgrad Municipality
+3	Dnieper District
+3	Dolj County
+3	Drechterland
+3	Dublin County
+3	East Coast Pipeline
+3	East Nusa Tenggara
+3	Eastern Settlement
+3	Empúries
+3	Fleskum
+3	Friesland
+3	Fujian
+3	Füzesabony
+3	Gavrilovo-Posadsky District
+3	Gipuzkoa
+3	Glamorgan
+3	Gotland
+3	Grad Osijek
+3	Grad Trilj
+3	Gyomaendrőd
+3	Gyöngyös
+3	Hajdúböszörmény
+3	Hannover
+3	Harz
+3	Hradec Králové District
+3	Hradec Králové Region
+3	Hérault Department
+3	Ica Region
+3	Iki-Burulsky District
+3	Istria County
+3	Italy
+3	Jõelähtme Municipality
+3	Kabardino-Balkarian Republic
+3	Kalmykia
+3	Kata
+3	Katonkaragay District
+3	Kazanlak Municipality
+3	Ken-Su Village
+3	Keszthely
+3	Ketchenerovsky District
+3	Khotont District
+3	Khutag-Öndor District
+3	Kladno District
+3	Komárno District
+3	Krasnogvardeysky District
+3	Krasnoshchyokovsky District
+3	Kuusalu Municipality
+3	La Clape
+3	Laguardia
+3	Lahaul & Spiti district District
+3	Laikipia County
+3	Leningrad Oblast
+3	Lhasa
+3	Lieurary
+3	Lihu Yaozu Town
+3	Lika-Senj County
+3	Lincolnshire
+3	London
+3	Lorient Arrondissement
+3	Louny District
+3	Lääne-Viru County
+3	Lüganuse Municipality
+3	Macerata
+3	Majdanpek Municipality
+3	Marcali
+3	Martök District
+3	Masovian Province
+3	Medemblik
+3	Mexico
+3	Mezőkövesd
+3	Mistelbach
+3	Morbihan Department
+3	Muuksi Village
+3	Nandan County
+3	Naryn Region
+3	North Banat District
+3	North Moluccas
+3	North Ossetia - Alania Republic of
+3	North Rhine-Westphalia
+3	Northern Black Sea Region
+3	Northern Great Plain
+3	Northern Ireland
+3	Northumberland
+3	Northwestern Region
+3	Nuoro
+3	Oban
+3	Odense
+3	Odesa District
+3	Pavlodar Municipality
+3	Pervomaysky District
+3	Pesaro e Urbino
+3	Pomeranian Province
+3	Prague-East District
+3	Region
+3	Region Hovedstaden
+3	Rio Ilave Basin
+3	San Alberto Dpto.
+3	San Fernando
+3	Sandomierz
+3	Santa Barbara County
+3	Sarrebourg Arrondissement
+3	Sergiyevsky District
+3	Shengavit District
+3	Shumen Province
+3	Skåne
+3	Sligo County
+3	South Banat District
+3	South Moravian Region
+3	South Santa Catarina
+3	Southeast
+3	Southeast Turkey
+3	Southern Region
+3	Spassky District
+3	Sremska Mitrovica
+3	Stara Zagora Province
+3	Steppe
+3	Suzdalsky District
+3	Szabolcs-Szatmár-Bereg County
+3	Szolnok
+3	Temwen Island
+3	Thessalia-Central Greece
+3	Tiszafüred
+3	Torres Vedras
+3	Troms
+3	Tulumba Dpto.
+3	Tyne and Wear
+3	Törökszentmiklós
+3	Ulaankhus District
+3	United Kingdom
+3	Upper Galilee
+3	Ust-Abakansky District
+3	Utyovka Village
+3	Uvs Province
+3	Veneto
+3	Viterbo
+3	West Bačka District
+3	West Coast
+3	West Kazakhstan Region
+3	Yaroslavsky District
+3	Yerevan
+3	Yizre'el
+3	Zaporizhia District
+3	Zaporizhzhia
+3	southern Kenya
+3	Ölziit District
+3	Övörkhangai Province
+3	Żórawina
+2	10
+2	11
+2	3
+2	5
+2	7
+2	8
+2	9
+2	97
+2	Aargau
+2	Abkhazia
+2	Abruzzo
+2	Aginsky District
+2	Agisnkoe Village
+2	Akko
+2	Akmola Region
+2	Aksaysky District
+2	Aktobe Municipality
+2	Alborz Mountains
+2	Alexeyevsky District
+2	Alghero
+2	Alpes-Maritimes Department
+2	Alpes-de-Haute-Provence Department
+2	Alsted
+2	Altagracia
+2	Amur River Basin
+2	Ancash Region
+2	Ancona
+2	Andalgalá Dpto.
+2	Anglesey
+2	Antequera
+2	Antofagasta de la Sierra Department
+2	Antofagasta de la Sierra Village
+2	Apanasenkovsky District
+2	Aqsu District
+2	Aragatsotn Province
+2	Arkhangelsk Oblast
+2	Arnsberg
+2	Aszód
+2	Atacama Desert
+2	Atapuerca
+2	Auliekol District
+2	Baden-Württemberg
+2	Baksan District
+2	Balmazújváros
+2	Batn El Hajar
+2	Bayanaul District
+2	Bayinguoleng Region
+2	Bañados de Añatuya
+2	Bedfordshire
+2	Beijing
+2	Beijing Town
+2	Belgorod Oblast
+2	Belgrade
+2	Bicske
+2	Bladen Nature Reserve
+2	Blaydon
+2	Bolsherechensky District
+2	Borovyanka Village
+2	Botswana or Namibia
+2	Bouches-du-Rhône Department
+2	Boyanovo
+2	Brazil
+2	Bretagne
+2	British Columbia
+2	Broskov
+2	Buckinghamshire
+2	Buerjin County
+2	Buqar Jıraw District
+2	Burgenlandkreis
+2	Busko County
+2	Bøle
+2	Cabras
+2	Cagliari
+2	Calaveras County
+2	Canarias
+2	Cantabria
+2	Carbonia
+2	Castelo Branco District
+2	Castelvetrano
+2	Castilla Province
+2	Castilla y León
+2	Cedynia
+2	Central Rift Valley
+2	Centro
+2	Centro Region
+2	Cerdanyola
+2	Chamdo
+2	Cheddar
+2	Chemalsky District
+2	Chernihiv District
+2	Chernihiv Oblast
+2	Chiatura
+2	Chifeng
+2	Chincha Valley
+2	Chortkiv District
+2	Chukchi Peninsula
+2	Chukotsky District
+2	Churapchinsky Ulus
+2	Chüy Region
+2	Chłopice
+2	Clare County
+2	Coahuila
+2	Colón Dpto.
+2	Corinthia
+2	Corlăteni
+2	Csongrád
+2	Csorna
+2	Cyclades
+2	DE
+2	Dagestan
+2	Dalmatovsky District
+2	Dashintshilen District
+2	Deggendorf
+2	Denbighshire
+2	Derbyshire
+2	Deux-Sèvres Department
+2	Devon
+2	Dingolfing-Landau
+2	Dobrich Province
+2	Doubs Department
+2	Down County
+2	Dunaújváros
+2	Durham
+2	East Yorkshire
+2	Efate
+2	Egiin-gol River
+2	Elhovo Municipality
+2	Epi Island
+2	Erdenetsogt District
+2	Erfurt
+2	Finland
+2	Firsovo Village
+2	Flatanger M
+2	Flemish Region
+2	Frosinone
+2	Gavar Municipality
+2	Giggleswick Scar
+2	Glăvănești
+2	Grachevka Village
+2	Grad Glina
+2	Grad Sisak
+2	Grad Trogir
+2	Grad Vinkovci
+2	Grodzisk County
+2	Guam
+2	Guernsey
+2	Gurvan tes District
+2	Gurvanzagal District
+2	Han
+2	Hannover Region
+2	Hartlepool
+2	Hebei Province
+2	Heraklion
+2	Hetian
+2	Hetian Region
+2	Hornum
+2	Hrubieszów
+2	Huatu Village
+2	Hulunbuir
+2	IKh-Uul District
+2	Ilishevsky District
+2	Ilyinsky District
+2	Imereti
+2	India
+2	Inowrocław County
+2	Irkutsk Municipality
+2	Ishimsky District
+2	Isle of Man
+2	Isle of Skye
+2	Israel
+2	Izmeri Village
+2	Jalilabad District
+2	Joa
+2	Jászapáti
+2	Jõelähtme Village
+2	Kamenka Village
+2	Karakulinsky District
+2	Kargopolsky District
+2	Katanov Village
+2	Kazimierza County
+2	Kazimierza Wielka
+2	Kemerovo Oblast–Kuzbass
+2	Kerbulaq District
+2	Kermanshah
+2	Kerstovo Village
+2	Ketovsky District
+2	Khairkhan District
+2	Khatlon Region
+2	Khaybullinsky District
+2	Khvalynsk Town
+2	Khvalynsky District
+2	Khyber Pakhtunkhwa
+2	Khölonbuir District
+2	Kilifi County
+2	Kilwa District
+2	Kingiseppsky District
+2	Kinnaur district District
+2	Kirillovsky District
+2	Kistelek
+2	Kladovo Municipality
+2	Klepp
+2	Knjaževac Municipality
+2	Komárom-Esztergom County
+2	Kongo Central Province
+2	Kozani
+2	Końskie
+2	Krasnoarmeysky District
+2	Krasnochikoysky District
+2	Krasnogorsky District
+2	Krasnoturansky District
+2	Kurmanayevsky District
+2	Kyiv Oblast
+2	Kyshtovsky District
+2	La Font de la Figuera
+2	La Palma Region
+2	La Para
+2	La Paz
+2	Laguna Municipality
+2	Land
+2	Landau an der Isar
+2	Landshut-Landkreis
+2	Laon Arrondissement
+2	Left bank of Ingul
+2	Lejre
+2	Limburg
+2	Limerick County
+2	Lipetsk Oblast
+2	Llandudno
+2	Long Island
+2	Longniddry
+2	Los Angeles County
+2	Los Molinos
+2	Lot Department
+2	Lower Saxony
+2	Lucena
+2	Luik
+2	Lund
+2	Luopu County
+2	Lyaskovets Municipality
+2	Lün District
+2	Mankhan District
+2	Mansfeld-Südharz
+2	Marull
+2	Matanzas Province
+2	Maya Mountains
+2	Medijana
+2	Megino-Kangalassky Ulus
+2	Mehedinți County
+2	Menzelinsky District
+2	Metropolitan City of Rome
+2	Mezőcsát
+2	Mezőkovácsháza
+2	Mezőtúr
+2	Milicz
+2	Minino Village
+2	Minusinsky District
+2	Miskolc
+2	Mitre Peninusula
+2	Mladá Boleslav District
+2	Mokrin
+2	Molenlanden
+2	Morbihan
+2	Morotai
+2	Most District
+2	Mount Lebanon
+2	Mountain Province
+2	Mulhouse Arrondissement
+2	Muntenia
+2	Murmansk Oblast
+2	Mykolaiv
+2	Mödling District
+2	Mönkhkhaan District
+2	Mörön District
+2	Múlaþing Municipality
+2	Namen
+2	Namsos M
+2	Naqadeh County
+2	Narok County
+2	Necropoli Salaria
+2	Nevada
+2	New South Wales
+2	Newfoundland
+2	Newquay
+2	Ngari
+2	Niemcza
+2	Nigeria
+2	Nikopol District
+2	Niort Arrondissement
+2	Nitra
+2	Nizhnetavdinsky District
+2	Niš Municipality
+2	Nišava District
+2	Nomgon District
+2	Nordrhein-Westfalen
+2	Normandie Region
+2	North Queensland
+2	North Somerset
+2	North part of Island
+2	Northeast Borneo
+2	Northeast Brazil
+2	Northeastern
+2	Northern District
+2	Northern Governorate
+2	Northwest
+2	Norton
+2	Norwich
+2	Norður-Múlasýsla
+2	Norðurþing
+2	Novoalexandrovsky Municipality
+2	Novosergiyevsky District
+2	Nubia
+2	Nunavut
+2	Nyingchi
+2	Nîmes Arrondissement
+2	Odesa
+2	Odessa Oblast
+2	Odžaci
+2	Odžaci Municipality
+2	Oise Department
+2	Omsk Municipality
+2	Opole Province
+2	Općina Dugopolje
+2	Općina Marina
+2	Općina Velika
+2	Orlandet M
+2	Ossi
+2	Ostojicevo
+2	Pampacolca District
+2	Panjakent District
+2	Pardubice District
+2	Pardubice Region
+2	Pas-de-Calais Department
+2	Pays de la Loire
+2	Pays de la Loire Region
+2	Perdasdefogu
+2	Peru
+2	Pervomayskoye Village
+2	Petro-Mykhailivka Municipality
+2	Pińczów County
+2	Podlokanj
+2	Pokrov Municipality
+2	Poltava
+2	Popovo
+2	Potrero de Garay
+2	Poznań County
+2	Požega-Slavonia County
+2	Prahova County
+2	Priargunsky District
+2	Priego de Córdoba
+2	Primero de Mayo Dpto.
+2	Primorje-Gorski Kotar County
+2	Promyshlennovsky District
+2	Proszowice
+2	Proszowice County
+2	Provence-Alpes-Cote d'Azur Region
+2	Pruszcz Gdański
+2	Ptdo. de Campana
+2	Punta Rucia
+2	Purtse Village
+2	Qarğaly District
+2	Qinghe County
+2	Queensland
+2	Racibórz County
+2	Radymno
+2	Raion Chiatura
+2	Ramsgate
+2	Rashaant District
+2	Ravna
+2	Regensburg-Kreisfreie Stadt
+2	Regensburg-Landkreis
+2	Reutlingen
+2	Rheinland-Pfalz
+2	Rogaland
+2	Río Cuarto Dpto.
+2	Sabah
+2	Saint-Martin-la-Garenne
+2	Saint-Pierre Quiberon
+2	Sainte Croix en Plaine
+2	Sakhtysh Village
+2	Salavina Dpto.
+2	Salisbury
+2	San Luis Province
+2	San Pedro de Macorís
+2	Santok
+2	Sargatsky District
+2	Scorton
+2	Semnan Province
+2	Serinyà
+2	Sevilla
+2	Sharypovsky District
+2	Sheksnovo Village
+2	Sherabod District
+2	Shikoku
+2	Sidon
+2	Silesian Province
+2	Sireniki
+2	Siófok
+2	Slobozia District
+2	Soloneshensky District
+2	Songnen Plain
+2	Sopron
+2	Sosnovy Island
+2	South Africa
+2	South Bačka District
+2	South Cadbury
+2	South Cambridgeshire
+2	South Kazakhstan Region
+2	South Sao Paulo
+2	SouthSardinia
+2	Southeast Sao Paulo
+2	Southern District
+2	Southern Sweden
+2	Spain
+2	Spiridonovka Village
+2	Srednekolymsky Ulus
+2	St  Gallen
+2	Stavropolsky District
+2	Stereas Elladas
+2	Stockton-on-Tees
+2	Storelyng
+2	Strait of Magellan
+2	Straubing-Kreisfreie Stadt
+2	Sughd Region
+2	Sveitarfélagið Skagafjörðu
+2	Sverdlovsk Oblast
+2	Svilengrad Municipality
+2	Szarvas
+2	Szeghalom
+2	Szigetszentmiklós
+2	Sárospatak
+2	Tafea Province
+2	Taiwan
+2	Tajikistan
+2	Talgar District
+2	Tarnopil Province
+2	Tarquinia
+2	Tarragona
+2	Tatarstan
+2	Ternopil Oblast
+2	Teykovsky District
+2	Thuringia
+2	Tipperary County
+2	Tiszavasvári
+2	Tiszaújváros
+2	Toledo District
+2	Tongatapu
+2	Torreón
+2	Troyes Arrondissement
+2	Tsengel District
+2	Tübingen
+2	Tüvshinshiree District
+2	USA
+2	Uchtepe Village
+2	Uckermark
+2	Ulaanbaatar Province
+2	Ulica Polačišća
+2	Ulyanovsk Oblast
+2	Upper Austria
+2	Urziceni
+2	Ust'-Belaya
+2	Ust-Ilimsky District
+2	Ust-Ishimsky District
+2	Vaarst
+2	Varaždin County
+2	Varbitsa Municipality
+2	Vasylivska Municipality
+2	Velsen
+2	Vershinino Village
+2	Vesturbyggð
+2	Veszprém County
+2	Victoria Dpto.
+2	Vik
+2	Vilnius County
+2	Vinaròs
+2	Vinkovci
+2	Viru-Nigula Municipality
+2	Vlaams Gewest
+2	Vologda District
+2	Voronezh Oblast
+2	Võru County
+2	Warmian-Masurian Province
+2	Wels
+2	West Azerbaijan Province
+2	West Yorkshire
+2	Western Settlement
+2	Westfjords
+2	Westray
+2	Wittmund
+2	Włocławek County
+2	Yakutsk Municipality
+2	Yeröo District
+2	Yessentuki Municipality
+2	Yorkshire
+2	Yvelines
+2	Zagreb County
+2	Zaječar District
+2	Zanzibar
+2	Zavkhan Province
+2	Zhambyl District
+2	Zhangjiakou City
+2	Zolsky District
+2	Zonalny District
+2	modern 11
+2	modern 3
+2	modern 4
+2	modern 6
+2	southwest Heilongjiang Province
+2	uKhahlamba-Drakensberg Mountains
+2	unknown
+2	Åmot
+2	Épernay Arrondissement
+2	Ózd
+2	Ústí nad Labem District
+2	Üyench District
+2	Čoka Municipality
+2	Łubowo
+2	Żnin County
+2	Ștefan Vodă District
+1	-
+1	- or 263
+1	02
+1	029a
+1	10 km northeast of Ben Slimane
+1	12
+1	13
+1	14
+1	14 km north-east of Kimpangu and some 8 km from the Angolan border
+1	149
+1	24
+1	25
+1	262
+1	3 Barrow Sites
+1	30 km southwest Rabat
+1	4
+1	4 km southeast of Balykchi town
+1	40A
+1	40km northwest of Nqoma
+1	50km west of the Okavango Delta
+1	6
+1	64
+1	7-lh
+1	700km crow-fly km southeast of Nqoma
+1	9 Nasypey
+1	95km southwest of Kinshasa and 10km northwest of Kisantu
+1	95m from Andeilu River
+1	A7271
+1	ALA-565
+1	ANAS necropolis
+1	ARC05
+1	ARES site
+1	Aalstrup
+1	Aamosen-Gammelvind
+1	Aastofte
+1	Aasukalda Village
+1	Abasár Bolt-tető
+1	Abasár Village
+1	Abay District
+1	Abbey of Saint Idesbald
+1	Abekås I
+1	Abel-Beth-Maacah
+1	Aberdour Road
+1	Abington
+1	Abinsky District
+1	Abri Sandron
+1	Abri des Autours
+1	Abu Saiba
+1	Abusanteer
+1	Abusir-el Meleq
+1	Abzelilovsky District
+1	Acatushún
+1	Achaea
+1	Achavanich
+1	Achères
+1	Acilia
+1	Ackerhof
+1	Aconquija
+1	Adgiin gol
+1	Aegina
+1	Aeropuerto Puerto Plata
+1	Aesch
+1	Afalou
+1	Afanasieva Gora
+1	Afontova-Gora
+1	African Americans
+1	Agangrong
+1	Agarak Town Stadium
+1	Agde
+1	Aghitu
+1	Agris
+1	Agryzsky District
+1	Aguirre Dpto.
+1	Ahai Region
+1	Aho Monte Carru
+1	Aidonia
+1	Aigirly
+1	Ainan
+1	Aix-en-Provence Arrondissement
+1	Aiyrtau District
+1	Ajvide Settlement
+1	Ak-Moustafa
+1	Akapana
+1	Akbeit-1
+1	Akhuryan District
+1	Akhziv
+1	Aknashen
+1	Aksay District
+1	Aksu-Ayuly-4
+1	Aktas
+1	Aktogai
+1	Al Qamisil
+1	Al-Hasakah Governorate
+1	Alag-Erdene sum
+1	Alagirsky
+1	Alagirsky District
+1	Alai
+1	Alai Valley
+1	Alamito
+1	Alattyán-Tulát
+1	Alba County
+1	Alberdi Dpto.
+1	Alberstedt
+1	Albertirsa-Szentmártoni-ut
+1	Albäcksbacken Maglarp
+1	Alcalá de Xivert
+1	Alcalá del Río
+1	Alcoi
+1	Alcover
+1	Aldansky Ulus
+1	Aleksandrovsk District
+1	Aleksandrów County
+1	Alem
+1	Alentejo region
+1	Alepotrypa Cave
+1	Alero Deodoro Roca
+1	Alexandrovsk Municipality
+1	Algeria
+1	Algyő-258-kútkörzet
+1	Alhama de Granada
+1	Aligrama
+1	Alitub Village
+1	Alken Enge
+1	Alken_Enge
+1	Alkhantepe
+1	Allerslev
+1	Almager
+1	Almaly
+1	Almanza
+1	Almería
+1	Almuñécar
+1	Alpegard
+1	Alsace
+1	Alsónyék Site 11
+1	Alsónyék-Bátaszék-Mérnökségitelep
+1	Alsónyék-elkerülö 2
+1	Alsónémedi
+1	Alt-Inden
+1	Alta Gracia
+1	Alteglofsheim
+1	Altenerding-Klettham
+1	Altheim
+1	Altkirch Arrondissement
+1	Alto de la Huesera
+1	Alugod
+1	Alğa District
+1	Amboy
+1	Amesbury Down
+1	Amginsky Ulus
+1	Amlash County
+1	Amtya Usta Village
+1	Amur Oblast
+1	Anadyrsky District
+1	Anapa Municipality
+1	Andahuaylas Province
+1	Andaman and Nicobar Islands
+1	Anderten
+1	Ando
+1	Andres
+1	Andreyevskaya-Shhel
+1	Andriesvale
+1	Anenii Noi District
+1	Angara River
+1	Angara bank find
+1	Angeren
+1	Angeren Via 2170
+1	Angers
+1	Anghelu Ruju
+1	Angola
+1	Angostura
+1	Angoulême Arrondissement
+1	Anina
+1	Ankara
+1	Annagh
+1	Annecy Arrondissement
+1	Anosovo
+1	Anosovo-1
+1	Ansarve
+1	Anse à la Gourde
+1	Antacolpa
+1	Antaura
+1	Antofagasta Region
+1	Antoncojo
+1	Antrim County
+1	Antsla Municipality
+1	Antwerpen
+1	Anulù Seui
+1	Apatheia
+1	Apc-Berekalya-1
+1	Apple Down
+1	Applecross
+1	Apsheronsky District
+1	Apurímac Region
+1	Apátfalva-Nagy-út-dűlő
+1	Aragon
+1	Araks Municipality
+1	Aralar
+1	Arapachin Kurgan
+1	Ararat Province
+1	Arban-1
+1	Arbulag-2006-1
+1	Arbulag-2006-2
+1	Arbulag-2006-3
+1	Arbulag-2006-6
+1	Arbulag-2006-7
+1	Arbulag-2007-10
+1	Arbulag-2007-12
+1	Arbulag-2007-16
+1	Arbulag-2007-17
+1	Arbulag-2007-18
+1	Arbulag-2007-22
+1	Arbulag-2007-23
+1	Arbulag-2007-24
+1	Arbulag-2007-25
+1	Arbulag-2007-27
+1	Arbulag-2007-8
+1	Arbulag-2007-9
+1	Arbulag-2009-52
+1	Arbulag-2009-55
+1	Arbulag-2009-58
+1	Ardcrony
+1	Ardea
+1	Ardino Municipality
+1	Ardu
+1	Ardu Town
+1	Arenas
+1	Arenas del Rey
+1	Areni Municipality
+1	Areni-1
+1	Arequipa
+1	Ares del Maestre
+1	Argali-Mountain
+1	Argolid
+1	Argyll
+1	Arkotkila
+1	Arkus-Koveshalom
+1	Armavir Province
+1	Arnestad lille
+1	Arnestad store
+1	Arnót-Arnóti-oldal Dél
+1	Arnót-Nagy-bugyik
+1	Arroyo Aguilar
+1	Arroyo Sarandí
+1	Arroyo Seco II
+1	Arroyo de la Palma 1 - Copina
+1	Artik Municipality
+1	Artybash and Kebezen
+1	Aru Manara
+1	Arukhlo 2
+1	Arzaan Village
+1	Arzgirsky District
+1	Arzhan
+1	Asgat District
+1	Ashleypark
+1	Ashnavieh
+1	Ashotsk Municipality
+1	Askizskiy District
+1	Asnæs
+1	Asparn Schletz
+1	Aspe
+1	Asperup sogn sb nr 56
+1	Assistens Kirkegård
+1	Assleröd
+1	Astana
+1	Asturias
+1	Aszód-Papiföldek
+1	Atajadizo
+1	Athens
+1	Athi-Kapiti Plains
+1	Atholville
+1	Atlantic shore
+1	Atrio de Menga
+1	Atsyn-Am
+1	Atsyn-Gol
+1	Attermire Scar
+1	Attichy-Bitry
+1	Atyrau Region
+1	Auchencraw Park
+1	Augsburg-Hugo-Eckener-Straße
+1	Aunvollen
+1	Aurgazinsky District
+1	Aurich
+1	Aurès
+1	Australia
+1	Auvergne-Rhône-Alpes Region
+1	Auxerre Arrondissement
+1	Avebury
+1	Aveline's Hole
+1	Avellaneda
+1	Aven de la Boucle
+1	Averías
+1	Avinyonet del Penedés
+1	Avlasovo
+1	Axile
+1	Ayagöz District
+1	Ayampitín - Valle Hermoso
+1	Ayayema Cave
+1	Aygirdjal
+1	Aygurskiy-2
+1	Ayituohan
+1	Aymyrlyg
+1	Ayousaigoukou
+1	Ayrydash-1
+1	Baaran-Khavtsal
+1	Babati District
+1	Babeldaob Island
+1	Babol
+1	Babozai tahsil
+1	Babraham Research Campus
+1	Bac-Topole-unknown-site-2
+1	Bacho-Kiro Cave
+1	Baciu
+1	Baciu - 'Gura Baciului'
+1	Bacău County
+1	Bad-Dürrenberg
+1	Badakhshan Province
+1	Baden District
+1	Bafang Village
+1	Baga-Artsatyn-Am-NW
+1	Bagheri-Tchala
+1	Bagódomb
+1	Baia de Fier
+1	Baida Village
+1	Baile Herculane
+1	Bailuliai
+1	Baiyanghe
+1	Baja
+1	Bajč
+1	Bakkendrup
+1	Baksanyonok
+1	Baksanyonok Village
+1	Balaganskiy District
+1	Balassagyarmat
+1	Balatonalmádi
+1	Balatonkeresztúr-Réti-dűlő
+1	Balatonlelle-Felső-Gamász
+1	Balatonújlak
+1	Balczewo
+1	Balintore
+1	Balkan Region
+1	Balkin
+1	Balladoole
+1	Ballinacarrow
+1	Ballito Bay
+1	Ballynahatty
+1	Balma Guilanyà
+1	Balong Cave
+1	Balsnes
+1	Baltrum
+1	Bamut
+1	Ban Rai
+1	BanLaShan
+1	Banana Bay
+1	Banbury Lane
+1	Banda Cave
+1	Banda Meridional del Lago
+1	Bangladesh
+1	Banks tomb
+1	Banla mountain
+1	Bannerman Town Cave
+1	Banzart-Khairkhan
+1	Baojianshan Cave A
+1	Baranove
+1	Barbados
+1	Barbing-Irlmauth
+1	Barbuise La Saulsotte
+1	Barbuise les Grèves de Frécul
+1	Barcehalom
+1	Barcelonnette Arrondissement
+1	Bardhoc
+1	Barham Forest
+1	Barhøj
+1	Barikot
+1	Barinovka Village
+1	Barinovka-1
+1	Barranca del Lagarto
+1	Barranco Majona
+1	Barrasford
+1	Barrio Alberdi
+1	Barrow Hills
+1	Barsov-Gorodok
+1	Barsovo Village
+1	Barton-Stacey Pipeline
+1	Bartym
+1	Bartym Village
+1	Barup Sandgrav
+1	Baruun-Khovdiin-Am
+1	Baruun-Mukhdagiin-Am
+1	Baruunbüren District
+1	Barç
+1	Basel-Landschaft
+1	Bashkia Maliq
+1	Bashkortostan Republic of
+1	Batman
+1	Batshireet District
+1	Battlesbury Bowl
+1	Battonya-Vörös-Oktober
+1	Baucina-Monte Falcone
+1	Baugebiet-110
+1	Baunehøj
+1	Baunogenasraid
+1	Bavaria
+1	Bayan Khairkhan
+1	Bayan-Adraga District
+1	Bayan-Ovoo District
+1	Bayandayevskiy District
+1	Bayankhairkhan District
+1	Bayannuur District
+1	Bayanovo
+1	Bayanovo Village
+1	Bayantes District
+1	Bayingolin
+1	Bayinguoleng
+1	Bazaikha
+1	Bač Municipality
+1	Beanfield
+1	Beasain
+1	Beaurieux
+1	Becentshitobe
+1	Beg-er-Vil
+1	Behshahr
+1	Beigan
+1	Bektauata
+1	Belaya River Mouth of the
+1	Belgrano Dpto.
+1	Beli-Breyag
+1	Belluna
+1	Belogorsk Region
+1	Belozersky District
+1	Belt Cave
+1	Beltyry
+1	Bely Ugol' Village
+1	Bely-Ugol'-2
+1	Bengali
+1	Bengalis
+1	Beni Hasan Town
+1	Beni Suef Governorate
+1	Beniamin
+1	Bensinst
+1	Benzingerode-Heimburg
+1	Beregovaya
+1	Berel
+1	Beremiany
+1	Berendeyevo
+1	Berettyóújfalu-Morotva-Liget
+1	Berettyóújfalu-Nagybócs-dűlő-Unknown-Site-2
+1	Berezhnovka Village
+1	Berezhnovka-2
+1	Berezivka District
+1	Bergheim
+1	Bergrheinfeld
+1	Bergvin
+1	Berici Hills
+1	Berkaber
+1	Berkh-Mountain
+1	Beroun District
+1	Berry-Au-Bac
+1	Besançon Arrondissement
+1	Beskaragay District
+1	Bessan
+1	Besser
+1	Best Sunshine Casino
+1	Bestamak
+1	Bestansur
+1	Betxí
+1	Bevendean
+1	Bewes Hill
+1	Beysky District
+1	Bezdanjača Cave
+1	Bezenchuksky District
+1	Bezhetsky District
+1	Bezirk Mödling
+1	Beška
+1	Beška-Brest
+1	Białopole
+1	Biały Potok
+1	Bicske-Galagonyás
+1	Bidayk
+1	Biddenham Loop
+1	Biestamak
+1	Big Bar Lake
+1	Big Delta
+1	Bil'shivtsi
+1	Bila Tserkva District
+1	Bilche-Zolote Municipality
+1	Bilidt
+1	Bilina
+1	Bill Johnson's Cave
+1	Bilshivtsi Municipality
+1	Bilsk hillfort
+1	Biluut-2
+1	Biluutiin-Am
+1	Bilyaivs'kyi District
+1	Bindal M
+1	Binder District
+1	Birgi
+1	Birkrigg Common
+1	Birlik
+1	Birsk 2
+1	Birsk Municipality
+1	Birsky District
+1	Bischwihr-Muehlacker
+1	Bishkek
+1	Bishop's Cleeve
+1	Bishops Mill
+1	Bishopstone
+1	Bislev
+1	Bisoba
+1	Bitiya
+1	Bitou Municipality
+1	Bjeliš
+1	Bjoernstrupgaard
+1	Bjørnsholm
+1	Black Isle
+1	Black Rock
+1	Black-Fortress
+1	Blackberry Field
+1	Blatné
+1	Blihun site
+1	Blue Hole
+1	Blue Hole burial
+1	Blätterhöhle Cave
+1	Blæsenborgvej
+1	Blšany
+1	Boatbridge Quarry
+1	Boborykino
+1	Bobrovka
+1	Boca Chica
+1	Bocairent
+1	Bocatoma
+1	Bocatoma - Vilmer
+1	Bocheniec-2
+1	Bochkove
+1	Bockstein
+1	Bodajk-Homoki-dűlő
+1	Bodajk-Proletárföldek
+1	Bodal K
+1	Bodkergarden
+1	Bodonch-Gol
+1	Bodrum
+1	Bodzia
+1	Bogatovsky District
+1	Bogdanovka
+1	Bogdanovo Village
+1	Bogdanovo-2
+1	Bogense sb 21
+1	Bogevej
+1	Bogolubovka
+1	Bogolubovka Village
+1	Bogomolje
+1	Boguchansky District
+1	Bohodukhiv Municipality
+1	Bohuslän
+1	Boismana-2
+1	Bolati
+1	Bolores
+1	Bolsheglushitsky District
+1	Bolshekaraganskiy
+1	Bolshie Tigany Village
+1	Bolshie-Tigany
+1	Bolshnevo Village
+1	Bolshnevo-3
+1	Bolshoy Tolgoyok Village
+1	Bolshoy-Mys
+1	Bolshoy-Oleniy-Ostrov
+1	Bolshoy-Tolgoyok
+1	Bolshoye Davydovskoye Village
+1	Bolshoye Ozero Village
+1	Bolshoye-Davydovskoye-2
+1	Bolyarovo Municipality
+1	Bolzano
+1	Bomo
+1	Boncuklu Tarla
+1	Bondo District
+1	Bonn
+1	Bonnanaro
+1	Bor-Bulag
+1	Borli
+1	Borovoye-Hillfort
+1	Borovyanka-17
+1	Borovyanka-18
+1	Borreby
+1	Borritshoved
+1	Borse
+1	Boscombe Airfield
+1	Boshan Mountain
+1	Bostondeh
+1	Bosutów
+1	Botai
+1	Botigiriayocc
+1	Botoșani County
+1	Bottendorf
+1	Bottle Knap
+1	Bougainville
+1	Bougon F0
+1	Bourton-on-the-water
+1	Bovenkarspel-Het-Valkje
+1	Bover II Cemetery
+1	Boville Ernica
+1	Boyarka ""Aray""
+1	Boyarka Village
+1	Boykoponura
+1	Boysun City
+1	Boysun District
+1	Boz-Barmak
+1	Bozoodpey-Ghal-e Ben
+1	Bozroodpey Tepe
+1	Bradley Fen
+1	Brahmins
+1	Brandýs-nad-Labem
+1	Brandýsek
+1	Branicevo District
+1	Brardzryal
+1	Brassington
+1	Bratislava IV District
+1	Bratislava-Castle
+1	Bratislava-Mlynská-dolina
+1	Bratskiye 1-ye Kurgany barrow cemetery
+1	Bray Cave
+1	Brechnockshire
+1	Bredebjerggård 8
+1	Bredinsky District
+1	Bremen
+1	Brescia
+1	Briceni District
+1	Brignoles Arrondissement
+1	Brillenhöhle-Ach-Valley
+1	Brod-Posavina County
+1	Brodzica-19
+1	Brondsager Torsiinre
+1	Bronocice
+1	Broom Quarry
+1	Brough Road Birsay
+1	Brown Bank
+1	Broxmouth
+1	Brunn am Gebirge
+1	Brunn-Wolfholz
+1	Brusyany
+1	Brusyany Village
+1	Bryn Yr Hen Bobl
+1	Brześć-Kujawski
+1	Bréviandes
+1	Bu
+1	Buchach Region
+1	Buchères
+1	Buchères ""PLA D37""
+1	Buckland Dinham
+1	Buckquoy
+1	Bucy-le-Long ""la Fosse Tounise""
+1	Bucy-le-Long ""la Heronnière""
+1	Bucy-le-Long ""le fond du Marais""
+1	Budakalász-Csajerszke-M0-12
+1	Budakalász-Luppa-csárda
+1	Budakeszi
+1	Budapest-Albertfalva-Hunyadi János út
+1	Budapest-Csepel-Kavicsbánya
+1	Budapest-Vezér-utca
+1	Buerjin
+1	Buffa
+1	Bugyi-Kisványpuszta
+1	Buinsky District
+1	Buje-Novo-Selo
+1	Bukhara Region
+1	Bulanovo
+1	Bulbjerg
+1	Bulgan-Burkhan-Tolgoi
+1	Bunkhantyn-Gatsaa
+1	Bunyoro sub- Region
+1	Burabay District
+1	Buran-Kaya III
+1	Burana Cemetery
+1	Burayevsky District
+1	Buret'
+1	Burgaldain-Khundii
+1	Burgweinting-Nord-West-2
+1	Burgäschisee
+1	Burial Cave #1
+1	Burial Kashkarchi
+1	Burkhan-Tolgoi
+1	Burn Ground
+1	Burqin
+1	Burrington Combe
+1	Burstwick
+1	Bursuceni
+1	Burtecourt
+1	Burtnieki District
+1	Burton Mound
+1	Burumbe
+1	Burzyansky District
+1	Bus-khairkhan
+1	Busan
+1	Busia County
+1	Buskerud
+1	Busko-Zdrój
+1	Bustan
+1	Bustanayevo
+1	Bustanayevo Village
+1	Butakty
+1	Butaxiongqu
+1	Butkara II
+1	Butkara IV
+1	Buural-Uul
+1	Bybjerg
+1	Bygholm Nørremark
+1	Bykovo
+1	Bykovo Village
+1	Bykovsky District
+1	Bylkyldak
+1	Bystrovka
+1	Bytca District
+1	Bytča-Hrabové
+1	Byzovsky
+1	Bácsalmás
+1	Bátaszék-Lajvér
+1	Båg
+1	Båg Herred
+1	Béjaïa Province
+1	Békásmegyer
+1	Békéscsaba
+1	Békésszentandrás-Benda-tanya-76
+1	Béziers
+1	Bílina-Büschel
+1	Bílina-Rudiay-1
+1	Bílina-Titzler
+1	Bóly
+1	Bóly District
+1	Bölcske-Gyűrűsvölgy
+1	Bøgebjerg
+1	Bøgebjerggård
+1	Büregkhangai District
+1	Bürentogtokh District
+1	Băile Herculane
+1	Březno u Loun
+1	Březno-u-Loun
+1	Břvany
+1	Bžany
+1	C-0004
+1	C-0021
+1	CA-SBA-28
+1	CA-SBA-46A
+1	CA-SBA-477
+1	CA-SBA-78
+1	CA-SBA-81
+1	CA-SRI-2B
+1	CA-SRI-3
+1	CA-SRI-41
+1	CA-SRI-5A
+1	CH2D01-A
+1	CRL-Arman
+1	Ca's Moli
+1	Caaguazú
+1	Cabanes
+1	Cabezo Redondo
+1	Cabeço da Arruda I
+1	Cabeçuda
+1	Cabo Rojo 11
+1	Cabo Rojo Municipality
+1	Cadbury Castle
+1	Caen Arrondissement
+1	Cahul Distict
+1	Cahul District
+1	Cairns
+1	Cairo City
+1	Caishichang
+1	Cajati Municipality
+1	Calais Arrondissement
+1	Calamin Forge
+1	Calaverioj
+1	Caldey Island
+1	Caleta Falsa
+1	Caleta Huelen
+1	Calle Mármoles
+1	Calle Panaderos 21-23
+1	Caltanissetta
+1	Calvados Department
+1	Camandras-and-Dalagöz
+1	Cambodia
+1	Camenca District
+1	Campania
+1	Campiglia dei Foci
+1	Campo Bocassi - Agua Mansa
+1	Campo Gallo
+1	Campo Marzio
+1	Campo Navarro
+1	Campo Piergentilli
+1	Campo Sismondi
+1	Campo de Hockey
+1	Can Marines
+1	Can Olivé
+1	Can Roquetes
+1	Canada
+1	Canada Farm
+1	Canimar Abajo
+1	Cannas di Sotto
+1	Cape St Francis
+1	Cape York
+1	Capelinha
+1	Capilla del Carmen
+1	Capital Region
+1	Caravaca De La Cruz
+1	Caraș-Severin
+1	Caraș-Severin County
+1	Cardiff
+1	Carding Mill Bay II
+1	Cardón Mocho
+1	Caribbean
+1	Carlow County
+1	Carnaúba dos Dantas
+1	Carrowkeel
+1	Carrowmore
+1	Carsington Pasture Cave
+1	Carthage
+1	Casa Corona
+1	Casa Cuartel Guardia Civil
+1	Casal Bertole
+1	Casale del Dolce
+1	Cascais
+1	Cascajo
+1	Casenovole
+1	Caserma Tukory
+1	Casimcea
+1	Castel di Decima
+1	Castellví de la Marca
+1	Castelnaudary
+1	Castelo Branco - Church of São Miguel
+1	Castelo Branco Arrondissement
+1	Casterley Camp
+1	Castile and León
+1	Castilla
+1	Catcote
+1	Catedral
+1	Caucasus
+1	Cauto River Basin
+1	Cavan County
+1	Cave near Clarence Town
+1	Cave of Skulls
+1	Caverna do Sumidouro
+1	Cañada Verde Dunes
+1	Cañada de Álvarez
+1	Cañitas
+1	Cederberg Municipality
+1	Celio
+1	Cementerio Indígena Arroyo Paicarabí y Fredes
+1	Cementerio de Copacabana
+1	Cemetery Novoaltaysk - Razvilka
+1	Cemetery for Enslaved at Catoctin Furnace
+1	Centocelle
+1	Central
+1	Central African Republic
+1	Central Aichi
+1	Central Albania
+1	Central Bohemia
+1	Central District
+1	Central Greece
+1	Central Province
+1	Central Sava
+1	Central Sulawesi
+1	Central part of Island
+1	Centro Histórico
+1	Cenxun Cave
+1	Cepinski-Martinci
+1	Cercle d'Aklim
+1	Cerro Aconcagua
+1	Cerro Colorado
+1	Cerro Grande de la Isla de los Marinos
+1	Cerro Grande del Paraná Pavón
+1	Cerro Johnny
+1	Cerro de la Encina
+1	Cerro de la Virgen
+1	Cetina-Valley
+1	Chabuchaer
+1	Chacabuco Dpto.
+1	Chagangole
+1	Chaganguole
+1	Chagyrskaya-Cave
+1	Chahardangeh District
+1	Chalmny-Varre
+1	Chaltyrsky-11
+1	Chaluka Midden
+1	Chambarak Municipality
+1	Champ Chalon
+1	Champagne Castle
+1	Champfleury ""RN51""
+1	Champigny
+1	Chanchar
+1	Chandgan-Talyn-Uurkhai
+1	Chandman Uul
+1	Changhang
+1	Changji Region
+1	Changshan Town
+1	Chania
+1	Chanka
+1	Chanovsky District
+1	Chaoyang City
+1	Chapelfield Shopping Center
+1	Charente Department
+1	Charente-Maritime Department
+1	Charrangochayoc
+1	Chastaya-Pad'
+1	Chatham Sound
+1	Chaumes-en-Retz commune
+1	Chaussé Saint Pierre
+1	Chaxiutang
+1	Chebarkulsky District
+1	Chebotarev-5
+1	Chechnya Republic of
+1	Chekalino Village
+1	Chekalino-4
+1	Chelelemuk Hills south of Mount Elgon
+1	Chelkar
+1	Chelno-Vershinskiy District
+1	Cheltenham
+1	Chemal'sky District
+1	Chemin de Coupetz
+1	Chencherere
+1	Chengziya
+1	Cherbourg-en-Cotentin Arrondissement
+1	Cherchen
+1	Cherek District
+1	Cheremushna
+1	Cherkasov-4
+1	Cherkasy District
+1	Chernigiv
+1	Chernigіv
+1	Chernihiv Municipality
+1	Chernivtsi Oblast
+1	Cherniy-Yar
+1	Chernoozerye Village
+1	Chernoozerye-1
+1	Chernyshevsky District
+1	Chełm
+1	Chhim
+1	Chiba
+1	Chiba Prefecture
+1	Chiba-shi
+1	Chichester
+1	Chiclana de la Frontera
+1	Chihuahua
+1	Chilca Pozo
+1	Chilpek Burial Grounds
+1	Chilpek Village
+1	Chinchawas
+1	Chios
+1	Chippenham
+1	Chipping Norton
+1	Chishminsky District
+1	Chita Municipality
+1	Chitral
+1	Chiusi
+1	Chleby
+1	Chmielnik
+1	Choburak-1
+1	Chociwel
+1	Chograi-2
+1	Chograyskiy
+1	Chokhopani Tomb
+1	Chongoni Forest Reserve
+1	Chongzuo City
+1	Choskar
+1	Chotín-1A
+1	Chouf
+1	Chouč
+1	Choya Dpto.
+1	Christianshøj
+1	Christon
+1	Chuanyundong
+1	Chuiya
+1	Chukotka
+1	Chumarovo-1
+1	Chumysh-Perekat-1
+1	Church 2
+1	Chygyryn Municipality
+1	Châlons-en-Champagne Arrondissement
+1	Château-Thierry Arrondissement
+1	Chémeré
+1	Chüy District
+1	Cigánd
+1	Cimișlia
+1	Cimișlia District
+1	Cingle del Mas Nou
+1	Cioburciu
+1	Cioclovina
+1	Ciry Salsogne
+1	Cissbury
+1	Ciumai
+1	Ciutadella
+1	Civitanova Marche
+1	Civitavecchia
+1	Clachaig
+1	Clapdale
+1	Clarence Town
+1	Clay Farm
+1	Cleevelands
+1	Clermont Arrondissement
+1	Cliffs End Farm
+1	Cloppenburg
+1	Clos de Roque
+1	Close to the Algerian border
+1	Club UBSISA
+1	Clwyd
+1	Cnoc Coig
+1	Coast Provincei
+1	Coast of Madang
+1	Cochinoca
+1	Cockerham
+1	Coco del Mar
+1	Cohaw
+1	Coldean Lane
+1	Coldrum
+1	Cole's Burial
+1	Coll
+1	College Site
+1	Collegno
+1	Collepardo
+1	Collet Redon
+1	Colombia
+1	Colonia Mackinlay
+1	Colonia Müller
+1	Columbia River
+1	Compiègne Arrondissement
+1	Condado de Treviño
+1	Coneypark Cairn
+1	Congo
+1	Constantine
+1	Constantine Bay
+1	Constantine Island
+1	Constantinopla 1215
+1	Contrada Paolina
+1	Conwy
+1	Cootehill
+1	Corconne
+1	Cornwall and Devon
+1	Corona Moltana
+1	Costa Paraná Medio
+1	Cotahuasi
+1	Cotahuasi District
+1	Cotiujeni
+1	Courçon
+1	Cova 127
+1	Cova Bonica
+1	Cova d'en Pardo
+1	Cova da Moura
+1	Cova de Sant Gomengo
+1	Cova de la Guineu
+1	Cova del Gegant
+1	Cova dels Diablets
+1	Cova des Moro
+1	Covacha del Angel
+1	Covesea
+1	Covesea Caves
+1	Coveta del Frare
+1	Cow Down
+1	Coyote Cave
+1	Coțatcu
+1	Crantock
+1	Crasnaia Gorca
+1	Crasnoe
+1	Criewen
+1	Crihana-Veche
+1	Crimea
+1	Cruz del Eje Dpto.
+1	Crypta Balbi
+1	Csabdi-Télizöldes
+1	Csokorgasse
+1	Csongrád-Berzsenyiutca
+1	Csákberény-Arató-szérű
+1	Csólyospálos-Felsőpálos
+1	Cubatão I
+1	Cuermeja
+1	Cuesta Blanca
+1	Cueva Del Perico 1
+1	Cueva Roja
+1	Cueva Romero
+1	Cueva Yacotogia
+1	Cueva de la Carigüela
+1	Cueva de la Cocina
+1	Cueva de las Lechuzas
+1	Cueva de los Cuarenta
+1	Cueva de los Murciélagos
+1	Cueva del Malalmuerzo
+1	Cuevas del Almazora
+1	Cuiry-lès-Chaudardes
+1	Cullcunche
+1	Culver Hole Cave
+1	Cumbria
+1	Cumledge
+1	Cuncaicha
+1	Cura Brochero
+1	Curătești
+1	Cusco Province
+1	Cyclodrome
+1	Czarnków–Trzcianka County
+1	Czarnówko
+1	Czechia
+1	Czersk
+1	Cârcea
+1	Cârlomănești
+1	Cërrik Municipality
+1	Căscioarele
+1	Căușeni District
+1	D. Ostrvica
+1	DGF-Lan
+1	Dacaozi site
+1	Dacharzów-1
+1	Dagestan Republic
+1	Dagestan Republic of
+1	Dagestanskiye Ogni
+1	Dai
+1	Dairy Farm
+1	Dali-1
+1	Dalmosegaard
+1	Dalnegorsk Municipality
+1	Dalnegorsk Village
+1	Dalton Parlours
+1	Dalvíkurbyggð Municipality
+1	Dama
+1	Damghan
+1	Danebury
+1	Danilovsky District
+1	Dargeçit
+1	Darkhan-Uul Province
+1	Darra-i-Kur Cave
+1	Dartsagt
+1	Dashty-Kozy
+1	Dasongshan
+1	De Savaan
+1	De-Tuithoorn
+1	Debrecen-Bordás-Tanya
+1	Debrecen-Tocopart-Erdoalja
+1	Debyossky District
+1	Dedza District
+1	Dehkan
+1	Delen Tolgoi
+1	Delgerkhaan-Uul
+1	Deloraine Farm
+1	Delta del Paraná
+1	Dengfeng City
+1	Denisova Cave
+1	Denisova-Cave
+1	Derbentsky District
+1	Derecske-Bikás-dűlő
+1	Derecske-Hosszú-lapos
+1	Derenburg-Meerenstieg-2
+1	Deriivka
+1	Desfina
+1	Despeñaderos
+1	Devichiy-Gorodok-4
+1	Devil's-Gate-Cave
+1	Devoll area
+1	Dezsk
+1	Deán Funes
+1	Dhaka
+1	Diale 1
+1	Diamandovo
+1	Diamante Dpto.
+1	Diamond Cottage
+1	Dibbles Farm
+1	Dillingen a d  Donau
+1	Dillingen-Steinheim
+1	Dinggong
+1	Dinggong Village
+1	Dinkha Tepe
+1	Dinorben
+1	Diros Bay
+1	Distillery Cave
+1	Ditchling Road
+1	Djursland
+1	Dlinnaya-Polyana
+1	Dneboh
+1	Dnieper Municipality
+1	Dnipro Rapids Region
+1	Dnipropetrovsk Oblast
+1	Dnistrovskyi District
+1	Dobrich Municipality
+1	Dobroměřice
+1	Dobrovsky District
+1	Dolgoye-Ozero
+1	Dolmen de Saint-Eugène
+1	Dolmen des Peirières
+1	Dolmen du Villard
+1	Dolní Věstonice
+1	Dolní Věstonice-2
+1	Domaniów
+1	Don River Valley
+1	Doncellas
+1	Dondușeni District
+1	Donets Basin
+1	Donets hillfort
+1	Donetsk
+1	Donetsk Oblast
+1	Dongcheng Town
+1	Dongmaili
+1	Dongola Reach
+1	Dongtalede
+1	Donja Strana-Velesnica
+1	Donja-Branjevina
+1	Donore
+1	Donori
+1	Doonside
+1	Dordogne Department
+1	Dos Aguas
+1	Doune
+1	Dover Hill
+1	Dpto Santa María
+1	Dragsholm
+1	Drantum
+1	Driffield Terrace
+1	Drigge
+1	Drobeta-Turnu Severin
+1	Droužkovice
+1	Dryburn Bridge
+1	Dubrovnik-Neretva County
+1	Dubrovsky
+1	Dubrovsky Village
+1	Dubynovе
+1	Duhok Governorate
+1	Dukat
+1	Dulan County
+1	Dulan Wayan Reservoir Site
+1	Dunaalmás-Kavicsbánya
+1	Dunakeszi
+1	Dunavecse-Kovacsosdűlő
+1	Dunbar
+1	Dundgovi Province
+1	Dunfermline
+1	Dunum
+1	Durankulak
+1	Durham County
+1	Duroi
+1	Duroi Village
+1	Durrës County
+1	Dutch Caribbean
+1	Duulga-Uul
+1	Duut District
+1	Duvanni-Yar
+1	Dvorac
+1	Dvorcy-Dacha
+1	Dykyi Sad
+1	Dykyi-Sad-hillfort
+1	Dyupsya
+1	Dzhangar Village
+1	Dzhangar-Kermen-Tolga
+1	Dzharkutan
+1	Dzhoghaz
+1	Dzhulyunitsa
+1	Działoszyce
+1	Dziekanowice-22
+1	Dzielnica
+1	Dzierżoniów County
+1	Dzori-Gekh
+1	Dzudzuana Cave
+1	Dévaványa-Csordajaras
+1	Dévaványa-Katonaföldek
+1	Döbritz
+1	Døjringe
+1	Düren
+1	Dănceni
+1	East Anglia
+1	East Attica
+1	East Espírito Santo
+1	East Frisian Islands
+1	East Kent Access Road
+1	East Necropolis
+1	East New Britain
+1	Eastern
+1	Eastern Cape
+1	Eastern Georgia
+1	Eastern Jutland
+1	Eastern Province
+1	Eastern Taiwan
+1	Eastry
+1	Ebes-Sajtgyár
+1	Ebes-Zsong-völgy
+1	Ebla
+1	Ecoterra
+1	Edilio Cruz
+1	Edineț District
+1	Egadi Islands
+1	Egebjerg
+1	Egedal Mose
+1	Eger
+1	Egerton Cave
+1	Egerág-Gyilkos-tó
+1	Ehime Prefecture
+1	Eid
+1	Eisleben
+1	Ej-Jaouze Tombs
+1	Ekachat
+1	Ekaterinovka Village
+1	Ekaterinovskiy-Mys
+1	Eksercérpladsen
+1	Eksta
+1	Ekven
+1	El Agujero
+1	El Brujo
+1	El Cachapé IVB
+1	El Cachapé V
+1	El Camping
+1	El Castillón
+1	El Cerrillo
+1	El Chancho
+1	El Diquecito
+1	El Espinoso cave
+1	El Guanaco 1
+1	El Hierra Region
+1	El Hormiguero
+1	El Maraute
+1	El Mirador Cave
+1	El Mirón Cave
+1	El Mistolar
+1	El Mollar
+1	El Pariente - Campo Cannavo
+1	El Polear 1
+1	El Portalón Cave
+1	El Portillo
+1	El Quebracho
+1	El Shincal de Quimivil
+1	El Soco
+1	El Sotillo
+1	El Toro
+1	El Vado
+1	El Vallecito
+1	Eland Cave
+1	Elanda Village
+1	Elati
+1	Elati-Logkas site
+1	Elbasan County
+1	Elbląg
+1	Elbląg County
+1	Elbolton Cave
+1	Elbow Cay
+1	Eleke-Sazy-2
+1	Elekmonar Village
+1	Elkenøre
+1	Elo-1
+1	Elo-2
+1	Elo-Bashi
+1	Els Estrets de la Rata
+1	Elva Municipality
+1	Elvillar
+1	Ely
+1	Előszállás-Bajcsihegy
+1	Embo
+1	Emeel-Tolgoi
+1	Emin County
+1	Eminhuojierte
+1	Emona
+1	Emurula Ole Polos Cairns
+1	Encs
+1	Endegaarde
+1	Engbjerg
+1	Enge
+1	Engeldrup Bro
+1	Engholmen
+1	Engholmen 2
+1	Englee
+1	Epano Koufonisi
+1	Ephesos
+1	Epirus-Western Macedonia
+1	Erbil Governorate
+1	Erd-4
+1	Erdaojingzi
+1	Erdene-Mountain
+1	Erdenemandal
+1	Erdenemandal District
+1	Erdenetsagaan District
+1	Erdentsogt-sum
+1	Erding
+1	Ergeninskiy Village
+1	Ergeninskiy-1
+1	Erhel nuur
+1	Eriama
+1	Erstein
+1	Ertebølle
+1	Erwitte-Schmerlecke
+1	Es Forat de ses Aritges
+1	Escalles
+1	Espe
+1	Esperstedt
+1	Essenbach-Ammerbreite
+1	Essentukskiy-1
+1	Essonne Department
+1	Estancia La Elisa
+1	Estancia La Lorenza
+1	Eszlári út
+1	Esztergom
+1	Eton Rowing Course
+1	Euboea Island
+1	Eulau
+1	Eurogeul
+1	Evdyk Village
+1	Evdyk-1
+1	Evergreen
+1	Eweford Cottages
+1	Eyasi Basin
+1	Eyrephort
+1	Ezkio-Itsaso
+1	Fairford
+1	Fajsz-Garadomb-unknown-site-2
+1	Falu
+1	Fannerup D
+1	Fannerup E
+1	Fannerup F
+1	Faraoskop Rock Shelter
+1	Farkhor
+1	Farkhor District
+1	Farman
+1	Faro Méndez
+1	Fauskland
+1	Favignana Island
+1	Faza
+1	Federation of Bosnia and Herzegovina
+1	Felgyő-Ürmöstanya
+1	Felsörs-Bárókert
+1	Felsődobsza
+1	Felsődobsza-2 lelőhely
+1	Ferghana Region
+1	Ferme de l'Ile
+1	Fife
+1	Figheldean
+1	Filigosa
+1	Fin Cop Hillfort
+1	Fingira Rockshelter
+1	Finglas
+1	Firsovo-11
+1	Firsovo-14
+1	First sampling location
+1	Fleury-sur-Orne
+1	Flinders Island
+1	Flintshire
+1	Flores
+1	Florești District
+1	Flying School
+1	Fofonovo
+1	Fofonovo Village
+1	Foggia
+1	Folkebibliotekstomten
+1	Folkestone
+1	Font de la Canya
+1	Font-rubí
+1	Fontanka Municipality
+1	Fontenay-le-Comte Arrondissement
+1	Fontenoce
+1	Fonyód
+1	Forcalquier Arrondissement
+1	Fordham
+1	Forlev \Forlev I\""""
+1	Formentera
+1	Formosa Province
+1	Fort-Liberté
+1	Fossato di Stretto Partana
+1	Fossvellir
+1	Fournol
+1	Fox Holes Cave
+1	Franjevac
+1	Fraugde
+1	Free State
+1	Freiham-Nord-cemetery
+1	Fremri-Svartardalur
+1	Friuli-Venezia Giulia
+1	Fukien Province
+1	Fukuoka Prefecture
+1	Fukushima
+1	Funabashi
+1	Funadomari
+1	Funagura Shell Midden
+1	Furta-Toulskes
+1	Fussell's Lodge
+1	Futuna
+1	Fårevejlegård
+1	Földua`r
+1	Følstad
+1	Føre 1
+1	Füzesabony-Kettőshalom
+1	G218
+1	Gachong
+1	Gadevang Mose
+1	Gaillhan
+1	Galatas
+1	Galgedil
+1	Galheta IV
+1	Galls Carboners
+1	Galway County
+1	Gammel Hasseris Grusgrav
+1	Gammellung
+1	Gamo Highlands
+1	Gandia
+1	Gangre
+1	Gangyn-Tsagaan-Ovoo
+1	Ganj Dareh
+1	Ganzagad
+1	Gaocheng Town
+1	Gaofeng Cave
+1	Garadna
+1	Garapan
+1	Garden Cave
+1	Garden Route
+1	Garden Route District
+1	Garden Route District Municipality
+1	Gardun
+1	Gardun-Tilurium
+1	Gaski
+1	Gata
+1	Gatyn-Kale
+1	Gavrilov-Yamsky District
+1	Gaziantep
+1	Gdańsk
+1	Gebusailu
+1	Gedebjerg
+1	Gelendzhik Municipality
+1	Gelintang
+1	Genaba family cemetery
+1	General Obligado Dpto.
+1	General San Martín Dpto.
+1	General Taboada Dpto.
+1	Geoksyur
+1	George Local Municipality
+1	Georgievsky-Bugor
+1	Gerdrup
+1	Gerián
+1	Gerlev STR. Vej 10 Indiv 1 MFG 114
+1	Gerlev STR. Vej 10 Indiv 2 MFG 114
+1	Gerlev Sogn
+1	Germany
+1	Gesves Municipality
+1	Gevninge Overdrev
+1	Gilan Province
+1	Gilsarteigur
+1	Ginchi
+1	Gishimangeda Cave
+1	Giurgiu County
+1	Giurgiuleşti
+1	Gjerrild Cist
+1	Gl  Lejre
+1	Gladunino
+1	Glazkovo
+1	Glennamong
+1	Glerup
+1	Glina
+1	Glyka Nera
+1	Glyn Llanbedrgoch
+1	Gmina Cisek
+1	Gnezdovo
+1	Gnezdovo Village
+1	Gniewkowo
+1	Gniezno County
+1	GoJi3
+1	Gogdara
+1	Gol-Afshan Tepe
+1	Golestan Province
+1	Goleta
+1	Goljamata-Mogila
+1	Golubaya Krinitsa Village
+1	Golubaya-Krinitsa
+1	Goluzinovo
+1	Goluzinovo Village
+1	Gomolava
+1	Gongguan
+1	Gonur
+1	Gop Cave
+1	Gordinesti
+1	Gordinești
+1	Gordion
+1	Gordon Hill Cave Chamber #1
+1	Gorgan Plain
+1	Gorj County
+1	Gorkovsky District
+1	Gorna Oryahovitsa
+1	Gorna Oryahovitsa Municipality
+1	Gornești
+1	Gornja-Vrba-Savsko-polje
+1	Gornji Kosinj
+1	Gorno-Altaisk Oblast
+1	Gornovo
+1	Gornovo Village
+1	Gorodische-1
+1	Gorodovikovsky District
+1	Gorokhovets Municipality
+1	Gorokhovetsky District
+1	Goryachevodskiy-2
+1	Gorzsa Cukormajor
+1	Gorzów Wielkopolski
+1	Gosposvetska Road
+1	Gostagayevskaya Village
+1	Gostimë
+1	Gothem parish
+1	Gothenburg
+1	Gotland County
+1	Gough's Cave
+1	Gower Peninsula
+1	Goxwiller
+1	Goyet Cave
+1	Gozo
+1	Gołuń
+1	GqJc13
+1	Gr. Brak Riv. Cave
+1	GrJj25
+1	Grachevka-1
+1	Grachevka-2
+1	Grad Beli Manastir
+1	Grad Benkovac
+1	Grad Buje
+1	Grad Gospić
+1	Grad Hvar
+1	Grad Rovinj
+1	Grad Velika Gorica
+1	Grad Vrgorac
+1	Grad Vukovar
+1	Grad Đakovo
+1	Grad-Starčevo
+1	Grainfoot
+1	Gran
+1	Gran Canaria
+1	Granma Province
+1	Grasse Arrondissement
+1	Grassington
+1	Gravelly Guy
+1	Great Abaco
+1	Great Andaman Island
+1	Great Barrier Reef Marine Park
+1	Great Brak River
+1	Great Orme
+1	Greece
+1	Green Island
+1	Greystones Farm
+1	Grigor'yevka
+1	Grigor'yevka-1
+1	Grigor'yevka-2
+1	Grigor'yevka-4
+1	Grigoriopol District
+1	Grimsstadir
+1	Grishkin-Log-1
+1	Grishkivka
+1	Grivița
+1	Grofove njive
+1	Gross Fredenwalde
+1	Groszowice
+1	Grotta Colombi
+1	Grotta Continenza
+1	Grotta La Sassa
+1	Grotta Regina Magherita
+1	Grotta dell'Uzzo
+1	Grotta d’Oriente
+1	Grotte Mandrin
+1	Grotte de la Faille du Burin
+1	Grotte di Pradis
+1	Grotte du Mont Falise
+1	Grotte-Basse-de-la-Vigne-Perdue
+1	Grotte-des-Tortues
+1	Grotte-du-Rouquet
+1	Grottina dei Covoloni del Broion
+1	Grove Park Road
+1	Grozny
+1	Grutta I de Longu Fresu
+1	Græsbjerg
+1	Grøfte
+1	Grønhøjgård
+1	Grădinile
+1	Gua Cha Cave
+1	Gua Talimbue
+1	Gua Uattamdi
+1	Gualeguay Dpto.
+1	Guanjingtai
+1	Guasmara
+1	Guayadeque
+1	Guayascate
+1	Gubakút
+1	Guciów-6
+1	Guge
+1	Guiyang City
+1	Guizhou
+1	Gujarat
+1	Gulyukovo
+1	Gulyukovo Village
+1	Gun-Tharmagtai
+1	Gura-Baciului
+1	Gurgy Les Noisats
+1	Guruldek
+1	Gurvan Dov
+1	Gustorzyn
+1	Gutong
+1	GvJm 202
+1	Gyula
+1	Gyulagarak Municipality
+1	Gyumri
+1	Gyál
+1	Gyöngyös District
+1	Győr
+1	Győr-Kert-utca
+1	Gárdony
+1	Gârlești
+1	Gävleborgs län
+1	Gümüşlük
+1	Günzburg
+1	Güçlükonak
+1	Gąsawa
+1	Gąsawa-6
+1	H
+1	HT 156
+1	Ha Cave
+1	Habahe
+1	Hagen-Kreisfreie Stadt
+1	Haguenau Arrondissement
+1	Haifa District
+1	Hajdudorog-Szallasfold
+1	Hajdučka
+1	Hajdučka-Vodenica
+1	Hajdú-Bihar Couny
+1	Hajdúböszörmény-Homokbánya-4
+1	Hajdúböszörmény–Vidi-zug
+1	Hajdúnánás-Fürj-halom-dűlő-2-M3
+1	Hajji Firuz
+1	Hajós-Cifrahegy
+1	Halberstadt-Sonntagsfeld
+1	Haljala Municipality
+1	Halvay
+1	Ham Hill
+1	Hamadan
+1	Hamadan Province
+1	Hamahus
+1	Hamanaka 2
+1	Hamar nor
+1	Haminmangha site
+1	Hammer Strandhuse
+1	Hampnett
+1	Hamun
+1	Hanben
+1	Haojiatai
+1	Haraldsted
+1	Hardinxveld-Giessendam
+1	Harjis
+1	Harku Municipality
+1	Harlyn
+1	Harlyn Bay
+1	Harta-Freifelt
+1	Hasanlu
+1	Hasawiyah Fawgani
+1	Hassleben
+1	Hasting Hill
+1	Hastrup
+1	Hatchet Hill
+1	Hatherdene
+1	Hatvan
+1	Haunstetten-Postillionstraße
+1	Haunstetten-Unterer-Talweg-121
+1	Haunstetten-Unterer-Talweg-58-62
+1	Haunstetten-Unterer-Talweg-85
+1	Haunstetten-Unterer-Talweg-85-1
+1	Haunstetten-Unterer-Talweg-89
+1	Haute-Marne Department
+1	Haute-Savoie Department
+1	Hautes-Alpes Department
+1	Havnegård
+1	Havnø
+1	Hay Wood Cave
+1	Hay-on-Wye
+1	Hazleton North
+1	Hazor
+1	Hedegaard
+1	Heerenlogement
+1	Hegenheim Necropole
+1	Hejőkürt-Lidl-logisztikai-központ
+1	Hellevad
+1	Hellum
+1	Hemmeshøj
+1	Hemmor
+1	Henan Province
+1	Hencida-Csörszárak-2
+1	Henegouwen
+1	Henne
+1	Henriksholm-Bøgebakken
+1	Herm
+1	Hermanov-Vinograd
+1	Herxheim
+1	Herxheim Municipality
+1	Hesselbjerg
+1	Hessum
+1	Hestbek III
+1	Hestehavens mose
+1	Hetty Peglers Tump
+1	Hexham Golf Course
+1	Hexigten
+1	Hiddestorf
+1	High Pasture Cave
+1	Highland
+1	Highlands
+1	Highsted
+1	Higüey
+1	Hiiemägi
+1	Hijaro Shell Midden
+1	Hillerslev
+1	Himera
+1	Himód-Káposztásföldek
+1	Hinkley Point
+1	Hinova
+1	Hinxton Quarry
+1	Hipogeo del Parking de Alcazabilla
+1	Hitra
+1	Hlavné námestie 7
+1	Hlinaia
+1	Hlinaia-Sad
+1	Ho Chi Minh City
+1	Hobardzi
+1	Hoedic
+1	Hofstadir
+1	Hohle-Fels-Ach-Valley
+1	Holbæk
+1	Holger_Friis_kaelder
+1	Hollow Banks
+1	Holm
+1	Holm of Papa Westray North
+1	Holmegard-Djursland
+1	Holubice
+1	Homa Bay County
+1	Homokmégy-Halom
+1	Homokmégy-Székes
+1	Hon Hai Co Tien
+1	Hoogkarspel-Houterpolder-West
+1	Hope Town
+1	Hora
+1	Hornish Point
+1	Horqin
+1	Hort d'en Grimau
+1	Hoste Island
+1	Hostivice
+1	Hostivice-Palouky
+1	Hostivice-Sadova
+1	Hotan
+1	Hotu Cave
+1	Hove A
+1	Howe of Howe
+1	Hrbovice
+1	Hrebenne-10
+1	Hrebenne-31
+1	Hrebenne-34
+1	Hringsdalur
+1	Hrolfsstadir
+1	Hrtkovci
+1	Huade
+1	Huaiyang
+1	Huancaraylla District
+1	Huaqiao Caves
+1	Huaqiao Village
+1	Huaraz Province
+1	Huatuyan Cave
+1	Huayuncalla
+1	Huccorgne
+1	Hudiksvall
+1	Huerto de los Morales
+1	Hundstrup Mose
+1	Hungary
+1	Hungeheuer-Hoelzle
+1	Hunnebostrand
+1	Hutton
+1	Huzhu County
+1	Huánuco Region
+1	Huéscar
+1	Hvalba
+1	Hvalba Municipality
+1	Hvar-Radošević
+1	Hvidovre
+1	HwJf02
+1	Hyldebjerg
+1	Hyllebjerg X
+1	Hyrax Hill
+1	Hérault
+1	Hódmezővásárhely-Gorzsa-Homokbánya
+1	Hódmezővásárhely-Gorzsa-unknown-site-2
+1	Hódmezővásárhely-Kökénydomb-Vörös-tanya
+1	Hödmezövasarhely Kotac
+1	Höja gård
+1	Hörgársveit
+1	Højgård
+1	Højstrupvej
+1	Hørby Skov
+1	Húnavatnshreppur
+1	II
+1	III kerület
+1	IKh-Tamir
+1	IKh-Tamir District
+1	IKh-Uul
+1	Ialoveni District
+1	Iatmul and Kwoma societies
+1	Iboussières
+1	Ibrány
+1	Ibrány-Esbóhalom
+1	Ica Valley
+1	Icaño
+1	Iceland
+1	Idanha-a-Nova Municipality
+1	Idanha-a-Velha - Espírito Santo Muralha
+1	Idanha-a-Velha Village
+1	Idlib Governorate
+1	Idzhil Village
+1	Idzhil-1
+1	Ierapetra
+1	Ifri n’Amr o’Moussa
+1	Igren'-8
+1	Ijevan Municipality
+1	Ikawazu
+1	Ikh-Uvgun
+1	Iki-Burul'sky District
+1	Il'movaya-Pad'
+1	Ilansky District
+1	Ilatka
+1	Ilava District
+1	Ileksky District
+1	Ilinskiy-1
+1	Ilkek Mounds
+1	Illemose
+1	Illerup_weapon_sacrifice_site
+1	Illi Village
+1	Ilmandu Village
+1	Ilmandu-3
+1	Ilısu
+1	Imerka Village
+1	Imerka-8
+1	Imperial Lighthouse Cave
+1	Indian Cabin Ridge
+1	Indian Himalayan Region
+1	Ingalinskoe
+1	Ingiridarstadir
+1	Ingleborough Hill
+1	Ingleby Barwick
+1	Ingleton
+1	Ingurtosu Mannu
+1	Ingushetia Republic of
+1	Innen Stadt
+1	Innere Allmende
+1	Innerwick
+1	Inskoy-Dol
+1	Inđija Municipality
+1	Ipatovo-3
+1	Ipeiroy
+1	Ipkul'
+1	Ipkul' Village
+1	Iqlim el-Kharrub
+1	Iran
+1	Iraq
+1	Iraqi Kurdistan Region
+1	Iringa
+1	Irlbach-LKR
+1	Iroco
+1	Iroco Titicaca Basin
+1	Iru-1
+1	Is Arutas
+1	Isbister
+1	Ischilín
+1	Isfahan Province
+1	Ishikawa Prefecture
+1	Ishkinovka-1
+1	Isla Larga
+1	Isla Los Marinos
+1	Isla Orihuela
+1	Isla del Indio - Paraná Miní I
+1	Islandbridge
+1	Islas del Ibicuy Dpto.
+1	Isle of Arran
+1	Isle of Harris
+1	Isle of Sheppey
+1	Isle of Ulva
+1	Isles sur Suippe ""Les Sohettes""
+1	Isnello
+1	Isola Sacra
+1	Issendorf
+1	Issyk-City
+1	Issyk-Kul Lake
+1	Istres Arrondissement
+1	Itkul
+1	Ituri rainforest
+1	Iushino
+1	Ivanivskyi District
+1	Ivano-Frankivsk District
+1	Ivano-Frankivsk Oblast
+1	Ivanov-Mys-1
+1	Ivanovka-1
+1	Ivanovo
+1	Ivanovo Region
+1	Ivanovogorsky
+1	Iváncsa-Lapos
+1	Iwade horizontal Cave tombs
+1	Iwiny
+1	Izbica
+1	Izmail District
+1	Izmaylovka
+1	Izmeri-7
+1	Izvestkovaya-1
+1	J09
+1	JLU15
+1	Jaani-A
+1	Jabara Village
+1	Jabuticabeira II
+1	Jagodin Mala-Naissus
+1	Jagodnjak-Krčevine
+1	Jaguaruna Municipality
+1	Jakovo
+1	Jakovo-Kormadin
+1	Jambyl Region
+1	James Town
+1	Janaturmus
+1	Japan
+1	Jarczów
+1	Jardin des Aubépines
+1	Jareng Bori
+1	Jargalantyn-Khondii
+1	Jargaltkhaan District
+1	Jarlsberg Herregaard
+1	Jawuoyo Rockshelter
+1	Jazinka Cave
+1	Jebal Gharghez
+1	Jebsen-Boden
+1	Jeju Island
+1	Jelsovce
+1	Jeminay
+1	Jentilarri
+1	Jerpoint West
+1	Jerusalem
+1	Jerusalem District
+1	Jesús María
+1	Jeti-Oguz
+1	Jevnaker nor
+1	Jezreel Valley
+1	Jiangjialiang
+1	Jiaozuoniecun site
+1	Jiazuo City
+1	Jierzankale
+1	Jiesang
+1	Jimunai
+1	Jiménez Municipality
+1	Jinan City
+1	Jinchankou site
+1	Jinchengjiang District
+1	Jirentaigoukou
+1	Jirzankal
+1	Joinville Municipality
+1	Jordan
+1	Jordanów-Śląski
+1	Jorløse Mose
+1	Journet
+1	Juan Dolio
+1	Juan Felipe Ibarra Dpto.
+1	Jubilee Cave
+1	Jugobanka
+1	Junmachanyilian
+1	Jánoshalma
+1	Jánoshida-Tótkérpuszta
+1	Jász-Nagykun-Szolnok Coiunty
+1	Jászberény
+1	Jászberény-Cserőhalom
+1	Jõelähtme-34
+1	Jõelähtme-7
+1	Jõgeva County
+1	Jørlundegard
+1	Jędrzejów County
+1	KFR-C4
+1	Kaagarden
+1	Kaarebjerg Agre
+1	Kaba-Dögös
+1	Kabansky District
+1	Kabardinka
+1	Kabelimetsa Village
+1	Kabylie Region
+1	Kachug
+1	Kachug Village
+1	Kachugkiy District
+1	Kadogdo Island
+1	Kadruka
+1	Kaf Taht el-Ghar
+1	Kafulang
+1	Kagamil Island Warm Cave
+1	Kaillachuro
+1	Kaingang
+1	Kainsbakke II
+1	Kairan-1
+1	Kairyaka
+1	Kakapel
+1	Kakheti
+1	Kalarsky District
+1	Kalatasi
+1	Kalavan
+1	Kalemba Rockshelter
+1	Kalininsky District
+1	Kalmakareh cave
+1	Kalmargården
+1	Kalundborg
+1	Kaluzhny 1
+1	Kalvarija Municipality
+1	Kalvehavegaard
+1	Kam`iana-Mogyla
+1	Kambja Municipality
+1	Kamchatka Krai
+1	Kamchatka Peninsula
+1	Kamen'-Dozhdevoy
+1	Kamenka-1
+1	Kamenka-2
+1	Kamenny-Ambar-5
+1	Kamensky District
+1	Kamianka-Dniepervska Municipality
+1	Kamieniec
+1	Kamienskie
+1	Kamikuroiwa Rock Shelter
+1	Kaminnaya-Cave
+1	Kamiukena District
+1	Kammenomostskoe
+1	Kamyshevkha-10
+1	Kamyshta-1
+1	Kamyshta-2
+1	Kanai
+1	Kanam
+1	Kanazawa
+1	Kangalassy
+1	Kangavar County
+1	Kangru-1
+1	Kangru-8
+1	Kangyu
+1	Kanobaba'a 1
+1	Kansk Municipality
+1	Kanzafarovo Village
+1	Kapan
+1	Kapan Municipality
+1	Kapitan-Andreevo
+1	Kaposvár
+1	Kapova-Cave
+1	Kaps
+1	Kapuvár
+1	Kara-Djigach Christian cemetery
+1	Karachay-Cherkessia
+1	Karagash
+1	Karagash 2
+1	Karaidelsky District
+1	Karakaba
+1	Karakas dűlő
+1	Karakemer
+1	Karakol-2
+1	Karanayevo
+1	Karanayevo Village
+1	Karaoba
+1	Karashamb
+1	Karashoky-1
+1	Karashoky-6
+1	Karasuk-3
+1	Karasuyr
+1	Karaterekh
+1	Karatu District
+1	Karavaikha
+1	Karavaikha Village
+1	Karavan
+1	Karaviadaina
+1	Karczyn
+1	Kardzhali Province
+1	Karelia Republic of
+1	Kargadur
+1	Kargaly-1
+1	Kargil District
+1	Karja
+1	Karlova
+1	Karlovac County
+1	Karlsnes
+1	Karlstrup
+1	Karmir Blur
+1	Karnikovyn-Am
+1	Karnut
+1	Karos-1
+1	Karos-2
+1	Karos-3
+1	Kars
+1	Karsdorf
+1	Karsunsky District
+1	Kartal
+1	Kartal-3 hillfort
+1	Kartalinsky District
+1	Kartaly District
+1	Kashgar
+1	Kashi
+1	Kasiole 2
+1	Kaspan-2
+1	Kaspan-6
+1	Kasteelberg
+1	Kastre Municipality
+1	Kastrouli
+1	Katari valley
+1	Katav-Ivanovsky District
+1	Katelai
+1	Katnaghbiur-1
+1	Katonkaragai District
+1	Kaunas City
+1	Kaunas County
+1	Kavslunde Eng
+1	Kayalyk-Mausoleum
+1	Kaynar-Bulak-2
+1	Kaynbulak-2
+1	Kayoa
+1	Kazakh-Mys
+1	Kazanlak
+1	Kazburun-1
+1	Kecskemét-Mindszenti-dűlő-2
+1	Kecskemét-Mindszenti-dűlő-RL
+1	Kecskemét-Sallai-út
+1	Keentagh Td
+1	Kefar-Hahoresh
+1	Kehf el Baroud
+1	Kelco Cave
+1	Keldeklinte_Mose
+1	Keles District
+1	Kelmentsi Municipality
+1	Ken-Su #551
+1	Ken-Su #556
+1	Ken-Su #651
+1	Kenai Peninsula
+1	Kenjekol'
+1	Kennewick
+1	Kent's Cavern
+1	Kenya
+1	Kenézlő-Fazekaszug-1
+1	Kenézlő-Fazekaszug-2
+1	Kephala Petras Siteias
+1	Keqikesubutai
+1	Kerch
+1	Keringet Cave
+1	Keriya
+1	Kermanshah Province
+1	Kerstovo-1
+1	Kesznyéten-Szérűskert
+1	Keti
+1	Kettőshalom Bárdostanya
+1	Kezhemskiy District
+1	Kezhemsky District
+1	Khadan-khuv
+1	Khaiyrgas-Cave
+1	Khaldeevo
+1	Khalilovo Village
+1	Khan-Uul District
+1	Khanan-Uul
+1	Khanan-bor
+1	Khanevo
+1	Khanevo Village
+1	Khankarinsky-Dol
+1	Khankh District
+1	Khanty-Mansiysk Autonomous Okrug – Ugra
+1	Khanui
+1	Khaptsagai
+1	Khar Sairiin Am
+1	Khar-Sair-am
+1	Khar-Zukha-2
+1	Kharkhorin District
+1	Kharkiv Region
+1	Kharuulyn-Gozgor
+1	Khasansky District
+1	Khashaat District
+1	Khatystyr-Cave
+1	Khavtsal-2
+1	Khenchela Cave
+1	Kherlen District
+1	Kherlen-River
+1	Khirgist-khooloi
+1	Khirigsuur
+1	Khlopkov-Bugor
+1	Khmelnytskyi District
+1	Khmelnytskyi Oblast
+1	Khoit-Tsenkheriin-gol
+1	Khongor District
+1	Khotan
+1	Khudgiin-Am
+1	Khudzhirtyn-gol-1
+1	Khudzhirtyn-gol-2
+1	Khujirt District
+1	Khukh-Khoshuunii-Boom
+1	Khukh-tolgoi
+1	Khutor Belyy
+1	Khuzhir-2
+1	Khvalynsk
+1	Khvalynsk-1
+1	Khvalynsk-2
+1	Khyargas District
+1	Kiasar City
+1	Kibber
+1	Kibol-3
+1	Kideksha
+1	Kielce County
+1	Kierzkowo
+1	Kikinda Municipality
+1	Kildehus
+1	Kilis
+1	Kilkenny County
+1	Killuragh
+1	Kilteasheen
+1	Kilwa
+1	Kinabatagan
+1	Kindoki
+1	Kinel-Cherkassky District
+1	Kingsdown Camp
+1	Kipchakovo
+1	Kipchakovo Village
+1	Kirkebakkegård
+1	Kirkebjerggaard
+1	Kirovohrad Oblast
+1	Kirovsky
+1	Kirovsky District
+1	Kirpichny-Saray
+1	Kisese II Rockshelter
+1	Kisima Farm A5
+1	Kiskundorozsma-Daruhalom-dűlő
+1	Kiskundorozsma-Hosszúhát
+1	Kiskundorozsma-Kettőshatár-1
+1	Kiskundorozsma-Kettőshatár-2
+1	Kiskunfélegyháza
+1	Kiskunhalas
+1	Kiskőrös
+1	Kiskőrös-Pohibuj-Mackódűlő
+1	Kiskőrös-Vágóhídidűlő
+1	Kissonerga
+1	Kissonerga-Mylouthkia
+1	Kisumu County
+1	Kiszombor
+1	Kitikmeot Region
+1	Kivisaare
+1	Kivutkalns
+1	Kiyasovsky District
+1	Kiziliskiy
+1	Kizilsky District
+1	Klady
+1	Kleinaitingen-Gewerbegebiet-Nord
+1	Kleinhadersdorf
+1	Kleinhadersdorf Flur Marchleiten
+1	Kleitos
+1	Kleshnya-3
+1	Klimontów
+1	Klin-Yar-3 cemetery
+1	Klokkehøj
+1	Klosterneuburg
+1	Klæsterupholm Mose
+1	Knapton Wold
+1	Knowe of Lairo
+1	Knowe of Skea
+1	Kněževes
+1	Kobierzyce
+1	Koblenz
+1	Kochubeyevsky District
+1	Koed
+1	Koelbjerg
+1	Kok-Mardan
+1	Kokcha
+1	Kokcha 3
+1	Kokonovka-2
+1	Koksijde
+1	Koksijde Municipality
+1	Kokuletovica
+1	Kokurmatakore Cairn
+1	Kolikrepi-Spata
+1	Kolind
+1	Kolomak
+1	Kolomak Municipality
+1	Kolomak-hillfort
+1	Kolonjë District
+1	Kolín
+1	Kolín-1
+1	Kolín-2
+1	Kolín-6
+1	Kolín-7
+1	Kolín-Šťáralka
+1	Komaricyno
+1	Komariv-1
+1	Komarów-Osada
+1	Komodo
+1	Kompolt-Kigyoser
+1	Komsomolec 1-Marfa
+1	Konary
+1	Kondoa District
+1	Koněprusy Caves
+1	Kongemose
+1	Kongens Nytorv
+1	Kongsted_Lyng_
+1	Konin
+1	Konobrže
+1	Konobrže-#?
+1	Konstantinovskiy-4
+1	Konstantinovskiy-6
+1	Konstantinovsky District
+1	Konyrtobe
+1	Koondrook-Perricoota
+1	Kopachіv
+1	Kopanong
+1	Kopavogur
+1	Kopenhagen
+1	Koprivno
+1	Korchugan-1
+1	Kordyshiv-8
+1	Korkino
+1	Kornice
+1	Kornum Bro
+1	Koror Island
+1	Koror Quarry
+1	Korsør Nor
+1	Korçë Municipality
+1	Kosaku Shell Midden
+1	Kose Municipality
+1	Kostenki
+1	Kostenkova-Izbushka
+1	Koszyce
+1	Koszyce-3
+1	Kotayk Province
+1	Kotias Klde
+1	Kotor Municipality
+1	Kouga
+1	Koukounaries
+1	Kowalewko
+1	Koçtepe köyü
+1	Końskie County
+1	Kościan
+1	Košice Region
+1	Kragehave Odetofter
+1	Krakow
+1	Krakow County
+1	Kraków County
+1	Kralice-na-Hané
+1	Krasikovo
+1	Krasnodar
+1	Krasnodar Region
+1	Krasnoe-3
+1	Krasnogvardeyskoe
+1	Krasnohrad District
+1	Krasnohrad Municipality
+1	Krasnosamarskoe Village
+1	Krasnosamarskoe-4
+1	Krasnoselsky
+1	Krasnoyarsk
+1	Krasnystaw County
+1	Kravchenko-12
+1	Kreis Soest
+1	Kremenets District
+1	Krems an der Donau
+1	Krems-Wachtberg
+1	Krepost
+1	Krestovyi
+1	Kretuonas 1B
+1	Krivyanskaya Village
+1	Krivyansky-9
+1	Krusza Zamkowa-3
+1	Kruszwica
+1	Kruszyn-13
+1	Kruševlje
+1	Krzyż
+1	Kråkerøy
+1	Krško Municipality
+1	Ksiaznice-2
+1	Ksirov
+1	Ksizovo-6
+1	Książnice
+1	Kudachurt
+1	Kudachurt Village
+1	Kudruküla
+1	Kugarchinsky District
+1	Kugran Liubasha
+1	Kuibysheva 1
+1	Kuibysheva 2
+1	Kukorica-dűlő
+1	Kukruse
+1	Kukës County
+1	Kukës District
+1	Kukës Municipality
+1	Kulala-Ula
+1	Kulm
+1	Kulmetovskiy-Grot
+1	Kulubnarti 21-R-2
+1	Kulubnarti 21-S-46
+1	Kuma-Nishioda
+1	Kumdii-govi
+1	Kumle hoje
+1	Kumsay
+1	Kumy
+1	Kumyshanskaya Cave
+1	Kunashaksky District
+1	Kunbábony
+1	Kunda Town
+1	Kunhegyes
+1	Kunhegyes-Nagyállás-halom
+1	Kunila
+1	Kunpeszér-Felsőpeszéri-út
+1	Kunpeszér-Felsőpeszériút-Homokbánya
+1	Kunszállás-Fülöpjakab
+1	Kunzing-Bruck
+1	Kuokesuxi
+1	Kup'evaha
+1	Kupianskyi District
+1	Kupievakha
+1	Kurashiki
+1	Kurayly
+1	Kurdistan Regional Government
+1	Kureha Hills
+1	Kurevanikha
+1	Kurevere
+1	Kurevere Village
+1	Kurgak-govi
+1	Kurgan ""37-warriors""
+1	Kurganny-1
+1	Kuriki Höyük
+1	Kurma-11
+1	Kurmanaevka Village
+1	Kurmanaevka-3
+1	Kurota-2
+1	Kusini District
+1	Kutscherfeld-Palace
+1	Kutuluk
+1	Kuumbi Cave
+1	Kuygenzhar
+1	Kuyurgazinsky District
+1	Kuyus Village
+1	Kvemo Kartli Region
+1	KwaDukuza Municipality
+1	KwaZulu-Natal coast
+1	Kyakhtinsky District
+1	Kyang
+1	Kyiv
+1	Kyjinka Municipality
+1	Kyndby
+1	Kyndelöse
+1	Kyordyughen-1
+1	Kyordyughen-2
+1	Kyrgyzstan
+1	Kyryk-Oba
+1	Kytmanovo
+1	Kytmanovo Village
+1	Kytmanovsky District
+1	Kyushu
+1	Kyzyl
+1	Kyzyl Bulak 1
+1	Kyzylasker
+1	Kyzylshilik
+1	Kápolnadomb-Gór
+1	Kållandet
+1	Kålsängen
+1	Kétegyháza-Törökhalom-Kishalom
+1	Kënetë
+1	Kópavogsbær
+1	Kópháza-Széles-földek
+1	Kölked-Feketekapu
+1	Köln
+1	Königsbrunn-Ampack
+1	Königsbrunn-Obere-Kreuzstraße
+1	Köröm-Kápolnadomb
+1	Kövegy-Nagyfoldek
+1	Køge Sønakke
+1	Kútvölgyi-dűlő-Zamárdi-56-89
+1	Kürşim District
+1	Kėdainių rajono savivaldybė
+1	Kędzierzyn-Koźle County
+1	L'Aquila
+1	L'Esquerda
+1	La Angorrilla
+1	La Arcillosa 2
+1	La Capital Dpto.
+1	La Chabola de la Hechicera
+1	La Colorada
+1	La Coveta Emparetà
+1	La Criolla
+1	La Fare
+1	La Fortaleza
+1	La Fragua cave
+1	La Franca
+1	La Galgada
+1	La Granja
+1	La Horna
+1	La Hoya
+1	La Isabela
+1	La Lechuza
+1	La Marche
+1	La Mattonara
+1	La Monédière
+1	La Navilla
+1	La Pièce à Liards
+1	La Rigola
+1	La Rochelle Arrondissement
+1	La Rochette
+1	La Union
+1	La Unión Province
+1	La Ventana Cave
+1	La Vital
+1	La Yesera
+1	La Zubia
+1	La-Bouche-à-Vesle
+1	Laasme Village
+1	Labazy
+1	Labazy Village
+1	Lada Cave
+1	Ladakh
+1	Ladby
+1	Ladánybene-Benepuszta
+1	Laga
+1	Lagg
+1	Lagoa Santa
+1	Laguna Chica
+1	Laguna Muyoj
+1	Laguna Toro
+1	Laguna de los Gansos 2
+1	Laguna de los Pampas
+1	Laguna del Plata
+1	Lahu Pot
+1	Laikipia District Burial Site
+1	Lajia Village
+1	Lajia site
+1	Lajue
+1	Lake Cachuma
+1	Lakenheath
+1	Lakonia
+1	Lalli Village
+1	Lamt-Mountain
+1	Lamu
+1	Lamunin
+1	Landledgård
+1	Landlystvej
+1	Langdyssegård
+1	Langres Arrondissement
+1	Langtoft
+1	Langton Herring
+1	Langø Skaldynge
+1	Lanzarote Region
+1	Lapa do Santo
+1	Lapaha Village
+1	Lara State
+1	Laranjal
+1	Lariey-Puy-Saint-Pierre
+1	Las
+1	Las Caleras
+1	Las Carolinas II
+1	Las Gobas
+1	Las Llagas No 1
+1	Las Locas
+1	Las Marías
+1	Las Yurdinas II
+1	Lasithi
+1	Lastekangur-2
+1	Latina
+1	Latino
+1	Latuotanggu
+1	Laufen
+1	Laure
+1	Lauricocha
+1	Lauricocha Province
+1	Lauritshoej
+1	Law Road
+1	Layi Cave
+1	Lazarides
+1	Laño
+1	Lchashen
+1	Le Buissonnet
+1	Le Cailar ""Place de la Saint-Jean""
+1	Le Crès
+1	Le Déhus
+1	Le Lauzet-Ubaye
+1	Le Peyrou-2
+1	Le Piage
+1	Le Vigan Arrondissement
+1	Lea Lea
+1	Leang Panninge
+1	Lebedi-2
+1	Lebyazhinka
+1	Lebyazhinka Village
+1	Lebyazhye Village
+1	Lechena
+1	Lechlade Memorial Hall
+1	Lechlade on Thames
+1	Lecrín
+1	Left bank of Dniprо
+1	Lehedzyne
+1	Leith
+1	Leitrim County
+1	Lejrhøje
+1	Leka
+1	Leki-Male
+1	Lekkende
+1	Leobersdorf
+1	Leova District
+1	Lepenski-Vir
+1	Lernakert-Veri Berd
+1	Les Bossats
+1	Les Bréguières
+1	Les Cottés cave
+1	Les Fontinettes
+1	Les Llometes
+1	Les Pointes et les Grèvottes
+1	Les Villas d'Aurele
+1	Les-Closeaux
+1	Les-Marmousets
+1	Les-Perrats
+1	Leschevo
+1	Lesja nor
+1	Lesotho
+1	Lesser Poland
+1	Letuchaya Mysh Cave
+1	Leubingen-1
+1	Leubingen-2
+1	Levashinsky District
+1	Liang Bua
+1	Liang Island
+1	Liaoning
+1	Liarsang-Bon
+1	Liban-Sud
+1	Liddle
+1	Liebenau
+1	Lienchiang County
+1	Lille Bjerggård
+1	Lillestrand
+1	Lillevasby
+1	Lilybaeum
+1	Lilybaeum-Crispia Salvia Tomb
+1	Lilybaeum-Necropoli Monumentale
+1	Lilybaeum-Tribunale
+1	Lilybaeum-Via Berta
+1	Lilybaeum-Via De Gasperi
+1	Lilybaeum-Via Gramsci
+1	Liming Township
+1	Liming Village
+1	Lincoln
+1	Lincoln Castle
+1	Lindbak
+1	Lines
+1	Lingbao City
+1	Lingolsheim
+1	Links of Noltland
+1	Linlithgow
+1	Linton
+1	Lippa
+1	Lisakovsk
+1	Lisakovsk-1
+1	Liskinsky District
+1	Little Lodge
+1	Little Ormes Head
+1	Liubasha|Novohryhoryvka
+1	Liubivka
+1	Liushui
+1	Liège Province
+1	Ljubljana
+1	Llanes
+1	Llanferres
+1	Llanmaes
+1	Llantwit Major
+1	Lleida
+1	Lloma de Betxí
+1	Loca do Suin
+1	Lochenice
+1	Loebanr
+1	Lohals
+1	Lokomotiv
+1	Lokroi
+1	Lollikehuse
+1	Loma Bola
+1	Loma Perenal
+1	Loma del Puerco
+1	Lombardy
+1	Londres
+1	Long Bredy
+1	Long Long Rak
+1	Longbridge Deverill
+1	Longlin Cave
+1	Longsangquduo
+1	Longtou Mountain
+1	Longzhou County
+1	Loona Village
+1	Loona-1
+1	Lop Ness
+1	Lopatino
+1	Lopatino Village
+1	Lori Berd Municipality
+1	Lori-Berd
+1	Los Andes Province
+1	Los Corniel
+1	Los Mates
+1	Los Pasitos
+1	Los Tres Cerros 1
+1	Loteo 5 Santa Rosa de Calamuchita
+1	Lotissement Les Terrasses de la Zorn
+1	Lotissement Riyad Al Istiyaf
+1	Lourinhã
+1	Lovech Province
+1	Lovelock Cave
+1	Lovosice
+1	Lovosice-2
+1	Lovozersky District
+1	Low Hauxley
+1	Lower Carniola
+1	Lower Danube
+1	Lower Desna
+1	Loyang Ujung Cave
+1	Lozyanka-Mogila
+1	Lubber's Quarters
+1	Lubrak
+1	Lubusz Province
+1	Lucier
+1	Lucy Islands
+1	Ludas-Varjú-dűlő
+1	Ludwinowo-6
+1	Lugones
+1	Luhansk Oblast
+1	Lukenya Hill
+1	Lukurmata
+1	Lundbjerggård
+1	Lundby-Falster
+1	Lundin Links
+1	Lunette
+1	Lunner nor
+1	Luohe City
+1	Lurestan Province
+1	Luristan
+1	Lurøy
+1	Luts'kyi District
+1	Lutsk
+1	Lutsk District
+1	Lutsk Municipality
+1	Luxmanda
+1	Luzern
+1	Luzhki Village
+1	Luzkhi-1
+1	Luzon
+1	Luzon Island
+1	Lygtebæk
+1	Lysa Gora
+1	Lysogorskaya-6
+1	Lánycsók-Gata-Csatola
+1	Lätkalu Village
+1	Lääneranna Municipality
+1	Læbrogård
+1	Læsten Mose
+1	Lõokese
+1	Løve
+1	Lüneburg
+1	Ląd
+1	Lądek
+1	Lębork County
+1	M3-12
+1	Maardu Municipality
+1	Maardu Town
+1	Maasvlakte-2
+1	Macao
+1	Macarthur Cave
+1	Machu Picchu
+1	Macomer
+1	Madaras-Téglavető
+1	Maddalena di Muccia
+1	Maderne
+1	Madesø
+1	Madinat Hamad
+1	Magallanes
+1	Magas Municipality
+1	Magas-Puteprovod
+1	Maglebjerghøj
+1	Magleø
+1	Magliano
+1	Magong City
+1	Magtymguly
+1	Magyarhomorog-Kónyadomb
+1	Mai Da Dieu
+1	Maiden Newton
+1	Maine-et-Loire
+1	Maisons-Alfort
+1	Maitan
+1	Makangale Cave
+1	Makarovo-1
+1	Makotřasy
+1	Makrushyno
+1	Maksimovka Village
+1	Maksimovka-1
+1	Makó-Igási-járandó
+1	Makó-Mikócsa-halom
+1	Mal'ta
+1	Mala Rogozianka
+1	Mala-Metaljka
+1	Malacky District
+1	Malagueño
+1	Malaia
+1	Malak-Preslavets
+1	Malakula
+1	Malampa Province
+1	Malataverne
+1	Malaya Ryazan' Village
+1	Malaya-Krasnoyarka
+1	Malaya-R'yazan
+1	Malines
+1	Malli
+1	Mallorca
+1	Malmal village
+1	Maloderbetovsky District
+1	Malokarachayevsky
+1	Malokarachayevsky District
+1	Malonne Petit Ri
+1	Maludong
+1	Malësi e Madhe Municipality
+1	Mamai-Gora
+1	Mamay-Gora
+1	Mamay-Surka
+1	Man Bac
+1	Man Nadol - Lemenkau
+1	Man Nadol - Peinioar
+1	Man Nadol - Pohn Douwas
+1	Manacor
+1	Manang District
+1	Mancapa
+1	Manche Department
+1	Manching-Oberstimm
+1	Mandemarke
+1	Mandemarke Bakker
+1	Mandubi Zelaia
+1	Mangystau Region
+1	Manhar-2
+1	Mani
+1	Manika
+1	Mankivka Municipality
+1	Manuelito
+1	Manyara Region
+1	Manzurka-2
+1	Mapoon
+1	Mar Chiquita 1
+1	Mara
+1	Marathonas
+1	Marbjerg
+1	Marcellino & Pietro
+1	Marchenkova-Gora
+1	Marcita
+1	Mardin
+1	Margen Sur
+1	Margett's Pit
+1	Marijampole County
+1	Marinskaya-5
+1	Mariupol District
+1	Mariupol Municipality
+1	Mariupol'
+1	Markotabödöge-Mohos-tóra-dűlő
+1	Markowice
+1	Marlens
+1	Marne
+1	Maros Regency
+1	Marosszentgyörgy-Kerekdomb
+1	Marsabit County
+1	Marshall's Jaguar Land Rover New Showroom
+1	Marsiliana d'Albegna
+1	Martincourt
+1	Martinisciuro
+1	Martuni Municipality
+1	Martínez 4
+1	Marvelė Necropolis
+1	Marxberg Necropolis
+1	Mary Region
+1	Maryinskaya-3
+1	Maryinskaya-5
+1	Maryland
+1	Marzyn-Khutul
+1	Mas Castellar
+1	Mas Gassol
+1	Mas d'en Boixos-1
+1	Mas-Rouge
+1	Masis Municipality
+1	Masis-Blur
+1	Maszycka
+1	Masłomęcz
+1	Matangai Turu Northwest
+1	Matanzas
+1	Matije Gupca 15
+1	Matjes River
+1	Matkovici
+1	Matozinhos
+1	Matta
+1	Mau Escarpment
+1	Maucallacta
+1	Mausoleo di Augusto
+1	Mayahak Cab Pek
+1	Mayaky
+1	Mayaky Municipality
+1	Mayemer Village
+1	MayemerII
+1	Mayo County
+1	Mazandaran
+1	Mazandaran Province
+1	Mazzano Romano
+1	Małogoszcz
+1	Meare Lake Village West
+1	Meath County
+1	Mebrak Tomb
+1	Mechelen
+1	Mechetlinsky District
+1	Mecklenburgische Seenplatte
+1	Medeu District
+1	Media Flor-Vilmer
+1	Mediterranean coast
+1	Mednikarovo
+1	Medvezhyegorsky District
+1	Medvyn
+1	Medvyn Municipality
+1	Medvyn-1
+1	Medzi-Kanálmi
+1	Meghri Municipality
+1	Melby Sb 19
+1	Melekessky District
+1	Melitopol District
+1	Melkhii-Chuluu
+1	Mellemholm
+1	Mellergaard
+1	Mellya-Tamak Village
+1	Mellyatamak-3
+1	Melton Quarry
+1	Mendeleevsky District
+1	Mendip Hills
+1	Mendoza Province
+1	Menneville ""Derrière le village""
+1	Menorca
+1	Mentesh Tepe
+1	Menzelinsk Town
+1	Mereke-Taskala
+1	Mereni
+1	Mergasur District
+1	Mergen-6
+1	Mergen-7
+1	Merichleri
+1	Merki District
+1	Merrilees Close
+1	Mescalitan Island
+1	Messenia
+1	Messina
+1	Metula
+1	Meurthe-et-Moselle Department
+1	Mexico City
+1	Mezam
+1	Mezmaiskaya-cave
+1	Mezőcsát-Hörcsögös
+1	Mezőkeresztes-Cethalom
+1	Mezőkövesd-Mocsolyás
+1	Mezőzombor-Községi-temető
+1	Mfongosi
+1	Miaozigou site
+1	Michalovce
+1	Michalovce District
+1	Michałowice
+1	Michurino
+1	Middle Egypt
+1	Middle Sepik River Region
+1	Middle Wallop
+1	Midhowe
+1	Midlum
+1	Miechów County
+1	Mielec County
+1	Mierzanowice-1
+1	Mikepercsi-uti-Sportpalya
+1	Mikiw
+1	Mikulovice
+1	Mikušovce
+1	Mile Oak
+1	Milkovsky District
+1	Milla Skerra
+1	Millin Bay
+1	Miloslavka
+1	Miloslavka Village
+1	Min River
+1	Minas Dpto.
+1	Mine_Howe
+1	Minhe County
+1	Minhou
+1	Minino 1
+1	Minino-2
+1	Minya Governorate Region
+1	Miquel Vives
+1	Miracatu
+1	Miracatu Municipality
+1	Miraflores Titicaca Basin
+1	Miramar
+1	Mirine-Fulfinum
+1	Mirocin
+1	Miroiço
+1	Mirăslău commune
+1	Mistrzejowice
+1	Mithridates Hill
+1	Mittelfeld-Rosenmeer
+1	Miyako Island
+1	Mlambalasi
+1	Mlambalasi Rockshelter
+1	Mliiv Municipality
+1	Moa Mussur
+1	Moaning Cave
+1	Moclín
+1	Modave
+1	Mogila
+1	Mogilno County
+1	Mogod District
+1	Mogushan Xianbei site
+1	Mohács
+1	Mokra
+1	Mokro-Chaltyrsky-1
+1	Mokrye Kurnali Village
+1	Mokrzec
+1	Molenaarsgraaf
+1	Molinos del Papel
+1	Mollet III
+1	Molo Cave
+1	Molsheim Arrondissement
+1	Molyukhіv-Bugor
+1	Monachil
+1	Mondelange
+1	Mondújar
+1	Moni Odigitria
+1	Monolito Descabezado
+1	Mont Saint Pierre
+1	Mont d'Hubert
+1	Mont-Aimé-hypogée-1
+1	Mont-Aimé-hypogée-2
+1	Mont-ral
+1	Montaña Mina
+1	Monte Grande
+1	Monte San Biagio
+1	Monte Sirai
+1	Montefrío
+1	Monteriggioni
+1	Monterotondo
+1	Monterozzi necropolis
+1	Montmorillon
+1	Montreuil Arrondissement
+1	Moore's Island
+1	Mora Cavorso
+1	Moraes
+1	Moravská-Nová-Ves
+1	Moray
+1	Mordovia Republic of
+1	Mori-Baridag
+1	Morin-Tolgoi
+1	Morocco
+1	Morowali Regency
+1	Mors
+1	Morschwiller le Bas
+1	Mortlake
+1	Mosede Fort
+1	Mosede Mose
+1	Mosina
+1	Mossel Bay
+1	Mostonga-4-Moštanica
+1	Mostovsky District
+1	Mota Cave
+1	Motya
+1	Motza
+1	Moulsecoomb
+1	Mount Gerizim
+1	Mountainous Shirvan Economic Region
+1	Moussey
+1	Moutier
+1	Mozhaysky Municipality
+1	Mozia
+1	Mtwapa
+1	Mtwapa Town
+1	Mulgrave District
+1	Mullovka
+1	Mullovka Village
+1	Munsa
+1	Muradym Village
+1	Muradym-8
+1	Murcia
+1	Mureș County
+1	Muromtsevsky District
+1	Murowana Goślina
+1	Mursa
+1	Murzikha-2
+1	Museums garden
+1	Muslyumovsky District
+1	Muttenz
+1	Muunit-uul
+1	Muzrabot District
+1	Muğaljar District
+1	Mušego
+1	Mužský-Hrada
+1	Mygdalia
+1	Mykhailivka
+1	Mykolaiv District
+1	Mykolaiv Municipality
+1	Mykolaiv Oblast
+1	Mykolaivskyi District
+1	Myrebjerg mose
+1	Myrhorod District
+1	Myrnenska Municipality
+1	Myrzhyk
+1	Mys-Uyuga
+1	Mzimba District
+1	Mäletjärve
+1	Mäletjärve Village
+1	Mærkebækgård Syd
+1	Mélykút-Sáncdűlő
+1	Mérnöki-telep
+1	Mödling-An der Goldenen Stiege
+1	Mödling-Lerchengasse
+1	Mön Region
+1	Möst District
+1	Møn Region
+1	München-Kreisfreie Stadt
+1	Măgura
+1	Mărculeşti
+1	NW coast
+1	Nadezhdinka
+1	Nadezhdinka Village
+1	Nagabaka
+1	Nagsabaran
+1	Nagyhegyes-Elep-Mikelapos
+1	Nagykőrös
+1	Nagykőrös-Fekete-dűlő
+1	Nagytarcsa-Homokbánya
+1	Nahavand
+1	Naimaa-Tolgoi
+1	Naishi Cave
+1	Naivasha Burial Ground
+1	Nalchik
+1	Nalchik Municipality
+1	Nam Tun
+1	Namibia
+1	Napa-3
+1	Napa-4
+1	Naples
+1	Narva-Jõesuu Municipality
+1	Narva-Jõesuu Town
+1	Naryn District
+1	Nasca Province
+1	Naton Beach Site
+1	Naumovskoye
+1	Naurzum
+1	Nauyrzym District
+1	Naveta des Tudons
+1	Navès
+1	Nazar-2
+1	Nazarlebi
+1	Nea Styra
+1	Neale's Cave
+1	Neat's Court
+1	Nebira
+1	Necropolis of Armenoi
+1	Necrópolis Centre de Visitants
+1	Necrópolis Granada
+1	Necrópolis Santa Magdalena
+1	Necrópolis de Cobertizo Viejo
+1	Necrópolis de las Delicias
+1	Neder Vindinge
+1	Nederst
+1	Needingworth Quarry
+1	Neftekumskiy Municipality
+1	Nefteprovod-2
+1	Negoi
+1	Nemesnádudvar-Papföld-M9
+1	Nemrik 9
+1	Neori-Tvera
+1	Nepluyevka
+1	Nepluyevsky Barrow Necropolis
+1	Neratovice
+1	Nerkin-Getashen
+1	Nesna M
+1	Nesterivka
+1	Nesvetay-2
+1	Nesvetay-4
+1	Nether Wallop
+1	Netheravon
+1	Neuburg-Schrobenhausen
+1	NevalıÇori
+1	Neverkær Mose
+1	Neverkær Mose Høgholm
+1	Nevinnomyskiy-3
+1	New Aquitaine Region
+1	New Brunswick
+1	New Buildings
+1	New Chaplino
+1	New Guinea
+1	New Mexico
+1	New Zealand
+1	Newark Deerness
+1	Newcastle
+1	Newgrange
+1	Ngaraard
+1	Ngkeklau
+1	Ngongo Mbata
+1	Nice Arrondissement
+1	Niederergheim
+1	Niederried Ursisbalm
+1	Niedertiefenbach
+1	Nieledew-1
+1	Nienburg
+1	Nijmegen
+1	Nijmegen-Lent
+1	Nikolaevka Village
+1	Nikolaevka-2
+1	Nikolayevsky District
+1	Nikolo-Perevoz
+1	Nikolo-Perevoz Village
+1	Nikol’ske
+1	Nikultsino
+1	Nikšić Municipality
+1	Nileke
+1	Nilka
+1	Ninh Binh Province
+1	Nitra-Horné-Krškany
+1	Nitra-Mlynárce
+1	Nizhnaya-Orlyanka Village
+1	Nizhnaya-Orlyanka-1
+1	Nizhne-Khozyatovo
+1	Nizhne-Khozyatovo Village
+1	Nizhnekolymsky Ulus
+1	Nizhny Tagil Municipality
+1	Nizhny-Tyumechin-1
+1	Nizhnyaya Dzhylinda
+1	Niš
+1	Njarovik
+1	Njoro River Cave II
+1	Noeddale
+1	Nogir-3
+1	Nomgonii-Khundii
+1	Nonga
+1	Noordhinder trenches
+1	Nor Hachn Municipality
+1	Norabak
+1	Noratus
+1	Nord-Est
+1	Nord-Est Department
+1	Nord-Rollnes
+1	Nordhouse
+1	Norfolk
+1	Norovlin District
+1	Norovlin-Uul
+1	Norsminde
+1	North Ablington
+1	North Bersted
+1	North Berwick
+1	North Coast
+1	North Devon Island
+1	North Ferriby
+1	North Millbarrow
+1	North Ossetia Alania Republic of
+1	North Ossetia – Alania Republic of
+1	North Perrott
+1	North Perrott Manor
+1	North Santa Catarina
+1	North Teso
+1	North Wales
+1	North of Tierra del Fuego
+1	Northampton
+1	Northeast Huapan
+1	Northeast Quang Ninh
+1	Northern Albania
+1	Northern Bolikhamsay
+1	Northern Cagayan
+1	Northern Cape
+1	Northern China
+1	Northern Disctrict
+1	Northern Iberia
+1	Northern Mae Hong Son
+1	Northern Mariana Islands
+1	Northern Thanh Hoa
+1	Northton
+1	Northwest Aceh
+1	Northwest Lai Châu
+1	Northwest Xinjiang
+1	Northwest of Egerág Village
+1	Northwestern Cuba
+1	Norton East Mill
+1	Norway
+1	Nouvelle-Aquitaine
+1	Nova Zagora
+1	Novilara
+1	Novinki
+1	Novinki Village
+1	Novo Naselje
+1	Novo Selo
+1	Novo-Muraptalovo-7
+1	Novoaltaysk Municipality
+1	Novohryhorivka Village
+1	Novolybayevo Village
+1	Novosyolki
+1	Novosyolki Village
+1	Novotroitsk Municipality
+1	Novotroitskoye Village
+1	Novy Kachug Village
+1	Nowa Huta-Cło-65
+1	Nowa Huta-Mogiła-55
+1	Nowa Wieś Lęborska
+1	Noyon District
+1	Nozhiy-1
+1	Nozhiy-2
+1	Nqoma
+1	Nr. Hedegård
+1	Nudagang
+1	Nui Nap
+1	Nunburnholme Wold
+1	Nunnnan
+1	Nunsacat
+1	Nura I
+1	Nurataldy-2
+1	Nurken-2
+1	Nuwayrat
+1	Nuštar
+1	Nyandarua County
+1	Nyanza
+1	Nyarindi Rockshelter
+1	Nygaard_Mose
+1	Nyika National Park
+1	Nyingchi Prefecture
+1	Nymarksgaard
+1	Nymburk District
+1	Nyzhnia Gyivka
+1	När parish
+1	Næs
+1	Næstved Mark
+1	Nécropolis de Torna Alta
+1	Nógrád County
+1	Nógrádkövesd-Víztározó
+1	Nõo Municipality
+1	Nørrebjerg
+1	Oakhurst Rockshelter
+1	Oakington
+1	Oase Cave
+1	Oberaargau
+1	Oberbipp Horgen
+1	Oberes Holzackerfeld
+1	Oberkassel
+1	Obernai
+1	Obernai-PAEI
+1	Oberottmarshausen-Kiesgrube-Lauter
+1	Obkhoy
+1	Oblaczkowo
+1	Oborniki County
+1	Obukhiv District
+1	Obukhiv Municipality
+1	Obříství
+1	Ocnița
+1	Ocnița District
+1	Octagon
+1	Odake Shell Midden
+1	Odense Amt
+1	Ods
+1	Odsherred
+1	Oeste e Vale do Tejo
+1	Oetz Valley
+1	Ofnet
+1	Oglakhty Burial Complex
+1	Ogof Rhiwledyn
+1	Ogof-Yr-Ychen
+1	Ogonyok
+1	Ohoden
+1	Ohrid
+1	Oiyl District
+1	Okavango River Panhandle
+1	Okinawa Prefecture
+1	Okoshki-1
+1	Oktyabr'skoe
+1	Okunev Ulus
+1	Okunev-Ulus
+1	Okunevo Village
+1	Okunevo burials
+1	Ol Kalou
+1	Ol'skaia
+1	Old Mission Point
+1	Oleksandriia District
+1	Oleksandrivskyi necropolis
+1	Olelitiube
+1	Olhava District
+1	Olive Street
+1	Oliviershoek
+1	Olomouc Region
+1	Olon-Dov
+1	Olonki Village
+1	Olt County
+1	Oltenia
+1	Olyokminsky Ulus
+1	Omedokel Cave
+1	Omedokel Island
+1	Omišalj
+1	Omnogobi
+1	Omsk District
+1	Omsk-2
+1	Omsky District
+1	On Your Knees Cave
+1	Ondarre
+1	Ondverdarnes
+1	Ongamira
+1	Ongon District
+1	Onnyos
+1	Onufriivka Municipality
+1	Opatów
+1	Opatów County
+1	Opole
+1	Oppidum du Plan de la Tour
+1	Općina Civljane
+1	Općina Donja Voća
+1	Općina Gradac
+1	Općina Jagodnjak
+1	Općina Josipdol
+1	Općina Klakar
+1	Općina Mali Bukovec
+1	Općina Marija Gorica
+1	Općina Milna
+1	Općina Muć
+1	Općina Nuštar
+1	Općina Omišalj
+1	Općina Perušić
+1	Općina Sućuraj
+1	Općina Vela Luka
+1	Općina Vrhovine
+1	Općina Čepin
+1	Orak
+1	Orak Ulus
+1	Orce
+1	Orchid Cave
+1	Ordynskoe Village
+1	Ordynskoye-1
+1	Ordynsky District
+1	Orehoved Sejlrende
+1	Oriental
+1	Orikum
+1	Orkney Islands
+1	Orlovka
+1	Ormesson
+1	Ormsstadir
+1	Ornek
+1	Orondpuszta
+1	Oronsay
+1	Orosháza
+1	Orosháza-Béketsz-Homokbánya
+1	Orosháza-BónumTéglagyár
+1	Oruro
+1	Oruro Department
+1	Orzysz
+1	Osakarov District
+1	Osh Province
+1	Osijek
+1	Osięciny
+1	Oslonki
+1	Osor-Sveti-Petar
+1	Osterhofen-Altenmarkt
+1	Ostorf
+1	Ostrov-2
+1	Ostrovul-Corbului
+1	Ostrów Lednicki
+1	Otepää Municipality
+1	Otepää Town
+1	Otepää-Piiri-St
+1	Otok Cres
+1	Otrar District
+1	Otrarskiy
+1	Ottoland Kromme Elleboog
+1	Oue sogn
+1	Oued Beth Basin
+1	Ounie
+1	Outer Hebrides
+1	Over Narrows
+1	Over Needingworth Quarry
+1	Over Vindinge
+1	Ovgont
+1	Ovilava
+1	Ovilava-PP
+1	Oxford
+1	Oy-Dzhaylau
+1	Oylum Höyük
+1	Ozera
+1	Oğuzeli
+1	Oława County
+1	PAC de la Sente
+1	PLA D39
+1	PP4-Montelirio
+1	Pabaigh Mor - Pabay Mòr
+1	Pacanów
+1	Pacapaccari
+1	Pacs del Penedès
+1	Pada
+1	Padina
+1	Padru Jossu
+1	Padstow
+1	Pad’ Tokui
+1	Paington
+1	Pains
+1	Paks
+1	Palace of Nestor
+1	Palau Castell de Betxí
+1	Palazzo della Cancelleria
+1	Palestrina Antina
+1	Palestrina Colombella
+1	Palestrina Selciata
+1	Paliambela
+1	Pallasca Province
+1	Palm Site
+1	Palmas
+1	Palmeiras-Xingu
+1	Palpa
+1	Palpa Province
+1	Pambak Municipality
+1	Pampas Region
+1	Pampayasta
+1	Panaholma
+1	Pandebjerg
+1	Panevezys County
+1	Panevėžio
+1	Panevėžio rajono savivaldybė
+1	Panga ya Saidi
+1	Pango Village
+1	Panitskaya Village
+1	Panitskoe-6B
+1	Pannonia Province
+1	Panovo-1
+1	Pantar Timur
+1	Pantikapaion
+1	Paphos District
+1	Paracas Penisula
+1	Paraje La Cuesta
+1	Paraje Los Molles
+1	Paraje Los Tártagos
+1	Paris
+1	Paris Street
+1	Parkhai
+1	Parknabinnia
+1	Parna-1
+1	Paros
+1	Parque Morelos
+1	Partanna
+1	Partizansky District
+1	Parwak
+1	Pará
+1	Pas-de-Calais
+1	Paseíllos Universitarios-Fuentenueva
+1	Pasičine
+1	Patagonia
+1	Pate Island
+1	Paterna
+1	Patince
+1	Patras Region
+1	Pawłosiów
+1	Pazardzhik Municipality
+1	Pazardzhik Province
+1	Pazhok
+1	Pech-Maho
+1	Pedernales
+1	Pedra do Alexandre
+1	Peki'in
+1	Pemba Island
+1	Pembrokeshire
+1	Pendimoun
+1	Penghu Island
+1	Pennsylvania
+1	Perachora Cave
+1	Perevolochan-2
+1	Pereyaslavl-Zalesskiy Municipality
+1	Pergole 2
+1	Peristeria
+1	Perm Krai
+1	Perth and Kinross
+1	Pesaro
+1	Peschanitsa
+1	Peschany-4
+1	Peschany-5
+1	Pesterevo
+1	Petah Tiqwa
+1	Petko Karavelovo
+1	Petras
+1	Petropavlovka Village
+1	Petrovirivka Municipality
+1	Petukhovskoye Village
+1	Petőfiszállás
+1	Peñacerrada-Urizaharra
+1	Peñas Chicas 1.7
+1	Peñón de la Zorra
+1	Pełczyska
+1	Peştera-Muierilor
+1	Pfaffenhofen an der Ilm
+1	Pha Faen
+1	Phaeton
+1	Phlious Valley
+1	Phokis
+1	Phthiotis
+1	Pian Sultano
+1	Piaseczno
+1	Piaseczno County
+1	Pica 8
+1	Pica Ocho
+1	Pica-Matilla oasis
+1	Pidjut
+1	Piedmont
+1	Pielgrzymowice-9
+1	Pietrele Măgura Gorgana
+1	Pietrowice Wielkie
+1	Pikutkowo
+1	Pinar Del Rio
+1	Pincevent
+1	Pingan County
+1	Pingdingshan City
+1	Pingliangtai site
+1	Pirulejo
+1	Pisa
+1	Pisochyn
+1	Pista Novo Selo
+1	Pisz County
+1	Pitvaros-Víztározó
+1	Piy-Khemsky District
+1	Piyangjiweng
+1	Piñar
+1	Pla de l'Horta
+1	Planes
+1	Plaosnik-Ohrid
+1	Playa Del Mango
+1	Playa Grande
+1	Playa Nueva Romana
+1	Plaza Casas Oeste
+1	Plaza Einstein
+1	Plaza Mayor
+1	Plaza Parroquial
+1	Plinkaigalis
+1	Plitvine
+1	Ploieşti-Triaj
+1	Ploiești
+1	Ploske
+1	Plotiště-nad-Labem
+1	Plzeň City
+1	Plzeň Region
+1	Plzeň-Křimice
+1	Poanse Village
+1	Poanse-1
+1	Pobiedziska
+1	Pocklington
+1	Pocrovca V
+1	Podgoria
+1	Podgorie
+1	Podilsk District
+1	Podlesny-1
+1	Podostrozhnoe-3
+1	Podsukhanikha-2
+1	Podunavlje District
+1	Poggio Pelliccia
+1	Poggio Renzo
+1	Pogostishche-1
+1	Point of Cott
+1	Pointe de Chateaux peninsula
+1	Pokrovka Village
+1	Pokrovka-2
+1	Pol-e Dokhtar County
+1	Poland
+1	Polderweg
+1	Polgár-Basatanya
+1	Polgár-Csöszhalom
+1	Polgár-Csőszhalom
+1	Polgár-Ferenci-hát
+1	Polgár-Kenderföld-Majoros-tanya
+1	Polgár-Nagy-Kasziba
+1	Polgár-Piócás
+1	Polhill
+1	Polizzello
+1	Polohy District
+1	Polski Tyrambesh Municipality
+1	Poltakov Village
+1	Poltava Oblast
+1	Polutepe
+1	Polwica
+1	Poláky
+1	Pomazkino
+1	Pommeroeul
+1	Pompeii
+1	Pons Saravi
+1	Pons Saravi-Marxberg
+1	Pont-sur-Seine
+1	Pontarlier Arrondissement
+1	Pontós
+1	Popesti-Vasilati
+1	Poplavskoe-1
+1	Popova-zemlja
+1	Popovskiy-Lug
+1	Poprad District
+1	Poprad-Matejovce
+1	Porcupine Cave
+1	Pordenone
+1	Porsmose
+1	Port Blanc
+1	Port Eynon
+1	Port aux Choix
+1	Port-Bara
+1	Porto Conte
+1	Porto Torres
+1	Porton
+1	Pospelovo-1
+1	Potamia
+1	Potapovka Village
+1	Potapovka-1
+1	Potočani
+1	Potrerillo de Larreta
+1	Potroshilovo Village
+1	Potroshilovo-2
+1	Pottenbrunn
+1	Potterne
+1	Potworów
+1	Poulnabrone
+1	Poznań Sołacz
+1	Poznań-Śródka
+1	Pozo Tierra del Fuego 1
+1	Pozo del Medio
+1	Prague Distric
+1	Prague-6
+1	Prague-8
+1	Prague-West
+1	Praha-Jinonice
+1	Praha-Jinonice-Butovická
+1	Praha-Kobylisy-Ke-Stírce
+1	Praha-Miškovice
+1	Praha-Nové-Butovice
+1	Praha-Ruzyně
+1	Praha-Stodůlky-Malá-Ohrada
+1	Praha-Zahradnictví
+1	Praha-Zličín
+1	Praha-Ďáblice
+1	Pravoberezhny
+1	Pravoberezhny District
+1	Preacher's Cave
+1	Precordillera
+1	Presjeka
+1	Prette John's Gully
+1	Prešov Region
+1	Priddy
+1	Prigorodny District
+1	Primrose Grange
+1	Prince of Wales Island
+1	Priobrazhenka-3
+1	Prissé-la-Charrière
+1	Priyutnensky District
+1	Progress-2
+1	Proletár dűlő
+1	Proletár trail
+1	Proletár-dülö-M85-2
+1	Proskynas
+1	Prostějov
+1	Prostějov District
+1	Protoka
+1	Provence-Alpes-Côte d'Azur
+1	Province South-Holland
+1	Provincia de Tocopilla
+1	Przeclawice
+1	Przecław
+1	Przeworsk
+1	Przeworsk County
+1	Przysucha County
+1	Pskov
+1	Pskov Municipality
+1	Pskov Oblast
+1	Ptdo. Tres Arroyos
+1	Ptdo. de Coronel Dorrego
+1	Ptdo. de Lobería
+1	Ptdo. de Mar Chiquita
+1	Ptdo. de Rauch
+1	Ptdo. de San Cayetano
+1	Ptdo. de San Fernando
+1	Ptdo. de Tigre
+1	Public Library Site
+1	Pucuncho Basin
+1	Pueblo Bonito
+1	Pueblo Nuevo
+1	Pueblo Viejo de Tucute
+1	Puente Noy
+1	Puerta del Tala
+1	Puerto Rico
+1	Puerto Williams
+1	Puesto Pescador
+1	Pugachyovsky District
+1	Puglia
+1	Puig de Sant Andreu
+1	Puig de la Misericordia
+1	Puig des Molins
+1	Pulanduowa
+1	Pumapunku
+1	Punilla Valley
+1	Punjabi
+1	Punta Azul
+1	Punta Ostiones
+1	Punta Santa María
+1	Punta de la Peña 13
+1	Punta de la Peña 9
+1	Punta de la Peña Farallón Extremo Suroeste 1
+1	Punta del Silencio
+1	Puntal de los Carniceros
+1	Purcari
+1	Pusztaszentegyházi-dűlő
+1	Pusztataskony-Ledence-I
+1	Putney Foreshore
+1	Putuni
+1	Puzhalova-gora
+1	Pylos
+1	Pácin-Alsókenderszer
+1	Pákozd-Börgöndpuszta
+1	Pálffy-Palace
+1	Pärnu County
+1	Pärsama Village
+1	Pécs
+1	Pétervására
+1	Põltsamaa Municipality
+1	Püspökladány-Eperjesvölgy
+1	Płońsk
+1	Płońsk County
+1	Předměřice-nad-Labem
+1	Qabodiyon District
+1	Qahar Youyi Qianqi
+1	Qapqal
+1	Qaragoll
+1	Qarasay District
+1	Qarqan
+1	Qiafuqihaishuiku
+1	Qiemo
+1	Qiemo Count
+1	Qihe Cave
+1	Qinchang Cave
+1	Qitai County
+1	Qobda District
+1	Quebrada del Zapato Bayo
+1	Quedlinburg-12
+1	Quedlinburg-7
+1	Quedlinburg-8
+1	Quedlinburg-9
+1	Quiberon
+1	Quinquiris
+1	Qulongsazha
+1	Quoyness
+1	Quíbor Valley
+1	R Cemetery
+1	RAF St Athan
+1	RFC Central Flying School
+1	Ra'iatea
+1	Rabat
+1	Raciborowice Kolonia-2
+1	Racibórz
+1	Racibórz-Stara Wieś
+1	Racot
+1	Racton Man'
+1	Radley
+1	Radovanci
+1	Radovesice
+1	Radovesice-1
+1	Radovesice-2
+1	Radziejów County
+1	Ragusa
+1	Rahman
+1	Rahsaan-Khad
+1	Raja Gira
+1	Rajivka Municipality
+1	Ramales de la Victoria
+1	Ramón Lista Dpto.
+1	Ramón Santana
+1	Ranchot
+1	Randers Municipality
+1	Randwick_Long_Barrow
+1	Randy's Cave
+1	Rangjun
+1	Rangárþing eystra
+1	Rangárþing ytra
+1	Ranis
+1	Rantzausminde
+1	Rapperswil Zürichstrasse
+1	Raqefet Cave
+1	Raschoille Cave
+1	Rashaant-tolgoi
+1	Rasputino
+1	Rasputino Village
+1	Rasshevatskiy-1
+1	Rasshevatskiy-4
+1	Rast-Măgura-Barburlui
+1	Rathlin Island
+1	Ratzersdorf
+1	Raven Scar Cave
+1	Ravnsbjerggard II
+1	Razdum'ye-1
+1	Reaverhill
+1	Rebala Village
+1	Reber-Rakival
+1	Rebun County
+1	Rebun Island
+1	Rec de Ligno
+1	Recanati
+1	Reclau Viver
+1	Red Deer Cave
+1	Redilong
+1	Redruth
+1	Regnemark
+1	Regstrup
+1	Reims Arrondissement
+1	Remedello di Sotto
+1	Reni Municipality
+1	Reshui Town
+1	Resistencia
+1	Restigouche River
+1	Retoka
+1	Revenia
+1	Revova
+1	Rhein-Lahn-Kreis
+1	Rheinhessen-Pfalz
+1	Rhirhi
+1	Rhone-Alpes
+1	Rhos Ddigre
+1	Ribadedeva
+1	Ribblesdale
+1	Ribe
+1	Ridgeway Hill Mass Grave
+1	Right bank of Dnipro
+1	Rigney
+1	Rigo Cave
+1	Riltsi
+1	Ringsaker nor
+1	Rio Doce
+1	Rio Doce Valley
+1	Rio Grande Norte
+1	Rio Uncallane
+1	Ripa_Bianca
+1	Ripabianca di Monterado
+1	Riparo Tagliente
+1	Riparo sotto roccia Su Asedazzu
+1	Riparo sotto roccia Su Cannisoni 1
+1	Rislev
+1	Ritidian Site
+1	Rivadavia Dpto.
+1	River Thames
+1	River Thames Skulls-Mortlake
+1	River Thames Skulls-Syon Reach
+1	Rixheim
+1	Rjoa
+1	Robles
+1	Rocha
+1	Rochedane
+1	Roda de Ter
+1	Rodinkovka vilage
+1	Roedean Crescent
+1	Rogland
+1	Rokutsu Shell Mound
+1	Rolling Heads Site
+1	Rolo de Depetri
+1	Rolund
+1	Romdrup
+1	Romdrupgård
+1	Rookery Hill
+1	Roopkund
+1	Roosisaare Village
+1	Roquepertuse
+1	Rosario de Lerma Dpto.
+1	Rosca Yaco
+1	Roscommon County
+1	Rosemarkie Cave
+1	Rosheim
+1	Roshino-4
+1	Roskilde
+1	Roskilde Fjord
+1	Rossoshansky District
+1	Rostov Region
+1	Rostovka
+1	Rostovka Village
+1	Rostovsky District
+1	Rothenschirmbach
+1	Rotterdam
+1	Roudnice-nad-Labem
+1	Rouffach
+1	Rousay
+1	Rovantsi
+1	Rovantsi Village
+1	Rowbarrow
+1	Royne
+1	Rozhdestveno Village
+1	Rozhdestveno-1
+1	Rozovo
+1	Rubenheim
+1	Rude
+1	Ruds Vedby
+1	Rumin
+1	Rumphi District
+1	Ruperts
+1	Rupert’s Valley
+1	Rushen
+1	Ruzsky Municipality
+1	Ryahovets
+1	Rybnitsa District
+1	Rysovo-1
+1	Ryukyu Islands
+1	Rzemiędzice
+1	Ráckeve
+1	Rákóczifalva-Bagi-földek
+1	Rákóczifalva-Bivaly-Tó
+1	Río Cuarto
+1	Río Grande
+1	Río Pipo
+1	Río Policarpo
+1	Río Primero
+1	Río Salado
+1	Río Segundo Dpto.
+1	Rødhals
+1	Rønsten
+1	Røstofte
+1	S Cemetery
+1	S'Iscia ‘e sas Piras
+1	S'Orcu ‘e Tueri
+1	S'isteridolzu
+1	S'yezzheye
+1	S'yezzheye Village
+1	SOEL_964_Engbjerg
+1	Sa Jose de los Molinos District
+1	Sa Ucca de su Tintirriolu
+1	Saale-Orla-Kreis
+1	Saarland
+1	Sabadell
+1	Sabinka-2
+1	Sablon
+1	Sabrano
+1	Sadki
+1	Sahaxibei
+1	Saida
+1	Saidu Sharif
+1	Saikhan-Ovoo District
+1	Saint Antoni de Portmany
+1	Saint Lupien Rezé
+1	Saint-Maximin-La-Sainte-Baume
+1	Saint-Pierre-aux-Nannains
+1	Saipan
+1	Sakhtysh
+1	Sakhtysh-2
+1	Sakhtysh-2a
+1	Saki Tzul
+1	Salaparuta
+1	Salaspils District
+1	Saldanha Bay
+1	Saldyar-1
+1	Salitre
+1	Salkhit
+1	Salkhit Valley
+1	Salkhityn-Am
+1	Salme
+1	Salonnes
+1	Salpetermosen syd 8
+1	Salta Province
+1	Salto Casimiro
+1	Salzmünde
+1	Salzmünde-Schiepzig
+1	Samantaş
+1	Samara Region
+1	Sambaqui do Limão
+1	Samborzec-1
+1	Samdzong Tomb
+1	Samovodene
+1	Sampula
+1	San Catalina Island
+1	San Clemente Island
+1	San Ercolano
+1	San Esteban
+1	San Fernando Dpto.
+1	San Francisco Bay
+1	San Javier
+1	San José de los Naturales Royal Hospital mass burial
+1	San Lorenzo
+1	San Lorenzo Cave
+1	San Miguel Island
+1	San Miguel Region
+1	San Nicola Necropoli Esterna
+1	San Nicolas Island
+1	San Pantaleo Island
+1	San Sebastián
+1	San Sebastián District
+1	San Teodoro
+1	San Vito Lo Capo
+1	Sand Motor
+1	Sandaohaizi
+1	Sanddal
+1	Sandeødegården on Nedre Hov
+1	Sandlyngmose
+1	Sandomierz-78
+1	Sandoy
+1	Sandur
+1	Sanganji Shell Midden
+1	Sangdalongguo
+1	Sanglung
+1	Sankt Gallen
+1	Sankt Pölten
+1	Sant District
+1	Sant Juilà de Ramis
+1	Sant' Imbenia
+1	Sant'Elia Cape
+1	Sant-Uul
+1	Santa
+1	Santa Barbara
+1	Santa Cruz
+1	Santa Cruz Bay
+1	Santa Cruz Island
+1	Santa Cruz de Tenerife
+1	Santa Rosa de Tastil
+1	Santarém - Islamic Necropolis
+1	Santo Domingo
+1	Santoña
+1	Sapibulak
+1	Sappali-Tepe
+1	Sarah Baartman
+1	Sarakenos
+1	Saraorci
+1	Saraorci-Jezava
+1	Sarapulsky District
+1	Saratov
+1	Saratovo
+1	Sarazm
+1	Sari County
+1	Sarlat-la-Canéda Arrondissement
+1	Sarma Village
+1	Sarpinsky District
+1	Sarqan District
+1	Sarrià de Ter
+1	Sarukhan
+1	Sary-Bel
+1	Sassari Province
+1	Satan
+1	Satanay Grotto
+1	Satu Mare County
+1	Saulager
+1	Savaa-Khar
+1	Saverne Arrondissement
+1	Savran Municipality
+1	Saxon Way
+1	Sayram District
+1	Scheelsminde
+1	Schela-Cladovei
+1	Schinokapsala
+1	Schipluiden
+1	Schipluiden-Harnaschpolder
+1	Schortens
+1	Schweinfurt-Landkreis
+1	Schwindratzheim
+1	Scillato
+1	Scottish Borders
+1	Sding Chung
+1	Sdr. Trander
+1	Sdr.Tranders
+1	Second sampling location
+1	Sedgeford
+1	See-Gaster
+1	Seeland
+1	Seengen
+1	Segizsay
+1	Segorbe
+1	Segorbe Islamic Necropolis
+1	Seh Gabi
+1	Seine-et-Marne
+1	Sejerby
+1	Sejlsbjerg
+1	Selinunte-Case Manuzza
+1	Selo
+1	Selside Grike
+1	Semirom County
+1	Senec District
+1	Senegal
+1	Sengeleevskiy-7
+1	Sennori
+1	Serekty-2
+1	Sergiyevo-Posadsky District
+1	Sergiyevo-Posadsky Municipality
+1	Sergushkin Island
+1	Sergushkin-3
+1	Serkharakat
+1	Sernovodsky District
+1	Serra Cabriles
+1	Serra Municipality
+1	Serra da Capivara Guaribas
+1	Ses Païsses de Cala d'Hort
+1	Sevan Municipality
+1	Shabla Municpality
+1	Shadrinsk
+1	Shah Tepe
+1	Shahr-i Sokhta
+1	Shalinsky District
+1	Shamakhi
+1	Shamakhi District
+1	Shamanka cape
+1	Shamanka-2
+1	Shamilsky District
+1	Shanadar
+1	Shangyi County
+1	Shanidar
+1	Shannxi Province
+1	Shanpula
+1	Shar-Khad
+1	Shar-Tolgoi
+1	Shar-gov'-3
+1	Sharakhalsun-3
+1	Sharakhalsun-6
+1	Sharga-Uul
+1	Sharshara
+1	Shatar-Chuluu
+1	Shatoysky District
+1	Shatrovo-1
+1	Shebalinsky District
+1	Shebekinsky
+1	Shebekinsky Municipality
+1	Shefa Province
+1	Shekshovo-2
+1	Shekshovo-9
+1	Shemonaikha District
+1	Shengavit
+1	Shenxian Cave
+1	Sherabod
+1	Shestovytsia
+1	Shetland
+1	Shevchenko
+1	Shicaozhao Village
+1	Shiderty
+1	Shiderty-2
+1	Shigou
+1	Ship Rock Island
+1	Ship Street Great
+1	Shiraki Plain
+1	Shirenzigou
+1	Shishkino-1
+1	Shiveet-Tolgoi
+1	Shkodër County
+1	Shkrel
+1	Shmakovo
+1	Shmakovo Village
+1	Shnogh Municipality
+1	Shoendykol
+1	Shohola Creek
+1	Shoroon-Bumbagar
+1	Shpakovsky District
+1	Shtikë
+1	Shtrazë
+1	Shughnon District
+1	Shugur
+1	Shum Laka
+1	Shumayevo-1
+1	Shumilikha
+1	Shunkhlai-Mountain
+1	Shushuk-50
+1	Shuusyn-boom
+1	Shyshaky
+1	Shyshaky Municipality
+1	Shуshakу
+1	Sibay-1
+1	Siberia
+1	Sidel'kino Village
+1	Sidel'kino-2
+1	Siechnice
+1	Sierra Leone
+1	Sierra Tarahumara
+1	Sievierodonetsk District
+1	Sigersdal Mose
+1	Sigersdal Mose 2
+1	Sijbekarspel de Veken
+1	Siklós
+1	Siklós-elkerülö út
+1	Sila
+1	Silastadir
+1	Silinskiy
+1	Silistra Province
+1	Sillvik
+1	Sima del Ángel
+1	Simele District
+1	Simonsborg
+1	Simutasi
+1	Singoor
+1	Siniarzewo-1
+1	Sint-Truiden Groenmarkt
+1	Sinyukha
+1	Sipar
+1	Sirmium-55
+1	Sirmium-76
+1	Sirmium-77
+1	Sirok-Akasztómály
+1	Sirolo
+1	Sisak-Pogorelec
+1	Sisak-Pogorelec-West
+1	Sisian Municipality
+1	Sistan and Baluchestan Province
+1	Sitaimengguying
+1	Sitges
+1	Sittingbourne
+1	Sixpenny Handley
+1	Sjartas
+1	Sjauke settlement
+1	Sjauke-1
+1	Sjiderti-10
+1	Sjolpan-4
+1	Skafterup Mark
+1	Skate Park
+1	Skeie
+1	Skeiða- og Gnúpverjahreppur
+1	Skeljastadir
+1	Skhirat-Rouazi
+1	Skien nor
+1	Skivum VI
+1	Skjeggesnes
+1	Skjåk nor
+1	Skole Samling
+1	Skongeneshelleren
+1	Skopje
+1	Skovgårde
+1	Skołoszów
+1	Skradnik-Sultanov-grob
+1	Skregeskov
+1	Skull Gulch
+1	Skupi
+1	Skurup Municipality
+1	Skyttemarksvej
+1	Skåne County
+1	Skútustaðahreppur
+1	Slavonski Brod
+1	Slobodzeya
+1	Slonk Hill
+1	Slonowice
+1	Sludegaard Sømose
+1	Sludegard Sømose
+1	Slyudyansky District
+1	Smederevo Municipality
+1	Smeeni
+1	Smidie
+1	Smiljan
+1	Smolensk Oblast
+1	Smolensky District
+1	Smyadovo
+1	Smyadovo Municipality
+1	Smyrlaberg
+1	Snydebro
+1	Snåsa M
+1	Snæfellsbær
+1	Sobótka
+1	Society Islands
+1	Sogn and Fjordane
+1	Sokhter
+1	Sokkelund
+1	Sol-Iletsky Municipality
+1	Sola
+1	Solar Los Chinchorros
+1	Solbi-Uul
+1	Solone Municipality
+1	Solontcy-5
+1	Solrød
+1	Solsem
+1	Solyanka Vodokhranilische
+1	Sombor Municipality
+1	Somogy County County
+1	Son Blanc
+1	Son Oleo
+1	Sondrup Østergaard
+1	Songino Khairkhan District
+1	Songino-Khairkhan
+1	Songo Mnara
+1	Songo Mnara Island
+1	Songshugou
+1	Sonnino
+1	Sope
+1	Sorisdale
+1	Soro Mikaya Patjxa
+1	Sorø
+1	Sos'va river
+1	Sosnoviy Mys-2
+1	Sosnovy-Island
+1	Sosnovy-Mys
+1	Sotenäs Municipality
+1	South Coast
+1	South Cyprus
+1	South Derbyshire
+1	South Korea
+1	South Lanarkshire
+1	South Minas Gerais
+1	South Piaui
+1	South Ronaldsay
+1	South Somerset
+1	South Sulawesi
+1	South Uist
+1	Southampton Island
+1	Southeast Bahia
+1	Southeast Fairbanks
+1	Southeast Sulawesi
+1	Southeastern
+1	Southeastern Region
+1	Southern
+1	Southern China
+1	Southern Continent
+1	Southern Transdanubian Region
+1	Southern bank of Songhua River
+1	Southwest
+1	Southwest Ontario
+1	Southwestern Region
+1	Southwest Germany
+1	Sovetskoye Runo Village
+1	Sowinki
+1	Soya Sub Prefecture
+1	Spartak
+1	Spata-Artemida
+1	Sperrestrup
+1	Spiekeroog
+1	Spiridonovka-2
+1	Spiridonovka-4
+1	Spirit Cave
+1	Spreitenbach CWC
+1	Spring Road cemetery
+1	Springbokvlakte
+1	Spy Cave
+1	Sramore
+1	Sredninskoe
+1	Sretensky-monastery
+1	St  Gertrud
+1	St  Lars
+1	St Helena
+1	St Helena Bay
+1	St John's College Oxford
+1	St Rombout's
+1	St. Fagan's
+1	St. Isidor Cathedral
+1	St. Mawes
+1	St. Polten
+1	Sta. Maria Vitória
+1	Stade
+1	Stadice
+1	Stadt
+1	Stalingrad-Quarry
+1	Stallavena di Grezzana
+1	Stambolovo
+1	Stambolovo Municipality
+1	Stanton Harcourt
+1	Stara Syniava Municipality
+1	Staraya-Ladoga
+1	Starčevo
+1	Stare Miasto
+1	Starokhvorostanskoye
+1	Starokirgizovo
+1	Starokirgizovo Village
+1	Starolybaevo-4
+1	Starosillіa-1
+1	Staryi-Merchik-2
+1	Starčevo
+1	Starčevo-Grad
+1	Staxton
+1	Staxton Beacon
+1	Stenchme
+1	Stendal
+1	Stenderup Hage
+1	Stengade I
+1	Stenlille
+1	Stenum
+1	Stepno-Baltaiskiy Ulus
+1	Stepnoe-7
+1	Stepnoy
+1	Sterlitamaksky District
+1	Stirling
+1	Stistrup kær VII
+1	Stkr -Straubing
+1	Stockbridge
+1	Stogursey
+1	Store Grandløse
+1	Store_Lyng
+1	Storfosen
+1	Strachów
+1	Stradonice
+1	Strandby
+1	Strandhall
+1	Strandlunden II Gerlev MFG 191
+1	Strasbourg Arrondissement
+1	Strathglebe
+1	Stratonikeia-West-Church
+1	Stratonikeia-and-Lagina
+1	Straubing
+1	Straubing-Bogen
+1	Stryjów-30
+1	Strzelin
+1	Strzelin County
+1	Strzelno
+1	Strzyżów-27
+1	Strøby Egede
+1	Strøby Grøftemar
+1	Strøby Ladeplads
+1	Stubberup
+1	Stålmosegård
+1	Su Crucifissu Mannu
+1	Su Grutta ’e is Bittuleris
+1	Su Stampu Erdi
+1	Sud
+1	Suddern Farm
+1	Suffolk
+1	Suila
+1	Sukha Gomilsha
+1	Sukhaya-Termista-1
+1	Sukhaya-Termista-2
+1	Sukhoy-Log
+1	Sukhoy-Log Village
+1	Sukhum
+1	Sulaimaniyah Province
+1	Sumatra
+1	Summerhill
+1	Sund
+1	Sunderland
+1	Sunghir
+1	Suogang
+1	Supu Hujung 4
+1	Sur de la Plaza
+1	Sur les Barmes
+1	Surgutsky District
+1	Surrendon Road
+1	Surroj
+1	Sursee
+1	Survey Point
+1	Surčin Municipality
+1	Sushina
+1	Sutherland
+1	Sveta-Ana
+1	Sveti-Križ-Brdovečki
+1	Sveti-Petar-Ludbreški
+1	Svetloyarsky District
+1	Svilengrad
+1	Sviloš-Kruševlje
+1	Svinadalur
+1	Svinninge Vejle
+1	Sychavka kurgan
+1	Syda-5
+1	Synelnykove District
+1	Syon Reach
+1	Syrian Middle Euphrates
+1	Syumsinsky District
+1	Syzran Municipality
+1	Szakony-Kavicsbánya-unknown-site-2
+1	Szalkszentmárton-Táborállás
+1	Szarvas-Grexatéglagyár
+1	Szarvas-Kovács-halom-8
+1	Szczepankowice
+1	Szczytna
+1	Szederkény
+1	Szeged-Csongrádiút
+1	Szeged-Fehértó-A
+1	Szeged-Kiskundorozsma
+1	Szeged-Kundomb
+1	Szeged-Makkoserdő
+1	Szeged-Öthalom
+1	Szeged-Öthalom-unknown-site-1
+1	Szegvár-Oromdűlő
+1	Szegvár-Szőlőkalja
+1	Szemely-Hegyes
+1	Szentpéterszeg-Körtvélyes-2
+1	Szerencs
+1	Szigetszentmiklós-Felső-Ürge-hegyi-dűlő
+1	Szigetszentmiklós-Üdülősor
+1	Szilvásvárad-Lovaspálya
+1	Sziv-Utca
+1	Százhalombatta-Földvár
+1	Székesfehérvár-Rádiótelep
+1	Székesfehérvár-Sárkeresztúri-út
+1	Székesfehérvár-Sóstó-Homokbánya
+1	Székesfehérvár-Táci-úti-repülőtér
+1	Székkutas-Kápolnadűlő
+1	Szólád
+1	Szőlőskert-Tangazdaság
+1	Szőreg-C
+1	Sándorfalva-Eperjes
+1	Sándorfalva-Eperjes-Unknown-Site-1
+1	Sándorfalva-Eperjes-Unknown-Site-3
+1	Sárbogárd
+1	Sárbogárd-Tringer-tanya
+1	Sárrétudvari-Hízóföld
+1	Sárrétudvari-Poroshalom
+1	Sárrétudvari-Őrhalom
+1	Sárrétudvari-Őrhalom-unknown-site-2
+1	Sárvár
+1	Sæsing
+1	Síi Túupentak
+1	Sîngerei District
+1	Sömmerda
+1	Sølager
+1	Sømna M
+1	Sønderholm
+1	Sønderup XI
+1	Südliche Weinstraße District
+1	Sükösd-Ságod
+1	Sümber District
+1	Sărăteni
+1	Słaboszów
+1	Słonowice -5G
+1	Słupca County
+1	Słupsk
+1	T21061:2
+1	T21061:3 A7272
+1	T28126: 11
+1	Tacheng Region
+1	Taforalt Cave
+1	Tafoughalt
+1	Tafí del Valle Dpto.
+1	Taiping Town
+1	Takhiltyn-Khotgor-1
+1	Takhiltyn-Khotgor-2
+1	Talapty
+1	Talasiu site
+1	Taldy-2
+1	Taldysay
+1	Talin
+1	Talin Muncipality
+1	Talin Municipality
+1	Talne Municipality
+1	Tam Pa Ping
+1	Tamils
+1	Tamiryn Ulaan Khoshuu
+1	Tamula
+1	Tamuning
+1	Tamuning-Tumon-Harmon Municipality
+1	Tanabergen-2
+1	Tancred Quarry
+1	Tandemägi-4
+1	Tangbalesayi
+1	Tangermünde
+1	Tanjung Pinang
+1	Tankeevka
+1	Tankeevka Village
+1	Tanna
+1	Tanshishan
+1	Taraclia
+1	Taraclia District
+1	Tarasovo
+1	Tarasovo Village
+1	Tarbagataysky District
+1	Tarbağatay District
+1	Tariat-Brigad
+1	Tarquinia Civita
+1	Tarsky District
+1	Tartu Municipality
+1	Tartu Town
+1	Tarvagatain-Am
+1	Tasbas-Byan-Zherek
+1	Tashigang
+1	Tashikuergan
+1	Tashlinsky District
+1	Tashtypsky District
+1	Taskala District
+1	Tata
+1	Tatarka-Hill
+1	Tatev Municipality
+1	Tatika
+1	Tatárszentgyörgy-Szabadrétpuszta
+1	Tauatonga
+1	Tauca District
+1	Taukome
+1	Taushyk Village
+1	Tavan Khailaast
+1	Tavan-Tolgoi
+1	Tavshut
+1	Tavush Province
+1	Taxkorgan
+1	Teatro Andalucía
+1	Tecolote Point
+1	Teeside
+1	Tehumardi Village
+1	Teikovo District
+1	Teishebaini
+1	Tejas 4
+1	Tejen
+1	Tekhut
+1	Tel Megiddo
+1	Tel Shadud
+1	Telemark
+1	Telenești District
+1	Teleor-3
+1	Teleorman County
+1	Tell Mardikh
+1	Tell Masaikh
+1	Tell el-Hesi
+1	Tell-Ezero
+1	Tell-Kran
+1	TellQarassa
+1	Telugu
+1	Temrta-4
+1	Temryuksky District
+1	Temyaysovo-1
+1	Tenerife
+1	Tengiz
+1	Tepe Anau
+1	Tepe Guran
+1	Tepe Hissar
+1	Tepe-Abdul-Hosein
+1	Tequepis Creek
+1	Teramo
+1	Tercero Arriba Dpto.
+1	Terekti District
+1	Terengkol District
+1	Termini Imerese
+1	Terrasa
+1	Tesárske-Mlyňany
+1	Teversham
+1	Tevrizsky District
+1	Tevsh Mountain
+1	Tewkesbury
+1	Thailand
+1	Tham Lod cave
+1	Thame
+1	Thanet
+1	Thanh Hoa Province
+1	Thanh Hóa
+1	Thankerton
+1	Thann Arrondissement
+1	Tharros
+1	The Common
+1	Theopetra Cave
+1	Thessalias
+1	Thessaly
+1	Tholos de Paimogo I
+1	Thomas Town
+1	Thurston Mains
+1	Tianyuan Cave
+1	Tickenham
+1	Tiefbrunn
+1	Tiel-De Reth
+1	Tiel-Medel
+1	Tielieketesai
+1	Tiestituyoj
+1	Tilbeşar Höyük
+1	Tilu
+1	Timacum-Minus-Kuline
+1	Timacum-Minus-Slog
+1	Timashevsk District
+1	Timofeyevka
+1	Timofeyevka Village
+1	Tingcun
+1	Tinkinswood
+1	Tipki-1
+1	Tiryns
+1	Tissøe
+1	Tiszadob-Ó-Kenéz
+1	Tiszafüred-Majoros-halom
+1	Tiszagyenda-Búszerző
+1	Tiszagyenda-Lakhatom
+1	Tiszanána-Csehtanya
+1	Tiszapüspöki-Holt-Tisza
+1	Tiszaszolos-Czalanyszeg
+1	Tiszaszőlős-Domaháza_Unknown-Site-1
+1	Tiszaszőlős-Domaháza_Unknown-Site-2
+1	Tiszaszőlős-Domaháza_unknown-site-2
+1	Tiszavasvári-Városföldje
+1	Tivoli Palazzo Cianti
+1	Tišice
+1	Tjærby
+1	Tkhina
+1	Toca do Enoque Cave
+1	Tochak McGrath
+1	Tocopilla
+1	Tofta area
+1	Toftum Mose
+1	Toguchinsky District
+1	Tohoku
+1	Toila Municipality
+1	Tokod-Altáró
+1	Toksværd By
+1	Tokyo
+1	Toldnes
+1	Tollemosegard
+1	Tollense-battlefield
+1	Tollestrup_Mose
+1	Tolna
+1	Tolna-Mözs-TO26
+1	Tolsty-Mys-1
+1	Tomaszów County
+1	Tomeide
+1	Tong District
+1	Tongeren-Beukenbergweg
+1	Toomani-12
+1	Toomani-5
+1	Topogaro
+1	Topole
+1	Torquay
+1	Torre Alta
+1	Torre Velha
+1	Torrenueva
+1	Totocachi
+1	Totoral Dpto.
+1	Totty Pot
+1	Toul Arrondissement
+1	Toušeň
+1	Tovuz District
+1	Town Pasture
+1	Toyama
+1	Tranca
+1	Tregear Vean
+1	Tregunnel
+1	Trekroner-Grydehej
+1	Trekroner-Grydehøj
+1	Trelleborg
+1	Tren Cave
+1	Trentino-South Tyrol
+1	Trenčín Region
+1	Trestiana
+1	Trethellan Farm
+1	Trethellan Water
+1	Trg B  Josipa Jelačića
+1	Trg B Josipa Jelačića
+1	Trmice
+1	Trogir
+1	Trogir-Dobrić
+1	Trogir-Dragulin
+1	Trogir-Policija
+1	Troisième caverne
+1	Trondheim
+1	Trottiscliffe
+1	Trou Al'Wesse
+1	Troyes
+1	Truelove Lowland
+1	Trumpington
+1	Trumpington Meadows
+1	Trundholm II
+1	Trundholm Mose
+1	Trunovsky District
+1	Tryfilia
+1	Trzeszczany
+1	Tsagaan-Chuluut
+1	Tsagaan-Uul
+1	Tsagan-Usn
+1	Tsaidam Bag
+1	Tsar Samuil
+1	Tsarskaya
+1	Tsatsa
+1	Tsatsa Village
+1	Tsenkhermandal District
+1	Tsodilo Hills
+1	Tuchoměřice
+1	Tucumán Province
+1	Tudse Hage
+1	Tugela River valley
+1	Tugsiin-uvdug
+1	Tulach an t'Sionnach
+1	Tulcea County
+1	Tulip Lomán
+1	Tulln
+1	Tulloch of Assery A
+1	Tulloch of Assery B
+1	Tumanyan Muncipality
+1	Tumanyan Municipality
+1	Tumba Coyparcito
+1	Tundzha Municipality
+1	Tunga I Gönguskördum
+1	Tunis
+1	Tuoganbai
+1	Turaevo Village
+1	Turaevo-1
+1	Turasu
+1	Turgen-2
+1	Turin
+1	Turjános-dülö
+1	Turkestan
+1	Turkmenistan
+1	Turkmensky District
+1	Turlojiškė
+1	Tutkaul
+1	Tutong District
+1	Tutrakan Municipality
+1	Tuva
+1	Tuva Republic
+1	Tuvshinshiree District
+1	Tuwaxingcun
+1	Tuyserkan
+1	Tuyuk II Mounds
+1	Tuzovskie-Bugry-1
+1	Tveje Merløse
+1	Tver Oblast
+1	Tværvejen etape III
+1	Tybjerg Mose
+1	Tybrind Vig
+1	Tyrifjorden
+1	Tysmose
+1	Târgșoru Vechi
+1	Târgșoru-Vechi
+1	Tét
+1	Téviec
+1	Tío Pujio - James Craik
+1	Törökszentmiklos-Tiszapüspöki-Karanycs-haromag-3-lh
+1	Törökszentmiklós-4
+1	Tørslev Hage
+1	Túmulo I del Brazo Gutiérrez
+1	Túmulo Mortorum
+1	Túmulo de Campana
+1	Túmulo de Malacara
+1	Túrkeve-Burkus-Halom
+1	Tüpqarağan District
+1	UC-008
+1	UC-012
+1	UVS40
+1	Ubby
+1	Ucheliungs Island
+1	Ucheliungs cave
+1	Uchkun
+1	Udegram
+1	Uelen
+1	Uelgi
+1	Ufimsky District
+1	Ugarchin Municipality
+1	Ugoomor
+1	Uguumur-Uul
+1	Uitgeest-Dorregeest
+1	Ulaan uul District
+1	Ulaan-Kherem-2
+1	Ulaan-Uul-sum
+1	Ulaan-goviin-uzuur
+1	Ulaan-tolgoi
+1	Ulaangom
+1	Ulaangom District
+1	Ulaanzuukh
+1	Ulan District
+1	Ulan-4
+1	Ulan-5
+1	Ulan-Tolga
+1	Ulanqab
+1	Uliastai River
+1	Uliastai-Dood-Denj
+1	Uliastai-River
+1	Ulitsa-Karla-Marksa
+1	Ullastret
+1	Ulstrup sogn
+1	Ulva Cave
+1	Ulverston
+1	Ulyarba-2
+1	Umag Municipality
+1	Uman District
+1	Umnak Island
+1	Una-Sana Canton
+1	Unakozovskaya
+1	Unknown Site - Bahamas
+1	Unst
+1	Unstan Chamber Tomb
+1	Unterfranken
+1	Untergasse
+1	Untermeitingen
+1	Unterwiederstedt
+1	Upavon
+1	Uporovsky District
+1	Upper Kuskokwim River
+1	Upper Nubia
+1	Upper Rock Nature Reserve
+1	Upper Swell
+1	Upper Volga
+1	Upward Sun River
+1	Uraharura
+1	Ural River Valley
+1	Ural-River
+1	Urbino Bivio C.M.
+1	Urdhöhle
+1	Urgun-shireg
+1	Urvan District
+1	Urville-Nacqueville
+1	Urzhar District
+1	Usatove-Bolšoj Kujalnik
+1	Usellus
+1	Usini
+1	Usmanovo Village
+1	Usol District
+1	Usolskiy District
+1	Usolsky District
+1	Ust'-Dolgoe
+1	Ust'-Ida
+1	Ust'-Ilimskiy District
+1	Ust'-Ilimsky District
+1	Ust'-Isha
+1	Ust'-Isha Village
+1	Ust'-Ishim
+1	Ust'-Kuyum
+1	Ust'-Kyakhta Village
+1	Ust'-Menzel'skoye
+1	Ust'-Shamanka-1
+1	Ust'-Tarsk
+1	Ust-Aldansky Ulus
+1	Ust-Donetskiy District
+1	Ust-Kansky District
+1	Ust-Koksinsky District
+1	Ust-Udinskiy District
+1	Ust-Yansky Ulus
+1	Ustye-Biri-4
+1	Ustyuzhensky District
+1	Utah
+1	Utrabat
+1	Uttar Pradesh
+1	Uttarakhand State
+1	Uturunco
+1	Utyovka-11
+1	Utyovka-5
+1	Utyovka-6
+1	Uushigiin-Uver
+1	Uvak Kurgan
+1	Uval'naya Bitiya Village
+1	Uvarovka Village
+1	Uvarovka-1
+1	Uybat-3
+1	Uybat-5
+1	Uzbekistan
+1	Uzun
+1	Uzunchul
+1	V007
+1	V051
+1	Vaabina
+1	Vaabina Village
+1	Vale
+1	Vale of Pickering
+1	Valencina de la Concepción
+1	Valga County
+1	Valkenburg Marktveld
+1	Valkiv Municipality
+1	Valle de Hualfín
+1	Vallirana
+1	Vallone Inferno
+1	Valros
+1	Valstad
+1	València
+1	Vana-Kuuste
+1	Vanadzor
+1	Vanløse Mose
+1	Vapnyarka
+1	Var Department
+1	Vardbakh
+1	Vardenis Municipality
+1	Varley Hall
+1	Varna
+1	Varna Municipality
+1	Varna Province
+1	Varnensky District
+1	Varni
+1	Varni Village
+1	Varpelev
+1	Varpelev Vest
+1	Varshavka Village
+1	Vas County
+1	Vas'kovo-4
+1	Vasilați
+1	Vasilyevskiy kordon-17
+1	Vasino-5
+1	Vaslui County
+1	Vasseny ""Dessus des Groins""
+1	Vasylivka Raion
+1	Vasylivka-Dnieperpetrovsk
+1	Vasylivka-Dnieperpetrovsk-1
+1	Vasylivka-Zaporizhia
+1	Vasylivka-Zaporizhia-3
+1	Vatnsdalur
+1	Vau
+1	Vayots Dzor Province
+1	Vecates Parish
+1	Vecsés
+1	Vedbaek Boldbaner
+1	Vedbæk
+1	Veere-R57
+1	Vehendi Village
+1	Vehendi-11
+1	Veibri
+1	Veio Grotta Gramiccia
+1	Vela-Spila
+1	Velaux
+1	Velesnica
+1	Velika Gomila
+1	Velika Gruda
+1	Velikaya Guba Village
+1	Velikent
+1	Veliki-Vanik
+1	Velim-Kosa
+1	Velić
+1	Velké-Přílepy
+1	Velké-Žernoseky
+1	Velsen-Hofgeesterweg
+1	Velsen-Hoogoventerrein
+1	Velyka Znamianka
+1	Vemmetofte Skovridergård
+1	Vendsyssel
+1	Vendsyssel_
+1	Vendsyssel_Svennum
+1	Vendée Department
+1	Vengerovo-2
+1	Vengerovsky District
+1	Venneberg
+1	Ventas de Zafarraya
+1	Verdal M
+1	Verdelha dos Ruivos
+1	Verh-Uimon
+1	Verket
+1	Verkh-Kezhma Village
+1	Verkhneuralsky District
+1	Verkhnii Saltiv
+1	Verkhny-Askiz
+1	Verkhny-Askiz Village
+1	Vernești
+1	Verona
+1	Versend-Gilencsa
+1	Verteba Cave
+1	Vesele
+1	Vesely
+1	Vestemin
+1	Vester Egesborg
+1	Vester Klodske
+1	Vestfold
+1	Vestfold og Telemark
+1	Vesyolovsky District
+1	Veszprém-Jutasi-út
+1	Vetulonia
+1	Veydelevsky
+1	Veydelevsky District
+1	Via Paisiello
+1	Viale Rossini
+1	Vialonga
+1	Vibsig Mose
+1	Vibygards Mose
+1	Vicenza
+1	Victoria Island
+1	Vidzeme Region
+1	Vienna
+1	Vienne
+1	Vienne Department
+1	Vietnam
+1	Vig Femhøve
+1	Viksø Mose
+1	Vikulovo
+1	Vikulovo Village
+1	Vikulovsky District
+1	Vilafamés
+1	Viljandi County
+1	Viljandi Municipality
+1	Villa La Punta - Guayacán
+1	Villa Magna
+1	Villa Maruja
+1	Villa Salavina
+1	Villa de Las Rosas
+1	Villa de Soto
+1	Villabruna
+1	Villamar
+1	Villaricos
+1	Villedubert
+1	Vilnianka
+1	Vilniansk Municipality
+1	Vilnius city Municipality
+1	Vilsted Sogn IX
+1	Viminacium-Kod-Koraba
+1	Viminacium-Pirivoj
+1	Viminacium-Pécine
+1	Viminacium-Rit
+1	Viminacium-Rudine
+1	Viminacium-Stari-Kostolac
+1	Viminacium-Svetinja
+1	Viminacium-Vise-Grobalja
+1	Vindija Cave
+1	Vindinge
+1	Vindinge Vest I&II
+1	Vinkovci-Nama
+1	Vinkovci-Vinka
+1	Vinogradny 1
+1	Vinsady-4
+1	Vinsady-5
+1	Vinča
+1	Vinča-Belo-Brdo
+1	Visegrád-Esperesi
+1	Visegrád-Széchenyi-25
+1	Visonta-Nagycsapás
+1	Vittrup
+1	Vlaardingen
+1	Vlaardingen-Krabbeplas
+1	Vladikavkaz
+1	Vladivostok Municipality
+1	Vladovići
+1	Vlaidmir Municipality
+1	Vlasac
+1	Vliněves
+1	Vlorë County
+1	Vlorë Municipality
+1	Vojlovica
+1	Vojlovica-Humka
+1	Volga-Chogray-Channel-37
+1	Volga-Chogray-Channel-53
+1	Volga-Chogray-Channel-56
+1	Volgograd Municipality
+1	Vologda Administrative Region
+1	Volos'ke
+1	Volosovo Village
+1	Volosovo-Danilovo
+1	Volterra
+1	Volyn Oblast
+1	Volyns'ka Oblast
+1	Vonyarcvashegy
+1	Vonyarcvashegy-Mandulás lakópart III ütem
+1	Vonyuchka-1
+1	Vornospilia
+1	Vorobyevo-1
+1	Voronkovo
+1	Voskryesyensky District
+1	Vostochny-Manych-2
+1	Vostochny-Manych-3
+1	Vostochny-Manych-right-bank-1
+1	Vovnihy-1
+1	Vovnihy-2
+1	Vranas Marathon
+1	Vratsa Municipality
+1	Vratsa Province
+1	Vrbicka
+1	Vukovar
+1	Vukovar-Srijem County
+1	Vučedol-Tell
+1	Vynohradne
+1	Vypovziv
+1	Vámosgyörk-MHAT-telep
+1	Vâlcea County
+1	Västerbjers
+1	Västra Götaland County
+1	Västra Götalands län
+1	Vængesø II
+1	Værebro Å
+1	Værløse
+1	Vésztő-Mágor
+1	Vésztő‒Mágori-halom
+1	Vízművek
+1	Võhma Village
+1	Võru Municipality
+1	Vörs
+1	Vörs-Màriaasszonysziget
+1	Vörs-Papkert-B
+1	Výčapy-Opatovce
+1	Vȳčapy-Opatovce
+1	Wadian site
+1	Walandwe
+1	Wam Bay
+1	Wangchenggang
+1	Wangen
+1	Wanggou Village
+1	Wanggou site
+1	Wanze
+1	Wari Kayan
+1	Wartau
+1	Washington State
+1	Waterhall Farm
+1	Waterland
+1	Wattle Syke
+1	Waulsort Caverne X
+1	Wehringen-Hochfeld
+1	Weichering
+1	Weipa
+1	Weklice
+1	Wervershoof-Zwaagdijk
+1	Weser
+1	Weser River
+1	West Azerbaijan
+1	West Coast Peninsula
+1	West Deeping
+1	West Flanders
+1	West Glamorgan
+1	West Heslerton
+1	West Kennet
+1	West Lothian
+1	West Peninsular Kelantan
+1	West Peninsular Northern Perak
+1	West Pomeranian Province
+1	West Sussex
+1	Westbourne
+1	Western Cape Province
+1	Western Cuba
+1	Western Divisions
+1	Western Macedonia
+1	Western Region
+1	Western Sahara
+1	Western Siberia
+1	Western Sweden
+1	Western Uganda
+1	Weston-super-Mare
+1	Westwoud-Binnenwijzend
+1	Westwoud-Markerwaardweg
+1	Wettholsheim-Ricoh
+1	Wettolsheim
+1	Wetzendorf
+1	Weyhe-Dreye
+1	Weymouth
+1	Wezmeh-Cave
+1	White Rock Point
+1	Whitehawk
+1	Whittlesey
+1	Wick
+1	Wick Barrow
+1	Wiederstedt
+1	Wieliczka County
+1	Wiener Neustadt
+1	Wilczyce
+1	Wilczyce-90
+1	Willandra Lakes Region
+1	Willemstad
+1	Willington
+1	Wilsford
+1	Winchester
+1	Windmill Fields
+1	Winnall Down
+1	Winterbourne Kingston
+1	Winterbourne Monkton
+1	Wojkowice
+1	Wolverton
+1	Woodingdean
+1	Worlebury
+1	Worms-Herrnsheim
+1	Worms-Kreisfreie Stadt
+1	Worth Matravers
+1	Wrocław
+1	Września
+1	Września County
+1	Wulanbuluke
+1	Wulpen
+1	Wuqi farm site
+1	Wutulan
+1	Wuyi-Nanling
+1	Wuzan
+1	Wöllersdorf
+1	Wągrowiec
+1	XI kerület
+1	XXI kerület
+1	Xaghra Circle
+1	Xanton-Chassenon
+1	Xaro
+1	Xhariep
+1	Xi'an City
+1	Xianshuiquangucheng
+1	Xiaoenda
+1	Xiaogao
+1	Xiaowu Village
+1	Xiaowu site
+1	Xibet Town
+1	Xikakandasayi
+1	Xingfulindai
+1	Xingyang City
+1	Xishuangbanna
+1	Xisima
+1	Yabalkovo
+1	Yagshiin-Khuduu
+1	Yalutorovsky District
+1	Yaminovo Village
+1	Yana-River
+1	Yangon
+1	Yangyuan County
+1	Yantan Town
+1	Yappa Nhae 1
+1	Yappa Nhae 2
+1	Yarnton
+1	Yaroslav Oblast
+1	Yasynuvatka
+1	Yazykovo
+1	Yazykovo Village
+1	Ye County
+1	Yehud
+1	Yemen
+1	Yeongnam
+1	Yingyang County
+1	Yinwang Cave
+1	Yiyang Cave
+1	Yonne Department
+1	Ysyk-Ata District
+1	Ytra-Gardshorn
+1	Ytre Kvaroy
+1	Yuli County
+1	Yuma River Mouth of the
+1	Yumin
+1	Yunatsite
+1	Yunnan
+1	Yupash
+1	Yuroo-2
+1	Yusa
+1	Yushu
+1	Yushu City
+1	Yustinsky District
+1	Yutian
+1	Yuzhne Municipality
+1	Yuzhno-Stepnoe Village
+1	Yuzhny Oleniy Ostrov
+1	Yuzhou City
+1	Yuzhuang
+1	Yên Mô District
+1	ZAC des collines I IKEA
+1	Zaan-Khoshuu
+1	Zabalj
+1	Zabalj-Medisova-humka
+1	Zac du Petit Prince
+1	Zadar-Hypo-banka
+1	Zadar-Polačišća
+1	Zadar-Poliklinika
+1	Zadar-Relja
+1	Zadonsky District
+1	Zaghunluq
+1	Zagorje ob Savi
+1	Zakhanata
+1	Zakros
+1	Zakrzewo
+1	Zalavár-Vársziget-Hadrianus-Templom
+1	Zalesovsky District
+1	Zambaga-Khairkhan
+1	Zambratija
+1	Zamostye-2
+1	Zamość
+1	Zamyn Khashat
+1	Zapleskino
+1	Zapleskino Village
+1	Zaraa-Tolgoi
+1	Zaragizh
+1	Zarau
+1	Zarechnoe Village
+1	Zarechnoye-1
+1	Zarubino
+1	Zayukovo-3 cemetery
+1	Zeketai
+1	Zeleneč
+1	Zemmour Plateau
+1	Zemunica Cave
+1	Zergenta-2
+1	Zetel
+1	Zevakinskiy-stone-fence
+1	Zhagunluke
+1	Zhalainuoer
+1	Zhalainuoer District
+1	Zhalainuoer Mining Site
+1	Zhangcun
+1	Zhangdian
+1	Zhangping
+1	Zhangping City
+1	Zhangqiu District
+1	Zhaodong on the northern bank of the Songhua River
+1	Zhaosu County
+1	Zheleznovodsk Municipality
+1	Zhengzhou City
+1	Zhigalovo
+1	Zhigalovo Village
+1	Zhindo
+1	Zhuravlikha Village
+1	Zhuravlikha-1
+1	Zhylyoi District
+1	Zianchurinsky District
+1	Ziaïda Municipality
+1	Zibo City
+1	Zielonka
+1	Zielonki
+1	Zimnyaya Stavka-1
+1	Zlatc Moravce District
+1	Zlatý-kůň
+1	Znamianka
+1	Zoelen
+1	Zoelen de Beldert
+1	Zohor
+1	Zolka
+1	Zolochiv
+1	Zolotarevka-2
+1	Zolotaryovka-1
+1	Zouping County
+1	Zubovo-Polyansky District
+1	Zubowice-1A
+1	Zuevy-Klyuchi-2
+1	Zuheros
+1	Zurzach
+1	Zuyevy Klyuchi Village
+1	Zuzach
+1	Zvejnieki
+1	Zvenyhorodka District
+1	Zvjozdochka
+1	Zwierzyniec
+1	Züunkhangai District
+1	Złota
+1	ancestors from Kars
+1	bank of Kali Gandaki river
+1	between Mechrouha and Yarrhite
+1	born in Akhuzyan
+1	cemetery 1
+1	cemetery 2
+1	cemetery 3
+1	cemetery 4
+1	church 1
+1	de Huy Arrondissement
+1	eThekwini Municipality
+1	east of Xishuidi Village
+1	eastern Botswana
+1	field 10
+1	field 16
+1	field 9
+1	iLembe District
+1	la Plaine
+1	left bank of Narym River
+1	left bank of stream flowing into Nadăș River
+1	left bank of the Lower Dniester
+1	mass grave
+1	middle basin of the Burulcha River
+1	migrants sampled in Houston Texas
+1	modern 10
+1	modern 12
+1	modern 20
+1	modern 5
+1	modern 7
+1	near Behshahr
+1	near Delphi
+1	near Khemisset
+1	near village of Chinār-i Gunjus Khān
+1	north of Chalkis
+1	northeast Amazonia
+1	northeast shore of Lake Nakuru
+1	northwestern Botswana
+1	northwestern Syria
+1	of Edinburgh City
+1	of Hasselt Arrondissement
+1	of Murcia Region
+1	prehistoric Tjigog
+1	right bank of Dnipro
+1	shore of Okhotsk Sea
+1	site 4
+1	site Red Field
+1	south of Jyllinge
+1	south of Sitaimengguying Village
+1	southeast of Lake Victoria
+1	southwest of village Baciu
+1	summer dachas of GORONO
+1	t 1
+1	village Decea Mureșului
+1	village Iclod
+1	well shaft
+1	western Azerbaijan
+1	western Kenya
+1	western interior
+1	Árkus-Homokbánya
+1	Ároktő-Csík-Gát
+1	Árpás-Dombiföld-Szérűskert
+1	Çapalıbağ
+1	Çinamak
+1	Çukurbük
+1	Érd
+1	Étampes Arrondissement
+1	Île-de-France Region
+1	Ögiinuur District
+1	Öndor-Ulaan District
+1	Øbjergaard
+1	Øgarde boat III
+1	Ølby
+1	Ørland M
+1	Øsjergaard
+1	Østrup Homo II
+1	Þingeyjarsveit
+1	Čachovice
+1	Łojewo
+1	Łojewo-4
+1	Łoniów
+1	Łubcze
+1	Łęgowo
+1	Świniary Stare-1
+1	Święte
+1	Şalqar District
+1	Şanlıurfa Province
+1	Şırnak
+1	Šibenik-Knin County
+1	Švenčionių rajono savivaldybė
+1	Ščitarjevo
+1	Żerniki Górne-1
+1	Żerniki-Wielkie
+1	Żnin
+1	Žabalj Municipality
+1	Žilina Region
+1	Șoldănești
+1	Șoldănești District
+1	Țânțăreni
+1	Воска
+1	Оleksandria
+1	Ḥou Amieva

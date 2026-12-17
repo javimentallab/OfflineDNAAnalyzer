@@ -202,7 +202,7 @@ function ReportButtons({ title }: { title: string }) {
       <Button variant="outline" onClick={() => void print()}>
         <Printer /> {t("analysis.print_only")}
       </Button>
-      {note && <p className="w-full text-right text-xs text-muted-foreground">{note}</p>}
+      {note && <p className="w-full text-end text-xs text-muted-foreground">{note}</p>}
     </>
   );
 }
@@ -339,8 +339,8 @@ export function SearchBox({ value, onChange, placeholder }: { value: string; onC
   return (
     <div className="no-print flex justify-end">
       <div className="relative w-80 max-w-full">
-        <Search className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
-        <Input className="pl-8" placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
+        <Search className="absolute start-2.5 top-2.5 size-4 text-muted-foreground" />
+        <Input className="ps-8" placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
       </div>
     </div>
   );
@@ -483,7 +483,7 @@ export function Hl({ on, children }: { on: boolean; children: React.ReactNode })
 
 /// Result count on a tab: yellow digits, zero without colour.
 export function Count({ n }: { n: number }) {
-  return <span className={n > 0 ? "ml-1 text-yellow-600 dark:text-yellow-300" : "ml-1 text-muted-foreground"}>{n}</span>;
+  return <span className={n > 0 ? "ms-1 text-yellow-600 dark:text-yellow-300" : "ms-1 text-muted-foreground"}>{n}</span>;
 }
 
 /// A section closed by default, at the bottom of the page; open when printing.

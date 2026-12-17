@@ -68,7 +68,7 @@ export function DefenceCard({ v, current = "defences" }: { v: HealthDefence; cur
           <p className="text-xs">{v.what}</p>
           <div className="space-y-0.5 text-xs">
             <p className="text-muted-foreground">{t("defences.all_copies")}</p>
-            <ul className="list-disc space-y-0.5 pl-5">
+            <ul className="list-disc space-y-0.5 ps-5">
               {([v.none, v.one, v.two] as const).map((x, i) => (
                 <li key={i} className={copies === i ? "font-medium" : "text-muted-foreground"}>
                   {x}
@@ -82,7 +82,7 @@ export function DefenceCard({ v, current = "defences" }: { v: HealthDefence; cur
           {v.level_note && <p className="text-xs text-muted-foreground">{v.level_note}</p>}
           {/* Why the level went down is in the warning above; otherwise, what to keep in mind. */}
           {!lowered && reasons.length > 0 && (
-            <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+            <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
               {reasons.map((r) => (
                 <li key={r}>{r}</li>
               ))}

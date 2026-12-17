@@ -913,6 +913,17 @@
     "in_clinvar": "También en ClinVar",
     "protein_change": "Cambio de proteína: {{change}}"
   },
+  "credits": {
+    "title": "Créditos y licencias",
+    "program": "Programa gratuito con licencia PolyForm Noncommercial 1.0.0 (fichero LICENSE). Es posible gracias a los grupos de investigación y las instituciones que publican sus datos, que se citan aquí.",
+    "bases": "Bases de datos",
+    "bases_desc": "Ninguna va dentro del programa: cada una se descarga desde su fuente original solo si la pides, y conserva su licencia y sus condiciones.",
+    "included": "Datos y materiales incluidos en el programa",
+    "included_desc": "Tablas, modelos e imágenes que van dentro del programa, con su fuente.",
+    "libraries": "El programa usa además bibliotecas de código abierto (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo y otras), cada una con su licencia. La lista completa, con la licencia de cada elemento, está en el fichero NOTICE.",
+    "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA y LivingDNA son marcas de sus titulares. Se citan solo para identificar el formato de los ficheros que el programa lee.",
+    "no_endorsement": "Citar una base de datos o una institución no significa que respalde este programa ni que tenga relación con él."
+  },
   "guide": {
     "alphabet": "Abecedario",
     "page_title": "Nociones básicas",
@@ -5086,6 +5097,8 @@
       "role": "Quién es",
       "missing": "ya no está donde estaba",
       "add": "Añadir un fichero",
+      "consent_check": "Esta persona me ha dado su permiso para analizar su ADN, o soy su representante legal.",
+      "consent_first": "Antes, marca la casilla del permiso de esta persona.",
       "same_as_yours": "Es tu mismo fichero",
       "private": "Úsalos solo con su permiso: son sus datos de salud. Se quedan en memoria; si guardas el análisis, se guarda con él dónde están y sus nombres (cifrado solo si le has puesto contraseña)."
     },

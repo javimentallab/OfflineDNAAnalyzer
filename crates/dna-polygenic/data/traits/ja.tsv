@@ -1,0 +1,50 @@
+Coronary artery disease	冠動脈疾患	automatic
+Atrial fibrillation	心房細動	automatic
+Type 2 diabetes	2型糖尿病	automatic
+Ischemic stroke	虚血性脳卒中	automatic
+Venous thromboembolism	静脈血栓塞栓症	automatic
+LDL cholesterol	LDLコレステロール	automatic
+HDL cholesterol	HDLコレステロール	automatic
+Triglycerides	トリグリセリド	automatic
+Systolic blood pressure	収縮期血圧	automatic
+Chronic kidney disease	慢性腎臓病	automatic
+Gout	痛風	automatic
+Body mass index	体格指数(BMI)	automatic
+Height	身長	automatic
+Breast cancer	乳がん	automatic
+Prostate cancer	前立腺がん	automatic
+Colorectal cancer	大腸がん	automatic
+Melanoma	メラノーマ	automatic
+Asthma	ぜんそく	automatic
+Type 1 diabetes	1型糖尿病	official	243377
+Coeliac disease	セリアック病	official	555
+Rheumatoid arthritis	関節リウマチ	official	284130
+Psoriasis	乾癬	automatic
+Multiple sclerosis	多発性硬化症	official	802
+Inflammatory bowel disease	炎症性腸疾患	automatic
+Hypothyroidism	甲状腺機能低下症	automatic
+Alzheimer disease	アルツハイマー病	official	238616
+Parkinson disease	パーキンソン病	automatic
+Glaucoma	緑内障	automatic
+Age-related macular degeneration	加齢黄斑変性	official	279
+Osteoporosis	骨粗鬆症	automatic
+Gallstones	胆石(胆石症)	automatic
+Systemic lupus erythematosus	全身性エリテマトーデス	official	536
+Cognitive ability (fluid intelligence)	認知能力(流動性知能)	automatic
+Years of education	教育年数	automatic
+Neuroticism	神経症傾向	automatic
+Vitamin D (25-hydroxyvitamin D)	ビタミンD(25-ヒドロキシビタミンD)	automatic
+Ferritin	フェリチン	automatic
+Glycated haemoglobin (HbA1c)	グリコヘモグロビン(HbA1c)	automatic
+Uric acid	尿酸	automatic
+Total cholesterol	総コレステロール	automatic
+Lipoprotein(a)	リポタンパク質(a)	automatic
+Total bilirubin	総ビリルビン	automatic
+Alanine aminotransferase (ALT)	アラニンアミノトランスフェラーゼ(ALT)	automatic
+Gamma-glutamyl transferase (GGT)	γ-グルタミルトランスフェラーゼ(GGT)	automatic
+C-reactive protein	C反応性タンパク質	automatic
+Calcium	カルシウム	automatic
+Creatinine	クレアチニン	automatic
+Haemoglobin	ヘモグロビン	automatic
+Platelet count	血小板数	automatic
+White blood cell count	白血球数	automatic

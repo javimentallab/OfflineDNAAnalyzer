@@ -1,0 +1,151 @@
+# Loai dia diem theo tu dau/cuoi, va cach noi trong tieng Viet. suffix|prefix TAB English TAB Vietnamese; {n} = ten.
+suffix	Autonomous Region	khu tự trị {n}
+suffix	Autonomous Prefecture	châu tự trị {n}
+suffix	Autonomous County	huyện tự trị {n}
+suffix	Autonomous Okrug	okrug tự trị {n}
+suffix	Autonomous Oblast	tỉnh tự trị {n}
+suffix	Autonomous Republic	cộng hòa tự trị {n}
+suffix	Republic of	cộng hòa {n}
+suffix	Republic	cộng hòa {n}
+suffix	Regional Unit	đơn vị vùng {n}
+suffix	Municipal District	quận đô thị {n}
+suffix	City Municipality	thành phố {n}
+suffix	city Municipality	thành phố {n}
+suffix	district District	huyện {n}
+suffix	County	huyện {n}
+suffix	county	huyện {n}
+suffix	Region	vùng {n}
+suffix	region	vùng {n}
+suffix	District	huyện {n}
+suffix	district	huyện {n}
+suffix	Province	tỉnh {n}
+suffix	province	tỉnh {n}
+suffix	Municipality	đô thị {n}
+suffix	Muncipality	đô thị {n}
+suffix	municipality	đô thị {n}
+suffix	Regency	huyện {n}
+suffix	Oblast	tỉnh {n}
+suffix	oblast	tỉnh {n}
+suffix	Krai	vùng {n}
+suffix	Raion	huyện {n}
+suffix	Rayon	huyện {n}
+suffix	Department	tỉnh {n}
+suffix	Dpto.	quận {n}
+suffix	Arrondissement	quận {n}
+suffix	Prefecture	tỉnh {n}
+suffix	Governorate	tỉnh {n}
+suffix	Ulus	ulus {n}
+suffix	Village	làng {n}
+suffix	village	làng {n}
+suffix	town	thị trấn {n}
+suffix	Town	thị trấn {n}
+suffix	City	thành phố {n}
+suffix	city	thành phố {n}
+suffix	commune	xã {n}
+suffix	Commune	xã {n}
+suffix	parish	giáo xứ {n}
+suffix	Parish	giáo xứ {n}
+suffix	State	bang {n}
+suffix	Islands	quần đảo {n}
+suffix	Island	đảo {n}
+suffix	island	đảo {n}
+suffix	Rock Shelter	hốc đá {n}
+suffix	Rockshelter	hốc đá {n}
+suffix	rock shelter	hốc đá {n}
+suffix	rockshelter	hốc đá {n}
+suffix	Shell Midden	đống vỏ sò {n}
+suffix	shell midden	đống vỏ sò {n}
+suffix	Midden	đống rác thải {n}
+suffix	Caves	các hang {n}
+suffix	Cave	hang {n}
+suffix	cave	hang {n}
+suffix	Cavern	hang {n}
+suffix	River	sông {n}
+suffix	river	sông {n}
+suffix	Lake	hồ {n}
+suffix	Valley	thung lũng {n}
+suffix	valley	thung lũng {n}
+suffix	Bay	vịnh {n}
+suffix	Hills	đồi {n}
+suffix	Hill	đồi {n}
+suffix	Mountains	dãy núi {n}
+suffix	Mountain	núi {n}
+suffix	mountain	núi {n}
+suffix	Peninsula	bán đảo {n}
+suffix	peninsula	bán đảo {n}
+suffix	Plain	đồng bằng {n}
+suffix	Plateau	cao nguyên {n}
+suffix	Desert	sa mạc {n}
+suffix	Coast	bờ biển {n}
+suffix	coast	bờ biển {n}
+suffix	Basin	lưu vực {n}
+suffix	basin	lưu vực {n}
+suffix	Site	di chỉ {n}
+suffix	site	di chỉ {n}
+suffix	Cemetery	nghĩa địa {n}
+suffix	cemetery	nghĩa địa {n}
+suffix	Necropolis	nghĩa địa cổ {n}
+suffix	necropolis	nghĩa địa cổ {n}
+suffix	Quarry	mỏ đá {n}
+suffix	quarry	mỏ đá {n}
+suffix	Settlement	khu định cư {n}
+suffix	settlement	khu định cư {n}
+suffix	Hillfort	pháo đài đồi {n}
+suffix	hillfort	pháo đài đồi {n}
+suffix	Reservoir	hồ chứa {n}
+suffix	National Park	vườn quốc gia {n}
+suffix	Nature Reserve	khu bảo tồn thiên nhiên {n}
+suffix	Burial Ground	khu mộ {n}
+suffix	Tomb	mộ {n}
+suffix	tomb	mộ {n}
+suffix	Barrow	gò mộ {n}
+suffix	Shell Mound	gò vỏ sò {n}
+suffix	Mounds	các gò mộ {n}
+suffix	Cairns	các cairn {n}
+suffix	Cairn	cairn {n}
+suffix	Cist	mộ hộp đá {n}
+suffix	Mound	gò {n}
+suffix	Kurgan	kurgan {n}
+suffix	kurgan	kurgan {n}
+suffix	Farm	trang trại {n}
+suffix	farm	trang trại {n}
+suffix	Church	nhà thờ {n}
+suffix	Abbey	tu viện {n}
+suffix	Castle	lâu đài {n}
+suffix	Monastery	tu viện {n}
+suffix	Fort	pháo đài {n}
+suffix	Steppe	thảo nguyên {n}
+prefix	Republic of	cộng hòa {n}
+prefix	Isle of	đảo {n}
+prefix	Island of	đảo {n}
+prefix	Province of	tỉnh {n}
+prefix	Region of	vùng {n}
+prefix	Lake	hồ {n}
+prefix	Mount	núi {n}
+prefix	Cape	mũi {n}
+prefix	village of	làng {n}
+prefix	village	làng {n}
+prefix	Village	làng {n}
+prefix	Vale of	thung lũng {n}
+prefix	Valley of	thung lũng {n}
+prefix	Cave of	hang {n}
+prefix	Necropolis of	nghĩa địa cổ {n}
+prefix	Gulf of	vịnh {n}
+prefix	Strait of	eo biển {n}
+prefix	Bay of	vịnh {n}
+prefix	Abbey of	tu viện {n}
+prefix	Palace of	cung điện {n}
+prefix	Church of	nhà thờ {n}
+prefix	cemetery	nghĩa địa {n}
+prefix	Cemetery	nghĩa địa {n}
+prefix	site	di chỉ {n}
+prefix	field	cánh đồng {n}
+prefix	church	nhà thờ {n}
+prefix	Grad	thành phố {n}
+prefix	Općina	đô thị {n}
+prefix	Gmina	gmina {n}
+prefix	Provincia de	tỉnh {n}
+prefix	Ptdo. de	partido {n}
+prefix	Ptdo.	partido {n}
+prefix	Bashkia	đô thị {n}
+prefix	Kreis	huyện {n}

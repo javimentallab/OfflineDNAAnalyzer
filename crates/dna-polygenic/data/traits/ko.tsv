@@ -1,0 +1,50 @@
+Coronary artery disease	관상동맥질환	automatic
+Atrial fibrillation	심방세동	automatic
+Type 2 diabetes	제2형 당뇨병	automatic
+Ischemic stroke	허혈성 뇌졸중	automatic
+Venous thromboembolism	정맥혈전색전증	automatic
+LDL cholesterol	LDL 콜레스테롤	automatic
+HDL cholesterol	HDL 콜레스테롤	automatic
+Triglycerides	중성지방	automatic
+Systolic blood pressure	수축기 혈압	automatic
+Chronic kidney disease	만성 콩팥병	automatic
+Gout	통풍	automatic
+Body mass index	체질량지수	automatic
+Height	키	automatic
+Breast cancer	유방암	automatic
+Prostate cancer	전립선암	automatic
+Colorectal cancer	대장암	automatic
+Melanoma	흑색종	automatic
+Asthma	천식	automatic
+Type 1 diabetes	제1형 당뇨병	official	243377
+Coeliac disease	셀리악병	official	555
+Rheumatoid arthritis	류마티스 관절염	official	284130
+Psoriasis	건선	automatic
+Multiple sclerosis	다발성 경화증	official	802
+Inflammatory bowel disease	염증성 장질환	automatic
+Hypothyroidism	갑상샘기능저하증	automatic
+Alzheimer disease	알츠하이머병	official	238616
+Parkinson disease	파킨슨병	automatic
+Glaucoma	녹내장	automatic
+Age-related macular degeneration	나이관련 황반변성	official	279
+Osteoporosis	골다공증	automatic
+Gallstones	담석증	automatic
+Systemic lupus erythematosus	전신홍반루푸스	official	536
+Cognitive ability (fluid intelligence)	인지 능력(유동 지능)	automatic
+Years of education	교육 연수	automatic
+Neuroticism	신경성	automatic
+Vitamin D (25-hydroxyvitamin D)	비타민 D(25-하이드록시비타민 D)	automatic
+Ferritin	페리틴	automatic
+Glycated haemoglobin (HbA1c)	당화혈색소(HbA1c)	automatic
+Uric acid	요산	automatic
+Total cholesterol	총콜레스테롤	automatic
+Lipoprotein(a)	지단백(a)	automatic
+Total bilirubin	총빌리루빈	automatic
+Alanine aminotransferase (ALT)	알라닌 아미노전달효소(ALT)	automatic
+Gamma-glutamyl transferase (GGT)	감마글루타밀 전이효소(GGT)	automatic
+C-reactive protein	C반응단백질	automatic
+Calcium	칼슘	automatic
+Creatinine	크레아티닌	automatic
+Haemoglobin	헤모글로빈	automatic
+Platelet count	혈소판 수	automatic
+White blood cell count	백혈구 수	automatic

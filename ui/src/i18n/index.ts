@@ -23,10 +23,26 @@ export const LANGUAGES: { code: string; name: string }[] = [
   { code: "ko", name: "한국어" },
   { code: "th", name: "ไทย" },
   { code: "hi", name: "हिन्दी" },
-  { code: "ca", name: "Català" },
-  { code: "gl", name: "Galego" },
-  { code: "eu", name: "Euskara" },
+  { code: "nb", name: "Norsk bokmål" },
+  { code: "sv", name: "Svenska" },
+  { code: "da", name: "Dansk" },
+  { code: "fi", name: "Suomi" },
+  { code: "cs", name: "Čeština" },
+  { code: "hu", name: "Magyar" },
+  { code: "tr", name: "Türkçe" },
+  { code: "vi", name: "Tiếng Việt" },
+  { code: "id", name: "Bahasa Indonesia" },
+  { code: "ar", name: "العربية" },
+  { code: "he", name: "עברית" },
 ];
+
+/// Languages written from right to left.
+const RTL = new Set(["ar", "he"]);
+
+/// The direction of the writing of a language, for `dir` of the page and the Radix components.
+export function direction(lang: string): "rtl" | "ltr" {
+  return RTL.has(lang.split("-")[0]) ? "rtl" : "ltr";
+}
 
 const resources: Record<string, { translation: Record<string, unknown> }> = {};
 for (const [path, data] of Object.entries(files)) {
@@ -42,6 +58,8 @@ export function systemLanguage(): string {
     if (resources[l]) return l;
     const base = l.split("-")[0];
     if (base === "zh" && resources["zh-CN"]) return "zh-CN";
+    // Norwegian without a written standard, or Nynorsk: the program has Bokmål.
+    if ((base === "no" || base === "nn") && resources["nb"]) return "nb";
     if (resources[base]) return base;
   }
   return "en";

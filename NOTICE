@@ -316,9 +316,9 @@ Points worth noting:
   program: d3-geo Copyright 2010-2024 Mike Bostock, with code from GeographicLib,
   Copyright 2008-2012 Charles Karney (MIT); d3-array Copyright 2010-2023 Mike Bostock.
   Both licences ask that the copyright and permission notices go with copies: the full
-  texts are in node_modules/d3-geo/LICENSE and node_modules/d3-array/LICENSE once the
-  interface is built; they must go with the installers when the program is published
-  (NOT DONE YET).
+  texts, with those of every other library built into the program, are in
+  THIRD-PARTY-LICENSES.txt (written by tools/third_party_licenses.py), which the installers
+  carry next to LICENSE and NOTICE.
 - The MPL-2.0 npm packages (lightningcss) and the BlueOak-1.0.0 package (graceful-fs)
   are only used to build the program and are not bundled into it.
 

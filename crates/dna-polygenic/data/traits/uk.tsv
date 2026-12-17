@@ -1,0 +1,50 @@
+Coronary artery disease	Ішемічна хвороба серця	automatic
+Atrial fibrillation	Фібриляція передсердь	automatic
+Type 2 diabetes	Цукровий діабет 2 типу	automatic
+Ischemic stroke	Ішемічний інсульт	automatic
+Venous thromboembolism	Венозна тромбоемболія	automatic
+LDL cholesterol	Холестерин ЛПНЩ	automatic
+HDL cholesterol	Холестерин ЛПВЩ	automatic
+Triglycerides	Тригліцериди	automatic
+Systolic blood pressure	Систолічний артеріальний тиск	automatic
+Chronic kidney disease	Хронічна хвороба нирок	automatic
+Gout	Подагра	automatic
+Body mass index	Індекс маси тіла	automatic
+Height	Зріст	automatic
+Breast cancer	Рак грудної залози	automatic
+Prostate cancer	Рак передміхурової залози	automatic
+Colorectal cancer	Колоректальний рак	automatic
+Melanoma	Меланома	automatic
+Asthma	Астма	automatic
+Type 1 diabetes	Цукровий діабет 1 типу	official	243377
+Coeliac disease	Целіакія	official	555
+Rheumatoid arthritis	Ревматоїдний артрит	official	284130
+Psoriasis	Псоріаз	automatic
+Multiple sclerosis	Розсіяний склероз	official	802
+Inflammatory bowel disease	Запальне захворювання кишечника	automatic
+Hypothyroidism	Гіпотиреоз	automatic
+Alzheimer disease	Хвороба Альцгеймера	official	238616
+Parkinson disease	Хвороба Паркінсона	automatic
+Glaucoma	Глаукома	automatic
+Age-related macular degeneration	Вікова макулярна дегенерація	official	279
+Osteoporosis	Остеопороз	automatic
+Gallstones	Жовчнокам’яна хвороба	automatic
+Systemic lupus erythematosus	Системний червоний вовчак	official	536
+Cognitive ability (fluid intelligence)	Когнітивні здібності (плинний інтелект)	automatic
+Years of education	Роки освіти	automatic
+Neuroticism	Нейротизм	automatic
+Vitamin D (25-hydroxyvitamin D)	Вітамін D (25-гідроксивітамін D)	automatic
+Ferritin	Феритин	automatic
+Glycated haemoglobin (HbA1c)	Глікований гемоглобін (HbA1c)	automatic
+Uric acid	Сечова кислота	automatic
+Total cholesterol	Загальний холестерин	automatic
+Lipoprotein(a)	Ліпопротеїн(a)	automatic
+Total bilirubin	Загальний білірубін	automatic
+Alanine aminotransferase (ALT)	Аланінамінотрансфераза (АЛТ)	automatic
+Gamma-glutamyl transferase (GGT)	Гамма-глутамілтрансфераза (ГГТ)	automatic
+C-reactive protein	С-реактивний білок	automatic
+Calcium	Кальцій	automatic
+Creatinine	Креатинін	automatic
+Haemoglobin	Гемоглобін	automatic
+Platelet count	Кількість тромбоцитів	automatic
+White blood cell count	Кількість лейкоцитів	automatic

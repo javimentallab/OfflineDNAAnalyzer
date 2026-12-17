@@ -19,12 +19,14 @@ import {
   Users,
   WifiOff,
 } from "lucide-react";
-import i18n, { systemLanguage } from "@/i18n";
+import i18n, { available, direction, systemLanguage } from "@/i18n";
+import { watchLtrBlocks } from "@/lib/bidi";
 import { api, isUiError } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { hasUpdate, useApp, type Page } from "@/state";
 import { Badge, Button, Dialog } from "@/components/ui";
 import { NoticeText } from "@/components/Notice";
+import { LanguageSelect } from "@/components/LanguageSelect";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import HomePage from "@/pages/Home";
 import HealthPage from "@/pages/Health";
@@ -34,6 +36,7 @@ import HaplogroupsPage from "@/pages/Haplogroups";
 import BasesPage from "@/pages/Bases";
 import SettingsPage from "@/pages/Settings";
 import GuidePage from "@/pages/Guide";
+import CreditsPage from "@/pages/Credits";
 import PolygenicPage from "@/pages/Polygenic";
 import ExtrasPage from "@/pages/Extras";
 import TraitsPage from "@/pages/Traits";
@@ -73,13 +76,22 @@ export default function App() {
 
   React.useEffect(() => {
     if (!settings) return;
-    const lng = settings.language || systemLanguage();
+    // A language the program no longer has (Catalan, Galician and Basque until 16-dic): the system's.
+    const lng = available.some((l) => l.code === settings.language) ? settings.language : systemLanguage();
     if (i18n.language !== lng) void i18n.changeLanguage(lng);
   }, [settings]);
 
   React.useEffect(() => {
     document.documentElement.lang = i18n.language;
+    document.documentElement.dir = direction(i18n.language);
   });
+
+  // Right-to-left pages: the paragraphs still in English read left to right (see lib/bidi.ts).
+  const rtl = direction(i18n.language) === "rtl";
+  React.useEffect(() => {
+    if (!rtl) return;
+    return watchLtrBlocks(document.body);
+  }, [rtl]);
 
   if (!settings) return null;
   const updates = bases.filter((b) => hasUpdate(b, latest)).length;
@@ -91,7 +103,7 @@ export default function App() {
       className={cn(
         // Compact (9-dic): the whole menu fits a laptop or a maximised window without scrolling,
         // so «Databases» and its notice of new versions stay in sight.
-        "flex w-full items-center gap-3 rounded-md px-3 py-1 text-left text-sm transition-colors",
+        "flex w-full items-center gap-3 rounded-md px-3 py-1 text-start text-sm transition-colors",
         page === p ? "bg-sidebar-accent font-medium" : "hover:bg-sidebar-accent/60",
       )}
     >
@@ -157,6 +169,7 @@ export default function App() {
         {page === "bases" && <BasesPage />}
         {page === "settings" && <SettingsPage />}
         {page === "guide" && <GuidePage />}
+        {page === "credits" && <CreditsPage />}
         {page === "polygenic" && <PolygenicPage />}
         {page === "extras" && <ExtrasPage />}
         {page === "archaic" && <ArchaicPage />}
@@ -175,6 +188,8 @@ export default function App() {
         footer={
           <div className="flex flex-col items-end gap-2">
             {noticeError && <p className="text-sm text-destructive">{noticeError}</p>}
+            <div className="flex w-full flex-wrap items-center justify-between gap-2">
+            <LanguageSelect icon />
             <Button
               onClick={async () => {
                 setNoticeError(null);
@@ -188,6 +203,7 @@ export default function App() {
             >
               {t("notice.accept")}
             </Button>
+            </div>
           </div>
         }
       >

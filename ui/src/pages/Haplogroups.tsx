@@ -438,7 +438,7 @@ function Reasons({ reasons }: { reasons: string[] }) {
   const { t } = useTranslation();
   if (reasons.length === 0) return null;
   return (
-    <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+    <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
       {reasons.map((r) => (
         <li key={r}>{t(`haplo.reason.${r}`)}</li>
       ))}
@@ -466,31 +466,31 @@ function MarkerTable({ markers, kind, lifted }: { markers: HaploMarker[]; kind: 
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-xs">
-        <thead className="text-left text-muted-foreground">
+        <thead className="text-start text-muted-foreground">
           <tr>
-            <th className="py-1 pr-3 font-normal">{t("haplo.col_marker")}</th>
-            <th className="py-1 pr-3 font-normal">{kind === "mt" ? t("haplo.col_pos_mt") : t("haplo.col_pos_y")}</th>
-            <th className="py-1 pr-3 font-normal">{t("haplo.col_change")}</th>
-            <th className="py-1 pr-3 font-normal">{t("haplo.col_yours")}</th>
+            <th className="py-1 pe-3 font-normal">{t("haplo.col_marker")}</th>
+            <th className="py-1 pe-3 font-normal">{kind === "mt" ? t("haplo.col_pos_mt") : t("haplo.col_pos_y")}</th>
+            <th className="py-1 pe-3 font-normal">{t("haplo.col_change")}</th>
+            <th className="py-1 pe-3 font-normal">{t("haplo.col_yours")}</th>
             <th className="py-1 font-normal">{t("haplo.col_state")}</th>
           </tr>
         </thead>
         <tbody>
           {shown.map((m) => (
             <tr key={`${m.pos}-${m.name}-${m.derived}`} className="border-t">
-              <td className="py-1 pr-3 font-mono">
+              <td className="py-1 pe-3 font-mono">
                 {m.name}
-                {m.synonyms.length > 0 && <span className="ml-1 font-sans text-muted-foreground">({m.synonyms.slice(0, 3).join(", ")})</span>}
+                {m.synonyms.length > 0 && <span className="ms-1 font-sans text-muted-foreground">({m.synonyms.slice(0, 3).join(", ")})</span>}
               </td>
-              <td className="py-1 pr-3 font-mono">
+              <td className="py-1 pe-3 font-mono">
                 {formatNumber(m.pos, lng)}
-                {lifted && m.file_pos != null && <span className="ml-1 font-sans text-muted-foreground">({t("haplo.in_file", { pos: formatNumber(m.file_pos, lng) })})</span>}
-                {m.rsid != null && <span className="ml-1 font-sans text-muted-foreground">rs{m.rsid}</span>}
+                {lifted && m.file_pos != null && <span className="ms-1 font-sans text-muted-foreground">({t("haplo.in_file", { pos: formatNumber(m.file_pos, lng) })})</span>}
+                {m.rsid != null && <span className="ms-1 font-sans text-muted-foreground">rs{m.rsid}</span>}
               </td>
-              <td className="py-1 pr-3 font-mono">
+              <td className="py-1 pe-3 font-mono">
                 {m.ancestral}→{m.derived}
               </td>
-              <td className="py-1 pr-3 font-mono">{m.yours ?? "—"}</td>
+              <td className="py-1 pe-3 font-mono">{m.yours ?? "—"}</td>
               <td className={`py-1 ${colour(m)}`}>{stateLabel(m, t)}</td>
             </tr>
           ))}
@@ -611,22 +611,22 @@ function ResultCardFor({ tree, kind, report }: { tree: HaploTree; kind: "mt" | "
             <div className="overflow-x-auto">
               <p className="text-xs font-medium">{t("haplo.next_title")}</p>
               <table className="w-full text-xs">
-                <thead className="text-left text-muted-foreground">
+                <thead className="text-start text-muted-foreground">
                   <tr>
-                    <th className="py-1 pr-3 font-normal">{t("haplo.col_branch")}</th>
-                    <th className="py-1 pr-3 font-normal">{t("haplo.col_markers")}</th>
-                    <th className="py-1 pr-3 font-normal">{t("haplo.col_read")}</th>
-                    <th className="py-1 pr-3 font-normal">{t("haplo.col_for")}</th>
+                    <th className="py-1 pe-3 font-normal">{t("haplo.col_branch")}</th>
+                    <th className="py-1 pe-3 font-normal">{t("haplo.col_markers")}</th>
+                    <th className="py-1 pe-3 font-normal">{t("haplo.col_read")}</th>
+                    <th className="py-1 pe-3 font-normal">{t("haplo.col_for")}</th>
                     <th className="py-1 font-normal">{t("haplo.col_against")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {tree.next.map((n) => (
                     <tr key={n.name} className="border-t">
-                      <td className="py-1 pr-3 font-mono">{n.name}</td>
-                      <td className="py-1 pr-3">{n.markers_total}</td>
-                      <td className="py-1 pr-3">{n.markers_read}</td>
-                      <td className="py-1 pr-3 text-good">{n.derived}</td>
+                      <td className="py-1 pe-3 font-mono">{n.name}</td>
+                      <td className="py-1 pe-3">{n.markers_total}</td>
+                      <td className="py-1 pe-3">{n.markers_read}</td>
+                      <td className="py-1 pe-3 text-good">{n.derived}</td>
                       <td className="py-1 text-poor">{n.ancestral}</td>
                     </tr>
                   ))}
@@ -796,26 +796,26 @@ function HaploPrint({ r }: { r: HaploReport }) {
                   t(`reliability.${rel}`),
                   list.length,
                   <table className="w-full text-xs">
-                    <thead className="text-left">
+                    <thead className="text-start">
                       <tr>
-                        <th className="pr-2">{t("haplo.col_marker")}</th>
-                        <th className="pr-2">{t("haplo.col_pos_y")}</th>
-                        <th className="pr-2">{t("haplo.col_change")}</th>
-                        <th className="pr-2">{t("haplo.col_yours")}</th>
-                        <th className="pr-2">{t("haplo.col_branch")}</th>
+                        <th className="pe-2">{t("haplo.col_marker")}</th>
+                        <th className="pe-2">{t("haplo.col_pos_y")}</th>
+                        <th className="pe-2">{t("haplo.col_change")}</th>
+                        <th className="pe-2">{t("haplo.col_yours")}</th>
+                        <th className="pe-2">{t("haplo.col_branch")}</th>
                         <th>{t("haplo.col_fit")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {list.map((m) => (
                         <tr key={`${m.marker.pos}-${m.marker.name}-${m.marker.derived}`} className="border-t">
-                          <td className="pr-2 font-mono">{m.marker.name}</td>
-                          <td className="pr-2 font-mono">{formatNumber(m.marker.pos, lng)}</td>
-                          <td className="pr-2 font-mono">
+                          <td className="pe-2 font-mono">{m.marker.name}</td>
+                          <td className="pe-2 font-mono">{formatNumber(m.marker.pos, lng)}</td>
+                          <td className="pe-2 font-mono">
                             {m.marker.ancestral}→{m.marker.derived}
                           </td>
-                          <td className="pr-2 font-mono">{m.marker.yours ?? "—"}</td>
-                          <td className="pr-2 font-mono">{m.branch || "—"}</td>
+                          <td className="pe-2 font-mono">{m.marker.yours ?? "—"}</td>
+                          <td className="pe-2 font-mono">{m.branch || "—"}</td>
                           <td>{t(`haplo.fit_tag.${m.fit}`)}</td>
                         </tr>
                       ))}

@@ -321,6 +321,30 @@ fn gene_outcome(g: &Genome, sites: &RsidSites, gene: &str, subgroup: &str, call:
 pub(crate) fn translations(lang: &str) -> HashMap<String, &'static str> {
     let t = match lang {
         "es" => include_str!("../data/fda/es.tsv"),
+        "pt" => include_str!("../data/fda/pt.tsv"),
+        "fr" => include_str!("../data/fda/fr.tsv"),
+        "de" => include_str!("../data/fda/de.tsv"),
+        "it" => include_str!("../data/fda/it.tsv"),
+        "nl" => include_str!("../data/fda/nl.tsv"),
+        "pl" => include_str!("../data/fda/pl.tsv"),
+        "ru" => include_str!("../data/fda/ru.tsv"),
+        "uk" => include_str!("../data/fda/uk.tsv"),
+        "ja" => include_str!("../data/fda/ja.tsv"),
+        "ko" => include_str!("../data/fda/ko.tsv"),
+        "th" => include_str!("../data/fda/th.tsv"),
+        "hi" => include_str!("../data/fda/hi.tsv"),
+        "nb" => include_str!("../data/fda/nb.tsv"),
+        "sv" => include_str!("../data/fda/sv.tsv"),
+        "da" => include_str!("../data/fda/da.tsv"),
+        "fi" => include_str!("../data/fda/fi.tsv"),
+        "cs" => include_str!("../data/fda/cs.tsv"),
+        "hu" => include_str!("../data/fda/hu.tsv"),
+        "tr" => include_str!("../data/fda/tr.tsv"),
+        "vi" => include_str!("../data/fda/vi.tsv"),
+        "id" => include_str!("../data/fda/id.tsv"),
+        "ar" => include_str!("../data/fda/ar.tsv"),
+        "he" => include_str!("../data/fda/he.tsv"),
+        "zh" | "zh-CN" => include_str!("../data/fda/zh-CN.tsv"),
         _ => "",
     };
     t.lines().filter_map(|l| l.split_once('\t')).map(|(en, tr)| (en.to_string(), tr)).collect()
@@ -558,6 +582,18 @@ mod tests {
         assert_eq!(tr_text(&m, "Something new. Use with caution."), "Something new. Usar con precaución.");
         assert_eq!(tr(&m, "Warfarin"), "Warfarina");
         assert!(translations("en").is_empty());
+    }
+
+    /// Every language translates the same texts as the Spanish table.
+    #[test]
+    fn every_language_has_the_spanish_keys() {
+        let es: BTreeSet<String> = translations("es").into_keys().collect();
+        for &lang in dna_core::LANGUAGES.iter().filter(|l| **l != "en") {
+            let m = translations(lang);
+            assert!(m.values().all(|v| !v.trim().is_empty()), "{lang}");
+            assert_eq!(m.into_keys().collect::<BTreeSet<_>>(), es, "{lang}");
+        }
+        assert_eq!(translations("zh").len(), es.len());
     }
 
     /// Every text of the real page has its translation:

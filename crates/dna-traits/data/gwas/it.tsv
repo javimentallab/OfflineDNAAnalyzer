@@ -1,0 +1,45 @@
+# Nomi in italiano dei gruppi di tratti del GWAS Catalog (gwas_traits.tsv). Il catalogo li fornisce solo in inglese:
+# traduzione automatica realizzata per il programma (17-nov-2026), contrassegnata come tale nell'interfaccia.
+hair_color	Colore dei capelli
+skin_pigmentation	Pigmentazione della pelle
+eye_color	Colore degli occhi
+tanning	Abbronzatura
+sunburn	Scottature solari
+sun_sensitivity	Sensibilità della pelle al sole
+freckles	Lentiggini
+facial_pigmentation	Macchie di pigmento sul viso
+nevus_count	Numero di nei
+balding	Calvizie
+hair_shape	Forma dei capelli (lisci o ricci)
+facial_hair	Densità della barba
+earlobe	Lobo dell'orecchio attaccato
+lobe_size	Dimensione del lobo dell'orecchio
+ear_protrusion	Orecchie a sventola
+ear_shape	Forma dell'orecchio
+nose_shape	Forma del naso
+chin_shape	Forma del mento
+lip_shape	Forma delle labbra
+wrinkles	Rughe sul viso
+handedness	Essere mancini o destrimani
+grip_strength	Forza di presa della mano
+endurance	Resistenza fisica
+voice_drop	Età del cambio di voce
+coffee	Consumo di caffè
+caffeine_level	Caffeina nel sangue
+tea	Consumo di tè
+alcohol	Consumo di alcol
+bitter_drinks	Consumo di bevande amare (caffè, tè, birra…)
+sweet_drinks	Consumo di bevande dolci (succhi, bibite…)
+flushing	Arrossamento del viso
+sweet_liking	Gusto per il dolce
+bitter_taste	Percezione del sapore amaro
+sweet_taste	Percezione del sapore dolce
+taste	Percezione del gusto
+smell	Olfatto
+motion_sickness	Mal d'auto e mal di mare
+chronotype	Cronotipo (mattiniero o nottambulo)
+sleep_duration	Ore di sonno
+sleep_latency	Tempo per addormentarsi
+daytime_sleepiness	Sonnolenza durante il giorno
+short_sleep	Sonno breve
+snoring	Russare

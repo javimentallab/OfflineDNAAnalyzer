@@ -1,0 +1,89 @@
+# OfflineDNAAnalyzer
+
+[English](README.md) · [Español](README.es.md) · **Nederlands**
+
+OfflineDNAAnalyzer leest het ruwe DNA-bestand dat je downloadt van een consumenten-DNA-test (23andMe, AncestryDNA, MyHeritage en andere) en interpreteert het op je eigen computer. Je bestand wordt nergens geüpload: het programma maakt alleen verbinding met internet om de openbare wetenschappelijke databases te downloaden die je kiest, van hun oorspronkelijke bronnen, en om te controleren of er nieuwere versies van zijn.
+
+Het is een desktopprogramma voor Windows, geschreven in Rust met [Tauri](https://tauri.app/). Een Linux-versie is gepland.
+
+> [!IMPORTANT]
+> **OfflineDNAAnalyzer is geen medisch hulpmiddel en de resultaten zijn geen diagnose.** DNA-chips voor consumenten maken fouten, vooral bij zeldzame varianten. Alles wat belangrijk kan zijn voor je gezondheid moet je laten bevestigen met een klinische test en bespreken met een arts of een klinisch geneticus voordat je er iets mee doet. Het programma wordt geleverd zoals het is, zonder enige garantie, en de makers aanvaarden geen aansprakelijkheid voor beslissingen die op basis van de resultaten worden genomen.
+
+## Wat het analyseert
+
+Het programma heeft tien analyses.
+
+| Analyse | Status | Wat het toont | Belangrijkste bronnen |
+|---|---|---|---|
+| Gezondheid | Beschikbaar | Varianten die met ziekte te maken hebben, gesorteerd naar hoe betrouwbaar elk resultaat is (Betrouwbaar, Enige twijfel, Onbetrouwbaar), en bekende markers zoals APOE, factor V Leiden, HFE, alfa-1-antitrypsine, lactase en de ABO-bloedgroep, en varianten die van neanderthalers zijn geërfd met een onderzocht effect op de gezondheid (ernstige COVID-19, diabetes type 2, pijn…). Een rapport kan worden afgedrukt of als pdf opgeslagen om mee te nemen naar een arts. | ClinVar, ClinGen, Orphanet, AlphaMissense, CADD, gnomAD, 1000 Genomes, genenlijst ACMG SF v3.3 |
+| Geneesmiddelen | Beschikbaar | Hoe je varianten de respons op geneesmiddelen kunnen veranderen (werkzaamheid, dosis en bijwerkingen), zoals beschreven in klinische farmacogenetische richtlijnen. | CPIC, DPWG, ClinPGx, ClinVar |
+| Polygeen risico | Beschikbaar | Hoe je varianten optellen voor 32 veelvoorkomende ziekten en eigenschappen, vergeleken met de 2.504 mensen van 1000 Genomes. | PGS Catalog, 1000 Genomes |
+| Eigenschappen | Beschikbaar | Oog-, haar- en huidskleur met de HIrisPlex-S-modellen, en eigenschappen die van een paar genen afhangen (cafeïne, alcohol, bittere smaak, oorsmeer en andere), elk met de sterkte van het bewijs. | HIrisPlex-S, GWAS Catalog |
+| Neanderthaler en Denisovamens | Beschikbaar | Ongeveer hoeveel van je DNA van neanderthalers en Denisovamensen komt, de archaïsche stukken die je draagt en onderzochte archaïsche varianten met hun effect (die over gezondheid staan bij Gezondheid). | Sprime-resultaten, genomen van Vindija en Denisova |
+| Extra's | Beschikbaar | Bloedverwantschap (stukken homozygotie), geslachtschromosomen, verwantschap met het bestand van een familielid, wat imputatie toevoegt, en wat er voor jou is veranderd in een nieuwe ClinVar-release. | De databases van de andere analyses, genetische kaart van HapMap |
+| Afkomst | Beschikbaar | Welk deel van je genoom lijkt op elke groep hedendaagse volkeren van de wereld, en de volkeren die het meest op jou lijken, op een globe. | 1000 Genomes, HGDP, SGDP |
+| Oude populaties | Beschikbaar | Je aandelen van westelijke jager-verzamelaars, Anatolische boeren en steppeherders, en de oude groepen en mensen wier DNA het meest op het jouwe lijkt, met hun datering en plaats op een globe. Lijken is niet afstammen. | Allen Ancient DNA Resource (AADR) |
+| Jouw eigenschappen in de geschiedenis | Beschikbaar | Voor goed onderzochte varianten met een zichtbaar effect (ogen, huid, lactase, voeding, immuniteit): wat je draagt, wanneer en met welke mensen elk allel volgens de artikelen elke regio van de wereld bereikte, en hoe vaak het in elke periode in oude genomen voorkwam. | AADR, 1000 Genomes, gepubliceerde studies |
+| Haplogroepen | Beschikbaar | Moederlijke (mitochondriale) en vaderlijke (Y-chromosoom) lijnen, wanneer het bestand die markers heeft, met op een globe waar elke hoofdtak ontstond. | PhyloTree, YFull YTree, YBrowse |
+
+Elke analyse behalve Haplogroepen kan ook met **imputatie** draaien, die de posities afleidt die je chip niet leest uit de referentiegenomen van 1000 Genomes. Het is optioneel en langzamer, en alles wat is afgeleid wordt als zodanig gemarkeerd en als onbetrouwbaar geteld.
+
+## Je bestand
+
+Het programma opent de ruwe gegevensbestanden van 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA en LivingDNA, VCF-bestanden en eenvoudige tabellen met vier of vijf kolommen: gewoon, gecomprimeerd met gzip (`.gz`) of in een `.zip`, zoals je ze hebt gedownload. Het herkent het referentiegenoom van het bestand (GRCh36, GRCh37 of GRCh38) en verplaatst met de omzettingstabellen van UCSC posities naar GRCh37 waar een analyse dat nodig heeft.
+
+## Privacy en de internetverbinding
+
+- Je DNA-bestand wordt op je computer gelezen en nergens naartoe gestuurd.
+- Het programma maakt alleen verbinding met internet om de databases te downloaden die je kiest en om te controleren of ze nieuwe versies hebben. Het venster van het programma zelf heeft geen netwerktoegang.
+- Als je wilt, bewaart het programma het geopende bestand en de resultaten tussen sessies, zodat je het niet opnieuw hoeft te analyseren. Ze worden onversleuteld opgeslagen in de instellingenmap van het programma. Een ander bestand openen, dit bestand sluiten of de optie uitzetten verwijdert ze.
+
+## Databases
+
+Er wordt geen enkele database met het programma meegeleverd. Op de pagina **Databases** staan bij elke analyse de openbare databases die ze gebruikt; je downloadt elke database, van zijn oorspronkelijke bron, alleen wanneer je die analyse wilt, en het programma verwerkt hem op je computer. Elke database kan in een eigen map, op elke schijf, worden bewaard.
+
+De groottes verschillen sterk. De databases die de meeste analyses nodig hebben zijn klein, van een paar megabyte tot een paar honderd. Polygeen risico en imputatie hebben de referentiegenomen van 1000 Genomes nodig, ongeveer 15 GB om te downloaden en 3 GB na verwerking. De grootste optionele databases (CADD, gnomAD en de archaïsche genomen) zijn elk 50 tot 85 GB om te downloaden, en veel kleiner na verwerking.
+
+Sommige databases staan alleen niet-commercieel gebruik toe (CADD) of verbieden het verkopen van hun gegevens (ClinPGx, ook voor de DPWG-richtlijnen die het publiceert). Het programma zegt dat vóór elke download. De licentie van elke database staat in [NOTICE](NOTICE).
+
+## Talen
+
+De interface is beschikbaar in het Engels, Spaans en Nederlands. Er komen meer talen.
+
+## Zelf bouwen
+
+Er zijn nog geen kant-en-klare installatieprogramma's. Om het programma op Windows te bouwen heb je nodig:
+
+- Windows 11 (het enige systeem waarop het tot nu toe is getest), dat de Microsoft Edge WebView2-runtime bevat;
+- de Microsoft C++ Build Tools (de werkbelasting “Desktopontwikkeling met C++”);
+- [Rust](https://rustup.rs/) via rustup: de repository legt de versie (1.99.0) vast in `rust-toolchain.toml`, en rustup installeert die bij het eerste gebruik;
+- [Node.js](https://nodejs.org/) 22.12 of nieuwer.
+
+Voer dan, vanuit de hoofdmap van de repository, in PowerShell uit:
+
+```powershell
+npm --prefix ui ci
+npm --prefix ui run build
+cargo test --workspace
+npm --prefix ui run check-i18n
+```
+
+Om het programma in ontwikkelmodus te draaien, ook vanuit de hoofdmap van de repository:
+
+```powershell
+ui\node_modules\.bin\tauri.cmd dev
+```
+
+Om het installatieprogramma te bouwen (`src-tauri/tauri.conf.json` somt de doelen op):
+
+```powershell
+ui\node_modules\.bin\tauri.cmd build
+```
+
+## Meewerken en beveiliging
+
+Fouten, ideeën en wijzigingen: zie [CONTRIBUTING.md](CONTRIBUTING.md). Voeg nooit je DNA-bestand of je resultaten toe aan een issue: issues zijn openbaar. Beveiligingsproblemen gaan privé via [SECURITY.md](SECURITY.md).
+
+## Licentie
+
+OfflineDNAAnalyzer is broncode die beschikbaar is onder de [PolyForm Noncommercial License 1.0.0](LICENSE): je mag het voor elk niet-commercieel doel gebruiken, wijzigen en delen. De licenties van de bibliotheken, gegevens en databases die het gebruikt staan in [NOTICE](NOTICE), en de licentieteksten van de bibliotheken die in het programma zijn ingebouwd staan in [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt), dat de installatieprogramma's bevatten.

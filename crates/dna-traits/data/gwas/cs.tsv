@@ -1,0 +1,45 @@
+# České názvy skupin znaků z GWAS Catalogu (gwas_traits.tsv). Katalog je uvádí jen anglicky:
+# automatický překlad vytvořený pro program (17. 11. 2026), v rozhraní takto označený.
+hair_color	Barva vlasů
+skin_pigmentation	Pigmentace kůže
+eye_color	Barva očí
+tanning	Opalování
+sunburn	Spálení od slunce
+sun_sensitivity	Citlivost kůže na slunce
+freckles	Pihy
+facial_pigmentation	Pigmentové skvrny na obličeji
+nevus_count	Počet pigmentových znamének
+balding	Plešatost
+hair_shape	Tvar vlasů (rovné nebo kudrnaté)
+facial_hair	Hustota vousů
+earlobe	Přirostlý ušní lalůček
+lobe_size	Velikost ušního lalůčku
+ear_protrusion	Odstávající uši
+ear_shape	Tvar ucha
+nose_shape	Tvar nosu
+chin_shape	Tvar brady
+lip_shape	Tvar rtů
+wrinkles	Vrásky na obličeji
+handedness	Levorukost nebo praworukost
+grip_strength	Síla stisku ruky
+endurance	Fyzická vytrvalost
+voice_drop	Věk mutace hlasu
+coffee	Konzumace kávy
+caffeine_level	Kofein v krvi
+tea	Konzumace čaje
+alcohol	Konzumace alkoholu
+bitter_drinks	Konzumace hořkých nápojů (káva, čaj, pivo…)
+sweet_drinks	Konzumace sladkých nápojů (džusy, limonády…)
+flushing	Zarudnutí obličeje
+sweet_liking	Chuť na sladké
+bitter_taste	Vnímání hořké chuti
+sweet_taste	Vnímání sladké chuti
+taste	Vnímání chuti
+smell	Čich
+motion_sickness	Nevolnost při cestování
+chronotype	Chronotyp (ranní ptáče nebo noční sova)
+sleep_duration	Délka spánku
+sleep_latency	Doba usínání
+daytime_sleepiness	Denní ospalost
+short_sleep	Krátký spánek
+snoring	Chrápání

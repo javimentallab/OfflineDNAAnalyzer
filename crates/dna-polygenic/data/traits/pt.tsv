@@ -1,0 +1,50 @@
+Coronary artery disease	Doença arterial coronariana	automatic
+Atrial fibrillation	Fibrilação atrial	automatic
+Type 2 diabetes	Diabetes mellitus tipo 2	automatic
+Ischemic stroke	AVC isquêmico	automatic
+Venous thromboembolism	Tromboembolismo venoso	automatic
+LDL cholesterol	Colesterol LDL	automatic
+HDL cholesterol	Colesterol HDL	automatic
+Triglycerides	Triglicerídeos	automatic
+Systolic blood pressure	Pressão arterial sistólica	automatic
+Chronic kidney disease	Doença renal crônica	automatic
+Gout	Gota	automatic
+Body mass index	Índice de massa corporal	automatic
+Height	Altura	automatic
+Breast cancer	Câncer de mama	automatic
+Prostate cancer	Câncer de próstata	automatic
+Colorectal cancer	Câncer colorretal	automatic
+Melanoma	Melanoma	automatic
+Asthma	Asma	automatic
+Type 1 diabetes	Diabetes mellitus tipo 1	official	243377
+Coeliac disease	Doença celíaca	official	555
+Rheumatoid arthritis	Artrite reumatoide	official	284130
+Psoriasis	Psoríase	automatic
+Multiple sclerosis	Esclerose múltipla	official	802
+Inflammatory bowel disease	Doença inflamatória intestinal	automatic
+Hypothyroidism	Hipotireoidismo	automatic
+Alzheimer disease	Doença de Alzheimer	official	238616
+Parkinson disease	Doença de Parkinson	automatic
+Glaucoma	Glaucoma	automatic
+Age-related macular degeneration	Degeneração macular relacionada à idade	official	279
+Osteoporosis	Osteoporose	automatic
+Gallstones	Cálculos biliares (colelitíase)	automatic
+Systemic lupus erythematosus	Lúpus eritematoso sistêmico	official	536
+Cognitive ability (fluid intelligence)	Capacidade cognitiva (inteligência fluida)	automatic
+Years of education	Anos de estudo	automatic
+Neuroticism	Neuroticismo	automatic
+Vitamin D (25-hydroxyvitamin D)	Vitamina D (25-hidroxivitamina D)	automatic
+Ferritin	Ferritina	automatic
+Glycated haemoglobin (HbA1c)	Hemoglobina glicada (HbA1c)	automatic
+Uric acid	Ácido úrico	automatic
+Total cholesterol	Colesterol total	automatic
+Lipoprotein(a)	Lipoproteína(a)	automatic
+Total bilirubin	Bilirrubina total	automatic
+Alanine aminotransferase (ALT)	Alanina aminotransferase (ALT ou TGP)	automatic
+Gamma-glutamyl transferase (GGT)	Gama-glutamil transferase (GGT)	automatic
+C-reactive protein	Proteína C reativa	automatic
+Calcium	Cálcio	automatic
+Creatinine	Creatinina	automatic
+Haemoglobin	Hemoglobina	automatic
+Platelet count	Plaquetas	automatic
+White blood cell count	Leucócitos	automatic

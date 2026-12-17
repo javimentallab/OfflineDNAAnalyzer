@@ -1,0 +1,466 @@
+# Proper names with an established Hebrew name (exonyms), as the AADR writes them. Same keys as aadr_places/es/names.tsv; a name not listed stays in Latin letters.
+England	אנגליה
+Scotland	סקוטלנד
+Wales	ויילס
+Northern Ireland	צפון אירלנד
+Orkney	איי אורקני
+Cornwall	קורנוול
+London	לונדון
+Greater London	לונדון רבתי
+North Yorkshire	צפון יורקשייר
+South Yorkshire	דרום יורקשייר
+West Yorkshire	מערב יורקשייר
+East Yorkshire	מזרח יורקשייר
+East Sussex	מזרח סאסקס
+West Sussex	מערב סאסקס
+West Midlands	ווסט מידלנדס
+East Midlands	איסט מידלנדס
+Outer Hebrides	איי הברידים החיצוניים
+Inner Hebrides	איי הברידים הפנימיים
+Hebrides	איי הברידים
+Edinburgh	אדינבורו
+Channel Islands	איי התעלה
+Dublin	דבלין
+Cornwall and Devon	קורנוול ודבון
+Zealand	זילנד
+Sjælland	זילנד
+Jutland	יוטלנד
+Funen	פיון
+North Jutland	צפון יוטלנד
+Central Jutland	מרכז יוטלנד
+South Jutland	דרום יוטלנד
+Copenhagen	קופנהגן
+Skåne	סקונה
+Scania	סקונה
+Gothenburg	גטבורג
+Lapland	לפלנד
+Westfjords	פיורדי המערב
+Bavaria	בוואריה
+Bayern	בוואריה
+Upper Bavaria	בוואריה העילית
+Oberbayern	בוואריה העילית
+Lower Bavaria	בוואריה התחתית
+Niederbayern	בוואריה התחתית
+Upper Palatinate	פפאלץ העילית
+Oberpfalz	פפאלץ העילית
+Swabia	שוואביה
+Schwaben	שוואביה
+Franconia	פרנקוניה
+Saxony	סקסוניה
+Sachsen	סקסוניה
+Saxony-Anhalt	סקסוניה-אנהלט
+Sachsen-Anhalt	סקסוניה-אנהלט
+Lower Saxony	סקסוניה התחתית
+Niedersachsen	סקסוניה התחתית
+Thuringia	תורינגיה
+Thüringen	תורינגיה
+Brandenburg	ברנדנבורג
+North Rhine-Westphalia	צפון הריין-וסטפאליה
+Nordrhein-Westfalen	צפון הריין-וסטפאליה
+Rhineland-Palatinate	ריינלנד-פפאלץ
+Rheinland-Pfalz	ריינלנד-פפאלץ
+Mecklenburg-Western Pomerania	מקלנבורג-פומרניה המערבית
+Mecklenburg-Vorpommern	מקלנבורג-פומרניה המערבית
+Hesse	הסה
+Hessen	הסה
+Saarland	סארלנד
+Berlin	ברלין
+Hamburg	המבורג
+Munich	מינכן
+Cologne	קלן
+Lower Austria	אוסטריה התחתית
+Niederösterreich	אוסטריה התחתית
+Upper Austria	אוסטריה העילית
+Oberösterreich	אוסטריה העילית
+Styria	שטיריה
+Carinthia	קרינתיה
+Tyrol	טירול
+Vienna	וינה
+Salzburg	זלצבורג
+Bern	ברן
+Geneva	ז'נבה
+Zurich	ציריך
+Basel	באזל
+Lucerne	לוצרן
+Grisons	גראובינדן
+Luzern	לוצרן
+Aargau	ארגאו
+Basel-Landschaft	באזל-לנדשפט
+St  Gallen	סנקט גאלן
+Sankt Gallen	סנקט גאלן
+West Flanders	פלנדריה המערבית
+East Flanders	פלנדריה המזרחית
+Wallonia	ולוניה
+Wallonne Gewest	ולוניה
+Vlaams Gewest	פלנדריה
+Flanders	פלנדריה
+Flemish	פלנדריה
+Antwerp	אנטוורפן
+Brussels	בריסל
+Ghent	חנט
+Bruges	ברוז'
+Liège	ליאז'
+Luik	ליאז'
+Namen	נאמיר
+Limburg	לימבורג
+Noord-Holland	צפון הולנד
+North Holland	צפון הולנד
+Zuid-Holland	דרום הולנד
+South Holland	דרום הולנד
+Gelderland	חלדרלנד
+Friesland	פריסלנד
+Zeeland	זילנד
+North Brabant	צפון ברבנט
+Noord-Brabant	צפון ברבנט
+The Hague	האג
+Île-de-France	איל-דה-פראנס
+Occitanie	אוקסיטניה
+Nouvelle-Aquitaine	אקיטן החדשה
+Bretagne	בריטני
+Brittany	בריטני
+Normandie	נורמנדי
+Normandy	נורמנדי
+Provence-Alpes-Côte d'Azur	פרובנס-אלפים-קוט ד'אזור
+Provence-Alpes-Cote d'Azur	פרובנס-אלפים-קוט ד'אזור
+Provence	פרובנס
+Bourgogne-Franche-Comté	בורגונדי-פרנש-קונטה
+Burgundy	בורגונדי
+Pays de la Loire	פאי דה לה לואר
+Auvergne-Rhône-Alpes	אוורן-רון-אלפ
+Centre-Val de Loire	סנטר-ואל דה לואר
+Corsica	קורסיקה
+Corse	קורסיקה
+Rhone-Alpes	רון-אלפ
+Rhône-Alpes	רון-אלפ
+Bas-Rhin	באס-ריין
+Haut-Rhin	או-ריין
+Moselle	מוזל
+Bouches-du-Rhône	בוש-דו-רון
+Alpes-Maritimes	אלפ-מריטים
+Alpes-de-Haute-Provence	אלפ-דה-או-פרובנס
+Pas-de-Calais	פא-דה-קאלה
+Paris	פריז
+Marseille	מרסיי
+Strasbourg	שטרסבורג
+Nice	ניס
+Alsace	אלזס
+Lyon	ליון
+Lombardy	לומברדיה
+Piedmont	פיימונטה
+Veneto	ונטו
+Abruzzo	אברוצו
+Friuli-Venezia Giulia	פריולי-ונציה ג'וליה
+Sardinia	סרדיניה
+Sardegna	סרדיניה
+South Sardinia	דרום סרדיניה
+SouthSardinia	דרום סרדיניה
+Sicily	סיציליה
+Tuscany	טוסקנה
+Trentino-Alto Adige	טרנטינו-אלטו אדיג'ה
+South Tyrol	דרום טירול
+Aosta Valley	עמק אאוסטה
+Apulia	אפוליה
+Puglia	אפוליה
+Marche	מרקה
+Lazio	לאציו
+Rome	רומא
+Naples	נאפולי
+Napoli	נאפולי
+Florence	פירנצה
+Venice	ונציה
+Milan	מילאנו
+Turin	טורינו
+Genoa	גנואה
+Padua	פדובה
+Syracuse	סירקוזה
+Mantua	מנטובה
+Pompeii	פומפיי
+Messina	מסינה
+Metropolitan City of Rome	רומא רבתי
+Andalusia	אנדלוסיה
+Catalonia	קטלוניה
+Aragon	אראגון
+Navarre	נבארה
+Castile and León	קסטיליה ולאון
+Castile-La Mancha	קסטיליה-לה מנצ'ה
+Castilla-La Mancha	קסטיליה-לה מנצ'ה
+Basque Country	חבל הבסקים
+Valencian Community	קהילת ולנסיה
+Valencian community	קהילת ולנסיה
+Balearic Islands	איי בלארים
+Canary Islands	האיים הקנריים
+Canary Islands Islands	האיים הקנריים
+Community of Madrid	קהילת מדריד
+Murcia Region	אזור מורסיה
+Region of Murcia	אזור מורסיה
+Seville	סביליה
+Saragossa	סרגוסה
+Majorca	מיורקה
+Minorca	מנורקה
+Lisbon	ליסבון
+Prague	פראג
+Prague-West	פראג-מערב
+Prague-East	פראג-מזרח
+Prague-5	פראג 5
+Prague-6	פראג 6
+Prague-8	פראג 8
+Bohemia	בוהמיה
+Central Bohemian	מרכז בוהמיה
+Central Bohemia	מרכז בוהמיה
+South Bohemian	דרום בוהמיה
+South Moravian	דרום מורביה
+Moravian-Silesian	מורביה-שלזיה
+Pilsen	פלזן
+Greater Poland	פולין רבתי
+Lesser Poland	פולין הקטנה
+Lower Silesian	שלזיה התחתית
+Lower Silesia	שלזיה התחתית
+Silesian	שלזיה
+Opole Silesia	שלזיה של אופולה
+Kuyavian-Pomeranian	קויאביה-פומרניה
+Pomeranian	פומרניה
+West Pomeranian	פומרניה המערבית
+Subcarpathian	פודקרפאצ'ה
+Masovian	מזוביה
+Warmian-Masurian	ורמיה-מזוריה
+Kraków	קרקוב
+Krakow	קרקוב
+Warsaw	ורשה
+Split-Dalmatia	ספליט-דלמטיה
+Vukovar-Syrmia	ווקובאר-סרמיה
+Dalmatia	דלמטיה
+Slavonia	סלבוניה
+Požega-Slavonia	פוז'גה-סלבוניה
+Belgrade	בלגרד
+Ljubljana	לובליאנה
+Banat	בנאט
+North Banat	צפון בנאט
+South Banat	דרום בנאט
+West Bačka	מערב בצ'קה
+South Bačka	דרום בצ'קה
+Vojvodina	וווידינה
+Transylvania	טרנסילבניה
+Wallachia	ולכיה
+Bucharest	בוקרשט
+Crete	כרתים
+Attica	אטיקה
+Thessaly	תסליה
+Thessalia-Central Greece	תסליה-יוון המרכזית
+Stereas Elladas	יוון המרכזית
+Central Greece	יוון המרכזית
+Epirus	אפירוס
+Thrace	תרקיה
+Peloponnese	הפלופונסוס
+Cyclades	הקיקלדים
+Dodecanese	הדודקאנס
+Corinthia	קורינתיה
+Athens	אתונה
+Euboea	אובואה
+Boeotia	בויוטיה
+Messenia	מסניה
+Achaea	אכאיה
+Thessaloniki	סלוניקי
+Chios	חיוס
+Aegina	אגינה
+Ephesos	אפסוס
+Ephesus	אפסוס
+Delphi	דלפי
+Tiryns	טירינס
+Pylos	פילוס
+East Attica	מזרח אטיקה
+West Attica	מערב אטיקה
+Aegean	הים האגאי
+North Aegean	צפון הים האגאי
+South Aegean	דרום הים האגאי
+Central Macedonia	מקדוניה המרכזית
+Western Macedonia	מקדוניה המערבית
+Eastern Macedonia and Thrace	מקדוניה המזרחית ותרקיה
+Ionian Islands	האיים היוניים
+Kharkiv	חרקוב
+Kyiv	קייב
+Dnipro	דנייפרו
+Dniprо	דנייפרו
+Dnieper	הדנייפר
+Dniester	הדנייסטר
+Lower Dniester	הדנייסטר התחתון
+Moscow	מוסקווה
+Saint Petersburg	סנקט פטרבורג
+Leningrad	לנינגרד
+Arkhangelsk	ארכנגלסק
+Siberia	סיביר
+Western Siberia	מערב סיביר
+Caucasus	הקווקז
+Kalmykia	קלמיקיה
+Bashkortostan	בשקורטוסטן
+Tatarstan	טטרסטן
+Khakassia	חקסיה
+Sakha	סחה
+Adygea	אדיגיאה
+Dagestan	דגסטן
+Ingushetia	אינגושטיה
+Chechnya	צ'צ'ניה
+Chechen	צ'צ'ניה
+Buryatia	בוריאטיה
+Tuva	טובה
+Karelia	קרליה
+North Ossetia - Alania	צפון אוסטיה-אלניה
+North Ossetia – Alania	צפון אוסטיה-אלניה
+North Ossetia Alania	צפון אוסטיה-אלניה
+North Ossetia	צפון אוסטיה
+South Ossetia	דרום אוסטיה
+Kabardino-Balkarian	קברדינו-בלקריה
+Altai	אלטאי
+Zabaykalsky	זבייקלסקי
+Primorsky	פרימורסקי
+East Kazakhstan	מזרח קזחסטן
+West Kazakhstan	מערב קזחסטן
+South Kazakhstan	דרום קזחסטן
+North Kazakhstan	צפון קזחסטן
+Yerevan	ירוואן
+Bishkek	בישקק
+Turkestan	טורקסטן
+Tbilisi	טביליסי
+West Azerbaijan	אזרבייג'ן המערבית
+East Azerbaijan	אזרבייג'ן המזרחית
+Tian Shan	טיין שאן
+Beijing	בייג'ינג
+Tibet	טיבט
+Inner Mongolia	מונגוליה הפנימית
+Ulaanbaatar	אולן בטור
+Kathmandu	קטמנדו
+Honshu	הונשו
+Northeast Borneo	צפון-מזרח בורניאו
+Borneo	בורניאו
+North Moluccas	צפון מולוקה
+Moluccas	איי מולוקה
+East Nusa Tenggara	נוסה טנגרה המזרחית
+West Nusa Tenggara	נוסה טנגרה המערבית
+Southeast Sulawesi	סולאווסי הדרום-מזרחית
+South Sulawesi	סולאווסי הדרומית
+Central Sulawesi	סולאווסי המרכזית
+North Sulawesi	סולאווסי הצפונית
+Sulawesi	סולאווסי
+Luzon	לוזון
+Upper Galilee	הגליל העליון
+Galilee	הגליל
+Jerusalem	ירושלים
+Sidon	צידון
+Ashkelon	אשקלון
+Megiddo	מגידו
+Tokyo	טוקיו
+Bukhara	בוכרה
+Iraqi Kurdistan	כורדיסטן העיראקית
+Mount Lebanon	הר הלבנון
+Andaman and Nicobar Islands	איי אנדמן וניקובר
+Sistan and Baluchestan	סיסטאן ובלוצ'יסטן
+Mazandaran	מאזנדראן
+Hamadan	המדאן
+Semnan	סמנאן
+Kermanshah	כרמאנשאה
+Luristan	לורסטאן
+Western Cape	מערב הכף
+Eastern Cape	מזרח הכף
+Northern Cape	צפון הכף
+Cape Town	קייפטאון
+Nubia	נוביה
+Carthage	קרתגו
+Tunis	תוניס
+Kabylie	קבילי
+Free State	פרי סטייט
+New Mexico	ניו מקסיקו
+New York	ניו יורק
+New Jersey	ניו ג'רזי
+North Carolina	צפון קרוליינה
+South Carolina	דרום קרוליינה
+North Dakota	צפון דקוטה
+South Dakota	דרום דקוטה
+West Virginia	מערב וירג'יניה
+Pennsylvania	פנסילבניה
+Louisiana	לואיזיאנה
+Hawaii	הוואי
+British Columbia	קולומביה הבריטית
+Newfoundland	ניופאונדלנד
+Northwest Territories	הטריטוריות הצפון-מערביות
+Baja California	באחה קליפורניה
+Mexico City	מקסיקו סיטי
+Panama City	פנמה סיטי
+Ho Chi Minh City	הו צ'י מין סיטי
+Caribbean	הקריביים
+Dutch Caribbean	הקריביים ההולנדיים
+Society Islands	איי החברה
+Egadi Islands	איי אגדי
+Maya Mountains	הרי המאיה
+Pannonia	פנוניה
+New South Wales	ניו סאות' ויילס
+North Queensland	צפון קווינסלנד
+Queensland	קווינסלנד
+Caroline Islands	איי קרוליין
+Strait of Magellan	מצר מגלן
+Atacama Desert	מדבר אטקמה
+Mitre Peninusula	חצי האי מיטר
+Xinjiang	שינג'יאנג
+Ontario	אונטריו
+Bahia	באהיה
+Minas Gerais	מינאס ז'ראיס
+Santa Catarina	סנטה קטרינה
+Piaui	פיאואי
+Espírito Santo	אספיריטו סנטו
+Aceh	אצ'ה
+Quang Ninh	קוואנג נין
+Thanh Hoa	טאן הואה
+Mae Hong Son	מאה הונג סון
+Lai Châu	לאי צ'או
+Bolikhamsay	בוליחמסאי
+Cagayan	קגאיין
+Sao Paulo	סאו פאולו
+Sumatra	סומטרה
+Dhaka	דאקה
+Trøndelag	טרנדלאג
+Granada	גרנדה
+Sussex	סאסקס
+Trapani	טראפני
+California	קליפורניה
+Wiltshire	וילטשייר
+Guangxi	גואנגשי
+Somerset	סומרסט
+Cambridgeshire	קיימברידג'שייר
+Szeged	סגד
+Sassari	סאסארי
+Brighton	ברייטון
+Barcelona	ברצלונה
+Kent	קנט
+Marsala	מרסלה
+Gloucestershire	גלוסטרשייר
+Girona	ג'ירונה
+Alicante	אליקנטה
+Henan	הנאן
+Dorset	דורסט
+Alaska	אלסקה
+Nordland	נורדלאן
+Palermo	פלרמו
+Tierra del Fuego	ארץ האש
+Udmurtia	אודמורטיה
+Cádiz	קדיס
+Valencia	ולנסיה
+Málaga	מלגה
+Oxfordshire	אוקספורדשייר
+Hampshire	המפשייר
+Doggerland	דוגרלנד
+Córdoba	קורדובה
+Qinghai	צ'ינגהאי
+Aalborg	אולבורג
+Tiwanaku	טיוואנאקו
+Kabardino-Balkaria	קברדינו-בלקריה
+Shandong	שאנדונג
+Eivissa	איביזה
+Siena	סיינה
+Transnistria	טרנסניסטריה
+Tallinn	טאלין
+Gotland	גוטלנד
+Hannover	האנובר
+Troms	טרומס
+Fujian	פוג'יאן
+Debrecen	דברצן
+Lhasa	לאסה
+Yorkshire	יורקשייר
+Kent	קנט

@@ -1,0 +1,144 @@
+# Kind of place by its last (suffix) or first (prefix) words, in Hebrew ({n} = the name). Same keys as aadr_places/es/kinds.tsv.
+suffix	Autonomous Region	אזור אוטונומי {n}
+suffix	Autonomous Prefecture	פרפקטורה אוטונומית {n}
+suffix	Autonomous County	מחוז אוטונומי {n}
+suffix	Autonomous Okrug	אוקרוג אוטונומי {n}
+suffix	Autonomous Oblast	אובלסט אוטונומי {n}
+suffix	Autonomous Republic	רפובליקה אוטונומית {n}
+suffix	Republic of	רפובליקת {n}
+suffix	Republic	רפובליקת {n}
+suffix	Regional Unit	יחידה אזורית {n}
+suffix	Municipal District	נפה עירונית {n}
+suffix	City Municipality	עיריית {n}
+suffix	city Municipality	עיריית {n}
+suffix	district District	נפת {n}
+suffix	County	מחוז {n}
+suffix	county	מחוז {n}
+suffix	Region	אזור {n}
+suffix	region	אזור {n}
+suffix	District	נפת {n}
+suffix	district	נפת {n}
+suffix	Province	פרובינציית {n}
+suffix	province	פרובינציית {n}
+suffix	Municipality	עיריית {n}
+suffix	Muncipality	עיריית {n}
+suffix	Regency	ריג'נסי {n}
+suffix	municipality	עיריית {n}
+suffix	Oblast	אובלסט {n}
+suffix	oblast	אובלסט {n}
+suffix	Krai	קראי {n}
+suffix	Raion	רייון {n}
+suffix	Rayon	רייון {n}
+suffix	Department	דפרטמן {n}
+suffix	Dpto.	דפרטמנטו {n}
+suffix	Arrondissement	נפת {n}
+suffix	Prefecture	פרפקטורת {n}
+suffix	Governorate	מחוז {n}
+suffix	Ulus	אולוס {n}
+suffix	Village	כפר {n}
+suffix	village	כפר {n}
+suffix	town	עיירת {n}
+suffix	Town	עיירת {n}
+suffix	City	העיר {n}
+suffix	city	העיר {n}
+suffix	commune	קומונת {n}
+suffix	Commune	קומונת {n}
+suffix	parish	קהילת {n}
+suffix	Parish	קהילת {n}
+suffix	State	מדינת {n}
+suffix	Islands	איי {n}
+suffix	Island	האי {n}
+suffix	island	האי {n}
+suffix	Rock Shelter	מחסה סלע {n}
+suffix	Rockshelter	מחסה סלע {n}
+suffix	rock shelter	מחסה סלע {n}
+suffix	rockshelter	מחסה סלע {n}
+suffix	Shell Midden	ערמת צדפים {n}
+suffix	shell midden	ערמת צדפים {n}
+suffix	Midden	ערמת פסולת {n}
+suffix	Caves	מערות {n}
+suffix	Cave	מערת {n}
+suffix	cave	מערת {n}
+suffix	Cavern	מערה {n}
+suffix	River	נהר {n}
+suffix	river	נהר {n}
+suffix	Lake	אגם {n}
+suffix	Valley	עמק {n}
+suffix	valley	עמק {n}
+suffix	Bay	מפרץ {n}
+suffix	Hills	גבעות {n}
+suffix	Hill	גבעת {n}
+suffix	Mountains	הרי {n}
+suffix	Mountain	הר {n}
+suffix	mountain	הר {n}
+suffix	Peninsula	חצי האי {n}
+suffix	peninsula	חצי האי {n}
+suffix	Plain	מישור {n}
+suffix	Plateau	רמת {n}
+suffix	Desert	מדבר {n}
+suffix	Coast	חוף {n}
+suffix	coast	חוף {n}
+suffix	Basin	אגן {n}
+suffix	basin	אגן {n}
+suffix	Site	אתר {n}
+suffix	site	אתר {n}
+suffix	Cemetery	בית קברות {n}
+suffix	cemetery	בית קברות {n}
+suffix	Necropolis	נקרופוליס {n}
+suffix	necropolis	נקרופוליס {n}
+suffix	Quarry	מחצבת {n}
+suffix	quarry	מחצבת {n}
+suffix	Settlement	יישוב {n}
+suffix	settlement	יישוב {n}
+suffix	Hillfort	מבצר גבעה {n}
+suffix	hillfort	מבצר גבעה {n}
+suffix	Reservoir	מאגר {n}
+suffix	National Park	הפארק הלאומי {n}
+suffix	Nature Reserve	שמורת הטבע {n}
+suffix	Burial Ground	אתר קבורה {n}
+suffix	Tomb	קבר {n}
+suffix	tomb	קבר {n}
+suffix	Barrow	תל קבורה {n}
+suffix	Shell Mound	תל צדפים {n}
+suffix	Mounds	תלים {n}
+suffix	Cairns	גלי אבנים {n}
+suffix	Cairn	גל אבנים {n}
+suffix	Cist	קבר ארגז {n}
+suffix	Mound	תל {n}
+suffix	Kurgan	קורגן {n}
+suffix	kurgan	קורגן {n}
+suffix	Farm	חוות {n}
+suffix	farm	חוות {n}
+suffix	Church	כנסיית {n}
+suffix	Abbey	מנזר {n}
+suffix	Castle	טירת {n}
+suffix	Monastery	מנזר {n}
+suffix	Fort	מצודת {n}
+suffix	Steppe	ערבת {n}
+prefix	Republic of	רפובליקת {n}
+prefix	Isle of	האי {n}
+prefix	Island of	האי {n}
+prefix	Province of	פרובינציית {n}
+prefix	Region of	אזור {n}
+prefix	Lake	אגם {n}
+prefix	Mount	הר {n}
+prefix	Cape	כף {n}
+prefix	village of	כפר {n}
+prefix	village	כפר {n}
+prefix	Village	כפר {n}
+prefix	Vale of	עמק {n}
+prefix	Valley of	עמק {n}
+prefix	Cave of	מערת {n}
+prefix	Necropolis of	נקרופוליס {n}
+prefix	Gulf of	מפרץ {n}
+prefix	Strait of	מצר {n}
+prefix	Bay of	מפרץ {n}
+prefix	Abbey of	מנזר {n}
+prefix	Palace of	ארמון {n}
+prefix	Church of	כנסיית {n}
+prefix	cemetery	בית קברות {n}
+prefix	Cemetery	בית קברות {n}
+prefix	site	אתר {n}
+prefix	field	שדה {n}
+prefix	church	כנסיית {n}
+prefix	modern	בן זמננו {n}

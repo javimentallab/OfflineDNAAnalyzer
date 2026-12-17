@@ -633,7 +633,7 @@ export function FindingCard({ f }: { f: Finding }) {
       details={
         <>
           {f.reasons.length > 0 && (
-            <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+            <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
               {f.reasons.map((r) => (
                 <li key={r}>{t(`reason.${r}`)}</li>
               ))}
@@ -798,7 +798,7 @@ function PredictionCard({ p }: { p: Prediction }) {
       ]}
       details={
         <>
-          <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+          <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
             <li>{t("prediction.not_clinical")}</li>
             {p.reasons.map((r) => (
               <li key={r}>{t(`reason.${r}`)}</li>

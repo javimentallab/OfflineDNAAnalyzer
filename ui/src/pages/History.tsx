@@ -362,7 +362,7 @@ function Reasons({ reasons, s, region }: { reasons: string[]; s?: HistoryRegionS
   const { t, i18n } = useTranslation();
   if (reasons.length === 0) return null;
   return (
-    <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+    <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
       {reasons.map((r) => (
         <li key={r}>{t(`history.reason.${r}`, { count: s?.n ?? 0, n: formatNumber(s?.n ?? 0, i18n.language), epochs: s?.epochs ?? 0, region: region ? regionName(region, t) : "" })}</li>
       ))}
@@ -661,11 +661,11 @@ function RegionTable({ v, report, region }: { v: HistoryVariant; report: History
         <div className="mt-1 overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="text-left text-muted-foreground">
-                <th className="py-0.5 pr-3 font-normal">{t("history.col_epoch")}</th>
-                <th className="py-0.5 pr-3 font-normal">{t("history.col_freq")}</th>
-                <th className="py-0.5 pr-3 font-normal">{t("history.chart_interval")}</th>
-                <th className="py-0.5 pr-3 font-normal">{t("chart.people")}</th>
+              <tr className="text-start text-muted-foreground">
+                <th className="py-0.5 pe-3 font-normal">{t("history.col_epoch")}</th>
+                <th className="py-0.5 pe-3 font-normal">{t("history.col_freq")}</th>
+                <th className="py-0.5 pe-3 font-normal">{t("history.chart_interval")}</th>
+                <th className="py-0.5 pe-3 font-normal">{t("chart.people")}</th>
               </tr>
             </thead>
             <tbody>
@@ -674,14 +674,14 @@ function RegionTable({ v, report, region }: { v: HistoryVariant; report: History
                 if (!c) return null;
                 return (
                   <tr key={e.id} className="border-t">
-                    <td className="py-0.5 pr-3">
+                    <td className="py-0.5 pe-3">
                       {capitaliseLocale(epochName(e, t, lng))} <span className="text-muted-foreground">({epochCalendar(e, t, lng)})</span>
                     </td>
-                    <td className="py-0.5 pr-3">{formatPercent(c.freq, lng, 0)}</td>
-                    <td className="py-0.5 pr-3">
+                    <td className="py-0.5 pe-3">{formatPercent(c.freq, lng, 0)}</td>
+                    <td className="py-0.5 pe-3">
                       {formatPercent(c.low, lng, 0)} – {formatPercent(c.high, lng, 0)}
                     </td>
-                    <td className="py-0.5 pr-3">{formatNumber(c.n, lng)}</td>
+                    <td className="py-0.5 pe-3">{formatNumber(c.n, lng)}</td>
                   </tr>
                 );
               })}
@@ -773,7 +773,7 @@ const StudyCard = React.memo(function StudyCard({ v, region, onGlobe }: { v: His
             </p>
           )}
           {(region === WORLD ? arrivals : others).length > 0 && (
-            <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+            <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
               {(region === WORLD ? arrivals : others).map((a) => (
                 <li key={`${a.region}-${a.people}`}>{arrivalSentence(a, t, lng)}</li>
               ))}
@@ -878,9 +878,9 @@ const TodayCard = React.memo(function TodayCard({ v, tab, region, label }: { v: 
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="text-left text-muted-foreground">
+                  <tr className="text-start text-muted-foreground">
                     {cont.map(([p]) => (
-                      <th key={p} className="py-1 pr-3 font-normal">
+                      <th key={p} className="py-1 pe-3 font-normal">
                         {t(`pop.${p.toLowerCase()}`)}
                       </th>
                     ))}
@@ -889,7 +889,7 @@ const TodayCard = React.memo(function TodayCard({ v, tab, region, label }: { v: 
                 <tbody>
                   <tr className="border-t">
                     {cont.map(([p, f]) => (
-                      <td key={p} className="py-1 pr-3">
+                      <td key={p} className="py-1 pe-3">
                         {formatPercent(f, lng, 1)}
                       </td>
                     ))}
@@ -904,23 +904,23 @@ const TodayCard = React.memo(function TodayCard({ v, tab, region, label }: { v: 
                 <div className="mt-1 overflow-x-auto">
                   <table className="w-full">
                     <thead>
-                      <tr className="text-left text-muted-foreground">
-                        <th className="py-0.5 pr-3 font-normal">{t("history.col_population")}</th>
-                        <th className="py-0.5 pr-3 font-normal">{t("history.col_region")}</th>
-                        <th className="py-0.5 pr-3 font-normal">{t("history.col_freq")}</th>
-                        <th className="py-0.5 pr-3 font-normal">{t("chart.people")}</th>
+                      <tr className="text-start text-muted-foreground">
+                        <th className="py-0.5 pe-3 font-normal">{t("history.col_population")}</th>
+                        <th className="py-0.5 pe-3 font-normal">{t("history.col_region")}</th>
+                        <th className="py-0.5 pe-3 font-normal">{t("history.col_freq")}</th>
+                        <th className="py-0.5 pe-3 font-normal">{t("chart.people")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {sorted.map((p) => (
                         <tr key={p.code} className={`border-t ${p.region === region ? "font-medium" : ""}`}>
-                          <td className="py-0.5 pr-3">
+                          <td className="py-0.5 pe-3">
                             {popName(p.code)}
                             {codeShown(p.code, popName(p.code)) && <span className="text-muted-foreground"> ({codeShown(p.code, popName(p.code))})</span>}
                           </td>
-                          <td className="py-0.5 pr-3">{p.region ? regionName(p.region, t) : t("history.region_mixed")}</td>
-                          <td className="py-0.5 pr-3">{formatPercent(p.freq, lng, 0)}</td>
-                          <td className="py-0.5 pr-3">{formatNumber(p.people, lng)}</td>
+                          <td className="py-0.5 pe-3">{p.region ? regionName(p.region, t) : t("history.region_mixed")}</td>
+                          <td className="py-0.5 pe-3">{formatPercent(p.freq, lng, 0)}</td>
+                          <td className="py-0.5 pe-3">{formatNumber(p.people, lng)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1087,7 +1087,7 @@ function HistoryGlobe({
           {regionPicker}
         </div>
         <div className="flex flex-wrap items-center gap-1" role="group" aria-label={t("history.globe_epoch")}>
-          <span className="mr-1 text-xs text-muted-foreground">{t("history.axis_years_ago")}:</span>
+          <span className="me-1 text-xs text-muted-foreground">{t("history.axis_years_ago")}:</span>
           {epochs.map((x) => (
             <button
               key={x.id}

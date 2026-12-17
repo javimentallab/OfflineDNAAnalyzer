@@ -1,0 +1,45 @@
+# GWAS Catalog (gwas_traits.tsv) के गुण-समूहों के हिंदी नाम। कैटलॉग इन्हें सिर्फ़ अंग्रेज़ी में देता है:
+# प्रोग्राम के लिए की गई स्वचालित अनुवाद (17-नवंबर-2026), जिसे इंटरफ़ेस में इसी तरह चिह्नित किया जाता है।
+hair_color	बालों का रंग
+skin_pigmentation	त्वचा का रंजकता
+eye_color	आँखों का रंग
+tanning	धूप में त्वचा का साँवला पड़ना
+sunburn	धूप से त्वचा का जलना
+sun_sensitivity	त्वचा की धूप के प्रति संवेदनशीलता
+freckles	झाइयाँ
+facial_pigmentation	चेहरे पर रंजकता के धब्बे
+nevus_count	तिलों की संख्या
+balding	गंजापन
+hair_shape	बालों का आकार (सीधे या घुँघराले)
+facial_hair	दाढ़ी की घनता
+earlobe	कान की जुड़ी हुई लौ
+lobe_size	कान की लौ का आकार
+ear_protrusion	बाहर निकले हुए कान
+ear_shape	कान का आकार
+nose_shape	नाक का आकार
+chin_shape	ठोड़ी का आकार
+lip_shape	होंठों का आकार
+wrinkles	चेहरे की झुर्रियाँ
+handedness	बाएँ या दाएँ हाथ से काम करना
+grip_strength	हाथ की पकड़ की ताकत
+endurance	शारीरिक सहनशक्ति
+voice_drop	आवाज़ बदलने की उम्र
+coffee	कॉफ़ी का सेवन
+caffeine_level	रक्त में कैफ़ीन
+tea	चाय का सेवन
+alcohol	शराब का सेवन
+bitter_drinks	कड़वे पेय का सेवन (कॉफ़ी, चाय, बीयर…)
+sweet_drinks	मीठे पेय का सेवन (जूस, सॉफ़्ट ड्रिंक…)
+flushing	चेहरे का लाल पड़ना
+sweet_liking	मीठे का शौक
+bitter_taste	कड़वे स्वाद का बोध
+sweet_taste	मीठे स्वाद का बोध
+taste	स्वाद का बोध
+smell	सूँघने की क्षमता
+motion_sickness	यात्रा में जी मिचलाना
+chronotype	क्रोनोटाइप (सुबह जल्दी उठने वाला या देर रात तक जागने वाला)
+sleep_duration	नींद के घंटे
+sleep_latency	सोने में लगने वाला समय
+daytime_sleepiness	दिन में नींद आना
+short_sleep	कम नींद
+snoring	खर्राटे

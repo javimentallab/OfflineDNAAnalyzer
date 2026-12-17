@@ -30,6 +30,12 @@
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
     "publisher": "javimentallab",
     "category": "Utility",
-    "shortDescription": "Analyse your raw DNA file offline"
+    "shortDescription": "Analyse your raw DNA file offline",
+    "licenseFile": "../LICENSE",
+    "resources": {
+      "../LICENSE": "LICENSE.txt",
+      "../NOTICE": "NOTICE.txt",
+      "../THIRD-PARTY-LICENSES.txt": "THIRD-PARTY-LICENSES.txt"
+    }
   }
 }

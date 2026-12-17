@@ -43,7 +43,7 @@ export function SeqProgress({ busy }: { busy: boolean }) {
 export function NeedsReference({ onPick, busy }: { onPick: () => void; busy: boolean }) {
   const { t } = useTranslation();
   return (
-    <div className="max-w-xl space-y-3 rounded-md border border-dashed p-3 text-left text-sm">
+    <div className="max-w-xl space-y-3 rounded-md border border-dashed p-3 text-start text-sm">
       <p>{t("seq.needs_reference")}</p>
       <Button variant="outline" size="sm" onClick={onPick} disabled={busy}>
         {busy ? <Loader2 className="animate-spin" /> : null}

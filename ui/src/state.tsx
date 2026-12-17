@@ -25,7 +25,7 @@ import { familyApi, type FamilyFile, type FamilyReport } from "@/lib/familyApi";
 import { needsRelocalize, relocalize, type RelocalizedSection } from "@/lib/relocalize";
 import { useVaultTick } from "@/lib/vault";
 
-export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
+export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "credits" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
 export type Section = "health" | "drugs" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
 
 /// When the analysis of each section now running started: the "Analysing… N s" counter counts

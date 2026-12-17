@@ -568,8 +568,10 @@ fn defences_against_infections() {
     assert_eq!((ifnl3.copies, ifnl3.reliability, ifnl3.source_level), (Some(1), Some(Reliability::Fair), Some(Reliability::Good)));
     assert_eq!(ifnl3.reasons, ["strand_flipped"]);
     // The English texts of a language without a table.
+    let ca = crate::analyse(&g, &store, "ca").unwrap().defences;
+    assert!(ca.variants.iter().all(|v| v.untranslated && !v.title.is_empty()));
     let fr = crate::analyse(&g, &store, "fr").unwrap().defences;
-    assert!(fr.variants.iter().all(|v| v.untranslated && !v.title.is_empty()));
+    assert!(fr.variants.iter().all(|v| !v.untranslated && !v.title.is_empty()));
 }
 
 #[test]

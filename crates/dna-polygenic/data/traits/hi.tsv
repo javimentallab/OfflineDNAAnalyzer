@@ -1,0 +1,50 @@
+Coronary artery disease	कोरोनरी धमनी रोग	automatic
+Atrial fibrillation	एट्रियल फ़िब्रिलेशन (अलिंद स्पंदन)	automatic
+Type 2 diabetes	टाइप 2 मधुमेह	automatic
+Ischemic stroke	इस्केमिक स्ट्रोक (लकवा)	automatic
+Venous thromboembolism	शिरीय थ्रोम्बोएम्बोलिज़्म (नसों में रक्त का थक्का)	automatic
+LDL cholesterol	एलडीएल कोलेस्ट्रॉल	automatic
+HDL cholesterol	एचडीएल कोलेस्ट्रॉल	automatic
+Triglycerides	ट्राइग्लिसराइड	automatic
+Systolic blood pressure	सिस्टोलिक रक्तचाप	automatic
+Chronic kidney disease	दीर्घकालिक गुर्दा रोग	automatic
+Gout	गठिया (गाउट)	automatic
+Body mass index	बॉडी मास इंडेक्स (बीएमआई)	automatic
+Height	कद	automatic
+Breast cancer	स्तन कैंसर	automatic
+Prostate cancer	प्रोस्टेट कैंसर	automatic
+Colorectal cancer	कोलोरेक्टल (बृहदांत्र व मलाशय) कैंसर	automatic
+Melanoma	मेलेनोमा	automatic
+Asthma	दमा	automatic
+Type 1 diabetes	टाइप 1 मधुमेह	official	243377
+Coeliac disease	सीलिएक रोग	official	555
+Rheumatoid arthritis	रूमेटॉइड गठिया	official	284130
+Psoriasis	सोरायसिस	automatic
+Multiple sclerosis	मल्टीपल स्क्लेरोसिस	official	802
+Inflammatory bowel disease	सूजन वाला आंत्र रोग	automatic
+Hypothyroidism	हाइपोथायरॉइडिज़्म	automatic
+Alzheimer disease	अल्ज़ाइमर रोग	official	238616
+Parkinson disease	पार्किंसन रोग	automatic
+Glaucoma	ग्लूकोमा (काला मोतियाबिंद)	automatic
+Age-related macular degeneration	आयु-संबंधी मैक्युलर डिजनरेशन	official	279
+Osteoporosis	ऑस्टियोपोरोसिस	automatic
+Gallstones	पित्त की पथरी	automatic
+Systemic lupus erythematosus	सिस्टमिक ल्यूपस एरिथेमेटोसस	official	536
+Cognitive ability (fluid intelligence)	संज्ञानात्मक क्षमता (तरल बुद्धि)	automatic
+Years of education	शिक्षा के वर्ष	automatic
+Neuroticism	न्यूरोटिसिज़्म (भावनात्मक अस्थिरता)	automatic
+Vitamin D (25-hydroxyvitamin D)	विटामिन डी (25-हाइड्रॉक्सीविटामिन डी)	automatic
+Ferritin	फ़ेरिटिन	automatic
+Glycated haemoglobin (HbA1c)	ग्लाइकेटेड हीमोग्लोबिन (HbA1c)	automatic
+Uric acid	यूरिक अम्ल	automatic
+Total cholesterol	कुल कोलेस्ट्रॉल	automatic
+Lipoprotein(a)	लिपोप्रोटीन(a)	automatic
+Total bilirubin	कुल बिलीरुबिन	automatic
+Alanine aminotransferase (ALT)	एलानिन एमिनोट्रांसफ़ेरेज़ (ALT)	automatic
+Gamma-glutamyl transferase (GGT)	गामा-ग्लूटामिल ट्रांसफ़ेरेज़ (GGT)	automatic
+C-reactive protein	सी-रिएक्टिव प्रोटीन	automatic
+Calcium	कैल्शियम	automatic
+Creatinine	क्रिएटिनिन	automatic
+Haemoglobin	हीमोग्लोबिन	automatic
+Platelet count	प्लेटलेट गिनती	automatic
+White blood cell count	श्वेत रक्त कोशिका गिनती	automatic

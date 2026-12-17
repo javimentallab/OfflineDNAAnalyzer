@@ -1,0 +1,50 @@
+Coronary artery disease	冠心病	automatic
+Atrial fibrillation	心房颤动	automatic
+Type 2 diabetes	2 型糖尿病	automatic
+Ischemic stroke	缺血性卒中	automatic
+Venous thromboembolism	静脉血栓栓塞	automatic
+LDL cholesterol	低密度脂蛋白胆固醇	automatic
+HDL cholesterol	高密度脂蛋白胆固醇	automatic
+Triglycerides	甘油三酯	automatic
+Systolic blood pressure	收缩压	automatic
+Chronic kidney disease	慢性肾脏病	automatic
+Gout	痛风	automatic
+Body mass index	体重指数	automatic
+Height	身高	automatic
+Breast cancer	乳腺癌	automatic
+Prostate cancer	前列腺癌	automatic
+Colorectal cancer	结直肠癌	automatic
+Melanoma	黑色素瘤	automatic
+Asthma	哮喘	automatic
+Type 1 diabetes	1 型糖尿病	official	243377
+Coeliac disease	乳糜泻	official	555
+Rheumatoid arthritis	类风湿关节炎	official	284130
+Psoriasis	银屑病	automatic
+Multiple sclerosis	多发性硬化	official	802
+Inflammatory bowel disease	炎症性肠病	automatic
+Hypothyroidism	甲状腺功能减退症	automatic
+Alzheimer disease	阿尔茨海默病	official	238616
+Parkinson disease	帕金森病	automatic
+Glaucoma	青光眼	automatic
+Age-related macular degeneration	年龄相关性黄斑变性	official	279
+Osteoporosis	骨质疏松症	automatic
+Gallstones	胆结石（胆石症）	automatic
+Systemic lupus erythematosus	系统性红斑狼疮	official	536
+Cognitive ability (fluid intelligence)	认知能力（流体智力）	automatic
+Years of education	受教育年限	automatic
+Neuroticism	神经质	automatic
+Vitamin D (25-hydroxyvitamin D)	维生素 D（25-羟基维生素 D）	automatic
+Ferritin	铁蛋白	automatic
+Glycated haemoglobin (HbA1c)	糖化血红蛋白（HbA1c）	automatic
+Uric acid	尿酸	automatic
+Total cholesterol	总胆固醇	automatic
+Lipoprotein(a)	脂蛋白(a)	automatic
+Total bilirubin	总胆红素	automatic
+Alanine aminotransferase (ALT)	丙氨酸氨基转移酶（ALT 或 GPT）	automatic
+Gamma-glutamyl transferase (GGT)	γ-谷氨酰转移酶（GGT）	automatic
+C-reactive protein	C 反应蛋白	automatic
+Calcium	钙	automatic
+Creatinine	肌酐	automatic
+Haemoglobin	血红蛋白	automatic
+Platelet count	血小板计数	automatic
+White blood cell count	白细胞计数	automatic

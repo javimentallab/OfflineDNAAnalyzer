@@ -1,0 +1,45 @@
+# Nederlandse namen van de eigenschapsgroepen van de GWAS Catalog (gwas_traits.tsv). De catalogus geeft ze alleen in het Engels:
+# automatische vertaling gemaakt voor het programma, zo gemarkeerd in de interface.
+hair_color	Haarkleur
+skin_pigmentation	Huidpigmentatie
+eye_color	Oogkleur
+tanning	Bruin worden
+sunburn	Zonnebrand
+sun_sensitivity	Gevoeligheid van de huid voor de zon
+freckles	Sproeten
+facial_pigmentation	Pigmentvlekken in het gezicht
+nevus_count	Aantal moedervlekken
+balding	Kaalheid
+hair_shape	Haarvorm (steil of krullend)
+facial_hair	Dichtheid van de baard
+earlobe	Vastgegroeide oorlel
+lobe_size	Grootte van de oorlel
+ear_protrusion	Uitstaande oren
+ear_shape	Vorm van het oor
+nose_shape	Vorm van de neus
+chin_shape	Vorm van de kin
+lip_shape	Vorm van de lippen
+wrinkles	Rimpels in het gezicht
+handedness	Linkshandig of rechtshandig zijn
+grip_strength	Grijpkracht van de hand
+endurance	Lichamelijk uithoudingsvermogen
+voice_drop	Leeftijd van de stemwisseling
+coffee	Koffieconsumptie
+caffeine_level	Cafeïne in het bloed
+tea	Theeconsumptie
+alcohol	Alcoholconsumptie
+bitter_drinks	Consumptie van bittere dranken (koffie, thee, bier…)
+sweet_drinks	Consumptie van zoete dranken (sappen, frisdranken…)
+flushing	Blozen
+sweet_liking	Voorkeur voor zoet
+bitter_taste	Waarneming van bittere smaak
+sweet_taste	Waarneming van zoete smaak
+taste	Smaakwaarneming
+smell	Reukvermogen
+motion_sickness	Wagenziekte
+chronotype	Chronotype (ochtend- of avondmens)
+sleep_duration	Uren slaap
+sleep_latency	Tijd om in slaap te vallen
+daytime_sleepiness	Slaperigheid overdag
+short_sleep	Korte slaap
+snoring	Snurken

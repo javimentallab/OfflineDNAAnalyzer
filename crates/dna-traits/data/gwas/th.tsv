@@ -1,0 +1,45 @@
+# ชื่อภาษาไทยของกลุ่มลักษณะใน GWAS Catalog (gwas_traits.tsv) แคตตาล็อกมีเฉพาะภาษาอังกฤษ:
+# คำแปลอัตโนมัติที่จัดทำขึ้นสำหรับโปรแกรม (17 พ.ย. 2026) ซึ่งมีป้ายระบุไว้เช่นนั้นในหน้าจอ
+hair_color	สีผม
+skin_pigmentation	เม็ดสีผิว
+eye_color	สีตา
+tanning	การผิวแทน
+sunburn	ผิวไหม้แดด
+sun_sensitivity	ความไวของผิวต่อแสงแดด
+freckles	กระ
+facial_pigmentation	จุดสีบนใบหน้า
+nevus_count	จำนวนไฝ
+balding	ศีรษะล้าน
+hair_shape	ลักษณะเส้นผม (ตรงหรือหยิก)
+facial_hair	ความหนาของหนวดเครา
+earlobe	ติ่งหูติดกับแก้ม
+lobe_size	ขนาดติ่งหู
+ear_protrusion	หูกาง
+ear_shape	รูปร่างของหู
+nose_shape	รูปร่างของจมูก
+chin_shape	รูปร่างของคาง
+lip_shape	รูปร่างของริมฝีปาก
+wrinkles	ริ้วรอยบนใบหน้า
+handedness	การถนัดซ้ายหรือขวา
+grip_strength	แรงบีบมือ
+endurance	ความทนทานของร่างกาย
+voice_drop	อายุที่เสียงแตกหนุ่ม
+coffee	การดื่มกาแฟ
+caffeine_level	คาเฟอีนในเลือด
+tea	การดื่มชา
+alcohol	การดื่มแอลกอฮอล์
+bitter_drinks	การดื่มเครื่องดื่มรสขม (กาแฟ ชา เบียร์…)
+sweet_drinks	การดื่มเครื่องดื่มรสหวาน (น้ำผลไม้ น้ำอัดลม…)
+flushing	ใบหน้าแดง
+sweet_liking	ความชอบรสหวาน
+bitter_taste	การรับรสขม
+sweet_taste	การรับรสหวาน
+taste	การรับรส
+smell	การดมกลิ่น
+motion_sickness	อาการเมาเวลาเดินทาง
+chronotype	ลักษณะนาฬิกาชีวภาพ (คนตื่นเช้าหรือคนนอนดึก)
+sleep_duration	จำนวนชั่วโมงที่นอน
+sleep_latency	เวลาที่ใช้ในการหลับ
+daytime_sleepiness	อาการง่วงนอนตอนกลางวัน
+short_sleep	การนอนสั้น
+snoring	การกรน

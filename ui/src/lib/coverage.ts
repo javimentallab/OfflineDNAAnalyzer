@@ -16,5 +16,5 @@ export function sectionData(opened: Opened | null, page: Page): SectionData {
   if (page === "haplogroups") return mt || y ? "ok" : "none";
   if (autosomes) return "ok";
   if (page === "health" && mt) return "mt_only";
-  return ["home", "bases", "settings", "guide"].includes(page) ? "ok" : "none";
+  return ["home", "bases", "settings", "guide", "credits"].includes(page) ? "ok" : "none";
 }

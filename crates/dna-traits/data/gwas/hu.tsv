@@ -1,0 +1,45 @@
+# A GWAS Catalog tulajdonságcsoportjainak nevei magyarul (gwas_traits.tsv). A katalógus csak angolul adja őket:
+# a programhoz készült gépi fordítás (2026. november 17.), a felületen így jelölve.
+hair_color	Hajszín
+skin_pigmentation	Bőrpigmentáció
+eye_color	Szemszín
+tanning	Barnulás
+sunburn	Leégés
+sun_sensitivity	A bőr napérzékenysége
+freckles	Szeplők
+facial_pigmentation	Pigmentfoltok az arcon
+nevus_count	Anyajegyek száma
+balding	Kopaszodás
+hair_shape	Hajforma (egyenes vagy göndör)
+facial_hair	Szakáll sűrűsége
+earlobe	Odanőtt fülcimpa
+lobe_size	Fülcimpa mérete
+ear_protrusion	Elálló fülek
+ear_shape	Fül alakja
+nose_shape	Orr alakja
+chin_shape	Áll alakja
+lip_shape	Ajkak alakja
+wrinkles	Ráncok az arcon
+handedness	Balkezesség vagy jobbkezesség
+grip_strength	Kéz fogóereje
+endurance	Fizikai állóképesség
+voice_drop	A hangmutálás életkora
+coffee	Kávéfogyasztás
+caffeine_level	Koffein a vérben
+tea	Teafogyasztás
+alcohol	Alkoholfogyasztás
+bitter_drinks	Keserű italok fogyasztása (kávé, tea, sör…)
+sweet_drinks	Édes italok fogyasztása (gyümölcslé, üdítők…)
+flushing	Az arc kipirulása
+sweet_liking	Az édes íz kedvelése
+bitter_taste	A keserű íz érzékelése
+sweet_taste	Az édes íz érzékelése
+taste	Az íz érzékelése
+smell	Szaglás
+motion_sickness	Utazási rosszullét
+chronotype	Kronotípus (reggeli vagy esti típus)
+sleep_duration	Alvásidő
+sleep_latency	Elalvási idő
+daytime_sleepiness	Nappali álmosság
+short_sleep	Rövid alvás
+snoring	Horkolás

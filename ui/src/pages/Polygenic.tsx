@@ -245,7 +245,7 @@ function FollowTitle({ s, onFollow }: { s: PgsScore; onFollow: (id: string) => v
   const { t } = useTranslation();
   const name = traitLabel(s.trait_name).text;
   return (
-    <button className="inline-flex items-center gap-1 text-left hover:text-primary hover:underline" title={t("polygenic.follow_this", { name })} onClick={() => onFollow(s.id)}>
+    <button className="inline-flex items-center gap-1 text-start hover:text-primary hover:underline" title={t("polygenic.follow_this", { name })} onClick={() => onFollow(s.id)}>
       {name}
       <Crosshair className="no-print size-3.5 opacity-60" />
     </button>
@@ -273,7 +273,7 @@ function Tags({ s }: { s: PgsScore }) {
 
 function NameNote({ s }: { s: PgsScore }) {
   const { t } = useTranslation();
-  return traitLabel(s.trait_name).automatic ? <span className="ml-1.5 text-xs font-normal text-muted-foreground">({t("condition.automatic")})</span> : null;
+  return traitLabel(s.trait_name).automatic ? <span className="ms-1.5 text-xs font-normal text-muted-foreground">({t("condition.automatic")})</span> : null;
 }
 
 function reasonText(x: PgsScore["reasons"][number], t: (k: string, o?: Record<string, unknown>) => string, lng: string): string {
@@ -302,7 +302,7 @@ function Reasons({ s }: { s: PgsScore }) {
   const lng = i18n.language;
   if (s.reasons.length === 0) return null;
   return (
-    <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+    <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
       {s.reasons.map((x) => (
         <li key={x.code}>{reasonText(x, t, lng)}</li>
       ))}
@@ -434,7 +434,7 @@ export const ScoreCard = React.memo(function ScoreCard({
           {evals.length > 0 ? (
             <div className="text-xs">
               <p className="font-medium">{t("polygenic.performance", { count: s.evaluations.length })}</p>
-              <ul className="list-disc space-y-0.5 pl-5">
+              <ul className="list-disc space-y-0.5 ps-5">
                 {evals.slice(0, 3).map((e, i) => (
                   <li key={i}>
                     {e.metrics.map((m, j) => (
@@ -508,7 +508,7 @@ const PopulationCard = React.memo(function PopulationCard({ s, r, onFollow }: { 
         <>
           {!printing && (
             <div className="no-print flex flex-wrap items-center gap-1 text-xs">
-              <span className="mr-1 text-muted-foreground">{t("polygenic.curve_of")}:</span>
+              <span className="me-1 text-muted-foreground">{t("polygenic.curve_of")}:</span>
               {["mix", ...byPop.filter((p) => p.density.length).map((p) => p.code)].map((c) => (
                 <Button key={c} size="sm" variant={curve === c ? "secondary" : "ghost"} className="h-6 px-2 text-xs" onClick={() => setCurve(c)}>
                   {c === "mix" ? t("polygenic.your_mix") : t(`pop.${c.toLowerCase()}`)}
@@ -529,32 +529,32 @@ const PopulationCard = React.memo(function PopulationCard({ s, r, onFollow }: { 
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-muted-foreground">
-                  <th className="py-1 pr-3 font-normal">{t("polygenic.col.population")}</th>
-                  <th className="py-1 pr-3 font-normal">{t("polygenic.col.share")}</th>
-                  <th className="py-1 pr-3 font-normal">{t("polygenic.col.people")}</th>
-                  <th className="py-1 pr-3 font-normal">{t("polygenic.percentile")}</th>
-                  <th className="py-1 pr-3 font-normal">{t("polygenic.z")}</th>
-                  <th className="py-1 pr-3 font-normal">{t("polygenic.agreement")}</th>
+                <tr className="text-start text-muted-foreground">
+                  <th className="py-1 pe-3 font-normal">{t("polygenic.col.population")}</th>
+                  <th className="py-1 pe-3 font-normal">{t("polygenic.col.share")}</th>
+                  <th className="py-1 pe-3 font-normal">{t("polygenic.col.people")}</th>
+                  <th className="py-1 pe-3 font-normal">{t("polygenic.percentile")}</th>
+                  <th className="py-1 pe-3 font-normal">{t("polygenic.z")}</th>
+                  <th className="py-1 pe-3 font-normal">{t("polygenic.agreement")}</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-t font-medium">
-                  <td className="py-1 pr-3">{t("polygenic.your_mix")}</td>
-                  <td className="py-1 pr-3">{formatPercent(1, lng, 0)}</td>
-                  <td className="py-1 pr-3">—</td>
-                  <td className="py-1 pr-3">{s.density.length ? pct(s.percentile, lng) : "—"}</td>
-                  <td className="py-1 pr-3">{s.density.length ? (s.z > 0 ? "+" : "") + dec(s.z, lng) : "—"}</td>
-                  <td className="py-1 pr-3">{s.density.length ? dec(s.agreement, lng) : "—"}</td>
+                  <td className="py-1 pe-3">{t("polygenic.your_mix")}</td>
+                  <td className="py-1 pe-3">{formatPercent(1, lng, 0)}</td>
+                  <td className="py-1 pe-3">—</td>
+                  <td className="py-1 pe-3">{s.density.length ? pct(s.percentile, lng) : "—"}</td>
+                  <td className="py-1 pe-3">{s.density.length ? (s.z > 0 ? "+" : "") + dec(s.z, lng) : "—"}</td>
+                  <td className="py-1 pe-3">{s.density.length ? dec(s.agreement, lng) : "—"}</td>
                 </tr>
                 {byPop.map((p) => (
                   <tr key={p.code} className={p.code === top ? "border-t font-medium" : "border-t"}>
-                    <td className="py-1 pr-3">{t(`pop.${p.code.toLowerCase()}`)}</td>
-                    <td className="py-1 pr-3">{formatPercent(shareOf(r, p.code.toLowerCase()), lng, 0)}</td>
-                    <td className="py-1 pr-3">{formatNumber(p.samples, lng)}</td>
-                    <td className="py-1 pr-3">{p.density.length ? pct(p.percentile, lng) : "—"}</td>
-                    <td className="py-1 pr-3">{p.density.length ? (p.z > 0 ? "+" : "") + dec(p.z, lng) : "—"}</td>
-                    <td className="py-1 pr-3">{p.density.length ? dec(p.agreement, lng) : "—"}</td>
+                    <td className="py-1 pe-3">{t(`pop.${p.code.toLowerCase()}`)}</td>
+                    <td className="py-1 pe-3">{formatPercent(shareOf(r, p.code.toLowerCase()), lng, 0)}</td>
+                    <td className="py-1 pe-3">{formatNumber(p.samples, lng)}</td>
+                    <td className="py-1 pe-3">{p.density.length ? pct(p.percentile, lng) : "—"}</td>
+                    <td className="py-1 pe-3">{p.density.length ? (p.z > 0 ? "+" : "") + dec(p.z, lng) : "—"}</td>
+                    <td className="py-1 pe-3">{p.density.length ? dec(p.agreement, lng) : "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -583,26 +583,26 @@ function CoverageTable({ r }: { r: PolygenicReport }) {
     <div className="overflow-x-auto">
       <table className="w-full text-xs">
         <thead>
-          <tr className="text-left text-muted-foreground">
-            <th className="py-1 pr-3 font-normal">{t("polygenic.col.score")}</th>
-            <th className="py-1 pr-3 font-normal">{t("polygenic.col.variants")}</th>
-            <th className="py-1 pr-3 font-normal">{t("polygenic.col.in_panel")}</th>
-            <th className="py-1 pr-3 font-normal">{t("polygenic.col.read")}</th>
-            <th className="py-1 pr-3 font-normal">{t("polygenic.col.deduced")}</th>
-            <th className="py-1 pr-3 font-normal">{t("polygenic.agreement")}</th>
+          <tr className="text-start text-muted-foreground">
+            <th className="py-1 pe-3 font-normal">{t("polygenic.col.score")}</th>
+            <th className="py-1 pe-3 font-normal">{t("polygenic.col.variants")}</th>
+            <th className="py-1 pe-3 font-normal">{t("polygenic.col.in_panel")}</th>
+            <th className="py-1 pe-3 font-normal">{t("polygenic.col.read")}</th>
+            <th className="py-1 pe-3 font-normal">{t("polygenic.col.deduced")}</th>
+            <th className="py-1 pe-3 font-normal">{t("polygenic.agreement")}</th>
           </tr>
         </thead>
         <tbody>
           {r.scores.map((s) => (
             <tr key={s.id} className="border-t">
-              <td className="py-1 pr-3">
+              <td className="py-1 pe-3">
                 {traitLabel(s.trait_name).text} <span className="text-muted-foreground">({s.id})</span>
               </td>
-              <td className="py-1 pr-3">{formatNumber(s.variants, lng)}</td>
-              <td className="py-1 pr-3">{formatNumber(s.in_panel, lng)}</td>
-              <td className="py-1 pr-3">{formatNumber(s.read, lng)}</td>
-              <td className="py-1 pr-3">{formatNumber(s.deduced, lng)}</td>
-              <td className="py-1 pr-3">{dec(s.agreement, lng)}</td>
+              <td className="py-1 pe-3">{formatNumber(s.variants, lng)}</td>
+              <td className="py-1 pe-3">{formatNumber(s.in_panel, lng)}</td>
+              <td className="py-1 pe-3">{formatNumber(s.read, lng)}</td>
+              <td className="py-1 pe-3">{formatNumber(s.deduced, lng)}</td>
+              <td className="py-1 pe-3">{dec(s.agreement, lng)}</td>
             </tr>
           ))}
         </tbody>

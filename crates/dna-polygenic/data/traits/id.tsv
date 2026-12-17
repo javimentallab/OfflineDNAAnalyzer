@@ -1,0 +1,50 @@
+Coronary artery disease	Penyakit arteri koroner	automatic
+Atrial fibrillation	Fibrilasi atrium	automatic
+Type 2 diabetes	Diabetes tipe 2	automatic
+Ischemic stroke	Stroke iskemik	automatic
+Venous thromboembolism	Tromboemboli vena	automatic
+LDL cholesterol	Kolesterol LDL	automatic
+HDL cholesterol	Kolesterol HDL	automatic
+Triglycerides	Trigliserida	automatic
+Systolic blood pressure	Tekanan darah sistolik	automatic
+Chronic kidney disease	Penyakit ginjal kronis	automatic
+Gout	Gout	automatic
+Body mass index	Indeks massa tubuh	automatic
+Height	Tinggi badan	automatic
+Breast cancer	Kanker payudara	automatic
+Prostate cancer	Kanker prostat	automatic
+Colorectal cancer	Kanker kolorektal	automatic
+Melanoma	Melanoma	automatic
+Asthma	Asma	automatic
+Type 1 diabetes	Diabetes tipe 1	official	243377
+Coeliac disease	Penyakit celiac	official	555
+Rheumatoid arthritis	Artritis reumatoid	official	284130
+Psoriasis	Psoriasis	automatic
+Multiple sclerosis	Multiple sclerosis	official	802
+Inflammatory bowel disease	Penyakit radang usus	automatic
+Hypothyroidism	Hipotiroidisme	automatic
+Alzheimer disease	Penyakit Alzheimer	official	238616
+Parkinson disease	Penyakit Parkinson	automatic
+Glaucoma	Glaukoma	automatic
+Age-related macular degeneration	Degenerasi makula terkait usia	official	279
+Osteoporosis	Osteoporosis	automatic
+Gallstones	Batu empedu	automatic
+Systemic lupus erythematosus	Lupus eritematosus sistemik	official	536
+Cognitive ability (fluid intelligence)	Kemampuan kognitif (kecerdasan fluida)	automatic
+Years of education	Lama pendidikan	automatic
+Neuroticism	Neurotisisme	automatic
+Vitamin D (25-hydroxyvitamin D)	Vitamin D (25-hidroksivitamin D)	automatic
+Ferritin	Feritin	automatic
+Glycated haemoglobin (HbA1c)	Hemoglobin terglikasi (HbA1c)	automatic
+Uric acid	Asam urat	automatic
+Total cholesterol	Kolesterol total	automatic
+Lipoprotein(a)	Lipoprotein(a)	automatic
+Total bilirubin	Bilirubin total	automatic
+Alanine aminotransferase (ALT)	Alanin aminotransferase (ALT)	automatic
+Gamma-glutamyl transferase (GGT)	Gamma-glutamil transferase (GGT)	automatic
+C-reactive protein	Protein C-reaktif	automatic
+Calcium	Kalsium	automatic
+Creatinine	Kreatinin	automatic
+Haemoglobin	Hemoglobin	automatic
+Platelet count	Jumlah trombosit	automatic
+White blood cell count	Jumlah sel darah putih	automatic

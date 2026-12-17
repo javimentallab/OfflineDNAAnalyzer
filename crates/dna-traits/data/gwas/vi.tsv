@@ -1,0 +1,45 @@
+# Tên tiếng Việt của các nhóm đặc điểm trong GWAS Catalog (gwas_traits.tsv). Danh mục này chỉ có tiếng Anh:
+# đây là bản dịch tự động làm cho chương trình (17-nov-2026), được đánh dấu như vậy trên giao diện.
+hair_color	Màu tóc
+skin_pigmentation	Sắc tố da
+eye_color	Màu mắt
+tanning	Khả năng rám nắng
+sunburn	Cháy nắng
+sun_sensitivity	Độ nhạy cảm của da với ánh nắng
+freckles	Tàn nhang
+facial_pigmentation	Đốm sắc tố trên mặt
+nevus_count	Số lượng nốt ruồi
+balding	Hói đầu
+hair_shape	Hình dạng tóc (thẳng hay xoăn)
+facial_hair	Độ rậm của râu
+earlobe	Dái tai dính
+lobe_size	Kích thước dái tai
+ear_protrusion	Tai vểnh
+ear_shape	Hình dạng tai
+nose_shape	Hình dạng mũi
+chin_shape	Hình dạng cằm
+lip_shape	Hình dạng môi
+wrinkles	Nếp nhăn trên mặt
+handedness	Thuận tay trái hay tay phải
+grip_strength	Lực nắm của bàn tay
+endurance	Sức bền thể chất
+voice_drop	Tuổi vỡ giọng
+coffee	Lượng cà phê tiêu thụ
+caffeine_level	Caffeine trong máu
+tea	Lượng trà tiêu thụ
+alcohol	Lượng rượu bia tiêu thụ
+bitter_drinks	Lượng đồ uống đắng tiêu thụ (cà phê, trà, bia…)
+sweet_drinks	Lượng đồ uống ngọt tiêu thụ (nước ép, nước ngọt…)
+flushing	Đỏ mặt
+sweet_liking	Sở thích đồ ngọt
+bitter_taste	Cảm nhận vị đắng
+sweet_taste	Cảm nhận vị ngọt
+taste	Cảm nhận vị giác
+smell	Khứu giác
+motion_sickness	Say tàu xe
+chronotype	Nhịp sinh học (người dậy sớm hay thức khuya)
+sleep_duration	Số giờ ngủ
+sleep_latency	Thời gian để đi vào giấc ngủ
+daytime_sleepiness	Buồn ngủ ban ngày
+short_sleep	Ngủ ít
+snoring	Ngáy

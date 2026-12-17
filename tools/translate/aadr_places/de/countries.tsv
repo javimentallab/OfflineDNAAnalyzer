@@ -1,0 +1,276 @@
+# Countries: English name, name in the language (CLDR data of Node and the forms of the AADR).
+Afghanistan	Afghanistan
+Åland Islands	Ålandinseln
+Albania	Albanien
+Algeria	Algerien
+American Samoa	Amerikanisch-Samoa
+Andorra	Andorra
+Angola	Angola
+Anguilla	Anguilla
+Antarctica	Antarktis
+Antigua & Barbuda	Antigua und Barbuda
+Argentina	Argentinien
+Armenia	Armenien
+Aruba	Aruba
+Ascension Island	Ascension
+Australia	Australien
+Austria	Österreich
+Azerbaijan	Aserbaidschan
+Bahamas	Bahamas
+Bahrain	Bahrain
+Bangladesh	Bangladesch
+Barbados	Barbados
+Belarus	Belarus
+Belgium	Belgien
+Belize	Belize
+Benin	Benin
+Bermuda	Bermuda
+Bhutan	Bhutan
+Bolivia	Bolivien
+Bosnia & Herzegovina	Bosnien und Herzegowina
+Botswana	Botsuana
+Bouvet Island	Bouvetinsel
+Brazil	Brasilien
+British Indian Ocean Territory	Britisches Territorium im Indischen Ozean
+British Virgin Islands	Britische Jungferninseln
+Brunei	Brunei Darussalam
+Bulgaria	Bulgarien
+Burkina Faso	Burkina Faso
+Burundi	Burundi
+Cambodia	Kambodscha
+Cameroon	Kamerun
+Canada	Kanada
+Canary Islands	Kanarische Inseln
+Cape Verde	Cabo Verde
+Caribbean Netherlands	Karibische Niederlande
+Cayman Islands	Kaimaninseln
+Central African Republic	Zentralafrikanische Republik
+Ceuta & Melilla	Ceuta und Melilla
+Chad	Tschad
+Chile	Chile
+China	China
+Christmas Island	Weihnachtsinsel
+Clipperton Island	Clipperton-Insel
+Cocos (Keeling) Islands	Kokosinseln
+Colombia	Kolumbien
+Comoros	Komoren
+Congo - Brazzaville	Kongo-Brazzaville
+Congo - Kinshasa	Kongo-Kinshasa
+Cook Islands	Cookinseln
+Costa Rica	Costa Rica
+Côte d’Ivoire	Côte d’Ivoire
+Croatia	Kroatien
+Cuba	Kuba
+Curaçao	Curaçao
+Cyprus	Zypern
+Czechia	Tschechien
+Denmark	Dänemark
+Diego Garcia	Diego Garcia
+Djibouti	Dschibuti
+Dominica	Dominica
+Dominican Republic	Dominikanische Republik
+Ecuador	Ecuador
+Egypt	Ägypten
+El Salvador	El Salvador
+Equatorial Guinea	Äquatorialguinea
+Eritrea	Eritrea
+Estonia	Estland
+Eswatini	Eswatini
+Ethiopia	Äthiopien
+European Union	Europäische Union
+Eurozone	Eurozone
+Falkland Islands	Falklandinseln
+Faroe Islands	Färöer
+Fiji	Fidschi
+Finland	Finnland
+France	Frankreich
+French Guiana	Französisch-Guayana
+French Polynesia	Französisch-Polynesien
+French Southern Territories	Französische Süd- und Antarktisgebiete
+Gabon	Gabun
+Gambia	Gambia
+Georgia	Georgien
+Germany	Deutschland
+Ghana	Ghana
+Gibraltar	Gibraltar
+Greece	Griechenland
+Greenland	Grönland
+Grenada	Grenada
+Guadeloupe	Guadeloupe
+Guam	Guam
+Guatemala	Guatemala
+Guernsey	Guernsey
+Guinea	Guinea
+Guinea-Bissau	Guinea-Bissau
+Guyana	Guyana
+Haiti	Haiti
+Heard & McDonald Islands	Heard und McDonaldinseln
+Honduras	Honduras
+Hong Kong SAR China	Sonderverwaltungsregion Hongkong
+Hungary	Ungarn
+Iceland	Island
+India	Indien
+Indonesia	Indonesien
+Iran	Iran
+Iraq	Irak
+Ireland	Irland
+Isle of Man	Isle of Man
+Israel	Israel
+Italy	Italien
+Jamaica	Jamaika
+Japan	Japan
+Jersey	Jersey
+Jordan	Jordanien
+Kazakhstan	Kasachstan
+Kenya	Kenia
+Kiribati	Kiribati
+Kosovo	Kosovo
+Kuwait	Kuwait
+Kyrgyzstan	Kirgisistan
+Laos	Laos
+Latvia	Lettland
+Lebanon	Libanon
+Lesotho	Lesotho
+Liberia	Liberia
+Libya	Libyen
+Liechtenstein	Liechtenstein
+Lithuania	Litauen
+Luxembourg	Luxemburg
+Macao SAR China	Sonderverwaltungsregion Macau
+Madagascar	Madagaskar
+Malawi	Malawi
+Malaysia	Malaysia
+Maldives	Malediven
+Mali	Mali
+Malta	Malta
+Marshall Islands	Marshallinseln
+Martinique	Martinique
+Mauritania	Mauretanien
+Mauritius	Mauritius
+Mayotte	Mayotte
+Mexico	Mexiko
+Micronesia	Mikronesien
+Moldova	Republik Moldau
+Monaco	Monaco
+Mongolia	Mongolei
+Montenegro	Montenegro
+Montserrat	Montserrat
+Morocco	Marokko
+Mozambique	Mosambik
+Myanmar (Burma)	Myanmar
+Namibia	Namibia
+Nauru	Nauru
+Nepal	Nepal
+Netherlands	Niederlande
+New Caledonia	Neukaledonien
+New Zealand	Neuseeland
+Nicaragua	Nicaragua
+Niger	Niger
+Nigeria	Nigeria
+Niue	Niue
+Norfolk Island	Norfolkinsel
+North Korea	Nordkorea
+North Macedonia	Nordmazedonien
+Northern Mariana Islands	Nördliche Marianen
+Norway	Norwegen
+Oman	Oman
+Outlying Oceania	Äußeres Ozeanien
+Pakistan	Pakistan
+Palau	Palau
+Palestinian Territories	Palästinensische Autonomiegebiete
+Panama	Panama
+Papua New Guinea	Papua-Neuguinea
+Paraguay	Paraguay
+Peru	Peru
+Philippines	Philippinen
+Pitcairn Islands	Pitcairninseln
+Poland	Polen
+Portugal	Portugal
+Pseudo-Accents	Pseudo-Akzente
+Pseudo-Bidi	Pseudo-Bidi
+Puerto Rico	Puerto Rico
+Qatar	Katar
+Réunion	Réunion
+Romania	Rumänien
+Russia	Russland
+Rwanda	Ruanda
+Samoa	Samoa
+San Marino	San Marino
+São Tomé & Príncipe	São Tomé und Príncipe
+Sark	Sark
+Saudi Arabia	Saudi-Arabien
+Senegal	Senegal
+Serbia	Serbien
+Seychelles	Seychellen
+Sierra Leone	Sierra Leone
+Singapore	Singapur
+Sint Maarten	Sint Maarten
+Slovakia	Slowakei
+Slovenia	Slowenien
+Solomon Islands	Salomonen
+Somalia	Somalia
+South Africa	Südafrika
+South Georgia & South Sandwich Islands	Südgeorgien und die Südlichen Sandwichinseln
+South Korea	Südkorea
+South Sudan	Südsudan
+Spain	Spanien
+Sri Lanka	Sri Lanka
+St. Barthélemy	St. Barthélemy
+St. Helena	St. Helena
+St. Kitts & Nevis	St. Kitts und Nevis
+St. Lucia	St. Lucia
+St. Martin	St. Martin
+St. Pierre & Miquelon	St. Pierre und Miquelon
+St. Vincent & Grenadines	St. Vincent und die Grenadinen
+Sudan	Sudan
+Suriname	Suriname
+Svalbard & Jan Mayen	Spitzbergen und Jan Mayen
+Sweden	Schweden
+Switzerland	Schweiz
+Syria	Syrien
+Taiwan	Taiwan
+Tajikistan	Tadschikistan
+Tanzania	Tansania
+Thailand	Thailand
+Timor-Leste	Timor-Leste
+Togo	Togo
+Tokelau	Tokelau
+Tonga	Tonga
+Trinidad & Tobago	Trinidad und Tobago
+Tristan da Cunha	Tristan da Cunha
+Tunisia	Tunesien
+Türkiye	Türkei
+Turkmenistan	Turkmenistan
+Turks & Caicos Islands	Turks- und Caicosinseln
+Tuvalu	Tuvalu
+U.S. Outlying Islands	Amerikanische Überseeinseln
+U.S. Virgin Islands	Amerikanische Jungferninseln
+Uganda	Uganda
+Ukraine	Ukraine
+United Arab Emirates	Vereinigte Arabische Emirate
+United Kingdom	Vereinigtes Königreich
+United Nations	Vereinte Nationen
+United States	Vereinigte Staaten
+Unknown Region	Unbekannte Region
+Uruguay	Uruguay
+Uzbekistan	Usbekistan
+Vanuatu	Vanuatu
+Vatican City	Vatikanstadt
+Venezuela	Venezuela
+Vietnam	Vietnam
+Wallis & Futuna	Wallis und Futuna
+Western Sahara	Westsahara
+Yemen	Jemen
+Zambia	Sambia
+Zimbabwe	Simbabwe
+USA	USA
+Turkey	Türkei
+Bosnia-Herzegovina	Bosnien und Herzegowina
+Czech Republic	Tschechien
+Republic of Korea	Südkorea
+Democratic Republic of the Congo	Demokratische Republik Kongo
+Curacao	Curaçao
+Federated States of Micronesia	Föderierte Staaten von Mikronesien
+Abkhazia	Abchasien
+Ivory Coast	Elfenbeinküste
+Czech	Tschechien

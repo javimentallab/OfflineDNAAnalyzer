@@ -1,0 +1,50 @@
+Coronary artery disease	Bệnh động mạch vành	automatic
+Atrial fibrillation	Rung nhĩ	automatic
+Type 2 diabetes	Đái tháo đường típ 2	automatic
+Ischemic stroke	Đột quỵ thiếu máu cục bộ	automatic
+Venous thromboembolism	Huyết khối tĩnh mạch	automatic
+LDL cholesterol	Cholesterol LDL	automatic
+HDL cholesterol	Cholesterol HDL	automatic
+Triglycerides	Triglyceride	automatic
+Systolic blood pressure	Huyết áp tâm thu	automatic
+Chronic kidney disease	Bệnh thận mạn tính	automatic
+Gout	Bệnh gút	automatic
+Body mass index	Chỉ số khối cơ thể (BMI)	automatic
+Height	Chiều cao	automatic
+Breast cancer	Ung thư vú	automatic
+Prostate cancer	Ung thư tuyến tiền liệt	automatic
+Colorectal cancer	Ung thư đại trực tràng	automatic
+Melanoma	U hắc tố (melanoma)	automatic
+Asthma	Hen suyễn	automatic
+Type 1 diabetes	Đái tháo đường típ 1	official	243377
+Coeliac disease	Bệnh celiac	official	555
+Rheumatoid arthritis	Viêm khớp dạng thấp	official	284130
+Psoriasis	Bệnh vảy nến	automatic
+Multiple sclerosis	Xơ cứng rải rác	official	802
+Inflammatory bowel disease	Bệnh viêm ruột	automatic
+Hypothyroidism	Suy giáp	automatic
+Alzheimer disease	Bệnh Alzheimer	official	238616
+Parkinson disease	Bệnh Parkinson	automatic
+Glaucoma	Bệnh tăng nhãn áp (glaucoma)	automatic
+Age-related macular degeneration	Thoái hóa điểm vàng do tuổi già	official	279
+Osteoporosis	Loãng xương	automatic
+Gallstones	Sỏi mật	automatic
+Systemic lupus erythematosus	Lupus ban đỏ hệ thống	official	536
+Cognitive ability (fluid intelligence)	Năng lực nhận thức (trí thông minh linh hoạt)	automatic
+Years of education	Số năm đi học	automatic
+Neuroticism	Tính hay lo âu (neuroticism)	automatic
+Vitamin D (25-hydroxyvitamin D)	Vitamin D (25-hydroxyvitamin D)	automatic
+Ferritin	Ferritin	automatic
+Glycated haemoglobin (HbA1c)	Hemoglobin glycosyl hóa (HbA1c)	automatic
+Uric acid	Axit uric	automatic
+Total cholesterol	Cholesterol toàn phần	automatic
+Lipoprotein(a)	Lipoprotein(a)	automatic
+Total bilirubin	Bilirubin toàn phần	automatic
+Alanine aminotransferase (ALT)	Alanine aminotransferase (ALT)	automatic
+Gamma-glutamyl transferase (GGT)	Gamma-glutamyl transferase (GGT)	automatic
+C-reactive protein	Protein phản ứng C (CRP)	automatic
+Calcium	Canxi	automatic
+Creatinine	Creatinine	automatic
+Haemoglobin	Hemoglobin	automatic
+Platelet count	Số lượng tiểu cầu	automatic
+White blood cell count	Số lượng bạch cầu	automatic

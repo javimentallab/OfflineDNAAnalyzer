@@ -1,0 +1,45 @@
+# Norske navn på trekkgruppene i GWAS Catalog (gwas_traits.tsv). Katalogen gir dem bare på engelsk:
+# automatisk oversettelse laget for programmet (17. nov. 2026), merket slik i grensesnittet.
+hair_color	Hårfarge
+skin_pigmentation	Hudpigmentering
+eye_color	Øyenfarge
+tanning	Evne til å bli brun i huden
+sunburn	Solbrenthet
+sun_sensitivity	Hudens følsomhet for sol
+freckles	Fregner
+facial_pigmentation	Pigmentflekker i ansiktet
+nevus_count	Antall føflekker
+balding	Skallethet
+hair_shape	Hårform (glatt eller krøllete)
+facial_hair	Skjeggvekst
+earlobe	Sammenvokst ørelapp
+lobe_size	Størrelse på ørelappen
+ear_protrusion	Utstående ører
+ear_shape	Ørenes form
+nose_shape	Nesens form
+chin_shape	Hakens form
+lip_shape	Leppenes form
+wrinkles	Rynker i ansiktet
+handedness	Venstre- eller høyrehendthet
+grip_strength	Gripestyrke i hånden
+endurance	Fysisk utholdenhet
+voice_drop	Alder ved stemmebrudd
+coffee	Kaffeforbruk
+caffeine_level	Koffein i blodet
+tea	Teforbruk
+alcohol	Alkoholforbruk
+bitter_drinks	Forbruk av bitre drikker (kaffe, te, øl …)
+sweet_drinks	Forbruk av søte drikker (juice, brus …)
+flushing	Rødming i ansiktet
+sweet_liking	Smak for søtt
+bitter_taste	Oppfatning av bitter smak
+sweet_taste	Oppfatning av søt smak
+taste	Smakssans
+smell	Luktesans
+motion_sickness	Bevegelsessyke (reisesyke)
+chronotype	Kronotype (A- eller B-menneske)
+sleep_duration	Søvnlengde
+sleep_latency	Tid det tar å sovne
+daytime_sleepiness	Søvnighet på dagtid
+short_sleep	Kort søvn
+snoring	Snorking

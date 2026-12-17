@@ -1,0 +1,145 @@
+# What kind of place a segment is, by its first or last words, and how it is said in Finnish.
+# `suffix<TAB>English<TAB>Finnish`: {n} is the name; Finnish puts it before the kind with a hyphen («Tolna County» → «Tolna-piirikunta»; a name of several words: «Grand Est -alue»).
+suffix	Autonomous Region	{n}-autonominen alue
+suffix	Autonomous Prefecture	{n}-autonominen prefektuuri
+suffix	Autonomous County	{n}-autonominen piirikunta
+suffix	Autonomous Okrug	{n}-autonominen okrugi
+suffix	Autonomous Oblast	{n}-autonominen oblasti
+suffix	Autonomous Republic	{n}-autonominen tasavalta
+suffix	Republic of	{n}-tasavalta
+suffix	Republic	{n}-tasavalta
+suffix	Regional Unit	{n}-alueyksikkö
+suffix	Municipal District	{n}-kunnallispiiri
+suffix	City Municipality	{n}-kaupunkikunta
+suffix	city Municipality	{n}-kaupunkikunta
+suffix	district District	{n}-piiri
+suffix	County	{n}-piirikunta
+suffix	county	{n}-piirikunta
+suffix	Region	{n}-alue
+suffix	region	{n}-alue
+suffix	District	{n}-piiri
+suffix	district	{n}-piiri
+suffix	Province	{n}-provinssi
+suffix	province	{n}-provinssi
+suffix	Municipality	{n}-kunta
+suffix	Muncipality	{n}-kunta
+suffix	municipality	{n}-kunta
+suffix	Regency	{n}-regenssi
+suffix	Oblast	{n}-oblasti
+suffix	oblast	{n}-oblasti
+suffix	Krai	{n}-kraiji
+suffix	Raion	{n}-rajoni
+suffix	Rayon	{n}-rajoni
+suffix	Department	{n}-departementti
+suffix	Dpto.	{n}-departementti
+suffix	Arrondissement	{n}-arrondissementti
+suffix	Prefecture	{n}-prefektuuri
+suffix	Governorate	{n}-kuvernoraatti
+suffix	Ulus	{n}-ulus
+suffix	Village	{n}-kylä
+suffix	village	{n}-kylä
+suffix	town	{n}-kaupunki
+suffix	Town	{n}-kaupunki
+suffix	City	{n}-kaupunki
+suffix	city	{n}-kaupunki
+suffix	commune	{n}-kommuuni
+suffix	Commune	{n}-kommuuni
+suffix	parish	{n}-seurakunta
+suffix	Parish	{n}-seurakunta
+suffix	State	{n}-osavaltio
+suffix	Islands	{n}-saaret
+suffix	Island	{n}-saari
+suffix	island	{n}-saari
+suffix	Rock Shelter	{n}-kalliosuojus
+suffix	Rockshelter	{n}-kalliosuojus
+suffix	rock shelter	{n}-kalliosuojus
+suffix	rockshelter	{n}-kalliosuojus
+suffix	Shell Midden	{n}-simpukkakasa
+suffix	shell midden	{n}-simpukkakasa
+suffix	Midden	{n}-jätekasa
+suffix	Caves	{n}-luolat
+suffix	Cave	{n}-luola
+suffix	cave	{n}-luola
+suffix	Cavern	{n}-luola
+suffix	River	{n}-joki
+suffix	river	{n}-joki
+suffix	Lake	{n}-järvi
+suffix	Valley	{n}-laakso
+suffix	valley	{n}-laakso
+suffix	Bay	{n}-lahti
+suffix	Hills	{n}-kukkulat
+suffix	Hill	{n}-kukkula
+suffix	Mountains	{n}-vuoret
+suffix	Mountain	{n}-vuori
+suffix	mountain	{n}-vuori
+suffix	Peninsula	{n}-niemimaa
+suffix	peninsula	{n}-niemimaa
+suffix	Plain	{n}-tasanko
+suffix	Plateau	{n}-ylänkö
+suffix	Desert	{n}-autiomaa
+suffix	Coast	{n}-rannikko
+suffix	coast	{n}-rannikko
+suffix	Basin	{n}-allas
+suffix	basin	{n}-allas
+suffix	Site	{n}-löytöpaikka
+suffix	site	{n}-löytöpaikka
+suffix	Cemetery	{n}-hautausmaa
+suffix	cemetery	{n}-hautausmaa
+suffix	Necropolis	{n}-nekropoli
+suffix	necropolis	{n}-nekropoli
+suffix	Quarry	{n}-louhos
+suffix	quarry	{n}-louhos
+suffix	Settlement	{n}-asutus
+suffix	settlement	{n}-asutus
+suffix	Hillfort	{n}-linnavuori
+suffix	hillfort	{n}-linnavuori
+suffix	Reservoir	{n}-tekojärvi
+suffix	National Park	{n}-kansallispuisto
+suffix	Nature Reserve	{n}-luonnonsuojelualue
+suffix	Burial Ground	{n}-hautausmaa
+suffix	Tomb	{n}-hauta
+suffix	tomb	{n}-hauta
+suffix	Barrow	{n}-hautakumpu
+suffix	Shell Mound	{n}-simpukkakumpu
+suffix	Mounds	{n}-kummut
+suffix	Cairns	{n}-röykkiöt
+suffix	Cairn	{n}-röykkiö
+suffix	Cist	{n}-kivikirstu
+suffix	Mound	{n}-kumpu
+suffix	Kurgan	{n}-kurgaani
+suffix	kurgan	{n}-kurgaani
+suffix	Farm	{n}-tila
+suffix	farm	{n}-tila
+suffix	Church	{n}-kirkko
+suffix	Abbey	{n}-luostari
+suffix	Castle	{n}-linna
+suffix	Monastery	{n}-luostari
+suffix	Fort	{n}-linnoitus
+suffix	Steppe	{n}-aro
+prefix	Republic of	{n}-tasavalta
+prefix	Isle of	{n}-saari
+prefix	Island of	{n}-saari
+prefix	Province of	{n}-provinssi
+prefix	Region of	{n}-alue
+prefix	Lake	{n}-järvi
+prefix	Mount	{n}-vuori
+prefix	Cape	{n}-niemi
+prefix	village of	{n}-kylä
+prefix	village	{n}-kylä
+prefix	Village	{n}-kylä
+prefix	Vale of	{n}-laakso
+prefix	Valley of	{n}-laakso
+prefix	Cave of	{n}-luola
+prefix	Necropolis of	{n}-nekropoli
+prefix	Gulf of	{n}-lahti
+prefix	Strait of	{n}-salmi
+prefix	Bay of	{n}-lahti
+prefix	Abbey of	{n}-luostari
+prefix	Palace of	{n}-palatsi
+prefix	Church of	{n}-kirkko
+prefix	cemetery	{n}-hautausmaa
+prefix	Cemetery	{n}-hautausmaa
+prefix	site	{n}-löytöpaikka
+prefix	field	{n}-kenttä
+prefix	church	{n}-kirkko
+prefix	modern	nykyinen {n}

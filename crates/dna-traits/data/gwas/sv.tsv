@@ -1,0 +1,45 @@
+# Svenska namn på grupperna av egenskaper i GWAS Catalog (gwas_traits.tsv). Katalogen anger dem bara på engelska:
+# automatisk översättning gjord för programmet (17 nov 2026), markerad så i gränssnittet.
+hair_color	Hårfärg
+skin_pigmentation	Hudpigmentering
+eye_color	Ögonfärg
+tanning	Förmåga att bli brun
+sunburn	Solbränna
+sun_sensitivity	Hudens känslighet för sol
+freckles	Fräknar
+facial_pigmentation	Pigmentfläckar i ansiktet
+nevus_count	Antal födelsemärken
+balding	Håravfall
+hair_shape	Hårets form (rakt eller lockigt)
+facial_hair	Skäggväxt
+earlobe	Fastvuxna öronlobar
+lobe_size	Öronlobens storlek
+ear_protrusion	Utstående öron
+ear_shape	Örats form
+nose_shape	Näsans form
+chin_shape	Hakans form
+lip_shape	Läpparnas form
+wrinkles	Rynkor i ansiktet
+handedness	Vänsterhänthet eller högerhänthet
+grip_strength	Greppstyrka i handen
+endurance	Fysisk uthållighet
+voice_drop	Ålder för målbrottet
+coffee	Kaffekonsumtion
+caffeine_level	Koffein i blodet
+tea	Tekonsumtion
+alcohol	Alkoholkonsumtion
+bitter_drinks	Konsumtion av bittra drycker (kaffe, te, öl…)
+sweet_drinks	Konsumtion av söta drycker (juice, läsk…)
+flushing	Rodnad i ansiktet
+sweet_liking	Förkärlek för sött
+bitter_taste	Uppfattning av bitter smak
+sweet_taste	Uppfattning av söt smak
+taste	Smaksinne
+smell	Luktsinne
+motion_sickness	Åksjuka
+chronotype	Kronotyp (morgon- eller kvällsmänniska)
+sleep_duration	Antal timmars sömn
+sleep_latency	Tid att somna
+daytime_sleepiness	Sömnighet under dagen
+short_sleep	Kort sömn
+snoring	Snarkning

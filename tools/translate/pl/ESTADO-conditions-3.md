@@ -1,0 +1,1 @@
+Nombres de enfermedad parte 3 (filas 5201-final, 2571 filas): HECHA -> conditions_part3.tsv (validada: claves/orden contra es.tsv, sin vacios ni TAB, LF, sin BOM). Trabajo en cond3/ (man_*.txt + build.py).

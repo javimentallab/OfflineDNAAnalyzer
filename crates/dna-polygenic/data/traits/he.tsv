@@ -1,0 +1,50 @@
+Coronary artery disease	מחלת עורקים כליליים	automatic
+Atrial fibrillation	פרפור פרוזדורים	automatic
+Type 2 diabetes	סוכרת מסוג 2	automatic
+Ischemic stroke	שבץ איסכמי	automatic
+Venous thromboembolism	תרומבואמבוליזם ורידי	automatic
+LDL cholesterol	כולסטרול LDL	automatic
+HDL cholesterol	כולסטרול HDL	automatic
+Triglycerides	טריגליצרידים	automatic
+Systolic blood pressure	לחץ דם סיסטולי	automatic
+Chronic kidney disease	מחלת כליות כרונית	automatic
+Gout	שגדון	automatic
+Body mass index	מדד מסת גוף	automatic
+Height	גובה	automatic
+Breast cancer	סרטן השד	automatic
+Prostate cancer	סרטן הערמונית	automatic
+Colorectal cancer	סרטן המעי הגס והפי הטבעת	automatic
+Melanoma	מלנומה	automatic
+Asthma	אסתמה	automatic
+Type 1 diabetes	סוכרת מסוג 1	official	243377
+Coeliac disease	צליאק	official	555
+Rheumatoid arthritis	דלקת מפרקים שגרונתית	official	284130
+Psoriasis	פסוריאזיס	automatic
+Multiple sclerosis	טרשת נפוצה	official	802
+Inflammatory bowel disease	מחלת מעי דלקתית	automatic
+Hypothyroidism	תת-פעילות של בלוטת התריס	automatic
+Alzheimer disease	מחלת אלצהיימר	official	238616
+Parkinson disease	מחלת פרקינסון	automatic
+Glaucoma	גלאוקומה	automatic
+Age-related macular degeneration	ניוון מקולרי הקשור לגיל	official	279
+Osteoporosis	אוסטיאופורוזיס	automatic
+Gallstones	אבנים בכיס המרה	automatic
+Systemic lupus erythematosus	זאבת אדמנתית מערכתית	official	536
+Cognitive ability (fluid intelligence)	יכולת קוגניטיבית (אינטליגנציה נזילה)	automatic
+Years of education	שנות לימוד	automatic
+Neuroticism	נוירוטיות	automatic
+Vitamin D (25-hydroxyvitamin D)	ויטמין D (25-הידרוקסי ויטמין D)	automatic
+Ferritin	פריטין	automatic
+Glycated haemoglobin (HbA1c)	המוגלובין מסוכרר (HbA1c)	automatic
+Uric acid	חומצת שתן	automatic
+Total cholesterol	כולסטרול כולל	automatic
+Lipoprotein(a)	ליפופרוטאין(a)	automatic
+Total bilirubin	בילירובין כולל	automatic
+Alanine aminotransferase (ALT)	אלנין אמינוטרנספראז (ALT)	automatic
+Gamma-glutamyl transferase (GGT)	גמא-גלוטמיל טרנספראז (GGT)	automatic
+C-reactive protein	חלבון C-ריאקטיבי	automatic
+Calcium	סידן	automatic
+Creatinine	קריאטינין	automatic
+Haemoglobin	המוגלובין	automatic
+Platelet count	ספירת טסיות	automatic
+White blood cell count	ספירת תאי דם לבנים	automatic

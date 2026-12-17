@@ -1,0 +1,153 @@
+# What kind of place a segment is, by its first or last words, and how it is said in Korean.
+# `suffix<TAB>English<TAB>Korean`; {n} is the name.
+suffix	Autonomous Region	{n} 자치구
+suffix	Autonomous Prefecture	{n} 자치주
+suffix	Autonomous County	{n} 자치현
+suffix	Autonomous Okrug	{n} 자치구
+suffix	Autonomous Oblast	{n} 자치주
+suffix	Autonomous Republic	{n} 자치공화국
+suffix	Republic of	{n} 공화국
+suffix	Republic	{n} 공화국
+suffix	Regional Unit	{n} 지역구
+suffix	Municipal District	{n} 시할구
+suffix	City Municipality	{n}시
+suffix	city Municipality	{n}시
+suffix	district District	{n} 지구
+suffix	County	{n} 카운티
+suffix	county	{n} 카운티
+suffix	Region	{n} 지역
+suffix	region	{n} 지역
+suffix	District	{n} 지구
+suffix	district	{n} 지구
+suffix	Province	{n}주
+suffix	province	{n}주
+suffix	Municipality	{n} 지방자치체
+suffix	Muncipality	{n} 지방자치체
+suffix	municipality	{n} 지방자치체
+suffix	Regency	{n} 레전시
+suffix	Oblast	{n}주
+suffix	oblast	{n}주
+suffix	Krai	{n} 지방
+suffix	Raion	{n}구
+suffix	Rayon	{n}구
+suffix	Department	{n}도
+suffix	Dpto.	{n}도
+suffix	Arrondissement	{n}군
+suffix	Prefecture	{n}현
+suffix	Governorate	{n}주
+suffix	Ulus	{n} 울루스
+suffix	Village	{n} 마을
+suffix	village	{n} 마을
+suffix	town	{n} 타운
+suffix	Town	{n} 타운
+suffix	City	{n}시
+suffix	city	{n}시
+suffix	commune	{n} 코뮌
+suffix	Commune	{n} 코뮌
+suffix	parish	{n} 교구
+suffix	Parish	{n} 교구
+suffix	State	{n}주
+suffix	Islands	{n} 제도
+suffix	Island	{n}섬
+suffix	island	{n}섬
+suffix	Rock Shelter	{n} 바위그늘 유적
+suffix	Rockshelter	{n} 바위그늘 유적
+suffix	rock shelter	{n} 바위그늘 유적
+suffix	rockshelter	{n} 바위그늘 유적
+suffix	Shell Midden	{n} 패총
+suffix	shell midden	{n} 패총
+suffix	Midden	{n} 패총
+suffix	Caves	{n} 동굴군
+suffix	Cave	{n} 동굴
+suffix	cave	{n} 동굴
+suffix	Cavern	{n} 동굴
+suffix	River	{n}강
+suffix	river	{n}강
+suffix	Lake	{n}호
+suffix	Valley	{n} 계곡
+suffix	valley	{n} 계곡
+suffix	Bay	{n}만
+suffix	Hills	{n} 구릉
+suffix	Hill	{n} 언덕
+suffix	Mountains	{n} 산맥
+suffix	Mountain	{n}산
+suffix	mountain	{n}산
+suffix	Peninsula	{n}반도
+suffix	peninsula	{n}반도
+suffix	Plain	{n} 평원
+suffix	Plateau	{n} 고원
+suffix	Desert	{n} 사막
+suffix	Coast	{n} 해안
+suffix	coast	{n} 해안
+suffix	Basin	{n} 분지
+suffix	basin	{n} 분지
+suffix	Site	{n} 유적
+suffix	site	{n} 유적
+suffix	Cemetery	{n} 묘지
+suffix	cemetery	{n} 묘지
+suffix	Necropolis	{n} 네크로폴리스
+suffix	necropolis	{n} 네크로폴리스
+suffix	Quarry	{n} 채석장
+suffix	quarry	{n} 채석장
+suffix	Settlement	{n} 취락
+suffix	settlement	{n} 취락
+suffix	Hillfort	{n} 구릉 요새
+suffix	hillfort	{n} 구릉 요새
+suffix	Reservoir	{n} 저수지
+suffix	National Park	{n} 국립공원
+suffix	Nature Reserve	{n} 자연 보호구
+suffix	Burial Ground	{n} 매장지
+suffix	Tomb	{n} 무덤
+suffix	tomb	{n} 무덤
+suffix	Barrow	{n} 고분
+suffix	Shell Mound	{n} 패총
+suffix	Mounds	{n} 고분군
+suffix	Cairns	{n} 케언군
+suffix	Cairn	{n} 케언
+suffix	Cist	{n} 석관묘
+suffix	Mound	{n} 고분
+suffix	Kurgan	{n} 쿠르간
+suffix	kurgan	{n} 쿠르간
+suffix	Farm	{n} 농장
+suffix	farm	{n} 농장
+suffix	Church	{n} 교회
+suffix	Abbey	{n} 수도원
+suffix	Castle	{n}성
+suffix	Monastery	{n} 수도원
+suffix	Fort	{n} 요새
+suffix	Steppe	{n} 스텝
+prefix	Republic of	{n} 공화국
+prefix	Isle of	{n}섬
+prefix	Island of	{n}섬
+prefix	Province of	{n}주
+prefix	Region of	{n} 지역
+prefix	Lake	{n}호
+prefix	Mount	{n}산
+prefix	Cape	{n}곶
+prefix	village of	{n} 마을
+prefix	village	{n} 마을
+prefix	Village	{n} 마을
+prefix	Vale of	{n} 계곡
+prefix	Valley of	{n} 계곡
+prefix	Cave of	{n} 동굴
+prefix	Necropolis of	{n} 네크로폴리스
+prefix	Gulf of	{n}만
+prefix	Strait of	{n} 해협
+prefix	Bay of	{n}만
+prefix	Abbey of	{n} 수도원
+prefix	Palace of	{n} 궁전
+prefix	Church of	{n} 교회
+prefix	cemetery	{n} 묘지
+prefix	Cemetery	{n} 묘지
+prefix	site	{n} 유적
+prefix	field	{n} 밭
+prefix	church	{n} 교회
+prefix	modern	현대 {n}
+prefix	Grad	{n}시
+prefix	Općina	{n} 지방자치체
+prefix	Gmina	{n} 구미나
+prefix	Provincia de	{n}주
+prefix	Ptdo. de	{n} 파르티도
+prefix	Ptdo.	{n} 파르티도
+prefix	Bashkia	{n} 지방자치체
+prefix	Kreis	{n}군

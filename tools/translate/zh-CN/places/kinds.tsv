@@ -1,0 +1,146 @@
+# What kind of place a segment is, by its first or last words, and how it is said in Chinese.
+# `suffix<TAB>English<TAB>Chinese`: «Hajdú-Bihar County» → «Hajdú-Bihar州»; {n} is the name,
+# translated when it has an established name. The longest English form is tried first.
+suffix	Autonomous Region	{n}自治区
+suffix	Autonomous Prefecture	{n}自治州
+suffix	Autonomous County	{n}自治县
+suffix	Autonomous Okrug	{n}自治区
+suffix	Autonomous Oblast	{n}自治州
+suffix	Autonomous Republic	{n}自治共和国
+suffix	Republic of	{n}共和国
+suffix	Republic	{n}共和国
+suffix	Regional Unit	{n}区域单位
+suffix	Municipal District	{n}市辖区
+suffix	City Municipality	{n}市
+suffix	city Municipality	{n}市
+suffix	district District	{n}区
+suffix	County	{n}县
+suffix	county	{n}县
+suffix	Region	{n}地区
+suffix	region	{n}地区
+suffix	District	{n}区
+suffix	district	{n}区
+suffix	Province	{n}省
+suffix	province	{n}省
+suffix	Municipality	{n}市
+suffix	Muncipality	{n}市
+suffix	Regency	{n}县
+suffix	municipality	{n}市
+suffix	Oblast	{n}州
+suffix	oblast	{n}州
+suffix	Krai	{n}边疆区
+suffix	Raion	{n}区
+suffix	Rayon	{n}区
+suffix	Department	{n}省
+suffix	Dpto.	{n}省
+suffix	Arrondissement	{n}区
+suffix	Prefecture	{n}县
+suffix	Governorate	{n}省
+suffix	Ulus	{n}乌卢斯
+suffix	Village	{n}村
+suffix	village	{n}村
+suffix	town	{n}镇
+suffix	Town	{n}镇
+suffix	City	{n}市
+suffix	city	{n}市
+suffix	commune	{n}市镇
+suffix	Commune	{n}市镇
+suffix	parish	{n}教区
+suffix	Parish	{n}教区
+suffix	State	{n}州
+suffix	Islands	{n}群岛
+suffix	Island	{n}岛
+suffix	island	{n}岛
+suffix	Rock Shelter	{n}岩厦
+suffix	Rockshelter	{n}岩厦
+suffix	rock shelter	{n}岩厦
+suffix	rockshelter	{n}岩厦
+suffix	Shell Midden	{n}贝丘
+suffix	shell midden	{n}贝丘
+suffix	Midden	{n}贝丘
+suffix	Caves	{n}洞穴群
+suffix	Cave	{n}洞穴
+suffix	cave	{n}洞穴
+suffix	Cavern	{n}洞穴
+suffix	River	{n}河
+suffix	river	{n}河
+suffix	Lake	{n}湖
+suffix	Valley	{n}谷地
+suffix	valley	{n}谷地
+suffix	Bay	{n}湾
+suffix	Hills	{n}丘陵
+suffix	Hill	{n}山丘
+suffix	Mountains	{n}山脉
+suffix	Mountain	{n}山
+suffix	mountain	{n}山
+suffix	Peninsula	{n}半岛
+suffix	peninsula	{n}半岛
+suffix	Plain	{n}平原
+suffix	Plateau	{n}高原
+suffix	Desert	{n}沙漠
+suffix	Coast	{n}海岸
+suffix	coast	{n}海岸
+suffix	Basin	{n}盆地
+suffix	basin	{n}盆地
+suffix	Site	{n}遗址
+suffix	site	{n}遗址
+suffix	Cemetery	{n}墓地
+suffix	cemetery	{n}墓地
+suffix	Necropolis	{n}墓葬群
+suffix	necropolis	{n}墓葬群
+suffix	Quarry	{n}采石场
+suffix	quarry	{n}采石场
+suffix	Settlement	{n}聚落
+suffix	settlement	{n}聚落
+suffix	Hillfort	{n}山堡
+suffix	hillfort	{n}山堡
+suffix	Reservoir	{n}水库
+suffix	National Park	{n}国家公园
+suffix	Nature Reserve	{n}自然保护区
+suffix	Burial Ground	{n}墓地
+suffix	Tomb	{n}墓
+suffix	tomb	{n}墓
+suffix	Barrow	{n}古冢
+suffix	Shell Mound	{n}贝丘
+suffix	Mounds	{n}土墩群
+suffix	Cairns	{n}石冢群
+suffix	Cairn	{n}石冢
+suffix	Cist	{n}石棺墓
+suffix	Mound	{n}土墩
+suffix	Kurgan	{n}库尔干
+suffix	kurgan	{n}库尔干
+suffix	Farm	{n}农场
+suffix	farm	{n}农场
+suffix	Church	{n}教堂
+suffix	Abbey	{n}修道院
+suffix	Castle	{n}城堡
+suffix	Monastery	{n}修道院
+suffix	Fort	{n}堡
+suffix	Steppe	{n}草原
+prefix	Republic of	{n}共和国
+prefix	Isle of	{n}岛
+prefix	Island of	{n}岛
+prefix	Province of	{n}省
+prefix	Region of	{n}地区
+prefix	Lake	{n}湖
+prefix	Mount	{n}山
+prefix	Cape	{n}角
+prefix	village of	{n}村
+prefix	village	{n}村
+prefix	Village	{n}村
+prefix	Vale of	{n}谷地
+prefix	Valley of	{n}谷地
+prefix	Cave of	{n}洞穴
+prefix	Necropolis of	{n}墓葬群
+prefix	Gulf of	{n}湾
+prefix	Strait of	{n}海峡
+prefix	Bay of	{n}湾
+prefix	Abbey of	{n}修道院
+prefix	Palace of	{n}宫殿
+prefix	Church of	{n}教堂
+prefix	cemetery	{n}墓地
+prefix	Cemetery	{n}墓地
+prefix	site	{n}遗址
+prefix	field	{n}田地
+prefix	church	{n}教堂
+prefix	modern	现代{n}

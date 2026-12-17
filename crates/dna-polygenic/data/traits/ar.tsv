@@ -1,0 +1,50 @@
+Coronary artery disease	مرض الشريان التاجي	automatic
+Atrial fibrillation	الرجفان الأذيني	automatic
+Type 2 diabetes	السكري من النوع 2	automatic
+Ischemic stroke	السكتة الدماغية الإقفارية	automatic
+Venous thromboembolism	الانصمام الخثاري الوريدي	automatic
+LDL cholesterol	كوليسترول LDL	automatic
+HDL cholesterol	كوليسترول HDL	automatic
+Triglycerides	الدهون الثلاثية	automatic
+Systolic blood pressure	ضغط الدم الانقباضي	automatic
+Chronic kidney disease	مرض الكلى المزمن	automatic
+Gout	النقرس	automatic
+Body mass index	مؤشر كتلة الجسم	automatic
+Height	الطول	automatic
+Breast cancer	سرطان الثدي	automatic
+Prostate cancer	سرطان البروستاتا	automatic
+Colorectal cancer	سرطان القولون والمستقيم	automatic
+Melanoma	الورم الميلانيني	automatic
+Asthma	الربو	automatic
+Type 1 diabetes	السكري من النوع 1	official	243377
+Coeliac disease	الداء البطني	official	555
+Rheumatoid arthritis	التهاب المفاصل الروماتويدي	official	284130
+Psoriasis	الصدفية	automatic
+Multiple sclerosis	التصلب المتعدد	official	802
+Inflammatory bowel disease	مرض الأمعاء الالتهابي	automatic
+Hypothyroidism	قصور الغدة الدرقية	automatic
+Alzheimer disease	مرض ألزهايمر	official	238616
+Parkinson disease	مرض باركنسون	automatic
+Glaucoma	الغلوكوما (الزرق)	automatic
+Age-related macular degeneration	التنكس البقعي المرتبط بالعمر	official	279
+Osteoporosis	هشاشة العظام	automatic
+Gallstones	حصوات المرارة	automatic
+Systemic lupus erythematosus	الذئبة الحمامية الجهازية	official	536
+Cognitive ability (fluid intelligence)	القدرة المعرفية (الذكاء السائل)	automatic
+Years of education	سنوات التعليم	automatic
+Neuroticism	العصابية	automatic
+Vitamin D (25-hydroxyvitamin D)	فيتامين د (25-هيدروكسي فيتامين د)	automatic
+Ferritin	الفيريتين	automatic
+Glycated haemoglobin (HbA1c)	الهيموغلوبين السكري (HbA1c)	automatic
+Uric acid	حمض اليوريك	automatic
+Total cholesterol	الكوليسترول الكلي	automatic
+Lipoprotein(a)	ليبوبروتين(a)	automatic
+Total bilirubin	البيليروبين الكلي	automatic
+Alanine aminotransferase (ALT)	ألانين أمينوترانسفيراز (ALT)	automatic
+Gamma-glutamyl transferase (GGT)	غاما-غلوتاميل ترانسفيراز (GGT)	automatic
+C-reactive protein	بروتين سي التفاعلي	automatic
+Calcium	الكالسيوم	automatic
+Creatinine	الكرياتينين	automatic
+Haemoglobin	الهيموغلوبين	automatic
+Platelet count	عدد الصفائح الدموية	automatic
+White blood cell count	عدد كريات الدم البيضاء	automatic

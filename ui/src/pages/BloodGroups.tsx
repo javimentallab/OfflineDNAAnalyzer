@@ -114,7 +114,7 @@ function BloodCard({ x }: { x: BloodResult }) {
         <>
           <p className="text-xs">{t(`blood.sys.${x.id}.about`)}</p>
           {x.reasons.length > 0 && (
-            <ul className="list-disc pl-5 text-xs text-muted-foreground">
+            <ul className="list-disc ps-5 text-xs text-muted-foreground">
               {x.reasons.map((r) => (
                 <li key={r}>{t(`blood.reason.${r}`)}</li>
               ))}
@@ -127,12 +127,12 @@ function BloodCard({ x }: { x: BloodResult }) {
           {x.level && <p className="text-xs text-muted-foreground">{t(`blood.level_note.${x.level}`)}</p>}
           <div className="space-y-0.5 text-xs">
             <span className="font-medium">{t("traits.sources")}:</span>
-            <ul className="list-disc pl-5">
+            <ul className="list-disc ps-5">
               {x.refs.map((r) => (
                 <li key={r.cite}>
                   {r.cite}
                   {r.pmid && (
-                    <Button variant="link" size="sm" className="no-print ml-1 h-auto p-0" onClick={() => void openUrl(`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`)}>
+                    <Button variant="link" size="sm" className="no-print ms-1 h-auto p-0" onClick={() => void openUrl(`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`)}>
                       <ExternalLink /> PubMed {r.pmid}
                     </Button>
                   )}
@@ -141,7 +141,7 @@ function BloodCard({ x }: { x: BloodResult }) {
               <li>
                 dbSNP:{" "}
                 {x.reads.map((r) => (
-                  <Button key={r.rsid} variant="link" size="sm" className="no-print mr-2 h-auto p-0" onClick={() => void openUrl(`https://www.ncbi.nlm.nih.gov/snp/rs${r.rsid}`)}>
+                  <Button key={r.rsid} variant="link" size="sm" className="no-print me-2 h-auto p-0" onClick={() => void openUrl(`https://www.ncbi.nlm.nih.gov/snp/rs${r.rsid}`)}>
                     rs{r.rsid}
                   </Button>
                 ))}

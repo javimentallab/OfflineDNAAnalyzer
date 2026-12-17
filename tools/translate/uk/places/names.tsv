@@ -1,0 +1,415 @@
+England	Англія
+Scotland	Шотландія
+Wales	Уельс
+Northern Ireland	Північна Ірландія
+Orkney	Оркнейські острови
+Cornwall	Корнуолл
+London	Лондон
+Greater London	Великий Лондон
+North Yorkshire	Північний Йоркшир
+South Yorkshire	Південний Йоркшир
+West Yorkshire	Західний Йоркшир
+East Yorkshire	Східний Йоркшир
+East Sussex	Східний Сассекс
+West Sussex	Західний Сассекс
+West Midlands	Вест-Мідлендс
+East Midlands	Іст-Мідлендс
+Outer Hebrides	Зовнішні Гебриди
+Inner Hebrides	Внутрішні Гебриди
+Hebrides	Гебриди
+Edinburgh	Единбург
+Channel Islands	Нормандські острови
+Dublin	Дублін
+Cornwall and Devon	Корнуолл і Девон
+Zealand	Зеландія
+Sjælland	Зеландія
+Jutland	Ютландія
+Funen	Фюн
+North Jutland	Північна Ютландія
+Central Jutland	Центральна Ютландія
+South Jutland	Південна Ютландія
+Copenhagen	Копенгаген
+Skåne	Сконе
+Scania	Сконе
+Gothenburg	Гетеборг
+Lapland	Лапландія
+Westfjords	Вестфірдір
+Bavaria	Баварія
+Bayern	Баварія
+Upper Bavaria	Верхня Баварія
+Oberbayern	Верхня Баварія
+Lower Bavaria	Нижня Баварія
+Niederbayern	Нижня Баварія
+Upper Palatinate	Верхній Пфальц
+Oberpfalz	Верхній Пфальц
+Swabia	Швабія
+Schwaben	Швабія
+Franconia	Франконія
+Saxony	Саксонія
+Sachsen	Саксонія
+Saxony-Anhalt	Саксонія-Ангальт
+Sachsen-Anhalt	Саксонія-Ангальт
+Lower Saxony	Нижня Саксонія
+Niedersachsen	Нижня Саксонія
+Thuringia	Тюрингія
+Thüringen	Тюрингія
+Brandenburg	Бранденбург
+North Rhine-Westphalia	Північний Рейн-Вестфалія
+Nordrhein-Westfalen	Північний Рейн-Вестфалія
+Rhineland-Palatinate	Рейнланд-Пфальц
+Rheinland-Pfalz	Рейнланд-Пфальц
+Mecklenburg-Western Pomerania	Мекленбург-Передня Померанія
+Mecklenburg-Vorpommern	Мекленбург-Передня Померанія
+Hesse	Гессен
+Hessen	Гессен
+Saarland	Саар
+Berlin	Берлін
+Hamburg	Гамбург
+Munich	Мюнхен
+Cologne	Кельн
+Lower Austria	Нижня Австрія
+Niederösterreich	Нижня Австрія
+Upper Austria	Верхня Австрія
+Oberösterreich	Верхня Австрія
+Styria	Штирія
+Carinthia	Каринтія
+Tyrol	Тіроль
+Vienna	Відень
+Salzburg	Зальцбург
+Bern	Берн
+Geneva	Женева
+Zurich	Цюрих
+Basel	Базель
+Lucerne	Люцерн
+Grisons	Граубюнден
+Luzern	Люцерн
+Aargau	Аргау
+Basel-Landschaft	Базель-Ланд
+St  Gallen	Санкт-Галлен
+Sankt Gallen	Санкт-Галлен
+West Flanders	Західна Фландрія
+East Flanders	Східна Фландрія
+Wallonia	Валлонія
+Wallonne Gewest	Валлонія
+Vlaams Gewest	Фламандський регіон
+Flanders	Фландрія
+Flemish	Фламандський
+Antwerp	Антверпен
+Brussels	Брюссель
+Ghent	Гент
+Bruges	Брюгге
+Liège	Льєж
+Luik	Льєж
+Namen	Намюр
+Limburg	Лімбург
+Noord-Holland	Північна Голландія
+North Holland	Північна Голландія
+Zuid-Holland	Південна Голландія
+South Holland	Південна Голландія
+Gelderland	Гелдерланд
+Friesland	Фрисландія
+Zeeland	Зеландія
+North Brabant	Північний Брабант
+Noord-Brabant	Північний Брабант
+The Hague	Гаага
+Île-de-France	Іль-де-Франс
+Occitanie	Окситанія
+Nouvelle-Aquitaine	Нова Аквітанія
+Bretagne	Бретань
+Brittany	Бретань
+Normandie	Нормандія
+Normandy	Нормандія
+Provence-Alpes-Côte d'Azur	Прованс-Альпи-Лазурний берег
+Provence-Alpes-Cote d'Azur	Прованс-Альпи-Лазурний берег
+Provence	Прованс
+Bourgogne-Franche-Comté	Бургундія-Франш-Конте
+Burgundy	Бургундія
+Pays de la Loire	Пеї-де-ла-Луар
+Auvergne-Rhône-Alpes	Овернь-Рона-Альпи
+Centre-Val de Loire	Центр-Долина Луари
+Corsica	Корсика
+Corse	Корсика
+Rhone-Alpes	Рона-Альпи
+Rhône-Alpes	Рона-Альпи
+Bas-Rhin	Ніжній Рейн
+Haut-Rhin	Верхній Рейн
+Moselle	Мозель
+Bouches-du-Rhône	Устя Рони
+Alpes-Maritimes	Приморські Альпи
+Alpes-de-Haute-Provence	Альпи Верхнього Провансу
+Pas-de-Calais	Па-де-Кале
+Paris	Париж
+Marseille	Марсель
+Strasbourg	Страсбург
+Nice	Ніцца
+Alsace	Ельзас
+Lyon	Ліон
+Lombardy	Ломбардія
+Piedmont	П’ємонт
+Veneto	Венето
+Abruzzo	Абруццо
+Friuli-Venezia Giulia	Фріулі-Венеція-Джулія
+Sardinia	Сардинія
+Sardegna	Сардинія
+South Sardinia	Південна Сардинія
+SouthSardinia	Південна Сардинія
+Sicily	Сицилія
+Tuscany	Тоскана
+Trentino-Alto Adige	Трентіно-Альто-Адідже
+South Tyrol	Південний Тіроль
+Aosta Valley	Валле-д’Аоста
+Apulia	Апулія
+Puglia	Апулія
+Marche	Марке
+Lazio	Лаціо
+Rome	Рим
+Naples	Неаполь
+Napoli	Неаполь
+Florence	Флоренція
+Venice	Венеція
+Milan	Мілан
+Turin	Турин
+Genoa	Генуя
+Padua	Падуя
+Syracuse	Сиракузи
+Mantua	Мантуя
+Pompeii	Помпеї
+Messina	Мессіна
+Metropolitan City of Rome	Столичне місто Рим
+Andalusia	Андалусія
+Catalonia	Каталонія
+Aragon	Арагон
+Navarre	Наварра
+Castile and León	Кастилія і Леон
+Castile-La Mancha	Кастилія-Ла-Манча
+Castilla-La Mancha	Кастилія-Ла-Манча
+Basque Country	Країна Басків
+Valencian Community	Валенсійська спільнота
+Valencian community	Валенсійська спільнота
+Balearic Islands	Балеарські острови
+Canary Islands Islands	Канарські острови
+Community of Madrid	Мадридська спільнота
+Murcia Region	Мурсія
+Region of Murcia	Мурсія
+Seville	Севілья
+Saragossa	Сарагоса
+Majorca	Мальорка
+Minorca	Менорка
+Lisbon	Лісабон
+Prague	Прага
+Prague-West	Прага-захід
+Prague-East	Прага-схід
+Prague-5	Прага-5
+Prague-6	Прага-6
+Prague-8	Прага-8
+Bohemia	Богемія
+Central Bohemian	Центральночеський
+Central Bohemia	Центральна Богемія
+South Bohemian	Південночеський
+South Moravian	Південноморавський
+Moravian-Silesian	Моравсько-Силезький
+Pilsen	Пльзень
+Greater Poland	Великопольща
+Lesser Poland	Малопольща
+Lower Silesian	Нижньосилезьке
+Lower Silesia	Нижня Силезія
+Silesian	Силезьке
+Opole Silesia	Опольська Силезія
+Kuyavian-Pomeranian	Куявсько-Поморське
+Pomeranian	Поморське
+West Pomeranian	Західнопоморське
+Subcarpathian	Підкарпатське
+Masovian	Мазовецьке
+Warmian-Masurian	Вармінсько-Мазурське
+Kraków	Краків
+Krakow	Краків
+Warsaw	Варшава
+Split-Dalmatia	Спліт-Далмація
+Vukovar-Syrmia	Вуковар-Сирм
+Dalmatia	Далмація
+Slavonia	Славонія
+Požega-Slavonia	Пожега-Славонія
+Belgrade	Белград
+Ljubljana	Любляна
+Banat	Банат
+North Banat	Північний Банат
+South Banat	Південний Банат
+West Bačka	Західна Бачка
+South Bačka	Південна Бачка
+Vojvodina	Воєводина
+Transylvania	Трансильванія
+Wallachia	Валахія
+Bucharest	Бухарест
+Crete	Крит
+Attica	Аттика
+Thessaly	Фессалія
+Thessalia-Central Greece	Фессалія-Центральна Греція
+Stereas Elladas	Центральна Греція
+Central Greece	Центральна Греція
+Epirus	Епір
+Thrace	Фракія
+Peloponnese	Пелопоннес
+Cyclades	Кіклади
+Dodecanese	Додеканес
+Corinthia	Коринфія
+Athens	Афіни
+Euboea	Евбея
+Boeotia	Беотія
+Messenia	Мессенія
+Achaea	Ахея
+Thessaloniki	Салоніки
+Chios	Хіос
+Aegina	Егіна
+Ephesos	Ефес
+Ephesus	Ефес
+Delphi	Дельфи
+Tiryns	Тіринф
+Pylos	Пілос
+East Attica	Східна Аттика
+West Attica	Західна Аттика
+Aegean	Егейське море
+North Aegean	Північні Егейські острови
+South Aegean	Південні Егейські острови
+Central Macedonia	Центральна Македонія
+Western Macedonia	Західна Македонія
+Eastern Macedonia and Thrace	Східна Македонія і Фракія
+Ionian Islands	Іонічні острови
+Kharkiv	Харків
+Kyiv	Київ
+Dnipro	Дніпро
+Dniprо	Дніпро
+Dnieper	Дніпро
+Dniester	Дністер
+Lower Dniester	Нижній Дністер
+Moscow	Москва
+Saint Petersburg	Санкт-Петербург
+Leningrad	Ленінград
+Arkhangelsk	Архангельськ
+Siberia	Сибір
+Western Siberia	Західний Сибір
+Caucasus	Кавказ
+Kalmykia	Калмикія
+Bashkortostan	Башкортостан
+Tatarstan	Татарстан
+Khakassia	Хакасія
+Sakha	Саха
+Adygea	Адигея
+Dagestan	Дагестан
+Ingushetia	Інгушетія
+Chechnya	Чечня
+Chechen	Чеченська
+Buryatia	Бурятія
+Tuva	Тува
+Karelia	Карелія
+North Ossetia - Alania	Північна Осетія — Аланія
+North Ossetia – Alania	Північна Осетія — Аланія
+North Ossetia Alania	Північна Осетія — Аланія
+North Ossetia	Північна Осетія
+South Ossetia	Південна Осетія
+Kabardino-Balkarian	Кабардино-Балкарська
+Altai	Алтай
+Zabaykalsky	Забайкальський
+Primorsky	Приморський
+East Kazakhstan	Східний Казахстан
+West Kazakhstan	Західний Казахстан
+South Kazakhstan	Південний Казахстан
+North Kazakhstan	Північний Казахстан
+Yerevan	Єреван
+Bishkek	Бішкек
+Turkestan	Туркестан
+Tbilisi	Тбілісі
+West Azerbaijan	Західний Азербайджан
+East Azerbaijan	Східний Азербайджан
+Tian Shan	Тянь-Шань
+Beijing	Пекін
+Tibet	Тибет
+Inner Mongolia	Внутрішня Монголія
+Ulaanbaatar	Улан-Батор
+Kathmandu	Катманду
+Honshu	Хонсю
+Northeast Borneo	Північно-Східне Борнео
+Borneo	Борнео
+North Moluccas	Північні Молуккські острови
+Moluccas	Молуккські острови
+East Nusa Tenggara	Східні Малі Зондські острови
+West Nusa Tenggara	Західні Малі Зондські острови
+Southeast Sulawesi	Південно-Східний Сулавесі
+South Sulawesi	Південний Сулавесі
+Central Sulawesi	Центральний Сулавесі
+North Sulawesi	Північний Сулавесі
+Sulawesi	Сулавесі
+Luzon	Лусон
+Upper Galilee	Верхня Галілея
+Galilee	Галілея
+Jerusalem	Єрусалим
+Sidon	Сидон
+Ashkelon	Ашкелон
+Megiddo	Мегідо
+Tokyo	Токіо
+Bukhara	Бухара
+Iraqi Kurdistan	Іракський Курдистан
+Mount Lebanon	Гірський Ліван
+Andaman and Nicobar Islands	Андаманські та Нікобарські острови
+Sistan and Baluchestan	Систан і Белуджистан
+Mazandaran	Мазендеран
+Hamadan	Хамадан
+Semnan	Семнан
+Kermanshah	Керманшах
+Luristan	Лурестан
+Western Cape	Західний Кейп
+Eastern Cape	Східний Кейп
+Northern Cape	Північний Кейп
+Cape Town	Кейптаун
+Nubia	Нубія
+Carthage	Карфаген
+Tunis	Туніс
+Kabylie	Кабілія
+Free State	Фрістейт
+New Mexico	Нью-Мексико
+New York	Нью-Йорк
+New Jersey	Нью-Джерсі
+North Carolina	Північна Кароліна
+South Carolina	Південна Кароліна
+North Dakota	Північна Дакота
+South Dakota	Південна Дакота
+West Virginia	Західна Віргінія
+Pennsylvania	Пенсільванія
+Louisiana	Луїзіана
+Hawaii	Гаваї
+British Columbia	Британська Колумбія
+Newfoundland	Ньюфаундленд
+Northwest Territories	Північно-Західні території
+Baja California	Баха-Каліфорнія
+Mexico City	Мехіко
+Panama City	Панама
+Ho Chi Minh City	Хошимін
+Caribbean	Карибське
+Dutch Caribbean	Нідерландські Карибські острови
+Society Islands	острови Товариства
+Egadi Islands	Егадські острови
+Maya Mountains	гори Мая
+Pannonia	Паннонія
+New South Wales	Новий Південний Уельс
+North Queensland	Північний Квінсленд
+Queensland	Квінсленд
+Caroline Islands	Каролінські острови
+Strait of Magellan	Магелланова протока
+Atacama Desert	пустеля Атакама
+Mitre Peninusula	півострів Мітре
+Xinjiang	Сіньцзян
+Ontario	Онтаріо
+Bahia	Баїя
+Minas Gerais	Мінас-Жерайс
+Santa Catarina	Санта-Катаріна
+Piaui	Піауї
+Espírito Santo	Еспіриту-Санту
+Aceh	Ачех
+Quang Ninh	Куангнінь
+Thanh Hoa	Тханьхоа
+Mae Hong Son	Мехонгсон
+Lai Châu	Лайтяу
+Bolikhamsay	Болікхамсай
+Cagayan	Кагаян
+Sao Paulo	Сан-Паулу
+Sumatra	Суматра
+Dhaka	Дакка

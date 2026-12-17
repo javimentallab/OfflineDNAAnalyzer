@@ -416,7 +416,8 @@ function ChangeCard({ x }: { x: ClinvarChange }) {
           zygosity: t(`zygosity.${x.zygosity}`),
           variant: `${x.rsid ? `rs${x.rsid} · ` : ""}${x.chrom}:${formatNumber(x.pos, lng)} ${x.reference}>${x.alternate}`,
           scoreLabel: t("extras.cv.stars_col"),
-          score: `${stars(x.before?.stars)} → ${stars(x.outside ? x.outside_stars : x.after?.stars)}`,
+          // Isolated from left to right: in Arabic and Hebrew the stars and the arrow would turn around.
+          score: `⁦${stars(x.before?.stars)} → ${stars(x.outside ? x.outside_stars : x.after?.stars)}⁩`,
           scoreTip: t("tip.stars_col"),
         },
       ]}
@@ -424,7 +425,7 @@ function ChangeCard({ x }: { x: ClinvarChange }) {
         <>
           <p className="text-xs text-muted-foreground">{t(`extras.cv.kind_text.${x.kind}`)}</p>
           {x.reasons.length > 0 && (
-            <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+            <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
               {x.reasons.map((r) => (
                 <li key={r}>{t(`reason.${r}`)}</li>
               ))}

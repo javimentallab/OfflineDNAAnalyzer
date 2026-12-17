@@ -1,0 +1,45 @@
+# GWAS Catalog özellik gruplarının (gwas_traits.tsv) Türkçe adları. Katalog bunları yalnızca İngilizce verir:
+# program için yapılmış otomatik çeviri (17 Kasım 2026), arayüzde bu şekilde işaretlenir.
+hair_color	Saç rengi
+skin_pigmentation	Cilt pigmentasyonu
+eye_color	Göz rengi
+tanning	Bronzlaşma
+sunburn	Güneş yanığı
+sun_sensitivity	Cildin güneşe duyarlılığı
+freckles	Çiller
+facial_pigmentation	Yüzdeki pigment lekeleri
+nevus_count	Ben sayısı
+balding	Saç dökülmesi (kellik)
+hair_shape	Saç şekli (düz veya kıvırcık)
+facial_hair	Sakal yoğunluğu
+earlobe	Bitişik kulak memesi
+lobe_size	Kulak memesi büyüklüğü
+ear_protrusion	Çıkık kulaklar
+ear_shape	Kulak şekli
+nose_shape	Burun şekli
+chin_shape	Çene şekli
+lip_shape	Dudak şekli
+wrinkles	Yüzdeki kırışıklıklar
+handedness	Solak ya da sağlak olma
+grip_strength	El kavrama gücü
+endurance	Fiziksel dayanıklılık
+voice_drop	Ses değişimi yaşı
+coffee	Kahve tüketimi
+caffeine_level	Kandaki kafein
+tea	Çay tüketimi
+alcohol	Alkol tüketimi
+bitter_drinks	Acı içecek tüketimi (kahve, çay, bira…)
+sweet_drinks	Tatlı içecek tüketimi (meyve suyu, gazlı içecek…)
+flushing	Yüzde kızarma
+sweet_liking	Tatlıya düşkünlük
+bitter_taste	Acı tadı algılama
+sweet_taste	Tatlı tadı algılama
+taste	Tat alma
+smell	Koku alma
+motion_sickness	Yolculukta mide bulantısı
+chronotype	Kronotip (sabahçı ya da gececi)
+sleep_duration	Uyku süresi
+sleep_latency	Uykuya dalma süresi
+daytime_sleepiness	Gündüz uykululuğu
+short_sleep	Kısa uyku
+snoring	Horlama

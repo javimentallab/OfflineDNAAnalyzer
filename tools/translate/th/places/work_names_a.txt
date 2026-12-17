@@ -1,0 +1,744 @@
+England
+Zealand
+Sjælland
+Jutland
+Córdoba
+Scotland
+Grand Est
+Irkutsk
+Xinjiang
+Hajdú-Bihar
+Andalusia
+Csongrád-Csanád
+Lazio
+Bayern
+Stavropol
+Samara
+Sardinia
+Tibet
+Altai
+Khövsgöl
+Funen
+Central Bohemian
+Pavlodar
+Pest
+Sicily
+Catalonia
+Ústecký
+Karaganda
+Rome
+Santiago del Estero
+Yili
+Arbulag
+Bashkortostan
+Borsod-Abaúj-Zemplén
+Kharkiv
+Krasnoyarsk
+Bács-Kiskun
+Central Norway
+Occitanie
+Prague
+Rostov
+Trøndelag
+Kalmykia
+Orkney
+California
+Kuyavian-Pomeranian
+Omsk
+Granada
+Greater Poland
+Split-Dalmatia
+Valencian Community
+Valencian community
+Arkhangai
+Khakassia
+Khovd
+Schwaben
+Sussex
+Trapani
+Wales
+Catamarca
+Fejér
+Guangxi
+Jász-Nagykun-Szolnok
+Nitra
+Odesa
+Sakha
+Siversky Donets
+Wiltshire
+Świętokrzyskie
+Bulgan
+Cambridgeshire
+Harju
+Khentii
+San Justo
+Somerset
+Swat
+Wrocław
+Zaporizhia
+Zaporizhzhia
+Almaty
+Aqtöbe
+Békés
+Hauts-de-France
+Lower Silesian
+Lublin
+North Yorkshire
+Sassari
+Saxony-Anhalt
+Sachsen-Anhalt
+Szeged
+Avellaneda
+Barcelona
+Brighton
+Buenos Aires
+Hajdúnánás
+Haut-Rhin
+Kent
+Khyber Pakhtunkwa
+Lesser Poland
+Noord-Holland
+Orenburg
+Sükhbaatar
+Tatarstan
+Tuscany
+Aletai
+Heves
+Marsala
+Nakuru
+Nileke
+Northern Norway
+Qarqaralı
+Aude
+Balearic
+Balearic Islands
+Bas-Rhin
+Chelyabinsk
+Girona
+Gloucestershire
+Henan
+Hrubieszów
+Hódmezővásárhely
+Ivanovo
+Krasnodar
+La Paz
+Marche
+Tolna
+Zabaykalsky
+Zadar
+Aisne
+Alicante
+Aube
+Basque Country
+Castellón
+Doggerland
+East Kazakhstan
+Hechi
+Inner Mongolia
+Langeland
+Naryn
+Ngari
+Niederbayern
+Niedersachsen
+Lower Saxony
+South Sardinia
+Požarevac
+Saratov
+Alaska
+Cornwall
+Crete
+Dorset
+Gran Canaria
+Győr-Moson-Sopron
+Issyk-Kul
+Kolín
+Lori
+Moselle
+Nordland
+Osijek-Baranja
+Prague-West
+Shigatse
+Shirak
+Tartu
+Thüringen
+Thuringia
+Tian Shan
+Tierra del Fuego
+Turkistan
+Tyumen
+Vologda
+Ömnögovi
+Aalborg
+Argyll and Bute
+Ayacucho
+Beagle Channel
+Bratislava
+Cádiz
+Dornod
+East Riding of Yorkshire
+Entre Ríos
+Gegharkunik
+Haskovo
+Hradec Králové
+Kostanay
+KwaZulu-Natal
+Lisbon
+Lower Austria
+Niederösterreich
+Marne
+Nouvelle-Aquitaine
+Novosibirsk
+Palermo
+Poznań
+Provence-Alpes-Côte d'Azur
+Santa Fe
+Somogy
+Surxondaryo
+Töv
+Udmurtia
+Valencia
+Vladimir
+Western Cape
+Yaroslavl
+Zuid-Holland
+Abay
+Adygea
+Bayan-Ölgii
+Bretagne
+Cherkasy
+Chernihiv
+Colmar
+East Lothian
+Gelderland
+Gniezno
+Grosseto
+Hampshire
+Hannover
+Himachal Pradesh
+Honshu
+Ida-Viru
+Jetisu
+Korçë
+Kraków
+Krakow
+Morbihan
+Muğla
+Mykolaiv
+Málaga
+Narbonne
+North Sea
+Oppland
+Oxfordshire
+Primorsky
+Qinghai
+Sliven
+Soissons
+Srem
+Szekszárd
+Szentes
+Sélestat
+Tenerife
+Teplice
+Tiwanaku
+Villena
+Volgograd
+Vukovar-Syrmia
+Zala
+Álava
+Île-de-France
+Arequipa
+Beijing
+Bern
+Brandenburg
+Béziers
+Carcassonne
+Chukotka
+Dagestan
+Eivissa
+Eleuthera
+Falster
+Gard
+Gotland
+Hedmark
+Hetian
+Hérault
+Ica
+Innlandet
+Jujuy
+Kabardino-Balkaria
+Kazanlak
+Kecskemét
+Ekibastuz
+Gyöngyös
+La Gomera
+Lasnamäe
+Left bank of Dnipro
+Makó
+Mecklenburg-Vorpommern
+Metz
+Moscow
+Mělník
+Nagqu
+Namur
+Oberbayern
+Oberpfalz
+Oristano
+Osijek
+Pančevo
+Pardubice
+Pays de la Loire
+Peloponnese
+Pohnpei
+Puerto Plata
+Saalekreis
+Saare
+Saaremaa
+Santa Barbara
+Santa Rosa
+Selenge
+Shandong
+Shannan
+Shengavit
+Siena
+Sisak-Moslavina
+Skåne
+Southern Norway
+Syunik
+Szentendre
+Székesfehérvár
+Tallinn
+Transnistria
+Veliko Tarnovo
+Viken
+Vinkovci
+Wallonia
+Weser-Ems
+Western Norway
+Yambol
+Abaco
+Aegean
+Aleutian
+Ashkelon
+Attica
+Bayankhongor
+Bourgogne-Franche-Comté
+Burgos
+Buryatia
+Buzău
+Břeclav
+Caithness
+Canary
+Canarias
+Castelo Branco
+Castilla
+Chaco
+Chechen
+Chomutov
+Cluj
+Constantine
+Călărași
+Debrecen
+Dimitrovgrad
+Dobrich
+Dolj
+Dublin
+Durham
+East Nusa Tenggara
+Empúries
+Friesland
+Fujian
+Gipuzkoa
+Glamorgan
+Harz
+Istria
+Kermanshah
+Keszthely
+Kladno
+Komárno
+Kukës
+Kuusalu
+Kyiv
+Laikipia
+Leningrad
+Lhasa
+Lika-Senj
+Lincolnshire
+London
+Lorient
+Louny
+Lutsk
+Macerata
+Majdanpek
+Masovian
+Matanzas
+Medemblik
+Mistelbach
+Niš
+North Banat
+South Banat
+North Moluccas
+North Ossetia - Alania
+North Rhine-Westphalia
+Northern Ireland
+Northumberland
+Nuoro
+Nyingchi
+Oban
+Odense
+Opole
+Pas-de-Calais
+Pesaro e Urbino
+Poltava
+Pomeranian
+Prague-East
+Pskov
+Racibórz
+Region Hovedstaden
+Río Cuarto
+Santa Cruz
+Sarrebourg
+Shumen
+Sligo
+South Moravian
+Stara Zagora
+Steppe
+Szabolcs-Szatmár-Bereg
+Szolnok
+Thessalia-Central Greece
+Tiszafüred
+Torres Vedras
+Trilj
+Trogir
+Troms
+Troyes
+Tyne and Wear
+Upper Galilee
+Uvs
+Varna
+Veneto
+Victoria
+Vilnius
+Viterbo
+Võru
+West Azerbaijan
+West Bačka
+West Kazakhstan
+Yerevan
+Zaporizhzhia
+Övörkhangai
+Żnin
+Aargau
+Abruzzo
+Akmola
+Aktobe
+Alborz
+Alpes-Maritimes
+Alpes-de-Haute-Provence
+Amur River
+Ancash
+Ancona
+Anglesey
+Antequera
+Aragatsotn
+Arkhangelsk
+Arnsberg
+Atacama
+Atapuerca
+Baden-Württemberg
+Bedfordshire
+Belgorod
+Belgrade
+Bouches-du-Rhône
+British Columbia
+Buckinghamshire
+Cagliari
+Calaveras
+Cantabria
+Castilla y León
+Cerdanyola
+Chamdo
+Cheddar
+Chiba
+Chifeng
+Chincha
+Clare
+Coahuila
+Corinthia
+Csongrád
+Cyclades
+Deggendorf
+Denbighshire
+Derbyshire
+Deux-Sèvres
+Devon
+Donetsk
+Doubs
+Down
+East Yorkshire
+Efate
+Elbląg
+Flemish
+Frosinone
+Garden Route
+Hamadan
+Hartlepool
+Hebei
+Hulunbuir
+Imereti
+Ivano-Frankivsk
+Jerusalem
+Kaunas
+Kemerovo Oblast–Kuzbass
+Moscow
+Nubia
+Newfoundland
+Westfjords
+Kamchatka
+Yakutsk
+Tyumen
+Mazandaran
+Zanzibar
+Tuscany
+Ulaanbaatar
+Khatlon
+Khmelnytskyi
+Khyber Pakhtunkhwa
+Kilifi
+Kinnaur
+Kozani
+Komárom-Esztergom
+Kongo Central
+Krasnohrad
+La Palma
+Landshut-Landkreis
+Laon
+Limburg
+Limerick
+Lipetsk
+Llandudno
+Los Angeles
+Lot
+Luzon
+Lucena
+Maardu
+Mariupol
+Mehedinți
+Metropolitan City of Rome
+Miskolc
+Mladá Boleslav
+Molenlanden
+Most
+Mulhouse
+Muntenia
+Murmansk
+Mödling
+Namen
+Narva-Jõesuu
+Nevada
+New South Wales
+Newquay
+Nikopol
+Niort
+Nord-Est
+Nordrhein-Westfalen
+Normandie
+North Queensland
+North Somerset
+Northeast Borneo
+Northeast Brazil
+Nunavut
+Nîmes
+Odessa
+Oise
+Oruro
+Otepää
+Panjakent
+Pazardzhik
+Plzeň
+Požega-Slavonia
+Prahova
+Primorje-Gorski Kotar
+Prostějov
+Queensland
+Ramsgate
+Regensburg-Landkreis
+Regensburg-Kreisfreie Stadt
+Augsburg-Landkreis
+Augsburg-Kreisfreie Stadt
+Straubing-Kreisfreie Stadt
+Reutlingen
+Rheinland-Pfalz
+Rogaland
+Sabah
+Salisbury
+San Luis
+San Pedro de Macorís
+Semnan
+Sevilla
+Shikoku
+Silesian
+Sisak
+Siófok
+Skye
+Slobozia
+Songnen
+Sopron
+South Bačka
+South Cambridgeshire
+South Kazakhstan
+Southern Sweden
+Sughd
+Sverdlovsk
+Szarvas
+Tarragona
+Tarnopil
+Ternopil
+Tipperary
+Toledo
+Tongatapu
+Torreón
+Tuva
+Tübingen
+Uckermark
+Ulyanovsk
+Upper Austria
+Varaždin
+Veszprém
+Vienne
+Viljandi
+Vinaròs
+Vlorë
+Voronezh
+Vratsa
+Vukovar
+Warmian-Masurian
+Wels
+Weser
+West Yorkshire
+Wittmund
+Września
+Włocławek
+Yessentuki
+Yorkshire
+Yvelines
+Zagreb
+Zaječar
+Zavkhan
+Zhambyl
+Zhangjiakou
+Zhangping
+Zhalainuoer
+uKhahlamba-Drakensberg
+Épernay
+Ózd
+Ústí nad Labem
+Ștefan Vodă
+Istria
+Fejér
+Heves
+Baranya
+Pest
+Sandomierz
+Opatów
+Pińczów
+Racibórz
+Strzelin
+Płońsk
+Piaseczno
+Proszowice
+Przeworsk
+Jarosław
+Inowrocław
+Lublin
+Elbląg
+Poznań
+Wrocław
+Taiwan
+Santa Cruz
+Berettyóújfalu
+Cegléd
+Kalocsa
+Mae Hong Son
+Nova Zagora
+Baise
+Bohodukhiv
+Erfurt
+Heraklion
+Koror
+Lincoln
+Norwich
+Nalchik
+Michalovce
+Magellan
+Mustang
+Bratislava I
+Lejre
+Prague-5
+Pingguo
+Nandan
+Buerjin
+Habahe
+Alghero
+Akko
+Alai
+Kapan
+Gavar
+Gnezdovo
+Dalnegorsk
+Donets
+Dnieper
+Kazimierza Wielka
+Left bank of Ingul
+Mokrin
+Bayanaul
+Kachug
+Man
+Mörön
+Luopu
+Lajia
+Marina
+Burgenlandkreis
+Dingolfing-Landau
+Mansfeld-Südharz
+Kyffhäuserkreis
+Landkreis Harz
+Koksijde
+Hvalba
+Cotahuasi
+Lauricocha
+Szentes
+Rio Doce
+San Miguel
+San Sebastián
+Shamakhi
+Sidon
+St Helena
+Stereas Elladas
+Talgar
+Tarquinia
+Tocopilla
+Ulaangom
+Urziceni
+Yushu
+Wick
+Rebun
+Salkhit
+Santok
+Songo Mnara
+Taraclia
+Westray
+Bern
+Jerusalem
+Northern
+Southern
+Eastern
+Western
+Central
+West
+Southeast
+Northwest
+Northwestern
+Southeastern
+Northeastern
+Nor South
+Centro

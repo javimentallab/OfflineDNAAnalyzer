@@ -1,0 +1,50 @@
+Coronary artery disease	Ischemická choroba srdeční	automatic
+Atrial fibrillation	Fibrilace síní	automatic
+Type 2 diabetes	Diabetes mellitus 2. typu	automatic
+Ischemic stroke	Ischemická cévní mozková příhoda	automatic
+Venous thromboembolism	Žilní tromboembolismus	automatic
+LDL cholesterol	LDL cholesterol	automatic
+HDL cholesterol	HDL cholesterol	automatic
+Triglycerides	Triglyceridy	automatic
+Systolic blood pressure	Systolický krevní tlak	automatic
+Chronic kidney disease	Chronické onemocnění ledvin	automatic
+Gout	Dna	automatic
+Body mass index	Index tělesné hmotnosti	automatic
+Height	Tělesná výška	automatic
+Breast cancer	Rakovina prsu	automatic
+Prostate cancer	Rakovina prostaty	automatic
+Colorectal cancer	Kolorektální karcinom	automatic
+Melanoma	Melanom	automatic
+Asthma	Astma	automatic
+Type 1 diabetes	Diabetes mellitus 1. typu	official	243377
+Coeliac disease	Celiakie	official	555
+Rheumatoid arthritis	Revmatoidní artritida	official	284130
+Psoriasis	Psoriáza	automatic
+Multiple sclerosis	Roztroušená skleróza	official	802
+Inflammatory bowel disease	Nespecifický střevní zánět	automatic
+Hypothyroidism	Hypotyreóza	automatic
+Alzheimer disease	Alzheimerova choroba	official	238616
+Parkinson disease	Parkinsonova choroba	automatic
+Glaucoma	Glaukom	automatic
+Age-related macular degeneration	Věkem podmíněná makulární degenerace	official	279
+Osteoporosis	Osteoporóza	automatic
+Gallstones	Žlučové kameny (cholelitiáza)	automatic
+Systemic lupus erythematosus	Systémový lupus erythematodes	official	536
+Cognitive ability (fluid intelligence)	Kognitivní schopnosti (tekutá inteligence)	automatic
+Years of education	Roky vzdělání	automatic
+Neuroticism	Neuroticismus	automatic
+Vitamin D (25-hydroxyvitamin D)	Vitamin D (25-hydroxyvitamin D)	automatic
+Ferritin	Feritin	automatic
+Glycated haemoglobin (HbA1c)	Glykovaný hemoglobin (HbA1c)	automatic
+Uric acid	Kyselina močová	automatic
+Total cholesterol	Celkový cholesterol	automatic
+Lipoprotein(a)	Lipoprotein(a)	automatic
+Total bilirubin	Celkový bilirubin	automatic
+Alanine aminotransferase (ALT)	Alaninaminotransferáza (ALT)	automatic
+Gamma-glutamyl transferase (GGT)	Gama-glutamyltransferáza (GGT)	automatic
+C-reactive protein	C-reaktivní protein	automatic
+Calcium	Vápník	automatic
+Creatinine	Kreatinin	automatic
+Haemoglobin	Hemoglobin	automatic
+Platelet count	Počet krevních destiček	automatic
+White blood cell count	Počet bílých krvinek	automatic

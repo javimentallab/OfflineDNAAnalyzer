@@ -1,0 +1,265 @@
+# Countries: English name, name in the language (CLDR data of Node and the forms of the AADR).
+Afghanistan	Afghanistan
+Åland Islands	Åland
+Albania	Albanien
+Algeria	Algeriet
+American Samoa	Amerikanska Samoa
+Andorra	Andorra
+Angola	Angola
+Anguilla	Anguilla
+Antarctica	Antarktis
+Antigua & Barbuda	Antigua och Barbuda
+Argentina	Argentina
+Armenia	Armenien
+Aruba	Aruba
+Ascension Island	Ascension
+Australia	Australien
+Austria	Österrike
+Azerbaijan	Azerbajdzjan
+Bahamas	Bahamas
+Bahrain	Bahrain
+Bangladesh	Bangladesh
+Barbados	Barbados
+Belarus	Belarus
+Belgium	Belgien
+Belize	Belize
+Benin	Benin
+Bermuda	Bermuda
+Bhutan	Bhutan
+Bolivia	Bolivia
+Bosnia & Herzegovina	Bosnien och Hercegovina
+Botswana	Botswana
+Bouvet Island	Bouvetön
+Brazil	Brasilien
+British Indian Ocean Territory	Brittiska territoriet i Indiska oceanen
+British Virgin Islands	Brittiska Jungfruöarna
+Brunei	Brunei
+Bulgaria	Bulgarien
+Burkina Faso	Burkina Faso
+Burundi	Burundi
+Cambodia	Kambodja
+Cameroon	Kamerun
+Canada	Kanada
+Canary Islands	Kanarieöarna
+Cape Verde	Kap Verde
+Caribbean Netherlands	Karibiska Nederländerna
+Cayman Islands	Caymanöarna
+Central African Republic	Centralafrikanska republiken
+Ceuta & Melilla	Ceuta och Melilla
+Chad	Tchad
+Chile	Chile
+China	Kina
+Christmas Island	Julön
+Clipperton Island	Clippertonön
+Cocos (Keeling) Islands	Kokosöarna
+Colombia	Colombia
+Comoros	Komorerna
+Congo - Brazzaville	Kongo-Brazzaville
+Congo - Kinshasa	Kongo-Kinshasa
+Cook Islands	Cooköarna
+Costa Rica	Costa Rica
+Côte d’Ivoire	Elfenbenskusten
+Croatia	Kroatien
+Cuba	Kuba
+Curaçao	Curaçao
+Cyprus	Cypern
+Czechia	Tjeckien
+Denmark	Danmark
+Diego Garcia	Diego Garcia
+Djibouti	Djibouti
+Dominica	Dominica
+Dominican Republic	Dominikanska republiken
+Ecuador	Ecuador
+Egypt	Egypten
+El Salvador	El Salvador
+Equatorial Guinea	Ekvatorialguinea
+Eritrea	Eritrea
+Estonia	Estland
+Eswatini	Eswatini
+Ethiopia	Etiopien
+European Union	Europeiska unionen
+Eurozone	euroområdet
+Falkland Islands	Falklandsöarna
+Faroe Islands	Färöarna
+Fiji	Fiji
+Finland	Finland
+France	Frankrike
+French Guiana	Franska Guyana
+French Polynesia	Franska Polynesien
+French Southern Territories	Franska sydterritorierna
+Gabon	Gabon
+Gambia	Gambia
+Georgia	Georgien
+Germany	Tyskland
+Ghana	Ghana
+Gibraltar	Gibraltar
+Greece	Grekland
+Greenland	Grönland
+Grenada	Grenada
+Guadeloupe	Guadeloupe
+Guam	Guam
+Guatemala	Guatemala
+Guernsey	Guernsey
+Guinea	Guinea
+Guinea-Bissau	Guinea-Bissau
+Guyana	Guyana
+Haiti	Haiti
+Heard & McDonald Islands	Heardön och McDonaldöarna
+Honduras	Honduras
+Hong Kong SAR China	Hongkong SAR
+Hungary	Ungern
+Iceland	Island
+India	Indien
+Indonesia	Indonesien
+Iran	Iran
+Iraq	Irak
+Ireland	Irland
+Isle of Man	Isle of Man
+Israel	Israel
+Italy	Italien
+Jamaica	Jamaica
+Japan	Japan
+Jersey	Jersey
+Jordan	Jordanien
+Kazakhstan	Kazakstan
+Kenya	Kenya
+Kiribati	Kiribati
+Kosovo	Kosovo
+Kuwait	Kuwait
+Kyrgyzstan	Kirgizistan
+Laos	Laos
+Latvia	Lettland
+Lebanon	Libanon
+Lesotho	Lesotho
+Liberia	Liberia
+Libya	Libyen
+Liechtenstein	Liechtenstein
+Lithuania	Litauen
+Luxembourg	Luxemburg
+Macao SAR China	Macao SAR
+Madagascar	Madagaskar
+Malawi	Malawi
+Malaysia	Malaysia
+Maldives	Maldiverna
+Mali	Mali
+Malta	Malta
+Marshall Islands	Marshallöarna
+Martinique	Martinique
+Mauritania	Mauretanien
+Mauritius	Mauritius
+Mayotte	Mayotte
+Mexico	Mexiko
+Micronesia	Mikronesien
+Moldova	Moldavien
+Monaco	Monaco
+Mongolia	Mongoliet
+Montenegro	Montenegro
+Montserrat	Montserrat
+Morocco	Marocko
+Mozambique	Moçambique
+Myanmar (Burma)	Myanmar (Burma)
+Namibia	Namibia
+Nauru	Nauru
+Nepal	Nepal
+Netherlands	Nederländerna
+New Caledonia	Nya Kaledonien
+New Zealand	Nya Zeeland
+Nicaragua	Nicaragua
+Niger	Niger
+Nigeria	Nigeria
+Niue	Niue
+Norfolk Island	Norfolkön
+North Korea	Nordkorea
+North Macedonia	Nordmakedonien
+Northern Mariana Islands	Nordmarianerna
+Norway	Norge
+Oman	Oman
+Outlying Oceania	yttre öar i Oceanien
+Pakistan	Pakistan
+Palau	Palau
+Palestinian Territories	Palestinska territorierna
+Panama	Panama
+Papua New Guinea	Papua Nya Guinea
+Paraguay	Paraguay
+Peru	Peru
+Philippines	Filippinerna
+Pitcairn Islands	Pitcairnöarna
+Poland	Polen
+Portugal	Portugal
+Pseudo-Accents	fejkade accenter (för test)
+Pseudo-Bidi	fejkad bidi (för test)
+Puerto Rico	Puerto Rico
+Qatar	Qatar
+Réunion	Réunion
+Romania	Rumänien
+Russia	Ryssland
+Rwanda	Rwanda
+Samoa	Samoa
+San Marino	San Marino
+São Tomé & Príncipe	São Tomé och Príncipe
+Sark	Sark
+Saudi Arabia	Saudiarabien
+Senegal	Senegal
+Serbia	Serbien
+Seychelles	Seychellerna
+Sierra Leone	Sierra Leone
+Singapore	Singapore
+Sint Maarten	Sint Maarten
+Slovakia	Slovakien
+Slovenia	Slovenien
+Solomon Islands	Salomonöarna
+Somalia	Somalia
+South Africa	Sydafrika
+South Georgia & South Sandwich Islands	Sydgeorgien och Sydsandwichöarna
+South Korea	Sydkorea
+South Sudan	Sydsudan
+Spain	Spanien
+Sri Lanka	Sri Lanka
+St. Barthélemy	S:t Barthélemy
+St. Helena	S:t Helena
+St. Kitts & Nevis	S:t Kitts och Nevis
+St. Lucia	S:t Lucia
+St. Martin	Saint-Martin
+St. Pierre & Miquelon	S:t Pierre och Miquelon
+St. Vincent & Grenadines	S:t Vincent och Grenadinerna
+Sudan	Sudan
+Suriname	Surinam
+Svalbard & Jan Mayen	Svalbard och Jan Mayen
+Sweden	Sverige
+Switzerland	Schweiz
+Syria	Syrien
+Taiwan	Taiwan
+Tajikistan	Tadzjikistan
+Tanzania	Tanzania
+Thailand	Thailand
+Timor-Leste	Östtimor
+Togo	Togo
+Tokelau	Tokelauöarna
+Tonga	Tonga
+Trinidad & Tobago	Trinidad och Tobago
+Tristan da Cunha	Tristan da Cunha
+Tunisia	Tunisien
+Türkiye	Turkiet
+Turkmenistan	Turkmenistan
+Turks & Caicos Islands	Turks- och Caicosöarna
+Tuvalu	Tuvalu
+U.S. Outlying Islands	USA:s yttre öar
+U.S. Virgin Islands	Amerikanska Jungfruöarna
+Uganda	Uganda
+Ukraine	Ukraina
+United Arab Emirates	Förenade Arabemiraten
+United Kingdom	Storbritannien
+United Nations	Förenta Nationerna
+United States	USA
+Unknown Region	okänd region
+Uruguay	Uruguay
+Uzbekistan	Uzbekistan
+Vanuatu	Vanuatu
+Vatican City	Vatikanstaten
+Venezuela	Venezuela
+Vietnam	Vietnam
+Wallis & Futuna	Wallis- och Futunaöarna
+Western Sahara	Västsahara
+Yemen	Jemen
+Zambia	Zambia
+Zimbabwe	Zimbabwe

@@ -1,0 +1,45 @@
+# Назви українською груп ознак із GWAS Catalog (gwas_traits.tsv). Каталог подає їх лише англійською:
+# автоматичний переклад, зроблений для програми (16-гру-2026), позначений так в інтерфейсі.
+hair_color	Колір волосся
+skin_pigmentation	Пігментація шкіри
+eye_color	Колір очей
+tanning	Засмага
+sunburn	Сонячні опіки
+sun_sensitivity	Чутливість шкіри до сонця
+freckles	Веснянки
+facial_pigmentation	Пігментні плями на обличчі
+nevus_count	Кількість родимок
+balding	Облисіння
+hair_shape	Форма волосся (пряме чи кучеряве)
+facial_hair	Густота бороди
+earlobe	Приросла мочка вуха
+lobe_size	Розмір мочки вуха
+ear_protrusion	Відстовбурчені вуха
+ear_shape	Форма вуха
+nose_shape	Форма носа
+chin_shape	Форма підборіддя
+lip_shape	Форма губ
+wrinkles	Зморшки на обличчі
+handedness	Лівша чи правша
+grip_strength	Сила стискання кисті
+endurance	Фізична витривалість
+voice_drop	Вік ломки голосу
+coffee	Споживання кави
+caffeine_level	Кофеїн у крові
+tea	Споживання чаю
+alcohol	Споживання алкоголю
+bitter_drinks	Споживання гірких напоїв (кава, чай, пиво…)
+sweet_drinks	Споживання солодких напоїв (соки, газовані напої…)
+flushing	Почервоніння обличчя
+sweet_liking	Любов до солодкого
+bitter_taste	Сприйняття гіркого смаку
+sweet_taste	Сприйняття солодкого смаку
+taste	Сприйняття смаку
+smell	Нюх
+motion_sickness	Заколисування в подорожах
+chronotype	Хронотип (жайворонок чи сова)
+sleep_duration	Тривалість сну
+sleep_latency	Час засинання
+daytime_sleepiness	Денна сонливість
+short_sleep	Короткий сон
+snoring	Хропіння

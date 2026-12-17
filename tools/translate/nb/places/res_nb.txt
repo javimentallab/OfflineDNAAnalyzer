@@ -1,0 +1,479 @@
+#K
+suffix||Autonomous Region||{n} autonome region
+suffix||Autonomous Prefecture||{n} autonome prefektur
+suffix||Autonomous County||{n} autonome fylke
+suffix||Autonomous Okrug||{n} autonome okrug
+suffix||Autonomous Oblast||{n} autonome oblast
+suffix||Autonomous Republic||den autonome republikken {n}
+suffix||Republic of||republikken {n}
+suffix||Republic||republikken {n}
+suffix||Regional Unit||{n} regionalenhet
+suffix||Municipal District||{n} kommunale distrikt
+suffix||City Municipality||bykommunen {n}
+suffix||city Municipality||bykommunen {n}
+suffix||district District||{n} distrikt
+suffix||County||{n} fylke
+suffix||county||{n} fylke
+suffix||Region||{n}-regionen
+suffix||region||{n}-regionen
+suffix||District||{n} distrikt
+suffix||district||{n} distrikt
+suffix||Province||{n}-provinsen
+suffix||province||{n}-provinsen
+suffix||Municipality||{n} kommune
+suffix||Muncipality||{n} kommune
+suffix||Regency||{n} regentskap
+suffix||municipality||{n} kommune
+suffix||Oblast||{n} oblast
+suffix||oblast||{n} oblast
+suffix||Krai||{n} krai
+suffix||Raion||{n} rajon
+suffix||Rayon||{n} rajon
+suffix||Department||{n} departement
+suffix||Dpto.||{n} departement
+suffix||Arrondissement||{n} arrondissement
+suffix||Prefecture||{n} prefektur
+suffix||Governorate||{n} guvernement
+suffix||Ulus||{n} ulus
+suffix||Village||landsbyen {n}
+suffix||village||landsbyen {n}
+suffix||town||byen {n}
+suffix||Town||byen {n}
+suffix||City||byen {n}
+suffix||city||byen {n}
+suffix||commune||kommunen {n}
+suffix||Commune||kommunen {n}
+suffix||parish||sognet {n}
+suffix||Parish||sognet {n}
+suffix||State||delstaten {n}
+suffix||Islands||{n}-øyene
+suffix||Island||øya {n}
+suffix||island||øya {n}
+suffix||Rock Shelter||bergskjulet {n}
+suffix||Rockshelter||bergskjulet {n}
+suffix||rock shelter||bergskjulet {n}
+suffix||rockshelter||bergskjulet {n}
+suffix||Shell Midden||skjellhaugen {n}
+suffix||shell midden||skjellhaugen {n}
+suffix||Midden||avfallshaugen {n}
+suffix||Caves||{n}-grottene
+suffix||Cave||grotten {n}
+suffix||cave||grotten {n}
+suffix||Cavern||hulen {n}
+suffix||River||elva {n}
+suffix||river||elva {n}
+suffix||Lake||innsjøen {n}
+suffix||Valley||dalen {n}
+suffix||valley||dalen {n}
+suffix||Bay||bukta {n}
+suffix||Hills||{n}-haugene
+suffix||Hill||høyden {n}
+suffix||Mountains||{n}-fjellene
+suffix||Mountain||fjellet {n}
+suffix||mountain||fjellet {n}
+suffix||Peninsula||halvøya {n}
+suffix||peninsula||halvøya {n}
+suffix||Plain||sletten {n}
+suffix||Plateau||platået {n}
+suffix||Desert||ørkenen {n}
+suffix||Coast||kysten ved {n}
+suffix||coast||kysten ved {n}
+suffix||Basin||bassenget {n}
+suffix||basin||bassenget {n}
+suffix||Site||lokaliteten {n}
+suffix||site||lokaliteten {n}
+suffix||Cemetery||gravplassen {n}
+suffix||cemetery||gravplassen {n}
+suffix||Necropolis||nekropolen {n}
+suffix||necropolis||nekropolen {n}
+suffix||Quarry||steinbruddet {n}
+suffix||quarry||steinbruddet {n}
+suffix||Settlement||bosetningen {n}
+suffix||settlement||bosetningen {n}
+suffix||Hillfort||borgen {n}
+suffix||hillfort||borgen {n}
+suffix||Reservoir||reservoaret {n}
+suffix||National Park||{n} nasjonalpark
+suffix||Nature Reserve||{n} naturreservat
+suffix||Burial Ground||gravfeltet {n}
+suffix||Tomb||graven {n}
+suffix||tomb||graven {n}
+suffix||Barrow||gravhaugen {n}
+suffix||Shell Mound||skjellhaugen {n}
+suffix||Mounds||{n}-haugene
+suffix||Cairns||{n}-varder
+suffix||Cairn||varden {n}
+suffix||Cist||heller {n}
+suffix||Mound||haugen {n}
+suffix||Kurgan||kurganen {n}
+suffix||kurgan||kurganen {n}
+suffix||Farm||gården {n}
+suffix||farm||gården {n}
+suffix||Church||kirken {n}
+suffix||Abbey||klosteret {n}
+suffix||Castle||slottet {n}
+suffix||Monastery||klosteret {n}
+suffix||Fort||fortet {n}
+suffix||Steppe||steppen {n}
+prefix||Republic of||republikken {n}
+prefix||Isle of||øya {n}
+prefix||Island of||øya {n}
+prefix||Province of||provinsen {n}
+prefix||Region of||regionen {n}
+prefix||Lake||innsjøen {n}
+prefix||Mount||fjellet {n}
+prefix||Cape||kappet {n}
+prefix||village of||landsbyen {n}
+prefix||village||landsbyen {n}
+prefix||Village||landsbyen {n}
+prefix||Vale of||dalen {n}
+prefix||Valley of||dalen {n}
+prefix||Cave of||grotten {n}
+prefix||Necropolis of||nekropolen {n}
+prefix||Gulf of||gulfen {n}
+prefix||Strait of||stredet {n}
+prefix||Bay of||bukta {n}
+prefix||Abbey of||klosteret {n}
+prefix||Palace of||palasset {n}
+prefix||Church of||kirken {n}
+prefix||cemetery||gravplassen {n}
+prefix||Cemetery||gravplassen {n}
+prefix||site||lokaliteten {n}
+prefix||field||feltet {n}
+prefix||church||kirken {n}
+prefix||modern||nåtidens {n}
+#N
+USA||USA
+Turkey||Tyrkia
+Bosnia-Herzegovina||Bosnia-Hercegovina
+Czech Republic||Tsjekkia
+Republic of Korea||Sør-Korea
+Democratic Republic of the Congo||Den demokratiske republikken Kongo
+Curacao||Curaçao
+Federated States of Micronesia||Mikronesiaføderasjonen
+Abkhazia||Abkhasia
+England||England
+Scotland||Skottland
+Wales||Wales
+Northern Ireland||Nord-Irland
+Orkney||Orknøyene
+London||London
+Greater London||Stor-London
+North Yorkshire||Nord-Yorkshire
+South Yorkshire||Sør-Yorkshire
+West Yorkshire||Vest-Yorkshire
+East Yorkshire||Øst-Yorkshire
+East Sussex||Øst-Sussex
+West Sussex||Vest-Sussex
+West Midlands||West Midlands
+East Midlands||East Midlands
+Outer Hebrides||Ytre Hebridene
+Inner Hebrides||Indre Hebridene
+Hebrides||Hebridene
+Edinburgh||Edinburgh
+Channel Islands||Kanaløyene
+Dublin||Dublin
+Zealand||Sjælland
+Sjælland||Sjælland
+Jutland||Jylland
+Funen||Fyn
+North Jutland||Nord-Jylland
+Central Jutland||Midt-Jylland
+South Jutland||Sør-Jylland
+Copenhagen||København
+Skåne||Skåne
+Scania||Skåne
+Gothenburg||Göteborg
+Lapland||Lappland
+Westfjords||Vestfjordene
+Bavaria||Bayern
+Upper Bavaria||Oberbayern
+Lower Bavaria||Niederbayern
+Upper Palatinate||Oberpfalz
+Swabia||Schwaben
+Saxony||Sachsen
+Saxony-Anhalt||Sachsen-Anhalt
+Lower Saxony||Niedersachsen
+Thuringia||Thüringen
+North Rhine-Westphalia||Nordrhein-Westfalen
+Rhineland-Palatinate||Rheinland-Pfalz
+Mecklenburg-Western Pomerania||Mecklenburg-Vorpommern
+Hesse||Hessen
+Munich||München
+Cologne||Köln
+Lower Austria||Niederösterreich
+Upper Austria||Oberösterreich
+Styria||Steiermark
+Carinthia||Kärnten
+Tyrol||Tirol
+Vienna||Wien
+Geneva||Genève
+Zurich||Zürich
+Basel||Basel
+Lucerne||Luzern
+Grisons||Graubünden
+Aargau||Aargau
+West Flanders||Vest-Flandern
+East Flanders||Øst-Flandern
+Wallonia||Wallonia
+Flanders||Flandern
+Antwerp||Antwerpen
+Brussels||Brussel
+Ghent||Gent
+Bruges||Brugge
+Liège||Liège
+Noord-Holland||Nord-Holland
+North Holland||Nord-Holland
+Zuid-Holland||Sør-Holland
+South Holland||Sør-Holland
+Friesland||Friesland
+Zeeland||Zeeland
+North Brabant||Nord-Brabant
+Noord-Brabant||Nord-Brabant
+The Hague||Den Haag
+Occitanie||Occitanie
+Brittany||Bretagne
+Normandy||Normandie
+Burgundy||Bourgogne
+Corsica||Korsika
+Paris||Paris
+Marseille||Marseille
+Strasbourg||Strasbourg
+Nice||Nice
+Lombardy||Lombardia
+Piedmont||Piemonte
+Sardinia||Sardinia
+Sardegna||Sardinia
+South Sardinia||Sør-Sardinia
+Sicily||Sicilia
+Tuscany||Toscana
+South Tyrol||Sør-Tirol
+Aosta Valley||Aostadalen
+Apulia||Puglia
+Marche||Marche
+Rome||Roma
+Naples||Napoli
+Florence||Firenze
+Venice||Venezia
+Milan||Milano
+Turin||Torino
+Genoa||Genova
+Syracuse||Siracusa
+Pompeii||Pompeii
+Andalusia||Andalucía
+Catalonia||Catalonia
+Aragon||Aragón
+Navarre||Navarra
+Castile and León||Castilla y León
+Basque Country||Baskerland
+Valencian Community||Valencia
+Valencian community||Valencia
+Balearic Islands||Balearene
+Canary Islands||Kanariøyene
+Canary Islands Islands||Kanariøyene
+Community of Madrid||Madrid
+Seville||Sevilla
+Majorca||Mallorca
+Lisbon||Lisboa
+Prague||Praha
+Bohemia||Böhmen
+Central Bohemian||Midt-Böhmen
+Central Bohemia||Midt-Böhmen
+South Bohemian||Sør-Böhmen
+South Moravian||Sør-Mähren
+Moravian-Silesian||Mähren-Schlesien
+Pilsen||Plzeň
+Greater Poland||Storpolen
+Lesser Poland||Lillepolen
+Lower Silesian||Nedre Schlesien
+Silesian||Schlesien
+Kuyavian-Pomeranian||Kujavia-Pommern
+Pomeranian||Pommern
+West Pomeranian||Vest-Pommern
+Masovian||Masovia
+Kraków||Kraków
+Warsaw||Warszawa
+Dalmatia||Dalmatia
+Slavonia||Slavonia
+Belgrade||Beograd
+Ljubljana||Ljubljana
+Vojvodina||Vojvodina
+Transylvania||Transilvania
+Wallachia||Valakia
+Bucharest||București
+Crete||Kreta
+Attica||Attika
+Thessaly||Thessalia
+Central Greece||Sentral-Hellas
+Epirus||Epirus
+Thrace||Thrakia
+Peloponnese||Peloponnes
+Cyclades||Kykladene
+Dodecanese||Dodekanesos
+Athens||Athen
+Euboea||Euboia
+Thessaloniki||Thessaloniki
+Ionian Islands||Joniske øyer
+Kharkiv||Kharkiv
+Kyiv||Kyiv
+Dnieper||Dnepr
+Dnipro||Dnepr
+Dniester||Dnestr
+Moscow||Moskva
+Saint Petersburg||St. Petersburg
+Leningrad||Leningrad
+Arkhangelsk||Arkhangelsk
+Siberia||Sibir
+Western Siberia||Vest-Sibir
+Caucasus||Kaukasus
+Kalmykia||Kalmykia
+Bashkortostan||Basjkortostan
+Tatarstan||Tatarstan
+Khakassia||Khakassia
+Dagestan||Dagestan
+Chechnya||Tsjetsjenia
+Buryatia||Burjatia
+Karelia||Karelen
+North Ossetia||Nord-Ossetia
+South Ossetia||Sør-Ossetia
+Altai||Altaj
+East Kazakhstan||Øst-Kasakhstan
+West Kazakhstan||Vest-Kasakhstan
+South Kazakhstan||Sør-Kasakhstan
+North Kazakhstan||Nord-Kasakhstan
+Yerevan||Jerevan
+Bishkek||Bisjkek
+Tbilisi||Tbilisi
+Beijing||Beijing
+Tibet||Tibet
+Inner Mongolia||Indre Mongolia
+Ulaanbaatar||Ulan Bator
+Kathmandu||Kathmandu
+Borneo||Borneo
+Sulawesi||Sulawesi
+Luzon||Luzon
+Upper Galilee||Øvre Galilea
+Galilee||Galilea
+Jerusalem||Jerusalem
+Tokyo||Tokyo
+Bukhara||Bukhara
+Iraqi Kurdistan||Irakisk Kurdistan
+Mount Lebanon||Libanonfjellet
+Andaman and Nicobar Islands||Andamanøyene og Nikobarøyene
+Western Cape||Western Cape
+Eastern Cape||Eastern Cape
+Northern Cape||Northern Cape
+Cape Town||Cape Town
+Nubia||Nubia
+Carthage||Kartago
+Tunis||Tunis
+Free State||Free State
+New Mexico||New Mexico
+New York||New York
+North Carolina||Nord-Carolina
+South Carolina||Sør-Carolina
+North Dakota||Nord-Dakota
+South Dakota||Sør-Dakota
+West Virginia||Vest-Virginia
+Pennsylvania||Pennsylvania
+Hawaii||Hawaii
+British Columbia||British Columbia
+Newfoundland||Newfoundland
+Northwest Territories||Nordvestterritoriene
+Mexico City||Mexico by
+Panama City||Panama by
+Ho Chi Minh City||Ho Chi Minh-byen
+Caribbean||Karibia
+Society Islands||Selskapsøyene
+Pannonia||Pannonia
+New South Wales||New South Wales
+Queensland||Queensland
+Caroline Islands||Karolinene
+Strait of Magellan||Magellanstredet
+Atacama Desert||Atacamaørkenen
+Dhaka||Dhaka
+Prague-West||Praha-vest
+Prague-East||Praha-øst
+#P
+modern||nåtidens
+Forest-steppe||skogstepp
+Steppe||steppe
+Central Steppe||sentral steppe
+Northern||nordlige
+Southern||sørlige
+Eastern||østlige
+Western||vestlige
+Central||sentrale
+North||nord
+South||sør
+Southeast||sørøst
+Northwest||nordvest
+Southwest||sørvest
+Eastern Settlement||Østbygda
+Western Settlement||Vestbygda
+North Coast||nordkysten
+South Coast||sørkysten
+West Coast||vestkysten
+Mediterranean coast||Middelhavskysten
+Atlantic shore||atlanterhavskysten
+Eastern Region||Østregionen
+Western Region||Vestregionen
+Southern Region||Sørregionen
+Northern Region||Nordregionen
+Central Province||Sentralprovinsen
+Eastern Province||Østprovinsen
+Western Province||Vestprovinsen
+Northern Province||Nordprovinsen
+Southern Province||Sørprovinsen
+Northern Great Plain||Nordlige store slette
+Southern Great Plain||Sørlige store slette
+Black Sea||Svartehavet
+North Sea||Nordsjøen
+Okhotsk Sea||Ohotskhavet
+Yellow River||Gulelva
+Indus Valley||Indusdalen
+Nile Valley||Nildalen
+Tarim Basin||Tarimbassenget
+Lake Baikal||Bajkalsjøen
+Baikal||Bajkal
+Mass grave||massegrav
+mass grave||massegrav
+well shaft||brønnsjakt
+Highlands||høylandet
+Gamo Highlands||Gamo-høylandet
+Great Andaman Island||Store Andaman
+Aleutian Islands||Aleutene
+Kamchatka Peninsula||Kamtsjatka-halvøya
+Kamchatka Krai||Kamtsjatka krai
+Perm Krai||Perm krai
+East Frisian Islands||Østfrisiske øyer
+River Thames||Themsen
+Beagle Channel||Beaglekanalen
+Unknown Site - Bahamas||ukjent lokalitet – Bahamas
+African Americans||afroamerikanere
+Han||han
+Dai||dai
+Bengali||bengalere
+Bengalis||bengalere
+Punjabi||punjabier
+Brahmins||brahminer
+Tamils||tamiler
+Mountain Province||Mountain-provinsen
+Flemish Region||Flandern
+Capital Region||hovedstadsregionen
+Region Hovedstaden||Region Hovedstaden
+Zealand/ Region Hovedstaden||Sjælland/ Region Hovedstaden
+Indian Himalayan Region||den indiske Himalaya-regionen
+Pampas Region||Pampas-regionen
+East Anglia||East Anglia
+New Guinea||Ny-Guinea
+New Brunswick||New Brunswick
+Federation of Bosnia and Herzegovina||Føderasjonen Bosnia-Hercegovina
+Upper Nubia||Øvre Nubia
+Lower Danube||nedre Donau
+Upper Volga||øvre Volga
+Middle Egypt||Midt-Egypt
+Western Sahara||Vest-Sahara
+Cairo City||Kairo
+East New Britain||Øst-New Britain
+Ituri rainforest||Ituri-regnskogen

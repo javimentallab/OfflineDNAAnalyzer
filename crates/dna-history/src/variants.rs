@@ -16,6 +16,30 @@ pub fn texts(lang: &str) -> (&'static str, bool) {
     match lang.split('-').next().unwrap_or("en") {
         "en" => (EN, false),
         "es" => (ES, false),
+        "pt" => (include_str!("../data/texts/pt.tsv"), false),
+        "fr" => (include_str!("../data/texts/fr.tsv"), false),
+        "de" => (include_str!("../data/texts/de.tsv"), false),
+        "it" => (include_str!("../data/texts/it.tsv"), false),
+        "nl" => (include_str!("../data/texts/nl.tsv"), false),
+        "pl" => (include_str!("../data/texts/pl.tsv"), false),
+        "ru" => (include_str!("../data/texts/ru.tsv"), false),
+        "uk" => (include_str!("../data/texts/uk.tsv"), false),
+        "ja" => (include_str!("../data/texts/ja.tsv"), false),
+        "ko" => (include_str!("../data/texts/ko.tsv"), false),
+        "th" => (include_str!("../data/texts/th.tsv"), false),
+        "hi" => (include_str!("../data/texts/hi.tsv"), false),
+        "nb" => (include_str!("../data/texts/nb.tsv"), false),
+        "sv" => (include_str!("../data/texts/sv.tsv"), false),
+        "da" => (include_str!("../data/texts/da.tsv"), false),
+        "fi" => (include_str!("../data/texts/fi.tsv"), false),
+        "cs" => (include_str!("../data/texts/cs.tsv"), false),
+        "hu" => (include_str!("../data/texts/hu.tsv"), false),
+        "tr" => (include_str!("../data/texts/tr.tsv"), false),
+        "vi" => (include_str!("../data/texts/vi.tsv"), false),
+        "id" => (include_str!("../data/texts/id.tsv"), false),
+        "ar" => (include_str!("../data/texts/ar.tsv"), false),
+        "he" => (include_str!("../data/texts/he.tsv"), false),
+        "zh" | "zh-CN" => (include_str!("../data/texts/zh-CN.tsv"), false),
         _ => (EN, true),
     }
 }
@@ -175,12 +199,20 @@ mod tests {
             keys.sort();
             keys.dedup();
             assert_eq!(keys.len(), v.arrivals.len(), "{}", v.id);
-            for lang in ["en", "es"] {
+            for &lang in dna_core::LANGUAGES {
                 let ([title, tr, history, note], untranslated) = text_of(lang, &v.id);
                 assert!(!untranslated && !title.is_empty() && !tr.is_empty() && !history.is_empty() && !note.is_empty(), "{} {lang}", v.id);
             }
         }
-        assert!(text_of("fr", "lct_lactase").1);
+        // Every text line belongs to a variant.
+        for &lang in dna_core::LANGUAGES {
+            for line in texts(lang).0.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()) {
+                let id = line.split('\t').next().unwrap();
+                assert!(t.iter().any(|v| v.id == id), "{id} {lang}");
+            }
+        }
+        assert!(!text_of("zh", "lct_lactase").1 && !text_of("fr", "lct_lactase").1);
+        assert!(text_of("ca", "lct_lactase").1);
         // Every line of arrivals.tsv belongs to a variant.
         let lines = ARRIVALS.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()).count();
         assert_eq!(lines, t.iter().map(|v| v.arrivals.len()).sum::<usize>());

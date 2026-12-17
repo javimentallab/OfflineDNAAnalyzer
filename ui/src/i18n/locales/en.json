@@ -913,6 +913,17 @@
     "in_clinvar": "Also in ClinVar",
     "protein_change": "Protein change: {{change}}"
   },
+  "credits": {
+    "title": "Credits and licences",
+    "program": "Free program under the PolyForm Noncommercial License 1.0.0 (LICENSE file). It is possible thanks to the research groups and institutions that publish their data, credited here.",
+    "bases": "Databases",
+    "bases_desc": "None is included in the program: each one is downloaded from its original source only if you ask for it, and keeps its own licence and terms.",
+    "included": "Data and material included in the program",
+    "included_desc": "Tables, models and images built into the program, with their source.",
+    "libraries": "The program also uses open-source libraries (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo and others), each under its own licence. The full list, with the licence of each item, is in the NOTICE file.",
+    "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA and LivingDNA are trademarks of their owners. They are named only to identify the format of the files the program reads.",
+    "no_endorsement": "Crediting a database or an institution does not mean that it endorses this program or is connected with it."
+  },
   "guide": {
     "alphabet": "Alphabet",
     "page_title": "Basic notions",
@@ -5086,6 +5097,8 @@
       "role": "Who it is",
       "missing": "no longer where it was",
       "add": "Add a file",
+      "consent_check": "This person has given me permission to analyse their DNA, or I am their legal representative.",
+      "consent_first": "First tick the box for this person's permission.",
       "same_as_yours": "It is your own file",
       "private": "Use them only with their permission: they are their health data. They stay in memory; if you keep the analysis, where they are and their names are kept with it (encrypted only if you have set a password)."
     },

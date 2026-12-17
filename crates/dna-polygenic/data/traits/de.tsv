@@ -1,0 +1,50 @@
+Coronary artery disease	Koronare Herzkrankheit	automatic
+Atrial fibrillation	Vorhofflimmern	automatic
+Type 2 diabetes	Diabetes mellitus Typ 2	automatic
+Ischemic stroke	Ischämischer Schlaganfall	automatic
+Venous thromboembolism	Venöse Thromboembolie	automatic
+LDL cholesterol	LDL-Cholesterin	automatic
+HDL cholesterol	HDL-Cholesterin	automatic
+Triglycerides	Triglyceride	automatic
+Systolic blood pressure	Systolischer Blutdruck	automatic
+Chronic kidney disease	Chronische Nierenerkrankung	automatic
+Gout	Gicht	automatic
+Body mass index	Body-Mass-Index	automatic
+Height	Körpergröße	automatic
+Breast cancer	Brustkrebs	automatic
+Prostate cancer	Prostatakrebs	automatic
+Colorectal cancer	Darmkrebs (kolorektales Karzinom)	automatic
+Melanoma	Melanom	automatic
+Asthma	Asthma	automatic
+Type 1 diabetes	Diabetes mellitus Typ 1	official	243377
+Coeliac disease	Zöliakie	official	555
+Rheumatoid arthritis	Rheumatoide Arthritis	official	284130
+Psoriasis	Psoriasis	automatic
+Multiple sclerosis	Multiple Sklerose	official	802
+Inflammatory bowel disease	Chronisch-entzündliche Darmerkrankung	automatic
+Hypothyroidism	Schilddrüsenunterfunktion	automatic
+Alzheimer disease	Alzheimer-Krankheit	official	238616
+Parkinson disease	Parkinson-Krankheit	automatic
+Glaucoma	Glaukom	automatic
+Age-related macular degeneration	Altersabhängige Makuladegeneration	official	279
+Osteoporosis	Osteoporose	automatic
+Gallstones	Gallensteine (Cholelithiasis)	automatic
+Systemic lupus erythematosus	Systemischer Lupus erythematodes	official	536
+Cognitive ability (fluid intelligence)	Kognitive Fähigkeit (fluide Intelligenz)	automatic
+Years of education	Ausbildungsjahre	automatic
+Neuroticism	Neurotizismus	automatic
+Vitamin D (25-hydroxyvitamin D)	Vitamin D (25-Hydroxyvitamin D)	automatic
+Ferritin	Ferritin	automatic
+Glycated haemoglobin (HbA1c)	Glykiertes Hämoglobin (HbA1c)	automatic
+Uric acid	Harnsäure	automatic
+Total cholesterol	Gesamtcholesterin	automatic
+Lipoprotein(a)	Lipoprotein(a)	automatic
+Total bilirubin	Gesamtbilirubin	automatic
+Alanine aminotransferase (ALT)	Alanin-Aminotransferase (ALT oder GPT)	automatic
+Gamma-glutamyl transferase (GGT)	Gamma-Glutamyltransferase (GGT)	automatic
+C-reactive protein	C-reaktives Protein	automatic
+Calcium	Calcium	automatic
+Creatinine	Kreatinin	automatic
+Haemoglobin	Hämoglobin	automatic
+Platelet count	Thrombozyten	automatic
+White blood cell count	Leukozyten	automatic

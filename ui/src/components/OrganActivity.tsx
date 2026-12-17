@@ -81,7 +81,7 @@ function TissueTable({ tissues }: { tissues: OrganTissueEffect[] }) {
           <col className="w-[20%]" />
         </colgroup>
         <thead>
-          <tr className="text-left text-muted-foreground">
+          <tr className="text-start text-muted-foreground">
             <th className="font-normal">{t("organ.col_tissue")}</th>
             <th className="font-normal">
               <Tip text={t("organ.col_change_tip")}>{t("organ.col_change")}</Tip>
@@ -155,7 +155,7 @@ export function OrganGeneCard({ g, minFold }: { g: OrganGene; minFold: number })
           ))}
           {/* «Not a disease» and «measured by GTEx» go once, in the intro (they were in each card, 9-dic). */}
           {g.reasons.length > 0 && (
-            <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+            <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
               {g.reasons.map((r) => (
                 <li key={r}>{t(`reason.${r}`)}</li>
               ))}

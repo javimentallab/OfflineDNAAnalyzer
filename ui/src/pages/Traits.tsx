@@ -418,7 +418,7 @@ function PigmentCard({ p }: { p: PigmentPrediction }) {
           )}
           <p className="text-xs text-muted-foreground">{t(`traits.${p.model}.guide`)}</p>
           {p.reasons.length > 0 && (
-            <ul className="list-disc pl-5 text-xs text-muted-foreground">
+            <ul className="list-disc ps-5 text-xs text-muted-foreground">
               {p.reasons.map((r) => (
                 <li key={r}>{t(`traits.reason.${r}`, { read: p.read, total: p.total, deduced: p.deduced })}</li>
               ))}
@@ -487,28 +487,28 @@ function SnpTable({ p }: { p: PigmentPrediction }) {
       <summary className="cursor-pointer">{t("traits.snps_used", { read: p.read, total: p.total })}</summary>
       <table className="mt-1 w-full">
         <thead>
-          <tr className="text-left text-muted-foreground">
-            <th className="py-1 pr-3 font-normal">{t("health.variant")}</th>
-            <th className="py-1 pr-3 font-normal">{t("health.your_genotype")}</th>
-            <th className="py-1 pr-3 font-normal">{t("traits.counted")}</th>
-            <th className="py-1 pr-3 font-normal">{t("traits.web_name")}</th>
+          <tr className="text-start text-muted-foreground">
+            <th className="py-1 pe-3 font-normal">{t("health.variant")}</th>
+            <th className="py-1 pe-3 font-normal">{t("health.your_genotype")}</th>
+            <th className="py-1 pe-3 font-normal">{t("traits.counted")}</th>
+            <th className="py-1 pe-3 font-normal">{t("traits.web_name")}</th>
           </tr>
         </thead>
         <tbody>
           {p.snps.map((s) => (
             <tr key={s.rsid} className="border-t">
-              <td className="py-1 pr-3 font-mono">
+              <td className="py-1 pe-3 font-mono">
                 rs{s.rsid} · {s.gene}
               </td>
-              <td className="py-1 pr-3 font-mono">
+              <td className="py-1 pe-3 font-mono">
                 {s.genotype ?? "—"}
                 {s.imputed ? ` · ${t("health.deduced").toLowerCase()}` : ""}
                 {s.assumed_reference ? ` · ${t("traits.assumed_reference")}` : ""}
               </td>
-              <td className="py-1 pr-3">
+              <td className="py-1 pe-3">
                 {s.copies !== null ? t("traits.copies_of", { count: s.copies, allele: allele(s.counted) }) : t("traits.rare_assumed", { allele: allele(s.counted) })}
               </td>
-              <td className="py-1 pr-3 font-mono text-muted-foreground">{s.web}</td>
+              <td className="py-1 pe-3 font-mono text-muted-foreground">{s.web}</td>
             </tr>
           ))}
         </tbody>
@@ -523,12 +523,12 @@ function References({ refs }: { refs: { pmid: number | null; cite: string }[] })
   return (
     <div className="space-y-0.5 text-xs">
       <span className="font-medium">{t("traits.sources")}:</span>
-      <ul className="list-disc pl-5">
+      <ul className="list-disc ps-5">
         {refs.map((r) => (
           <li key={r.cite}>
             {r.cite}
             {r.pmid && (
-              <Button variant="link" size="sm" className="no-print ml-1 h-auto p-0" onClick={() => void openUrl(`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`)}>
+              <Button variant="link" size="sm" className="no-print ms-1 h-auto p-0" onClick={() => void openUrl(`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`)}>
                 <ExternalLink /> PubMed {r.pmid}
               </Button>
             )}
@@ -633,7 +633,7 @@ function GwasCard({ f }: { f: GwasFinding }) {
                 {s.ancestry.length > 0 && ` · ${s.ancestry.map((a) => t(`pop.${a}`)).join(", ")}`}
                 {s.raf !== null && ` · ${t("traits.gwas.raf", { pct: formatPercent(s.raf, lng) })}`}
                 {s.pubmed && (
-                  <Button variant="link" size="sm" className="no-print ml-1 h-auto p-0" onClick={() => void openUrl(`https://pubmed.ncbi.nlm.nih.gov/${s.pubmed}/`)}>
+                  <Button variant="link" size="sm" className="no-print ms-1 h-auto p-0" onClick={() => void openUrl(`https://pubmed.ncbi.nlm.nih.gov/${s.pubmed}/`)}>
                     <ExternalLink /> PubMed
                   </Button>
                 )}

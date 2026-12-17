@@ -1,0 +1,50 @@
+Coronary artery disease	Kranskärlssjukdom	automatic
+Atrial fibrillation	Förmaksflimmer	automatic
+Type 2 diabetes	Typ 2-diabetes	automatic
+Ischemic stroke	Ischemisk stroke	automatic
+Venous thromboembolism	Venös tromboembolism	automatic
+LDL cholesterol	LDL-kolesterol	automatic
+HDL cholesterol	HDL-kolesterol	automatic
+Triglycerides	Triglycerider	automatic
+Systolic blood pressure	Systoliskt blodtryck	automatic
+Chronic kidney disease	Kronisk njursjukdom	automatic
+Gout	Gikt	automatic
+Body mass index	Kroppsmasseindex (BMI)	automatic
+Height	Längd	automatic
+Breast cancer	Bröstcancer	automatic
+Prostate cancer	Prostatacancer	automatic
+Colorectal cancer	Kolorektalcancer	automatic
+Melanoma	Melanom	automatic
+Asthma	Astma	automatic
+Type 1 diabetes	Typ 1-diabetes	official	243377
+Coeliac disease	Celiaki	official	555
+Rheumatoid arthritis	Reumatoid artrit	official	284130
+Psoriasis	Psoriasis	automatic
+Multiple sclerosis	Multipel skleros	official	802
+Inflammatory bowel disease	Inflammatorisk tarmsjukdom	automatic
+Hypothyroidism	Hypotyreos	automatic
+Alzheimer disease	Alzheimers sjukdom	official	238616
+Parkinson disease	Parkinsons sjukdom	automatic
+Glaucoma	Glaukom	automatic
+Age-related macular degeneration	Åldersrelaterad makuladegeneration	official	279
+Osteoporosis	Osteoporos	automatic
+Gallstones	Gallsten	automatic
+Systemic lupus erythematosus	Systemisk lupus erythematosus	official	536
+Cognitive ability (fluid intelligence)	Kognitiv förmåga (flytande intelligens)	automatic
+Years of education	Antal års utbildning	automatic
+Neuroticism	Neuroticism	automatic
+Vitamin D (25-hydroxyvitamin D)	D-vitamin (25-hydroxivitamin D)	automatic
+Ferritin	Ferritin	automatic
+Glycated haemoglobin (HbA1c)	Glykerat hemoglobin (HbA1c)	automatic
+Uric acid	Urinsyra	automatic
+Total cholesterol	Totalt kolesterol	automatic
+Lipoprotein(a)	Lipoprotein(a)	automatic
+Total bilirubin	Totalt bilirubin	automatic
+Alanine aminotransferase (ALT)	Alaninaminotransferas (ALT)	automatic
+Gamma-glutamyl transferase (GGT)	Gamma-glutamyltransferas (GGT)	automatic
+C-reactive protein	C-reaktivt protein	automatic
+Calcium	Kalcium	automatic
+Creatinine	Kreatinin	automatic
+Haemoglobin	Hemoglobin	automatic
+Platelet count	Trombocyter (antal blodplättar)	automatic
+White blood cell count	Vita blodkroppar (antal)	automatic

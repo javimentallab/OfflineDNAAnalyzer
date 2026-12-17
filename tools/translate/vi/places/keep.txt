@@ -1,0 +1,116 @@
+# Parts of the places of the AADR with English words that are right as they are: proper names
+# (British places, streets, sites), codes of the AADR and names that are also a word (Kurgan,
+# the city; Barrow).
+Argyll and Bute
+Perth and Kinross
+Tyne and Wear
+East Riding of Yorkshire
+East Lothian
+West Lothian
+South Lanarkshire
+West Glamorgan
+North Somerset
+South Somerset
+South Derbyshire
+South Cambridgeshire
+Stockton-on-Tees
+Hay-on-Wye
+Bourton-on-the-water
+Lechlade Memorial Hall
+Kurgan
+Barrow
+Garden Route
+Great Abaco
+Great Orme
+South Andros
+South Cadbury
+South Ronaldsay
+South Uist
+North Teso
+Southeast Fairbanks
+Soacha Central
+Peki'in
+Brown Bank
+Black Rock
+The Common
+Town Pasture
+Survey Point
+Tecolote Point
+White Rock Point
+Hinkley Point
+Hornish Point
+Old Mission Point
+Finegayan Station
+East Coast Pipeline
+East Kent Access Road
+Marshall's Jaguar Land Rover New Showroom
+RFC Central Flying School
+Matangai Turu Northwest
+Meare Lake Village West
+Kisima Farm A5
+Ragged Island Range
+Barham Forest
+Auchencraw Park
+Soule Park
+Aberdour Road
+Brough Road Birsay
+Ditchling Road
+Gosposvetska Road
+Grove Park Road
+Law Road
+Surrendon Road
+Olive Street
+Paris Street
+Ship Street Great
+Merrilees Close
+Blackberry Field
+New Buildings
+Varley Hall
+Upper Swell
+Middle Wallop
+West Deeping
+West Heslerton
+West Kennet
+Jerpoint West
+Hazleton North
+North Ablington
+North Bersted
+North Berwick
+North Ferriby
+North Millbarrow
+North Perrott
+North Perrott Manor
+Norton East Mill
+Holm of Papa Westray North
+Howe of Howe
+Knowe of Lairo
+Knowe of Skea
+Links of Noltland
+Point of Cott
+Tulloch of Assery A
+Tulloch of Assery B
+Menneville ""Derrière le village""
+Sisak-Pogorelec-West
+Hoogkarspel-Houterpolder-West
+Burgweinting-Nord-West-2
+Vostochny-Manych-right-bank-1
+Bac-Topole-unknown-site-2
+Berettyóújfalu-Nagybócs-dűlő-Unknown-Site-2
+Fajsz-Garadomb-Unknown-Site-1
+Fajsz-Garadomb-unknown-site-2
+Hódmezővásárhely-Gorzsa-unknown-site-2
+Szakony-Kavicsbánya-unknown-site-2
+Szeged-Öthalom-unknown-site-1
+Sándorfalva-Eperjes-Unknown-Site-1
+Sándorfalva-Eperjes-Unknown-Site-3
+Sárrétudvari-Őrhalom-unknown-site-2
+Tiszaszőlős-Domaháza_Unknown-Site-1
+Tiszaszőlős-Domaháza_Unknown-Site-2
+Tiszaszőlős-Domaháza_unknown-site-2
+Kongo Central
+Great Brak
+On Your Knees
+Prince of Wales
+Ship Rock
+Upper Rock
+Western Cape

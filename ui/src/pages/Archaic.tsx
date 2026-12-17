@@ -508,28 +508,28 @@ function SiteList({ r }: { r: ArchaicRegion }) {
       <div className="mt-1 overflow-x-auto">
         <table className="w-full">
           <thead>
-            <tr className="text-left text-muted-foreground">
-              <th className="py-0.5 pr-3 font-normal">{t("health.variant")}</th>
-              <th className="py-0.5 pr-3 font-normal">{t("archaic.col_archaic")}</th>
-              <th className="py-0.5 pr-3 font-normal">{t("health.your_genotype")}</th>
-              <th className="py-0.5 pr-3 font-normal">{t("archaic.col_altai_n")}</th>
-              <th className="py-0.5 pr-3 font-normal">{t("archaic.col_altai_d")}</th>
+            <tr className="text-start text-muted-foreground">
+              <th className="py-0.5 pe-3 font-normal">{t("health.variant")}</th>
+              <th className="py-0.5 pe-3 font-normal">{t("archaic.col_archaic")}</th>
+              <th className="py-0.5 pe-3 font-normal">{t("health.your_genotype")}</th>
+              <th className="py-0.5 pe-3 font-normal">{t("archaic.col_altai_n")}</th>
+              <th className="py-0.5 pe-3 font-normal">{t("archaic.col_altai_d")}</th>
             </tr>
           </thead>
           <tbody>
             {r.sites.map((s) => (
               <tr key={s.pos} className="border-t">
-                <td className="py-0.5 pr-3 font-mono">
+                <td className="py-0.5 pe-3 font-mono">
                   {s.rsid ? `rs${s.rsid} · ` : ""}
                   {r.chrom}:{formatNumber(s.pos, lng)}
                 </td>
-                <td className="py-0.5 pr-3 font-mono">{s.archaic_allele}</td>
-                <td className="py-0.5 pr-3 font-mono">
+                <td className="py-0.5 pe-3 font-mono">{s.archaic_allele}</td>
+                <td className="py-0.5 pe-3 font-mono">
                   {s.genotype}
                   {s.imputed ? ` (${t("health.deduced").toLowerCase()})` : ""}
                 </td>
-                <td className="py-0.5 pr-3">{t(`archaic.match.${s.altai_neanderthal}`)}</td>
-                <td className="py-0.5 pr-3">{t(`archaic.match.${s.altai_denisovan}`)}</td>
+                <td className="py-0.5 pe-3">{t(`archaic.match.${s.altai_neanderthal}`)}</td>
+                <td className="py-0.5 pe-3">{t(`archaic.match.${s.altai_denisovan}`)}</td>
               </tr>
             ))}
           </tbody>
@@ -633,10 +633,10 @@ function FrequencyCard({ f, region }: { f: ArchaicFrequency; region?: ArchaicReg
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-muted-foreground">
-                  <th className="py-1 pr-3 font-normal">{t("health.variant")}</th>
+                <tr className="text-start text-muted-foreground">
+                  <th className="py-1 pe-3 font-normal">{t("health.variant")}</th>
                   {(f.alleles[0]?.frequencies ?? []).map(([p]) => (
-                    <th key={p} className="py-1 pr-3 font-normal">
+                    <th key={p} className="py-1 pe-3 font-normal">
                       {t(`pop.${p.toLowerCase()}`)}
                     </th>
                   ))}
@@ -645,12 +645,12 @@ function FrequencyCard({ f, region }: { f: ArchaicFrequency; region?: ArchaicReg
               <tbody>
                 {f.alleles.map((a) => (
                   <tr key={a.pos} className="border-t">
-                    <td className="py-1 pr-3 font-mono">
+                    <td className="py-1 pe-3 font-mono">
                       {a.rsid ? `${a.rsid} · ` : ""}
                       {a.chrom}:{formatNumber(a.pos, lng)} · {t("archaic.archaic_allele", { allele: a.archaic_allele })}
                     </td>
                     {a.frequencies.map(([p, v]) => (
-                      <td key={p} className="py-1 pr-3">
+                      <td key={p} className="py-1 pe-3">
                         {formatPercent(v, lng, 1)}
                       </td>
                     ))}
@@ -720,7 +720,7 @@ function Coverage({ a }: { a: ArchaicReport }) {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-2 text-sm">
-        <ul className="list-disc space-y-0.5 pl-5">
+        <ul className="list-disc space-y-0.5 ps-5">
           {cls.map((k, i) => (
             <li key={k}>
               {t("archaic.coverage_regions", {

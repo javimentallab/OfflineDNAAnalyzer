@@ -1,0 +1,50 @@
+Coronary artery disease	โรคหลอดเลือดหัวใจ	automatic
+Atrial fibrillation	ภาวะหัวใจห้องบนสั่นพลิ้ว (เอเอฟ)	automatic
+Type 2 diabetes	โรคเบาหวานชนิดที่ 2	automatic
+Ischemic stroke	โรคหลอดเลือดสมองตีบ	automatic
+Venous thromboembolism	ภาวะลิ่มเลือดอุดตันในหลอดเลือดดำ	automatic
+LDL cholesterol	คอเลสเตอรอลแอลดีแอล (LDL)	automatic
+HDL cholesterol	คอเลสเตอรอลเอชดีแอล (HDL)	automatic
+Triglycerides	ไตรกลีเซอไรด์	automatic
+Systolic blood pressure	ความดันโลหิตซิสโตลิก (ตัวบน)	automatic
+Chronic kidney disease	โรคไตเรื้อรัง	automatic
+Gout	โรคเกาต์	automatic
+Body mass index	ดัชนีมวลกาย	automatic
+Height	ส่วนสูง	automatic
+Breast cancer	มะเร็งเต้านม	automatic
+Prostate cancer	มะเร็งต่อมลูกหมาก	automatic
+Colorectal cancer	มะเร็งลำไส้ใหญ่และทวารหนัก	automatic
+Melanoma	มะเร็งผิวหนังชนิดเมลาโนมา	automatic
+Asthma	โรคหืด	automatic
+Type 1 diabetes	โรคเบาหวานชนิดที่ 1	official	243377
+Coeliac disease	โรคซีลิแอค	official	555
+Rheumatoid arthritis	โรคข้ออักเสบรูมาตอยด์	official	284130
+Psoriasis	โรคสะเก็ดเงิน	automatic
+Multiple sclerosis	โรคปลอกประสาทอักเสบ (เอ็มเอส)	official	802
+Inflammatory bowel disease	โรคลำไส้อักเสบเรื้อรัง	automatic
+Hypothyroidism	ภาวะไทรอยด์ฮอร์โมนต่ำ	automatic
+Alzheimer disease	โรคอัลไซเมอร์	official	238616
+Parkinson disease	โรคพาร์กินสัน	automatic
+Glaucoma	โรคต้อหิน	automatic
+Age-related macular degeneration	โรคจุดรับภาพเสื่อมตามอายุ	official	279
+Osteoporosis	โรคกระดูกพรุน	automatic
+Gallstones	นิ่วในถุงน้ำดี	automatic
+Systemic lupus erythematosus	โรคลูปัสเอริทีมาโทซัสแบบทั่วร่างกาย (เอสแอลอี)	official	536
+Cognitive ability (fluid intelligence)	ความสามารถทางการรู้คิด (ความฉลาดทางการให้เหตุผลแบบยืดหยุ่น)	automatic
+Years of education	จำนวนปีที่เรียน	automatic
+Neuroticism	ลักษณะวิตกกังวลง่าย (นิวโรติซิสม์)	automatic
+Vitamin D (25-hydroxyvitamin D)	วิตามินดี (25-ไฮดรอกซีวิตามินดี)	automatic
+Ferritin	เฟอร์ริติน	automatic
+Glycated haemoglobin (HbA1c)	ฮีโมโกลบินที่จับกับน้ำตาล (HbA1c)	automatic
+Uric acid	กรดยูริก	automatic
+Total cholesterol	คอเลสเตอรอลรวม	automatic
+Lipoprotein(a)	ไลโปโปรตีน(a)	automatic
+Total bilirubin	บิลิรูบินรวม	automatic
+Alanine aminotransferase (ALT)	อะลานีนอะมิโนทรานสเฟอเรส (ALT)	automatic
+Gamma-glutamyl transferase (GGT)	แกมมา-กลูตาไมล์ทรานสเฟอเรส (GGT)	automatic
+C-reactive protein	โปรตีนซีรีแอกทีฟ	automatic
+Calcium	แคลเซียม	automatic
+Creatinine	ครีเอตินีน	automatic
+Haemoglobin	ฮีโมโกลบิน	automatic
+Platelet count	จำนวนเกล็ดเลือด	automatic
+White blood cell count	จำนวนเม็ดเลือดขาว	automatic

@@ -1,0 +1,45 @@
+# Названия на русском групп признаков GWAS Catalog (gwas_traits.tsv). Каталог даёт их только по-английски: автоматический перевод, сделанный для программы, помечается так в интерфейсе.
+# (перевод сделан для программы в декабре 2026 г.)
+hair_color	Цвет волос
+skin_pigmentation	Пигментация кожи
+eye_color	Цвет глаз
+tanning	Загар
+sunburn	Солнечные ожоги
+sun_sensitivity	Чувствительность кожи к солнцу
+freckles	Веснушки
+facial_pigmentation	Пигментные пятна на лице
+nevus_count	Число родинок
+balding	Облысение
+hair_shape	Форма волос (прямые или кудрявые)
+facial_hair	Густота бороды
+earlobe	Приросшая мочка уха
+lobe_size	Размер мочки уха
+ear_protrusion	Оттопыренные уши
+ear_shape	Форма уха
+nose_shape	Форма носа
+chin_shape	Форма подбородка
+lip_shape	Форма губ
+wrinkles	Морщины на лице
+handedness	Леворукость или праворукость
+grip_strength	Сила хвата кисти
+endurance	Физическая выносливость
+voice_drop	Возраст мутации голоса
+coffee	Потребление кофе
+caffeine_level	Кофеин в крови
+tea	Потребление чая
+alcohol	Потребление алкоголя
+bitter_drinks	Потребление горьких напитков (кофе, чай, пиво…)
+sweet_drinks	Потребление сладких напитков (соки, газировка…)
+flushing	Покраснение лица
+sweet_liking	Любовь к сладкому
+bitter_taste	Восприятие горького вкуса
+sweet_taste	Восприятие сладкого вкуса
+taste	Восприятие вкуса
+smell	Обоняние
+motion_sickness	Укачивание в дороге
+chronotype	Хронотип (жаворонок или сова)
+sleep_duration	Продолжительность сна
+sleep_latency	Время засыпания
+daytime_sleepiness	Дневная сонливость
+short_sleep	Короткий сон
+snoring	Храп

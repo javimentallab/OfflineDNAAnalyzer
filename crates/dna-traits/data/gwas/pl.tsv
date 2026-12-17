@@ -1,0 +1,45 @@
+# Nazwy po polsku grup cech z GWAS Catalog (gwas_traits.tsv). Katalog podaje je tylko po angielsku:
+# tłumaczenie automatyczne wykonane na potrzeby programu (17-lis-2026), tak oznaczone w interfejsie.
+hair_color	Kolor włosów
+skin_pigmentation	Pigmentacja skóry
+eye_color	Kolor oczu
+tanning	Opalanie się
+sunburn	Oparzenia słoneczne
+sun_sensitivity	Wrażliwość skóry na słońce
+freckles	Piegi
+facial_pigmentation	Plamy barwnikowe na twarzy
+nevus_count	Liczba pieprzyków
+balding	Łysienie
+hair_shape	Kształt włosów (proste lub kręcone)
+facial_hair	Gęstość zarostu
+earlobe	Przyrośnięty płatek ucha
+lobe_size	Wielkość płatka ucha
+ear_protrusion	Odstające uszy
+ear_shape	Kształt ucha
+nose_shape	Kształt nosa
+chin_shape	Kształt brody
+lip_shape	Kształt ust
+wrinkles	Zmarszczki na twarzy
+handedness	Leworęczność lub praworęczność
+grip_strength	Siła chwytu ręki
+endurance	Wytrzymałość fizyczna
+voice_drop	Wiek mutacji głosu
+coffee	Spożycie kawy
+caffeine_level	Kofeina we krwi
+tea	Spożycie herbaty
+alcohol	Spożycie alkoholu
+bitter_drinks	Spożycie napojów gorzkich (kawa, herbata, piwo…)
+sweet_drinks	Spożycie napojów słodkich (soki, napoje gazowane…)
+flushing	Rumieniec na twarzy
+sweet_liking	Upodobanie do słodkiego
+bitter_taste	Odczuwanie smaku gorzkiego
+sweet_taste	Odczuwanie smaku słodkiego
+taste	Odczuwanie smaku
+smell	Węch
+motion_sickness	Choroba lokomocyjna
+chronotype	Chronotyp (ranny ptaszek lub nocny marek)
+sleep_duration	Liczba godzin snu
+sleep_latency	Czas zasypiania
+daytime_sleepiness	Senność w ciągu dnia
+short_sleep	Krótki sen
+snoring	Chrapanie

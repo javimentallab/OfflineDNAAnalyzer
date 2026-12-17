@@ -1,0 +1,45 @@
+# Noms en français des groupes de caractères du GWAS Catalog (gwas_traits.tsv). Le catalogue ne les donne qu’en anglais :
+# traduction automatique faite pour le programme (16-déc-2026), signalée ainsi dans l’interface.
+hair_color	Couleur des cheveux
+skin_pigmentation	Pigmentation de la peau
+eye_color	Couleur des yeux
+tanning	Bronzage
+sunburn	Coups de soleil
+sun_sensitivity	Sensibilité de la peau au soleil
+freckles	Taches de rousseur
+facial_pigmentation	Taches pigmentaires sur le visage
+nevus_count	Nombre de grains de beauté
+balding	Calvitie
+hair_shape	Forme des cheveux (raides ou frisés)
+facial_hair	Densité de la barbe
+earlobe	Lobe de l’oreille attaché
+lobe_size	Taille du lobe de l’oreille
+ear_protrusion	Oreilles décollées
+ear_shape	Forme de l’oreille
+nose_shape	Forme du nez
+chin_shape	Forme du menton
+lip_shape	Forme des lèvres
+wrinkles	Rides du visage
+handedness	Être gaucher ou droitier
+grip_strength	Force de préhension de la main
+endurance	Endurance physique
+voice_drop	Âge de la mue de la voix
+coffee	Consommation de café
+caffeine_level	Caféine dans le sang
+tea	Consommation de thé
+alcohol	Consommation d’alcool
+bitter_drinks	Consommation de boissons amères (café, thé, bière…)
+sweet_drinks	Consommation de boissons sucrées (jus, sodas…)
+flushing	Rougeur du visage
+sweet_liking	Goût pour le sucré
+bitter_taste	Perception du goût amer
+sweet_taste	Perception du goût sucré
+taste	Perception du goût
+smell	Odorat
+motion_sickness	Mal des transports
+chronotype	Chronotype (lève-tôt ou couche-tard)
+sleep_duration	Heures de sommeil
+sleep_latency	Temps pour s’endormir
+daytime_sleepiness	Somnolence diurne
+short_sleep	Sommeil court
+snoring	Ronflement

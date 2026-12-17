@@ -3,15 +3,15 @@ import { useTranslation } from "react-i18next";
 import { open } from "@tauri-apps/plugin-dialog";
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
 import { FolderOpen, Loader2 } from "lucide-react";
-import i18n, { available } from "@/i18n";
 import { api, isUiError } from "@/lib/api";
 import { useApp } from "@/state";
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Select } from "@/components/ui";
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
 import { NoticeText } from "@/components/Notice";
+import { LanguageSelect } from "@/components/LanguageSelect";
 
 export default function SettingsPage() {
   const { t } = useTranslation();
-  const { settings, reloadSettings, reloadBases } = useApp();
+  const { settings, reloadSettings, reloadBases, setPage } = useApp();
   const [moving, setMoving] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   if (!settings) return null;
@@ -38,22 +38,7 @@ export default function SettingsPage() {
           <CardTitle>{t("settings.language")}</CardTitle>
         </CardHeader>
         <CardContent>
-          <Select
-            aria-label={t("settings.language")}
-            value={settings.language}
-            onChange={async (e) => {
-              await api.setLanguage(e.target.value);
-              await reloadSettings();
-              if (!e.target.value) void i18n.changeLanguage(navigator.language);
-            }}
-          >
-            <option value="">{t("settings.system_language")}</option>
-            {available.map((l) => (
-              <option key={l.code} value={l.code}>
-                {l.name}
-              </option>
-            ))}
-          </Select>
+          <LanguageSelect />
         </CardContent>
       </Card>
       <Card>
@@ -106,7 +91,10 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
       <p className="text-xs text-muted-foreground">
-        OfflineDNAAnalyzer {settings.version} · {t("settings.licence")}
+        OfflineDNAAnalyzer {settings.version} · {t("settings.licence")} ·{" "}
+        <button className="underline underline-offset-2 hover:text-foreground" onClick={() => setPage("credits")}>
+          {t("credits.title")}
+        </button>
       </p>
     </div>
   );

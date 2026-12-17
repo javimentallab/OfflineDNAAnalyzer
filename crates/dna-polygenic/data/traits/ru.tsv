@@ -1,0 +1,50 @@
+Coronary artery disease	Ишемическая болезнь сердца	automatic
+Atrial fibrillation	Фибрилляция предсердий	automatic
+Type 2 diabetes	Сахарный диабет 2 типа	automatic
+Ischemic stroke	Ишемический инсульт	automatic
+Venous thromboembolism	Венозная тромбоэмболия	automatic
+LDL cholesterol	Холестерин ЛПНП	automatic
+HDL cholesterol	Холестерин ЛПВП	automatic
+Triglycerides	Триглицериды	automatic
+Systolic blood pressure	Систолическое артериальное давление	automatic
+Chronic kidney disease	Хроническая болезнь почек	automatic
+Gout	Подагра	automatic
+Body mass index	Индекс массы тела	automatic
+Height	Рост	automatic
+Breast cancer	Рак молочной железы	automatic
+Prostate cancer	Рак предстательной железы	automatic
+Colorectal cancer	Колоректальный рак	automatic
+Melanoma	Меланома	automatic
+Asthma	Бронхиальная астма	automatic
+Type 1 diabetes	Сахарный диабет 1 типа	official	243377
+Coeliac disease	Целиакия	official	555
+Rheumatoid arthritis	Ревматоидный артрит	official	284130
+Psoriasis	Псориаз	automatic
+Multiple sclerosis	Рассеянный склероз	official	802
+Inflammatory bowel disease	Воспалительные заболевания кишечника	automatic
+Hypothyroidism	Гипотиреоз	automatic
+Alzheimer disease	Болезнь Альцгеймера	official	238616
+Parkinson disease	Болезнь Паркинсона	automatic
+Glaucoma	Глаукома	automatic
+Age-related macular degeneration	Возрастная макулярная дегенерация	official	279
+Osteoporosis	Остеопороз	automatic
+Gallstones	Желчнокаменная болезнь (холелитиаз)	automatic
+Systemic lupus erythematosus	Системная красная волчанка	official	536
+Cognitive ability (fluid intelligence)	Когнитивные способности (текучий интеллект)	automatic
+Years of education	Годы образования	automatic
+Neuroticism	Нейротизм	automatic
+Vitamin D (25-hydroxyvitamin D)	Витамин D (25-гидроксивитамин D)	automatic
+Ferritin	Ферритин	automatic
+Glycated haemoglobin (HbA1c)	Гликированный гемоглобин (HbA1c)	automatic
+Uric acid	Мочевая кислота	automatic
+Total cholesterol	Общий холестерин	automatic
+Lipoprotein(a)	Липопротеин(a)	automatic
+Total bilirubin	Общий билирубин	automatic
+Alanine aminotransferase (ALT)	Аланинаминотрансфераза (АЛТ)	automatic
+Gamma-glutamyl transferase (GGT)	Гамма-глутамилтрансфераза (ГГТ)	automatic
+C-reactive protein	C-реактивный белок	automatic
+Calcium	Кальций	automatic
+Creatinine	Креатинин	automatic
+Haemoglobin	Гемоглобин	automatic
+Platelet count	Число тромбоцитов	automatic
+White blood cell count	Число лейкоцитов	automatic

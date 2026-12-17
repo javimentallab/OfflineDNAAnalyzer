@@ -1,0 +1,146 @@
+# What kind of place a segment is, by its first or last words, and how it is said in Swedish.
+# `suffix<TAB>English<TAB>Swedish`: «Hajdú-Bihar County» → «Hajdú-Bihar län»; `prefix`: «Isle of Man» → «ön Man».
+# {n} is the name, translated when it has an established name. The longest English form is tried first; the case matters.
+suffix	Autonomous Region	{n} autonoma region
+suffix	Autonomous Prefecture	{n} autonoma prefektur
+suffix	Autonomous County	{n} autonoma härad
+suffix	Autonomous Okrug	{n} autonoma okrug
+suffix	Autonomous Oblast	{n} autonoma oblast
+suffix	Autonomous Republic	{n} autonoma republik
+suffix	Republic of	Republiken {n}
+suffix	Republic	Republiken {n}
+suffix	Regional Unit	{n} regiondel
+suffix	Municipal District	{n} kommundistrikt
+suffix	City Municipality	{n} stadskommun
+suffix	city Municipality	{n} stadskommun
+suffix	district District	{n}-distriktet
+suffix	County	{n} län
+suffix	county	{n} län
+suffix	Region	{n}-regionen
+suffix	region	{n}-regionen
+suffix	District	{n}-distriktet
+suffix	district	{n}-distriktet
+suffix	Province	{n}-provinsen
+suffix	province	{n}-provinsen
+suffix	Municipality	{n} kommun
+suffix	Muncipality	{n} kommun
+suffix	Regency	{n}-regentskapet
+suffix	municipality	{n} kommun
+suffix	Oblast	{n}-oblast
+suffix	oblast	{n}-oblast
+suffix	Krai	{n}-kraj
+suffix	Raion	{n}-rajon
+suffix	Rayon	{n}-rajon
+suffix	Department	{n}-departementet
+suffix	Dpto.	{n}-departementet
+suffix	Arrondissement	{n}-arrondissementet
+suffix	Prefecture	{n}-prefekturen
+suffix	Governorate	{n}-guvernementet
+suffix	Ulus	{n}-ulus
+suffix	Village	byn {n}
+suffix	village	byn {n}
+suffix	town	staden {n}
+suffix	Town	staden {n}
+suffix	City	staden {n}
+suffix	city	staden {n}
+suffix	commune	kommunen {n}
+suffix	Commune	kommunen {n}
+suffix	parish	{n} socken
+suffix	Parish	{n} socken
+suffix	State	delstaten {n}
+suffix	Islands	{n}-öarna
+suffix	Island	{n}-ön
+suffix	island	{n}-ön
+suffix	Rock Shelter	klippöverhanget {n}
+suffix	Rockshelter	klippöverhanget {n}
+suffix	rock shelter	klippöverhanget {n}
+suffix	rockshelter	klippöverhanget {n}
+suffix	Shell Midden	skalhögen {n}
+suffix	shell midden	skalhögen {n}
+suffix	Midden	skalhögen {n}
+suffix	Caves	{n}-grottorna
+suffix	Cave	{n}-grottan
+suffix	cave	{n}-grottan
+suffix	Cavern	{n}-grottan
+suffix	River	{n}-floden
+suffix	river	{n}-floden
+suffix	Lake	{n}-sjön
+suffix	Valley	{n}-dalen
+suffix	valley	{n}-dalen
+suffix	Bay	{n}-viken
+suffix	Hills	{n}-kullarna
+suffix	Hill	{n}-kullen
+suffix	Mountains	{n}-bergen
+suffix	Mountain	{n}-berget
+suffix	mountain	{n}-berget
+suffix	Peninsula	{n}-halvön
+suffix	peninsula	{n}-halvön
+suffix	Plain	{n}-slätten
+suffix	Plateau	{n}-platån
+suffix	Desert	{n}-öknen
+suffix	Coast	{n}-kusten
+suffix	coast	{n}-kusten
+suffix	Basin	{n}-bäckenet
+suffix	basin	{n}-bäckenet
+suffix	Site	fyndplatsen {n}
+suffix	site	fyndplatsen {n}
+suffix	Cemetery	gravfältet {n}
+suffix	cemetery	gravfältet {n}
+suffix	Necropolis	nekropolen {n}
+suffix	necropolis	nekropolen {n}
+suffix	Quarry	stenbrottet {n}
+suffix	quarry	stenbrottet {n}
+suffix	Settlement	bosättningen {n}
+suffix	settlement	bosättningen {n}
+suffix	Hillfort	höjdborgen {n}
+suffix	hillfort	höjdborgen {n}
+suffix	Reservoir	{n}-magasinet
+suffix	National Park	{n} nationalpark
+suffix	Nature Reserve	{n}-naturreservatet
+suffix	Burial Ground	gravplatsen {n}
+suffix	Tomb	graven {n}
+suffix	tomb	graven {n}
+suffix	Barrow	gravhögen {n}
+suffix	Shell Mound	skalhögen {n}
+suffix	Mounds	högarna {n}
+suffix	Cairns	rösena {n}
+suffix	Cairn	röset {n}
+suffix	Cist	stenkistan {n}
+suffix	Mound	högen {n}
+suffix	Kurgan	kurganen {n}
+suffix	kurgan	kurganen {n}
+suffix	Farm	gården {n}
+suffix	farm	gården {n}
+suffix	Church	{n} kyrka
+suffix	Abbey	{n} kloster
+suffix	Castle	{n} slott
+suffix	Monastery	{n}-klostret
+suffix	Fort	{n}-fortet
+suffix	Steppe	{n}-stäppen
+prefix	Republic of	Republiken {n}
+prefix	Isle of	ön {n}
+prefix	Island of	ön {n}
+prefix	Province of	provinsen {n}
+prefix	Region of	regionen {n}
+prefix	Lake	{n}-sjön
+prefix	Mount	berget {n}
+prefix	Cape	Kap {n}
+prefix	village of	byn {n}
+prefix	village	byn {n}
+prefix	Village	byn {n}
+prefix	Vale of	{n}-dalen
+prefix	Valley of	{n}-dalen
+prefix	Cave of	{n}-grottan
+prefix	Necropolis of	{n}-nekropolen
+prefix	Gulf of	{n}-viken
+prefix	Strait of	{n}-sundet
+prefix	Bay of	{n}-viken
+prefix	Abbey of	{n} kloster
+prefix	Palace of	{n}-palatset
+prefix	Church of	{n} kyrka
+prefix	cemetery	gravfältet {n}
+prefix	Cemetery	gravfältet {n}
+prefix	site	fyndplatsen {n}
+prefix	field	fältet {n}
+prefix	church	kyrkan {n}
+prefix	modern	modern {n}

@@ -1,0 +1,50 @@
+Coronary artery disease	Koroner arter hastalığı	automatic
+Atrial fibrillation	Atriyal fibrilasyon	automatic
+Type 2 diabetes	Tip 2 diyabet	automatic
+Ischemic stroke	İskemik inme	automatic
+Venous thromboembolism	Venöz tromboembolizm	automatic
+LDL cholesterol	LDL kolesterol	automatic
+HDL cholesterol	HDL kolesterol	automatic
+Triglycerides	Trigliseritler	automatic
+Systolic blood pressure	Sistolik kan basıncı	automatic
+Chronic kidney disease	Kronik böbrek hastalığı	automatic
+Gout	Gut	automatic
+Body mass index	Beden kitle indeksi	automatic
+Height	Boy uzunluğu	automatic
+Breast cancer	Meme kanseri	automatic
+Prostate cancer	Prostat kanseri	automatic
+Colorectal cancer	Kolorektal kanser	automatic
+Melanoma	Melanom	automatic
+Asthma	Astım	automatic
+Type 1 diabetes	Tip 1 diyabet	official	243377
+Coeliac disease	Çölyak hastalığı	official	555
+Rheumatoid arthritis	Romatoid artrit	official	284130
+Psoriasis	Sedef hastalığı (psoriazis)	automatic
+Multiple sclerosis	Multipl skleroz	official	802
+Inflammatory bowel disease	İnflamatuvar bağırsak hastalığı	automatic
+Hypothyroidism	Hipotiroidi	automatic
+Alzheimer disease	Alzheimer hastalığı	official	238616
+Parkinson disease	Parkinson hastalığı	automatic
+Glaucoma	Glokom	automatic
+Age-related macular degeneration	Yaşa bağlı makula dejenerasyonu	official	279
+Osteoporosis	Osteoporoz	automatic
+Gallstones	Safra taşları (kolelitiyazis)	automatic
+Systemic lupus erythematosus	Sistemik lupus eritematozus	official	536
+Cognitive ability (fluid intelligence)	Bilişsel yetenek (akışkan zekâ)	automatic
+Years of education	Eğitim yılı	automatic
+Neuroticism	Nörotisizm	automatic
+Vitamin D (25-hydroxyvitamin D)	D vitamini (25-hidroksivitamin D)	automatic
+Ferritin	Ferritin	automatic
+Glycated haemoglobin (HbA1c)	Glikozile hemoglobin (HbA1c)	automatic
+Uric acid	Ürik asit	automatic
+Total cholesterol	Total kolesterol	automatic
+Lipoprotein(a)	Lipoprotein(a)	automatic
+Total bilirubin	Total bilirubin	automatic
+Alanine aminotransferase (ALT)	Alanin aminotransferaz (ALT)	automatic
+Gamma-glutamyl transferase (GGT)	Gama-glutamil transferaz (GGT)	automatic
+C-reactive protein	C-reaktif protein	automatic
+Calcium	Kalsiyum	automatic
+Creatinine	Kreatinin	automatic
+Haemoglobin	Hemoglobin	automatic
+Platelet count	Trombosit sayısı	automatic
+White blood cell count	Beyaz kan hücresi sayısı	automatic

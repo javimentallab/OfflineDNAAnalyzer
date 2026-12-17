@@ -105,7 +105,7 @@ export function WorldExtras({ w }: { w: AncientWorldModel }) {
       {w.alternatives.length > 0 && (
         <div className="space-y-0.5 text-xs">
           <p className="font-medium">{t("ancient.world_alternatives", { count: w.fitting - 1 })}</p>
-          <ul className="list-disc pl-5 text-muted-foreground">
+          <ul className="list-disc ps-5 text-muted-foreground">
             {w.alternatives.map((a, i) => (
               <li key={i}>
                 {mix(a.parts)} ({formatPValue(a.p_value, lng)})

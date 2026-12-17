@@ -66,10 +66,10 @@ export function PrintRows({ title, headers, rows, all = false }: { title?: strin
       {title && <h4 className="text-sm font-semibold">{title}</h4>}
       <table className="w-full border-collapse text-[11px] leading-tight">
         <thead>
-          <tr className="border-b text-left">
+          <tr className="border-b text-start">
             {headers.map((h, j) => (
               // The first column (genes, a name) as narrow as its longest word: it took half the page.
-              <th key={h} className={j === 0 ? "w-px whitespace-nowrap py-0.5 pr-2 font-semibold" : "py-0.5 pr-2 font-semibold"}>
+              <th key={h} className={j === 0 ? "w-px whitespace-nowrap py-0.5 pe-2 font-semibold" : "py-0.5 pe-2 font-semibold"}>
                 {h}
               </th>
             ))}
@@ -79,7 +79,7 @@ export function PrintRows({ title, headers, rows, all = false }: { title?: strin
           {shown.map((r, i) => (
             <tr key={i} className="border-b border-border/50 align-top" style={{ breakInside: "avoid" }}>
               {r.map((c, j) => (
-                <td key={j} className="py-0.5 pr-2">
+                <td key={j} className="py-0.5 pe-2">
                   {c}
                 </td>
               ))}

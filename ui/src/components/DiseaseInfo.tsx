@@ -89,7 +89,7 @@ function Paragraphs({ text, lead, untranslated }: { text: string; lead?: Medline
           </Tip>
         </p>
         {rest.length > 0 && (all || printing) && (
-          <div className="space-y-1.5 border-l pl-2">
+          <div className="space-y-1.5 border-s ps-2">
             <p className="text-xs text-muted-foreground">{t("medlineplus.rest_english")}</p>
             {rest.map((p, i) => (
               <p key={i} className="whitespace-pre-line" lang="en">
@@ -142,15 +142,15 @@ function Reviewed({ s }: { s: MedlineText }) {
 function ConditionBlock({ c, carrier, lead, untranslated }: { c: MedlineCondition; carrier: boolean; lead: MedlineLead | null; untranslated: boolean }) {
   const { t, i18n } = useTranslation();
   return (
-    <div className="space-y-1 border-l-2 pl-3">
+    <div className="space-y-1 border-s-2 ps-3">
       <p className="font-medium">
         <span lang="en">{c.summary.name}</span>
         {c.matches ? (
-          <span className="ml-2 text-xs font-normal text-muted-foreground">
+          <span className="ms-2 text-xs font-normal text-muted-foreground">
             {t("medlineplus.matches", { name: conditionLabel(c.matches, t).text })}
           </span>
         ) : (
-          <Badge variant="outline" className="ml-2">
+          <Badge variant="outline" className="ms-2">
             {t("medlineplus.gene_condition")}
           </Badge>
         )}
@@ -274,15 +274,15 @@ function AnnotationLine({ a, r }: { a: HpoAnnotation; r: HpoReport }) {
         <Term id={a.term} r={r} />
       </span>
       {a.negated && (
-        <Badge variant="outline" className="ml-1.5">
+        <Badge variant="outline" className="ms-1.5">
           {t("hpo.not_present")}
         </Badge>
       )}
-      <Badge variant="secondary" className="ml-1.5 font-mono" tip={t(`hpo.evidence_${a.evidence}`, { defaultValue: a.evidence })}>
+      <Badge variant="secondary" className="ms-1.5 font-mono" tip={t(`hpo.evidence_${a.evidence}`, { defaultValue: a.evidence })}>
         {a.evidence}
       </Badge>
       {extra.length > 0 && (
-        <span className="ml-1.5 text-xs text-muted-foreground">
+        <span className="ms-1.5 text-xs text-muted-foreground">
           (
           {extra.map((x, i) => (
             <React.Fragment key={i}>
@@ -316,7 +316,7 @@ function HpoDiseaseBlock({ d, r }: { d: HpoNamed; r: HpoReport }) {
   const systems = [...groups.keys()].sort((a, b) => Number(a === "") - Number(b === ""));
   const name = conditionLabel(d.name, t);
   return (
-    <div className="space-y-1.5 border-l-2 pl-3">
+    <div className="space-y-1.5 border-s-2 ps-3">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium">{name.text}</span>
         {name.kind === "english" && lang !== "en" && <span className="text-xs text-muted-foreground">({t("condition.english")})</span>}
@@ -336,7 +336,7 @@ function HpoDiseaseBlock({ d, r }: { d: HpoNamed; r: HpoReport }) {
         systems.map((s) => (
           <div key={s}>
             <p className="text-xs font-medium text-muted-foreground">{s ? <Term id={s} r={r} /> : t("hpo.other_system")}</p>
-            <ul className="list-disc space-y-0.5 pl-5">
+            <ul className="list-disc space-y-0.5 ps-5">
               {groups.get(s)!.map((a, i) => (
                 <AnnotationLine key={`${a.term}-${i}`} a={a} r={r} />
               ))}
@@ -344,7 +344,7 @@ function HpoDiseaseBlock({ d, r }: { d: HpoNamed; r: HpoReport }) {
           </div>
         ))
       ) : (
-        <ul className="list-disc space-y-0.5 pl-5">
+        <ul className="list-disc space-y-0.5 ps-5">
           {shown.map((a, i) => (
             <AnnotationLine key={`${a.term}-${i}`} a={a} r={r} />
           ))}

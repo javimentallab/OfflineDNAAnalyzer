@@ -1,0 +1,50 @@
+Coronary artery disease	Coronaire hartziekte	automatic
+Atrial fibrillation	Boezemfibrilleren	automatic
+Type 2 diabetes	Diabetes mellitus type 2	automatic
+Ischemic stroke	Herseninfarct	automatic
+Venous thromboembolism	Veneuze trombo-embolie	automatic
+LDL cholesterol	LDL-cholesterol	automatic
+HDL cholesterol	HDL-cholesterol	automatic
+Triglycerides	Triglyceriden	automatic
+Systolic blood pressure	Systolische bloeddruk	automatic
+Chronic kidney disease	Chronische nierziekte	automatic
+Gout	Jicht	automatic
+Body mass index	Body mass index	automatic
+Height	Lengte	automatic
+Breast cancer	Borstkanker	automatic
+Prostate cancer	Prostaatkanker	automatic
+Colorectal cancer	Darmkanker	automatic
+Melanoma	Melanoom	automatic
+Asthma	Astma	automatic
+Type 1 diabetes	Diabetes mellitus type 1	official	243377
+Coeliac disease	Coeliakie	official	555
+Rheumatoid arthritis	Reumatoïde artritis	official	284130
+Psoriasis	Psoriasis	automatic
+Multiple sclerosis	Multiple sclerose	official	802
+Inflammatory bowel disease	Inflammatoire darmziekte	automatic
+Hypothyroidism	Hypothyreoïdie	automatic
+Alzheimer disease	Ziekte van Alzheimer	official	238616
+Parkinson disease	Ziekte van Parkinson	automatic
+Glaucoma	Glaucoom	automatic
+Age-related macular degeneration	Leeftijdsgebonden maculadegeneratie	official	279
+Osteoporosis	Osteoporose	automatic
+Gallstones	Galstenen	automatic
+Systemic lupus erythematosus	Systemische lupus erythematodes	official	536
+Cognitive ability (fluid intelligence)	Cognitief vermogen (fluïde intelligentie)	automatic
+Years of education	Jaren onderwijs	automatic
+Neuroticism	Neuroticisme	automatic
+Vitamin D (25-hydroxyvitamin D)	Vitamine D (25-hydroxyvitamine D)	automatic
+Ferritin	Ferritine	automatic
+Glycated haemoglobin (HbA1c)	Geglyceerd hemoglobine (HbA1c)	automatic
+Uric acid	Urinezuur	automatic
+Total cholesterol	Totaal cholesterol	automatic
+Lipoprotein(a)	Lipoproteïne(a)	automatic
+Total bilirubin	Totaal bilirubine	automatic
+Alanine aminotransferase (ALT)	Alanineaminotransferase (ALT)	automatic
+Gamma-glutamyl transferase (GGT)	Gamma-glutamyltransferase (GGT)	automatic
+C-reactive protein	C-reactief proteïne	automatic
+Calcium	Calcium	automatic
+Creatinine	Creatinine	automatic
+Haemoglobin	Hemoglobine	automatic
+Platelet count	Aantal bloedplaatjes	automatic
+White blood cell count	Aantal witte bloedcellen	automatic

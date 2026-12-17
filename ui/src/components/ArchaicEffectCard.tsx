@@ -37,7 +37,7 @@ export function ArchaicReasons({ reasons }: { reasons: string[] }) {
   const { t } = useTranslation();
   if (reasons.length === 0) return null;
   return (
-    <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+    <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
       {reasons.map((r) => (
         <li key={r}>{t(`archaic.reason.${r}`)}</li>
       ))}

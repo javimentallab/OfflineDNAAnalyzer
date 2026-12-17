@@ -1,0 +1,153 @@
+# What kind of place a segment is, by its first or last words, and how it is said in Hindi.
+# `suffix<TAB>English<TAB>Hindi`; {n} is the name.
+suffix	Autonomous Region	{n} स्वायत्त क्षेत्र
+suffix	Autonomous Prefecture	{n} स्वायत्त प्रीफ़ेक्चर
+suffix	Autonomous County	{n} स्वायत्त काउंटी
+suffix	Autonomous Okrug	{n} स्वायत्त ओक्रुग
+suffix	Autonomous Oblast	{n} स्वायत्त ओब्लास्ट
+suffix	Autonomous Republic	{n} स्वायत्त गणराज्य
+suffix	Republic of	{n} गणराज्य
+suffix	Republic	{n} गणराज्य
+suffix	Regional Unit	{n} क्षेत्रीय इकाई
+suffix	Municipal District	{n} नगरपालिका ज़िला
+suffix	City Municipality	{n} नगरपालिका
+suffix	city Municipality	{n} नगरपालिका
+suffix	district District	{n} ज़िला
+suffix	County	{n} काउंटी
+suffix	county	{n} काउंटी
+suffix	Region	{n} क्षेत्र
+suffix	region	{n} क्षेत्र
+suffix	District	{n} ज़िला
+suffix	district	{n} ज़िला
+suffix	Province	{n} प्रांत
+suffix	province	{n} प्रांत
+suffix	Municipality	{n} नगरपालिका
+suffix	Muncipality	{n} नगरपालिका
+suffix	municipality	{n} नगरपालिका
+suffix	Regency	{n} रीजेंसी
+suffix	Oblast	{n} ओब्लास्ट
+suffix	oblast	{n} ओब्लास्ट
+suffix	Krai	{n} क्राय
+suffix	Raion	{n} रायोन
+suffix	Rayon	{n} रायोन
+suffix	Department	{n} विभाग
+suffix	Dpto.	{n} विभाग
+suffix	Arrondissement	{n} अरोंदिसमाँ
+suffix	Prefecture	{n} प्रीफ़ेक्चर
+suffix	Governorate	{n} गवर्नरेट
+suffix	Ulus	{n} उलुस
+suffix	Village	{n} गाँव
+suffix	village	{n} गाँव
+suffix	town	{n} कस्बा
+suffix	Town	{n} कस्बा
+suffix	City	{n} शहर
+suffix	city	{n} शहर
+suffix	commune	{n} कम्यून
+suffix	Commune	{n} कम्यून
+suffix	parish	{n} पैरिश
+suffix	Parish	{n} पैरिश
+suffix	State	{n} राज्य
+suffix	Islands	{n} द्वीप समूह
+suffix	Island	{n} द्वीप
+suffix	island	{n} द्वीप
+suffix	Rock Shelter	{n} शैलाश्रय
+suffix	Rockshelter	{n} शैलाश्रय
+suffix	rock shelter	{n} शैलाश्रय
+suffix	rockshelter	{n} शैलाश्रय
+suffix	Shell Midden	{n} सीप-ढेर
+suffix	shell midden	{n} सीप-ढेर
+suffix	Midden	{n} कचरा-ढेर
+suffix	Caves	{n} गुफ़ाएँ
+suffix	Cave	{n} गुफ़ा
+suffix	cave	{n} गुफ़ा
+suffix	Cavern	{n} गुफ़ा
+suffix	River	{n} नदी
+suffix	river	{n} नदी
+suffix	Lake	{n} झील
+suffix	Valley	{n} घाटी
+suffix	valley	{n} घाटी
+suffix	Bay	{n} खाड़ी
+suffix	Hills	{n} पहाड़ियाँ
+suffix	Hill	{n} पहाड़ी
+suffix	Mountains	{n} पर्वत
+suffix	Mountain	{n} पर्वत
+suffix	mountain	{n} पर्वत
+suffix	Peninsula	{n} प्रायद्वीप
+suffix	peninsula	{n} प्रायद्वीप
+suffix	Plain	{n} मैदान
+suffix	Plateau	{n} पठार
+suffix	Desert	{n} मरुस्थल
+suffix	Coast	{n} तट
+suffix	coast	{n} तट
+suffix	Basin	{n} बेसिन
+suffix	basin	{n} बेसिन
+suffix	Site	{n} स्थल
+suffix	site	{n} स्थल
+suffix	Cemetery	{n} क़ब्रिस्तान
+suffix	cemetery	{n} क़ब्रिस्तान
+suffix	Necropolis	{n} नेक्रोपोलिस
+suffix	necropolis	{n} नेक्रोपोलिस
+suffix	Quarry	{n} खदान
+suffix	quarry	{n} खदान
+suffix	Settlement	{n} बस्ती
+suffix	settlement	{n} बस्ती
+suffix	Hillfort	{n} पहाड़ी क़िला
+suffix	hillfort	{n} पहाड़ी क़िला
+suffix	Reservoir	{n} जलाशय
+suffix	National Park	{n} राष्ट्रीय उद्यान
+suffix	Nature Reserve	{n} प्रकृति अभयारण्य
+suffix	Burial Ground	{n} दफ़न-स्थल
+suffix	Tomb	{n} मक़बरा
+suffix	tomb	{n} मक़बरा
+suffix	Barrow	{n} टीला-क़ब्र
+suffix	Shell Mound	{n} सीप-टीला
+suffix	Mounds	{n} टीले
+suffix	Cairns	{n} केयर्न
+suffix	Cairn	{n} केयर्न
+suffix	Cist	{n} शिला-पेटिका क़ब्र
+suffix	Mound	{n} टीला
+suffix	Kurgan	{n} कुर्गन
+suffix	kurgan	{n} कुर्गन
+suffix	Farm	{n} फ़ार्म
+suffix	farm	{n} फ़ार्म
+suffix	Church	{n} चर्च
+suffix	Abbey	{n} एबे
+suffix	Castle	{n} क़िला
+suffix	Monastery	{n} मठ
+suffix	Fort	{n} दुर्ग
+suffix	Steppe	{n} स्टेपी
+prefix	Republic of	{n} गणराज्य
+prefix	Isle of	{n} द्वीप
+prefix	Island of	{n} द्वीप
+prefix	Province of	{n} प्रांत
+prefix	Region of	{n} क्षेत्र
+prefix	Lake	{n} झील
+prefix	Mount	माउंट {n}
+prefix	Cape	{n} अंतरीप
+prefix	village of	{n} गाँव
+prefix	village	{n} गाँव
+prefix	Village	{n} गाँव
+prefix	Vale of	{n} घाटी
+prefix	Valley of	{n} घाटी
+prefix	Cave of	{n} गुफ़ा
+prefix	Necropolis of	{n} नेक्रोपोलिस
+prefix	Gulf of	{n} की खाड़ी
+prefix	Strait of	{n} जलडमरूमध्य
+prefix	Bay of	{n} की खाड़ी
+prefix	Abbey of	{n} एबे
+prefix	Palace of	{n} महल
+prefix	Church of	{n} चर्च
+prefix	cemetery	{n} क़ब्रिस्तान
+prefix	Cemetery	{n} क़ब्रिस्तान
+prefix	site	{n} स्थल
+prefix	field	{n} खेत
+prefix	church	{n} चर्च
+prefix	modern	आधुनिक {n}
+prefix	Grad	{n} शहर
+prefix	Općina	{n} नगरपालिका
+prefix	Gmina	{n} ग्मिना
+prefix	Provincia de	{n} प्रांत
+prefix	Ptdo. de	{n} पार्टिदो
+prefix	Ptdo.	{n} पार्टिदो
+prefix	Bashkia	{n} नगरपालिका
+prefix	Kreis	{n} क्राइस

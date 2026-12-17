@@ -1,0 +1,45 @@
+# Nomes em português dos grupos de características do GWAS Catalog (gwas_traits.tsv). O catálogo só os dá em inglês:
+# tradução automática feita para o programa (16-dez-2026), marcada assim na interface.
+hair_color	Cor do cabelo
+skin_pigmentation	Pigmentação da pele
+eye_color	Cor dos olhos
+tanning	Bronzeamento
+sunburn	Queimaduras solares
+sun_sensitivity	Sensibilidade da pele ao sol
+freckles	Sardas
+facial_pigmentation	Manchas de pigmento no rosto
+nevus_count	Número de pintas
+balding	Calvície
+hair_shape	Forma do cabelo (liso ou cacheado)
+facial_hair	Densidade da barba
+earlobe	Lóbulo da orelha colado
+lobe_size	Tamanho do lóbulo da orelha
+ear_protrusion	Orelhas de abano
+ear_shape	Forma da orelha
+nose_shape	Forma do nariz
+chin_shape	Forma do queixo
+lip_shape	Forma dos lábios
+wrinkles	Rugas no rosto
+handedness	Ser canhoto ou destro
+grip_strength	Força de preensão da mão
+endurance	Resistência física
+voice_drop	Idade da mudança de voz
+coffee	Consumo de café
+caffeine_level	Cafeína no sangue
+tea	Consumo de chá
+alcohol	Consumo de álcool
+bitter_drinks	Consumo de bebidas amargas (café, chá, cerveja…)
+sweet_drinks	Consumo de bebidas doces (sucos, refrigerantes…)
+flushing	Vermelhidão no rosto
+sweet_liking	Gosto por doces
+bitter_taste	Percepção do sabor amargo
+sweet_taste	Percepção do sabor doce
+taste	Percepção do paladar
+smell	Olfato
+motion_sickness	Enjoo em viagens
+chronotype	Cronotipo (matutino ou noturno)
+sleep_duration	Horas de sono
+sleep_latency	Tempo para pegar no sono
+daytime_sleepiness	Sonolência durante o dia
+short_sleep	Sono curto
+snoring	Ronco

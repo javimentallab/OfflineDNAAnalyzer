@@ -1,0 +1,50 @@
+Coronary artery disease	Choroba wieńcowa	automatic
+Atrial fibrillation	Migotanie przedsionków	automatic
+Type 2 diabetes	Cukrzyca typu 2	automatic
+Ischemic stroke	Udar niedokrwienny mózgu	automatic
+Venous thromboembolism	Żylna choroba zakrzepowo-zatorowa	automatic
+LDL cholesterol	Cholesterol LDL	automatic
+HDL cholesterol	Cholesterol HDL	automatic
+Triglycerides	Trójglicerydy	automatic
+Systolic blood pressure	Ciśnienie tętnicze skurczowe	automatic
+Chronic kidney disease	Przewlekła choroba nerek	automatic
+Gout	Dna moczanowa	automatic
+Body mass index	Wskaźnik masy ciała (BMI)	automatic
+Height	Wzrost	automatic
+Breast cancer	Rak piersi	automatic
+Prostate cancer	Rak prostaty	automatic
+Colorectal cancer	Rak jelita grubego	automatic
+Melanoma	Czerniak	automatic
+Asthma	Astma	automatic
+Type 1 diabetes	Cukrzyca typu 1	official	243377
+Coeliac disease	Celiakia	official	555
+Rheumatoid arthritis	Reumatoidalne zapalenie stawów	official	284130
+Psoriasis	Łuszczyca	automatic
+Multiple sclerosis	Stwardnienie rozsiane	official	802
+Inflammatory bowel disease	Nieswoiste zapalenie jelit	automatic
+Hypothyroidism	Niedoczynność tarczycy	automatic
+Alzheimer disease	Choroba Alzheimera	official	238616
+Parkinson disease	Choroba Parkinsona	automatic
+Glaucoma	Jaskra	automatic
+Age-related macular degeneration	Zwyrodnienie plamki żółtej związane z wiekiem	official	279
+Osteoporosis	Osteoporoza	automatic
+Gallstones	Kamica żółciowa	automatic
+Systemic lupus erythematosus	Toczeń rumieniowaty układowy	official	536
+Cognitive ability (fluid intelligence)	Zdolności poznawcze (inteligencja płynna)	automatic
+Years of education	Lata nauki	automatic
+Neuroticism	Neurotyzm	automatic
+Vitamin D (25-hydroxyvitamin D)	Witamina D (25-hydroksywitamina D)	automatic
+Ferritin	Ferrytyna	automatic
+Glycated haemoglobin (HbA1c)	Hemoglobina glikowana (HbA1c)	automatic
+Uric acid	Kwas moczowy	automatic
+Total cholesterol	Cholesterol całkowity	automatic
+Lipoprotein(a)	Lipoproteina(a)	automatic
+Total bilirubin	Bilirubina całkowita	automatic
+Alanine aminotransferase (ALT)	Aminotransferaza alaninowa (ALT)	automatic
+Gamma-glutamyl transferase (GGT)	Gamma-glutamylotransferaza (GGT)	automatic
+C-reactive protein	Białko C-reaktywne	automatic
+Calcium	Wapń	automatic
+Creatinine	Kreatynina	automatic
+Haemoglobin	Hemoglobina	automatic
+Platelet count	Liczba płytek krwi	automatic
+White blood cell count	Liczba białych krwinek	automatic

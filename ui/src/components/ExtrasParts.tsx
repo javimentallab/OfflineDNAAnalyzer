@@ -27,7 +27,7 @@ export function Reasons({ list, prefix }: { list: string[]; prefix: string }) {
   const { t } = useTranslation();
   if (list.length === 0) return null;
   return (
-    <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+    <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
       {list.map((r) => (
         <li key={r}>{t(`${prefix}.${r}`)}</li>
       ))}

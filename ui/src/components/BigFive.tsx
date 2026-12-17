@@ -61,7 +61,7 @@ function StudyText({ s }: { s: BigFiveStudy }) {
       </span>
       {parts.length > 0 && ` · ${parts.join(" · ")}`}
       {s.pubmed && (
-        <Button variant="link" size="sm" className="no-print ml-1 h-auto p-0" onClick={() => void openUrl(`https://pubmed.ncbi.nlm.nih.gov/${s.pubmed}/`)}>
+        <Button variant="link" size="sm" className="no-print ms-1 h-auto p-0" onClick={() => void openUrl(`https://pubmed.ncbi.nlm.nih.gov/${s.pubmed}/`)}>
           <ExternalLink /> PubMed
         </Button>
       )}
@@ -76,16 +76,16 @@ function VariantRow({ v, traitKey }: { v: BigFiveVariant; traitKey: string }) {
   const other = (s: BigFiveStudy) => (s.allele && s.allele !== v.allele ? `${t("traits.gwas.allele", { allele: s.allele, count: s.copies ?? 0 })}: ` : "");
   return (
     <tr className="border-t align-top" style={{ breakInside: "avoid" }}>
-      <td className="py-1 pr-3 font-mono">
+      <td className="py-1 pe-3 font-mono">
         rs{v.rsid}
         {v.genes.length > 0 && ` · ${v.genes.join(", ")}`}
       </td>
-      <td className="py-1 pr-3">
+      <td className="py-1 pe-3">
         <span className="font-mono">{v.genotype}</span> · {t("traits.copies_of", { count: v.copies, allele: v.allele })}
         {v.strand === "ambiguous" && " †"}
         {v.imputed && ` · ${t("health.deduced").toLowerCase()}`}
       </td>
-      <td className="py-1 pr-3">
+      <td className="py-1 pe-3">
         {v.studies.map((s) => (
           <p key={`${s.pubmed ?? s.accession}-${s.allele ?? ""}`}>
             {other(s)}
@@ -93,7 +93,7 @@ function VariantRow({ v, traitKey }: { v: BigFiveVariant; traitKey: string }) {
           </p>
         ))}
       </td>
-      <td className="py-1 pr-3">
+      <td className="py-1 pe-3">
         {v.studies.map((s) => (
           <p key={`${s.pubmed ?? s.accession}-${s.allele ?? ""}`}>
             <StudyText s={s} />
@@ -130,11 +130,11 @@ export function BigFiveCard({ x }: { x: BigFiveTrait }) {
         <>
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-left text-muted-foreground">
-                <th className="py-1 pr-3 font-normal">{t("health.variant")}</th>
-                <th className="py-1 pr-3 font-normal">{t("health.your_genotype")}</th>
-                <th className="py-1 pr-3 font-normal">{t("big_five.effect_col")}</th>
-                <th className="py-1 pr-3 font-normal">{t("big_five.study_col")}</th>
+              <tr className="text-start text-muted-foreground">
+                <th className="py-1 pe-3 font-normal">{t("health.variant")}</th>
+                <th className="py-1 pe-3 font-normal">{t("health.your_genotype")}</th>
+                <th className="py-1 pe-3 font-normal">{t("big_five.effect_col")}</th>
+                <th className="py-1 pe-3 font-normal">{t("big_five.study_col")}</th>
               </tr>
             </thead>
             <tbody>

@@ -3,8 +3,9 @@
 // language («Hajdú-Bihar County» → «condado de Hajdú-Bihar»), the proper names as they are, the
 // brackets and commas where the AADR puts them, so they split the same way (made with
 // tools/translate/aadr_places, decided by the author, 2-dic). A text the table does not have
-// (another version of the AADR) is shown as the AADR writes it. Spanish only for now; in
-// English, the text of the AADR. Each table is loaded the first time a page asks for it.
+// (another version of the AADR) is shown as the AADR writes it. One file per language without
+// its region (`zh.json` for `zh-CN`); in English, the text of the AADR. Each table is loaded the
+// first time a page asks for it.
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 

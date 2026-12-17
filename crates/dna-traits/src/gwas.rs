@@ -24,6 +24,30 @@ const SIGNIFICANT_MLOG: f64 = 7.30103;
 fn names(lang: &str) -> Option<&'static str> {
     match lang.split('-').next().unwrap_or("") {
         "es" => Some(include_str!("../data/gwas/es.tsv")),
+        "pt" => Some(include_str!("../data/gwas/pt.tsv")),
+        "fr" => Some(include_str!("../data/gwas/fr.tsv")),
+        "de" => Some(include_str!("../data/gwas/de.tsv")),
+        "it" => Some(include_str!("../data/gwas/it.tsv")),
+        "nl" => Some(include_str!("../data/gwas/nl.tsv")),
+        "pl" => Some(include_str!("../data/gwas/pl.tsv")),
+        "ru" => Some(include_str!("../data/gwas/ru.tsv")),
+        "uk" => Some(include_str!("../data/gwas/uk.tsv")),
+        "ja" => Some(include_str!("../data/gwas/ja.tsv")),
+        "ko" => Some(include_str!("../data/gwas/ko.tsv")),
+        "th" => Some(include_str!("../data/gwas/th.tsv")),
+        "hi" => Some(include_str!("../data/gwas/hi.tsv")),
+        "nb" => Some(include_str!("../data/gwas/nb.tsv")),
+        "sv" => Some(include_str!("../data/gwas/sv.tsv")),
+        "da" => Some(include_str!("../data/gwas/da.tsv")),
+        "fi" => Some(include_str!("../data/gwas/fi.tsv")),
+        "cs" => Some(include_str!("../data/gwas/cs.tsv")),
+        "hu" => Some(include_str!("../data/gwas/hu.tsv")),
+        "tr" => Some(include_str!("../data/gwas/tr.tsv")),
+        "vi" => Some(include_str!("../data/gwas/vi.tsv")),
+        "id" => Some(include_str!("../data/gwas/id.tsv")),
+        "ar" => Some(include_str!("../data/gwas/ar.tsv")),
+        "he" => Some(include_str!("../data/gwas/he.tsv")),
+        "zh" | "zh-CN" => Some(include_str!("../data/gwas/zh-CN.tsv")),
         _ => None,
     }
 }
@@ -354,4 +378,26 @@ pub fn sites37(store: &Store) -> Vec<(u8, u32)> {
             if c == Chrom::MT { Some((c.index(), p)) } else { lift.map(c.index(), p) }
         })
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    /// Every language names the same groups as the Spanish table, and all of them are groups of
+    /// the list; `zh` and `zh-CN` reach the same table.
+    #[test]
+    fn every_language_has_the_spanish_groups() {
+        let ids: std::collections::BTreeSet<&str> = super::whitelist().values().map(|g| g.id).collect();
+        let keys = |lang: &str| -> std::collections::BTreeSet<&'static str> {
+            let m = super::local_names(lang);
+            assert!(m.values().all(|v| !v.trim().is_empty()), "{lang}");
+            m.into_keys().collect()
+        };
+        let es = keys("es");
+        assert!(es.iter().all(|k| ids.contains(k)));
+        for &lang in dna_core::LANGUAGES.iter().filter(|l| **l != "en") {
+            assert_eq!(keys(lang), es, "{lang}");
+        }
+        assert_eq!(keys("zh"), es);
+        assert!(super::local_names("en").is_empty());
+    }
 }

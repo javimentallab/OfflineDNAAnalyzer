@@ -50,7 +50,7 @@ export function ConditionLabel({ c, className }: { c: ConditionName; className?:
   return (
     <span className={className}>
       {l.text}
-      {mark && <span className="ml-1 text-xs font-normal text-muted-foreground">({t(mark)})</span>}
+      {mark && <span className="ms-1 text-xs font-normal text-muted-foreground">({t(mark)})</span>}
     </span>
   );
 }
@@ -72,12 +72,12 @@ export function ConditionList({ conditions }: { conditions: ConditionName[] }) {
           <React.Fragment key={l.text}>
             {i > 0 && " · "}
             {l.text}
-            {m && <span className="ml-1 text-xs font-normal text-muted-foreground">({t(m)})</span>}
+            {m && <span className="ms-1 text-xs font-normal text-muted-foreground">({t(m)})</span>}
           </React.Fragment>
         );
       })}
       {unique.length > 3 && (
-        <button className="no-print ml-1 text-primary hover:underline" onClick={() => setAll(!all)}>
+        <button className="no-print ms-1 text-primary hover:underline" onClick={() => setAll(!all)}>
           {all ? t("health.less") : t("health.more", { count: unique.length - 3 })}
         </button>
       )}

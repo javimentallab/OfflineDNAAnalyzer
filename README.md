@@ -1,6 +1,6 @@
 # OfflineDNAAnalyzer
 
-**English** · [Español](README.es.md)
+**English** · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [ไทย](README.th.md) · [हिन्दी](README.hi.md) · [Norsk bokmål](README.nb.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Suomi](README.fi.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Türkçe](README.tr.md) · [Tiếng Việt](README.vi.md) · [Bahasa Indonesia](README.id.md) · [العربية](README.ar.md) · [עברית](README.he.md)
 
 OfflineDNAAnalyzer reads the raw DNA file you download from a consumer DNA test (23andMe, AncestryDNA, MyHeritage and others) and interprets it on your own computer. Your file is never uploaded anywhere: the program connects to the internet only to download the public scientific databases you choose, from their original sources, and to check whether there are newer versions of them.
 
@@ -71,17 +71,19 @@ npm --prefix ui run check-i18n
 To run the program in development mode, also from the root of the repository:
 
 ```powershell
-ui
-ode_modules\.bin	auri.cmd dev
+ui\node_modules\.bin\tauri.cmd dev
 ```
 
 To build the installer (`src-tauri/tauri.conf.json` lists the targets):
 
 ```powershell
-ui
-ode_modules\.bin	auri.cmd build
+ui\node_modules\.bin\tauri.cmd build
 ```
+
+## Contributing and security
+
+Bugs, ideas and changes: see [CONTRIBUTING.md](CONTRIBUTING.md). Never attach your DNA file or your results to an issue: issues are public. Security problems go privately through [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-OfflineDNAAnalyzer is source code available under the [PolyForm Noncommercial License 1.0.0](LICENSE): you may use, change and share it for any non-commercial purpose. The licences of the libraries, data and databases it uses are listed in [NOTICE](NOTICE).
+OfflineDNAAnalyzer is source code available under the [PolyForm Noncommercial License 1.0.0](LICENSE): you may use, change and share it for any non-commercial purpose. The licences of the libraries, data and databases it uses are listed in [NOTICE](NOTICE), and the licence texts of the libraries built into the program are in [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt), which the installers include.

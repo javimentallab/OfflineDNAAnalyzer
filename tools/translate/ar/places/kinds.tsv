@@ -1,0 +1,153 @@
+# What kind of place a segment is, by its first or last words, and how it is said in Arabic (the generic word goes first).
+# `suffix<TAB>English<TAB>Arabic`; {n} is the name.
+suffix	Autonomous Region	منطقة {n} ذاتية الحكم
+suffix	Autonomous Prefecture	محافظة {n} ذاتية الحكم
+suffix	Autonomous County	مقاطعة {n} ذاتية الحكم
+suffix	Autonomous Okrug	أوكروغ {n} ذاتي الحكم
+suffix	Autonomous Oblast	أوبلاست {n} ذاتي الحكم
+suffix	Autonomous Republic	جمهورية {n} ذاتية الحكم
+suffix	Republic of	جمهورية {n}
+suffix	Republic	جمهورية {n}
+suffix	Regional Unit	وحدة {n} الإقليمية
+suffix	Municipal District	منطقة {n} البلدية
+suffix	City Municipality	بلدية مدينة {n}
+suffix	city Municipality	بلدية مدينة {n}
+suffix	district District	منطقة {n}
+suffix	County	مقاطعة {n}
+suffix	county	مقاطعة {n}
+suffix	Region	منطقة {n}
+suffix	region	منطقة {n}
+suffix	District	منطقة {n}
+suffix	district	منطقة {n}
+suffix	Province	محافظة {n}
+suffix	province	محافظة {n}
+suffix	Municipality	بلدية {n}
+suffix	Muncipality	بلدية {n}
+suffix	municipality	بلدية {n}
+suffix	Regency	ريجنسي {n}
+suffix	Oblast	أوبلاست {n}
+suffix	oblast	أوبلاست {n}
+suffix	Krai	إقليم {n}
+suffix	Raion	رايون {n}
+suffix	Rayon	رايون {n}
+suffix	Department	مقاطعة {n}
+suffix	Dpto.	دائرة {n}
+suffix	Arrondissement	دائرة {n}
+suffix	Prefecture	محافظة {n}
+suffix	Governorate	محافظة {n}
+suffix	Ulus	أولوس {n}
+suffix	Village	قرية {n}
+suffix	village	قرية {n}
+suffix	town	بلدة {n}
+suffix	Town	بلدة {n}
+suffix	City	مدينة {n}
+suffix	city	مدينة {n}
+suffix	commune	بلدية {n}
+suffix	Commune	بلدية {n}
+suffix	parish	أبرشية {n}
+suffix	Parish	أبرشية {n}
+suffix	State	ولاية {n}
+suffix	Islands	جزر {n}
+suffix	Island	جزيرة {n}
+suffix	island	جزيرة {n}
+suffix	Rock Shelter	مأوى صخري {n}
+suffix	Rockshelter	مأوى صخري {n}
+suffix	rock shelter	مأوى صخري {n}
+suffix	rockshelter	مأوى صخري {n}
+suffix	Shell Midden	كومة أصداف {n}
+suffix	shell midden	كومة أصداف {n}
+suffix	Midden	كومة نفايات {n}
+suffix	Caves	كهوف {n}
+suffix	Cave	كهف {n}
+suffix	cave	كهف {n}
+suffix	Cavern	كهف {n}
+suffix	River	نهر {n}
+suffix	river	نهر {n}
+suffix	Lake	بحيرة {n}
+suffix	Valley	وادي {n}
+suffix	valley	وادي {n}
+suffix	Bay	خليج {n}
+suffix	Hills	تلال {n}
+suffix	Hill	تل {n}
+suffix	Mountains	جبال {n}
+suffix	Mountain	جبل {n}
+suffix	mountain	جبل {n}
+suffix	Peninsula	شبه جزيرة {n}
+suffix	peninsula	شبه جزيرة {n}
+suffix	Plain	سهل {n}
+suffix	Plateau	هضبة {n}
+suffix	Desert	صحراء {n}
+suffix	Coast	ساحل {n}
+suffix	coast	ساحل {n}
+suffix	Basin	حوض {n}
+suffix	basin	حوض {n}
+suffix	Site	موقع {n}
+suffix	site	موقع {n}
+suffix	Cemetery	مقبرة {n}
+suffix	cemetery	مقبرة {n}
+suffix	Necropolis	نيكروبوليس {n}
+suffix	necropolis	نيكروبوليس {n}
+suffix	Quarry	محجر {n}
+suffix	quarry	محجر {n}
+suffix	Settlement	مستوطنة {n}
+suffix	settlement	مستوطنة {n}
+suffix	Hillfort	حصن تلّي {n}
+suffix	hillfort	حصن تلّي {n}
+suffix	Reservoir	خزان {n}
+suffix	National Park	منتزه {n} الوطني
+suffix	Nature Reserve	محمية {n} الطبيعية
+suffix	Burial Ground	مقبرة {n}
+suffix	Tomb	قبر {n}
+suffix	tomb	قبر {n}
+suffix	Barrow	مدفن تلّي {n}
+suffix	Shell Mound	تل أصداف {n}
+suffix	Mounds	تلال {n}
+suffix	Cairns	ركامات حجرية {n}
+suffix	Cairn	ركام حجري {n}
+suffix	Cist	قبر صندوقي {n}
+suffix	Mound	تل {n}
+suffix	Kurgan	كورغان {n}
+suffix	kurgan	كورغان {n}
+suffix	Farm	مزرعة {n}
+suffix	farm	مزرعة {n}
+suffix	Church	كنيسة {n}
+suffix	Abbey	دير {n}
+suffix	Castle	قلعة {n}
+suffix	Monastery	دير {n}
+suffix	Fort	حصن {n}
+suffix	Steppe	سهوب {n}
+prefix	Republic of	جمهورية {n}
+prefix	Isle of	جزيرة {n}
+prefix	Island of	جزيرة {n}
+prefix	Province of	محافظة {n}
+prefix	Region of	منطقة {n}
+prefix	Lake	بحيرة {n}
+prefix	Mount	جبل {n}
+prefix	Cape	رأس {n}
+prefix	village of	قرية {n}
+prefix	village	قرية {n}
+prefix	Village	قرية {n}
+prefix	Vale of	وادي {n}
+prefix	Valley of	وادي {n}
+prefix	Cave of	كهف {n}
+prefix	Necropolis of	نيكروبوليس {n}
+prefix	Gulf of	خليج {n}
+prefix	Strait of	مضيق {n}
+prefix	Bay of	خليج {n}
+prefix	Abbey of	دير {n}
+prefix	Palace of	قصر {n}
+prefix	Church of	كنيسة {n}
+prefix	cemetery	مقبرة {n}
+prefix	Cemetery	مقبرة {n}
+prefix	site	موقع {n}
+prefix	field	حقل {n}
+prefix	church	كنيسة {n}
+prefix	modern	حديث {n}
+prefix	Grad	مدينة {n}
+prefix	Općina	بلدية {n}
+prefix	Gmina	بلدية {n}
+prefix	Provincia de	محافظة {n}
+prefix	Ptdo. de	بارتيدو {n}
+prefix	Ptdo.	بارتيدو {n}
+prefix	Bashkia	بلدية {n}
+prefix	Kreis	مقاطعة {n}

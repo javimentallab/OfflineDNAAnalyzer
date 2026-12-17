@@ -537,7 +537,7 @@ function Reasons({ list }: { list: string[] }) {
   const { t } = useTranslation();
   if (list.length === 0) return null;
   return (
-    <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+    <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
       {list.map((x) => (
         <li key={x}>{t(`ancestry.reason.${x}`)}</li>
       ))}
@@ -876,24 +876,24 @@ function CoverageTable({ report }: { report: AncestryReport }) {
     <div className="overflow-x-auto">
       <table className="w-full text-xs">
         <thead>
-          <tr className="text-left text-muted-foreground">
-            <th className="py-1 pr-3 font-normal">{t("ancestry.col.base")}</th>
-            <th className="py-1 pr-3 font-normal">{t("ancestry.col.positions")}</th>
-            <th className="py-1 pr-3 font-normal">{t("ancestry.col.deduced")}</th>
-            <th className="py-1 pr-3 font-normal">{t("ancestry.col.chromosomes")}</th>
-            <th className="py-1 pr-3 font-normal">{t("ancestry.col.people")}</th>
-            <th className="py-1 pr-3 font-normal">{t("ancestry.col.populations")}</th>
+          <tr className="text-start text-muted-foreground">
+            <th className="py-1 pe-3 font-normal">{t("ancestry.col.base")}</th>
+            <th className="py-1 pe-3 font-normal">{t("ancestry.col.positions")}</th>
+            <th className="py-1 pe-3 font-normal">{t("ancestry.col.deduced")}</th>
+            <th className="py-1 pe-3 font-normal">{t("ancestry.col.chromosomes")}</th>
+            <th className="py-1 pe-3 font-normal">{t("ancestry.col.people")}</th>
+            <th className="py-1 pe-3 font-normal">{t("ancestry.col.populations")}</th>
           </tr>
         </thead>
         <tbody>
           {(report.references ?? []).map((r) => (
             <tr key={r.tab} className="border-t">
-              <td className="py-1 pr-3">{TAB_NAME[r.tab] ?? r.tab}</td>
-              <td className="py-1 pr-3">{formatNumber(r.sites, lng)}</td>
-              <td className="py-1 pr-3">{formatNumber(r.deduced_sites, lng)}</td>
-              <td className="py-1 pr-3">{r.chromosomes}</td>
-              <td className="py-1 pr-3">{formatNumber(r.people, lng)}</td>
-              <td className="py-1 pr-3">{formatNumber((r.populations ?? []).length, lng)}</td>
+              <td className="py-1 pe-3">{TAB_NAME[r.tab] ?? r.tab}</td>
+              <td className="py-1 pe-3">{formatNumber(r.sites, lng)}</td>
+              <td className="py-1 pe-3">{formatNumber(r.deduced_sites, lng)}</td>
+              <td className="py-1 pe-3">{r.chromosomes}</td>
+              <td className="py-1 pe-3">{formatNumber(r.people, lng)}</td>
+              <td className="py-1 pe-3">{formatNumber((r.populations ?? []).length, lng)}</td>
             </tr>
           ))}
         </tbody>
@@ -920,7 +920,7 @@ function CountryCoverage({ r, title }: { r: AncestryReference; title?: string })
       <p className="font-medium">{title ?? t("ancestry.ho_coverage_title")}</p>
       <p>{t("ancestry.ho_coverage_body", { countries: formatNumber((r.countries ?? []).length, lng), people: formatNumber(r.people, lng) })}</p>
       <p>{t("ancestry.ho_without_intro")}</p>
-      <ul className="list-disc space-y-1 pl-5">
+      <ul className="list-disc space-y-1 ps-5">
         {MAP_CONTINENTS.filter((k) => without[k]?.length).map((k) => (
           <li key={k}>
             <span className="font-medium">{t(`ancestry.map_continent.${k}`)}:</span> {without[k].join(", ")}
@@ -959,22 +959,22 @@ function PopulationTable({ r, limit }: { r: AncestryReference; limit?: number })
     <>
     <table className="w-full text-xs">
       <thead>
-        <tr className="text-left text-muted-foreground">
-          <th className="py-1 pr-3 font-normal">#</th>
-          <th className="py-1 pr-3 font-normal">{t("ancestry.col.population")}</th>
-          <th className="py-1 pr-3 font-normal">{t("ancestry.col.component")}</th>
-          <th className="py-1 pr-3 font-normal">{t("ancestry.col.people")}</th>
-          <th className="py-1 pr-3 font-normal">{t("ancestry.col.distance")}</th>
+        <tr className="text-start text-muted-foreground">
+          <th className="py-1 pe-3 font-normal">#</th>
+          <th className="py-1 pe-3 font-normal">{t("ancestry.col.population")}</th>
+          <th className="py-1 pe-3 font-normal">{t("ancestry.col.component")}</th>
+          <th className="py-1 pe-3 font-normal">{t("ancestry.col.people")}</th>
+          <th className="py-1 pe-3 font-normal">{t("ancestry.col.distance")}</th>
         </tr>
       </thead>
       <tbody>
         {shown.map((p) => (
           <tr key={p.code} className="border-t">
-            <td className="py-0.5 pr-3">{p.rank}</td>
-            <td className="py-0.5 pr-3">{popTitle(p, t)}</td>
-            <td className="py-0.5 pr-3">{p.component ? compName(p.component, t) : "—"}</td>
-            <td className="py-0.5 pr-3">{formatNumber(p.samples, lng)}</td>
-            <td className="py-0.5 pr-3">{dec(p.distance)}</td>
+            <td className="py-0.5 pe-3">{p.rank}</td>
+            <td className="py-0.5 pe-3">{popTitle(p, t)}</td>
+            <td className="py-0.5 pe-3">{p.component ? compName(p.component, t) : "—"}</td>
+            <td className="py-0.5 pe-3">{formatNumber(p.samples, lng)}</td>
+            <td className="py-0.5 pe-3">{dec(p.distance)}</td>
           </tr>
         ))}
       </tbody>

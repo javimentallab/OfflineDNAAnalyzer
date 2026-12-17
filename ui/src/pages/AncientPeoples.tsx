@@ -324,7 +324,7 @@ export function PeopleCard({
           {f.alternatives.length > 0 && (
             <div className="space-y-0.5 text-xs">
               <p className="font-medium">{t("ancient.peoples.alternatives", { count: f.fitting - 1 })}</p>
-              <ul className="list-disc pl-5 text-muted-foreground">
+              <ul className="list-disc ps-5 text-muted-foreground">
                 {f.alternatives.map((alt, i) => (
                   <li key={i}>
                     {formatList(
@@ -354,7 +354,7 @@ export function PeopleCard({
                   cand: f.candidates.length,
                 })}
               </p>
-              <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+              <ul className="list-disc space-y-0.5 ps-5 text-xs text-muted-foreground">
                 {fitReasons(f.reasons).map((r) => (
                   <li key={r}>{t(`ancient.reason.${r}`)}</li>
                 ))}
@@ -502,7 +502,7 @@ export function PeoplesPrint({ a, fit, zone }: { a: AncientReport; fit: AncientP
       {p && (
         <div className="space-y-1">
           <h3 className="text-base font-semibold">{t("ancient.peoples.other_areas")}</h3>
-          <ul className="list-disc space-y-0.5 pl-5 text-xs">
+          <ul className="list-disc space-y-0.5 ps-5 text-xs">
             {[...(p.world ? [p.world] : []), ...p.fits]
               .filter((f) => f.id !== shown?.id)
               .map((f) => (
@@ -516,7 +516,7 @@ export function PeoplesPrint({ a, fit, zone }: { a: AncientReport; fit: AncientP
       {periods.length > 0 && (
         <div className="space-y-1">
           <h3 className="text-base font-semibold">{t("ancient.peoples.by_period")}</h3>
-          <ul className="list-disc space-y-0.5 pl-5 text-xs">
+          <ul className="list-disc space-y-0.5 ps-5 text-xs">
             {periods.map(({ period, f }) => (
               <li key={period}>
                 <span className="font-medium">

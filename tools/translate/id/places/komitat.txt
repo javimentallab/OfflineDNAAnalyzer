@@ -1,0 +1,23 @@
+# County name (English) -> word used before it in Indonesian; the others use «Kabupaten».
+Hajdú-Bihar	Komitat
+Csongrád-Csanád	Komitat
+Borsod-Abaúj-Zemplén	Komitat
+Bács-Kiskun	Komitat
+Békés	Komitat
+Fejér	Komitat
+Győr-Moson-Sopron	Komitat
+Heves	Komitat
+Jász-Nagykun-Szolnok	Komitat
+Komárom-Esztergom	Komitat
+Nógrád	Komitat
+Pest	Komitat
+Szabolcs-Szatmár-Bereg	Komitat
+Tolna	Komitat
+Vas	Komitat
+Veszprém	Komitat
+Zala	Komitat
+Baranya	Komitat
+Somogy	Komitat
+Skåne	Provinsi
+Gotland	Provinsi
+Västra Götaland	Provinsi

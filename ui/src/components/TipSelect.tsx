@@ -47,7 +47,7 @@ export function TipSelect({
       id={id}
       aria-label={label}
       className={cn(
-        "inline-flex h-9 max-w-full items-center justify-between gap-2 rounded-md border bg-background px-2 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "inline-flex h-9 max-w-full items-center justify-between gap-2 rounded-md border bg-background px-2 text-start text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
     >
@@ -115,9 +115,9 @@ function Option({ o }: { o: TipOption }) {
   const item = (
     <Sl.Item
       value={o.value}
-      className="relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-3 pl-7 text-sm outline-none data-[highlighted]:bg-accent data-[state=checked]:font-medium"
+      className="relative flex cursor-default select-none items-center rounded-sm py-1.5 pe-3 ps-7 text-sm outline-none data-[highlighted]:bg-accent data-[state=checked]:font-medium"
     >
-      <Sl.ItemIndicator className="absolute left-2 inline-flex">
+      <Sl.ItemIndicator className="absolute start-2 inline-flex">
         <Check className="size-4" />
       </Sl.ItemIndicator>
       <Sl.ItemText>{o.label}</Sl.ItemText>

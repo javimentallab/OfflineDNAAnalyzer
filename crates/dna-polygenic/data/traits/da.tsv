@@ -1,0 +1,50 @@
+Coronary artery disease	Koronar hjertesygdom	automatic
+Atrial fibrillation	Atrieflimren	automatic
+Type 2 diabetes	Type 2-diabetes	automatic
+Ischemic stroke	Iskæmisk apopleksi	automatic
+Venous thromboembolism	Venøs tromboemboli	automatic
+LDL cholesterol	LDL-kolesterol	automatic
+HDL cholesterol	HDL-kolesterol	automatic
+Triglycerides	Triglycerider	automatic
+Systolic blood pressure	Systolisk blodtryk	automatic
+Chronic kidney disease	Kronisk nyresygdom	automatic
+Gout	Urinsyregigt	automatic
+Body mass index	Kropsmasseindeks (BMI)	automatic
+Height	Højde	automatic
+Breast cancer	Brystkræft	automatic
+Prostate cancer	Prostatakræft	automatic
+Colorectal cancer	Tyk- og endetarmskræft	automatic
+Melanoma	Modermærkekræft (melanom)	automatic
+Asthma	Astma	automatic
+Type 1 diabetes	Type 1-diabetes	official	243377
+Coeliac disease	Cøliaki	official	555
+Rheumatoid arthritis	Leddegigt (reumatoid artritis)	official	284130
+Psoriasis	Psoriasis	automatic
+Multiple sclerosis	Dissemineret sklerose	official	802
+Inflammatory bowel disease	Inflammatorisk tarmsygdom	automatic
+Hypothyroidism	Hypotyreose	automatic
+Alzheimer disease	Alzheimers sygdom	official	238616
+Parkinson disease	Parkinsons sygdom	automatic
+Glaucoma	Grøn stær (glaukom)	automatic
+Age-related macular degeneration	Aldersrelateret makuladegeneration	official	279
+Osteoporosis	Knogleskørhed (osteoporose)	automatic
+Gallstones	Galdesten	automatic
+Systemic lupus erythematosus	Systemisk lupus erythematosus	official	536
+Cognitive ability (fluid intelligence)	Kognitiv evne (flydende intelligens)	automatic
+Years of education	Års uddannelse	automatic
+Neuroticism	Neuroticisme	automatic
+Vitamin D (25-hydroxyvitamin D)	D-vitamin (25-hydroxy-D-vitamin)	automatic
+Ferritin	Ferritin	automatic
+Glycated haemoglobin (HbA1c)	Glykeret hæmoglobin (HbA1c)	automatic
+Uric acid	Urinsyre	automatic
+Total cholesterol	Totalkolesterol	automatic
+Lipoprotein(a)	Lipoprotein(a)	automatic
+Total bilirubin	Total bilirubin	automatic
+Alanine aminotransferase (ALT)	Alaninaminotransferase (ALT)	automatic
+Gamma-glutamyl transferase (GGT)	Gamma-glutamyltransferase (GGT)	automatic
+C-reactive protein	C-reaktivt protein	automatic
+Calcium	Calcium	automatic
+Creatinine	Kreatinin	automatic
+Haemoglobin	Hæmoglobin	automatic
+Platelet count	Antal blodplader	automatic
+White blood cell count	Antal hvide blodlegemer	automatic

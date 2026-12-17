@@ -1,0 +1,147 @@
+# What kind of place a segment is, by its first or last words, and how it is said in French.
+# `suffix<TAB>English<TAB>French`: «Hajdú-Bihar County» → «comté de Hajdú-Bihar»; `prefix`:
+# «Isle of Man» → «île de Man». {n} is the name, translated when it has an established name.
+# The longest English form is tried first; the case of the English form matters.
+suffix	Autonomous Region	région autonome de {n}
+suffix	Autonomous Prefecture	préfecture autonome de {n}
+suffix	Autonomous County	comté autonome de {n}
+suffix	Autonomous Okrug	district autonome de {n}
+suffix	Autonomous Oblast	oblast autonome de {n}
+suffix	Autonomous Republic	République autonome de {n}
+suffix	Republic of	République de {n}
+suffix	Republic	République de {n}
+suffix	Regional Unit	unité régionale de {n}
+suffix	Municipal District	district municipal de {n}
+suffix	City Municipality	municipalité de la ville de {n}
+suffix	city Municipality	municipalité de la ville de {n}
+suffix	district District	district de {n}
+suffix	County	comté de {n}
+suffix	county	comté de {n}
+suffix	Region	région de {n}
+suffix	region	région de {n}
+suffix	District	district de {n}
+suffix	district	district de {n}
+suffix	Province	province de {n}
+suffix	province	province de {n}
+suffix	Municipality	municipalité de {n}
+suffix	Muncipality	municipalité de {n}
+suffix	Regency	régence de {n}
+suffix	municipality	municipalité de {n}
+suffix	Oblast	oblast de {n}
+suffix	oblast	oblast de {n}
+suffix	Krai	kraï de {n}
+suffix	Raion	raïon de {n}
+suffix	Rayon	raïon de {n}
+suffix	Department	département de {n}
+suffix	Dpto.	département de {n}
+suffix	Arrondissement	arrondissement de {n}
+suffix	Prefecture	préfecture de {n}
+suffix	Governorate	gouvernorat de {n}
+suffix	Ulus	ulus de {n}
+suffix	Village	village de {n}
+suffix	village	village de {n}
+suffix	town	ville de {n}
+suffix	Town	ville de {n}
+suffix	City	ville de {n}
+suffix	city	ville de {n}
+suffix	commune	commune de {n}
+suffix	Commune	commune de {n}
+suffix	parish	paroisse de {n}
+suffix	Parish	paroisse de {n}
+suffix	State	État de {n}
+suffix	Islands	îles {n}
+suffix	Island	île de {n}
+suffix	island	île de {n}
+suffix	Rock Shelter	abri de {n}
+suffix	Rockshelter	abri de {n}
+suffix	rock shelter	abri de {n}
+suffix	rockshelter	abri de {n}
+suffix	Shell Midden	amas coquillier de {n}
+suffix	shell midden	amas coquillier de {n}
+suffix	Midden	amas coquillier de {n}
+suffix	Caves	grottes de {n}
+suffix	Cave	grotte de {n}
+suffix	cave	grotte de {n}
+suffix	Cavern	caverne de {n}
+suffix	River	rivière {n}
+suffix	river	rivière {n}
+suffix	Lake	lac {n}
+suffix	Valley	vallée de {n}
+suffix	valley	vallée de {n}
+suffix	Bay	baie de {n}
+suffix	Hills	collines de {n}
+suffix	Hill	colline de {n}
+suffix	Mountains	monts {n}
+suffix	Mountain	mont {n}
+suffix	mountain	mont {n}
+suffix	Peninsula	péninsule de {n}
+suffix	peninsula	péninsule de {n}
+suffix	Plain	plaine de {n}
+suffix	Plateau	plateau de {n}
+suffix	Desert	désert de {n}
+suffix	Coast	côte de {n}
+suffix	coast	côte de {n}
+suffix	Basin	bassin de {n}
+suffix	basin	bassin de {n}
+suffix	Site	site de {n}
+suffix	site	site de {n}
+suffix	Cemetery	cimetière de {n}
+suffix	cemetery	cimetière de {n}
+suffix	Necropolis	nécropole de {n}
+suffix	necropolis	nécropole de {n}
+suffix	Quarry	carrière de {n}
+suffix	quarry	carrière de {n}
+suffix	Settlement	établissement de {n}
+suffix	settlement	établissement de {n}
+suffix	Hillfort	oppidum de {n}
+suffix	hillfort	oppidum de {n}
+suffix	Reservoir	réservoir de {n}
+suffix	National Park	parc national de {n}
+suffix	Nature Reserve	réserve naturelle de {n}
+suffix	Burial Ground	nécropole de {n}
+suffix	Tomb	tombe de {n}
+suffix	tomb	tombe de {n}
+suffix	Barrow	tumulus de {n}
+suffix	Shell Mound	amas coquillier de {n}
+suffix	Mounds	tumulus de {n}
+suffix	Cairns	cairns de {n}
+suffix	Cairn	cairn de {n}
+suffix	Cist	ciste de {n}
+suffix	Mound	tertre de {n}
+suffix	Kurgan	kourgane de {n}
+suffix	kurgan	kourgane de {n}
+suffix	Farm	ferme {n}
+suffix	farm	ferme {n}
+suffix	Church	église de {n}
+suffix	Abbey	abbaye de {n}
+suffix	Castle	château de {n}
+suffix	Monastery	monastère de {n}
+suffix	Fort	fort de {n}
+suffix	Steppe	steppe de {n}
+prefix	Republic of	République de {n}
+prefix	Isle of	île de {n}
+prefix	Island of	île de {n}
+prefix	Province of	province de {n}
+prefix	Region of	région de {n}
+prefix	Lake	lac {n}
+prefix	Mount	mont {n}
+prefix	Cape	cap {n}
+prefix	village of	village de {n}
+prefix	village	village de {n}
+prefix	Village	village de {n}
+prefix	Vale of	vallée de {n}
+prefix	Valley of	vallée de {n}
+prefix	Cave of	grotte de {n}
+prefix	Necropolis of	nécropole de {n}
+prefix	Gulf of	golfe de {n}
+prefix	Strait of	détroit de {n}
+prefix	Bay of	baie de {n}
+prefix	Abbey of	abbaye de {n}
+prefix	Palace of	palais de {n}
+prefix	Church of	église de {n}
+prefix	cemetery	cimetière {n}
+prefix	Cemetery	cimetière {n}
+prefix	site	site {n}
+prefix	field	champ {n}
+prefix	church	église {n}
+prefix	modern	actuel {n}

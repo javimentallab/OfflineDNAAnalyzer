@@ -420,7 +420,7 @@ function GeneReading({ c }: { c: GeneCall }) {
         <span className="text-muted-foreground">({t("drugs.how_read")})</span>
       </summary>
       <div className="mt-1 space-y-1">
-      <ul className="list-disc pl-5">
+      <ul className="list-disc ps-5">
       {c.alleles.map((a, i) => (
           <li key={i}>
             <span className="font-mono">{alleleLabel(a.name, t)}</span>: {t(`allele_function.${a.function}`, { defaultValue: a.function })}

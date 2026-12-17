@@ -1,0 +1,154 @@
+# What kind of place a segment is, by its first or last words, and how it is said in German.
+# `suffix<TAB>English<TAB>German`; {n} is the name. A template «A|B»: A for a name of one word
+# («Denisova-Höhle»), B for a name of several («Höhle Chauvet-Pont-d'Arc»).
+suffix	Autonomous Region	Autonome Region {n}
+suffix	Autonomous Prefecture	Autonome Präfektur {n}
+suffix	Autonomous County	Autonomer Kreis {n}
+suffix	Autonomous Okrug	Autonomer Kreis {n}
+suffix	Autonomous Oblast	Autonomes Gebiet {n}
+suffix	Autonomous Republic	Autonome Republik {n}
+suffix	Republic of	Republik {n}
+suffix	Republic	Republik {n}
+suffix	Regional Unit	Regionalbezirk {n}
+suffix	Municipal District	Stadtbezirk {n}
+suffix	City Municipality	Stadtgemeinde {n}
+suffix	city Municipality	Stadtgemeinde {n}
+suffix	district District	Bezirk {n}
+suffix	County	Kreis {n}
+suffix	county	Kreis {n}
+suffix	Region	Region {n}
+suffix	region	Region {n}
+suffix	District	Bezirk {n}
+suffix	district	Bezirk {n}
+suffix	Province	Provinz {n}
+suffix	province	Provinz {n}
+suffix	Municipality	Gemeinde {n}
+suffix	Muncipality	Gemeinde {n}
+suffix	municipality	Gemeinde {n}
+suffix	Regency	Regentschaft {n}
+suffix	Oblast	Oblast {n}
+suffix	oblast	Oblast {n}
+suffix	Krai	Region {n}
+suffix	Raion	Rajon {n}
+suffix	Rayon	Rajon {n}
+suffix	Department	Departement {n}
+suffix	Dpto.	Departamento {n}
+suffix	Arrondissement	Arrondissement {n}
+suffix	Prefecture	Präfektur {n}
+suffix	Governorate	Gouvernement {n}
+suffix	Ulus	Ulus {n}
+suffix	Village	Dorf {n}
+suffix	village	Dorf {n}
+suffix	town	Stadt {n}
+suffix	Town	Stadt {n}
+suffix	City	Stadt {n}
+suffix	city	Stadt {n}
+suffix	commune	Gemeinde {n}
+suffix	Commune	Gemeinde {n}
+suffix	parish	Kirchspiel {n}
+suffix	Parish	Kirchspiel {n}
+suffix	State	Bundesstaat {n}
+suffix	Islands	{n}-Inseln|Inseln {n}
+suffix	Island	{n}-Insel|Insel {n}
+suffix	island	{n}-Insel|Insel {n}
+suffix	Rock Shelter	Felsdach {n}
+suffix	Rockshelter	Felsdach {n}
+suffix	rock shelter	Felsdach {n}
+suffix	rockshelter	Felsdach {n}
+suffix	Shell Midden	Muschelhaufen {n}
+suffix	shell midden	Muschelhaufen {n}
+suffix	Midden	Abfallhaufen {n}
+suffix	Caves	{n}-Höhlen|Höhlen {n}
+suffix	Cave	{n}-Höhle|Höhle {n}
+suffix	cave	{n}-Höhle|Höhle {n}
+suffix	Cavern	{n}-Höhle|Höhle {n}
+suffix	River	Fluss {n}
+suffix	river	Fluss {n}
+suffix	Lake	{n}-See|See {n}
+suffix	Valley	{n}-Tal|Tal {n}
+suffix	valley	{n}-Tal|Tal {n}
+suffix	Bay	{n}-Bucht|Bucht {n}
+suffix	Hills	{n}-Hügel|Hügel {n}
+suffix	Hill	{n}-Hügel|Hügel {n}
+suffix	Mountains	{n}-Gebirge|Gebirge {n}
+suffix	Mountain	Berg {n}
+suffix	mountain	Berg {n}
+suffix	Peninsula	Halbinsel {n}
+suffix	peninsula	Halbinsel {n}
+suffix	Plain	Ebene {n}
+suffix	Plateau	Plateau {n}
+suffix	Desert	Wüste {n}
+suffix	Coast	Küste {n}
+suffix	coast	Küste {n}
+suffix	Basin	Becken {n}
+suffix	basin	Becken {n}
+suffix	Site	Fundstelle {n}
+suffix	site	Fundstelle {n}
+suffix	Cemetery	Gräberfeld {n}
+suffix	cemetery	Gräberfeld {n}
+suffix	Necropolis	Nekropole {n}
+suffix	necropolis	Nekropole {n}
+suffix	Quarry	Steinbruch {n}
+suffix	quarry	Steinbruch {n}
+suffix	Settlement	Siedlung {n}
+suffix	settlement	Siedlung {n}
+suffix	Hillfort	Wallburg {n}
+suffix	hillfort	Wallburg {n}
+suffix	Reservoir	Stausee {n}
+suffix	National Park	Nationalpark {n}
+suffix	Nature Reserve	Naturschutzgebiet {n}
+suffix	Burial Ground	Gräberfeld {n}
+suffix	Tomb	Grab {n}
+suffix	tomb	Grab {n}
+suffix	Barrow	Grabhügel {n}
+suffix	Shell Mound	Muschelhügel {n}
+suffix	Mounds	Grabhügel {n}
+suffix	Cairns	Cairns {n}
+suffix	Cairn	Cairn {n}
+suffix	Cist	Steinkiste {n}
+suffix	Mound	Hügel {n}
+suffix	Kurgan	Kurgan {n}
+suffix	kurgan	Kurgan {n}
+suffix	Farm	Hof {n}
+suffix	farm	Hof {n}
+suffix	Church	Kirche {n}
+suffix	Abbey	Abtei {n}
+suffix	Castle	Burg {n}
+suffix	Monastery	Kloster {n}
+suffix	Fort	Fort {n}
+suffix	Steppe	Steppe {n}
+prefix	Republic of	Republik {n}
+prefix	Isle of	Insel {n}
+prefix	Island of	Insel {n}
+prefix	Province of	Provinz {n}
+prefix	Region of	Region {n}
+prefix	Lake	See {n}
+prefix	Mount	Berg {n}
+prefix	Cape	Kap {n}
+prefix	village of	Dorf {n}
+prefix	village	Dorf {n}
+prefix	Village	Dorf {n}
+prefix	Vale of	Tal von {n}
+prefix	Valley of	Tal von {n}
+prefix	Cave of	Höhle von {n}
+prefix	Necropolis of	Nekropole von {n}
+prefix	Gulf of	Golf von {n}
+prefix	Strait of	Straße von {n}
+prefix	Bay of	Bucht von {n}
+prefix	Abbey of	Abtei {n}
+prefix	Palace of	Palast von {n}
+prefix	Church of	Kirche von {n}
+prefix	cemetery	Gräberfeld {n}
+prefix	Cemetery	Gräberfeld {n}
+prefix	site	Fundstelle {n}
+prefix	field	Feld {n}
+prefix	church	Kirche {n}
+prefix	modern	modern {n}
+prefix	Grad	Stadt {n}
+prefix	Općina	Gemeinde {n}
+prefix	Gmina	Gemeinde {n}
+prefix	Provincia de	Provinz {n}
+prefix	Ptdo. de	Partido {n}
+prefix	Ptdo.	Partido {n}
+prefix	Bashkia	Gemeinde {n}
+prefix	Kreis	Kreis {n}
