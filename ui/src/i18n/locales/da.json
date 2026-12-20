@@ -42,7 +42,8 @@
     "accept": "Jeg forstår",
     "banner": "Ikke en diagnose. Få alt relevant bekræftet med en klinisk test og en fagperson, før du handler på det.",
     "banner_origins": "Det er ligheder med referencebefolkninger, ikke din præcise oprindelse: referencerne har kun få personer fra hvert sted, og folk har blandet sig og flyttet sig i tusindvis af år.",
-    "offline_short": "Din fil læses på denne computer og uploades aldrig."
+    "offline_short": "Din fil læses på denne computer og uploades aldrig.",
+    "ask_professional": "ER DU I TVIVL, SÅ KONTAKT EN KVALIFICERET FAGPERSON."
   },
   "home": {
     "forget_title": "Slet resultaterne?",
@@ -922,6 +923,7 @@
     "included_desc": "Tabeller, modeller og billeder, der er bygget ind i programmet, med deres kilde.",
     "libraries": "Programmet bruger også open source-biblioteker (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo og andre), hver under sin egen licens. Den fulde liste med hver enkelts licens findes i filen NOTICE.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA og LivingDNA er varemærker tilhørende deres ejere. De nævnes kun for at identificere formatet på de filer, programmet læser.",
+    "trademarks_microsoft": "Microsoft, Windows og Microsoft Edge er varemærker tilhørende Microsoft-koncernen. I Windows bruger programmet dens komponent WebView2 til at tegne vinduet.",
     "no_endorsement": "At en database eller en institution krediteres, betyder ikke, at den støtter dette program eller har forbindelse til det."
   },
   "guide": {
@@ -3727,6 +3729,7 @@
     "map_country_people_one": "{{n}} person fra dette land i referencen",
     "map_country_people_other": "{{n}} personer fra dette land i referencen, alle dets folkeslag tilsammen",
     "map_dots": "Prikkerne er regioner og folkeslag inden for et land (og små lande, kortet ikke viser); deres farve er din andel.",
+    "map_sources": "Kilder: grænserne er Natural Earths, og hver person i referencen placeres i det land, som AADR eller Estonian Biocentre angiver, med landekoderne fra standarden ISO 3166. Folkeslag og samfund, der grupperes for sig, placeres i et land valgt efter deres historie, fx de ashkenaziske jøder i Polen og assyrerne i Irak. Det er en måde at ordne dataene på, ikke et politisk standpunkt.",
     "map_continent": {
       "eu": "Europa",
       "as": "Asien",

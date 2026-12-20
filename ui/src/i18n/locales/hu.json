@@ -42,7 +42,8 @@
     "accept": "Értem",
     "banner": "Nem diagnózis. Minden lényeges dolgot erősítsen meg klinikai vizsgálattal és szakemberrel, mielőtt bármit tenne.",
     "banner_origins": "Ezek hasonlóságok referenciapopulációkkal, nem a pontos származása: a referenciákban minden helyről kevés ember szerepel, a népek pedig évezredek óta keveredtek és vándoroltak.",
-    "offline_short": "A fájlt ezen a számítógépen olvassa be a program, és soha nem tölti fel sehova."
+    "offline_short": "A fájlt ezen a számítógépen olvassa be a program, és soha nem tölti fel sehova.",
+    "ask_professional": "KÉTSÉG ESETÉN FORDULJON KÉPZETT SZAKEMBERHEZ."
   },
   "home": {
     "forget_title": "Törli az eredményeket?",
@@ -922,6 +923,7 @@
     "included_desc": "A programba épített táblázatok, modellek és képek, forrásukkal.",
     "libraries": "A program nyílt forráskódú könyvtárakat is használ (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo és mások), mindegyiket a saját licence alatt. A teljes lista, az egyes elemek licencével, a NOTICE fájlban van.",
     "trademarks": "A 23andMe, az AncestryDNA, a MyHeritage, a FamilyTreeDNA és a LivingDNA tulajdonosaik védjegyei. Csak a program által olvasott fájlok formátumának azonosítására szerepelnek.",
+    "trademarks_microsoft": "A Microsoft, a Windows és a Microsoft Edge a Microsoft vállalatcsoport védjegyei. Windowson a program az ablak megjelenítéséhez a Microsoft WebView2 összetevőjét használja.",
     "no_endorsement": "Egy adatbázis vagy intézmény megnevezése nem jelenti azt, hogy az támogatja ezt a programot, vagy kapcsolatban áll vele."
   },
   "guide": {
@@ -3727,6 +3729,7 @@
     "map_country_people_one": "{{n}} ember ebből az országból a referenciában",
     "map_country_people_other": "{{n}} ember ebből az országból a referenciában, minden népét összevéve",
     "map_dots": "A pontok egy országon belüli régiók és népek (és kis országok, amelyeket a térkép nem mutat); a színük az Ön hányada.",
+    "map_sources": "Források: a határok a Natural Earth szerintiek, és a referencia minden embere abban az országban szerepel, amelyet az AADR vagy az Estonian Biocentre megad neki, az ISO 3166 szabvány országkódjaival. A külön csoportosított népek és közösségek a történelmük alapján választott országban szerepelnek, például az askenázi zsidók Lengyelországban, az asszírok Irakban. Ez az adatok rendezésének módja, nem politikai állásfoglalás.",
     "map_continent": {
       "eu": "Európa",
       "as": "Ázsia",

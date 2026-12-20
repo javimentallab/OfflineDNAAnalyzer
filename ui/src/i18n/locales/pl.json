@@ -42,7 +42,8 @@
     "accept": "Rozumiem",
     "banner": "To nie jest diagnoza. Wszystko, co istotne, potwierdź badaniem klinicznym i u specjalisty, zanim podejmiesz działania.",
     "banner_origins": "To podobieństwa do populacji referencyjnych, a nie Twoje dokładne pochodzenie: w danych referencyjnych jest niewiele osób z każdego miejsca, a ludy mieszały się i przemieszczały przez tysiące lat.",
-    "offline_short": "Twój plik jest odczytywany na tym komputerze i nigdy nie jest wysyłany."
+    "offline_short": "Twój plik jest odczytywany na tym komputerze i nigdy nie jest wysyłany.",
+    "ask_professional": "W RAZIE WĄTPLIWOŚCI SKONSULTUJ SIĘ Z WYKWALIFIKOWANYM SPECJALISTĄ."
   },
   "home": {
     "forget_title": "Usunąć wyniki?",
@@ -930,6 +931,7 @@
     "included_desc": "Tabele, modele i obrazy wbudowane w program, wraz z ich źródłem.",
     "libraries": "Program korzysta też z bibliotek open source (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo i innych), każda na własnej licencji. Pełna lista, z licencją każdej pozycji, znajduje się w pliku NOTICE.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA i LivingDNA są znakami towarowymi ich właścicieli. Wymieniono je wyłącznie po to, aby wskazać format plików, które program odczytuje.",
+    "trademarks_microsoft": "Microsoft, Windows i Microsoft Edge są znakami towarowymi grupy spółek Microsoft. W systemie Windows program rysuje okno za pomocą jej komponentu WebView2.",
     "no_endorsement": "Wymienienie bazy danych lub instytucji nie oznacza, że popiera ona ten program ani że jest z nim związana."
   },
   "guide": {
@@ -3789,6 +3791,7 @@
     "map_country_people_many": "{{n}} osób z tego kraju w odniesieniu, wszystkie jego ludy razem",
     "map_country_people_other": "{{n}} osoby z tego kraju w odniesieniu, wszystkie jego ludy razem",
     "map_dots": "Punkty to regiony i ludy w obrębie kraju (oraz małe kraje, których mapa nie pokazuje); ich kolor to Twój udział.",
+    "map_sources": "Źródła: granice pochodzą z Natural Earth, a każda osoba z odniesienia jest przypisana do kraju, który podaje AADR lub Estonian Biocentre, z kodami krajów według normy ISO 3166. Ludy i społeczności grupowane osobno są przypisane do kraju wybranego ze względu na ich historię, np. Żydzi aszkenazyjscy do Polski, a Asyryjczycy do Iraku. To sposób uporządkowania danych, a nie stanowisko polityczne.",
     "map_continent": {
       "eu": "Europa",
       "as": "Azja",

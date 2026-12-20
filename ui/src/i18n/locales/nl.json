@@ -42,7 +42,8 @@
     "accept": "Ik begrijp het",
     "banner": "Geen diagnose. Laat alles wat relevant is bevestigen met een klinische test en een professional voordat je ernaar handelt.",
     "banner_origins": "Dit zijn overeenkomsten met referentiepopulaties, niet je exacte herkomst: de referenties bevatten weinig mensen per plaats, en volkeren hebben zich duizenden jaren lang vermengd en verplaatst.",
-    "offline_short": "Je bestand wordt op deze computer gelezen en nooit geüpload."
+    "offline_short": "Je bestand wordt op deze computer gelezen en nooit geüpload.",
+    "ask_professional": "RAADPLEEG BIJ TWIJFEL EEN GEKWALIFICEERDE PROFESSIONAL."
   },
   "home": {
     "forget_title": "De resultaten verwijderen?",
@@ -922,6 +923,7 @@
     "included_desc": "Tabellen, modellen en afbeeldingen die in het programma zijn ingebouwd, met hun bron.",
     "libraries": "Het programma gebruikt ook opensourcebibliotheken (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo en andere), elk onder zijn eigen licentie. De volledige lijst, met de licentie van elk onderdeel, staat in het bestand NOTICE.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA en LivingDNA zijn handelsmerken van hun eigenaren. Ze worden alleen genoemd om de indeling van de bestanden te identificeren die het programma leest.",
+    "trademarks_microsoft": "Microsoft, Windows en Microsoft Edge zijn handelsmerken van de Microsoft-groep. Op Windows gebruikt het programma het onderdeel WebView2 daarvan om het venster te tekenen.",
     "no_endorsement": "Een database of instelling vermelden betekent niet dat zij dit programma onderschrijft of ermee verbonden is."
   },
   "guide": {
@@ -3727,6 +3729,7 @@
     "map_country_people_one": "{{n}} persoon uit dit land in de referentie",
     "map_country_people_other": "{{n}} mensen uit dit land in de referentie, al hun volkeren samen",
     "map_dots": "Stippen zijn regio's en volkeren binnen een land (en kleine landen die de kaart niet toont); hun kleur is jouw aandeel.",
+    "map_sources": "Bronnen: de grenzen zijn die van Natural Earth, en elke persoon in de referentie staat in het land dat de AADR of het Estonian Biocentre opgeeft, met de landcodes van de norm ISO 3166. Volkeren en gemeenschappen die apart zijn gegroepeerd, staan in een land dat om hun geschiedenis is gekozen, zoals de Asjkenazische Joden in Polen of de Assyriërs in Irak. Dit is een manier om de gegevens te ordenen, geen politiek standpunt.",
     "map_continent": {
       "eu": "Europa",
       "as": "Azië",

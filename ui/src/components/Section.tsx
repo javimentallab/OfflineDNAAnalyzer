@@ -67,6 +67,8 @@ export function SectionHeader({
         <div className="space-y-1">
           <h1 className="text-2xl font-semibold">{title}</h1>
           <p className="max-w-3xl text-muted-foreground">{subtitle}</p>
+          {/* Asked by the jurist (20-dic-2026): in capitals and bold, also over the results and in the report. */}
+          {!ORIGIN_PAGES.includes(page) && <p className="max-w-3xl text-sm font-bold">{t("notice.ask_professional")}</p>}
         </div>
         {canAnalyse && !noData && (
           <div className="no-print flex flex-wrap gap-2">

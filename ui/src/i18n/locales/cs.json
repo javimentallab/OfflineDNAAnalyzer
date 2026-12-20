@@ -42,7 +42,8 @@
     "accept": "Rozumím",
     "banner": "Není to diagnóza. Cokoli důležitého potvrďte klinickým testem a odborníkem, než začnete jednat.",
     "banner_origins": "Jde o podobnosti s referenčními populacemi, ne o váš přesný původ: reference obsahují z každého místa jen málo lidí a národy se tisíce let mísily a stěhovaly.",
-    "offline_short": "Váš soubor se čte v tomto počítači a nikdy se nenahrává."
+    "offline_short": "Váš soubor se čte v tomto počítači a nikdy se nenahrává.",
+    "ask_professional": "V PŘÍPADĚ POCHYBNOSTÍ SE PORAĎTE S KVALIFIKOVANÝM ODBORNÍKEM."
   },
   "home": {
     "forget_title": "Smazat výsledky?",
@@ -930,6 +931,7 @@
     "included_desc": "Tabulky, modely a obrázky zabudované v programu, s jejich zdrojem.",
     "libraries": "Program také používá open-source knihovny (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo a další), každou pod její vlastní licencí. Úplný seznam s licencí každé položky je v souboru NOTICE.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA a LivingDNA jsou ochranné známky svých vlastníků. Jsou zmíněny jen proto, aby se určil formát souborů, které program čte.",
+    "trademarks_microsoft": "Microsoft, Windows a Microsoft Edge jsou ochranné známky skupiny společností Microsoft. Ve Windows program k vykreslení okna používá její komponentu WebView2.",
     "no_endorsement": "Uvedení databáze nebo instituce neznamená, že tento program schvaluje nebo že s ním má nějakou souvislost."
   },
   "guide": {
@@ -3789,6 +3791,7 @@
     "map_country_people_many": "{{n}} lidí z této země v referenci, všechny její národy dohromady",
     "map_country_people_other": "{{n}} lidí z této země v referenci, všechny její národy dohromady",
     "map_dots": "Tečky jsou regiony a národy v rámci země (a malé země, které mapa nezobrazuje); jejich barva je váš podíl.",
+    "map_sources": "Zdroje: hranice jsou podle Natural Earth a každý člověk z reference je zařazen do země, kterou mu přiřazuje AADR nebo Estonian Biocentre, s kódy zemí podle normy ISO 3166. Národy a komunity seskupené zvlášť jsou zařazeny do země zvolené podle jejich dějin, například aškenázští Židé do Polska a Asyřané do Iráku. Je to způsob, jak data uspořádat, ne politický postoj.",
     "map_continent": {
       "eu": "Evropa",
       "as": "Asie",

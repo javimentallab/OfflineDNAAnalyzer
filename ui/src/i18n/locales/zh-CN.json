@@ -42,7 +42,8 @@
     "accept": "我明白了",
     "banner": "这不是诊断。任何相关的结果，在采取行动之前都要通过临床检测和专业人士确认。",
     "banner_origins": "这些只是与参考人群的相似程度，并不是你确切的来源：每个地方的参考样本很少，而且各民族数千年来一直在迁徙和混合。",
-    "offline_short": "你的文件只在这台电脑上读取，不会上传。"
+    "offline_short": "你的文件只在这台电脑上读取，不会上传。",
+    "ask_professional": "如有疑问，请咨询具备资质的专业人士。"
   },
   "home": {
     "forget_title": "删除结果？",
@@ -918,6 +919,7 @@
     "included_desc": "内置于程序的表格、模型和图像，附其来源。",
     "libraries": "程序还使用了开源库（Tauri、React、Radix UI、Tailwind CSS、Apache ECharts、d3-geo 等），每个都遵循其自身的许可证。完整清单及每一项的许可证见 NOTICE 文件。",
     "trademarks": "23andMe、AncestryDNA、MyHeritage、FamilyTreeDNA 和 LivingDNA 是其所有者的商标。提及它们只是为了说明程序所读取的文件格式。",
+    "trademarks_microsoft": "Microsoft、Windows 和 Microsoft Edge 是 Microsoft 集团公司的商标。在 Windows 上，程序使用其 WebView2 组件绘制窗口。",
     "no_endorsement": "致谢某个数据库或机构，并不意味着它认可本程序或与本程序有关联。"
   },
   "guide": {
@@ -3696,6 +3698,7 @@
     "map_share": "你的份额：{{pct}}",
     "map_country_people_other": "参考中有 {{n}} 个来自该国的人，包括其所有民族",
     "map_dots": "圆点是一个国家内的地区和民族（以及地图上没有显示的小国家）；其颜色表示你的份额。",
+    "map_sources": "来源：国界采用 Natural Earth 的数据；参考中的每个人归入 AADR 或 Estonian Biocentre 给出的国家，国家代码采用 ISO 3166 标准。单独分组的民族和群体归入按其历史选定的国家，例如阿什肯纳兹犹太人归入波兰，亚述人归入伊拉克。这只是整理数据的一种方式，并非政治立场。",
     "map_continent": {
       "eu": "欧洲",
       "as": "亚洲",

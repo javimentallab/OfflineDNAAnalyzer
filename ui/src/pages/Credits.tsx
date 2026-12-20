@@ -85,6 +85,7 @@ export default function CreditsPage() {
         <CardContent className="space-y-3 p-6 text-sm">
           <p>{t("credits.libraries")}</p>
           <p>{t("credits.trademarks")}</p>
+          <p>{t("credits.trademarks_microsoft")}</p>
           <p>{t("credits.no_endorsement")}</p>
         </CardContent>
       </Card>

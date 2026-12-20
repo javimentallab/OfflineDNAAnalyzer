@@ -42,7 +42,8 @@
     "accept": "Anladım",
     "banner": "Tanı değildir. İlgili her şeyi, harekete geçmeden önce klinik bir testle ve bir uzmanla doğrulayın.",
     "banner_origins": "Bunlar referans topluluklara benzerliklerdir, kesin kökeniniz değildir: referanslarda her yerden az sayıda kişi vardır ve halklar binlerce yıldır karışıp yer değiştirmiştir.",
-    "offline_short": "Dosyanız bu bilgisayarda okunur ve hiçbir zaman yüklenmez."
+    "offline_short": "Dosyanız bu bilgisayarda okunur ve hiçbir zaman yüklenmez.",
+    "ask_professional": "ŞÜPHE DURUMUNDA NİTELİKLİ BİR UZMANA DANIŞIN."
   },
   "home": {
     "forget_title": "Sonuçlar silinsin mi?",
@@ -922,6 +923,7 @@
     "included_desc": "Programa gömülü tablolar, modeller ve görseller; kaynaklarıyla birlikte.",
     "libraries": "Program ayrıca açık kaynaklı kütüphaneler kullanır (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo ve diğerleri); her biri kendi lisansı altındadır. Her öğenin lisansıyla birlikte tam liste NOTICE dosyasındadır.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA ve LivingDNA, sahiplerinin ticari markalarıdır. Yalnızca programın okuduğu dosyaların biçimini belirtmek için anılırlar.",
+    "trademarks_microsoft": "Microsoft, Windows ve Microsoft Edge, Microsoft şirketler grubunun ticari markalarıdır. Program, Windows'ta pencereyi çizmek için onun WebView2 bileşenini kullanır.",
     "no_endorsement": "Bir veri tabanını ya da kurumu anmak, onun bu programı onayladığı ya da bununla bağlantılı olduğu anlamına gelmez."
   },
   "guide": {
@@ -3727,6 +3729,7 @@
     "map_country_people_one": "Referansta bu ülkeden {{n}} kişi",
     "map_country_people_other": "Referansta bu ülkeden {{n}} kişi, tüm halkları birlikte",
     "map_dots": "Noktalar, bir ülkenin içindeki bölgeler ve halklardır (ve haritanın göstermediği küçük ülkeler); renkleri payınızdır.",
+    "map_sources": "Kaynaklar: sınırlar Natural Earth'e aittir; referanstaki her kişi, AADR'nin ya da Estonian Biocentre'ın verdiği ülkeye, ISO 3166 standardının ülke kodlarıyla yerleştirilir. Ayrı gruplanan halklar ve topluluklar, tarihlerine göre seçilen bir ülkeye yerleştirilir; örneğin Aşkenaz Yahudileri Polonya'ya, Asurlar Irak'a. Bu, verileri düzenlemenin bir yoludur, siyasi bir tutum değildir.",
     "map_continent": {
       "eu": "Avrupa",
       "as": "Asya",

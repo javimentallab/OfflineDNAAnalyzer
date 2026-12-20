@@ -42,7 +42,8 @@
     "accept": "Verstanden",
     "banner": "Keine Diagnose. Lassen Sie alles Relevante durch einen klinischen Test und eine Fachperson bestätigen, bevor Sie danach handeln.",
     "banner_origins": "Das sind Ähnlichkeiten mit Referenzpopulationen, nicht Ihre genaue Herkunft: Die Referenzen enthalten nur wenige Menschen aus jedem Ort, und Völker haben sich seit Jahrtausenden vermischt und sind gewandert.",
-    "offline_short": "Ihre Datei wird auf diesem Computer gelesen und nie hochgeladen."
+    "offline_short": "Ihre Datei wird auf diesem Computer gelesen und nie hochgeladen.",
+    "ask_professional": "WENDEN SIE SICH IM ZWEIFEL AN EINE QUALIFIZIERTE FACHPERSON."
   },
   "home": {
     "forget_title": "Ergebnisse löschen?",
@@ -922,6 +923,7 @@
     "included_desc": "In das Programm eingebaute Tabellen, Modelle und Bilder, mit ihrer Quelle.",
     "libraries": "Das Programm verwendet außerdem Open-Source-Bibliotheken (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo und andere), jede unter ihrer eigenen Lizenz. Die vollständige Liste mit der Lizenz jedes Eintrags steht in der Datei NOTICE.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA und LivingDNA sind Marken ihrer Inhaber. Sie werden nur genannt, um das Format der Dateien zu bezeichnen, die das Programm liest.",
+    "trademarks_microsoft": "Microsoft, Windows und Microsoft Edge sind Marken der Microsoft-Unternehmensgruppe. Unter Windows verwendet das Programm deren Komponente WebView2, um das Fenster darzustellen.",
     "no_endorsement": "Die Nennung einer Datenbank oder einer Institution bedeutet nicht, dass sie dieses Programm unterstützt oder mit ihm verbunden ist."
   },
   "guide": {
@@ -3727,6 +3729,7 @@
     "map_country_people_one": "{{n}} Mensch aus diesem Land in der Referenz",
     "map_country_people_other": "{{n}} Menschen aus diesem Land in der Referenz, alle seine Völker zusammen",
     "map_dots": "Punkte sind Regionen und Völker innerhalb eines Landes (und kleine Länder, die die Karte nicht zeigt); ihre Farbe ist Ihr Anteil.",
+    "map_sources": "Quellen: Die Grenzen stammen von Natural Earth, und jede Person der Referenz steht in dem Land, das ihr die AADR oder das Estonian Biocentre zuweist, mit den Ländercodes der Norm ISO 3166. Völker und Gemeinschaften, die eigens gruppiert sind, stehen in einem nach ihrer Geschichte gewählten Land, etwa die aschkenasischen Juden in Polen oder die Assyrer im Irak. Das ist eine Art, die Daten zu ordnen, keine politische Stellungnahme.",
     "map_continent": {
       "eu": "Europa",
       "as": "Asien",

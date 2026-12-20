@@ -42,7 +42,8 @@
     "accept": "Jag förstår",
     "banner": "Ingen diagnos. Bekräfta allt relevant med ett kliniskt test och en yrkesperson innan du agerar på det.",
     "banner_origins": "Det här är likheter med referenspopulationer, inte ditt exakta ursprung: referenserna har få personer från varje plats, och folk har blandats och flyttat i tusentals år.",
-    "offline_short": "Din fil läses på den här datorn och laddas aldrig upp."
+    "offline_short": "Din fil läses på den här datorn och laddas aldrig upp.",
+    "ask_professional": "KONTAKTA EN KVALIFICERAD YRKESPERSON OM DU ÄR OSÄKER."
   },
   "home": {
     "forget_title": "Radera resultaten?",
@@ -922,6 +923,7 @@
     "included_desc": "Tabeller, modeller och bilder inbyggda i programmet, med deras källa.",
     "libraries": "Programmet använder också programbibliotek med öppen källkod (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo och andra), var och ett under sin egen licens. Den fullständiga listan, med licensen för varje del, finns i filen NOTICE.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA och LivingDNA är varumärken som tillhör sina ägare. De nämns bara för att ange formatet på de filer som programmet läser.",
+    "trademarks_microsoft": "Microsoft, Windows och Microsoft Edge är varumärken som tillhör Microsoft-koncernen. I Windows använder programmet dess komponent WebView2 för att rita fönstret.",
     "no_endorsement": "Att ange en databas eller en institution som källa betyder inte att den står bakom det här programmet eller har något samband med det."
   },
   "guide": {
@@ -3727,6 +3729,7 @@
     "map_country_people_one": "{{n}} person från det här landet i referensen",
     "map_country_people_other": "{{n}} personer från det här landet i referensen, alla dess folk tillsammans",
     "map_dots": "Prickarna är regioner och folk inom ett land (och små länder som kartan inte visar); deras färg är din andel.",
+    "map_sources": "Källor: gränserna är Natural Earths, och varje person i referensen placeras i det land som AADR eller Estonian Biocentre anger, med landskoderna i standarden ISO 3166. Folk och samfund som grupperas för sig placeras i ett land som valts utifrån deras historia, till exempel de ashkenaziska judarna i Polen och assyrierna i Irak. Det är ett sätt att ordna uppgifterna, inte ett politiskt ställningstagande.",
     "map_continent": {
       "eu": "Europa",
       "as": "Asien",

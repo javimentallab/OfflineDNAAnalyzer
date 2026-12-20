@@ -435,6 +435,8 @@ function MapLegend() {
         <InfoTip text={t("ancestry.map_dots")} />
       </div>
       <p className="print-only">{t("ancestry.map_dots")}</p>
+      {/* Where the countries and peoples come from, so that no assignment reads as the program's own stance. */}
+      <p className="text-xs text-muted-foreground">{t("ancestry.map_sources")}</p>
     </div>
   );
 }

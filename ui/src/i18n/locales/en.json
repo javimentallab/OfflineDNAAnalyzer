@@ -42,7 +42,8 @@
     "accept": "I understand",
     "banner": "Not a diagnosis. Confirm anything relevant with a clinical test and a professional before acting on it.",
     "banner_origins": "These are resemblances to reference populations, not your exact origin: the references have few people from each place, and peoples have mixed and moved for thousands of years.",
-    "offline_short": "Your file is read on this computer and never uploaded."
+    "offline_short": "Your file is read on this computer and never uploaded.",
+    "ask_professional": "IF IN DOUBT, CONSULT A QUALIFIED PROFESSIONAL."
   },
   "home": {
     "forget_title": "Delete the results?",
@@ -922,6 +923,7 @@
     "included_desc": "Tables, models and images built into the program, with their source.",
     "libraries": "The program also uses open-source libraries (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo and others), each under its own licence. The full list, with the licence of each item, is in the NOTICE file.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA and LivingDNA are trademarks of their owners. They are named only to identify the format of the files the program reads.",
+    "trademarks_microsoft": "Microsoft, Windows and Microsoft Edge are trademarks of the Microsoft group of companies. On Windows, the program uses its WebView2 component to draw the window.",
     "no_endorsement": "Crediting a database or an institution does not mean that it endorses this program or is connected with it."
   },
   "guide": {
@@ -3727,6 +3729,7 @@
     "map_country_people_one": "{{n}} person from this country in the reference",
     "map_country_people_other": "{{n}} people from this country in the reference, all its peoples together",
     "map_dots": "Dots are regions and peoples within a country (and small countries the map does not show); their colour, your share.",
+    "map_sources": "Sources: the borders are those of Natural Earth, and each person in the reference goes in the country the AADR or the Estonian Biocentre gives them, with the country codes of the ISO 3166 standard. Peoples and communities grouped on their own go in a country chosen for their history, such as the Ashkenazi Jews in Poland or the Assyrians in Iraq. This is a way of arranging the data, not a political position.",
     "map_continent": {
       "eu": "Europe",
       "as": "Asia",

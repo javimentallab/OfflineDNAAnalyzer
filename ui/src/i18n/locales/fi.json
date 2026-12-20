@@ -42,7 +42,8 @@
     "accept": "Ymmärrän",
     "banner": "Ei ole diagnoosi. Varmista kaikki merkityksellinen kliinisellä testillä ja ammattilaisen kanssa ennen kuin toimit sen perusteella.",
     "banner_origins": "Nämä ovat yhtäläisyyksiä vertailuväestöihin, eivät tarkka alkuperäsi: vertailuaineistoissa on vain vähän ihmisiä kustakin paikasta, ja kansat ovat sekoittuneet ja liikkuneet tuhansien vuosien ajan.",
-    "offline_short": "Tiedostosi luetaan tällä tietokoneella, eikä sitä koskaan lähetetä minnekään."
+    "offline_short": "Tiedostosi luetaan tällä tietokoneella, eikä sitä koskaan lähetetä minnekään.",
+    "ask_professional": "JOS OLET EPÄVARMA, KYSY NEUVOA PÄTEVÄLTÄ AMMATTILAISELTA."
   },
   "home": {
     "forget_title": "Poistetaanko tulokset?",
@@ -922,6 +923,7 @@
     "included_desc": "Ohjelmaan sisäänrakennetut taulukot, mallit ja kuvat lähteineen.",
     "libraries": "Ohjelma käyttää myös avoimen lähdekoodin kirjastoja (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo ja muita), kukin omalla lisenssillään. Täydellinen luettelo kunkin osan lisensseineen on NOTICE-tiedostossa.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA ja LivingDNA ovat omistajiensa tavaramerkkejä. Ne mainitaan vain tunnistamaan ohjelman lukemien tiedostojen muoto.",
+    "trademarks_microsoft": "Microsoft, Windows ja Microsoft Edge ovat Microsoft-konsernin tavaramerkkejä. Windowsissa ohjelma piirtää ikkunansa Microsoftin WebView2-komponentilla.",
     "no_endorsement": "Tietokannan tai laitoksen mainitseminen ei tarkoita, että se tukisi tätä ohjelmaa tai olisi sen kanssa missään yhteydessä."
   },
   "guide": {
@@ -3727,6 +3729,7 @@
     "map_country_people_one": "{{n}} ihminen tästä maasta vertailussa",
     "map_country_people_other": "{{n}} ihmistä tästä maasta vertailussa, kaikki sen kansat yhteensä",
     "map_dots": "Pisteet ovat maan sisällä olevia alueita ja kansoja (ja pieniä maita, joita kartta ei näytä); niiden väri kertoo osuutesi.",
+    "map_sources": "Lähteet: rajat ovat Natural Earthin, ja jokainen vertailun ihminen on siinä maassa, jonka AADR tai Estonian Biocentre hänelle antaa, ISO 3166 -standardin maatunnuksin. Erikseen ryhmitellyt kansat ja yhteisöt on sijoitettu historiansa perusteella valittuun maahan, kuten aškenasijuutalaiset Puolaan ja assyrialaiset Irakiin. Tämä on tapa järjestää tiedot, ei poliittinen kannanotto.",
     "map_continent": {
       "eu": "Eurooppa",
       "as": "Aasia",

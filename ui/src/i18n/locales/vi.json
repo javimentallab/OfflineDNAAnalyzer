@@ -42,7 +42,8 @@
     "accept": "Tôi đã hiểu",
     "banner": "Không phải là chẩn đoán. Hãy xác nhận mọi điều liên quan bằng một xét nghiệm lâm sàng và hỏi chuyên gia trước khi hành động.",
     "banner_origins": "Đây là mức độ giống với các quần thể tham chiếu, không phải nguồn gốc chính xác của bạn: các tham chiếu chỉ có ít người từ mỗi nơi, và các dân tộc đã hòa huyết và di chuyển hàng nghìn năm.",
-    "offline_short": "Tệp của bạn được đọc trên máy tính này và không bao giờ được tải lên."
+    "offline_short": "Tệp của bạn được đọc trên máy tính này và không bao giờ được tải lên.",
+    "ask_professional": "NẾU CÓ NGHI NGỜ, HÃY HỎI Ý KIẾN CHUYÊN GIA CÓ CHUYÊN MÔN."
   },
   "home": {
     "forget_title": "Xóa kết quả?",
@@ -918,6 +919,7 @@
     "included_desc": "Các bảng, mô hình và hình ảnh tích hợp sẵn trong chương trình, kèm nguồn của chúng.",
     "libraries": "Chương trình cũng dùng các thư viện mã nguồn mở (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo và những thư viện khác), mỗi thư viện theo giấy phép riêng. Danh sách đầy đủ, kèm giấy phép của từng mục, nằm trong tệp NOTICE.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA và LivingDNA là nhãn hiệu của chủ sở hữu tương ứng. Chúng chỉ được nêu tên để nhận diện định dạng của các tệp mà chương trình đọc.",
+    "trademarks_microsoft": "Microsoft, Windows và Microsoft Edge là nhãn hiệu của tập đoàn Microsoft. Trên Windows, chương trình dùng thành phần WebView2 của hãng để vẽ cửa sổ.",
     "no_endorsement": "Việc ghi công một cơ sở dữ liệu hay một tổ chức không có nghĩa là họ ủng hộ chương trình này hoặc có liên quan đến nó."
   },
   "guide": {
@@ -3696,6 +3698,7 @@
     "map_share": "Tỷ lệ của bạn: {{pct}}",
     "map_country_people_other": "{{n}} người từ quốc gia này trong tham chiếu, gộp tất cả các dân tộc của nó",
     "map_dots": "Các chấm là các vùng và dân tộc trong một quốc gia (và các quốc gia nhỏ mà bản đồ không hiển thị); màu của chúng là tỷ lệ của bạn.",
+    "map_sources": "Nguồn: đường biên giới lấy theo Natural Earth, và mỗi người trong tham chiếu được xếp vào quốc gia mà AADR hoặc Estonian Biocentre ghi cho họ, với mã quốc gia theo tiêu chuẩn ISO 3166. Các dân tộc và cộng đồng được nhóm riêng được xếp vào một quốc gia chọn theo lịch sử của họ, như người Do Thái Ashkenazi ở Ba Lan hay người Assyria ở Iraq. Đây là một cách sắp xếp dữ liệu, không phải một quan điểm chính trị.",
     "map_continent": {
       "eu": "Châu Âu",
       "as": "Châu Á",

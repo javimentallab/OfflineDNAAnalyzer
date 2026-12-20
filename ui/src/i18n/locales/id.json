@@ -42,7 +42,8 @@
     "accept": "Saya mengerti",
     "banner": "Bukan diagnosis. Konfirmasikan hal yang relevan dengan tes klinis dan seorang profesional sebelum bertindak.",
     "banner_origins": "Ini adalah kemiripan dengan populasi rujukan, bukan asal-usul Anda yang persis: rujukan itu hanya memiliki sedikit orang dari tiap tempat, dan bangsa-bangsa telah bercampur dan berpindah selama ribuan tahun.",
-    "offline_short": "Berkas Anda dibaca di komputer ini dan tidak pernah diunggah."
+    "offline_short": "Berkas Anda dibaca di komputer ini dan tidak pernah diunggah.",
+    "ask_professional": "JIKA RAGU, KONSULTASIKAN DENGAN TENAGA PROFESIONAL YANG KOMPETEN."
   },
   "home": {
     "forget_title": "Hapus hasilnya?",
@@ -918,6 +919,7 @@
     "included_desc": "Tabel, model, dan gambar yang tertanam dalam program, beserta sumbernya.",
     "libraries": "Program ini juga memakai pustaka sumber terbuka (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo, dan lainnya), masing-masing di bawah lisensinya sendiri. Daftar lengkap, dengan lisensi setiap butir, ada di berkas NOTICE.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, dan LivingDNA adalah merek dagang milik pemiliknya. Nama-nama itu disebut hanya untuk mengidentifikasi format berkas yang dibaca program.",
+    "trademarks_microsoft": "Microsoft, Windows, dan Microsoft Edge adalah merek dagang grup perusahaan Microsoft. Di Windows, program memakai komponen WebView2 miliknya untuk menampilkan jendela.",
     "no_endorsement": "Mencantumkan sebuah basis data atau lembaga tidak berarti bahwa pihak itu mendukung program ini atau berhubungan dengannya."
   },
   "guide": {
@@ -3696,6 +3698,7 @@
     "map_share": "Bagian Anda: {{pct}}",
     "map_country_people_other": "{{n}} orang dari negara ini dalam rujukan, seluruh bangsanya digabung",
     "map_dots": "Titik adalah wilayah dan bangsa di dalam negara (dan negara kecil yang tidak ditampilkan peta); warnanya, bagian Anda.",
+    "map_sources": "Sumber: batas negara mengikuti Natural Earth, dan setiap orang dalam rujukan ditempatkan di negara yang diberikan AADR atau Estonian Biocentre, dengan kode negara dari standar ISO 3166. Bangsa dan komunitas yang dikelompokkan tersendiri ditempatkan di negara yang dipilih berdasarkan sejarahnya, seperti Yahudi Ashkenazi di Polandia atau orang Asyur di Irak. Ini cara menata data, bukan sikap politik.",
     "map_continent": {
       "eu": "Eropa",
       "as": "Asia",

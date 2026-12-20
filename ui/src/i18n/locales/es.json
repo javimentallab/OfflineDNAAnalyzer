@@ -42,7 +42,8 @@
     "accept": "Entendido",
     "banner": "No es un diagnóstico. Confirma lo relevante con una prueba clínica y un profesional antes de hacer nada.",
     "banner_origins": "Son parecidos con poblaciones de referencia, no tu origen exacto: las referencias tienen pocas personas de cada lugar y los pueblos se han mezclado y desplazado durante miles de años.",
-    "offline_short": "Tu fichero se lee en este ordenador y nunca se sube a ningún sitio."
+    "offline_short": "Tu fichero se lee en este ordenador y nunca se sube a ningún sitio.",
+    "ask_professional": "EN CASO DE DUDA, CONSULTA CON UN PROFESIONAL CUALIFICADO."
   },
   "home": {
     "forget_title": "¿Borrar los resultados?",
@@ -922,6 +923,7 @@
     "included_desc": "Tablas, modelos e imágenes que van dentro del programa, con su fuente.",
     "libraries": "El programa usa además bibliotecas de código abierto (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo y otras), cada una con su licencia. La lista completa, con la licencia de cada elemento, está en el fichero NOTICE.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA y LivingDNA son marcas de sus titulares. Se citan solo para identificar el formato de los ficheros que el programa lee.",
+    "trademarks_microsoft": "Microsoft, Windows y Microsoft Edge son marcas del grupo de empresas Microsoft. En Windows, el programa usa su componente WebView2 para dibujar la ventana.",
     "no_endorsement": "Citar una base de datos o una institución no significa que respalde este programa ni que tenga relación con él."
   },
   "guide": {
@@ -3727,6 +3729,7 @@
     "map_country_people_one": "{{n}} persona de este país en la referencia",
     "map_country_people_other": "{{n}} personas de este país en la referencia, sumando todos sus pueblos",
     "map_dots": "Los puntos son regiones y pueblos dentro de un país (y países pequeños que no se ven en el mapa); su color, tu porcentaje.",
+    "map_sources": "Fuentes: las fronteras son las de Natural Earth, y cada persona de la referencia va en el país que le dan la AADR o el Estonian Biocentre, con los códigos de país de la norma ISO 3166. Los pueblos y comunidades que se agrupan aparte van en un país elegido por su historia, como los judíos asquenazíes en Polonia o los asirios en Irak. Es una forma de ordenar los datos, no una postura política.",
     "map_continent": {
       "eu": "Europa",
       "as": "Asia",

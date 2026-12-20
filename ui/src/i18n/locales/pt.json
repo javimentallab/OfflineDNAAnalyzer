@@ -42,7 +42,8 @@
     "accept": "Entendi",
     "banner": "Não é um diagnóstico. Confirme qualquer resultado relevante com um exame clínico e um profissional antes de agir.",
     "banner_origins": "São semelhanças com populações de referência, não a sua origem exata: as referências têm poucas pessoas de cada lugar, e os povos se misturaram e se deslocaram durante milhares de anos.",
-    "offline_short": "Seu arquivo é lido neste computador e nunca é enviado."
+    "offline_short": "Seu arquivo é lido neste computador e nunca é enviado.",
+    "ask_professional": "EM CASO DE DÚVIDA, CONSULTE UM PROFISSIONAL QUALIFICADO."
   },
   "home": {
     "forget_title": "Apagar os resultados?",
@@ -922,6 +923,7 @@
     "included_desc": "Tabelas, modelos e imagens incorporados ao programa, com a sua fonte.",
     "libraries": "O programa também usa bibliotecas de código aberto (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo e outras), cada uma sob a sua própria licença. A lista completa, com a licença de cada item, está no arquivo NOTICE.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA e LivingDNA são marcas registradas de seus proprietários. São citadas apenas para identificar o formato dos arquivos que o programa lê.",
+    "trademarks_microsoft": "Microsoft, Windows e Microsoft Edge são marcas do grupo de empresas Microsoft. No Windows, o programa usa o componente WebView2 da empresa para desenhar a janela.",
     "no_endorsement": "Creditar uma base de dados ou uma instituição não significa que ela endosse este programa nem tenha vínculo com ele."
   },
   "guide": {
@@ -3727,6 +3729,7 @@
     "map_country_people_one": "{{n}} pessoa deste país na referência",
     "map_country_people_other": "{{n}} pessoas deste país na referência, todos os seus povos juntos",
     "map_dots": "Os pontos são regiões e povos dentro de um país (e países pequenos que o mapa não mostra); sua cor, a sua parcela.",
+    "map_sources": "Fontes: as fronteiras são as da Natural Earth, e cada pessoa da referência fica no país que a AADR ou o Estonian Biocentre lhe atribui, com os códigos de país da norma ISO 3166. Os povos e as comunidades agrupados à parte ficam em um país escolhido por sua história, como os judeus asquenazes na Polônia ou os assírios no Iraque. É uma forma de organizar os dados, não uma posição política.",
     "map_continent": {
       "eu": "Europa",
       "as": "Ásia",

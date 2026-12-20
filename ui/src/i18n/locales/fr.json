@@ -42,7 +42,8 @@
     "accept": "J’ai compris",
     "banner": "Ce n’est pas un diagnostic. Confirmez tout ce qui est pertinent par un test clinique et avec un professionnel avant d’agir.",
     "banner_origins": "Ce sont des ressemblances avec des populations de référence, pas votre origine exacte : les références comptent peu de personnes par lieu, et les peuples se sont mélangés et déplacés pendant des milliers d’années.",
-    "offline_short": "Votre fichier est lu sur cet ordinateur et n’est jamais envoyé ailleurs."
+    "offline_short": "Votre fichier est lu sur cet ordinateur et n’est jamais envoyé ailleurs.",
+    "ask_professional": "EN CAS DE DOUTE, CONSULTEZ UN PROFESSIONNEL QUALIFIÉ."
   },
   "home": {
     "forget_title": "Supprimer les résultats ?",
@@ -922,6 +923,7 @@
     "included_desc": "Tableaux, modèles et images intégrés au programme, avec leur source.",
     "libraries": "Le programme utilise aussi des bibliothèques libres (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo et d’autres), chacune sous sa propre licence. La liste complète, avec la licence de chaque élément, se trouve dans le fichier NOTICE.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA et LivingDNA sont des marques de leurs propriétaires. Elles ne sont nommées que pour identifier le format des fichiers que lit le programme.",
+    "trademarks_microsoft": "Microsoft, Windows et Microsoft Edge sont des marques du groupe Microsoft. Sous Windows, le programme utilise son composant WebView2 pour afficher la fenêtre.",
     "no_endorsement": "Mentionner une base de données ou une institution ne signifie pas qu’elle approuve ce programme ni qu’elle y est liée."
   },
   "guide": {
@@ -3727,6 +3729,7 @@
     "map_country_people_one": "{{n}} personne de ce pays dans la référence",
     "map_country_people_other": "{{n}} personnes de ce pays dans la référence, tous ses peuples réunis",
     "map_dots": "Les points sont des régions et des peuples au sein d’un pays (et de petits pays que la carte n’affiche pas) ; leur couleur, votre part.",
+    "map_sources": "Sources : les frontières sont celles de Natural Earth, et chaque personne de la référence est placée dans le pays que lui attribue l’AADR ou l’Estonian Biocentre, avec les codes de pays de la norme ISO 3166. Les peuples et communautés regroupés à part sont placés dans un pays choisi pour leur histoire, comme les Juifs ashkénazes en Pologne ou les Assyriens en Irak. C’est une façon d’ordonner les données, pas une prise de position politique.",
     "map_continent": {
       "eu": "Europe",
       "as": "Asia",

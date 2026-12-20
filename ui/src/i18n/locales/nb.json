@@ -42,7 +42,8 @@
     "accept": "Jeg forstår",
     "banner": "Ikke en diagnose. Bekreft alt som er relevant, med en klinisk test og en fagperson før du handler.",
     "banner_origins": "Dette er likheter med referansebefolkninger, ikke din nøyaktige opprinnelse: referansene har få personer fra hvert sted, og folk har blandet seg og flyttet på seg i tusenvis av år.",
-    "offline_short": "Filen din leses på denne datamaskinen og lastes aldri opp."
+    "offline_short": "Filen din leses på denne datamaskinen og lastes aldri opp.",
+    "ask_professional": "ER DU I TVIL, KONTAKT EN KVALIFISERT FAGPERSON."
   },
   "home": {
     "forget_title": "Slette resultatene?",
@@ -922,6 +923,7 @@
     "included_desc": "Tabeller, modeller og bilder som er bygd inn i programmet, med kilden deres.",
     "libraries": "Programmet bruker også åpen kildekode-biblioteker (Tauri, React, Radix UI, Tailwind CSS, Apache ECharts, d3-geo og andre), hvert under sin egen lisens. Den fullstendige listen, med lisensen for hver enkelt, står i filen NOTICE.",
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA og LivingDNA er varemerker som tilhører eierne sine. De nevnes bare for å identifisere formatet på filene programmet leser.",
+    "trademarks_microsoft": "Microsoft, Windows og Microsoft Edge er varemerker som tilhører Microsoft-konsernet. I Windows bruker programmet komponenten WebView2 derfra til å tegne vinduet.",
     "no_endorsement": "At en database eller en institusjon er nevnt, betyr ikke at den støtter dette programmet eller er knyttet til det."
   },
   "guide": {
@@ -3727,6 +3729,7 @@
     "map_country_people_one": "{{n}} person fra dette landet i referansen",
     "map_country_people_other": "{{n}} personer fra dette landet i referansen, alle folkene samlet",
     "map_dots": "Prikkene er regioner og folk innenfor et land (og små land kartet ikke viser); fargen er din andel.",
+    "map_sources": "Kilder: grensene er Natural Earths, og hver person i referansen plasseres i landet som AADR eller Estonian Biocentre oppgir, med landkodene fra standarden ISO 3166. Folk og samfunn som grupperes for seg, plasseres i et land valgt ut fra historien deres, for eksempel de askenasiske jødene i Polen og assyrerne i Irak. Dette er en måte å ordne dataene på, ikke et politisk standpunkt.",
     "map_continent": {
       "eu": "Europa",
       "as": "Asia",
