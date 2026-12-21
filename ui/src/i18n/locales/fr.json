@@ -37,7 +37,7 @@
     "not_diagnosis": "OfflineDNAAnalyzer n’est pas un dispositif médical et ses résultats ne constituent pas un diagnostic.",
     "confirm": "Les puces ADN grand public font des erreurs, surtout avec les variants rares. Tout ce qui pourrait compter pour votre santé doit être confirmé par un test clinique et discuté avec un médecin ou un conseiller en génétique avant d’agir.",
     "liability": "Le programme est fourni tel quel, sans aucune garantie. Ses auteurs déclinent toute responsabilité pour les décisions prises sur la base de ses résultats.",
-    "offline": "Votre fichier ADN ne quitte jamais cet ordinateur. La seule connexion à internet sert à télécharger les bases de données publiques que vous choisissez et à vérifier s’il existe des versions plus récentes.",
+    "offline": "Votre fichier ADN ne quitte jamais votre ordinateur. La seule connexion à internet sert à télécharger les bases de données publiques que vous choisissez et à vérifier s’il existe des versions plus récentes.",
     "emotional": "Certains résultats peuvent être troublants. Prenez votre temps et ne regardez que ce que vous voulez savoir.",
     "accept": "J’ai compris",
     "banner": "Ce n’est pas un diagnostic. Confirmez tout ce qui est pertinent par un test clinique et avec un professionnel avant d’agir.",

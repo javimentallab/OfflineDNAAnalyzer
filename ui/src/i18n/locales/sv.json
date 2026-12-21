@@ -37,7 +37,7 @@
     "not_diagnosis": "OfflineDNAAnalyzer är inte en medicinteknisk produkt och dess resultat är ingen diagnos.",
     "confirm": "DNA-chip för konsumenter gör fel, framför allt vid sällsynta varianter. Allt som kan vara viktigt för din hälsa måste bekräftas med ett kliniskt test och diskuteras med en läkare eller genetisk vägledare innan du agerar på det.",
     "liability": "Programmet tillhandahålls i befintligt skick, utan någon garanti. Dess upphovspersoner tar inget ansvar för beslut som fattas utifrån resultaten.",
-    "offline": "Din DNA-fil lämnar aldrig den här datorn. Den enda anslutningen till internet används för att ladda ner de offentliga databaser du väljer och för att kontrollera om det finns nyare versioner.",
+    "offline": "Din DNA-fil lämnar aldrig din dator. Den enda anslutningen till internet används för att ladda ner de offentliga databaser du väljer och för att kontrollera om det finns nyare versioner.",
     "emotional": "Vissa resultat kan vara upprörande. Ta den tid du behöver och titta bara på det du vill veta.",
     "accept": "Jag förstår",
     "banner": "Ingen diagnos. Bekräfta allt relevant med ett kliniskt test och en yrkesperson innan du agerar på det.",

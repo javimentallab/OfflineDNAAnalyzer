@@ -37,7 +37,7 @@
     "not_diagnosis": "OfflineDNAAnalyzer ei ole lääkinnällinen laite, eivätkä sen tulokset ole diagnoosi.",
     "confirm": "Kuluttajille tarkoitetut DNA-sirut tekevät virheitä, etenkin harvinaisten varianttien kohdalla. Kaikki, millä voi olla merkitystä terveydellesi, on varmistettava kliinisellä testillä ja käytävä läpi lääkärin tai perinnöllisyysneuvojan kanssa ennen kuin toimit sen perusteella.",
     "liability": "Ohjelma tarjotaan sellaisenaan ilman minkäänlaista takuuta. Sen tekijät eivät vastaa tulosten perusteella tehdyistä päätöksistä.",
-    "offline": "DNA-tiedostosi ei koskaan poistu tältä tietokoneelta. Internetiin otetaan yhteys vain valitsemiesi julkisten tietokantojen lataamiseksi ja uudempien versioiden tarkistamiseksi.",
+    "offline": "DNA-tiedostosi ei koskaan poistu tietokoneeltasi. Internetiin otetaan yhteys vain valitsemiesi julkisten tietokantojen lataamiseksi ja uudempien versioiden tarkistamiseksi.",
     "emotional": "Jotkin tulokset voivat järkyttää. Ota aikaa ja katso vain se, mitä haluat tietää.",
     "accept": "Ymmärrän",
     "banner": "Ei ole diagnoosi. Varmista kaikki merkityksellinen kliinisellä testillä ja ammattilaisen kanssa ennen kuin toimit sen perusteella.",

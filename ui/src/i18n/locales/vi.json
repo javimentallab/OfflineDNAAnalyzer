@@ -37,7 +37,7 @@
     "not_diagnosis": "OfflineDNAAnalyzer không phải là thiết bị y tế và kết quả của nó không phải là chẩn đoán.",
     "confirm": "Các chip ADN dành cho người tiêu dùng có sai sót, nhất là với các biến thể hiếm. Bất cứ điều gì có thể quan trọng đối với sức khỏe của bạn đều phải được xác nhận bằng một xét nghiệm lâm sàng và trao đổi với bác sĩ hoặc chuyên viên tư vấn di truyền trước khi bạn hành động.",
     "liability": "Chương trình được cung cấp nguyên trạng, không kèm bất kỳ bảo đảm nào. Các tác giả không chịu trách nhiệm về những quyết định được đưa ra dựa trên kết quả của nó.",
-    "offline": "Tệp ADN của bạn không bao giờ rời khỏi máy tính này. Kết nối internet duy nhất là để tải các cơ sở dữ liệu công khai bạn chọn và để kiểm tra xem có phiên bản mới hơn hay không.",
+    "offline": "Tệp ADN của bạn không bao giờ rời khỏi máy tính của bạn. Kết nối internet duy nhất là để tải các cơ sở dữ liệu công khai bạn chọn và để kiểm tra xem có phiên bản mới hơn hay không.",
     "emotional": "Một số kết quả có thể gây lo lắng. Hãy cứ từ từ và chỉ xem những gì bạn muốn biết.",
     "accept": "Tôi đã hiểu",
     "banner": "Không phải là chẩn đoán. Hãy xác nhận mọi điều liên quan bằng một xét nghiệm lâm sàng và hỏi chuyên gia trước khi hành động.",

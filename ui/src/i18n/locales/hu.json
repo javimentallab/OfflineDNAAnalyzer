@@ -37,7 +37,7 @@
     "not_diagnosis": "Az OfflineDNAAnalyzer nem orvostechnikai eszköz, az eredményei nem jelentenek diagnózist.",
     "confirm": "A fogyasztói DNS-chipek hibázhatnak, főleg a ritka változatoknál. Minden, ami az egészsége szempontjából számíthat, klinikai vizsgálattal megerősítendő, és orvossal vagy genetikai tanácsadóval meg kell beszélni, mielőtt bármit tenne.",
     "liability": "A program olyan állapotban érhető el, ahogy van, bármilyen garancia nélkül. A készítők nem vállalnak felelősséget az eredmények alapján hozott döntésekért.",
-    "offline": "A DNS-fájlja soha nem hagyja el ezt a számítógépet. Az internetre csak azért csatlakozik a program, hogy letöltse az Ön által választott nyilvános adatbázisokat, és megnézze, van-e újabb verzió.",
+    "offline": "A DNS-fájlja soha nem hagyja el a számítógépét. Az internetre csak azért csatlakozik a program, hogy letöltse az Ön által választott nyilvános adatbázisokat, és megnézze, van-e újabb verzió.",
     "emotional": "Egyes eredmények felkavaróak lehetnek. Ne siesse el, és csak azt nézze meg, amit tudni szeretne.",
     "accept": "Értem",
     "banner": "Nem diagnózis. Minden lényeges dolgot erősítsen meg klinikai vizsgálattal és szakemberrel, mielőtt bármit tenne.",

@@ -37,7 +37,7 @@
     "not_diagnosis": "OfflineDNAAnalyzer er ikke medicinsk udstyr, og resultaterne er ikke en diagnose.",
     "confirm": "DNA-chips til forbrugere laver fejl, især ved sjældne varianter. Alt, der kan have betydning for din sundhed, skal bekræftes med en klinisk test og drøftes med en læge eller en genetisk rådgiver, før du handler på det.",
     "liability": "Programmet leveres, som det er, uden nogen form for garanti. Dets ophavsmænd påtager sig intet ansvar for beslutninger, der træffes på grundlag af resultaterne.",
-    "offline": "Din DNA-fil forlader aldrig denne computer. Programmet går kun på internettet for at hente de offentlige databaser, du vælger, og for at tjekke, om der findes nyere versioner.",
+    "offline": "Din DNA-fil forlader aldrig din computer. Programmet går kun på internettet for at hente de offentlige databaser, du vælger, og for at tjekke, om der findes nyere versioner.",
     "emotional": "Nogle resultater kan være foruroligende. Tag den tid, du har brug for, og se kun på det, du har lyst til at vide.",
     "accept": "Jeg forstår",
     "banner": "Ikke en diagnose. Få alt relevant bekræftet med en klinisk test og en fagperson, før du handler på det.",

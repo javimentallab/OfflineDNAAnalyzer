@@ -37,7 +37,7 @@
     "not_diagnosis": "OfflineDNAAnalyzer er ikke medisinsk utstyr, og resultatene er ikke en diagnose.",
     "confirm": "DNA-brikker til forbrukere gjør feil, særlig med sjeldne varianter. Alt som kan ha betydning for helsen din, må bekreftes med en klinisk test og tas opp med en lege eller en genetisk veileder før du handler.",
     "liability": "Programmet leveres som det er, uten noen garanti. Utviklerne tar ikke ansvar for beslutninger som tas på grunnlag av resultatene.",
-    "offline": "DNA-filen din forlater aldri denne datamaskinen. Den eneste forbindelsen til internett er for å laste ned de offentlige databasene du velger og for å sjekke om det finnes nyere versjoner.",
+    "offline": "DNA-filen din forlater aldri datamaskinen din. Den eneste forbindelsen til internett er for å laste ned de offentlige databasene du velger og for å sjekke om det finnes nyere versjoner.",
     "emotional": "Noen resultater kan være opprørende. Ta deg tid, og se bare på det du vil vite.",
     "accept": "Jeg forstår",
     "banner": "Ikke en diagnose. Bekreft alt som er relevant, med en klinisk test og en fagperson før du handler.",

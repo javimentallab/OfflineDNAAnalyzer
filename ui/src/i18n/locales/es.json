@@ -37,7 +37,7 @@
     "not_diagnosis": "OfflineDNAAnalyzer no es un producto sanitario y sus resultados no son un diagnóstico.",
     "confirm": "Los chips de ADN de consumo se equivocan, sobre todo con las variantes raras. Todo lo que pueda importar para tu salud hay que confirmarlo con una prueba clínica y hablarlo con un médico o un asesor genético antes de hacer nada.",
     "liability": "El programa se ofrece tal cual, sin ninguna garantía. Sus autores no responden de las decisiones que se tomen a partir de sus resultados.",
-    "offline": "Tu fichero de ADN nunca sale de este ordenador. La única conexión a internet es para descargar las bases de datos públicas que elijas y comprobar si hay versiones nuevas.",
+    "offline": "Tu fichero de ADN nunca sale de tu ordenador. La única conexión a internet es para descargar las bases de datos públicas que elijas y comprobar si hay versiones nuevas.",
     "emotional": "Algunos resultados pueden afectarte. Tómate tu tiempo y mira solo lo que quieras saber.",
     "accept": "Entendido",
     "banner": "No es un diagnóstico. Confirma lo relevante con una prueba clínica y un profesional antes de hacer nada.",

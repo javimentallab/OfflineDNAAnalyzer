@@ -37,7 +37,7 @@
     "not_diagnosis": "OfflineDNAAnalyzer bir tıbbi cihaz değildir ve sonuçları bir tanı değildir.",
     "confirm": "Tüketici DNA çipleri, özellikle nadir varyantlarda hata yapar. Sağlığınız açısından önem taşıyabilecek her şey, harekete geçmeden önce klinik bir testle doğrulanmalı ve bir hekimle ya da genetik danışmanla konuşulmalıdır.",
     "liability": "Program olduğu gibi, hiçbir garanti verilmeden sunulur. Yazarları, sonuçlarına dayanılarak alınan kararlardan sorumlu tutulamaz.",
-    "offline": "DNA dosyanız bu bilgisayardan hiç çıkmaz. İnternete tek bağlantı, seçtiğiniz kamuya açık veri tabanlarını indirmek ve daha yeni sürümlerinin olup olmadığını denetlemektir.",
+    "offline": "DNA dosyanız bilgisayarınızdan hiç çıkmaz. İnternete tek bağlantı, seçtiğiniz kamuya açık veri tabanlarını indirmek ve daha yeni sürümlerinin olup olmadığını denetlemektir.",
     "emotional": "Bazı sonuçlar sizi üzebilir. Acele etmeyin ve yalnızca öğrenmek istediklerinize bakın.",
     "accept": "Anladım",
     "banner": "Tanı değildir. İlgili her şeyi, harekete geçmeden önce klinik bir testle ve bir uzmanla doğrulayın.",

@@ -37,7 +37,7 @@
     "not_diagnosis": "OfflineDNAAnalyzer is not a medical device and its results are not a diagnosis.",
     "confirm": "Consumer DNA chips make mistakes, above all with rare variants. Anything that could matter for your health must be confirmed with a clinical test and discussed with a doctor or genetic counsellor before you act on it.",
     "liability": "The program is provided as it is, without any warranty. Its authors accept no liability for decisions taken on the basis of its results.",
-    "offline": "Your DNA file never leaves this computer. The only connection to the internet is to download the public databases you choose and to check whether there are newer versions.",
+    "offline": "Your DNA file never leaves your computer. The only connection to the internet is to download the public databases you choose and to check whether there are newer versions.",
     "emotional": "Some results can be upsetting. Take your time, and look only at what you want to know.",
     "accept": "I understand",
     "banner": "Not a diagnosis. Confirm anything relevant with a clinical test and a professional before acting on it.",

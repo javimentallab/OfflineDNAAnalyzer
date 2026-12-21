@@ -37,7 +37,7 @@
     "not_diagnosis": "OfflineDNAAnalyzer není zdravotnický prostředek a jeho výsledky nejsou diagnóza.",
     "confirm": "Spotřebitelské DNA čipy dělají chyby, především u vzácných variant. Cokoli, co by mohlo mít význam pro vaše zdraví, je třeba potvrdit klinickým testem a probrat s lékařem nebo genetickým poradcem dříve, než podle toho začnete jednat.",
     "liability": "Program je poskytován tak, jak je, bez jakékoli záruky. Jeho autoři nenesou žádnou odpovědnost za rozhodnutí učiněná na základě jeho výsledků.",
-    "offline": "Váš soubor s DNA tento počítač nikdy neopustí. K internetu se program připojuje jen proto, aby stáhl veřejné databáze, které si vyberete, a aby zjistil, zda existují novější verze.",
+    "offline": "Váš soubor s DNA nikdy neopustí váš počítač. K internetu se program připojuje jen proto, aby stáhl veřejné databáze, které si vyberete, a aby zjistil, zda existují novější verze.",
     "emotional": "Některé výsledky mohou být znepokojivé. Nespěchejte a dívejte se jen na to, co chcete vědět.",
     "accept": "Rozumím",
     "banner": "Není to diagnóza. Cokoli důležitého potvrďte klinickým testem a odborníkem, než začnete jednat.",
