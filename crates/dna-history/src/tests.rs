@@ -183,12 +183,14 @@ fn equal_periods_for_the_whole_world() {
 fn whole_analysis_with_a_fake_aadr() {
     let dir = tempfile::tempdir().unwrap();
     let store = dna_db::Store::new(dir.path()).unwrap();
-    // Lactase AG read; blue eyes GG deduced by imputation; light skin on the other strand (TT = AA).
+    // Lactase AG read; light skin of SLC45A2 GG deduced by imputation; light skin of SLC24A5 on
+    // the other strand (TT = AA). (The HERC2 blue-eyes variant used here before was removed for
+    // patent EP2195448.)
     let g = Genome::from_variants(
         Format::TwentyThreeAndMe,
         Build::GRCh37,
         Sex::Unknown,
-        vec![v(4988235, 2, 136608646, "AG", false), v(12913832, 15, 28365618, "GG", true), v(1426654, 15, 48426484, "TT", false)],
+        vec![v(4988235, 2, 136608646, "AG", false), v(16891982, 5, 33951693, "GG", true), v(1426654, 15, 48426484, "TT", false)],
     );
     let r = analyse_with(&g, &store, "es", &fake());
     assert_eq!(r.format, crate::REPORT_FORMAT);
@@ -204,10 +206,11 @@ fn whole_analysis_with_a_fake_aadr() {
     assert!(a.found && a.region("iberia").unwrap().n == 5);
     assert_eq!(a.region("iberia").unwrap().reliability, Reliability::Poor);
     assert!(lct.today.is_none(), "no present-day base installed");
-    let eyes = r.variants.iter().find(|x| x.id == "herc2_eyes").unwrap();
-    assert!(eyes.imputed && eyes.copies == 2);
-    assert_eq!(eyes.study_reliability, Reliability::Fair);
-    let ea = eyes.aadr.as_ref().unwrap();
+    let deduced = r.variants.iter().find(|x| x.id == "slc45a2_skin").unwrap();
+    assert!(deduced.imputed && deduced.copies == 2);
+    // Fair evidence, one step lower for being deduced.
+    assert_eq!(deduced.study_reliability, Reliability::Poor);
+    let ea = deduced.aadr.as_ref().unwrap();
     assert!(!ea.found);
     // Not in the AADR, and deduced: every region says so.
     assert!(ea.regions.iter().all(|x| x.reliability == Reliability::Poor && x.reasons == ["not_in_aadr", "imputed"]));
@@ -227,6 +230,12 @@ fn whole_analysis_with_a_fake_aadr() {
     let json = serde_json::to_string(&r).unwrap();
     assert!(json.contains("\"trait\":"));
     assert!(json.contains("\"points\":[["));
+}
+
+#[test]
+fn no_herc2_eye_colour() {
+    // Removed for patent EP2195448 (iris colour from HERC2); it can come back after 20-Aug-2027.
+    assert!(crate::variants::table().iter().all(|v| v.id != "herc2_eyes" && v.snp.rsid != 12913832));
 }
 
 #[test]

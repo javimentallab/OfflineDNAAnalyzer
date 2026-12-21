@@ -231,7 +231,7 @@ pub fn key_values(r: &FileResult) -> BTreeMap<String, String> {
         m.insert("poligénico.puntuaciones".into(), p["scores"].as_array().map(|a| a.len()).unwrap_or(0).to_string());
     }
     if let Some(t) = sec(r, "traits") {
-        for k in ["eye", "hair", "skin"] {
+        for k in ["hair", "skin"] {
             m.insert(format!("rasgos.{k}"), first_str(&t[k], &["predicted", "category", "result"]));
         }
         let blood: Vec<String> = t["blood"]["results"].as_array().into_iter().flatten().map(|b| format!("{} {}", s(&b["id"]), if b["phenotype"].as_str().is_some_and(|x| !x.is_empty()) { s(&b["phenotype"]) } else { s(&b["result"]) })).collect();

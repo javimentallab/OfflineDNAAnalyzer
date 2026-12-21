@@ -1,19 +1,19 @@
-//! Eye, hair and skin colour with HIrisPlex-S (Erasmus MC, Rotterdam; Indiana University):
-//! four multinomial logistic regression models on 41 variants, the same that the web tool
+//! Hair and skin colour with HIrisPlex-S (Erasmus MC, Rotterdam; Indiana University):
+//! three multinomial logistic regression models on 41 variants, the same that the web tool
 //! hirisplex.erasmusmc.nl computes, with its parameters embedded (`data/hirisplex_s.tsv`).
 //!
-//! * Eye colour: 6 SNPs, blue / intermediate / brown (the IrisPlex SNPs, retrained on 9466
-//!   people). Walsh S et al., Forensic Sci Int Genet 2014; Chaitanya L et al. 2018.
+//! The eye colour model was removed on 21-dic-2026 because of patent EP2195448 ("Method to predict iris color"); it can come back from git history when the patent expires.
+//!
 //! * Hair colour: 22 variants, blond / brown / red / black; hair shade: 20 SNPs, light / dark
 //!   (1878 and 854 people). Walsh S et al. 2014.
 //! * Skin colour: 36 SNPs, very pale / pale / intermediate / dark / dark to black (1423
 //!   people from 31 populations). Walsh S et al., Hum Genet 2017; Chaitanya L et al. 2018.
 //!
-//! The numbers of people of the eye and hair models (9466, 1878 and 854) are those of the
-//! database of the web tool (hirisplex.erasmusmc.nl, "Number of Individuals in the
-//! Database"; the whole database trains the model used for new data); the papers give
-//! smaller ones (Walsh 2014: 9188 for the eye, 1601 for the hair). The 1423 of the skin model
-//! are Walsh 2017's: those with all 36 genotypes of the 2025 genotyped.
+//! The numbers of people of the hair models (1878 and 854) are those of the database of the
+//! web tool (hirisplex.erasmusmc.nl, "Number of Individuals in the Database"; the whole
+//! database trains the model used for new data); the paper gives a smaller one (Walsh 2014:
+//! 1601 for the hair). The 1423 of the skin model are Walsh 2017's: those with all 36
+//! genotypes of the 2025 genotyped.
 //!
 //! The parameters were reconstructed exactly from outputs of the web tool published with
 //! their inputs (Maróti Z et al., Sci Rep 2026, CC BY 4.0); see the data file. One value is
@@ -22,7 +22,7 @@
 //! prediction marked as poor, saying why.
 //!
 //! **Missing variants.** The web tool accepts `NA` and then gives a result "with an AUC loss";
-//! it needs at least rs12913832 for the eye and one MC1R variant for the hair. How it computes
+//! it needs at least one MC1R variant for the hair. How it computes
 //! with `NA` is not published (its training data are not public either), so it cannot be
 //! reproduced, and filling a gap with an average would make up a genotype. The choice here:
 //! * a model is computed only when the file has every one of its common variants, read or
@@ -42,13 +42,11 @@
 //!   provisional;
 //! * fair: everything else.
 //!
-//! AUC of each category: eye (IrisPlex, Walsh et al. 2011, Forensic Sci Int Genet 5:170-180,
-//! and Liu et al. 2009, Curr Biol 19:R192-R193): blue 0.94, intermediate 0.74, brown 0.95;
-//! hair (HIrisPlex, Walsh et al. 2014, Forensic Sci Int Genet 9:150-161): blond 0.80, brown
-//! 0.72, red 0.92, black 0.83 (both as cited in Navarro-López B et al., "Exploring eye, hair,
-//! and skin pigmentation in a Spanish population: insights from HIrisPlex-S predictions",
-//! Genes 2024;15:1330, PMC11507238; not checked in the original papers, paywalled, and their
-//! abstracts give no AUC by category); skin (average of 1000
+//! AUC of each category: hair (HIrisPlex, Walsh et al. 2014, Forensic Sci Int Genet
+//! 9:150-161): blond 0.80, brown 0.72, red 0.92, black 0.83 (as cited in Navarro-López B et
+//! al., "Exploring eye, hair, and skin pigmentation in a Spanish population: insights from
+//! HIrisPlex-S predictions", Genes 2024;15:1330, PMC11507238; not checked in the original
+//! paper, paywalled, and its abstract gives no AUC by category); skin (average of 1000
 //! cross-validations, Walsh et al. 2017): very pale 0.74, pale 0.72, intermediate 0.73,
 //! dark 0.87, dark to black 0.97.
 //!
@@ -165,7 +163,7 @@ pub fn site(rsid: u32) -> &'static Site {
 /// The variant whose coefficients in the hair colour model are provisional.
 pub const PROVISIONAL: u32 = 201326893;
 
-/// One of the four models, read from the embedded data file.
+/// One of the three models, read from the embedded data file.
 #[derive(Debug)]
 pub struct Model {
     pub id: &'static str,
@@ -181,7 +179,6 @@ pub struct Model {
 const DATA: &str = include_str!("../data/hirisplex_s.tsv");
 
 const CATEGORIES: &[(&str, &[(&str, f64)])] = &[
-    ("eye", &[("blue", 0.94), ("intermediate", 0.74), ("brown", 0.95)]),
     ("hair", &[("blond", 0.80), ("brown", 0.72), ("red", 0.92), ("black", 0.83)]),
     ("shade", &[("light", 0.0), ("dark", 0.0)]),
     ("skin", &[("very_pale", 0.74), ("pale", 0.72), ("intermediate", 0.73), ("dark", 0.87), ("dark_black", 0.97)]),
@@ -273,7 +270,7 @@ pub struct SnpUse {
 
 #[derive(Clone, Debug, Serialize)]
 pub struct Prediction {
-    /// `eye`, `hair` or `skin`.
+    /// `hair` or `skin`.
     pub model: &'static str,
     /// Every category with its probability, in display order.
     pub probabilities: Vec<(&'static str, f64)>,
@@ -307,7 +304,7 @@ pub struct Blocked {
 pub struct CoverageSnp {
     pub rsid: u32,
     pub gene: &'static str,
-    /// `eye`, `hair`, `shade`, `skin`.
+    /// `hair`, `shade`, `skin`.
     pub used_by: Vec<&'static str>,
     pub genotype: Option<String>,
     pub imputed: bool,
@@ -316,7 +313,6 @@ pub struct CoverageSnp {
 
 #[derive(Clone, Debug, Serialize)]
 pub struct Pigmentation {
-    pub eye: Option<Prediction>,
     pub hair: Option<Prediction>,
     pub skin: Option<Prediction>,
     pub blocked: Vec<Blocked>,
@@ -413,11 +409,6 @@ fn inputs(m: &Model, reads: &dyn Fn(u32) -> Option<Read>) -> std::result::Result
 fn best(p: &[(&'static str, f64)]) -> (usize, &'static str, f64) {
     let (i, (c, v)) = p.iter().enumerate().max_by(|a, b| a.1 .1.total_cmp(&b.1 .1)).unwrap();
     (i, *c, *v)
-}
-
-/// Reading of the eye colour: the most likely category.
-pub fn eye_conclusion(p: &[(&'static str, f64)]) -> &'static str {
-    best(p).1
 }
 
 /// Reading of hair colour with hair shade (the guide of Walsh et al. 2013/2014, as in the
@@ -543,7 +534,7 @@ fn reliability(probability: f64, auc: f64, snps: &[SnpUse], provisional: bool) -
     (r, reasons, deduced)
 }
 
-/// The four models from already-known copies of the counted alleles (the web tool's input),
+/// The three models from already-known copies of the counted alleles (the web tool's input),
 /// one per predictor of each model. For the tests.
 pub fn probabilities_from_copies(model_id: &str, copies: &dyn Fn(u32) -> f64) -> Vec<(&'static str, f64)> {
     let m = model(model_id);
@@ -556,7 +547,6 @@ fn prediction(model_id: &'static str, p: Vec<(&'static str, f64)>, snps: Vec<Snp
     let (i, predicted, probability) = best(&p);
     let auc = m.categories[i].1;
     let conclusion = match model_id {
-        "eye" => eye_conclusion(&p),
         "hair" => hair_conclusion(&p, shade.as_ref().map(|s| s[0].1).unwrap_or(0.5)),
         _ => skin_conclusion(&p),
     };
@@ -572,13 +562,6 @@ pub fn analyse(g: &Genome) -> Pigmentation {
     let get = |rs: u32| reads.iter().find(|r| r.0 == rs).and_then(|r| r.1.clone());
     let mut blocked = Vec::new();
     let run = |id: &str| inputs(model(id), &get).map(|(x, snps)| (model(id).probabilities(&x), snps));
-    let eye = match run("eye") {
-        Ok((p, snps)) => Some(prediction("eye", p, snps, None)),
-        Err(missing) => {
-            blocked.push(Blocked { model: "eye", missing });
-            None
-        }
-    };
     // Hair colour goes with its shade (the guide reads both): one card, which needs both.
     let hair = match (run("hair"), run("shade")) {
         (Ok((p, snps)), Ok((sp, _))) => Some(prediction("hair", p, snps, Some(sp))),
@@ -605,5 +588,5 @@ pub fn analyse(g: &Genome) -> Pigmentation {
             CoverageSnp { rsid: s.rsid, gene: s.gene, used_by, genotype: r.as_ref().map(|r| r.genotype.clone()), imputed: r.is_some_and(|r| r.imputed), rare: s.rare }
         })
         .collect();
-    Pigmentation { eye, hair, skin, blocked, coverage }
+    Pigmentation { hair, skin, blocked, coverage }
 }

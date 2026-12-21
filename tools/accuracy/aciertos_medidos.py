@@ -1,12 +1,12 @@
-"""Aciertos medidos de los ojos y del pelo, para las tarjetas de Rasgos.
+"""Aciertos medidos del pelo, para su tarjeta de Rasgos.
 
 Lee lo que escribe traits_compare.py (`accuracy/traits_pgp.jsonl`: una línea por persona del PGP y
 rasgo, con lo que dio el programa, su nivel y lo que dice la persona en su encuesta) y escribe
 `ui/src/assets/measured-accuracy.json`, con los aciertos por nivel de HIrisPlex-S:
 
-- ojos: aparte los que dicen tener los ojos azules o marrones (las dos clases que el modelo separa
-  bien) y los que los dicen verdes o avellana (la clase «intermedia», que el modelo casi no da);
 - pelo: todos juntos.
+- ojos: ya no. El modelo de color de ojos se quitó del programa el 21-dic-2026 por la patente
+  EP2195448; las personas con dato de ojos siguen contando en `people` (el grupo medido es el mismo).
 
 No es el nivel de la fuente: el nivel lo da la probabilidad del propio modelo; esto es lo que se
 midió con personas reales (ver docs/aciertos-salud.md, apartado 3). La tarjeta enseña las cifras
@@ -37,11 +37,6 @@ def main(bench, out):
 
     def groups(what, level):
         sel = [r for r in usable if r["what"] == what and (level == "all" or r["level"] == level)]
-        if what == "eye":
-            return [
-                {"key": "blue_brown", **count([r for r in sel if r["truth"] in ("blue", "brown")])},
-                {"key": "green_hazel", **count([r for r in sel if r["truth"] == "intermediate"])},
-            ]
         return [{"key": "all", **count(sel)}]
 
     data = {
@@ -56,7 +51,7 @@ def main(bench, out):
                 "counted": len({r["person"] for r in usable if r["what"] == what}),
                 "levels": {lv: groups(what, lv) for lv in LEVELS + ["all"]},
             }
-            for what in ("eye", "hair")
+            for what in ("hair",)
         },
     }
     Path(out).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")

@@ -1,4 +1,4 @@
-# HIrisPlex-S: parameters of the four models of the Erasmus MC web tool (hirisplex.erasmusmc.nl),
+# HIrisPlex-S: parameters of three models (hair colour, hair shade, skin colour) of the Erasmus MC web tool (hirisplex.erasmusmc.nl),
 # embedded in OfflineDNAAnalyzer (crate dna-traits). Multinomial logistic regression:
 #   z_k = const_k + sum_i(coef_k,i * x_i), z_reference = 0, P_k = exp(z_k) / sum_j exp(z_j)
 #   x_i = copies (0, 1, 2) of the allele named after the rsID, in the orientation of the web tool's input
@@ -18,21 +18,8 @@
 # source = web: value of the web tool. source = walsh2014: PROVISIONAL. rs201326893_A (MC1R Y152OCH) has no
 #   carrier in the published outputs, so its hair colour coefficients cannot be recovered; the value is the
 #   one of the HIrisPlex spreadsheet "enhanced version 1.0" published with Walsh 2014 (a slightly older fit).
+# The eye colour model was removed on 21-dic-2026 because of patent EP2195448 ("Method to predict iris color"); it can come back from git history when the patent expires.
 model	category	reference	predictor	value	source
-eye	intermediate	blue	const	-2.2691587391582102	web
-eye	intermediate	blue	rs16891982_C	0.59504729425167657	web
-eye	intermediate	blue	rs12203592_T	-0.007718190725325866	web
-eye	intermediate	blue	rs1800407_A	-0.35237926918289331	web
-eye	intermediate	blue	rs12913832_T	3.0829548514335614	web
-eye	intermediate	blue	rs12896399_T	-0.5095274699282617	web
-eye	intermediate	blue	rs1393350_T	-0.22529834223444262	web
-eye	brown	blue	const	-2.575575265186012	web
-eye	brown	blue	rs16891982_C	1.5292801166195233	web
-eye	brown	blue	rs12203592_T	-0.6534883929565023	web
-eye	brown	blue	rs1800407_A	-1.330922471730914	web
-eye	brown	blue	rs12913832_T	5.3858975571967802	web
-eye	brown	blue	rs12896399_T	-0.76362994246414162	web
-eye	brown	blue	rs1393350_T	-0.43403941739797142	web
 hair	brown	blond	const	-1.0198775334530765	web
 hair	brown	blond	rs312262906_A	12.074787937821736	web
 hair	brown	blond	rs11547464_A	-0.71231298990324599	web

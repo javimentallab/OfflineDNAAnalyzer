@@ -1138,13 +1138,13 @@
     },
     "measured_accuracy": {
       "title": "Gemeten nauwkeurigheid",
-      "body": "Het niveau van een resultaat (Betrouwbaar, Enige twijfel, Onbetrouwbaar) komt altijd van de bron: van de classificatie van de database of, bij een voorspellingsmodel, van de waarschijnlijkheid die het model zelf geeft. Het programma verzint het niet.\n\nGemeten nauwkeurigheid is iets anders: hoe vaak het programma het bij echte mensen, van wie de waarheid bekend is, bij het rechte eind had. Voor ogen en haar is dat gemeten met mensen van het Harvard Personal Genome Project die een 23andMe-chip hebben en hun kleur in een enquête opgeven. Het laat zien wat het niveau niet zegt: HIrisPlex-S geeft als Betrouwbaar, blauw of bruin, ogen die groen of hazelnootbruin zijn, en voor haar klopt het ongeveer even vaak op elk niveau.\n\nAls het niveau en de gemeten nauwkeurigheid niet overeenkomen, zegt de gemeten nauwkeurigheid hoe het model het deed bij mensen zoals die van de studie: weinig, en bijna allemaal van Europese herkomst.",
-      "example": "Het kader “Gemeten nauwkeurigheid” van de kaarten “Oogkleur” en “Haarkleur” bij Eigenschappen."
+      "body": "Het niveau van een resultaat (Betrouwbaar, Enige twijfel, Onbetrouwbaar) komt altijd van de bron: van de classificatie van de database of, bij een voorspellingsmodel, van de waarschijnlijkheid die het model zelf geeft. Het programma verzint het niet.\n\nGemeten nauwkeurigheid is iets anders: hoe vaak het programma het bij echte mensen, van wie de waarheid bekend is, bij het rechte eind had. Voor haar is dat gemeten met mensen van het Harvard Personal Genome Project die een 23andMe-chip hebben en hun kleur in een enquête opgeven. Het laat zien wat het niveau niet zegt: voor haar klopt het ongeveer even vaak op elk niveau.\n\nAls het niveau en de gemeten nauwkeurigheid niet overeenkomen, zegt de gemeten nauwkeurigheid hoe het model het deed bij mensen zoals die van de studie: weinig, en bijna allemaal van Europese herkomst.",
+      "example": "Het kader “Gemeten nauwkeurigheid” van de kaart “Haarkleur” bij Eigenschappen."
     },
     "trait_models": {
       "title": "Voorspellingsmodellen: kansen en AUC",
-      "body": "Voor eigenschappen zoals oogkleur passen onderzoekers een model aan op duizenden mensen van wie het DNA en de kleur bekend zijn. Voor elk genotype geeft het model een kans voor elke kleur (bijvoorbeeld 80% bruin, 15% tussenvorm en 5% blauw); de voorspelde kleur is de meest waarschijnlijke. Voor haar en huid geven de auteurs ook een leesgids die naar de tint of naar de tweede categorie kijkt: “bruin of donkerbruin”, “bleek, neigend naar donkerder”.\n\nDe nauwkeurigheid wordt gemeten met de AUC: 1 is altijd juist en 0,5 is niet beter dan een munt opgooien. HIrisPlex-S onderscheidt blauwe en bruine ogen zeer goed (0,94 en 0,95), rood haar (0,92) en donkere huid (0,87 en 0,97), en minder goed tussenliggende ogen en lichte huid (0,72 tot 0,74).\n\nIn het programma is het niveau van elke voorspelling de kans die het model zelf aan de voorspelde kleur geeft: Betrouwbaar vanaf 70%, Enige twijfel van 50 tot 70% en Onbetrouwbaar daaronder. De AUC en wat is afgeleid worden op de kaart genoemd maar veranderen het niveau niet. Wat met echte mensen is gemeten, staat apart, onder “Gemeten nauwkeurigheid”.",
-      "example": "De kaart “Oogkleur” in het tabblad “Ogen, haar en huid” bij Eigenschappen, met één balk per kleur."
+      "body": "Voor eigenschappen zoals haarkleur passen onderzoekers een model aan op duizenden mensen van wie het DNA en de kleur bekend zijn. Voor elk genotype geeft het model een kans voor elke kleur (bijvoorbeeld 70% bruin, 20% blond, 8% zwart en 2% rood); de voorspelde kleur is de meest waarschijnlijke. Voor haar en huid geven de auteurs ook een leesgids die naar de tint of naar de tweede categorie kijkt: “bruin of donkerbruin”, “bleek, neigend naar donkerder”.\n\nDe nauwkeurigheid wordt gemeten met de AUC: 1 is altijd juist en 0,5 is niet beter dan een munt opgooien. HIrisPlex-S onderscheidt rood haar (0,92) en donkere huid (0,87 en 0,97) zeer goed, en minder goed bruin haar en lichte huid (0,72 tot 0,74).\n\nIn het programma is het niveau van elke voorspelling de kans die het model zelf aan de voorspelde kleur geeft: Betrouwbaar vanaf 70%, Enige twijfel van 50 tot 70% en Onbetrouwbaar daaronder. De AUC en wat is afgeleid worden op de kaart genoemd maar veranderen het niveau niet. Wat met echte mensen is gemeten, staat apart, onder “Gemeten nauwkeurigheid”.",
+      "example": "De kaart “Haarkleur” in het tabblad “Haar en huid” bij Eigenschappen, met één balk per kleur."
     },
     "gwas": {
       "title": "Associatiestudies (GWAS) en p-waarden",
@@ -1356,7 +1356,7 @@
       "hpo_translation": "Officiële HPO-namen vertaald naar jouw taal.",
       "acmg": "84 genen waarbij het ACMG adviseert een bevestigde bevinding te melden.",
       "strchive": "Met ziekte samenhangende DNA-herhalingen, met hun normale bereik en ziektebereik.",
-      "hirisplex_s": "Forensisch systeem dat oog-, haar- en huidskleur voorspelt.",
+      "hirisplex_s": "Forensisch systeem dat haar- en huidskleur voorspelt.",
       "traits_table": "Tabel van het programma met eigenschappen die van één goed onderzochte variant afhangen.",
       "blood_groups": "Tabel van het programma met de bloedgroepen die uit een of twee posities worden gelezen.",
       "studies": "Tabel van het programma, opgebouwd uit wetenschappelijke artikelen over deze varianten.",
@@ -1530,7 +1530,7 @@
       "clinpgx": "Associaties tussen variant en geneesmiddel van ClinPGx (voorheen PharmGKB), met wat het over je genotype zegt.",
       "pgs": "Elke score van de PGS Catalog toegepast op je bestand: hoe hij is opgebouwd en waar je valt.",
       "polygenic_kg": "Dezelfde scores bij de 2.504 mensen van 1000 Genomes, ten opzichte van je afkomst.",
-      "hirisplex_s": "Kans op elke oog-, haar- en huidskleur, zoals forensische laboratoria die berekenen.",
+      "hirisplex_s": "Kans op elke haar- en huidskleur, zoals forensische laboratoria die berekenen.",
       "traits_table": "Eigenschappen die vooral van één goed onderzochte variant afhangen, met hun artikelen.",
       "gwas_catalog": "Andere eigenschappen waarvoor een gepubliceerde studie een associatie met een van je allelen vond.",
       "blood_groups": "Bloedgroepen die door een of twee posities worden bepaald, gecontroleerd aan de hand van de ISBT-tabellen.",
@@ -2793,15 +2793,15 @@
     "studies": "archaïsche varianten met een onderzocht effect, voor het programma gekozen uit wetenschappelijke artikelen, elk met zijn bronnen."
   },
   "traits": {
-    "subtitle": "Eigenschappen die van een paar genen afhangen: oog-, haar- en huidskleur, koffie, alcohol, bittere smaak, oorsmeer… en andere eigenschappen uit gepubliceerde studies. Elk resultaat zegt hoe ver het te vertrouwen is.",
+    "subtitle": "Eigenschappen die van een paar genen afhangen: haar- en huidskleur, koffie, alcohol, bittere smaak, oorsmeer… en andere eigenschappen uit gepubliceerde studies. Elk resultaat zegt hoe ver het te vertrouwen is.",
     "search": "Zoek een eigenschap, gen of rsID",
     "base": {
-      "hirisplex_s": "HIrisPlex-S-modellen voor oog-, haar- en huidskleur van Erasmus MC (in het programma opgenomen)",
+      "hirisplex_s": "HIrisPlex-S-modellen voor haar- en huidskleur van Erasmus MC (in het programma opgenomen)",
       "traits_table": "Tabel van eigenschappen door één gen (in het programma opgenomen)",
       "blood_groups": "Tabel van bloedgroepen (in het programma opgenomen)"
     },
     "role": {
-      "hirisplex_s": "oogkleur, haarkleur (met de tint) en huidskleur, met de kans op elke kleur (eigen tabblad).",
+      "hirisplex_s": "haarkleur (met de tint) en huidskleur, met de kans op elke kleur (eigen tabblad).",
       "traits_table": "eigenschappen die van één enkele variant afhangen, met hun artikelen (eigen tabblad).",
       "gwas_catalog": "andere eigenschappen uit gepubliceerde studies (eigen tabblad) en de varianten van vier persoonlijkheidseigenschappen (tabblad Geest en gedrag).",
       "thousand_genomes": "hoe vaak je varianten op elk continent voorkomen (eigen tabblad).",
@@ -2810,7 +2810,7 @@
       "imputation_panel": "leidt de posities af die je bestand niet leest (analyse met imputatie)."
     },
     "intro": {
-      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, en Indiana University) gebruikt 41 varianten om de kans op elke oogkleur (3), haarkleur (4, met een lichte of donkere tint) en huidskleur (5) te geven. Het is het systeem dat forensische laboratoria gebruiken. Het programma doet dezelfde berekeningen als de website, zonder je DNA ergens heen te sturen.",
+      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, en Indiana University) gebruikt 41 varianten om de kans op elke haarkleur (4, met een lichte of donkere tint) en huidskleur (5) te geven. Het is het systeem dat forensische laboratoria gebruiken. Het programma doet dezelfde berekeningen als de website, zonder je DNA ergens heen te sturen.",
       "traits_table": "Eigenschappen die vooral van één goed onderzochte variant afhangen, met de artikelen die dat aantonen.",
       "gwas_catalog": "Andere eigenschappen (uiterlijk, zintuigen, slaap, koffie, alcohol…) waarvoor een gepubliceerde studie een associatie vond met een allel dat je draagt.",
       "thousand_genomes": "De varianten van je resultaten in elk gen en hoe vaak ze op elk continent voorkomen (1000 Genomes).",
@@ -2840,16 +2840,6 @@
       "body": "Lichaam",
       "sleep": "Slaap",
       "hair": "Haar"
-    },
-    "eye": {
-      "title": "Oogkleur",
-      "conclusion": {
-        "blue": "Op basis van je DNA zijn blauwe ogen het meest waarschijnlijk.",
-        "intermediate": "Op basis van je DNA zijn tussenkleurige ogen (groen of hazelnootbruin) het meest waarschijnlijk.",
-        "brown": "Op basis van je DNA zijn bruine ogen het meest waarschijnlijk."
-      },
-      "guide": "Uitlezing: de meest waarschijnlijke kleur, zoals de auteurs adviseren.",
-      "model": "HIrisPlex-S-model voor oogkleur: 6 varianten, getraind op 9.466 mensen, voornamelijk Europeanen (de database van de HIrisPlex-S-webtool; het model is van Walsh S. et al., Forensic Sci Int Genet 2014, en Chaitanya L. et al., Forensic Sci Int Genet 2018). Nauwkeurigheid (AUC): blauw 0,94, tussenkleur 0,74, bruin 0,95 (Walsh S. et al., Forensic Sci Int Genet 2011). Het is minder nauwkeurig bij andere populaties."
     },
     "hair": {
       "title": "Haarkleur",
@@ -2887,11 +2877,6 @@
       "model": "HIrisPlex-S-model voor huidskleur: 36 varianten in 16 genen, getraind op 1.423 mensen uit 31 populaties van over de hele wereld (Walsh S. et al., Hum Genet 2017; Chaitanya L. et al., 2018). Nauwkeurigheid (gemiddelde AUC van 1.000 kruisvalidaties): zeer bleek 0,74, bleek 0,72, tussenkleur 0,73, donker 0,87, donker tot zwart 0,97 (Walsh S. et al., 2017). De zon verandert ook de huidskleur."
     },
     "cat": {
-      "eye": {
-        "blue": "Blauw",
-        "intermediate": "Tussenkleur",
-        "brown": "Bruin"
-      },
       "hair": {
         "blond": "Blond",
         "brown": "Bruin",
@@ -2920,8 +2905,6 @@
       "all_levels": "Op alle niveaus: {{parts}}.",
       "none": "niemand had dit niveau",
       "group": {
-        "eye_blue_brown": "met blauwe of bruine ogen, {{ok}} keer goed van de {{n}}",
-        "eye_green_hazel": "met groene of hazelnootbruine ogen, {{ok}} van de {{n}}",
         "hair_all": "{{ok}} keer goed van de {{n}}, ongeveer {{tenths}} op 10"
       },
       "source": "Gemeten op {{date}} met de chips ({{chips}}) van {{people}} mensen van het Harvard Personal Genome Project en de kleur die elk in zijn of haar enquête opgeeft; {{counted}} geven een kleur die kan worden vergeleken. Meer bij Basisbegrippen, “Gemeten nauwkeurigheid”."
@@ -2987,7 +2970,7 @@
     "coverage_title": "Wat je bestand kan vertellen",
     "coverage_intro": "Welke varianten van dit onderdeel je bestand leest. Als iets niet verschijnt, betekent dat niet dat je het niet hebt: je chip leest die positie misschien niet.",
     "cov": {
-      "pigment_title": "Oog-, haar- en huidskleur",
+      "pigment_title": "Haar- en huidskleur",
       "model_done": "{{model}}: berekend.",
       "model_blocked_one": "{{model}}: kan niet worden berekend, {{count}} variant van het model ontbreekt ({{list}}).",
       "model_blocked_other": "{{model}}: kan niet worden berekend, {{count}} varianten van het model ontbreken ({{list}}).",
@@ -3124,7 +3107,7 @@
       }
     },
     "tab_name": {
-      "hirisplex_s": "Ogen, haar en huid",
+      "hirisplex_s": "Haar en huid",
       "traits_table": "Eigenschappen door één gen",
       "gwas_catalog": "Andere eigenschappen",
       "blood_groups": "Bloedgroepen",

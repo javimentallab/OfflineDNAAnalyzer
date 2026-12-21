@@ -1138,13 +1138,13 @@
     },
     "measured_accuracy": {
       "title": "Exactitude mesurée",
-      "body": "Le niveau d’un résultat (Fiable, Un doute, Peu fiable) vient toujours de sa source : de la classification de la base de données ou, pour un modèle de prédiction, de la probabilité que le modèle donne lui-même. Le programme ne l’invente pas.\n\nL’exactitude mesurée est autre chose : la fréquence à laquelle le programme a eu raison avec de vraies personnes dont la vérité est connue. Pour les yeux et les cheveux, elle a été mesurée avec des personnes du Harvard Personal Genome Project qui ont une puce 23andMe et indiquent leur couleur dans un questionnaire. Elle montre ce que le niveau ne dit pas : HIrisPlex-S donne comme Fiable, bleus ou bruns, des yeux qui sont verts ou noisette, et pour les cheveux il a raison à peu près aussi souvent à n’importe quel niveau.\n\nQuand le niveau et l’exactitude mesurée ne coïncident pas, l’exactitude mesurée indique comment le modèle s’est comporté avec des personnes comme celles de l’étude : peu nombreuses, et presque toutes d’origine européenne.",
-      "example": "L’encadré « Exactitude mesurée » des fiches « Couleur des yeux » et « Couleur des cheveux » dans Caractères."
+      "body": "Le niveau d’un résultat (Fiable, Un doute, Peu fiable) vient toujours de sa source : de la classification de la base de données ou, pour un modèle de prédiction, de la probabilité que le modèle donne lui-même. Le programme ne l’invente pas.\n\nL’exactitude mesurée est autre chose : la fréquence à laquelle le programme a eu raison avec de vraies personnes dont la vérité est connue. Pour les cheveux, elle a été mesurée avec des personnes du Harvard Personal Genome Project qui ont une puce 23andMe et indiquent leur couleur dans un questionnaire. Elle montre ce que le niveau ne dit pas : pour les cheveux, il a raison à peu près aussi souvent à n’importe quel niveau.\n\nQuand le niveau et l’exactitude mesurée ne coïncident pas, l’exactitude mesurée indique comment le modèle s’est comporté avec des personnes comme celles de l’étude : peu nombreuses, et presque toutes d’origine européenne.",
+      "example": "L’encadré « Exactitude mesurée » de la fiche « Couleur des cheveux » dans Caractères."
     },
     "trait_models": {
       "title": "Modèles de prédiction : probabilités et AUC",
-      "body": "Pour des caractères comme la couleur des yeux, les chercheurs ajustent un modèle sur des milliers de personnes dont l’ADN et la couleur sont connus. Pour chaque génotype, le modèle donne une probabilité pour chaque couleur (par exemple 80 % brun, 15 % intermédiaire et 5 % bleu) ; la couleur prédite est la plus probable. Pour les cheveux et la peau, les auteurs donnent aussi un guide de lecture qui regarde la nuance ou la deuxième catégorie : « brun ou brun foncé », « clair, tirant sur le foncé ».\n\nL’exactitude se mesure avec l’AUC : 1 signifie toujours juste et 0,5 pas mieux que pile ou face. HIrisPlex-S distingue très bien les yeux bleus et bruns (0,94 et 0,95), les cheveux roux (0,92) et les peaux foncées (0,87 et 0,97), et moins bien les yeux intermédiaires et les peaux claires (0,72 à 0,74).\n\nDans le programme, le niveau de chaque prédiction est la probabilité que le modèle donne lui-même à la couleur prédite : Fiable à partir de 70 %, Un doute de 50 à 70 % et Peu fiable en dessous. L’AUC et ce qui a été déduit sont indiqués sur la fiche mais ne changent pas le niveau. Ce qui a été mesuré avec de vraies personnes figure à part, sous « Exactitude mesurée ».",
-      "example": "La fiche « Couleur des yeux » dans l’onglet « Yeux, cheveux et peau » de Caractères, avec une barre par couleur."
+      "body": "Pour des caractères comme la couleur des cheveux, les chercheurs ajustent un modèle sur des milliers de personnes dont l’ADN et la couleur sont connus. Pour chaque génotype, le modèle donne une probabilité pour chaque couleur (par exemple 70 % châtain, 20 % blond, 8 % noir et 2 % roux) ; la couleur prédite est la plus probable. Pour les cheveux et la peau, les auteurs donnent aussi un guide de lecture qui regarde la nuance ou la deuxième catégorie : « brun ou brun foncé », « clair, tirant sur le foncé ».\n\nL’exactitude se mesure avec l’AUC : 1 signifie toujours juste et 0,5 pas mieux que pile ou face. HIrisPlex-S distingue très bien les cheveux roux (0,92) et les peaux foncées (0,87 et 0,97), et moins bien les cheveux châtains et les peaux claires (0,72 à 0,74).\n\nDans le programme, le niveau de chaque prédiction est la probabilité que le modèle donne lui-même à la couleur prédite : Fiable à partir de 70 %, Un doute de 50 à 70 % et Peu fiable en dessous. L’AUC et ce qui a été déduit sont indiqués sur la fiche mais ne changent pas le niveau. Ce qui a été mesuré avec de vraies personnes figure à part, sous « Exactitude mesurée ».",
+      "example": "La fiche « Couleur des cheveux » dans l’onglet « Cheveux et peau » de Caractères, avec une barre par couleur."
     },
     "gwas": {
       "title": "Études d’association (GWAS) et valeurs p",
@@ -1356,7 +1356,7 @@
       "hpo_translation": "Noms officiels de l’HPO traduits dans votre langue.",
       "acmg": "84 gènes pour lesquels l’ACMG conseille de signaler un résultat confirmé.",
       "strchive": "Répétitions d’ADN liées à des maladies, avec leurs plages normales et pathologiques.",
-      "hirisplex_s": "Système médico-légal qui prédit la couleur des yeux, des cheveux et de la peau.",
+      "hirisplex_s": "Système médico-légal qui prédit la couleur des cheveux et de la peau.",
       "traits_table": "Tableau du programme des caractères qui dépendent d’un seul variant bien étudié.",
       "blood_groups": "Tableau du programme des groupes sanguins lus à partir d’une ou deux positions.",
       "studies": "Tableau du programme construit à partir d’articles scientifiques sur ces variants.",
@@ -1530,7 +1530,7 @@
       "clinpgx": "Associations variant-médicament de ClinPGx (anciennement PharmGKB), avec ce qu’elle dit de votre génotype.",
       "pgs": "Chaque score du PGS Catalog appliqué à votre fichier : comment il a été construit et où vous vous situez.",
       "polygenic_kg": "Les mêmes scores chez les 2 504 personnes de 1000 Genomes, par rapport à votre ascendance.",
-      "hirisplex_s": "Probabilité de chaque couleur des yeux, des cheveux et de la peau, telle que la calculent les laboratoires médico-légaux.",
+      "hirisplex_s": "Probabilité de chaque couleur des cheveux et de la peau, telle que la calculent les laboratoires médico-légaux.",
       "traits_table": "Caractères qui dépendent surtout d’un seul variant bien étudié, avec leurs articles.",
       "gwas_catalog": "Autres caractères pour lesquels une étude publiée a trouvé une association avec l’un de vos allèles.",
       "blood_groups": "Groupes sanguins déterminés par une ou deux positions, vérifiés avec les tableaux de l’ISBT.",
@@ -2793,15 +2793,15 @@
     "studies": "variants archaïques avec un effet étudié, choisis pour le programme à partir des articles scientifiques, chacun avec ses références."
   },
   "traits": {
-    "subtitle": "Caractères qui dépendent de quelques gènes : couleur des yeux, des cheveux et de la peau, café, alcool, goût amer, cérumen… et d’autres caractères issus d’études publiées. Chaque résultat indique dans quelle mesure on peut s’y fier.",
+    "subtitle": "Caractères qui dépendent de quelques gènes : couleur des cheveux et de la peau, café, alcool, goût amer, cérumen… et d’autres caractères issus d’études publiées. Chaque résultat indique dans quelle mesure on peut s’y fier.",
     "search": "Rechercher un caractère, un gène ou un rsID",
     "base": {
-      "hirisplex_s": "Modèles HIrisPlex-S de couleur des yeux, des cheveux et de la peau de l’Erasmus MC (inclus dans le programme)",
+      "hirisplex_s": "Modèles HIrisPlex-S de couleur des cheveux et de la peau de l’Erasmus MC (inclus dans le programme)",
       "traits_table": "Tableau des caractères monogéniques (inclus dans le programme)",
       "blood_groups": "Tableau des groupes sanguins (inclus dans le programme)"
     },
     "role": {
-      "hirisplex_s": "couleur des yeux, des cheveux (avec sa nuance) et de la peau, avec la probabilité de chaque couleur (onglet propre).",
+      "hirisplex_s": "couleur des cheveux (avec sa nuance) et de la peau, avec la probabilité de chaque couleur (onglet propre).",
       "traits_table": "caractères qui dépendent d’un seul variant, avec leurs articles (onglet propre).",
       "gwas_catalog": "d’autres caractères issus d’études publiées (onglet propre) et les variants de quatre traits de personnalité (onglet Esprit et comportement).",
       "thousand_genomes": "la fréquence de vos variants sur chaque continent (onglet propre).",
@@ -2810,7 +2810,7 @@
       "imputation_panel": "déduit les positions que votre fichier ne lit pas (analyse avec imputation)."
     },
     "intro": {
-      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, et Université d’Indiana) utilise 41 variants pour donner la probabilité de chaque couleur des yeux (3), des cheveux (4, avec une nuance claire ou foncée) et de la peau (5). C’est le système qu’utilisent les laboratoires médico-légaux. Le programme fait les mêmes calculs que son site web, sans envoyer votre ADN nulle part.",
+      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, et Université d’Indiana) utilise 41 variants pour donner la probabilité de chaque couleur des cheveux (4, avec une nuance claire ou foncée) et de la peau (5). C’est le système qu’utilisent les laboratoires médico-légaux. Le programme fait les mêmes calculs que son site web, sans envoyer votre ADN nulle part.",
       "traits_table": "Caractères qui dépendent surtout d’un seul variant bien étudié, avec les articles qui le démontrent.",
       "gwas_catalog": "Autres caractères (apparence, sens, sommeil, café, alcool…) pour lesquels une étude publiée a trouvé une association avec un allèle que vous portez.",
       "thousand_genomes": "Les variants de vos résultats dans chaque gène et leur fréquence sur chaque continent (1000 Genomes).",
@@ -2840,16 +2840,6 @@
       "body": "Corps",
       "sleep": "Sommeil",
       "hair": "Cheveux"
-    },
-    "eye": {
-      "title": "Couleur des yeux",
-      "conclusion": {
-        "blue": "D’après votre ADN, les yeux bleus sont les plus probables.",
-        "intermediate": "D’après votre ADN, les yeux intermédiaires (verts ou noisette) sont les plus probables.",
-        "brown": "D’après votre ADN, les yeux bruns sont les plus probables."
-      },
-      "guide": "Lecture : la couleur la plus probable, comme le conseillent les auteurs.",
-      "model": "Modèle HIrisPlex-S de couleur des yeux : 6 variants, entraîné sur 9 466 personnes, surtout européennes (la base de données de l’outil web HIrisPlex-S ; le modèle est de Walsh S. et al., Forensic Sci Int Genet 2014, et Chaitanya L. et al., Forensic Sci Int Genet 2018). Exactitude (AUC) : bleu 0,94, intermédiaire 0,74, brun 0,95 (Walsh S. et al., Forensic Sci Int Genet 2011). Il est moins exact dans d’autres populations."
     },
     "hair": {
       "title": "Couleur des cheveux",
@@ -2887,11 +2877,6 @@
       "model": "Modèle HIrisPlex-S de couleur de la peau : 36 variants dans 16 gènes, entraîné sur 1 423 personnes de 31 populations du monde entier (Walsh S. et al., Hum Genet 2017 ; Chaitanya L. et al., 2018). Exactitude (AUC moyenne de 1 000 validations croisées) : très pâle 0,74, pâle 0,72, intermédiaire 0,73, foncée 0,87, foncée à noire 0,97 (Walsh S. et al., 2017). Le soleil modifie aussi la couleur de la peau."
     },
     "cat": {
-      "eye": {
-        "blue": "Bleu",
-        "intermediate": "Intermédiaire",
-        "brown": "Brun"
-      },
       "hair": {
         "blond": "Blond",
         "brown": "Châtain",
@@ -2920,8 +2905,6 @@
       "all_levels": "À tous les niveaux : {{parts}}.",
       "none": "personne n’avait ce niveau",
       "group": {
-        "eye_blue_brown": "avec des yeux bleus ou bruns, juste {{ok}} fois sur {{n}}",
-        "eye_green_hazel": "avec des yeux verts ou noisette, {{ok}} sur {{n}}",
         "hair_all": "juste {{ok}} fois sur {{n}}, environ {{tenths}} sur 10"
       },
       "source": "Mesuré le {{date}} avec les puces ({{chips}}) de {{people}} personnes du Harvard Personal Genome Project et la couleur que chacune indique dans son questionnaire ; {{counted}} donnent une couleur comparable. Plus dans Notions de base, « Exactitude mesurée »."
@@ -2987,7 +2970,7 @@
     "coverage_title": "Ce que votre fichier peut révéler",
     "coverage_intro": "Quels variants de cette section lit votre fichier. Ne pas voir apparaître quelque chose ne signifie pas que vous ne l’avez pas : votre puce ne lit peut-être pas cette position.",
     "cov": {
-      "pigment_title": "Couleur des yeux, des cheveux et de la peau",
+      "pigment_title": "Couleur des cheveux et de la peau",
       "model_done": "{{model}} : calculé.",
       "model_blocked_one": "{{model}} : calcul impossible, {{count}} variant du modèle manque ({{list}}).",
       "model_blocked_other": "{{model}} : calcul impossible, {{count}} variants du modèle manquent ({{list}}).",
@@ -3124,7 +3107,7 @@
       }
     },
     "tab_name": {
-      "hirisplex_s": "Yeux, cheveux et peau",
+      "hirisplex_s": "Cheveux et peau",
       "traits_table": "Caractères monogéniques",
       "gwas_catalog": "Autres caractères",
       "blood_groups": "Groupes sanguins",

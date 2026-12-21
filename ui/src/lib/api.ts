@@ -1642,9 +1642,10 @@ export interface TraitSnpUse {
   rare_assumed: boolean;
 }
 
-/// One HIrisPlex-S prediction (eye, hair with its shade, skin).
+/// One HIrisPlex-S prediction (hair with its shade, skin). The eye colour model was removed for
+/// patent EP2195448; reports saved before 21-dic-2026 may still carry it, and it is not shown.
 export interface PigmentPrediction {
-  model: "eye" | "hair" | "skin";
+  model: "hair" | "skin";
   probabilities: [string, number][];
   predicted: string;
   probability: number;
@@ -1731,11 +1732,10 @@ export interface TraitsReport extends Localized {
   build: Build;
   sex: Sex;
   imputed_positions: number;
-  eye: PigmentPrediction | null;
   hair: PigmentPrediction | null;
   skin: PigmentPrediction | null;
   /// HIrisPlex-S models not computed, with the common variants the file lacks.
-  blocked: { model: "eye" | "hair" | "skin"; missing: number[] }[];
+  blocked: { model: "hair" | "skin"; missing: number[] }[];
   hirisplex: { rsid: number; gene: string; used_by: string[]; genotype: string | null; imputed: boolean; rare: boolean }[];
   traits: TraitResult[];
   traits_missing: string[];

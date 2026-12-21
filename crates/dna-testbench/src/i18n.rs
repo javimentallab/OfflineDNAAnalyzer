@@ -130,7 +130,7 @@ impl Checker {
                 }
                 self.need_all(&keys, &format!("sangre {id} = {r}"), &mut out);
             }
-            for m in ["eye", "hair", "skin"] {
+            for m in ["hair", "skin"] {
                 let p = &report[m];
                 if let (Some(c), Some(pr)) = (p["conclusion"].as_str(), p["predicted"].as_str()) {
                     self.need_all(&[format!("traits.{m}.conclusion.{c}"), format!("traits.cat.{m}.{pr}")], &format!("{m} = {pr}/{c}"), &mut out);

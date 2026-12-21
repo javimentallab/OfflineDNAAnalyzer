@@ -23,6 +23,7 @@ import {
 } from "@/lib/api";
 import { familyApi, type FamilyFile, type FamilyReport } from "@/lib/familyApi";
 import { needsRelocalize, relocalize, type RelocalizedSection } from "@/lib/relocalize";
+import { historyWithoutEyeColour, traitsWithoutEyeColour } from "@/lib/eyeColour";
 import { useVaultTick } from "@/lib/vault";
 
 export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "credits" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
@@ -424,12 +425,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           setDrugs(old(saved.drugs));
           setPolygenic(old(saved.polygenic));
           setArchaic(old(saved.archaic));
-          setTraits(old(saved.traits));
+          // Without the eye colour of analyses saved before it was removed (lib/eyeColour.ts).
+          setTraits(traitsWithoutEyeColour(old(saved.traits)));
           setHaplogroups(old(saved.haplogroups));
           setAncient(saved.ancient ?? null);
           setAncestry(saved.ancestry ?? null);
           setAncestryMode(saved.ancestryMode ?? "normal");
-          setHistory(old(saved.history));
+          setHistory(historyWithoutEyeColour(old(saved.history)));
           setRegionChoice(saved.region ?? null);
           setHealthMode(saved.healthMode ?? "normal");
           setExtras(old(saved.extras));

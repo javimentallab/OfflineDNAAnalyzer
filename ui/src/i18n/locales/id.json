@@ -1134,13 +1134,13 @@
     },
     "measured_accuracy": {
       "title": "Akurasi terukur",
-      "body": "Tingkat sebuah hasil (Andal, Sedikit ragu, Tidak andal) selalu berasal dari sumbernya: dari klasifikasi basis data atau, untuk model prediksi, dari probabilitas yang diberikan model itu sendiri. Program tidak mengarangnya.\n\nAkurasi terukur adalah hal lain: seberapa sering program benar pada orang sungguhan yang kebenarannya diketahui. Untuk mata dan rambut, akurasi diukur dengan orang-orang Harvard Personal Genome Project yang memiliki chip 23andMe dan menyebutkan warna mereka dalam survei. Akurasi ini menunjukkan apa yang tidak dikatakan tingkat: HIrisPlex-S memberikan sebagai Andal, biru atau cokelat, untuk mata yang hijau atau hazel, dan untuk rambut ia benar sama seringnya pada tingkat mana pun.\n\nBila tingkat dan akurasi terukur tidak sejalan, akurasi terukur menyatakan bagaimana model bekerja pada orang-orang seperti yang ada dalam studi: sedikit, dan hampir semuanya berasal dari Eropa.",
-      "example": "Kotak “Akurasi terukur” pada kartu “Warna mata” dan “Warna rambut” di Sifat."
+      "body": "Tingkat sebuah hasil (Andal, Sedikit ragu, Tidak andal) selalu berasal dari sumbernya: dari klasifikasi basis data atau, untuk model prediksi, dari probabilitas yang diberikan model itu sendiri. Program tidak mengarangnya.\n\nAkurasi terukur adalah hal lain: seberapa sering program benar pada orang sungguhan yang kebenarannya diketahui. Untuk rambut, akurasi diukur dengan orang-orang Harvard Personal Genome Project yang memiliki chip 23andMe dan menyebutkan warna mereka dalam survei. Akurasi ini menunjukkan apa yang tidak dikatakan tingkat: untuk rambut, program benar sama seringnya pada tingkat mana pun.\n\nBila tingkat dan akurasi terukur tidak sejalan, akurasi terukur menyatakan bagaimana model bekerja pada orang-orang seperti yang ada dalam studi: sedikit, dan hampir semuanya berasal dari Eropa.",
+      "example": "Kotak “Akurasi terukur” pada kartu “Warna rambut” di Sifat."
     },
     "trait_models": {
       "title": "Model prediksi: probabilitas dan AUC",
-      "body": "Untuk sifat seperti warna mata, peneliti menyesuaikan model pada ribuan orang yang DNA dan warnanya diketahui. Untuk setiap genotipe, model memberikan probabilitas untuk setiap warna (misalnya 80% cokelat, 15% antara, dan 5% biru); warna yang diprediksi adalah yang paling mungkin. Untuk rambut dan kulit, para penulis juga memberikan panduan pembacaan yang melihat gradasi atau kategori kedua: “cokelat atau cokelat tua”, “pucat, condong lebih gelap”.\n\nAkurasi diukur dengan AUC: 1 selalu benar dan 0,5 tidak lebih baik daripada melempar koin. HIrisPlex-S membedakan mata biru dan cokelat dengan sangat baik (0,94 dan 0,95), rambut merah (0,92) dan kulit gelap (0,87 dan 0,97), dan kurang baik mata antara dan kulit terang (0,72 hingga 0,74).\n\nDalam program, tingkat setiap prediksi adalah probabilitas yang diberikan model itu sendiri pada warna yang diprediksi: Andal mulai 70%, Sedikit ragu dari 50 hingga 70%, dan Tidak andal di bawahnya. AUC dan apa yang disimpulkan dinyatakan pada kartu tetapi tidak mengubah tingkat. Apa yang diukur dengan orang sungguhan ditampilkan terpisah, di bawah “Akurasi terukur”.",
-      "example": "Kartu “Warna mata” pada tab “Mata, rambut, dan kulit” di Sifat, dengan satu batang per warna."
+      "body": "Untuk sifat seperti warna rambut, peneliti menyesuaikan model pada ribuan orang yang DNA dan warnanya diketahui. Untuk setiap genotipe, model memberikan probabilitas untuk setiap warna (misalnya 70% cokelat, 20% pirang, 8% hitam, dan 2% merah); warna yang diprediksi adalah yang paling mungkin. Untuk rambut dan kulit, para penulis juga memberikan panduan pembacaan yang melihat gradasi atau kategori kedua: “cokelat atau cokelat tua”, “pucat, condong lebih gelap”.\n\nAkurasi diukur dengan AUC: 1 selalu benar dan 0,5 tidak lebih baik daripada melempar koin. HIrisPlex-S membedakan rambut merah (0,92) dan kulit gelap (0,87 dan 0,97) dengan sangat baik, dan kurang baik rambut cokelat dan kulit terang (0,72 hingga 0,74).\n\nDalam program, tingkat setiap prediksi adalah probabilitas yang diberikan model itu sendiri pada warna yang diprediksi: Andal mulai 70%, Sedikit ragu dari 50 hingga 70%, dan Tidak andal di bawahnya. AUC dan apa yang disimpulkan dinyatakan pada kartu tetapi tidak mengubah tingkat. Apa yang diukur dengan orang sungguhan ditampilkan terpisah, di bawah “Akurasi terukur”.",
+      "example": "Kartu “Warna rambut” pada tab “Rambut dan kulit” di Sifat, dengan satu batang per warna."
     },
     "gwas": {
       "title": "Studi asosiasi (GWAS) dan nilai p",
@@ -1352,7 +1352,7 @@
       "hpo_translation": "Nama resmi HPO yang diterjemahkan ke bahasa Anda.",
       "acmg": "84 gen yang temuan terkonfirmasinya dianjurkan ACMG untuk dilaporkan.",
       "strchive": "Pengulangan DNA yang terkait penyakit, beserta rentang normal dan rentang penyakitnya.",
-      "hirisplex_s": "Sistem forensik yang memprediksi warna mata, rambut, dan kulit.",
+      "hirisplex_s": "Sistem forensik yang memprediksi warna rambut dan kulit.",
       "traits_table": "Tabel program berisi sifat yang bergantung pada satu varian yang telah dipelajari dengan baik.",
       "blood_groups": "Tabel program berisi golongan darah yang dibaca dari satu atau dua posisi.",
       "studies": "Tabel program yang disusun dari makalah ilmiah tentang varian-varian ini.",
@@ -1526,7 +1526,7 @@
       "clinpgx": "Asosiasi varian–obat ClinPGx (dahulu PharmGKB), beserta apa yang dikatakannya tentang genotipe Anda.",
       "pgs": "Setiap skor PGS Catalog yang diterapkan pada berkas Anda: cara pembuatannya dan posisi Anda.",
       "polygenic_kg": "Skor yang sama pada 2.504 orang 1000 Genomes, terhadap leluhur Anda.",
-      "hirisplex_s": "Probabilitas setiap warna mata, rambut, dan kulit, seperti dihitung oleh laboratorium forensik.",
+      "hirisplex_s": "Probabilitas setiap warna rambut dan kulit, seperti dihitung oleh laboratorium forensik.",
       "traits_table": "Sifat yang sebagian besar bergantung pada satu varian yang telah dipelajari dengan baik, beserta makalahnya.",
       "gwas_catalog": "Sifat lain yang studi terbitannya menemukan asosiasi dengan salah satu alel Anda.",
       "blood_groups": "Golongan darah yang ditentukan oleh satu atau dua posisi, diperiksa terhadap tabel ISBT.",
@@ -2775,15 +2775,15 @@
     "studies": "varian arkaik dengan pengaruh yang dipelajari, dipilih untuk program dari artikel ilmiah, masing-masing dengan referensinya."
   },
   "traits": {
-    "subtitle": "Sifat yang bergantung pada beberapa gen: warna mata, rambut, dan kulit, kopi, alkohol, rasa pahit, kotoran telinga… dan sifat lain dari studi yang diterbitkan. Setiap hasil menyatakan seberapa jauh dapat dipercaya.",
+    "subtitle": "Sifat yang bergantung pada beberapa gen: warna rambut dan kulit, kopi, alkohol, rasa pahit, kotoran telinga… dan sifat lain dari studi yang diterbitkan. Setiap hasil menyatakan seberapa jauh dapat dipercaya.",
     "search": "Cari sifat, gen, atau rsID",
     "base": {
-      "hirisplex_s": "Model warna mata, rambut, dan kulit HIrisPlex-S dari Erasmus MC (disertakan dalam program)",
+      "hirisplex_s": "Model warna rambut dan kulit HIrisPlex-S dari Erasmus MC (disertakan dalam program)",
       "traits_table": "Tabel sifat satu gen (disertakan dalam program)",
       "blood_groups": "Tabel golongan darah (disertakan dalam program)"
     },
     "role": {
-      "hirisplex_s": "warna mata, warna rambut (dengan gradasinya), dan warna kulit, dengan probabilitas setiap warna (tab tersendiri).",
+      "hirisplex_s": "warna rambut (dengan gradasinya) dan warna kulit, dengan probabilitas setiap warna (tab tersendiri).",
       "traits_table": "sifat yang bergantung pada satu varian, beserta artikelnya (tab tersendiri).",
       "gwas_catalog": "sifat lain dari studi yang diterbitkan (tab tersendiri) dan varian empat sifat kepribadian (tab Pikiran dan perilaku).",
       "thousand_genomes": "seberapa umum varian Anda di setiap benua (tab tersendiri).",
@@ -2792,7 +2792,7 @@
       "imputation_panel": "menyimpulkan posisi yang tidak dibaca berkas Anda (analisis dengan imputasi)."
     },
     "intro": {
-      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, dan Universitas Indiana) memakai 41 varian untuk memberikan probabilitas setiap warna mata (3), warna rambut (4, dengan gradasi terang atau gelap), dan warna kulit (5). Ini adalah sistem yang dipakai laboratorium forensik. Program melakukan perhitungan yang sama seperti situs webnya, tanpa mengirim DNA Anda ke mana pun.",
+      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, dan Universitas Indiana) memakai 41 varian untuk memberikan probabilitas setiap warna rambut (4, dengan gradasi terang atau gelap) dan warna kulit (5). Ini adalah sistem yang dipakai laboratorium forensik. Program melakukan perhitungan yang sama seperti situs webnya, tanpa mengirim DNA Anda ke mana pun.",
       "traits_table": "Sifat yang sebagian besar bergantung pada satu varian yang telah dipelajari dengan baik, beserta artikel yang menunjukkannya.",
       "gwas_catalog": "Sifat lain (penampilan, indra, tidur, kopi, alkohol…) yang studi terbitannya menemukan asosiasi dengan alel yang Anda bawa.",
       "thousand_genomes": "Varian pada hasil Anda di setiap gen dan seberapa umum varian itu di setiap benua (1000 Genomes).",
@@ -2822,16 +2822,6 @@
       "body": "Tubuh",
       "sleep": "Tidur",
       "hair": "Rambut"
-    },
-    "eye": {
-      "title": "Warna mata",
-      "conclusion": {
-        "blue": "Dari DNA Anda, mata biru adalah yang paling mungkin.",
-        "intermediate": "Dari DNA Anda, mata antara (hijau atau hazel) adalah yang paling mungkin.",
-        "brown": "Dari DNA Anda, mata cokelat adalah yang paling mungkin."
-      },
-      "guide": "Bacaan: warna yang paling mungkin, sesuai saran para penulis.",
-      "model": "Model warna mata HIrisPlex-S: 6 varian, dilatih pada 9.466 orang, sebagian besar orang Eropa (basis data alat web HIrisPlex-S; modelnya dari Walsh S. dkk., Forensic Sci Int Genet 2014, dan Chaitanya L. dkk., Forensic Sci Int Genet 2018). Akurasi (AUC): biru 0,94, antara 0,74, cokelat 0,95 (Walsh S. dkk., Forensic Sci Int Genet 2011). Kurang akurat pada populasi lain."
     },
     "hair": {
       "title": "Warna rambut",
@@ -2869,11 +2859,6 @@
       "model": "Model warna kulit HIrisPlex-S: 36 varian pada 16 gen, dilatih pada 1.423 orang dari 31 populasi di seluruh dunia (Walsh S. dkk., Hum Genet 2017; Chaitanya L. dkk., 2018). Akurasi (rata-rata AUC dari 1000 validasi silang): sangat pucat 0,74, pucat 0,72, sedang 0,73, gelap 0,87, gelap hingga hitam 0,97 (Walsh S. dkk., 2017). Matahari juga mengubah warna kulit."
     },
     "cat": {
-      "eye": {
-        "blue": "Biru",
-        "intermediate": "Antara",
-        "brown": "Cokelat"
-      },
       "hair": {
         "blond": "Pirang",
         "brown": "Cokelat",
@@ -2902,8 +2887,6 @@
       "all_levels": "Pada semua tingkat: {{parts}}.",
       "none": "tidak ada yang memiliki tingkat ini",
       "group": {
-        "eye_blue_brown": "dengan mata biru atau cokelat, benar {{ok}} kali dari {{n}}",
-        "eye_green_hazel": "dengan mata hijau atau hazel, {{ok}} dari {{n}}",
         "hair_all": "benar {{ok}} kali dari {{n}}, sekitar {{tenths}} dari 10"
       },
       "source": "Diukur pada {{date}} dengan chip ({{chips}}) dari {{people}} orang Harvard Personal Genome Project dan warna yang disebutkan masing-masing dalam surveinya; {{counted}} menyebutkan warna yang dapat dibandingkan. Selengkapnya di Pengetahuan dasar, “Akurasi terukur”."
@@ -2965,7 +2948,7 @@
     "coverage_title": "Apa yang dapat dikatakan berkas Anda",
     "coverage_intro": "Varian bagian ini yang mana yang dibaca berkas Anda. Sesuatu yang tidak muncul tidak berarti Anda tidak memilikinya: chip Anda mungkin tidak membaca posisi itu.",
     "cov": {
-      "pigment_title": "Warna mata, rambut, dan kulit",
+      "pigment_title": "Warna rambut dan kulit",
       "model_done": "{{model}}: dihitung.",
       "model_blocked_other": "{{model}}: tidak dapat dihitung, {{count}} varian model hilang ({{list}}).",
       "hirisplex": "Dari {{total}} varian HIrisPlex-S, berkas Anda membaca {{read}}. Dicoret, yang hilang:",
@@ -3101,7 +3084,7 @@
       }
     },
     "tab_name": {
-      "hirisplex_s": "Mata, rambut, dan kulit",
+      "hirisplex_s": "Rambut dan kulit",
       "traits_table": "Sifat satu gen",
       "gwas_catalog": "Sifat lain",
       "blood_groups": "Golongan darah",

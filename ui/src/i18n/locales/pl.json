@@ -1146,13 +1146,13 @@
     },
     "measured_accuracy": {
       "title": "Zmierzona dokładność",
-      "body": "Poziom wyniku (Wiarygodny, Pewne wątpliwości, Niewiarygodny) zawsze pochodzi z jego źródła: z klasyfikacji bazy danych lub, dla modelu predykcyjnego, z prawdopodobieństwa, które podaje sam model. Program go nie wymyśla.\n\nZmierzona dokładność to coś innego: jak często program trafiał u prawdziwych osób, których prawda jest znana. Dla oczu i włosów zmierzono ją u osób z Personal Genome Project z Harvardu, które mają chip 23andMe i podają swój kolor w ankiecie. Pokazuje to, czego poziom nie mówi: HIrisPlex-S podaje jako Wiarygodne niebieskie lub brązowe oczy, które są zielone lub piwne, a dla włosów trafia mniej więcej równie często na każdym poziomie.\n\nGdy poziom i zmierzona dokładność się nie zgadzają, zmierzona dokładność mówi, jak model poradził sobie z osobami takimi jak te z badania: nielicznymi i prawie wszystkimi pochodzenia europejskiego.",
-      "example": "Ramka „Zmierzona dokładność” na kartach „Kolor oczu” i „Kolor włosów” w Cechach."
+      "body": "Poziom wyniku (Wiarygodny, Pewne wątpliwości, Niewiarygodny) zawsze pochodzi z jego źródła: z klasyfikacji bazy danych lub, dla modelu predykcyjnego, z prawdopodobieństwa, które podaje sam model. Program go nie wymyśla.\n\nZmierzona dokładność to coś innego: jak często program trafiał u prawdziwych osób, których prawda jest znana. Dla włosów zmierzono ją u osób z Personal Genome Project z Harvardu, które mają chip 23andMe i podają swój kolor w ankiecie. Pokazuje to, czego poziom nie mówi: dla włosów program trafia mniej więcej równie często na każdym poziomie.\n\nGdy poziom i zmierzona dokładność się nie zgadzają, zmierzona dokładność mówi, jak model poradził sobie z osobami takimi jak te z badania: nielicznymi i prawie wszystkimi pochodzenia europejskiego.",
+      "example": "Ramka „Zmierzona dokładność” na karcie „Kolor włosów” w Cechach."
     },
     "trait_models": {
       "title": "Modele predykcyjne: prawdopodobieństwa i AUC",
-      "body": "Dla cech takich jak kolor oczu badacze dopasowują model do tysięcy osób, których DNA i kolor są znane. Dla każdego genotypu model podaje prawdopodobieństwo każdego koloru (na przykład 80 % brązowe, 15 % pośrednie i 5 % niebieskie); przewidywany kolor to ten najbardziej prawdopodobny. Dla włosów i skóry autorzy podają też przewodnik interpretacji, który patrzy na odcień lub na drugą kategorię: „brązowe lub ciemnobrązowe”, „jasna, skłaniająca się ku ciemniejszej”.\n\nDokładność mierzy się za pomocą AUC: 1 oznacza zawsze trafnie, a 0,5 – nie lepiej niż rzut monetą. HIrisPlex-S bardzo dobrze odróżnia niebieskie i brązowe oczy (0,94 i 0,95), rude włosy (0,92) i ciemne karnacje (0,87 i 0,97), a słabiej oczy pośrednie i jasne karnacje (0,72 do 0,74).\n\nW programie poziom każdej predykcji to prawdopodobieństwo, jakie sam model daje przewidywanemu kolorowi: Wiarygodny od 70 %, Pewne wątpliwości od 50 do 70 %, a poniżej – Niewiarygodny. AUC i to, co wydedukowano, są podane na karcie, ale nie zmieniają poziomu. To, co zmierzono na prawdziwych osobach, jest oddzielone, pod „Zmierzona dokładność”.",
-      "example": "Karta „Kolor oczu” na karcie „Oczy, włosy i skóra” w Cechach, z jednym słupkiem na kolor."
+      "body": "Dla cech takich jak kolor włosów badacze dopasowują model do tysięcy osób, których DNA i kolor są znane. Dla każdego genotypu model podaje prawdopodobieństwo każdego koloru (na przykład 70 % brązowe, 20 % blond, 8 % czarne i 2 % rude); przewidywany kolor to ten najbardziej prawdopodobny. Dla włosów i skóry autorzy podają też przewodnik interpretacji, który patrzy na odcień lub na drugą kategorię: „brązowe lub ciemnobrązowe”, „jasna, skłaniająca się ku ciemniejszej”.\n\nDokładność mierzy się za pomocą AUC: 1 oznacza zawsze trafnie, a 0,5 – nie lepiej niż rzut monetą. HIrisPlex-S bardzo dobrze odróżnia rude włosy (0,92) i ciemne karnacje (0,87 i 0,97), a słabiej brązowe włosy i jasne karnacje (0,72 do 0,74).\n\nW programie poziom każdej predykcji to prawdopodobieństwo, jakie sam model daje przewidywanemu kolorowi: Wiarygodny od 70 %, Pewne wątpliwości od 50 do 70 %, a poniżej – Niewiarygodny. AUC i to, co wydedukowano, są podane na karcie, ale nie zmieniają poziomu. To, co zmierzono na prawdziwych osobach, jest oddzielone, pod „Zmierzona dokładność”.",
+      "example": "Karta „Kolor włosów” na karcie „Włosy i skóra” w Cechach, z jednym słupkiem na kolor."
     },
     "gwas": {
       "title": "Badania asocjacyjne (GWAS) i wartości p",
@@ -1364,7 +1364,7 @@
       "hpo_translation": "Oficjalne nazwy HPO przetłumaczone na Twój język.",
       "acmg": "84 geny, w których ACMG zaleca zgłaszanie potwierdzonego znaleziska.",
       "strchive": "Powtórzenia DNA związane z chorobami, z ich zakresami prawidłowymi i chorobowymi.",
-      "hirisplex_s": "System sądowy przewidujący kolor oczu, włosów i skóry.",
+      "hirisplex_s": "System sądowy przewidujący kolor włosów i skóry.",
       "traits_table": "Tabela programu z cechami zależnymi od jednego dobrze zbadanego wariantu.",
       "blood_groups": "Tabela programu z grupami krwi odczytywanymi z jednej lub dwóch pozycji.",
       "studies": "Tabela programu zbudowana z prac naukowych o tych wariantach.",
@@ -1538,7 +1538,7 @@
       "clinpgx": "Powiązania wariant–lek z ClinPGx (dawniej PharmGKB), z tym, co mówi o Twoim genotypie.",
       "pgs": "Każdy wynik z PGS Catalog zastosowany do Twojego pliku: jak powstał i gdzie się plasujesz.",
       "polygenic_kg": "Te same wyniki u 2504 osób z 1000 Genomes, w odniesieniu do Twojego pochodzenia.",
-      "hirisplex_s": "Prawdopodobieństwo każdego koloru oczu, włosów i skóry, tak jak liczą je laboratoria sądowe.",
+      "hirisplex_s": "Prawdopodobieństwo każdego koloru włosów i skóry, tak jak liczą je laboratoria sądowe.",
       "traits_table": "Cechy zależne głównie od jednego dobrze zbadanego wariantu, wraz z pracami.",
       "gwas_catalog": "Inne cechy, dla których opublikowane badanie wykazało powiązanie z jednym z Twoich alleli.",
       "blood_groups": "Grupy krwi określone przez jedną lub dwie pozycje, sprawdzone z tabelami ISBT.",
@@ -2829,15 +2829,15 @@
     "studies": "warianty archaiczne o zbadanym wpływie, wybrane dla programu z artykułów naukowych, każdy z jego źródłami."
   },
   "traits": {
-    "subtitle": "Cechy zależne od kilku genów: kolor oczu, włosów i skóry, kawa, alkohol, gorzki smak, woskowina… oraz inne cechy z opublikowanych badań. Każdy wynik mówi, na ile można mu ufać.",
+    "subtitle": "Cechy zależne od kilku genów: kolor włosów i skóry, kawa, alkohol, gorzki smak, woskowina… oraz inne cechy z opublikowanych badań. Każdy wynik mówi, na ile można mu ufać.",
     "search": "Szukaj cechy, genu lub rsID",
     "base": {
-      "hirisplex_s": "Modele koloru oczu, włosów i skóry HIrisPlex-S z Erasmus MC (dołączone do programu)",
+      "hirisplex_s": "Modele koloru włosów i skóry HIrisPlex-S z Erasmus MC (dołączone do programu)",
       "traits_table": "Tabela cech jednogenowych (dołączona do programu)",
       "blood_groups": "Tabela grup krwi (dołączona do programu)"
     },
     "role": {
-      "hirisplex_s": "kolor oczu, kolor włosów (z jego odcieniem) i kolor skóry, z prawdopodobieństwem każdego koloru (osobna karta).",
+      "hirisplex_s": "kolor włosów (z jego odcieniem) i kolor skóry, z prawdopodobieństwem każdego koloru (osobna karta).",
       "traits_table": "cechy zależne od jednego wariantu, z ich artykułami (osobna karta).",
       "gwas_catalog": "inne cechy z opublikowanych badań (osobna karta) i warianty czterech cech osobowości (karta Umysł i zachowanie).",
       "thousand_genomes": "jak częste są Twoje warianty na każdym kontynencie (osobna karta).",
@@ -2846,7 +2846,7 @@
       "imputation_panel": "wydedukowuje pozycje, których Twój plik nie odczytuje (analiza z imputacją)."
     },
     "intro": {
-      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam i Uniwersytet Indiany) używa 41 wariantów, aby podać prawdopodobieństwo każdego koloru oczu (3), włosów (4, z jasnym lub ciemnym odcieniem) i skóry (5). To system używany przez laboratoria sądowe. Program wykonuje te same obliczenia co jego strona internetowa, bez wysyłania Twojego DNA gdziekolwiek.",
+      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam i Uniwersytet Indiany) używa 41 wariantów, aby podać prawdopodobieństwo każdego koloru włosów (4, z jasnym lub ciemnym odcieniem) i skóry (5). To system używany przez laboratoria sądowe. Program wykonuje te same obliczenia co jego strona internetowa, bez wysyłania Twojego DNA gdziekolwiek.",
       "traits_table": "Cechy zależne głównie od jednego dobrze zbadanego wariantu, wraz z artykułami, które go wykazują.",
       "gwas_catalog": "Inne cechy (wygląd, zmysły, sen, kawa, alkohol…), dla których opublikowane badanie wykazało powiązanie z allelem, który nosisz.",
       "thousand_genomes": "Warianty z Twoich wyników w każdym genie i jak często występują na każdym kontynencie (1000 Genomes).",
@@ -2876,16 +2876,6 @@
       "body": "Ciało",
       "sleep": "Sen",
       "hair": "Włosy"
-    },
-    "eye": {
-      "title": "Kolor oczu",
-      "conclusion": {
-        "blue": "Na podstawie Twojego DNA najbardziej prawdopodobne są niebieskie oczy.",
-        "intermediate": "Na podstawie Twojego DNA najbardziej prawdopodobne są oczy pośrednie (zielone lub piwne).",
-        "brown": "Na podstawie Twojego DNA najbardziej prawdopodobne są brązowe oczy."
-      },
-      "guide": "Odczyt: najbardziej prawdopodobny kolor, jak radzą autorzy.",
-      "model": "Model koloru oczu HIrisPlex-S: 6 wariantów, wytrenowany na 9466 osobach, głównie Europejczykach (baza danych narzędzia internetowego HIrisPlex-S; model pochodzi z prac Walsh S. i wsp., Forensic Sci Int Genet 2014, oraz Chaitanya L. i wsp., Forensic Sci Int Genet 2018). Dokładność (AUC): niebieskie 0,94, pośrednie 0,74, brązowe 0,95 (Walsh S. i wsp., Forensic Sci Int Genet 2011). W innych populacjach jest mniej dokładny."
     },
     "hair": {
       "title": "Kolor włosów",
@@ -2923,11 +2913,6 @@
       "model": "Model koloru skóry HIrisPlex-S: 36 wariantów w 16 genach, wytrenowany na 1423 osobach z 31 populacji z całego świata (Walsh S. i wsp., Hum Genet 2017; Chaitanya L. i wsp., 2018). Dokładność (średnie AUC z 1000 walidacji krzyżowych): bardzo jasna 0,74, jasna 0,72, pośrednia 0,73, ciemna 0,87, ciemna do czarnej 0,97 (Walsh S. i wsp., 2017). Kolor skóry zmienia też słońce."
     },
     "cat": {
-      "eye": {
-        "blue": "Niebieskie",
-        "intermediate": "Pośrednie",
-        "brown": "Brązowe"
-      },
       "hair": {
         "blond": "Blond",
         "brown": "Brązowe",
@@ -2956,8 +2941,6 @@
       "all_levels": "Na wszystkich poziomach: {{parts}}.",
       "none": "nikt nie miał tego poziomu",
       "group": {
-        "eye_blue_brown": "przy niebieskich lub brązowych oczach, trafnie {{ok}} razy na {{n}}",
-        "eye_green_hazel": "przy zielonych lub piwnych oczach, {{ok}} na {{n}}",
         "hair_all": "trafnie {{ok}} razy na {{n}}, około {{tenths}} na 10"
       },
       "source": "Zmierzono {{date}} za pomocą chipów ({{chips}}) {{people}} osób z Harvard Personal Genome Project i koloru, który każda z nich podaje w ankiecie; {{counted}} podaje kolor, który można porównać. Więcej w Podstawowych pojęciach, „Zmierzona dokładność”."
@@ -3031,7 +3014,7 @@
     "coverage_title": "Co może powiedzieć Twój plik",
     "coverage_intro": "Które warianty tej sekcji odczytuje Twój plik. To, że czegoś nie widać, nie oznacza, że tego nie masz: Twój chip może nie odczytywać tej pozycji.",
     "cov": {
-      "pigment_title": "Kolor oczu, włosów i skóry",
+      "pigment_title": "Kolor włosów i skóry",
       "model_done": "{{model}}: obliczono.",
       "model_blocked_one": "{{model}}: nie można obliczyć, brakuje {{count}} wariantu modelu ({{list}}).",
       "model_blocked_few": "{{model}}: nie można obliczyć, brakuje {{count}} wariantów modelu ({{list}}).",
@@ -3170,7 +3153,7 @@
       }
     },
     "tab_name": {
-      "hirisplex_s": "Oczy, włosy i skóra",
+      "hirisplex_s": "Włosy i skóra",
       "traits_table": "Cechy jednogenowe",
       "gwas_catalog": "Inne cechy",
       "blood_groups": "Grupy krwi",

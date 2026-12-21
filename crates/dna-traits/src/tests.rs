@@ -21,9 +21,9 @@ struct Case {
     sample: String,
     /// Copies of the web tool's counted allele, by rsid.
     copies: Vec<(u32, u8)>,
-    /// PBlueEye … PDarktoBlackSkin, in the file's order.
+    /// PBlondHair … PDarktoBlackSkin, in the file's order (the eye model was removed for
+    /// patent EP2195448, and its columns with it).
     web: Vec<f64>,
-    eye: String,
     hair: String,
     skin: String,
 }
@@ -39,10 +39,9 @@ fn cases() -> Vec<Case> {
             Case {
                 sample: f[0].to_string(),
                 copies: rsids.iter().zip(&f[2..43]).map(|(r, x)| (*r, x.parse().unwrap())).collect(),
-                web: f[43..57].iter().map(|x| x.parse().unwrap()).collect(),
-                eye: f[57].to_string(),
-                hair: f[58].to_string(),
-                skin: f[59].to_string(),
+                web: f[43..54].iter().map(|x| x.parse().unwrap()).collect(),
+                hair: f[54].to_string(),
+                skin: f[55].to_string(),
             }
         })
         .collect()
@@ -66,7 +65,7 @@ fn reproduces_the_93_cases_of_the_web_tool() {
         // None of these 93 carries rs201326893_A, so the provisional coefficient never acts.
         assert_eq!(copies(hirisplex::PROVISIONAL), 0.0);
         let mut ours = Vec::new();
-        for m in ["eye", "hair", "shade", "skin"] {
+        for m in ["hair", "shade", "skin"] {
             ours.extend(hirisplex::probabilities_from_copies(m, &copies));
         }
         assert_eq!(ours.len(), c.web.len());
@@ -75,11 +74,9 @@ fn reproduces_the_93_cases_of_the_web_tool() {
             assert!((p - w).abs() < TOLERANCE, "{} {cat}: {p} vs web {w}", c.sample);
         }
         // The readings of the prediction guides, as published with the same rows.
-        let eye = &ours[0..3];
-        let hair = &ours[3..7];
-        let light = ours[7].1;
-        let skin = &ours[9..14];
-        assert_eq!(hirisplex::eye_conclusion(eye), label(&c.eye), "{}", c.sample);
+        let hair = &ours[0..4];
+        let light = ours[4].1;
+        let skin = &ours[6..11];
         assert_eq!(hirisplex::hair_conclusion(hair, light), label(&c.hair), "{}", c.sample);
         let ours_skin = hirisplex::skin_conclusion(skin);
         if ours_skin != label(&c.skin) {
@@ -127,11 +124,10 @@ fn reads_the_93_cases_from_a_file() {
     for c in cases() {
         let r = hirisplex::analyse(&case_genome(&c));
         assert!(r.blocked.is_empty(), "{}: {:?}", c.sample, r.blocked);
-        let (eye, hair, skin) = (r.eye.unwrap(), r.hair.unwrap(), r.skin.unwrap());
-        let ours: Vec<f64> = eye
+        let (hair, skin) = (r.hair.unwrap(), r.skin.unwrap());
+        let ours: Vec<f64> = hair
             .probabilities
             .iter()
-            .chain(&hair.probabilities)
             .chain(hair.shade.as_ref().unwrap())
             .chain(&skin.probabilities)
             .map(|x| x.1)
@@ -142,7 +138,6 @@ fn reads_the_93_cases_from_a_file() {
         assert_eq!(hair.conclusion, label(&c.hair));
         assert_eq!(skin.total, 36);
         assert_eq!(hair.total, 22);
-        assert_eq!(eye.total, 6);
         assert!(!hair.reasons.contains(&"rare_assumed"));
     }
 }
@@ -155,43 +150,15 @@ fn every_site_is_consistent() {
         assert!(c == s.reference || c == s.alt, "rs{}", s.rsid);
     }
     let n = |id: &str| hirisplex::model(id).predictors.len();
-    assert_eq!((n("eye"), n("hair"), n("shade"), n("skin")), (6, 22, 20, 36));
+    assert_eq!((n("hair"), n("shade"), n("skin")), (22, 20, 36));
+    // The eye colour model is gone (patent EP2195448), but its six SNPs are all used by the
+    // skin model, so the 41 variants stay.
+    assert_eq!(hirisplex::models().len(), 3);
+    assert!(hirisplex::models().iter().all(|m| m.id != "eye"));
+    assert!(SITES.iter().all(|s| hirisplex::models().iter().any(|m| m.predictors.contains(&s.rsid))));
     // The categories add up to one.
     let p = hirisplex::probabilities_from_copies("skin", &|_| 1.0);
     assert!((p.iter().map(|x| x.1).sum::<f64>() - 1.0).abs() < 1e-12);
-}
-
-/// The six SNPs of the eye model, as plus-strand genotypes, with the given HERC2 genotype.
-fn eye_variants(herc2: &str) -> Vec<Variant> {
-    vec![
-        v(12913832, 15, 28365618, herc2),
-        v(1800407, 15, 28230318, "CC"),
-        v(12896399, 14, 92773663, "GT"),
-        v(16891982, 5, 33951693, "GG"),
-        v(1393350, 11, 89011046, "GG"),
-        v(12203592, 6, 396321, "CC"),
-    ]
-}
-
-#[test]
-fn blue_and_brown_eyes() {
-    let blue = hirisplex::analyse(&genome(eye_variants("GG"))).eye.unwrap();
-    assert_eq!(blue.predicted, "blue");
-    assert!(blue.probability > 0.8, "{blue:?}");
-    assert_eq!(blue.reliability, Reliability::Good);
-    let brown = hirisplex::analyse(&genome(eye_variants("AA"))).eye.unwrap();
-    assert_eq!(brown.predicted, "brown");
-    assert!(brown.probability > 0.9);
-}
-
-#[test]
-fn a_missing_common_snp_blocks_the_model() {
-    let mut vs = eye_variants("GG");
-    vs.remove(2);
-    let r = hirisplex::analyse(&genome(vs));
-    assert!(r.eye.is_none());
-    let b = r.blocked.iter().find(|b| b.model == "eye").unwrap();
-    assert_eq!(b.missing, vec![12896399]);
 }
 
 /// Every common SNP of every model, with the most common European genotype.
@@ -204,6 +171,19 @@ fn european_variants() -> Vec<Variant> {
             v(s.rsid, s.chrom, s.pos37, &format!("{a}{a}"))
         })
         .collect()
+}
+
+#[test]
+fn a_missing_common_snp_blocks_the_model() {
+    let mut vs = european_variants();
+    vs.retain(|x| x.rsid != Some(12896399));
+    let r = hirisplex::analyse(&genome(vs));
+    // rs12896399 (SLC24A4) is only in the skin model: hair is still computed.
+    assert!(r.skin.is_none());
+    assert!(r.hair.is_some());
+    let b = r.blocked.iter().find(|b| b.model == "skin").unwrap();
+    assert_eq!(b.missing, vec![12896399]);
+    assert_eq!(r.blocked.len(), 1);
 }
 
 #[test]
@@ -239,20 +219,23 @@ fn the_provisional_coefficient_is_a_reason_not_a_level() {
 
 #[test]
 fn deduced_snps_are_reasons_not_levels() {
-    let mut vs = eye_variants("GG");
-    vs[1].imputed = Some(0.97);
-    vs[1].rsid = None;
-    let eye = hirisplex::analyse(&genome(vs)).eye.unwrap();
-    assert_eq!(eye.deduced, 1);
-    assert!(eye.reasons.contains(&"deduced"));
-    assert_eq!(eye.reliability, by_probability(eye.probability));
-    let mut vs = eye_variants("GG");
-    for x in vs.iter_mut().skip(3) {
+    let skin_only = |rs: u32| !hirisplex::model("hair").predictors.contains(&rs) && !hirisplex::model("shade").predictors.contains(&rs);
+    let mut vs = european_variants();
+    let one = vs.iter_mut().find(|x| x.rsid.is_some_and(skin_only)).unwrap();
+    one.imputed = Some(0.97);
+    one.rsid = None;
+    let skin = hirisplex::analyse(&genome(vs)).skin.unwrap();
+    assert_eq!(skin.deduced, 1);
+    assert!(skin.reasons.contains(&"deduced"));
+    assert_eq!(skin.reliability, by_probability(skin.probability));
+    let mut vs = european_variants();
+    let skin_model = hirisplex::model("skin");
+    for x in vs.iter_mut().filter(|x| x.rsid.is_some_and(|rs| skin_model.predictors.contains(&rs))).take(13) {
         x.imputed = Some(0.97);
     }
-    let eye = hirisplex::analyse(&genome(vs)).eye.unwrap();
-    assert!(eye.reasons.contains(&"many_deduced"));
-    assert_eq!(eye.reliability, by_probability(eye.probability));
+    let skin = hirisplex::analyse(&genome(vs)).skin.unwrap();
+    assert!(skin.reasons.contains(&"many_deduced"));
+    assert_eq!(skin.reliability, by_probability(skin.probability));
 }
 
 #[test]
@@ -356,5 +339,7 @@ fn every_table_snp_is_consistent() {
     let es = crate::gwas::local_names("es");
     for g in wl.values() {
         assert!(es.contains_key(g.id), "no Spanish name for {}", g.id);
+        // Eye colour was removed for patent EP2195448 (back after 20-Aug-2027).
+        assert_ne!(g.id, "eye_color");
     }
 }

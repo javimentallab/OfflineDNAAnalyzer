@@ -1138,13 +1138,13 @@
     },
     "measured_accuracy": {
       "title": "Mért pontosság",
-      "body": "Egy eredmény szintje (Megbízható, Némi kétség, Megbízhatatlan) mindig a forrásából származik: az adatbázis besorolásából, vagy egy előrejelző modellnél a modell által maga megadott valószínűségből. A program nem találja ki.\n\nA mért pontosság más: milyen gyakran volt igaza a programnak olyan valódi embereknél, akiknek az igazságát ismerjük. A szemnél és a hajnál a Harvard Personal Genome Project 23andMe chippel rendelkező, és egy kérdőíven a színüket megadó résztvevőivel mérték. Megmutatja, amit a szint nem mond: a HIrisPlex-S Megbízhatóként kéket vagy barnát ad meg olyan szemnél, amely zöld vagy mogyoróbarna, a hajnál pedig nagyjából ugyanolyan gyakran van igaza bármely szinten.\n\nHa a szint és a mért pontosság nem egyezik, a mért pontosság azt mondja meg, hogyan szerepelt a modell a vizsgálat embereihez hasonlókon: kevés, és szinte mind európai származású.",
-      "example": "A „Mért pontosság” doboz a Tulajdonságok „Szemszín” és „Hajszín” kártyáin."
+      "body": "Egy eredmény szintje (Megbízható, Némi kétség, Megbízhatatlan) mindig a forrásából származik: az adatbázis besorolásából, vagy egy előrejelző modellnél a modell által maga megadott valószínűségből. A program nem találja ki.\n\nA mért pontosság más: milyen gyakran volt igaza a programnak olyan valódi embereknél, akiknek az igazságát ismerjük. A hajnál a Harvard Personal Genome Project 23andMe chippel rendelkező, és egy kérdőíven a színüket megadó résztvevőivel mérték. Megmutatja, amit a szint nem mond: a hajnál nagyjából ugyanolyan gyakran van igaza bármely szinten.\n\nHa a szint és a mért pontosság nem egyezik, a mért pontosság azt mondja meg, hogyan szerepelt a modell a vizsgálat embereihez hasonlókon: kevés, és szinte mind európai származású.",
+      "example": "A „Mért pontosság” doboz a Tulajdonságok „Hajszín” kártyáján."
     },
     "trait_models": {
       "title": "Előrejelző modellek: valószínűségek és AUC",
-      "body": "Az olyan tulajdonságokhoz, mint a szemszín, a kutatók modellt illesztenek több ezer emberre, akiknek ismert a DNS-e és a színe. Minden genotípushoz a modell valószínűséget ad minden színre (például 80 % barna, 15 % köztes és 5 % kék); az előre jelzett szín a legvalószínűbb. A hajra és a bőrre a szerzők olvasási útmutatót is adnak, amely az árnyalatot vagy a második kategóriát nézi: „barna vagy sötétbarna”, „halvány, sötétebb felé hajló”.\n\nA pontosságot az AUC méri: az 1 mindig eltalálja, a 0,5 nem jobb a pénzfeldobásnál. A HIrisPlex-S nagyon jól megkülönbözteti a kék és barna szemet (0,94 és 0,95), a vörös hajat (0,92) és a sötét bőrt (0,87 és 0,97), kevésbé a köztes szemet és a világos bőrt (0,72–0,74).\n\nA programban az egyes előrejelzések szintje az a valószínűség, amelyet a modell maga ad az előre jelzett színnek: Megbízható 70 %-tól, Némi kétség 50–70 % között, alatta Megbízhatatlan. Az AUC-t és a kikövetkeztetett dolgokat a kártya megmondja, de nem változtatják a szintet. Ami valódi embereken mért, az külön van, a „Mért pontosság” alatt.",
-      "example": "A „Szemszín” kártya a Tulajdonságok „Szem, haj és bőr” lapján, színenként egy sávval."
+      "body": "Az olyan tulajdonságokhoz, mint a hajszín, a kutatók modellt illesztenek több ezer emberre, akiknek ismert a DNS-e és a színe. Minden genotípushoz a modell valószínűséget ad minden színre (például 70 % barna, 20 % szőke, 8 % fekete és 2 % vörös); az előre jelzett szín a legvalószínűbb. A hajra és a bőrre a szerzők olvasási útmutatót is adnak, amely az árnyalatot vagy a második kategóriát nézi: „barna vagy sötétbarna”, „halvány, sötétebb felé hajló”.\n\nA pontosságot az AUC méri: az 1 mindig eltalálja, a 0,5 nem jobb a pénzfeldobásnál. A HIrisPlex-S nagyon jól megkülönbözteti a vörös hajat (0,92) és a sötét bőrt (0,87 és 0,97), kevésbé a barna hajat és a világos bőrt (0,72–0,74).\n\nA programban az egyes előrejelzések szintje az a valószínűség, amelyet a modell maga ad az előre jelzett színnek: Megbízható 70 %-tól, Némi kétség 50–70 % között, alatta Megbízhatatlan. Az AUC-t és a kikövetkeztetett dolgokat a kártya megmondja, de nem változtatják a szintet. Ami valódi embereken mért, az külön van, a „Mért pontosság” alatt.",
+      "example": "A „Hajszín” kártya a Tulajdonságok „Haj és bőr” lapján, színenként egy sávval."
     },
     "gwas": {
       "title": "Asszociációs vizsgálatok (GWAS) és p-értékek",
@@ -1356,7 +1356,7 @@
       "hpo_translation": "Az HPO hivatalos nevei az Ön nyelvére fordítva.",
       "acmg": "84 gén, amelynél az ACMG egy megerősített lelet közlését javasolja.",
       "strchive": "Betegségekhez kapcsolódó DNS-ismétlődések, normál és betegségtartományaikkal.",
-      "hirisplex_s": "Igazságügyi rendszer, amely megjósolja a szem-, haj- és bőrszínt.",
+      "hirisplex_s": "Igazságügyi rendszer, amely megjósolja a haj- és bőrszínt.",
       "traits_table": "A program táblázata egyetlen, jól tanulmányozott változattól függő tulajdonságokról.",
       "blood_groups": "A program táblázata egy vagy két pozícióból leolvasható vércsoportokról.",
       "studies": "A program táblázata, amely ezekről a változatokról szóló tudományos cikkekből készült.",
@@ -1530,7 +1530,7 @@
       "clinpgx": "A ClinPGx (korábban PharmGKB) változat–gyógyszer összefüggései, azzal, amit a genotípusáról mondanak.",
       "pgs": "A PGS Catalog minden pontszáma a fájljára alkalmazva: hogyan készült, és hova esik Ön.",
       "polygenic_kg": "Ugyanezek a pontszámok az 1000 Genomes 2504 emberénél, az Ön származásához képest.",
-      "hirisplex_s": "Az egyes szem-, haj- és bőrszínek valószínűsége, ahogy az igazságügyi laboratóriumok számítják.",
+      "hirisplex_s": "Az egyes haj- és bőrszínek valószínűsége, ahogy az igazságügyi laboratóriumok számítják.",
       "traits_table": "Főleg egyetlen, jól tanulmányozott változattól függő tulajdonságok, cikkeikkel.",
       "gwas_catalog": "További tulajdonságok, amelyeknél egy közölt vizsgálat összefüggést talált az egyik alléljával.",
       "blood_groups": "Egy vagy két pozíció által meghatározott vércsoportok, az ISBT táblázataival összevetve.",
@@ -2793,15 +2793,15 @@
     "studies": "a tudományos cikkekből a programhoz kiválasztott, tanulmányozott hatású archaikus változatok, mindegyik hivatkozásaival."
   },
   "traits": {
-    "subtitle": "Néhány génen múló tulajdonságok: szem-, haj- és bőrszín, kávé, alkohol, keserű íz, fülzsír… és más, közölt vizsgálatokból származó tulajdonságok. Minden eredmény megmondja, mennyire lehet megbízni benne.",
+    "subtitle": "Néhány génen múló tulajdonságok: haj- és bőrszín, kávé, alkohol, keserű íz, fülzsír… és más, közölt vizsgálatokból származó tulajdonságok. Minden eredmény megmondja, mennyire lehet megbízni benne.",
     "search": "Tulajdonság, gén vagy rsID keresése",
     "base": {
-      "hirisplex_s": "Az Erasmus MC HIrisPlex-S szem-, haj- és bőrszín-modelljei (a programba építve)",
+      "hirisplex_s": "Az Erasmus MC HIrisPlex-S haj- és bőrszín-modelljei (a programba építve)",
       "traits_table": "Egygénes tulajdonságok táblázata (a programba építve)",
       "blood_groups": "Vércsoport-táblázat (a programba építve)"
     },
     "role": {
-      "hirisplex_s": "szemszín, hajszín (árnyalatával) és bőrszín, az egyes színek valószínűségével (saját lap).",
+      "hirisplex_s": "hajszín (árnyalatával) és bőrszín, az egyes színek valószínűségével (saját lap).",
       "traits_table": "egyetlen változattól függő tulajdonságok, cikkeikkel (saját lap).",
       "gwas_catalog": "további tulajdonságok közölt vizsgálatokból (saját lap), és négy személyiségjegy változatai (Elme és viselkedés lap).",
       "thousand_genomes": "mennyire gyakoriak a változatai az egyes kontinenseken (saját lap).",
@@ -2810,7 +2810,7 @@
       "imputation_panel": "kikövetkezteti azokat a pozíciókat, amelyeket a fájlja nem olvas (elemzés imputálással)."
     },
     "intro": {
-      "hirisplex_s": "A HIrisPlex-S (Erasmus MC, Rotterdam, és az Indianai Egyetem) 41 változatot használ az egyes szemszínek (3), hajszínek (4, világos vagy sötét árnyalattal) és bőrszínek (5) valószínűségének megadásához. Ezt a rendszert használják az igazságügyi laboratóriumok. A program ugyanazokat a számításokat végzi, mint a weboldala, anélkül, hogy a DNS-ét bárhová elküldené.",
+      "hirisplex_s": "A HIrisPlex-S (Erasmus MC, Rotterdam, és az Indianai Egyetem) 41 változatot használ az egyes hajszínek (4, világos vagy sötét árnyalattal) és bőrszínek (5) valószínűségének megadásához. Ezt a rendszert használják az igazságügyi laboratóriumok. A program ugyanazokat a számításokat végzi, mint a weboldala, anélkül, hogy a DNS-ét bárhová elküldené.",
       "traits_table": "Főleg egyetlen, jól tanulmányozott változattól függő tulajdonságok, a bizonyító cikkekkel.",
       "gwas_catalog": "További tulajdonságok (külső megjelenés, érzékszervek, alvás, kávé, alkohol…), amelyeknél egy közölt vizsgálat összefüggést talált egy Ön által hordozott alléllal.",
       "thousand_genomes": "Az eredményei változatai az egyes génekben, és mennyire gyakoriak az egyes kontinenseken (1000 Genomes).",
@@ -2840,16 +2840,6 @@
       "body": "Test",
       "sleep": "Alvás",
       "hair": "Haj"
-    },
-    "eye": {
-      "title": "Szemszín",
-      "conclusion": {
-        "blue": "A DNS-e alapján a kék szem a legvalószínűbb.",
-        "intermediate": "A DNS-e alapján a köztes (zöld vagy mogyoróbarna) szem a legvalószínűbb.",
-        "brown": "A DNS-e alapján a barna szem a legvalószínűbb."
-      },
-      "guide": "Olvasat: a legvalószínűbb szín, ahogy a szerzők javasolják.",
-      "model": "HIrisPlex-S szemszín-modell: 6 változat, 9466 emberen betanítva, főleg európaiakon (a HIrisPlex-S webes eszköz adatbázisa; a modell Walsh S. et al., Forensic Sci Int Genet 2014 és Chaitanya L. et al., Forensic Sci Int Genet 2018 munkája). Pontosság (AUC): kék 0,94, köztes 0,74, barna 0,95 (Walsh S. et al., Forensic Sci Int Genet 2011). Más populációkban kevésbé pontos."
     },
     "hair": {
       "title": "Hajszín",
@@ -2887,11 +2877,6 @@
       "model": "HIrisPlex-S bőrszín-modell: 36 változat 16 génben, a világ 31 populációjának 1423 emberén betanítva (Walsh S. et al., Hum Genet 2017; Chaitanya L. et al., 2018). Pontosság (1000 keresztvalidáció átlagos AUC-ja): nagyon halvány 0,74, halvány 0,72, köztes 0,73, sötét 0,87, sötéttől feketéig 0,97 (Walsh S. et al., 2017). A nap is megváltoztatja a bőr színét."
     },
     "cat": {
-      "eye": {
-        "blue": "Kék",
-        "intermediate": "Köztes",
-        "brown": "Barna"
-      },
       "hair": {
         "blond": "Szőke",
         "brown": "Barna",
@@ -2920,8 +2905,6 @@
       "all_levels": "Minden szinten: {{parts}}.",
       "none": "senkinek nem volt ez a szintje",
       "group": {
-        "eye_blue_brown": "kék vagy barna szemnél {{n}}-ből {{ok}}-szor volt igaza",
-        "eye_green_hazel": "zöld vagy mogyoróbarna szemnél {{n}}-ből {{ok}}",
         "hair_all": "{{n}}-ből {{ok}}-szor volt igaza, nagyjából 10-ből {{tenths}}"
       },
       "source": "Mérve: {{date}}, a Harvard Personal Genome Project {{people}} résztvevőjének chipjeivel ({{chips}}), és az egyes résztvevők által kérdőívben megadott színnel; {{counted}} ad összehasonlítható színt. Bővebben az Alapfogalmaknál, „Mért pontosság”."
@@ -2987,7 +2970,7 @@
     "coverage_title": "Mit mondhat el a fájlja",
     "coverage_intro": "A szekció mely változatait olvassa a fájlja. Az, hogy valami nem jelenik meg, nem jelenti, hogy nincs meg: lehet, hogy a chipje nem olvassa azt a pozíciót.",
     "cov": {
-      "pigment_title": "Szem-, haj- és bőrszín",
+      "pigment_title": "Haj- és bőrszín",
       "model_done": "{{model}}: kiszámítva.",
       "model_blocked_one": "{{model}}: nem számítható ki, a modell {{count}} változata hiányzik ({{list}}).",
       "model_blocked_other": "{{model}}: nem számítható ki, a modell {{count}} változata hiányzik ({{list}}).",
@@ -3124,7 +3107,7 @@
       }
     },
     "tab_name": {
-      "hirisplex_s": "Szem, haj és bőr",
+      "hirisplex_s": "Haj és bőr",
       "traits_table": "Egygénes tulajdonságok",
       "gwas_catalog": "Egyéb tulajdonságok",
       "blood_groups": "Vércsoportok",

@@ -22,8 +22,9 @@ of shadcn/ui.
 These tables are part of the source code and are built into the program.
 
 crates/dna-traits/data/hirisplex_s.tsv
-  Parameters of the four HIrisPlex-S models (eye, hair colour, hair shade and skin
-  colour), the prediction tool of Erasmus MC (Rotterdam) and Indiana University.
+  Parameters of three HIrisPlex-S models (hair colour, hair shade and skin colour),
+  the prediction tool of Erasmus MC (Rotterdam) and Indiana University. The eye colour
+  model is not included (patent EP2195448).
   Models described in:
     Chaitanya L et al. Forensic Sci Int Genet 35:123-135 (2018).
       doi:10.1016/j.fsigen.2018.04.004
@@ -39,8 +40,8 @@ crates/dna-traits/data/hirisplex_s.tsv
   Licence: NOT CLEAR. Erasmus MC does not publish a licence for the model parameters.
 
 crates/dna-traits/testdata/hirisplex_s_cases_1kg.tsv
-  Test cases (genotypes of 1000 Genomes samples and the probabilities returned by the
-  HIrisPlex-S web tool), from Maróti Z et al., Sci Rep (2026),
+  Test cases (genotypes of 1000 Genomes samples and the hair and skin colour
+  probabilities returned by the HIrisPlex-S web tool), from Maróti Z et al., Sci Rep (2026),
   doi:10.1038/s41598-026-38372-3, supplementary table ESM1. Licence: CC BY 4.0.
   Used only by the tests.
 

@@ -1,7 +1,6 @@
 # GWAS Catalog（gwas_traits.tsv）性状分组的中文名称。该目录只有英文：这是为本程序做的自动翻译（2026 年 11 月 17 日），在界面中会作此标记。
 hair_color	头发颜色
 skin_pigmentation	皮肤色素沉着
-eye_color	眼睛颜色
 tanning	晒黑
 sunburn	晒伤
 sun_sensitivity	皮肤对阳光的敏感性

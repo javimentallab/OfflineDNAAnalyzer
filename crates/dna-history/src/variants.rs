@@ -170,7 +170,7 @@ mod tests {
     #[test]
     fn table_is_complete_in_every_language() {
         let t = table();
-        assert!(t.len() >= 12);
+        assert!(t.len() >= 11);
         let mut ids: Vec<&str> = t.iter().map(|v| v.id.as_str()).collect();
         ids.sort();
         ids.dedup();

@@ -1138,13 +1138,13 @@
     },
     "measured_accuracy": {
       "title": "Ölçülen doğruluk",
-      "body": "Bir sonucun düzeyi (Güvenilir, Biraz şüpheli, Güvenilmez) her zaman kaynağından gelir: veri tabanının sınıflandırmasından ya da bir tahmin modeli için modelin kendi verdiği olasılıktan. Program bunu uydurmaz.\n\nÖlçülen doğruluk başka bir şeydir: programın doğrusu bilinen gerçek insanlarla ne sıklıkta haklı çıktığı. Gözler ve saç için, 23andMe çipi olan ve renklerini bir ankette bildiren Harvard Kişisel Genom Projesi katılımcılarıyla ölçüldü. Düzeyin söylemediğini gösterir: HIrisPlex-S, yeşil ya da ela olan gözleri Güvenilir olarak mavi ya da kahverengi diye verir ve saç için her düzeyde yaklaşık aynı sıklıkta doğrudur.\n\nDüzey ile ölçülen doğruluk uyuşmadığında, ölçülen doğruluk modelin çalışmadaki gibi kişilerde nasıl performans gösterdiğini söyler: az sayıda ve neredeyse tamamı Avrupa kökenli.",
-      "example": "Özellikler'deki “Göz rengi” ve “Saç rengi” kartlarının “Ölçülen doğruluk” kutusu."
+      "body": "Bir sonucun düzeyi (Güvenilir, Biraz şüpheli, Güvenilmez) her zaman kaynağından gelir: veri tabanının sınıflandırmasından ya da bir tahmin modeli için modelin kendi verdiği olasılıktan. Program bunu uydurmaz.\n\nÖlçülen doğruluk başka bir şeydir: programın doğrusu bilinen gerçek insanlarla ne sıklıkta haklı çıktığı. Saç için, 23andMe çipi olan ve renklerini bir ankette bildiren Harvard Kişisel Genom Projesi katılımcılarıyla ölçüldü. Düzeyin söylemediğini gösterir: saç için her düzeyde yaklaşık aynı sıklıkta doğrudur.\n\nDüzey ile ölçülen doğruluk uyuşmadığında, ölçülen doğruluk modelin çalışmadaki gibi kişilerde nasıl performans gösterdiğini söyler: az sayıda ve neredeyse tamamı Avrupa kökenli.",
+      "example": "Özellikler'deki “Saç rengi” kartının “Ölçülen doğruluk” kutusu."
     },
     "trait_models": {
       "title": "Tahmin modelleri: olasılıklar ve AUC",
-      "body": "Göz rengi gibi özellikler için araştırmacılar, DNA'sı ve rengi bilinen binlerce kişi üzerinde bir model uyarlar. Model her genotip için her renge bir olasılık verir (örneğin %80 kahverengi, %15 ara ton ve %5 mavi); öngörülen renk en olası olandır. Saç ve cilt için yazarlar ayrıca tonu ya da ikinci kategoriyi dikkate alan bir okuma kılavuzu da verir: “kahverengi veya koyu kahverengi”, “soluk, daha koyuya eğilimli”.\n\nDoğruluk AUC ile ölçülür: 1 her zaman doğrudur, 0,5 yazı tura atmaktan daha iyi değildir. HIrisPlex-S mavi ve kahverengi gözleri çok iyi ayırt eder (0,94 ve 0,95), kızıl saçı (0,92) ve koyu ciltleri (0,87 ve 0,97) da; ara ton gözleri ve açık ciltleri daha az iyi (0,72 ile 0,74).\n\nProgramda her tahminin düzeyi, modelin öngörülen renge verdiği olasılıktır: %70'ten itibaren Güvenilir, %50 ile 70 arası Biraz şüpheli, altı Güvenilmez. AUC ve neyin çıkarıldığı kartta söylenir ama düzeyi değiştirmez. Gerçek insanlarla ölçülen, “Ölçülen doğruluk” altında ayrı gider.",
-      "example": "Özellikler'in “Gözler, saç ve cilt” sekmesindeki “Göz rengi” kartı; her renk için bir çubukla."
+      "body": "Saç rengi gibi özellikler için araştırmacılar, DNA'sı ve rengi bilinen binlerce kişi üzerinde bir model uyarlar. Model her genotip için her renge bir olasılık verir (örneğin %70 kahverengi, %20 sarı, %8 siyah ve %2 kızıl); öngörülen renk en olası olandır. Saç ve cilt için yazarlar ayrıca tonu ya da ikinci kategoriyi dikkate alan bir okuma kılavuzu da verir: “kahverengi veya koyu kahverengi”, “soluk, daha koyuya eğilimli”.\n\nDoğruluk AUC ile ölçülür: 1 her zaman doğrudur, 0,5 yazı tura atmaktan daha iyi değildir. HIrisPlex-S kızıl saçı (0,92) ve koyu ciltleri (0,87 ve 0,97) çok iyi ayırt eder; kahverengi saçı ve açık ciltleri daha az iyi (0,72 ile 0,74).\n\nProgramda her tahminin düzeyi, modelin öngörülen renge verdiği olasılıktır: %70'ten itibaren Güvenilir, %50 ile 70 arası Biraz şüpheli, altı Güvenilmez. AUC ve neyin çıkarıldığı kartta söylenir ama düzeyi değiştirmez. Gerçek insanlarla ölçülen, “Ölçülen doğruluk” altında ayrı gider.",
+      "example": "Özellikler'in “Saç ve cilt” sekmesindeki “Saç rengi” kartı; her renk için bir çubukla."
     },
     "gwas": {
       "title": "İlişkilendirme çalışmaları (GWAS) ve p değerleri",
@@ -1356,7 +1356,7 @@
       "hpo_translation": "Kendi dilinize çevrilmiş resmî HPO adları.",
       "acmg": "ACMG'nin doğrulanmış bir bulgunun bildirilmesini önerdiği 84 gen.",
       "strchive": "Hastalıklarla ilişkili DNA tekrarları; normal ve hastalık aralıklarıyla.",
-      "hirisplex_s": "Göz, saç ve cilt rengini öngören adli sistem.",
+      "hirisplex_s": "Saç ve cilt rengini öngören adli sistem.",
       "traits_table": "İyi incelenmiş tek bir varyanta bağlı özelliklerin program tablosu.",
       "blood_groups": "Bir ya da iki konumdan okunan kan gruplarının program tablosu.",
       "studies": "Bu varyantlar hakkındaki bilimsel makalelerden oluşturulmuş program tablosu.",
@@ -1530,7 +1530,7 @@
       "clinpgx": "ClinPGx (eski adıyla PharmGKB) varyant–ilaç ilişkileri; genotipiniz hakkında söylediğiyle.",
       "pgs": "Her PGS Catalog skoru dosyanıza uygulanmış hâlde: nasıl oluşturulduğu ve sizin nereye düştüğünüz.",
       "polygenic_kg": "Aynı skorlar, 1000 Genomes'ın 2.504 kişisinde, kökeninize göre.",
-      "hirisplex_s": "Adli laboratuvarların hesapladığı biçimde, her göz, saç ve cilt renginin olasılığı.",
+      "hirisplex_s": "Adli laboratuvarların hesapladığı biçimde, her saç ve cilt renginin olasılığı.",
       "traits_table": "Çoğunlukla iyi incelenmiş tek bir varyanta bağlı özellikler; makaleleriyle.",
       "gwas_catalog": "Yayımlanmış bir çalışmanın aleliniz biriyle bir ilişki bulduğu diğer özellikler.",
       "blood_groups": "Bir ya da iki konumun belirlediği kan grupları, ISBT tablolarına göre denetlenmiş.",
@@ -2793,15 +2793,15 @@
     "studies": "bilimsel makalelerden program için seçilmiş, etkisi incelenmiş arkaik varyantlar; her biri kaynaklarıyla."
   },
   "traits": {
-    "subtitle": "Birkaç gene bağlı özellikler: göz, saç ve cilt rengi, kahve, alkol, acı tat, kulak kiri… ve yayımlanmış çalışmalardan diğer özellikler. Her sonuç ona ne kadar güvenilebileceğini söyler.",
+    "subtitle": "Birkaç gene bağlı özellikler: saç ve cilt rengi, kahve, alkol, acı tat, kulak kiri… ve yayımlanmış çalışmalardan diğer özellikler. Her sonuç ona ne kadar güvenilebileceğini söyler.",
     "search": "Özellik, gen veya rsID ara",
     "base": {
-      "hirisplex_s": "Erasmus MC'nin HIrisPlex-S göz, saç ve cilt rengi modelleri (programa dâhildir)",
+      "hirisplex_s": "Erasmus MC'nin HIrisPlex-S saç ve cilt rengi modelleri (programa dâhildir)",
       "traits_table": "Tek gen özellikleri tablosu (programa dâhildir)",
       "blood_groups": "Kan grubu tablosu (programa dâhildir)"
     },
     "role": {
-      "hirisplex_s": "göz rengi, saç rengi (tonuyla) ve cilt rengi; her rengin olasılığıyla (kendi sekmesi).",
+      "hirisplex_s": "saç rengi (tonuyla) ve cilt rengi; her rengin olasılığıyla (kendi sekmesi).",
       "traits_table": "tek bir varyanta bağlı özellikler, makaleleriyle (kendi sekmesi).",
       "gwas_catalog": "yayımlanmış çalışmalardan diğer özellikler (kendi sekmesi) ve dört kişilik özelliğinin varyantları (Zihin ve davranış sekmesi).",
       "thousand_genomes": "varyantlarınızın her kıtada ne kadar yaygın olduğu (kendi sekmesi).",
@@ -2810,7 +2810,7 @@
       "imputation_panel": "dosyanızın okumadığı konumları çıkarır (imputasyonlu analiz)."
     },
     "intro": {
-      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam ve Indiana Üniversitesi), her göz rengi (3), saç rengi (4, açık ya da koyu tonla) ve cilt rengi (5) için olasılığı vermek üzere 41 varyant kullanır. Adli laboratuvarların kullandığı sistemdir. Program, DNA'nızı hiçbir yere göndermeden web sitesiyle aynı hesapları yapar.",
+      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam ve Indiana Üniversitesi), her saç rengi (4, açık ya da koyu tonla) ve cilt rengi (5) için olasılığı vermek üzere 41 varyant kullanır. Adli laboratuvarların kullandığı sistemdir. Program, DNA'nızı hiçbir yere göndermeden web sitesiyle aynı hesapları yapar.",
       "traits_table": "Çoğunlukla iyi incelenmiş tek bir varyanta bağlı özellikler; bunu gösteren makalelerle.",
       "gwas_catalog": "Yayımlanmış bir çalışmanın taşıdığınız bir alelle ilişki bulduğu diğer özellikler (görünüm, duyular, uyku, kahve, alkol…).",
       "thousand_genomes": "Sonuçlarınızdaki varyantlar her gende ve her kıtada ne kadar yaygın oldukları (1000 Genomes).",
@@ -2840,16 +2840,6 @@
       "body": "Vücut",
       "sleep": "Uyku",
       "hair": "Saç"
-    },
-    "eye": {
-      "title": "Göz rengi",
-      "conclusion": {
-        "blue": "DNA'nıza göre en olası olan mavi gözlerdir.",
-        "intermediate": "DNA'nıza göre en olası olan ara tonda (yeşil ya da ela) gözlerdir.",
-        "brown": "DNA'nıza göre en olası olan kahverengi gözlerdir."
-      },
-      "guide": "Okuma: yazarların önerdiği gibi, en olası renk.",
-      "model": "HIrisPlex-S göz rengi modeli: çoğu Avrupalı 9466 kişi üzerinde eğitilmiş 6 varyant (HIrisPlex-S web aracının veri tabanı; model Walsh S. ve ark., Forensic Sci Int Genet 2014 ve Chaitanya L. ve ark., Forensic Sci Int Genet 2018'e aittir). Doğruluk (AUC): mavi 0,94, ara ton 0,74, kahverengi 0,95 (Walsh S. ve ark., Forensic Sci Int Genet 2011). Diğer topluluklarda daha az doğrudur."
     },
     "hair": {
       "title": "Saç rengi",
@@ -2887,11 +2877,6 @@
       "model": "HIrisPlex-S cilt rengi modeli: dünyanın dört bir yanından 31 topluluğa ait 1423 kişi üzerinde eğitilmiş, 16 gende 36 varyant (Walsh S. ve ark., Hum Genet 2017; Chaitanya L. ve ark., 2018). Doğruluk (1000 çapraz doğrulamanın ortalama AUC'si): çok soluk 0,74, soluk 0,72, ara ton 0,73, koyu 0,87, koyu-siyah 0,97 (Walsh S. ve ark., 2017). Güneş de cilt rengini değiştirir."
     },
     "cat": {
-      "eye": {
-        "blue": "Mavi",
-        "intermediate": "Ara ton",
-        "brown": "Kahverengi"
-      },
       "hair": {
         "blond": "Sarı",
         "brown": "Kahverengi",
@@ -2920,8 +2905,6 @@
       "all_levels": "Tüm düzeylerde: {{parts}}.",
       "none": "bu düzeye sahip kimse yoktu",
       "group": {
-        "eye_blue_brown": "mavi ya da kahverengi gözlülerde {{n}} kişiden {{ok}} doğru",
-        "eye_green_hazel": "yeşil ya da ela gözlülerde {{n}} kişiden {{ok}}",
         "hair_all": "{{n}} kişiden {{ok}} doğru, 10'da yaklaşık {{tenths}}"
       },
       "source": "{{date}} tarihinde, Harvard Kişisel Genom Projesi'nin {{people}} kişisinin çipleriyle ({{chips}}) ve her birinin anketinde bildirdiği renkle ölçüldü; {{counted}} tanesi karşılaştırılabilir bir renk bildiriyor. Daha fazlası Temel kavramlar'da, “Ölçülen doğruluk”."
@@ -2987,7 +2970,7 @@
     "coverage_title": "Dosyanız ne söyleyebilir",
     "coverage_intro": "Dosyanızın bu bölümün hangi varyantlarını okuduğu. Bir şeyin görünmemesi, ona sahip olmadığınız anlamına gelmez: çipiniz o konumu okumuyor olabilir.",
     "cov": {
-      "pigment_title": "Göz, saç ve cilt rengi",
+      "pigment_title": "Saç ve cilt rengi",
       "model_done": "{{model}}: hesaplandı.",
       "model_blocked_one": "{{model}}: hesaplanamıyor, modelin {{count}} varyantı eksik ({{list}}).",
       "model_blocked_other": "{{model}}: hesaplanamıyor, modelin {{count}} varyantı eksik ({{list}}).",
@@ -3124,7 +3107,7 @@
       }
     },
     "tab_name": {
-      "hirisplex_s": "Gözler, saç ve cilt",
+      "hirisplex_s": "Saç ve cilt",
       "traits_table": "Tek gen özellikleri",
       "gwas_catalog": "Diğer özellikler",
       "blood_groups": "Kan grupları",

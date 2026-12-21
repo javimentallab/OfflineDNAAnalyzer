@@ -1138,13 +1138,13 @@
     },
     "measured_accuracy": {
       "title": "Gemessene Genauigkeit",
-      "body": "Die Stufe eines Ergebnisses (Zuverlässig, Gewisse Zweifel, Unzuverlässig) stammt immer aus seiner Quelle: aus der Einstufung der Datenbank oder, bei einem Vorhersagemodell, aus der Wahrscheinlichkeit, die das Modell selbst angibt. Das Programm erfindet sie nicht.\n\nGemessene Genauigkeit ist etwas anderes: wie oft das Programm bei echten Menschen, deren Wahrheit bekannt ist, richtig lag. Bei Augen und Haaren wurde sie mit Menschen aus dem Harvard Personal Genome Project gemessen, die einen 23andMe-Chip haben und ihre Farbe in einer Umfrage angeben. Sie zeigt, was die Stufe nicht sagt: HIrisPlex-S gibt als Zuverlässig blaue oder braune Augen an, die grün oder haselnussbraun sind, und bei den Haaren liegt es auf jeder Stufe etwa gleich oft richtig.\n\nWenn Stufe und gemessene Genauigkeit nicht übereinstimmen, sagt die gemessene Genauigkeit, wie sich das Modell bei Menschen wie denen der Studie geschlagen hat: wenige, und fast alle europäischer Herkunft.",
-      "example": "Der Kasten „Gemessene Genauigkeit“ der Karten „Augenfarbe“ und „Haarfarbe“ unter Merkmale."
+      "body": "Die Stufe eines Ergebnisses (Zuverlässig, Gewisse Zweifel, Unzuverlässig) stammt immer aus seiner Quelle: aus der Einstufung der Datenbank oder, bei einem Vorhersagemodell, aus der Wahrscheinlichkeit, die das Modell selbst angibt. Das Programm erfindet sie nicht.\n\nGemessene Genauigkeit ist etwas anderes: wie oft das Programm bei echten Menschen, deren Wahrheit bekannt ist, richtig lag. Bei den Haaren wurde sie mit Menschen aus dem Harvard Personal Genome Project gemessen, die einen 23andMe-Chip haben und ihre Farbe in einer Umfrage angeben. Sie zeigt, was die Stufe nicht sagt: Bei den Haaren liegt es auf jeder Stufe etwa gleich oft richtig.\n\nWenn Stufe und gemessene Genauigkeit nicht übereinstimmen, sagt die gemessene Genauigkeit, wie sich das Modell bei Menschen wie denen der Studie geschlagen hat: wenige, und fast alle europäischer Herkunft.",
+      "example": "Der Kasten „Gemessene Genauigkeit“ der Karte „Haarfarbe“ unter Merkmale."
     },
     "trait_models": {
       "title": "Vorhersagemodelle: Wahrscheinlichkeiten und AUC",
-      "body": "Für Merkmale wie die Augenfarbe passen Forschende ein Modell an Tausende Menschen an, deren DNA und Farbe bekannt sind. Für jeden Genotyp gibt das Modell für jede Farbe eine Wahrscheinlichkeit an (zum Beispiel 80 % braun, 15 % intermediär und 5 % blau); die vorhergesagte Farbe ist die wahrscheinlichste. Für Haare und Haut geben die Autoren außerdem eine Lesehilfe an, die den Farbton oder die zweite Kategorie betrachtet: „braun oder dunkelbraun“, „hell, eher dunkler“.\n\nDie Genauigkeit wird mit der AUC gemessen: 1 liegt immer richtig, und 0,5 ist nicht besser als eine Münze zu werfen. HIrisPlex-S unterscheidet blaue und braune Augen sehr gut (0,94 und 0,95), rotes Haar (0,92) und dunkle Haut (0,87 und 0,97) und weniger gut intermediäre Augen und helle Haut (0,72 bis 0,74).\n\nIm Programm ist die Stufe jeder Vorhersage die Wahrscheinlichkeit, die das Modell selbst der vorhergesagten Farbe gibt: Zuverlässig ab 70 %, Gewisse Zweifel von 50 bis 70 % und darunter Unzuverlässig. Die AUC und das, was abgeleitet wurde, stehen auf der Karte, ändern aber die Stufe nicht. Was mit echten Menschen gemessen wurde, steht gesondert unter „Gemessene Genauigkeit“.",
-      "example": "Die Karte „Augenfarbe“ im Reiter „Augen, Haare und Haut“ unter Merkmale, mit einem Balken pro Farbe."
+      "body": "Für Merkmale wie die Haarfarbe passen Forschende ein Modell an Tausende Menschen an, deren DNA und Farbe bekannt sind. Für jeden Genotyp gibt das Modell für jede Farbe eine Wahrscheinlichkeit an (zum Beispiel 70 % braun, 20 % blond, 8 % schwarz und 2 % rot); die vorhergesagte Farbe ist die wahrscheinlichste. Für Haare und Haut geben die Autoren außerdem eine Lesehilfe an, die den Farbton oder die zweite Kategorie betrachtet: „braun oder dunkelbraun“, „hell, eher dunkler“.\n\nDie Genauigkeit wird mit der AUC gemessen: 1 liegt immer richtig, und 0,5 ist nicht besser als eine Münze zu werfen. HIrisPlex-S unterscheidet rotes Haar (0,92) und dunkle Haut (0,87 und 0,97) sehr gut und weniger gut braunes Haar und helle Haut (0,72 bis 0,74).\n\nIm Programm ist die Stufe jeder Vorhersage die Wahrscheinlichkeit, die das Modell selbst der vorhergesagten Farbe gibt: Zuverlässig ab 70 %, Gewisse Zweifel von 50 bis 70 % und darunter Unzuverlässig. Die AUC und das, was abgeleitet wurde, stehen auf der Karte, ändern aber die Stufe nicht. Was mit echten Menschen gemessen wurde, steht gesondert unter „Gemessene Genauigkeit“.",
+      "example": "Die Karte „Haarfarbe“ im Reiter „Haare und Haut“ unter Merkmale, mit einem Balken pro Farbe."
     },
     "gwas": {
       "title": "Assoziationsstudien (GWAS) und p-Werte",
@@ -1356,7 +1356,7 @@
       "hpo_translation": "Offizielle HPO-Namen, in Ihre Sprache übersetzt.",
       "acmg": "84 Gene, bei denen die ACMG rät, einen bestätigten Befund mitzuteilen.",
       "strchive": "Mit Krankheiten verbundene DNA-Repeats, mit ihren normalen und krankhaften Bereichen.",
-      "hirisplex_s": "Forensisches System, das Augen-, Haar- und Hautfarbe vorhersagt.",
+      "hirisplex_s": "Forensisches System, das Haar- und Hautfarbe vorhersagt.",
       "traits_table": "Tabelle des Programms mit Merkmalen, die von einer gut untersuchten Variante abhängen.",
       "blood_groups": "Tabelle des Programms mit den Blutgruppen, die an einer oder zwei Positionen gelesen werden.",
       "studies": "Aus wissenschaftlichen Arbeiten zu diesen Varianten erstellte Tabelle des Programms.",
@@ -1530,7 +1530,7 @@
       "clinpgx": "Zusammenhänge zwischen Varianten und Medikamenten von ClinPGx (früher PharmGKB), mit dem, was es zu Ihrem Genotyp sagt.",
       "pgs": "Jeder Score des PGS Catalog, angewendet auf Ihre Datei: wie er erstellt wurde und wo Sie liegen.",
       "polygenic_kg": "Dieselben Scores bei den 2.504 Menschen von 1000 Genomes, im Vergleich zu Ihrer Herkunft.",
-      "hirisplex_s": "Wahrscheinlichkeit jeder Augen-, Haar- und Hautfarbe, so wie forensische Labore sie berechnen.",
+      "hirisplex_s": "Wahrscheinlichkeit jeder Haar- und Hautfarbe, so wie forensische Labore sie berechnen.",
       "traits_table": "Merkmale, die überwiegend von einer gut untersuchten Variante abhängen, mit ihren Arbeiten.",
       "gwas_catalog": "Weitere Merkmale, bei denen eine veröffentlichte Studie eine Assoziation mit einem Ihrer Allele fand.",
       "blood_groups": "Blutgruppen, die von einer oder zwei Positionen bestimmt werden, anhand der ISBT-Tabellen geprüft.",
@@ -2793,15 +2793,15 @@
     "studies": "archaische Varianten mit untersuchter Wirkung, für das Programm aus den wissenschaftlichen Artikeln ausgewählt, jeweils mit ihren Quellen."
   },
   "traits": {
-    "subtitle": "Merkmale, die von wenigen Genen abhängen: Augen-, Haar- und Hautfarbe, Kaffee, Alkohol, bitterer Geschmack, Ohrenschmalz… und weitere Merkmale aus veröffentlichten Studien. Jedes Ergebnis sagt, wie weit man ihm trauen kann.",
+    "subtitle": "Merkmale, die von wenigen Genen abhängen: Haar- und Hautfarbe, Kaffee, Alkohol, bitterer Geschmack, Ohrenschmalz… und weitere Merkmale aus veröffentlichten Studien. Jedes Ergebnis sagt, wie weit man ihm trauen kann.",
     "search": "Merkmal, Gen oder rsID suchen",
     "base": {
-      "hirisplex_s": "HIrisPlex-S-Modelle für Augen-, Haar- und Hautfarbe des Erasmus MC (im Programm enthalten)",
+      "hirisplex_s": "HIrisPlex-S-Modelle für Haar- und Hautfarbe des Erasmus MC (im Programm enthalten)",
       "traits_table": "Tabelle monogener Merkmale (im Programm enthalten)",
       "blood_groups": "Blutgruppentabelle (im Programm enthalten)"
     },
     "role": {
-      "hirisplex_s": "Augenfarbe, Haarfarbe (mit ihrem Farbton) und Hautfarbe, mit der Wahrscheinlichkeit jeder Farbe (eigener Reiter).",
+      "hirisplex_s": "Haarfarbe (mit ihrem Farbton) und Hautfarbe, mit der Wahrscheinlichkeit jeder Farbe (eigener Reiter).",
       "traits_table": "Merkmale, die von einer einzelnen Variante abhängen, mit ihren Artikeln (eigener Reiter).",
       "gwas_catalog": "weitere Merkmale aus veröffentlichten Studien (eigener Reiter) und die Varianten von vier Persönlichkeitsmerkmalen (Reiter Geist und Verhalten).",
       "thousand_genomes": "wie häufig Ihre Varianten auf jedem Kontinent sind (eigener Reiter).",
@@ -2810,7 +2810,7 @@
       "imputation_panel": "leitet die Positionen ab, die Ihre Datei nicht liest (Analyse mit Imputation)."
     },
     "intro": {
-      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, und Indiana University) verwendet 41 Varianten, um die Wahrscheinlichkeit jeder Augenfarbe (3), Haarfarbe (4, mit hellem oder dunklem Farbton) und Hautfarbe (5) anzugeben. Es ist das System, das forensische Labore verwenden. Das Programm führt dieselben Berechnungen wie seine Website durch, ohne Ihre DNA irgendwohin zu senden.",
+      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, und Indiana University) verwendet 41 Varianten, um die Wahrscheinlichkeit jeder Haarfarbe (4, mit hellem oder dunklem Farbton) und Hautfarbe (5) anzugeben. Es ist das System, das forensische Labore verwenden. Das Programm führt dieselben Berechnungen wie seine Website durch, ohne Ihre DNA irgendwohin zu senden.",
       "traits_table": "Merkmale, die überwiegend von einer gut untersuchten Variante abhängen, mit den Artikeln, die das zeigen.",
       "gwas_catalog": "Weitere Merkmale (Aussehen, Sinne, Schlaf, Kaffee, Alkohol…), bei denen eine veröffentlichte Studie eine Assoziation mit einem Allel fand, das Sie tragen.",
       "thousand_genomes": "Die Varianten Ihrer Ergebnisse in jedem Gen und wie häufig sie auf jedem Kontinent sind (1000 Genomes).",
@@ -2840,16 +2840,6 @@
       "body": "Körper",
       "sleep": "Schlaf",
       "hair": "Haare"
-    },
-    "eye": {
-      "title": "Augenfarbe",
-      "conclusion": {
-        "blue": "Nach Ihrer DNA sind blaue Augen am wahrscheinlichsten.",
-        "intermediate": "Nach Ihrer DNA sind intermediäre Augen (grün oder haselnussbraun) am wahrscheinlichsten.",
-        "brown": "Nach Ihrer DNA sind braune Augen am wahrscheinlichsten."
-      },
-      "guide": "Lesart: die wahrscheinlichste Farbe, wie es die Autoren empfehlen.",
-      "model": "HIrisPlex-S-Modell der Augenfarbe: 6 Varianten, an 9466 Menschen trainiert, überwiegend Europäern (die Datenbank des Web-Tools HIrisPlex-S; das Modell stammt von Walsh S. et al., Forensic Sci Int Genet 2014, und Chaitanya L. et al., Forensic Sci Int Genet 2018). Genauigkeit (AUC): blau 0,94, intermediär 0,74, braun 0,95 (Walsh S. et al., Forensic Sci Int Genet 2011). In anderen Populationen ist es weniger genau."
     },
     "hair": {
       "title": "Haarfarbe",
@@ -2887,11 +2877,6 @@
       "model": "HIrisPlex-S-Modell der Hautfarbe: 36 Varianten in 16 Genen, an 1423 Menschen aus 31 Populationen weltweit trainiert (Walsh S. et al., Hum Genet 2017; Chaitanya L. et al., 2018). Genauigkeit (mittlere AUC aus 1000 Kreuzvalidierungen): sehr hell 0,74, hell 0,72, intermediär 0,73, dunkel 0,87, dunkel bis schwarz 0,97 (Walsh S. et al., 2017). Auch die Sonne verändert die Hautfarbe."
     },
     "cat": {
-      "eye": {
-        "blue": "Blau",
-        "intermediate": "Intermediär",
-        "brown": "Braun"
-      },
       "hair": {
         "blond": "Blond",
         "brown": "Braun",
@@ -2920,8 +2905,6 @@
       "all_levels": "Auf allen Stufen: {{parts}}.",
       "none": "niemand hatte diese Stufe",
       "group": {
-        "eye_blue_brown": "mit blauen oder braunen Augen, {{ok}} von {{n}} Mal richtig",
-        "eye_green_hazel": "mit grünen oder haselnussbraunen Augen, {{ok}} von {{n}}",
         "hair_all": "{{ok}} von {{n}} Mal richtig, etwa {{tenths}} von 10"
       },
       "source": "Gemessen am {{date}} mit den Chips ({{chips}}) von {{people}} Menschen des Harvard Personal Genome Project und der Farbe, die jeder in seiner Umfrage angibt; {{counted}} geben eine vergleichbare Farbe an. Mehr unter Grundbegriffe, „Gemessene Genauigkeit“."
@@ -2987,7 +2970,7 @@
     "coverage_title": "Was Ihre Datei aussagen kann",
     "coverage_intro": "Welche Varianten dieses Abschnitts Ihre Datei liest. Wenn etwas nicht erscheint, heißt das nicht, dass Sie es nicht haben: Ihr Chip liest diese Position vielleicht nicht.",
     "cov": {
-      "pigment_title": "Augen-, Haar- und Hautfarbe",
+      "pigment_title": "Haar- und Hautfarbe",
       "model_done": "{{model}}: berechnet.",
       "model_blocked_one": "{{model}}: nicht berechenbar, es fehlt {{count}} Variante des Modells ({{list}}).",
       "model_blocked_other": "{{model}}: nicht berechenbar, es fehlen {{count}} Varianten des Modells ({{list}}).",
@@ -3124,7 +3107,7 @@
       }
     },
     "tab_name": {
-      "hirisplex_s": "Augen, Haare und Haut",
+      "hirisplex_s": "Haare und Haut",
       "traits_table": "Monogene Merkmale",
       "gwas_catalog": "Weitere Merkmale",
       "blood_groups": "Blutgruppen",

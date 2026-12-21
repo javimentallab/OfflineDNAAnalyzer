@@ -1,5 +1,5 @@
-//! Traits section: eye, hair and skin colour with HIrisPlex-S (the four models of the
-//! Erasmus MC web tool, computed here), single-gene traits from a table made for the program
+//! Traits section: hair and skin colour with HIrisPlex-S (three models of the Erasmus MC
+//! web tool, computed here; the eye colour model was removed for patent EP2195448), single-gene traits from a table made for the program
 //! (caffeine, alcohol, bitter taste, earwax…) and other traits from the GWAS Catalog.
 //! Every result says how far it can be trusted (good, fair, poor) and why.
 
@@ -41,7 +41,6 @@ pub struct TraitsReport {
     pub sex: Sex,
     /// Positions deduced by imputation in the analysed genome (0 = normal analysis).
     pub imputed_positions: u64,
-    pub eye: Option<hirisplex::Prediction>,
     /// Hair colour, with hair shade.
     pub hair: Option<hirisplex::Prediction>,
     pub skin: Option<hirisplex::Prediction>,
@@ -95,7 +94,7 @@ pub fn imputation_sites(store: &Store) -> dna_impute::Sites {
 }
 
 pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, TraitsError> {
-    let hirisplex::Pigmentation { eye, hair, skin, blocked, coverage: hirisplex } = hirisplex::analyse(g);
+    let hirisplex::Pigmentation { hair, skin, blocked, coverage: hirisplex } = hirisplex::analyse(g);
     let (traits, traits_missing) = table::analyse(g);
     let traits_missing_snps = missing_snps(&traits_missing);
     let gwas = gwas::analyse(g, store, lang)?;
@@ -103,7 +102,7 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, Tr
     let to37 = dna_health::findings::ToDbBuild::load(store, g.build, Build::GRCh37);
     let blood = blood::analyse(g, to37.as_ref());
     // One pass over 1000 Genomes for the genes and for the strand of the personality variants.
-    let (genes, sites) = gene_infos(g, store, [&eye, &hair, &skin], &traits, &gwas, &blood, &personality::wanted(&personality));
+    let (genes, sites) = gene_infos(g, store, [&hair, &skin], &traits, &gwas, &blood, &personality::wanted(&personality));
     personality::check_strand(&mut personality, &sites);
     let suffix = if g.build == Build::GRCh38 { "grch38" } else { "grch37" };
     let mut bases_used: Vec<BaseUse> = ["hirisplex_s", "traits_table"].iter().map(|id| BaseUse { id: id.to_string(), version: TABLES_VERSION.into() }).collect();
@@ -128,7 +127,6 @@ pub fn analyse(g: &Genome, store: &Store, lang: &str) -> Result<TraitsReport, Tr
         build: g.build,
         sex: g.sex,
         imputed_positions: g.imputed_count() as u64,
-        eye,
         hair,
         skin,
         blocked,
@@ -172,7 +170,7 @@ fn variant(chrom: u8, pos37: Option<u32>, rsid: i64, reference: String, alternat
 fn gene_infos(
     g: &Genome,
     store: &Store,
-    pigmentation: [&Option<hirisplex::Prediction>; 3],
+    pigmentation: [&Option<hirisplex::Prediction>; 2],
     traits: &[table::TraitResult],
     gw: &gwas::GwasResult,
     blood: &blood::BloodReport,

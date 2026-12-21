@@ -45,7 +45,6 @@
 # Scandinavian hunter-gatherers: Guenther et al. 2018 (genomes of 9,500-6,000 years ago with
 # the light-pigmentation alleles of SLC24A5, SLC45A2 and HERC2 at high frequency, unlike the
 # hunter-gatherers of western and eastern Europe).
-herc2_eyes	iberia	hunter_gatherers		Olalde et al. 2014, Nature|10.1038/nature12960
 slc24a5_skin	iberia	farmers	-5500	Mathieson et al. 2015, Nature|10.1038/nature16152;Olalde et al. 2019, Science|10.1126/science.aav4040
 slc24a5_skin	west_central_europe	farmers	-5500	Mathieson et al. 2015, Nature|10.1038/nature16152;Haak et al. 2015, Nature|10.1038/nature14317
 slc45a2_skin	iberia	farmers	-5500	Mathieson et al. 2015, Nature|10.1038/nature16152;Olalde et al. 2019, Science|10.1126/science.aav4040
@@ -58,7 +57,6 @@ fads1_diet	iberia	farmers	-5500	Mathieson & Mathieson 2018, Molecular Biology an
 hla_drb1_1501	west_central_europe	steppe	-2500	Barrie et al. 2024, Nature|10.1038/s41586-023-06618-z;Haak et al. 2015, Nature|10.1038/nature14317
 hla_drb1_1501	british_isles	steppe	-2500	Barrie et al. 2024, Nature|10.1038/s41586-023-06618-z;Olalde et al. 2018, Nature|10.1038/nature25738
 hla_drb1_1501	iberia	steppe	-2500	Barrie et al. 2024, Nature|10.1038/s41586-023-06618-z;Olalde et al. 2019, Science|10.1126/science.aav4040
-herc2_eyes	north_europe	hunter_gatherers		Guenther et al. 2018, PLoS Biology|10.1371/journal.pbio.2003703
 slc24a5_skin	north_europe	hunter_gatherers		Guenther et al. 2018, PLoS Biology|10.1371/journal.pbio.2003703;Mathieson et al. 2015, Nature|10.1038/nature16152
 slc24a5_skin	balkans	farmers	-6500	Hofmanova et al. 2016, PNAS|10.1073/pnas.1523951113;Mathieson et al. 2018, Nature|10.1038/nature25778
 slc24a5_skin	north_africa	iberian_farmers	-3000	Fregel et al. 2018, PNAS|10.1073/pnas.1800851115

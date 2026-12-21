@@ -1138,13 +1138,13 @@
     },
     "measured_accuracy": {
       "title": "Accuratezza misurata",
-      "body": "Il livello di un risultato (Affidabile, Qualche dubbio, Inaffidabile) viene sempre dalla sua fonte: dalla classificazione del database o, per un modello di previsione, dalla probabilità che dà il modello stesso. Il programma non lo inventa.\n\nL'accuratezza misurata è un'altra cosa: quanto spesso il programma ha avuto ragione con persone reali di cui si conosce la verità. Per occhi e capelli è stata misurata con persone dell'Harvard Personal Genome Project che hanno un chip 23andMe e indicano il proprio colore in un sondaggio. Mostra ciò che il livello non dice: HIrisPlex-S dà come Affidabili, blu o marroni, occhi che sono verdi o nocciola, e per i capelli ha ragione quasi con la stessa frequenza a qualsiasi livello.\n\nQuando il livello e l'accuratezza misurata non coincidono, l'accuratezza misurata dice come è andato il modello con persone come quelle dello studio: poche, e quasi tutte di origine europea.",
-      "example": "Il riquadro «Accuratezza misurata» delle schede «Colore degli occhi» e «Colore dei capelli» in Tratti."
+      "body": "Il livello di un risultato (Affidabile, Qualche dubbio, Inaffidabile) viene sempre dalla sua fonte: dalla classificazione del database o, per un modello di previsione, dalla probabilità che dà il modello stesso. Il programma non lo inventa.\n\nL'accuratezza misurata è un'altra cosa: quanto spesso il programma ha avuto ragione con persone reali di cui si conosce la verità. Per i capelli è stata misurata con persone dell'Harvard Personal Genome Project che hanno un chip 23andMe e indicano il proprio colore in un sondaggio. Mostra ciò che il livello non dice: per i capelli ha ragione quasi con la stessa frequenza a qualsiasi livello.\n\nQuando il livello e l'accuratezza misurata non coincidono, l'accuratezza misurata dice come è andato il modello con persone come quelle dello studio: poche, e quasi tutte di origine europea.",
+      "example": "Il riquadro «Accuratezza misurata» della scheda «Colore dei capelli» in Tratti."
     },
     "trait_models": {
       "title": "Modelli di previsione: probabilità e AUC",
-      "body": "Per tratti come il colore degli occhi, i ricercatori adattano un modello su migliaia di persone di cui sono noti DNA e colore. Per ogni genotipo il modello dà una probabilità per ogni colore (per esempio, 80% marrone, 15% intermedio e 5% blu); il colore previsto è il più probabile. Per capelli e pelle, gli autori danno anche una guida di lettura che guarda la tonalità o la seconda categoria: «marrone o marrone scuro», «chiaro, tendente allo scuro».\n\nL'accuratezza si misura con l'AUC: 1 significa avere sempre ragione e 0,5 non fare meglio che lanciare una moneta. HIrisPlex-S distingue molto bene gli occhi blu e marroni (0,94 e 0,95), i capelli rossi (0,92) e le pelli scure (0,87 e 0,97), e meno bene gli occhi intermedi e le pelli chiare (da 0,72 a 0,74).\n\nNel programma, il livello di ogni previsione è la probabilità che il modello stesso dà al colore previsto: Affidabile dal 70%, Qualche dubbio dal 50 al 70% e Inaffidabile sotto. L'AUC e ciò che è stato dedotto sono indicati nella scheda ma non cambiano il livello. Ciò che è stato misurato con persone reali va a parte, sotto «Accuratezza misurata».",
-      "example": "La scheda «Colore degli occhi» nella scheda «Occhi, capelli e pelle» di Tratti, con una barra per ogni colore."
+      "body": "Per tratti come il colore dei capelli, i ricercatori adattano un modello su migliaia di persone di cui sono noti DNA e colore. Per ogni genotipo il modello dà una probabilità per ogni colore (per esempio, 70% castano, 20% biondo, 8% nero e 2% rosso); il colore previsto è il più probabile. Per capelli e pelle, gli autori danno anche una guida di lettura che guarda la tonalità o la seconda categoria: «marrone o marrone scuro», «chiaro, tendente allo scuro».\n\nL'accuratezza si misura con l'AUC: 1 significa avere sempre ragione e 0,5 non fare meglio che lanciare una moneta. HIrisPlex-S distingue molto bene i capelli rossi (0,92) e le pelli scure (0,87 e 0,97), e meno bene i capelli castani e le pelli chiare (da 0,72 a 0,74).\n\nNel programma, il livello di ogni previsione è la probabilità che il modello stesso dà al colore previsto: Affidabile dal 70%, Qualche dubbio dal 50 al 70% e Inaffidabile sotto. L'AUC e ciò che è stato dedotto sono indicati nella scheda ma non cambiano il livello. Ciò che è stato misurato con persone reali va a parte, sotto «Accuratezza misurata».",
+      "example": "La scheda «Colore dei capelli» nella scheda «Capelli e pelle» di Tratti, con una barra per ogni colore."
     },
     "gwas": {
       "title": "Studi di associazione (GWAS) e valori p",
@@ -1356,7 +1356,7 @@
       "hpo_translation": "Nomi ufficiali dell'HPO tradotti nella tua lingua.",
       "acmg": "84 geni per cui l'ACMG consiglia di comunicare un riscontro confermato.",
       "strchive": "Ripetizioni di DNA collegate a malattie, con i loro intervalli normali e di malattia.",
-      "hirisplex_s": "Sistema forense che prevede il colore di occhi, capelli e pelle.",
+      "hirisplex_s": "Sistema forense che prevede il colore di capelli e pelle.",
       "traits_table": "Tabella del programma dei tratti che dipendono da una sola variante ben studiata.",
       "blood_groups": "Tabella del programma dei gruppi sanguigni letti da una o due posizioni.",
       "studies": "Tabella del programma costruita da articoli scientifici su queste varianti.",
@@ -1530,7 +1530,7 @@
       "clinpgx": "Associazioni variante–farmaco di ClinPGx (in precedenza PharmGKB), con ciò che dice del tuo genotipo.",
       "pgs": "Ogni punteggio del PGS Catalog applicato al tuo file: come è stato costruito e dove ti collochi.",
       "polygenic_kg": "Gli stessi punteggi nelle 2.504 persone di 1000 Genomes, rispetto alle tue origini.",
-      "hirisplex_s": "Probabilità di ogni colore di occhi, capelli e pelle, come la calcolano i laboratori forensi.",
+      "hirisplex_s": "Probabilità di ogni colore di capelli e pelle, come la calcolano i laboratori forensi.",
       "traits_table": "Tratti che dipendono soprattutto da una sola variante ben studiata, con i loro articoli.",
       "gwas_catalog": "Altri tratti per cui uno studio pubblicato ha trovato un'associazione con uno dei tuoi alleli.",
       "blood_groups": "Gruppi sanguigni decisi da una o due posizioni, verificati con le tabelle dell'ISBT.",
@@ -2793,15 +2793,15 @@
     "studies": "varianti arcaiche con un effetto studiato, scelte per il programma dagli articoli scientifici, ciascuna con i suoi riferimenti."
   },
   "traits": {
-    "subtitle": "Tratti che dipendono da pochi geni: colore di occhi, capelli e pelle, caffè, alcol, gusto amaro, cerume… e altri tratti da studi pubblicati. Ogni risultato dice quanto ci si può fidare.",
+    "subtitle": "Tratti che dipendono da pochi geni: colore di capelli e pelle, caffè, alcol, gusto amaro, cerume… e altri tratti da studi pubblicati. Ogni risultato dice quanto ci si può fidare.",
     "search": "Cerca tratto, gene o rsID",
     "base": {
-      "hirisplex_s": "Modelli HIrisPlex-S di colore di occhi, capelli e pelle dell'Erasmus MC (inclusi nel programma)",
+      "hirisplex_s": "Modelli HIrisPlex-S di colore di capelli e pelle dell'Erasmus MC (inclusi nel programma)",
       "traits_table": "Tabella dei tratti monogenici (inclusa nel programma)",
       "blood_groups": "Tabella dei gruppi sanguigni (inclusa nel programma)"
     },
     "role": {
-      "hirisplex_s": "colore degli occhi, colore dei capelli (con la sua tonalità) e colore della pelle, con la probabilità di ogni colore (scheda propria).",
+      "hirisplex_s": "colore dei capelli (con la sua tonalità) e colore della pelle, con la probabilità di ogni colore (scheda propria).",
       "traits_table": "tratti che dipendono da una sola variante, con i loro articoli (scheda propria).",
       "gwas_catalog": "altri tratti da studi pubblicati (scheda propria) e le varianti di quattro tratti di personalità (scheda Mente e comportamento).",
       "thousand_genomes": "quanto sono comuni le tue varianti in ogni continente (scheda propria).",
@@ -2810,7 +2810,7 @@
       "imputation_panel": "deduce le posizioni che il tuo file non legge (analisi con imputazione)."
     },
     "intro": {
-      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, e Indiana University) usa 41 varianti per dare la probabilità di ogni colore degli occhi (3), dei capelli (4, con una tonalità chiara o scura) e della pelle (5). È il sistema che usano i laboratori forensi. Il programma fa gli stessi calcoli del suo sito web, senza inviare il tuo DNA da nessuna parte.",
+      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, e Indiana University) usa 41 varianti per dare la probabilità di ogni colore dei capelli (4, con una tonalità chiara o scura) e della pelle (5). È il sistema che usano i laboratori forensi. Il programma fa gli stessi calcoli del suo sito web, senza inviare il tuo DNA da nessuna parte.",
       "traits_table": "Tratti che dipendono soprattutto da una sola variante ben studiata, con gli articoli che lo dimostrano.",
       "gwas_catalog": "Altri tratti (aspetto, sensi, sonno, caffè, alcol…) per cui uno studio pubblicato ha trovato un'associazione con un allele che porti.",
       "thousand_genomes": "Le varianti dei tuoi risultati in ciascun gene e quanto sono comuni in ogni continente (1000 Genomes).",
@@ -2840,16 +2840,6 @@
       "body": "Corpo",
       "sleep": "Sonno",
       "hair": "Capelli"
-    },
-    "eye": {
-      "title": "Colore degli occhi",
-      "conclusion": {
-        "blue": "Dal tuo DNA, gli occhi azzurri sono i più probabili.",
-        "intermediate": "Dal tuo DNA, gli occhi intermedi (verdi o nocciola) sono i più probabili.",
-        "brown": "Dal tuo DNA, gli occhi marroni sono i più probabili."
-      },
-      "guide": "Lettura: il colore più probabile, come consigliano gli autori.",
-      "model": "Modello HIrisPlex-S del colore degli occhi: 6 varianti, addestrato su 9466 persone, per lo più europee (il database dello strumento web HIrisPlex-S; il modello è di Walsh S. et al., Forensic Sci Int Genet 2014, e Chaitanya L. et al., Forensic Sci Int Genet 2018). Accuratezza (AUC): azzurro 0,94, intermedio 0,74, marrone 0,95 (Walsh S. et al., Forensic Sci Int Genet 2011). È meno accurato in altre popolazioni."
     },
     "hair": {
       "title": "Colore dei capelli",
@@ -2887,11 +2877,6 @@
       "model": "Modello HIrisPlex-S del colore della pelle: 36 varianti in 16 geni, addestrato su 1423 persone di 31 popolazioni di tutto il mondo (Walsh S. et al., Hum Genet 2017; Chaitanya L. et al., 2018). Accuratezza (AUC medio di 1000 validazioni incrociate): molto chiara 0,74, chiara 0,72, intermedia 0,73, scura 0,87, da scura a nera 0,97 (Walsh S. et al., 2017). Anche il sole cambia il colore della pelle."
     },
     "cat": {
-      "eye": {
-        "blue": "Azzurro",
-        "intermediate": "Intermedio",
-        "brown": "Marrone"
-      },
       "hair": {
         "blond": "Biondo",
         "brown": "Castano",
@@ -2920,8 +2905,6 @@
       "all_levels": "A tutti i livelli: {{parts}}.",
       "none": "nessuno aveva questo livello",
       "group": {
-        "eye_blue_brown": "con occhi azzurri o marroni, corretto {{ok}} volte su {{n}}",
-        "eye_green_hazel": "con occhi verdi o nocciola, {{ok}} su {{n}}",
         "hair_all": "corretto {{ok}} volte su {{n}}, circa {{tenths}} su 10"
       },
       "source": "Misurata il {{date}} con i chip ({{chips}}) di {{people}} persone dell'Harvard Personal Genome Project e il colore che ciascuna indica nel suo sondaggio; {{counted}} indicano un colore confrontabile. Altro in Nozioni di base, «Accuratezza misurata»."
@@ -2987,7 +2970,7 @@
     "coverage_title": "Cosa può dire il tuo file",
     "coverage_intro": "Quali varianti di questa sezione legge il tuo file. Ciò che non compare non significa che tu non lo abbia: il tuo chip può non leggere quella posizione.",
     "cov": {
-      "pigment_title": "Colore di occhi, capelli e pelle",
+      "pigment_title": "Colore di capelli e pelle",
       "model_done": "{{model}}: calcolato.",
       "model_blocked_one": "{{model}}: non si può calcolare, manca {{count}} variante del modello ({{list}}).",
       "model_blocked_other": "{{model}}: non si può calcolare, mancano {{count}} varianti del modello ({{list}}).",
@@ -3124,7 +3107,7 @@
       }
     },
     "tab_name": {
-      "hirisplex_s": "Occhi, capelli e pelle",
+      "hirisplex_s": "Capelli e pelle",
       "traits_table": "Tratti monogenici",
       "gwas_catalog": "Altri tratti",
       "blood_groups": "Gruppi sanguigni",

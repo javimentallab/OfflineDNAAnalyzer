@@ -1146,13 +1146,13 @@
     },
     "measured_accuracy": {
       "title": "Změřená přesnost",
-      "body": "Úroveň výsledku (Spolehlivé, S určitou pochybností, Nespolehlivé) vždy pochází z jeho zdroje: z klasifikace databáze nebo, u predikčního modelu, z pravděpodobnosti, kterou dává sám model. Program si ji nevymýšlí.\n\nZměřená přesnost je něco jiného: jak často měl program pravdu u skutečných lidí, jejichž skutečnost je známa. U očí a vlasů byla změřena u lidí z Harvard Personal Genome Project, kteří mají čip 23andMe a v dotazníku uvedli svou barvu. Ukazuje to, co úroveň neříká: HIrisPlex-S uvádí jako Spolehlivé modré nebo hnědé oči, které jsou ve skutečnosti zelené nebo oříškové, a u vlasů se trefuje přibližně stejně často na jakékoli úrovni.\n\nKdyž se úroveň a změřená přesnost neshodují, změřená přesnost říká, jak si model vedl u lidí, jako byli ti ve studii: málo a téměř všichni evropského původu.",
-      "example": "Rámeček „Změřená přesnost“ na kartách „Barva očí“ a „Barva vlasů“ ve Znacích."
+      "body": "Úroveň výsledku (Spolehlivé, S určitou pochybností, Nespolehlivé) vždy pochází z jeho zdroje: z klasifikace databáze nebo, u predikčního modelu, z pravděpodobnosti, kterou dává sám model. Program si ji nevymýšlí.\n\nZměřená přesnost je něco jiného: jak často měl program pravdu u skutečných lidí, jejichž skutečnost je známa. U vlasů byla změřena u lidí z Harvard Personal Genome Project, kteří mají čip 23andMe a v dotazníku uvedli svou barvu. Ukazuje to, co úroveň neříká: u vlasů se trefuje přibližně stejně často na jakékoli úrovni.\n\nKdyž se úroveň a změřená přesnost neshodují, změřená přesnost říká, jak si model vedl u lidí, jako byli ti ve studii: málo a téměř všichni evropského původu.",
+      "example": "Rámeček „Změřená přesnost“ na kartě „Barva vlasů“ ve Znacích."
     },
     "trait_models": {
       "title": "Predikční modely: pravděpodobnosti a AUC",
-      "body": "U znaků, jako je barva očí, výzkumníci přizpůsobí model tisícům lidí, jejichž DNA a barva jsou známy. Pro každý genotyp model udává pravděpodobnost každé barvy (například 80 % hnědá, 15 % přechodná a 5 % modrá); předpovězená barva je ta nejpravděpodobnější. U vlasů a kůže autoři uvádějí také návod ke čtení, který sleduje odstín nebo druhou kategorii: „hnědé nebo tmavě hnědé“, „světlé, ale tmavnoucí“.\n\nPřesnost se měří pomocí AUC: 1 je vždy správně a 0,5 není o nic lepší než hod mincí. HIrisPlex-S velmi dobře rozlišuje modré a hnědé oči (0,94 a 0,95), zrzavé vlasy (0,92) a tmavou pleť (0,87 a 0,97) a hůře přechodné oči a světlou pleť (0,72 až 0,74).\n\nV programu je úroveň každé predikce pravděpodobnost, kterou dává sám model předpovězené barvě: Spolehlivé od 70 %, S určitou pochybností od 50 do 70 % a Nespolehlivé pod tím. AUC a to, co bylo odvozeno, se uvádí na kartě, ale úroveň nemění. To, co bylo změřeno na skutečných lidech, je zvlášť, pod „Změřená přesnost“.",
-      "example": "Karta „Barva očí“ na kartě „Oči, vlasy a pleť“ ve Znacích, s jedním sloupcem pro každou barvu."
+      "body": "U znaků, jako je barva vlasů, výzkumníci přizpůsobí model tisícům lidí, jejichž DNA a barva jsou známy. Pro každý genotyp model udává pravděpodobnost každé barvy (například 70 % hnědá, 20 % blond, 8 % černá a 2 % zrzavá); předpovězená barva je ta nejpravděpodobnější. U vlasů a kůže autoři uvádějí také návod ke čtení, který sleduje odstín nebo druhou kategorii: „hnědé nebo tmavě hnědé“, „světlé, ale tmavnoucí“.\n\nPřesnost se měří pomocí AUC: 1 je vždy správně a 0,5 není o nic lepší než hod mincí. HIrisPlex-S velmi dobře rozlišuje zrzavé vlasy (0,92) a tmavou pleť (0,87 a 0,97) a hůře hnědé vlasy a světlou pleť (0,72 až 0,74).\n\nV programu je úroveň každé predikce pravděpodobnost, kterou dává sám model předpovězené barvě: Spolehlivé od 70 %, S určitou pochybností od 50 do 70 % a Nespolehlivé pod tím. AUC a to, co bylo odvozeno, se uvádí na kartě, ale úroveň nemění. To, co bylo změřeno na skutečných lidech, je zvlášť, pod „Změřená přesnost“.",
+      "example": "Karta „Barva vlasů“ na kartě „Vlasy a pleť“ ve Znacích, s jedním sloupcem pro každou barvu."
     },
     "gwas": {
       "title": "Asociační studie (GWAS) a hodnoty p",
@@ -1364,7 +1364,7 @@
       "hpo_translation": "Oficiální názvy HPO přeložené do vašeho jazyka.",
       "acmg": "84 genů, u nichž ACMG radí hlásit potvrzený nález.",
       "strchive": "Repetice DNA spojené s nemocemi, s jejich normálním rozmezím a rozmezím nemoci.",
-      "hirisplex_s": "Forenzní systém, který předpovídá barvu očí, vlasů a pleti.",
+      "hirisplex_s": "Forenzní systém, který předpovídá barvu vlasů a pleti.",
       "traits_table": "Tabulka programu se znaky, které závisejí na jedné dobře prozkoumané variantě.",
       "blood_groups": "Tabulka programu s krevními skupinami čtenými z jedné nebo dvou pozic.",
       "studies": "Tabulka programu sestavená z vědeckých prací o těchto variantách.",
@@ -1538,7 +1538,7 @@
       "clinpgx": "Asociace mezi variantami a léky z ClinPGx (dříve PharmGKB), s tím, co říká o vašem genotypu.",
       "pgs": "Každé skóre z PGS Catalogu použité na váš soubor: jak bylo vytvořeno a kam spadáte.",
       "polygenic_kg": "Tatáž skóre u 2 504 lidí z 1000 Genomes, vůči vašemu původu.",
-      "hirisplex_s": "Pravděpodobnost každé barvy očí, vlasů a pleti, tak jak ji počítají forenzní laboratoře.",
+      "hirisplex_s": "Pravděpodobnost každé barvy vlasů a pleti, tak jak ji počítají forenzní laboratoře.",
       "traits_table": "Znaky, které závisejí hlavně na jedné dobře prozkoumané variantě, s jejich studiemi.",
       "gwas_catalog": "Další znaky, u nichž publikovaná studie nalezla asociaci s jednou z vašich alel.",
       "blood_groups": "Krevní skupiny určené jednou nebo dvěma pozicemi, ověřené podle tabulek ISBT.",
@@ -2829,15 +2829,15 @@
     "studies": "archaické varianty se zkoumaným účinkem, vybrané pro program z vědeckých článků, každá s odkazy."
   },
   "traits": {
-    "subtitle": "Znaky, které závisejí na několika genech: barva očí, vlasů a pleti, káva, alkohol, hořká chuť, ušní maz… a další znaky z publikovaných studií. Každý výsledek říká, do jaké míry mu lze věřit.",
+    "subtitle": "Znaky, které závisejí na několika genech: barva vlasů a pleti, káva, alkohol, hořká chuť, ušní maz… a další znaky z publikovaných studií. Každý výsledek říká, do jaké míry mu lze věřit.",
     "search": "Hledat znak, gen nebo rsID",
     "base": {
-      "hirisplex_s": "Modely barvy očí, vlasů a pleti HIrisPlex-S z Erasmus MC (zahrnuty v programu)",
+      "hirisplex_s": "Modely barvy vlasů a pleti HIrisPlex-S z Erasmus MC (zahrnuty v programu)",
       "traits_table": "Tabulka znaků určených jedním genem (zahrnuta v programu)",
       "blood_groups": "Tabulka krevních skupin (zahrnuta v programu)"
     },
     "role": {
-      "hirisplex_s": "barva očí, barva vlasů (s odstínem) a barva pleti, s pravděpodobností každé barvy (vlastní karta).",
+      "hirisplex_s": "barva vlasů (s odstínem) a barva pleti, s pravděpodobností každé barvy (vlastní karta).",
       "traits_table": "znaky, které závisejí na jediné variantě, s jejich články (vlastní karta).",
       "gwas_catalog": "další znaky z publikovaných studií (vlastní karta) a varianty čtyř osobnostních rysů (karta Mysl a chování).",
       "thousand_genomes": "jak běžné jsou vaše varianty na každém kontinentu (vlastní karta).",
@@ -2846,7 +2846,7 @@
       "imputation_panel": "odvozuje pozice, které váš soubor nečte (analýza s imputací)."
     },
     "intro": {
-      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, a Indiana University) používá 41 variant k určení pravděpodobnosti každé barvy očí (3), vlasů (4, se světlým nebo tmavým odstínem) a pleti (5). Je to systém, který používají forenzní laboratoře. Program provádí stejné výpočty jako jeho web, aniž by vaši DNA kamkoli posílal.",
+      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, a Indiana University) používá 41 variant k určení pravděpodobnosti každé barvy vlasů (4, se světlým nebo tmavým odstínem) a pleti (5). Je to systém, který používají forenzní laboratoře. Program provádí stejné výpočty jako jeho web, aniž by vaši DNA kamkoli posílal.",
       "traits_table": "Znaky, které závisejí hlavně na jedné dobře prozkoumané variantě, s články, které to dokládají.",
       "gwas_catalog": "Další znaky (vzhled, smysly, spánek, káva, alkohol…), u nichž publikovaná studie nalezla asociaci s alelou, kterou nesete.",
       "thousand_genomes": "Varianty z vašich výsledků v každém genu a jak jsou běžné na každém kontinentu (1000 Genomes).",
@@ -2876,16 +2876,6 @@
       "body": "Tělo",
       "sleep": "Spánek",
       "hair": "Vlasy"
-    },
-    "eye": {
-      "title": "Barva očí",
-      "conclusion": {
-        "blue": "Podle vaší DNA jsou nejpravděpodobnější modré oči.",
-        "intermediate": "Podle vaší DNA jsou nejpravděpodobnější přechodné oči (zelené nebo oříškové).",
-        "brown": "Podle vaší DNA jsou nejpravděpodobnější hnědé oči."
-      },
-      "guide": "Čtení: nejpravděpodobnější barva, jak autoři radí.",
-      "model": "Model barvy očí HIrisPlex-S: 6 variant, natrénovaný na 9 466 lidech, většinou Evropanech (databáze webového nástroje HIrisPlex-S; model pochází od Walsh S. et al., Forensic Sci Int Genet 2014, a Chaitanya L. et al., Forensic Sci Int Genet 2018). Přesnost (AUC): modrá 0,94, přechodná 0,74, hnědá 0,95 (Walsh S. et al., Forensic Sci Int Genet 2011). V jiných populacích je méně přesný."
     },
     "hair": {
       "title": "Barva vlasů",
@@ -2923,11 +2913,6 @@
       "model": "Model barvy pleti HIrisPlex-S: 36 variant v 16 genech, natrénovaný na 1 423 lidech z 31 populací z celého světa (Walsh S. et al., Hum Genet 2017; Chaitanya L. et al., 2018). Přesnost (průměrné AUC z 1 000 křížových validací): velmi světlá 0,74, světlá 0,72, přechodná 0,73, tmavá 0,87, tmavá až černá 0,97 (Walsh S. et al., 2017). Barvu pleti mění i slunce."
     },
     "cat": {
-      "eye": {
-        "blue": "Modrá",
-        "intermediate": "Přechodná",
-        "brown": "Hnědá"
-      },
       "hair": {
         "blond": "Blond",
         "brown": "Hnědá",
@@ -2956,8 +2941,6 @@
       "all_levels": "Na všech úrovních: {{parts}}.",
       "none": "nikdo tuto úroveň neměl",
       "group": {
-        "eye_blue_brown": "s modrýma nebo hnědýma očima, správně {{ok}} z {{n}}",
-        "eye_green_hazel": "se zelenýma nebo oříškovýma očima, {{ok}} z {{n}}",
         "hair_all": "správně {{ok}} z {{n}}, asi {{tenths}} z 10"
       },
       "source": "Změřeno {{date}} s čipy ({{chips}}) {{people}} lidí z Harvard Personal Genome Project a s barvou, kterou každý uvedl v dotazníku; {{counted}} uvádí barvu, kterou lze porovnat. Více v Základních pojmech, „Změřená přesnost“."
@@ -3031,7 +3014,7 @@
     "coverage_title": "Co může váš soubor říct",
     "coverage_intro": "Které varianty této sekce váš soubor čte. To, že se něco neobjeví, neznamená, že to nemáte: váš čip nemusí tu pozici číst.",
     "cov": {
-      "pigment_title": "Barva očí, vlasů a pleti",
+      "pigment_title": "Barva vlasů a pleti",
       "model_done": "{{model}}: spočítáno.",
       "model_blocked_one": "{{model}}: nelze spočítat, chybí {{count}} varianta modelu ({{list}}).",
       "model_blocked_few": "{{model}}: nelze spočítat, chybějí {{count}} varianty modelu ({{list}}).",
@@ -3170,7 +3153,7 @@
       }
     },
     "tab_name": {
-      "hirisplex_s": "Oči, vlasy a pleť",
+      "hirisplex_s": "Vlasy a pleť",
       "traits_table": "Znaky určené jedním genem",
       "gwas_catalog": "Další znaky",
       "blood_groups": "Krevní skupiny",

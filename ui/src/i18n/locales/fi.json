@@ -1138,13 +1138,13 @@
     },
     "measured_accuracy": {
       "title": "Mitattu tarkkuus",
-      "body": "Tuloksen taso (Luotettava, Jonkin verran epäilyä, Epäluotettava) tulee aina sen lähteestä: tietokannan luokituksesta tai ennustemallin kohdalla mallin itsensä antamasta todennäköisyydestä. Ohjelma ei keksi sitä.\n\nMitattu tarkkuus on jotain muuta: kuinka usein ohjelma oli oikeassa oikeilla ihmisillä, joiden totuus tunnetaan. Silmille ja hiuksille se mitattiin Harvardin Personal Genome Projectin ihmisillä, joilla on 23andMe-siru ja jotka antavat värinsä kyselyssä. Se näyttää sen, mitä taso ei kerro: HIrisPlex-S antaa Luotettavana siniset tai ruskeat silmät, jotka ovat vihreät tai pähkinänruskeat, ja hiuksille se on oikeassa suunnilleen yhtä usein millä tasolla tahansa.\n\nKun taso ja mitattu tarkkuus eivät täsmää, mitattu tarkkuus kertoo, miten malli onnistui tutkimuksen kaltaisilla ihmisillä: vähän, ja lähes kaikki eurooppalaista alkuperää.",
-      "example": "Ominaisuudet-osion ”Silmien väri”- ja ”Hiusten väri” -korttien ”Mitattu tarkkuus” -ruutu."
+      "body": "Tuloksen taso (Luotettava, Jonkin verran epäilyä, Epäluotettava) tulee aina sen lähteestä: tietokannan luokituksesta tai ennustemallin kohdalla mallin itsensä antamasta todennäköisyydestä. Ohjelma ei keksi sitä.\n\nMitattu tarkkuus on jotain muuta: kuinka usein ohjelma oli oikeassa oikeilla ihmisillä, joiden totuus tunnetaan. Hiuksille se mitattiin Harvardin Personal Genome Projectin ihmisillä, joilla on 23andMe-siru ja jotka antavat värinsä kyselyssä. Se näyttää sen, mitä taso ei kerro: hiuksille se on oikeassa suunnilleen yhtä usein millä tasolla tahansa.\n\nKun taso ja mitattu tarkkuus eivät täsmää, mitattu tarkkuus kertoo, miten malli onnistui tutkimuksen kaltaisilla ihmisillä: vähän, ja lähes kaikki eurooppalaista alkuperää.",
+      "example": "Ominaisuudet-osion ”Hiusten väri” -kortin ”Mitattu tarkkuus” -ruutu."
     },
     "trait_models": {
       "title": "Ennustemallit: todennäköisyydet ja AUC",
-      "body": "Ominaisuuksille kuten silmien väri tutkijat sovittavat mallin tuhansiin ihmisiin, joiden DNA ja väri tunnetaan. Kullekin genotyypille malli antaa todennäköisyyden kullekin värille (esimerkiksi 80 % ruskea, 15 % välimuoto ja 5 % sininen); ennustettu väri on todennäköisin. Hiuksille ja iholle tekijät antavat myös lukuohjeen, joka katsoo sävyä tai toista luokkaa: ”ruskea tai tummanruskea”, ”vaalea, taipuu tummempaan”.\n\nTarkkuus mitataan AUC:lla: 1 on aina oikein ja 0,5 ei ole kolikonheittoa parempi. HIrisPlex-S erottaa hyvin siniset ja ruskeat silmät (0,94 ja 0,95), punaiset hiukset (0,92) ja tummat ihot (0,87 ja 0,97), ja huonommin välimuotoiset silmät ja vaaleat ihot (0,72–0,74).\n\nOhjelmassa kunkin ennusteen taso on todennäköisyys, jonka malli itse antaa ennustetulle värille: Luotettava 70 %:sta, Jonkin verran epäilyä 50–70 % ja Epäluotettava sen alapuolella. AUC ja päätelty kerrotaan kortissa, mutta ne eivät muuta tasoa. Oikeilla ihmisillä mitattu on erikseen, kohdassa ”Mitattu tarkkuus”.",
-      "example": "Ominaisuudet-osion ”Silmät, hiukset ja iho” -välilehden ”Silmien väri” -kortti, yksi palkki kutakin väriä kohden."
+      "body": "Ominaisuuksille kuten hiusten väri tutkijat sovittavat mallin tuhansiin ihmisiin, joiden DNA ja väri tunnetaan. Kullekin genotyypille malli antaa todennäköisyyden kullekin värille (esimerkiksi 70 % ruskea, 20 % vaalea, 8 % musta ja 2 % punainen); ennustettu väri on todennäköisin. Hiuksille ja iholle tekijät antavat myös lukuohjeen, joka katsoo sävyä tai toista luokkaa: ”ruskea tai tummanruskea”, ”vaalea, taipuu tummempaan”.\n\nTarkkuus mitataan AUC:lla: 1 on aina oikein ja 0,5 ei ole kolikonheittoa parempi. HIrisPlex-S erottaa hyvin punaiset hiukset (0,92) ja tummat ihot (0,87 ja 0,97), ja huonommin ruskeat hiukset ja vaaleat ihot (0,72–0,74).\n\nOhjelmassa kunkin ennusteen taso on todennäköisyys, jonka malli itse antaa ennustetulle värille: Luotettava 70 %:sta, Jonkin verran epäilyä 50–70 % ja Epäluotettava sen alapuolella. AUC ja päätelty kerrotaan kortissa, mutta ne eivät muuta tasoa. Oikeilla ihmisillä mitattu on erikseen, kohdassa ”Mitattu tarkkuus”.",
+      "example": "Ominaisuudet-osion ”Hiukset ja iho” -välilehden ”Hiusten väri” -kortti, yksi palkki kutakin väriä kohden."
     },
     "gwas": {
       "title": "Assosiaatiotutkimukset (GWAS) ja p-arvot",
@@ -1356,7 +1356,7 @@
       "hpo_translation": "Viralliset HPO-nimet käännettyinä omalle kielellesi.",
       "acmg": "84 geeniä, joissa ACMG neuvoo raportoimaan varmistetun löydöksen.",
       "strchive": "Sairauksiin liittyvät DNA-toistojaksot, normaaleine ja sairausalueineen.",
-      "hirisplex_s": "Oikeusgeneettinen järjestelmä, joka ennustaa silmien, hiusten ja ihon värin.",
+      "hirisplex_s": "Oikeusgeneettinen järjestelmä, joka ennustaa hiusten ja ihon värin.",
       "traits_table": "Ohjelman taulukko ominaisuuksista, jotka riippuvat yhdestä hyvin tutkitusta variantista.",
       "blood_groups": "Ohjelman taulukko veriryhmistä, jotka luetaan yhdestä tai kahdesta kohdasta.",
       "studies": "Ohjelman taulukko, joka on rakennettu näitä variantteja koskevista tieteellisistä artikkeleista.",
@@ -1530,7 +1530,7 @@
       "clinpgx": "ClinPGx:n (aiemmin PharmGKB) variantti–lääke-assosiaatiot sekä se, mitä se sanoo genotyypistäsi.",
       "pgs": "Jokainen PGS Catalogin pistemäärä sovellettuna tiedostoosi: miten se on rakennettu ja mihin sijoitut.",
       "polygenic_kg": "Samat pistemäärät 1000 Genomesin 2 504 ihmisellä, syntyperääsi nähden.",
-      "hirisplex_s": "Kunkin silmien, hiusten ja ihon värin todennäköisyys, sellaisena kuin oikeuslaboratoriot sen laskevat.",
+      "hirisplex_s": "Kunkin hiusten ja ihon värin todennäköisyys, sellaisena kuin oikeuslaboratoriot sen laskevat.",
       "traits_table": "Ominaisuudet, jotka riippuvat enimmäkseen yhdestä hyvin tutkitusta variantista, artikkeleineen.",
       "gwas_catalog": "Muut ominaisuudet, joille julkaistu tutkimus löysi assosiaation yhden alleelisi kanssa.",
       "blood_groups": "Veriryhmät, jotka ratkeavat yhdestä tai kahdesta kohdasta, tarkistettuna ISBT:n taulukoista.",
@@ -2793,15 +2793,15 @@
     "studies": "arkaaiset variantit, joiden vaikutusta on tutkittu, valittu ohjelmaa varten tieteellisistä artikkeleista, kukin lähteineen."
   },
   "traits": {
-    "subtitle": "Ominaisuudet, jotka riippuvat muutamasta geenistä: silmien, hiusten ja ihon väri, kahvi, alkoholi, karvas maku, korvavaha… ja muut julkaistuista tutkimuksista saadut ominaisuudet. Jokainen tulos kertoo, kuinka pitkälle siihen voi luottaa.",
+    "subtitle": "Ominaisuudet, jotka riippuvat muutamasta geenistä: hiusten ja ihon väri, kahvi, alkoholi, karvas maku, korvavaha… ja muut julkaistuista tutkimuksista saadut ominaisuudet. Jokainen tulos kertoo, kuinka pitkälle siihen voi luottaa.",
     "search": "Hae ominaisuutta, geeniä tai rsID:tä",
     "base": {
-      "hirisplex_s": "Erasmus MC:n HIrisPlex-S-mallit silmien, hiusten ja ihon värille (sisältyy ohjelmaan)",
+      "hirisplex_s": "Erasmus MC:n HIrisPlex-S-mallit hiusten ja ihon värille (sisältyy ohjelmaan)",
       "traits_table": "Yhden geenin ominaisuuksien taulukko (sisältyy ohjelmaan)",
       "blood_groups": "Veriryhmätaulukko (sisältyy ohjelmaan)"
     },
     "role": {
-      "hirisplex_s": "silmien väri, hiusten väri (sävyineen) ja ihon väri, kunkin värin todennäköisyydellä (oma välilehti).",
+      "hirisplex_s": "hiusten väri (sävyineen) ja ihon väri, kunkin värin todennäköisyydellä (oma välilehti).",
       "traits_table": "ominaisuudet, jotka riippuvat yhdestä variantista, artikkeleineen (oma välilehti).",
       "gwas_catalog": "muut julkaistuista tutkimuksista saadut ominaisuudet (oma välilehti) ja neljän persoonallisuuspiirteen variantit (Mieli ja käyttäytyminen -välilehti).",
       "thousand_genomes": "kuinka yleisiä varianttisi ovat kullakin mantereella (oma välilehti).",
@@ -2810,7 +2810,7 @@
       "imputation_panel": "päättelee kohdat, joita tiedostosi ei lue (analyysi imputaatiolla)."
     },
     "intro": {
-      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, ja Indianan yliopisto) käyttää 41 varianttia antaakseen todennäköisyyden kullekin silmien värille (3), hiusten värille (4, vaalealla tai tummalla sävyllä) ja ihon värille (5). Se on järjestelmä, jota oikeuslaboratoriot käyttävät. Ohjelma tekee samat laskutoimitukset kuin sen verkkosivusto, lähettämättä DNA:tasi minnekään.",
+      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, ja Indianan yliopisto) käyttää 41 varianttia antaakseen todennäköisyyden kullekin hiusten värille (4, vaalealla tai tummalla sävyllä) ja ihon värille (5). Se on järjestelmä, jota oikeuslaboratoriot käyttävät. Ohjelma tekee samat laskutoimitukset kuin sen verkkosivusto, lähettämättä DNA:tasi minnekään.",
       "traits_table": "Ominaisuudet, jotka riippuvat enimmäkseen yhdestä hyvin tutkitusta variantista, sen osoittavine artikkeleineen.",
       "gwas_catalog": "Muut ominaisuudet (ulkonäkö, aistit, uni, kahvi, alkoholi…), joille julkaistu tutkimus löysi assosiaation kantamasi alleelin kanssa.",
       "thousand_genomes": "Tuloksiesi variantit kussakin geenissä ja kuinka yleisiä ne ovat kullakin mantereella (1000 Genomes).",
@@ -2840,16 +2840,6 @@
       "body": "Keho",
       "sleep": "Uni",
       "hair": "Hiukset"
-    },
-    "eye": {
-      "title": "Silmien väri",
-      "conclusion": {
-        "blue": "DNA:si perusteella siniset silmät ovat todennäköisimmät.",
-        "intermediate": "DNA:si perusteella välimuotoiset silmät (vihreät tai pähkinänruskeat) ovat todennäköisimmät.",
-        "brown": "DNA:si perusteella ruskeat silmät ovat todennäköisimmät."
-      },
-      "guide": "Luenta: todennäköisin väri, kuten tekijät neuvovat.",
-      "model": "HIrisPlex-S:n silmien värin malli: 6 varianttia, opetettu 9 466 ihmisellä, enimmäkseen eurooppalaisilla (HIrisPlex-S-verkkotyökalun tietokanta; malli on Walsh S. ym., Forensic Sci Int Genet 2014, ja Chaitanya L. ym., Forensic Sci Int Genet 2018). Tarkkuus (AUC): sininen 0,94, välimuotoinen 0,74, ruskea 0,95 (Walsh S. ym., Forensic Sci Int Genet 2011). Se on vähemmän tarkka muissa väestöissä."
     },
     "hair": {
       "title": "Hiusten väri",
@@ -2887,11 +2877,6 @@
       "model": "HIrisPlex-S:n ihon värin malli: 36 varianttia 16 geenissä, opetettu 1 423 ihmisellä 31 väestöstä ympäri maailmaa (Walsh S. ym., Hum Genet 2017; Chaitanya L. ym., 2018). Tarkkuus (1000 ristiinvalidoinnin keskimääräinen AUC): erittäin vaalea 0,74, vaalea 0,72, välimuotoinen 0,73, tumma 0,87, tumma–musta 0,97 (Walsh S. ym., 2017). Myös aurinko muuttaa ihon väriä."
     },
     "cat": {
-      "eye": {
-        "blue": "Sininen",
-        "intermediate": "Välimuotoinen",
-        "brown": "Ruskea"
-      },
       "hair": {
         "blond": "Vaalea",
         "brown": "Ruskea",
@@ -2920,8 +2905,6 @@
       "all_levels": "Kaikilla tasoilla: {{parts}}.",
       "none": "kenelläkään ei ollut tätä tasoa",
       "group": {
-        "eye_blue_brown": "sinisillä tai ruskeilla silmillä oikein {{ok}} kertaa {{n}}:stä",
-        "eye_green_hazel": "vihreillä tai pähkinänruskeilla silmillä {{ok}}/{{n}}",
         "hair_all": "oikein {{ok}} kertaa {{n}}:stä, noin {{tenths}}/10"
       },
       "source": "Mitattu {{date}} Harvardin Personal Genome Projectin {{people}} ihmisen siruilla ({{chips}}) ja kunkin kyselyssä ilmoittamalla värillä; {{counted}} ilmoittaa värin, jota voi verrata. Lisää Perustiedoissa, ”Mitattu tarkkuus”."
@@ -2987,7 +2970,7 @@
     "coverage_title": "Mitä tiedostosi voi kertoa",
     "coverage_intro": "Mitkä tämän osion variantit tiedostosi lukee. Se, ettei jokin näy, ei tarkoita, ettei sinulla ole sitä: siru ei välttämättä lue kyseistä kohtaa.",
     "cov": {
-      "pigment_title": "Silmien, hiusten ja ihon väri",
+      "pigment_title": "Hiusten ja ihon väri",
       "model_done": "{{model}}: laskettu.",
       "model_blocked_one": "{{model}}: ei voida laskea, mallista puuttuu {{count}} variantti ({{list}}).",
       "model_blocked_other": "{{model}}: ei voida laskea, mallista puuttuu {{count}} varianttia ({{list}}).",
@@ -3124,7 +3107,7 @@
       }
     },
     "tab_name": {
-      "hirisplex_s": "Silmät, hiukset ja iho",
+      "hirisplex_s": "Hiukset ja iho",
       "traits_table": "Yhden geenin ominaisuudet",
       "gwas_catalog": "Muut ominaisuudet",
       "blood_groups": "Veriryhmät",

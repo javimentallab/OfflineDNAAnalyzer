@@ -35,7 +35,7 @@ fn main() {
         .collect();
     std::fs::write(out.join("bases.json"), serde_json::to_vec(&bases).unwrap()).unwrap();
     // A short text summary on the console.
-    for p in [&r.eye, &r.hair, &r.skin].into_iter().flatten() {
+    for p in [&r.hair, &r.skin].into_iter().flatten() {
         println!("{}: {} {:.3} ({}) {:?} {:?} {:?} shade={:?} read {}/{} deduced {}", p.model, p.predicted, p.probability, p.conclusion, p.reliability, p.reasons, p.probabilities, p.shade, p.read, p.total, p.deduced);
     }
     for b in &r.blocked {

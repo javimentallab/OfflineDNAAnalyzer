@@ -3,8 +3,7 @@
 OBA_0002313	hair_color	pigmentation	Hair colour
 EFO_0003924	hair_color	pigmentation	Hair colour
 OBA_VT0002095	skin_pigmentation	pigmentation	Skin pigmentation
-EFO_0009764	eye_color	pigmentation	Eye colour
-EFO_0003949	eye_color	pigmentation	Eye colour
+# Eye colour (EFO_0009764, EFO_0003949) was removed on 21-dic-2026 for patent EP2195448; it can come back from git history after 20-Aug-2027.
 EFO_0004279	tanning	pigmentation	Tanning
 MONDO_0005326	sunburn	pigmentation	Sunburn
 MONDO_0005434	sun_sensitivity	pigmentation	Skin sensitivity to the sun

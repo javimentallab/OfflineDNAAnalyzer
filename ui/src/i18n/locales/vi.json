@@ -1134,13 +1134,13 @@
     },
     "measured_accuracy": {
       "title": "Độ chính xác đo được",
-      "body": "Mức của một kết quả (Đáng tin cậy, Còn nghi ngờ, Không đáng tin cậy) luôn đến từ nguồn của nó: từ phân loại của cơ sở dữ liệu hoặc, với một mô hình dự đoán, từ xác suất do chính mô hình đưa ra. Chương trình không tự bịa ra nó.\n\nĐộ chính xác đo được là một điều khác: tần suất chương trình đúng với những người thật đã biết sự thật. Với mắt và tóc, nó được đo ở những người trong Dự án Bộ gen Cá nhân Harvard có chip 23andMe và cho biết màu của mình qua khảo sát. Nó cho thấy điều mà mức không nói: HIrisPlex-S đưa ra là Đáng tin cậy, xanh dương hoặc nâu, với đôi mắt thực ra là xanh lục hoặc nâu nhạt, và với tóc thì nó đúng gần như nhau ở mọi mức.\n\nKhi mức và độ chính xác đo được không khớp, độ chính xác đo được cho biết mô hình đã làm tốt thế nào với những người giống người trong nghiên cứu: ít người, và hầu như đều gốc châu Âu.",
-      "example": "Khung “Độ chính xác đo được” của các thẻ “Màu mắt” và “Màu tóc” trong Đặc điểm."
+      "body": "Mức của một kết quả (Đáng tin cậy, Còn nghi ngờ, Không đáng tin cậy) luôn đến từ nguồn của nó: từ phân loại của cơ sở dữ liệu hoặc, với một mô hình dự đoán, từ xác suất do chính mô hình đưa ra. Chương trình không tự bịa ra nó.\n\nĐộ chính xác đo được là một điều khác: tần suất chương trình đúng với những người thật đã biết sự thật. Với tóc, nó được đo ở những người trong Dự án Bộ gen Cá nhân Harvard có chip 23andMe và cho biết màu của mình qua khảo sát. Nó cho thấy điều mà mức không nói: với tóc, nó đúng gần như nhau ở mọi mức.\n\nKhi mức và độ chính xác đo được không khớp, độ chính xác đo được cho biết mô hình đã làm tốt thế nào với những người giống người trong nghiên cứu: ít người, và hầu như đều gốc châu Âu.",
+      "example": "Khung “Độ chính xác đo được” của thẻ “Màu tóc” trong Đặc điểm."
     },
     "trait_models": {
       "title": "Các mô hình dự đoán: xác suất và AUC",
-      "body": "Với những đặc điểm như màu mắt, các nhà nghiên cứu xây dựng một mô hình trên hàng nghìn người đã biết ADN và màu. Với mỗi kiểu gen, mô hình cho một xác suất cho từng màu (ví dụ, 80% nâu, 15% trung gian và 5% xanh dương); màu được dự đoán là màu có khả năng cao nhất. Với tóc và da, các tác giả còn đưa ra hướng dẫn đọc kết quả, xem sắc độ hoặc loại thứ hai: “nâu hoặc nâu sẫm”, “nhạt, thiên về sẫm hơn”.\n\nĐộ chính xác được đo bằng AUC: 1 là luôn đúng và 0,5 là không hơn gì tung đồng xu. HIrisPlex-S phân biệt rất tốt mắt xanh dương và nâu (0,94 và 0,95), tóc đỏ (0,92) và da sẫm (0,87 và 0,97), và kém hơn với mắt trung gian và da sáng (0,72 đến 0,74).\n\nTrong chương trình, mức của mỗi dự đoán là xác suất mà chính mô hình gán cho màu được dự đoán: Đáng tin cậy từ 70%, Còn nghi ngờ từ 50 đến 70% và Không đáng tin cậy nếu thấp hơn. AUC và những gì được suy ra được nêu trên thẻ nhưng không làm thay đổi mức. Những gì đo được với người thật nằm riêng, dưới “Độ chính xác đo được”.",
-      "example": "Thẻ “Màu mắt” ở thẻ “Mắt, tóc và da” của Đặc điểm, với một thanh cho mỗi màu."
+      "body": "Với những đặc điểm như màu tóc, các nhà nghiên cứu xây dựng một mô hình trên hàng nghìn người đã biết ADN và màu. Với mỗi kiểu gen, mô hình cho một xác suất cho từng màu (ví dụ, 70% nâu, 20% vàng hoe, 8% đen và 2% đỏ); màu được dự đoán là màu có khả năng cao nhất. Với tóc và da, các tác giả còn đưa ra hướng dẫn đọc kết quả, xem sắc độ hoặc loại thứ hai: “nâu hoặc nâu sẫm”, “nhạt, thiên về sẫm hơn”.\n\nĐộ chính xác được đo bằng AUC: 1 là luôn đúng và 0,5 là không hơn gì tung đồng xu. HIrisPlex-S phân biệt rất tốt tóc đỏ (0,92) và da sẫm (0,87 và 0,97), và kém hơn với tóc nâu và da sáng (0,72 đến 0,74).\n\nTrong chương trình, mức của mỗi dự đoán là xác suất mà chính mô hình gán cho màu được dự đoán: Đáng tin cậy từ 70%, Còn nghi ngờ từ 50 đến 70% và Không đáng tin cậy nếu thấp hơn. AUC và những gì được suy ra được nêu trên thẻ nhưng không làm thay đổi mức. Những gì đo được với người thật nằm riêng, dưới “Độ chính xác đo được”.",
+      "example": "Thẻ “Màu tóc” ở thẻ “Tóc và da” của Đặc điểm, với một thanh cho mỗi màu."
     },
     "gwas": {
       "title": "Các nghiên cứu liên kết (GWAS) và giá trị p",
@@ -1352,7 +1352,7 @@
       "hpo_translation": "Tên HPO chính thức được dịch sang ngôn ngữ của bạn.",
       "acmg": "84 gen mà ACMG khuyên nên báo cáo khi có phát hiện đã xác nhận.",
       "strchive": "Các đoạn lặp ADN liên quan đến bệnh, kèm khoảng bình thường và khoảng gây bệnh.",
-      "hirisplex_s": "Hệ thống pháp y dự đoán màu mắt, tóc và da.",
+      "hirisplex_s": "Hệ thống pháp y dự đoán màu tóc và da.",
       "traits_table": "Bảng của chương trình về các đặc điểm phụ thuộc vào một biến thể đã được nghiên cứu kỹ.",
       "blood_groups": "Bảng của chương trình về các nhóm máu đọc từ một hoặc hai vị trí.",
       "studies": "Bảng của chương trình được xây dựng từ các bài báo khoa học về các biến thể này.",
@@ -1526,7 +1526,7 @@
       "clinpgx": "Các mối liên hệ biến thể–thuốc của ClinPGx (trước đây là PharmGKB), kèm những gì nó nói về kiểu gen của bạn.",
       "pgs": "Từng điểm của PGS Catalog được áp dụng cho tệp của bạn: nó được xây dựng thế nào và bạn nằm ở đâu.",
       "polygenic_kg": "Cùng các điểm đó ở 2.504 người của 1000 Genomes, so với nguồn gốc tổ tiên của bạn.",
-      "hirisplex_s": "Xác suất của từng màu mắt, tóc và da, như các phòng xét nghiệm pháp y tính toán.",
+      "hirisplex_s": "Xác suất của từng màu tóc và da, như các phòng xét nghiệm pháp y tính toán.",
       "traits_table": "Các đặc điểm phụ thuộc chủ yếu vào một biến thể đã được nghiên cứu kỹ, kèm các bài báo của chúng.",
       "gwas_catalog": "Các đặc điểm khác mà một nghiên cứu đã công bố tìm thấy liên hệ với một trong các alen của bạn.",
       "blood_groups": "Các nhóm máu do một hoặc hai vị trí quyết định, được đối chiếu với các bảng ISBT.",
@@ -2775,15 +2775,15 @@
     "studies": "các biến thể cổ đại có tác động đã được nghiên cứu, được chọn cho chương trình từ các bài báo khoa học, mỗi biến thể kèm tài liệu tham khảo."
   },
   "traits": {
-    "subtitle": "Các đặc điểm phụ thuộc vào một vài gen: màu mắt, tóc và da, cà phê, rượu, vị đắng, ráy tai… và các đặc điểm khác từ những nghiên cứu đã công bố. Mỗi kết quả đều cho biết có thể tin đến đâu.",
+    "subtitle": "Các đặc điểm phụ thuộc vào một vài gen: màu tóc và da, cà phê, rượu, vị đắng, ráy tai… và các đặc điểm khác từ những nghiên cứu đã công bố. Mỗi kết quả đều cho biết có thể tin đến đâu.",
     "search": "Tìm đặc điểm, gen hoặc rsID",
     "base": {
-      "hirisplex_s": "Các mô hình màu mắt, tóc và da HIrisPlex-S của Erasmus MC (đi kèm chương trình)",
+      "hirisplex_s": "Các mô hình màu tóc và da HIrisPlex-S của Erasmus MC (đi kèm chương trình)",
       "traits_table": "Bảng đặc điểm do một gen quy định (đi kèm chương trình)",
       "blood_groups": "Bảng nhóm máu (đi kèm chương trình)"
     },
     "role": {
-      "hirisplex_s": "màu mắt, màu tóc (kèm sắc độ) và màu da, với xác suất của từng màu (thẻ riêng).",
+      "hirisplex_s": "màu tóc (kèm sắc độ) và màu da, với xác suất của từng màu (thẻ riêng).",
       "traits_table": "các đặc điểm phụ thuộc vào một biến thể duy nhất, kèm các bài báo của chúng (thẻ riêng).",
       "gwas_catalog": "các đặc điểm khác từ những nghiên cứu đã công bố (thẻ riêng) và các biến thể của bốn nét tính cách (thẻ Tâm trí và hành vi).",
       "thousand_genomes": "các biến thể của bạn phổ biến đến mức nào ở từng châu lục (thẻ riêng).",
@@ -2792,7 +2792,7 @@
       "imputation_panel": "suy ra các vị trí mà tệp của bạn không đọc (phân tích có nội suy)."
     },
     "intro": {
-      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, và Đại học Indiana) dùng 41 biến thể để đưa ra xác suất của từng màu mắt (3), màu tóc (4, kèm sắc độ sáng hoặc sẫm) và màu da (5). Đây là hệ thống mà các phòng xét nghiệm pháp y sử dụng. Chương trình thực hiện các phép tính giống như trang web của nó, mà không gửi ADN của bạn đi đâu cả.",
+      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, và Đại học Indiana) dùng 41 biến thể để đưa ra xác suất của từng màu tóc (4, kèm sắc độ sáng hoặc sẫm) và màu da (5). Đây là hệ thống mà các phòng xét nghiệm pháp y sử dụng. Chương trình thực hiện các phép tính giống như trang web của nó, mà không gửi ADN của bạn đi đâu cả.",
       "traits_table": "Các đặc điểm phụ thuộc chủ yếu vào một biến thể đã được nghiên cứu kỹ, kèm các bài báo chứng minh điều đó.",
       "gwas_catalog": "Các đặc điểm khác (ngoại hình, giác quan, giấc ngủ, cà phê, rượu bia…) mà một nghiên cứu đã công bố tìm thấy liên hệ với một alen bạn mang.",
       "thousand_genomes": "Các biến thể trong kết quả của bạn ở từng gen và mức độ phổ biến của chúng ở từng châu lục (1000 Genomes).",
@@ -2822,16 +2822,6 @@
       "body": "Cơ thể",
       "sleep": "Giấc ngủ",
       "hair": "Tóc"
-    },
-    "eye": {
-      "title": "Màu mắt",
-      "conclusion": {
-        "blue": "Từ ADN của bạn, nhiều khả năng nhất là mắt xanh dương.",
-        "intermediate": "Từ ADN của bạn, nhiều khả năng nhất là mắt trung gian (xanh lục hoặc nâu nhạt).",
-        "brown": "Từ ADN của bạn, nhiều khả năng nhất là mắt nâu."
-      },
-      "guide": "Cách đọc: màu có khả năng cao nhất, theo lời khuyên của các tác giả.",
-      "model": "Mô hình màu mắt HIrisPlex-S: 6 biến thể, được huấn luyện trên 9.466 người, chủ yếu là người châu Âu (cơ sở dữ liệu của công cụ web HIrisPlex-S; mô hình của Walsh S. et al., Forensic Sci Int Genet 2014, và Chaitanya L. et al., Forensic Sci Int Genet 2018). Độ chính xác (AUC): xanh dương 0,94, trung gian 0,74, nâu 0,95 (Walsh S. et al., Forensic Sci Int Genet 2011). Nó kém chính xác hơn ở các quần thể khác."
     },
     "hair": {
       "title": "Màu tóc",
@@ -2869,11 +2859,6 @@
       "model": "Mô hình màu da HIrisPlex-S: 36 biến thể ở 16 gen, được huấn luyện trên 1.423 người từ 31 quần thể trên thế giới (Walsh S. et al., Hum Genet 2017; Chaitanya L. et al., 2018). Độ chính xác (AUC trung bình của 1.000 lần kiểm định chéo): rất nhợt 0,74, nhợt 0,72, trung gian 0,73, sẫm 0,87, sẫm đến đen 0,97 (Walsh S. et al., 2017). Ánh nắng cũng làm thay đổi màu da."
     },
     "cat": {
-      "eye": {
-        "blue": "Xanh dương",
-        "intermediate": "Trung gian",
-        "brown": "Nâu"
-      },
       "hair": {
         "blond": "Vàng hoe",
         "brown": "Nâu",
@@ -2902,8 +2887,6 @@
       "all_levels": "Ở mọi mức: {{parts}}.",
       "none": "không ai ở mức này",
       "group": {
-        "eye_blue_brown": "với mắt xanh dương hoặc nâu, đúng {{ok}} lần trong {{n}}",
-        "eye_green_hazel": "với mắt xanh lục hoặc nâu nhạt, {{ok}} trong {{n}}",
         "hair_all": "đúng {{ok}} lần trong {{n}}, khoảng {{tenths}} trong 10"
       },
       "source": "Được đo vào {{date}} bằng các chip ({{chips}}) của {{people}} người trong Dự án Bộ gen Cá nhân Harvard và màu mà mỗi người cho biết trong khảo sát của họ; {{counted}} người cho một màu có thể so sánh. Xem thêm ở Khái niệm cơ bản, “Độ chính xác đo được”."
@@ -2965,7 +2948,7 @@
     "coverage_title": "Tệp của bạn cho biết được gì",
     "coverage_intro": "Tệp của bạn đọc được những biến thể nào của phần này. Điều gì không xuất hiện không có nghĩa là bạn không có: chip của bạn có thể không đọc vị trí đó.",
     "cov": {
-      "pigment_title": "Màu mắt, tóc và da",
+      "pigment_title": "Màu tóc và da",
       "model_done": "{{model}}: đã tính.",
       "model_blocked_other": "{{model}}: không tính được, thiếu {{count}} biến thể của mô hình ({{list}}).",
       "hirisplex": "Trong {{total}} biến thể của HIrisPlex-S, tệp của bạn đọc được {{read}}. Gạch bỏ là những biến thể còn thiếu:",
@@ -3101,7 +3084,7 @@
       }
     },
     "tab_name": {
-      "hirisplex_s": "Mắt, tóc và da",
+      "hirisplex_s": "Tóc và da",
       "traits_table": "Đặc điểm do một gen quy định",
       "gwas_catalog": "Đặc điểm khác",
       "blood_groups": "Nhóm máu",

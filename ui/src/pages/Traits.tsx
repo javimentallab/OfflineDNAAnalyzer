@@ -25,9 +25,6 @@ import { bigFiveCards, bigFiveGenes, bigFiveUnread } from "@/lib/bigFive";
 
 /// Colours of the categories in the probability bars, by model and category.
 const COLOURS: Record<string, string> = {
-  "eye.blue": "#3b82f6",
-  "eye.intermediate": "#7c9a5b",
-  "eye.brown": "#7a4a24",
   "hair.blond": "#e2bf5a",
   "hair.brown": "#8a5a2b",
   "hair.red": "#c2410c",
@@ -49,9 +46,18 @@ function genesOfPrediction(p: PigmentPrediction): string[] {
   return [...new Set(p.snps.filter((s) => s.genotype).map((s) => s.gene))];
 }
 
+/// The HIrisPlex-S models shown, in display order. The eye colour model was removed for patent
+/// EP2195448: reports saved before 21-dic-2026 still carry it (`eye`, and in `blocked`), left out.
+const PIGMENT_MODELS = ["hair", "skin"] as const;
+
 /// The HIrisPlex-S predictions of a report, in display order.
-function pigmentsOf(r: { eye: PigmentPrediction | null; hair: PigmentPrediction | null; skin: PigmentPrediction | null }): PigmentPrediction[] {
-  return [r.eye, r.hair, r.skin].filter((p): p is PigmentPrediction => !!p);
+function pigmentsOf(r: { hair: PigmentPrediction | null; skin: PigmentPrediction | null }): PigmentPrediction[] {
+  return [r.hair, r.skin].filter((p): p is PigmentPrediction => !!p);
+}
+
+/// The HIrisPlex-S models of a report that could not be computed (without the eye of old reports).
+function blockedOf(r: TraitsReport): TraitsReport["blocked"] {
+  return r.blocked.filter((b) => (PIGMENT_MODELS as readonly string[]).includes(b.model));
 }
 
 function effectLabel(s: { effect: number | null; beta: boolean }, lng: string, t: TFunction): string {
@@ -302,10 +308,11 @@ function unreadTraits(traits: TraitsReport, t: TFunction) {
 /// The HIrisPlex-S models that could not be computed, and what is missing.
 function Blocked({ traits }: { traits: TraitsReport }) {
   const { t } = useTranslation();
-  if (traits.blocked.length === 0) return null;
+  const blocked = blockedOf(traits);
+  if (blocked.length === 0) return null;
   return (
     <div className="space-y-1 rounded-md border border-dashed p-3 text-sm">
-      {traits.blocked.map((b) => (
+      {blocked.map((b) => (
         <p key={b.model}>
           {t("traits.blocked", {
             model: t(`traits.${b.model}.title`),
@@ -659,8 +666,8 @@ function Coverage({ traits }: { traits: TraitsReport }) {
     <>
       <div className="space-y-1">
         <p className="font-medium">{t("traits.cov.pigment_title")}</p>
-        {(["eye", "hair", "skin"] as const).map((m) => {
-          const b = traits.blocked.find((x) => x.model === m);
+        {PIGMENT_MODELS.map((m) => {
+          const b = blockedOf(traits).find((x) => x.model === m);
           return (
             <p key={m}>
               {b

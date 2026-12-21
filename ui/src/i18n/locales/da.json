@@ -1138,13 +1138,13 @@
     },
     "measured_accuracy": {
       "title": "Målt nøjagtighed",
-      "body": "Niveauet for et resultat (Pålidelig, Nogen tvivl, Upålidelig) kommer altid fra dets kilde: fra databasens klassifikation eller, for en forudsigelsesmodel, fra den sandsynlighed, modellen selv angiver. Programmet finder det ikke på.\n\nMålt nøjagtighed er noget andet: hvor ofte programmet havde ret hos rigtige personer, hvis facit er kendt. For øjne og hår blev den målt hos personer fra Harvards Personal Genome Project, der har en 23andMe-chip og i en spørgeundersøgelse angiver deres farve. Den viser det, niveauet ikke siger: HIrisPlex-S angiver som Pålidelig, blå eller brune, øjne, der er grønne eller nøddebrune, og for hår har den omtrent lige ofte ret på ethvert niveau.\n\nNår niveauet og den målte nøjagtighed ikke stemmer overens, siger den målte nøjagtighed, hvordan modellen klarede sig hos personer som dem i studiet: få, og næsten alle af europæisk oprindelse.",
-      "example": "Boksen »Målt nøjagtighed« på kortene »Øjenfarve« og »Hårfarve« under Træk."
+      "body": "Niveauet for et resultat (Pålidelig, Nogen tvivl, Upålidelig) kommer altid fra dets kilde: fra databasens klassifikation eller, for en forudsigelsesmodel, fra den sandsynlighed, modellen selv angiver. Programmet finder det ikke på.\n\nMålt nøjagtighed er noget andet: hvor ofte programmet havde ret hos rigtige personer, hvis facit er kendt. For hår blev den målt hos personer fra Harvards Personal Genome Project, der har en 23andMe-chip og i en spørgeundersøgelse angiver deres farve. Den viser det, niveauet ikke siger: for hår har den omtrent lige ofte ret på ethvert niveau.\n\nNår niveauet og den målte nøjagtighed ikke stemmer overens, siger den målte nøjagtighed, hvordan modellen klarede sig hos personer som dem i studiet: få, og næsten alle af europæisk oprindelse.",
+      "example": "Boksen »Målt nøjagtighed« på kortet »Hårfarve« under Træk."
     },
     "trait_models": {
       "title": "Forudsigelsesmodeller: sandsynligheder og AUC",
-      "body": "For træk som øjenfarve tilpasser forskere en model på tusindvis af personer, hvis DNA og farve er kendt. For hver genotype giver modellen en sandsynlighed for hver farve (for eksempel 80 % brun, 15 % mellemfarvet og 5 % blå); den forudsagte farve er den mest sandsynlige. For hår og hud angiver forfatterne også en læsevejledning, der ser på nuancen eller på den næstmest sandsynlige kategori: »brun eller mørkebrun«, »lys, med tendens til mørkere«.\n\nNøjagtigheden måles med AUC: 1 er altid rigtigt, og 0,5 er ikke bedre end at slå plat eller krone. HIrisPlex-S skelner meget godt mellem blå og brune øjne (0,94 og 0,95), rødt hår (0,92) og mørk hud (0,87 og 0,97) og dårligere mellemfarvede øjne og lys hud (0,72 til 0,74).\n\nI programmet er niveauet for hver forudsigelse den sandsynlighed, modellen selv giver den forudsagte farve: Pålidelig fra 70 %, Nogen tvivl fra 50 til 70 % og Upålidelig derunder. AUC og det, der er udledt, står på kortet, men ændrer ikke niveauet. Det, der er målt hos rigtige personer, står for sig under »Målt nøjagtighed«.",
-      "example": "Kortet »Øjenfarve« i fanen »Øjne, hår og hud« under Træk, med én søjle for hver farve."
+      "body": "For træk som hårfarve tilpasser forskere en model på tusindvis af personer, hvis DNA og farve er kendt. For hver genotype giver modellen en sandsynlighed for hver farve (for eksempel 70 % brun, 20 % blond, 8 % sort og 2 % rød); den forudsagte farve er den mest sandsynlige. For hår og hud angiver forfatterne også en læsevejledning, der ser på nuancen eller på den næstmest sandsynlige kategori: »brun eller mørkebrun«, »lys, med tendens til mørkere«.\n\nNøjagtigheden måles med AUC: 1 er altid rigtigt, og 0,5 er ikke bedre end at slå plat eller krone. HIrisPlex-S skelner meget godt rødt hår (0,92) og mørk hud (0,87 og 0,97) og dårligere brunt hår og lys hud (0,72 til 0,74).\n\nI programmet er niveauet for hver forudsigelse den sandsynlighed, modellen selv giver den forudsagte farve: Pålidelig fra 70 %, Nogen tvivl fra 50 til 70 % og Upålidelig derunder. AUC og det, der er udledt, står på kortet, men ændrer ikke niveauet. Det, der er målt hos rigtige personer, står for sig under »Målt nøjagtighed«.",
+      "example": "Kortet »Hårfarve« i fanen »Hår og hud« under Træk, med én søjle for hver farve."
     },
     "gwas": {
       "title": "Associationsstudier (GWAS) og p-værdier",
@@ -1356,7 +1356,7 @@
       "hpo_translation": "Officielle HPO-navne oversat til dit sprog.",
       "acmg": "84 gener, hvor ACMG anbefaler at rapportere et bekræftet fund.",
       "strchive": "Sygdomsrelaterede DNA-gentagelser med deres normale intervaller og sygdomsintervaller.",
-      "hirisplex_s": "Retsmedicinsk system, der forudsiger øjen-, hår- og hudfarve.",
+      "hirisplex_s": "Retsmedicinsk system, der forudsiger hår- og hudfarve.",
       "traits_table": "Programmets tabel over træk, der afhænger af én veldokumenteret variant.",
       "blood_groups": "Programmets tabel over blodtyper, der aflæses ud fra en eller to positioner.",
       "studies": "Programmets tabel bygget på videnskabelige artikler om disse varianter.",
@@ -1530,7 +1530,7 @@
       "clinpgx": "ClinPGx's (tidligere PharmGKB) sammenhænge mellem variant og medicin med det, den siger om din genotype.",
       "pgs": "Hver score fra PGS Catalog anvendt på din fil: hvordan den blev bygget, og hvor du ligger.",
       "polygenic_kg": "De samme scorer hos de 2.504 personer i 1000 Genomes, over for din herkomst.",
-      "hirisplex_s": "Sandsynlighed for hver øjen-, hår- og hudfarve, som retsmedicinske laboratorier beregner den.",
+      "hirisplex_s": "Sandsynlighed for hver hår- og hudfarve, som retsmedicinske laboratorier beregner den.",
       "traits_table": "Træk, der hovedsagelig afhænger af én veldokumenteret variant, med deres artikler.",
       "gwas_catalog": "Andre træk, hvor et offentliggjort studie fandt en sammenhæng med en af dine alleler.",
       "blood_groups": "Blodtyper bestemt af en eller to positioner, kontrolleret mod ISBT-tabellerne.",
@@ -2793,15 +2793,15 @@
     "studies": "arkaiske varianter med en undersøgt virkning, valgt til programmet ud fra de videnskabelige artikler, hver med sine kilder."
   },
   "traits": {
-    "subtitle": "Træk, der afhænger af nogle få gener: øjen-, hår- og hudfarve, kaffe, alkohol, bitter smag, ørevoks… og andre træk fra offentliggjorte studier. Hvert resultat siger, hvor meget man kan stole på det.",
+    "subtitle": "Træk, der afhænger af nogle få gener: hår- og hudfarve, kaffe, alkohol, bitter smag, ørevoks… og andre træk fra offentliggjorte studier. Hvert resultat siger, hvor meget man kan stole på det.",
     "search": "Søg efter træk, gen eller rsID",
     "base": {
-      "hirisplex_s": "HIrisPlex-S-modellerne for øjen-, hår- og hudfarve fra Erasmus MC (indgår i programmet)",
+      "hirisplex_s": "HIrisPlex-S-modellerne for hår- og hudfarve fra Erasmus MC (indgår i programmet)",
       "traits_table": "Tabel over enkeltgentræk (indgår i programmet)",
       "blood_groups": "Tabel over blodtyper (indgår i programmet)"
     },
     "role": {
-      "hirisplex_s": "øjenfarve, hårfarve (med dens nuance) og hudfarve med sandsynligheden for hver farve (egen fane).",
+      "hirisplex_s": "hårfarve (med dens nuance) og hudfarve med sandsynligheden for hver farve (egen fane).",
       "traits_table": "træk, der afhænger af én enkelt variant, med deres artikler (egen fane).",
       "gwas_catalog": "andre træk fra offentliggjorte studier (egen fane) og varianterne for fire personlighedstræk (fanen Sind og adfærd).",
       "thousand_genomes": "hvor almindelige dine varianter er på hvert kontinent (egen fane).",
@@ -2810,7 +2810,7 @@
       "imputation_panel": "udleder de positioner, din fil ikke aflæser (analyse med imputering)."
     },
     "intro": {
-      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, og Indiana University) bruger 41 varianter til at give sandsynligheden for hver øjenfarve (3), hårfarve (4, med en lys eller mørk nuance) og hudfarve (5). Det er det system, retsmedicinske laboratorier bruger. Programmet laver de samme udregninger som deres websted uden at sende din DNA nogen steder hen.",
+      "hirisplex_s": "HIrisPlex-S (Erasmus MC, Rotterdam, og Indiana University) bruger 41 varianter til at give sandsynligheden for hver hårfarve (4, med en lys eller mørk nuance) og hudfarve (5). Det er det system, retsmedicinske laboratorier bruger. Programmet laver de samme udregninger som deres websted uden at sende din DNA nogen steder hen.",
       "traits_table": "Træk, der hovedsagelig afhænger af én veldokumenteret variant, med de artikler, der viser det.",
       "gwas_catalog": "Andre træk (udseende, sanser, søvn, kaffe, alkohol…), hvor et offentliggjort studie fandt en sammenhæng med en allel, du bærer.",
       "thousand_genomes": "Varianterne i dine resultater i hvert gen og hvor almindelige de er på hvert kontinent (1000 Genomes).",
@@ -2840,16 +2840,6 @@
       "body": "Krop",
       "sleep": "Søvn",
       "hair": "Hår"
-    },
-    "eye": {
-      "title": "Øjenfarve",
-      "conclusion": {
-        "blue": "Ud fra din DNA er blå øjne det mest sandsynlige.",
-        "intermediate": "Ud fra din DNA er mellemfarvede øjne (grønne eller nøddebrune) det mest sandsynlige.",
-        "brown": "Ud fra din DNA er brune øjne det mest sandsynlige."
-      },
-      "guide": "Aflæsning: den mest sandsynlige farve, som forfatterne anbefaler.",
-      "model": "HIrisPlex-S-modellen for øjenfarve: 6 varianter, trænet på 9466 personer, mest europæere (HIrisPlex-S-webværktøjets database; modellen er fra Walsh S. et al., Forensic Sci Int Genet 2014, og Chaitanya L. et al., Forensic Sci Int Genet 2018). Nøjagtighed (AUC): blå 0,94, mellemfarvet 0,74, brun 0,95 (Walsh S. et al., Forensic Sci Int Genet 2011). Den er mindre nøjagtig i andre befolkninger."
     },
     "hair": {
       "title": "Hårfarve",
@@ -2887,11 +2877,6 @@
       "model": "HIrisPlex-S-modellen for hudfarve: 36 varianter i 16 gener, trænet på 1423 personer fra 31 befolkninger verden over (Walsh S. et al., Hum Genet 2017; Chaitanya L. et al., 2018). Nøjagtighed (gennemsnitlig AUC for 1000 krydsvalideringer): meget lys 0,74, lys 0,72, mellemfarvet 0,73, mørk 0,87, mørk til sort 0,97 (Walsh S. et al., 2017). Solen ændrer også hudfarven."
     },
     "cat": {
-      "eye": {
-        "blue": "Blå",
-        "intermediate": "Mellemfarvet",
-        "brown": "Brun"
-      },
       "hair": {
         "blond": "Blond",
         "brown": "Brun",
@@ -2920,8 +2905,6 @@
       "all_levels": "På alle niveauer: {{parts}}.",
       "none": "ingen havde dette niveau",
       "group": {
-        "eye_blue_brown": "med blå eller brune øjne, rigtigt {{ok}} gange ud af {{n}}",
-        "eye_green_hazel": "med grønne eller nøddebrune øjne, {{ok}} ud af {{n}}",
         "hair_all": "rigtigt {{ok}} gange ud af {{n}}, omkring {{tenths}} ud af 10"
       },
       "source": "Målt den {{date}} med chipsene ({{chips}}) fra {{people}} personer i Harvards Personal Genome Project og den farve, hver enkelt angiver i deres spørgeundersøgelse; {{counted}} angiver en farve, der kan sammenlignes. Mere under Grundbegreber, »Målt nøjagtighed«."
@@ -2987,7 +2970,7 @@
     "coverage_title": "Hvad din fil kan fortælle",
     "coverage_intro": "Hvilke varianter i denne sektion din fil aflæser. At noget ikke optræder, betyder ikke, at du ikke har det: din chip aflæser måske ikke den position.",
     "cov": {
-      "pigment_title": "Øjen-, hår- og hudfarve",
+      "pigment_title": "Hår- og hudfarve",
       "model_done": "{{model}}: beregnet.",
       "model_blocked_one": "{{model}}: kan ikke beregnes, {{count}} variant i modellen mangler ({{list}}).",
       "model_blocked_other": "{{model}}: kan ikke beregnes, {{count}} varianter i modellen mangler ({{list}}).",
@@ -3124,7 +3107,7 @@
       }
     },
     "tab_name": {
-      "hirisplex_s": "Øjne, hår og hud",
+      "hirisplex_s": "Hår og hud",
       "traits_table": "Enkeltgentræk",
       "gwas_catalog": "Andre træk",
       "blood_groups": "Blodtyper",
