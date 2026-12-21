@@ -139,15 +139,15 @@ mod translate_tests {
         // DPWG also knows the names of ClinPGx and CPIC.
         assert_eq!(one("es", "dpwg", "(R)-methadone"), "(R)-metadona");
         // DPWG gives the program's own summary, in English too.
-        assert_eq!(one("en", "dpwg", "[texto de la KNMP retirado]"), "Eliglustat is contraindicated; do not use it.");
-        assert_eq!(one("es", "dpwg", "[texto de la KNMP retirado]"), "El eliglustat está contraindicado; no usarlo.");
+        assert_eq!(one("en", "dpwg", "NO action is needed"), "No action is needed");
+        assert_eq!(one("es", "dpwg", "NO action is needed"), "No es necesario hacer nada");
         // In English, or with no table, the original.
         assert_eq!(one("en", "fda", "Warfarin"), "Warfarin");
         assert_eq!(one("xx", "cpic", "Typical myopathy risk and statin exposure."), "Typical myopathy risk and statin exposure.");
         // Every language of the program has its CPIC and DPWG tables.
         for lang in dna_core::LANGUAGES.iter().filter(|l| **l != "en") {
             assert_ne!(one(lang, "cpic", "Typical myopathy risk and statin exposure."), "Typical myopathy risk and statin exposure.", "{lang}");
-            assert_ne!(one(lang, "dpwg", "[texto de la KNMP retirado]"), "[texto de la KNMP retirado]", "{lang}");
+            assert_ne!(one(lang, "dpwg", "NO action is needed"), "NO action is needed", "{lang}");
         }
         assert_eq!(one("es", "unknown", "Warfarin"), "Warfarin");
     }

@@ -1,5 +1,8 @@
 # NOTICE: propuesta para los textos de la DPWG (aplicada el 21-dic)
 
+La frase de la huella SHA-256 se añadió después, el mismo día; falta pasarla al anexo 3 del
+jurista.
+
 Para cuando los resúmenes propios de dpwg/<language>.tsv sustituyeran a las traducciones de la
 redacción de la KNMP. El texto inglés ya está en el NOTICE. Al aplicarlo:
 
@@ -38,10 +41,12 @@ crates/dna-health/data/dpwg/<language>.tsv
   guideline, without reproducing its wording, and the program shows a link to that
   guideline next to it. The DPWG guidelines are written by the Royal Dutch Pharmacists
   Association (KNMP), which publishes no licence for them; their wording belongs to the
-  KNMP and is not reproduced or translated in these files. The English original that the
-  program shows next to the summary is read from the user's own ClinPGx download (see
-  DPWG guidelines in section 2), not from these files. Like the rest of the program,
-  these files are under the PolyForm Noncommercial License.
+  KNMP and is not reproduced or translated in these files: each summary is found by a
+  hash (SHA-256) of the original text, which the program computes from the user's own
+  download. The English original that the program shows next to the summary is read
+  from the user's own ClinPGx download (see DPWG guidelines in section 2), not from these
+  files. Like the rest of the program, these files are under the PolyForm Noncommercial
+  License.
 ```
 
 ### Section 2 (replaces the DPWG entry)
@@ -74,10 +79,12 @@ proyecto y traducidos automáticamente a los idiomas del programa. Cada resumen 
 recomendación que la guía original, sin reproducir su redacción, y el programa muestra junto
 a él un enlace a esa guía. Las guías de la DPWG las redacta la Real Asociación Neerlandesa de
 Farmacéuticos (KNMP), que no publica ninguna licencia para ellas; su redacción pertenece a la
-KNMP y no se reproduce ni se traduce en estos ficheros. El original inglés que el programa
-muestra junto al resumen se lee de la descarga de ClinPGx que hace el propio usuario (ver
-Guías de la DPWG en el apartado 2), no de estos ficheros. Como el resto del programa, estos
-ficheros se rigen por la licencia PolyForm Noncommercial.
+KNMP y no se reproduce ni se traduce en estos ficheros: cada resumen se busca por una huella
+(SHA-256) del texto original, que el programa calcula a partir de la descarga del propio
+usuario. El original inglés que el programa muestra junto al resumen se lee de la descarga
+de ClinPGx que hace el propio usuario (ver Guías de la DPWG en el apartado 2), no de estos
+ficheros. Como el resto del programa, estos ficheros se rigen por la licencia PolyForm
+Noncommercial.
 
 ### Apartado 2 (sustituye a la entrada de la DPWG)
 

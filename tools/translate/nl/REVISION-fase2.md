@@ -83,47 +83,47 @@ Se respetaron como obligación los dos «must» del inglés (CPIC 144 y 359: «m
 | CPIC | 573 | should → obligación | `wordt begonnen, moeten de kans` → `wordt begonnen, zouden de kans`; `en leverfunctie worden beoordeeld.` → `en leverfunctie moeten worden beoordeeld.` |
 | CPIC | 575 | should → obligación | `elk geneesmiddel moet zorgvuldig worden afgewogen` → `elk geneesmiddel zou zorgvuldig moeten worden afgewogen` |
 | CPIC | 577 | should → obligación | `nodig. Opgemerkt moet worden dat` → `nodig. Opgemerkt zou moeten worden dat` |
-| DPWG | 1 | should → obligación | `deze dosis moet zo nodig worden getitreerd` → `deze dosis zou zo nodig moeten worden getitreerd`; `deze dosis moet zo nodig worden getitreerd` → `deze dosis zou zo nodig moeten worden getitreerd` |
-| DPWG | 10 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `De controlefrequentie moet worden verhoogd.-` → `De controlefrequentie zou moeten worden verhoogd.-`; `De startdosis moet worden aangepast` → `De startdosis zou moeten worden aangepast`; `De controle moet met een` → `De controle zou met een`; `verhoogde frequentie plaatsvinden.Let op:` → `verhoogde frequentie moeten plaatsvinden.Let op:` |
-| DPWG | 11 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `werkzaamheid.De controle moet met een` → `werkzaamheid.De controle zou met een`; `verhoogde frequentie plaatsvinden.LET OP:` → `verhoogde frequentie moeten plaatsvinden.LET OP:`; `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `werkzaamheid.De controle moet met een` → `werkzaamheid.De controle zou met een`; `verhoogde frequentie plaatsvinden.LET OP:` → `verhoogde frequentie moeten plaatsvinden.LET OP:` |
-| DPWG | 12 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd` |
-| DPWG | 13 | should → obligación | `de startdosis moet worden uitgevoerd` → `de startdosis zou moeten worden uitgevoerd`; `De controle moet met een` → `De controle zou met een`; `verhoogde frequentie plaatsvinden.Let op:` → `verhoogde frequentie moeten plaatsvinden.Let op:`; `de startdosis moet worden uitgevoerd` → `de startdosis zou moeten worden uitgevoerd`; `De controle moet met een` → `De controle zou met een`; `verhoogde frequentie plaatsvinden.Let op:` → `verhoogde frequentie moeten plaatsvinden.Let op:` |
-| DPWG | 14 | should → obligación | `de startdosis moet worden uitgevoerd` → `de startdosis zou moeten worden uitgevoerd`; `De controle moet met een` → `De controle zou met een`; `verhoogde frequentie plaatsvinden.Let op:` → `verhoogde frequentie moeten plaatsvinden.Let op:` |
-| DPWG | 15 | should → obligación | `de startdosis moet worden uitgevoerd` → `de startdosis zou moeten worden uitgevoerd`; `de startdosis moet worden uitgevoerd` → `de startdosis zou moeten worden uitgevoerd`; `De controle moet met een` → `De controle zou met een`; `verhoogde frequentie plaatsvinden.Let op:` → `verhoogde frequentie moeten plaatsvinden.Let op:` |
-| DPWG | 16 | should → obligación | `de startdosis moet worden uitgevoerd` → `de startdosis zou moeten worden uitgevoerd` |
-| DPWG | 28 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd` |
-| DPWG | 29 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `De controle moet met een` → `De controle zou met een`; `verhoogde frequentie plaatsvinden.Let op:` → `verhoogde frequentie moeten plaatsvinden.Let op:` |
-| DPWG | 31 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `werkzaamheid.De controle moet met een` → `werkzaamheid.De controle zou met een`; `verhoogde frequentie plaatsvinden.LET OP:` → `verhoogde frequentie moeten plaatsvinden.LET OP:` |
-| DPWG | 35 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd` |
-| DPWG | 36 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `werkzaamheid.De controlefrequentie moet worden verhoogd.Dosisaanpassing` → `werkzaamheid.De controlefrequentie zou moeten worden verhoogd.Dosisaanpassing`; `De startdosis moet worden aangepast` → `De startdosis zou moeten worden aangepast`; `werkzaamheid.De controle moet met een` → `werkzaamheid.De controle zou met een`; `verhoogde frequentie plaatsvinden.Let op:` → `verhoogde frequentie moeten plaatsvinden.Let op:` |
-| DPWG | 37 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `werkzaamheid.De controlefrequentie moet worden verhoogd.Dosisaanpassing` → `werkzaamheid.De controlefrequentie zou moeten worden verhoogd.Dosisaanpassing` |
-| DPWG | 43 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `De controlefrequentie moet worden verhoogd.` → `De controlefrequentie zou moeten worden verhoogd.` |
-| DPWG | 44 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `De controlefrequentie moet worden verhoogd.2.` → `De controlefrequentie zou moeten worden verhoogd.2.` |
-| DPWG | 45 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `De controlefrequentie moet worden verhoogd.` → `De controlefrequentie zou moeten worden verhoogd.` |
-| DPWG | 46 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `De controlefrequentie moet worden verhoogd.2.` → `De controlefrequentie zou moeten worden verhoogd.2.` |
-| DPWG | 50 | should → obligación | `1 en moet de aanbeveling` → `1 en zou de aanbeveling`; `die genactiviteitsscore worden gevolgd.` → `die genactiviteitsscore moeten worden gevolgd.` |
-| DPWG | 58 | should → obligación | `mogelijk is, moet venlafaxine worden vermedenAntidepressiva` → `mogelijk is, zou venlafaxine moeten worden vermedenAntidepressiva` |
-| DPWG | 91 | should → obligación | `behandeling. Flucytosine moet worden gestopt` → `behandeling. Flucytosine zou moeten worden gestopt` |
-| DPWG | 96 | should → obligación | `1 en moet de aanbeveling` → `1 en zou de aanbeveling`; `die genactiviteitsscore worden gevolgd.` → `die genactiviteitsscore moeten worden gevolgd.` |
-| DPWG | 98 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd` |
-| DPWG | 99 | should → obligación | `1 en moet de aanbeveling` → `1 en zou de aanbeveling`; `die genactiviteitsscore worden gevolgd.` → `die genactiviteitsscore moeten worden gevolgd.` |
-| DPWG | 170 | should → obligación | `de dosis moet vervolgens worden gebaseerd` → `de dosis zou vervolgens moeten worden gebaseerd` |
-| DPWG | 171 | should → obligación | `de dosis moet vervolgens worden gebaseerd` → `de dosis zou vervolgens moeten worden gebaseerd` |
-| DPWG | 225 | should → obligación | `zuclopentixol.Als voorzorgsmaatregel moet de voorschrijver worden geadviseerd` → `zuclopentixol.Als voorzorgsmaatregel zou de voorschrijver moeten worden geadviseerd` |
-| DPWG | 245 | should → obligación | `mogelijk is, moet een alternatief worden gekozen.` → `mogelijk is, zou een alternatief moeten worden gekozen.` |
-| DPWG | 251 | should → obligación | `de dosis moet vervolgens worden gebaseerd` → `de dosis zou vervolgens moeten worden gebaseerd` |
-| DPWG | 252 | should → obligación | `de dosis moet vervolgens worden gebaseerd` → `de dosis zou vervolgens moeten worden gebaseerd` |
-| DPWG | 253 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `1 en moet de aanbeveling` → `1 en zou de aanbeveling`; `die genactiviteitsscore worden gevolgd.` → `die genactiviteitsscore moeten worden gevolgd.` |
-| DPWG | 254 | should → obligación | `de vervolgdosis moet worden gestuurd` → `de vervolgdosis zou moeten worden gestuurd` |
-| DPWG | 255 | should → obligación | `de behandeling moet de dosis worden aangepast` → `de behandeling zou de dosis moeten worden aangepast` |
-| DPWG | 256 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd` |
-| DPWG | 257 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `De controlefrequentie moet worden verhoogd.` → `De controlefrequentie zou moeten worden verhoogd.` |
-| DPWG | 260 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd` |
-| DPWG | 261 | should → obligación | `de startdosis moet worden gestuurd` → `de startdosis zou moeten worden gestuurd`; `De controlefrequentie moet worden verhoogd.` → `De controlefrequentie zou moeten worden verhoogd.` |
-| DPWG | 393 | should → obligación | `de dosis moet vervolgens worden gebaseerd` → `de dosis zou vervolgens moeten worden gebaseerd` |
-| DPWG | 399 | should → obligación | `de dosis moet vervolgens worden gebaseerd` → `de dosis zou vervolgens moeten worden gebaseerd` |
-| DPWG | 450 | should → obligación | `de dosis moet vervolgens worden gebaseerd` → `de dosis zou vervolgens moeten worden gebaseerd` |
-| DPWG | 451 | should → obligación | `de dosis moet vervolgens worden gebaseerd` → `de dosis zou vervolgens moeten worden gebaseerd` |
+| DPWG | 1 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 10 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 11 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 12 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 13 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 14 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 15 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 16 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 28 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 29 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 31 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 35 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 36 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 37 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 43 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 44 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 45 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 46 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 50 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 58 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 91 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 96 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 98 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 99 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 170 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 171 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 225 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 245 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 251 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 252 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 253 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 254 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 255 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 256 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 257 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 260 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 261 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 393 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 399 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 450 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| DPWG | 451 | should → obligación | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 | CPIC | 21 | should not = recomendación | `Ze mogen niet worden gebruikt` → `Ze zouden niet moeten worden gebruikt` |
 | CPIC | 294 | idem | `Ze mogen niet worden gebruikt` → `Ze zouden niet moeten worden gebruikt` |
 | CPIC | 355 | idem | `Ze mogen niet worden gebruikt` → `Ze zouden niet moeten worden gebruikt` |

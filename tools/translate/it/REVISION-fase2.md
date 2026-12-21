@@ -43,11 +43,11 @@ Filas revisadas: 348 (145 CPIC + 203 DPWG). Corregidas: 47, todas del tipo 1 (fu
 | dpwg | 261 | «should» traducido como obligación | deve essere guidato dalla tossicità (monitor; deve essere aumentata -> dovrebbe essere guidato dalla tossicità (monitor; dovrebbe essere aumentata |
 | dpwg | 393 | «should» traducido como obligación | deve poi basarsi sul monitoraggio terapeutic -> dovrebbe poi basarsi sul monitoraggio terapeutic |
 | dpwg | 399 | «should» traducido como obligación | deve poi basarsi sul monitoraggio terapeutic -> dovrebbe poi basarsi sul monitoraggio terapeutic |
-| dpwg | 439 | «does not need to be adjusted» como prohibición («non deve essere aggiustata») | La dose di carico non deve essere aggiustata -> Non è necessario aggiustare la dose di carico |
-| dpwg | 440 | «does not need to be adjusted» como prohibición («non deve essere aggiustata») | La dose di carico non deve essere aggiustata -> Non è necessario aggiustare la dose di carico |
-| dpwg | 441 | «does not need to be adjusted» como prohibición («non deve essere aggiustata») | La dose di carico non deve essere aggiustata -> Non è necessario aggiustare la dose di carico |
-| dpwg | 442 | «does not need to be adjusted» como prohibición («non deve essere aggiustata») | La dose di carico non deve essere aggiustata -> Non è necessario aggiustare la dose di carico |
-| dpwg | 443 | «does not need to be adjusted» como prohibición («non deve essere aggiustata») | La dose di carico non deve essere aggiustata -> Non è necessario aggiustare la dose di carico |
-| dpwg | 444 | «does not need to be adjusted» como prohibición («non deve essere aggiustata») | La dose di carico non deve essere aggiustata -> Non è necessario aggiustare la dose di carico |
+| dpwg | 439 | «does not need to be adjusted» como prohibición («non deve essere aggiustata») | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| dpwg | 440 | «does not need to be adjusted» como prohibición («non deve essere aggiustata») | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| dpwg | 441 | «does not need to be adjusted» como prohibición («non deve essere aggiustata») | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| dpwg | 442 | «does not need to be adjusted» como prohibición («non deve essere aggiustata») | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| dpwg | 443 | «does not need to be adjusted» como prohibición («non deve essere aggiustata») | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| dpwg | 444 | «does not need to be adjusted» como prohibición («non deve essere aggiustata») | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 | dpwg | 450 | «should» traducido como obligación | deve poi basarsi sul monitoraggio terapeutic -> dovrebbe poi basarsi sul monitoraggio terapeutic |
 | dpwg | 451 | «should» traducido como obligación | deve poi basarsi sul monitoraggio terapeutic -> dovrebbe poi basarsi sul monitoraggio terapeutic |

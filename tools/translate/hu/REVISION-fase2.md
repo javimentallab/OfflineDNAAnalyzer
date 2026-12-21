@@ -23,31 +23,31 @@ Criterio: donde el inglés dice «should» se pasa a forma de recomendación (ke
 | cpic | 539 | should→ajánlás | «szerint kell módosítani» → «szerint kellene módosítani» |
 | cpic | 553 | should→ajánlás | «tudnia kell» → «tudnia kellene» |
 | cpic | 577 | 'should be noted' → forma no obligatoria | «Meg kell jegyezni» → «Megjegyzendő» |
-| dpwg | 1 | should→ajánlás | «ezt az adagot szükség esetén a plazmakoncentráció alapján kell hangolni (» → «ezt az adagot szükség esetén a plazmakoncentráció alapján kellene hangolni (» (x2) |
+| dpwg | 1 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 | dpwg | 10 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» |
 | dpwg | 10 | should→ajánlás | «növelni kell.» → «növelni kellene.» |
-| dpwg | 10 | should→ajánlás | «gyakrabban kell végezni» → «gyakrabban kellene végezni» |
-| dpwg | 10 | should→ajánlás | «A kezdő adagot a toxicitás (a vérkép ellenőrzése) és a hatékonyság alapján kell módosítani» → «A kezdő adagot a toxicitás (a vérkép ellenőrzése) és a hatékonyság alapján kellene módosítani» |
+| dpwg | 10 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| dpwg | 10 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 | dpwg | 11 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» (x2) |
-| dpwg | 11 | should→ajánlás | «gyakrabban kell végezni» → «gyakrabban kellene végezni» (x2) |
+| dpwg | 11 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 | dpwg | 12 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» (x2) |
-| dpwg | 13 | should→ajánlás | «gyakrabban kell végezni» → «gyakrabban kellene végezni» (x2) |
+| dpwg | 13 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 | dpwg | 13 | should→ajánlás | «alapján kell végezni» → «alapján kellene végezni» (x2) |
-| dpwg | 14 | should→ajánlás | «gyakrabban kell végezni» → «gyakrabban kellene végezni» |
+| dpwg | 14 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 | dpwg | 14 | should→ajánlás | «alapján kell végezni» → «alapján kellene végezni» |
-| dpwg | 15 | should→ajánlás | «gyakrabban kell végezni» → «gyakrabban kellene végezni» |
+| dpwg | 15 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 | dpwg | 15 | should→ajánlás | «alapján kell végezni» → «alapján kellene végezni» (x2) |
 | dpwg | 16 | should→ajánlás | «alapján kell végezni» → «alapján kellene végezni» |
 | dpwg | 28 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» |
 | dpwg | 29 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» |
-| dpwg | 29 | should→ajánlás | «gyakrabban kell végezni» → «gyakrabban kellene végezni» |
+| dpwg | 29 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 | dpwg | 31 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» |
-| dpwg | 31 | should→ajánlás | «gyakrabban kell végezni» → «gyakrabban kellene végezni» |
+| dpwg | 31 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 | dpwg | 35 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» (x2) |
 | dpwg | 36 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» |
 | dpwg | 36 | should→ajánlás | «növelni kell.» → «növelni kellene.» |
-| dpwg | 36 | should→ajánlás | «gyakrabban kell végezni» → «gyakrabban kellene végezni» |
-| dpwg | 36 | should→ajánlás | «A kezdő adagot a toxicitás (a vérkép ellenőrzése) és a hatékonyság alapján kell módosítani» → «A kezdő adagot a toxicitás (a vérkép ellenőrzése) és a hatékonyság alapján kellene módosítani» |
+| dpwg | 36 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| dpwg | 36 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 | dpwg | 37 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» |
 | dpwg | 37 | should→ajánlás | «növelni kell.» → «növelni kellene.» |
 | dpwg | 43 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» |
@@ -59,21 +59,21 @@ Criterio: donde el inglés dice «should» se pasa a forma de recomendación (ke
 | dpwg | 46 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» |
 | dpwg | 46 | should→ajánlás | «növelni kell.» → «növelni kellene.» |
 | dpwg | 50 | should→ajánlás | «kell követni» → «kellene követni» |
-| dpwg | 58 | should→ajánlás | «a venlafaxint kerülni kell» → «a venlafaxint kerülni kellene» |
+| dpwg | 58 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 | dpwg | 91 | should→ajánlás | «le kell állítani» → «le kellene állítani» |
 | dpwg | 96 | should→ajánlás | «kell követni» → «kellene követni» |
 | dpwg | 98 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» |
 | dpwg | 99 | should→ajánlás | «kell követni» → «kellene követni» |
 | dpwg | 170 | should→ajánlás | «kell alapulnia» → «kellene alapulnia» |
 | dpwg | 171 | should→ajánlás | «kell alapulnia» → «kellene alapulnia» |
-| dpwg | 225 | should→ajánlás | «javasolni kell a felíró orvosnak, hogy figyeljen a zuklopentixol csökkent plazmakoncentrációjára, és - szükség esetén - az adagot a klinikai hatás alapján emelje, vagy a hatályos irányelvek szerint alternatívát írjon fel.» → «javasolt, hogy a felíró orvos figyeljen a zuklopentixol csökkent plazmakoncentrációjára, és - szükség esetén - az adagot a klinikai hatás alapján emelni kellene, vagy a hatályos irányelvek szerint alternatívát kellene felírni.» |
-| dpwg | 245 | should→ajánlás | «alternatívát kell választani» → «alternatívát kellene választani» |
+| dpwg | 225 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| dpwg | 245 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 | dpwg | 251 | should→ajánlás | «kell alapulnia» → «kellene alapulnia» |
 | dpwg | 252 | should→ajánlás | «kell alapulnia» → «kellene alapulnia» |
 | dpwg | 253 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» |
 | dpwg | 253 | should→ajánlás | «kell követni» → «kellene követni» |
 | dpwg | 254 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» |
-| dpwg | 255 | should→ajánlás | «az adagot a toxicitás és a hatékonyság alapján kell módosítani» → «az adagot a toxicitás és a hatékonyság alapján kellene módosítani» |
+| dpwg | 255 | should→ajánlás | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 | dpwg | 256 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» |
 | dpwg | 257 | should→ajánlás | «kell vezérelnie» → «kellene vezérelnie» |
 | dpwg | 257 | should→ajánlás | «növelni kell.» → «növelni kellene.» |

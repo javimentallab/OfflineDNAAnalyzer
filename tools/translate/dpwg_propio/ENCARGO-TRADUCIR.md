@@ -1,5 +1,9 @@
 # Encargo: traducir a un idioma las recomendaciones de la DPWG escritas con palabras propias
 
+> Nota (21-dic, después del encargo): la columna del original KNMP de `en_propio.tsv` y la 1.ª
+> columna de las tablas llevan ahora una huella SHA-256 (16 cifras hexadecimales) del original, no
+> su texto; ver `row_key` en `crates/dna-health/src/dpwg.rs`.
+
 Trabajas en la raíz del repo. Reglas generales de
 `tools/translate/ENCARGO-IDIOMAS.md`: solo crear ficheros de tu idioma, nada de git, ni cargo, npm o tauri, sin
 más subagentes y sin red. Lee también el `tools/translate/<código>/ESTADO.md` de tu idioma, si existe: tiene el

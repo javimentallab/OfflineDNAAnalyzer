@@ -9,9 +9,9 @@ Filas leídas a mano, una a una: 348 (cpic 1-145 de la lista, dpwg el resto). Co
 | cpic | 376 | Multiplicador: «Reduce starting dose by 10-fold» (dividir entre 10); «بمقدار 10 أضعاف» se lee como quitar 10 veces la dosis | «اخفض الجرعة الابتدائية بمقدار 10 أضعاف» → «اخفض الجرعة الابتدائية إلى عُشرها (أي قسمتها على 10)» |
 | cpic | 499 | Igual que la 376 | «تُخفَّض الجرعة الابتدائية بمقدار 10 أضعاف» → «تُخفَّض الجرعة الابتدائية إلى عُشرها (أي قسمتها على 10)» |
 | cpic | 511 | Fuerza: «do not use» (prohibición) quedaba como «no debería usarse» | «فلا ينبغي استخدام أوكسكاربازيبين» → «فلا تستخدم أوكسكاربازيبين» |
-| dpwg | 139 | Multiplicador ambiguo: «4-fold higher dose» (×4) se leía como «más alta en 4 veces» (¿×5?). Dos apariciones | «جرعة أعلى بمقدار 4 أضعاف» → «جرعة تعادل 4 أضعاف الجرعة المعتادة» |
-| dpwg | 140 | Igual, ×3 | «جرعة أعلى بمقدار 3 أضعاف» → «جرعة تعادل 3 أضعاف الجرعة المعتادة» |
-| dpwg | 141 | Igual, ×5 | «جرعة أعلى بمقدار 5 أضعاف» → «جرعة تعادل 5 أضعاف الجرعة المعتادة» |
+| dpwg | 139 | Multiplicador ambiguo: «4-fold higher dose» (×4) se leía como «más alta en 4 veces» (¿×5?). Dos apariciones | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| dpwg | 140 | Igual, ×3 | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
+| dpwg | 141 | Igual, ×5 | (cita retirada el 21-dic: era el texto de la KNMP o su traducción antigua) |
 
 ## Sin tocar (dudas menores)
 - cpic 470: otro traductor, usa «الحمى الخبيثة» en vez de «الحرارة المفرطة الخبيثة» (hipertermia maligna). No cambia la fuerza ni las cifras; solo vocabulario.

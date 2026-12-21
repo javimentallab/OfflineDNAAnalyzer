@@ -11,7 +11,7 @@ Motivo: el inglés dice «consider» (posibilidad) o «should» (recomendación)
 - Tabla dpwg, filas 10, 11, 13, 14, 15, 29, 31, 36 (8): `시행하십시오 -> 시행하는 것이 좋습니다`
 
 Ejemplo cpic 80: «…혈장 농도 측정을 고려하십시오» → «…혈장 농도 측정을 고려할 수 있습니다» (EN: consider obtaining a plasma concentration).
-Ejemplo dpwg 10: «모니터링은 빈도를 늘려 시행하십시오» → «모니터링은 빈도를 늘려 시행하는 것이 좋습니다» (EN: Monitoring should be performed at an increased frequency).
+Ejemplo dpwg 10: «…시행하십시오» → «…시행하는 것이 좋습니다» (should = recomendación, no obligación).
 
 ## Lectura manual completa (segunda pasada)
 Leídas una a una y enteras las 348 filas de `revisar-fase2.tsv` (contra el inglés, sin filtros). Una corrección más:

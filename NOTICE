@@ -102,10 +102,12 @@ crates/dna-health/data/dpwg/<language>.tsv
   guideline, without reproducing its wording, and the program shows a link to that
   guideline next to it. The DPWG guidelines are written by the Royal Dutch Pharmacists
   Association (KNMP), which publishes no licence for them; their wording belongs to the
-  KNMP and is not reproduced or translated in these files. The English original that the
-  program shows next to the summary is read from the user's own ClinPGx download (see
-  DPWG guidelines in section 2), not from these files. Like the rest of the program,
-  these files are under the PolyForm Noncommercial License.
+  KNMP and is not reproduced or translated in these files: each summary is found by a
+  hash (SHA-256) of the original text, which the program computes from the user's own
+  download. The English original that the program shows next to the summary is read
+  from the user's own ClinPGx download (see DPWG guidelines in section 2), not from these
+  files. Like the rest of the program, these files are under the PolyForm Noncommercial
+  License.
 
 crates/dna-polygenic/data/traits/<language>.tsv and crates/dna-traits/data/gwas/<language>.tsv
   Names of diseases and traits, with their machine translation.

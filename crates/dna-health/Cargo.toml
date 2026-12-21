@@ -18,6 +18,8 @@ dna-archaic.workspace = true
 serde.workspace = true
 rusqlite.workspace = true
 thiserror.workspace = true
+# The DPWG tables are keyed by a hash of the original text (dpwg.rs, `row_key`).
+sha2.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true

@@ -1,5 +1,9 @@
 # Encargo: re-traducir 18 filas corregidas de la DPWG en tus idiomas
 
+> Nota (21-dic, después del encargo): la columna del original KNMP de `en_propio.tsv` y la 1.ª
+> columna de las tablas llevan ahora una huella SHA-256 (16 cifras hexadecimales) del original, no
+> su texto; ver `row_key` en `crates/dna-health/src/dpwg.rs`.
+
 Trabajas en `tools/translate/dpwg_propio/` del repo. Nada de git, ni
 cargo, npm o tauri, sin más subagentes y sin red. Solo tocas los `<código>.tsv` de TUS idiomas y la carpeta
 `<código>/` de cada uno.
