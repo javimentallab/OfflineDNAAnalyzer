@@ -9,3 +9,10 @@
 /tools/dev/
 *.tsbuildinfo
 .claude/
+# DPWG summaries: only the English table, the records and the check script are kept; the
+# working folders, the batches and the copies of the final tables (crates/dna-health/data/dpwg/) are not.
+/tools/translate/dpwg_propio/*/
+/tools/translate/dpwg_propio/lote*.tsv
+/tools/translate/dpwg_propio/??.tsv
+/tools/translate/dpwg_propio/zh-CN.tsv
+/tools/translate/dpwg_propio/comprobar_propio_informe.txt
