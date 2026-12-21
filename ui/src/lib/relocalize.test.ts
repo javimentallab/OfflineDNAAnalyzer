@@ -13,7 +13,11 @@ const TABLES: Record<string, Record<string, Record<string, string[]>>> = {
   cpic: { es: { Warfarin: ["Warfarina"], "Typical myopathy risk": ["Riesgo de miopatía habitual"], "Use it.": ["Úsalo."], "Normal function.": ["Función normal."] } },
   clinpgx: { es: { "Patients may respond.": ["Los pacientes pueden responder."] } },
   clinpgx_name: { es: { Asthma: ["Asma"], salbutamol: ["salbutamol"] } },
-  dpwg: { es: { "NO action is needed.": ["NO es necesario actuar."], "Controlled studies": ["Estudios controlados"], Zolpidem: ["Zolpidem"], Atorvastatin: ["Atorvastatina"] } },
+  // DPWG: the program's summaries, in English too.
+  dpwg: {
+    en: { "NO action is needed.": ["No action is needed."] },
+    es: { "NO action is needed.": ["NO es necesario actuar."], "Controlled studies": ["Estudios controlados"], Zolpidem: ["Zolpidem"], Atorvastatin: ["Atorvastatina"] },
+  },
   fda: { es: { Abacavir: ["Abacavir"], Codeine: ["Codeína"], "poor metabolizers": ["metabolizadores lentos"] } },
   fda_text: { es: { "Increases systemic concentrations.": ["Aumenta las concentraciones sistémicas."] } },
 };
@@ -179,7 +183,8 @@ describe("relocalize", () => {
     const pgx = en.clinpgx.findings[0];
     expect([pgx.phenotypes[0], pgx.texts[0].text]).toEqual(["Asthma", "Patients may respond."]);
     const d = en.dpwg.findings[0];
-    expect([d.recommendation, d.evidence]).toEqual(["NO action is needed.", "Controlled studies"]);
+    expect([d.recommendation, d.evidence]).toEqual(["No action is needed.", "Controlled studies"]);
+    expect(d.en?.recommendation).toBe("NO action is needed.");
     expect(en.dpwg.no_change).toEqual(["Atorvastatin"]);
     const f = en.fda!.findings[0];
     expect([f.drug, f.subgroup, f.description, f.translated]).toEqual(["Codeine", "poor metabolizers", "Increases systemic concentrations.", false]);
@@ -223,6 +228,29 @@ describe("relocalize", () => {
     expect(es.lang).toBe("en");
     expect(es.cpic.recommendations[0].drug).toBe("Warfarina");
     expect(drugsLangStuck(es, "es")).toBeNull();
+  });
+
+  it("Medicines saved before the DPWG summaries (21-dic) get them once, in the same language", async () => {
+    // In Spanish, with a text translated from DPWG's wording.
+    const old = drugs();
+    old.dpwg.findings[0].recommendation = "No es necesaria ninguna acción.";
+    expect(needsRelocalize(old, "es")).toBe(true);
+    const es = await relocalize("drugs", old, "es", fake);
+    expect(es.dpwg.own_words).toBe(true);
+    expect(es.dpwg.findings[0].recommendation).toBe("NO es necesario actuar.");
+    expect(needsRelocalize(es, "es")).toBe(false);
+    // In English, as DPWG wrote it and with no originals: the summary, with the original kept.
+    const r = drugs({ lang: "en" });
+    Object.assign(r.dpwg.findings[0], { recommendation: "NO action is needed.", evidence: "Controlled studies", en: undefined });
+    const en = await relocalize("drugs", r, "en", fake);
+    expect(en.dpwg.findings[0].recommendation).toBe("No action is needed.");
+    expect(en.dpwg.findings[0].en?.recommendation).toBe("NO action is needed.");
+    // Saved before 2-dic in Spanish: no originals, its texts stay, and it is not asked again.
+    const stuck = await relocalize("drugs", drugs({ legacy: true }), "es", fake);
+    expect(stuck.dpwg.findings[0].recommendation).toBe("NO es necesario actuar.");
+    expect(needsRelocalize(stuck, "es")).toBe(false);
+    // Results of today: nothing to do.
+    expect(needsRelocalize(drugs({ dpwg: { ...drugs().dpwg, own_words: true } }), "es")).toBe(false);
   });
 
   it("History: the titles of the variants not read too", async () => {

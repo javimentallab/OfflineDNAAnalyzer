@@ -85,17 +85,27 @@ crates/dna-pgxseq/data/d6d7.tsv
 crates/dna-health/data/cpic/<language>.tsv
   Texts of the CPIC guidelines (CC0 1.0), with their machine translation.
 
-crates/dna-health/data/clinpgx/<language>.tsv and dpwg/<language>.tsv
-  Texts of the ClinPGx clinical annotations and of the DPWG guidelines as published by
-  ClinPGx, with their machine translation. ClinPGx publishes its data under CC BY-SA 4.0
-  and states that its data may not be sold. The translations are adaptations of that
-  material and are shared under the same licence, CC BY-SA 4.0, with attribution to
-  ClinPGx (https://www.clinpgx.org/). Changes: the texts were translated by machine for
-  this project. These files are NOT covered by the PolyForm Noncommercial License of the
-  program: anyone may reuse them, on their own, under CC BY-SA 4.0
-  (https://creativecommons.org/licenses/by-sa/4.0/), which comes with no warranty. The
-  DPWG guidelines are written by the Royal Dutch Pharmacists Association (KNMP), which
-  publishes no licence for them; some of the ClinPGx texts quote them word for word.
+crates/dna-health/data/clinpgx/<language>.tsv
+  Texts of the ClinPGx clinical annotations, with their machine translation. ClinPGx
+  publishes its data under CC BY-SA 4.0 and states that its data may not be sold. The
+  translations are adaptations of that material and are shared under the same licence,
+  CC BY-SA 4.0, with attribution to ClinPGx (https://www.clinpgx.org/). Changes: the
+  texts were translated by machine for this project. These files are NOT covered by the
+  PolyForm Noncommercial License of the program: anyone may reuse them, on their own,
+  under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), which comes with
+  no warranty.
+
+crates/dna-health/data/dpwg/<language>.tsv
+  Summaries of the recommendations of the DPWG (Dutch Pharmacogenetics Working Group)
+  guidelines, written for this project in its own words and translated by machine into
+  the program's languages. Each summary states the same recommendation as the original
+  guideline, without reproducing its wording, and the program shows a link to that
+  guideline next to it. The DPWG guidelines are written by the Royal Dutch Pharmacists
+  Association (KNMP), which publishes no licence for them; their wording belongs to the
+  KNMP and is not reproduced or translated in these files. The English original that the
+  program shows next to the summary is read from the user's own ClinPGx download (see
+  DPWG guidelines in section 2), not from these files. Like the rest of the program,
+  these files are under the PolyForm Noncommercial License.
 
 crates/dna-polygenic/data/traits/<language>.tsv and crates/dna-traits/data/gwas/<language>.tsv
   Names of diseases and traits, with their machine translation.
@@ -220,9 +230,11 @@ ClinPGx clinical annotations - ClinPGx (formerly PharmGKB), Stanford University
   CC BY-SA 4.0; ClinPGx also states that its data may not be sold.
 
 DPWG guidelines - Royal Dutch Pharmacists Association (KNMP), via ClinPGx
-  https://www.knmp.nl/
+  https://www.knmp.nl/ (file: the ClinPGx guideline annotations)
   CC BY-SA 4.0 as published by ClinPGx; ClinPGx also states that its data may not be
-  sold.
+  sold. The KNMP publishes no licence of its own for the text of its guidelines. The
+  program shows the English text of this download as it is, on the user's computer,
+  next to its own summary of each recommendation (see dpwg/<language>.tsv in section 1).
 
 PGS Catalog - EMBL-EBI and University of Cambridge
   https://www.pgscatalog.org/

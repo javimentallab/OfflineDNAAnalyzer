@@ -682,8 +682,8 @@ export interface DpwgFinding {
   reliability: Level;
   /** The database's level, only when the reading of your file lowered it (the card warns). */
   source_level?: Reliability;
-  /** English originals of the translated texts (missing when none was, and before 2-dic);
-   *  `drugs`: each medicine of `drug`. */
+  /** English originals of the texts, as DPWG wrote them (missing when none changed, and before
+   *  2-dic); the card shows them under the program's summary. `drugs`: each medicine of `drug`. */
   en?: { drugs: string[]; description: string; recommendation: string; alt: [string, string] | null; evidence: string | null; relevance: string | null };
 }
 
@@ -737,7 +737,17 @@ export interface DrugsReport extends Localized {
   clinpgx: { installed: boolean; findings: ClinPgxFinding[]; total: number };
   /** `not_read`: absent in reports saved before 28-nov. `no_change_en`: English originals of
    *  `no_change`, when some is a translation. */
-  dpwg: { installed: boolean; findings: DpwgFinding[]; no_change: string[]; no_change_en?: string[]; unreadable: string[]; not_read?: string[] };
+  dpwg: {
+    installed: boolean;
+    findings: DpwgFinding[];
+    no_change: string[];
+    no_change_en?: string[];
+    unreadable: string[];
+    not_read?: string[];
+    /** The texts are the program's own summaries (21-dic). Missing in results saved before:
+     *  their texts are put again from the English originals (lib/relocalize.ts). */
+    own_words?: boolean;
+  };
   /** Missing in reports saved before the FDA table was added. */
   fda?: FdaResult;
   /** Missing for a chip, a VCF and reports saved before CYP2D6 and HLA were read from the reads. */

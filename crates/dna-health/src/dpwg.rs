@@ -41,8 +41,9 @@ pub struct DpwgFinding {
     /// warns that the result is less reliable because the file cannot be read well).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_level: Option<Reliability>,
-    /// The English originals of the translated texts, to show the result in another language
-    /// without analysing it again (none when nothing was translated).
+    /// The English originals of the texts, as DPWG wrote them in your download: shown under
+    /// the program's summary, and kept to show the result in another language without
+    /// analysing it again (none when no text changed).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub en: Option<DpwgEn>,
 }
@@ -75,6 +76,10 @@ pub struct DpwgResult {
     /// genotype not read, an indeterminate phenotype): their medicines are neither findings
     /// nor "no change".
     pub not_read: Vec<String>,
+    /// The texts are the program's own summaries of each recommendation (since 21-dic), not
+    /// DPWG's wording or its translation. Missing in results saved before: the interface puts
+    /// their texts again from the English originals (ui/src/lib/relocalize.ts).
+    pub own_words: bool,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -168,9 +173,20 @@ fn specific_geno(label: &str, gene: &str) -> bool {
     matches!(parse(label, gene), Cond::Geno(..))
 }
 
+/// The texts of the DPWG rows in `lang`, by their English original: the program's own summary
+/// of each recommendation (decided by the author, 21-dic: the KNMP publishes no licence for its
+/// wording), written in English and machine-translated into the other languages. Also in
+/// English, so every language shows the summary. With the names of ClinPGx and CPIC.
 pub(crate) fn translations(lang: &str) -> HashMap<String, &'static str> {
     let mut map = crate::clinpgx::translations(lang);
-    let t = match lang {
+    map.extend(table(lang).lines().filter_map(|l| l.split_once('\t')).map(|(en, tr)| (en.to_string(), tr)));
+    map
+}
+
+/// The table of summaries of `lang` (English original, tab, summary), or "" if it has none.
+fn table(lang: &str) -> &'static str {
+    match lang {
+        "en" => include_str!("../data/dpwg/en.tsv"),
         "es" => include_str!("../data/dpwg/es.tsv"),
         "pt" => include_str!("../data/dpwg/pt.tsv"),
         "fr" => include_str!("../data/dpwg/fr.tsv"),
@@ -197,9 +213,7 @@ pub(crate) fn translations(lang: &str) -> HashMap<String, &'static str> {
         "he" => include_str!("../data/dpwg/he.tsv"),
         "zh" | "zh-CN" => include_str!("../data/dpwg/zh-CN.tsv"),
         _ => "",
-    };
-    map.extend(t.lines().filter_map(|l| l.split_once('\t')).map(|(en, tr)| (en.to_string(), tr)));
-    map
+    }
 }
 
 /// Whether a genotype read (plus strand) is the one a row asks for, on either strand: a chip
@@ -387,6 +401,7 @@ fn compare(g: &Genome, sites: &RsidSites, trs: &HashMap<String, &'static str>, c
         no_change,
         unreadable: unreadable.into_iter().collect(),
         not_read: not_read.into_iter().collect(),
+        own_words: true,
     }
 }
 
@@ -481,32 +496,59 @@ mod tests {
         assert!(same_genotype("AT", "TA") && !same_genotype("AT", "CG"));
     }
 
-    /// In another language the result keeps the English originals of what was translated, to
-    /// change language without analysing again; untranslated, nothing more.
+    /// In every language, English too, the texts are the program's own summaries, and the
+    /// result keeps DPWG's English originals: shown under the summary, and used to change
+    /// language without analysing again. A text with no summary stays as DPWG wrote it.
     #[test]
-    fn keeps_the_english_originals() {
-        let trs = translations("es");
-        let guidelines = vec![
-            ("g1".to_string(), String::new(), "SLCO1B1".to_string(), "simvastatin".to_string()),
-            ("g2".to_string(), String::new(), "CYP2C19".to_string(), "clopidogrel".to_string()),
-        ];
-        let rows = HashMap::from([
-            ("g1".to_string(), vec![row("SLCO1B1 521 CC", "simvastatin", "Avoid")]),
-            ("g2".to_string(), vec![row("CYP2C19 PM", "clopidogrel", "Choose another")]),
-        ]);
+    fn summaries_and_the_english_originals() {
+        // DPWG's wording, as the download gives it (a row of data/dpwg/en.tsv).
+        const ORIGINAL: &str = "[texto de la KNMP retirado]";
         let g = genome("rs4149056\t12\t21331549\tCC\n");
-        let r = compare(&g, &RsidSites::default(), &trs, &[call("CYP2C19", "Normal Metabolizer")], guidelines, &rows);
+        let analyse_in = |lang: &str| {
+            let guidelines = vec![
+                ("g1".to_string(), String::new(), "SLCO1B1".to_string(), "simvastatin".to_string()),
+                ("g2".to_string(), String::new(), "CYP2C19".to_string(), "clopidogrel".to_string()),
+            ];
+            let rows = HashMap::from([
+                ("g1".to_string(), vec![row("SLCO1B1 521 CC", "simvastatin", ORIGINAL)]),
+                ("g2".to_string(), vec![row("CYP2C19 PM", "clopidogrel", "Choose another")]),
+            ]);
+            compare(&g, &RsidSites::default(), &translations(lang), &[call("CYP2C19", "Normal Metabolizer")], guidelines, &rows)
+        };
+        let r = analyse_in("es");
         let f = &r.findings[0];
-        assert_eq!((f.drug.as_str(), f.recommendation.as_str()), ("simvastatina", "Evitar"));
+        assert_eq!((f.drug.as_str(), f.recommendation.as_str()), ("simvastatina", "El eliglustat está contraindicado; no usarlo."));
         let en = f.en.as_ref().expect("originals");
-        assert_eq!((en.drugs.clone(), en.recommendation.as_str()), (vec!["simvastatin".to_string()], "Avoid"));
+        assert_eq!((en.drugs.clone(), en.recommendation.as_str()), (vec!["simvastatin".to_string()], ORIGINAL));
         assert_eq!(r.no_change, vec!["clopidogrel"]);
         // «clopidogrel» is the same in both: no originals.
         assert!(r.no_change_en.is_none());
-        // In English nothing is translated, nothing is kept twice.
-        let g = genome("rs4149056\t12\t21331549\tCC\n");
+        assert!(r.own_words);
+        // In English, the summary in English, with the original kept.
+        let r = analyse_in("en");
+        let f = &r.findings[0];
+        assert_eq!((f.drug.as_str(), f.recommendation.as_str()), ("simvastatin", "Eliglustat is contraindicated; do not use it."));
+        assert_eq!(f.en.as_ref().map(|e| e.recommendation.as_str()), Some(ORIGINAL));
+        assert!(r.no_change_en.is_none());
+        // Texts with no summary (a newer download): as DPWG wrote them, nothing kept twice.
         let r = run(&g, &[call("CYP2C19", "Normal Metabolizer")]);
         assert!(r.findings.iter().all(|f| f.en.is_none()) && r.no_change_en.is_none());
+    }
+
+    /// Every language has the rows of the English table, the same and in the same order, and
+    /// no summary is empty.
+    #[test]
+    fn every_language_has_every_row() {
+        let rows = |t: &'static str| t.lines().map(|l| l.split_once('\t').expect("two columns")).collect::<Vec<_>>();
+        let en = rows(table("en"));
+        assert!(en.len() > 400, "{}", en.len());
+        let keys: Vec<&str> = en.iter().map(|r| r.0).collect();
+        for lang in dna_core::LANGUAGES {
+            let t = rows(table(lang));
+            assert_eq!(t.iter().map(|r| r.0).collect::<Vec<_>>(), keys, "{lang}");
+            assert!(t.iter().all(|r| !r.1.trim().is_empty() && !r.1.contains('\t')), "{lang}");
+        }
+        assert_eq!(table("zh"), table("zh-CN"));
     }
 }
 

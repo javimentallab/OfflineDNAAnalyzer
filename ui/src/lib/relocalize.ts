@@ -43,7 +43,14 @@ export function needsRelocalize(r: Localized | null | undefined, lang: string): 
   if (now === undefined) return false;
   // Health saved before the beginnings of MedlinePlus were translated: they are put once.
   const leadsMissing = baseLang(lang) !== "en" && medlineTexts(r).some((t) => t.lead === undefined);
-  return baseLang(now) !== baseLang(lang) || leadsMissing;
+  return baseLang(now) !== baseLang(lang) || leadsMissing || dpwgOldTexts(r);
+}
+
+/// Medicines saved before 21-dic: its DPWG texts are DPWG's wording or its machine translation,
+/// not the program's summaries. They are put once from the English originals, in any language.
+function dpwgOldTexts(r: unknown): boolean {
+  const d = (r as DrugsReport | null)?.dpwg;
+  return !!d && Array.isArray(d.findings) && d.findings.length > 0 && !d.own_words;
 }
 
 /// Every MedlinePlus text of a Health result (genes and conditions; none in other results).
@@ -196,6 +203,10 @@ async function health(a: LocalizeApi, lang: string, r: HealthReport) {
 const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 async function drugs(a: LocalizeApi, lang: string, r: DrugsReport) {
+  // The DPWG texts are put below from their English originals, so they become the program's
+  // summaries (21-dic). One saved before 2-dic in another language has no originals and keeps
+  // its texts (see below): marked too, so it is not asked again.
+  r.dpwg.own_words = true;
   await renameConditions(a, lang, r);
   rebuildOrphanet(r.genes, r.findings);
   if (r.legacy) {

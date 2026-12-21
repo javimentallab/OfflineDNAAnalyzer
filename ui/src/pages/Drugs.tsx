@@ -259,6 +259,7 @@ export default function DrugsPage() {
               </TabsContent>
 
               <TabsContent value="dpwg" className="space-y-3">
+                {drugs.dpwg.installed && dpwg.length > 0 && <p className="text-xs text-muted-foreground">{t("drugs.dpwg_own_words")}</p>}
                 {!drugs.dpwg.installed ? (
                   <NeedBase id="dpwg" />
                 ) : (
@@ -587,6 +588,32 @@ function dpwgRelevance(s: string, t: (k: string) => string): string {
     .replace(/\) (?=\p{Lu})/gu, "). ");
 }
 
+/** DPWG's own English wording of a row, as the user's download gives it, closed under the
+ *  program's summary (decided by the author, 21-dic: the program's texts are summaries in its
+ *  own words; the original is the guideline's). Only when it says something else. */
+function DpwgOriginal({ f }: { f: DpwgFinding }) {
+  const { t } = useTranslation();
+  const en = f.en;
+  if (!en) return null;
+  const all: [string | null, string][] = [[null, en.recommendation], [null, en.description], ...(en.alt ? [en.alt] : [])];
+  const texts = all.filter(([, x]) => x.trim() !== "" && x.trim() !== "-");
+  const shown = [f.recommendation, f.description, f.alt?.[1] ?? ""];
+  if (texts.length === 0 || texts.every(([, x]) => shown.includes(x))) return null;
+  return (
+    <details className="no-print rounded-md border p-2 text-xs">
+      <summary className="cursor-pointer">{t("drugs.dpwg_original")}</summary>
+      <div lang="en" className="mt-1 space-y-1">
+        {texts.map(([head, x], i) => (
+          <p key={i}>
+            {head && <span className="font-medium">{capitalise(head)}: </span>}
+            {tidy(x)}
+          </p>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 function DpwgCard({ f }: { f: DpwgFinding }) {
   const { t } = useTranslation();
   const reasons = useReadingReasons([f.gene]);
@@ -635,6 +662,7 @@ function DpwgCard({ f }: { f: DpwgFinding }) {
               {dpwgRelevance(f.relevance, t)}
             </p>
           )}
+          <DpwgOriginal f={f} />
           <Button variant="link" size="sm" className="no-print h-auto" onClick={() => void openUrl(f.url)}>
             <ExternalLink /> {t("drugs.dpwg_link")}
           </Button>

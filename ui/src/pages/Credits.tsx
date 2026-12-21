@@ -6,8 +6,9 @@ import { useTranslation } from "react-i18next";
 import { useApp } from "@/state";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
 
-/// Material built into the program (NOTICE, section 1): name and licence or citation.
-const INCLUDED: [string, string][] = [
+/// Material built into the program (NOTICE, section 1): name and licence or citation (a
+/// `{ key }` is a text of the interface).
+const INCLUDED: [string, string | { key: string }][] = [
   ["ACMG SF v3.3", "Lee K et al., Genetics in Medicine 27(8):101454 (2025)"],
   ["HIrisPlex-S (Erasmus MC, Indiana University)", "Chaitanya L et al. 2018; Walsh S et al. 2017 (CC BY 4.0); Walsh S et al. 2014; Maróti Z et al., Sci Rep 2026 (CC BY 4.0)"],
   ["STRchive", "Hiatt L et al., Genome Med 2025 · CC BY 4.0"],
@@ -16,7 +17,9 @@ const INCLUDED: [string, string][] = [
   ["1000 Genomes (International Genome Sample Resource)", "—"],
   ["AADR (Mallick S, Reich D)", "Mallick S et al., Scientific Data 11:182 (2024) · CC0 1.0"],
   ["CPIC", "CC0 1.0"],
-  ["ClinPGx, DPWG (KNMP)", "CC BY-SA 4.0"],
+  ["ClinPGx", "CC BY-SA 4.0"],
+  // The program's own summaries of the DPWG recommendations (21-dic): not the KNMP's text.
+  ["DPWG (KNMP)", { key: "credits.dpwg_summaries" }],
   ["NASA Blue Marble Next Generation (Reto Stöckli, NASA Earth Observatory)", "NASA"],
   ["Natural Earth", "Public domain"],
   ["Genome Reference Consortium (GRCh37, GRCh38), via UCSC", "Public domain"],
@@ -75,7 +78,7 @@ export default function CreditsPage() {
               <li key={name}>
                 <span className="font-medium">{name}</span>
                 <br />
-                <span className="text-muted-foreground">{cite}</span>
+                <span className="text-muted-foreground">{typeof cite === "string" ? cite : t(cite.key)}</span>
               </li>
             ))}
           </ul>

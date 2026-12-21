@@ -138,6 +138,9 @@ mod translate_tests {
         assert_eq!(one("es-ES", "fda", "Warfarin"), "Warfarina");
         // DPWG also knows the names of ClinPGx and CPIC.
         assert_eq!(one("es", "dpwg", "(R)-methadone"), "(R)-metadona");
+        // DPWG gives the program's own summary, in English too.
+        assert_eq!(one("en", "dpwg", "[texto de la KNMP retirado]"), "Eliglustat is contraindicated; do not use it.");
+        assert_eq!(one("es", "dpwg", "[texto de la KNMP retirado]"), "El eliglustat está contraindicado; no usarlo.");
         // In English, or with no table, the original.
         assert_eq!(one("en", "fda", "Warfarin"), "Warfarin");
         assert_eq!(one("xx", "cpic", "Typical myopathy risk and statin exposure."), "Typical myopathy risk and statin exposure.");
@@ -207,19 +210,23 @@ mod translate_tests {
             }
         }
 
-        // DPWG.
-        for f in &es.dpwg.findings {
-            let o = f.en.clone().unwrap_or(crate::dpwg::DpwgEn {
+        // DPWG: in English too the texts are the program's summaries, with the originals kept.
+        let originals = |f: &crate::dpwg::DpwgFinding| {
+            f.en.clone().unwrap_or(crate::dpwg::DpwgEn {
                 drugs: f.drug.split(", ").map(str::to_string).collect(),
                 description: f.description.clone(),
                 recommendation: f.recommendation.clone(),
                 alt: f.alt.clone(),
                 evidence: f.evidence.clone(),
                 relevance: f.relevance.clone(),
-            });
-            let e = en.dpwg.findings.iter().find(|x| x.guideline == f.guideline && x.label == f.label && x.recommendation == o.recommendation).expect("same finding");
-            assert_eq!((o.drugs.join(", "), &o.recommendation, &o.evidence), (e.drug.clone(), &e.recommendation, &e.evidence));
+            })
+        };
+        for f in &es.dpwg.findings {
+            let o = originals(f);
+            let e = en.dpwg.findings.iter().find(|x| x.guideline == f.guideline && x.label == f.label && originals(x).recommendation == o.recommendation).expect("same finding");
+            assert_eq!(originals(e), o);
             assert_eq!(back("dpwg", &o.recommendation), f.recommendation);
+            assert_eq!(one("en", "dpwg", &o.recommendation), e.recommendation);
             checked += 1;
         }
         let no_change = es.dpwg.no_change_en.clone().unwrap_or(es.dpwg.no_change.clone());
