@@ -2932,6 +2932,7 @@
       }
     },
     "hirisplex_source": "Parametry: ty z webu HIrisPlex-S (hirisplex.erasmusmc.nl), rekonstruované z jeho výsledků, jak je zveřejnili Maróti Z. et al., Sci Rep 2026 (CC BY 4.0). S nimi program dává totéž co web u 93 genomů z 1000 Genomes. Prozatímní je jen koeficient barvy vlasů u Y152OCH (rs201326893).",
+    "eye_colour_later": "Barva očí bude doplněna později: metoda její předpovědi je patentovaná a patent vyprší až v srpnu 2027.",
     "predicted": "Předpověď: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3143,6 +3144,20 @@
         "c1": "Jedna kopie G: poněkud světlejší pigmentace.",
         "c2": "Dvě kopie G: obvyklá forma v Evropě, spojená se světlou pletí, vlasy a očima.",
         "about": "SLC45A2 (MATP) přenáší látky potřebné k tvorbě melaninu. Varianta G (Phe374) je v Evropě téměř všeobecná a jinde vzácná; je spojena se světlejší pletí, vlasy a očima. Je také součástí HIrisPlex-S."
+      },
+      "eyes_oca2": {
+        "name": "Zelené nebo oříškové oči (OCA2)",
+        "c0": "Bez varianty T: obvyklá forma; tato varianta vaše oči nesměřuje k zelené ani oříškové.",
+        "c1": "Jedna kopie T: malý posun k zeleným nebo oříškovým očím, které závisejí hlavně na jiných genech.",
+        "c2": "Dvě kopie T: neobvyklé; o něco větší posun k zeleným nebo oříškovým očím, které stále závisejí hlavně na jiných genech.",
+        "about": "OCA2 vytváří bílkovinu, kterou melanocyty potřebují k tvorbě melaninu. Varianta T (Arg419Gln) mění jednu aminokyselinu a poněkud snižuje pigment duhovky. Studie na tisících Evropanů ji spojují se zelenýma nebo oříškovýma očima, ale její účinek je malý: barva očí závisí na několika genech a tato karta se dívá jen na tuto variantu, takže neříká, jakou barvu mají vaše oči."
+      },
+      "eyes_slc24a4": {
+        "name": "Světlé oči a vlasy (SLC24A4)",
+        "c0": "Bez varianty T: nic v tomto genu nenaznačuje světlé oči ani vlasy.",
+        "c1": "Jedna kopie T: malý posun k modrým očím a světlejším vlasům.",
+        "c2": "Dvě kopie T: o něco větší posun k modrým očím a světlejším vlasům.",
+        "about": "SLC24A4 přenáší vápník přes membránu buněk, i v buňkách, které vytvářejí pigment. Velká studie na Islandu a v Nizozemsku spojila variantu T s modrýma očima a světlejšími vlasy, víc se dvěma kopiemi než s jednou. Její účinek je malý: barva očí závisí na několika genech a tato karta se dívá jen na tuto variantu, takže neříká, jakou barvu mají vaše oči. Byla zkoumána u Evropanů; varianta je běžná i v jiných populacích, kde je její účinek méně známý."
       },
       "baldness_20p11": {
         "name": "Mužská plešatost (20p11)",

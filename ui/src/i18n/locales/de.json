@@ -2896,6 +2896,7 @@
       }
     },
     "hirisplex_source": "Parameter: die der Website von HIrisPlex-S (hirisplex.erasmusmc.nl), aus ihren Ergebnissen rekonstruiert, wie sie Maróti Z. et al., Sci Rep 2026 (CC BY 4.0) veröffentlicht haben. Damit liefert das Programm für 93 Genome von 1000 Genomes dasselbe wie die Website. Nur der Koeffizient der Haarfarbe von Y152OCH (rs201326893) ist vorläufig.",
+    "eye_colour_later": "Die Augenfarbe kommt später hinzu: Das Verfahren zu ihrer Vorhersage ist patentiert, und das Patent läuft erst im August 2027 ab.",
     "predicted": "Vorhergesagt: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3097,6 +3098,20 @@
         "c1": "Eine Kopie von G: etwas hellere Pigmentierung.",
         "c2": "Zwei Kopien von G: die übliche Form in Europa, mit heller Haut, hellen Haaren und Augen verbunden.",
         "about": "SLC45A2 (MATP) transportiert Stoffe, die für die Melaninbildung nötig sind. Die Variante G (Phe374) ist in Europa fast universell und anderswo selten; sie ist mit hellerer Haut, helleren Haaren und Augen verbunden. Sie ist auch Teil von HIrisPlex-S."
+      },
+      "eyes_oca2": {
+        "name": "Grüne oder haselnussbraune Augen (OCA2)",
+        "c0": "Keine T-Variante: die übliche Form; diese Variante drängt Ihre Augen nicht zu Grün oder Haselnussbraun.",
+        "c1": "Eine Kopie von T: ein kleiner Schub zu grünen oder haselnussbraunen Augen, die vor allem von anderen Genen abhängen.",
+        "c2": "Zwei Kopien von T: selten; ein etwas größerer Schub zu grünen oder haselnussbraunen Augen, die weiterhin vor allem von anderen Genen abhängen.",
+        "about": "OCA2 bildet ein Protein, das die Melanozyten für die Melaninbildung brauchen. Die Variante T (Arg419Gln) verändert eine Aminosäure und senkt das Pigment der Iris etwas. Studien mit Tausenden Europäern verbinden sie mit grünen oder haselnussbraunen Augen, aber ihre Wirkung ist klein: Die Augenfarbe hängt von mehreren Genen ab, und diese Karte betrachtet nur diese Variante, sagt also nicht, welche Farbe Ihre Augen haben."
+      },
+      "eyes_slc24a4": {
+        "name": "Helle Augen und Haare (SLC24A4)",
+        "c0": "Keine T-Variante: Nichts in diesem Gen drängt zu hellen Augen oder Haaren.",
+        "c1": "Eine Kopie von T: ein kleiner Schub zu blauen Augen und helleren Haaren.",
+        "c2": "Zwei Kopien von T: ein etwas größerer Schub zu blauen Augen und helleren Haaren.",
+        "about": "SLC24A4 bewegt Calcium durch die Membran von Zellen, auch in denen, die Pigment bilden. Eine große Studie in Island und den Niederlanden verband die Variante T mit blauen Augen und helleren Haaren, stärker mit zwei Kopien als mit einer. Ihre Wirkung ist klein: Die Augenfarbe hängt von mehreren Genen ab, und diese Karte betrachtet nur diese Variante, sagt also nicht, welche Farbe Ihre Augen haben. Sie wurde bei Europäern untersucht; die Variante ist auch in anderen Bevölkerungen häufig, wo ihre Wirkung weniger bekannt ist."
       },
       "baldness_20p11": {
         "name": "Männlicher Haarausfall (20p11)",

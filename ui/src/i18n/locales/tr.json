@@ -2896,6 +2896,7 @@
       }
     },
     "hirisplex_source": "Parametreler: HIrisPlex-S web sitesinin (hirisplex.erasmusmc.nl) parametreleri; Maróti Z. ve ark., Sci Rep 2026'nın (CC BY 4.0) yayımladığı sonuçlarından yeniden oluşturulmuştur. Bunlarla program, 1000 Genomes'ın 93 genomu için web sitesiyle aynı sonucu verir. Yalnızca Y152OCH'nin (rs201326893) saç rengi katsayısı geçicidir.",
+    "eye_colour_later": "Göz rengi daha sonra eklenecek: tahmin yöntemi patentlidir ve patent Ağustos 2027'ye kadar sona ermiyor.",
     "predicted": "Öngörülen: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3097,6 +3098,20 @@
         "c1": "G'nin bir kopyası: biraz daha açık pigmentasyon.",
         "c2": "G'nin iki kopyası: Avrupa'da olağan, açık ten, saç ve gözlerle ilişkili biçim.",
         "about": "SLC45A2 (MATP), melanin yapmak için gereken maddeleri taşır. G varyantı (Phe374) Avrupa'da neredeyse evrenseldir ve başka yerlerde nadirdir; daha açık ten, saç ve gözlerle ilişkilidir. Ayrıca HIrisPlex-S'nin bir parçasıdır."
+      },
+      "eyes_oca2": {
+        "name": "Yeşil veya ela gözler (OCA2)",
+        "c0": "T varyantı yok: olağan biçim; bu varyant gözlerinizi yeşile veya elaya doğru itmiyor.",
+        "c1": "T'nin bir kopyası: yeşil veya ela gözlere doğru küçük bir itiş; göz rengi her şeyden önce başka genlere bağlıdır.",
+        "c2": "T'nin iki kopyası: az görülür; yeşil veya ela gözlere doğru biraz daha büyük bir itiş; göz rengi yine de her şeyden önce başka genlere bağlıdır.",
+        "about": "OCA2, melanositlerin melanin yapmak için ihtiyaç duyduğu bir protein üretir. T varyantı (Arg419Gln) bir amino asidi değiştirir ve irisin pigmentini biraz azaltır. Binlerce Avrupalıyla yapılan çalışmalar onu yeşil veya ela gözlerle ilişkilendirir, ancak etkisi küçüktür: göz rengi birkaç gene bağlıdır ve bu kart yalnızca bu varyanta bakar, bu yüzden gözlerinizin hangi renkte olduğunu söylemez."
+      },
+      "eyes_slc24a4": {
+        "name": "Açık renkli gözler ve saçlar (SLC24A4)",
+        "c0": "T varyantı yok: bu gendeki hiçbir şey açık renkli gözlere veya saçlara doğru itmiyor.",
+        "c1": "T'nin bir kopyası: mavi gözlere ve daha açık saça doğru küçük bir itiş.",
+        "c2": "T'nin iki kopyası: mavi gözlere ve daha açık saça doğru biraz daha büyük bir itiş.",
+        "about": "SLC24A4, kalsiyumu hücre zarı boyunca taşır; pigment yapan hücrelerde de. İzlanda ve Hollanda'da yapılan büyük bir çalışma T varyantını mavi gözler ve daha açık saçla ilişkilendirdi; iki kopyayla bir kopyaya göre daha belirgin. Etkisi küçüktür: göz rengi birkaç gene bağlıdır ve bu kart yalnızca bu varyanta bakar, bu yüzden gözlerinizin hangi renkte olduğunu söylemez. Avrupalılarda incelendi; varyant başka toplumlarda da yaygındır ve oradaki etkisi daha az bilinir."
       },
       "baldness_20p11": {
         "name": "Erkek tipi kellik (20p11)",

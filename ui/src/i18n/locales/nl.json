@@ -2896,6 +2896,7 @@
       }
     },
     "hirisplex_source": "Parameters: die van de HIrisPlex-S-website (hirisplex.erasmusmc.nl), gereconstrueerd uit de resultaten ervan zoals gepubliceerd door Maróti Z. et al., Sci Rep 2026 (CC BY 4.0). Daarmee geeft het programma hetzelfde als de website voor 93 genomen van 1000 Genomes. Alleen de coëfficiënt voor haarkleur van Y152OCH (rs201326893) is voorlopig.",
+    "eye_colour_later": "Oogkleur wordt later toegevoegd: de methode om die te voorspellen is gepatenteerd, en het octrooi verloopt pas in augustus 2027.",
     "predicted": "Voorspeld: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3097,6 +3098,20 @@
         "c1": "Eén kopie van G: iets lichtere pigmentatie.",
         "c2": "Twee kopieën van G: de gebruikelijke vorm in Europa, gekoppeld aan lichte huid, haar en ogen.",
         "about": "SLC45A2 (MATP) transporteert stoffen die nodig zijn om melanine te maken. De G-variant (Phe374) is bijna universeel in Europa en elders zeldzaam; hij is gekoppeld aan lichtere huid, haar en ogen. Hij maakt ook deel uit van HIrisPlex-S."
+      },
+      "eyes_oca2": {
+        "name": "Groene of hazelnootbruine ogen (OCA2)",
+        "c0": "Geen T-variant: de gebruikelijke vorm; deze variant duwt je ogen niet richting groen of hazelnootbruin.",
+        "c1": "Eén kopie van T: een klein duwtje richting groene of hazelnootbruine ogen, die vooral van andere genen afhangen.",
+        "c2": "Twee kopieën van T: weinig voorkomend; een iets groter duwtje richting groene of hazelnootbruine ogen, die nog steeds vooral van andere genen afhangen.",
+        "about": "OCA2 maakt een eiwit dat melanocyten nodig hebben om melanine te maken. De T-variant (Arg419Gln) verandert één aminozuur en verlaagt het pigment van de iris wat. Studies bij duizenden Europeanen koppelen hem aan groene of hazelnootbruine ogen, maar zijn effect is klein: de oogkleur hangt af van meerdere genen, en deze kaart kijkt alleen naar deze variant, dus zegt niet welke kleur je ogen hebben."
+      },
+      "eyes_slc24a4": {
+        "name": "Lichte ogen en haar (SLC24A4)",
+        "c0": "Geen T-variant: niets in dit gen duwt richting lichte ogen of licht haar.",
+        "c1": "Eén kopie van T: een klein duwtje richting blauwe ogen en lichter haar.",
+        "c2": "Twee kopieën van T: een iets groter duwtje richting blauwe ogen en lichter haar.",
+        "about": "SLC24A4 verplaatst calcium door het membraan van cellen, ook in de cellen die pigment maken. Een groot onderzoek in IJsland en Nederland koppelde de T-variant aan blauwe ogen en lichter haar, meer met twee kopieën dan met één. Zijn effect is klein: de oogkleur hangt af van meerdere genen, en deze kaart kijkt alleen naar deze variant, dus zegt niet welke kleur je ogen hebben. Hij werd onderzocht bij Europeanen; de variant komt ook in andere populaties veel voor, waar zijn effect minder bekend is."
       },
       "baldness_20p11": {
         "name": "Mannelijke kaalheid (20p11)",

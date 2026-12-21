@@ -2878,6 +2878,7 @@
       }
     },
     "hirisplex_source": "Parameter: milik situs web HIrisPlex-S (hirisplex.erasmusmc.nl), direkonstruksi dari hasilnya seperti diterbitkan Maróti Z. dkk., Sci Rep 2026 (CC BY 4.0). Dengan parameter itu, program memberikan hasil yang sama seperti situs web untuk 93 genom 1000 Genomes. Hanya koefisien warna rambut Y152OCH (rs201326893) yang sementara.",
+    "eye_colour_later": "Warna mata akan ditambahkan nanti: metode untuk memprediksinya dipatenkan, dan patennya baru berakhir pada Agustus 2027.",
     "predicted": "Prediksi: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3074,6 +3075,20 @@
         "c1": "Satu salinan G: pigmentasi agak lebih terang.",
         "c2": "Dua salinan G: bentuk yang lazim di Eropa, terkait kulit, rambut, dan mata terang.",
         "about": "SLC45A2 (MATP) mengangkut zat yang diperlukan untuk membuat melanin. Varian G (Phe374) hampir universal di Eropa dan langka di tempat lain; terkait kulit, rambut, dan mata yang lebih terang. Varian ini juga bagian dari HIrisPlex-S."
+      },
+      "eyes_oca2": {
+        "name": "Mata hijau atau hazel (OCA2)",
+        "c0": "Tanpa varian T: bentuk yang lazim; varian ini tidak mendorong mata Anda ke arah hijau atau hazel.",
+        "c1": "Satu salinan T: dorongan kecil ke arah mata hijau atau hazel, yang terutama bergantung pada gen lain.",
+        "c2": "Dua salinan T: jarang; dorongan yang agak lebih besar ke arah mata hijau atau hazel, yang tetap terutama bergantung pada gen lain.",
+        "about": "OCA2 membuat protein yang diperlukan melanosit untuk membuat melanin. Varian T (Arg419Gln) mengubah satu asam amino dan sedikit menurunkan pigmen iris. Studi pada ribuan orang Eropa mengaitkannya dengan mata hijau atau hazel, tetapi pengaruhnya kecil: warna mata bergantung pada beberapa gen, dan kartu ini hanya melihat varian ini, jadi tidak mengatakan apa warna mata Anda."
+      },
+      "eyes_slc24a4": {
+        "name": "Mata dan rambut terang (SLC24A4)",
+        "c0": "Tanpa varian T: tidak ada pada gen ini yang mendorong ke arah mata atau rambut terang.",
+        "c1": "Satu salinan T: dorongan kecil ke arah mata biru dan rambut yang lebih terang.",
+        "c2": "Dua salinan T: dorongan yang agak lebih besar ke arah mata biru dan rambut yang lebih terang.",
+        "about": "SLC24A4 memindahkan kalsium melintasi membran sel, termasuk pada sel yang membuat pigmen. Sebuah studi besar di Islandia dan Belanda mengaitkan varian T dengan mata biru dan rambut yang lebih terang, lebih kuat dengan dua salinan daripada satu. Pengaruhnya kecil: warna mata bergantung pada beberapa gen, dan kartu ini hanya melihat varian ini, jadi tidak mengatakan apa warna mata Anda. Varian ini diteliti pada orang Eropa dan juga umum di populasi lain, tempat pengaruhnya kurang diketahui."
       },
       "baldness_20p11": {
         "name": "Kebotakan pola laki-laki (20p11)",

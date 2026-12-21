@@ -2878,6 +2878,7 @@
       }
     },
     "hirisplex_source": "Các tham số: của trang web HIrisPlex-S (hirisplex.erasmusmc.nl), được dựng lại từ kết quả của nó như Maróti Z. et al., Sci Rep 2026 (CC BY 4.0) đã công bố. Với chúng, chương trình cho kết quả giống trang web ở 93 bộ gen của 1000 Genomes. Chỉ hệ số màu tóc của Y152OCH (rs201326893) là tạm thời.",
+    "eye_colour_later": "Màu mắt sẽ được bổ sung sau: phương pháp dự đoán màu mắt đã được cấp bằng sáng chế, và bằng sáng chế này chỉ hết hạn vào tháng 8 năm 2027.",
     "predicted": "Dự đoán: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3074,6 +3075,20 @@
         "c1": "Một bản sao G: sắc tố sáng hơn phần nào.",
         "c2": "Hai bản sao G: dạng thông thường ở châu Âu, liên quan đến da, tóc và mắt sáng.",
         "about": "SLC45A2 (MATP) vận chuyển các chất cần thiết để tạo melanin. Biến thể G (Phe374) gần như phổ biến toàn bộ ở châu Âu và hiếm ở nơi khác; nó liên quan đến da, tóc và mắt sáng hơn. Nó cũng là một phần của HIrisPlex-S."
+      },
+      "eyes_oca2": {
+        "name": "Mắt xanh lục hoặc nâu nhạt (OCA2)",
+        "c0": "Không có biến thể T: dạng thông thường; biến thể này không đẩy mắt bạn về phía màu xanh lục hoặc nâu nhạt.",
+        "c1": "Một bản sao T: một chút đẩy về phía mắt xanh lục hoặc nâu nhạt, vốn phụ thuộc trước hết vào các gen khác.",
+        "c2": "Hai bản sao T: ít gặp; đẩy mạnh hơn một chút về phía mắt xanh lục hoặc nâu nhạt, vốn vẫn phụ thuộc trước hết vào các gen khác.",
+        "about": "OCA2 tạo ra một protein mà các tế bào hắc tố cần để tạo melanin. Biến thể T (Arg419Gln) thay đổi một amino acid và làm giảm phần nào sắc tố của mống mắt. Các nghiên cứu trên hàng nghìn người châu Âu liên hệ nó với mắt xanh lục hoặc nâu nhạt, nhưng tác động của nó nhỏ: màu mắt phụ thuộc vào nhiều gen, và thẻ này chỉ xem xét biến thể này, nên nó không cho biết mắt bạn màu gì."
+      },
+      "eyes_slc24a4": {
+        "name": "Mắt và tóc sáng màu (SLC24A4)",
+        "c0": "Không có biến thể T: không có gì trong gen này đẩy về phía mắt hoặc tóc sáng màu.",
+        "c1": "Một bản sao T: một chút đẩy về phía mắt xanh dương và tóc sáng màu hơn.",
+        "c2": "Hai bản sao T: đẩy mạnh hơn một chút về phía mắt xanh dương và tóc sáng màu hơn.",
+        "about": "SLC24A4 vận chuyển canxi qua màng tế bào, kể cả ở các tế bào tạo sắc tố. Một nghiên cứu lớn ở Iceland và Hà Lan liên hệ biến thể T với mắt xanh dương và tóc sáng màu hơn, với hai bản sao thì rõ hơn một bản sao. Tác động của nó nhỏ: màu mắt phụ thuộc vào nhiều gen, và thẻ này chỉ xem xét biến thể này, nên nó không cho biết mắt bạn màu gì. Nó được nghiên cứu ở người châu Âu; biến thể này cũng phổ biến ở các quần thể khác, nơi tác động của nó ít được biết hơn."
       },
       "baldness_20p11": {
         "name": "Hói đầu kiểu nam giới (20p11)",

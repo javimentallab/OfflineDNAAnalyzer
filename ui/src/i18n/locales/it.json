@@ -2896,6 +2896,7 @@
       }
     },
     "hirisplex_source": "Parametri: quelli del sito web di HIrisPlex-S (hirisplex.erasmusmc.nl), ricostruiti dai suoi risultati come pubblicati da Maróti Z. et al., Sci Rep 2026 (CC BY 4.0). Con essi, il programma dà gli stessi risultati del sito web per 93 genomi di 1000 Genomes. Solo il coefficiente del colore dei capelli di Y152OCH (rs201326893) è provvisorio.",
+    "eye_colour_later": "Il colore degli occhi verrà aggiunto più avanti: il metodo per prevederlo è brevettato e il brevetto non scade prima di agosto 2027.",
     "predicted": "Previsto: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3097,6 +3098,20 @@
         "c1": "Una copia di G: pigmentazione un po' più chiara.",
         "c2": "Due copie di G: la forma abituale in Europa, collegata a pelle, capelli e occhi chiari.",
         "about": "SLC45A2 (MATP) trasporta sostanze necessarie a produrre la melanina. La variante G (Phe374) è quasi universale in Europa e rara altrove; è collegata a pelle, capelli e occhi più chiari. Fa anche parte di HIrisPlex-S."
+      },
+      "eyes_oca2": {
+        "name": "Occhi verdi o nocciola (OCA2)",
+        "c0": "Nessuna variante T: la forma abituale; questa variante non spinge i tuoi occhi verso il verde o il nocciola.",
+        "c1": "Una copia di T: una piccola spinta verso gli occhi verdi o nocciola, che dipendono soprattutto da altri geni.",
+        "c2": "Due copie di T: poco frequente; una spinta un po' maggiore verso gli occhi verdi o nocciola, che continuano a dipendere soprattutto da altri geni.",
+        "about": "OCA2 produce una proteina di cui i melanociti hanno bisogno per fare la melanina. La variante T (Arg419Gln) cambia un amminoacido e riduce un po' il pigmento dell'iride. Studi su migliaia di europei la collegano agli occhi verdi o nocciola, ma il suo effetto è piccolo: il colore degli occhi dipende da diversi geni e questa scheda guarda solo questa variante, quindi non dice di che colore sono i tuoi occhi."
+      },
+      "eyes_slc24a4": {
+        "name": "Occhi e capelli chiari (SLC24A4)",
+        "c0": "Nessuna variante T: nulla in questo gene spinge verso occhi o capelli chiari.",
+        "c1": "Una copia di T: una piccola spinta verso gli occhi azzurri e i capelli più chiari.",
+        "c2": "Due copie di T: una spinta un po' maggiore verso gli occhi azzurri e i capelli più chiari.",
+        "about": "SLC24A4 sposta il calcio attraverso la membrana delle cellule, anche in quelle che producono il pigmento. Un grande studio in Islanda e nei Paesi Bassi ha collegato la variante T agli occhi azzurri e ai capelli più chiari, di più con due copie che con una. Il suo effetto è piccolo: il colore degli occhi dipende da diversi geni e questa scheda guarda solo questa variante, quindi non dice di che colore sono i tuoi occhi. È stata studiata negli europei; la variante è comune anche in altre popolazioni, dove il suo effetto è meno noto."
       },
       "baldness_20p11": {
         "name": "Calvizie maschile (20p11)",

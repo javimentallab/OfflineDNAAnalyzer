@@ -2896,6 +2896,7 @@
       }
     },
     "hirisplex_source": "Parametrit: HIrisPlex-S-verkkosivuston (hirisplex.erasmusmc.nl), rekonstruoitu sen tuloksista, kuten Maróti Z. ym. ovat julkaisseet, Sci Rep 2026 (CC BY 4.0). Niillä ohjelma antaa saman kuin verkkosivusto 93 genomille 1000 Genomesista. Vain Y152OCH:n (rs201326893) hiusten värin kerroin on alustava.",
+    "eye_colour_later": "Silmien väri lisätään myöhemmin: sen ennustamismenetelmä on patentoitu, eikä patentti vanhene ennen elokuuta 2027.",
     "predicted": "Ennustettu: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3097,6 +3098,20 @@
         "c1": "Yksi kopio G:tä: jonkin verran vaaleampi pigmentaatio.",
         "c2": "Kaksi kopiota G:tä: tavallinen muoto Euroopassa, liittyy vaaleaan ihoon, hiuksiin ja silmiin.",
         "about": "SLC45A2 (MATP) kuljettaa melaniinin tuotantoon tarvittavia aineita. G-variantti (Phe374) on Euroopassa lähes yleinen ja muualla harvinainen; se liittyy vaaleampaan ihoon, hiuksiin ja silmiin. Se on myös osa HIrisPlex-S:ää."
+      },
+      "eyes_oca2": {
+        "name": "Vihreät tai pähkinänruskeat silmät (OCA2)",
+        "c0": "Ei T-varianttia: tavallinen muoto; tämä variantti ei työnnä silmiäsi kohti vihreää tai pähkinänruskeaa.",
+        "c1": "Yksi kopio T:tä: pieni työntö kohti vihreitä tai pähkinänruskeita silmiä, jotka riippuvat ennen kaikkea muista geeneistä.",
+        "c2": "Kaksi kopiota T:tä: harvinaista; hieman suurempi työntö kohti vihreitä tai pähkinänruskeita silmiä, jotka riippuvat silti ennen kaikkea muista geeneistä.",
+        "about": "OCA2 tuottaa proteiinia, jota melanosyytit tarvitsevat melaniinin tekemiseen. T-variantti (Arg419Gln) muuttaa yhtä aminohappoa ja vähentää värikalvon pigmenttiä jonkin verran. Tuhansien eurooppalaisten tutkimukset yhdistävät sen vihreisiin tai pähkinänruskeisiin silmiin, mutta sen vaikutus on pieni: silmien väri riippuu useista geeneistä, ja tämä kortti katsoo vain tätä varianttia, joten se ei kerro, minkä väriset silmäsi ovat."
+      },
+      "eyes_slc24a4": {
+        "name": "Vaaleat silmät ja hiukset (SLC24A4)",
+        "c0": "Ei T-varianttia: mikään tässä geenissä ei työnnä kohti vaaleita silmiä tai hiuksia.",
+        "c1": "Yksi kopio T:tä: pieni työntö kohti sinisiä silmiä ja vaaleampia hiuksia.",
+        "c2": "Kaksi kopiota T:tä: hieman suurempi työntö kohti sinisiä silmiä ja vaaleampia hiuksia.",
+        "about": "SLC24A4 siirtää kalsiumia solukalvon läpi, myös pigmenttiä tekevissä soluissa. Suuri tutkimus Islannissa ja Alankomaissa yhdisti T-variantin sinisiin silmiin ja vaaleampiin hiuksiin, enemmän kahdella kopiolla kuin yhdellä. Sen vaikutus on pieni: silmien väri riippuu useista geeneistä, ja tämä kortti katsoo vain tätä varianttia, joten se ei kerro, minkä väriset silmäsi ovat. Sitä tutkittiin eurooppalaisilla; variantti on yleinen myös muissa väestöissä, joissa sen vaikutus tunnetaan huonommin."
       },
       "baldness_20p11": {
         "name": "Miehen kaljuuntuminen (20p11)",

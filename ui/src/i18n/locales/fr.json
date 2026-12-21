@@ -2896,6 +2896,7 @@
       }
     },
     "hirisplex_source": "Paramètres : ceux du site web HIrisPlex-S (hirisplex.erasmusmc.nl), reconstitués à partir de ses résultats tels que publiés par Maróti Z. et al., Sci Rep 2026 (CC BY 4.0). Avec eux, le programme donne la même chose que le site web pour 93 génomes de 1000 Genomes. Seul le coefficient de couleur des cheveux de Y152OCH (rs201326893) est provisoire.",
+    "eye_colour_later": "La couleur des yeux sera ajoutée plus tard : la méthode pour la prédire est brevetée et le brevet n’expire qu’en août 2027.",
     "predicted": "Prédite : {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3097,6 +3098,20 @@
         "c1": "Une copie de G : pigmentation un peu plus claire.",
         "c2": "Deux copies de G : la forme habituelle en Europe, liée à une peau, des cheveux et des yeux clairs.",
         "about": "SLC45A2 (MATP) transporte des substances nécessaires à la fabrication de la mélanine. Le variant G (Phe374) est presque universel en Europe et rare ailleurs ; il est lié à une peau, des cheveux et des yeux plus clairs. Il fait aussi partie de HIrisPlex-S."
+      },
+      "eyes_oca2": {
+        "name": "Yeux verts ou noisette (OCA2)",
+        "c0": "Pas de variant T : la forme habituelle ; ce variant ne pousse pas vos yeux vers le vert ou le noisette.",
+        "c1": "Une copie de T : une petite poussée vers les yeux verts ou noisette, qui dépendent surtout d’autres gènes.",
+        "c2": "Deux copies de T : peu fréquent ; une poussée un peu plus forte vers les yeux verts ou noisette, qui dépendent toujours surtout d’autres gènes.",
+        "about": "OCA2 fabrique une protéine dont les mélanocytes ont besoin pour faire la mélanine. Le variant T (Arg419Gln) change un acide aminé et diminue un peu le pigment de l’iris. Des études portant sur des milliers d’Européens le relient aux yeux verts ou noisette, mais son effet est faible : la couleur des yeux dépend de plusieurs gènes, et cette fiche ne regarde que ce variant ; elle ne dit donc pas de quelle couleur sont vos yeux."
+      },
+      "eyes_slc24a4": {
+        "name": "Yeux et cheveux clairs (SLC24A4)",
+        "c0": "Pas de variant T : rien dans ce gène ne pousse vers des yeux ou des cheveux clairs.",
+        "c1": "Une copie de T : une petite poussée vers les yeux bleus et les cheveux plus clairs.",
+        "c2": "Deux copies de T : une poussée un peu plus forte vers les yeux bleus et les cheveux plus clairs.",
+        "about": "SLC24A4 fait passer le calcium à travers la membrane des cellules, y compris celles qui fabriquent le pigment. Une grande étude en Islande et aux Pays-Bas a relié le variant T aux yeux bleus et aux cheveux plus clairs, davantage avec deux copies qu’avec une. Son effet est faible : la couleur des yeux dépend de plusieurs gènes, et cette fiche ne regarde que ce variant ; elle ne dit donc pas de quelle couleur sont vos yeux. Il a été étudié chez des Européens ; le variant est aussi courant dans d’autres populations, où son effet est moins connu."
       },
       "baldness_20p11": {
         "name": "Calvitie masculine (20p11)",

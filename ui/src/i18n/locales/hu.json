@@ -2896,6 +2896,7 @@
       }
     },
     "hirisplex_source": "Paraméterek: a HIrisPlex-S weboldaláé (hirisplex.erasmusmc.nl), eredményeiből rekonstruálva, ahogy Maróti Z. et al., Sci Rep 2026 (CC BY 4.0) közölte. Velük a program ugyanazt adja, mint a weboldal az 1000 Genomes 93 genomjára. Csak az Y152OCH (rs201326893) hajszín-együtthatója ideiglenes.",
+    "eye_colour_later": "A szemszín később kerül be: az előrejelzésének módszere szabadalmi védelem alatt áll, és a szabadalom csak 2027 augusztusában jár le.",
     "predicted": "Előre jelzett: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3097,6 +3098,20 @@
         "c1": "Egy másolat G-ből: valamivel világosabb pigmentáció.",
         "c2": "Két másolat G-ből: a szokásos forma Európában, világos bőrhöz, hajhoz és szemhez kapcsolódik.",
         "about": "Az SLC45A2 (MATP) a melanin termeléséhez szükséges anyagokat szállít. A G változat (Phe374) Európában szinte általános, máshol ritka; világosabb bőrhöz, hajhoz és szemhez kapcsolódik. A HIrisPlex-S-nek is része."
+      },
+      "eyes_oca2": {
+        "name": "Zöld vagy mogyoróbarna szem (OCA2)",
+        "c0": "Nincs T változat: a szokásos forma; ez a változat nem tolja a szemed a zöld vagy a mogyoróbarna felé.",
+        "c1": "Egy másolat T-ből: kis lökés a zöld vagy mogyoróbarna szem felé, amely mindenekelőtt más génektől függ.",
+        "c2": "Két másolat T-ből: ritka; valamivel nagyobb lökés a zöld vagy mogyoróbarna szem felé, amely továbbra is mindenekelőtt más génektől függ.",
+        "about": "Az OCA2 olyan fehérjét termel, amelyre a melanocitáknak szükségük van a melanin termeléséhez. A T változat (Arg419Gln) megváltoztat egy aminosavat, és kissé csökkenti az írisz pigmentjét. Több ezer európai bevonásával készült vizsgálatok zöld vagy mogyoróbarna szemhez kapcsolják, de a hatása kicsi: a szemszín több géntől függ, és ez a kártya csak ezt a változatot nézi, így nem mondja meg, milyen színű a szemed."
+      },
+      "eyes_slc24a4": {
+        "name": "Világos szem és haj (SLC24A4)",
+        "c0": "Nincs T változat: ebben a génben semmi nem tol a világos szem vagy haj felé.",
+        "c1": "Egy másolat T-ből: kis lökés a kék szem és a világosabb haj felé.",
+        "c2": "Két másolat T-ből: valamivel nagyobb lökés a kék szem és a világosabb haj felé.",
+        "about": "Az SLC24A4 kalciumot szállít a sejtek hártyáján át, azokban a sejtekben is, amelyek a pigmentet termelik. Egy nagy izlandi és hollandiai vizsgálat a T változatot kék szemhez és világosabb hajhoz kapcsolta, két másolattal jobban, mint eggyel. A hatása kicsi: a szemszín több géntől függ, és ez a kártya csak ezt a változatot nézi, így nem mondja meg, milyen színű a szemed. Európaiaknál vizsgálták; a változat más népességekben is gyakori, ahol a hatását kevésbé ismerik."
       },
       "baldness_20p11": {
         "name": "Férfi típusú kopaszodás (20p11)",

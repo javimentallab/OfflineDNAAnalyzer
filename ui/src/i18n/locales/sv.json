@@ -2896,6 +2896,7 @@
       }
     },
     "hirisplex_source": "Parametrar: de från HIrisPlex-S webbplats (hirisplex.erasmusmc.nl), rekonstruerade från dess resultat så som de publicerats av Maróti Z. et al., Sci Rep 2026 (CC BY 4.0). Med dem ger programmet samma som webbplatsen för 93 genom i 1000 Genomes. Bara hårfärgskoefficienten för Y152OCH (rs201326893) är preliminär.",
+    "eye_colour_later": "Ögonfärg läggs till senare: metoden för att förutsäga den är patenterad, och patentet löper inte ut förrän i augusti 2027.",
     "predicted": "Förutsedd: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3097,6 +3098,20 @@
         "c1": "En kopia av G: något ljusare pigmentering.",
         "c2": "Två kopior av G: den vanliga formen i Europa, kopplad till ljus hud, ljust hår och ljusa ögon.",
         "about": "SLC45A2 (MATP) transporterar ämnen som behövs för att tillverka melanin. G-varianten (Phe374) är nästan universell i Europa och sällsynt på andra håll; den kopplas till ljusare hud, hår och ögon. Den ingår också i HIrisPlex-S."
+      },
+      "eyes_oca2": {
+        "name": "Gröna eller nötbruna ögon (OCA2)",
+        "c0": "Ingen T-variant: den vanliga formen; den här varianten knuffar inte dina ögon mot grönt eller nötbrunt.",
+        "c1": "En kopia av T: en liten knuff mot gröna eller nötbruna ögon, som framför allt beror på andra gener.",
+        "c2": "Två kopior av T: ovanligt; en något större knuff mot gröna eller nötbruna ögon, som ändå framför allt beror på andra gener.",
+        "about": "OCA2 tillverkar ett protein som melanocyterna behöver för att tillverka melanin. T-varianten (Arg419Gln) ändrar en aminosyra och sänker irisens pigment något. Studier av tusentals européer kopplar den till gröna eller nötbruna ögon, men effekten är liten: ögonfärgen beror på flera gener, och det här kortet tittar bara på den här varianten, så det säger inte vilken färg dina ögon har."
+      },
+      "eyes_slc24a4": {
+        "name": "Ljusa ögon och ljust hår (SLC24A4)",
+        "c0": "Ingen T-variant: inget i den här genen knuffar mot ljusa ögon eller ljust hår.",
+        "c1": "En kopia av T: en liten knuff mot blå ögon och ljusare hår.",
+        "c2": "Två kopior av T: en något större knuff mot blå ögon och ljusare hår.",
+        "about": "SLC24A4 flyttar kalcium genom cellernas membran, även i de celler som tillverkar pigment. En stor studie på Island och i Nederländerna kopplade T-varianten till blå ögon och ljusare hår, mer med två kopior än med en. Effekten är liten: ögonfärgen beror på flera gener, och det här kortet tittar bara på den här varianten, så det säger inte vilken färg dina ögon har. Den studerades hos européer; varianten är vanlig även i andra befolkningar, där dess effekt är mindre känd."
       },
       "baldness_20p11": {
         "name": "Manligt håravfall (20p11)",

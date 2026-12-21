@@ -2932,6 +2932,7 @@
       }
     },
     "hirisplex_source": "Parametry: ze strony internetowej HIrisPlex-S (hirisplex.erasmusmc.nl), odtworzone z jej wyników opublikowanych przez Maróti Z. i wsp., Sci Rep 2026 (CC BY 4.0). Dzięki nim program daje to samo co strona dla 93 genomów z 1000 Genomes. Tylko współczynnik koloru włosów dla Y152OCH (rs201326893) jest tymczasowy.",
+    "eye_colour_later": "Kolor oczu zostanie dodany później: metoda jego przewidywania jest opatentowana, a patent wygasa dopiero w sierpniu 2027 r.",
     "predicted": "Przewidywany: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3143,6 +3144,20 @@
         "c1": "Jedna kopia G: nieco jaśniejsza pigmentacja.",
         "c2": "Dwie kopie G: zwykła forma w Europie, wiążąca się z jasną skórą, włosami i oczami.",
         "about": "SLC45A2 (MATP) przenosi substancje potrzebne do wytwarzania melaniny. Wariant G (Phe374) jest prawie powszechny w Europie i rzadki gdzie indziej; wiąże się z jaśniejszą skórą, włosami i oczami. Jest też częścią HIrisPlex-S."
+      },
+      "eyes_oca2": {
+        "name": "Zielone lub piwne oczy (OCA2)",
+        "c0": "Brak wariantu T: zwykła forma; ten wariant nie skłania twoich oczu ku zielonemu ani piwnemu.",
+        "c1": "Jedna kopia T: niewielka skłonność ku zielonym lub piwnym oczom, które zależą przede wszystkim od innych genów.",
+        "c2": "Dwie kopie T: rzadkie; nieco większa skłonność ku zielonym lub piwnym oczom, które nadal zależą przede wszystkim od innych genów.",
+        "about": "OCA2 wytwarza białko, którego melanocyty potrzebują do wytwarzania melaniny. Wariant T (Arg419Gln) zmienia jeden aminokwas i nieco obniża ilość barwnika w tęczówce. Badania tysięcy Europejczyków wiążą go z zielonymi lub piwnymi oczami, ale jego wpływ jest mały: kolor oczu zależy od kilku genów, a ta karta patrzy tylko na ten wariant, więc nie mówi, jakiego koloru masz oczy."
+      },
+      "eyes_slc24a4": {
+        "name": "Jasne oczy i włosy (SLC24A4)",
+        "c0": "Brak wariantu T: nic w tym genie nie skłania ku jasnym oczom ani włosom.",
+        "c1": "Jedna kopia T: niewielka skłonność ku niebieskim oczom i jaśniejszym włosom.",
+        "c2": "Dwie kopie T: nieco większa skłonność ku niebieskim oczom i jaśniejszym włosom.",
+        "about": "SLC24A4 przenosi wapń przez błonę komórek, także w tych, które wytwarzają barwnik. Duże badanie na Islandii i w Holandii powiązało wariant T z niebieskimi oczami i jaśniejszymi włosami, bardziej przy dwóch kopiach niż przy jednej. Jego wpływ jest mały: kolor oczu zależy od kilku genów, a ta karta patrzy tylko na ten wariant, więc nie mówi, jakiego koloru masz oczy. Badano go u Europejczyków; wariant jest częsty także w innych populacjach, gdzie jego wpływ jest słabiej poznany."
       },
       "baldness_20p11": {
         "name": "Łysienie typu męskiego (20p11)",

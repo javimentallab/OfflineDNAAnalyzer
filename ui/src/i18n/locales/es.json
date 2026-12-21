@@ -2896,6 +2896,7 @@
       }
     },
     "hirisplex_source": "Parámetros: los de la página web de HIrisPlex-S (hirisplex.erasmusmc.nl), reconstruidos a partir de sus resultados, publicados por Maróti Z. et al., Sci Rep 2026 (CC BY 4.0). Con ellos, el programa da lo mismo que la web en 93 genomas de 1000 Genomes. Solo es provisional el coeficiente de Y152OCH (rs201326893) en el color de pelo.",
+    "eye_colour_later": "El color de ojos se añadirá más adelante: el método para predecirlo está patentado y la patente no vence hasta agosto de 2027.",
     "predicted": "Previsto: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3097,6 +3098,20 @@
         "c1": "Una copia de G: pigmentación algo más clara.",
         "c2": "Dos copias de G: la forma habitual en Europa, ligada a la piel, el pelo y los ojos claros.",
         "about": "SLC45A2 (MATP) transporta sustancias necesarias para fabricar melanina. La variante G (Phe374) es casi universal en Europa y rara fuera; se asocia con la piel, el pelo y los ojos más claros. También forma parte de HIrisPlex-S."
+      },
+      "eyes_oca2": {
+        "name": "Ojos verdes o avellana (OCA2)",
+        "c0": "Sin la variante T: la forma habitual; esta variante no empuja tus ojos hacia el verde o el avellana.",
+        "c1": "Una copia de T: un pequeño empujón hacia los ojos verdes o avellana, que dependen sobre todo de otros genes.",
+        "c2": "Dos copias de T: poco frecuente; un empujón algo mayor hacia los ojos verdes o avellana, que siguen dependiendo sobre todo de otros genes.",
+        "about": "OCA2 fabrica una proteína que los melanocitos necesitan para hacer melanina. La variante T (Arg419Gln) cambia un aminoácido y reduce algo el pigmento del iris. Estudios con miles de europeos la asocian a los ojos verdes o avellana, pero su efecto es pequeño: el color de los ojos depende de varios genes y esta tarjeta mira solo esta variante, así que no dice de qué color son tus ojos."
+      },
+      "eyes_slc24a4": {
+        "name": "Ojos y pelo claros (SLC24A4)",
+        "c0": "Sin la variante T: en este gen, nada que empuje hacia los ojos o el pelo claros.",
+        "c1": "Una copia de T: un pequeño empujón hacia los ojos azules y el pelo más claro.",
+        "c2": "Dos copias de T: un empujón algo mayor hacia los ojos azules y el pelo más claro.",
+        "about": "SLC24A4 mueve calcio a través de la membrana de las células, también en las que fabrican el pigmento. Un gran estudio en Islandia y los Países Bajos asoció la variante T a los ojos azules y al pelo más claro, más con dos copias que con una. Su efecto es pequeño: el color de los ojos depende de varios genes y esta tarjeta mira solo esta variante, así que no dice de qué color son tus ojos. Se estudió en europeos; la variante también es común en otras poblaciones, donde su efecto se conoce menos."
       },
       "baldness_20p11": {
         "name": "Calvicie masculina (20p11)",

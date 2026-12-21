@@ -175,6 +175,7 @@ export default function TraitsPage() {
               {MODEL_TABS.map((tab) => (
                 <TabsContent key={tab} value={tab} className="space-y-3">
                   {tab === "hirisplex_s" && <Blocked traits={traits} />}
+                  {tab === "hirisplex_s" && <EyeColourLater />}
                   {tab === "traits_table" && <UnreadNote items={tableUnread} />}
                   {tab === "gwas_catalog" && !traits.gwas.installed ? (
                     <NeedBase id="gwas_catalog" />
@@ -268,6 +269,13 @@ function TabResults({
       <PagedList items={list} render={(f) => <GwasCard key={`${f.rsid}-${f.group}-${f.allele}`} f={f} />} />
     </>
   );
+}
+
+/// Where the eye colour card was: it was removed for patent EP2195448 and comes back when it
+/// expires (August 2027).
+function EyeColourLater() {
+  const { t } = useTranslation();
+  return <p className="text-xs text-muted-foreground">{t("traits.eye_colour_later")}</p>;
 }
 
 function GwasDirectionNote() {
@@ -742,6 +750,7 @@ function TraitsPrint({ traits, geneTabs }: { traits: TraitsReport; geneTabs: { t
             ) : (
               <>
                 {tab === "hirisplex_s" && <Blocked traits={traits} />}
+                {tab === "hirisplex_s" && <EyeColourLater />}
                 {tab === "traits_table" && <UnreadNote items={unreadTraits(traits, t)} />}
                 {RELIABILITY_LEVELS.map((rel) => {
                   const n =

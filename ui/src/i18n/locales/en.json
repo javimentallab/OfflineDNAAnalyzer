@@ -2896,6 +2896,7 @@
       }
     },
     "hirisplex_source": "Parameters: those of the HIrisPlex-S website (hirisplex.erasmusmc.nl), reconstructed from its results as published by Maróti Z. et al., Sci Rep 2026 (CC BY 4.0). With them, the program gives the same as the website for 93 genomes of 1000 Genomes. Only the hair colour coefficient of Y152OCH (rs201326893) is provisional.",
+    "eye_colour_later": "Eye colour will be added later: the method to predict it is patented, and the patent does not expire until August 2027.",
     "predicted": "Predicted: {{category}} ({{pct}})",
     "auc_tag": "AUC {{auc}}",
     "measured": {
@@ -3097,6 +3098,20 @@
         "c1": "One copy of G: somewhat lighter pigmentation.",
         "c2": "Two copies of G: the usual form in Europe, linked to light skin, hair and eyes.",
         "about": "SLC45A2 (MATP) carries substances needed to make melanin. The G variant (Phe374) is almost universal in Europe and rare elsewhere; it is linked to lighter skin, hair and eyes. It is also part of HIrisPlex-S."
+      },
+      "eyes_oca2": {
+        "name": "Green or hazel eyes (OCA2)",
+        "c0": "No T variant: the usual form; this variant does not push your eyes towards green or hazel.",
+        "c1": "One copy of T: a small push towards green or hazel eyes, which depend above all on other genes.",
+        "c2": "Two copies of T: uncommon; a somewhat larger push towards green or hazel eyes, which still depend above all on other genes.",
+        "about": "OCA2 makes a protein that melanocytes need to make melanin. The T variant (Arg419Gln) changes one amino acid and lowers the pigment of the iris somewhat. Studies of thousands of Europeans link it to green or hazel eyes, but its effect is small: eye colour depends on several genes, and this card looks only at this variant, so it does not say what colour your eyes are."
+      },
+      "eyes_slc24a4": {
+        "name": "Light eyes and hair (SLC24A4)",
+        "c0": "No T variant: nothing in this gene pushes towards light eyes or hair.",
+        "c1": "One copy of T: a small push towards blue eyes and lighter hair.",
+        "c2": "Two copies of T: a somewhat larger push towards blue eyes and lighter hair.",
+        "about": "SLC24A4 moves calcium across the membrane of cells, also in those that make pigment. A large study in Iceland and the Netherlands linked the T variant to blue eyes and lighter hair, more with two copies than with one. Its effect is small: eye colour depends on several genes, and this card looks only at this variant, so it does not say what colour your eyes are. It was studied in Europeans; the variant is common in other populations too, where its effect is less known."
       },
       "baldness_20p11": {
         "name": "Male-pattern baldness (20p11)",
