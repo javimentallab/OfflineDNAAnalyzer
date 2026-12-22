@@ -1,0 +1,110 @@
+{
+  "meta_description": "Analiza el fichero en bruto de tu test de ADN (23andMe, AncestryDNA, MyHeritage…) en tu propio ordenador, sin subirlo a ningún sitio. Gratis, para Windows y Linux.",
+  "nav_home": "Inicio",
+  "nav_download": "Descargar",
+  "nav_donate": "Donar",
+  "foot_legal": "Aviso legal",
+  "foot_privacy": "Privacidad de la web",
+  "foot_terms": "Condiciones de uso",
+  "foot_app_privacy": "Privacidad del programa",
+  "foot_note": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA y LivingDNA son marcas de sus titulares. Se citan solo para identificar el formato de los ficheros que el programa lee. Esta web no usa cookies.",
+  "foot_icons": "Iconos: Lucide (licencia ISC).",
+
+  "hero_kicker": "Análisis de ADN en tu ordenador",
+  "hero_title": "Tu ADN, analizado en tu ordenador",
+  "hero_title_a": "Tu ADN, analizado",
+  "hero_title_b": "en tu ordenador",
+  "hero_lead": "OfflineDNAAnalyzer lee el fichero de datos en bruto que descargas de un test de ADN comercial (23andMe, AncestryDNA, MyHeritage y otros) y lo interpreta en tu propio ordenador, con las bases de datos científicas públicas. Tu fichero no se sube a ningún sitio.",
+  "hero_download": "Descargar",
+  "hero_donate": "Donar",
+  "hero_meta": "Versión {version} · Windows y Linux · Gratis y sin publicidad",
+
+  "stats": [
+    ["11", "apartados de análisis"],
+    ["26", "idiomas"],
+    ["0", "bytes de tu ADN salen de tu ordenador"],
+    ["0 €", "gratis y sin publicidad"]
+  ],
+
+  "shot_eyebrow": "Así se ve",
+  "shot_title": "Tus resultados, en un globo",
+  "shot_alt": "El apartado Ascendencia de OfflineDNAAnalyzer: un globo terráqueo con los países coloreados según el parecido del genoma.",
+  "shot_caption": "Ascendencia, con una muestra pública de 23andMe (CC0).",
+
+  "notice": "**OfflineDNAAnalyzer no es un producto sanitario y sus resultados no son un diagnóstico.** Su finalidad es solo informativa. Los chips de ADN de consumo se equivocan, sobre todo con las variantes raras. Todo lo que pueda importar para tu salud hay que confirmarlo con una prueba clínica y hablarlo con un médico o un asesor genético antes de hacer nada. **EN CASO DE DUDA, CONSULTA CON UN PROFESIONAL CUALIFICADO.**",
+
+  "flow_eyebrow": "Cómo funciona",
+  "flow_title": "Las bases de datos bajan; tu ADN no sube",
+  "flow_nodes": [
+    ["Tu fichero de ADN", "El que descargaste de 23andMe, AncestryDNA, MyHeritage o un VCF."],
+    ["Tu ordenador", "OfflineDNAAnalyzer lo lee y lo analiza aquí, sin conexión."],
+    ["Bases de datos públicas", "ClinVar, gnomAD, 1000 Genomes y otras, desde su fuente original."]
+  ],
+  "flow_links": ["se abre aquí", "solo descarga"],
+  "flow_caption": "El programa solo se conecta a internet para descargar las bases que elijas y comprobar si hay versiones nuevas cuando se lo pides. Tu fichero y tus resultados no salen de tu ordenador.",
+
+  "what_eyebrow": "Qué analiza",
+  "what_title": "Once apartados, de la salud a la historia",
+  "sections": [
+    ["health", "Salud", "Variantes relacionadas con enfermedades, ordenadas según lo fiable que es cada resultado, y marcadores clásicos como APOE, el factor V Leiden o el grupo sanguíneo ABO. El informe se puede imprimir o guardar en PDF."],
+    ["drugs", "Fármacos", "Cómo pueden cambiar tus variantes la respuesta a los medicamentos, según las guías clínicas de farmacogenética del CPIC y del DPWG."],
+    ["polygenic", "Riesgo poligénico", "Cómo se suman tus variantes en 32 enfermedades y rasgos comunes, comparadas con las 2504 personas de 1000 Genomes."],
+    ["traits", "Rasgos", "Color de pelo y piel, y rasgos que dependen de pocos genes, como la cafeína, el alcohol o el sabor amargo, cada uno con la solidez de sus pruebas."],
+    ["ancestry", "Ascendencia", "A qué pueblos actuales del mundo se parece cada parte de tu genoma, en un globo."],
+    ["ancient", "Poblaciones antiguas", "Tu parte de cazadores-recolectores occidentales, agricultores de Anatolia y pastores de la estepa, y las personas antiguas que más se parecen a ti. Parecerse no es descender."],
+    ["history", "Tus rasgos en la historia", "En variantes muy estudiadas, como la de la lactasa, cuándo y con qué pueblo llegó cada alelo a cada región del mundo."],
+    ["archaic", "Neandertal y denisovano", "Qué parte aproximada de tu ADN viene de neandertales y denisovanos, y qué tramos arcaicos llevas."],
+    ["haplogroups", "Haplogrupos", "Tus linajes materno y paterno, si el fichero trae esos marcadores, y dónde surgió cada rama principal."],
+    ["family", "Familia y pareja", "El parentesco entre tu fichero y el de otras personas que te hayan dado su permiso."],
+    ["extras", "Extras", "Consanguinidad, cromosomas sexuales, qué aporta la imputación y qué ha cambiado para ti en una versión nueva de ClinVar."]
+  ],
+  "what_imputation": "Casi todos los apartados pueden analizarse también con imputación, que deduce las posiciones que tu chip no lee a partir de los genomas de referencia de 1000 Genomes. Es opcional y más lenta, y todo lo deducido se marca como tal.",
+
+  "file_eyebrow": "Formatos",
+  "file_title": "Tu fichero, tal como lo descargaste",
+  "file_text": "Abre los ficheros de datos en bruto de las principales compañías, los ficheros VCF y las tablas sencillas de cuatro o cinco columnas: sin comprimir, en .gz o dentro de un .zip. Reconoce el genoma de referencia del fichero.",
+
+  "privacy_eyebrow": "Privacidad",
+  "privacy_title": "Tus datos, en tu ordenador",
+  "privacy_points": [
+    "Tu fichero de ADN se lee en tu ordenador y no se envía a ningún sitio.",
+    "La ventana del programa no tiene acceso a la red: solo se descargan las bases de datos que elijas.",
+    "Sin cuentas de usuario, publicidad, analítica ni telemetría.",
+    "Si quieres, guarda el análisis de una sesión a otra, cifrado con una contraseña que solo tú conoces."
+  ],
+
+  "bases_eyebrow": "Bases de datos",
+  "bases_title": "Ciencia pública, desde su fuente",
+  "bases_text": "El programa no trae ninguna base de datos. Cada una se descarga desde su fuente original solo cuando quieres ese análisis, y el programa la procesa en tu ordenador. Las que necesitan casi todos los apartados ocupan de unos pocos megabytes a unos cientos; las opcionales más grandes, de 50 a 85 GB de descarga cada una. Algunas solo permiten el uso no comercial, y el programa lo avisa antes de descargarlas.",
+
+  "free_title": "Gratis y sin publicidad",
+  "free_text": "El programa es gratuito y no lleva publicidad. Es posible gracias a los grupos de investigación y las instituciones que publican sus datos. Si te resulta útil, puedes [hacer un donativo]({donate}) para ayudar a mantenerlo.",
+
+  "download_eyebrow": "Versión {version}",
+  "download_title": "Descargar",
+  "download_intro": "Elige el instalador de tu sistema.",
+  "download_button": "Descargar",
+  "download_terms": "Al instalar y usar el programa aceptas sus [Condiciones de uso]({terms}). Cómo trata tus datos, en su [Política de privacidad]({privacy}).",
+  "dl_windows": "Windows",
+  "dl_deb": "Linux: Debian, Ubuntu, Mint (.deb)",
+  "dl_appimage": "Linux: cualquier distribución (AppImage)",
+  "download_req_title": "Requisitos",
+  "download_req": [
+    "**Windows:** de 64 bits. Se ha probado en Windows 11.",
+    "**Linux:** de 64 bits (x86-64). Se ha probado en Linux Mint.",
+    "El instalador de Windows no está firmado, así que Windows puede avisar de que viene de un editor desconocido. Para instalarlo: «Más información» y «Ejecutar de todas formas».",
+    "Espacio: el programa ocupa poco; las bases de datos, de unos megabytes a decenas de gigabytes, según lo que quieras analizar."
+  ],
+  "download_check_title": "Comprobar la descarga",
+  "download_check": "Junto a cada fichero va su huella SHA-256. Calcula la del fichero descargado (en Windows, con PowerShell; en Linux, con sha256sum) y compárala. Si no coincide, no lo instales.",
+
+  "donate_eyebrow": "Apoya el proyecto",
+  "donate_title": "Donar",
+  "donate_text": [
+    "OfflineDNAAnalyzer es gratuito y no lleva publicidad. Si te ha resultado útil y quieres ayudar a mantenerlo, puedes hacer un donativo por PayPal.",
+    "El donativo es voluntario y no es el precio del programa: no da derecho a funciones, asistencia, actualizaciones ni garantías adicionales.",
+    "PayPal gestiona el pago. Del donativo llegan tu nombre, tu correo, el importe y la fecha, como explica la [política de privacidad de la web]({privacy})."
+  ],
+  "donate_paypal": "Donar con PayPal",
+  "donate_note": "Los donativos se rigen por la cláusula 10 de las [Condiciones de uso]({terms})."
+}

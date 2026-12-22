@@ -1,0 +1,110 @@
+{
+  "meta_description": "Analysera rådatafilen från ditt DNA-test (23andMe, AncestryDNA, MyHeritage…) på din egen dator, utan att ladda upp den någonstans. Gratis, för Windows och Linux.",
+  "nav_home": "Start",
+  "nav_download": "Ladda ner",
+  "nav_donate": "Donera",
+  "foot_legal": "Juridisk information",
+  "foot_privacy": "Webbplatsens integritetspolicy",
+  "foot_terms": "Användarvillkor",
+  "foot_app_privacy": "Programmets integritetspolicy",
+  "foot_note": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA och LivingDNA är varumärken som tillhör sina ägare. De nämns bara för att ange formatet på de filer som programmet läser. Den här webbplatsen använder inga cookies.",
+  "foot_icons": "Ikoner: Lucide (licensen ISC).",
+
+  "hero_kicker": "DNA-analys på din dator",
+  "hero_title": "Ditt DNA, analyserat på din dator",
+  "hero_title_a": "Ditt DNA, analyserat",
+  "hero_title_b": "på din dator",
+  "hero_lead": "OfflineDNAAnalyzer läser rådatafilen som du laddar ner från ett kommersiellt DNA-test (23andMe, AncestryDNA, MyHeritage och andra) och tolkar den på din egen dator, med de offentliga vetenskapliga databaserna. Din fil laddas inte upp någonstans.",
+  "hero_download": "Ladda ner",
+  "hero_donate": "Donera",
+  "hero_meta": "Version {version} · Windows och Linux · Gratis och utan reklam",
+
+  "stats": [
+    ["11", "analysavsnitt"],
+    ["26", "språk"],
+    ["0", "byte av ditt DNA lämnar din dator"],
+    ["0 €", "gratis och utan reklam"]
+  ],
+
+  "shot_eyebrow": "Så ser det ut",
+  "shot_title": "Dina resultat, på en jordglob",
+  "shot_alt": "Avsnittet Härkomst i OfflineDNAAnalyzer: en jordglob där länderna är färgade efter hur mycket genomet liknar dem.",
+  "shot_caption": "Härkomst, med en offentlig exempelfil från 23andMe (CC0).",
+
+  "notice": "**OfflineDNAAnalyzer är inte en medicinteknisk produkt och dess resultat är ingen diagnos.** Syftet är enbart informativt. DNA-chip för konsumenter gör fel, framför allt vid sällsynta varianter. Allt som kan vara viktigt för din hälsa måste bekräftas med ett kliniskt test och diskuteras med en läkare eller genetisk vägledare innan du agerar på det. **KONTAKTA EN KVALIFICERAD YRKESPERSON OM DU ÄR OSÄKER.**",
+
+  "flow_eyebrow": "Så fungerar det",
+  "flow_title": "Databaserna laddas ner; ditt DNA laddas inte upp",
+  "flow_nodes": [
+    ["Din DNA-fil", "Den som du laddade ner från 23andMe, AncestryDNA, MyHeritage eller en VCF-fil."],
+    ["Din dator", "OfflineDNAAnalyzer läser och analyserar den här, utan uppkoppling."],
+    ["Offentliga databaser", "ClinVar, gnomAD, 1000 Genomes och andra, från sin ursprungliga källa."]
+  ],
+  "flow_links": ["öppnas här", "bara nedladdning"],
+  "flow_caption": "Programmet ansluter till internet bara för att ladda ner de databaser du väljer och för att kontrollera om det finns nya versioner när du ber om det. Din fil och dina resultat lämnar inte din dator.",
+
+  "what_eyebrow": "Vad det analyserar",
+  "what_title": "Elva avsnitt, från hälsa till historia",
+  "sections": [
+    ["health", "Hälsa", "Varianter som har samband med sjukdomar, ordnade efter hur tillförlitligt varje resultat är, och klassiska markörer som APOE, faktor V Leiden eller ABO-blodgrupp. Rapporten kan skrivas ut eller sparas som PDF."],
+    ["drugs", "Läkemedel", "Hur dina varianter kan påverka hur du svarar på läkemedel, enligt de kliniska riktlinjerna för farmakogenetik från CPIC och DPWG."],
+    ["polygenic", "Polygen risk", "Hur dina varianter summeras för 32 vanliga sjukdomar och egenskaper, jämfört med de 2504 personerna i 1000 Genomes."],
+    ["traits", "Egenskaper", "Hår- och hudfärg, och egenskaper som beror på några få gener, som koffein, alkohol eller bitter smak, var och en med hur starka beläggen för den är."],
+    ["ancestry", "Härkomst", "Vilka nutida folk i världen varje del av ditt genom liknar, på en jordglob."],
+    ["ancient", "Forntida befolkningar", "Din andel västliga jägare-samlare, anatoliska bönder och stäppherdar, och de forntida människor som liknar dig mest. Att likna någon är inte att härstamma från den."],
+    ["history", "Dina egenskaper genom historien", "För väl studerade varianter, som den för laktas, när och med vilket folk varje allel nådde varje region i världen."],
+    ["archaic", "Neandertalare och denisovaner", "Ungefär hur stor del av ditt DNA som kommer från neandertalare och denisovaner, och vilka arkaiska sträckor du bär på."],
+    ["haplogroups", "Haplogrupper", "Dina linjer på mödernet och fädernet, om filen innehåller de markörerna, och var varje huvudgren uppstod."],
+    ["family", "Familj och partner", "Släktskapet mellan din fil och filerna från andra personer som har gett dig sitt tillstånd."],
+    ["extras", "Extra", "Inavel, könskromosomer, vad imputeringen tillför och vad som har ändrats för dig i en ny version av ClinVar."]
+  ],
+  "what_imputation": "Nästan alla avsnitt kan också analyseras med imputering, som härleder de positioner som ditt chip inte läser utifrån referensgenomen i 1000 Genomes. Den är valfri och långsammare, och allt som härleds markeras som sådant.",
+
+  "file_eyebrow": "Format",
+  "file_title": "Din fil, precis som du laddade ner den",
+  "file_text": "Programmet öppnar rådatafilerna från de största företagen, VCF-filer och enkla tabeller med fyra eller fem kolumner: okomprimerade, i .gz eller i en .zip. Det känner igen filens referensgenom.",
+
+  "privacy_eyebrow": "Integritet",
+  "privacy_title": "Dina data, på din dator",
+  "privacy_points": [
+    "Din DNA-fil läses på din dator och skickas ingenstans.",
+    "Programmets fönster har ingen åtkomst till nätverket: bara de databaser du väljer laddas ner.",
+    "Inga användarkonton, ingen reklam, inga analysverktyg och ingen telemetri.",
+    "Om du vill kan du spara analysen mellan sessionerna, krypterad med ett lösenord som bara du känner till."
+  ],
+
+  "bases_eyebrow": "Databaser",
+  "bases_title": "Offentlig vetenskap, från källan",
+  "bases_text": "Programmet innehåller inga databaser. Var och en laddas ner från sin ursprungliga källa bara när du vill göra den analysen, och programmet bearbetar den på din dator. De som nästan alla avsnitt behöver tar från några få megabyte upp till några hundra; de största valfria är på 50 till 85 GB att ladda ner vardera. Vissa tillåter bara icke-kommersiell användning, och programmet varnar för det innan de laddas ner.",
+
+  "free_title": "Gratis och utan reklam",
+  "free_text": "Programmet är gratis och innehåller ingen reklam. Det är möjligt tack vare de forskargrupper och institutioner som publicerar sina data. Om du har nytta av det kan du [ge en donation]({donate}) för att hjälpa till att underhålla det.",
+
+  "download_eyebrow": "Version {version}",
+  "download_title": "Ladda ner",
+  "download_intro": "Välj installationsprogrammet för ditt system.",
+  "download_button": "Ladda ner",
+  "download_terms": "Genom att installera och använda programmet godkänner du dess [användarvillkor]({terms}). Hur det behandlar dina data står i dess [integritetspolicy]({privacy}).",
+  "dl_windows": "Windows",
+  "dl_deb": "Linux: Debian, Ubuntu, Mint (.deb)",
+  "dl_appimage": "Linux: alla distributioner (AppImage)",
+  "download_req_title": "Systemkrav",
+  "download_req": [
+    "**Windows:** 64-bitars. Testat på Windows 11.",
+    "**Linux:** 64-bitars (x86-64). Testat på Linux Mint.",
+    "Installationsprogrammet för Windows är inte signerat, så Windows kan varna för att det kommer från en okänd utgivare. Så installerar du det: ”Mer information” och ”Kör ändå”.",
+    "Utrymme: själva programmet tar liten plats; databaserna från några megabyte till tiotals gigabyte, beroende på vad du vill analysera."
+  ],
+  "download_check_title": "Kontrollera nedladdningen",
+  "download_check": "Bredvid varje fil står dess SHA-256-kontrollsumma. Beräkna den för den nedladdade filen (i Windows med PowerShell, i Linux med sha256sum) och jämför. Om den inte stämmer ska du inte installera filen.",
+
+  "donate_eyebrow": "Stöd projektet",
+  "donate_title": "Donera",
+  "donate_text": [
+    "OfflineDNAAnalyzer är gratis och innehåller ingen reklam. Om du har haft nytta av det och vill hjälpa till att underhålla det kan du ge en donation via PayPal.",
+    "Donationen är frivillig och är inte priset för programmet: den ger inte rätt till ytterligare funktioner, support, uppdateringar eller garantier.",
+    "PayPal hanterar betalningen. Med donationen följer ditt namn, din e-postadress, beloppet och datumet, som förklaras i [webbplatsens integritetspolicy]({privacy})."
+  ],
+  "donate_paypal": "Donera med PayPal",
+  "donate_note": "Donationer regleras av punkt 10 i [användarvillkoren]({terms})."
+}

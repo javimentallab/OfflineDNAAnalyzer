@@ -1,0 +1,110 @@
+{
+  "meta_description": "Analyzujte surový soubor ze svého DNA testu (23andMe, AncestryDNA, MyHeritage…) ve vlastním počítači, aniž byste ho kamkoli nahrávali. Zdarma, pro Windows a Linux.",
+  "nav_home": "Úvod",
+  "nav_download": "Stáhnout",
+  "nav_donate": "Přispět",
+  "foot_legal": "Právní upozornění",
+  "foot_privacy": "Ochrana soukromí na webu",
+  "foot_terms": "Podmínky použití",
+  "foot_app_privacy": "Ochrana soukromí v programu",
+  "foot_note": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA a LivingDNA jsou ochranné známky svých vlastníků. Jsou zmíněny jen proto, aby se určil formát souborů, které program čte. Tento web nepoužívá cookies.",
+  "foot_icons": "Ikony: Lucide (licence ISC).",
+
+  "hero_kicker": "Analýza DNA ve vašem počítači",
+  "hero_title": "Vaše DNA, analyzovaná ve vašem počítači",
+  "hero_title_a": "Vaše DNA, analyzovaná",
+  "hero_title_b": "ve vašem počítači",
+  "hero_lead": "OfflineDNAAnalyzer načte surový datový soubor, který si stáhnete z komerčního DNA testu (23andMe, AncestryDNA, MyHeritage a dalších), a vyhodnotí ho ve vašem vlastním počítači pomocí veřejných vědeckých databází. Váš soubor se nikam nenahrává.",
+  "hero_download": "Stáhnout",
+  "hero_donate": "Přispět",
+  "hero_meta": "Verze {version} · Windows a Linux · Zdarma a bez reklam",
+
+  "stats": [
+    ["11", "oddílů analýzy"],
+    ["26", "jazyků"],
+    ["0", "bajtů vaší DNA opustí váš počítač"],
+    ["0 €", "zdarma a bez reklam"]
+  ],
+
+  "shot_eyebrow": "Jak to vypadá",
+  "shot_title": "Vaše výsledky na glóbu",
+  "shot_alt": "Oddíl Původ v programu OfflineDNAAnalyzer: glóbus se zeměmi obarvenými podle podobnosti genomu.",
+  "shot_caption": "Původ, na veřejném vzorku z 23andMe (CC0).",
+
+  "notice": "**OfflineDNAAnalyzer není zdravotnický prostředek a jeho výsledky nejsou diagnóza.** Jeho účel je výhradně informativní. Spotřebitelské DNA čipy dělají chyby, především u vzácných variant. Cokoli, co by mohlo mít význam pro vaše zdraví, je třeba potvrdit klinickým testem a probrat s lékařem nebo genetickým poradcem dříve, než podle toho začnete jednat. **V PŘÍPADĚ POCHYBNOSTÍ SE PORAĎTE S KVALIFIKOVANÝM ODBORNÍKEM.**",
+
+  "flow_eyebrow": "Jak to funguje",
+  "flow_title": "Databáze se stahují; vaše DNA se nenahrává",
+  "flow_nodes": [
+    ["Váš soubor s DNA", "Ten, který jste si stáhli z 23andMe, AncestryDNA, MyHeritage, nebo soubor VCF."],
+    ["Váš počítač", "OfflineDNAAnalyzer ho načte a analyzuje přímo zde, bez připojení."],
+    ["Veřejné databáze", "ClinVar, gnomAD, 1000 Genomes a další, z jejich původního zdroje."]
+  ],
+  "flow_links": ["otevírá se zde", "jen stahování"],
+  "flow_caption": "Program se k internetu připojuje jen proto, aby stáhl databáze, které si vyberete, a na vaši žádost zjistil, zda existují nové verze. Váš soubor a vaše výsledky váš počítač neopustí.",
+
+  "what_eyebrow": "Co analyzuje",
+  "what_title": "Jedenáct oddílů, od zdraví po dějiny",
+  "sections": [
+    ["health", "Zdraví", "Varianty spojené s nemocemi, seřazené podle toho, jak spolehlivý je každý výsledek, a klasické markery jako APOE, faktor V Leiden nebo krevní skupina AB0. Zprávu lze vytisknout nebo uložit jako PDF."],
+    ["drugs", "Léky", "Jak mohou vaše varianty změnit odpověď na léky, podle klinických farmakogenetických směrnic CPIC a DPWG."],
+    ["polygenic", "Polygenní riziko", "Jak se vaše varianty sčítají u 32 běžných nemocí a znaků, ve srovnání s 2504 lidmi z 1000 Genomes."],
+    ["traits", "Znaky", "Barva vlasů a pleti a znaky, které závisejí na několika málo genech, jako je kofein, alkohol nebo hořká chuť, každý s uvedením toho, jak pevné jsou jeho důkazy."],
+    ["ancestry", "Původ", "Kterým dnešním národům světa se podobá každá část vašeho genomu, na glóbu."],
+    ["ancient", "Dávné populace", "Váš podíl západních lovců a sběračů, anatolských zemědělců a stepních pastevců a dávní lidé, kteří se vám nejvíce podobají. Podobat se neznamená pocházet."],
+    ["history", "Vaše znaky v dějinách", "U velmi dobře prozkoumaných variant, jako je ta pro laktázu, kdy a s kterým národem se každá alela dostala do každé oblasti světa."],
+    ["archaic", "Neandrtálci a denisované", "Jaká přibližná část vaší DNA pochází od neandrtálců a denisovanů a jaké archaické úseky nesete."],
+    ["haplogroups", "Haploskupiny", "Vaše mateřská a otcovská linie, pokud soubor tyto markery obsahuje, a kde vznikla každá hlavní větev."],
+    ["family", "Rodina a partner", "Příbuznost mezi vaším souborem a soubory jiných lidí, kteří vám k tomu dali svolení."],
+    ["extras", "Doplňky", "Příbuzenství rodičů, pohlavní chromozomy, co přináší imputace a co se pro vás změnilo v nové verzi ClinVar."]
+  ],
+  "what_imputation": "Téměř všechny oddíly lze analyzovat také s imputací, která odvozuje pozice, jež váš čip nečte, z referenčních genomů 1000 Genomes. Je volitelná a pomalejší a vše odvozené je jako takové označeno.",
+
+  "file_eyebrow": "Formáty",
+  "file_title": "Váš soubor, tak jak jste ho stáhli",
+  "file_text": "Otevře surové datové soubory hlavních společností, soubory VCF a jednoduché tabulky se čtyřmi nebo pěti sloupci: nekomprimované, v .gz nebo uvnitř .zip. Rozpozná referenční genom souboru.",
+
+  "privacy_eyebrow": "Soukromí",
+  "privacy_title": "Vaše data ve vašem počítači",
+  "privacy_points": [
+    "Váš soubor s DNA se čte ve vašem počítači a nikam se neodesílá.",
+    "Okno programu nemá přístup k síti: stahují se jen databáze, které si vyberete.",
+    "Bez uživatelských účtů, reklam, analytiky a telemetrie.",
+    "Pokud chcete, uchovejte analýzu z jednoho spuštění do dalšího, zašifrovanou heslem, které znáte jen vy."
+  ],
+
+  "bases_eyebrow": "Databáze",
+  "bases_title": "Veřejná věda z původního zdroje",
+  "bases_text": "Program neobsahuje žádnou databázi. Každá se stahuje z původního zdroje, jen když chcete danou analýzu, a program ji zpracuje ve vašem počítači. Ty, které potřebují téměř všechny oddíly, mají od několika megabajtů po několik stovek; největší volitelné mají ke stažení každá 50 až 85 GB. Některé povolují jen nekomerční použití a program na to upozorní před jejich stažením.",
+
+  "free_title": "Zdarma a bez reklam",
+  "free_text": "Program je bezplatný a neobsahuje reklamy. Je možný díky výzkumným skupinám a institucím, které zveřejňují svá data. Pokud vám je užitečný, můžete [poslat dar]({donate}) na jeho údržbu.",
+
+  "download_eyebrow": "Verze {version}",
+  "download_title": "Stáhnout",
+  "download_intro": "Vyberte instalační program pro svůj systém.",
+  "download_button": "Stáhnout",
+  "download_terms": "Instalací a používáním programu přijímáte jeho [Podmínky použití]({terms}). Jak zachází s vašimi údaji, popisují jeho [Zásady ochrany osobních údajů]({privacy}).",
+  "dl_windows": "Windows",
+  "dl_deb": "Linux: Debian, Ubuntu, Mint (.deb)",
+  "dl_appimage": "Linux: jakákoli distribuce (AppImage)",
+  "download_req_title": "Požadavky",
+  "download_req": [
+    "**Windows:** 64bitový. Vyzkoušeno ve Windows 11.",
+    "**Linux:** 64bitový (x86-64). Vyzkoušeno v Linux Mint.",
+    "Instalační program pro Windows není podepsaný, takže Windows může upozornit, že pochází od neznámého vydavatele. Instalace: „Další informace“ a „Přesto spustit“.",
+    "Místo: samotný program zabírá málo; databáze od několika megabajtů po desítky gigabajtů, podle toho, co chcete analyzovat."
+  ],
+  "download_check_title": "Ověření stažení",
+  "download_check": "U každého souboru je uveden jeho otisk SHA-256. Vypočítejte otisk staženého souboru (ve Windows pomocí PowerShell, v Linuxu pomocí sha256sum) a porovnejte je. Pokud se neshodují, soubor neinstalujte.",
+
+  "donate_eyebrow": "Podpořte projekt",
+  "donate_title": "Přispět",
+  "donate_text": [
+    "OfflineDNAAnalyzer je bezplatný a neobsahuje reklamy. Pokud vám byl užitečný a chcete pomoci s jeho údržbou, můžete poslat dar přes PayPal.",
+    "Dar je dobrovolný a není cenou programu: nezakládá nárok na další funkce, podporu, aktualizace ani záruky.",
+    "Platbu zpracovává PayPal. S darem se předávají vaše jméno, váš e-mail, částka a datum, jak vysvětlují [zásady ochrany osobních údajů webu]({privacy})."
+  ],
+  "donate_paypal": "Přispět přes PayPal",
+  "donate_note": "Dary se řídí článkem 10 [Podmínek použití]({terms})."
+}

@@ -1,0 +1,9 @@
+# Cloudflare Pages: headers for every page. The site loads nothing from other servers, and the
+# browser enforces it (the privacy policy says: no cookies, analytics or tracking). Inline styles
+# are the animation delays of the helix; the inline script is the language choice of the root page.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: interest-cohort=(), camera=(), microphone=(), geolocation=()
+  X-Frame-Options: DENY

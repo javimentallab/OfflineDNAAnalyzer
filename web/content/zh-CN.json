@@ -1,0 +1,110 @@
+{
+  "meta_description": "在你自己的电脑上分析 DNA 检测的原始数据文件（23andMe、AncestryDNA、MyHeritage…），无需上传到任何地方。免费，支持 Windows 和 Linux。",
+  "nav_home": "首页",
+  "nav_download": "下载",
+  "nav_donate": "捐赠",
+  "foot_legal": "法律声明",
+  "foot_privacy": "网站隐私",
+  "foot_terms": "使用条款",
+  "foot_app_privacy": "程序隐私",
+  "foot_note": "23andMe、AncestryDNA、MyHeritage、FamilyTreeDNA 和 LivingDNA 是其所有者的商标。提及它们只是为了说明程序所读取的文件格式。本网站不使用 Cookie。",
+  "foot_icons": "图标：Lucide（ISC 许可证）。",
+
+  "hero_kicker": "在你的电脑上分析 DNA",
+  "hero_title": "你的 DNA，在你的电脑上分析",
+  "hero_title_a": "你的 DNA，",
+  "hero_title_b": "在你的电脑上分析",
+  "hero_lead": "OfflineDNAAnalyzer 读取你从商业 DNA 检测（23andMe、AncestryDNA、MyHeritage 等）下载的原始数据文件，并借助公共科学数据库，在你自己的电脑上对其进行解读。你的文件不会上传到任何地方。",
+  "hero_download": "下载",
+  "hero_donate": "捐赠",
+  "hero_meta": "版本 {version} · Windows 和 Linux · 免费，无广告",
+
+  "stats": [
+    ["11", "个分析部分"],
+    ["26", "种语言"],
+    ["0", "字节的 DNA 数据离开你的电脑"],
+    ["€0", "免费，无广告"]
+  ],
+
+  "shot_eyebrow": "界面一览",
+  "shot_title": "你的结果，呈现在地球仪上",
+  "shot_alt": "OfflineDNAAnalyzer 的“祖源”部分：一个地球仪，各国按与基因组的相似程度着色。",
+  "shot_caption": "“祖源”，使用 23andMe 的一份公开样本（CC0）。",
+
+  "notice": "**OfflineDNAAnalyzer 不是医疗器械，其结果不是诊断。**其用途仅限于提供信息。消费级 DNA 芯片会出错，罕见变异尤其如此。任何可能关系到你健康的结果，都必须先通过临床检测确认，并在采取任何行动之前与医生或遗传咨询师讨论。**如有疑问，请咨询具备资质的专业人士。**",
+
+  "flow_eyebrow": "工作原理",
+  "flow_title": "数据库下载下来，你的 DNA 不上传",
+  "flow_nodes": [
+    ["你的 DNA 文件", "你从 23andMe、AncestryDNA、MyHeritage 下载的文件，或 VCF 文件。"],
+    ["你的电脑", "OfflineDNAAnalyzer 在这里离线读取并分析它。"],
+    ["公共数据库", "ClinVar、gnomAD、1000 Genomes 等，来自其原始来源。"]
+  ],
+  "flow_links": ["在这里打开", "仅下载"],
+  "flow_caption": "程序只在下载你选择的数据库，以及在你要求时检查是否有新版本时才联网。你的文件和结果不会离开你的电脑。",
+
+  "what_eyebrow": "分析内容",
+  "what_title": "十一个部分，从健康到历史",
+  "sections": [
+    ["health", "健康", "与疾病相关的变异，按每个结果的可靠程度排序，以及 APOE、凝血因子 V 莱顿突变或 ABO 血型等经典标记。报告可以打印或保存为 PDF。"],
+    ["drugs", "药物", "你的变异会如何改变你对药物的反应，依据 CPIC 和 DPWG 的药物遗传学临床指南。"],
+    ["polygenic", "多基因风险", "你的变异在 32 种常见疾病和性状中如何累加，并与 1000 Genomes 的 2504 人进行比较。"],
+    ["traits", "性状", "头发和皮肤的颜色，以及由少数基因决定的性状，如咖啡因、酒精或苦味，每项都注明其证据的可靠程度。"],
+    ["ancestry", "祖源", "你基因组的每个部分与世界上哪些现代民族相似，呈现在地球仪上。"],
+    ["ancient", "古代人群", "你的西方狩猎采集者、安纳托利亚农民和草原牧民成分，以及与你最相似的古代人。相似并不等于是其后代。"],
+    ["history", "你的性状在历史中", "在乳糖酶变异等经过深入研究的变异中，每个等位基因是在何时、随哪个民族到达世界各个地区的。"],
+    ["archaic", "尼安德特人和丹尼索瓦人", "你的 DNA 中大约有多少来自尼安德特人和丹尼索瓦人，以及你携带哪些古人类片段。"],
+    ["haplogroups", "单倍群", "你的母系和父系世系（如果文件包含这些标记），以及每个主要分支的起源地。"],
+    ["family", "家族与伴侣", "你的文件与已给予你许可的其他人的文件之间的亲缘关系。"],
+    ["extras", "附加功能", "近亲程度、性染色体、填补推断能带来什么，以及 ClinVar 新版本中对你而言发生了哪些变化。"]
+  ],
+  "what_imputation": "几乎所有部分也都可以借助填补推断进行分析：它根据 1000 Genomes 的参考基因组，推断你的芯片未读取的位置。这是可选的，速度更慢，所有推断所得的内容都会标示为推断所得。",
+
+  "file_eyebrow": "文件格式",
+  "file_title": "直接使用你下载的文件",
+  "file_text": "可打开主要公司的原始数据文件、VCF 文件以及四列或五列的简单表格：未压缩的、.gz 格式的或 .zip 压缩包中的均可。能识别文件所用的参考基因组。",
+
+  "privacy_eyebrow": "隐私",
+  "privacy_title": "你的数据，留在你的电脑上",
+  "privacy_points": [
+    "你的 DNA 文件在你的电脑上读取，不会发送到任何地方。",
+    "程序窗口无法访问网络：只会下载你选择的数据库。",
+    "没有用户账户、广告、分析工具或遥测。",
+    "如果你愿意，可以在不同会话之间保留分析结果，并用只有你知道的密码加密。"
+  ],
+
+  "bases_eyebrow": "数据库",
+  "bases_title": "公共科学，来自其原始来源",
+  "bases_text": "程序本身不带任何数据库。每个数据库只在你需要相应分析时才从其原始来源下载，并由程序在你的电脑上处理。几乎所有部分都需要的数据库，大小从几 MB 到几百 MB 不等；最大的可选数据库，每个需下载 50 到 85 GB。有些数据库只允许非商业用途，程序会在下载前提醒你。",
+
+  "free_title": "免费，无广告",
+  "free_text": "本程序免费，且不含广告。这要归功于公开其数据的研究团队和机构。如果你觉得它有用，可以[捐赠]({donate})来帮助维护它。",
+
+  "download_eyebrow": "版本 {version}",
+  "download_title": "下载",
+  "download_intro": "请选择适合你系统的安装程序。",
+  "download_button": "下载",
+  "download_terms": "安装和使用本程序即表示你接受其[使用条款]({terms})。关于程序如何处理你的数据，请参阅其[隐私政策]({privacy})。",
+  "dl_windows": "Windows",
+  "dl_deb": "Linux：Debian、Ubuntu、Mint（.deb）",
+  "dl_appimage": "Linux：任意发行版（AppImage）",
+  "download_req_title": "系统要求",
+  "download_req": [
+    "**Windows：**64 位。已在 Windows 11 上测试。",
+    "**Linux：**64 位（x86-64）。已在 Linux Mint 上测试。",
+    "Windows 安装程序未经签名，因此 Windows 可能会提示它来自未知发布者。安装方法：点击“更多信息”，然后点击“仍要运行”。",
+    "空间：程序本身占用很少；数据库则从几 MB 到几十 GB 不等，取决于你想分析的内容。"
+  ],
+  "download_check_title": "校验下载的文件",
+  "download_check": "每个文件旁边都附有其 SHA-256 哈希值。计算所下载文件的哈希值（Windows 上用 PowerShell，Linux 上用 sha256sum）并进行比较。如果不一致，请不要安装。",
+
+  "donate_eyebrow": "支持本项目",
+  "donate_title": "捐赠",
+  "donate_text": [
+    "OfflineDNAAnalyzer 免费且不含广告。如果它对你有用，而你又想帮助维护它，可以通过 PayPal 捐赠。",
+    "捐赠出于自愿，并非本程序的价款：捐赠不使你有权获得额外的功能、支持、更新或担保。",
+    "付款由 PayPal 处理。每笔捐赠会传来你的姓名、电子邮件地址、金额和日期，详见[网站隐私政策]({privacy})。"
+  ],
+  "donate_paypal": "通过 PayPal 捐赠",
+  "donate_note": "捐赠受[使用条款]({terms})第10条约束。"
+}

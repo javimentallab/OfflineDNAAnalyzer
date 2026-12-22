@@ -1,0 +1,110 @@
+{
+  "meta_description": "Phân tích tệp dữ liệu thô từ xét nghiệm ADN của bạn (23andMe, AncestryDNA, MyHeritage…) ngay trên máy tính của bạn, không tải lên bất cứ đâu. Miễn phí, cho Windows và Linux.",
+  "nav_home": "Trang chủ",
+  "nav_download": "Tải về",
+  "nav_donate": "Quyên góp",
+  "foot_legal": "Thông báo pháp lý",
+  "foot_privacy": "Quyền riêng tư của trang web",
+  "foot_terms": "Điều khoản sử dụng",
+  "foot_app_privacy": "Quyền riêng tư của chương trình",
+  "foot_note": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA và LivingDNA là nhãn hiệu của chủ sở hữu tương ứng. Chúng chỉ được nêu tên để nhận diện định dạng của các tệp mà chương trình đọc. Trang web này không sử dụng cookie.",
+  "foot_icons": "Biểu tượng: Lucide (giấy phép ISC).",
+
+  "hero_kicker": "Phân tích ADN trên máy tính của bạn",
+  "hero_title": "ADN của bạn, được phân tích trên máy tính của bạn",
+  "hero_title_a": "ADN của bạn, được phân tích",
+  "hero_title_b": "trên máy tính của bạn",
+  "hero_lead": "OfflineDNAAnalyzer đọc tệp dữ liệu thô mà bạn tải về từ một xét nghiệm ADN thương mại (23andMe, AncestryDNA, MyHeritage và các dịch vụ khác) và diễn giải nó ngay trên máy tính của bạn, bằng các cơ sở dữ liệu khoa học công khai. Tệp của bạn không được tải lên bất cứ đâu.",
+  "hero_download": "Tải về",
+  "hero_donate": "Quyên góp",
+  "hero_meta": "Phiên bản {version} · Windows và Linux · Miễn phí và không quảng cáo",
+
+  "stats": [
+    ["11", "phần phân tích"],
+    ["26", "ngôn ngữ"],
+    ["0", "byte ADN của bạn rời khỏi máy tính của bạn"],
+    ["0 €", "miễn phí và không quảng cáo"]
+  ],
+
+  "shot_eyebrow": "Giao diện",
+  "shot_title": "Kết quả của bạn, trên một quả địa cầu",
+  "shot_alt": "Phần Nguồn gốc tổ tiên của OfflineDNAAnalyzer: một quả địa cầu với các quốc gia được tô màu theo mức độ giống nhau của bộ gen.",
+  "shot_caption": "Nguồn gốc tổ tiên, với một mẫu công khai của 23andMe (CC0).",
+
+  "notice": "**OfflineDNAAnalyzer không phải là thiết bị y tế và kết quả của nó không phải là chẩn đoán.** Mục đích của nó chỉ nhằm cung cấp thông tin. Các chip ADN dành cho người tiêu dùng có sai sót, nhất là với các biến thể hiếm. Bất cứ điều gì có thể quan trọng đối với sức khỏe của bạn đều phải được xác nhận bằng một xét nghiệm lâm sàng và trao đổi với bác sĩ hoặc chuyên viên tư vấn di truyền trước khi bạn hành động. **NẾU CÓ NGHI NGỜ, HÃY HỎI Ý KIẾN CHUYÊN GIA CÓ CHUYÊN MÔN.**",
+
+  "flow_eyebrow": "Cách hoạt động",
+  "flow_title": "Cơ sở dữ liệu được tải về; ADN của bạn không được tải lên",
+  "flow_nodes": [
+    ["Tệp ADN của bạn", "Tệp bạn đã tải về từ 23andMe, AncestryDNA, MyHeritage, hoặc một tệp VCF."],
+    ["Máy tính của bạn", "OfflineDNAAnalyzer đọc và phân tích tệp ngay tại đây, không cần kết nối."],
+    ["Cơ sở dữ liệu công khai", "ClinVar, gnomAD, 1000 Genomes và các cơ sở dữ liệu khác, từ nguồn gốc của chúng."]
+  ],
+  "flow_links": ["được mở tại đây", "chỉ tải về"],
+  "flow_caption": "Chương trình chỉ kết nối internet để tải các cơ sở dữ liệu bạn chọn và để kiểm tra xem có phiên bản mới hay không khi bạn yêu cầu. Tệp và kết quả của bạn không rời khỏi máy tính của bạn.",
+
+  "what_eyebrow": "Những gì được phân tích",
+  "what_title": "Mười một phần, từ sức khỏe đến lịch sử",
+  "sections": [
+    ["health", "Sức khỏe", "Các biến thể liên quan đến bệnh tật, được sắp xếp theo độ tin cậy của từng kết quả, và các dấu ấn kinh điển như APOE, yếu tố V Leiden hay nhóm máu ABO. Báo cáo có thể được in hoặc lưu thành PDF."],
+    ["drugs", "Thuốc", "Các biến thể của bạn có thể thay đổi phản ứng với thuốc như thế nào, theo các hướng dẫn lâm sàng về dược di truyền của CPIC và DPWG."],
+    ["polygenic", "Nguy cơ đa gen", "Các biến thể của bạn cộng lại ra sao đối với 32 bệnh và đặc điểm phổ biến, so với 2504 người trong 1000 Genomes."],
+    ["traits", "Đặc điểm", "Màu tóc và màu da, cùng các đặc điểm phụ thuộc vào ít gen, như caffeine, rượu hay vị đắng, mỗi đặc điểm kèm mức độ vững chắc của bằng chứng."],
+    ["ancestry", "Nguồn gốc tổ tiên", "Mỗi phần bộ gen của bạn giống với những dân tộc nào hiện nay trên thế giới, trên một quả địa cầu."],
+    ["ancient", "Các quần thể cổ đại", "Phần của bạn từ những người săn bắt hái lượm phương Tây, nông dân Anatolia và người chăn nuôi thảo nguyên, và những người cổ đại giống bạn nhất. Giống không có nghĩa là hậu duệ."],
+    ["history", "Đặc điểm của bạn trong lịch sử", "Với những biến thể được nghiên cứu kỹ, như biến thể lactase, mỗi alen đến từng khu vực trên thế giới vào lúc nào và cùng với dân tộc nào."],
+    ["archaic", "Neanderthal và Denisovan", "Khoảng bao nhiêu phần ADN của bạn đến từ người Neanderthal và người Denisovan, và bạn mang những đoạn cổ xưa nào."],
+    ["haplogroups", "Nhóm đơn bội", "Dòng mẹ và dòng cha của bạn, nếu tệp có các dấu ấn đó, và nơi mỗi nhánh chính xuất hiện."],
+    ["family", "Gia đình và bạn đời", "Quan hệ họ hàng giữa tệp của bạn và tệp của những người khác đã cho phép bạn."],
+    ["extras", "Phần bổ sung", "Huyết thống gần, nhiễm sắc thể giới tính, phép nội suy bổ sung được gì, và những gì đã thay đổi đối với bạn trong một phiên bản ClinVar mới."]
+  ],
+  "what_imputation": "Hầu hết các phần cũng có thể được phân tích với phép nội suy, phương pháp suy ra các vị trí mà chip của bạn không đọc dựa trên các bộ gen tham chiếu của 1000 Genomes. Đây là tùy chọn và chậm hơn, và mọi thứ được suy ra đều được đánh dấu như vậy.",
+
+  "file_eyebrow": "Định dạng",
+  "file_title": "Tệp của bạn, nguyên như khi bạn tải về",
+  "file_text": "Mở các tệp dữ liệu thô của các công ty chính, các tệp VCF và các bảng đơn giản bốn hoặc năm cột: dạng không nén, .gz hoặc bên trong tệp .zip. Tự nhận ra bộ gen tham chiếu của tệp.",
+
+  "privacy_eyebrow": "Quyền riêng tư",
+  "privacy_title": "Dữ liệu của bạn, trên máy tính của bạn",
+  "privacy_points": [
+    "Tệp ADN của bạn được đọc trên máy tính của bạn và không được gửi đi bất cứ đâu.",
+    "Cửa sổ chương trình không có quyền truy cập mạng: chỉ các cơ sở dữ liệu bạn chọn mới được tải về.",
+    "Không có tài khoản người dùng, quảng cáo, công cụ phân tích hay đo từ xa.",
+    "Nếu muốn, bạn có thể giữ phân tích từ phiên này sang phiên khác, được mã hóa bằng một mật khẩu chỉ bạn biết."
+  ],
+
+  "bases_eyebrow": "Cơ sở dữ liệu",
+  "bases_title": "Khoa học công khai, từ nguồn gốc",
+  "bases_text": "Chương trình không kèm theo cơ sở dữ liệu nào. Mỗi cơ sở dữ liệu được tải từ nguồn gốc của nó chỉ khi bạn muốn phân tích tương ứng, và chương trình xử lý nó trên máy tính của bạn. Những cơ sở dữ liệu mà hầu hết các phần cần có dung lượng từ vài megabyte đến vài trăm megabyte; những cơ sở dữ liệu tùy chọn lớn nhất cần tải về từ 50 đến 85 GB mỗi cái. Một số chỉ cho phép sử dụng phi thương mại, và chương trình sẽ báo trước khi tải chúng về.",
+
+  "free_title": "Miễn phí và không quảng cáo",
+  "free_text": "Chương trình miễn phí và không có quảng cáo. Nó có được nhờ các nhóm nghiên cứu và tổ chức công bố dữ liệu của họ. Nếu bạn thấy chương trình hữu ích, bạn có thể [quyên góp]({donate}) để giúp duy trì nó.",
+
+  "download_eyebrow": "Phiên bản {version}",
+  "download_title": "Tải về",
+  "download_intro": "Chọn trình cài đặt cho hệ điều hành của bạn.",
+  "download_button": "Tải về",
+  "download_terms": "Khi cài đặt và sử dụng chương trình, bạn chấp nhận [Điều khoản sử dụng]({terms}) của nó. Cách chương trình xử lý dữ liệu của bạn được nêu trong [Chính sách quyền riêng tư]({privacy}).",
+  "dl_windows": "Windows",
+  "dl_deb": "Linux: Debian, Ubuntu, Mint (.deb)",
+  "dl_appimage": "Linux: mọi bản phân phối (AppImage)",
+  "download_req_title": "Yêu cầu",
+  "download_req": [
+    "**Windows:** 64 bit. Đã được thử nghiệm trên Windows 11.",
+    "**Linux:** 64 bit (x86-64). Đã được thử nghiệm trên Linux Mint.",
+    "Trình cài đặt cho Windows không được ký số, nên Windows có thể cảnh báo rằng nó đến từ một nhà phát hành không xác định. Để cài đặt: “Thông tin khác” rồi “Vẫn chạy”.",
+    "Dung lượng: chương trình chiếm ít dung lượng; các cơ sở dữ liệu, từ vài megabyte đến hàng chục gigabyte, tùy theo những gì bạn muốn phân tích."
+  ],
+  "download_check_title": "Kiểm tra tệp tải về",
+  "download_check": "Mỗi tệp đều kèm theo mã băm SHA-256 của nó. Hãy tính mã băm của tệp đã tải về (trên Windows, bằng PowerShell; trên Linux, bằng sha256sum) và so sánh. Nếu không khớp, đừng cài đặt.",
+
+  "donate_eyebrow": "Ủng hộ dự án",
+  "donate_title": "Quyên góp",
+  "donate_text": [
+    "OfflineDNAAnalyzer miễn phí và không có quảng cáo. Nếu bạn thấy chương trình hữu ích và muốn giúp duy trì nó, bạn có thể quyên góp qua PayPal.",
+    "Khoản quyên góp là tự nguyện và không phải là giá của chương trình: nó không mang lại quyền đối với chức năng, hỗ trợ, bản cập nhật hay bảo đảm bổ sung nào.",
+    "PayPal xử lý việc thanh toán. Từ khoản quyên góp, tên, địa chỉ thư điện tử, số tiền và ngày quyên góp của bạn được chuyển đến, như được giải thích trong [chính sách quyền riêng tư của trang web]({privacy})."
+  ],
+  "donate_paypal": "Quyên góp qua PayPal",
+  "donate_note": "Các khoản quyên góp được điều chỉnh bởi điều 10 của [Điều khoản sử dụng]({terms})."
+}

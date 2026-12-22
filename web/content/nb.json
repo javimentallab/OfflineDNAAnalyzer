@@ -1,0 +1,110 @@
+{
+  "meta_description": "Analyser rådatafilen fra DNA-testen din (23andMe, AncestryDNA, MyHeritage …) på din egen datamaskin, uten å laste den opp noe sted. Gratis, for Windows og Linux.",
+  "nav_home": "Hjem",
+  "nav_download": "Last ned",
+  "nav_donate": "Doner",
+  "foot_legal": "Juridisk informasjon",
+  "foot_privacy": "Nettstedets personvern",
+  "foot_terms": "Bruksvilkår",
+  "foot_app_privacy": "Programmets personvern",
+  "foot_note": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA og LivingDNA er varemerker som tilhører eierne sine. De nevnes bare for å identifisere formatet på filene programmet leser. Dette nettstedet bruker ikke informasjonskapsler.",
+  "foot_icons": "Ikoner: Lucide (ISC-lisens).",
+
+  "hero_kicker": "DNA-analyse på datamaskinen din",
+  "hero_title": "DNA-et ditt, analysert på datamaskinen din",
+  "hero_title_a": "DNA-et ditt, analysert",
+  "hero_title_b": "på datamaskinen din",
+  "hero_lead": "OfflineDNAAnalyzer leser rådatafilen du laster ned fra en kommersiell DNA-test (23andMe, AncestryDNA, MyHeritage og andre) og tolker den på din egen datamaskin, med de offentlige vitenskapelige databasene. Filen din lastes ikke opp noe sted.",
+  "hero_download": "Last ned",
+  "hero_donate": "Doner",
+  "hero_meta": "Versjon {version} · Windows og Linux · Gratis og uten reklame",
+
+  "stats": [
+    ["11", "analysedeler"],
+    ["26", "språk"],
+    ["0", "byte av DNA-et ditt forlater datamaskinen din"],
+    ["0 €", "gratis og uten reklame"]
+  ],
+
+  "shot_eyebrow": "Slik ser det ut",
+  "shot_title": "Resultatene dine, på en globus",
+  "shot_alt": "Delen Herkomst i OfflineDNAAnalyzer: en jordklode med landene farget etter hvor likt genomet er.",
+  "shot_caption": "Herkomst, med en offentlig prøve fra 23andMe (CC0).",
+
+  "notice": "**OfflineDNAAnalyzer er ikke medisinsk utstyr, og resultatene er ikke en diagnose.** Formålet er utelukkende informativt. DNA-brikker til forbrukere gjør feil, særlig med sjeldne varianter. Alt som kan ha betydning for helsen din, må bekreftes med en klinisk test og tas opp med en lege eller en genetisk veileder før du handler. **ER DU I TVIL, KONTAKT EN KVALIFISERT FAGPERSON.**",
+
+  "flow_eyebrow": "Slik fungerer det",
+  "flow_title": "Databasene kommer ned; DNA-et ditt går ikke opp",
+  "flow_nodes": [
+    ["DNA-filen din", "Den du lastet ned fra 23andMe, AncestryDNA, MyHeritage, eller en VCF."],
+    ["Datamaskinen din", "OfflineDNAAnalyzer leser og analyserer den her, uten nett."],
+    ["Offentlige databaser", "ClinVar, gnomAD, 1000 Genomes og andre, fra den opprinnelige kilden."]
+  ],
+  "flow_links": ["åpnes her", "bare nedlasting"],
+  "flow_caption": "Programmet kobler seg bare til internett for å laste ned databasene du velger, og for å se etter nye versjoner når du ber om det. Filen din og resultatene dine forlater ikke datamaskinen din.",
+
+  "what_eyebrow": "Hva det analyserer",
+  "what_title": "Elleve deler, fra helse til historie",
+  "sections": [
+    ["health", "Helse", "Varianter knyttet til sykdommer, sortert etter hvor pålitelig hvert resultat er, og klassiske markører som APOE, faktor V Leiden eller ABO-blodtypen. Rapporten kan skrives ut eller lagres som PDF."],
+    ["drugs", "Legemidler", "Hvordan variantene dine kan endre responsen på legemidler, ifølge de kliniske farmakogenetiske retningslinjene fra CPIC og DPWG."],
+    ["polygenic", "Polygen risiko", "Hvordan variantene dine summerer seg for 32 vanlige sykdommer og egenskaper, sammenlignet med de 2504 personene i 1000 Genomes."],
+    ["traits", "Egenskaper", "Hår- og hudfarge, og egenskaper som avhenger av få gener, som koffein, alkohol eller bitter smak, hver med hvor sterke bevisene er."],
+    ["ancestry", "Herkomst", "Hvilke nålevende folk i verden hver del av genomet ditt ligner på, på en globus."],
+    ["ancient", "Eldgamle befolkninger", "Din andel av vestlige jegere og sankere, bønder fra Anatolia og steppegjetere, og de eldgamle personene som ligner mest på deg. Å ligne er ikke å stamme fra."],
+    ["history", "Egenskapene dine i historien", "For godt studerte varianter, som den for laktase: når og med hvilket folk hvert allel kom til hver region i verden."],
+    ["archaic", "Neandertaler og denisovan", "Omtrent hvor stor del av DNA-et ditt som kommer fra neandertalere og denisovanere, og hvilke arkaiske strekninger du bærer."],
+    ["haplogroups", "Haplogrupper", "Morslinjen og farslinjen din, hvis filen har disse markørene, og hvor hver hovedgren oppstod."],
+    ["family", "Familie og partner", "Slektskapet mellom filen din og filene til andre personer som har gitt deg tillatelse."],
+    ["extras", "Ekstra", "Slektskap mellom foreldre, kjønnskromosomer, hva imputeringen tilfører, og hva som er endret for deg i en ny versjon av ClinVar."]
+  ],
+  "what_imputation": "Nesten alle delene kan også analyseres med imputering, som utleder posisjonene brikken din ikke leser, ut fra referansegenomene i 1000 Genomes. Det er valgfritt og tregere, og alt som er utledet, merkes som det.",
+
+  "file_eyebrow": "Formater",
+  "file_title": "Filen din, slik du lastet den ned",
+  "file_text": "Åpner rådatafilene fra de store selskapene, VCF-filer og enkle tabeller med fire eller fem kolonner: ukomprimert, som .gz eller inne i en .zip. Gjenkjenner referansegenomet til filen.",
+
+  "privacy_eyebrow": "Personvern",
+  "privacy_title": "Dataene dine, på datamaskinen din",
+  "privacy_points": [
+    "DNA-filen din leses på datamaskinen din og sendes ikke noe sted.",
+    "Programvinduet har ikke tilgang til nettet: bare databasene du velger, lastes ned.",
+    "Ingen brukerkontoer, reklame, analyseverktøy eller telemetri.",
+    "Hvis du vil, kan du beholde analysen fra én økt til den neste, kryptert med et passord bare du kjenner."
+  ],
+
+  "bases_eyebrow": "Databaser",
+  "bases_title": "Offentlig vitenskap, fra kilden",
+  "bases_text": "Programmet har ingen databaser med seg. Hver av dem lastes ned fra den opprinnelige kilden bare når du vil ha den analysen, og programmet behandler den på datamaskinen din. De som nesten alle delene trenger, tar fra noen få megabyte til noen hundre; de største valgfrie, fra 50 til 85 GB nedlasting hver. Noen tillater bare ikke-kommersiell bruk, og programmet sier fra om det før de lastes ned.",
+
+  "free_title": "Gratis og uten reklame",
+  "free_text": "Programmet er gratis og har ingen reklame. Det er mulig takket være forskningsgruppene og institusjonene som publiserer dataene sine. Hvis du har nytte av det, kan du [gi en donasjon]({donate}) for å hjelpe til med å holde det ved like.",
+
+  "download_eyebrow": "Versjon {version}",
+  "download_title": "Last ned",
+  "download_intro": "Velg installasjonsprogrammet for systemet ditt.",
+  "download_button": "Last ned",
+  "download_terms": "Ved å installere og bruke programmet godtar du [bruksvilkårene]({terms}). Hvordan det behandler dataene dine, står i [personvernerklæringen]({privacy}).",
+  "dl_windows": "Windows",
+  "dl_deb": "Linux: Debian, Ubuntu, Mint (.deb)",
+  "dl_appimage": "Linux: alle distribusjoner (AppImage)",
+  "download_req_title": "Krav",
+  "download_req": [
+    "**Windows:** 64-biters. Testet på Windows 11.",
+    "**Linux:** 64-biters (x86-64). Testet på Linux Mint.",
+    "Installasjonsprogrammet for Windows er ikke signert, så Windows kan advare om at det kommer fra en ukjent utgiver. Slik installerer du det: «Mer informasjon» og «Kjør likevel».",
+    "Plass: programmet tar lite plass; databasene, fra noen megabyte til titalls gigabyte, avhengig av hva du vil analysere."
+  ],
+  "download_check_title": "Kontroller nedlastingen",
+  "download_check": "Ved siden av hver fil står SHA-256-fingeravtrykket. Beregn fingeravtrykket til den nedlastede filen (i Windows med PowerShell, i Linux med sha256sum) og sammenlign. Hvis de ikke stemmer, må du ikke installere den.",
+
+  "donate_eyebrow": "Støtt prosjektet",
+  "donate_title": "Doner",
+  "donate_text": [
+    "OfflineDNAAnalyzer er gratis og har ingen reklame. Hvis du har hatt nytte av det og vil hjelpe til med å holde det ved like, kan du gi en donasjon via PayPal.",
+    "Donasjonen er frivillig og er ikke prisen for programmet: den gir ikke rett til ytterligere funksjoner, brukerstøtte, oppdateringer eller garantier.",
+    "PayPal håndterer betalingen. Fra donasjonen mottas navnet ditt, e-postadressen din, beløpet og datoen, slik [nettstedets personvernerklæring]({privacy}) forklarer."
+  ],
+  "donate_paypal": "Doner med PayPal",
+  "donate_note": "Donasjoner reguleres av punkt 10 i [bruksvilkårene]({terms})."
+}

@@ -1,0 +1,110 @@
+{
+  "meta_description": "Analyseer het ruwe bestand van je DNA-test (23andMe, AncestryDNA, MyHeritage…) op je eigen computer, zonder het ergens naartoe te uploaden. Gratis, voor Windows en Linux.",
+  "nav_home": "Start",
+  "nav_download": "Downloaden",
+  "nav_donate": "Doneren",
+  "foot_legal": "Juridische kennisgeving",
+  "foot_privacy": "Privacy van de website",
+  "foot_terms": "Gebruiksvoorwaarden",
+  "foot_app_privacy": "Privacy van het programma",
+  "foot_note": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA en LivingDNA zijn handelsmerken van hun eigenaren. Ze worden alleen genoemd om de indeling van de bestanden te identificeren die het programma leest. Deze website gebruikt geen cookies.",
+  "foot_icons": "Pictogrammen: Lucide (ISC-licentie).",
+
+  "hero_kicker": "DNA-analyse op je computer",
+  "hero_title": "Jouw DNA, geanalyseerd op je computer",
+  "hero_title_a": "Jouw DNA, geanalyseerd",
+  "hero_title_b": "op je computer",
+  "hero_lead": "OfflineDNAAnalyzer leest het bestand met ruwe gegevens dat je downloadt van een commerciële DNA-test (23andMe, AncestryDNA, MyHeritage en andere) en interpreteert het op je eigen computer, met de openbare wetenschappelijke databases. Je bestand wordt nergens naartoe geüpload.",
+  "hero_download": "Downloaden",
+  "hero_donate": "Doneren",
+  "hero_meta": "Versie {version} · Windows en Linux · Gratis en zonder advertenties",
+
+  "stats": [
+    ["11", "analyseonderdelen"],
+    ["26", "talen"],
+    ["0", "bytes van je DNA verlaten je computer"],
+    ["€ 0", "gratis en zonder advertenties"]
+  ],
+
+  "shot_eyebrow": "Zo ziet het eruit",
+  "shot_title": "Je resultaten op een wereldbol",
+  "shot_alt": "Het onderdeel Afkomst van OfflineDNAAnalyzer: een wereldbol met de landen gekleurd naar hoeveel het genoom erop lijkt.",
+  "shot_caption": "Afkomst, met een openbaar voorbeeldbestand van 23andMe (CC0).",
+
+  "notice": "**OfflineDNAAnalyzer is geen medisch hulpmiddel en de resultaten zijn geen diagnose.** Het programma dient uitsluitend ter informatie. DNA-chips voor consumenten maken fouten, vooral bij zeldzame varianten. Alles wat belangrijk kan zijn voor je gezondheid moet je laten bevestigen met een klinische test en bespreken met een arts of een klinisch geneticus voordat je er iets mee doet. **RAADPLEEG BIJ TWIJFEL EEN GEKWALIFICEERDE PROFESSIONAL.**",
+
+  "flow_eyebrow": "Hoe het werkt",
+  "flow_title": "De databases worden gedownload; je DNA wordt niet geüpload",
+  "flow_nodes": [
+    ["Je DNA-bestand", "Het bestand dat je hebt gedownload van 23andMe, AncestryDNA, MyHeritage, of een VCF."],
+    ["Je computer", "OfflineDNAAnalyzer leest en analyseert het hier, zonder verbinding."],
+    ["Openbare databases", "ClinVar, gnomAD, 1000 Genomes en andere, van hun oorspronkelijke bron."]
+  ],
+  "flow_links": ["wordt hier geopend", "alleen downloaden"],
+  "flow_caption": "Het programma maakt alleen verbinding met internet om de databases te downloaden die je kiest en om te controleren of er nieuwe versies zijn wanneer je daarom vraagt. Je bestand en je resultaten verlaten je computer niet.",
+
+  "what_eyebrow": "Wat het analyseert",
+  "what_title": "Elf onderdelen, van gezondheid tot geschiedenis",
+  "sections": [
+    ["health", "Gezondheid", "Varianten die verband houden met ziekten, gerangschikt naar hoe betrouwbaar elk resultaat is, en klassieke markers zoals APOE, factor V Leiden of de ABO-bloedgroep. Het rapport kan worden afgedrukt of als PDF worden opgeslagen."],
+    ["drugs", "Geneesmiddelen", "Hoe je varianten de reactie op geneesmiddelen kunnen veranderen, volgens de klinische farmacogenetische richtlijnen van het CPIC en de DPWG."],
+    ["polygenic", "Polygeen risico", "Hoe je varianten bij elkaar optellen voor 32 veelvoorkomende ziekten en eigenschappen, vergeleken met de 2504 personen van 1000 Genomes."],
+    ["traits", "Eigenschappen", "Haar- en huidkleur, en eigenschappen die van weinig genen afhangen, zoals cafeïne, alcohol of bittere smaak, elk met hoe sterk het bewijs ervoor is."],
+    ["ancestry", "Afkomst", "Op welke huidige volkeren van de wereld elk deel van je genoom lijkt, op een wereldbol."],
+    ["ancient", "Oude populaties", "Jouw aandeel westerse jager-verzamelaars, Anatolische boeren en steppeherders, en de mensen uit de oudheid die het meest op je lijken. Op iemand lijken is niet van iemand afstammen."],
+    ["history", "Jouw eigenschappen in de geschiedenis", "Bij goed onderzochte varianten, zoals die voor lactase, wanneer en met welk volk elk allel in elke regio van de wereld aankwam."],
+    ["archaic", "Neanderthaler en Denisovamens", "Welk deel van je DNA ongeveer van neanderthalers en denisovamensen afkomstig is, en welke archaïsche stukken je draagt."],
+    ["haplogroups", "Haplogroepen", "Je moeder- en vaderlijn, als het bestand die markers bevat, en waar elke hoofdtak is ontstaan."],
+    ["family", "Familie en partner", "De verwantschap tussen jouw bestand en dat van andere personen die je daarvoor toestemming hebben gegeven."],
+    ["extras", "Extra's", "Inteelt, geslachtschromosomen, wat imputatie toevoegt en wat er voor jou is veranderd in een nieuwe versie van ClinVar."]
+  ],
+  "what_imputation": "Bijna alle onderdelen kunnen ook met imputatie worden geanalyseerd: daarbij worden de posities die je chip niet leest afgeleid uit de referentiegenomen van 1000 Genomes. Het is optioneel en trager, en alles wat is afgeleid wordt als zodanig gemarkeerd.",
+
+  "file_eyebrow": "Indelingen",
+  "file_title": "Je bestand, zoals je het hebt gedownload",
+  "file_text": "Het programma opent de bestanden met ruwe gegevens van de belangrijkste bedrijven, VCF-bestanden en eenvoudige tabellen met vier of vijf kolommen: ongecomprimeerd, als .gz of in een .zip. Het herkent het referentiegenoom van het bestand.",
+
+  "privacy_eyebrow": "Privacy",
+  "privacy_title": "Je gegevens, op je computer",
+  "privacy_points": [
+    "Je DNA-bestand wordt op je computer gelezen en nergens naartoe verzonden.",
+    "Het programmavenster heeft geen toegang tot het netwerk: alleen de databases die je kiest worden gedownload.",
+    "Geen gebruikersaccounts, advertenties, analysetools of telemetrie.",
+    "Als je wilt, bewaar je de analyse van de ene sessie naar de andere, versleuteld met een wachtwoord dat alleen jij kent."
+  ],
+
+  "bases_eyebrow": "Databases",
+  "bases_title": "Openbare wetenschap, van de bron",
+  "bases_text": "Het programma bevat geen enkele database. Elke database wordt alleen van haar oorspronkelijke bron gedownload wanneer je die analyse wilt, en het programma verwerkt haar op je computer. De databases die bijna alle onderdelen nodig hebben, zijn van enkele megabytes tot enkele honderden megabytes groot; de grootste optionele databases zijn elk 50 tot 85 GB om te downloaden. Sommige staan alleen niet-commercieel gebruik toe, en het programma meldt dat voordat je ze downloadt.",
+
+  "free_title": "Gratis en zonder advertenties",
+  "free_text": "Het programma is gratis en bevat geen advertenties. Het is mogelijk dankzij de onderzoeksgroepen en instellingen die hun gegevens publiceren. Als je het nuttig vindt, kun je [een donatie doen]({donate}) om het te helpen onderhouden.",
+
+  "download_eyebrow": "Versie {version}",
+  "download_title": "Downloaden",
+  "download_intro": "Kies het installatieprogramma voor je systeem.",
+  "download_button": "Downloaden",
+  "download_terms": "Door het programma te installeren en te gebruiken, ga je akkoord met de [Gebruiksvoorwaarden]({terms}). Hoe het met je gegevens omgaat, lees je in het [Privacybeleid]({privacy}).",
+  "dl_windows": "Windows",
+  "dl_deb": "Linux: Debian, Ubuntu, Mint (.deb)",
+  "dl_appimage": "Linux: elke distributie (AppImage)",
+  "download_req_title": "Vereisten",
+  "download_req": [
+    "**Windows:** 64-bits. Getest op Windows 11.",
+    "**Linux:** 64-bits (x86-64). Getest op Linux Mint.",
+    "Het installatieprogramma voor Windows is niet ondertekend, dus Windows kan waarschuwen dat het van een onbekende uitgever komt. Om het te installeren: “Meer informatie” en “Toch uitvoeren”.",
+    "Ruimte: het programma neemt weinig ruimte in; de databases van enkele megabytes tot tientallen gigabytes, afhankelijk van wat je wilt analyseren."
+  ],
+  "download_check_title": "De download controleren",
+  "download_check": "Bij elk bestand staat zijn SHA-256-hash. Bereken die van het gedownloade bestand (op Windows met PowerShell; op Linux met sha256sum) en vergelijk ze. Als ze niet overeenkomen, installeer het dan niet.",
+
+  "donate_eyebrow": "Steun het project",
+  "donate_title": "Doneren",
+  "donate_text": [
+    "OfflineDNAAnalyzer is gratis en bevat geen advertenties. Als je het nuttig vond en wilt helpen het te onderhouden, kun je via PayPal een donatie doen.",
+    "De donatie is vrijwillig en is niet de prijs van het programma: ze geeft geen recht op aanvullende functies, ondersteuning, updates of garanties.",
+    "PayPal handelt de betaling af. Bij een donatie worden je naam, je e-mailadres, het bedrag en de datum doorgegeven, zoals het [privacybeleid van de website]({privacy}) uitlegt."
+  ],
+  "donate_paypal": "Doneren met PayPal",
+  "donate_note": "Donaties vallen onder artikel 10 van de [Gebruiksvoorwaarden]({terms})."
+}

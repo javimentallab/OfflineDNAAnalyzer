@@ -16,3 +16,6 @@
 /tools/translate/dpwg_propio/??.tsv
 /tools/translate/dpwg_propio/zh-CN.tsv
 /tools/translate/dpwg_propio/comprobar_propio_informe.txt
+/web/dist/
+/web/.wrangler/
+/web/__pycache__/

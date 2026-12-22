@@ -1,0 +1,110 @@
+{
+  "meta_description": "Analyse the raw file from your DNA test (23andMe, AncestryDNA, MyHeritage…) on your own computer, without uploading it anywhere. Free, for Windows and Linux.",
+  "nav_home": "Home",
+  "nav_download": "Download",
+  "nav_donate": "Donate",
+  "foot_legal": "Legal notice",
+  "foot_privacy": "Website privacy",
+  "foot_terms": "Terms of use",
+  "foot_app_privacy": "Program privacy",
+  "foot_note": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA and LivingDNA are trademarks of their owners. They are named only to identify the format of the files the program reads. This website does not use cookies.",
+  "foot_icons": "Icons: Lucide (ISC licence).",
+
+  "hero_kicker": "DNA analysis on your computer",
+  "hero_title": "Your DNA, analysed on your computer",
+  "hero_title_a": "Your DNA, analysed",
+  "hero_title_b": "on your computer",
+  "hero_lead": "OfflineDNAAnalyzer reads the raw data file you download from a commercial DNA test (23andMe, AncestryDNA, MyHeritage and others) and interprets it on your own computer, using the public scientific databases. Your file is not uploaded anywhere.",
+  "hero_download": "Download",
+  "hero_donate": "Donate",
+  "hero_meta": "Version {version} · Windows and Linux · Free and without advertising",
+
+  "stats": [
+    ["11", "analysis sections"],
+    ["26", "languages"],
+    ["0", "bytes of your DNA leave your computer"],
+    ["€0", "free and without advertising"]
+  ],
+
+  "shot_eyebrow": "What it looks like",
+  "shot_title": "Your results, on a globe",
+  "shot_alt": "The Ancestry section of OfflineDNAAnalyzer: a globe with the countries coloured according to how closely the genome resembles them.",
+  "shot_caption": "Ancestry, with a public 23andMe sample (CC0).",
+
+  "notice": "**OfflineDNAAnalyzer is not a medical device and its results are not a diagnosis.** Its purpose is purely informational. Consumer DNA chips make mistakes, above all with rare variants. Anything that could matter for your health must be confirmed with a clinical test and discussed with a doctor or genetic counsellor before you act on it. **IF IN DOUBT, CONSULT A QUALIFIED PROFESSIONAL.**",
+
+  "flow_eyebrow": "How it works",
+  "flow_title": "The databases come down; your DNA does not go up",
+  "flow_nodes": [
+    ["Your DNA file", "The one you downloaded from 23andMe, AncestryDNA, MyHeritage, or a VCF."],
+    ["Your computer", "OfflineDNAAnalyzer reads and analyses it here, offline."],
+    ["Public databases", "ClinVar, gnomAD, 1000 Genomes and others, from their original source."]
+  ],
+  "flow_links": ["opened here", "download only"],
+  "flow_caption": "The program connects to the internet only to download the databases you choose and to check for new versions when you ask it to. Your file and your results do not leave your computer.",
+
+  "what_eyebrow": "What it analyses",
+  "what_title": "Eleven sections, from health to history",
+  "sections": [
+    ["health", "Health", "Variants related to diseases, sorted by how reliable each result is, and classic markers such as APOE, factor V Leiden or the ABO blood group. The report can be printed or saved as a PDF."],
+    ["drugs", "Medicines", "How your variants may change your response to medicines, according to the clinical pharmacogenetics guidelines of the CPIC and the DPWG."],
+    ["polygenic", "Polygenic risk", "How your variants add up for 32 common diseases and traits, compared with the 2504 people of 1000 Genomes."],
+    ["traits", "Traits", "Hair and skin colour, and traits that depend on a few genes, such as caffeine, alcohol or bitter taste, each with the strength of its evidence."],
+    ["ancestry", "Ancestry", "Which present-day peoples of the world each part of your genome resembles, on a globe."],
+    ["ancient", "Ancient populations", "Your share of western hunter-gatherers, Anatolian farmers and steppe herders, and the ancient people who most resemble you. Resembling is not descending."],
+    ["history", "Your traits in history", "For well-studied variants, such as the lactase one, when and with which people each allele reached each region of the world."],
+    ["archaic", "Neanderthal and Denisovan", "Roughly what part of your DNA comes from Neanderthals and Denisovans, and which archaic stretches you carry."],
+    ["haplogroups", "Haplogroups", "Your maternal and paternal lineages, if the file includes those markers, and where each main branch arose."],
+    ["family", "Family and partner", "The kinship between your file and those of other people who have given you their permission."],
+    ["extras", "Extras", "Consanguinity, sex chromosomes, what imputation adds, and what has changed for you in a new version of ClinVar."]
+  ],
+  "what_imputation": "Almost all sections can also be analysed with imputation, which deduces the positions your chip does not read from the reference genomes of 1000 Genomes. It is optional and slower, and everything deduced is marked as such.",
+
+  "file_eyebrow": "Formats",
+  "file_title": "Your file, just as you downloaded it",
+  "file_text": "It opens the raw data files of the main companies, VCF files and simple tables of four or five columns: uncompressed, as .gz or inside a .zip. It recognises the reference genome of the file.",
+
+  "privacy_eyebrow": "Privacy",
+  "privacy_title": "Your data, on your computer",
+  "privacy_points": [
+    "Your DNA file is read on your computer and is not sent anywhere.",
+    "The program’s window has no network access: only the databases you choose are downloaded.",
+    "No user accounts, advertising, analytics or telemetry.",
+    "If you wish, keep the analysis from one session to the next, encrypted with a password only you know."
+  ],
+
+  "bases_eyebrow": "Databases",
+  "bases_title": "Public science, from its source",
+  "bases_text": "The program does not come with any database. Each one is downloaded from its original source only when you want that analysis, and the program processes it on your computer. The ones that almost all sections need take from a few megabytes to a few hundred; the largest optional ones, from 50 to 85 GB to download each. Some allow only non-commercial use, and the program warns you before downloading them.",
+
+  "free_title": "Free and without advertising",
+  "free_text": "The program is free and carries no advertising. It is possible thanks to the research groups and institutions that publish their data. If you find it useful, you can [make a donation]({donate}) to help keep it going.",
+
+  "download_eyebrow": "Version {version}",
+  "download_title": "Download",
+  "download_intro": "Choose the installer for your system.",
+  "download_button": "Download",
+  "download_terms": "By installing and using the program you accept its [Terms of use]({terms}). How it handles your data is set out in its [Privacy policy]({privacy}).",
+  "dl_windows": "Windows",
+  "dl_deb": "Linux: Debian, Ubuntu, Mint (.deb)",
+  "dl_appimage": "Linux: any distribution (AppImage)",
+  "download_req_title": "Requirements",
+  "download_req": [
+    "**Windows:** 64-bit. Tested on Windows 11.",
+    "**Linux:** 64-bit (x86-64). Tested on Linux Mint.",
+    "The Windows installer is not signed, so Windows may warn that it comes from an unknown publisher. To install it: “More info” and “Run anyway”.",
+    "Space: the program itself takes up little; the databases, from a few megabytes to tens of gigabytes, depending on what you want to analyse."
+  ],
+  "download_check_title": "Check the download",
+  "download_check": "Each file comes with its SHA-256 fingerprint. Calculate the fingerprint of the downloaded file (on Windows, with PowerShell; on Linux, with sha256sum) and compare them. If they do not match, do not install it.",
+
+  "donate_eyebrow": "Support the project",
+  "donate_title": "Donate",
+  "donate_text": [
+    "OfflineDNAAnalyzer is free and carries no advertising. If you have found it useful and want to help keep it going, you can make a donation through PayPal.",
+    "The donation is voluntary and is not the price of the program: it does not entitle you to any additional features, support, updates or warranties.",
+    "PayPal handles the payment. With the donation, your name, your email address, the amount and the date are passed on, as explained in the [website privacy policy]({privacy})."
+  ],
+  "donate_paypal": "Donate with PayPal",
+  "donate_note": "Donations are governed by clause 10 of the [Terms of use]({terms})."
+}

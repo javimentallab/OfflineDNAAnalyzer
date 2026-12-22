@@ -1,0 +1,110 @@
+{
+  "meta_description": "Elemezze DNS-tesztje nyers adatfájlját (23andMe, AncestryDNA, MyHeritage…) a saját számítógépén, anélkül hogy bárhová feltöltené. Ingyenes, Windowsra és Linuxra.",
+  "nav_home": "Kezdőlap",
+  "nav_download": "Letöltés",
+  "nav_donate": "Adományozás",
+  "foot_legal": "Jogi nyilatkozat",
+  "foot_privacy": "A weboldal adatvédelme",
+  "foot_terms": "Felhasználási feltételek",
+  "foot_app_privacy": "A program adatvédelme",
+  "foot_note": "A 23andMe, az AncestryDNA, a MyHeritage, a FamilyTreeDNA és a LivingDNA tulajdonosaik védjegyei. Csak a program által olvasott fájlok formátumának azonosítására szerepelnek. Ez a weboldal nem használ sütiket.",
+  "foot_icons": "Ikonok: Lucide (ISC licenc).",
+
+  "hero_kicker": "DNS-elemzés a saját számítógépén",
+  "hero_title": "Az Ön DNS-e, elemezve a saját számítógépén",
+  "hero_title_a": "Az Ön DNS-e, elemezve",
+  "hero_title_b": "a saját számítógépén",
+  "hero_lead": "Az OfflineDNAAnalyzer beolvassa azt a nyers adatfájlt, amelyet egy kereskedelmi DNS-teszt után letölt (23andMe, AncestryDNA, MyHeritage és mások), és a saját számítógépén értelmezi, a nyilvános tudományos adatbázisok segítségével. A fájlja nem kerül fel sehova.",
+  "hero_download": "Letöltés",
+  "hero_donate": "Adományozás",
+  "hero_meta": "{version} verzió · Windows és Linux · Ingyenes és reklámmentes",
+
+  "stats": [
+    ["11", "elemzési rész"],
+    ["26", "nyelv"],
+    ["0", "bájt hagyja el a számítógépét a DNS-éből"],
+    ["0 €", "ingyenes és reklámmentes"]
+  ],
+
+  "shot_eyebrow": "Így néz ki",
+  "shot_title": "Az eredményei egy földgömbön",
+  "shot_alt": "Az OfflineDNAAnalyzer Származás része: földgömb, amelyen az országok a genom hasonlósága szerint vannak színezve.",
+  "shot_caption": "Származás, egy nyilvános 23andMe-mintával (CC0).",
+
+  "notice": "**Az OfflineDNAAnalyzer nem orvostechnikai eszköz, az eredményei nem jelentenek diagnózist.** Kizárólag tájékoztató célt szolgál. A fogyasztói DNS-chipek hibázhatnak, főleg a ritka változatoknál. Minden, ami az egészsége szempontjából számíthat, klinikai vizsgálattal megerősítendő, és orvossal vagy genetikai tanácsadóval meg kell beszélni, mielőtt bármit tenne. **KÉTSÉG ESETÉN FORDULJON KÉPZETT SZAKEMBERHEZ.**",
+
+  "flow_eyebrow": "Hogyan működik",
+  "flow_title": "Az adatbázisok letöltődnek; a DNS-e nem töltődik fel",
+  "flow_nodes": [
+    ["Az Ön DNS-fájlja", "Amelyet a 23andMe, az AncestryDNA vagy a MyHeritage oldaláról töltött le, vagy egy VCF-fájl."],
+    ["Az Ön számítógépe", "Az OfflineDNAAnalyzer itt olvassa be és elemzi, internetkapcsolat nélkül."],
+    ["Nyilvános adatbázisok", "ClinVar, gnomAD, 1000 Genomes és mások, eredeti forrásukból."]
+  ],
+  "flow_links": ["itt nyílik meg", "csak letöltés"],
+  "flow_caption": "A program csak azért csatlakozik az internethez, hogy letöltse az Ön által választott adatbázisokat, és ha kéri, megnézze, van-e újabb verziójuk. A fájlja és az eredményei nem hagyják el a számítógépét.",
+
+  "what_eyebrow": "Mit elemez",
+  "what_title": "Tizenegy rész, az egészségtől a történelemig",
+  "sections": [
+    ["health", "Egészség", "Betegségekhez kapcsolódó változatok, aszerint rendezve, hogy mennyire megbízható az egyes eredmény, valamint olyan klasszikus markerek, mint az APOE, a Leiden-faktor vagy az ABO vércsoport. A jelentés kinyomtatható vagy PDF-be menthető."],
+    ["drugs", "Gyógyszerek", "Hogyan változtathatják meg a változatai a gyógyszerekre adott választ, a CPIC és a DPWG farmakogenetikai klinikai irányelvei szerint."],
+    ["polygenic", "Poligénes kockázat", "Hogyan adódnak össze a változatai 32 gyakori betegség és tulajdonság esetében, összevetve az 1000 Genomes 2504 emberével."],
+    ["traits", "Tulajdonságok", "Haj- és bőrszín, valamint kevés géntől függő tulajdonságok, például a koffein, az alkohol vagy a keserű íz, mindegyik a bizonyítékai erősségével."],
+    ["ancestry", "Származás", "Genomja egyes részei a világ mely mai népeihez hasonlítanak, egy földgömbön."],
+    ["ancient", "Ókori populációk", "A nyugati vadászó-gyűjtögetőktől, az anatóliai földművesektől és a sztyeppei pásztoroktól származó része, és azok az ókori emberek, akik a leginkább hasonlítanak Önhöz. A hasonlóság nem jelent leszármazást."],
+    ["history", "Tulajdonságai a történelemben", "Alaposan kutatott változatoknál, például a laktázénál: mikor és melyik néppel érkezett az egyes allél a világ egyes régióiba."],
+    ["archaic", "Neandervölgyi és denisovai", "DNS-ének körülbelül mekkora része származik neandervölgyiektől és denisovaiaktól, és milyen archaikus szakaszokat hordoz."],
+    ["haplogroups", "Haplocsoportok", "Anyai és apai leszármazási vonala, ha a fájl tartalmazza ezeket a markereket, és hogy hol alakultak ki a fő ágaik."],
+    ["family", "Család és társ", "A rokonság az Ön fájlja és más olyan személyek fájlja között, akik ehhez engedélyt adtak Önnek."],
+    ["extras", "Extrák", "Vérrokonság, nemi kromoszómák, mit ad hozzá az imputálás, és mi változott az Ön számára a ClinVar egy új verziójában."]
+  ],
+  "what_imputation": "Szinte minden rész imputálással is elemezhető, amely az 1000 Genomes referenciagenomjai alapján kikövetkezteti azokat a pozíciókat, amelyeket a chipje nem olvas le. Ez opcionális és lassabb, és minden kikövetkeztetett adatot a program ekként jelöl.",
+
+  "file_eyebrow": "Formátumok",
+  "file_title": "A fájlja, úgy, ahogy letöltötte",
+  "file_text": "Megnyitja a vezető cégek nyers adatfájljait, a VCF-fájlokat és a négy- vagy ötoszlopos egyszerű táblázatokat: tömörítetlenül, .gz formátumban vagy egy .zip fájlban. Felismeri a fájl referenciagenomját.",
+
+  "privacy_eyebrow": "Adatvédelem",
+  "privacy_title": "Az adatai a saját számítógépén",
+  "privacy_points": [
+    "A DNS-fájlját a program az Ön számítógépén olvassa be, és nem küldi el sehova.",
+    "A program ablakának nincs hálózati hozzáférése: csak az Ön által választott adatbázisok töltődnek le.",
+    "Nincsenek felhasználói fiókok, reklámok, analitika és telemetria.",
+    "Ha szeretné, az elemzést egyik munkamenetről a másikra is megőrizheti, egy csak Ön által ismert jelszóval titkosítva."
+  ],
+
+  "bases_eyebrow": "Adatbázisok",
+  "bases_title": "Nyilvános tudomány, a forrásából",
+  "bases_text": "A program egyetlen adatbázist sem tartalmaz. Mindegyik csak akkor töltődik le eredeti forrásából, ha Ön az adott elemzést kéri, és a program az Ön számítógépén dolgozza fel. A szinte minden részhez szükségesek mérete néhány megabájttól néhány száz megabájtig terjed; a legnagyobb opcionálisak egyenként 50–85 GB letöltést jelentenek. Egyesek csak nem kereskedelmi célú felhasználást engedélyeznek, és erre a program a letöltésük előtt figyelmeztet.",
+
+  "free_title": "Ingyenes és reklámmentes",
+  "free_text": "A program ingyenes, és nem tartalmaz reklámot. Ez azoknak a kutatócsoportoknak és intézményeknek köszönhető, amelyek közzéteszik az adataikat. Ha hasznosnak találja, [adományozhat]({donate}), hogy segítsen a fenntartásában.",
+
+  "download_eyebrow": "{version} verzió",
+  "download_title": "Letöltés",
+  "download_intro": "Válassza ki a rendszerének megfelelő telepítőt.",
+  "download_button": "Letöltés",
+  "download_terms": "A program telepítésével és használatával elfogadja a [Felhasználási feltételeit]({terms}). Azt, hogy hogyan kezeli az adatait, az [Adatvédelmi szabályzata]({privacy}) írja le.",
+  "dl_windows": "Windows",
+  "dl_deb": "Linux: Debian, Ubuntu, Mint (.deb)",
+  "dl_appimage": "Linux: bármely disztribúció (AppImage)",
+  "download_req_title": "Követelmények",
+  "download_req": [
+    "**Windows:** 64 bites. Windows 11-en tesztelve.",
+    "**Linux:** 64 bites (x86-64). Linux Minten tesztelve.",
+    "A Windows-telepítő nincs aláírva, ezért a Windows figyelmeztethet, hogy ismeretlen kiadótól származik. A telepítéshez: „További információ”, majd „Futtatás mindenképp”.",
+    "Tárhely: maga a program kevés helyet foglal; az adatbázisok néhány megabájttól több tíz gigabájtig, attól függően, hogy mit szeretne elemezni."
+  ],
+  "download_check_title": "A letöltés ellenőrzése",
+  "download_check": "Minden fájl mellett ott van az SHA-256 ujjlenyomata. Számítsa ki a letöltött fájlét (Windowson PowerShell-lel, Linuxon sha256sum-mal), és hasonlítsa össze. Ha nem egyezik, ne telepítse.",
+
+  "donate_eyebrow": "Támogassa a projektet",
+  "donate_title": "Adományozás",
+  "donate_text": [
+    "Az OfflineDNAAnalyzer ingyenes, és nem tartalmaz reklámot. Ha hasznosnak találta, és szeretne segíteni a fenntartásában, PayPalon keresztül adományozhat.",
+    "Az adomány önkéntes, és nem a program ára: nem jogosít további funkciókra, támogatásra, frissítésekre vagy garanciákra.",
+    "A fizetést a PayPal kezeli. Az adományból az Ön neve, e-mail-címe, az összeg és a dátum érkezik meg, ahogyan azt a [weboldal adatvédelmi szabályzata]({privacy}) ismerteti."
+  ],
+  "donate_paypal": "Adományozás PayPallal",
+  "donate_note": "Az adományokra a [Felhasználási feltételek]({terms}) 10. pontja vonatkozik."
+}

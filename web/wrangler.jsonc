@@ -1,0 +1,17 @@
+// The website on Cloudflare (Workers with static assets only: no code runs, no logs kept here).
+// Build first with `python -I -X utf8 web/build.py`, then deploy from web/ with `npx wrangler deploy`.
+{
+  "name": "offlinednaanalyzer",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "offlinednaanalyzer.com", "custom_domain": true },
+    { "pattern": "www.offlinednaanalyzer.com", "custom_domain": true }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "meta_description": "Analisis berkas mentah tes DNA Anda (23andMe, AncestryDNA, MyHeritage…) di komputer Anda sendiri, tanpa mengunggahnya ke mana pun. Gratis, untuk Windows dan Linux.",
+  "nav_home": "Beranda",
+  "nav_download": "Unduh",
+  "nav_donate": "Donasi",
+  "foot_legal": "Pemberitahuan hukum",
+  "foot_privacy": "Privasi situs web",
+  "foot_terms": "Syarat dan ketentuan penggunaan",
+  "foot_app_privacy": "Privasi program",
+  "foot_note": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, dan LivingDNA adalah merek dagang milik pemiliknya. Nama-nama itu disebut hanya untuk mengidentifikasi format berkas yang dibaca program. Situs web ini tidak menggunakan kuki.",
+  "foot_icons": "Ikon: Lucide (lisensi ISC).",
+
+  "hero_kicker": "Analisis DNA di komputer Anda",
+  "hero_title": "DNA Anda, dianalisis di komputer Anda",
+  "hero_title_a": "DNA Anda, dianalisis",
+  "hero_title_b": "di komputer Anda",
+  "hero_lead": "OfflineDNAAnalyzer membaca berkas data mentah yang Anda unduh dari tes DNA komersial (23andMe, AncestryDNA, MyHeritage, dan lainnya) dan menafsirkannya di komputer Anda sendiri, dengan basis data ilmiah publik. Berkas Anda tidak diunggah ke mana pun.",
+  "hero_download": "Unduh",
+  "hero_donate": "Donasi",
+  "hero_meta": "Versi {version} · Windows dan Linux · Gratis dan tanpa iklan",
+
+  "stats": [
+    ["11", "bagian analisis"],
+    ["26", "bahasa"],
+    ["0", "byte DNA Anda yang keluar dari komputer Anda"],
+    ["€0", "gratis dan tanpa iklan"]
+  ],
+
+  "shot_eyebrow": "Tampilannya",
+  "shot_title": "Hasil Anda, di sebuah bola dunia",
+  "shot_alt": "Bagian Asal-usul leluhur di OfflineDNAAnalyzer: bola dunia dengan negara-negara yang diwarnai menurut kemiripan genom.",
+  "shot_caption": "Asal-usul leluhur, dengan sampel publik dari 23andMe (CC0).",
+
+  "notice": "**OfflineDNAAnalyzer bukan alat medis dan hasilnya bukan diagnosis.** Tujuannya hanya untuk memberi informasi. Chip DNA konsumen bisa membuat kesalahan, terutama pada varian langka. Apa pun yang mungkin penting bagi kesehatan Anda harus dikonfirmasi dengan tes klinis dan dibicarakan dengan dokter atau konselor genetik sebelum Anda bertindak. **JIKA RAGU, KONSULTASIKAN DENGAN TENAGA PROFESIONAL YANG KOMPETEN.**",
+
+  "flow_eyebrow": "Cara kerjanya",
+  "flow_title": "Basis data diunduh; DNA Anda tidak diunggah",
+  "flow_nodes": [
+    ["Berkas DNA Anda", "Berkas yang Anda unduh dari 23andMe, AncestryDNA, MyHeritage, atau berkas VCF."],
+    ["Komputer Anda", "OfflineDNAAnalyzer membaca dan menganalisisnya di sini, tanpa sambungan internet."],
+    ["Basis data publik", "ClinVar, gnomAD, 1000 Genomes, dan lainnya, dari sumber aslinya."]
+  ],
+  "flow_links": ["dibuka di sini", "hanya diunduh"],
+  "flow_caption": "Program hanya tersambung ke internet untuk mengunduh basis data yang Anda pilih dan untuk memeriksa apakah ada versi baru ketika Anda memintanya. Berkas dan hasil Anda tidak keluar dari komputer Anda.",
+
+  "what_eyebrow": "Apa yang dianalisis",
+  "what_title": "Sebelas bagian, dari kesehatan hingga sejarah",
+  "sections": [
+    ["health", "Kesehatan", "Varian yang terkait dengan penyakit, diurutkan menurut seberapa andal setiap hasil, serta penanda klasik seperti APOE, Faktor V Leiden, atau golongan darah ABO. Laporannya dapat dicetak atau disimpan sebagai PDF."],
+    ["drugs", "Obat-obatan", "Bagaimana varian Anda dapat mengubah respons terhadap obat, menurut pedoman klinis farmakogenetik dari CPIC dan DPWG."],
+    ["polygenic", "Risiko poligenik", "Bagaimana varian Anda terakumulasi untuk 32 penyakit dan sifat umum, dibandingkan dengan 2504 orang dalam 1000 Genomes."],
+    ["traits", "Sifat", "Warna rambut dan kulit, serta sifat yang bergantung pada sedikit gen, seperti kafein, alkohol, atau rasa pahit, masing-masing dengan kekuatan buktinya."],
+    ["ancestry", "Asal-usul leluhur", "Bangsa-bangsa masa kini di dunia yang mirip dengan setiap bagian genom Anda, pada sebuah bola dunia."],
+    ["ancient", "Populasi kuno", "Bagian Anda dari pemburu-pengumpul Barat, petani Anatolia, dan penggembala stepa, serta orang-orang kuno yang paling mirip dengan Anda. Mirip tidak berarti keturunan."],
+    ["history", "Sifat Anda dalam sejarah", "Pada varian yang banyak diteliti, seperti varian laktase, kapan dan bersama bangsa mana setiap alel tiba di setiap wilayah dunia."],
+    ["archaic", "Neanderthal dan Denisovan", "Kira-kira berapa bagian DNA Anda yang berasal dari Neanderthal dan Denisovan, dan bentangan arkaik mana yang Anda bawa."],
+    ["haplogroups", "Haplogrup", "Garis keturunan ibu dan ayah Anda, jika berkas memuat penanda tersebut, dan tempat munculnya setiap cabang utama."],
+    ["family", "Keluarga dan pasangan", "Kekerabatan antara berkas Anda dan berkas orang lain yang telah memberi Anda izin."],
+    ["extras", "Tambahan", "Perkawinan sedarah, kromosom seks, apa yang ditambahkan imputasi, dan apa yang berubah bagi Anda dalam versi baru ClinVar."]
+  ],
+  "what_imputation": "Hampir semua bagian juga dapat dianalisis dengan imputasi, yang menyimpulkan posisi yang tidak dibaca chip Anda berdasarkan genom rujukan 1000 Genomes. Imputasi bersifat opsional dan lebih lambat, dan semua yang disimpulkan ditandai demikian.",
+
+  "file_eyebrow": "Format",
+  "file_title": "Berkas Anda, persis seperti yang Anda unduh",
+  "file_text": "Membuka berkas data mentah dari perusahaan-perusahaan utama, berkas VCF, dan tabel sederhana dengan empat atau lima kolom: tanpa kompresi, dalam .gz, atau di dalam .zip. Mengenali genom rujukan berkas tersebut.",
+
+  "privacy_eyebrow": "Privasi",
+  "privacy_title": "Data Anda, di komputer Anda",
+  "privacy_points": [
+    "Berkas DNA Anda dibaca di komputer Anda dan tidak dikirim ke mana pun.",
+    "Jendela program tidak memiliki akses ke jaringan: yang diunduh hanya basis data yang Anda pilih.",
+    "Tanpa akun pengguna, iklan, analitik, maupun telemetri.",
+    "Jika Anda mau, simpan analisis dari satu sesi ke sesi berikutnya, terenkripsi dengan kata sandi yang hanya Anda ketahui."
+  ],
+
+  "bases_eyebrow": "Basis data",
+  "bases_title": "Ilmu pengetahuan publik, dari sumbernya",
+  "bases_text": "Program tidak menyertakan basis data apa pun. Setiap basis data diunduh dari sumber aslinya hanya ketika Anda menginginkan analisis tersebut, dan program memprosesnya di komputer Anda. Basis data yang diperlukan hampir semua bagian berukuran antara beberapa megabyte hingga beberapa ratus megabyte; basis data opsional yang terbesar, masing-masing 50 hingga 85 GB untuk diunduh. Sebagian hanya mengizinkan penggunaan nonkomersial, dan program memberi tahu hal itu sebelum mengunduhnya.",
+
+  "free_title": "Gratis dan tanpa iklan",
+  "free_text": "Program ini gratis dan tidak memuat iklan. Program ini ada berkat kelompok peneliti dan lembaga yang menerbitkan datanya. Jika program ini bermanfaat bagi Anda, Anda dapat [memberikan donasi]({donate}) untuk membantu memeliharanya.",
+
+  "download_eyebrow": "Versi {version}",
+  "download_title": "Unduh",
+  "download_intro": "Pilih penginstal untuk sistem Anda.",
+  "download_button": "Unduh",
+  "download_terms": "Dengan menginstal dan menggunakan program, Anda menyetujui [Syarat dan ketentuan penggunaan]({terms}) program. Cara program menangani data Anda dijelaskan dalam [Kebijakan privasi]({privacy}) program.",
+  "dl_windows": "Windows",
+  "dl_deb": "Linux: Debian, Ubuntu, Mint (.deb)",
+  "dl_appimage": "Linux: distribusi apa pun (AppImage)",
+  "download_req_title": "Persyaratan",
+  "download_req": [
+    "**Windows:** 64-bit. Telah diuji di Windows 11.",
+    "**Linux:** 64-bit (x86-64). Telah diuji di Linux Mint.",
+    "Penginstal Windows tidak ditandatangani, sehingga Windows dapat memperingatkan bahwa penginstal berasal dari penerbit yang tidak dikenal. Untuk menginstalnya: “Info selengkapnya” lalu “Tetap jalankan”.",
+    "Ruang penyimpanan: program hanya memakan sedikit ruang; basis data, dari beberapa megabyte hingga puluhan gigabyte, tergantung apa yang ingin Anda analisis."
+  ],
+  "download_check_title": "Periksa unduhan",
+  "download_check": "Setiap berkas disertai sidik jari SHA-256-nya. Hitung sidik jari berkas yang diunduh (di Windows, dengan PowerShell; di Linux, dengan sha256sum) dan bandingkan. Jika tidak cocok, jangan instal.",
+
+  "donate_eyebrow": "Dukung proyek ini",
+  "donate_title": "Donasi",
+  "donate_text": [
+    "OfflineDNAAnalyzer gratis dan tidak memuat iklan. Jika program ini bermanfaat bagi Anda dan Anda ingin membantu memeliharanya, Anda dapat memberikan donasi melalui PayPal.",
+    "Donasi bersifat sukarela dan bukan merupakan harga program: donasi tidak memberikan hak atas fitur, dukungan, pembaruan, maupun jaminan tambahan.",
+    "PayPal mengelola pembayaran. Dari donasi, yang diterima adalah nama Anda, alamat surel Anda, jumlah, dan tanggalnya, sebagaimana dijelaskan dalam [kebijakan privasi situs web]({privacy})."
+  ],
+  "donate_paypal": "Donasi dengan PayPal",
+  "donate_note": "Donasi diatur oleh klausul 10 [Syarat dan ketentuan penggunaan]({terms})."
+}

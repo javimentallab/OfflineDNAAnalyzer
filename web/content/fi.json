@@ -1,0 +1,110 @@
+{
+  "meta_description": "Analysoi DNA-testisi raakadatatiedosto (23andMe, AncestryDNA, MyHeritage…) omalla tietokoneellasi lähettämättä sitä minnekään. Maksuton, Windowsille ja Linuxille.",
+  "nav_home": "Etusivu",
+  "nav_download": "Lataa",
+  "nav_donate": "Lahjoita",
+  "foot_legal": "Oikeudelliset tiedot",
+  "foot_privacy": "Sivuston tietosuoja",
+  "foot_terms": "Käyttöehdot",
+  "foot_app_privacy": "Ohjelman tietosuoja",
+  "foot_note": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA ja LivingDNA ovat omistajiensa tavaramerkkejä. Ne mainitaan vain tunnistamaan ohjelman lukemien tiedostojen muoto. Tämä sivusto ei käytä evästeitä.",
+  "foot_icons": "Kuvakkeet: Lucide (ISC-lisenssi).",
+
+  "hero_kicker": "DNA-analyysi tietokoneellasi",
+  "hero_title": "DNA:si analysoituna omalla tietokoneellasi",
+  "hero_title_a": "DNA:si analysoituna",
+  "hero_title_b": "omalla tietokoneellasi",
+  "hero_lead": "OfflineDNAAnalyzer lukee raakadatatiedoston, jonka lataat kaupallisesta DNA-testistä (23andMe, AncestryDNA, MyHeritage ja muut), ja tulkitsee sen omalla tietokoneellasi julkisten tieteellisten tietokantojen avulla. Tiedostoasi ei lähetetä minnekään.",
+  "hero_download": "Lataa",
+  "hero_donate": "Lahjoita",
+  "hero_meta": "Versio {version} · Windows ja Linux · Maksuton ja ilman mainoksia",
+
+  "stats": [
+    ["11", "analyysiosiota"],
+    ["26", "kieltä"],
+    ["0", "tavua DNA:stasi lähtee tietokoneeltasi"],
+    ["0 €", "maksuton ja ilman mainoksia"]
+  ],
+
+  "shot_eyebrow": "Tältä se näyttää",
+  "shot_title": "Tuloksesi maapallolla",
+  "shot_alt": "OfflineDNAAnalyzerin Syntyperä-osio: maapallo, jonka maat on väritetty sen mukaan, kuinka paljon genomi muistuttaa niitä.",
+  "shot_caption": "Syntyperä julkisella 23andMe-näytteellä (CC0).",
+
+  "notice": "**OfflineDNAAnalyzer ei ole lääkinnällinen laite, eivätkä sen tulokset ole diagnoosi.** Sen tarkoitus on ainoastaan informatiivinen. Kuluttajille tarkoitetut DNA-sirut tekevät virheitä, etenkin harvinaisten varianttien kohdalla. Kaikki, millä voi olla merkitystä terveydellesi, on varmistettava kliinisellä testillä ja käytävä läpi lääkärin tai perinnöllisyysneuvojan kanssa ennen kuin toimit sen perusteella. **JOS OLET EPÄVARMA, KYSY NEUVOA PÄTEVÄLTÄ AMMATTILAISELTA.**",
+
+  "flow_eyebrow": "Miten se toimii",
+  "flow_title": "Tietokannat tulevat koneellesi; DNA:si ei lähde siltä",
+  "flow_nodes": [
+    ["DNA-tiedostosi", "Se, jonka latasit 23andMe:ltä, AncestryDNA:lta tai MyHeritagelta, tai VCF-tiedosto."],
+    ["Tietokoneesi", "OfflineDNAAnalyzer lukee ja analysoi sen täällä ilman verkkoyhteyttä."],
+    ["Julkiset tietokannat", "ClinVar, gnomAD, 1000 Genomes ja muut, suoraan alkuperäisestä lähteestään."]
+  ],
+  "flow_links": ["avataan täällä", "vain lataus"],
+  "flow_caption": "Ohjelma ottaa yhteyden internetiin vain ladatakseen valitsemasi tietokannat ja tarkistaakseen uudet versiot, kun pyydät sitä. Tiedostosi ja tuloksesi eivät lähde tietokoneeltasi.",
+
+  "what_eyebrow": "Mitä se analysoi",
+  "what_title": "Yksitoista osiota terveydestä historiaan",
+  "sections": [
+    ["health", "Terveys", "Sairauksiin liittyvät variantit järjestettynä sen mukaan, kuinka luotettava kukin tulos on, sekä klassiset markkerit, kuten APOE, Leidenin tekijä V tai ABO-veriryhmä. Raportin voi tulostaa tai tallentaa PDF-tiedostona."],
+    ["drugs", "Lääkkeet", "Miten varianttisi voivat muuttaa elimistösi vastetta lääkkeisiin CPIC:n ja DPWG:n kliinisten farmakogeneettisten ohjeiden mukaan."],
+    ["polygenic", "Polygeeninen riski", "Miten varianttisi summautuvat 32 yleisessä sairaudessa ja ominaisuudessa verrattuna 1000 Genomes -hankkeen 2504 ihmiseen."],
+    ["traits", "Ominaisuudet", "Hiusten ja ihon väri sekä harvoista geeneistä riippuvat ominaisuudet, kuten kofeiini, alkoholi tai karvas maku, kukin näytön vahvuuksineen."],
+    ["ancestry", "Syntyperä", "Mitä nykyisiä maailman kansoja kukin genomisi osa muistuttaa, maapallolla esitettynä."],
+    ["ancient", "Muinaiset väestöt", "Osuutesi läntisistä metsästäjä-keräilijöistä, Anatolian maanviljelijöistä ja aroalueen paimentolaisista sekä muinaiset ihmiset, jotka muistuttavat sinua eniten. Samankaltaisuus ei ole polveutumista."],
+    ["history", "Ominaisuutesi historiassa", "Paljon tutkituista varianteista, kuten laktaasin variantista, milloin ja minkä kansan mukana kukin alleeli saapui kullekin maailman alueelle."],
+    ["archaic", "Neandertalinihminen ja denisovanihminen", "Kuinka suuri osa DNA:stasi on suunnilleen peräisin neandertalinihmisiltä ja denisovanihmisiltä ja mitä arkaaisia jaksoja kannat."],
+    ["haplogroups", "Haploryhmät", "Äidin- ja isänlinjasi, jos tiedostossa on niiden markkerit, ja missä kukin päähaara syntyi."],
+    ["family", "Perhe ja kumppani", "Tiedostosi ja sellaisten muiden ihmisten tiedostojen välinen sukulaisuus, jotka ovat antaneet sinulle luvan."],
+    ["extras", "Lisäosat", "Sukulaisavioliitto, sukupuolikromosomit, mitä imputaatio lisää ja mikä on muuttunut kohdallasi ClinVarin uudessa versiossa."]
+  ],
+  "what_imputation": "Lähes kaikki osiot voidaan analysoida myös imputaatiolla, joka päättelee kohdat, joita sirusi ei lue, 1000 Genomes -hankkeen vertailugenomien perusteella. Se on valinnainen ja hitaampi, ja kaikki päätelty merkitään sellaiseksi.",
+
+  "file_eyebrow": "Tiedostomuodot",
+  "file_title": "Tiedostosi sellaisena kuin latasit sen",
+  "file_text": "Ohjelma avaa suurimpien yritysten raakadatatiedostot, VCF-tiedostot ja yksinkertaiset neljän tai viiden sarakkeen taulukot: pakkaamattomina, .gz-muodossa tai .zip-tiedoston sisällä. Se tunnistaa tiedoston vertailugenomin.",
+
+  "privacy_eyebrow": "Tietosuoja",
+  "privacy_title": "Tietosi pysyvät tietokoneellasi",
+  "privacy_points": [
+    "DNA-tiedostosi luetaan tietokoneellasi, eikä sitä lähetetä minnekään.",
+    "Ohjelman ikkunalla ei ole pääsyä verkkoon: vain valitsemasi tietokannat ladataan.",
+    "Ei käyttäjätilejä, mainontaa, analytiikkaa eikä telemetriaa.",
+    "Halutessasi voit säilyttää analyysin istunnosta toiseen salattuna salasanalla, jonka vain sinä tiedät."
+  ],
+
+  "bases_eyebrow": "Tietokannat",
+  "bases_title": "Julkista tiedettä suoraan lähteestä",
+  "bases_text": "Ohjelman mukana ei tule yhtään tietokantaa. Kukin ladataan alkuperäisestä lähteestään vasta, kun haluat kyseisen analyysin, ja ohjelma käsittelee sen tietokoneellasi. Lähes kaikkien osioiden tarvitsemat tietokannat vievät muutamasta megatavusta muutamaan sataan megatavuun; suurimmissa valinnaisissa on kussakin 50–85 Gt ladattavaa. Jotkin sallivat vain ei-kaupallisen käytön, ja ohjelma kertoo siitä ennen niiden lataamista.",
+
+  "free_title": "Maksuton ja ilman mainoksia",
+  "free_text": "Ohjelma on maksuton, eikä siinä ole mainoksia. Se on mahdollista niiden tutkimusryhmien ja laitosten ansiosta, jotka julkaisevat aineistonsa. Jos ohjelmasta on sinulle hyötyä, voit [tehdä lahjoituksen]({donate}) sen ylläpidon tukemiseksi.",
+
+  "download_eyebrow": "Versio {version}",
+  "download_title": "Lataa",
+  "download_intro": "Valitse järjestelmäsi asennusohjelma.",
+  "download_button": "Lataa",
+  "download_terms": "Asentamalla ja käyttämällä ohjelmaa hyväksyt sen [käyttöehdot]({terms}). Miten se käsittelee tietojasi, kerrotaan sen [tietosuojakäytännössä]({privacy}).",
+  "dl_windows": "Windows",
+  "dl_deb": "Linux: Debian, Ubuntu, Mint (.deb)",
+  "dl_appimage": "Linux: mikä tahansa jakelu (AppImage)",
+  "download_req_title": "Vaatimukset",
+  "download_req": [
+    "**Windows:** 64-bittinen. Testattu Windows 11:llä.",
+    "**Linux:** 64-bittinen (x86-64). Testattu Linux Mintillä.",
+    "Windows-asennusohjelmaa ei ole allekirjoitettu, joten Windows voi varoittaa, että se on tuntemattomalta julkaisijalta. Asenna se valitsemalla ”Lisätietoja” ja ”Suorita silti”.",
+    "Tila: ohjelma vie vähän tilaa; tietokannat muutamasta megatavusta kymmeniin gigatavuihin sen mukaan, mitä haluat analysoida."
+  ],
+  "download_check_title": "Tarkista lataus",
+  "download_check": "Jokaisen tiedoston vieressä on sen SHA-256-tiiviste. Laske ladatun tiedoston tiiviste (Windowsissa PowerShellillä, Linuxissa sha256sum-komennolla) ja vertaa niitä. Jos ne eivät täsmää, älä asenna tiedostoa.",
+
+  "donate_eyebrow": "Tue projektia",
+  "donate_title": "Lahjoita",
+  "donate_text": [
+    "OfflineDNAAnalyzer on maksuton, eikä siinä ole mainoksia. Jos siitä on ollut sinulle hyötyä ja haluat auttaa sen ylläpidossa, voit tehdä lahjoituksen PayPalin kautta.",
+    "Lahjoitus on vapaaehtoinen eikä se ole ohjelman hinta: se ei oikeuta lisätoimintoihin, tukeen, päivityksiin eikä lisätakuisiin.",
+    "PayPal hoitaa maksun. Lahjoituksen mukana välitetään nimesi, sähköpostiosoitteesi, summa ja päivämäärä, kuten [sivuston tietosuojakäytännössä]({privacy}) kerrotaan."
+  ],
+  "donate_paypal": "Lahjoita PayPalilla",
+  "donate_note": "Lahjoituksiin sovelletaan [käyttöehtojen]({terms}) 10 kohtaa."
+}

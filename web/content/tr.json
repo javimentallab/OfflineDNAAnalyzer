@@ -1,0 +1,110 @@
+{
+  "meta_description": "Ticari DNA testinizin (23andMe, AncestryDNA, MyHeritage…) ham veri dosyasını hiçbir yere yüklemeden kendi bilgisayarınızda analiz edin. Ücretsiz, Windows ve Linux için.",
+  "nav_home": "Ana sayfa",
+  "nav_download": "İndir",
+  "nav_donate": "Bağış yap",
+  "foot_legal": "Yasal uyarı",
+  "foot_privacy": "Web sitesinin gizliliği",
+  "foot_terms": "Kullanım koşulları",
+  "foot_app_privacy": "Programın gizliliği",
+  "foot_note": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA ve LivingDNA, sahiplerinin ticari markalarıdır. Yalnızca programın okuduğu dosyaların biçimini belirtmek için anılırlar. Bu web sitesi çerez kullanmaz.",
+  "foot_icons": "Simgeler: Lucide (ISC lisansı).",
+
+  "hero_kicker": "Bilgisayarınızda DNA analizi",
+  "hero_title": "DNA'nızın analizi, kendi bilgisayarınızda",
+  "hero_title_a": "DNA'nızın analizi,",
+  "hero_title_b": "kendi bilgisayarınızda",
+  "hero_lead": "OfflineDNAAnalyzer, ticari bir DNA testinden (23andMe, AncestryDNA, MyHeritage ve diğerleri) indirdiğiniz ham veri dosyasını okur ve onu kamuya açık bilimsel veri tabanlarıyla kendi bilgisayarınızda yorumlar. Dosyanız hiçbir yere yüklenmez.",
+  "hero_download": "İndir",
+  "hero_donate": "Bağış yap",
+  "hero_meta": "Sürüm {version} · Windows ve Linux · Ücretsiz ve reklamsız",
+
+  "stats": [
+    ["11", "analiz bölümü"],
+    ["26", "dil"],
+    ["0", "DNA'nızdan bilgisayarınızın dışına çıkan bayt"],
+    ["0 €", "ücretsiz ve reklamsız"]
+  ],
+
+  "shot_eyebrow": "Böyle görünür",
+  "shot_title": "Sonuçlarınız, bir küre üzerinde",
+  "shot_alt": "OfflineDNAAnalyzer'ın Köken bölümü: ülkelerin genom benzerliğine göre renklendirildiği bir dünya küresi.",
+  "shot_caption": "Köken, kamuya açık bir 23andMe örneğiyle (CC0).",
+
+  "notice": "**OfflineDNAAnalyzer bir tıbbi cihaz değildir ve sonuçları bir tanı değildir.** Amacı yalnızca bilgilendirmedir. Tüketici DNA çipleri, özellikle nadir varyantlarda hata yapar. Sağlığınız açısından önem taşıyabilecek her şey, harekete geçmeden önce klinik bir testle doğrulanmalı ve bir hekimle ya da genetik danışmanla konuşulmalıdır. **ŞÜPHE DURUMUNDA NİTELİKLİ BİR UZMANA DANIŞIN.**",
+
+  "flow_eyebrow": "Nasıl çalışır",
+  "flow_title": "Veri tabanları iner; DNA'nız yüklenmez",
+  "flow_nodes": [
+    ["DNA dosyanız", "23andMe, AncestryDNA, MyHeritage'dan indirdiğiniz dosya ya da bir VCF."],
+    ["Bilgisayarınız", "OfflineDNAAnalyzer onu burada, çevrimdışı okur ve analiz eder."],
+    ["Kamuya açık veri tabanları", "ClinVar, gnomAD, 1000 Genomes ve diğerleri, özgün kaynaklarından."]
+  ],
+  "flow_links": ["burada açılır", "yalnızca indirme"],
+  "flow_caption": "Program internete yalnızca seçtiğiniz veri tabanlarını indirmek ve siz istediğinizde yeni sürümlerin olup olmadığını denetlemek için bağlanır. Dosyanız ve sonuçlarınız bilgisayarınızdan çıkmaz.",
+
+  "what_eyebrow": "Neleri analiz eder",
+  "what_title": "Sağlıktan tarihe, on bir bölüm",
+  "sections": [
+    ["health", "Sağlık", "Hastalıklarla ilişkili varyantlar, her sonucun ne kadar güvenilir olduğuna göre sıralanmış; ayrıca APOE, faktör V Leiden veya ABO kan grubu gibi klasik işaretçiler. Rapor yazdırılabilir veya PDF olarak kaydedilebilir."],
+    ["drugs", "İlaçlar", "Varyantlarınızın ilaçlara verdiğiniz yanıtı nasıl değiştirebileceği; CPIC ve DPWG'nin klinik farmakogenetik kılavuzlarına göre."],
+    ["polygenic", "Poligenik risk", "Varyantlarınızın 32 yaygın hastalık ve özellikte nasıl bir araya geldiği; 1000 Genomes'taki 2504 kişiyle karşılaştırmalı olarak."],
+    ["traits", "Özellikler", "Saç ve ten rengi ile kafein, alkol veya acı tat gibi az sayıda gene bağlı özellikler; her biri kanıtlarının sağlamlığıyla birlikte."],
+    ["ancestry", "Köken", "Genomunuzun her bir kısmının dünyanın hangi günümüz halklarına benzediği, bir küre üzerinde."],
+    ["ancient", "Antik topluluklar", "Batılı avcı-toplayıcılardan, Anadolu çiftçilerinden ve bozkır çobanlarından gelen payınız ve size en çok benzeyen antik kişiler. Benzemek, soyundan gelmek değildir."],
+    ["history", "Özelliklerinizin tarihi", "Laktaz varyantı gibi çok incelenmiş varyantlarda, her alelin dünyanın her bölgesine ne zaman ve hangi halkla ulaştığı."],
+    ["archaic", "Neandertal ve Denisova", "DNA'nızın yaklaşık ne kadarının Neandertallerden ve Denisovalılardan geldiği ve hangi arkaik bölgeleri taşıdığınız."],
+    ["haplogroups", "Haplogruplar", "Dosya bu işaretçileri içeriyorsa anne ve baba soy hatlarınız ve her ana dalın nerede ortaya çıktığı."],
+    ["family", "Aile ve eş", "Dosyanız ile size izin vermiş diğer kişilerin dosyaları arasındaki akrabalık."],
+    ["extras", "Ekstralar", "Akraba evliliği, cinsiyet kromozomları, imputasyonun neler kattığı ve ClinVar'ın yeni bir sürümünde sizin için nelerin değiştiği."]
+  ],
+  "what_imputation": "Bölümlerin neredeyse tamamı, çipinizin okumadığı konumları 1000 Genomes referans genomlarından çıkaran imputasyonla da analiz edilebilir. İsteğe bağlıdır ve daha yavaştır; çıkarılan her şey bu nitelikle işaretlenir.",
+
+  "file_eyebrow": "Biçimler",
+  "file_title": "Dosyanız, indirdiğiniz haliyle",
+  "file_text": "Başlıca şirketlerin ham veri dosyalarını, VCF dosyalarını ve dört ya da beş sütunlu basit tabloları açar: sıkıştırılmamış, .gz biçiminde veya bir .zip içinde. Dosyanın referans genomunu tanır.",
+
+  "privacy_eyebrow": "Gizlilik",
+  "privacy_title": "Verileriniz, bilgisayarınızda",
+  "privacy_points": [
+    "DNA dosyanız bilgisayarınızda okunur ve hiçbir yere gönderilmez.",
+    "Program penceresinin ağa erişimi yoktur: yalnızca seçtiğiniz veri tabanları indirilir.",
+    "Kullanıcı hesabı, reklam, analitik veya telemetri yoktur.",
+    "İsterseniz analizi bir oturumdan diğerine, yalnızca sizin bildiğiniz bir parolayla şifrelenmiş olarak saklayabilirsiniz."
+  ],
+
+  "bases_eyebrow": "Veri tabanları",
+  "bases_title": "Kamuya açık bilim, kaynağından",
+  "bases_text": "Program hiçbir veri tabanıyla birlikte gelmez. Her biri yalnızca o analizi istediğinizde özgün kaynağından indirilir ve program onu bilgisayarınızda işler. Bölümlerin neredeyse tamamının ihtiyaç duyduğu veri tabanları birkaç megabayttan birkaç yüz megabayta kadar yer kaplar; isteğe bağlı en büyükleri ise her biri 50 ila 85 GB indirme gerektirir. Bazıları yalnızca ticari olmayan kullanıma izin verir ve program bunları indirmeden önce bu konuda uyarır.",
+
+  "free_title": "Ücretsiz ve reklamsız",
+  "free_text": "Program ücretsizdir ve reklam içermez. Bu, verilerini yayımlayan araştırma grupları ve kurumlar sayesinde mümkündür. İşinize yararsa, sürdürülmesine yardımcı olmak için [bağış yapabilirsiniz]({donate}).",
+
+  "download_eyebrow": "Sürüm {version}",
+  "download_title": "İndir",
+  "download_intro": "Sisteminize uygun yükleyiciyi seçin.",
+  "download_button": "İndir",
+  "download_terms": "Programı kurup kullanarak [Kullanım koşullarını]({terms}) kabul etmiş olursunuz. Verilerinizi nasıl işlediği [Gizlilik politikasında]({privacy}) açıklanır.",
+  "dl_windows": "Windows",
+  "dl_deb": "Linux: Debian, Ubuntu, Mint (.deb)",
+  "dl_appimage": "Linux: herhangi bir dağıtım (AppImage)",
+  "download_req_title": "Gereksinimler",
+  "download_req": [
+    "**Windows:** 64 bit. Windows 11'de test edildi.",
+    "**Linux:** 64 bit (x86-64). Linux Mint'te test edildi.",
+    "Windows yükleyicisi imzalı değildir; bu nedenle Windows, bilinmeyen bir yayıncıdan geldiği konusunda uyarabilir. Kurmak için: “Ek bilgi” ve “Yine de çalıştır”.",
+    "Alan: programın kendisi az yer kaplar; veri tabanları ise analiz etmek istediklerinize göre birkaç megabayttan onlarca gigabayta kadar."
+  ],
+  "download_check_title": "İndirilen dosyayı doğrulama",
+  "download_check": "Her dosyanın yanında SHA-256 parmak izi bulunur. İndirdiğiniz dosyanınkini hesaplayın (Windows'ta PowerShell ile, Linux'ta sha256sum ile) ve karşılaştırın. Eşleşmiyorsa kurmayın.",
+
+  "donate_eyebrow": "Projeyi destekleyin",
+  "donate_title": "Bağış yap",
+  "donate_text": [
+    "OfflineDNAAnalyzer ücretsizdir ve reklam içermez. İşinize yaradıysa ve sürdürülmesine yardımcı olmak istiyorsanız PayPal üzerinden bağış yapabilirsiniz.",
+    "Bağış gönüllüdür ve programın bedeli değildir: ek işlev, destek, güncelleme veya garanti hakkı vermez.",
+    "Ödemeyi PayPal yönetir. Bağışla birlikte adınız, e-posta adresiniz, tutar ve tarih iletilir; [web sitesinin gizlilik politikasında]({privacy}) açıklandığı gibi."
+  ],
+  "donate_paypal": "PayPal ile bağış yap",
+  "donate_note": "Bağışlar, [Kullanım koşullarının]({terms}) 10. maddesine tabidir."
+}
