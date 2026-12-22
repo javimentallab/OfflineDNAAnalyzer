@@ -19,3 +19,4 @@
 /web/dist/
 /web/.wrangler/
 /web/__pycache__/
+/.wrangler/
