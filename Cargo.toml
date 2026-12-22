@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/dna-core", "crates/dna-db", "crates/dna-health", "crates/dna-impute", "src-tauri", "crates/dna-polygenic", "crates/dna-extras", "crates/dna-archaic", "crates/dna-traits", "crates/dna-haplo", "crates/dna-ancient", "crates/dna-ancestry", "crates/dna-history", "crates/dna-seq", "crates/dna-testbench", "crates/dna-family", "crates/dna-repeats", "crates/dna-pgxseq"]
 
 [workspace.package]
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
 license-file = "LICENSE"
 authors = ["javimentallab"]

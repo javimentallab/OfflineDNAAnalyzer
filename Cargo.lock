@@ -1033,7 +1033,7 @@ dependencies = [
 
 [[package]]
 name = "dna-ancestry"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-core",
  "dna-db",
@@ -1047,7 +1047,7 @@ dependencies = [
 
 [[package]]
 name = "dna-ancient"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-core",
  "dna-db",
@@ -1060,7 +1060,7 @@ dependencies = [
 
 [[package]]
 name = "dna-archaic"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-core",
  "dna-db",
@@ -1075,7 +1075,7 @@ dependencies = [
 
 [[package]]
 name = "dna-core"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "flate2",
  "serde",
@@ -1086,7 +1086,7 @@ dependencies = [
 
 [[package]]
 name = "dna-db"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-core",
  "flate2",
@@ -1105,7 +1105,7 @@ dependencies = [
 
 [[package]]
 name = "dna-extras"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-core",
  "dna-db",
@@ -1120,7 +1120,7 @@ dependencies = [
 
 [[package]]
 name = "dna-family"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-core",
  "dna-db",
@@ -1135,7 +1135,7 @@ dependencies = [
 
 [[package]]
 name = "dna-haplo"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-core",
  "dna-db",
@@ -1148,7 +1148,7 @@ dependencies = [
 
 [[package]]
 name = "dna-health"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-archaic",
  "dna-core",
@@ -1167,7 +1167,7 @@ dependencies = [
 
 [[package]]
 name = "dna-history"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-ancient",
  "dna-archaic",
@@ -1185,7 +1185,7 @@ dependencies = [
 
 [[package]]
 name = "dna-impute"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-core",
  "dna-db",
@@ -1196,7 +1196,7 @@ dependencies = [
 
 [[package]]
 name = "dna-pgxseq"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-core",
  "dna-db",
@@ -1208,7 +1208,7 @@ dependencies = [
 
 [[package]]
 name = "dna-polygenic"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-ancestry",
  "dna-core",
@@ -1225,7 +1225,7 @@ dependencies = [
 
 [[package]]
 name = "dna-repeats"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-core",
  "dna-seq",
@@ -1236,7 +1236,7 @@ dependencies = [
 
 [[package]]
 name = "dna-seq"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-core",
  "flate2",
@@ -1254,7 +1254,7 @@ dependencies = [
 
 [[package]]
 name = "dna-testbench"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-ancestry",
  "dna-ancient",
@@ -1277,7 +1277,7 @@ dependencies = [
 
 [[package]]
 name = "dna-traits"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dna-core",
  "dna-db",
@@ -3213,7 +3213,7 @@ dependencies = [
 
 [[package]]
 name = "offline-dna-analyzer"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "argon2",
  "chacha20poly1305",
