@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.2] - 2026-12-22
+
+Fixes:
+
+- Indonesian: the explanation of the SLC24A4 eye-colour variant no longer starts two sentences in a row with the same words.
+
 ## [1.0.1] - 2026-12-22
 
 Security fixes:
