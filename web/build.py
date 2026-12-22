@@ -20,7 +20,7 @@ REPO = ROOT.parent
 DIST = ROOT / "dist"
 ICONS = REPO / "ui" / "node_modules" / "lucide-react" / "dist" / "esm" / "icons"
 DOMAIN = "https://offlinednaanalyzer.com"
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 # Same order and names as the language list of the README.
 LANGS = {
