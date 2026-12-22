@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "Trước khi bắt đầu",
-    "not_diagnosis": "OfflineDNAAnalyzer không phải là thiết bị y tế và kết quả của nó không phải là chẩn đoán.",
-    "confirm": "Các chip ADN dành cho người tiêu dùng có sai sót, nhất là với các biến thể hiếm. Bất cứ điều gì có thể quan trọng đối với sức khỏe của bạn đều phải được xác nhận bằng một xét nghiệm lâm sàng và trao đổi với bác sĩ hoặc chuyên viên tư vấn di truyền trước khi bạn hành động.",
+    "not_diagnosis": "OfflineDNAAnalyzer không phải là thiết bị y tế và kết quả của nó không phải là chẩn đoán. Mục đích của nó chỉ nhằm cung cấp thông tin.",
+    "confirm": "Các chip ADN dành cho người tiêu dùng có sai sót, nhất là với các biến thể hiếm. Bất cứ điều gì có thể quan trọng đối với sức khỏe của bạn đều phải được xác nhận bằng một xét nghiệm lâm sàng và trao đổi với bác sĩ hoặc chuyên viên tư vấn di truyền trước khi bạn hành động. Đừng bắt đầu, thay đổi hay ngừng bất kỳ phương pháp điều trị nào dựa trên những gì chương trình nói.",
     "liability": "Chương trình được cung cấp nguyên trạng, không kèm bất kỳ bảo đảm nào. Các tác giả không chịu trách nhiệm về những quyết định được đưa ra dựa trên kết quả của nó.",
     "offline": "Tệp ADN của bạn không bao giờ rời khỏi máy tính của bạn. Kết nối internet duy nhất là để tải các cơ sở dữ liệu công khai bạn chọn và để kiểm tra xem có phiên bản mới hơn hay không.",
     "emotional": "Một số kết quả có thể gây lo lắng. Hãy cứ từ từ và chỉ xem những gì bạn muốn biết.",
-    "accept": "Tôi đã hiểu",
+    "accept": "Tôi đồng ý",
     "banner": "Không phải là chẩn đoán. Hãy xác nhận mọi điều liên quan bằng một xét nghiệm lâm sàng và hỏi chuyên gia trước khi hành động.",
     "banner_origins": "Đây là mức độ giống với các quần thể tham chiếu, không phải nguồn gốc chính xác của bạn: các tham chiếu chỉ có ít người từ mỗi nơi, và các dân tộc đã hòa huyết và di chuyển hàng nghìn năm.",
     "offline_short": "Tệp của bạn được đọc trên máy tính này và không bao giờ được tải lên.",
-    "ask_professional": "NẾU CÓ NGHI NGỜ, HÃY HỎI Ý KIẾN CHUYÊN GIA CÓ CHUYÊN MÔN."
+    "ask_professional": "NẾU CÓ NGHI NGỜ, HÃY HỎI Ý KIẾN CHUYÊN GIA CÓ CHUYÊN MÔN.",
+    "consent": "Chỉ phân tích tệp của bạn, hoặc tệp của người khác đã cho phép bạn. Chương trình chỉ dành cho người đã thành niên.",
+    "accept_terms": "Khi bấm “Tôi đồng ý”, bạn chấp nhận <terms>Điều khoản sử dụng</terms> và đã đọc <privacy>Chính sách quyền riêng tư</privacy>."
   },
   "home": {
     "forget_title": "Xóa kết quả?",
@@ -922,6 +924,11 @@
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA và LivingDNA là nhãn hiệu của chủ sở hữu tương ứng. Chúng chỉ được nêu tên để nhận diện định dạng của các tệp mà chương trình đọc.",
     "trademarks_microsoft": "Microsoft, Windows và Microsoft Edge là nhãn hiệu của tập đoàn Microsoft. Trên Windows, chương trình dùng thành phần WebView2 của hãng để vẽ cửa sổ.",
     "no_endorsement": "Việc ghi công một cơ sở dữ liệu hay một tổ chức không có nghĩa là họ ủng hộ chương trình này hoặc có liên quan đến nó."
+  },
+  "legal": {
+    "terms": "Điều khoản sử dụng",
+    "privacy": "Chính sách quyền riêng tư",
+    "back": "Quay lại"
   },
   "guide": {
     "alphabet": "Bảng chữ cái",

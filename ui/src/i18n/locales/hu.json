@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "Mielőtt belekezd",
-    "not_diagnosis": "Az OfflineDNAAnalyzer nem orvostechnikai eszköz, az eredményei nem jelentenek diagnózist.",
-    "confirm": "A fogyasztói DNS-chipek hibázhatnak, főleg a ritka változatoknál. Minden, ami az egészsége szempontjából számíthat, klinikai vizsgálattal megerősítendő, és orvossal vagy genetikai tanácsadóval meg kell beszélni, mielőtt bármit tenne.",
+    "not_diagnosis": "Az OfflineDNAAnalyzer nem orvostechnikai eszköz, az eredményei nem jelentenek diagnózist. Kizárólag tájékoztató célt szolgál.",
+    "confirm": "A fogyasztói DNS-chipek hibázhatnak, főleg a ritka változatoknál. Minden, ami az egészsége szempontjából számíthat, klinikai vizsgálattal megerősítendő, és orvossal vagy genetikai tanácsadóval meg kell beszélni, mielőtt bármit tenne. Semmilyen kezelést ne kezdjen el, ne változtasson meg és ne hagyjon abba azért, amit a program mond.",
     "liability": "A program olyan állapotban érhető el, ahogy van, bármilyen garancia nélkül. A készítők nem vállalnak felelősséget az eredmények alapján hozott döntésekért.",
     "offline": "A DNS-fájlja soha nem hagyja el a számítógépét. Az internetre csak azért csatlakozik a program, hogy letöltse az Ön által választott nyilvános adatbázisokat, és megnézze, van-e újabb verzió.",
     "emotional": "Egyes eredmények felkavaróak lehetnek. Ne siesse el, és csak azt nézze meg, amit tudni szeretne.",
-    "accept": "Értem",
+    "accept": "Elfogadom",
     "banner": "Nem diagnózis. Minden lényeges dolgot erősítsen meg klinikai vizsgálattal és szakemberrel, mielőtt bármit tenne.",
     "banner_origins": "Ezek hasonlóságok referenciapopulációkkal, nem a pontos származása: a referenciákban minden helyről kevés ember szerepel, a népek pedig évezredek óta keveredtek és vándoroltak.",
     "offline_short": "A fájlt ezen a számítógépen olvassa be a program, és soha nem tölti fel sehova.",
-    "ask_professional": "KÉTSÉG ESETÉN FORDULJON KÉPZETT SZAKEMBERHEZ."
+    "ask_professional": "KÉTSÉG ESETÉN FORDULJON KÉPZETT SZAKEMBERHEZ.",
+    "consent": "Csak a saját fájlját elemezze, vagy olyan személyét, aki ehhez engedélyt adott Önnek. A program kizárólag nagykorúak számára készült.",
+    "accept_terms": "Az „Elfogadom” gomb megnyomásával elfogadja a <terms>Felhasználási feltételeket</terms>, és megerősíti, hogy elolvasta az <privacy>Adatvédelmi szabályzatot</privacy>."
   },
   "home": {
     "forget_title": "Törli az eredményeket?",
@@ -926,6 +928,11 @@
     "trademarks": "A 23andMe, az AncestryDNA, a MyHeritage, a FamilyTreeDNA és a LivingDNA tulajdonosaik védjegyei. Csak a program által olvasott fájlok formátumának azonosítására szerepelnek.",
     "trademarks_microsoft": "A Microsoft, a Windows és a Microsoft Edge a Microsoft vállalatcsoport védjegyei. Windowson a program az ablak megjelenítéséhez a Microsoft WebView2 összetevőjét használja.",
     "no_endorsement": "Egy adatbázis vagy intézmény megnevezése nem jelenti azt, hogy az támogatja ezt a programot, vagy kapcsolatban áll vele."
+  },
+  "legal": {
+    "terms": "Felhasználási feltételek",
+    "privacy": "Adatvédelmi szabályzat",
+    "back": "Vissza"
   },
   "guide": {
     "alphabet": "Ábécé",

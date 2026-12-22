@@ -2,15 +2,19 @@ import { useTranslation } from "react-i18next";
 import { AlertTriangle, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/// The notice shown at first launch, in Settings and on every report.
-export function NoticeText() {
+/// The notice shown at first launch, in Settings and on every report (as approved by the jurist,
+/// 21-dic-2026). `askProfessional`: with «IN CASE OF DOUBT…» in its place; the report leaves it
+/// out because it already prints it above, under the title of the page.
+export function NoticeText({ askProfessional = true }: { askProfessional?: boolean }) {
   const { t } = useTranslation();
   return (
     <div className="space-y-3">
       <p className="font-medium">{t("notice.not_diagnosis")}</p>
       <p>{t("notice.confirm")}</p>
+      {askProfessional && <p className="font-bold">{t("notice.ask_professional")}</p>}
       <p>{t("notice.liability")}</p>
       <p>{t("notice.offline")}</p>
+      <p>{t("notice.consent")}</p>
       <p>{t("notice.emotional")}</p>
     </div>
   );

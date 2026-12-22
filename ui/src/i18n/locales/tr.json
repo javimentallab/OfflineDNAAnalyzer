@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "Başlamadan önce",
-    "not_diagnosis": "OfflineDNAAnalyzer bir tıbbi cihaz değildir ve sonuçları bir tanı değildir.",
-    "confirm": "Tüketici DNA çipleri, özellikle nadir varyantlarda hata yapar. Sağlığınız açısından önem taşıyabilecek her şey, harekete geçmeden önce klinik bir testle doğrulanmalı ve bir hekimle ya da genetik danışmanla konuşulmalıdır.",
+    "not_diagnosis": "OfflineDNAAnalyzer bir tıbbi cihaz değildir ve sonuçları bir tanı değildir. Amacı yalnızca bilgilendirmedir.",
+    "confirm": "Tüketici DNA çipleri, özellikle nadir varyantlarda hata yapar. Sağlığınız açısından önem taşıyabilecek her şey, harekete geçmeden önce klinik bir testle doğrulanmalı ve bir hekimle ya da genetik danışmanla konuşulmalıdır. Programın söylediklerine dayanarak hiçbir tedaviye başlamayın, tedavinizi değiştirmeyin ya da bırakmayın.",
     "liability": "Program olduğu gibi, hiçbir garanti verilmeden sunulur. Yazarları, sonuçlarına dayanılarak alınan kararlardan sorumlu tutulamaz.",
     "offline": "DNA dosyanız bilgisayarınızdan hiç çıkmaz. İnternete tek bağlantı, seçtiğiniz kamuya açık veri tabanlarını indirmek ve daha yeni sürümlerinin olup olmadığını denetlemektir.",
     "emotional": "Bazı sonuçlar sizi üzebilir. Acele etmeyin ve yalnızca öğrenmek istediklerinize bakın.",
-    "accept": "Anladım",
+    "accept": "Kabul ediyorum",
     "banner": "Tanı değildir. İlgili her şeyi, harekete geçmeden önce klinik bir testle ve bir uzmanla doğrulayın.",
     "banner_origins": "Bunlar referans topluluklara benzerliklerdir, kesin kökeniniz değildir: referanslarda her yerden az sayıda kişi vardır ve halklar binlerce yıldır karışıp yer değiştirmiştir.",
     "offline_short": "Dosyanız bu bilgisayarda okunur ve hiçbir zaman yüklenmez.",
-    "ask_professional": "ŞÜPHE DURUMUNDA NİTELİKLİ BİR UZMANA DANIŞIN."
+    "ask_professional": "ŞÜPHE DURUMUNDA NİTELİKLİ BİR UZMANA DANIŞIN.",
+    "consent": "Yalnızca kendi dosyanızı veya size izin vermiş başka bir kişinin dosyasını analiz edin. Program yalnızca reşit kişiler içindir.",
+    "accept_terms": "“Kabul ediyorum” düğmesine basarak <terms>Kullanım koşullarını</terms> kabul etmiş ve <privacy>Gizlilik politikasını</privacy> okuduğunuzu onaylamış olursunuz."
   },
   "home": {
     "forget_title": "Sonuçlar silinsin mi?",
@@ -926,6 +928,11 @@
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA ve LivingDNA, sahiplerinin ticari markalarıdır. Yalnızca programın okuduğu dosyaların biçimini belirtmek için anılırlar.",
     "trademarks_microsoft": "Microsoft, Windows ve Microsoft Edge, Microsoft şirketler grubunun ticari markalarıdır. Program, Windows'ta pencereyi çizmek için onun WebView2 bileşenini kullanır.",
     "no_endorsement": "Bir veri tabanını ya da kurumu anmak, onun bu programı onayladığı ya da bununla bağlantılı olduğu anlamına gelmez."
+  },
+  "legal": {
+    "terms": "Kullanım koşulları",
+    "privacy": "Gizlilik politikası",
+    "back": "Geri"
   },
   "guide": {
     "alphabet": "Alfabe",

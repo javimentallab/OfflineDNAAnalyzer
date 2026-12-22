@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "Sebelum memulai",
-    "not_diagnosis": "OfflineDNAAnalyzer bukan alat medis dan hasilnya bukan diagnosis.",
-    "confirm": "Chip DNA konsumen bisa membuat kesalahan, terutama pada varian langka. Apa pun yang mungkin penting bagi kesehatan Anda harus dikonfirmasi dengan tes klinis dan dibicarakan dengan dokter atau konselor genetik sebelum Anda bertindak.",
+    "not_diagnosis": "OfflineDNAAnalyzer bukan alat medis dan hasilnya bukan diagnosis. Tujuannya hanya untuk memberi informasi.",
+    "confirm": "Chip DNA konsumen bisa membuat kesalahan, terutama pada varian langka. Apa pun yang mungkin penting bagi kesehatan Anda harus dikonfirmasi dengan tes klinis dan dibicarakan dengan dokter atau konselor genetik sebelum Anda bertindak. Jangan memulai, mengubah, atau menghentikan pengobatan apa pun karena apa yang dikatakan program.",
     "liability": "Program ini disediakan apa adanya, tanpa jaminan apa pun. Para penulisnya tidak bertanggung jawab atas keputusan yang diambil berdasarkan hasilnya.",
     "offline": "Berkas DNA Anda tidak pernah meninggalkan komputer Anda. Satu-satunya sambungan ke internet adalah untuk mengunduh basis data publik yang Anda pilih dan memeriksa apakah ada versi yang lebih baru.",
     "emotional": "Sebagian hasil bisa mengganggu perasaan. Luangkan waktu, dan lihat hanya apa yang ingin Anda ketahui.",
-    "accept": "Saya mengerti",
+    "accept": "Saya setuju",
     "banner": "Bukan diagnosis. Konfirmasikan hal yang relevan dengan tes klinis dan seorang profesional sebelum bertindak.",
     "banner_origins": "Ini adalah kemiripan dengan populasi rujukan, bukan asal-usul Anda yang persis: rujukan itu hanya memiliki sedikit orang dari tiap tempat, dan bangsa-bangsa telah bercampur dan berpindah selama ribuan tahun.",
     "offline_short": "Berkas Anda dibaca di komputer ini dan tidak pernah diunggah.",
-    "ask_professional": "JIKA RAGU, KONSULTASIKAN DENGAN TENAGA PROFESIONAL YANG KOMPETEN."
+    "ask_professional": "JIKA RAGU, KONSULTASIKAN DENGAN TENAGA PROFESIONAL YANG KOMPETEN.",
+    "consent": "Analisis hanya berkas Anda sendiri, atau berkas orang lain yang telah memberi Anda izin. Program ini hanya untuk orang dewasa.",
+    "accept_terms": "Dengan menekan “Saya setuju”, Anda menyetujui <terms>Syarat dan ketentuan penggunaan</terms> dan menyatakan telah membaca <privacy>Kebijakan privasi</privacy>."
   },
   "home": {
     "forget_title": "Hapus hasilnya?",
@@ -922,6 +924,11 @@
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, dan LivingDNA adalah merek dagang milik pemiliknya. Nama-nama itu disebut hanya untuk mengidentifikasi format berkas yang dibaca program.",
     "trademarks_microsoft": "Microsoft, Windows, dan Microsoft Edge adalah merek dagang grup perusahaan Microsoft. Di Windows, program memakai komponen WebView2 miliknya untuk menampilkan jendela.",
     "no_endorsement": "Mencantumkan sebuah basis data atau lembaga tidak berarti bahwa pihak itu mendukung program ini atau berhubungan dengannya."
+  },
+  "legal": {
+    "terms": "Syarat dan ketentuan penggunaan",
+    "privacy": "Kebijakan privasi",
+    "back": "Kembali"
   },
   "guide": {
     "alphabet": "Abjad",

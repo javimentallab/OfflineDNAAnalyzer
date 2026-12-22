@@ -26,7 +26,7 @@ import { needsRelocalize, relocalize, type RelocalizedSection } from "@/lib/relo
 import { historyWithoutEyeColour, traitsWithoutEyeColour } from "@/lib/eyeColour";
 import { useVaultTick } from "@/lib/vault";
 
-export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "credits" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
+export type Page = "home" | "health" | "drugs" | "bases" | "settings" | "guide" | "credits" | "terms" | "privacy" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
 export type Section = "health" | "drugs" | "polygenic" | "extras" | "archaic" | "traits" | "haplogroups" | "ancient" | "ancestry" | "history" | "family";
 
 /// When the analysis of each section now running started: the "Analysing… N s" counter counts

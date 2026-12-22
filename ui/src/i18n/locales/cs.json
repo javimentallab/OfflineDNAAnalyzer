@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "Než začnete",
-    "not_diagnosis": "OfflineDNAAnalyzer není zdravotnický prostředek a jeho výsledky nejsou diagnóza.",
-    "confirm": "Spotřebitelské DNA čipy dělají chyby, především u vzácných variant. Cokoli, co by mohlo mít význam pro vaše zdraví, je třeba potvrdit klinickým testem a probrat s lékařem nebo genetickým poradcem dříve, než podle toho začnete jednat.",
+    "not_diagnosis": "OfflineDNAAnalyzer není zdravotnický prostředek a jeho výsledky nejsou diagnóza. Jeho účel je výhradně informativní.",
+    "confirm": "Spotřebitelské DNA čipy dělají chyby, především u vzácných variant. Cokoli, co by mohlo mít význam pro vaše zdraví, je třeba potvrdit klinickým testem a probrat s lékařem nebo genetickým poradcem dříve, než podle toho začnete jednat. Nezačínejte, neměňte ani nepřerušujte žádnou léčbu na základě toho, co říká program.",
     "liability": "Program je poskytován tak, jak je, bez jakékoli záruky. Jeho autoři nenesou žádnou odpovědnost za rozhodnutí učiněná na základě jeho výsledků.",
     "offline": "Váš soubor s DNA nikdy neopustí váš počítač. K internetu se program připojuje jen proto, aby stáhl veřejné databáze, které si vyberete, a aby zjistil, zda existují novější verze.",
     "emotional": "Některé výsledky mohou být znepokojivé. Nespěchejte a dívejte se jen na to, co chcete vědět.",
-    "accept": "Rozumím",
+    "accept": "Souhlasím",
     "banner": "Není to diagnóza. Cokoli důležitého potvrďte klinickým testem a odborníkem, než začnete jednat.",
     "banner_origins": "Jde o podobnosti s referenčními populacemi, ne o váš přesný původ: reference obsahují z každého místa jen málo lidí a národy se tisíce let mísily a stěhovaly.",
     "offline_short": "Váš soubor se čte v tomto počítači a nikdy se nenahrává.",
-    "ask_professional": "V PŘÍPADĚ POCHYBNOSTÍ SE PORAĎTE S KVALIFIKOVANÝM ODBORNÍKEM."
+    "ask_professional": "V PŘÍPADĚ POCHYBNOSTÍ SE PORAĎTE S KVALIFIKOVANÝM ODBORNÍKEM.",
+    "consent": "Analyzujte pouze svůj soubor nebo soubor jiné osoby, která vám k tomu dala svolení. Program je určen pouze pro dospělé.",
+    "accept_terms": "Stisknutím tlačítka „Souhlasím“ přijímáte <terms>Podmínky použití</terms> a potvrzujete, že jste si přečetli <privacy>Zásady ochrany osobních údajů</privacy>."
   },
   "home": {
     "forget_title": "Smazat výsledky?",
@@ -934,6 +936,11 @@
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA a LivingDNA jsou ochranné známky svých vlastníků. Jsou zmíněny jen proto, aby se určil formát souborů, které program čte.",
     "trademarks_microsoft": "Microsoft, Windows a Microsoft Edge jsou ochranné známky skupiny společností Microsoft. Ve Windows program k vykreslení okna používá její komponentu WebView2.",
     "no_endorsement": "Uvedení databáze nebo instituce neznamená, že tento program schvaluje nebo že s ním má nějakou souvislost."
+  },
+  "legal": {
+    "terms": "Podmínky použití",
+    "privacy": "Zásady ochrany osobních údajů",
+    "back": "Zpět"
   },
   "guide": {
     "alphabet": "Abeceda",

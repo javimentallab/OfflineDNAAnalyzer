@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import {
   Activity,
   BookOpen,
@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 import { hasUpdate, useApp, type Page } from "@/state";
 import { Badge, Button, Dialog } from "@/components/ui";
 import { NoticeText } from "@/components/Notice";
+import { LegalPage, LegalText, type LegalDoc } from "@/components/Legal";
 import { LanguageSelect } from "@/components/LanguageSelect";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import HomePage from "@/pages/Home";
@@ -67,6 +68,8 @@ export default function App() {
   const { settings, reloadSettings, page, setPage, bases, latest, opened, saveError } = useApp();
   const mainRef = React.useRef<HTMLElement>(null);
   const [noticeError, setNoticeError] = React.useState<string | null>(null);
+  // The terms or the privacy policy, opened from the notice without leaving it.
+  const [noticeDoc, setNoticeDoc] = React.useState<LegalDoc | null>(null);
   const errorText = (e: unknown) => (isUiError(e) ? t(`error.${e.code}`, { defaultValue: e.detail }) : String(e));
 
   // Every page opens at its top: the scroll of the page left behind is not the new one's.
@@ -170,6 +173,8 @@ export default function App() {
         {page === "settings" && <SettingsPage />}
         {page === "guide" && <GuidePage />}
         {page === "credits" && <CreditsPage />}
+        {page === "terms" && <LegalPage doc="terms" />}
+        {page === "privacy" && <LegalPage doc="privacy" />}
         {page === "polygenic" && <PolygenicPage />}
         {page === "extras" && <ExtrasPage />}
         {page === "archaic" && <ArchaicPage />}
@@ -184,7 +189,7 @@ export default function App() {
       <Dialog
         open={!settings.notice_accepted}
         dismissable={false}
-        title={t("notice.title")}
+        title={noticeDoc ? t(`legal.${noticeDoc}`) : t("notice.title")}
         footer={
           <div className="flex flex-col items-end gap-2">
             {noticeError && <p className="text-sm text-destructive">{noticeError}</p>}
@@ -207,7 +212,28 @@ export default function App() {
           </div>
         }
       >
-        <NoticeText />
+        {noticeDoc ? (
+          <div className="space-y-4">
+            <Button variant="outline" size="sm" onClick={() => setNoticeDoc(null)}>
+              {t("legal.back")}
+            </Button>
+            <LegalText doc={noticeDoc} hideTitle />
+          </div>
+        ) : (
+          <div className="space-y-3">
+            <NoticeText />
+            {/* Accepting the terms and having read the policy, asked in the third version (21-dic). */}
+            <p className="border-t pt-3">
+              <Trans
+                i18nKey="notice.accept_terms"
+                components={{
+                  terms: <button type="button" className="text-primary underline underline-offset-2" onClick={() => setNoticeDoc("terms")} />,
+                  privacy: <button type="button" className="text-primary underline underline-offset-2" onClick={() => setNoticeDoc("privacy")} />,
+                }}
+              />
+            </p>
+          </div>
+        )}
       </Dialog>
     </div>
   );

@@ -17,6 +17,11 @@ mod seq;
 mod family;
 mod localize;
 
+/// The notice at first launch: 1 = «Understood»; 2 = «I accept» the terms of use and the
+/// privacy policy (third version of the legal texts, approved by the jurist on 21-dic-2026).
+/// Raising it shows the notice again to whoever accepted an older one.
+const NOTICE_VERSION: u32 = 2;
+
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(default)]
 struct Settings {
@@ -24,8 +29,10 @@ struct Settings {
     language: String,
     /// Where the databases are stored; empty = default folder.
     data_dir: String,
-    /// The user accepted the notice (not a diagnosis, limited liability).
+    /// The user accepted the notice (not a diagnosis, limited liability). Kept for older versions.
     notice_accepted: bool,
+    /// The version of the notice the user accepted (see NOTICE_VERSION).
+    notice_version: u32,
     /// Look for newer database versions when the program opens.
     check_updates_on_start: bool,
     /// Keep the open file and its analysis on disk until another file is opened.
@@ -36,7 +43,7 @@ struct Settings {
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { language: String::new(), data_dir: String::new(), notice_accepted: false, check_updates_on_start: true, keep_analysis: false, keep_unencrypted: false }
+        Settings { language: String::new(), data_dir: String::new(), notice_accepted: false, notice_version: 0, check_updates_on_start: true, keep_analysis: false, keep_unencrypted: false }
     }
 }
 
@@ -125,7 +132,7 @@ fn get_settings(st: State<AppState>) -> SettingsView {
         language: s.language,
         data_dir: st.store().root().display().to_string(),
         default_data_dir: st.default_data_dir.display().to_string(),
-        notice_accepted: s.notice_accepted,
+        notice_accepted: s.notice_version >= NOTICE_VERSION,
         check_updates_on_start: s.check_updates_on_start,
         keep_analysis: s.keep_analysis,
         version: env!("CARGO_PKG_VERSION"),
@@ -140,7 +147,10 @@ fn set_language(st: State<AppState>, language: String) -> R<()> {
 
 #[tauri::command]
 fn accept_notice(st: State<AppState>) -> R<()> {
-    st.settings.lock().unwrap().notice_accepted = true;
+    let mut s = st.settings.lock().unwrap();
+    s.notice_accepted = true;
+    s.notice_version = NOTICE_VERSION;
+    drop(s);
     st.save_settings()
 }
 

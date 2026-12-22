@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "Ennen kuin aloitat",
-    "not_diagnosis": "OfflineDNAAnalyzer ei ole lääkinnällinen laite, eivätkä sen tulokset ole diagnoosi.",
-    "confirm": "Kuluttajille tarkoitetut DNA-sirut tekevät virheitä, etenkin harvinaisten varianttien kohdalla. Kaikki, millä voi olla merkitystä terveydellesi, on varmistettava kliinisellä testillä ja käytävä läpi lääkärin tai perinnöllisyysneuvojan kanssa ennen kuin toimit sen perusteella.",
+    "not_diagnosis": "OfflineDNAAnalyzer ei ole lääkinnällinen laite, eivätkä sen tulokset ole diagnoosi. Sen tarkoitus on ainoastaan informatiivinen.",
+    "confirm": "Kuluttajille tarkoitetut DNA-sirut tekevät virheitä, etenkin harvinaisten varianttien kohdalla. Kaikki, millä voi olla merkitystä terveydellesi, on varmistettava kliinisellä testillä ja käytävä läpi lääkärin tai perinnöllisyysneuvojan kanssa ennen kuin toimit sen perusteella. Älä aloita, muuta tai lopeta mitään hoitoa sen perusteella, mitä ohjelma sanoo.",
     "liability": "Ohjelma tarjotaan sellaisenaan ilman minkäänlaista takuuta. Sen tekijät eivät vastaa tulosten perusteella tehdyistä päätöksistä.",
     "offline": "DNA-tiedostosi ei koskaan poistu tietokoneeltasi. Internetiin otetaan yhteys vain valitsemiesi julkisten tietokantojen lataamiseksi ja uudempien versioiden tarkistamiseksi.",
     "emotional": "Jotkin tulokset voivat järkyttää. Ota aikaa ja katso vain se, mitä haluat tietää.",
-    "accept": "Ymmärrän",
+    "accept": "Hyväksyn",
     "banner": "Ei ole diagnoosi. Varmista kaikki merkityksellinen kliinisellä testillä ja ammattilaisen kanssa ennen kuin toimit sen perusteella.",
     "banner_origins": "Nämä ovat yhtäläisyyksiä vertailuväestöihin, eivät tarkka alkuperäsi: vertailuaineistoissa on vain vähän ihmisiä kustakin paikasta, ja kansat ovat sekoittuneet ja liikkuneet tuhansien vuosien ajan.",
     "offline_short": "Tiedostosi luetaan tällä tietokoneella, eikä sitä koskaan lähetetä minnekään.",
-    "ask_professional": "JOS OLET EPÄVARMA, KYSY NEUVOA PÄTEVÄLTÄ AMMATTILAISELTA."
+    "ask_professional": "JOS OLET EPÄVARMA, KYSY NEUVOA PÄTEVÄLTÄ AMMATTILAISELTA.",
+    "consent": "Analysoi vain omaa tiedostoasi tai sellaisen toisen henkilön tiedostoa, joka on antanut sinulle luvan. Ohjelma on tarkoitettu vain täysi-ikäisille.",
+    "accept_terms": "Painamalla ”Hyväksyn” hyväksyt <terms>käyttöehdot</terms> ja vahvistat lukeneesi <privacy>tietosuojakäytännön</privacy>."
   },
   "home": {
     "forget_title": "Poistetaanko tulokset?",
@@ -926,6 +928,11 @@
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA ja LivingDNA ovat omistajiensa tavaramerkkejä. Ne mainitaan vain tunnistamaan ohjelman lukemien tiedostojen muoto.",
     "trademarks_microsoft": "Microsoft, Windows ja Microsoft Edge ovat Microsoft-konsernin tavaramerkkejä. Windowsissa ohjelma piirtää ikkunansa Microsoftin WebView2-komponentilla.",
     "no_endorsement": "Tietokannan tai laitoksen mainitseminen ei tarkoita, että se tukisi tätä ohjelmaa tai olisi sen kanssa missään yhteydessä."
+  },
+  "legal": {
+    "terms": "Käyttöehdot",
+    "privacy": "Tietosuojakäytäntö",
+    "back": "Takaisin"
   },
   "guide": {
     "alphabet": "Aakkosto",

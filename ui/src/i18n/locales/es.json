@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "Antes de empezar",
-    "not_diagnosis": "OfflineDNAAnalyzer no es un producto sanitario y sus resultados no son un diagnóstico.",
-    "confirm": "Los chips de ADN de consumo se equivocan, sobre todo con las variantes raras. Todo lo que pueda importar para tu salud hay que confirmarlo con una prueba clínica y hablarlo con un médico o un asesor genético antes de hacer nada.",
+    "not_diagnosis": "OfflineDNAAnalyzer no es un producto sanitario y sus resultados no son un diagnóstico. Su finalidad es solo informativa.",
+    "confirm": "Los chips de ADN de consumo se equivocan, sobre todo con las variantes raras. Todo lo que pueda importar para tu salud hay que confirmarlo con una prueba clínica y hablarlo con un médico o un asesor genético antes de hacer nada. No empieces, cambies ni dejes ningún tratamiento por lo que diga el programa.",
     "liability": "El programa se ofrece tal cual, sin ninguna garantía. Sus autores no responden de las decisiones que se tomen a partir de sus resultados.",
     "offline": "Tu fichero de ADN nunca sale de tu ordenador. La única conexión a internet es para descargar las bases de datos públicas que elijas y comprobar si hay versiones nuevas.",
     "emotional": "Algunos resultados pueden afectarte. Tómate tu tiempo y mira solo lo que quieras saber.",
-    "accept": "Entendido",
+    "accept": "Acepto",
     "banner": "No es un diagnóstico. Confirma lo relevante con una prueba clínica y un profesional antes de hacer nada.",
     "banner_origins": "Son parecidos con poblaciones de referencia, no tu origen exacto: las referencias tienen pocas personas de cada lugar y los pueblos se han mezclado y desplazado durante miles de años.",
     "offline_short": "Tu fichero se lee en este ordenador y nunca se sube a ningún sitio.",
-    "ask_professional": "EN CASO DE DUDA, CONSULTA CON UN PROFESIONAL CUALIFICADO."
+    "ask_professional": "EN CASO DE DUDA, CONSULTA CON UN PROFESIONAL CUALIFICADO.",
+    "consent": "Analiza solo tu fichero, o el de otra persona que te haya dado su permiso. El programa es solo para mayores de edad.",
+    "accept_terms": "Al pulsar «Acepto» aceptas las <terms>Condiciones de uso</terms> y has leído la <privacy>Política de privacidad</privacy>."
   },
   "home": {
     "forget_title": "¿Borrar los resultados?",
@@ -926,6 +928,11 @@
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA y LivingDNA son marcas de sus titulares. Se citan solo para identificar el formato de los ficheros que el programa lee.",
     "trademarks_microsoft": "Microsoft, Windows y Microsoft Edge son marcas del grupo de empresas Microsoft. En Windows, el programa usa su componente WebView2 para dibujar la ventana.",
     "no_endorsement": "Citar una base de datos o una institución no significa que respalde este programa ni que tenga relación con él."
+  },
+  "legal": {
+    "terms": "Condiciones de uso",
+    "privacy": "Política de privacidad",
+    "back": "Volver"
   },
   "guide": {
     "alphabet": "Abecedario",

@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "Prima di iniziare",
-    "not_diagnosis": "OfflineDNAAnalyzer non è un dispositivo medico e i suoi risultati non sono una diagnosi.",
-    "confirm": "I chip del DNA per il grande pubblico commettono errori, soprattutto con le varianti rare. Qualsiasi cosa possa riguardare la tua salute va confermata con un test clinico e discussa con un medico o un consulente genetico prima di agire.",
+    "not_diagnosis": "OfflineDNAAnalyzer non è un dispositivo medico e i suoi risultati non sono una diagnosi. Ha una finalità solo informativa.",
+    "confirm": "I chip del DNA per il grande pubblico commettono errori, soprattutto con le varianti rare. Qualsiasi cosa possa riguardare la tua salute va confermata con un test clinico e discussa con un medico o un consulente genetico prima di agire. Non iniziare, modificare né interrompere alcun trattamento in base a ciò che dice il programma.",
     "liability": "Il programma viene fornito così com'è, senza alcuna garanzia. I suoi autori non si assumono alcuna responsabilità per le decisioni prese sulla base dei suoi risultati.",
     "offline": "Il tuo file di DNA non lascia mai il tuo computer. L'unica connessione a internet serve a scaricare i database pubblici che scegli e a controllare se ci sono versioni più recenti.",
     "emotional": "Alcuni risultati possono turbare. Prenditi il tempo che serve e guarda solo ciò che vuoi sapere.",
-    "accept": "Ho capito",
+    "accept": "Accetto",
     "banner": "Non è una diagnosi. Conferma qualsiasi dato rilevante con un test clinico e con un professionista prima di agire.",
     "banner_origins": "Sono somiglianze con popolazioni di riferimento, non la tua origine esatta: i riferimenti includono poche persone per ogni luogo, e i popoli si sono mescolati e spostati per migliaia di anni.",
     "offline_short": "Il tuo file viene letto su questo computer e non viene mai caricato online.",
-    "ask_professional": "IN CASO DI DUBBIO, RIVOLGITI A UN PROFESSIONISTA QUALIFICATO."
+    "ask_professional": "IN CASO DI DUBBIO, RIVOLGITI A UN PROFESSIONISTA QUALIFICATO.",
+    "consent": "Analizza solo il tuo file o quello di un'altra persona che ti abbia dato il suo permesso. Il programma è riservato ai maggiorenni.",
+    "accept_terms": "Premendo «Accetto» accetti le <terms>Condizioni d'uso</terms> e confermi di aver letto l'<privacy>Informativa sulla privacy</privacy>."
   },
   "home": {
     "forget_title": "Eliminare i risultati?",
@@ -926,6 +928,11 @@
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA e LivingDNA sono marchi dei rispettivi proprietari. Sono citati solo per identificare il formato dei file che il programma legge.",
     "trademarks_microsoft": "Microsoft, Windows e Microsoft Edge sono marchi del gruppo di società Microsoft. Su Windows il programma usa il suo componente WebView2 per disegnare la finestra.",
     "no_endorsement": "Citare un database o un'istituzione non significa che approvi questo programma o sia collegato ad esso."
+  },
+  "legal": {
+    "terms": "Condizioni d'uso",
+    "privacy": "Informativa sulla privacy",
+    "back": "Indietro"
   },
   "guide": {
     "alphabet": "Alfabeto",

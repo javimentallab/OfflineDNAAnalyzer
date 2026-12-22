@@ -94,7 +94,7 @@ export function SectionHeader({
         <p>
           {t("analysis.report_for", { file: opened?.file_name ?? "" })} · {new Date().toLocaleDateString(i18n.language)}
         </p>
-        <NoticeText />
+        <NoticeText askProfessional={false} />
       </div>
     </>
   );

@@ -94,6 +94,14 @@ export default function SettingsPage() {
         OfflineDNAAnalyzer {settings.version} · {t("settings.licence")} ·{" "}
         <button className="underline underline-offset-2 hover:text-foreground" onClick={() => setPage("credits")}>
           {t("credits.title")}
+        </button>{" "}
+        ·{" "}
+        <button className="underline underline-offset-2 hover:text-foreground" onClick={() => setPage("terms")}>
+          {t("legal.terms")}
+        </button>{" "}
+        ·{" "}
+        <button className="underline underline-offset-2 hover:text-foreground" onClick={() => setPage("privacy")}>
+          {t("legal.privacy")}
         </button>
       </p>
     </div>

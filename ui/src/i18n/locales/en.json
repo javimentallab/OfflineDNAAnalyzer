@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "Before you start",
-    "not_diagnosis": "OfflineDNAAnalyzer is not a medical device and its results are not a diagnosis.",
-    "confirm": "Consumer DNA chips make mistakes, above all with rare variants. Anything that could matter for your health must be confirmed with a clinical test and discussed with a doctor or genetic counsellor before you act on it.",
+    "not_diagnosis": "OfflineDNAAnalyzer is not a medical device and its results are not a diagnosis. Its purpose is purely informational.",
+    "confirm": "Consumer DNA chips make mistakes, above all with rare variants. Anything that could matter for your health must be confirmed with a clinical test and discussed with a doctor or genetic counsellor before you act on it. Do not start, change or stop any treatment because of what the program says.",
     "liability": "The program is provided as it is, without any warranty. Its authors accept no liability for decisions taken on the basis of its results.",
     "offline": "Your DNA file never leaves your computer. The only connection to the internet is to download the public databases you choose and to check whether there are newer versions.",
     "emotional": "Some results can be upsetting. Take your time, and look only at what you want to know.",
-    "accept": "I understand",
+    "accept": "I accept",
     "banner": "Not a diagnosis. Confirm anything relevant with a clinical test and a professional before acting on it.",
     "banner_origins": "These are resemblances to reference populations, not your exact origin: the references have few people from each place, and peoples have mixed and moved for thousands of years.",
     "offline_short": "Your file is read on this computer and never uploaded.",
-    "ask_professional": "IF IN DOUBT, CONSULT A QUALIFIED PROFESSIONAL."
+    "ask_professional": "IF IN DOUBT, CONSULT A QUALIFIED PROFESSIONAL.",
+    "consent": "Analyse only your own file, or that of another person who has given you their permission. The program is for adults only.",
+    "accept_terms": "By pressing “I accept” you accept the <terms>Terms of use</terms> and confirm you have read the <privacy>Privacy policy</privacy>."
   },
   "home": {
     "forget_title": "Delete the results?",
@@ -926,6 +928,11 @@
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA and LivingDNA are trademarks of their owners. They are named only to identify the format of the files the program reads.",
     "trademarks_microsoft": "Microsoft, Windows and Microsoft Edge are trademarks of the Microsoft group of companies. On Windows, the program uses its WebView2 component to draw the window.",
     "no_endorsement": "Crediting a database or an institution does not mean that it endorses this program or is connected with it."
+  },
+  "legal": {
+    "terms": "Terms of use",
+    "privacy": "Privacy policy",
+    "back": "Back"
   },
   "guide": {
     "alphabet": "Alphabet",

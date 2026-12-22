@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "Inden du går i gang",
-    "not_diagnosis": "OfflineDNAAnalyzer er ikke medicinsk udstyr, og resultaterne er ikke en diagnose.",
-    "confirm": "DNA-chips til forbrugere laver fejl, især ved sjældne varianter. Alt, der kan have betydning for din sundhed, skal bekræftes med en klinisk test og drøftes med en læge eller en genetisk rådgiver, før du handler på det.",
+    "not_diagnosis": "OfflineDNAAnalyzer er ikke medicinsk udstyr, og resultaterne er ikke en diagnose. Formålet er udelukkende informativt.",
+    "confirm": "DNA-chips til forbrugere laver fejl, især ved sjældne varianter. Alt, der kan have betydning for din sundhed, skal bekræftes med en klinisk test og drøftes med en læge eller en genetisk rådgiver, før du handler på det. Du må ikke påbegynde, ændre eller stoppe nogen behandling på grund af det, programmet siger.",
     "liability": "Programmet leveres, som det er, uden nogen form for garanti. Dets ophavsmænd påtager sig intet ansvar for beslutninger, der træffes på grundlag af resultaterne.",
     "offline": "Din DNA-fil forlader aldrig din computer. Programmet går kun på internettet for at hente de offentlige databaser, du vælger, og for at tjekke, om der findes nyere versioner.",
     "emotional": "Nogle resultater kan være foruroligende. Tag den tid, du har brug for, og se kun på det, du har lyst til at vide.",
-    "accept": "Jeg forstår",
+    "accept": "Jeg accepterer",
     "banner": "Ikke en diagnose. Få alt relevant bekræftet med en klinisk test og en fagperson, før du handler på det.",
     "banner_origins": "Det er ligheder med referencebefolkninger, ikke din præcise oprindelse: referencerne har kun få personer fra hvert sted, og folk har blandet sig og flyttet sig i tusindvis af år.",
     "offline_short": "Din fil læses på denne computer og uploades aldrig.",
-    "ask_professional": "ER DU I TVIVL, SÅ KONTAKT EN KVALIFICERET FAGPERSON."
+    "ask_professional": "ER DU I TVIVL, SÅ KONTAKT EN KVALIFICERET FAGPERSON.",
+    "consent": "Analysér kun din egen fil eller filen fra en anden person, som har givet dig sin tilladelse. Programmet er kun for voksne.",
+    "accept_terms": "Ved at trykke på »Jeg accepterer« accepterer du <terms>brugsbetingelserne</terms> og bekræfter, at du har læst <privacy>privatlivspolitikken</privacy>."
   },
   "home": {
     "forget_title": "Slet resultaterne?",
@@ -926,6 +928,11 @@
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA og LivingDNA er varemærker tilhørende deres ejere. De nævnes kun for at identificere formatet på de filer, programmet læser.",
     "trademarks_microsoft": "Microsoft, Windows og Microsoft Edge er varemærker tilhørende Microsoft-koncernen. I Windows bruger programmet dens komponent WebView2 til at tegne vinduet.",
     "no_endorsement": "At en database eller en institution krediteres, betyder ikke, at den støtter dette program eller har forbindelse til det."
+  },
+  "legal": {
+    "terms": "Brugsbetingelser",
+    "privacy": "Privatlivspolitik",
+    "back": "Tilbage"
   },
   "guide": {
     "alphabet": "Alfabet",

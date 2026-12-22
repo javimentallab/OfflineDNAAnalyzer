@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "Bevor Sie beginnen",
-    "not_diagnosis": "OfflineDNAAnalyzer ist kein Medizinprodukt, und seine Ergebnisse sind keine Diagnose.",
-    "confirm": "DNA-Chips für Verbraucher machen Fehler, vor allem bei seltenen Varianten. Alles, was für Ihre Gesundheit wichtig sein könnte, muss durch einen klinischen Test bestätigt und mit einer Ärztin, einem Arzt oder einer genetischen Beratung besprochen werden, bevor Sie danach handeln.",
+    "not_diagnosis": "OfflineDNAAnalyzer ist kein Medizinprodukt, und seine Ergebnisse sind keine Diagnose. Es dient ausschließlich Informationszwecken.",
+    "confirm": "DNA-Chips für Verbraucher machen Fehler, vor allem bei seltenen Varianten. Alles, was für Ihre Gesundheit wichtig sein könnte, muss durch einen klinischen Test bestätigt und mit einer Ärztin, einem Arzt oder einer genetischen Beratung besprochen werden, bevor Sie danach handeln. Beginnen, ändern oder beenden Sie keine Behandlung aufgrund dessen, was das Programm sagt.",
     "liability": "Das Programm wird so bereitgestellt, wie es ist, ohne jede Gewährleistung. Seine Autoren übernehmen keine Haftung für Entscheidungen, die auf Grundlage seiner Ergebnisse getroffen werden.",
     "offline": "Ihre DNA-Datei verlässt Ihren Computer nie. Die einzige Verbindung ins Internet dient dazu, die öffentlichen Datenbanken herunterzuladen, die Sie auswählen, und zu prüfen, ob es neuere Versionen gibt.",
     "emotional": "Manche Ergebnisse können belastend sein. Nehmen Sie sich Zeit und sehen Sie sich nur an, was Sie wissen möchten.",
-    "accept": "Verstanden",
+    "accept": "Ich stimme zu",
     "banner": "Keine Diagnose. Lassen Sie alles Relevante durch einen klinischen Test und eine Fachperson bestätigen, bevor Sie danach handeln.",
     "banner_origins": "Das sind Ähnlichkeiten mit Referenzpopulationen, nicht Ihre genaue Herkunft: Die Referenzen enthalten nur wenige Menschen aus jedem Ort, und Völker haben sich seit Jahrtausenden vermischt und sind gewandert.",
     "offline_short": "Ihre Datei wird auf diesem Computer gelesen und nie hochgeladen.",
-    "ask_professional": "WENDEN SIE SICH IM ZWEIFEL AN EINE QUALIFIZIERTE FACHPERSON."
+    "ask_professional": "WENDEN SIE SICH IM ZWEIFEL AN EINE QUALIFIZIERTE FACHPERSON.",
+    "consent": "Analysieren Sie nur Ihre eigene Datei oder die einer anderen Person, die Ihnen ihre Erlaubnis gegeben hat. Das Programm ist nur für Volljährige bestimmt.",
+    "accept_terms": "Mit einem Klick auf „Ich stimme zu“ stimmen Sie den <terms>Nutzungsbedingungen</terms> zu und bestätigen, dass Sie die <privacy>Datenschutzerklärung</privacy> gelesen haben."
   },
   "home": {
     "forget_title": "Ergebnisse löschen?",
@@ -926,6 +928,11 @@
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA und LivingDNA sind Marken ihrer Inhaber. Sie werden nur genannt, um das Format der Dateien zu bezeichnen, die das Programm liest.",
     "trademarks_microsoft": "Microsoft, Windows und Microsoft Edge sind Marken der Microsoft-Unternehmensgruppe. Unter Windows verwendet das Programm deren Komponente WebView2, um das Fenster darzustellen.",
     "no_endorsement": "Die Nennung einer Datenbank oder einer Institution bedeutet nicht, dass sie dieses Programm unterstützt oder mit ihm verbunden ist."
+  },
+  "legal": {
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzerklärung",
+    "back": "Zurück"
   },
   "guide": {
     "alphabet": "Alphabet",

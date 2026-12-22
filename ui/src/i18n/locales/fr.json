@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "Avant de commencer",
-    "not_diagnosis": "OfflineDNAAnalyzer n’est pas un dispositif médical et ses résultats ne constituent pas un diagnostic.",
-    "confirm": "Les puces ADN grand public font des erreurs, surtout avec les variants rares. Tout ce qui pourrait compter pour votre santé doit être confirmé par un test clinique et discuté avec un médecin ou un conseiller en génétique avant d’agir.",
+    "not_diagnosis": "OfflineDNAAnalyzer n’est pas un dispositif médical et ses résultats ne constituent pas un diagnostic. Sa finalité est uniquement informative.",
+    "confirm": "Les puces ADN grand public font des erreurs, surtout avec les variants rares. Tout ce qui pourrait compter pour votre santé doit être confirmé par un test clinique et discuté avec un médecin ou un conseiller en génétique avant d’agir. Ne commencez, ne modifiez ni n’arrêtez aucun traitement en vous fondant sur ce que dit le programme.",
     "liability": "Le programme est fourni tel quel, sans aucune garantie. Ses auteurs déclinent toute responsabilité pour les décisions prises sur la base de ses résultats.",
     "offline": "Votre fichier ADN ne quitte jamais votre ordinateur. La seule connexion à internet sert à télécharger les bases de données publiques que vous choisissez et à vérifier s’il existe des versions plus récentes.",
     "emotional": "Certains résultats peuvent être troublants. Prenez votre temps et ne regardez que ce que vous voulez savoir.",
-    "accept": "J’ai compris",
+    "accept": "J’accepte",
     "banner": "Ce n’est pas un diagnostic. Confirmez tout ce qui est pertinent par un test clinique et avec un professionnel avant d’agir.",
     "banner_origins": "Ce sont des ressemblances avec des populations de référence, pas votre origine exacte : les références comptent peu de personnes par lieu, et les peuples se sont mélangés et déplacés pendant des milliers d’années.",
     "offline_short": "Votre fichier est lu sur cet ordinateur et n’est jamais envoyé ailleurs.",
-    "ask_professional": "EN CAS DE DOUTE, CONSULTEZ UN PROFESSIONNEL QUALIFIÉ."
+    "ask_professional": "EN CAS DE DOUTE, CONSULTEZ UN PROFESSIONNEL QUALIFIÉ.",
+    "consent": "N’analysez que votre propre fichier, ou celui d’une autre personne qui vous a donné son autorisation. Le programme est réservé aux personnes majeures.",
+    "accept_terms": "En appuyant sur « J’accepte », vous acceptez les <terms>Conditions d’utilisation</terms> et déclarez avoir lu la <privacy>Politique de confidentialité</privacy>."
   },
   "home": {
     "forget_title": "Supprimer les résultats ?",
@@ -926,6 +928,11 @@
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA et LivingDNA sont des marques de leurs propriétaires. Elles ne sont nommées que pour identifier le format des fichiers que lit le programme.",
     "trademarks_microsoft": "Microsoft, Windows et Microsoft Edge sont des marques du groupe Microsoft. Sous Windows, le programme utilise son composant WebView2 pour afficher la fenêtre.",
     "no_endorsement": "Mentionner une base de données ou une institution ne signifie pas qu’elle approuve ce programme ni qu’elle y est liée."
+  },
+  "legal": {
+    "terms": "Conditions d’utilisation",
+    "privacy": "Politique de confidentialité",
+    "back": "Retour"
   },
   "guide": {
     "alphabet": "Alphabet",

@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "Zanim zaczniesz",
-    "not_diagnosis": "OfflineDNAAnalyzer nie jest wyrobem medycznym, a jego wyniki nie stanowią diagnozy.",
-    "confirm": "Konsumenckie chipy DNA popełniają błędy, zwłaszcza przy rzadkich wariantach. Wszystko, co może mieć znaczenie dla Twojego zdrowia, trzeba potwierdzić badaniem klinicznym i omówić z lekarzem lub doradcą genetycznym, zanim cokolwiek zrobisz.",
+    "not_diagnosis": "OfflineDNAAnalyzer nie jest wyrobem medycznym, a jego wyniki nie stanowią diagnozy. Służy wyłącznie celom informacyjnym.",
+    "confirm": "Konsumenckie chipy DNA popełniają błędy, zwłaszcza przy rzadkich wariantach. Wszystko, co może mieć znaczenie dla Twojego zdrowia, trzeba potwierdzić badaniem klinicznym i omówić z lekarzem lub doradcą genetycznym, zanim cokolwiek zrobisz. Nie rozpoczynaj, nie zmieniaj ani nie przerywaj żadnego leczenia na podstawie tego, co mówi program.",
     "liability": "Program jest udostępniany w stanie, w jakim jest, bez żadnej gwarancji. Jego autorzy nie ponoszą odpowiedzialności za decyzje podjęte na podstawie jego wyników.",
     "offline": "Twój plik z DNA nigdy nie opuszcza twojego komputera. Jedyne połączenie z internetem służy do pobrania wybranych przez Ciebie publicznych baz danych i sprawdzenia, czy są nowsze wersje.",
     "emotional": "Niektóre wyniki mogą być niepokojące. Nie spiesz się i oglądaj tylko to, co chcesz wiedzieć.",
-    "accept": "Rozumiem",
+    "accept": "Akceptuję",
     "banner": "To nie jest diagnoza. Wszystko, co istotne, potwierdź badaniem klinicznym i u specjalisty, zanim podejmiesz działania.",
     "banner_origins": "To podobieństwa do populacji referencyjnych, a nie Twoje dokładne pochodzenie: w danych referencyjnych jest niewiele osób z każdego miejsca, a ludy mieszały się i przemieszczały przez tysiące lat.",
     "offline_short": "Twój plik jest odczytywany na tym komputerze i nigdy nie jest wysyłany.",
-    "ask_professional": "W RAZIE WĄTPLIWOŚCI SKONSULTUJ SIĘ Z WYKWALIFIKOWANYM SPECJALISTĄ."
+    "ask_professional": "W RAZIE WĄTPLIWOŚCI SKONSULTUJ SIĘ Z WYKWALIFIKOWANYM SPECJALISTĄ.",
+    "consent": "Analizuj tylko swój plik albo plik innej osoby, która dała Ci na to zgodę. Program jest przeznaczony wyłącznie dla osób pełnoletnich.",
+    "accept_terms": "Naciskając „Akceptuję”, akceptujesz <terms>Warunki korzystania</terms> i potwierdzasz zapoznanie się z <privacy>Polityką prywatności</privacy>."
   },
   "home": {
     "forget_title": "Usunąć wyniki?",
@@ -934,6 +936,11 @@
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA i LivingDNA są znakami towarowymi ich właścicieli. Wymieniono je wyłącznie po to, aby wskazać format plików, które program odczytuje.",
     "trademarks_microsoft": "Microsoft, Windows i Microsoft Edge są znakami towarowymi grupy spółek Microsoft. W systemie Windows program rysuje okno za pomocą jej komponentu WebView2.",
     "no_endorsement": "Wymienienie bazy danych lub instytucji nie oznacza, że popiera ona ten program ani że jest z nim związana."
+  },
+  "legal": {
+    "terms": "Warunki korzystania",
+    "privacy": "Polityka prywatności",
+    "back": "Wróć"
   },
   "guide": {
     "alphabet": "Alfabet",

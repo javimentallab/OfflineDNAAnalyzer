@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "开始之前",
-    "not_diagnosis": "OfflineDNAAnalyzer 不是医疗器械，其结果不是诊断。",
-    "confirm": "消费级 DNA 芯片会出错，罕见变异尤其如此。任何可能关系到你健康的结果，都必须先通过临床检测确认，并在采取行动之前与医生或遗传咨询师讨论。",
+    "not_diagnosis": "OfflineDNAAnalyzer 不是医疗器械，其结果不是诊断。其用途仅限于提供信息。",
+    "confirm": "消费级 DNA 芯片会出错，罕见变异尤其如此。任何可能关系到你健康的结果，都必须先通过临床检测确认，并在采取行动之前与医生或遗传咨询师讨论。不要因为程序所说的内容而开始、更改或停止任何治疗。",
     "liability": "本程序按“现状”提供，不作任何担保。对于依据其结果所做的决定，作者不承担任何责任。",
     "offline": "你的 DNA 文件不会离开你的电脑。程序只会在下载你选择的公共数据库，以及检查是否有新版本时才联网。",
     "emotional": "有些结果可能令人不安。请慢慢来，只看你想了解的内容。",
-    "accept": "我明白了",
+    "accept": "我接受",
     "banner": "这不是诊断。任何相关的结果，在采取行动之前都要通过临床检测和专业人士确认。",
     "banner_origins": "这些只是与参考人群的相似程度，并不是你确切的来源：每个地方的参考样本很少，而且各民族数千年来一直在迁徙和混合。",
     "offline_short": "你的文件只在这台电脑上读取，不会上传。",
-    "ask_professional": "如有疑问，请咨询具备资质的专业人士。"
+    "ask_professional": "如有疑问，请咨询具备资质的专业人士。",
+    "consent": "只分析你自己的文件，或已允许你分析的其他人的文件。程序仅供成年人使用。",
+    "accept_terms": "点击“我接受”即表示你接受<terms>使用条款</terms>，并确认已阅读<privacy>隐私政策</privacy>。"
   },
   "home": {
     "forget_title": "删除结果？",
@@ -922,6 +924,11 @@
     "trademarks": "23andMe、AncestryDNA、MyHeritage、FamilyTreeDNA 和 LivingDNA 是其所有者的商标。提及它们只是为了说明程序所读取的文件格式。",
     "trademarks_microsoft": "Microsoft、Windows 和 Microsoft Edge 是 Microsoft 集团公司的商标。在 Windows 上，程序使用其 WebView2 组件绘制窗口。",
     "no_endorsement": "致谢某个数据库或机构，并不意味着它认可本程序或与本程序有关联。"
+  },
+  "legal": {
+    "terms": "使用条款",
+    "privacy": "隐私政策",
+    "back": "返回"
   },
   "guide": {
     "alphabet": "字母表",

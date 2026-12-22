@@ -34,16 +34,18 @@
   },
   "notice": {
     "title": "Før du begynner",
-    "not_diagnosis": "OfflineDNAAnalyzer er ikke medisinsk utstyr, og resultatene er ikke en diagnose.",
-    "confirm": "DNA-brikker til forbrukere gjør feil, særlig med sjeldne varianter. Alt som kan ha betydning for helsen din, må bekreftes med en klinisk test og tas opp med en lege eller en genetisk veileder før du handler.",
+    "not_diagnosis": "OfflineDNAAnalyzer er ikke medisinsk utstyr, og resultatene er ikke en diagnose. Formålet er utelukkende informativt.",
+    "confirm": "DNA-brikker til forbrukere gjør feil, særlig med sjeldne varianter. Alt som kan ha betydning for helsen din, må bekreftes med en klinisk test og tas opp med en lege eller en genetisk veileder før du handler. Ikke start, endre eller avslutt noen behandling på grunnlag av det programmet sier.",
     "liability": "Programmet leveres som det er, uten noen garanti. Utviklerne tar ikke ansvar for beslutninger som tas på grunnlag av resultatene.",
     "offline": "DNA-filen din forlater aldri datamaskinen din. Den eneste forbindelsen til internett er for å laste ned de offentlige databasene du velger og for å sjekke om det finnes nyere versjoner.",
     "emotional": "Noen resultater kan være opprørende. Ta deg tid, og se bare på det du vil vite.",
-    "accept": "Jeg forstår",
+    "accept": "Jeg godtar",
     "banner": "Ikke en diagnose. Bekreft alt som er relevant, med en klinisk test og en fagperson før du handler.",
     "banner_origins": "Dette er likheter med referansebefolkninger, ikke din nøyaktige opprinnelse: referansene har få personer fra hvert sted, og folk har blandet seg og flyttet på seg i tusenvis av år.",
     "offline_short": "Filen din leses på denne datamaskinen og lastes aldri opp.",
-    "ask_professional": "ER DU I TVIL, KONTAKT EN KVALIFISERT FAGPERSON."
+    "ask_professional": "ER DU I TVIL, KONTAKT EN KVALIFISERT FAGPERSON.",
+    "consent": "Analyser bare din egen fil, eller filen til en annen person som har gitt deg tillatelse. Programmet er bare for myndige personer.",
+    "accept_terms": "Ved å trykke på «Jeg godtar» godtar du <terms>bruksvilkårene</terms> og bekrefter at du har lest <privacy>personvernerklæringen</privacy>."
   },
   "home": {
     "forget_title": "Slette resultatene?",
@@ -926,6 +928,11 @@
     "trademarks": "23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA og LivingDNA er varemerker som tilhører eierne sine. De nevnes bare for å identifisere formatet på filene programmet leser.",
     "trademarks_microsoft": "Microsoft, Windows og Microsoft Edge er varemerker som tilhører Microsoft-konsernet. I Windows bruker programmet komponenten WebView2 derfra til å tegne vinduet.",
     "no_endorsement": "At en database eller en institusjon er nevnt, betyr ikke at den støtter dette programmet eller er knyttet til det."
+  },
+  "legal": {
+    "terms": "Bruksvilkår",
+    "privacy": "Personvernerklæring",
+    "back": "Tilbake"
   },
   "guide": {
     "alphabet": "Alfabet",
