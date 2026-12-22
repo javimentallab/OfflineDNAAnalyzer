@@ -55,7 +55,7 @@
     ["history", "Ihre Merkmale in der Geschichte", "Bei gut untersuchten Varianten, wie der für die Laktase, wann und mit welchem Volk jedes Allel in jede Region der Welt gelangte."],
     ["archaic", "Neandertaler und Denisova-Mensch", "Welcher ungefähre Anteil Ihrer DNA von Neandertalern und Denisova-Menschen stammt und welche archaischen Abschnitte Sie tragen."],
     ["haplogroups", "Haplogruppen", "Ihre mütterliche und väterliche Linie, sofern die Datei diese Marker enthält, und wo jeder Hauptast entstand."],
-    ["family", "Familie und Partner", "Die Verwandtschaft zwischen Ihrer Datei und der anderer Personen, die Ihnen ihre Erlaubnis gegeben haben."],
+    ["family", "Familie und Partner", "Mit den Dateien anderer Personen, die Ihnen ihre Erlaubnis gegeben haben (Ihr Partner oder Ihre Partnerin, Eltern, Geschwister oder andere Verwandte): Träger derselben rezessiven Krankheiten, Ihre beiden Kopien getrennt sowie die Verwandtschaft und die DNA, die jedes Paar teilt."],
     ["extras", "Extras", "Verwandtenehe, Geschlechtschromosomen, was die Imputation hinzufügt und was sich bei einer neuen Version von ClinVar für Sie geändert hat."]
   ],
   "what_imputation": "Fast alle Bereiche lassen sich auch mit Imputation analysieren, die die Positionen, die Ihr Chip nicht liest, aus den Referenzgenomen von 1000 Genomes ableitet. Sie ist optional und langsamer, und alles Abgeleitete wird als solches gekennzeichnet.",

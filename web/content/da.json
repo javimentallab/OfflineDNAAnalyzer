@@ -55,7 +55,7 @@
     ["history", "Dine træk gennem historien", "For velundersøgte varianter, som den for laktase: hvornår og med hvilket folk hver allel nåede til hver region i verden."],
     ["archaic", "Neandertaler og denisovaner", "Hvor stor en del af dit DNA der omtrent kommer fra neandertalere og denisovanere, og hvilke arkaiske stykker du bærer."],
     ["haplogroups", "Haplogrupper", "Din mødrene og fædrene slægtslinje, hvis filen har de markører, og hvor hver hovedgren opstod."],
-    ["family", "Familie og partner", "Slægtskabet mellem din fil og filerne fra andre personer, som har givet dig deres tilladelse."],
+    ["family", "Familie og partner", "Med filerne fra andre personer, der har givet dig deres tilladelse (din partner, forældre, søskende eller andre slægtninge): bærere af de samme recessive sygdomme, dine to kopier adskilt, og slægtskabet og den DNA, hvert par deler."],
     ["extras", "Ekstra", "Indavl, kønskromosomer, hvad imputeringen tilføjer, og hvad der har ændret sig for dig i en ny version af ClinVar."]
   ],
   "what_imputation": "Næsten alle afsnit kan også analyseres med imputering, som udleder de positioner, din chip ikke aflæser, ud fra referencegenomerne i 1000 Genomes. Det er valgfrit og langsommere, og alt udledt markeres som sådan.",

@@ -55,7 +55,7 @@
     ["history", "Ominaisuutesi historiassa", "Paljon tutkituista varianteista, kuten laktaasin variantista, milloin ja minkä kansan mukana kukin alleeli saapui kullekin maailman alueelle."],
     ["archaic", "Neandertalinihminen ja denisovanihminen", "Kuinka suuri osa DNA:stasi on suunnilleen peräisin neandertalinihmisiltä ja denisovanihmisiltä ja mitä arkaaisia jaksoja kannat."],
     ["haplogroups", "Haploryhmät", "Äidin- ja isänlinjasi, jos tiedostossa on niiden markkerit, ja missä kukin päähaara syntyi."],
-    ["family", "Perhe ja kumppani", "Tiedostosi ja sellaisten muiden ihmisten tiedostojen välinen sukulaisuus, jotka ovat antaneet sinulle luvan."],
+    ["family", "Perhe ja kumppani", "Niiden ihmisten tiedostoilla, jotka ovat antaneet sinulle luvan (kumppanisi, vanhempiesi, sisarustesi tai muiden sukulaisten): samojen resessiivisten sairauksien kantajat, kaksi kopiotasi erotettuna sekä sukulaisuus ja DNA, jonka kukin pari jakaa."],
     ["extras", "Lisäosat", "Sukulaisavioliitto, sukupuolikromosomit, mitä imputaatio lisää ja mikä on muuttunut kohdallasi ClinVarin uudessa versiossa."]
   ],
   "what_imputation": "Lähes kaikki osiot voidaan analysoida myös imputaatiolla, joka päättelee kohdat, joita sirusi ei lue, 1000 Genomes -hankkeen vertailugenomien perusteella. Se on valinnainen ja hitaampi, ja kaikki päätelty merkitään sellaiseksi.",

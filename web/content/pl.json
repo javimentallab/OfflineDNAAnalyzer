@@ -55,7 +55,7 @@
     ["history", "Twoje cechy w historii", "W dobrze zbadanych wariantach, takich jak wariant laktazy: kiedy i z jakim ludem każdy allel dotarł do każdego regionu świata."],
     ["archaic", "Neandertalczyk i denisowianin", "Jaka przybliżona część Twojego DNA pochodzi od neandertalczyków i denisowian oraz jakie archaiczne odcinki nosisz."],
     ["haplogroups", "Haplogrupy", "Twoje linie matczyna i ojcowska, jeśli plik zawiera te markery, oraz miejsce, w którym powstała każda główna gałąź."],
-    ["family", "Rodzina i partner", "Pokrewieństwo między Twoim plikiem a plikami innych osób, które dały Ci na to zgodę."],
+    ["family", "Rodzina i partner", "Z plikami innych osób, które udzieliły Ci na to zgody (partnera, rodziców, rodzeństwa lub innych krewnych): nosiciele tych samych chorób recesywnych, Twoje dwie kopie rozdzielone oraz pokrewieństwo i DNA, które dzieli każda para."],
     ["extras", "Dodatki", "Wsobność, chromosomy płciowe, co dodaje imputacja i co zmieniło się dla Ciebie w nowej wersji ClinVar."]
   ],
   "what_imputation": "Prawie każdą sekcję można też przeanalizować z imputacją, która dedukuje pozycje nieodczytywane przez Twój chip na podstawie genomów referencyjnych z 1000 Genomes. Jest opcjonalna i wolniejsza, a wszystko, co wydedukowane, jest oznaczone jako takie.",

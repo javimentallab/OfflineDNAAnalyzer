@@ -55,7 +55,7 @@
     ["history", "Dina egenskaper genom historien", "För väl studerade varianter, som den för laktas, när och med vilket folk varje allel nådde varje region i världen."],
     ["archaic", "Neandertalare och denisovaner", "Ungefär hur stor del av ditt DNA som kommer från neandertalare och denisovaner, och vilka arkaiska sträckor du bär på."],
     ["haplogroups", "Haplogrupper", "Dina linjer på mödernet och fädernet, om filen innehåller de markörerna, och var varje huvudgren uppstod."],
-    ["family", "Familj och partner", "Släktskapet mellan din fil och filerna från andra personer som har gett dig sitt tillstånd."],
+    ["family", "Familj och partner", "Med filerna från andra personer som har gett dig sitt tillstånd (din partner, dina föräldrar, syskon eller andra släktingar): bärare av samma recessiva sjukdomar, dina två kopior åtskilda, och den släktskap och det DNA som varje par delar."],
     ["extras", "Extra", "Inavel, könskromosomer, vad imputeringen tillför och vad som har ändrats för dig i en ny version av ClinVar."]
   ],
   "what_imputation": "Nästan alla avsnitt kan också analyseras med imputering, som härleder de positioner som ditt chip inte läser utifrån referensgenomen i 1000 Genomes. Den är valfri och långsammare, och allt som härleds markeras som sådant.",

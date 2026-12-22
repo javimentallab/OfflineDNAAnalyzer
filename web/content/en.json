@@ -55,7 +55,7 @@
     ["history", "Your traits in history", "For well-studied variants, such as the lactase one, when and with which people each allele reached each region of the world."],
     ["archaic", "Neanderthal and Denisovan", "Roughly what part of your DNA comes from Neanderthals and Denisovans, and which archaic stretches you carry."],
     ["haplogroups", "Haplogroups", "Your maternal and paternal lineages, if the file includes those markers, and where each main branch arose."],
-    ["family", "Family and partner", "The kinship between your file and those of other people who have given you their permission."],
+    ["family", "Family and partner", "With the files of other people who have given you their permission (your partner, parents, siblings or other relatives): carriers of the same recessive diseases, your two copies separated, and the kinship and DNA each pair shares."],
     ["extras", "Extras", "Consanguinity, sex chromosomes, what imputation adds, and what has changed for you in a new version of ClinVar."]
   ],
   "what_imputation": "Almost all sections can also be analysed with imputation, which deduces the positions your chip does not read from the reference genomes of 1000 Genomes. It is optional and slower, and everything deduced is marked as such.",

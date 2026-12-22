@@ -55,7 +55,7 @@
     ["history", "Suas características na história", "Em variantes muito estudadas, como a da lactase, quando e com qual povo cada alelo chegou a cada região do mundo."],
     ["archaic", "Neandertal e denisovano", "Que parte aproximada do seu DNA vem de neandertais e denisovanos, e quais trechos arcaicos você carrega."],
     ["haplogroups", "Haplogrupos", "Suas linhagens materna e paterna, se o arquivo trouxer esses marcadores, e onde surgiu cada ramo principal."],
-    ["family", "Família e parceiro(a)", "O parentesco entre o seu arquivo e o de outras pessoas que tenham dado permissão a você."],
+    ["family", "Família e parceiro(a)", "Com os arquivos de outras pessoas que tenham dado permissão a você (seu parceiro ou parceira, pais, irmãos ou outros parentes): portadores das mesmas doenças recessivas, as suas duas cópias separadas, e o parentesco e o DNA que cada par compartilha."],
     ["extras", "Extras", "Consanguinidade, cromossomos sexuais, o que a imputação acrescenta e o que mudou para você em uma versão nova do ClinVar."]
   ],
   "what_imputation": "Quase todas as seções também podem ser analisadas com imputação, que deduz as posições que o seu chip não lê a partir dos genomas de referência do 1000 Genomes. É opcional e mais lenta, e tudo o que é deduzido é marcado como tal.",

@@ -55,7 +55,7 @@
     ["history", "I tuoi tratti nella storia", "Per varianti molto studiate, come quella della lattasi, quando e con quale popolo ogni allele è arrivato in ciascuna regione del mondo."],
     ["archaic", "Neanderthal e Denisova", "Quale parte approssimativa del tuo DNA proviene dai Neanderthal e dai Denisoviani, e quali segmenti arcaici porti."],
     ["haplogroups", "Aplogruppi", "I tuoi lignaggi materno e paterno, se il file contiene quei marcatori, e dove è nato ciascun ramo principale."],
-    ["family", "Famiglia e partner", "La parentela tra il tuo file e quello di altre persone che ti abbiano dato il loro permesso."],
+    ["family", "Famiglia e partner", "Con i file di altre persone che ti hanno dato il loro permesso (il tuo partner, i genitori, i fratelli o altri parenti): portatori delle stesse malattie recessive, le tue due copie separate, e la parentela e il DNA che condivide ogni coppia."],
     ["extras", "Extra", "Consanguineità, cromosomi sessuali, cosa aggiunge l'imputazione e cosa è cambiato per te in una nuova versione di ClinVar."]
   ],
   "what_imputation": "Quasi tutte le sezioni si possono analizzare anche con imputazione, che deduce le posizioni che il tuo chip non legge a partire dai genomi di riferimento di 1000 Genomes. È facoltativa e più lenta, e tutto ciò che viene dedotto è contrassegnato come tale.",

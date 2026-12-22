@@ -55,7 +55,7 @@
     ["history", "Egenskapene dine i historien", "For godt studerte varianter, som den for laktase: når og med hvilket folk hvert allel kom til hver region i verden."],
     ["archaic", "Neandertaler og denisovan", "Omtrent hvor stor del av DNA-et ditt som kommer fra neandertalere og denisovanere, og hvilke arkaiske strekninger du bærer."],
     ["haplogroups", "Haplogrupper", "Morslinjen og farslinjen din, hvis filen har disse markørene, og hvor hver hovedgren oppstod."],
-    ["family", "Familie og partner", "Slektskapet mellom filen din og filene til andre personer som har gitt deg tillatelse."],
+    ["family", "Familie og partner", "Med filene til andre personer som har gitt deg tillatelse (partneren din, foreldre, søsken eller andre slektninger): bærere av de samme recessive sykdommene, de to kopiene dine skilt fra hverandre, og slektskapet og DNA-et hvert par deler."],
     ["extras", "Ekstra", "Slektskap mellom foreldre, kjønnskromosomer, hva imputeringen tilfører, og hva som er endret for deg i en ny versjon av ClinVar."]
   ],
   "what_imputation": "Nesten alle delene kan også analyseres med imputering, som utleder posisjonene brikken din ikke leser, ut fra referansegenomene i 1000 Genomes. Det er valgfritt og tregere, og alt som er utledet, merkes som det.",

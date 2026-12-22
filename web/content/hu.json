@@ -55,7 +55,7 @@
     ["history", "Tulajdonságai a történelemben", "Alaposan kutatott változatoknál, például a laktázénál: mikor és melyik néppel érkezett az egyes allél a világ egyes régióiba."],
     ["archaic", "Neandervölgyi és denisovai", "DNS-ének körülbelül mekkora része származik neandervölgyiektől és denisovaiaktól, és milyen archaikus szakaszokat hordoz."],
     ["haplogroups", "Haplocsoportok", "Anyai és apai leszármazási vonala, ha a fájl tartalmazza ezeket a markereket, és hogy hol alakultak ki a fő ágaik."],
-    ["family", "Család és társ", "A rokonság az Ön fájlja és más olyan személyek fájlja között, akik ehhez engedélyt adtak Önnek."],
+    ["family", "Család és társ", "Más személyek fájljaival, akik ehhez engedélyt adtak Önnek (társa, szülei, testvérei vagy más rokonai): ugyanazon recesszív betegségek hordozói, az Ön két másolata szétválasztva, valamint az egyes párok rokonsága és közös DNS-e."],
     ["extras", "Extrák", "Vérrokonság, nemi kromoszómák, mit ad hozzá az imputálás, és mi változott az Ön számára a ClinVar egy új verziójában."]
   ],
   "what_imputation": "Szinte minden rész imputálással is elemezhető, amely az 1000 Genomes referenciagenomjai alapján kikövetkezteti azokat a pozíciókat, amelyeket a chipje nem olvas le. Ez opcionális és lassabb, és minden kikövetkeztetett adatot a program ekként jelöl.",

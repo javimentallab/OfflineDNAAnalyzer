@@ -55,7 +55,7 @@
     ["history", "Jouw eigenschappen in de geschiedenis", "Bij goed onderzochte varianten, zoals die voor lactase, wanneer en met welk volk elk allel in elke regio van de wereld aankwam."],
     ["archaic", "Neanderthaler en Denisovamens", "Welk deel van je DNA ongeveer van neanderthalers en denisovamensen afkomstig is, en welke archaïsche stukken je draagt."],
     ["haplogroups", "Haplogroepen", "Je moeder- en vaderlijn, als het bestand die markers bevat, en waar elke hoofdtak is ontstaan."],
-    ["family", "Familie en partner", "De verwantschap tussen jouw bestand en dat van andere personen die je daarvoor toestemming hebben gegeven."],
+    ["family", "Familie en partner", "Met de bestanden van andere mensen die je daar toestemming voor hebben gegeven (je partner, ouders, broers en zussen of andere familieleden): dragers van dezelfde recessieve ziekten, je twee kopieën gescheiden, en de verwantschap en het DNA dat elk paar deelt."],
     ["extras", "Extra's", "Inteelt, geslachtschromosomen, wat imputatie toevoegt en wat er voor jou is veranderd in een nieuwe versie van ClinVar."]
   ],
   "what_imputation": "Bijna alle onderdelen kunnen ook met imputatie worden geanalyseerd: daarbij worden de posities die je chip niet leest afgeleid uit de referentiegenomen van 1000 Genomes. Het is optioneel en trager, en alles wat is afgeleid wordt als zodanig gemarkeerd.",

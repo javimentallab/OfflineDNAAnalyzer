@@ -55,7 +55,7 @@
     ["history", "Vaše znaky v dějinách", "U velmi dobře prozkoumaných variant, jako je ta pro laktázu, kdy a s kterým národem se každá alela dostala do každé oblasti světa."],
     ["archaic", "Neandrtálci a denisované", "Jaká přibližná část vaší DNA pochází od neandrtálců a denisovanů a jaké archaické úseky nesete."],
     ["haplogroups", "Haploskupiny", "Vaše mateřská a otcovská linie, pokud soubor tyto markery obsahuje, a kde vznikla každá hlavní větev."],
-    ["family", "Rodina a partner", "Příbuznost mezi vaším souborem a soubory jiných lidí, kteří vám k tomu dali svolení."],
+    ["family", "Rodina a partner", "Se soubory dalších lidí, kteří vám k tomu dali svolení (partnera, rodičů, sourozenců nebo jiných příbuzných): recesivní nemoci, které nesete vy i druhá osoba, vaše dvě kopie od sebe oddělené a příbuznost a DNA, kterou sdílí každá dvojice."],
     ["extras", "Doplňky", "Příbuzenství rodičů, pohlavní chromozomy, co přináší imputace a co se pro vás změnilo v nové verzi ClinVar."]
   ],
   "what_imputation": "Téměř všechny oddíly lze analyzovat také s imputací, která odvozuje pozice, jež váš čip nečte, z referenčních genomů 1000 Genomes. Je volitelná a pomalejší a vše odvozené je jako takové označeno.",

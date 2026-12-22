@@ -55,7 +55,7 @@
     ["history", "Özelliklerinizin tarihi", "Laktaz varyantı gibi çok incelenmiş varyantlarda, her alelin dünyanın her bölgesine ne zaman ve hangi halkla ulaştığı."],
     ["archaic", "Neandertal ve Denisova", "DNA'nızın yaklaşık ne kadarının Neandertallerden ve Denisovalılardan geldiği ve hangi arkaik bölgeleri taşıdığınız."],
     ["haplogroups", "Haplogruplar", "Dosya bu işaretçileri içeriyorsa anne ve baba soy hatlarınız ve her ana dalın nerede ortaya çıktığı."],
-    ["family", "Aile ve eş", "Dosyanız ile size izin vermiş diğer kişilerin dosyaları arasındaki akrabalık."],
+    ["family", "Aile ve eş", "Size izin vermiş başka kişilerin (eşiniz, anne babanız, kardeşleriniz veya diğer akrabalarınız) dosyalarıyla: aynı çekinik hastalıkların taşıyıcıları, birbirinden ayrılmış iki kopyanız ve her ikilinin akrabalığı ile paylaştığı DNA."],
     ["extras", "Ekstralar", "Akraba evliliği, cinsiyet kromozomları, imputasyonun neler kattığı ve ClinVar'ın yeni bir sürümünde sizin için nelerin değiştiği."]
   ],
   "what_imputation": "Bölümlerin neredeyse tamamı, çipinizin okumadığı konumları 1000 Genomes referans genomlarından çıkaran imputasyonla da analiz edilebilir. İsteğe bağlıdır ve daha yavaştır; çıkarılan her şey bu nitelikle işaretlenir.",

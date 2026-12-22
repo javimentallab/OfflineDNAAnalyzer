@@ -55,7 +55,7 @@
     ["history", "Đặc điểm của bạn trong lịch sử", "Với những biến thể được nghiên cứu kỹ, như biến thể lactase, mỗi alen đến từng khu vực trên thế giới vào lúc nào và cùng với dân tộc nào."],
     ["archaic", "Neanderthal và Denisovan", "Khoảng bao nhiêu phần ADN của bạn đến từ người Neanderthal và người Denisovan, và bạn mang những đoạn cổ xưa nào."],
     ["haplogroups", "Nhóm đơn bội", "Dòng mẹ và dòng cha của bạn, nếu tệp có các dấu ấn đó, và nơi mỗi nhánh chính xuất hiện."],
-    ["family", "Gia đình và bạn đời", "Quan hệ họ hàng giữa tệp của bạn và tệp của những người khác đã cho phép bạn."],
+    ["family", "Gia đình và bạn đời", "Với tệp của những người khác đã cho phép bạn (bạn đời, cha mẹ, anh chị em hoặc người thân khác): những người cùng mang gen của một bệnh lặn, hai bản sao của bạn được tách riêng, và quan hệ họ hàng cùng lượng ADN mà mỗi cặp có chung."],
     ["extras", "Phần bổ sung", "Huyết thống gần, nhiễm sắc thể giới tính, phép nội suy bổ sung được gì, và những gì đã thay đổi đối với bạn trong một phiên bản ClinVar mới."]
   ],
   "what_imputation": "Hầu hết các phần cũng có thể được phân tích với phép nội suy, phương pháp suy ra các vị trí mà chip của bạn không đọc dựa trên các bộ gen tham chiếu của 1000 Genomes. Đây là tùy chọn và chậm hơn, và mọi thứ được suy ra đều được đánh dấu như vậy.",

@@ -55,7 +55,7 @@
     ["history", "Sifat Anda dalam sejarah", "Pada varian yang banyak diteliti, seperti varian laktase, kapan dan bersama bangsa mana setiap alel tiba di setiap wilayah dunia."],
     ["archaic", "Neanderthal dan Denisovan", "Kira-kira berapa bagian DNA Anda yang berasal dari Neanderthal dan Denisovan, dan bentangan arkaik mana yang Anda bawa."],
     ["haplogroups", "Haplogrup", "Garis keturunan ibu dan ayah Anda, jika berkas memuat penanda tersebut, dan tempat munculnya setiap cabang utama."],
-    ["family", "Keluarga dan pasangan", "Kekerabatan antara berkas Anda dan berkas orang lain yang telah memberi Anda izin."],
+    ["family", "Keluarga dan pasangan", "Dengan berkas orang lain yang telah memberi Anda izin (pasangan, orang tua, saudara kandung, atau kerabat lain): pembawa penyakit resesif yang sama, kedua salinan Anda yang dipisahkan, serta kekerabatan dan DNA yang dimiliki bersama oleh setiap pasangan orang."],
     ["extras", "Tambahan", "Perkawinan sedarah, kromosom seks, apa yang ditambahkan imputasi, dan apa yang berubah bagi Anda dalam versi baru ClinVar."]
   ],
   "what_imputation": "Hampir semua bagian juga dapat dianalisis dengan imputasi, yang menyimpulkan posisi yang tidak dibaca chip Anda berdasarkan genom rujukan 1000 Genomes. Imputasi bersifat opsional dan lebih lambat, dan semua yang disimpulkan ditandai demikian.",

@@ -55,7 +55,7 @@
     ["history", "Vos caractères dans l’histoire", "Pour des variants très étudiés, comme celui de la lactase, quand et avec quel peuple chaque allèle est arrivé dans chaque région du monde."],
     ["archaic", "Néandertal et Denisova", "Quelle part approximative de votre ADN vient des Néandertaliens et des Dénisoviens, et quels segments archaïques vous portez."],
     ["haplogroups", "Haplogroupes", "Vos lignées maternelle et paternelle, si le fichier contient ces marqueurs, et où est apparue chaque branche principale."],
-    ["family", "Famille et couple", "La parenté entre votre fichier et celui d’autres personnes qui vous ont donné leur autorisation."],
+    ["family", "Famille et couple", "Avec les fichiers d’autres personnes qui vous ont donné leur permission (votre conjoint, vos parents, frères et sœurs ou autres parents) : porteurs des mêmes maladies récessives, vos deux copies séparées, et la parenté et l’ADN que partage chaque paire."],
     ["extras", "Extras", "Consanguinité, chromosomes sexuels, ce qu’apporte l’imputation et ce qui a changé pour vous dans une nouvelle version de ClinVar."]
   ],
   "what_imputation": "Presque toutes les sections peuvent aussi être analysées avec imputation, qui déduit les positions que votre puce ne lit pas à partir des génomes de référence de 1000 Genomes. Elle est facultative et plus lente, et tout ce qui est déduit est signalé comme tel.",
