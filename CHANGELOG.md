@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.1] - 2026-12-22
+
+Security fixes:
+
+- The `zip` library goes from 9.0.4 to 9.0.5, which fixes CVE-2026-115905 (critical): a ZIP archive whose two headers disagree could be read differently from what its checks expect. The program reads DNA files and databases that come as `.zip`. Version 1.0.0, published the same day, has this flaw: please update.
+
 ## [1.0.0] - 2026-12-22
 
 First public release.
