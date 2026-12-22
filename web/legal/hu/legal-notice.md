@@ -14,3 +14,5 @@
 **6. Felelősség.** A jogszabályok által megengedett mértékben a Jogosult nem felel a Weboldalhoz való hozzáférés megszakadásából vagy hibáiból eredő károkért. A Jogosult a károkért a Spanyolországban hatályos jogszabályok, különösen a Polgári Törvénykönyv 1101. és 1902. cikke szerint felel.
 
 **7. Alkalmazandó jog.** A jelen jogi nyilatkozatra a spanyol jog irányadó, nem érintve a Felhasználó szokásos tartózkodási helye szerinti ország kógens fogyasztóvédelmi szabályait, az alkalmazandó nemzetközi magánjog szerint.
+
+**8. Nyelv.** Ez a szöveg spanyol nyelven készült. A más nyelvű változatok fordítások; a spanyol változat és egy fordítás közötti eltérés esetén a spanyol változat az irányadó.

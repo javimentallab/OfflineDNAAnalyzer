@@ -14,3 +14,5 @@
 **6. Aansprakelijkheid.** Voor zover de wet dit toestaat, is de Rechthebbende niet aansprakelijk voor schade die voortvloeit uit onderbrekingen of fouten bij de toegang tot de Website. De Rechthebbende is aansprakelijk voor schade overeenkomstig de in Spanje geldende wetgeving, in het bijzonder de artikelen 1101 en 1902 van het Burgerlijk Wetboek.
 
 **7. Toepasselijk recht.** Op deze juridische kennisgeving is het Spaanse recht van toepassing, onverminderd de dwingende bepalingen ter bescherming van de consument van het land van de gewone verblijfplaats van de Gebruiker, overeenkomstig het toepasselijke internationaal privaatrecht.
+
+**8. Taal.** Deze tekst is opgesteld in het Spaans. De versies in andere talen zijn vertalingen; bij tegenstrijdigheid tussen de Spaanse versie en een vertaling heeft de Spaanse versie voorrang.

@@ -46,3 +46,7 @@
 ## 7. 联系方式
 
 有关本政策的咨询，可通过 jotacomyn@gmail.com 或在 https://github.com/javimentallab/OfflineDNAAnalyzer/issues 提交问题的方式向权利人提出。
+
+## 8. 语言
+
+本文本以西班牙语起草。其他语言版本均为译本；如西班牙语版本与译本之间存在不一致，以西班牙语版本为准。

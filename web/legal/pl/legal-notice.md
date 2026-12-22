@@ -14,3 +14,5 @@
 **6. Odpowiedzialność.** W zakresie dozwolonym przez prawo Właściciel nie odpowiada za szkody wynikające z przerw lub błędów w dostępie do Serwisu. Właściciel odpowiada za szkody zgodnie z prawem obowiązującym w Hiszpanii, w szczególności z art. 1101 i 1902 Kodeksu cywilnego.
 
 **7. Prawo właściwe.** Niniejsza nota prawna podlega prawu hiszpańskiemu, bez uszczerbku dla bezwzględnie obowiązujących przepisów o ochronie konsumentów państwa zwykłego pobytu Użytkownika, zgodnie z właściwymi przepisami prawa prywatnego międzynarodowego.
+
+**8. Język.** Niniejszy tekst został sporządzony w języku hiszpańskim. Wersje w innych językach są tłumaczeniami; w przypadku rozbieżności między wersją hiszpańską a tłumaczeniem pierwszeństwo ma wersja hiszpańska.

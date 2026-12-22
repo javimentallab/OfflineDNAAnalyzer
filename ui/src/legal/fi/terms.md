@@ -40,3 +40,5 @@ Kaikki tulokset, joilla voi olla merkitystä Käyttäjän tai hänen perheensä 
 **11. Vastuu.** Ohjelma tarjotaan sellaisenaan ilman takuuta siitä, että sen tulokset ovat oikeita tai täydellisiä. Lain sallimissa rajoissa Oikeudenhaltija ei vastaa välillisistä vahingoista, Käyttäjän tai kolmansien osapuolten Ohjelman tulosten perusteella tekemistä päätöksistä eikä kolmansien osapuolten tietokantojen virheistä tai saatavuuden puutteesta. Oikeudenhaltija vastaa vahingoista ja menetyksistä Espanjassa voimassa olevan lainsäädännön, erityisesti siviililain 1101 ja 1902 artiklan, mukaisesti.
 
 **12. Muuttaminen ja sovellettava laki.** Oikeudenhaltija voi muuttaa näitä ehtoja; viimeisimmän päivityksen päivämäärä ilmoitetaan asiakirjan alussa. Näihin ehtoihin sovelletaan Espanjan lainsäädäntöä, sanotun kuitenkaan rajoittamatta Käyttäjän vakinaisen asuinmaan pakottavien kuluttajansuojasäännösten soveltamista sovellettavan kansainvälisen yksityisoikeuden mukaisesti.
+
+**13. Kieli.** Tämä teksti on laadittu espanjaksi. Muunkieliset versiot ovat käännöksiä; jos espanjankielisen version ja käännöksen välillä on ristiriita, espanjankielinen versio on ratkaiseva.

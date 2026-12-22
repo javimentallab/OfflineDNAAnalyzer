@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.3] - 2026-12-22
+
+Legal texts:
+
+- The terms of use and the privacy policy of the program, and the legal notice and the privacy policy of the website, now say in a new last section that they were drafted in Spanish and that, if a translation differs, the Spanish version prevails.
+
 ## [1.0.2] - 2026-12-22
 
 Fixes:

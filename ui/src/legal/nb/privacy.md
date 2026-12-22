@@ -46,3 +46,7 @@ Brukeren kan utøve retten til innsyn, retting, sletting, begrensning av behandl
 ## 7. Kontakt
 
 Spørsmål om denne erklæringen kan rettes til Rettighetshaveren på jotacomyn@gmail.com eller gjennom en sak på https://github.com/javimentallab/OfflineDNAAnalyzer/issues.
+
+## 8. Språk
+
+Denne teksten er utarbeidet på spansk. Versjonene på andre språk er oversettelser; ved uoverensstemmelse mellom den spanske versjonen og en oversettelse har den spanske versjonen forrang.

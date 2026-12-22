@@ -40,3 +40,7 @@ L'Utente può esercitare i diritti di accesso, rettifica, cancellazione, limitaz
 ## 6. Contatti
 
 Le richieste relative alla presente informativa potranno essere indirizzate al Titolare all'indirizzo jotacomyn@gmail.com.
+
+## 7. Lingua
+
+Il presente testo è stato redatto in spagnolo. Le versioni in altre lingue sono traduzioni; in caso di discrepanza tra la versione spagnola e una traduzione, prevale la versione spagnola.

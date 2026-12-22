@@ -40,3 +40,7 @@ A Felhasználó a hozzáféréshez, a helyesbítéshez, a törléshez, az adatke
 ## 6. Kapcsolat
 
 Az e szabályzattal kapcsolatos megkeresések a Jogosulthoz a jotacomyn@gmail.com címen intézhetők.
+
+## 7. Nyelv
+
+Ez a szöveg spanyol nyelven készült. A más nyelvű változatok fordítások; a spanyol változat és egy fordítás közötti eltérés esetén a spanyol változat az irányadó.

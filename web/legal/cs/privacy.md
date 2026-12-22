@@ -40,3 +40,7 @@ Uživatel může uplatnit práva na přístup, opravu, výmaz, omezení zpracov�
 ## 6. Kontakt
 
 Dotazy týkající se těchto zásad lze Poskytovateli zasílat na adresu jotacomyn@gmail.com.
+
+## 7. Jazyk
+
+Tento text byl vyhotoven ve španělštině. Znění v jiných jazycích jsou překlady; v případě rozporu mezi španělským zněním a překladem má přednost španělské znění.

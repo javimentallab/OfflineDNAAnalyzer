@@ -40,3 +40,5 @@ Any result that may be relevant to the health of the User or of the User’s fam
 **11. Liability.** The Program is provided as is, without any guarantee that its results are accurate or complete. To the extent permitted by law, the Owner is not liable for indirect damages, nor for the decisions that the User or third parties take on the basis of the Program’s results, nor for the errors or the unavailability of third-party databases. The Owner is liable for damages in accordance with the legislation in force in Spain, in particular Articles 1101 and 1902 of the Spanish Civil Code.
 
 **12. Amendment and governing law.** The Owner may amend these terms; the date of the latest update will appear at the beginning of the document. These terms are governed by Spanish law, without prejudice to the mandatory consumer protection rules of the country of the User’s habitual residence, in accordance with the applicable rules of private international law.
+
+**13. Language.** This text was drafted in Spanish. Versions in other languages are translations; in the event of any discrepancy between the Spanish version and a translation, the Spanish version shall prevail.

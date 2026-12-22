@@ -46,3 +46,7 @@ Brugeren kan udøve retten til indsigt, berigtigelse, sletning, begrænsning af 
 ## 7. Kontakt
 
 Spørgsmål vedrørende denne politik kan rettes til Rettighedshaveren på jotacomyn@gmail.com eller ved at oprette et issue på https://github.com/javimentallab/OfflineDNAAnalyzer/issues.
+
+## 8. Sprog
+
+Denne tekst er udarbejdet på spansk. Versionerne på andre sprog er oversættelser; i tilfælde af uoverensstemmelse mellem den spanske version og en oversættelse har den spanske version forrang.

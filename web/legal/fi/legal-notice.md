@@ -14,3 +14,5 @@
 **6. Vastuu.** Lain sallimissa rajoissa Oikeudenhaltija ei vastaa vahingoista, jotka johtuvat Sivuston käytön keskeytyksistä tai virheistä. Oikeudenhaltija vastaa vahingoista ja menetyksistä Espanjassa voimassa olevan lainsäädännön, erityisesti siviililain 1101 ja 1902 artiklan, mukaisesti.
 
 **7. Sovellettava laki.** Näihin oikeudellisiin tietoihin sovelletaan Espanjan lainsäädäntöä, sanotun kuitenkaan rajoittamatta Käyttäjän vakinaisen asuinmaan pakottavien kuluttajansuojasäännösten soveltamista sovellettavan kansainvälisen yksityisoikeuden mukaisesti.
+
+**8. Kieli.** Tämä teksti on laadittu espanjaksi. Muunkieliset versiot ovat käännöksiä; jos espanjankielisen version ja käännöksen välillä on ristiriita, espanjankielinen versio on ratkaiseva.

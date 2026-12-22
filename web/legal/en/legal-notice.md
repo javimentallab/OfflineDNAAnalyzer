@@ -14,3 +14,5 @@
 **6. Liability.** To the extent permitted by law, the Owner is not liable for damages arising from interruptions or errors in access to the Site. The Owner is liable for damages in accordance with the legislation in force in Spain, in particular Articles 1101 and 1902 of the Spanish Civil Code.
 
 **7. Governing law.** This legal notice is governed by Spanish law, without prejudice to the mandatory consumer protection rules of the country of the User’s habitual residence, in accordance with the applicable rules of private international law.
+
+**8. Language.** This text was drafted in Spanish. Versions in other languages are translations; in the event of any discrepancy between the Spanish version and a translation, the Spanish version shall prevail.

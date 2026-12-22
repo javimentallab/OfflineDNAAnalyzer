@@ -46,3 +46,7 @@ The User may exercise the rights of access, rectification, erasure, restriction 
 ## 7. Contact
 
 Enquiries concerning this policy may be addressed to the Owner at jotacomyn@gmail.com or by means of an issue at https://github.com/javimentallab/OfflineDNAAnalyzer/issues.
+
+## 8. Language
+
+This text was drafted in Spanish. Versions in other languages are translations; in the event of any discrepancy between the Spanish version and a translation, the Spanish version shall prevail.

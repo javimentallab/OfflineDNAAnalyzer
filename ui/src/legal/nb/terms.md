@@ -40,3 +40,5 @@ Ethvert resultat som kan ha betydning for helsen til Brukeren eller Brukerens fa
 **11. Ansvar.** Programmet tilbys i den stand det befinner seg, uten garanti for at resultatene er nøyaktige eller fullstendige. I den utstrekning loven tillater det, er Rettighetshaveren ikke ansvarlig for indirekte tap, for beslutninger som Brukeren eller tredjeparter treffer på grunnlag av Programmets resultater, eller for feil i eller manglende tilgjengelighet av tredjeparters databaser. Rettighetshaveren er ansvarlig for skade og tap i samsvar med gjeldende lovgivning i Spania, særlig artikkel 1101 og 1902 i den spanske sivillovboken.
 
 **12. Endringer og lovvalg.** Rettighetshaveren kan endre disse vilkårene; datoen for siste oppdatering vil fremgå øverst i dokumentet. Disse vilkårene er underlagt spansk rett, med forbehold for ufravikelige forbrukervernregler i landet der Brukeren har sitt vanlige bosted, i samsvar med gjeldende internasjonal privatrett.
+
+**13. Språk.** Denne teksten er utarbeidet på spansk. Versjonene på andre språk er oversettelser; ved uoverensstemmelse mellom den spanske versjonen og en oversettelse har den spanske versjonen forrang.

@@ -40,3 +40,5 @@ Minden olyan eredményt, amely a Felhasználó vagy családja egészsége szempo
 **11. Felelősség.** A Program abban az állapotban érhető el, amelyben van, annak garantálása nélkül, hogy eredményei pontosak vagy teljesek. A jogszabályok által megengedett mértékben a Jogosult nem felel a közvetett károkért, sem a Felhasználó vagy harmadik személyek által a Program eredményei alapján hozott döntésekért, sem a harmadik felek adatbázisainak hibáiért vagy elérhetetlenségéért. A Jogosult a károkért a Spanyolországban hatályos jogszabályok, különösen a Polgári Törvénykönyv 1101. és 1902. cikke szerint felel.
 
 **12. Módosítás és alkalmazandó jog.** A Jogosult a jelen feltételeket módosíthatja; az utolsó frissítés dátuma a dokumentum elején szerepel. A jelen feltételekre a spanyol jog irányadó, nem érintve a Felhasználó szokásos tartózkodási helye szerinti ország kógens fogyasztóvédelmi szabályait, az alkalmazandó nemzetközi magánjog szerint.
+
+**13. Nyelv.** Ez a szöveg spanyol nyelven készült. A más nyelvű változatok fordítások; a spanyol változat és egy fordítás közötti eltérés esetén a spanyol változat az irányadó.

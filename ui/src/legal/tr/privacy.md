@@ -46,3 +46,7 @@ Kullanıcı, Genel Veri Koruma Tüzüğü'nün 15 ila 22. maddelerinde öngörü
 ## 7. İletişim
 
 Bu politikaya ilişkin sorular, Hak Sahibi'ne jotacomyn@gmail.com adresinden veya https://github.com/javimentallab/OfflineDNAAnalyzer/issues adresinde bir sorun kaydı açılarak yöneltilebilir.
+
+## 8. Dil
+
+Bu metin İspanyolca olarak hazırlanmıştır. Diğer dillerdeki sürümler çeviridir; İspanyolca sürüm ile bir çeviri arasında farklılık olması hâlinde İspanyolca sürüm esas alınır.

@@ -14,3 +14,5 @@
 **6. Ansvar.** I det omfang loven tillader det, er Rettighedshaveren ikke ansvarlig for skader som følge af afbrydelser af eller fejl i adgangen til Webstedet. Rettighedshaveren hæfter for skader og tab i henhold til gældende spansk lovgivning, navnlig artikel 1101 og 1902 i den spanske civillovbog.
 
 **7. Lovvalg.** Denne juridiske meddelelse er underlagt spansk ret, med forbehold for de ufravigelige forbrugerbeskyttelsesregler i det land, hvor Brugeren har sit sædvanlige opholdssted, i overensstemmelse med gældende international privatret.
+
+**8. Sprog.** Denne tekst er udarbejdet på spansk. Versionerne på andre sprog er oversættelser; i tilfælde af uoverensstemmelse mellem den spanske version og en oversættelse har den spanske version forrang.

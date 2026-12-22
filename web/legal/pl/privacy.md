@@ -40,3 +40,7 @@ Użytkownik może wykonywać prawo dostępu, sprostowania, usunięcia, ogranicze
 ## 6. Kontakt
 
 Zapytania dotyczące niniejszej polityki można kierować do Właściciela na adres jotacomyn@gmail.com.
+
+## 7. Język
+
+Niniejszy tekst został sporządzony w języku hiszpańskim. Wersje w innych językach są tłumaczeniami; w przypadku rozbieżności między wersją hiszpańską a tłumaczeniem pierwszeństwo ma wersja hiszpańska.

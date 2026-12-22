@@ -14,3 +14,5 @@
 **6. Tanggung jawab.** Sejauh diizinkan oleh hukum, Pemilik tidak bertanggung jawab atas kerugian yang timbul dari gangguan atau kesalahan dalam mengakses Situs. Pemilik bertanggung jawab atas kerugian dan kerusakan sesuai dengan peraturan perundang-undangan yang berlaku di Spanyol, khususnya Pasal 1101 dan 1902 Kitab Undang-Undang Hukum Perdata.
 
 **7. Hukum yang berlaku.** Pemberitahuan hukum ini tunduk pada hukum Spanyol, tanpa mengurangi ketentuan memaksa mengenai pelindungan konsumen di negara tempat kediaman sehari-hari Pengguna, sesuai dengan Hukum Perdata Internasional yang berlaku.
+
+**8. Bahasa.** Teks ini disusun dalam bahasa Spanyol. Versi dalam bahasa lain merupakan terjemahan; apabila terdapat perbedaan antara versi bahasa Spanyol dan suatu terjemahan, yang berlaku adalah versi bahasa Spanyol.

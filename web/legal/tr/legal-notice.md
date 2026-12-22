@@ -14,3 +14,5 @@
 **6. Sorumluluk.** Hak Sahibi, kanunun izin verdiği ölçüde, Site'ye erişimdeki kesintilerden veya hatalardan kaynaklanan zararlardan sorumlu değildir. Hak Sahibi, zararlardan İspanya'da yürürlükteki mevzuata, özellikle Medeni Kanun'un 1101 ve 1902. maddelerine göre sorumludur.
 
 **7. Uygulanacak hukuk.** İşbu yasal uyarı, uygulanacak milletlerarası özel hukuk uyarınca Kullanıcı'nın mutat meskeninin bulunduğu ülkenin tüketiciyi koruyan emredici kuralları saklı kalmak kaydıyla, İspanyol hukukuna tabidir.
+
+**8. Dil.** Bu metin İspanyolca olarak hazırlanmıştır. Diğer dillerdeki sürümler çeviridir; İspanyolca sürüm ile bir çeviri arasında farklılık olması hâlinde İspanyolca sürüm esas alınır.

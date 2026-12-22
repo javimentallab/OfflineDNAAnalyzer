@@ -14,3 +14,5 @@
 **6. Responsabilidade.** Na medida permitida por lei, o Titular não responde pelos danos decorrentes de interrupções ou erros no acesso ao Site. O Titular responde pelas perdas e danos de acordo com a legislação vigente na Espanha, em particular os artigos 1101 e 1902 do Código Civil.
 
 **7. Legislação aplicável.** O presente aviso legal rege-se pela legislação espanhola, sem prejuízo das normas imperativas de proteção do consumidor do país de residência habitual do Usuário, de acordo com o Direito Internacional Privado aplicável.
+
+**8. Idioma.** O presente texto foi redigido em espanhol. As versões em outros idiomas são traduções; em caso de divergência entre a versão em espanhol e uma tradução, prevalecerá a versão em espanhol.

@@ -14,3 +14,5 @@
 **6. Responsabilidad.** En la medida permitida por la ley, el Titular no responde de los daños derivados de interrupciones o errores en el acceso al Sitio. El Titular responde de los daños y perjuicios conforme a la legislación vigente en España, en particular los artículos 1101 y 1902 del Código Civil.
 
 **7. Legislación aplicable.** El presente aviso legal se rige por la legislación española, sin perjuicio de las normas imperativas de protección del consumidor del país de residencia habitual del Usuario, conforme al Derecho Internacional Privado aplicable.
+
+**8. Idioma.** Este texto se ha redactado en español. Las versiones en otros idiomas son traducciones; en caso de discrepancia entre la versión en español y una traducción, prevalecerá la versión en español.

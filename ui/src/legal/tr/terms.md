@@ -40,3 +40,5 @@ Kullanıcı'nın veya ailesinin sağlığı açısından önem taşıyabilecek h
 **11. Sorumluluk.** Program, sonuçlarının doğru veya eksiksiz olduğuna dair herhangi bir garanti verilmeksizin bulunduğu haliyle sunulur. Hak Sahibi, kanunun izin verdiği ölçüde, dolaylı zararlardan, Kullanıcı'nın veya üçüncü kişilerin Program'ın sonuçlarına dayanarak aldıkları kararlardan ve üçüncü taraf veri tabanlarının hatalarından veya erişilemezliğinden sorumlu değildir. Hak Sahibi, zararlardan İspanya'da yürürlükteki mevzuata, özellikle Medeni Kanun'un 1101 ve 1902. maddelerine göre sorumludur.
 
 **12. Değişiklik ve uygulanacak hukuk.** Hak Sahibi işbu koşulları değiştirebilir; son güncelleme tarihi belgenin başında yer alır. İşbu koşullar, uygulanacak milletlerarası özel hukuk uyarınca Kullanıcı'nın mutat meskeninin bulunduğu ülkenin tüketiciyi koruyan emredici kuralları saklı kalmak kaydıyla, İspanyol hukukuna tabidir.
+
+**13. Dil.** Bu metin İspanyolca olarak hazırlanmıştır. Diğer dillerdeki sürümler çeviridir; İspanyolca sürüm ile bir çeviri arasında farklılık olması hâlinde İspanyolca sürüm esas alınır.

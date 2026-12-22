@@ -14,3 +14,5 @@
 **6. Responsabilità.** Nella misura consentita dalla legge, il Titolare non risponde dei danni derivanti da interruzioni o errori nell'accesso al Sito. Il Titolare risponde dei danni secondo la legislazione vigente in Spagna, in particolare gli articoli 1101 e 1902 del Codice civile.
 
 **7. Legge applicabile.** Le presenti note legali sono disciplinate dalla legge spagnola, fatte salve le norme imperative a tutela del consumatore del paese di residenza abituale dell'Utente, in conformità al diritto internazionale privato applicabile.
+
+**8. Lingua.** Il presente testo è stato redatto in spagnolo. Le versioni in altre lingue sono traduzioni; in caso di discrepanza tra la versione spagnola e una traduzione, prevale la versione spagnola.

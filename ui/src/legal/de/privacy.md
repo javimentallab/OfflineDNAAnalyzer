@@ -46,3 +46,7 @@ Der Nutzer kann die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung
 ## 7. Kontakt
 
 Anfragen zu dieser Erklärung können an den Inhaber unter jotacomyn@gmail.com oder über ein Issue auf https://github.com/javimentallab/OfflineDNAAnalyzer/issues gerichtet werden.
+
+## 8. Sprache
+
+Dieser Text wurde in spanischer Sprache verfasst. Die Fassungen in anderen Sprachen sind Übersetzungen; bei Abweichungen zwischen der spanischen Fassung und einer Übersetzung ist die spanische Fassung maßgeblich.

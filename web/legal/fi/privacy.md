@@ -40,3 +40,7 @@ Käyttäjä voi käyttää oikeuttaan saada pääsy tietoihin, oikeuttaan tietoj
 ## 6. Yhteystiedot
 
 Tätä käytäntöä koskevat kysymykset voidaan osoittaa Oikeudenhaltijalle osoitteeseen jotacomyn@gmail.com.
+
+## 7. Kieli
+
+Tämä teksti on laadittu espanjaksi. Muunkieliset versiot ovat käännöksiä; jos espanjankielisen version ja käännöksen välillä on ristiriita, espanjankielinen versio on ratkaiseva.

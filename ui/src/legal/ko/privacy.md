@@ -46,3 +46,7 @@ OfflineDNAAnalyzer 프로그램(이하 “본 프로그램”이라 합니다)�
 ## 7. 연락처
 
 본 처리방침에 관한 문의는 전자우편(jotacomyn@gmail.com) 또는 이슈 등록(https://github.com/javimentallab/OfflineDNAAnalyzer/issues)을 통하여 권리자에게 할 수 있습니다.
+
+## 8. 언어
+
+본 문서는 스페인어로 작성되었습니다. 다른 언어로 된 버전은 번역본이며, 스페인어 버전과 번역본 사이에 차이가 있는 경우 스페인어 버전이 우선합니다.

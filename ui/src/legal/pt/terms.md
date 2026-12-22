@@ -40,3 +40,5 @@ Qualquer resultado que possa ser relevante para a saúde do Usuário ou de sua f
 **11. Responsabilidade.** O Programa é oferecido no estado em que se encontra, sem garantia de que seus resultados sejam exatos ou completos. Na medida permitida por lei, o Titular não responde pelos danos indiretos, nem pelas decisões que o Usuário ou terceiros tomem com base nos resultados do Programa, nem pelos erros ou pela indisponibilidade das bases de dados de terceiros. O Titular responde pelas perdas e danos de acordo com a legislação vigente na Espanha, em particular os artigos 1101 e 1902 do Código Civil.
 
 **12. Modificação e legislação aplicável.** O Titular poderá modificar estes termos; a data da última atualização constará no início do documento. Os presentes termos regem-se pela legislação espanhola, sem prejuízo das normas imperativas de proteção do consumidor do país de residência habitual do Usuário, de acordo com o Direito Internacional Privado aplicável.
+
+**13. Idioma.** O presente texto foi redigido em espanhol. As versões em outros idiomas são traduções; em caso de divergência entre a versão em espanhol e uma tradução, prevalecerá a versão em espanhol.

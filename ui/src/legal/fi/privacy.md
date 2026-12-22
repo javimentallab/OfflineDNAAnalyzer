@@ -46,3 +46,7 @@ Käyttäjä voi käyttää oikeuttaan saada pääsy tietoihin, oikeuttaan tietoj
 ## 7. Yhteystiedot
 
 Tätä tietosuojakäytäntöä koskevat kysymykset voidaan osoittaa Oikeudenhaltijalle osoitteeseen jotacomyn@gmail.com tai ilmoituksella osoitteessa https://github.com/javimentallab/OfflineDNAAnalyzer/issues.
+
+## 8. Kieli
+
+Tämä teksti on laadittu espanjaksi. Muunkieliset versiot ovat käännöksiä; jos espanjankielisen version ja käännöksen välillä on ristiriita, espanjankielinen versio on ratkaiseva.

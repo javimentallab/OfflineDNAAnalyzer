@@ -14,3 +14,5 @@
 **6. Haftung.** Soweit gesetzlich zulässig, haftet der Inhaber nicht für Schäden, die aus Unterbrechungen oder Fehlern beim Zugriff auf die Website entstehen. Der Inhaber haftet für Schäden nach den in Spanien geltenden Rechtsvorschriften, insbesondere den Artikeln 1101 und 1902 des Zivilgesetzbuchs.
 
 **7. Anwendbares Recht.** Dieses Impressum unterliegt spanischem Recht, unbeschadet der zwingenden Verbraucherschutzvorschriften des Landes, in dem der Nutzer seinen gewöhnlichen Aufenthalt hat, nach Maßgabe des anwendbaren Internationalen Privatrechts.
+
+**8. Sprache.** Dieser Text wurde in spanischer Sprache verfasst. Die Fassungen in anderen Sprachen sind Übersetzungen; bei Abweichungen zwischen der spanischen Fassung und einer Übersetzung ist die spanische Fassung maßgeblich.

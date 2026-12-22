@@ -14,3 +14,5 @@
 **6. Ansvar.** I den utsträckning som lagen tillåter ansvarar Rättighetsinnehavaren inte för skador till följd av avbrott eller fel i åtkomsten till Webbplatsen. Rättighetsinnehavaren ansvarar för skada och förlust enligt den lagstiftning som gäller i Spanien, särskilt artiklarna 1101 och 1902 i den spanska civillagen.
 
 **7. Tillämplig lag.** Denna juridiska information regleras av spansk lag, utan att det påverkar tillämpningen av tvingande konsumentskyddsregler i det land där Användaren har sin vanliga vistelseort, i enlighet med tillämplig internationell privaträtt.
+
+**8. Språk.** Denna text har upprättats på spanska. Versionerna på andra språk är översättningar; vid avvikelser mellan den spanska versionen och en översättning har den spanska versionen företräde.

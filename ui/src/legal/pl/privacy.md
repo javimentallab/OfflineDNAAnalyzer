@@ -46,3 +46,7 @@ Użytkownik może wykonywać prawo dostępu, sprostowania, usunięcia, ogranicze
 ## 7. Kontakt
 
 Zapytania dotyczące niniejszej polityki można kierować do Właściciela na adres jotacomyn@gmail.com lub za pomocą zgłoszenia na https://github.com/javimentallab/OfflineDNAAnalyzer/issues.
+
+## 8. Język
+
+Niniejszy tekst został sporządzony w języku hiszpańskim. Wersje w innych językach są tłumaczeniami; w przypadku rozbieżności między wersją hiszpańską a tłumaczeniem pierwszeństwo ma wersja hiszpańska.

@@ -40,3 +40,5 @@ Wszelkie wyniki, które mogą mieć znaczenie dla zdrowia Użytkownika lub jego 
 **11. Odpowiedzialność.** Program jest udostępniany w stanie, w jakim się znajduje, bez gwarancji, że jego wyniki są dokładne lub kompletne. W zakresie dozwolonym przez prawo Właściciel nie odpowiada za szkody pośrednie, za decyzje podjęte przez Użytkownika lub osoby trzecie na podstawie wyników Programu ani za błędy lub niedostępność baz danych osób trzecich. Właściciel odpowiada za szkody zgodnie z prawem obowiązującym w Hiszpanii, w szczególności z art. 1101 i 1902 Kodeksu cywilnego.
 
 **12. Zmiany i prawo właściwe.** Właściciel może zmieniać niniejsze warunki; data ostatniej aktualizacji będzie podana na początku dokumentu. Niniejsze warunki podlegają prawu hiszpańskiemu, bez uszczerbku dla bezwzględnie obowiązujących przepisów o ochronie konsumentów państwa zwykłego pobytu Użytkownika, zgodnie z właściwymi przepisami prawa prywatnego międzynarodowego.
+
+**13. Język.** Niniejszy tekst został sporządzony w języku hiszpańskim. Wersje w innych językach są tłumaczeniami; w przypadku rozbieżności między wersją hiszpańską a tłumaczeniem pierwszeństwo ma wersja hiszpańska.

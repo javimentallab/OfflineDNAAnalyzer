@@ -14,3 +14,5 @@
 **6. Responsabilité.** Dans la mesure permise par la loi, le Titulaire ne répond pas des dommages résultant d’interruptions ou d’erreurs dans l’accès au Site. Le Titulaire répond des dommages et préjudices conformément à la législation en vigueur en Espagne, notamment les articles 1101 et 1902 du Code civil.
 
 **7. Droit applicable.** Les présentes mentions légales sont régies par le droit espagnol, sans préjudice des règles impératives de protection des consommateurs du pays de résidence habituelle de l’Utilisateur, conformément au droit international privé applicable.
+
+**8. Langue.** Le présent texte a été rédigé en espagnol. Les versions dans d’autres langues sont des traductions ; en cas de divergence entre la version espagnole et une traduction, la version espagnole prévaut.

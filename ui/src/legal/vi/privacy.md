@@ -46,3 +46,7 @@ Người dùng có thể thực hiện các quyền truy cập, chỉnh sửa, x
 ## 7. Liên hệ
 
 Các câu hỏi liên quan đến chính sách này có thể được gửi đến Chủ sở hữu qua jotacomyn@gmail.com hoặc thông qua một báo cáo sự cố tại https://github.com/javimentallab/OfflineDNAAnalyzer/issues.
+
+## 8. Ngôn ngữ
+
+Văn bản này được soạn thảo bằng tiếng Tây Ban Nha. Các phiên bản bằng ngôn ngữ khác là bản dịch; trong trường hợp có sự khác biệt giữa phiên bản tiếng Tây Ban Nha và bản dịch, phiên bản tiếng Tây Ban Nha được ưu tiên áp dụng.

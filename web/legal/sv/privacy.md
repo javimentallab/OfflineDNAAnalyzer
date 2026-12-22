@@ -40,3 +40,7 @@ Användaren kan utöva rätten till tillgång, rättelse, radering, begränsning
 ## 6. Kontakt
 
 Frågor som rör denna policy kan riktas till Rättighetsinnehavaren på jotacomyn@gmail.com.
+
+## 7. Språk
+
+Denna text har upprättats på spanska. Versionerna på andra språk är översättningar; vid avvikelser mellan den spanska versionen och en översättning har den spanska versionen företräde.

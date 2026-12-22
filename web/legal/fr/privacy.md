@@ -40,3 +40,7 @@ L’Utilisateur peut exercer les droits d’accès, de rectification, d’efface
 ## 6. Contact
 
 Les demandes relatives à la présente politique peuvent être adressées au Titulaire à l’adresse jotacomyn@gmail.com.
+
+## 7. Langue
+
+Le présent texte a été rédigé en espagnol. Les versions dans d’autres langues sont des traductions ; en cas de divergence entre la version espagnole et une traduction, la version espagnole prévaut.

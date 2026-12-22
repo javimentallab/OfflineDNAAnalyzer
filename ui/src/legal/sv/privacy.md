@@ -46,3 +46,7 @@ Användaren kan utöva rätten till tillgång, rättelse, radering, begränsning
 ## 7. Kontakt
 
 Frågor som rör denna policy kan riktas till Rättighetsinnehavaren på jotacomyn@gmail.com eller genom ett ärende på https://github.com/javimentallab/OfflineDNAAnalyzer/issues.
+
+## 8. Språk
+
+Denna text har upprättats på spanska. Versionerna på andra språk är översättningar; vid avvikelser mellan den spanska versionen och en översättning har den spanska versionen företräde.

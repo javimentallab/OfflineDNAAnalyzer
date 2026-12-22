@@ -40,3 +40,5 @@ Jakýkoli výsledek, který může být významný pro zdraví Uživatele nebo j
 **11. Odpovědnost.** Program je poskytován ve stavu, v jakém se nachází, bez záruky, že jeho výsledky jsou přesné nebo úplné. V rozsahu povoleném zákonem Poskytovatel neodpovídá za nepřímé škody, za rozhodnutí, která Uživatel nebo třetí osoby učiní na základě výsledků Programu, ani za chyby či nedostupnost databází třetích stran. Poskytovatel odpovídá za škodu v souladu s právními předpisy platnými ve Španělsku, zejména s články 1101 a 1902 občanského zákoníku.
 
 **12. Změny a rozhodné právo.** Poskytovatel může tyto podmínky měnit; datum poslední aktualizace bude uvedeno na začátku dokumentu. Tyto podmínky se řídí španělským právem, aniž jsou dotčena kogentní ustanovení na ochranu spotřebitele země obvyklého bydliště Uživatele, v souladu s použitelným mezinárodním právem soukromým.
+
+**13. Jazyk.** Tento text byl vyhotoven ve španělštině. Znění v jiných jazycích jsou překlady; v případě rozporu mezi španělským zněním a překladem má přednost španělské znění.

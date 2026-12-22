@@ -40,3 +40,7 @@ De Gebruiker kan de rechten op inzage, rectificatie, gegevenswissing, beperking 
 ## 6. Contact
 
 Vragen over dit beleid kunnen aan de Rechthebbende worden gericht via jotacomyn@gmail.com.
+
+## 7. Taal
+
+Deze tekst is opgesteld in het Spaans. De versies in andere talen zijn vertalingen; bij tegenstrijdigheid tussen de Spaanse versie en een vertaling heeft de Spaanse versie voorrang.

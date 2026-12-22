@@ -40,3 +40,7 @@ Pengguna dapat melaksanakan hak atas akses, pembetulan, penghapusan, pembatasan 
 ## 6. Kontak
 
 Pertanyaan yang berkaitan dengan kebijakan ini dapat ditujukan kepada Pemilik melalui jotacomyn@gmail.com.
+
+## 7. Bahasa
+
+Teks ini disusun dalam bahasa Spanyol. Versi dalam bahasa lain merupakan terjemahan; apabila terdapat perbedaan antara versi bahasa Spanyol dan suatu terjemahan, yang berlaku adalah versi bahasa Spanyol.

@@ -46,3 +46,7 @@ L'Utente può esercitare i diritti di accesso, rettifica, cancellazione, limitaz
 ## 7. Contatti
 
 Le richieste relative alla presente informativa potranno essere indirizzate al Titolare all'indirizzo jotacomyn@gmail.com o mediante una segnalazione su https://github.com/javimentallab/OfflineDNAAnalyzer/issues.
+
+## 8. Lingua
+
+Il presente testo è stato redatto in spagnolo. Le versioni in altre lingue sono traduzioni; in caso di discrepanza tra la versione spagnola e una traduzione, prevale la versione spagnola.

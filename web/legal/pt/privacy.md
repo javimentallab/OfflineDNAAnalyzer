@@ -40,3 +40,7 @@ O Usuário pode exercer os direitos de acesso, retificação, apagamento, limita
 ## 6. Contato
 
 As consultas relativas a esta política poderão ser dirigidas ao Titular pelo endereço jotacomyn@gmail.com.
+
+## 7. Idioma
+
+O presente texto foi redigido em espanhol. As versões em outros idiomas são traduções; em caso de divergência entre a versão em espanhol e uma tradução, prevalecerá a versão em espanhol.

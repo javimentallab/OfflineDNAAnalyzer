@@ -46,3 +46,7 @@ El Usuario puede ejercer los derechos de acceso, rectificación, supresión, lim
 ## 7. Contacto
 
 Las consultas relativas a esta política podrán dirigirse al Titular en jotacomyn@gmail.com o mediante una incidencia en https://github.com/javimentallab/OfflineDNAAnalyzer/issues.
+
+## 8. Idioma
+
+Este texto se ha redactado en español. Las versiones en otros idiomas son traducciones; en caso de discrepancia entre la versión en español y una traducción, prevalecerá la versión en español.

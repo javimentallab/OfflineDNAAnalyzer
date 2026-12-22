@@ -14,3 +14,5 @@
 **6. Trách nhiệm.** Trong phạm vi pháp luật cho phép, Chủ sở hữu không chịu trách nhiệm về các thiệt hại phát sinh từ sự gián đoạn hoặc lỗi trong việc truy cập Trang web. Chủ sở hữu chịu trách nhiệm về thiệt hại và tổn thất theo pháp luật hiện hành của Tây Ban Nha, đặc biệt là các Điều 1101 và 1902 của Bộ luật Dân sự.
 
 **7. Pháp luật áp dụng.** Thông báo pháp lý này được điều chỉnh bởi pháp luật Tây Ban Nha, không ảnh hưởng đến các quy định bắt buộc về bảo vệ người tiêu dùng của quốc gia nơi Người dùng thường trú, theo tư pháp quốc tế được áp dụng.
+
+**8. Ngôn ngữ.** Văn bản này được soạn thảo bằng tiếng Tây Ban Nha. Các phiên bản bằng ngôn ngữ khác là bản dịch; trong trường hợp có sự khác biệt giữa phiên bản tiếng Tây Ban Nha và bản dịch, phiên bản tiếng Tây Ban Nha được ưu tiên áp dụng.
