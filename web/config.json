@@ -3,26 +3,26 @@
   "downloads": [
     {
       "label": "dl_windows",
-      "name": "OfflineDNAAnalyzer_1.0.2_x64-setup.exe",
-      "url": "https://descargas.offlinednaanalyzer.com/1.0.2/OfflineDNAAnalyzer_1.0.2_x64-setup.exe",
+      "name": "OfflineDNAAnalyzer_1.0.3_x64-setup.exe",
+      "url": "https://descargas.offlinednaanalyzer.com/1.0.3/OfflineDNAAnalyzer_1.0.3_x64-setup.exe",
       "size": "19 MB",
-      "sha256": "e60a9b26d3129b38d275dba82bec1457ac0fe1de2fda4ac26027b1047f59b992",
+      "sha256": "9a302efb3c9c925d802fa29896ad22b0526696bd4737ccbc9abcea678470c06d",
       "os": "windows"
     },
     {
       "label": "dl_deb",
-      "name": "OfflineDNAAnalyzer_1.0.2_amd64.deb",
-      "url": "https://descargas.offlinednaanalyzer.com/1.0.2/OfflineDNAAnalyzer_1.0.2_amd64.deb",
+      "name": "OfflineDNAAnalyzer_1.0.3_amd64.deb",
+      "url": "https://descargas.offlinednaanalyzer.com/1.0.3/OfflineDNAAnalyzer_1.0.3_amd64.deb",
       "size": "26 MB",
-      "sha256": "172d3ad61b55c2f9565f7845611a79db19b4265777ce6ff7f2c9b959ecb387e3",
+      "sha256": "d8d86e3f18861c035b6e8ba70378ed2c9a3f0a5f34b278e1e5df06d60700f6ac",
       "os": "linux"
     },
     {
       "label": "dl_appimage",
-      "name": "OfflineDNAAnalyzer_1.0.2_amd64.AppImage",
-      "url": "https://descargas.offlinednaanalyzer.com/1.0.2/OfflineDNAAnalyzer_1.0.2_amd64.AppImage",
+      "name": "OfflineDNAAnalyzer_1.0.3_amd64.AppImage",
+      "url": "https://descargas.offlinednaanalyzer.com/1.0.3/OfflineDNAAnalyzer_1.0.3_amd64.AppImage",
       "size": "102 MB",
-      "sha256": "00917efa99956b76a365a5c09067448570e4be5d7991fc5c9a93155571313f45",
+      "sha256": "c90cdee79fa58eb8c4cd9f7d1cab9715546b286116aa39956289a0152b168fb8",
       "os": "linux"
     }
   ]
